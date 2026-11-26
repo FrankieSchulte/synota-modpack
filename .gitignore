@@ -32,3 +32,10 @@ pack/kubejs/README.txt
 pack/kubejs/client_scripts/example.js
 pack/kubejs/server_scripts/example.js
 pack/kubejs/startup_scripts/example.js
+
+# Lightman's Currency & Almost Unified auto-generated runtime files
+pack/config/lightmanscurrency/PersistentTraders.json
+pack/config/lightmanscurrency/SeasonalEvents.json
+pack/config/almostunified/debug.json
+pack/config/almostunified/duplicates.json
+pack/config/almostunified/startup.json

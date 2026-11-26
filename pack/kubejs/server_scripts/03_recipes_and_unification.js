@@ -93,7 +93,7 @@ ServerEvents.recipes(event => {
     B: '#forge:barrels/wooden',
   }).id('synota:crafting/shipping_bin')
 
-  // 7. Economy-balanced Waystone (requires Lightman's Currency Gold Coins + Warp Stone)
+  // 7. Economy-balanced Waystone (requires Terraria-scale Silver Coins + Warp Stone)
   event.remove({ output: 'waystones:waystone' })
   event.shaped('waystones:waystone', [
     ' S ',
@@ -101,7 +101,7 @@ ServerEvents.recipes(event => {
     'OOO',
   ], {
     S: 'minecraft:stone_bricks',
-    G: 'lightmanscurrency:coin_gold',
+    G: 'lightmanscurrency:coin_iron',
     W: 'waystones:warp_stone',
     O: 'minecraft:obsidian',
   }).id('synota:crafting/balanced_waystone')

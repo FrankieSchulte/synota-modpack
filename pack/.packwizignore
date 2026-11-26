@@ -9,3 +9,8 @@ kubejs/README.txt
 kubejs/client_scripts/example.js
 kubejs/server_scripts/example.js
 kubejs/startup_scripts/example.js
+config/lightmanscurrency/PersistentTraders.json
+config/lightmanscurrency/SeasonalEvents.json
+config/almostunified/debug.json
+config/almostunified/duplicates.json
+config/almostunified/startup.json

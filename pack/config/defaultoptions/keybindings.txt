@@ -1,0 +1,52 @@
+# ScrubNub Synota's Suite — Curated Zero-Conflict Default Keybindings
+# Applied automatically to fresh CurseForge profiles via Default Options,
+# and syncable into existing local instances via `./scripts/sync.sh --apply-keybinds`.
+
+# Progression, Quests & Skill Tree
+key_key.puffish_skills.open:key.keyboard.k
+key_key.ftbquests.quests:key.keyboard.n
+
+# Epic Fight (Souls-Like Melee)
+key_key.epicfight.switch_mode:key.keyboard.r
+key_key.epicfight.dodge:key.keyboard.left.alt
+key_key.epicfight.lock_on:key.keyboard.g
+key_key.epicfight.skill_gui:key.keyboard.j
+
+# Oculus Shaders (Moved to Function keys so combat never reloads/toggles shaders!)
+key_iris.keybind.toggleShaders:key.keyboard.f8
+key_iris.keybind.reload:key.keyboard.f9
+key_iris.keybind.shaderPackSelection:key.keyboard.f10
+
+# Iron's Spells 'n Spellbooks
+key_key.irons_spellbooks.spellbook_cast:key.keyboard.v
+key_key.irons_spellbooks.spell_wheel:key.keyboard.x
+key_key.irons_spellbooks.spell_bar_modifier:key.keyboard.right.alt
+
+# Ars Nouveau
+key_key.ars_nouveau.open_book:key.keyboard.c
+key_key.ars_nouveau.selection_hud:key.keyboard.h
+key_key.ars_nouveau.previous_slot:key.keyboard.comma
+key_key.ars_nouveau.next_slot:key.keyboard.period
+key_key.ars_nouveau.head_curio_hotkey:key.keyboard.y
+
+# Curios, Relics & Backpacks
+key_key.curios.open.desc:key.keyboard.i
+key_key.relics.ability_list:key.keyboard.grave.accent
+key_key.sophisticatedbackpacks.open_backpack:key.keyboard.b
+key_key.sophisticatedbackpacks.inventory_interaction:key.keyboard.unknown
+
+# Economy (Lightman's Currency)
+key_key.lightmanscurrency.open_wallet:key.keyboard.apostrophe
+key_key.lightmanscurrency.portable_atm:key.keyboard.semicolon
+key_key.lightmanscurrency.portable_terminal:key.keyboard.backslash
+
+# Tinkers' Construct, CoFH Core & Corpse
+key_key.tconstruct.helmet_interact:key.keyboard.z
+key_key.tconstruct.leggings_interact:key.keyboard.unknown
+key_key.cofh.mode_change_increment:key.keyboard.home
+key_key.cofh.mode_change_decrement:key.keyboard.end
+key_key.corpse.death_history:key.keyboard.f7
+
+# Unbind Creative-only Vanilla Hotbar Savers to free C and X cleanly
+key_key.saveToolbarActivator:key.keyboard.unknown
+key_key.loadToolbarActivator:key.keyboard.unknown

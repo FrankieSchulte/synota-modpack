@@ -26,40 +26,13 @@
     {
       "type": "puffish_skills:eat_food",
       "data": {
-        "variables": {
-          "nutrition": {
-            "operations": [
-              {
-                "type": "get_eaten_item_stack"
-              },
-              {
-                "type": "food_hunger"
-              }
-            ]
-          }
-        },
-        "experience": "nutrition * 2"
+        "experience": "8"
       }
     },
     {
       "type": "puffish_skills:mine_block",
       "data": {
-        "variables": {
-          "is_ore": {
-            "operations": [
-              {
-                "type": "get_mined_block_state"
-              },
-              {
-                "type": "block_tag",
-                "data": {
-                  "tag": "forge:ores"
-                }
-              }
-            ]
-          }
-        },
-        "experience": "is_ore ? 12 : 1"
+        "experience": "2"
       }
     }
   ]

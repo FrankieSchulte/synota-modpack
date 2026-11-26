@@ -1,0 +1,20 @@
+{
+  "item.lightmanscurrency.coin_copper": "Copper Coin",
+  "item.lightmanscurrency.coin_copper.initial": "c",
+  "item.lightmanscurrency.coin_copper.plural": "Copper Coins",
+  "item.lightmanscurrency.coin_iron": "Silver Coin",
+  "item.lightmanscurrency.coin_iron.initial": "s",
+  "item.lightmanscurrency.coin_iron.plural": "Silver Coins",
+  "item.lightmanscurrency.coin_gold": "Gold Coin",
+  "item.lightmanscurrency.coin_gold.initial": "g",
+  "item.lightmanscurrency.coin_gold.plural": "Gold Coins",
+  "item.lightmanscurrency.coin_emerald": "Platinum Coin",
+  "item.lightmanscurrency.coin_emerald.initial": "p",
+  "item.lightmanscurrency.coin_emerald.plural": "Platinum Coins",
+  "block.lightmanscurrency.coinpile_iron": "Silver Coin Pile",
+  "block.lightmanscurrency.coinblock_iron": "Silver Coin Block",
+  "block.lightmanscurrency.coinpile_emerald": "Platinum Coin Pile",
+  "block.lightmanscurrency.coinblock_emerald": "Platinum Coin Block",
+  "item.lightmanscurrency.wallet_iron": "Wallet (Silver)",
+  "item.lightmanscurrency.wallet_emerald": "Wallet (Platinum)"
+}

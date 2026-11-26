@@ -3,7 +3,7 @@
 	group: "55F94CFF4AAC95E3"
 	order_index: 1
 	filename: "tier_1_frontier"
-	title: "Tier 1: The Frontier & Forges"
+	title: "Tier 1: The Frontier \\& Forges"
 	icon: "tconstruct:smeltery_controller"
 	default_quest_shape: "rsquare"
 	default_hide_dependency_lines: false
@@ -23,7 +23,7 @@
 				"From here, advance through:",
 				"• Top Lane: Tech I (Tinkers' Construct + Thermal Metallurgy)",
 				"• Bottom Lane: Magic I (Ars Nouveau + Iron's Spells)",
-				"• Center Spine: Epic Fight Souls-Like Combat & the Tier 1 Boss Gate!",
+				"• Center Spine: Epic Fight Souls-Like Combat \\& the Tier 1 Boss Gate!",
 				"",
 				"Specialize in Tech, Magic, or Both—every path moves your team forward."
 			]
@@ -32,7 +32,7 @@
 					id: "65C090384CF104CC"
 					type: "gamestage"
 					stage: "tier_1_frontier"
-					title: "Unlock Tier 1: The Frontier & Forges"
+					title: "Unlock Tier 1: The Frontier \\& Forges"
 					icon: "synota:guild_initiation_seal"
 				}
 			]
@@ -41,23 +41,23 @@
 					id: "3610E65ABFF1CDBE"
 					type: "item"
 					item: "lightmanscurrency:coin_iron"
-					count: 3
+					count: 4
 				}
 			]
 		}
 		{
 			id: "4697164021341509"
 			title: "Souls-Like Combat Training"
-			subtitle: "Claim your starter Epic Fight Dodge & Guard manuals"
+			subtitle: "Claim your starter Epic Fight Dodge \\& Guard manuals"
 			x: 2.5d
 			y: 0.0d
 			shape: "rsquare"
 			icon: "minecraft:iron_sword"
 			dependencies: ["73B304EF31724121"]
 			description: [
-				"Press R (default) to toggle Epic Fight Combat Mode for directional weapon combos, stamina management, dodging, and blocking!",
+				"Press R to toggle Epic Fight Combat Mode, Left Alt to Dodge, G to Lock-On, and J to open the Epic Fight Skill Editor!",
 				"",
-				"Claim this quest to receive your starter Roll and Guard Skill Books—right-click them to learn them, and earn stronger skills from Frontier Bosses & the Guild Market!"
+				"Claim this quest to receive your starter Roll and Guard Skill Books—right-click them to learn them, and earn stronger skills from Frontier Bosses \\& the Guild Market!"
 			]
 			tasks: [
 				{
@@ -111,7 +111,7 @@
 					id: "6A87E85A3C800332"
 					type: "item"
 					item: "lightmanscurrency:coin_iron"
-					count: 4
+					count: 5
 				}
 				{
 					id: "28C888F05D8A7C81"
@@ -133,12 +133,12 @@
 			description: [
 				"Seek out and defeat ANY Tier 1 Frontier Guardian:",
 				"• Ferrous Wroughtnaut (Underground Wrought Chamber)",
-				"• Frostmaw (Snowy Peaks & Frozen Biomes)",
+				"• Frostmaw (Snowy Peaks \\& Frozen Biomes)",
 				"• Umvuthi, the Sunbird (Savanna Groves)",
 				"• Void Blossom (Deep Cavern — track with a Void Lily from the Market!)",
 				"",
-				"Every Guardian drops a Frontier Guardian Trophy, a Mastery Tome, Gold Coins, and an Epic Fight Skill Book!",
-				"Unlocks Tier 2: Sky & Steel (Diamond/Nickel harvesting & Tier 2 gear) + +1 permanent Curios Accessory Slot!"
+				"Each Guardian drops a Frontier Guardian Trophy, Silver Coins, and a signature Epic Fight Skill Book.",
+				"Submitting the Trophy here unlocks Tier 2: Sky \\& Steel (Diamond/Nickel harvesting \\& Tier 2 gear), +1 permanent Curios Charm Slot, 2 Mastery Tomes \\& 1 Gold Coin!"
 			]
 			tasks: [
 				{
@@ -173,7 +173,7 @@
 				{
 					id: "28DF0E713846FC0E"
 					type: "command"
-					title: "Unlock Tier 2: Sky & Steel"
+					title: "Unlock Tier 2: Sky \\& Steel"
 					icon: "minecraft:diamond"
 					command: "/astages add @p tier_2_sky_and_steel"
 					elevate_perms: true
@@ -185,7 +185,7 @@
 					type: "command"
 					title: "+1 Permanent Curios Charm Slot"
 					icon: "minecraft:nether_star"
-					command: "/curios add charm @p 1"
+					command: "/astages add @p curios_slot_t1"
 					elevate_perms: true
 					silent: true
 				}
@@ -199,14 +199,13 @@
 					id: "636024552831DC75"
 					type: "item"
 					item: "lightmanscurrency:coin_gold"
-					count: 3
 				}
 			]
 		}
 		{
 			id: "25144C231AD9F128"
 			title: "Tech I: Frontier Metallurgy"
-			subtitle: "Smelt Tin & craft Grout for your Foundry"
+			subtitle: "Smelt Tin \\& craft Grout for your Foundry"
 			x: 2.0d
 			y: -2.5d
 			shape: "rsquare"
@@ -247,13 +246,13 @@
 					id: "65D9B89432ABFFFA"
 					type: "item"
 					item: "lightmanscurrency:coin_iron"
-					count: 2
+					count: 3
 				}
 			]
 		}
 		{
 			id: "2001E38B9C16C7B0"
-			title: "Tinkers' Melter & Smeltery"
+			title: "Tinkers' Melter \\& Smeltery"
 			subtitle: "Build a Seared Melter and bake Seared Bricks"
 			x: 4.5d
 			y: -2.5d
@@ -280,7 +279,7 @@
 					id: "354157808DFF66E0"
 					type: "item"
 					item: "lightmanscurrency:coin_iron"
-					count: 4
+					count: 5
 				}
 				{
 					id: "47397E43323D62C6"
@@ -317,20 +316,21 @@
 				{
 					id: "5E9C625D6622836C"
 					type: "item"
-					item: "lightmanscurrency:coin_gold"
+					item: "lightmanscurrency:coin_iron"
+					count: 25
 				}
 			]
 		}
 		{
 			id: "6876057AAC91AB85"
 			title: "Magic I: Novice Spellcraft"
-			subtitle: "Craft an Ars Nouveau Novice Spell Book & Imbuement Chamber"
+			subtitle: "Craft an Ars Nouveau Novice Spell Book \\& Imbuement Chamber"
 			x: 2.0d
 			y: 2.5d
 			shape: "rsquare"
 			dependencies: ["73B304EF31724121"]
 			description: [
-				"Welcome to the Magic Lane! Craft a Novice Spell Book and Imbuement Chamber to begin distilling Lapis or Amethyst into glowing Source Gems."
+				"Welcome to the Magic Lane! Craft a Novice Spell Book (press C to open) and Imbuement Chamber to begin distilling Lapis or Amethyst into glowing Source Gems."
 			]
 			tasks: [
 				{
@@ -363,22 +363,22 @@
 					id: "1F1A24B407CCAFB6"
 					type: "item"
 					item: "lightmanscurrency:coin_iron"
-					count: 2
+					count: 3
 				}
 			]
 		}
 		{
 			id: "6808BC23843F0E70"
 			title: "Iron's Spells: Scroll Forge"
-			subtitle: "Craft a Scroll Forge & Inscription Table"
+			subtitle: "Craft a Scroll Forge \\& Inscription Table"
 			x: 4.5d
 			y: 2.5d
 			shape: "rsquare"
 			dependencies: ["6876057AAC91AB85"]
 			description: [
-				"Combine Iron's Spells active combat casting with Ars Nouveau utility!",
+				"Combine Iron's Spells active combat casting (V to cast, X for Spell Wheel) with Ars Nouveau utility!",
 				"",
-				"Forge scrolls with Arcane Essence & Ink at your Scroll Forge, then slot them into your Spell Book at the Inscription Table."
+				"Forge scrolls with Arcane Essence \\& Ink at your Scroll Forge, then slot them into your Spell Book at the Inscription Table."
 			]
 			tasks: [
 				{
@@ -402,7 +402,7 @@
 					id: "2D9FB219A58D3681"
 					type: "item"
 					item: "lightmanscurrency:coin_iron"
-					count: 4
+					count: 5
 				}
 				{
 					id: "2D64370729796CA2"
@@ -421,7 +421,7 @@
 			size: 1.2d
 			dependencies: ["6808BC23843F0E70"]
 			description: [
-				"Unite Ars Nouveau Source Gems with Iron's Spells Arcane Essence & Common Ink to forge your personal Magic I Mastery Proof!"
+				"Unite Ars Nouveau Source Gems with Iron's Spells Arcane Essence \\& Common Ink to forge your personal Magic I Mastery Proof!"
 			]
 			tasks: [
 				{
@@ -439,7 +439,8 @@
 				{
 					id: "7AFD8704D9BBCC6D"
 					type: "item"
-					item: "lightmanscurrency:coin_gold"
+					item: "lightmanscurrency:coin_iron"
+					count: 25
 				}
 			]
 		}

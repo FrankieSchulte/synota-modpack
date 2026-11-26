@@ -2,45 +2,43 @@
 // LootJS curation:
 // 1. Remove random Epic Fight Skill Books from generic loot chests so they are earned via
 //    Quests, Frontier Bosses, and the Frontier Guild Market.
-// 2. Guarantee Frontier Guardian Bosses drop Trophies, Mastery Tomes, Gold Coins & curated Skill Books!
+// 2. Frontier Guardian Bosses drop Trophy, Silver Coins & signature Epic Fight Skill Book
+//    (Questbook handles the one-time Mastery Tomes, Gold Coin & +1 Curios Slot to avoid duplicate rewards!).
 
-LootJS.modifiers(event => {
-  // Strip random Epic Fight skill books from generic world chests
+LootJS.modifiers(function (event) {
   event
     .addLootTypeModifier(LootType.CHEST)
     .removeLoot('epicfight:skillbook')
 
-  // Tier 1 Frontier Bosses — guaranteed milestone rewards + signature Epic Fight Skill Book
-  const bossDrops = [
+  var bossDrops = [
     {
       entity: 'mowziesmobs:ferrous_wroughtnaut',
       skill: 'epicfight:parrying',
-      goldCoins: 4,
+      silverCoins: 25,
     },
     {
       entity: 'mowziesmobs:frostmaw',
       skill: 'epicfight:step',
-      goldCoins: 4,
+      silverCoins: 25,
     },
     {
       entity: 'mowziesmobs:umvuthi',
       skill: 'epicfight:stamina_pillager',
-      goldCoins: 5,
+      silverCoins: 30,
     },
     {
       entity: 'bosses_of_mass_destruction:void_blossom',
       skill: 'epicfight:endurance',
-      goldCoins: 5,
+      silverCoins: 30,
     },
   ]
 
-  bossDrops.forEach(entry => {
+  bossDrops.forEach(function (entry) {
     event
       .addEntityLootModifier(entry.entity)
       .addLoot(
         LootEntry.of('synota:frontier_boss_trophy'),
-        LootEntry.of('synota:skill_tome_minor'),
-        LootEntry.of('lightmanscurrency:coin_gold', entry.goldCoins),
+        LootEntry.of('lightmanscurrency:coin_iron', entry.silverCoins),
         LootEntry.of(Item.of('epicfight:skillbook', '{skill:"' + entry.skill + '"}'))
       )
   })

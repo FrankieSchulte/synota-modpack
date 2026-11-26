@@ -327,12 +327,61 @@ def sync_mods(instance_dir: Path, strict_mods: bool) -> int:
     return 0
 
 
+def apply_default_keybinds(instance_dir: Path) -> None:
+    """Patch curated zero-conflict keybinds from pack/config/defaultoptions/keybindings.txt into options.txt."""
+    kb_file = PACK_DIR / "config" / "defaultoptions" / "keybindings.txt"
+    opts_file = instance_dir / "options.txt"
+    if not kb_file.exists():
+        print("No pack/config/defaultoptions/keybindings.txt found; skipping keybind patch.")
+        return
+    if not opts_file.exists():
+        print("No options.txt found in instance yet (Default Options will apply on first launch).")
+        return
+
+    overrides: dict[str, str] = {}
+    for raw in kb_file.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or ":" not in line:
+            continue
+        k, v = line.split(":", 1)
+        overrides[k.strip()] = v.strip()
+
+    backup = instance_dir / "options.txt.synota-bak"
+    shutil.copy2(opts_file, backup)
+
+    lines = opts_file.read_text(encoding="utf-8").splitlines()
+    seen: set[str] = set()
+    updated_lines: list[str] = []
+    changed = 0
+    for line in lines:
+        if ":" in line:
+            k, _ = line.split(":", 1)
+            if k in overrides:
+                new_line = f"{k}:{overrides[k]}"
+                if new_line != line:
+                    changed += 1
+                updated_lines.append(new_line)
+                seen.add(k)
+                continue
+        updated_lines.append(line)
+
+    for k, v in overrides.items():
+        if k not in seen:
+            updated_lines.append(f"{k}:{v}")
+            changed += 1
+
+    opts_file.write_text("\n".join(updated_lines) + "\n", encoding="utf-8")
+    print(f"\n=== Step 3: Applied Zero-Conflict Keybinds ===")
+    print(f"  Updated {changed} keybind entries in options.txt (backup saved to {backup.name}).")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Live-link & sync synota-modpack into CurseForge.")
     parser.add_argument("--instance", help="Path to the CurseForge Minecraft instance directory.")
     parser.add_argument("--links-only", action="store_true", help="Only set up / refresh live symlinks.")
     parser.add_argument("--mods-only", action="store_true", help="Only sync mod JARs.")
     parser.add_argument("--strict-mods", action="store_true", help="Remove any .jar in mods/ not tracked in pack/mods/.")
+    parser.add_argument("--apply-keybinds", action="store_true", help="Apply curated zero-conflict keybinds to instance options.txt.")
     args = parser.parse_args()
 
     instance_dir = resolve_instance_dir(args.instance)
@@ -348,6 +397,9 @@ def main() -> int:
     rc = 0
     if not args.links_only:
         rc = sync_mods(instance_dir, strict_mods=args.strict_mods)
+
+    if args.apply_keybinds:
+        apply_default_keybinds(instance_dir)
 
     if rc == 0:
         print("\nOption A sync complete!")

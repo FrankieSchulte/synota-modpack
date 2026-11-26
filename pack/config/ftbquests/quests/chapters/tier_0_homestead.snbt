@@ -11,7 +11,7 @@
 		{
 			id: "1D8327667A7F38DA"
 			title: "Welcome to the Frontier Guild"
-			subtitle: "Read the Charter & pick your first Skill node"
+			subtitle: "Read the Charter \\& pick your first Skill node"
 			x: 0.0d
 			y: 0.0d
 			shape: "hexagon"
@@ -20,9 +20,9 @@
 			description: [
 				"Welcome to ScrubNub Synota's Super Slimy Scientifically Sanctimonious Suite of Mods!",
 				"",
-				"• Explore a gorgeous Terralith + Tectonic world, but higher-tier ores, stations & dimensions are hard-gated by Tier & Boss milestones.",
-				"• Major Tier & Boss unlocks are shared across your FTB Team, while Tech/Magic mastery & Skill Trees are personal.",
-				"• Press K to open your 5-Wing Skill Tree (you start with 1 free Skill Point!)."
+				"• Explore a gorgeous Terralith + Tectonic world, where higher-tier ores, stations \\& dimensions unlock through Tier \\& Boss gates.",
+				"• Major Tier \\& Boss unlocks are shared across your FTB Team, while Tech/Magic mastery \\& Skill Trees are personal.",
+				"• Press K to open your 5-Wing Skill Tree (you start with 1 free Skill Point!), and press N anytime to open this Questbook."
 			]
 			tasks: [
 				{
@@ -36,7 +36,7 @@
 					id: "7E6A5FA7C85EB980"
 					type: "item"
 					item: "lightmanscurrency:coin_copper"
-					count: 10
+					count: 35
 				}
 				{
 					id: "26A058F6B6399510"
@@ -47,7 +47,7 @@
 		}
 		{
 			id: "7CD1AEA8BEA44142"
-			title: "Primitive Tools & Copper"
+			title: "Primitive Tools \\& Copper"
 			subtitle: "Gather Flint and smelt your first Copper"
 			x: 2.0d
 			y: 0.0d
@@ -77,7 +77,7 @@
 					id: "3E40BD5AB10C4A6C"
 					type: "item"
 					item: "lightmanscurrency:coin_copper"
-					count: 15
+					count: 50
 				}
 				{
 					id: "27E0A65BEDADF70B"
@@ -89,7 +89,7 @@
 		{
 			id: "365F94A7A80C6141"
 			title: "Hearty Hearth Cooking"
-			subtitle: "Craft a Farmer's Delight Cooking Pot & Flint Knife"
+			subtitle: "Craft a Farmer's Delight Cooking Pot \\& Flint Knife"
 			x: 4.0d
 			y: -1.5d
 			shape: "rsquare"
@@ -163,7 +163,7 @@
 		{
 			id: "7251E179077BC8D1"
 			title: "The Frontier Shipping Bin"
-			subtitle: "Sell meals, goods & trophies overnight for Coins"
+			subtitle: "Sell meals, goods \\& trophies overnight for Coins"
 			x: 4.0d
 			y: 1.5d
 			shape: "rsquare"
@@ -171,7 +171,7 @@
 			description: [
 				"Drop Farmer's Delight meals, forged metals, arcane reagents, or monster drops into your Shipping Bin.",
 				"",
-				"At midnight (or when you sleep), the Guild pays out Lightman's Currency Coins straight into the bin! Invest in the Homestead & Commerce Skill Wing to multiply your profits."
+				"At midnight (or when you sleep), the Guild pays out Coins! 100 Copper automatically merges into 1 Silver, 100 Silver into 1 Gold, and 100 Gold into 1 Platinum!"
 			]
 			tasks: [
 				{
@@ -196,16 +196,16 @@
 		}
 		{
 			id: "14E4CABBC94ED361"
-			title: "Bounties & Coin Safety"
-			subtitle: "Craft a Bounty Board & Leather Wallet"
+			title: "Bounties \\& Coin Safety"
+			subtitle: "Craft a Bounty Board \\& equip your Wallet"
 			x: 6.0d
 			y: 1.5d
 			shape: "rsquare"
 			dependencies: ["7251E179077BC8D1"]
 			description: [
-				"Craft a Bountiful Bounty Board to take on Frontier Guild contracts for Coins and rare Mastery Tomes.",
+				"Craft a Bountiful Bounty Board to take on Frontier Guild contracts for Silver Coins and rare Mastery Tomes.",
 				"",
-				"Keep your coins in a Wallet—and once you craft an ATM, deposit savings in your Bank Account before dangerous boss delves!"
+				"Equip your Wallet in the Curios Wallet slot (press I for Curios, or apostrophe ' to open your Wallet) and bank savings at an ATM!"
 			]
 			tasks: [
 				{
@@ -224,7 +224,7 @@
 					id: "42D3C6256C53D5A4"
 					type: "item"
 					item: "lightmanscurrency:coin_iron"
-					count: 2
+					count: 3
 				}
 				{
 					id: "274A27693B07DE08"
@@ -243,7 +243,7 @@
 			optional: true
 			dependencies: ["7CD1AEA8BEA44142"]
 			description: [
-				"Craft a Sophisticated Backpack before venturing into deep biomes, and pair it with Sophisticated Storage barrels/chests back at base."
+				"Craft a Sophisticated Backpack (press B to open) before venturing into deep biomes, and pair it with Sophisticated Storage barrels/chests back at base."
 			]
 			tasks: [
 				{
@@ -257,13 +257,14 @@
 					id: "7FA07D43FEBC0690"
 					type: "item"
 					item: "lightmanscurrency:coin_iron"
+					count: 2
 				}
 			]
 		}
 		{
 			id: "6D81D85D821630C7"
 			title: "Capstone: Guild Initiation"
-			subtitle: "Craft & claim the Guild Initiation Seal -> Unlock Tier 1!"
+			subtitle: "Craft the Guild Initiation Seal -> Unlock Tier 1!"
 			x: 8.5d
 			y: 0.0d
 			shape: "octagon"
@@ -273,11 +274,11 @@
 			description: [
 				"Combine Copper, Flint, Paper, Leather, and a Hearty Meal to forge the Guild Initiation Seal.",
 				"",
-				"Completing this milestone unlocks Tier 1: The Frontier & Forges for your entire FTB Team:",
-				"• Unlocks Iron, Tin, Silver & Lead ore harvesting",
-				"• Unlocks Tinkers' Construct Smelteries & Thermal Metallurgy",
-				"• Unlocks Ars Nouveau & Iron's Spells apprentice gear",
-				"• Unlocks Market Tier 1 (Epic Fight Skill Books & Cross-Branch goods)!"
+				"Claiming this quest (or right-clicking the Seal) unlocks Tier 1: The Frontier \\& Forges for your entire FTB Team:",
+				"• Reveals Iron, Tin, Silver \\& Lead ores underground",
+				"• Unlocks Tinkers' Construct Smelteries \\& Thermal Metallurgy",
+				"• Unlocks Ars Nouveau \\& Iron's Spells apprentice gear",
+				"• Unlocks Market Tier 1 (Epic Fight Skill Books \\& Cross-Branch goods)!"
 			]
 			tasks: [
 				{
@@ -296,7 +297,7 @@
 				{
 					id: "2B5C0CDDCEC380DB"
 					type: "command"
-					title: "Unlock Tier 1 (AStages)"
+					title: "Unlock Tier 1: The Frontier \\& Forges"
 					icon: "synota:guild_initiation_seal"
 					command: "/astages add @p tier_1_frontier"
 					elevate_perms: true
@@ -312,7 +313,7 @@
 					id: "2C24ABFBC7D3F861"
 					type: "item"
 					item: "lightmanscurrency:coin_iron"
-					count: 4
+					count: 5
 				}
 			]
 		}

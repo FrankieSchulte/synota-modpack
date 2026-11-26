@@ -11,14 +11,14 @@
 		{
 			id: "3E4A5E29D0032098"
 			title: "Buy: Guild Respec Scroll"
-			subtitle: "5 Iron Coins · Reset Skill Tree"
+			subtitle: "5 Silver · Reset Skill Tree"
 			x: 0.0d
 			y: 0.0d
 			shape: "circle"
 			icon: "synota:guild_respec_scroll"
 			can_repeat: true
 			description: [
-				"Spend 5x coins at the Frontier Guild Market. Repeatable anytime!"
+				"Repeatable Frontier Guild Market trade. (5 Silver · Reset Skill Tree)"
 			]
 			tasks: [
 				{
@@ -40,14 +40,14 @@
 		{
 			id: "597619832F2DDC8B"
 			title: "Buy: Tier I Catch-Up Charter"
-			subtitle: "4 Iron Coins · For late-joining friends"
+			subtitle: "4 Silver · For late-joining friends"
 			x: 1.5d
 			y: 0.0d
 			shape: "circle"
 			icon: "synota:guild_catchup_t1"
 			can_repeat: true
 			description: [
-				"Spend 4x coins at the Frontier Guild Market. Repeatable anytime!"
+				"Repeatable Frontier Guild Market trade. (4 Silver · For late-joining friends)"
 			]
 			tasks: [
 				{
@@ -69,21 +69,21 @@
 		{
 			id: "222A91F9207711B8"
 			title: "Buy: Frontier Mastery Tome"
-			subtitle: "2 Gold Coins · +1 Skill Point"
+			subtitle: "50 Silver · +1 Skill Point"
 			x: 3.0d
 			y: 0.0d
 			shape: "circle"
 			icon: "synota:skill_tome_minor"
 			can_repeat: true
 			description: [
-				"Spend 2x coins at the Frontier Guild Market. Repeatable anytime!"
+				"Repeatable Frontier Guild Market trade. (50 Silver · +1 Skill Point)"
 			]
 			tasks: [
 				{
 					id: "63DF9B958D3290F0"
 					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 2L
+					item: "lightmanscurrency:coin_iron"
+					count: 50L
 					consume_items: true
 				}
 			]
@@ -98,14 +98,14 @@
 		{
 			id: "4C57EE2F48223A84"
 			title: "Buy: Gourmet Beef Stew (x4)"
-			subtitle: "3 Iron Coins · Hearty expedition food"
+			subtitle: "3 Silver · Hearty expedition food"
 			x: 4.5d
 			y: 0.0d
 			shape: "circle"
 			icon: "farmersdelight:beef_stew"
 			can_repeat: true
 			description: [
-				"Spend 3x coins at the Frontier Guild Market. Repeatable anytime!"
+				"Repeatable Frontier Guild Market trade. (3 Silver · Hearty expedition food)"
 			]
 			tasks: [
 				{
@@ -128,14 +128,14 @@
 		{
 			id: "188DAD9D365BAC74"
 			title: "Buy: Guild ATM Terminal"
-			subtitle: "6 Iron Coins · Bank your coins safely"
+			subtitle: "6 Silver · Bank your coins safely"
 			x: 6.0d
 			y: 0.0d
 			shape: "circle"
 			icon: "lightmanscurrency:atm"
 			can_repeat: true
 			description: [
-				"Spend 6x coins at the Frontier Guild Market. Repeatable anytime!"
+				"Repeatable Frontier Guild Market trade. (6 Silver · Bank your coins safely)"
 			]
 			tasks: [
 				{
@@ -157,14 +157,14 @@
 		{
 			id: "79B38CB9F4AB51AE"
 			title: "Combat Manual: Roll"
-			subtitle: "4 Iron Coins · Dodge Skill"
+			subtitle: "4 Silver · Dodge Skill"
 			x: 0.0d
 			y: 2.0d
 			shape: "circle"
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Spend 4x coins at the Frontier Guild Market. Repeatable anytime!"
+				"Repeatable Frontier Guild Market trade. (4 Silver · Dodge Skill)"
 			]
 			tasks: [
 				{
@@ -193,14 +193,14 @@
 		{
 			id: "211B354B65E501FB"
 			title: "Combat Manual: Step"
-			subtitle: "8 Iron Coins · Quick Sidestep"
+			subtitle: "8 Silver · Quick Sidestep"
 			x: 1.5d
 			y: 2.0d
 			shape: "circle"
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Spend 8x coins at the Frontier Guild Market. Repeatable anytime!"
+				"Repeatable Frontier Guild Market trade. (8 Silver · Quick Sidestep)"
 			]
 			tasks: [
 				{
@@ -229,14 +229,14 @@
 		{
 			id: "4691A47DC740AA30"
 			title: "Combat Manual: Guard"
-			subtitle: "5 Iron Coins · Active Blocking"
+			subtitle: "5 Silver · Active Blocking"
 			x: 3.0d
 			y: 2.0d
 			shape: "circle"
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Spend 5x coins at the Frontier Guild Market. Repeatable anytime!"
+				"Repeatable Frontier Guild Market trade. (5 Silver · Active Blocking)"
 			]
 			tasks: [
 				{
@@ -265,14 +265,14 @@
 		{
 			id: "1763C36F92C4FF35"
 			title: "Combat Manual: Parrying"
-			subtitle: "1 Gold Coin · Timed Deflection"
+			subtitle: "15 Silver · Timed Deflection"
 			x: 4.5d
 			y: 2.0d
 			shape: "circle"
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Spend 1x coins at the Frontier Guild Market. Repeatable anytime!"
+				"Repeatable Frontier Guild Market trade. (15 Silver · Timed Deflection)"
 			]
 			tasks: [
 				{
@@ -285,7 +285,8 @@
 				{
 					id: "195F2D4072EC871F"
 					type: "item"
-					item: "lightmanscurrency:coin_gold"
+					item: "lightmanscurrency:coin_iron"
+					count: 15L
 					consume_items: true
 				}
 			]
@@ -300,14 +301,14 @@
 		{
 			id: "28CC26E6669A3BEB"
 			title: "Combat Manual: Technician"
-			subtitle: "1 Gold Coin · Dodge Stamina Refund"
+			subtitle: "15 Silver · Dodge Stamina Refund"
 			x: 6.0d
 			y: 2.0d
 			shape: "circle"
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Spend 1x coins at the Frontier Guild Market. Repeatable anytime!"
+				"Repeatable Frontier Guild Market trade. (15 Silver · Dodge Stamina Refund)"
 			]
 			tasks: [
 				{
@@ -320,7 +321,8 @@
 				{
 					id: "44017DBB01013FE0"
 					type: "item"
-					item: "lightmanscurrency:coin_gold"
+					item: "lightmanscurrency:coin_iron"
+					count: 15L
 					consume_items: true
 				}
 			]
@@ -335,14 +337,14 @@
 		{
 			id: "4A15E2623E2DB5A3"
 			title: "Combat Manual: Swordmaster"
-			subtitle: "2 Gold Coins · Blade Mastery Passive"
+			subtitle: "30 Silver · Blade Mastery Passive"
 			x: 7.5d
 			y: 2.0d
 			shape: "circle"
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Spend 2x coins at the Frontier Guild Market. Repeatable anytime!"
+				"Repeatable Frontier Guild Market trade. (30 Silver · Blade Mastery Passive)"
 			]
 			tasks: [
 				{
@@ -355,8 +357,8 @@
 				{
 					id: "2BC6D875CD5BFDF7"
 					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 2L
+					item: "lightmanscurrency:coin_iron"
+					count: 30L
 					consume_items: true
 				}
 			]
@@ -371,14 +373,14 @@
 		{
 			id: "5EBD8C35964C0917"
 			title: "Cross-Branch: Bronze Ingots (x8)"
-			subtitle: "6 Iron Coins · Tech Material"
+			subtitle: "6 Silver · Tech Material"
 			x: 0.0d
 			y: 4.0d
 			shape: "circle"
 			icon: "thermal:bronze_ingot"
 			can_repeat: true
 			description: [
-				"Spend 6x coins at the Frontier Guild Market. Repeatable anytime!"
+				"Repeatable Frontier Guild Market trade. (6 Silver · Tech Material)"
 			]
 			tasks: [
 				{
@@ -408,14 +410,14 @@
 		{
 			id: "12A5675DA7FE139F"
 			title: "Cross-Branch: Seared Bricks (x32)"
-			subtitle: "5 Iron Coins · Tech Material"
+			subtitle: "5 Silver · Tech Material"
 			x: 1.5d
 			y: 4.0d
 			shape: "circle"
 			icon: "tconstruct:seared_bricks"
 			can_repeat: true
 			description: [
-				"Spend 5x coins at the Frontier Guild Market. Repeatable anytime!"
+				"Repeatable Frontier Guild Market trade. (5 Silver · Tech Material)"
 			]
 			tasks: [
 				{
@@ -445,14 +447,14 @@
 		{
 			id: "38592963BC5A955B"
 			title: "Cross-Branch: Source Gems (x8)"
-			subtitle: "6 Iron Coins · Magic Material"
+			subtitle: "6 Silver · Magic Material"
 			x: 3.0d
 			y: 4.0d
 			shape: "circle"
 			icon: "ars_nouveau:source_gem"
 			can_repeat: true
 			description: [
-				"Spend 6x coins at the Frontier Guild Market. Repeatable anytime!"
+				"Repeatable Frontier Guild Market trade. (6 Silver · Magic Material)"
 			]
 			tasks: [
 				{
@@ -482,14 +484,14 @@
 		{
 			id: "16D74EDE58AC42DC"
 			title: "Cross-Branch: Arcane Essence (x16)"
-			subtitle: "6 Iron Coins · Magic Material"
+			subtitle: "6 Silver · Magic Material"
 			x: 4.5d
 			y: 4.0d
 			shape: "circle"
 			icon: "irons_spellbooks:arcane_essence"
 			can_repeat: true
 			description: [
-				"Spend 6x coins at the Frontier Guild Market. Repeatable anytime!"
+				"Repeatable Frontier Guild Market trade. (6 Silver · Magic Material)"
 			]
 			tasks: [
 				{
@@ -519,14 +521,14 @@
 		{
 			id: "6B76F02331DE74A3"
 			title: "Permit: Waystone"
-			subtitle: "2 Gold Coins · Fast Travel Beacon"
+			subtitle: "20 Silver · Fast Travel Beacon"
 			x: 6.0d
 			y: 4.0d
 			shape: "circle"
 			icon: "waystones:waystone"
 			can_repeat: true
 			description: [
-				"Spend 2x coins at the Frontier Guild Market. Repeatable anytime!"
+				"Repeatable Frontier Guild Market trade. (20 Silver · Fast Travel Beacon)"
 			]
 			tasks: [
 				{
@@ -539,8 +541,8 @@
 				{
 					id: "76B5C2BABD87CA5C"
 					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 2L
+					item: "lightmanscurrency:coin_iron"
+					count: 20L
 					consume_items: true
 				}
 			]
@@ -555,14 +557,14 @@
 		{
 			id: "20FAB119492267C5"
 			title: "Boss Tracker: Void Lily"
-			subtitle: "1 Gold Coin · Locate the Void Blossom"
+			subtitle: "15 Silver · Locate the Void Blossom"
 			x: 7.5d
 			y: 4.0d
 			shape: "circle"
 			icon: "bosses_of_mass_destruction:void_lily"
 			can_repeat: true
 			description: [
-				"Spend 1x coins at the Frontier Guild Market. Repeatable anytime!"
+				"Repeatable Frontier Guild Market trade. (15 Silver · Locate the Void Blossom)"
 			]
 			tasks: [
 				{
@@ -575,7 +577,8 @@
 				{
 					id: "5B84716F76B2DF22"
 					type: "item"
-					item: "lightmanscurrency:coin_gold"
+					item: "lightmanscurrency:coin_iron"
+					count: 15L
 					consume_items: true
 				}
 			]
