@@ -1,0 +1,13 @@
+{
+  "attribute": "shippingbin:sell_multiplier",
+  "input": {
+    "count": 8,
+    "ingredient": {
+      "item": "irons_spellbooks:arcane_essence"
+    }
+  },
+  "output": {
+    "item": "lightmanscurrency:coin_iron",
+    "count": 2
+  }
+}

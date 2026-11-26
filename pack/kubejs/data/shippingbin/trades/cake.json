@@ -1,0 +1,13 @@
+{
+  "attribute": "shippingbin:crop_sell_multiplier",
+  "input": {
+    "count": 1,
+    "ingredient": {
+      "item": "minecraft:cake"
+    }
+  },
+  "output": {
+    "item": "lightmanscurrency:coin_iron",
+    "count": 2
+  }
+}

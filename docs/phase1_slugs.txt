@@ -1,0 +1,43 @@
+# Phase 1 — Playable Vertical Slice (Tiers 0 & 1)
+# Target: Minecraft 1.20.1 Forge (CurseForge) · Zero Create
+
+# Survival, Food & Co-op Stakes
+farmers-delight
+spice-of-life-apple-pie-edition
+playerrevive
+corpse
+waystones
+
+# Combat, Bosses & Accessories (Tier 1)
+epic-fight-mod
+weapons-of-miracles-epicfight
+mowzies-mobs
+bosses-of-mass-destruction-forge
+curios
+relics-mod
+artifacts
+
+# Economy & 5-Wing Skill Tree
+lightmans-currency
+shipping-bin
+bountiful
+puffish-skills
+puffish-attributes
+
+# Tier 1 Tech (No Create)
+tinkers-construct
+thermal-foundation
+sophisticated-backpacks
+sophisticated-storage
+
+# Tier 1 Magic
+irons-spells-n-spellbooks
+ars-nouveau
+
+# Co-op & Pack QoL
+appleskin
+controlling
+polymorph
+lootr
+expandability
+patchouli

@@ -1,0 +1,320 @@
+{
+	id: "67D1D3CDDA5BABC3"
+	group: "55F94CFF4AAC95E3"
+	order_index: 0
+	filename: "tier_0_homestead"
+	title: "Tier 0: Primitive Homestead"
+	icon: "synota:guild_charter"
+	default_quest_shape: "rsquare"
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "1D8327667A7F38DA"
+			title: "Welcome to the Frontier Guild"
+			subtitle: "Read the Charter & pick your first Skill node"
+			x: 0.0d
+			y: 0.0d
+			shape: "hexagon"
+			size: 1.3d
+			icon: "synota:guild_charter"
+			description: [
+				"Welcome to ScrubNub Synota's Super Slimy Scientifically Sanctimonious Suite of Mods!",
+				"",
+				"• Explore a gorgeous Terralith + Tectonic world, but higher-tier ores, stations & dimensions are hard-gated by Tier & Boss milestones.",
+				"• Major Tier & Boss unlocks are shared across your FTB Team, while Tech/Magic mastery & Skill Trees are personal.",
+				"• Press K to open your 5-Wing Skill Tree (you start with 1 free Skill Point!)."
+			]
+			tasks: [
+				{
+					id: "7F8CF28D24B62FF1"
+					type: "checkmark"
+					title: "Read the Frontier Guild Charter"
+				}
+			]
+			rewards: [
+				{
+					id: "7E6A5FA7C85EB980"
+					type: "item"
+					item: "lightmanscurrency:coin_copper"
+					count: 10
+				}
+				{
+					id: "26A058F6B6399510"
+					type: "xp"
+					xp: 25
+				}
+			]
+		}
+		{
+			id: "7CD1AEA8BEA44142"
+			title: "Primitive Tools & Copper"
+			subtitle: "Gather Flint and smelt your first Copper"
+			x: 2.0d
+			y: 0.0d
+			shape: "rsquare"
+			dependencies: ["1D8327667A7F38DA"]
+			description: [
+				"In Tier 0, Iron, Tin, Silver, and Lead veins are sealed behind the Frontier Guild Charter.",
+				"",
+				"Start humble with Wood, Flint, Stone, Coal, and Copper to outfit your homestead."
+			]
+			tasks: [
+				{
+					id: "1B8A8393E0ABDA41"
+					type: "item"
+					item: "minecraft:flint"
+					count: 4L
+				}
+				{
+					id: "5D5B1F3198226F6B"
+					type: "item"
+					item: "minecraft:copper_ingot"
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "3E40BD5AB10C4A6C"
+					type: "item"
+					item: "lightmanscurrency:coin_copper"
+					count: 15
+				}
+				{
+					id: "27E0A65BEDADF70B"
+					type: "xp"
+					xp: 40
+				}
+			]
+		}
+		{
+			id: "365F94A7A80C6141"
+			title: "Hearty Hearth Cooking"
+			subtitle: "Craft a Farmer's Delight Cooking Pot & Flint Knife"
+			x: 4.0d
+			y: -1.5d
+			shape: "rsquare"
+			dependencies: ["7CD1AEA8BEA44142"]
+			description: [
+				"Food variety directly empowers your survival! Eating diverse hearty meals increases your Max Health, Armor, and Speed via Spice of Life: Apple Pie Edition.",
+				"",
+				"Place your Cooking Pot over a Campfire or Stove to cook rich stews and soups."
+			]
+			tasks: [
+				{
+					id: "1B5FDFAEB18313CB"
+					type: "item"
+					item: "farmersdelight:flint_knife"
+				}
+				{
+					id: "7E14A89A8E220BCE"
+					type: "item"
+					item: "farmersdelight:cooking_pot"
+				}
+			]
+			rewards: [
+				{
+					id: "73766FA4E27DCD3B"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+				}
+				{
+					id: "2CA23D5325C47751"
+					type: "xp"
+					xp: 50
+				}
+			]
+		}
+		{
+			id: "5FE99C78AF6E1C9A"
+			title: "First Gourmet Meal"
+			subtitle: "Cook any hearty Farmer's Delight stew or soup"
+			x: 6.0d
+			y: -1.5d
+			shape: "rsquare"
+			icon: "farmersdelight:beef_stew"
+			dependencies: ["365F94A7A80C6141"]
+			description: [
+				"Prepare any hearty meal (Beef Stew, Chicken Soup, Vegetable Soup, Fried Rice, Mushroom Rice, etc.).",
+				"",
+				"You'll need a hearty meal both to stay strong and to craft your Guild Initiation Seal!"
+			]
+			tasks: [
+				{
+					id: "226D992A43E98BC4"
+					type: "item"
+					title: "Any Hearty Meal"
+					item: { id: "ftbfiltersystem:smart_filter", Count: 1b, tag: { "ftbfiltersystem:filter": "ftbfiltersystem:item_tag(synota:hearty_meals)" } }
+				}
+			]
+			rewards: [
+				{
+					id: "5A7C0BFDF2E9F5C8"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 2
+				}
+				{
+					id: "1FE53A456F9F4057"
+					type: "xp"
+					xp: 60
+				}
+			]
+		}
+		{
+			id: "7251E179077BC8D1"
+			title: "The Frontier Shipping Bin"
+			subtitle: "Sell meals, goods & trophies overnight for Coins"
+			x: 4.0d
+			y: 1.5d
+			shape: "rsquare"
+			dependencies: ["7CD1AEA8BEA44142"]
+			description: [
+				"Drop Farmer's Delight meals, forged metals, arcane reagents, or monster drops into your Shipping Bin.",
+				"",
+				"At midnight (or when you sleep), the Guild pays out Lightman's Currency Coins straight into the bin! Invest in the Homestead & Commerce Skill Wing to multiply your profits."
+			]
+			tasks: [
+				{
+					id: "1B40A7D8B0DE0835"
+					type: "item"
+					item: "shippingbin:shipping_bin"
+				}
+			]
+			rewards: [
+				{
+					id: "349827F4F1381833"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 2
+				}
+				{
+					id: "43979F0284D19C7A"
+					type: "xp"
+					xp: 50
+				}
+			]
+		}
+		{
+			id: "14E4CABBC94ED361"
+			title: "Bounties & Coin Safety"
+			subtitle: "Craft a Bounty Board & Leather Wallet"
+			x: 6.0d
+			y: 1.5d
+			shape: "rsquare"
+			dependencies: ["7251E179077BC8D1"]
+			description: [
+				"Craft a Bountiful Bounty Board to take on Frontier Guild contracts for Coins and rare Mastery Tomes.",
+				"",
+				"Keep your coins in a Wallet—and once you craft an ATM, deposit savings in your Bank Account before dangerous boss delves!"
+			]
+			tasks: [
+				{
+					id: "31C94A9B36759088"
+					type: "item"
+					item: "bountiful:bountyboard"
+				}
+				{
+					id: "38B0ADD515ECB3DF"
+					type: "item"
+					item: "lightmanscurrency:wallet_leather"
+				}
+			]
+			rewards: [
+				{
+					id: "42D3C6256C53D5A4"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 2
+				}
+				{
+					id: "274A27693B07DE08"
+					type: "item"
+					item: "bountiful:decree"
+				}
+			]
+		}
+		{
+			id: "17F4469BB5AE8493"
+			title: "Homestead Backpack (Optional)"
+			subtitle: "Craft an expedition Backpack for early gathering"
+			x: 4.0d
+			y: 0.0d
+			shape: "rsquare"
+			optional: true
+			dependencies: ["7CD1AEA8BEA44142"]
+			description: [
+				"Craft a Sophisticated Backpack before venturing into deep biomes, and pair it with Sophisticated Storage barrels/chests back at base."
+			]
+			tasks: [
+				{
+					id: "78B543BE5274C8B7"
+					type: "item"
+					item: "sophisticatedbackpacks:backpack"
+				}
+			]
+			rewards: [
+				{
+					id: "7FA07D43FEBC0690"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+				}
+			]
+		}
+		{
+			id: "6D81D85D821630C7"
+			title: "Capstone: Guild Initiation"
+			subtitle: "Craft & claim the Guild Initiation Seal -> Unlock Tier 1!"
+			x: 8.5d
+			y: 0.0d
+			shape: "octagon"
+			size: 1.5d
+			icon: "synota:guild_initiation_seal"
+			dependencies: ["5FE99C78AF6E1C9A", "14E4CABBC94ED361"]
+			description: [
+				"Combine Copper, Flint, Paper, Leather, and a Hearty Meal to forge the Guild Initiation Seal.",
+				"",
+				"Completing this milestone unlocks Tier 1: The Frontier & Forges for your entire FTB Team:",
+				"• Unlocks Iron, Tin, Silver & Lead ore harvesting",
+				"• Unlocks Tinkers' Construct Smelteries & Thermal Metallurgy",
+				"• Unlocks Ars Nouveau & Iron's Spells apprentice gear",
+				"• Unlocks Market Tier 1 (Epic Fight Skill Books & Cross-Branch goods)!"
+			]
+			tasks: [
+				{
+					id: "37F5D912FC879ED4"
+					type: "item"
+					item: "synota:guild_initiation_seal"
+				}
+			]
+			rewards: [
+				{
+					id: "41C62A001EBD02FC"
+					type: "gamestage"
+					stage: "tier_1_frontier"
+					team_reward: true
+				}
+				{
+					id: "2B5C0CDDCEC380DB"
+					type: "command"
+					title: "Unlock Tier 1 (AStages)"
+					icon: "synota:guild_initiation_seal"
+					command: "/astages add @p tier_1_frontier"
+					elevate_perms: true
+					silent: true
+					team_reward: true
+				}
+				{
+					id: "2B13B0A4E76B98D9"
+					type: "item"
+					item: "synota:skill_tome_minor"
+				}
+				{
+					id: "2C24ABFBC7D3F861"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 4
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,66 @@
+{
+  "modPriorities": [
+    "minecraft",
+    "thermal",
+    "tconstruct",
+    "ars_nouveau",
+    "irons_spellbooks"
+  ],
+  "stoneStrata": [
+    "stone",
+    "nether",
+    "deepslate",
+    "granite",
+    "diorite",
+    "andesite"
+  ],
+  "tags": [
+    "forge:nuggets/{material}",
+    "forge:dusts/{material}",
+    "forge:gears/{material}",
+    "forge:gems/{material}",
+    "forge:ingots/{material}",
+    "forge:raw_materials/{material}",
+    "forge:ores/{material}",
+    "forge:plates/{material}",
+    "forge:rods/{material}",
+    "forge:storage_blocks/{material}",
+    "forge:storage_blocks/raw_{material}"
+  ],
+  "materials": [
+    "copper",
+    "iron",
+    "gold",
+    "tin",
+    "silver",
+    "lead",
+    "nickel",
+    "bronze",
+    "steel",
+    "electrum",
+    "invar",
+    "constantan",
+    "diamond",
+    "emerald",
+    "lapis",
+    "quartz",
+    "sulfur",
+    "niter",
+    "coal",
+    "charcoal"
+  ],
+  "priorityOverrides": {},
+  "customTags": {},
+  "tagOwnerships": {},
+  "itemTagInheritanceMode": "ALLOW",
+  "itemTagInheritance": {},
+  "blockTagInheritanceMode": "ALLOW",
+  "blockTagInheritance": {},
+  "ignoredTags": [],
+  "ignoredItems": [],
+  "ignoredRecipeTypes": [
+    "cucumber:shaped_tag"
+  ],
+  "ignoredRecipes": [],
+  "itemsHidingJeiRei": true
+}

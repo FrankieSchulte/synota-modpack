@@ -1,0 +1,591 @@
+{
+	id: "5ECBAB06BFA1E944"
+	group: "1642C0683DDEBE96"
+	order_index: 2
+	filename: "frontier_guild_market"
+	title: "Frontier Guild Market"
+	icon: "lightmanscurrency:coin_gold"
+	default_quest_shape: "circle"
+	default_hide_dependency_lines: true
+	quests: [
+		{
+			id: "3E4A5E29D0032098"
+			title: "Buy: Guild Respec Scroll"
+			subtitle: "5 Iron Coins · Reset Skill Tree"
+			x: 0.0d
+			y: 0.0d
+			shape: "circle"
+			icon: "synota:guild_respec_scroll"
+			can_repeat: true
+			description: [
+				"Spend 5x coins at the Frontier Guild Market. Repeatable anytime!"
+			]
+			tasks: [
+				{
+					id: "1B1B32965359A6EC"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 5L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "102CEE6572202986"
+					type: "item"
+					item: "synota:guild_respec_scroll"
+				}
+			]
+		}
+		{
+			id: "597619832F2DDC8B"
+			title: "Buy: Tier I Catch-Up Charter"
+			subtitle: "4 Iron Coins · For late-joining friends"
+			x: 1.5d
+			y: 0.0d
+			shape: "circle"
+			icon: "synota:guild_catchup_t1"
+			can_repeat: true
+			description: [
+				"Spend 4x coins at the Frontier Guild Market. Repeatable anytime!"
+			]
+			tasks: [
+				{
+					id: "62A6601EE5CBF0C1"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 4L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "3F566C937806118A"
+					type: "item"
+					item: "synota:guild_catchup_t1"
+				}
+			]
+		}
+		{
+			id: "222A91F9207711B8"
+			title: "Buy: Frontier Mastery Tome"
+			subtitle: "2 Gold Coins · +1 Skill Point"
+			x: 3.0d
+			y: 0.0d
+			shape: "circle"
+			icon: "synota:skill_tome_minor"
+			can_repeat: true
+			description: [
+				"Spend 2x coins at the Frontier Guild Market. Repeatable anytime!"
+			]
+			tasks: [
+				{
+					id: "63DF9B958D3290F0"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "3966B6D68CAABBEB"
+					type: "item"
+					item: "synota:skill_tome_minor"
+				}
+			]
+		}
+		{
+			id: "4C57EE2F48223A84"
+			title: "Buy: Gourmet Beef Stew (x4)"
+			subtitle: "3 Iron Coins · Hearty expedition food"
+			x: 4.5d
+			y: 0.0d
+			shape: "circle"
+			icon: "farmersdelight:beef_stew"
+			can_repeat: true
+			description: [
+				"Spend 3x coins at the Frontier Guild Market. Repeatable anytime!"
+			]
+			tasks: [
+				{
+					id: "3F6314797E7AF937"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 3L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "327FC4948C906350"
+					type: "item"
+					item: "farmersdelight:beef_stew"
+					count: 4
+				}
+			]
+		}
+		{
+			id: "188DAD9D365BAC74"
+			title: "Buy: Guild ATM Terminal"
+			subtitle: "6 Iron Coins · Bank your coins safely"
+			x: 6.0d
+			y: 0.0d
+			shape: "circle"
+			icon: "lightmanscurrency:atm"
+			can_repeat: true
+			description: [
+				"Spend 6x coins at the Frontier Guild Market. Repeatable anytime!"
+			]
+			tasks: [
+				{
+					id: "5E4F9E7255F3C0C8"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 6L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "63FBBBDA5D828358"
+					type: "item"
+					item: "lightmanscurrency:atm"
+				}
+			]
+		}
+		{
+			id: "79B38CB9F4AB51AE"
+			title: "Combat Manual: Roll"
+			subtitle: "4 Iron Coins · Dodge Skill"
+			x: 0.0d
+			y: 2.0d
+			shape: "circle"
+			icon: "epicfight:skillbook"
+			can_repeat: true
+			description: [
+				"Spend 4x coins at the Frontier Guild Market. Repeatable anytime!"
+			]
+			tasks: [
+				{
+					id: "298BF038525852B3"
+					type: "gamestage"
+					stage: "tier_1_frontier"
+					title: "Requires Tier 1: Frontier"
+					icon: "synota:guild_initiation_seal"
+				}
+				{
+					id: "45DFB18CC2625F56"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 4L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "156ABAB07E620381"
+					type: "item"
+					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"epicfight:roll"} }
+				}
+			]
+		}
+		{
+			id: "211B354B65E501FB"
+			title: "Combat Manual: Step"
+			subtitle: "8 Iron Coins · Quick Sidestep"
+			x: 1.5d
+			y: 2.0d
+			shape: "circle"
+			icon: "epicfight:skillbook"
+			can_repeat: true
+			description: [
+				"Spend 8x coins at the Frontier Guild Market. Repeatable anytime!"
+			]
+			tasks: [
+				{
+					id: "553D801C77F4A858"
+					type: "gamestage"
+					stage: "tier_1_frontier"
+					title: "Requires Tier 1: Frontier"
+					icon: "synota:guild_initiation_seal"
+				}
+				{
+					id: "70147455B96710E9"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 8L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "26CAEEEDD403DC1C"
+					type: "item"
+					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"epicfight:step"} }
+				}
+			]
+		}
+		{
+			id: "4691A47DC740AA30"
+			title: "Combat Manual: Guard"
+			subtitle: "5 Iron Coins · Active Blocking"
+			x: 3.0d
+			y: 2.0d
+			shape: "circle"
+			icon: "epicfight:skillbook"
+			can_repeat: true
+			description: [
+				"Spend 5x coins at the Frontier Guild Market. Repeatable anytime!"
+			]
+			tasks: [
+				{
+					id: "33DE8357522581EF"
+					type: "gamestage"
+					stage: "tier_1_frontier"
+					title: "Requires Tier 1: Frontier"
+					icon: "synota:guild_initiation_seal"
+				}
+				{
+					id: "4D9A9A2CCCCA4670"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 5L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "510BE88442E80ACF"
+					type: "item"
+					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"epicfight:guard"} }
+				}
+			]
+		}
+		{
+			id: "1763C36F92C4FF35"
+			title: "Combat Manual: Parrying"
+			subtitle: "1 Gold Coin · Timed Deflection"
+			x: 4.5d
+			y: 2.0d
+			shape: "circle"
+			icon: "epicfight:skillbook"
+			can_repeat: true
+			description: [
+				"Spend 1x coins at the Frontier Guild Market. Repeatable anytime!"
+			]
+			tasks: [
+				{
+					id: "28816F27063E225F"
+					type: "gamestage"
+					stage: "tier_1_frontier"
+					title: "Requires Tier 1: Frontier"
+					icon: "synota:guild_initiation_seal"
+				}
+				{
+					id: "195F2D4072EC871F"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "617AC0EAB993E224"
+					type: "item"
+					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"epicfight:parrying"} }
+				}
+			]
+		}
+		{
+			id: "28CC26E6669A3BEB"
+			title: "Combat Manual: Technician"
+			subtitle: "1 Gold Coin · Dodge Stamina Refund"
+			x: 6.0d
+			y: 2.0d
+			shape: "circle"
+			icon: "epicfight:skillbook"
+			can_repeat: true
+			description: [
+				"Spend 1x coins at the Frontier Guild Market. Repeatable anytime!"
+			]
+			tasks: [
+				{
+					id: "392E9C650979CE2E"
+					type: "gamestage"
+					stage: "tier_1_frontier"
+					title: "Requires Tier 1: Frontier"
+					icon: "synota:guild_initiation_seal"
+				}
+				{
+					id: "44017DBB01013FE0"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "7A386BABA10384CF"
+					type: "item"
+					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"epicfight:technician"} }
+				}
+			]
+		}
+		{
+			id: "4A15E2623E2DB5A3"
+			title: "Combat Manual: Swordmaster"
+			subtitle: "2 Gold Coins · Blade Mastery Passive"
+			x: 7.5d
+			y: 2.0d
+			shape: "circle"
+			icon: "epicfight:skillbook"
+			can_repeat: true
+			description: [
+				"Spend 2x coins at the Frontier Guild Market. Repeatable anytime!"
+			]
+			tasks: [
+				{
+					id: "139C60E22F3F91F0"
+					type: "gamestage"
+					stage: "tier_1_frontier"
+					title: "Requires Tier 1: Frontier"
+					icon: "synota:guild_initiation_seal"
+				}
+				{
+					id: "2BC6D875CD5BFDF7"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "6AE4B71C14932CE8"
+					type: "item"
+					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"epicfight:swordmaster"} }
+				}
+			]
+		}
+		{
+			id: "5EBD8C35964C0917"
+			title: "Cross-Branch: Bronze Ingots (x8)"
+			subtitle: "6 Iron Coins · Tech Material"
+			x: 0.0d
+			y: 4.0d
+			shape: "circle"
+			icon: "thermal:bronze_ingot"
+			can_repeat: true
+			description: [
+				"Spend 6x coins at the Frontier Guild Market. Repeatable anytime!"
+			]
+			tasks: [
+				{
+					id: "30861C58E2F16697"
+					type: "gamestage"
+					stage: "tier_1_frontier"
+					title: "Requires Tier 1: Frontier"
+					icon: "synota:guild_initiation_seal"
+				}
+				{
+					id: "3542509645094F46"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 6L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "3C016C3F5044D9AD"
+					type: "item"
+					item: "thermal:bronze_ingot"
+					count: 8
+				}
+			]
+		}
+		{
+			id: "12A5675DA7FE139F"
+			title: "Cross-Branch: Seared Bricks (x32)"
+			subtitle: "5 Iron Coins · Tech Material"
+			x: 1.5d
+			y: 4.0d
+			shape: "circle"
+			icon: "tconstruct:seared_bricks"
+			can_repeat: true
+			description: [
+				"Spend 5x coins at the Frontier Guild Market. Repeatable anytime!"
+			]
+			tasks: [
+				{
+					id: "43DD8F8BEFCE0D93"
+					type: "gamestage"
+					stage: "tier_1_frontier"
+					title: "Requires Tier 1: Frontier"
+					icon: "synota:guild_initiation_seal"
+				}
+				{
+					id: "1F5CFB0DE557E04A"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 5L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "4A8BE8B65D14E974"
+					type: "item"
+					item: "tconstruct:seared_bricks"
+					count: 32
+				}
+			]
+		}
+		{
+			id: "38592963BC5A955B"
+			title: "Cross-Branch: Source Gems (x8)"
+			subtitle: "6 Iron Coins · Magic Material"
+			x: 3.0d
+			y: 4.0d
+			shape: "circle"
+			icon: "ars_nouveau:source_gem"
+			can_repeat: true
+			description: [
+				"Spend 6x coins at the Frontier Guild Market. Repeatable anytime!"
+			]
+			tasks: [
+				{
+					id: "2E4DB965C42656CE"
+					type: "gamestage"
+					stage: "tier_1_frontier"
+					title: "Requires Tier 1: Frontier"
+					icon: "synota:guild_initiation_seal"
+				}
+				{
+					id: "742B41423590FBEE"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 6L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "1581B30AA077B718"
+					type: "item"
+					item: "ars_nouveau:source_gem"
+					count: 8
+				}
+			]
+		}
+		{
+			id: "16D74EDE58AC42DC"
+			title: "Cross-Branch: Arcane Essence (x16)"
+			subtitle: "6 Iron Coins · Magic Material"
+			x: 4.5d
+			y: 4.0d
+			shape: "circle"
+			icon: "irons_spellbooks:arcane_essence"
+			can_repeat: true
+			description: [
+				"Spend 6x coins at the Frontier Guild Market. Repeatable anytime!"
+			]
+			tasks: [
+				{
+					id: "70F73451713673FD"
+					type: "gamestage"
+					stage: "tier_1_frontier"
+					title: "Requires Tier 1: Frontier"
+					icon: "synota:guild_initiation_seal"
+				}
+				{
+					id: "3D69177D8B4FCF6F"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 6L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "4A365579BE76D710"
+					type: "item"
+					item: "irons_spellbooks:arcane_essence"
+					count: 16
+				}
+			]
+		}
+		{
+			id: "6B76F02331DE74A3"
+			title: "Permit: Waystone"
+			subtitle: "2 Gold Coins · Fast Travel Beacon"
+			x: 6.0d
+			y: 4.0d
+			shape: "circle"
+			icon: "waystones:waystone"
+			can_repeat: true
+			description: [
+				"Spend 2x coins at the Frontier Guild Market. Repeatable anytime!"
+			]
+			tasks: [
+				{
+					id: "4B1DAADAD156C4E3"
+					type: "gamestage"
+					stage: "tier_1_frontier"
+					title: "Requires Tier 1: Frontier"
+					icon: "synota:guild_initiation_seal"
+				}
+				{
+					id: "76B5C2BABD87CA5C"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "253AFB5946E0E010"
+					type: "item"
+					item: "waystones:waystone"
+				}
+			]
+		}
+		{
+			id: "20FAB119492267C5"
+			title: "Boss Tracker: Void Lily"
+			subtitle: "1 Gold Coin · Locate the Void Blossom"
+			x: 7.5d
+			y: 4.0d
+			shape: "circle"
+			icon: "bosses_of_mass_destruction:void_lily"
+			can_repeat: true
+			description: [
+				"Spend 1x coins at the Frontier Guild Market. Repeatable anytime!"
+			]
+			tasks: [
+				{
+					id: "1DD7E1FB8C111A87"
+					type: "gamestage"
+					stage: "tier_1_frontier"
+					title: "Requires Tier 1: Frontier"
+					icon: "synota:guild_initiation_seal"
+				}
+				{
+					id: "5B84716F76B2DF22"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "20860682BD780043"
+					type: "item"
+					item: "bosses_of_mass_destruction:void_lily"
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,447 @@
+{
+	id: "5FB995E49D0C2A11"
+	group: "55F94CFF4AAC95E3"
+	order_index: 1
+	filename: "tier_1_frontier"
+	title: "Tier 1: The Frontier & Forges"
+	icon: "tconstruct:smeltery_controller"
+	default_quest_shape: "rsquare"
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "73B304EF31724121"
+			title: "Enter Tier 1: The Frontier"
+			subtitle: "Party Milestone Unlocked"
+			x: 0.0d
+			y: 0.0d
+			shape: "hexagon"
+			size: 1.3d
+			icon: "synota:guild_initiation_seal"
+			description: [
+				"Your party has graduated from Tier 0! Iron, Tin, Silver, and Lead veins are now revealed across the Overworld.",
+				"",
+				"From here, advance through:",
+				"• Top Lane: Tech I (Tinkers' Construct + Thermal Metallurgy)",
+				"• Bottom Lane: Magic I (Ars Nouveau + Iron's Spells)",
+				"• Center Spine: Epic Fight Souls-Like Combat & the Tier 1 Boss Gate!",
+				"",
+				"Specialize in Tech, Magic, or Both—every path moves your team forward."
+			]
+			tasks: [
+				{
+					id: "65C090384CF104CC"
+					type: "gamestage"
+					stage: "tier_1_frontier"
+					title: "Unlock Tier 1: The Frontier & Forges"
+					icon: "synota:guild_initiation_seal"
+				}
+			]
+			rewards: [
+				{
+					id: "3610E65ABFF1CDBE"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 3
+				}
+			]
+		}
+		{
+			id: "4697164021341509"
+			title: "Souls-Like Combat Training"
+			subtitle: "Claim your starter Epic Fight Dodge & Guard manuals"
+			x: 2.5d
+			y: 0.0d
+			shape: "rsquare"
+			icon: "minecraft:iron_sword"
+			dependencies: ["73B304EF31724121"]
+			description: [
+				"Press R (default) to toggle Epic Fight Combat Mode for directional weapon combos, stamina management, dodging, and blocking!",
+				"",
+				"Claim this quest to receive your starter Roll and Guard Skill Books—right-click them to learn them, and earn stronger skills from Frontier Bosses & the Guild Market!"
+			]
+			tasks: [
+				{
+					id: "1F85CDE3DEB119B0"
+					type: "item"
+					item: "minecraft:iron_ingot"
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "434B26B3B08B0590"
+					type: "item"
+					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"epicfight:roll"} }
+				}
+				{
+					id: "6304824127AB9D29"
+					type: "item"
+					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"epicfight:guard"} }
+				}
+				{
+					id: "475B73B2AB27FC39"
+					type: "xp"
+					xp: 75
+				}
+			]
+		}
+		{
+			id: "1CD5BF195021DF52"
+			title: "Frontier Fast Travel"
+			subtitle: "Craft an economy-balanced Waystone"
+			x: 5.0d
+			y: 0.0d
+			shape: "rsquare"
+			optional: true
+			dependencies: ["4697164021341509"]
+			description: [
+				"Terralith + Tectonic worlds are vast! Place Waystones at your base and remote biome outposts to rally your friends quickly.",
+				"",
+				"Tip: Lootr gives every friend their own instanced chest loot in dungeons—explore together!"
+			]
+			tasks: [
+				{
+					id: "6FA0477E685AFA88"
+					type: "item"
+					item: "waystones:waystone"
+				}
+			]
+			rewards: [
+				{
+					id: "6A87E85A3C800332"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 4
+				}
+				{
+					id: "28C888F05D8A7C81"
+					type: "xp"
+					xp: 100
+				}
+			]
+		}
+		{
+			id: "5C2D84C973387537"
+			title: "Tier 1 Boss Gate: Frontier Guardian"
+			subtitle: "Slay Ferrous Wroughtnaut, Frostmaw, Umvuthi, or Void Blossom"
+			x: 8.5d
+			y: 0.0d
+			shape: "octagon"
+			size: 1.6d
+			icon: "synota:frontier_boss_trophy"
+			dependencies: ["4697164021341509"]
+			description: [
+				"Seek out and defeat ANY Tier 1 Frontier Guardian:",
+				"• Ferrous Wroughtnaut (Underground Wrought Chamber)",
+				"• Frostmaw (Snowy Peaks & Frozen Biomes)",
+				"• Umvuthi, the Sunbird (Savanna Groves)",
+				"• Void Blossom (Deep Cavern — track with a Void Lily from the Market!)",
+				"",
+				"Every Guardian drops a Frontier Guardian Trophy, a Mastery Tome, Gold Coins, and an Epic Fight Skill Book!",
+				"Unlocks Tier 2: Sky & Steel (Diamond/Nickel harvesting & Tier 2 gear) + +1 permanent Curios Accessory Slot!"
+			]
+			tasks: [
+				{
+					id: "17C43686AA8E9041"
+					type: "item"
+					item: "synota:frontier_boss_trophy"
+				}
+			]
+			rewards: [
+				{
+					id: "42ABD987E445F826"
+					type: "gamestage"
+					stage: "boss_t1_frontier_slain"
+					team_reward: true
+				}
+				{
+					id: "19EC5435C87C84A9"
+					type: "gamestage"
+					stage: "tier_2_sky_and_steel"
+					team_reward: true
+				}
+				{
+					id: "40BBCC5F001AC31B"
+					type: "command"
+					title: "Record Tier 1 Boss Kill"
+					icon: "synota:frontier_boss_trophy"
+					command: "/astages add @p boss_t1_frontier_slain"
+					elevate_perms: true
+					silent: true
+					team_reward: true
+				}
+				{
+					id: "28DF0E713846FC0E"
+					type: "command"
+					title: "Unlock Tier 2: Sky & Steel"
+					icon: "minecraft:diamond"
+					command: "/astages add @p tier_2_sky_and_steel"
+					elevate_perms: true
+					silent: true
+					team_reward: true
+				}
+				{
+					id: "56867DFDDB613C9E"
+					type: "command"
+					title: "+1 Permanent Curios Charm Slot"
+					icon: "minecraft:nether_star"
+					command: "/curios add charm @p 1"
+					elevate_perms: true
+					silent: true
+				}
+				{
+					id: "779B91ED2AB46CA9"
+					type: "item"
+					item: "synota:skill_tome_minor"
+					count: 2
+				}
+				{
+					id: "636024552831DC75"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+			]
+		}
+		{
+			id: "25144C231AD9F128"
+			title: "Tech I: Frontier Metallurgy"
+			subtitle: "Smelt Tin & craft Grout for your Foundry"
+			x: 2.0d
+			y: -2.5d
+			shape: "rsquare"
+			dependencies: ["73B304EF31724121"]
+			description: [
+				"Welcome to the Tech Lane! Craft Grout (Clay + Sand + Gravel) and smelt Tin to begin alloying Bronze and building your Tinkers' Foundry."
+			]
+			tasks: [
+				{
+					id: "1982448F8E48C8CF"
+					type: "item"
+					item: "tconstruct:grout"
+					count: 16L
+				}
+				{
+					id: "2608C82205793EA2"
+					type: "item"
+					item: "thermal:tin_ingot"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "743949858B2F09D1"
+					type: "gamestage"
+					stage: "tech_t1_foundry"
+				}
+				{
+					id: "35E267372FEEA977"
+					type: "command"
+					title: "Personal Stage: Tech I Foundry"
+					icon: "tconstruct:seared_bricks"
+					command: "/astages add @p tech_t1_foundry"
+					elevate_perms: true
+					silent: true
+				}
+				{
+					id: "65D9B89432ABFFFA"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "2001E38B9C16C7B0"
+			title: "Tinkers' Melter & Smeltery"
+			subtitle: "Build a Seared Melter and bake Seared Bricks"
+			x: 4.5d
+			y: -2.5d
+			shape: "rsquare"
+			dependencies: ["25144C231AD9F128"]
+			description: [
+				"Melt down ores, cast modular weapon parts, and alloy Molten Copper + Molten Tin into Molten Bronze inside your Tinkers' Smeltery!"
+			]
+			tasks: [
+				{
+					id: "29A4E9DBD03C92DB"
+					type: "item"
+					item: "tconstruct:seared_bricks"
+					count: 16L
+				}
+				{
+					id: "1D018BDCABD9CC9B"
+					type: "item"
+					item: "tconstruct:seared_melter"
+				}
+			]
+			rewards: [
+				{
+					id: "354157808DFF66E0"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 4
+				}
+				{
+					id: "47397E43323D62C6"
+					type: "xp"
+					xp: 100
+				}
+			]
+		}
+		{
+			id: "78709627C35A7044"
+			title: "Tech I Mastery: Foundry Seal"
+			subtitle: "Forge the Foundry Mastery Seal (Tier I)"
+			x: 7.0d
+			y: -2.5d
+			shape: "diamond"
+			size: 1.2d
+			dependencies: ["2001E38B9C16C7B0"]
+			description: [
+				"Combine Tinkers' Seared Bricks, Thermal Bronze Ingots, Copper Gears, Copper Block, and Iron into your personal Tech I Mastery Proof!"
+			]
+			tasks: [
+				{
+					id: "760021FBCE9A36F6"
+					type: "item"
+					item: "synota:tech_proof_t1"
+				}
+			]
+			rewards: [
+				{
+					id: "5A3724D17B939445"
+					type: "item"
+					item: "synota:skill_tome_minor"
+				}
+				{
+					id: "5E9C625D6622836C"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+				}
+			]
+		}
+		{
+			id: "6876057AAC91AB85"
+			title: "Magic I: Novice Spellcraft"
+			subtitle: "Craft an Ars Nouveau Novice Spell Book & Imbuement Chamber"
+			x: 2.0d
+			y: 2.5d
+			shape: "rsquare"
+			dependencies: ["73B304EF31724121"]
+			description: [
+				"Welcome to the Magic Lane! Craft a Novice Spell Book and Imbuement Chamber to begin distilling Lapis or Amethyst into glowing Source Gems."
+			]
+			tasks: [
+				{
+					id: "10E655D2F8E97422"
+					type: "item"
+					item: "ars_nouveau:novice_spell_book"
+				}
+				{
+					id: "70D6D39DCD4F5A9C"
+					type: "item"
+					item: "ars_nouveau:imbuement_chamber"
+				}
+			]
+			rewards: [
+				{
+					id: "500D9BE2B4C5F2E1"
+					type: "gamestage"
+					stage: "magic_t1_initiate"
+				}
+				{
+					id: "65C06A8E17DF6DC9"
+					type: "command"
+					title: "Personal Stage: Magic I Initiate"
+					icon: "ars_nouveau:source_gem"
+					command: "/astages add @p magic_t1_initiate"
+					elevate_perms: true
+					silent: true
+				}
+				{
+					id: "1F1A24B407CCAFB6"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "6808BC23843F0E70"
+			title: "Iron's Spells: Scroll Forge"
+			subtitle: "Craft a Scroll Forge & Inscription Table"
+			x: 4.5d
+			y: 2.5d
+			shape: "rsquare"
+			dependencies: ["6876057AAC91AB85"]
+			description: [
+				"Combine Iron's Spells active combat casting with Ars Nouveau utility!",
+				"",
+				"Forge scrolls with Arcane Essence & Ink at your Scroll Forge, then slot them into your Spell Book at the Inscription Table."
+			]
+			tasks: [
+				{
+					id: "733DCE3FBDF835FE"
+					type: "item"
+					item: "irons_spellbooks:scroll_forge"
+				}
+				{
+					id: "19E02644D82F2E4A"
+					type: "item"
+					item: "irons_spellbooks:inscription_table"
+				}
+			]
+			rewards: [
+				{
+					id: "1BAFCEC241D245EA"
+					type: "item"
+					item: "irons_spellbooks:copper_spell_book"
+				}
+				{
+					id: "2D9FB219A58D3681"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 4
+				}
+				{
+					id: "2D64370729796CA2"
+					type: "xp"
+					xp: 100
+				}
+			]
+		}
+		{
+			id: "36481F669FB4D43D"
+			title: "Magic I Mastery: Arcane Seal"
+			subtitle: "Imbue the Arcane Initiate Seal (Tier I)"
+			x: 7.0d
+			y: 2.5d
+			shape: "diamond"
+			size: 1.2d
+			dependencies: ["6808BC23843F0E70"]
+			description: [
+				"Unite Ars Nouveau Source Gems with Iron's Spells Arcane Essence & Common Ink to forge your personal Magic I Mastery Proof!"
+			]
+			tasks: [
+				{
+					id: "6E32C86E8A7FC9B7"
+					type: "item"
+					item: "synota:magic_proof_t1"
+				}
+			]
+			rewards: [
+				{
+					id: "7487789E816E5311"
+					type: "item"
+					item: "synota:skill_tome_minor"
+				}
+				{
+					id: "7AFD8704D9BBCC6D"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+				}
+			]
+		}
+	]
+}

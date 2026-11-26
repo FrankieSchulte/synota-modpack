@@ -1,0 +1,11 @@
+# Exclude OS metadata and KubeJS runtime/cache files from packwiz index & exports
+.DS_Store
+**/.DS_Store
+kubejs/config/**
+kubejs/exported/**
+kubejs/local/**
+kubejs/probe/**
+kubejs/README.txt
+kubejs/client_scripts/example.js
+kubejs/server_scripts/example.js
+kubejs/startup_scripts/example.js

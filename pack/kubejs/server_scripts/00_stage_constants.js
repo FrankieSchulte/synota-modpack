@@ -39,3 +39,30 @@ global.SYNOTA_STAGES = {
     T4: 'curios_slot_t4',
   },
 }
+
+global.SYNOTA_STAGE_LABELS = {
+  tier_0_homestead: 'Tier 0: Primitive Homestead',
+  tier_1_frontier: 'Tier 1: The Frontier & Forges',
+  tier_2_sky_and_steel: 'Tier 2: Sky & Steel',
+  tier_3_scorched_depths: 'Tier 3: Scorched Depths',
+  tier_4_void_mastery: 'Tier 4: Void & Mastery',
+  tier_5_convergence: 'Tier 5: Magitech Convergence',
+  tech_t1_foundry: 'Tech I: Foundry & Flux',
+  magic_t1_initiate: 'Magic I: Apprentice Arcana',
+  boss_t1_frontier_slain: 'Frontier Guardian Conquered',
+  curios_slot_t1: '+1 Curios Accessory Slot (Tier I)',
+}
+
+global.SYNOTA_PARTY_STAGES = [
+  'tier_0_homestead',
+  'tier_1_frontier',
+  'tier_2_sky_and_steel',
+  'tier_3_scorched_depths',
+  'tier_4_void_mastery',
+  'tier_5_convergence',
+  'boss_t1_frontier_slain',
+  'boss_t2_sun_spirit_slain',
+  'boss_t3_nether_lord_slain',
+  'boss_t4_guardians_slain',
+  'boss_t5_apex_conquered',
+]

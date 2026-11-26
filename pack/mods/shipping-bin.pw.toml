@@ -1,0 +1,13 @@
+name = "Shipping Bin"
+filename = "ShippingBin-forge-1.20.1-5.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "489eecb576760a91c7a444266bf5da7390c88210"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8611405
+project-id = 1058468

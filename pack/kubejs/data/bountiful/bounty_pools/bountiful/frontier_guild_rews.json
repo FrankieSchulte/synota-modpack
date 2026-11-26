@@ -1,0 +1,47 @@
+{
+  "content": {
+    "guild_rew_iron_coins": {
+      "type": "item",
+      "content": "lightmanscurrency:coin_iron",
+      "amount": {
+        "min": 3,
+        "max": 10
+      },
+      "unitWorth": 400,
+      "weightMult": 2.0
+    },
+    "guild_rew_gold_coins": {
+      "type": "item",
+      "rarity": "RARE",
+      "content": "lightmanscurrency:coin_gold",
+      "amount": {
+        "min": 1,
+        "max": 3
+      },
+      "unitWorth": 3200,
+      "weightMult": 0.6
+    },
+    "guild_rew_skill_tome": {
+      "type": "item",
+      "rarity": "EPIC",
+      "content": "synota:skill_tome_minor",
+      "amount": {
+        "min": 1,
+        "max": 1
+      },
+      "unitWorth": 4200,
+      "weightMult": 0.35
+    },
+    "guild_rew_roast_chicken": {
+      "type": "item",
+      "rarity": "UNCOMMON",
+      "content": "farmersdelight:roast_chicken",
+      "amount": {
+        "min": 2,
+        "max": 4
+      },
+      "unitWorth": 600,
+      "weightMult": 0.6
+    }
+  }
+}

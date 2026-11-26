@@ -3,6 +3,9 @@ dist/
 *.zip
 *.mrpack
 
+# Local machine sync config (never commit personal instance paths)
+.synota-local.json
+
 # OS & Editor files
 .DS_Store
 .idea/
@@ -18,5 +21,14 @@ companion-mod/logs/
 # Local test logs & temporary caches
 logs/
 crash-reports/
-pack/kubejs/probe/
 *.log
+
+# KubeJS runtime-generated files inside live-linked pack/kubejs
+pack/kubejs/config/
+pack/kubejs/exported/
+pack/kubejs/local/
+pack/kubejs/probe/
+pack/kubejs/README.txt
+pack/kubejs/client_scripts/example.js
+pack/kubejs/server_scripts/example.js
+pack/kubejs/startup_scripts/example.js

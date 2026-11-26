@@ -1,0 +1,12 @@
+{
+	chapter_groups: [
+		{
+			id: "55F94CFF4AAC95E3"
+			title: "Progression Chapters"
+		}
+		{
+			id: "1642C0683DDEBE96"
+			title: "Frontier Guild Economy"
+		}
+	]
+}

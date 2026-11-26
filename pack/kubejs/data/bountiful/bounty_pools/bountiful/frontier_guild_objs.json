@@ -1,0 +1,94 @@
+{
+  "content": {
+    "guild_obj_copper": {
+      "type": "item",
+      "content": "minecraft:copper_ingot",
+      "amount": {
+        "min": 8,
+        "max": 32
+      },
+      "unitWorth": 80
+    },
+    "guild_obj_flint": {
+      "type": "item",
+      "content": "minecraft:flint",
+      "amount": {
+        "min": 6,
+        "max": 24
+      },
+      "unitWorth": 70
+    },
+    "guild_obj_beef_stew": {
+      "type": "item",
+      "content": "farmersdelight:beef_stew",
+      "amount": {
+        "min": 2,
+        "max": 6
+      },
+      "unitWorth": 450
+    },
+    "guild_obj_chicken_soup": {
+      "type": "item",
+      "content": "farmersdelight:chicken_soup",
+      "amount": {
+        "min": 2,
+        "max": 6
+      },
+      "unitWorth": 400
+    },
+    "guild_obj_vegetable_soup": {
+      "type": "item",
+      "content": "farmersdelight:vegetable_soup",
+      "amount": {
+        "min": 2,
+        "max": 6
+      },
+      "unitWorth": 380
+    },
+    "guild_obj_seared_bricks": {
+      "type": "item",
+      "content": "tconstruct:seared_bricks",
+      "amount": {
+        "min": 8,
+        "max": 24
+      },
+      "unitWorth": 160
+    },
+    "guild_obj_bronze": {
+      "type": "item",
+      "content": "thermal:bronze_ingot",
+      "amount": {
+        "min": 4,
+        "max": 12
+      },
+      "unitWorth": 280
+    },
+    "guild_obj_source_gem": {
+      "type": "item",
+      "content": "ars_nouveau:source_gem",
+      "amount": {
+        "min": 2,
+        "max": 8
+      },
+      "unitWorth": 350
+    },
+    "guild_obj_arcane_essence": {
+      "type": "item",
+      "content": "irons_spellbooks:arcane_essence",
+      "amount": {
+        "min": 4,
+        "max": 16
+      },
+      "unitWorth": 220
+    },
+    "guild_obj_bones": {
+      "type": "item",
+      "content": "minecraft:bone",
+      "amount": {
+        "min": 8,
+        "max": 32
+      },
+      "unitWorth": 65
+    }
+  }
+}

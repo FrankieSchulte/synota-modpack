@@ -1,0 +1,10 @@
+{
+  "objectives": [
+    "frontier_guild_objs",
+    "_all_objs"
+  ],
+  "rewards": [
+    "frontier_guild_rews",
+    "_all_rews"
+  ]
+}
