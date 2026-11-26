@@ -1,0 +1,22 @@
+# Build & Export outputs
+dist/
+*.zip
+*.mrpack
+
+# OS & Editor files
+.DS_Store
+.idea/
+.vscode/
+*.iml
+
+# Gradle / Java companion mod build artifacts
+companion-mod/.gradle/
+companion-mod/build/
+companion-mod/run/
+companion-mod/logs/
+
+# Local test logs & temporary caches
+logs/
+crash-reports/
+pack/kubejs/probe/
+*.log

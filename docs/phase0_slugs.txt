@@ -1,0 +1,41 @@
+# Phase 0 — Core Infrastructure, Gating, Performance & Worldgen (1.20.1 Forge)
+
+# Scripting, Gating & Pack Utilities
+kubejs
+lootjs
+astages
+ftb-quests-forge
+ftb-teams-forge
+ftb-chunks-forge
+ftb-filter-system
+almostunified
+jei
+jade
+configured
+
+# Worldgen & Structures
+terralith
+tectonic
+lithostitched
+incendium
+nullscape
+yungs-better-dungeons
+yungs-better-mineshafts-forge
+yungs-better-strongholds
+yungs-better-nether-fortresses
+yungs-better-desert-temples
+yungs-better-ocean-monuments
+yungs-better-jungle-temples
+yungs-better-witch-huts
+yungs-bridges
+yungs-extras
+
+# Performance, Profiling & Shaders
+embeddium
+oculus
+modernfix
+ferritecore
+entityculling
+immediatelyfast
+spark
+clumps
