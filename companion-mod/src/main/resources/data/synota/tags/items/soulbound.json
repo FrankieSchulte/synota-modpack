@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "synota:guild_charter", "required": false },
+    { "id": "synota:convergence_catalyst", "required": false },
+    { "id": "synota:guild_initiation_seal", "required": false },
+    { "id": "synota:frontier_boss_trophy", "required": false }
+  ]
+}

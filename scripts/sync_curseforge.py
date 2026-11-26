@@ -265,6 +265,11 @@ def sync_mods(instance_dir: Path, strict_mods: bool) -> int:
 
     desired_filenames = {m["filename"] for m in desired_mods}
 
+    # Also support local companion/custom JARs placed directly in pack/mods/*.jar (e.g. synota_core)
+    local_jars = sorted(MODS_MANIFEST_DIR.glob("*.jar"))
+    for lj in local_jars:
+        desired_filenames.add(lj.name)
+
     previously_managed: set[str] = set()
     if state_file.exists():
         try:
@@ -276,6 +281,15 @@ def sync_mods(instance_dir: Path, strict_mods: bool) -> int:
     cached = 0
     downloaded: list[str] = []
     failed: list[tuple[str, str]] = []
+
+    for lj in local_jars:
+        dest = mods_dir / lj.name
+        if dest.exists() and file_hash(dest, "sha256") == file_hash(lj, "sha256"):
+            cached += 1
+        else:
+            shutil.copy2(lj, dest)
+            downloaded.append(lj.name)
+            print(f"  [LOCAL]  {lj.name}")
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
         futures = [pool.submit(download_mod, meta, mods_dir) for meta in desired_mods]

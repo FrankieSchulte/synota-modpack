@@ -13,9 +13,9 @@ A curated **Minecraft 1.20.1 (Forge)** progression modpack built for 4–6 frien
 
 ## Repository Layout
 - `pack/` — `packwiz` modpack root (mods manifest, configs, `kubejs/` scripts/datapacks/assets, `config/ftbquests/`, `config/puffish_skills/`, `config/almostunified/`).
-- `companion-mod/` — Custom Forge 1.20.1 companion mod (`synota_core`, Phase 2+) for bespoke HUD feedback, selective death stakes, and convergence mechanics.
+- `companion-mod/` — Custom Forge 1.20.1 companion mod (`synota_core` — Valheim-style Biome & Tier HUD banners, Elden Ring-style Milestone & Boss fanfares, Frontier Tier Crest, Selective Death Stakes, and Title Screen identity).
 - `docs/` — [DESIGN_BLUEPRINT.md](docs/DESIGN_BLUEPRINT.md), [stages_and_tiers.md](docs/stages_and_tiers.md), [mod_manifest_plan.md](docs/mod_manifest_plan.md), and phase mod slug lists.
-- `scripts/` — Option A CurseForge live-link & sync (`sync.sh`), JAR dependency auditor (`audit_jars.py`), pack validator (`validate_pack.py`), and CurseForge `.zip` exporter (`export_curseforge.sh`).
+- `scripts/` — Option A CurseForge live-link & sync (`sync.sh`), companion mod builder (`build_companion_mod.sh`), JAR dependency auditor (`audit_jars.py`), pack validator (`validate_pack.py`), and CurseForge `.zip` exporter (`export_curseforge.sh`).
 - `dist/` — Exported CurseForge `.zip` builds (git-ignored).
 
 ## Fast Local Testing Workflow (Option A: CurseForge App + Live Dev Link)

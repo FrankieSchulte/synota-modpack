@@ -1,6 +1,7 @@
 // priority: 900
 // First-join onboarding, unified AStages + KubeJS + FTB Teams stage sync,
-// Terraria-style 100:1 coin auto-stacking, custom Synota items & Tier 1 Boss triggers.
+// synota_core HUD Banner/Toast/Tier bridge, Terraria-style 100:1 coin auto-stacking,
+// custom Synota items & Tier 1 Boss triggers.
 // NOTE: Uses `var` inside functions/callbacks to avoid Rhino 2001.2.3 `const` redeclaration errors.
 
 var $FTBTeamsAPI = Java.loadClass('dev.ftb.mods.ftbteams.api.FTBTeamsAPI')
@@ -19,6 +20,51 @@ function synotaGetTeam(player) {
     console.warn('[Synota] FTB Teams lookup skipped: ' + err)
   }
   return null
+}
+
+function synotaComputeAndSyncHud(player) {
+  if (!player || !player.server) return
+  var partyTier = 0
+  if (AStages.playerHasStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T5)) partyTier = 5
+  else if (AStages.playerHasStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T4)) partyTier = 4
+  else if (AStages.playerHasStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T3)) partyTier = 3
+  else if (AStages.playerHasStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T2)) partyTier = 2
+  else if (AStages.playerHasStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T1)) partyTier = 1
+
+  var techTier = 0
+  if (AStages.playerHasStage(player, global.SYNOTA_STAGES.PLAYER_TECH.T4)) techTier = 4
+  else if (AStages.playerHasStage(player, global.SYNOTA_STAGES.PLAYER_TECH.T3)) techTier = 3
+  else if (AStages.playerHasStage(player, global.SYNOTA_STAGES.PLAYER_TECH.T2)) techTier = 2
+  else if (AStages.playerHasStage(player, global.SYNOTA_STAGES.PLAYER_TECH.T1)) techTier = 1
+
+  var magicTier = 0
+  if (AStages.playerHasStage(player, global.SYNOTA_STAGES.PLAYER_MAGIC.T4)) magicTier = 4
+  else if (AStages.playerHasStage(player, global.SYNOTA_STAGES.PLAYER_MAGIC.T3)) magicTier = 3
+  else if (AStages.playerHasStage(player, global.SYNOTA_STAGES.PLAYER_MAGIC.T2)) magicTier = 2
+  else if (AStages.playerHasStage(player, global.SYNOTA_STAGES.PLAYER_MAGIC.T1)) magicTier = 1
+
+  player.server.runCommandSilent('synota sync ' + player.username + ' ' + partyTier + ' ' + techTier + ' ' + magicTier)
+}
+
+function synotaFireMilestoneHud(player, stage) {
+  if (!player || !player.server) return
+  var srv = player.server
+  var name = player.username
+  if (stage == global.SYNOTA_STAGES.TEAM_TIERS.T1) {
+    srv.runCommandSilent('synota banner ' + name + ' milestone 1 TIER I UNLOCKED | The Frontier & Forges · Ores, Smelteries & Apprentice Magic Open')
+  } else if (stage == global.SYNOTA_STAGES.TEAM_TIERS.T2) {
+    srv.runCommandSilent('synota banner ' + name + ' milestone 2 TIER II UNLOCKED | Sky & Steel · Diamond Veins, Harsh Peaks & Tier II Gear Open')
+  } else if (stage == global.SYNOTA_STAGES.TEAM_TIERS.T3) {
+    srv.runCommandSilent('synota banner ' + name + ' milestone 3 TIER III UNLOCKED | Scorched Depths · The Sealed Nether Portal Opens')
+  } else if (stage == global.SYNOTA_STAGES.TEAM_TIERS.T4) {
+    srv.runCommandSilent('synota banner ' + name + ' milestone 4 TIER IV UNLOCKED | Void & Mastery · The Sealed End Portal Opens')
+  } else if (stage == global.SYNOTA_STAGES.TEAM_TIERS.T5) {
+    srv.runCommandSilent('synota banner ' + name + ' milestone 5 TIER V UNLOCKED | Magitech Convergence · Unite Tech & Magic')
+  } else if (stage == global.SYNOTA_STAGES.PLAYER_TECH.T1) {
+    srv.runCommandSilent('synota toast ' + name + ' unlock Tech I Unlocked | Foundry & Flux specialization active')
+  } else if (stage == global.SYNOTA_STAGES.PLAYER_MAGIC.T1) {
+    srv.runCommandSilent('synota toast ' + name + ' unlock Magic I Unlocked | Apprentice Arcana specialization active')
+  }
 }
 
 function synotaGrantSinglePlayer(player, stage) {
@@ -65,6 +111,7 @@ function synotaGrantStage(player, stage, isPartyStage, silent) {
       var onlineMembers = team.getOnlineMembers()
       onlineMembers.forEach(function (member) {
         var added = synotaGrantSinglePlayer(member, stage)
+        synotaComputeAndSyncHud(member)
         if (added && !silent) {
           member.tell(Text.gold('★ ').append(Text.translate('synota.stage.unlocked_party', label).gold().bold()))
         }
@@ -74,6 +121,7 @@ function synotaGrantStage(player, stage, isPartyStage, silent) {
   }
 
   var addedSingle = synotaGrantSinglePlayer(player, stage)
+  synotaComputeAndSyncHud(player)
   if (addedSingle && !silent) {
     var key = isPartyStage ? 'synota.stage.unlocked_party' : 'synota.stage.unlocked_personal'
     player.tell(Text.aqua('★ ').append(Text.translate(key, label).aqua().bold()))
@@ -89,11 +137,12 @@ function synotaGrantCuriosSlotOnce(player, curiosStage, flagKey, slotType) {
   player.persistentData.putBoolean(flagKey, true)
   synotaGrantSinglePlayer(player, curiosStage)
   player.server.runCommandSilent('curios add ' + slotType + ' ' + player.username + ' 1')
+  player.server.runCommandSilent('synota toast ' + player.username + ' unlock +1 Curios Slot Unlocked | Permanent [' + slotType + '] accessory slot added')
   player.tell(Text.lightPurple('✦ Frontier Milestone: You unlocked +1 permanent Curios [' + slotType + '] accessory slot!'))
   return true
 }
 
-// Keep KubeJS stages, FTB Teams, and idempotent Curios unlocks synced whenever AStages grants a stage
+// Keep KubeJS stages, FTB Teams, synota_core HUD, and idempotent Curios unlocks synced
 AStageEvents.added(function (event) {
   var player = event.player
   var stage = event.stage
@@ -103,7 +152,9 @@ AStageEvents.added(function (event) {
     player.stages.add(stage)
   }
 
-  // Idempotent permanent +1 Curios slot trigger (cannot ever double-fire!)
+  synotaComputeAndSyncHud(player)
+  synotaFireMilestoneHud(player, stage)
+
   if (stage == global.SYNOTA_STAGES.CURIOS.T1) {
     synotaGrantCuriosSlotOnce(player, global.SYNOTA_STAGES.CURIOS.T1, 'synota_curios_t1_granted', 'charm')
   }
@@ -116,13 +167,14 @@ AStageEvents.added(function (event) {
       team.getOnlineMembers().forEach(function (member) {
         if (member.uuid.toString() !== player.uuid.toString()) {
           synotaGrantSinglePlayer(member, stage)
+          synotaComputeAndSyncHud(member)
         }
       })
     }
   }
 })
 
-// First-join onboarding + offline party stage catch-up on login
+// First-join onboarding + offline party stage catch-up + HUD sync on login
 PlayerEvents.loggedIn(function (event) {
   var player = event.player
   var server = event.server
@@ -135,11 +187,11 @@ PlayerEvents.loggedIn(function (event) {
     player.give(Item.of('lightmanscurrency:coin_copper', 25))
     player.tell(Text.translate('synota.welcome.title').gold().bold())
     player.tell(Text.translate('synota.welcome.subtitle').gray())
+    server.runCommandSilent('synota toast ' + player.username + ' info Frontier Guild Induction | Press N for Quests · K for Skill Tree')
   } else {
     synotaGrantSinglePlayer(player, global.SYNOTA_STAGES.TEAM_TIERS.T0)
   }
 
-  // Sync any party stages unlocked while this player was offline
   var team = synotaGetTeam(player)
   if (team && server.persistentData.contains('synota_team_stages')) {
     var teamId = team.getId().toString()
@@ -157,10 +209,11 @@ PlayerEvents.loggedIn(function (event) {
       })
     }
   }
+
+  synotaComputeAndSyncHud(player)
 })
 
 // Terraria-style 100:1 automatic coin tier conversion in player inventory
-// 100 Copper -> 1 Silver (coin_iron) -> 1 Gold -> 1 Platinum (coin_emerald)
 var SYNOTA_COIN_CHAIN = [
   ['lightmanscurrency:coin_copper', 'lightmanscurrency:coin_iron'],
   ['lightmanscurrency:coin_iron', 'lightmanscurrency:coin_gold'],
@@ -232,7 +285,6 @@ ItemEvents.rightClicked('synota:guild_initiation_seal', function (event) {
 
   item.count--
   synotaGrantStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T1, true, false)
-  server.runCommandSilent('playsound minecraft:ui.toast.challenge_complete player ' + player.username + ' ~ ~ ~ 0.9 1.0')
   player.tell(Text.green('Iron, Tin, Silver & Lead ores, Tinkers Smelteries, Apprentice Magic & Market Tier 1 are now unlocked!'))
 })
 
@@ -256,7 +308,7 @@ ItemEvents.rightClicked('synota:skill_tome_minor', function (event) {
 
   item.count--
   server.runCommandSilent('puffish_skills points add ' + player.username + ' puffish_skills:synota_frontier 1')
-  server.runCommandSilent('playsound minecraft:entity.experience_orb.pickup player ' + player.username + ' ~ ~ ~ 1.0 1.2')
+  server.runCommandSilent('synota toast ' + player.username + ' unlock +1 Skill Point | Press K to spend it in Frontier Guild Mastery')
   player.tell(Text.aqua('✦ Absorbed Frontier Mastery Tome: +1 Skill Point! Press K to open your Skill Tree.'))
 })
 
@@ -268,14 +320,13 @@ ItemEvents.rightClicked('synota:guild_respec_scroll', function (event) {
 
   item.count--
   server.runCommandSilent('puffish_skills skills reset ' + player.username + ' puffish_skills:synota_frontier')
-  server.runCommandSilent('playsound minecraft:block.enchantment_table.use player ' + player.username + ' ~ ~ ~ 1.0 1.0')
+  server.runCommandSilent('synota toast ' + player.username + ' info Skill Tree Reset | All spent Mastery points refunded')
   player.tell(Text.gold('✦ Guild Respec Scroll activated: All spent Skill Tree points have been refunded!'))
 })
 
 ItemEvents.rightClicked('synota:frontier_boss_trophy', function (event) {
   var player = event.player
   var item = event.item
-  var server = event.server
   if (player.level.isClientSide()) return
 
   if (AStages.playerHasStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T2)) {
@@ -287,11 +338,10 @@ ItemEvents.rightClicked('synota:frontier_boss_trophy', function (event) {
   synotaGrantStage(player, global.SYNOTA_STAGES.BOSSES.T1, true, false)
   synotaGrantStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T2, true, false)
   synotaGrantCuriosSlotOnce(player, global.SYNOTA_STAGES.CURIOS.T1, 'synota_curios_t1_granted', 'charm')
-  server.runCommandSilent('playsound minecraft:ui.toast.challenge_complete player ' + player.username + ' ~ ~ ~ 1.0 1.0')
   player.tell(Text.gold('★ Tier 2: Sky & Steel unlocked! Diamond/Nickel harvesting and Tier 2 gear are now open!'))
 })
 
-// Tier 1 Frontier Boss victory broadcast (cleanly avoids duplicating Quest completion rewards!)
+// Tier 1 Frontier Boss victory broadcast + cinematic Boss Triumph Banner!
 var TIER1_FRONTIER_BOSSES = [
   'mowziesmobs:ferrous_wroughtnaut',
   'mowziesmobs:frostmaw',
@@ -311,9 +361,11 @@ EntityEvents.death(function (event) {
   var killer = source.player
   if (!killer) return
 
+  var bossName = entity.displayName.string
+  server.runCommandSilent('synota banner @a boss 2 GUARDIAN FELLED | ' + bossName + ' slain by ' + killer.username + ' · Submit Trophy for Tier II!')
   server.tell(
     Text.gold('⚔ ')
       .append(Text.yellow(killer.username).bold())
-      .append(Text.gold(' defeated Frontier Guardian ' + entity.displayName.string + '! Submit the Trophy in your Questbook (or right-click it) to unlock Tier 2!'))
+      .append(Text.gold(' defeated Frontier Guardian ' + bossName + '! Submit the Trophy in your Questbook (or right-click it) to unlock Tier 2!'))
   )
 })

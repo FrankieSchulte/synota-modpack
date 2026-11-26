@@ -334,7 +334,7 @@ hash = "a70a413841d0ee43319add966ed56b78df680585f9bca0431c4cc64345546126"
 
 [[files]]
 file = "kubejs/server_scripts/01_welcome_and_stages.js"
-hash = "ad6230bd7e957d38d1dd4fafbb2e13d87e4eae56975cd68ed03fbb0400beb894"
+hash = "88dcaa0dd098ba806c7bc52fab3af8c328662fe4ea1472755ef7dceaf779b789"
 
 [[files]]
 file = "kubejs/server_scripts/02_astages_gating.js"
@@ -681,6 +681,10 @@ metafile = true
 file = "mods/spice-of-life-apple-pie-edition.pw.toml"
 hash = "2e57bb84178b5af2717a1d43b593c1efa4201587b19dc0108ddac9498ed97426"
 metafile = true
+
+[[files]]
+file = "mods/synota_core-1.0.0.jar"
+hash = "29d0776782587de80b855b4efdc20866ff06c9a218d39a2d1216ba47f286a9d9"
 
 [[files]]
 file = "mods/tectonic.pw.toml"

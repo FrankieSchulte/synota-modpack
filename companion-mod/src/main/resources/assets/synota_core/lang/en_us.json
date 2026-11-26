@@ -1,0 +1,8 @@
+{
+  "synota_core.hud.tier_prefix": "TIER %s",
+  "synota_core.hud.danger_prefix": "⚠ DANGER · TIER %s",
+  "synota_core.hud.death_title": "Frontier Death Stakes",
+  "synota_core.hud.soulbound_kept": "%s soulbound item(s) preserved",
+  "synota_core.hud.coins_dropped": "%s unbanked coin(s) scattered",
+  "synota_core.hud.coins_safe": "Banked wealth remained safe"
+}

@@ -82,6 +82,21 @@ def check_kubejs_stages(canonical_stages: set[str]) -> list[str]:
     return errors
 
 
+def check_ftbquests_snbt() -> list[str]:
+    errors: list[str] = []
+    quests_dir = PACK_DIR / "config" / "ftbquests" / "quests"
+    if not quests_dir.exists():
+        return errors
+    for snbt_file in sorted(quests_dir.rglob("*.snbt")):
+        for lineno, line in enumerate(snbt_file.read_text(encoding="utf-8", errors="ignore").splitlines(), start=1):
+            if "& " in line and "\\\\& " not in line:
+                errors.append(
+                    f"Unescaped '& ' in FTB Quests SNBT (use \\\\& in SNBT): "
+                    f"{snbt_file.relative_to(ROOT)}:{lineno}"
+                )
+    return errors
+
+
 def main() -> int:
     canonical = load_canonical_stages()
     errors: list[str] = []
@@ -89,9 +104,11 @@ def main() -> int:
     errors.extend(check_forbidden_mods())
     errors.extend(check_json_files())
     errors.extend(check_kubejs_stages(canonical))
+    errors.extend(check_ftbquests_snbt())
 
     mod_count = len(list(MODS_DIR.glob("*.pw.toml"))) if MODS_DIR.exists() else 0
-    print(f"Checked pack: {mod_count} mods tracked, {len(canonical)} canonical stage IDs registered.")
+    local_jars = len(list(MODS_DIR.glob("*.jar"))) if MODS_DIR.exists() else 0
+    print(f"Checked pack: {mod_count} CurseForge mods + {local_jars} local mod(s) tracked, {len(canonical)} canonical stage IDs registered.")
 
     if errors:
         print("\nValidation FAILED:")
