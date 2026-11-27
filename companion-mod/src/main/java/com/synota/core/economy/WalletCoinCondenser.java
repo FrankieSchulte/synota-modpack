@@ -1,6 +1,9 @@
 package com.synota.core.economy;
 
 import com.synota.core.config.SynotaConfig;
+import com.synota.core.death.DeathStakesHandler;
+import com.synota.core.network.SyncCoinBalancePacket;
+import com.synota.core.network.SynotaNetwork;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -10,11 +13,14 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.EntityItemPickupEvent;
 import net.minecraftforge.event.entity.player.PlayerContainerEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.server.ServerStoppingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -22,57 +28,106 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * Automatically condenses 100:1 Terraria coin chains (Copper -> Silver -> Gold -> Platinum)
  * inside ALL carried and equipped Lightman's Currency wallets — including Leather & Copper starter wallets
- * that lack Lightman's built-in auto-convert toggle.
+ * that lack Lightman's built-in auto-convert toggle — and syncs live carried coin balances to the client HUD.
  */
 public final class WalletCoinCondenser {
     private static final int CHECK_INTERVAL_TICKS = 10;
     private final Set<UUID> dirtyPlayers = ConcurrentHashMap.newKeySet();
+    private final Map<UUID, Long> lastSyncedCopper = new ConcurrentHashMap<>();
 
     @SubscribeEvent
     public void onPlayerTick(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
         if (!(event.player instanceof ServerPlayer player)) return;
-        if (!SynotaConfig.SERVER.enableWalletAutoCondense.get()) return;
         if (!player.isAlive()) return;
 
         boolean flagged = dirtyPlayers.remove(player.getUUID());
         if (!flagged && ((player.tickCount + player.getId()) % CHECK_INTERVAL_TICKS) != 0) {
             return;
         }
-        if (LightmansWalletBridge.isWalletMenuOpen(player)) {
-            if (flagged) {
-                dirtyPlayers.add(player.getUUID());
+
+        if (SynotaConfig.SERVER.enableWalletAutoCondense.get()) {
+            if (LightmansWalletBridge.isWalletMenuOpen(player)) {
+                if (flagged) {
+                    dirtyPlayers.add(player.getUUID());
+                }
+            } else if (condenseAllWallets(player) > 0) {
+                player.level().playSound(
+                        null,
+                        player.getX(), player.getY(), player.getZ(),
+                        SoundEvents.EXPERIENCE_ORB_PICKUP,
+                        SoundSource.PLAYERS,
+                        0.38f,
+                        1.68f
+                );
             }
-            return;
         }
 
-        if (condenseAllWallets(player) > 0) {
-            player.level().playSound(
-                    null,
-                    player.getX(), player.getY(), player.getZ(),
-                    SoundEvents.EXPERIENCE_ORB_PICKUP,
-                    SoundSource.PLAYERS,
-                    0.38f,
-                    1.68f
-            );
-        }
+        // Sync live carried coin total to client HUD only when changed (zero idle packets!)
+        syncCoinBalanceIfChanged(player, false);
     }
 
     @SubscribeEvent
     public void onContainerClosed(PlayerContainerEvent.Close event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
-        if (!SynotaConfig.SERVER.enableWalletAutoCondense.get()) return;
-        // Schedule immediate next-tick condense after Lightman's WalletMenu finishes writing its NBT
         dirtyPlayers.add(player.getUUID());
     }
 
     @SubscribeEvent
     public void onItemPickup(EntityItemPickupEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
-        if (!SynotaConfig.SERVER.enableWalletAutoCondense.get()) return;
-        if (TerrariaCoinHelper.isCoreTerrariaCoin(event.getItem().getItem())) {
+        if (TerrariaCoinHelper.isCoinOrCoinBlock(event.getItem().getItem())
+                || TerrariaCoinHelper.isLightmansWallet(event.getItem().getItem())) {
             dirtyPlayers.add(player.getUUID());
         }
+    }
+
+    @SubscribeEvent
+    public void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            syncCoinBalanceForce(player, true);
+        }
+    }
+
+    @SubscribeEvent
+    public void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            syncCoinBalanceForce(player, true);
+        }
+    }
+
+    @SubscribeEvent
+    public void onPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
+        UUID uid = event.getEntity().getUUID();
+        dirtyPlayers.remove(uid);
+        lastSyncedCopper.remove(uid);
+    }
+
+    @SubscribeEvent
+    public void onServerStopping(ServerStoppingEvent event) {
+        dirtyPlayers.clear();
+        lastSyncedCopper.clear();
+    }
+
+    private void syncCoinBalanceIfChanged(ServerPlayer player, boolean silentInitial) {
+        long current = DeathStakesHandler.computeTotalCarriedCopper(player);
+        Long prev = lastSyncedCopper.get(player.getUUID());
+        if (prev == null || prev.longValue() != current) {
+            lastSyncedCopper.put(player.getUUID(), current);
+            int riskPct = SynotaConfig.SERVER.enableSelectiveDeathStakes.get()
+                    ? SynotaConfig.SERVER.unbankedCoinLossPercent.get()
+                    : 0;
+            SynotaNetwork.sendToPlayer(player, new SyncCoinBalancePacket(current, riskPct, silentInitial || prev == null));
+        }
+    }
+
+    private void syncCoinBalanceForce(ServerPlayer player, boolean silentInitial) {
+        long current = DeathStakesHandler.computeTotalCarriedCopper(player);
+        lastSyncedCopper.put(player.getUUID(), current);
+        int riskPct = SynotaConfig.SERVER.enableSelectiveDeathStakes.get()
+                ? SynotaConfig.SERVER.unbankedCoinLossPercent.get()
+                : 0;
+        SynotaNetwork.sendToPlayer(player, new SyncCoinBalancePacket(current, riskPct, silentInitial));
     }
 
     /**

@@ -11,7 +11,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 import java.util.Optional;
 
 public final class SynotaNetwork {
-    private static final String PROTOCOL_VERSION = "1";
+    private static final String PROTOCOL_VERSION = "2";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             ResourceLocation.fromNamespaceAndPath(SynotaCore.MOD_ID, "main"),
             () -> PROTOCOL_VERSION,
@@ -46,6 +46,14 @@ public final class SynotaNetwork {
                 ShowToastPacket::encode,
                 ShowToastPacket::decode,
                 ShowToastPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT)
+        );
+        CHANNEL.registerMessage(
+                nextId++,
+                SyncCoinBalancePacket.class,
+                SyncCoinBalancePacket::encode,
+                SyncCoinBalancePacket::decode,
+                SyncCoinBalancePacket::handle,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT)
         );
     }

@@ -8,8 +8,17 @@
     { "id": "mekanism:mekasuit_bodyarmor", "required": false },
     { "id": "mekanism:mekasuit_pants", "required": false },
     { "id": "mekanism:mekasuit_boots", "required": false },
+    { "id": "industrialforegoing:machine_frame_supreme", "required": false },
+    { "id": "industrialforegoing:infinity_drill", "required": false },
+    { "id": "industrialforegoing:infinity_hammer", "required": false },
+    { "id": "industrialforegoing:infinity_backpack", "required": false },
+    { "id": "rsinfinitybooster:dimension_card", "required": false },
+    { "id": "enderio:end_steel_ingot", "required": false },
+    { "id": "botania:gaia_pylon", "required": false },
+    { "id": "botania:gaia_ingot", "required": false },
+    { "id": "forbidden_arcanus:eternal_stella", "required": false },
+    { "id": "forbidden_arcanus:dark_nether_star", "required": false },
     { "id": "irons_spellbooks:netherite_spell_book", "required": false },
-    { "id": "irons_spellbooks:dragonskin_spell_book", "required": false },
-    { "id": "forbidden_arcanus:hephaestus_forge", "required": false }
+    { "id": "irons_spellbooks:dragonskin_spell_book", "required": false }
   ]
 }

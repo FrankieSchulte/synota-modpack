@@ -39,6 +39,11 @@ public final class ClientProgressState {
     private static volatile long lastTierUpMs = 0L;
     private static volatile long lastLockPulseMs = 0L;
 
+    private static volatile long carriedCopper = 0L;
+    private static volatile int unbankedRiskPercent = 35;
+    private static volatile long lastCoinDeltaCopper = 0L;
+    private static volatile long lastCoinChangeMs = 0L;
+
     private static volatile BiomeTierResolver.BiomePresentation currentBiomePresentation = null;
     private static volatile boolean currentlyInDangerBiome = false;
 
@@ -162,8 +167,22 @@ public final class ClientProgressState {
     public static int getMagicTier() { return magicTier; }
     public static long getLastTierUpMs() { return lastTierUpMs; }
     public static long getLastLockPulseMs() { return lastLockPulseMs; }
+    public static long getCarriedCopper() { return carriedCopper; }
+    public static int getUnbankedRiskPercent() { return unbankedRiskPercent; }
+    public static long getLastCoinDeltaCopper() { return lastCoinDeltaCopper; }
+    public static long getLastCoinChangeMs() { return lastCoinChangeMs; }
     public static boolean isCurrentlyInDangerBiome() { return currentlyInDangerBiome; }
     public static BiomeTierResolver.BiomePresentation getCurrentBiomePresentation() { return currentBiomePresentation; }
+
+    public static void applyCoinBalanceSync(long copper, int riskPct, boolean silentInitial) {
+        long clamped = Math.max(0L, copper);
+        if (!silentInitial && clamped != carriedCopper) {
+            lastCoinDeltaCopper = clamped - carriedCopper;
+            lastCoinChangeMs = Util.getMillis();
+        }
+        carriedCopper = clamped;
+        unbankedRiskPercent = Math.max(0, Math.min(100, riskPct));
+    }
 
     public static void triggerLockPulse() {
         lastLockPulseMs = Util.getMillis();
@@ -414,6 +433,10 @@ public final class ClientProgressState {
         hasReceivedInitialSync = false;
         lastTierUpMs = 0L;
         lastLockPulseMs = 0L;
+        carriedCopper = 0L;
+        unbankedRiskPercent = 35;
+        lastCoinDeltaCopper = 0L;
+        lastCoinChangeMs = 0L;
         currentBiomePresentation = null;
         currentlyInDangerBiome = false;
         biomeOverrides.clear();

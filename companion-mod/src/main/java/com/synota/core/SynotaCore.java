@@ -3,11 +3,14 @@ package com.synota.core;
 import com.mojang.logging.LogUtils;
 import com.synota.core.command.SynotaCommands;
 import com.synota.core.config.SynotaConfig;
+import com.synota.core.coop.CoopDownedAlertHandler;
 import com.synota.core.death.DeathStakesHandler;
 import com.synota.core.economy.WalletCoinCondenser;
 import com.synota.core.network.SynotaNetwork;
+import com.synota.core.progression.ConvergenceRitualHandler;
 import com.synota.core.progression.LockedContentHandler;
 import com.synota.core.progression.ProgressionSyncHandler;
+import com.synota.core.progression.StructureDiscoveryHandler;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -38,9 +41,12 @@ public final class SynotaCore {
         MinecraftForge.EVENT_BUS.register(new DeathStakesHandler());
         MinecraftForge.EVENT_BUS.register(new WalletCoinCondenser());
         MinecraftForge.EVENT_BUS.register(new LockedContentHandler());
+        MinecraftForge.EVENT_BUS.register(new CoopDownedAlertHandler());
+        MinecraftForge.EVENT_BUS.register(new StructureDiscoveryHandler());
+        MinecraftForge.EVENT_BUS.register(new ConvergenceRitualHandler());
         MinecraftForge.EVENT_BUS.addListener(this::onRegisterCommands);
 
-        LOGGER.info("Initialized {} — Frontier Guild HUD, Terraria Coins/Wallet Condenser, Biome Themes & Selective Death Stakes ready.", MOD_ID);
+        LOGGER.info("Initialized {} — Frontier Guild HUD, Terraria Coins/Wallet Condenser, Biome/Structure Banners, Co-op Alerts & Selective Death Stakes ready.", MOD_ID);
     }
 
     private void onCommonSetup(final FMLCommonSetupEvent event) {
