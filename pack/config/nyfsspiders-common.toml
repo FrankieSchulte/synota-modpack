@@ -1,0 +1,5 @@
+# ScrubNub Synota's Suite — Nyf's Spiders Common Config
+# Spiders slip off wet walls in rain (fun atmosphere + lower rain pathfinding CPU load).
+
+path_finder_debug_preview = false
+prevent_climbing_in_rain = true

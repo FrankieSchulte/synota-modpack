@@ -5,6 +5,10 @@ file = "config/DistantHorizons.toml"
 hash = "6b4c033792cb6f9ece060766cae840c37a0e0e7bc22cd7c6cc56eb4640d64d5d"
 
 [[files]]
+file = "config/TerramityCommonConfig.toml"
+hash = "514b8ed992aa41ce7a2bbe13b09cb3b153c5d5e11c39e18626918f54e1d0a8e0"
+
+[[files]]
 file = "config/aether-client.toml"
 hash = "799465e5c0363458b937c5fd366337fb80141cb332211ce34343c02839cfcd66"
 
@@ -18,7 +22,11 @@ hash = "442ad165eb510f59b75a2b2a4e628c9e955e8174d06a44462b117bad65744632"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "e05368e2b3bcaac03055fc0b365e709a5804a4f181887400b0c5c3c7880aff6e"
+hash = "103940b78ad45e8c8223127b05ca9945e4665794f8cd477b8a7b3b64ecb210c0"
+
+[[files]]
+file = "config/domestication-innovation.toml"
+hash = "aa2ba88767ea67100d3fac1afe7017d50001f351d36729a4a052622c22230095"
 
 [[files]]
 file = "config/dynamic_fps.json"
@@ -61,6 +69,10 @@ file = "config/ftbquests/quests/data.snbt"
 hash = "c393bce6e4524688e6197b0da886964e5f8313741b43417180dccc312fa72943"
 
 [[files]]
+file = "config/handson_delight.properties"
+hash = "b43323fe6cbca43f05076f90a10fbe60db031b79841634337ee5de5877cb02ad"
+
+[[files]]
 file = "config/hostilenetworks.cfg"
 hash = "02c79e863e1647615a76cf6b747cf928d4a5abcdc55d31d167f4b9b68bba1ac0"
 
@@ -75,6 +87,10 @@ hash = "83b6a6f843643842ef4a3225aab8ae2be670e46d91fea5c954fa30583f66e22d"
 [[files]]
 file = "config/modernfix-mixins.properties"
 hash = "5f2dfe22eb2a2f4e5378f7d657cd9fd3be155d4acdd441c6574363e31c6d8227"
+
+[[files]]
+file = "config/nyfsspiders-common.toml"
+hash = "4a5c6ebcee81070c2e8794ce20416b11c8543c3c764bbefeb60030f7b14285bf"
 
 [[files]]
 file = "config/oculus.properties"
@@ -165,12 +181,20 @@ file = "config/puffish_skills/config.json"
 hash = "a0c5d83e4bb04247ac3dc271b51549ede9df73451135f73f3c878ee6ed55012d"
 
 [[files]]
+file = "config/sereneseasons/fertility.toml"
+hash = "b7806e4cfa3d3b24406d09e4fe0f0d3a53bf59334512a76135a82d081def40ae"
+
+[[files]]
+file = "config/sereneseasons/seasons.toml"
+hash = "e38c10258ae0f881d04eee8562289b2e51e93c438c51129a4efcb3793402817a"
+
+[[files]]
 file = "defaultconfigs/aether-server.toml"
 hash = "af9dd339258f3c37a2e805625aab81fb2a19dc70db6f070024e281f3b7dfb86c"
 
 [[files]]
 file = "defaultconfigs/ftbchunks/client-config.snbt"
-hash = "6c791c980cacce7ca6baa5d9802969daac34b888045a0bd1d7c99ec3143c0509"
+hash = "3a4883e5dcd8e6c0d980401259a2b1d0d65723e69e65a4aa422ae6699bd37340"
 
 [[files]]
 file = "defaultconfigs/ftbchunks/ftbchunks-world.snbt"
@@ -258,7 +282,7 @@ hash = "03774bd970806b878fe89fecbb6a3e10a6522d6c63209dc4aa0e189fbb9714f2"
 
 [[files]]
 file = "kubejs/client_scripts/00_synota_tooltips.js"
-hash = "d0a7ebd3cda95ca389dc5fc5ce1992dcd1306b97645da1791d84e0fc524b39ff"
+hash = "0c59ba1f5e36c389696b6738eec642e836ea3acd242f8b9af49569e7f0659f38"
 
 [[files]]
 file = "kubejs/client_scripts/01_jei_cleanup.js"
@@ -542,7 +566,7 @@ hash = "882dd52fa12732df403475d0fbcacdfa2d62633547f109e9b40e020689fce37c"
 
 [[files]]
 file = "kubejs/server_scripts/03_recipes_and_unification.js"
-hash = "ce0006d817b0f184f56bf5c39e8cc78af148b6e918c65e6726b2b5b13e31475d"
+hash = "1b982014d0f13d2a4ae542bbc514758edaa3467ed67647bc1dc685cbe6cf1913"
 
 [[files]]
 file = "kubejs/server_scripts/04_loot_and_bosses.js"
@@ -550,7 +574,7 @@ hash = "f93095230b48ff5de5a3944968a16a8893dc727fd2f3da5c7b65452c6d3db3e4"
 
 [[files]]
 file = "kubejs/server_scripts/05_compat_boss_anti_cheese.js"
-hash = "04d678a66124abcba6bcda241abbf280e48aaaea3a5fd1cd63d85c28c29beba3"
+hash = "1c68cfbb897fcbbda37ef13944b2409a795cdeaa445f929c55fa553f0c41067c"
 
 [[files]]
 file = "kubejs/server_scripts/05_compat_enigmatic_legacy.js"
@@ -558,7 +582,7 @@ hash = "1bb391501bff47b238d34d28f978ef236422a99d4060cd34d5a0703f981c7b71"
 
 [[files]]
 file = "kubejs/server_scripts/05_compat_magic_tier2_3.js"
-hash = "fbd962d449c07aacb395cd353b1f16e04f8a1c9cfa3d88c58339b76ad0791643"
+hash = "2d9af163592d79de389a44ec5bd3995a059b923b04ea07cfcf27c8d80c43ee00"
 
 [[files]]
 file = "kubejs/server_scripts/05_compat_refined_storage.js"
@@ -567,6 +591,10 @@ hash = "c1376d78b38bb981e3ef926a7702ba04da6a9c393cd8d373a2a2e66b37dbe7b8"
 [[files]]
 file = "kubejs/server_scripts/05_compat_tech_tier2_3.js"
 hash = "539b51dd7cefa9ecd4f7be344f0a01a0504baf0ed971298bf6c86657a98e546e"
+
+[[files]]
+file = "kubejs/server_scripts/05_compat_wave2_additions.js"
+hash = "bb41510583e149e68872c5b24be0c0304996517390732925972193a63891045d"
 
 [[files]]
 file = "kubejs/server_scripts/06_loot_balance.js"
@@ -609,6 +637,11 @@ metafile = true
 [[files]]
 file = "mods/ambientsounds.pw.toml"
 hash = "32cf4b9e9f90cb1ccdba20ff12179efa05f86b03de7f9ad59f8a99aad4ea4488"
+metafile = true
+
+[[files]]
+file = "mods/animal-weight.pw.toml"
+hash = "5ceae91ca314959390a07321d0bb47ac3f370702199ff0dd4be9cd63727fd4e1"
 metafile = true
 
 [[files]]
@@ -687,6 +720,11 @@ hash = "29ce297ce0713a2fcb13903dd21a0624d49f77a25a86818aa9650654e8f3d74b"
 metafile = true
 
 [[files]]
+file = "mods/citadel.pw.toml"
+hash = "5a4b03567f23fe0aac7806bd7cc9734138bf5fc098e98c1bb552d5b288bef258"
+metafile = true
+
+[[files]]
 file = "mods/cloth-config.pw.toml"
 hash = "96204145e12506e0625d8b9bfa05aad54e9a62fd511bae39f0d57fcb5e39f4cc"
 metafile = true
@@ -742,6 +780,11 @@ hash = "4dd29a42972a5ab03609a0ee76156f005f7a7d3bd332bcdf57b25edd9e1310f9"
 metafile = true
 
 [[files]]
+file = "mods/diegesis.pw.toml"
+hash = "2383a3c3705127bca3fb1169e9c3fefcf2ff2827273f005237c5f18594db1e3d"
+metafile = true
+
+[[files]]
 file = "mods/diorama.pw.toml"
 hash = "0c79d4d5db9be78a9d0e8bf0efaa4a9f9e94ecd63a3788c550e58184cb3a301e"
 metafile = true
@@ -752,8 +795,18 @@ hash = "1d03e47821eb3582b1a6cb42706396c94c532da07aa893a7bb79d24e95fdf360"
 metafile = true
 
 [[files]]
+file = "mods/domestication-innovation.pw.toml"
+hash = "2aa8e99103e73af719667f2c03ab4380b1febed92cce4724aff8a5ec0e3cafea"
+metafile = true
+
+[[files]]
 file = "mods/dungeonconfig.pw.toml"
 hash = "c14837f8b6a6d809333c5da21750bbcb955df1784178ce4c336f8ca98373e110"
+metafile = true
+
+[[files]]
+file = "mods/dusty-decorations.pw.toml"
+hash = "3183bb19f4902f453787a712c3bd9da2b625a81b507a3c8349a0b368eec80988"
 metafile = true
 
 [[files]]
@@ -854,6 +907,16 @@ metafile = true
 [[files]]
 file = "mods/geckolib.pw.toml"
 hash = "5d3e048430ab826a34860bbce8ffd3f4088c5740ea6e2099694d66ad4ebcc108"
+metafile = true
+
+[[files]]
+file = "mods/glitchcore.pw.toml"
+hash = "c46659c3e873e0ca121f5215991ae8bc989132a3fea0c2da9eed0f22a947b2b9"
+metafile = true
+
+[[files]]
+file = "mods/hands-on-delight.pw.toml"
+hash = "c901a876ea2f74d35be4534691e54906a103f8e34571f68879e716da29754a9e"
 metafile = true
 
 [[files]]
@@ -997,6 +1060,11 @@ hash = "692fdb99dc0b2fa99d405645837518f497ebb8be84458a0c7b1adcce711bfb06"
 metafile = true
 
 [[files]]
+file = "mods/naturalist.pw.toml"
+hash = "16af2b02b6d53fef2a350842a1cfec27885d7f7aa4810e6c0838a11d85418fa1"
+metafile = true
+
+[[files]]
 file = "mods/noisiumed.pw.toml"
 hash = "0f29aae51e0838cc4c20b73bcb4f097834d1e76ab429175935f4c2108e347859"
 metafile = true
@@ -1004,6 +1072,11 @@ metafile = true
 [[files]]
 file = "mods/nullscape.pw.toml"
 hash = "215cb5123319ccd019db178b94ab2ab70db66a11c1b0ae722afefea885396e7a"
+metafile = true
+
+[[files]]
+file = "mods/nyfs-spiders.pw.toml"
+hash = "febcd65133cb383b7592781518fb97bb9ef8c0dc1fbdcec67058a6a87fc2dd55"
 metafile = true
 
 [[files]]
@@ -1102,6 +1175,11 @@ hash = "a84f8e46ba2d693bfbdec682ca66213e2e0783395c9af34f8b22d460d3952a4c"
 metafile = true
 
 [[files]]
+file = "mods/serene-seasons.pw.toml"
+hash = "0c41a171e535eeab09672ffe05724bcc47081ab05b260bbc3882c43ee3446186"
+metafile = true
+
+[[files]]
 file = "mods/shatterbyte-lib.pw.toml"
 hash = "faa9f1ca876873f4b68a9ce423013e68fb51328ba4b7068cca6fe93794f67569"
 metafile = true
@@ -1109,6 +1187,11 @@ metafile = true
 [[files]]
 file = "mods/shipping-bin.pw.toml"
 hash = "b217c7c5b7100ac6954761f6a9ea61693c083bb8d8cc4293c56254adf1be85a4"
+metafile = true
+
+[[files]]
+file = "mods/skarrier-mobs.pw.toml"
+hash = "3a7ec7a9b3a7d48c4506b9540567246a0e9c89bd3f1acf007370f38384eb9bff"
 metafile = true
 
 [[files]]
@@ -1152,6 +1235,11 @@ hash = "2e57bb84178b5af2717a1d43b593c1efa4201587b19dc0108ddac9498ed97426"
 metafile = true
 
 [[files]]
+file = "mods/streams-reflowing.pw.toml"
+hash = "e55a2c810db11022efc092ab7f2215e23145ee8d2a0bddc60980f9fd04f80d6c"
+metafile = true
+
+[[files]]
 file = "mods/synota_core-1.0.0.jar"
 hash = "0426089c8dbb609f17c7941b0050c5ff26991d1c3160d477b7cca0def2d2f29b"
 
@@ -1163,6 +1251,11 @@ metafile = true
 [[files]]
 file = "mods/terralith.pw.toml"
 hash = "b0978cb7ae7b79c5be89b323ca1bd038f693ff6d11c43dfcbd63953964149af2"
+metafile = true
+
+[[files]]
+file = "mods/terramity.pw.toml"
+hash = "b0f2b37f3451ff8a65a716215402826844f9a1874e79b0ea4202637a4cdd5a6b"
 metafile = true
 
 [[files]]

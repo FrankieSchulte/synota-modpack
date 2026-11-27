@@ -1,6 +1,6 @@
 // priority: 660
-// Phase 3 Magic T2-T3, Dimensional Food & Early Magitech Synergy Bridges
-// Covers: Aether Delight, My Nether's Delight, Botania, Occultism, Malum, Forbidden & Arcanus, Magitech Hybrid Bridges
+// Phase 3 Magic T2-T3, Botania Pre-Nether Bridges, Dimensional Food & Magitech Synergy
+// Covers: Aether Delight, My Nether's Delight, Botania, Occultism, Malum, Forbidden & Arcanus
 
 ServerEvents.tags('item', function (event) {
   // Expand #synota:hearty_meals with curated Phase 3 Aether & Nether Delight meals
@@ -17,7 +17,36 @@ ServerEvents.tags('item', function (event) {
 })
 
 ServerEvents.recipes(function (event) {
-  // 1. Occultism Silver fallback conversion -> canonical Thermal Silver (in case loot yields Occultism silver)
+  // 1. Botania Pre-Nether Tier 2 Bridges (Nether Portal stays sealed until Tier 3!)
+  //    Alternate Fire Rune via Aether Ambrosium + Bricks (keeps vanilla Nether recipe too)
+  event.custom({
+    type: 'botania:runic_altar',
+    ingredients: [
+      { tag: 'botania:mana_dusts' },
+      { tag: 'botania:manasteel_ingots' },
+      { item: 'minecraft:bricks' },
+      { item: 'minecraft:gunpowder' },
+      { item: 'aether:ambrosium_shard' },
+    ],
+    mana: 5200,
+    output: {
+      item: 'botania:rune_fire',
+      count: 2,
+    },
+  }).id('synota:compat/botania_rune_fire_pre_nether')
+
+  //    Alternate Botania Spark via Aether Ambrosium instead of Blaze Powder
+  event.shaped('botania:spark', [
+    ' P ',
+    'ANA',
+    ' P ',
+  ], {
+    P: '#botania:petals',
+    A: 'aether:ambrosium_shard',
+    N: 'minecraft:gold_nugget',
+  }).id('synota:compat/botania_spark_pre_nether')
+
+  // 2. Occultism Silver fallback conversion -> canonical Thermal Silver (in case loot yields Occultism silver)
   event.shapeless('thermal:silver_ingot', ['occultism:silver_ingot'])
     .id('synota:compat/occultism_silver_ingot_to_thermal')
   event.shapeless('thermal:silver_nugget', ['occultism:silver_nugget'])
@@ -25,7 +54,7 @@ ServerEvents.recipes(function (event) {
   event.shapeless('thermal:raw_silver', ['occultism:raw_silver'])
     .id('synota:compat/occultism_raw_silver_to_thermal')
 
-  // 2. Forbidden & Arcanus Anti-Skip: Gate Orb of Temporary Flight behind Tier 3 Nether/Arcane components
+  // 3. Forbidden & Arcanus Anti-Skip: Gate Orb of Temporary Flight behind Tier 3 Nether/Arcane components
   event.remove({ output: 'forbidden_arcanus:orb_of_temporary_flight' })
   event.shaped('forbidden_arcanus:orb_of_temporary_flight', [
     'DAD',
@@ -39,8 +68,7 @@ ServerEvents.recipes(function (event) {
     G: 'minecraft:ghast_tear',
   }).id('synota:compat/fa_orb_of_temporary_flight_tier3')
 
-  // 3. Optional Early Magitech Synergy Bridge (Tier 2 Tech + Magic hybrid efficiency!)
-  //    Botania Manasteel + Thermal Invar + Ars Source Gem -> Signalum Ingot shortcut
+  // 4. Optional Early Magitech Synergy Bridge (Tier 2 Tech + Magic hybrid efficiency!)
   event.shapeless(Item.of('thermal:signalum_ingot', 2), [
     'botania:manasteel_ingot',
     '#forge:ingots/invar',
@@ -48,8 +76,7 @@ ServerEvents.recipes(function (event) {
     'minecraft:redstone',
   ]).id('synota:compat/magitech_early_signalum_bridge')
 
-  // 4. Mid-Game Magitech Synergy Bridge (Tier 3 Tech + Magic hybrid efficiency!)
-  //    Botania Mana Pearl + Ender IO Grains of Infinity + Ars Source Gem -> Vibrant Alloy shortcut
+  // 5. Mid-Game Magitech Synergy Bridge (Tier 3 Tech + Magic hybrid efficiency!)
   event.shapeless(Item.of('enderio:vibrant_alloy_ingot', 2), [
     'botania:mana_pearl',
     'enderio:grains_of_infinity',
