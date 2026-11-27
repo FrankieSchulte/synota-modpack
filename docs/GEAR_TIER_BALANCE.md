@@ -39,10 +39,10 @@
 - **Mekanism Tools:** `mekanismtools:bronze_{helmet,chestplate,leggings,boots}`, `mekanismtools:lapis_lazuli_{helmet,chestplate,leggings,boots}`
 - **Tinkers' Construct:** `tconstruct:plate_{helmet,chestplate,leggings,boots}`
 - **Ars Nouveau:** `ars_nouveau:sorcerer_{hood,robes,leggings,boots}` *(Novice/Tier 1 Mage)*, `ars_nouveau:wixie_hat`
-- **Iron's Spells 'n Spellbooks:** `irons_spellbooks:wandering_magician_{helmet,chestplate,leggings,boots}`, `irons_spellbooks:pumpkin_{helmet,chestplate,leggings,boots}`, `irons_spellbooks:wizard_{hat,helmet,helmet_hat,chestplate,leggings,boots}`, `irons_spellbooks:tarnished_helmet`, `irons_spellbooks:gold_crown`, `irons_spellbooks:speed_boots`
-- **Hexerei:** `hexerei:witch_{helmet,chestplate,boots}`, `hexerei:druid_{helmet,chestplate,leggings,boots}`, `hexerei:scrap_{helmet,chestplate,leggings,boots}`
+- **Iron's Spells 'n Spellbooks:** `irons_spellbooks:wandering_magician_{helmet,chestplate,leggings,boots}`, `irons_spellbooks:pumpkin_{helmet,chestplate,leggings,boots}`, `irons_spellbooks:wizard_{hat,helmet,chestplate,leggings,boots}`, `irons_spellbooks:tarnished_helmet`, `irons_spellbooks:gold_crown`, `irons_spellbooks:speed_boots`
+- **Hexerei:** `hexerei:witch_{helmet,chestplate,boots}`
 - **Weapons of Miracles:** `wom:golden_{chrono,kit,mokassin,monocle}`
-- **Mowzie's Mobs (Tier 1 Boss Drops):** `mowziesmobs:wrought_helmet`, `mowziesmobs:umvuthana_mask`, `mowziesmobs:geomancer_robe`
+- **Mowzie's Mobs (Tier 1 Boss Drops):** `mowziesmobs:wrought_helmet`, `mowziesmobs:geomancer_robe`
 
 ### Tier 1 Weapons
 - **Vanilla:** `minecraft:iron_{sword,axe}`, `minecraft:golden_{sword,axe}`, `minecraft:trident`
@@ -52,8 +52,8 @@
 - **Farmer's Delight:** `farmersdelight:iron_knife`, `farmersdelight:golden_knife`
 - **Tinkers' Construct:** `tconstruct:broad_axe`, `tconstruct:sledge_hammer`, `tconstruct:vein_hammer`, `tconstruct:throwing_axe`, `tconstruct:quartz_shuriken`, `tconstruct:seared_fluid_cannon`, `tconstruct:earth_staff`, `tconstruct:sky_staff`
 - **Ars Nouveau:** `ars_nouveau:enchanters_sword`, `ars_nouveau:enchanters_shield`, `ars_nouveau:spell_bow`, `ars_nouveau:spell_crossbow`, `ars_nouveau:wand`, `ars_nouveau:dominion_wand`
-- **Iron's Spells 'n Spellbooks:** `irons_spellbooks:graybeard_staff`, `irons_spellbooks:artificer_cane`, `irons_spellbooks:blood_staff`, `irons_spellbooks:amethyst_rapier`, `irons_spellbooks:stone_scythe`, `irons_spellbooks:fiery_dagger`, `irons_spellbooks:autoloader_crossbow`
-- **Mowzie's Mobs:** `mowziesmobs:wrought_axe`, `mowziesmobs:ice_crystal`, `mowziesmobs:naga_fang_dagger`, `mowziesmobs:sculptor_staff`, `mowziesmobs:earthrend_gauntlet`, `mowziesmobs:sunblock_staff`
+- **Iron's Spells 'n Spellbooks:** `irons_spellbooks:graybeard_staff`, `irons_spellbooks:artificer_cane`, `irons_spellbooks:blood_staff`, `irons_spellbooks:amethyst_rapier`, `irons_spellbooks:autoloader_crossbow`
+- **Mowzie's Mobs:** `mowziesmobs:wrought_axe`, `mowziesmobs:ice_crystal`, `mowziesmobs:naga_fang_dagger`, `mowziesmobs:sculptor_staff`, `mowziesmobs:earthrend_gauntlet`
 - **Forbidden & Arcanus:** `forbidden_arcanus:iron_blacksmith_gavel`, `forbidden_arcanus:golden_blacksmith_gavel`, `forbidden_arcanus:mystical_dagger`
 - **Terramity (Early Firearms & Swords):** `terramity:basic_pistol`, `terramity:flintlock_pistol`, `terramity:blunderbuss`, `terramity:flare_gun`, `terramity:hero_sword`, `terramity:embedded_sword`
 - **Cataclysm (Early Craft):** `cataclysm:chitin_claw`, `cataclysm:athame`
@@ -71,7 +71,6 @@
 - **Botania:** `botania:manaweave_{helmet,chestplate,leggings,boots}`, `botania:manasteel_{helmet,chestplate,leggings,boots}`
 - **Ars Nouveau & Ars Elemental:** `ars_nouveau:arcanist_{hood,robes,leggings,boots}`, `ars_nouveau:alchemists_crown`, `ars_elemental:fire_{hat,robes,leggings,boots}`, `ars_elemental:aqua_{hat,robes,leggings,boots}`, `ars_elemental:air_{hat,robes,leggings,boots}`, `ars_elemental:earth_{hat,robes,leggings,boots}`
 - **Iron's Spells 'n Spellbooks (Elemental School Robes):** `irons_spellbooks:pyromancer_{helmet,chestplate,leggings,boots}`, `irons_spellbooks:cryomancer_{helmet,chestplate,leggings,boots}`, `irons_spellbooks:electromancer_{helmet,chestplate,leggings,boots}`, `irons_spellbooks:archevoker_{helmet,chestplate,leggings,boots}`, `irons_spellbooks:cultist_{helmet,chestplate,leggings,boots}`, `irons_spellbooks:priest_{helmet,chestplate,leggings,boots}`, `irons_spellbooks:plagued_{helmet,chestplate,leggings,boots}`, `irons_spellbooks:shadowwalker_{helmet,chestplate,leggings,boots}`, `irons_spellbooks:paladin_chestplate`
-- **Hexerei:** `hexerei:orc_{helmet,chestplate,leggings,boots}`
 - **Tinkers' Construct:** `tconstruct:slime_{helmet,leggings,boots}`, `tconstruct:slimy_chestplate`
 - **Weapons of Miracles:** `wom:diamond_{crown,armbracelet,legtopseal,legbottomseal}`, `wom:emerald_{chakra,earrings,tasset,anklebracelet}`
 - **Terramity (Tier 2 Alloys & Gems):** `terramity:dimlite_{helmet,chestplate,leggings,boots}`, `terramity:virentium_armor_{helmet,chestplate,leggings,boots}`, `terramity:cosmilite_armor_{helmet,chestplate,leggings,boots}`, `terramity:sapphire_armor_{helmet,chestplate,leggings,boots}`, `terramity:topaz_armor_{helmet,chestplate,leggings,boots}`, `terramity:conjuror_{helmet,chestplate,leggings,boots}`, `terramity:gobs_gilded_hat_helmet`
@@ -83,16 +82,16 @@
 - **Weapons of Miracles:** `wom:diamond_{greataxe,staff}`, `wom:herrscher`, `wom:gesetz`
 - **Mekanism Tools:** `mekanismtools:diamond_paxel`, `mekanismtools:steel_{sword,axe,paxel}`
 - **Farmer's & Aether Delight:** `farmersdelight:diamond_knife`, `aetherdelight:{holystone,zanite,gravitite,skyjade,stratus,veridium}_knife`
-- **The Aether:** `aether:{skyroot,holystone,zanite,gravitite}_{sword,axe}`, `aether:valkyrie_{axe,lance}`, `aether:phoenix_bow`, `aether:lightning_sword`, `aether:flaming_sword`, `aether:holy_sword`, `aether:vampire_blade`, `aether:pig_slayer`, `aether:candy_cane_sword`, `aether:green_candy_cane_sword`, `aether:hammer_of_kingbdogz`, `aether:lightning_knife`, `aether:{golden,enchanted,poison}_dart_shooter`, `aether:cloud_staff`, `aether:nature_staff`
+- **The Aether:** `aether:{skyroot,holystone,zanite,gravitite}_{sword,axe}`, `aether:valkyrie_{axe,lance}`, `aether:phoenix_bow`, `aether:lightning_sword`, `aether:flaming_sword`, `aether:holy_sword`, `aether:vampire_blade`, `aether:pig_slayer`, `aether:candy_cane_sword`, `aether:hammer_of_kingbdogz`, `aether:lightning_knife`, `aether:{golden,enchanted,poison}_dart_shooter`, `aether:cloud_staff`, `aether:nature_staff`
 - **Deep Aether:** `deep_aether:skyjade_{sword,axe}`, `deep_aether:stratus_{sword,axe}`, `deep_aether:storm_sword`, `deep_aether:storm_bow`
 - **Aether Redux:** `aether_redux:veridium_{sword,axe,dart_shooter}`, `aether_redux:infused_veridium_{sword,axe,dart_shooter}`, `aether_redux:subzero_crossbow`
 - **Botania:** `botania:manasteel_{sword,axe}`, `botania:livingwood_bow`, `botania:mana_gun`, `botania:twig_wand`, `botania:dreamwood_wand`
 - **Ars Nouveau:** `ars_nouveau:splash_flask_cannon`, `ars_nouveau:lingering_flask_cannon`
-- **Iron's Spells 'n Spellbooks:** `irons_spellbooks:ice_staff`, `irons_spellbooks:boreal_blade`, `irons_spellbooks:firebrand`, `irons_spellbooks:keeper_flamberge`, `irons_spellbooks:legionnaire_flamberge`, `irons_spellbooks:decrepit_scythe`, `irons_spellbooks:hither_thither_wand`
+- **Iron's Spells 'n Spellbooks:** `irons_spellbooks:ice_staff`, `irons_spellbooks:boreal_blade`, `irons_spellbooks:keeper_flamberge`, `irons_spellbooks:legionnaire_flamberge`, `irons_spellbooks:decrepit_scythe`, `irons_spellbooks:hither_thither_wand`
 - **Forbidden & Arcanus:** `forbidden_arcanus:diamond_blacksmith_gavel`
-- **Tinkers' Construct:** `tconstruct:minotaur_axe`, `tconstruct:ichor_staff`
+- **Tinkers' Construct:** `tconstruct:ichor_staff`
 - **Cataclysm:** `cataclysm:black_steel_{sword,axe}`, `cataclysm:coral_spear`, `cataclysm:coral_bardiche`, `cataclysm:khopesh`
-- **Terramity (Tier 2 Alloys, Gems & Early-Mid Firearms):** `terramity:dimlite_{sword,axe}`, `terramity:virentium_{sword,axe}`, `terramity:cosmilite_{sword,axe}`, `terramity:sapphire_{sword,axe}`, `terramity:topaz_{sword,axe}`, `terramity:gobs_claymore`, `terramity:icebrand`, `terramity:crescent_moonblade`, `terramity:oversized_sword`, `terramity:diamond_gauntlet`, `terramity:experience_sapping_gauntlet`, `terramity:famine_gauntlet`, `terramity:gravity_gauntlet`, `terramity:basic_rifle`, `terramity:plague_pistol`, `terramity:pump_action_shotgun`, `terramity:sawed_off_shotgun`, `terramity:handcannon`, `terramity:lightning_staff`
+- **Terramity (Tier 2 Alloys, Gems & Early-Mid Firearms):** `terramity:dimlite_{sword,axe}`, `terramity:virentium_{sword,axe}`, `terramity:cosmilite_{sword,axe}`, `terramity:sapphire_{sword,axe}`, `terramity:topaz_{sword,axe}`, `terramity:gobs_claymore`, `terramity:icebrand`, `terramity:crescent_moonblade`, `terramity:diamond_gauntlet`, `terramity:experience_sapping_gauntlet`, `terramity:famine_gauntlet`, `terramity:gravity_gauntlet`, `terramity:basic_rifle`, `terramity:plague_pistol`, `terramity:pump_action_shotgun`, `terramity:sawed_off_shotgun`, `terramity:handcannon`, `terramity:lightning_staff`
 - **Skarrier Mobs:** `skarrier_mobs:resisteel_{sword,axe}`, `skarrier_mobs:blitzblade`, `skarrier_mobs:serraxe`
 
 ---
@@ -103,7 +102,7 @@
 ### Tier 3 Armor Sets
 - **Vanilla:** `minecraft:netherite_{helmet,chestplate,leggings,boots}`
 - **Botania:** `botania:elementium_{helmet,chestplate,leggings,boots}`
-- **Malum:** `malum:soul_hunter_{robe,leggings,boots}`, `malum:soul_stained_steel_{helmet,chestplate,leggings,boots}`, `malum:ancient_cloth_{robe,leggings,boots}`, `malum:ancient_metal_{helmet,chestplate,leggings,boots}`
+- **Malum:** `malum:soul_hunter_{robe,leggings,boots}`, `malum:soul_stained_steel_{helmet,chestplate,leggings,boots}`
 - **Occultism:** `occultism:otherworld_goggles`
 - **Forbidden & Arcanus:** `forbidden_arcanus:mortem_{helmet,chestplate,leggings,boots}`, `forbidden_arcanus:draco_arcanus_{helmet,chestplate,leggings,boots}`
 - **Blood Magic:** `bloodmagic:livinghelmet`, `bloodmagic:livingplate`, `bloodmagic:livingleggings`, `bloodmagic:livingboots`
@@ -112,14 +111,13 @@
 - **Iron's Spells 'n Spellbooks:** `irons_spellbooks:infernal_sorcerer_chestplate`
 - **Ars Nouveau:** `ars_nouveau:battlemage_{hood,robes,leggings,boots}`
 - **Weapons of Miracles:** `wom:netherite_{mask,manicle,belt}`
-- **Enigmatic Legacy:** `enigmaticlegacy:crying_{helmet,chestplate,leggings,boots}`, `enigmaticlegacy:dark_{helmet,chestplate,leggings,boots}`
 - **Terramity (Tier 3 Nether & High-Caliber Sets):** `terramity:ruby_armor_{helmet,chestplate,leggings,boots}`, `terramity:iridium_armor_{helmet,chestplate,leggings,boots}`, `terramity:hellspec_{helmet,chestplate,leggings,boots}`, `terramity:conductite_armor_{chestplate,leggings,boots}`, `terramity:conductite_scouter_helmet`, `terramity:evil_king_armor_{helmet,chestplate,leggings,boots}`
 - **Skarrier Mobs:** `skarrier_mobs:deep_alloy_armor_{helmet,chestplate,leggings,boots}`, `skarrier_mobs:invulnerite_armor_{helmet,chestplate,leggings,boots}`, `skarrier_mobs:crushing_pauldron_chestplate`, `skarrier_mobs:infernal_crown_helmet`
 
 ### Tier 3 Weapons
 - **Vanilla:** `minecraft:netherite_{sword,axe}`
 - **Epic Fight:** `epicfight:netherite_{dagger,greatsword,longsword,spear,tachi}`
-- **Weapons of Miracles:** `wom:netherite_{greataxe,staff,tachi}`, `wom:agony`, `wom:ruine`, `wom:satsujin`, `wom:evil_tachi`, `wom:demon_seal`
+- **Weapons of Miracles:** `wom:netherite_{greataxe,staff}`, `wom:agony`, `wom:ruine`, `wom:satsujin`, `wom:evil_tachi`, `wom:demon_seal`
 - **Mekanism Tools:** `mekanismtools:netherite_paxel`
 - **Farmer's & My Nether's Delight:** `farmersdelight:netherite_knife`, `mynethersdelight:powder_cannon`
 - **Botania:** `botania:elementium_{sword,axe}`, `botania:crystal_bow`, `botania:ender_dagger`, `botania:flare_chakram`, `botania:star_sword`, `botania:thunder_sword`
@@ -130,10 +128,10 @@
 - **Deeper and Darker:** `deeperdarker:resonarium_{sword,axe}`, `deeperdarker:sonorous_staff`
 - **Ender IO:** `enderio:dark_steel_sword`
 - **Tinkers' Construct:** `tconstruct:scorched_fluid_cannon`
-- **Iron's Spells 'n Spellbooks:** `irons_spellbooks:pyrium_staff`, `irons_spellbooks:obsidian_katana`, `irons_spellbooks:spellbreaker`, `irons_spellbooks:dreadsword`
+- **Iron's Spells 'n Spellbooks:** `irons_spellbooks:pyrium_staff`, `irons_spellbooks:spellbreaker`
 - **Cataclysm (Tier 3 Nether Bosses):** `cataclysm:the_incinerator`, `cataclysm:bulwark_of_the_flame`, `cataclysm:infernal_forge`, `cataclysm:brontes`, `cataclysm:cursed_bow`, `cataclysm:ancient_spear`, `cataclysm:wrath_of_the_desert`
 - **Bosses of Mass Destruction:** `bosses_of_mass_destruction:earthdive_spear`
-- **Enigmatic Legacy:** `enigmaticlegacy:crying_{sword,axe}`, `enigmaticlegacy:forbidden_axe`, `enigmaticlegacy:eldritch_pan`
+- **Enigmatic Legacy:** `enigmaticlegacy:forbidden_axe`, `enigmaticlegacy:eldritch_pan`
 - **Terramity (Tier 3 Nether, Heavy Firearms & Boss Blades):** `terramity:ruby_{sword,axe}`, `terramity:iridium_{sword,axe}`, `terramity:hellspec_{sword,axe}`, `terramity:conductite_{sword,axe}`, `terramity:conductite_laser_rifle`, `terramity:duskrok_greatsword`, `terramity:hellrok_gigaton_hammer`, `terramity:hellrok_gauntlet`, `terramity:lava_gauntlet`, `terramity:stratus_storm_ruler`, `terramity:perish_staff`, `terramity:advanced_pistol`, `terramity:suppressed_advanced_pistol`, `terramity:advanced_automatic_rifle`, `terramity:advanced_burst_rifle`, `terramity:elite_rifle`, `terramity:anti_material_rifle`, `terramity:rocket_launcher`, `terramity:railgun`, `terramity:meteor_cannon`, `terramity:moondrill_cannon`
 - **Skarrier Mobs:** `skarrier_mobs:decayerite_{sword,axe}`, `skarrier_mobs:deep_alloy_{sword,axe}`, `skarrier_mobs:invulnerite_{sword,axe}`, `skarrier_mobs:behemoth_blade`, `skarrier_mobs:voracious_blade`
 
