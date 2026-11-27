@@ -1,5 +1,7 @@
 package com.synota.mario64.entity;
 
+import com.synota.mario64.network.Sm64Network;
+import com.synota.mario64.network.Sm64TransitionPacket;
 import com.synota.mario64.registry.ModSounds;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
@@ -41,9 +43,14 @@ public class LaunchCannonEntity extends Entity {
 
     @Override
     protected void defineSynchedData() {
-        // Default barrel aims invitingly up toward the Floating Sky Island (31, 90, 605)!
-        this.entityData.define(DATA_AIM_YAW, -20.0f);
-        this.entityData.define(DATA_AIM_PITCH, -42.0f);
+        // Default barrel aims invitingly up toward the 1:1 Floating Sky Island!
+        this.entityData.define(DATA_AIM_YAW, 178.0f);
+        this.entityData.define(DATA_AIM_PITCH, -38.0f);
+    }
+
+    public void setDefaultAim(float yaw, float pitch) {
+        this.entityData.set(DATA_AIM_YAW, yaw);
+        this.entityData.set(DATA_AIM_PITCH, pitch);
     }
 
     public float getAimYaw() {
@@ -84,15 +91,15 @@ public class LaunchCannonEntity extends Entity {
         Vec3 look = player.getLookAngle().normalize();
         player.stopRiding();
 
-        // Calibrated for MC 1.20.1 player air drag (0.91 horiz, 0.98 vert) so aiming naturally
-        // at the Floating Sky Island (+28.5 horiz, +25 Y) lands cleanly dead-center!
-        double vx = look.x * 3.45;
-        double vy = Math.max(0.95, look.y * 3.45 + 0.45);
-        double vz = look.z * 3.45;
+        // Calibrated for 1:1 Bob-omb Battlefield hill cannon -> Floating Sky Island (delta ~31 horiz, +17 Y)!
+        double vx = look.x * 3.25;
+        double vy = Math.max(0.95, look.y * 3.25 + 0.42);
+        double vz = look.z * 3.25;
         player.teleportTo(this.getX() + look.x * 1.1, this.getY() + 1.55, this.getZ() + look.z * 1.1);
         player.setDeltaMovement(vx, vy, vz);
         player.hurtMarked = true;
         player.resetFallDistance();
+        Sm64Network.sendToPlayer(player, new Sm64TransitionPacket(Sm64TransitionPacket.CANNON_LAUNCH, "", true, vx, vy, vz));
 
         if (this.level() instanceof ServerLevel sl) {
             sl.playSound(null, this.blockPosition(), ModSounds.CANNON_FIRE.get(), SoundSource.BLOCKS, 1.3f, 1.0f);

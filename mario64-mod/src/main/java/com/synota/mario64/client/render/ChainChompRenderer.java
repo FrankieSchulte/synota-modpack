@@ -2,8 +2,10 @@ package com.synota.mario64.client.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
 import com.synota.mario64.Mario64Mod;
 import com.synota.mario64.client.model.ChainChompModel;
+import com.synota.mario64.client.sm64.Sm64LevelMeshRenderer;
 import com.synota.mario64.entity.ChainChompEntity;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -18,8 +20,8 @@ import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
 /**
- * Renders Chain Chomp AND its iconic heavy 3D metallic chain links curving smoothly
- * from its wooden anchor stake to Chain Chomp's rear hitch!
+ * Renders Chain Chomp using the authentic 1996 3D N64 Chain Chomp mesh (with fallback to ChainChompModel)
+ * AND its iconic heavy 3D metallic chain links curving smoothly from its wooden stake!
  */
 public class ChainChompRenderer extends MobRenderer<ChainChompEntity, ChainChompModel> {
     private static final ResourceLocation TEXTURE =
@@ -36,7 +38,22 @@ public class ChainChompRenderer extends MobRenderer<ChainChompEntity, ChainChomp
 
     @Override
     public void render(ChainChompEntity entity, float yaw, float partialTick, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
-        super.render(entity, yaw, partialTick, poseStack, buffer, packedLight);
+        poseStack.pushPose();
+        float bodyYaw = Mth.rotLerp(partialTick, entity.yBodyRotO, entity.yBodyRot);
+        float chompBounce = entity.getJawOpen() * 0.12f;
+        poseStack.translate(0.0, 1.15 + chompBounce, 0.0);
+        poseStack.mulPose(Axis.YP.rotationDegrees(180.0f - bodyYaw));
+        poseStack.mulPose(Axis.XP.rotationDegrees(-entity.getJawOpen() * 14.0f));
+        poseStack.scale(0.88f, 0.88f, 0.88f);
+
+        boolean drewN64 = Sm64LevelMeshRenderer.renderActorMesh(
+                "chain_chomp", poseStack, buffer, packedLight, 1.0f, 1.0f, 1.0f, 1.0f
+        );
+        poseStack.popPose();
+
+        if (!drewN64) {
+            super.render(entity, yaw, partialTick, poseStack, buffer, packedLight);
+        }
 
         if (!entity.isFreed()) {
             renderChainLinks(entity, partialTick, poseStack, buffer, packedLight);
@@ -60,7 +77,6 @@ public class ChainChompRenderer extends MobRenderer<ChainChompEntity, ChainChomp
         float linkSize = 0.21f;
         for (int i = 1; i < links; i++) {
             float t = i / (float) links;
-            // Realistic catenary chain sag when slack, tightening straight when lunging!
             double slack = Math.max(0.0, 5.5 - delta.length());
             double sag = Math.sin(t * Math.PI) * (0.25 + slack * 0.16);
             double lx = delta.x * t;
@@ -76,7 +92,6 @@ public class ChainChompRenderer extends MobRenderer<ChainChompEntity, ChainChomp
 
     private static void emitCube(VertexConsumer vc, Matrix4f mat, Matrix3f norm, float h, int light) {
         int r = 46, g = 50, b = 62, a = 255;
-        // 6 faces of chunky iron link cube
         emitFace(vc, mat, norm, -h, -h,  h,  h, -h,  h,  h,  h,  h, -h,  h,  h,  0,  0,  1, r, g, b, a, light);
         emitFace(vc, mat, norm,  h, -h, -h, -h, -h, -h, -h,  h, -h,  h,  h, -h,  0,  0, -1, r, g, b, a, light);
         emitFace(vc, mat, norm, -h, -h, -h, -h, -h,  h, -h,  h,  h, -h,  h, -h, -1,  0,  0, r, g, b, a, light);

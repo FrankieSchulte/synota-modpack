@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "mario64_dimension:sm64_terrain_proxy",
+    "mario64_dimension:painting_bobomb_portal",
+    "mario64_dimension:castle_painting_portal"
+  ]
+}

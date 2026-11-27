@@ -57,9 +57,9 @@ public class PaintingPortalBlockEntity extends BlockEntity {
         return getBlockState().getBlock() instanceof PaintingPortalBlock p && p.isBobombCourse();
     }
 
-    /** Half-width/height in blocks of the rendered liquid canvas (2.5 -> 5x5 in Lobby, 1.5 -> 3x3 in Overworld). */
+    /** Half-width/height in blocks of the rendered liquid canvas (2.79 -> exact 1:1 614-unit SM64 Bob-omb Painting, 1.5 -> 3x3 in Overworld). */
     public float getCanvasHalfSize() {
-        return isBobombCourse() ? 2.5f : 1.5f;
+        return isBobombCourse() ? 2.79f : 1.5f;
     }
 
     public void addRipple(float u, float v, float strength) {
@@ -92,8 +92,8 @@ public class PaintingPortalBlockEntity extends BlockEntity {
         }
         Direction facing = state.getValue(PaintingPortalBlock.FACING);
         float half = be.getCanvasHalfSize();
-        AABB canvasBox = computePortalAABB(pos, facing, half, 0.72);
-        AABB senseBox = computePortalAABB(pos, facing, half + 0.4f, 2.2);
+        AABB canvasBox = computePortalAABB(pos, facing, half, be.isBobombCourse() ? 1.15 : 0.72);
+        AABB senseBox = computePortalAABB(pos, facing, half + 0.4f, 2.6);
 
         if (level.isClientSide) {
             // Subtle local ripple whenever any player moves close to the liquid painting surface!

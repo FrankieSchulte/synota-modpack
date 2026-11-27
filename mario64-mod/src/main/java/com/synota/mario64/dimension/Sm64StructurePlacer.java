@@ -38,19 +38,20 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * Automatically places the three generated SM64 .nbt structure templates (courtyard, lobby, bobomb_battlefield)
- * into mario64_dimension:mushroom_kingdom on first load (idempotent via Sm64SavedData) and spawns/resets
- * all course entities cleanly.
+ * Automatically places the invisible walkable terrain-proxy .nbt templates & interactive SM64
+ * landmarks (Return Pipes, Liquid Bob-omb Painting, '!' Blocks) for the 1:1 1996 Peach's Castle
+ * Courtyard, Grand Lobby, and Bob-omb Battlefield on first dimension load (idempotent via Sm64SavedData)
+ * and spawns/resets all course entities at their exact 1996 SM64 coordinates!
  */
 public final class Sm64StructurePlacer {
     private static final ResourceLocation LAYOUT_JSON =
             ResourceLocation.fromNamespaceAndPath(Mario64Mod.MOD_ID, "structures/layout.json");
 
-    // Fallback world origins matching generate_sm64_structures.py
+    // Fallback world origins matching compile_sm64_decomp.py
     private static final Map<String, BlockPos> DEFAULT_ORIGINS = Map.of(
-            "courtyard", new BlockPos(-36, 57, -40),
-            "lobby", new BlockPos(-20, 63, 216),
-            "bobomb_battlefield", new BlockPos(-40, 59, 556)
+            "courtyard", new BlockPos(-75, 62, -74),
+            "lobby", new BlockPos(-68, 69, 243),
+            "bobomb_battlefield", new BlockPos(-75, 75, 575)
     );
 
     private Sm64StructurePlacer() {}
@@ -61,27 +62,57 @@ public final class Sm64StructurePlacer {
         }
         configureWorldBorder(level);
         Sm64SavedData data = Sm64SavedData.get(level);
-        if (data.isStructuresPlaced()) {
+        if (data.isStructuresPlaced() && data.getSchemaVersion() >= Sm64SavedData.CURRENT_SCHEMA_VERSION) {
             return;
+        }
+        if (data.isStructuresPlaced() && data.getSchemaVersion() < Sm64SavedData.CURRENT_SCHEMA_VERSION) {
+            Mario64Mod.LOGGER.info("[mario64_dimension] Auto-migrating v1 blocky Mushroom Kingdom world -> v2 1:1 1996 SM64!");
+            clearLegacyV1Regions(level);
         }
         placeAllStructures(level);
         spawnCourtyardEntities(level);
-        spawnBobombCourseEntities(level);
+        resetCourse(level);
         data.setStructuresPlaced(true);
-        Mario64Mod.LOGGER.info("[mario64_dimension] Placed Peach's Castle Courtyard, Grand Lobby, and Bob-omb Battlefield!");
+        data.setSchemaVersion(Sm64SavedData.CURRENT_SCHEMA_VERSION);
+        Mario64Mod.LOGGER.info("[mario64_dimension] Placed 1:1 SM64 Peach's Castle Courtyard, Grand Lobby, and Bob-omb Battlefield!");
     }
 
     public static void forceRebuildStructures(ServerLevel level) {
         configureWorldBorder(level);
+        clearLegacyV1Regions(level);
         placeAllStructures(level);
-        Sm64SavedData.get(level).setStructuresPlaced(true);
+        Sm64SavedData data = Sm64SavedData.get(level);
+        data.setStructuresPlaced(true);
+        data.setSchemaVersion(Sm64SavedData.CURRENT_SCHEMA_VERSION);
+        spawnCourtyardEntities(level);
         resetCourse(level);
+    }
+
+    private static void clearLegacyV1Regions(ServerLevel level) {
+        clearBoxToAir(level, -44, 54, -44, 44, 112, 44);
+        clearBoxToAir(level, -26, 60, 212, 26, 94, 268);
+        clearBoxToAir(level, -46, 56, 552, 46, 116, 652);
+    }
+
+    private static void clearBoxToAir(ServerLevel level, int minX, int minY, int minZ, int maxX, int maxY, int maxZ) {
+        BlockState air = Blocks.AIR.defaultBlockState();
+        BlockPos.MutableBlockPos mpos = new BlockPos.MutableBlockPos();
+        for (int x = minX; x <= maxX; x++) {
+            for (int z = minZ; z <= maxZ; z++) {
+                for (int y = minY; y <= maxY; y++) {
+                    mpos.set(x, y, z);
+                    if (!level.getBlockState(mpos).isAir()) {
+                        level.setBlock(mpos, air, Block.UPDATE_CLIENTS);
+                    }
+                }
+            }
+        }
     }
 
     private static void configureWorldBorder(ServerLevel level) {
         WorldBorder border = level.getWorldBorder();
-        border.setCenter(0.0, 310.0);
-        border.setSize(1024.0);
+        border.setCenter(0.0, 325.0);
+        border.setSize(1200.0);
     }
 
     private static void placeAllStructures(ServerLevel level) {
@@ -101,7 +132,7 @@ public final class Sm64StructurePlacer {
             Vec3i size = template.getSize();
             preloadChunks(level, origin, size);
             template.placeInWorld(level, origin, origin, settings, level.random, Block.UPDATE_CLIENTS);
-            Mario64Mod.LOGGER.info("[mario64_dimension] Placed template '{}' ({}x{}x{}) at {}",
+            Mario64Mod.LOGGER.info("[mario64_dimension] Placed 1:1 proxy template '{}' ({}x{}x{}) at {}",
                     templateId, size.getX(), size.getY(), size.getZ(), origin);
         }
     }
@@ -144,23 +175,24 @@ public final class Sm64StructurePlacer {
     }
 
     public static void spawnCourtyardEntities(ServerLevel level) {
-        // Clear existing courtyard entities cleanly first
-        AABB courtyardBox = new AABB(-48, 50, -48, 48, 120, 48);
+        preloadChunks(level, new BlockPos(-76, 62, -76), new Vec3i(152, 88, 140));
+        AABB courtyardBox = new AABB(-85, 55, -85, 85, 165, 85);
         discardSm64EntitiesIn(level, courtyardBox);
 
-        // Star #6: Secret of the Castle Moat (inside waterfall grotto!)
+        // Star #6: Secret of the Castle Moat (shimmering cleanly beneath the castle moat water!)
         spawnPowerStar(level, Sm64Stars.COURTYARD_MOAT_SECRET, Sm64Dimension.MOAT_SECRET_STAR_POS);
 
-        // Cheerful Yellow Coins along the bridge, garden, and upper balcony!
+        // Classic Yellow Coins guiding players across Peach's Castle bridge & courtyard lawn!
+        Vec3 o = Sm64Dimension.ORIGIN_COURTYARD;
         Vec3[] courtyardCoins = new Vec3[]{
-                new Vec3(0.5, 66.2, -16.0),
-                new Vec3(0.5, 66.4, -13.0),
-                new Vec3(0.5, 66.2, -10.0),
-                new Vec3(-10.5, 65.5, -24.5),
-                new Vec3(10.5, 65.5, -24.5),
-                new Vec3(0.5, 74.6, -5.0),  // Upper castle balcony reward for Triple Jump / Backflip!
-                new Vec3(-3.5, 74.6, -5.0),
-                new Vec3(4.5, 74.6, -5.0)
+                Sm64Dimension.fromSm64(o, -800, 320, 3600),
+                Sm64Dimension.fromSm64(o, -300, 520, 2600),
+                Sm64Dimension.fromSm64(o, 0, 860, 1400),
+                Sm64Dimension.fromSm64(o, 0, 860, 800),
+                Sm64Dimension.fromSm64(o, 0, 860, 200),
+                Sm64Dimension.fromSm64(o, 0, 860, -400),
+                Sm64Dimension.fromSm64(o, -1400, 860, -1400),
+                Sm64Dimension.fromSm64(o, 1400, 860, -1400)
         };
         for (Vec3 c : courtyardCoins) {
             spawnYellowCoin(level, c);
@@ -171,24 +203,18 @@ public final class Sm64StructurePlacer {
         Sm64SavedData data = Sm64SavedData.get(level);
         data.resetCourseProgress();
 
-        // Restore Chain Chomp's wooden stake & iron-bar star gate!
+        // Restore Chain Chomp's 3-block wooden stake at exact 1996 (260, 770, 1920) -> MC (2, 87, 667)!
         BlockPos stake = Sm64Dimension.CHAIN_CHOMP_STAKE_BASE;
         level.setBlockAndUpdate(stake, Blocks.STRIPPED_OAK_LOG.defaultBlockState());
         level.setBlockAndUpdate(stake.above(1), Blocks.STRIPPED_OAK_LOG.defaultBlockState());
         level.setBlockAndUpdate(stake.above(2), Blocks.STRIPPED_OAK_LOG.defaultBlockState());
         level.setBlockAndUpdate(stake.above(3), Blocks.OAK_SLAB.defaultBlockState());
-        for (int y = 66; y <= 69; y++) {
-            for (int z = 593; z <= 597; z++) {
-                level.setBlockAndUpdate(new BlockPos(-26, y, z), Blocks.IRON_BARS.defaultBlockState());
-            }
-        }
 
-        // Reactivate all ! Blocks across Bob-omb Battlefield
+        // Reactivate all 3 exact 1996 '!' Exclamation Blocks across Bob-omb Battlefield!
         BlockPos[] exBlocks = new BlockPos[]{
-                new BlockPos(8, 67, 568),
-                new BlockPos(28, 93, 603),
-                new BlockPos(20, 74, 613),
-                new BlockPos(10, 67, -25)
+                new BlockPos(34, 112, 667),   // Red Wing Cap ! Box on Floating Sky Island
+                new BlockPos(4, 83, 709),     // Yellow ! Box in starting meadow
+                new BlockPos(-61, 92, 630)    // Yellow ! Box on upper ridge
         };
         for (BlockPos bp : exBlocks) {
             BlockState st = level.getBlockState(bp);
@@ -201,13 +227,13 @@ public final class Sm64StructurePlacer {
     }
 
     public static void spawnBobombCourseEntities(ServerLevel level) {
-        // Preload Bob-omb Battlefield chunks before scanning/spawning
-        preloadChunks(level, new BlockPos(-45, 58, 550), new Vec3i(92, 60, 102));
-
-        AABB bbBox = new AABB(-56, 50, 540, 56, 130, 660);
+        preloadChunks(level, new BlockPos(-78, 70, 570), new Vec3i(156, 65, 160));
+        AABB bbBox = new AABB(-92, 60, 560, 92, 155, 740);
         discardSm64EntitiesIn(level, bbBox);
 
-        // 1. King Bob-omb atop Summit Arena!
+        Vec3 o = Sm64Dimension.ORIGIN_BOBOMB;
+
+        // 1. King Bob-omb atop exact 1996 Summit Arena (1636, 4345, -5567)!
         KingBobOmbEntity king = ModEntities.KING_BOB_OMB.get().create(level);
         if (king != null) {
             Vec3 c = Sm64Dimension.SUMMIT_ARENA_CENTER;
@@ -215,26 +241,24 @@ public final class Sm64StructurePlacer {
             level.addFreshEntity(king);
         }
 
-        // 2. Chain Chomp tethered to its wooden stake!
+        // 2. Chain Chomp tethered to its wooden stake at exact 1996 (260, 770, 1920)!
         ChainChompEntity chomp = ModEntities.CHAIN_CHOMP.get().create(level);
         if (chomp != null) {
             chomp.setAnchorPos(Sm64Dimension.CHAIN_CHOMP_STAKE_BASE);
-            chomp.moveTo(-17.0, 66.2, 595.5, 90.0f, 0.0f);
+            Vec3 chompStart = Sm64Dimension.fromSm64(o, 760, 810, 1920);
+            chomp.moveTo(chompStart.x, chompStart.y, chompStart.z, 90.0f, 0.0f);
             level.addFreshEntity(chomp);
         }
 
-        // 3. Interactive Launch Cannon aimed at Floating Sky Island!
-        LaunchCannonEntity cannon = ModEntities.LAUNCH_CANNON.get().create(level);
-        if (cannon != null) {
-            Vec3 cp = Sm64Dimension.LAUNCH_CANNON_POS;
-            cannon.moveTo(cp.x, cp.y, cp.z, -20.0f, 0.0f);
-            level.addFreshEntity(cannon);
-        }
+        // 3. Interactive Launch Cannons at exact 1996 bob/areas/1/macro.inc.c cannon pits!
+        spawnCannon(level, Sm64Dimension.LAUNCH_CANNON_POS, 178.0f, -38.0f);        // Meadow hill cannon -> Sky Island!
+        spawnCannon(level, Sm64Dimension.LAUNCH_CANNON_START_POS, -145.0f, -32.0f); // Starting meadow cannon!
+        spawnCannon(level, Sm64Dimension.LAUNCH_CANNON_ISLAND_POS, 155.0f, -24.0f); // Floating Sky Island cannon!
 
         // 4. Floating Sky Island Power Star (#4)!
         spawnPowerStar(level, Sm64Stars.FLOATING_SKY_ISLAND, Sm64Dimension.SKY_ISLAND_STAR_POS);
 
-        // 5. All 8 Red Coins at classic landmarks!
+        // 5. All 8 EXACT 1996 Red Coins from bob/areas/1/macro.inc.c!
         for (int i = 0; i < Sm64Dimension.BOBOMB_RED_COINS.length; i++) {
             Vec3 rp = Sm64Dimension.BOBOMB_RED_COINS[i];
             CoinEntity red = ModEntities.RED_COIN.get().create(level);
@@ -245,39 +269,37 @@ public final class Sm64StructurePlacer {
             }
         }
 
-        // 6. Yellow Coins across starting meadow, bridge, seesaw, tunnel & spiral trail
+        // 6. Yellow Coins along exact 1996 macro_coin_line_horizontal & landmarks!
         Vec3[] yellowCoins = new Vec3[]{
-                new Vec3(0.5, 65.6, 568.5),
-                new Vec3(0.5, 65.6, 572.5),
-                new Vec3(0.5, 65.6, 576.5),
-                new Vec3(-6.5, 65.6, 573.5),
-                new Vec3(12.5, 65.6, 575.5),
-                new Vec3(14.5, 67.2, 593.5),
-                new Vec3(14.5, 69.2, 597.5),
-                new Vec3(14.5, 70.6, 603.5),
-                new Vec3(14.5, 70.6, 609.5),
-                new Vec3(0.5, 66.8, 605.5),
-                new Vec3(0.5, 66.8, 613.5),
-                new Vec3(29.5, 91.8, 605.5),
-                new Vec3(33.5, 91.8, 603.5),
-                new Vec3(-20.5, 66.5, 624.5),
-                new Vec3(-12.5, 73.5, 639.5),
-                new Vec3(17.5, 77.5, 625.5),
-                new Vec3(12.5, 86.5, 612.5),
-                new Vec3(-6.5, 92.5, 614.5)
+                Sm64Dimension.fromSm64(o, -4800, 60, 6200),
+                Sm64Dimension.fromSm64(o, -3800, 60, 6000),
+                Sm64Dimension.fromSm64(o, -2800, 220, 5800),
+                Sm64Dimension.fromSm64(o, -129, 80, 5668),
+                Sm64Dimension.fromSm64(o, 120, 80, 5668),
+                Sm64Dimension.fromSm64(o, 370, 80, 5668),
+                Sm64Dimension.fromSm64(o, 1230, 830, 3258),
+                Sm64Dimension.fromSm64(o, -6060, 1100, -5340),
+                Sm64Dimension.fromSm64(o, 1851, 2970, -2234),
+                Sm64Dimension.fromSm64(o, 2100, 2970, -2234),
+                Sm64Dimension.fromSm64(o, 4836, 3130, -2707),
+                Sm64Dimension.fromSm64(o, 4600, 3130, -2707),
+                Sm64Dimension.fromSm64(o, 3603, 3710, -7070),
+                Sm64Dimension.fromSm64(o, 4700, 3140, 1500),
+                Sm64Dimension.fromSm64(o, 5100, 3140, 1500)
         };
         for (Vec3 yc : yellowCoins) {
             spawnYellowCoin(level, yc);
         }
 
-        // 7. Goombas patrolling the meadow & hillsides
+        // 7. Goombas at exact 1996 bob/areas/1/macro.inc.c coordinates!
         Vec3[] goombaSpots = new Vec3[]{
-                new Vec3(-8.5, 65.2, 566.5),
-                new Vec3(9.5, 65.2, 573.5),
-                new Vec3(-4.5, 66.2, 596.5),
-                new Vec3(7.5, 66.2, 598.5),
-                new Vec3(21.5, 73.2, 615.5),
-                new Vec3(-16.5, 66.2, 614.5)
+                Sm64Dimension.fromSm64(o, -2713, 190, 5778),
+                Sm64Dimension.fromSm64(o, -342, 435, 5433),
+                Sm64Dimension.fromSm64(o, 3640, 810, 6280),
+                Sm64Dimension.fromSm64(o, 3920, 810, 6100),
+                Sm64Dimension.fromSm64(o, 6060, 915, 2000),
+                Sm64Dimension.fromSm64(o, -6050, 810, 1250),
+                Sm64Dimension.fromSm64(o, -5780, 810, 1250)
         };
         for (Vec3 gp : goombaSpots) {
             GoombaEntity g = ModEntities.GOOMBA.get().create(level);
@@ -287,13 +309,17 @@ public final class Sm64StructurePlacer {
             }
         }
 
-        // 8. Wind-up Bob-ombs patrolling the battlefield & mountain!
+        // 8. Wind-up Bob-ombs at exact 1996 bob/areas/1/macro.inc.c patrol coordinates!
         Vec3[] bobombSpots = new Vec3[]{
-                new Vec3(-14.5, 65.2, 577.5),
-                new Vec3(15.5, 65.2, 581.5),
-                new Vec3(-7.5, 66.2, 601.5),
-                new Vec3(9.5, 66.2, 603.5),
-                new Vec3(16.5, 81.5, 628.5)
+                Sm64Dimension.fromSm64(o, 2350, 795, 3700),
+                Sm64Dimension.fromSm64(o, -1900, 45, 3450),
+                Sm64Dimension.fromSm64(o, -2650, 45, 1750),
+                Sm64Dimension.fromSm64(o, -1400, 45, -950),
+                Sm64Dimension.fromSm64(o, -1750, 45, -2800),
+                Sm64Dimension.fromSm64(o, -3080, 45, -5200),
+                Sm64Dimension.fromSm64(o, -3688, 925, -3813),
+                Sm64Dimension.fromSm64(o, -4629, 1065, -1772),
+                Sm64Dimension.fromSm64(o, 6888, 2045, -5608)
         };
         for (Vec3 bp : bobombSpots) {
             BobOmbEntity b = ModEntities.BOB_OMB.get().create(level);
@@ -301,6 +327,15 @@ public final class Sm64StructurePlacer {
                 b.moveTo(bp.x, bp.y, bp.z, level.random.nextFloat() * 360.0f, 0.0f);
                 level.addFreshEntity(b);
             }
+        }
+    }
+
+    private static void spawnCannon(ServerLevel level, Vec3 pos, float defaultYaw, float defaultPitch) {
+        LaunchCannonEntity cannon = ModEntities.LAUNCH_CANNON.get().create(level);
+        if (cannon != null) {
+            cannon.setDefaultAim(defaultYaw, defaultPitch);
+            cannon.moveTo(pos.x, pos.y, pos.z, defaultYaw, 0.0f);
+            level.addFreshEntity(cannon);
         }
     }
 

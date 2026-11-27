@@ -2,6 +2,7 @@ package com.synota.mario64.movement;
 
 import com.synota.mario64.Mario64Mod;
 import com.synota.mario64.client.ClientSm64State;
+import com.synota.mario64.compat.Retro64Bridge;
 import com.synota.mario64.entity.LaunchCannonEntity;
 import com.synota.mario64.network.Sm64MovePacket;
 import com.synota.mario64.network.Sm64Network;
@@ -58,12 +59,18 @@ public final class Sm64ClientMovementHandler {
         prevJumpDown = jumpDown;
         prevShiftDown = shiftDown;
 
-        // 1. Launch Cannon Fire on Jump press while riding!
+        // 1. Launch Cannon Fire on Jump press while riding! (Works in BOTH Retro64 & pure-Java modes)
         if (player.getVehicle() instanceof LaunchCannonEntity) {
             if (jumpPressed) {
                 Sm64Network.sendToServer(new Sm64MovePacket(Sm64MovePacket.ACTION_CANNON_FIRE, 0, 0, 0));
                 ClientSm64State.triggerMoveBadge("★ CANNON BLAST! ★", 0xFF9F1C);
             }
+            return;
+        }
+
+        // Step aside completely whenever Retro64's native libsm64 Mario is driving physics!
+        if (Retro64Bridge.isRetro64MarioActive()) {
+            resetState();
             return;
         }
 

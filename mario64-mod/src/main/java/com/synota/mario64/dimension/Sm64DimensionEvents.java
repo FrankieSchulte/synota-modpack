@@ -7,6 +7,7 @@ import com.synota.mario64.entity.ChainChompEntity;
 import com.synota.mario64.entity.GoombaEntity;
 import com.synota.mario64.entity.KingBobOmbEntity;
 import com.synota.mario64.movement.Sm64MovementPhysics;
+import com.synota.mario64.network.Sm64Network;
 import com.synota.mario64.network.Sm64TransitionPacket;
 import com.synota.mario64.registry.ModBlocks;
 import com.synota.mario64.registry.ModSounds;
@@ -40,25 +41,25 @@ import java.util.UUID;
 
 /**
  * Core server gameplay events for mario64_dimension:mushroom_kingdom:
- * - Castle front doorway <-> Grand Lobby seamless transition
- * - Sun Carpet gaze-up secret Star (#5)
- * - Lakitu Void Rescue (Y < 10 -> safe return to area warp pad, zero lost gear!)
- * - Rolling boulder hazards along Bob-omb Mountain's upper spiral slope
- * - No fall damage + grief protection + zero vanilla natural mob spawns
+ * - Seamless 1:1 Peach's Castle Front Door <-> Grand Lobby transitions
+ * - Sun Carpet gaze-up secret Star (#5) at exact 1996 Lobby Sun Carpet coordinates
+ * - Lakitu Void Rescue (Y < 42 -> safe return to area warp pad with zero lost gear!)
+ * - Rolling boulder hazards cascading down the 1:1 Bob-omb Mountain slope
+ * - Zero fall damage + grief protection + zero vanilla natural mob spawns
  */
 @Mod.EventBusSubscriber(modid = Mario64Mod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class Sm64DimensionEvents {
     private static final Map<UUID, Integer> SUN_GAZE_TICKS = new HashMap<>();
     private static final Map<UUID, Sm64Dimension.Zone> LAST_ZONE = new HashMap<>();
 
-    // Rolling boulder hazard waypoints descending the upper Bob-omb Mountain spiral!
+    // Rolling boulder hazard waypoints descending the real 1:1 1996 Bob-omb Mountain slope!
     private static final Vec3[] BOULDER_PATH = new Vec3[]{
-            new Vec3(-2.0, 94.5, 612.0),
-            new Vec3(-10.5, 89.5, 614.5),
-            new Vec3(-14.5, 85.0, 624.0),
-            new Vec3(-8.5, 81.0, 635.5),
-            new Vec3(6.5, 78.0, 637.0),
-            new Vec3(17.0, 74.5, 626.0)
+            Sm64Dimension.fromSm64(Sm64Dimension.ORIGIN_BOBOMB, 3603, 3700, -7070),
+            Sm64Dimension.fromSm64(Sm64Dimension.ORIGIN_BOBOMB, 5150, 3050, -6920),
+            Sm64Dimension.fromSm64(Sm64Dimension.ORIGIN_BOBOMB, 6349, 2140, -7066),
+            Sm64Dimension.fromSm64(Sm64Dimension.ORIGIN_BOBOMB, 6888, 2060, -5608),
+            Sm64Dimension.fromSm64(Sm64Dimension.ORIGIN_BOBOMB, 5950, 1780, -4550),
+            Sm64Dimension.fromSm64(Sm64Dimension.ORIGIN_BOBOMB, 4700, 1420, -3400)
     };
     private static int boulderTick = 0;
 
@@ -105,7 +106,6 @@ public final class Sm64DimensionEvents {
     @SubscribeEvent
     public static void onLivingFall(LivingFallEvent event) {
         if (event.getEntity() instanceof Player player && Sm64MovementPhysics.isSm64MovementActive(player)) {
-            // Authentic SM64 fun: ZERO fall damage inside Mushroom Kingdom!
             event.setDamageMultiplier(0.0f);
             event.setCanceled(true);
         }
@@ -120,16 +120,20 @@ public final class Sm64DimensionEvents {
             return;
         }
 
-        // 1. Lakitu Void Rescue! Falling below Y = 10 safely fishes you back to the current area's warp pad!
-        if (player.getY() < 10.0) {
+        // 1. Lakitu Void Rescue! Falling below Y = 42 safely fishes you back to the current area's warp pad!
+        if (player.getY() < 42.0) {
             Sm64Dimension.Zone zone = Sm64Dimension.detectZone(player.getZ());
             player.stopRiding();
             player.setDeltaMovement(Vec3.ZERO);
             player.resetFallDistance();
-            player.teleportTo(level, zone.spawnPos.x, zone.spawnPos.y + 0.5, zone.spawnPos.z, zone.spawnYaw, 0.0f);
+            double tx = zone.spawnPos.x;
+            double ty = zone.spawnPos.y + 0.5;
+            double tz = zone.spawnPos.z;
+            Sm64Network.sendToPlayer(player, new Sm64TransitionPacket(Sm64TransitionPacket.PIPE_CIRCLE, zone.displayName, true, tx, ty, tz));
+            player.teleportTo(level, tx, ty, tz, zone.spawnYaw, 0.0f);
             player.hurtMarked = true;
             level.playSound(null, player.blockPosition(), ModSounds.LAKITU_RESCUE.get(), SoundSource.PLAYERS, 1.0f, 1.0f);
-            level.sendParticles(ParticleTypes.CLOUD, zone.spawnPos.x, zone.spawnPos.y + 0.5, zone.spawnPos.z, 18, 0.5, 0.3, 0.5, 0.05);
+            level.sendParticles(ParticleTypes.CLOUD, tx, ty, tz, 18, 0.5, 0.3, 0.5, 0.05);
             player.displayClientMessage(
                     Component.literal("☁ Lakitu fished you out of the void! Zero lost gear — try a Triple Jump next time!")
                             .withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD),
@@ -138,20 +142,20 @@ public final class Sm64DimensionEvents {
             return;
         }
 
-        // 2. Seamless Castle Front Doorway <-> Grand Lobby walk-through warps!
         double px = player.getX();
         double py = player.getY();
         double pz = player.getZ();
 
-        // Courtyard Front Castle Doorway -> Grand Lobby
-        if (px >= -2.8 && px <= 2.8 && py >= 65.0 && py <= 72.0 && pz >= -1.8 && pz <= 3.0) {
+        // 2. Seamless 1:1 Peach's Castle Front Doorway <-> Grand Lobby walk-through warps!
+        Vec3 frontDoor = Sm64Dimension.COURTYARD_FRONT_DOOR;
+        if (Math.hypot(px - frontDoor.x, pz - frontDoor.z) < 2.8 && Math.abs(py - frontDoor.y) < 3.5) {
             if (Sm64Warper.canWarpNow(player)) {
                 Sm64Warper.warpToZone(player, Sm64Dimension.Zone.LOBBY, Sm64TransitionPacket.DOOR_FADE);
                 return;
             }
         }
-        // Grand Lobby Exit Doorway -> Courtyard Front Steps
-        if (px >= -2.8 && px <= 2.8 && py >= 64.0 && py <= 71.0 && pz >= 215.5 && pz <= 218.7) {
+        Vec3 exitDoor = Sm64Dimension.LOBBY_EXIT_DOOR;
+        if (Math.hypot(px - exitDoor.x, pz - exitDoor.z) < 2.8 && Math.abs(py - exitDoor.y) < 3.5) {
             if (Sm64Warper.canWarpNow(player)) {
                 Sm64Warper.warpToCourtyardFrontSteps(player);
                 return;
@@ -159,11 +163,14 @@ public final class Sm64DimensionEvents {
         }
 
         // 3. Iconic Castle Sun Carpet Secret Star (#5)!
-        // Stand on the glowing Sun Carpet in Grand Lobby and look straight up into the ceiling light!
+        // Stand on the glowing Sun Carpet at exact 1996 Lobby coordinates (-1024, 0, 717) & look up!
+        Vec3 sun = Sm64Dimension.LOBBY_SUN_CARPET;
+        boolean nearLobbySun = Math.hypot(px - sun.x, pz - sun.z) <= 4.0 && Math.abs(py - sun.y) <= 3.5;
         BlockPos under = player.blockPosition().below();
-        boolean onSunCarpet = level.getBlockState(under).getBlock() == ModBlocks.SUN_CARPET.get()
+        boolean onSunCarpetBlock = level.getBlockState(under).getBlock() == ModBlocks.SUN_CARPET.get()
                 || level.getBlockState(player.blockPosition()).getBlock() == ModBlocks.SUN_CARPET.get();
-        if (onSunCarpet && player.getXRot() <= -64.0f) {
+
+        if ((nearLobbySun || onSunCarpetBlock) && player.getXRot() <= -60.0f) {
             int ticks = SUN_GAZE_TICKS.getOrDefault(player.getUUID(), 0) + 1;
             SUN_GAZE_TICKS.put(player.getUUID(), ticks);
             if (ticks % 4 == 0) {
@@ -182,9 +189,10 @@ public final class Sm64DimensionEvents {
                 Sm64SavedData data = Sm64SavedData.get(level);
                 if (!data.isSunCarpetStarSpawned()) {
                     data.setSunCarpetStarSpawned(true);
-                    Sm64StructurePlacer.spawnPowerStar(level, Sm64Stars.CASTLE_SUN_CARPET, Sm64Dimension.SUN_CARPET_STAR_POS);
+                    Vec3 starPos = Sm64Dimension.SUN_CARPET_STAR_POS;
+                    Sm64StructurePlacer.spawnPowerStar(level, Sm64Stars.CASTLE_SUN_CARPET, starPos);
                     level.playSound(null, player.blockPosition(), ModSounds.STAR_SPAWN.get(), SoundSource.MASTER, 1.2f, 1.0f);
-                    level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, 0.5, 67.5, 240.5, 45, 0.7, 0.9, 0.7, 0.22);
+                    level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, starPos.x, starPos.y + 0.5, starPos.z, 45, 0.7, 0.9, 0.7, 0.22);
                     player.sendSystemMessage(
                             Component.literal("★ Secret Discovered! A Power Star descended onto Peach's Castle Sun Carpet!")
                                     .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
@@ -212,19 +220,18 @@ public final class Sm64DimensionEvents {
             return;
         }
 
-        // Rolling Boulder Hazard cascading down Bob-omb Mountain's upper spiral!
-        boulderTick = (boulderTick + 1) % 100;
-        if (boulderTick < 60 && boulderTick % 2 == 0) {
-            float progress = boulderTick / 60.0f;
+        // Rolling Boulder Hazard cascading down Bob-omb Mountain's upper slope!
+        boulderTick = (boulderTick + 1) % 110;
+        if (boulderTick < 72 && boulderTick % 2 == 0) {
+            float progress = boulderTick / 72.0f;
             float scaled = progress * (BOULDER_PATH.length - 1);
             int seg = Math.min(BOULDER_PATH.length - 2, (int) scaled);
             float frac = scaled - seg;
             Vec3 pos = BOULDER_PATH[seg].lerp(BOULDER_PATH[seg + 1], frac);
 
-            // Only emit particles/collision if a player is near Bob-omb Mountain!
             boolean playerNear = false;
             for (ServerPlayer sp : level.players()) {
-                if (sp.distanceToSqr(pos) < 3600.0) {
+                if (sp.distanceToSqr(pos) < 4200.0) {
                     playerNear = true;
                     break;
                 }
@@ -232,20 +239,19 @@ public final class Sm64DimensionEvents {
             if (playerNear) {
                 level.sendParticles(
                         new BlockParticleOption(ParticleTypes.BLOCK, Blocks.COBBLESTONE.defaultBlockState()),
-                        pos.x, pos.y + 0.6, pos.z,
-                        14, 0.45, 0.45, 0.45, 0.08
+                        pos.x, pos.y + 0.7, pos.z,
+                        16, 0.55, 0.55, 0.55, 0.08
                 );
-                level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, pos.x, pos.y + 0.2, pos.z, 2, 0.2, 0.1, 0.2, 0.01);
+                level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, pos.x, pos.y + 0.25, pos.z, 2, 0.25, 0.1, 0.25, 0.01);
                 if (boulderTick % 12 == 0) {
                     level.playSound(null, BlockPos.containing(pos), SoundEvents.STONE_BREAK, SoundSource.AMBIENT, 0.65f, 0.6f);
                 }
 
-                // Knock back players who don't jump over the rolling boulder!
                 for (ServerPlayer sp : level.players()) {
                     if (sp.isCreative() || sp.isSpectator()) {
                         continue;
                     }
-                    if (sp.position().distanceToSqr(pos) < 2.25) {
+                    if (sp.position().distanceToSqr(pos) < 2.6) {
                         Vec3 knock = sp.position().subtract(pos).normalize();
                         sp.hurt(level.damageSources().fallingBlock(sp), 2.0f);
                         sp.setDeltaMovement(knock.x * 0.65, 0.45, knock.z * 0.65);
@@ -287,7 +293,6 @@ public final class Sm64DimensionEvents {
     @SubscribeEvent
     public static void onExplosionDetonate(ExplosionEvent.Detonate event) {
         if (event.getLevel() instanceof ServerLevel sl && Sm64Dimension.isMushroomKingdom(sl)) {
-            // Explosions inside Mushroom Kingdom NEVER break a single block!
             event.getAffectedBlocks().clear();
         }
     }

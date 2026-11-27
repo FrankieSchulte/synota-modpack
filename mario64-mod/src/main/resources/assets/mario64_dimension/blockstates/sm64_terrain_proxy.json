@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "mario64_dimension:block/sm64_terrain_proxy"
+    }
+  }
+}

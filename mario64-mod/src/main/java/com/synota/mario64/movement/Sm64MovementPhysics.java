@@ -95,8 +95,42 @@ public final class Sm64MovementPhysics {
                 level.sendParticles(ParticleTypes.CLOUD, wx, pos.y + 0.7, wz, 12, 0.25, 0.3, 0.25, 0.06);
                 level.sendParticles(ParticleTypes.CRIT, wx, pos.y + 0.7, wz, 8, 0.25, 0.25, 0.25, 0.08);
             }
+            case Sm64MovePacket.ACTION_PUNCH_HIT -> handlePunchOrDiveHit(level, player);
             default -> {
             }
+        }
+    }
+
+    private static void handlePunchOrDiveHit(ServerLevel level, ServerPlayer player) {
+        Vec3 p = player.position();
+        // Trigger any '!' Exclamation Blocks within punch reach!
+        BlockPos center = player.blockPosition();
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dy = 0; dy <= 2; dy++) {
+                for (int dz = -1; dz <= 1; dz++) {
+                    BlockPos bp = center.offset(dx, dy, dz);
+                    BlockState state = level.getBlockState(bp);
+                    if (state.getBlock() instanceof ExclamationBlock) {
+                        ExclamationBlock.triggerBox(level, bp, state, player);
+                    }
+                }
+            }
+        }
+        // Let Retro64 Mario punches/dives/kicks knock Goombas, Bob-ombs, and damage King Bob-omb!
+        AABB strikeBox = player.getBoundingBox().inflate(1.9, 1.1, 1.9);
+        for (GoombaEntity goomba : level.getEntitiesOfClass(GoombaEntity.class, strikeBox)) {
+            goomba.squashBy(player, false);
+        }
+        for (BobOmbEntity bob : level.getEntitiesOfClass(BobOmbEntity.class, strikeBox)) {
+            bob.ignite();
+            Vec3 away = bob.position().subtract(p);
+            if (away.lengthSqr() > 1e-4) {
+                away = away.normalize();
+                bob.setDeltaMovement(away.x * 0.75, 0.42, away.z * 0.75);
+            }
+        }
+        for (KingBobOmbEntity king : level.getEntitiesOfClass(KingBobOmbEntity.class, strikeBox.inflate(0.8))) {
+            king.hurt(level.damageSources().playerAttack(player), 6.0f);
         }
     }
 

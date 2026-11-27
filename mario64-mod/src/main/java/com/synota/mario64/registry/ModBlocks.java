@@ -4,6 +4,7 @@ import com.synota.mario64.Mario64Mod;
 import com.synota.mario64.block.ExclamationBlock;
 import com.synota.mario64.block.PaintingPortalBlock;
 import com.synota.mario64.block.PaintingPortalBlockEntity;
+import com.synota.mario64.block.Sm64TerrainProxyBlock;
 import com.synota.mario64.block.StarDoorBlock;
 import com.synota.mario64.block.SunCarpetBlock;
 import com.synota.mario64.block.WarpPipeBlock;
@@ -60,6 +61,9 @@ public final class ModBlocks {
                     .strength(3.0f, 9.0f)
                     .sound(SoundType.STONE)
                     .lightLevel(s -> 4)));
+
+    public static final RegistryObject<Block> SM64_TERRAIN_PROXY =
+            BLOCKS.register("sm64_terrain_proxy", Sm64TerrainProxyBlock::new);
 
     @SuppressWarnings("ConstantConditions")
     public static final RegistryObject<BlockEntityType<PaintingPortalBlockEntity>> PAINTING_PORTAL_BE =

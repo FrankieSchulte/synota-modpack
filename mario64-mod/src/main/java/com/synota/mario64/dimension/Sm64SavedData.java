@@ -21,7 +21,10 @@ import java.util.UUID;
 public final class Sm64SavedData extends SavedData {
     private static final String DATA_NAME = "mario64_dimension_state";
 
+    public static final int CURRENT_SCHEMA_VERSION = 2;
+
     private boolean structuresPlaced = false;
+    private int schemaVersion = 0;
     private boolean sunCarpetStarSpawned = false;
     private boolean redCoinStarSpawned = false;
     private boolean chainChompFreed = false;
@@ -41,6 +44,15 @@ public final class Sm64SavedData extends SavedData {
 
     public void setStructuresPlaced(boolean placed) {
         this.structuresPlaced = placed;
+        setDirty();
+    }
+
+    public int getSchemaVersion() {
+        return schemaVersion;
+    }
+
+    public void setSchemaVersion(int version) {
+        this.schemaVersion = version;
         setDirty();
     }
 
@@ -127,6 +139,7 @@ public final class Sm64SavedData extends SavedData {
     @Override
     public CompoundTag save(CompoundTag tag) {
         tag.putBoolean("structuresPlaced", structuresPlaced);
+        tag.putInt("schemaVersion", schemaVersion);
         tag.putBoolean("sunCarpetStarSpawned", sunCarpetStarSpawned);
         tag.putBoolean("redCoinStarSpawned", redCoinStarSpawned);
         tag.putBoolean("chainChompFreed", chainChompFreed);
@@ -160,6 +173,7 @@ public final class Sm64SavedData extends SavedData {
     public static Sm64SavedData load(CompoundTag tag) {
         Sm64SavedData data = new Sm64SavedData();
         data.structuresPlaced = tag.getBoolean("structuresPlaced");
+        data.schemaVersion = tag.getInt("schemaVersion");
         data.sunCarpetStarSpawned = tag.getBoolean("sunCarpetStarSpawned");
         data.redCoinStarSpawned = tag.getBoolean("redCoinStarSpawned");
         data.chainChompFreed = tag.getBoolean("chainChompFreed");

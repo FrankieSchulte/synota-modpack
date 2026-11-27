@@ -20,6 +20,7 @@ public record Sm64MovePacket(byte action, float dirX, float dirY, float dirZ) {
     public static final byte ACTION_GROUND_POUND_LAND = 7;
     public static final byte ACTION_WALL_KICK = 8;
     public static final byte ACTION_CANNON_FIRE = 9;
+    public static final byte ACTION_PUNCH_HIT = 10;
 
     public static void encode(Sm64MovePacket msg, FriendlyByteBuf buf) {
         buf.writeByte(msg.action);
