@@ -594,6 +594,8 @@ function synotaResolveBossKillerName(entity, source) {
   return 'a Frontier Party'
 }
 
+global.synotaResolveBossKillerName = synotaResolveBossKillerName
+
 EntityEvents.death(function (event) {
   var entity = event.entity
   var source = event.source

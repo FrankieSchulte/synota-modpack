@@ -17,13 +17,13 @@ StartupEvents.registry('item', event => {
 
   event.create('synota:guild_respec_scroll')
     .displayName('Guild Respec Scroll')
-    .tooltip('§eRight-click to refund all spent Skill Tree points.')
+    .tooltip('§eRight-click to refund all spent Skill Tree points across all 4 tabs.')
     .tooltip('§7Purchasable anytime from the Frontier Guild Market.')
     .maxStackSize(16)
 
   event.create('synota:skill_tome_minor')
     .displayName('Frontier Mastery Tome')
-    .tooltip('§bRight-click to gain +1 Skill Tree Point.')
+    .tooltip('§bRight-click to gain +1 Combat Mastery Point.')
     .tooltip('§7Earned through Quests, Boss milestones & rare Guild Bounties.')
     .glow(true)
     .maxStackSize(16)
@@ -107,7 +107,7 @@ StartupEvents.registry('item', event => {
 
   event.create('synota:skill_tome_major')
     .displayName('Grand Frontier Mastery Tome')
-    .tooltip('§bRight-click to gain +2 Skill Tree Points.')
+    .tooltip('§bRight-click for +2 Combat & +1 Mining/Farming/Exploration Points!')
     .tooltip('§7Earned through Tier 3+ Milestones, Boss Hunts & Grand Bounties.')
     .glow(true)
     .maxStackSize(16)
