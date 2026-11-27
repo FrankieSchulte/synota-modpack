@@ -1,0 +1,18 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": [
+    "minecraft:deep_dark",
+    "minecraft:soul_sand_valley",
+    "minecraft:warped_forest",
+    "deeperdarker:deeplands",
+    "deeperdarker:echoing_forest",
+    "incendium:weeping_valley",
+    "incendium:inverted_forest"
+  ],
+  "spawners": {
+    "type": "terramity:echo_bug",
+    "weight": 20,
+    "minCount": 1,
+    "maxCount": 2
+  }
+}

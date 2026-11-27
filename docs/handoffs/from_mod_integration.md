@@ -575,3 +575,44 @@ Overrode all **17** `skarrier_mobs` `forge:any` spawn modifiers (`pack/kubejs/da
 - Added `pack/mods/ftb-xmod-compat.pw.toml` (`FTB XMod Compat`, modId `ftbxmodcompat`, PID `889915`, FID `6402486`, `ftb-xmod-compat-forge-2.1.3.jar`, `side = "both"`).
 - Verified directly from `ftb-xmod-compat-forge-2.1.3.jar`: provides `FFSSetup` (FTB Filter System ↔ FTB Quests bridge fixing `ftbfiltersystem:item_tag(synota:hearty_meals)` tasks), `KubeJSIntegration` (KubeJS stages ↔ FTB Quests), and `FTBQuestsJEIIntegration`.
 - Verified **0 missing dependencies**, full range compatibility with `ftb-quests-forge 2001.4.22`, `ftb-filter-system 20.0.1`, `ftb-library-forge 2001.2.13`, `kubejs`, and `jei`, and **0 new keybinds**.
+
+---
+
+## 21. Wave 5 Polish, Oh The Biomes We've Gone & Full Biome/Mob Tier Mapping
+
+### A. P0 Launch & First-Join Polish Fixes
+1. **Supplementaries Launch Screen Silenced:** Created `pack/config/supplementaries-client.toml` (`[general]` `no_amendments_screen = true`, `no_optifine_warn_screen = true` — verified directly against `ClientConfigs$General.class` in `supplementaries-1.20-3.1.45-forge.jar`).
+2. **Dusty Decorations First-Join Spam Silenced:** Overrode `pack/kubejs/data/dustydecorations/advancements/welcome_to_dusty_decor.json` preserving exact criteria while setting `"show_toast": false`, `"announce_to_chat": false`, and `"hidden": true`.
+
+### B. Oh The Biomes We've Gone Installed (`+3` Mods → `201` CF Mods + `2` Local)
+| Manifest (`pack/mods/`) | Mod Name | Mod ID | Project ID | File ID | JAR Filename | Side | Version Pin Check |
+| :--- | :--- | :--- | :---: | :---: | :--- | :---: | :--- |
+| `oh-the-biomes-weve-gone.pw.toml` | Oh The Biomes We've Gone | `biomeswevegone` | `1070751` | `9114613` | `Oh-The-Biomes-Weve-Gone-Forge-1.8.2.jar` | `both` | Requires `forge [47.4,)`, `terrablender [3.0.1.7,)` (`3.0.1.10` ✓), `corgilib [4.0.3.2,)` ✓, `ohthetreesyoullgrow [1.7.3,)` ✓, `geckolib [4.4,)` (`4.8.5` ✓) |
+| `oh-the-trees-youll-grow.pw.toml` | Oh The Trees You'll Grow | `ohthetreesyoullgrow` | `962544` | `9467818` | `Oh-The-Trees-Youll-Grow-forge-1.20.1-1.7.4.jar` | `both` | Requires `forge [46,)`, `minecraft [1.20,1.21)` ✓ |
+| `corgilib.pw.toml` | CorgiLib | `corgilib` | `693313` | `9113598` | `Corgilib-Forge-1.20.1-4.0.3.6.jar` | `both` | Requires `forge [46,)`, `minecraft [1.20.1,)` ✓ |
+
+- **Keybind Audit:** Verified **0** new keybinds across `biomeswevegone`, `ohthetreesyoullgrow`, and `corgilib` (`pack/config/defaultoptions/keybindings.txt` remains at **56 bound, 74 unbound, 0 conflicts**).
+- **Entities & Blocks Audit (For Agent 5 `weatherglass.properties` & `entityculling.json`):**
+  - BWG entities (`biomeswevegone:oddion`, `biomeswevegone:man_o_war`, `biomeswevegone:pumpkin_warden`) are all passive/friendly creatures (no boss culling issues; optional to ignore in Entity Culling).
+  - BWG adds **0** custom glass/pane blocks and **0** new ores (no Almost Unified conflicts; `biomeswevegone` can remain in `weatherglass.properties` harmlessly).
+
+### C. 100% Pack-Wide Biome Tier Mapping (`pack/kubejs/data/synota/tags/worldgen/biome/biome_tier_{0..4}.json`)
+Audited and assigned **100% of all 264 verified biomes** across Vanilla (`64`), Terralith (`99`), Oh The Biomes We've Gone (`54`), Deep Aether (`9`), The Aether: Redux (`8`), Incendium (`8`), Aether (`4`), Deeper and Darker (`4`), Ars Elemental (`4`), Nullscape (`3`), Ars Nouveau (`1`), Blood Magic (`1`), Hexerei (`1`), Streams Reflowing (`1`), and Terramity (`1`) — **0 missing, 0 duplicates across tiers**:
+- **`biome_tier_0.json` (92 entries — Peaceful Homestead):** Added **23** peaceful BWG meadows, floral plains, orchards, beaches, savannas & starter woods: `allium_shrubland`, `amaranth_grassland`, `araucaria_savanna`, `aspen_boreal`, `baobab_savanna`, `cika_woods`, `coconino_meadow`, `coniferous_forest`, `enchanted_tangle`, `firecracker_chaparral`, `forgotten_forest`, `lush_stacks`, `maple_taiga`, `orchard`, `overgrowth_woodlands`, `prairie`, `pumpkin_valley`, `rainbow_beach`, `redwood_thicket`, `rose_fields`, `sakura_grove`, `temperate_grove`, `zelkova_forest`.
+- **`biome_tier_1.json` (102 entries — Wild Frontier):** Added **4** `ars_elemental:{blazing,cascading,flashing,flourishing}_forest`, **1** `hexerei:willow_swamp`, and **22** rugged/dark/swamp/desert/badlands/frosted BWG biomes: `atacama_outback`, `bayou`, `black_forest`, `canadian_shield`, `cypress_swamplands`, `cypress_wetlands`, `dacite_ridges`, `dacite_shore`, `ebony_woods`, `fragment_jungle`, `frosted_coniferous_forest`, `frosted_taiga`, `ironwood_gour`, `jacaranda_jungle`, `mojave_desert`, `red_rock_valley`, `rugged_badlands`, `sierra_badlands`, `tropical_rainforest`, `weeping_witch_forest`, `white_mangrove_marshes`, `windswept_desert`.
+- **`biome_tier_2.json` (64 entries — Skyward & Extreme Peaks):** Added **9** `deep_aether:{aerglow_forest,aerlavender_fields,blue_aerglow_forest,cloud,golden_grove,golden_heights,luminescent_forest,mystic_aerglow_forest,yagroot_swamp}`, **8** `aether_redux:{cloudcaps,frosted_forests,gilded_grasslands,gilded_groves,glacial_tundra,skyfields,skyroot_shrublands,the_blight}`, and **9** extreme BWG peak/glacier/wasteland/sky biomes: `basalt_barrera`, `crag_gardens`, `crimson_tundra`, `dead_sea`, `eroded_borealis`, `howling_peaks`, `red_rock_peaks`, `shattered_glacier`, `skyris_vale`.
+- **`biome_tier_3.json` (25 entries — Nether, Deep Dark & Otherside):** Added **4** `deeperdarker:{blooming_caverns,deeplands,echoing_forest,overcast_columns}` alongside Deep Dark, Scorched Caves, Terralith volcanic/mantle biomes, Vanilla Nether, and all 8 Incendium biomes.
+- **`biome_tier_4.json` (11 entries — The End & Endgame Realms):** Added `bloodmagic:none` (`bloodmagic:dungeon` Endless Realm) alongside Vanilla End and all 3 Nullscape biomes.
+
+### D. Complete Cross-Mod Mob-to-Tier & Extended-Biome Spawn Pass
+- **`irons_spellbooks:necromancer`** (`pack/kubejs/data/irons_spellbooks/forge/biome_modifier/necromancer_spawns.json`): Moved out of Tier 0 Homestead into `#minecraft:is_overworld` ∩ (`#synota:biome_tier_1` ∪ `2` ∪ `3`).
+- **`terramity` (All 6 Overworld/Nether/Sculk spawn modifiers updated):** Kept `uvogre` in Tier 2–3; expanded `duskrok` (`#forge:is_desert` / `#minecraft:is_badlands` in Tier 1–3 + Soul/Weeping/Ash Nether — never Tier 0), `hellrok` & `thunker` (`#minecraft:is_nether` incl. Incendium), `megabite` (Warped + Incendium warped/toxic/withered forests), and `echo_bug` (Deep Dark + Deeper & Darker Otherside + Soul/Warped/Incendium).
+- **`skarrier_mobs` (All 17 `forge:any` + 7 JSON-expandable modifiers + Wretch unlock):**
+  - Unlocked **`skarrier_mobs:wretch`** (300 HP post-Wither Tier 3–4 horror) by populating `pack/kubejs/data/skarrier_mobs/tags/worldgen/biome/alcaves_forlornhollows.json` with `minecraft:deep_dark`, `terramity:scorched_caves`, `terralith:cave/mantle_caves`, `deeperdarker:deeplands`, and `deeperdarker:echoing_forest`.
+  - Expanded `blare` (Tier 1–3 caves excl. Deep Dark), `crimlin` & `hellamander` (`#minecraft:is_nether`), `krill` (`#minecraft:is_ocean`), `roe` (`#minecraft:is_end` excl. `the_end`), `serene` (passive birch/aspen forests incl. `terralith:birch_taiga` & `biomeswevegone:aspen_boreal`), and `snap` (`#forge:is_desert` in Tier 1–3).
+- **`thermal:basalz`** (`pack/kubejs/data/thermal/forge/biome_modifier/basalz_spawn_*.json`): Expanded across Incendium volcanic Nether biomes, Terralith/BWG `#forge:is_peak` (Tier 1–3), and Terralith `#forge:is_underground` caves (Tier 1–3 excl. Deep Dark).
+- **Biome Tag Expansions for Modded Worldgen (`"replace": false`):**
+  - `cataclysm`: `koboleton_spawn` + `cursed_pyramid_biomes` (`#forge:is_desert`), `frosted_prison_biomes` (`#forge:is_snowy`), `amethyst_crab_spawn` (Terralith amethyst/crystal biomes), `burning_arena_biomes` (Incendium volcanic/infernal biomes), `ruined_citadel_biomes` (Nullscape outer End biomes).
+  - `bosses_of_mass_destruction`: `collections/cold` (`#forge:is_snowy`), `collections/in_end` (Nullscape outer End biomes).
+  - `naturalist`: `has_mammoth` (`#forge:is_snowy`), `has_desert_scorpion` (`#forge:is_desert`).
+  - `hexerei`: `dark_coven_biomes` & `witch_hut_biomes` (`#forge:is_swamp` + `biomeswevegone:weeping_witch_forest`).

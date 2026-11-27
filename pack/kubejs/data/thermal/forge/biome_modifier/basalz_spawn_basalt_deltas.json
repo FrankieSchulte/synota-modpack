@@ -1,0 +1,15 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": [
+    "minecraft:basalt_deltas",
+    "incendium:volcanic_deltas",
+    "incendium:ash_barrens",
+    "incendium:quartz_flats"
+  ],
+  "spawners": {
+    "type": "thermal:basalz",
+    "maxCount": 4,
+    "minCount": 2,
+    "weight": 50
+  }
+}

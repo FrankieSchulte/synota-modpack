@@ -1,0 +1,5 @@
+[general]
+	#Disables Optifine warn screen
+	no_optifine_warn_screen = true
+	#Disables Amendments suggestion screen
+	no_amendments_screen = true

@@ -337,6 +337,10 @@ file = "config/streamsreflowing.properties"
 hash = "94c8f2ddd1290196a759194e6e4be58d284bc8470da7f751d234b25324c128d2"
 
 [[files]]
+file = "config/supplementaries-client.toml"
+hash = "b9d19b31c4d1a616e68e6118194d219bef6a1a34faf739ff48050c9914c05989"
+
+[[files]]
 file = "config/weatherglass.properties"
 hash = "1a6645c28490aeb7063e8903f247ab6dfdb9bc8c808fa08aa594043ca05693ec"
 
@@ -485,6 +489,14 @@ file = "kubejs/client_scripts/01_jei_cleanup.js"
 hash = "8113aa71cde2412a024566b832ff506db151065cf43a9f5e74313b0783af1e92"
 
 [[files]]
+file = "kubejs/data/bosses_of_mass_destruction/tags/worldgen/biome/collections/cold.json"
+hash = "42e8eef9720741a01c21b091e14d928881b49ecce9649f26f4758cb3804b1e47"
+
+[[files]]
+file = "kubejs/data/bosses_of_mass_destruction/tags/worldgen/biome/collections/in_end.json"
+hash = "9623a7da05b19645a55f092da8376118983112a3c39c62874bc9558620fdbeed"
+
+[[files]]
 file = "kubejs/data/bountiful/bounty_decrees/bountiful/frontier_convergence.json"
 hash = "fb3bffe1eb2f5c9d9dba8f0863e151bf7eb6d76df2ce97d9370706fe723d59d4"
 
@@ -551,6 +563,46 @@ hash = "12a7933390384e83eefa8dfe72d036438d8dc4a70e2ad13e559a8d00675302cc"
 [[files]]
 file = "kubejs/data/bountiful/bounty_pools/bountiful/synota_t5_rews.json"
 hash = "b11fcf06ec33d7331018fb279cbdfb0e721513902e71fbda0e99035eed764d81"
+
+[[files]]
+file = "kubejs/data/cataclysm/tags/worldgen/biome/amethyst_crab_spawn.json"
+hash = "e12515df96448144173109213d81677fe750dd582e0701b2a7089301bd9a8e1d"
+
+[[files]]
+file = "kubejs/data/cataclysm/tags/worldgen/biome/has_structure/burning_arena_biomes.json"
+hash = "c9d7f126a9c231c7e971e159f52408ba028e37219e1a6e8cdd9c0276136526ba"
+
+[[files]]
+file = "kubejs/data/cataclysm/tags/worldgen/biome/has_structure/cursed_pyramid_biomes.json"
+hash = "46e4b606577f2db02d3464612dff8449d6a10c22bdb921040d6d627ee28170c0"
+
+[[files]]
+file = "kubejs/data/cataclysm/tags/worldgen/biome/has_structure/frosted_prison_biomes.json"
+hash = "42e8eef9720741a01c21b091e14d928881b49ecce9649f26f4758cb3804b1e47"
+
+[[files]]
+file = "kubejs/data/cataclysm/tags/worldgen/biome/has_structure/ruined_citadel_biomes.json"
+hash = "9623a7da05b19645a55f092da8376118983112a3c39c62874bc9558620fdbeed"
+
+[[files]]
+file = "kubejs/data/cataclysm/tags/worldgen/biome/koboleton_spawn.json"
+hash = "46e4b606577f2db02d3464612dff8449d6a10c22bdb921040d6d627ee28170c0"
+
+[[files]]
+file = "kubejs/data/dustydecorations/advancements/welcome_to_dusty_decor.json"
+hash = "e85567ce6fbbaafd5bddfe350387383dbb6ba5c346fd40acf86ece233ba98643"
+
+[[files]]
+file = "kubejs/data/hexerei/tags/worldgen/biome/has_structure/dark_coven_biomes.json"
+hash = "b812397e8e0705f66940116d903229e0660b5196e30be9088f4e77447e61cd14"
+
+[[files]]
+file = "kubejs/data/hexerei/tags/worldgen/biome/has_structure/witch_hut_biomes.json"
+hash = "b812397e8e0705f66940116d903229e0660b5196e30be9088f4e77447e61cd14"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/forge/biome_modifier/necromancer_spawns.json"
+hash = "9a9ddc22681ccc8ce73004a6492dfc79c4b01f5f4335b38ee84f5f2c143b4703"
 
 [[files]]
 file = "kubejs/data/lightmanscurrency/loot_tables/loot_addons/boss/tier1.json"
@@ -631,6 +683,14 @@ hash = "a75d5d611e58e3c80bbf0244f82a8a8351c4e8c4aa0f3a1c56da5343aa6d5ae5"
 [[files]]
 file = "kubejs/data/mekanism/forge/biome_modifier/tin.json"
 hash = "a75d5d611e58e3c80bbf0244f82a8a8351c4e8c4aa0f3a1c56da5343aa6d5ae5"
+
+[[files]]
+file = "kubejs/data/naturalist/tags/worldgen/biome/has_desert_scorpion.json"
+hash = "46e4b606577f2db02d3464612dff8449d6a10c22bdb921040d6d627ee28170c0"
+
+[[files]]
+file = "kubejs/data/naturalist/tags/worldgen/biome/has_mammoth.json"
+hash = "42e8eef9720741a01c21b091e14d928881b49ecce9649f26f4758cb3804b1e47"
 
 [[files]]
 file = "kubejs/data/occultism/forge/biome_modifier/add_ore_silver.json"
@@ -1381,6 +1441,10 @@ file = "kubejs/data/shippingbin/trades/wheat.json"
 hash = "b6f86d72bb7f74326928de2dddd98bf2b3cbae5817e9ea90040a1574f2cad551"
 
 [[files]]
+file = "kubejs/data/skarrier_mobs/forge/biome_modifier/blare_biome_modifier.json"
+hash = "1be4608397f1cd1150dd0e808f7b51fc50bbb0cb4b9983ffe116684687595d2f"
+
+[[files]]
 file = "kubejs/data/skarrier_mobs/forge/biome_modifier/bowlder_biome_modifier.json"
 hash = "cb42e4f867dccd0051a7a2c49ff49d1c71a631398bbc10f7d2f986de17c76a72"
 
@@ -1391,6 +1455,10 @@ hash = "b113fea67c1dc3da0ad4fdee4b54a54092d979fe2135d2b432dfe82617b63448"
 [[files]]
 file = "kubejs/data/skarrier_mobs/forge/biome_modifier/colossadon_biome_modifier.json"
 hash = "1d6a8dfc4957684f01e9fda9150f12c55d60566b393ff036f2061d31c74bcbdd"
+
+[[files]]
+file = "kubejs/data/skarrier_mobs/forge/biome_modifier/crimlin_biome_modifier.json"
+hash = "72f6bda9407378530be275782aea7ef61d320efc88bd806a53c5b81481623495"
 
 [[files]]
 file = "kubejs/data/skarrier_mobs/forge/biome_modifier/dragger_biome_modifier.json"
@@ -1421,12 +1489,32 @@ file = "kubejs/data/skarrier_mobs/forge/biome_modifier/gorger_biome_modifier.jso
 hash = "06034559c3b37eaec0342ce22e8b98c8b0d70a0ebb92a5e2f5fd8906aa26d25d"
 
 [[files]]
+file = "kubejs/data/skarrier_mobs/forge/biome_modifier/hellamander_biome_modifier.json"
+hash = "d0f5098feb79cbe75beb0a3f130acf3b9aa38ff54248fd7deca007c352471b39"
+
+[[files]]
+file = "kubejs/data/skarrier_mobs/forge/biome_modifier/krill_biome_modifier.json"
+hash = "70f04f5a5ff604c225f6e249686c53df9c1d1e62d596d41db39f4e848c4143f1"
+
+[[files]]
+file = "kubejs/data/skarrier_mobs/forge/biome_modifier/roe_biome_modifier.json"
+hash = "5497b4ee40afff68fa9284cbb0ec36136b25a769ec28138443e215409f5e2a64"
+
+[[files]]
+file = "kubejs/data/skarrier_mobs/forge/biome_modifier/serene_biome_modifier.json"
+hash = "7f70bc54b32213a746be65ad809475fd39ba455beb7282b72c9c67f6bcdd0ac9"
+
+[[files]]
 file = "kubejs/data/skarrier_mobs/forge/biome_modifier/slither_matriarch_biome_modifier.json"
 hash = "a2bfacd176672befcbd1162ba29e5f1e306e3c80e1156e741dffa716c2694bbe"
 
 [[files]]
 file = "kubejs/data/skarrier_mobs/forge/biome_modifier/slither_spawner_dummy_biome_modifier.json"
 hash = "be97dd3a2aacfbede9bf996979ea508a470983a11e93ca803a97676d79b9c2ad"
+
+[[files]]
+file = "kubejs/data/skarrier_mobs/forge/biome_modifier/snap_biome_modifier.json"
+hash = "d106199a0aded1d685a1a56dfb34860421db477209df2e3a8a567b0dff17515a"
 
 [[files]]
 file = "kubejs/data/skarrier_mobs/forge/biome_modifier/vicemaw_biome_modifier.json"
@@ -1449,6 +1537,10 @@ file = "kubejs/data/skarrier_mobs/forge/biome_modifier/wrought_biome_modifier.js
 hash = "6100968fc8f89ecfc8f46a78dc1a71a9f13d8fdef5cebebac92dc4eed30d82f6"
 
 [[files]]
+file = "kubejs/data/skarrier_mobs/tags/worldgen/biome/alcaves_forlornhollows.json"
+hash = "72231cc32f9655962b78b5bdb9559f7e58238f37002916925fc0994beb227714"
+
+[[files]]
 file = "kubejs/data/synota/forge/biome_modifier/bonus_ores_tier_1.json"
 hash = "35a4a183ee2402d083d532888fe11c5a1d5192cacd91c2869f3d7f59d1c6f08b"
 
@@ -1462,23 +1554,23 @@ hash = "e2a8fd7194338d39920473371435d453b8c382dda87d5cd3d94c0fc2e3dd5c31"
 
 [[files]]
 file = "kubejs/data/synota/tags/worldgen/biome/biome_tier_0.json"
-hash = "26916939359392023e249e51a1e2303cd53ce9d92ba6ed0842e8b4a10fd4f61e"
+hash = "c9b96aeace7accb441c1a7b0f7f71c29dff5784df6a7a4e0f822197b19059f5a"
 
 [[files]]
 file = "kubejs/data/synota/tags/worldgen/biome/biome_tier_1.json"
-hash = "cab7d75b280aaa37902f91b2020a566e643a3985b6a8b92f7959a7744cbf4286"
+hash = "70b64db888191cbd9583849947f560e6a51f34a00efb48c2cc227c49a5f659cd"
 
 [[files]]
 file = "kubejs/data/synota/tags/worldgen/biome/biome_tier_2.json"
-hash = "caf0cc942fcf0bcda3c17ac8c47e56e693da930d67477e64bfced9c5fce2d179"
+hash = "ce36252afc0f2114d5102a2c1ca71fbbebf3b47f9be93f95847b0d7595f82c09"
 
 [[files]]
 file = "kubejs/data/synota/tags/worldgen/biome/biome_tier_3.json"
-hash = "65ba792bf2a469b16a186e3a13e0f9bedab3d8f0d59838404bcc0bdbe31bc53d"
+hash = "b0246e9c23dc5523c4e3f8626c585d265e7eb39461f1201e53f6448861bd7dcf"
 
 [[files]]
 file = "kubejs/data/synota/tags/worldgen/biome/biome_tier_4.json"
-hash = "01ec62827904cdaa9f121db10a6b9e0cf35f8d424d5abf1b66af9e0222e1a6f7"
+hash = "92d2f668690bf0b21376cd1b2faf6fc0cdbbe30c5fc2ef303f21e1c5fc0ab17e"
 
 [[files]]
 file = "kubejs/data/synota/worldgen/configured_feature/bonus_diamond_ore.json"
@@ -1637,8 +1729,40 @@ file = "kubejs/data/terralith/functions/toast.mcfunction"
 hash = "a7bc4778d05953f811ee25e767013580ab48224f29ddffe2d1874d53648c519f"
 
 [[files]]
+file = "kubejs/data/terramity/forge/biome_modifier/duskrok_biome_modifier.json"
+hash = "13cbb77575b207487fb048ea66db1a4e9dbcfd05c62b89458f211922fe29163d"
+
+[[files]]
+file = "kubejs/data/terramity/forge/biome_modifier/echo_bug_biome_modifier.json"
+hash = "17fcb8626f11c30d5a36fa753fad8b3247ca41176c54a6834654536ba48b0e41"
+
+[[files]]
+file = "kubejs/data/terramity/forge/biome_modifier/hellrok_biome_modifier.json"
+hash = "6ef2619c18ece76f83aa51be2fa65411e015fccc155917d547ac9503fdf9af19"
+
+[[files]]
+file = "kubejs/data/terramity/forge/biome_modifier/megabite_biome_modifier.json"
+hash = "be0a6702acb6615602eb9e211705f06f2f9cd8fd99268dc525843e22b809d0a5"
+
+[[files]]
+file = "kubejs/data/terramity/forge/biome_modifier/thunker_biome_modifier.json"
+hash = "a983e90fbe656188e237cd1500fbf98290827035e1135da38c04b481793ea87e"
+
+[[files]]
 file = "kubejs/data/terramity/forge/biome_modifier/uvogre_biome_modifier.json"
 hash = "f5d780c9c68dcdb6047448c8b0e3b21c1ab4beb27519912b65329b8fd116c0b7"
+
+[[files]]
+file = "kubejs/data/thermal/forge/biome_modifier/basalz_spawn_basalt_deltas.json"
+hash = "0414557c192bb9056e4fa3d0b685bd00bac6b03633abb2285106df72a517c6c0"
+
+[[files]]
+file = "kubejs/data/thermal/forge/biome_modifier/basalz_spawn_caves.json"
+hash = "1a59609de079614cdd30621a293166ab22bdd612e47e1e1e5df033771a2f41ee"
+
+[[files]]
+file = "kubejs/data/thermal/forge/biome_modifier/basalz_spawn_peaks.json"
+hash = "c3513fc707d091780a7315cc79e239bffbc049c6a1509ac4b84c6005baf78ea1"
 
 [[files]]
 file = "kubejs/server_scripts/00_stage_constants.js"
@@ -1923,6 +2047,11 @@ metafile = true
 [[files]]
 file = "mods/cool-rain-reforged.pw.toml"
 hash = "7b0347cd13db646a253d7b50dc5a29f565661b0726da729d26963b928caf714c"
+metafile = true
+
+[[files]]
+file = "mods/corgilib.pw.toml"
+hash = "aee69b2371df6a915ddf731db3a84065f05c754b66a18416f55522067103244d"
 metafile = true
 
 [[files]]
@@ -2363,6 +2492,16 @@ metafile = true
 [[files]]
 file = "mods/oculus.pw.toml"
 hash = "200f79b635a087841698c85ac7028f0a1fac2cc4ffae1d59ff3f07a94abfe70e"
+metafile = true
+
+[[files]]
+file = "mods/oh-the-biomes-weve-gone.pw.toml"
+hash = "50b73d93c38d5462894228d3b8b2f6dc1a579af6705465654ad0334497226594"
+metafile = true
+
+[[files]]
+file = "mods/oh-the-trees-youll-grow.pw.toml"
+hash = "51c0cf9be90b52c3021aa48a2d0ba0ad7e4e55ec5a56b60dad0ab7274e37ee8a"
 metafile = true
 
 [[files]]

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:is_swamp",
+    {
+      "id": "biomeswevegone:weeping_witch_forest",
+      "required": false
+    }
+  ]
+}
