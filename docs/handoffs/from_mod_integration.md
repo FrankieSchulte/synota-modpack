@@ -554,9 +554,15 @@ Every conflict flagged in `wave3_bug_triage.md` plus all Wave 2 client & Phase 4
 - *(Depends on Agent 3's `pack/kubejs/data/synota/tags/worldgen/biome/biome_tier_{0,1,2,3,4}.json` once merged on `main`!)*
 
 ### B. Tier-Gated Scary Mob Spawns (Keeping `#synota:biome_tier_0` Homestead Safe!)
-Overrode all **17** `skarrier_mobs` `forge:any` spawn modifiers (`pack/kubejs/data/skarrier_mobs/forge/biome_modifier/`) and `terramity/uvogre_biome_modifier.json` (`pack/kubejs/data/terramity/forge/biome_modifier/`), intersecting with `#minecraft:is_overworld` so Nether/Aether/End mobs remain strictly native:
-- **Mild-to-Mid Horrors (`#minecraft:is_overworld` ∩ (`#synota:biome_tier_1` ∪ `#synota:biome_tier_2`)):** `bowlder`, `dragger`, `eater`, `freeze`, `frost`, `gadlisk`, `glowin`, `gorger`, `wretch`
-- **Heavy & Apex Horrors (`#minecraft:is_overworld` ∩ (`#synota:biome_tier_2` ∪ `#synota:biome_tier_3`)):** `breacher`, `colossadon`, `slither_matriarch`, `slither_spawner_dummy`, `vicemaw`, `viruleon`, `voidrake`, `wrought`, and `terramity:uvogre`
+Overrode all **17** `skarrier_mobs` `forge:any` spawn modifiers (`pack/kubejs/data/skarrier_mobs/forge/biome_modifier/`) and `terramity/uvogre_biome_modifier.json` (`pack/kubejs/data/terramity/forge/biome_modifier/`), verified against each mob's Java `*NaturalEntitySpawningConditionProcedure` bytecode:
+- **Tier 1–2 Overworld (`#minecraft:is_overworld` ∩ (`#synota:biome_tier_1` ∪ `#synota:biome_tier_2`)):** `dragger` *(20 HP)*, `eater` *(20 HP, Y 0–40)*, `frost` *(10 HP, `ice_spikes`)*, `gadlisk` *(30 HP, `swamp`)*, `glowin` *(10 HP, `dark_forest`)*, `slither_spawner_dummy` *(5 HP slithers, `swamp`/`mangrove_swamp`)*, `slither_matriarch` *(40 HP, `mangrove_swamp`)*
+- **Tier 2–3 Overworld (`#minecraft:is_overworld` ∩ (`#synota:biome_tier_2` ∪ `#synota:biome_tier_3`)):** `bowlder` *(60 HP, post-Wither)*, `breacher` *(40 HP, block-breaking)*, `gorger` *(100 HP, post-Wither)*, `vicemaw` *(60 HP, oceans/deep aquifers)*, `wrought` *(120 HP, Y < 0)*, and `terramity:uvogre` *(200 HP)*
+- **Tier 1–3 Overworld (`#minecraft:is_overworld` ∩ (`#synota:biome_tier_1` ∪ `#synota:biome_tier_2` ∪ `#synota:biome_tier_3`)):** `freeze` *(40 HP, `ice_spikes` + post-Wither `frozen_peaks`/`snowy_slopes`)* and `viruleon` *(100 HP, post-Wither underground in `desert`/`*badlands`)* — ensures none of their Java-hardcoded vanilla biomes get clipped while keeping Tier 0 excluded
+- **Tier 3–4 Endgame (`#synota:biome_tier_3` ∪ `#synota:biome_tier_4`):** `wretch` *(300 HP, post-Wither; Java requires `#skarrier_mobs:alcaves_forlornhollows`)* and `colossadon` *(800 HP, Antarchy compat-only)*
+- **Tier 4 End (`#minecraft:is_end` ∩ `#synota:biome_tier_4`):** `voidrake` *(120 HP, `end_barrens`/`end_highlands`)*
+- **Upstream `skarrier_mobs 1.1.3` Bytecode Caveats (For Agent 1 / Follow-up):**
+  - `Voidrake` & `Gadlisk` check `WorldVariables.DragonDefeated == true`, which has **no setter class** anywhere in `skarrier_mobs-1.1.3-forge-1.20.1.jar` (and `VoidrakeNaturalEntitySpawningConditionProcedure` has an inverted `List.isEmpty()` branch `ifne` instead of `ifeq`).
+  - `Wretch` checks `#skarrier_mobs:alcaves_forlornhollows` (defaults only to `alexscaves:forlorn_hollows`, absent in pack — can be unlocked for Tier 3–4 caves/Otherside by populating that biome tag).
 - **Tier 0 (`#synota:biome_tier_0`):** Zero `skarrier_mobs` `forge:any` horrors or `terramity:uvogre` spawn in Homestead starter biomes!
 
 ### C. Full-Pack Loot Audit Upstream Config Fixes

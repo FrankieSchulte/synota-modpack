@@ -1182,7 +1182,7 @@ hash = "b6f86d72bb7f74326928de2dddd98bf2b3cbae5817e9ea90040a1574f2cad551"
 
 [[files]]
 file = "kubejs/data/skarrier_mobs/forge/biome_modifier/bowlder_biome_modifier.json"
-hash = "ac828fe2e0f9472c0d1004ec1c52a7009861b56f5f1cf3f650bf4af7e2eeb1ed"
+hash = "cb42e4f867dccd0051a7a2c49ff49d1c71a631398bbc10f7d2f986de17c76a72"
 
 [[files]]
 file = "kubejs/data/skarrier_mobs/forge/biome_modifier/breacher_biome_modifier.json"
@@ -1190,7 +1190,7 @@ hash = "b113fea67c1dc3da0ad4fdee4b54a54092d979fe2135d2b432dfe82617b63448"
 
 [[files]]
 file = "kubejs/data/skarrier_mobs/forge/biome_modifier/colossadon_biome_modifier.json"
-hash = "fa5d8e87639cd4e0500dd0f1f2d552212d9210faa9547916bd19b88baca1d6f8"
+hash = "1d6a8dfc4957684f01e9fda9150f12c55d60566b393ff036f2061d31c74bcbdd"
 
 [[files]]
 file = "kubejs/data/skarrier_mobs/forge/biome_modifier/dragger_biome_modifier.json"
@@ -1202,7 +1202,7 @@ hash = "1bb6e91ae5e7a4c70a73f45830021f6e7de0627f192fa6e5711cf4164bce1f08"
 
 [[files]]
 file = "kubejs/data/skarrier_mobs/forge/biome_modifier/freeze_biome_modifier.json"
-hash = "94ba6efbd7ee35938c9b552c06b91a4f3b2c131354d1ef8e1755ab24bf237b28"
+hash = "6e21da2c97533c01c2e66eacb6336c6b41246bdd88982577ced3493839bef846"
 
 [[files]]
 file = "kubejs/data/skarrier_mobs/forge/biome_modifier/frost_biome_modifier.json"
@@ -1218,15 +1218,15 @@ hash = "23d44cf71ad05a8b68054a3a829dabecc45b2b48f4c151959ae7381ebf138104"
 
 [[files]]
 file = "kubejs/data/skarrier_mobs/forge/biome_modifier/gorger_biome_modifier.json"
-hash = "84b970044f4800dc6ca42304624ce6afb0a8d823d854efda20991892fca43710"
+hash = "06034559c3b37eaec0342ce22e8b98c8b0d70a0ebb92a5e2f5fd8906aa26d25d"
 
 [[files]]
 file = "kubejs/data/skarrier_mobs/forge/biome_modifier/slither_matriarch_biome_modifier.json"
-hash = "a69c6cc541f4673a9d4d5c242cf690deb4e0200dcc3c82ab823efe8acbbd2594"
+hash = "a2bfacd176672befcbd1162ba29e5f1e306e3c80e1156e741dffa716c2694bbe"
 
 [[files]]
 file = "kubejs/data/skarrier_mobs/forge/biome_modifier/slither_spawner_dummy_biome_modifier.json"
-hash = "1a2d8003562b94cbdafed3474e63eeca22b5f19ad2f165a8fd40df2548a986c7"
+hash = "be97dd3a2aacfbede9bf996979ea508a470983a11e93ca803a97676d79b9c2ad"
 
 [[files]]
 file = "kubejs/data/skarrier_mobs/forge/biome_modifier/vicemaw_biome_modifier.json"
@@ -1234,15 +1234,15 @@ hash = "bc7043d87538902537e4bed19b89271af627ca98af52a39ed5203072111dac0e"
 
 [[files]]
 file = "kubejs/data/skarrier_mobs/forge/biome_modifier/viruleon_biome_modifier.json"
-hash = "1dc2044464a2fdd1ec70a73d18fbe808d3b4ca2c9b3eb0f8b2527db0e2366179"
+hash = "550efded381ed2933c1794bbef28e9b0e0c5158d6695295da38cf41a446c3286"
 
 [[files]]
 file = "kubejs/data/skarrier_mobs/forge/biome_modifier/voidrake_biome_modifier.json"
-hash = "4ca139bcd825e653acfeda0da78fb19a304d517f932d95c9ccfc15704ce883fc"
+hash = "aaac674d85869c27529077b2e9cdbe19685158bdd5fb9bb780150d9c0448c36b"
 
 [[files]]
 file = "kubejs/data/skarrier_mobs/forge/biome_modifier/wretch_biome_modifier.json"
-hash = "f924bf4c096fe7d7b9c3020aab2cc635b355c62b1d23fce65a3fcfc8ddc208a8"
+hash = "cbf307a077cd7263e6c93f2440d2c969e230f5eb94e8364bd9a0e7065beed035"
 
 [[files]]
 file = "kubejs/data/skarrier_mobs/forge/biome_modifier/wrought_biome_modifier.json"
