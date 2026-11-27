@@ -30,10 +30,18 @@ public final class SynotaConfig {
         BOTTOM_RIGHT
     }
 
+    public enum CoinHudMode {
+        AUTO,
+        ALWAYS,
+        OFF
+    }
+
     public static final class Client {
         public final ForgeConfigSpec.BooleanValue enableBiomeBanners;
         public final ForgeConfigSpec.BooleanValue enableMilestoneFanfare;
         public final ForgeConfigSpec.BooleanValue enableTierCrestHud;
+        public final ForgeConfigSpec.BooleanValue enableGuildSummaryDrawer;
+        public final ForgeConfigSpec.EnumValue<CoinHudMode> coinHudMode;
         public final ForgeConfigSpec.BooleanValue enableToasts;
         public final ForgeConfigSpec.BooleanValue enableLockedItemHud;
         public final ForgeConfigSpec.BooleanValue suppressDuplicateLockChat;
@@ -61,6 +69,12 @@ public final class SynotaConfig {
             enableTierCrestHud = builder
                     .comment("Show the compact Frontier Guild Tier Crest medallion (with Tech/Magic pips and danger indicator) on screen.")
                     .define("enableTierCrestHud", true);
+            enableGuildSummaryDrawer = builder
+                    .comment("Show the expandable Frontier Guild Summary Drawer on Pause Screen and when hovering the Tier Crest in Inventory/Container screens (zero extra keybinds).")
+                    .define("enableGuildSummaryDrawer", true);
+            coinHudMode = builder
+                    .comment("Display mode for the live Terraria Coin HUD counter (AUTO = fades in for 5.5s on coin changes & always shows in Inventory/Market screens; ALWAYS = persistent; OFF = disabled).")
+                    .defineEnum("coinHudMode", CoinHudMode.AUTO);
             enableToasts = builder
                     .comment("Show animated slide-in Frontier Guild notification toast cards.")
                     .define("enableToasts", true);
@@ -125,6 +139,10 @@ public final class SynotaConfig {
 
         public final ForgeConfigSpec.BooleanValue enableLockedOreBreakFeedback;
         public final ForgeConfigSpec.IntValue lockedOreHintCooldownSeconds;
+        public final ForgeConfigSpec.BooleanValue enableStructureDiscoveryBanners;
+
+        public final ForgeConfigSpec.BooleanValue enableCoopDownedAlerts;
+        public final ForgeConfigSpec.IntValue coopDownedAlertRadius;
 
         public final ForgeConfigSpec.ConfigValue<List<? extends String>> customBiomeTierOverrides;
 
@@ -172,6 +190,18 @@ public final class SynotaConfig {
             lockedOreHintCooldownSeconds = builder
                     .comment("Minimum seconds between disguised locked-ore break hints per player & tier.")
                     .defineInRange("lockedOreHintCooldownSeconds", 45, 5, 300);
+            enableStructureDiscoveryBanners = builder
+                    .comment("Show a one-time Valheim-style discovery banner when a player first enters a major boss citadel or signature landmark.")
+                    .define("enableStructureDiscoveryBanners", true);
+            builder.pop();
+
+            builder.push("coop");
+            enableCoopDownedAlerts = builder
+                    .comment("Alert nearby teammates with a directional HUD toast when a player goes downed via PlayerRevive.")
+                    .define("enableCoopDownedAlerts", true);
+            coopDownedAlertRadius = builder
+                    .comment("Maximum block radius in the same dimension to alert teammates when a player is downed (0 = entire dimension).")
+                    .defineInRange("coopDownedAlertRadius", 256, 0, 2048);
             builder.pop();
 
             builder.push("biome_tiers");

@@ -11,6 +11,7 @@ import com.synota.core.network.ShowBannerPacket;
 import com.synota.core.network.ShowToastPacket;
 import com.synota.core.network.SynotaNetwork;
 import com.synota.core.progression.BiomeTierResolver;
+import com.synota.core.progression.ConvergenceRitualHandler;
 import com.synota.core.progression.FrontierTier;
 import com.synota.core.progression.ProgressionSyncHandler;
 import net.minecraft.commands.CommandSourceStack;
@@ -40,7 +41,7 @@ public final class SynotaCommands {
     private static final SuggestionProvider<CommandSourceStack> TOAST_KIND_SUGGESTIONS =
             (ctx, builder) -> SharedSuggestionProvider.suggest(List.of("info", "unlock", "locked", "death"), builder);
     private static final SuggestionProvider<CommandSourceStack> PREVIEW_MODE_SUGGESTIONS =
-            (ctx, builder) -> SharedSuggestionProvider.suggest(List.of("all", "biome", "milestone", "boss", "danger", "toast", "locked", "death"), builder);
+            (ctx, builder) -> SharedSuggestionProvider.suggest(List.of("all", "biome", "milestone", "boss", "danger", "toast", "locked", "death", "convergence"), builder);
 
     private SynotaCommands() {}
 
@@ -141,7 +142,30 @@ public final class SynotaCommands {
                                         )
                                 )
                         )
-                        // /synota preview [all|biome|milestone|boss|danger|toast|locked|death]
+                        // /synota convergence <player> [Title | Subtitle] — trigger Tier V Magitech Convergence in-world spectacle
+                        .then(Commands.literal("convergence")
+                                .then(Commands.argument("player", EntityArgument.player())
+                                        .executes(ctx -> {
+                                            ServerPlayer target = EntityArgument.getPlayer(ctx, "player");
+                                            ConvergenceRitualHandler.startRitual(
+                                                    target,
+                                                    "MAGITECH CONVERGENCE",
+                                                    "Tech & Magic united by " + target.getScoreboardName() + " · Tier V Awakens",
+                                                    true
+                                            );
+                                            return 1;
+                                        })
+                                        .then(Commands.argument("message", StringArgumentType.greedyString())
+                                                .executes(ctx -> {
+                                                    ServerPlayer target = EntityArgument.getPlayer(ctx, "player");
+                                                    String[] parts = splitMessage(StringArgumentType.getString(ctx, "message"));
+                                                    ConvergenceRitualHandler.startRitual(target, parts[0], parts[1], true);
+                                                    return 1;
+                                                })
+                                        )
+                                )
+                        )
+                        // /synota preview [all|biome|milestone|boss|danger|toast|locked|death|convergence]
                         .then(Commands.literal("preview")
                                 .executes(ctx -> executePreview(ctx.getSource(), "all"))
                                 .then(Commands.argument("mode", StringArgumentType.word())
@@ -217,6 +241,12 @@ public final class SynotaCommands {
                     "Frontier Death Stakes",
                     "29s 75c scattered · 5s 25c Guild toll · 2 soulbound kept"
             ));
+            case "convergence" -> ConvergenceRitualHandler.startRitual(
+                    player,
+                    "MAGITECH CONVERGENCE",
+                    "Tech & Magic united by " + player.getScoreboardName() + " · Tier V Awakens",
+                    false
+            );
             case "toast" -> SynotaNetwork.sendToPlayer(player, new ShowToastPacket(
                     ShowToastPacket.Kind.UNLOCK,
                     "Frontier HUD Active",

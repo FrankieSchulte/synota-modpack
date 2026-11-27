@@ -4,9 +4,17 @@
     { "id": "minecraft:ancient_debris", "required": false },
     { "id": "tconstruct:cobalt_ore", "required": false },
     { "id": "occultism:iesnium_ore", "required": false },
+    { "id": "malum:soulstone_ore", "required": false },
+    { "id": "malum:deepslate_soulstone_ore", "required": false },
+    { "id": "malum:brilliant_stone", "required": false },
+    { "id": "malum:brilliant_deepslate", "required": false },
+    { "id": "malum:cthonic_gold_ore", "required": false },
+    { "id": "malum:blazing_quartz_ore", "required": false },
+    { "id": "malum:natural_quartz_ore", "required": false },
+    { "id": "malum:deepslate_quartz_ore", "required": false },
     { "id": "forbidden_arcanus:arcane_crystal_ore", "required": false },
     { "id": "forbidden_arcanus:deepslate_arcane_crystal_ore", "required": false },
-    { "id": "malum:soulstone_ore", "required": false },
-    { "id": "malum:deepslate_soulstone_ore", "required": false }
+    { "id": "forbidden_arcanus:xpetrified_ore", "required": false },
+    { "id": "forbidden_arcanus:stella_arcanum", "required": false }
   ]
 }

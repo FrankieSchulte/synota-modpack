@@ -253,11 +253,18 @@ public final class BiomeTierResolver {
         if (biomeId == null) {
             return "Unknown Wilds";
         }
-        String key = "biome." + biomeId.getNamespace() + "." + biomeId.getPath();
         Language lang = Language.getInstance();
-        if (lang.has(key)) {
-            String translated = lang.getOrDefault(key);
-            if (!translated.equals(key) && !translated.startsWith("biome.")) {
+        String keyNormalized = biomeId.toLanguageKey("biome");
+        if (lang.has(keyNormalized)) {
+            String translated = lang.getOrDefault(keyNormalized);
+            if (!translated.equals(keyNormalized) && !translated.startsWith("biome.")) {
+                return translated;
+            }
+        }
+        String keyRaw = "biome." + biomeId.getNamespace() + "." + biomeId.getPath();
+        if (lang.has(keyRaw)) {
+            String translated = lang.getOrDefault(keyRaw);
+            if (!translated.equals(keyRaw) && !translated.startsWith("biome.")) {
                 return translated;
             }
         }
