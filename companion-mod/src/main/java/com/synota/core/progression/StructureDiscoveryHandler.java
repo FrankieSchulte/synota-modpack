@@ -35,10 +35,29 @@ public final class StructureDiscoveryHandler {
     private static final Map<String, LandmarkMeta> EXACT_LANDMARKS = new LinkedHashMap<>();
 
     static {
-        // The Aether (Tier II)
+        // The Aether & Deep Aether (Tier II)
         EXACT_LANDMARKS.put("aether:bronze_dungeon", new LandmarkMeta("Bronze Dungeon", "The Aether · Slider's Sanctum", 2));
         EXACT_LANDMARKS.put("aether:silver_dungeon", new LandmarkMeta("Silver Dungeon", "The Aether · Valkyrie Citadel", 2));
         EXACT_LANDMARKS.put("aether:gold_dungeon", new LandmarkMeta("Gold Dungeon", "The Aether · Sun Spirit's Vault", 2));
+        EXACT_LANDMARKS.put("deep_aether:brass_dungeon", new LandmarkMeta("Brass Dungeon", "Deep Aether · Eye of the Storm", 2));
+
+        // Deeper and Darker — The Otherside (Tier III)
+        EXACT_LANDMARKS.put("deeperdarker:ancient_temple", new LandmarkMeta("Ancient Temple", "The Otherside · Sculk Citadel", 3));
+
+        // Hexerei & Ars Elemental Arcane Landmarks (Tiers I–II)
+        EXACT_LANDMARKS.put("hexerei:baba_yaga_hut", new LandmarkMeta("Baba Yaga's Hut", "Hexerei · Witchwood Sanctuary", 1));
+        EXACT_LANDMARKS.put("hexerei:dark_coven", new LandmarkMeta("Dark Coven", "Hexerei · Occult Enclave", 2));
+        EXACT_LANDMARKS.put("hexerei:nature_coven", new LandmarkMeta("Nature Coven", "Hexerei · Druidic Enclave", 1));
+        EXACT_LANDMARKS.put("ars_elemental:starbuncle_shrine", new LandmarkMeta("Starbuncle Shrine", "Ars Elemental · Arcane Grove", 1));
+
+        // Dungeons and Taverns Major Landmarks (Tiers I–II)
+        EXACT_LANDMARKS.put("nova_structures:illager_manor", new LandmarkMeta("Illager Manor", "Frontier Citadel · Pillager Stronghold", 2));
+        EXACT_LANDMARKS.put("nova_structures:undead_crypt", new LandmarkMeta("Undead Crypt", "Frontier Dungeon · Restless Catacombs", 1));
+        EXACT_LANDMARKS.put("nova_structures:witch_villa", new LandmarkMeta("Witch Villa", "Frontier Estate · Coven Manor", 1));
+        EXACT_LANDMARKS.put("nova_structures:stray_fort", new LandmarkMeta("Stray Fort", "Frozen Frontier · Frostbound Bastion", 2));
+        EXACT_LANDMARKS.put("nova_structures:ruin_town", new LandmarkMeta("Ruined Town", "Forgotten Settlement · Ancient Ruins", 1));
+        EXACT_LANDMARKS.put("nova_structures:donjon", new LandmarkMeta("Stone Donjon", "Frontier Keep · Fortified Dungeon", 2));
+        EXACT_LANDMARKS.put("nova_structures:conduit_ruin", new LandmarkMeta("Conduit Ruin", "Sunken Sanctum · Abyssal Relic", 2));
 
         // Mowzie's Mobs & Bosses of Mass Destruction (Tiers I–IV)
         EXACT_LANDMARKS.put("mowziesmobs:wrought_chamber", new LandmarkMeta("Wrought Chamber", "Frontier Boss Lair · Ferrous Wroughtnaut", 1));

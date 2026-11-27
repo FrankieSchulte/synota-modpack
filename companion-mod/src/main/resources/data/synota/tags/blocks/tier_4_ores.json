@@ -12,6 +12,7 @@
     { "id": "terramity:cosmic_ore", "required": false },
     { "id": "terramity:profaned_ore", "required": false },
     { "id": "terramity:bedrock_black_matter_ore", "required": false },
-    { "id": "terramity:decayed_black_matter_ore", "required": false }
+    { "id": "terramity:decayed_black_matter_ore", "required": false },
+    { "id": "bloodmagic:dungeon_ore", "required": false }
   ]
 }

@@ -12,6 +12,7 @@ import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
@@ -63,6 +64,15 @@ public final class SynotaHudOverlays {
     }
 
     private SynotaHudOverlays() {}
+
+    /**
+     * Suppresses live HUD crest/coin/lock overlays whenever a non-chat screen (Inventory, Chest,
+     * Wallet, Pause, Questbook, etc.) is open so {@link GuildDrawerScreenOverlay} is the sole
+     * screen-aware renderer on container and pause screens with zero duplicate banners.
+     */
+    private static boolean isNonChatScreenOpen(Minecraft mc) {
+        return mc.screen != null && !(mc.screen instanceof ChatScreen);
+    }
 
     @SubscribeEvent
     public static void onRegisterOverlays(RegisterGuiOverlaysEvent event) {
@@ -227,7 +237,7 @@ public final class SynotaHudOverlays {
     private static void renderTierCrest(ForgeGui gui, GuiGraphics gg, float partialTick, int screenW, int screenH) {
         if (!SynotaConfig.CLIENT.enableTierCrestHud.get()) return;
         Minecraft mc = Minecraft.getInstance();
-        if (mc.options.hideGui || mc.options.renderDebug || mc.player == null) return;
+        if (mc.options.hideGui || mc.options.renderDebug || mc.player == null || isNonChatScreenOpen(mc)) return;
 
         int[] bounds = computeTierCrestBounds(mc.font, screenW, screenH);
         drawTierCrestAt(gg, mc.font, bounds[0], bounds[1], bounds[2], Util.getMillis(), 1.0f);
@@ -357,7 +367,7 @@ public final class SynotaHudOverlays {
     // ------------------------------------------------------------------------
     private static void renderCoinHud(ForgeGui gui, GuiGraphics gg, float partialTick, int screenW, int screenH) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.options.hideGui || mc.options.renderDebug || mc.player == null) return;
+        if (mc.options.hideGui || mc.options.renderDebug || mc.player == null || isNonChatScreenOpen(mc)) return;
 
         long now = Util.getMillis();
         float alpha = computeCoinHudAlpha(now);
@@ -522,7 +532,7 @@ public final class SynotaHudOverlays {
     private static void renderLockedItemPill(ForgeGui gui, GuiGraphics gg, float partialTick, int screenW, int screenH) {
         if (!SynotaConfig.CLIENT.enableLockedItemHud.get()) return;
         Minecraft mc = Minecraft.getInstance();
-        if (mc.options.hideGui || mc.player == null || mc.player.isCreative() || mc.player.isSpectator()) {
+        if (mc.options.hideGui || mc.player == null || mc.player.isCreative() || mc.player.isSpectator() || isNonChatScreenOpen(mc)) {
             lockedPillAlpha = 0.0f;
             return;
         }

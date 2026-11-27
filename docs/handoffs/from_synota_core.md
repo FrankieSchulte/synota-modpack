@@ -1,7 +1,22 @@
 # Handoff from Agent 1 (`synota_core` · `feat/synota-core`)
 
-> **Mod Version:** `1.0.0` (`pack/mods/synota_core-1.0.0.jar`, Wave 4 final polish — even-width 6×8 Platinum & 6×6 Silver coins, Terramity-style art overhaul for all 23 `synota:*` items, Wallet Auto Pick-Up / Break Down / Live In-Wallet Condensing, Pause & Inventory UI clearance, Phase 4 Mekanism tag sync)
+> **Mod Version:** `1.0.0` (`pack/mods/synota_core-1.0.0.jar`, Wave 5 polish — fixed duplicate top-left HUD crest on Container/Pause screens, Wave 4b expansion biomes/dimensions/structures/ores across Deeper & Darker, Blood Magic, Deep Aether, Aether Redux, Ars Elemental, Hexerei, Dungeons & Taverns, and Oh The Biomes We've Gone)
 > **Compatibility:** 100% backwards-compatible with all existing `/synota` commands in [`docs/PROGRESSION_CONTRACT.md`](../PROGRESSION_CONTRACT.md). Zero hard mod dependencies (optional Lightman's Currency, Curios & PlayerRevive hooks use cached fail-safe reflection + NBT fallback).
+
+---
+
+## 0. Wave 5 Polish & Expansion Awareness Summary
+
+1. **[P0] Eliminated Duplicate Top-Left Tier Crest on Inventory, Chests & Pause (`SynotaHudOverlays.java`):**
+   - Added `isNonChatScreenOpen(mc)` guard (`mc.screen != null && !(mc.screen instanceof ChatScreen)`) to `renderTierCrest`, `renderCoinHud`, and `renderLockedItemPill`.
+   - `GuildDrawerScreenOverlay` is now the **sole** renderer on `PauseScreen` and `AbstractContainerScreen<?>` (Inventory, Creative Inventory, Chests, Crafting Tables, Wallets, Market), keeping the top-left cleanly below FTB Library's sidebar buttons (`y >= 66`) and strictly clear of Pause buttons with zero duplicate crests. Live HUD elements remain visible when `ChatScreen` is open.
+2. **[P1] Wave 4b Dimension & Biome Classification (`BiomeTierResolver.java`):**
+   - **Dimensions:** `deeperdarker:otherside` → **Tier III** (dedicated Sculk cyan/teal/slate palettes for `echoing_forest`, `blooming_caverns`, `overcast_columns`, `deeplands` + `ABYSSAL_VOID` / `CRYSTAL_VOID` audio cues); `bloodmagic:dungeon` → **Tier IV** (Demon Realm crimson palette + `SOUL_NETHER` audio cue).
+   - **Namespaces & Overworld Expansion Biomes:** Explicit tier & presentation support for `deeperdarker:*` (Tier III), `bloodmagic:*` (Tier IV), `ars_elemental:*` (`blazing/cascading/flashing/flourishing_forest`, Tier I with element-matched palettes), `hexerei:willow_swamp` (Tier I Witchwood Marsh palette), plus enriched Aether themes (`frosted_forests`, `yagroot_swamp`, `luminescent_forest`, `aerglow_forest`, `cloudcaps`) and expanded Tier I/II keywords (`glacier`, `howling_peaks`, `dead_sea`, `wetland`, `outback`, `chaparral`, `rainforest`, `ridge`, `witch`, `enchanted`, `black_forest`) so `biomeswevegone:*` biomes map smoothly while keeping peaceful Homestead meadows/groves/prairies in Tier 0.
+   - **Clean Region Tags (`formatRegionSource`):** Maps `biomeswevegone` → `Overworld`, `deeperdarker` → `The Otherside`, `bloodmagic` → `Demon Realm`, `ars_elemental` → `Arcane Wilds`, `hexerei` → `Witchwood`, and `deep_aether`/`aether_redux` → `The Aether`.
+3. **[P1] Wave 4b Structure Discovery Banners & Expansion Ores (`StructureDiscoveryHandler.java`, `tier_2_ores.json`, `tier_4_ores.json`):**
+   - Added 13 verified Wave 4b landmarks: `deep_aether:brass_dungeon` (T2), `deeperdarker:ancient_temple` (T3), `hexerei:{baba_yaga_hut,dark_coven,nature_coven}` (T1–T2), `ars_elemental:starbuncle_shrine` (T1), and 7 major `nova_structures:*` dungeons (`illager_manor`, `undead_crypt`, `witch_villa`, `stray_fort`, `ruin_town`, `donjon`, `conduit_ruin`, T1–T2).
+   - Added `deep_aether:skyjade_ore` and `aether_redux:veridium_ore` to `tier_2_ores.json` and `bloodmagic:dungeon_ore` to `tier_4_ores.json`.
 
 ---
 
@@ -53,6 +68,6 @@
 - **Network Protocol:** `SynotaNetwork` protocol version bumped to `"3"` (added `WalletActionPacket` C2S and `SyncWalletUiPacket` S2C).
 - **Soulbound (`#synota:soulbound`):** Includes all Phase 1–4 reserved trophies/relics (`guild_charter`, `convergence_catalyst`, `guild_initiation_seal`, `frontier_boss_trophy`, `sun_spirit_trophy`, `nether_lord_trophy`, `void_guardian_trophy`, `apex_guild_trophy`), `{synota_soulbound: 1b}` NBT, Soulbound enchants, and all `lightmanscurrency:wallet_*` (carried & equipped).
 - **Locked Items (`#synota:tier_1_locked` .. `#synota:tier_4_locked`):** Covers Vanilla, Tinkers, Iron's Spells, Ars Nouveau, Waystones, Aether, Thermal, Mob Grinding Utils, Pipez, Botania, Refined Storage + Addons, Ender IO, Industrial Foregoing, LaserIO, HNN, Productive Bees, Occultism, Malum, Forbidden & Arcanus, Cataclysm, Enigmatic Legacy, Weapons of Miracles, Terramity, Skarrier Mobs, and full Phase 4 Mekanism + Generators + Tools.
-- **Locked Ores (`#synota:tier_1_ores` .. `#synota:tier_4_ores`):** Non-X-ray post-break hints covering Vanilla, Thermal, Aether, Tinkers Cobalt, Occultism, Malum (8), F&A (4), Terramity (18), Skarrier Mobs (8), and Mekanism (6).
-- **Structure Discovery (`StructureDiscoveryHandler`):** One-time Valheim-style discovery banners for Aether Dungeons, all 8 Cataclysm Citadels, Mowzie's/BoMD Boss Lairs, Incendium Fortresses, 12 Terramity dungeons/citadels, 2 Skarrier Mobs boss lairs, and Vanilla/YUNG's landmarks.
+- **Locked Ores (`#synota:tier_1_ores` .. `#synota:tier_4_ores`):** Non-X-ray post-break hints covering Vanilla, Thermal, Aether, Deep Aether (`skyjade_ore`), Aether Redux (`veridium_ore`), Tinkers Cobalt, Occultism, Malum (8), F&A (4), Terramity (18), Skarrier Mobs (8), Mekanism (6), and Blood Magic (`dungeon_ore`).
+- **Structure Discovery (`StructureDiscoveryHandler`):** One-time Valheim-style discovery banners for Aether & Deep Aether Dungeons (`brass_dungeon`), Deeper & Darker (`ancient_temple`), Hexerei (`baba_yaga_hut`, `dark_coven`, `nature_coven`), Ars Elemental (`starbuncle_shrine`), 7 Dungeons & Taverns landmarks (`nova_structures:*`), all 8 Cataclysm Citadels, Mowzie's/BoMD Boss Lairs, Incendium Fortresses, 12 Terramity dungeons/citadels, 2 Skarrier Mobs boss lairs, and Vanilla/YUNG's landmarks.
 - **Global Biome `en_us.json` Translations:** Ships complete `assets/{terralith,tectonic,incendium,nullscape}/lang/en_us.json` biome names.
