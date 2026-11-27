@@ -111,7 +111,7 @@ global.synotaRestrictItemsSoftLoot('synota/t3_logistics_and_resources', T3_STAGE
   'productivebees:breeding_chamber',
   'pipez:advanced_upgrade',
   'pipez:ultimate_upgrade',
-  'mynethersdelight:nether_stove',
+  'mynethersdelight:nether_bricks_stove',
 ])
 
 // 6. TIER 3 MAGIC STATIONS & GEAR (Occultism, Malum, Forbidden & Arcanus, Botania Alfheim)
@@ -190,28 +190,22 @@ global.synotaRestrictItemsSoftLoot('synota/t3_enigmatic_legacy', T3_STAGE, T3_DE
   'enigmaticlegacy:forbidden_axe',
 ])
 
-// 8. WEAPONS OF MIRACLES TIER 3+ (Netherite & Legendary Arsenal)
+// 8. WEAPONS OF MIRACLES TIER 3 (Netherite & Tier 3 Legendary Arsenal; T1/T2/T4 WoM gated in 02e_gear_tier_gating.js)
 global.synotaRestrictItemsSoftLoot('synota/t3_wom_weapons', T3_STAGE, T3_DESC, [
   'wom:netherite_greataxe',
   'wom:netherite_staff',
+  'wom:netherite_tachi',
   'wom:agony',
-  'wom:antitheus',
   'wom:blackstar',
-  'wom:ender_blaster',
+  'wom:demon_seal',
   'wom:eternal_fire_arcane',
   'wom:evil_tachi',
-  'wom:gesetz',
-  'wom:herrscher',
-  'wom:hollow_longsword',
   'wom:jabberwocky',
-  'wom:moonless',
   'wom:napoleon',
   'wom:nova',
   'wom:orbit',
   'wom:ruine',
   'wom:satsujin',
-  'wom:solar',
-  'wom:tormented_mind',
 ])
 
 global.synotaRestrictArmorSoftLoot('synota/t3_wom_armor', T3_STAGE, T3_DESC, [
@@ -219,8 +213,6 @@ global.synotaRestrictArmorSoftLoot('synota/t3_wom_armor', T3_STAGE, T3_DESC, [
   'wom:netherite_chains',
   'wom:netherite_manicle',
   'wom:netherite_mask',
-  'wom:cursed_mask',
-  'wom:unholy_cursed_mask',
 ])
 
 // 9. CATACLYSM TIER 3 NETHER BOSS GEAR (Monstrosity & Ignis)
@@ -319,7 +311,8 @@ global.synotaRestrictItemsSoftLoot('synota/t3_bloodmagic_stations', T3_STAGE, T3
   'bloodmagic:soulsword',
   'bloodmagic:soulaxe',
   'bloodmagic:soulpickaxe',
-  'bloodmagic:sentient_bow',
+  'bloodmagic:soulscythe',
+  'bloodmagic:soulshovel',
   'bloodmagic:teleposer',
   'bloodmagic:divinationsigil',
   'bloodmagic:sigilofholding',

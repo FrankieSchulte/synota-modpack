@@ -271,6 +271,36 @@ AStageEvents.added(function (event) {
   }
 })
 
+// Starter guidebooks/trinkets auto-injected by mods on first join (swept at 5t & 25t once only)
+var SYNOTA_STARTER_SWEEP_IDS = [
+  'patchouli:guide_book',
+  'tconstruct:materials_and_you',
+  'ars_nouveau:worn_notebook',
+  'botania:lexicon',
+  'enigmaticlegacy:the_acknowledgment',
+  'enigmaticlegacy:enigmatic_amulet',
+  'enigmaticlegacy:cursed_ring',
+  'aether:book_of_lore',
+  'hexerei:book_of_shadows',
+]
+
+function synotaSweepStarterBooks(player) {
+  if (!player || player.level.isClientSide()) return
+  if (player.persistentData.getBoolean('synota_starter_swept')) return
+  var inv = player.inventory
+  var removed = false
+  for (var i = 0; i < inv.getContainerSize(); i++) {
+    var st = inv.getItem(i)
+    if (!st.isEmpty() && SYNOTA_STARTER_SWEEP_IDS.indexOf(st.id) !== -1) {
+      inv.setItem(i, Item.of('minecraft:air'))
+      removed = true
+    }
+  }
+  if (removed) {
+    player.inventoryMenu.broadcastChanges()
+  }
+}
+
 // First-join onboarding + offline party stage catch-up + HUD sync on login
 PlayerEvents.loggedIn(function (event) {
   var player = event.player
@@ -279,9 +309,22 @@ PlayerEvents.loggedIn(function (event) {
 
   if (!player.persistentData.getBoolean('synota_initialized')) {
     player.persistentData.putBoolean('synota_initialized', true)
+    player.persistentData.putBoolean('synota_starter_swept', false)
     synotaGrantStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T0, true, true)
-    // Wave 5 P0: Players spawn empty-handed (zero login advancement spam);
-    // Wallet & 50 starter Copper Coins are awarded upon claiming Tier 0 Quest 1.
+    // Wave 6 P0: Sweep auto-granted mod starter books/trinkets at 5t & 25t so players spawn
+    // completely empty-handed, then set synota_starter_swept = true so crafted books stay untouched.
+    var joinUuid = player.uuid
+    server.scheduleInTicks(5, function () {
+      var p5 = server.getPlayerList().getPlayer(joinUuid)
+      if (p5) synotaSweepStarterBooks(p5)
+    })
+    server.scheduleInTicks(25, function () {
+      var p25 = server.getPlayerList().getPlayer(joinUuid)
+      if (p25) {
+        synotaSweepStarterBooks(p25)
+        p25.persistentData.putBoolean('synota_starter_swept', true)
+      }
+    })
     player.tell(Text.translate('synota.welcome.title').gold().bold())
     player.tell(Text.translate('synota.welcome.subtitle').gray())
     server.runCommandSilent('synota toast ' + player.username + ' info Frontier Guild Induction | Press N for Quests · K for Skill Tree')
