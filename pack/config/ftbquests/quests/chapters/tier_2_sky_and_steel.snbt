@@ -983,5 +983,356 @@
 				}
 			]
 		}
+		{
+			id: "4B0567240EA94D3C"
+			title: "Pipez \\& Thermal Dynamics Logistics"
+			subtitle: "Optional: Automate item, fluid, and RF piping"
+			x: 4.4d
+			y: -5.4d
+			shape: "rsquare"
+			optional: true
+			icon: "pipez:item_pipe"
+			dependencies: ["453304510B8AF638"]
+			description: [
+				"Once your Thermal workshop grows past two machines, automated piping eliminates manual hauling.",
+				"",
+				"1. Craft Pipez Item Pipes, Fluid Pipes, or Energy Pipes and right-click the extracting side with a Pipez Wrench to pull items out of chests and machines.",
+				"",
+				"2. Insert a Basic Upgrade (or higher) into an extracting pipe connection to unlock item filtering, faster transfer rates, and round-robin routing alongside Thermal Dynamics ducts."
+			]
+			tasks: [
+				{
+					id: "281D61EF57495F89"
+					type: "item"
+					item: "pipez:item_pipe"
+				}
+				{
+					id: "3FDAF770A8851721"
+					type: "item"
+					item: "pipez:basic_upgrade"
+				}
+			]
+			rewards: [
+				{
+					id: "35E527EC576BA6B6"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 15
+				}
+				{
+					id: "1C6DD3CC90C4FFE7"
+					type: "xp"
+					xp: 90
+				}
+			]
+		}
+		{
+			id: "551305BE8B706AC5"
+			title: "Thermal Cultivation: Phytogenic Insolator"
+			subtitle: "Optional: Compact automated crop, flower, and wood growth"
+			x: 6.6d
+			y: -5.4d
+			shape: "rsquare"
+			optional: true
+			icon: "thermal:machine_insolator"
+			dependencies: ["43F3628E7FD359F9"]
+			description: [
+				"The Phytogenic Insolator replaces sprawling manual farms with a single RF-powered machine.",
+				"",
+				"1. Pipe in Water and RF, then insert any crop seed, Farmer's Delight ingredient, Archwood sapling, or Botania Mystical Flower.",
+				"",
+				"2. Add Phyto-Gro fertilizer to multiply yield and keep your kitchen, Mana generation, and industrial fuel running hands-free."
+			]
+			tasks: [
+				{
+					id: "26E011E7322D59E2"
+					type: "item"
+					item: "thermal:machine_insolator"
+				}
+			]
+			rewards: [
+				{
+					id: "68822723F52A8C27"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 20
+				}
+				{
+					id: "446DFD850111988D"
+					type: "xp"
+					xp: 110
+				}
+			]
+		}
+		{
+			id: "02865A30FEEA697C"
+			title: "Mob Grinding Utils: Automated Mob Farm"
+			subtitle: "Optional: Safe, lag-friendly loot and XP farming"
+			x: 8.8d
+			y: -5.4d
+			shape: "rsquare"
+			optional: true
+			icon: "mob_grinding_utils:saw"
+			dependencies: ["372D17B200B0561A"]
+			description: [
+				"Mob Grinding Utils lets you build compact, toggleable mob farms for Gunpowder, Bones, Blaze-adjacent drops, and liquid XP.",
+				"",
+				"1. Place Dreadful Dirt inside a dark room with Redstone Lamp shutoffs, and push mobs with Fans or Entity Conveyors toward a Mob Masher.",
+				"",
+				"2. Upgrade your Mob Masher with Looting, Sharpness, and Beheading upgrades, then collect all drops and fluid XP cleanly with an Absorption Hopper."
+			]
+			tasks: [
+				{
+					id: "7FF7619DEE89BE53"
+					type: "item"
+					item: "mob_grinding_utils:saw"
+				}
+			]
+			rewards: [
+				{
+					id: "2A60467CDB1F1591"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 25
+				}
+				{
+					id: "5E1CCCD64E6B76F2"
+					type: "xp"
+					xp: 120
+				}
+			]
+		}
+		{
+			id: "6F8AB90B14CCE9B0"
+			title: "Deep Aether: Skyjade \\& Combiner"
+			subtitle: "Optional: Explore Deep Aether biomes and sky ores"
+			x: 2.2d
+			y: -1.6d
+			shape: "rsquare"
+			optional: true
+			icon: "deep_aether:skyjade"
+			dependencies: ["055AE144814B57BD"]
+			description: [
+				"Deep Aether expands The Aether with nine distinct sky biomes including Golden Heights, Aerglow Forests, Aerlavender Fields, and Yagroot Swamps.",
+				"",
+				"1. Mine Skyjade Ore inside Holystone cliffs to forge Skyjade tools, armor, and rings (strongest at high durability, complementing Zanite).",
+				"",
+				"2. Craft a Combiner to fuse sky reagents and unlock Deep Aether utility recipes."
+			]
+			tasks: [
+				{
+					id: "359FB3A4A4787372"
+					type: "item"
+					item: "deep_aether:skyjade"
+				}
+				{
+					id: "197168F25558BF96"
+					type: "item"
+					item: "deep_aether:combiner"
+				}
+			]
+			rewards: [
+				{
+					id: "03E7D96523DE00F6"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 20
+				}
+				{
+					id: "3D0B8F418666C659"
+					type: "xp"
+					xp: 100
+				}
+			]
+		}
+		{
+			id: "7E7B31E8713E53A8"
+			title: "Deep Aether: Brass Dungeon \\& Stratus"
+			subtitle: "Optional: Challenge the Eye of the Storm for Stratus \\& Stormforged"
+			x: 4.8d
+			y: -1.6d
+			shape: "rsquare"
+			optional: true
+			icon: "deep_aether:stratus_ingot"
+			dependencies: ["6F8AB90B14CCE9B0"]
+			description: [
+				"Towering cloud citadels in Deep Aether house the Brass Dungeon and its swirling boss, the Eye of the Storm.",
+				"",
+				"1. Navigate the wind-swept Brass Dungeon chambers and defeat the Eye of the Storm to claim Stormforged armor, the Storm Sword, and Stratus upgrade materials.",
+				"",
+				"2. Forge Stratus Ingots to upgrade Gravitite gear into dash-capable Stratus armor (check Controls for Deep Aether ability binds)."
+			]
+			tasks: [
+				{
+					id: "2F092C18A3BEA157"
+					type: "item"
+					item: "deep_aether:stratus_ingot"
+				}
+			]
+			rewards: [
+				{
+					id: "4620C248FF9384C1"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2
+				}
+				{
+					id: "3CAAE5995631E4C9"
+					type: "xp"
+					xp: 150
+				}
+			]
+		}
+		{
+			id: "1CC7F27DBC64D50B"
+			title: "The Aether: Redux — Veridium \\& Blight"
+			subtitle: "Optional: Mine Veridium and infuse sky gear with Ambrosium"
+			x: 4.8d
+			y: 1.6d
+			shape: "rsquare"
+			optional: true
+			icon: "aether_redux:veridium_ingot"
+			dependencies: ["4ACB243794E70469"]
+			description: [
+				"The Aether: Redux adds eight atmospheric biomes — from Gilded Groves and Cloudcaps to the hazardous Blight — along with Veridium metallurgy.",
+				"",
+				"1. Smelt Veridium Ore into Veridium Ingots to craft Veridium weapons and tools.",
+				"",
+				"2. Right-click Veridium gear with Ambrosium Shards to charge it into Infused Veridium for extra damage, mining speed, and special projectile effects."
+			]
+			tasks: [
+				{
+					id: "7F50B80D5DA18945"
+					type: "item"
+					item: "aether_redux:veridium_ingot"
+				}
+			]
+			rewards: [
+				{
+					id: "5645B4BFCC70092B"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 20
+				}
+				{
+					id: "004CCBD49B768B25"
+					type: "xp"
+					xp: 110
+				}
+			]
+		}
+		{
+			id: "09AF9002F050B627"
+			title: "Hexerei: Flying Brooms"
+			subtitle: "Optional: Craft a customizable broom for Aether flight"
+			x: 2.2d
+			y: 5.4d
+			shape: "rsquare"
+			optional: true
+			icon: "hexerei:willow_broom"
+			dependencies: ["3383042A9E0D1AC7"]
+			description: [
+				"With Tier 2 skies open, Hexerei's signature flying brooms unseal as a nimble early-to-midgame mount for crossing Aether islands.",
+				"",
+				"1. Brew a Willow Broom (or Mahogany Broom) inside your Hexerei Mixing Cauldron.",
+				"",
+				"2. Equip a Broom Brush (required to fly) plus optional satchels, seats, or tips, and check Controls for the Hexerei broom descend key."
+			]
+			tasks: [
+				{
+					id: "02E953FE35FBC9E4"
+					type: "item"
+					item: "hexerei:willow_broom"
+				}
+			]
+			rewards: [
+				{
+					id: "6DA9547A4B594B88"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 25
+				}
+				{
+					id: "33979E2C393C122C"
+					type: "xp"
+					xp: 120
+				}
+			]
+		}
+		{
+			id: "4CF856E7824C8930"
+			title: "Ars Elemental: Elemental Spell Foci"
+			subtitle: "Optional: Specialize in Fire, Water, Air, or Earth magic"
+			x: 6.6d
+			y: 5.4d
+			shape: "rsquare"
+			optional: true
+			icon: "ars_elemental:fire_focus"
+			dependencies: ["55A2E9BEB7842023"]
+			description: [
+				"Ars Elemental deepens Ars Nouveau with four elemental schools plus Necromancy.",
+				"",
+				"1. Explore the four elemental Archwood forests (Blazing, Cascading, Flashing, and Flourishing) to collect elemental essences.",
+				"",
+				"2. Craft a Fire, Water, Air, or Earth Spell Focus in your Enchanting Apparatus and equip it in a Curios slot to boost matching glyph damage and cut Mana costs."
+			]
+			tasks: [
+				{
+					id: "6C319409B37FFC97"
+					type: "checkmark"
+					title: "Craft an Ars Elemental Spell Focus"
+				}
+			]
+			rewards: [
+				{
+					id: "0E400B4CC3226A3D"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 20
+				}
+				{
+					id: "68ECC3AEA79C72DC"
+					type: "xp"
+					xp: 100
+				}
+			]
+		}
+		{
+			id: "54DAFDA1D2313635"
+			title: "Ars Elemental: Bangles, Robes \\& Charms"
+			subtitle: "Optional: Upgrade into school robes and Curios bangles"
+			x: 11.0d
+			y: 5.4d
+			shape: "rsquare"
+			optional: true
+			icon: "ars_elemental:fire_robes"
+			dependencies: ["5E47C04956D60184"]
+			description: [
+				"Pair your chosen Elemental Focus with matching Tier 2 robes, bangles, and utility charms.",
+				"",
+				"1. Upgrade Arcanist Robes into Pyromancer, Aquamancer, Aeromancer, or Geomancer armor via the Enchanting Apparatus for element-specific passives.",
+				"",
+				"2. Craft matching Elemental Bangles, a Caster's Bag for spell supplies, and companion charms like Siren or Firenando Charms."
+			]
+			tasks: [
+				{
+					id: "2D83FA7EB75C38C4"
+					type: "checkmark"
+					title: "Explore Ars Elemental robes and bangles in JEI"
+				}
+			]
+			rewards: [
+				{
+					id: "78F2A9E03D9D1E7F"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+				}
+				{
+					id: "6192B013B8BFEBDD"
+					type: "xp"
+					xp: 130
+				}
+			]
+		}
 	]
 }

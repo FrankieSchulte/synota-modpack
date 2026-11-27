@@ -228,6 +228,16 @@ public final class OracleCommands {
                                                 ctx.getSource(),
                                                 StringArgumentType.getString(ctx, "apiKey")
                                         ))))
+                        .then(Commands.literal("clearttskey")
+                                .requires(src -> src.hasPermission(OP_PERMISSION_LEVEL))
+                                .executes(ctx -> handleClearTtsKey(ctx.getSource())))
+                        .then(Commands.literal("setttsmodel")
+                                .requires(src -> src.hasPermission(OP_PERMISSION_LEVEL))
+                                .then(Commands.argument("model", StringArgumentType.greedyString())
+                                        .executes(ctx -> handleSetTtsModel(
+                                                ctx.getSource(),
+                                                StringArgumentType.getString(ctx, "model")
+                                        ))))
                         .then(Commands.literal("setttsurl")
                                 .requires(src -> src.hasPermission(OP_PERMISSION_LEVEL))
                                 .then(Commands.argument("url", StringArgumentType.greedyString())
@@ -235,6 +245,9 @@ public final class OracleCommands {
                                                 ctx.getSource(),
                                                 StringArgumentType.getString(ctx, "url")
                                         ))))
+                        .then(Commands.literal("testvoice")
+                                .requires(src -> src.hasPermission(OP_PERMISSION_LEVEL))
+                                .executes(ctx -> handleTestVoice(ctx.getSource(), httpClient)))
                         .then(Commands.literal("help")
                                 .executes(ctx -> {
                                     CommandSourceStack src = ctx.getSource();
@@ -649,11 +662,56 @@ public final class OracleCommands {
     private static int handleSetTtsKey(CommandSourceStack source, String rawKey) {
         String trimmed = rawKey == null ? "" : rawKey.trim();
         if (trimmed.isEmpty()) {
-            OracleChatFormatter.sendPrivateError(source, "Usage: /oracle setttskey <apiKey>");
+            OracleChatFormatter.sendPrivateError(source, "Usage: /oracle setttskey <apiKey> (or /oracle clearttskey to remove it).");
             return 0;
         }
         OracleConfig.ConfigUpdateResult res = OracleConfig.updateTtsApiKey(trimmed);
-        OracleChatFormatter.sendPrivateSuccess(source, "Verity TTS API key saved (" + res.maskedValue() + ").");
+        OracleConfig.ResolvedTts tts = OracleConfig.resolveTts(OracleConfig.resolveBackend());
+        OracleChatFormatter.sendPrivateSuccess(
+                source,
+                "Verity TTS API key saved (" + res.maskedValue() + ") · Active voice: " + tts.provider() + "/" + tts.voice() + " — run /oracle testvoice to verify."
+        );
+        if (OracleConfig.isKeyMismatchedForProvider(tts.provider(), tts.baseUrl(), trimmed)) {
+            OracleChatFormatter.sendPrivateNote(
+                    source,
+                    "Warning: That key prefix looks mismatched for provider '" + tts.provider()
+                            + "' (key source: " + tts.apiKeySource() + "). Switch voice with /oracle setvoice or run /oracle clearttskey."
+            );
+        }
+        return 1;
+    }
+
+    private static int handleClearTtsKey(CommandSourceStack source) {
+        OracleConfig.ConfigUpdateResult res = OracleConfig.clearTtsApiKey();
+        OracleConfig.ResolvedTts tts = OracleConfig.resolveTts(OracleConfig.resolveBackend());
+        OracleChatFormatter.sendPrivateSuccess(
+                source,
+                "Cleared saved TTS API key (active voice key source is now: " + tts.apiKeySource() + ")."
+        );
+        if (res.envVarPresent()) {
+            OracleChatFormatter.sendPrivateNote(
+                    source,
+                    "Note: " + OracleConfig.ENV_TTS_API_KEY + " environment variable is still set on this process."
+            );
+        }
+        return 1;
+    }
+
+    private static int handleSetTtsModel(CommandSourceStack source, String rawModel) {
+        String trimmed = rawModel == null ? "" : rawModel.trim();
+        if (trimmed.isEmpty()) {
+            OracleChatFormatter.sendPrivateError(
+                    source,
+                    "Usage: /oracle setttsmodel <model|default> (e.g., canopylabs/orpheus-v1-english, gemini-3.8-flash-lite-tts, gemini-3.8-flash-tts, gemini-3.1-flash-tts, gemini-2.5-flash-preview-tts, sonic-3.5, kokoro)."
+            );
+            return 0;
+        }
+        OracleConfig.ConfigUpdateResult res = OracleConfig.updateTtsModel(trimmed);
+        OracleConfig.ResolvedTts tts = OracleConfig.resolveTts(OracleConfig.resolveBackend());
+        OracleChatFormatter.sendPrivateSuccess(
+                source,
+                "Verity TTS model updated to '" + res.maskedValue() + "' (effective: " + tts.provider() + "/" + tts.model() + ")."
+        );
         return 1;
     }
 
@@ -668,6 +726,89 @@ public final class OracleCommands {
         }
         OracleConfig.ConfigUpdateResult res = OracleConfig.updateTtsBaseUrl(expanded);
         OracleChatFormatter.sendPrivateSuccess(source, "Verity TTS URL updated to " + res.maskedValue() + ".");
+        return 1;
+    }
+
+    private static int handleTestVoice(CommandSourceStack source, OracleHttpClient httpClient) {
+        OracleConfig.ResolvedBackend backend = OracleConfig.resolveBackend();
+        OracleConfig.ResolvedTts tts = OracleConfig.resolveTts(backend);
+
+        if (!tts.enabled() || "none".equals(tts.provider())) {
+            OracleChatFormatter.sendPrivateError(source, "Verity voice is currently OFF. Run /oracle voice on and /oracle setvoice <provider> first.");
+            return 0;
+        }
+        if (tts.apiKeyRequired() && !tts.hasApiKey()) {
+            OracleChatFormatter.sendPrivateError(
+                    source,
+                    "Voice test cannot start — missing valid key for " + tts.provider() + "/" + tts.voice()
+                            + " (key=" + tts.apiKeySource() + "). Run /oracle setttskey <key>, /oracle clearttskey, or /oracle setvoice gemini Charon."
+            );
+            return 0;
+        }
+
+        final String phrase = "This is Verity. Voice check complete.";
+        OracleChatFormatter.sendPrivateNote(
+                source,
+                "Testing Verity voice via " + tts.provider() + "/" + tts.voice()
+                        + " (model=" + tts.model() + ", host=" + tts.endpointHost() + ", key=" + tts.apiKeySource() + ")..."
+        );
+
+        MinecraftServer server = source.getServer();
+        UUID callerUuid = (source.getEntity() instanceof ServerPlayer sp) ? sp.getUUID() : null;
+        int streamId = STREAM_ID_GEN.getAndIncrement();
+
+        httpClient.testVoiceAsync(tts, phrase).whenComplete((res, throwable) -> {
+            server.execute(() -> {
+                CommandSourceStack replyTarget;
+                ServerPlayer onlinePlayer = null;
+                if (callerUuid != null) {
+                    onlinePlayer = server.getPlayerList().getPlayer(callerUuid);
+                    if (onlinePlayer == null || onlinePlayer.hasDisconnected()) {
+                        return;
+                    }
+                    replyTarget = onlinePlayer.createCommandSourceStack();
+                } else {
+                    replyTarget = source;
+                }
+
+                if (throwable != null || res == null) {
+                    SynotaOracle.LOGGER.warn("[Verity TTS] Unexpected failure during /oracle testvoice", throwable);
+                    OracleChatFormatter.sendPrivateError(replyTarget, "Voice test failed unexpectedly. Check server logs.");
+                    return;
+                }
+
+                if (res.success()) {
+                    double sec = res.ulaw16k().length / (double) Math.max(8000, res.sampleRate());
+                    OracleChatFormatter.sendPrivateSuccess(
+                            replyTarget,
+                            "Voice test OK · " + tts.provider() + "/" + tts.voice()
+                                    + " (" + res.modelUsed() + ") · " + res.ulaw16k().length + " bytes ("
+                                    + String.format(Locale.ROOT, "%.1f", sec) + "s) in " + res.latencyMs() + "ms."
+                    );
+                    if (onlinePlayer != null) {
+                        if (!OracleNetwork.hasClientMod(onlinePlayer)) {
+                            OracleChatFormatter.sendPrivateNote(replyTarget, "Note: Your client does not have synota_oracle installed (audio synthesized on server, skipped playback).");
+                        } else {
+                            VerityEntity ve = VerityCompanionManager.findActiveVerity(onlinePlayer);
+                            if (ve != null) {
+                                ve.setExpression("happy");
+                                ve.startTalking(Math.max(25, (int) Math.ceil(sec * 20.0)));
+                            }
+                            OracleNetwork.sendToPlayerIfPresent(
+                                    onlinePlayer,
+                                    new VerityStatePacket(VerityStatePacket.Action.SPEAKING_TEXT, streamId, phrase, true, "happy")
+                            );
+                            OracleNetwork.sendAudioToPlayer(onlinePlayer, streamId, res.ulaw16k(), res.sampleRate());
+                        }
+                    }
+                } else {
+                    OracleChatFormatter.sendPrivateError(
+                            replyTarget,
+                            "Voice test FAILED (" + tts.provider() + "/" + tts.voice() + ", " + res.latencyMs() + "ms): " + res.errorDetail()
+                    );
+                }
+            });
+        });
         return 1;
     }
 
@@ -769,9 +910,9 @@ public final class OracleCommands {
                     if (online != null && !online.hasDisconnected()) {
                         VerityEntity ve = VerityCompanionManager.findActiveVerity(online);
                         if (ve != null) {
-                            ve.setExpression("neutral");
+                            ve.setExpression("happy");
                         }
-                        OracleNetwork.sendToPlayerIfPresent(online, new VerityStatePacket(VerityStatePacket.Action.IDLE, streamId, "", false, "neutral"));
+                        OracleNetwork.sendToPlayerIfPresent(online, new VerityStatePacket(VerityStatePacket.Action.IDLE, streamId, "", false, "happy"));
                         OracleChatFormatter.sendError(online, "Something went wrong — check server logs.");
                     }
                 });
@@ -799,6 +940,13 @@ public final class OracleCommands {
                         for (String note : actionNotes) {
                             OracleChatFormatter.sendInfo(online, note);
                         }
+                        if (!response.hasAudio() && response.ttsError() != null && !response.ttsError().isBlank()
+                                && online.hasPermissions(OP_PERMISSION_LEVEL)) {
+                            OracleChatFormatter.sendPrivateNote(
+                                    online.createCommandSourceStack(),
+                                    "Voice unavailable: " + response.ttsError()
+                            );
+                        }
                         String subtitle = response.spokenText().isBlank() ? response.answer() : response.spokenText();
                         OracleNetwork.sendToPlayerIfPresent(
                                 online,
@@ -816,9 +964,9 @@ public final class OracleCommands {
                     if (online != null && !online.hasDisconnected()) {
                         VerityEntity ve = VerityCompanionManager.findActiveVerity(online);
                         if (ve != null) {
-                            ve.setExpression("neutral");
+                            ve.setExpression("happy");
                         }
-                        OracleNetwork.sendToPlayerIfPresent(online, new VerityStatePacket(VerityStatePacket.Action.IDLE, streamId, "", false, "neutral"));
+                        OracleNetwork.sendToPlayerIfPresent(online, new VerityStatePacket(VerityStatePacket.Action.IDLE, streamId, "", false, "happy"));
                         OracleChatFormatter.sendError(online, response.errorMessage());
                     }
                 });

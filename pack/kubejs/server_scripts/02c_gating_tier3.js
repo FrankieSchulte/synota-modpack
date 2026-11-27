@@ -194,7 +194,6 @@ global.synotaRestrictItemsSoftLoot('synota/t3_enigmatic_legacy', T3_STAGE, T3_DE
 global.synotaRestrictItemsSoftLoot('synota/t3_wom_weapons', T3_STAGE, T3_DESC, [
   'wom:netherite_greataxe',
   'wom:netherite_staff',
-  'wom:netherite_tachi',
   'wom:agony',
   'wom:blackstar',
   'wom:demon_seal',

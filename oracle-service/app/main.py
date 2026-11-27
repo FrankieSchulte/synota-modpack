@@ -13,7 +13,7 @@ from pydantic import BaseModel, Field
 
 from .config import Settings, load_settings
 from .indexer import IndexBuildReport, build_knowledge_chunks
-from .llm import query_upstream_llm
+from .llm import is_mushroom_kingdom_context, query_upstream_llm
 from .retriever import HybridRagRetriever
 from .tts import prepare_for_speech, synthesize_voice
 
@@ -192,11 +192,14 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
         authorization: str | None = Header(default=None),
     ) -> AskResponse:
         verify_auth(authorization)
-        hits = state.retriever.search(
-            req.question,
-            req.world_context,
-            top_k=state.settings.rag_top_k,
-        )
+        if is_mushroom_kingdom_context(req.world_context):
+            hits = []
+        else:
+            hits = state.retriever.search(
+                req.question,
+                req.world_context,
+                top_k=state.settings.rag_top_k,
+            )
 
         sources: list[str] = []
         seen_sources: set[str] = set()

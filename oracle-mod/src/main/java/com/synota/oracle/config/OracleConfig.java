@@ -143,10 +143,10 @@ public final class OracleConfig {
             if (apiKeyRequired && !hasApiKey()) {
                 return false;
             }
-            if (provider.equals("fish") || provider.equals("cartesia") || provider.equals("openai")) {
+            if (provider.equals("groq") || provider.equals("fish") || provider.equals("cartesia") || provider.equals("openai") || provider.equals("gemini")) {
                 return baseUrl != null && !baseUrl.isBlank();
             }
-            return provider.equals("gemini");
+            return false;
         }
     }
 
@@ -246,6 +246,30 @@ public final class OracleConfig {
         return new ConfigUpdateResult(saved, envSet, maskSecret(cleaned));
     }
 
+    public static ConfigUpdateResult clearTtsApiKey() {
+        boolean saved = persistValue(() -> {
+            SERVER.ttsApiKey.set("");
+            SERVER.ttsApiKey.save();
+        });
+        runtimeTtsApiKeyOverride = null;
+        return new ConfigUpdateResult(saved, hasEnvTtsApiKey(), "");
+    }
+
+    public static ConfigUpdateResult updateTtsModel(String rawModel) {
+        String cleaned = stripSurroundingQuotes(trimToEmpty(rawModel));
+        if (cleaned.equalsIgnoreCase("default") || cleaned.equalsIgnoreCase("reset") || cleaned.equalsIgnoreCase("clear")) {
+            cleaned = "";
+        }
+        final String toSave = cleaned;
+        boolean saved = persistValue(() -> {
+            SERVER.ttsModel.set(toSave);
+            SERVER.ttsModel.save();
+        });
+        boolean envSet = !readEnv(ENV_TTS_MODEL).isEmpty();
+        runtimeTtsModelOverride = envSet ? toSave : null;
+        return new ConfigUpdateResult(saved, envSet, toSave.isEmpty() ? "(provider default)" : toSave);
+    }
+
     public static ConfigUpdateResult updateTtsBaseUrl(String rawUrl) {
         String expanded = expandTtsUrlPreset(rawUrl);
         boolean saved = persistValue(() -> {
@@ -316,33 +340,60 @@ public final class OracleConfig {
         String liveKey = trimToEmpty(runtimeTtsApiKeyOverride);
         String envKey = readEnv(ENV_TTS_API_KEY);
         String cfgKey = trimToEmpty(SERVER.ttsApiKey.get());
+
+        // Pick explicit TTS key candidate, ignoring obvious cross-provider key collisions (e.g. gsk_ on Gemini or AIza/AQ. on Groq)
+        String explicitKey = "";
+        String explicitSource = "";
+        boolean ignoredMismatch = false;
+        if (!liveKey.isEmpty()) {
+            if (isKeyMismatchedForProvider(provider, baseUrl, liveKey)) {
+                ignoredMismatch = true;
+            } else {
+                explicitKey = liveKey;
+                explicitSource = "runtime-override (" + maskSecret(liveKey) + ")";
+            }
+        } else if (!envKey.isEmpty()) {
+            if (isKeyMismatchedForProvider(provider, baseUrl, envKey)) {
+                ignoredMismatch = true;
+            } else {
+                explicitKey = envKey;
+                explicitSource = "env:" + ENV_TTS_API_KEY;
+            }
+        } else if (!cfgKey.isEmpty()) {
+            if (isKeyMismatchedForProvider(provider, baseUrl, cfgKey)) {
+                ignoredMismatch = true;
+            } else {
+                explicitKey = cfgKey;
+                explicitSource = "config:" + CONFIG_FILENAME + " (" + maskSecret(cfgKey) + ")";
+            }
+        }
+
         String apiKey;
         String keySource;
-        if (!liveKey.isEmpty()) {
-            apiKey = liveKey;
-            keySource = "runtime-override (" + maskSecret(liveKey) + ")";
-        } else if (!envKey.isEmpty()) {
-            apiKey = envKey;
-            keySource = "env:" + ENV_TTS_API_KEY;
-        } else if (!cfgKey.isEmpty()) {
-            apiKey = cfgKey;
-            keySource = "config:" + CONFIG_FILENAME + " (" + maskSecret(cfgKey) + ")";
+        if (!explicitKey.isEmpty()) {
+            apiKey = explicitKey;
+            keySource = explicitSource;
         } else if (provider.equals("gemini") && mainBackend != null && mainBackend.hasApiKey()
-                && mainBackend.baseUrl().contains("generativelanguage.googleapis.com")) {
+                && mainBackend.baseUrl().contains("generativelanguage.googleapis.com")
+                && !isKeyMismatchedForProvider("gemini", baseUrl, mainBackend.apiKey())) {
             // Seamlessly reuse the Gemini brain API key for Gemini TTS!
             apiKey = mainBackend.apiKey();
-            keySource = "shared-gemini-key";
+            keySource = ignoredMismatch ? "shared-gemini-key (ignored mismatched ttsApiKey)" : "shared-gemini-key";
         } else if (provider.equals("groq") && mainBackend != null && mainBackend.hasApiKey()
-                && mainBackend.baseUrl().contains("api.groq.com")) {
+                && mainBackend.baseUrl().contains("api.groq.com")
+                && !isKeyMismatchedForProvider("groq", baseUrl, mainBackend.apiKey())) {
             apiKey = mainBackend.apiKey();
-            keySource = "shared-groq-key";
+            keySource = ignoredMismatch ? "shared-groq-key (ignored mismatched ttsApiKey)" : "shared-groq-key";
         } else if (provider.equals("openai") && mainBackend != null && mainBackend.hasApiKey()
-                && baseUrl.contains("api.openai.com") && mainBackend.baseUrl().contains("api.openai.com")) {
+                && baseUrl.contains("api.openai.com") && mainBackend.baseUrl().contains("api.openai.com")
+                && !isKeyMismatchedForProvider("openai", baseUrl, mainBackend.apiKey())) {
             apiKey = mainBackend.apiKey();
-            keySource = "shared-openai-key";
+            keySource = ignoredMismatch ? "shared-openai-key (ignored mismatched ttsApiKey)" : "shared-openai-key";
         } else {
             apiKey = "";
-            keySource = "not set";
+            keySource = ignoredMismatch
+                    ? "mismatched key ignored — run /oracle setttskey or /oracle clearttskey"
+                    : "not set";
         }
 
         boolean keyRequired = !isLocalOrLanEndpoint(baseUrl);
@@ -357,6 +408,27 @@ public final class OracleConfig {
                 extractSafeHost(baseUrl),
                 keyRequired
         );
+    }
+
+    /**
+     * Prevents cross-provider key collisions (e.g., sending a Groq {@code gsk_} key to Google Gemini
+     * or an {@code AIza}/{@code AQ.} Google key to Groq Orpheus).
+     */
+    public static boolean isKeyMismatchedForProvider(String provider, String baseUrl, String candidateKey) {
+        if (candidateKey == null || candidateKey.isBlank() || provider == null) {
+            return false;
+        }
+        String k = candidateKey.trim();
+        if (provider.equals("gemini")) {
+            return k.startsWith("gsk_") || k.startsWith("sk-");
+        }
+        if (provider.equals("groq")) {
+            return k.startsWith("AIza") || k.startsWith("AQ.");
+        }
+        if (provider.equals("openai") && baseUrl != null && baseUrl.contains("api.openai.com")) {
+            return k.startsWith("gsk_") || k.startsWith("AIza") || k.startsWith("AQ.");
+        }
+        return false;
     }
 
     /**
@@ -781,7 +853,7 @@ public final class OracleConfig {
                     .comment("Dedicated TTS API key (required for default Groq Orpheus via /oracle setttskey <groq-key> unless brain is also Groq; optional for Gemini when brain is Gemini and optional for local Kokoro/Piper). Overridden by SYNOTA_ORACLE_TTS_API_KEY.")
                     .define("ttsApiKey", "");
             ttsModel = builder
-                    .comment("TTS model ID (leave blank for provider default: canopylabs/orpheus-v1-english, gemini-2.5-flash-preview-tts, s1, sonic-3.5, or kokoro/tts-1). Overridden by SYNOTA_ORACLE_TTS_MODEL.")
+                    .comment("TTS model ID (leave blank for provider default: canopylabs/orpheus-v1-english, gemini-2.5-flash-preview-tts [or gemini-3.8-flash-lite-tts / gemini-3.8-flash-tts / gemini-3.1-flash-tts], s1, sonic-3.5, or kokoro/tts-1). Overridden by SYNOTA_ORACLE_TTS_MODEL.")
                     .define("ttsModel", "");
             ttsVoice = builder
                     .comment("Voice name or custom voice/reference ID (Groq Orpheus 'daniel' default / 'austin'/'troy'/'autumn'/'diana'/'hannah', Gemini 'Charon', Kokoro 'am_fenrir', Fish Audio reference_id UUID, Cartesia voice UUID). Overridden by SYNOTA_ORACLE_TTS_VOICE.")

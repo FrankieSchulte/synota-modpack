@@ -15,6 +15,7 @@ import java.util.Map;
 public record WorldContextSnapshot(
         PlayerContext player,
         CompanionContext companion,
+        MushroomKingdomContext mushroomKingdom,
         TargetEntityContext targetEntity,
         TargetBlockContext targetBlock,
         List<NearbyEntitySummary> nearbyEntities,
@@ -22,6 +23,23 @@ public record WorldContextSnapshot(
         List<RecipeLookupHelper.LiveRecipeSummary> liveRecipes,
         List<DiagnosticFinding> diagnostics
 ) {
+    public boolean isMushroomKingdom() {
+        return mushroomKingdom != null;
+    }
+
+    public record MushroomKingdomContext(
+            String area,
+            int starsCollected,
+            int totalStars,
+            List<String> collectedStars,
+            List<String> remainingStars,
+            int coins,
+            int redCoins,
+            boolean chainChompFreed,
+            boolean sunCarpetStarSpawned,
+            boolean redCoinStarSpawned
+    ) {}
+
     public record CompanionContext(
             String location,
             String mode,
@@ -146,23 +164,34 @@ public record WorldContextSnapshot(
 
     public JsonObject toJson() {
         JsonObject root = new JsonObject();
-        root.add("player", serializePlayer(player));
+        boolean inSm64 = isMushroomKingdom();
+        if (inSm64) {
+            root.addProperty("world_mode", "mushroom_kingdom");
+            root.add("mushroom_kingdom", serializeMushroomKingdom(mushroomKingdom));
+            root.add("player", serializePlayerMushroomKingdom(player, mushroomKingdom));
+        } else {
+            root.add("player", serializePlayer(player));
+        }
         if (companion != null) {
             root.add("companion", serializeCompanion(companion));
         }
         if (targetEntity != null) {
-            root.add("target_entity", serializeTargetEntity(targetEntity));
+            root.add("target_entity", inSm64 ? serializeTargetEntitySm64(targetEntity) : serializeTargetEntity(targetEntity));
         }
         if (targetBlock != null) {
-            root.add("target_block", serializeTarget(targetBlock));
+            root.add("target_block", inSm64 ? serializeTargetSm64(targetBlock) : serializeTarget(targetBlock));
         }
         if (nearbyEntities != null && !nearbyEntities.isEmpty()) {
             JsonArray arr = new JsonArray();
             for (NearbyEntitySummary ne : nearbyEntities) {
                 JsonObject obj = new JsonObject();
-                obj.addProperty("id", ne.entityId());
+                if (!inSm64) {
+                    obj.addProperty("id", ne.entityId());
+                }
                 obj.addProperty("name", ne.displayName());
-                obj.addProperty("hp", Math.round(ne.health()) + "/" + Math.round(ne.maxHealth()));
+                if (ne.maxHealth() > 0.0f) {
+                    obj.addProperty("hp", Math.round(ne.health()) + "/" + Math.round(ne.maxHealth()));
+                }
                 obj.addProperty("distance", Math.round(ne.distance() * 10.0) / 10.0);
                 if (ne.bossLike()) {
                     obj.addProperty("boss", true);
@@ -171,10 +200,16 @@ public record WorldContextSnapshot(
             }
             root.add("nearby_entities", arr);
         }
-        if (nearbyScan != null && (!nearbyScan.blockCounts().isEmpty() || !nearbyScan.notableBlocks().isEmpty())) {
+        if (!inSm64 && nearbyScan != null && (!nearbyScan.blockCounts().isEmpty() || !nearbyScan.notableBlocks().isEmpty())) {
             root.add("nearby_scan", serializeNearby(nearbyScan));
+        } else if (inSm64 && nearbyScan != null && !nearbyScan.notableBlocks().isEmpty()) {
+            JsonArray landmarks = new JsonArray();
+            for (NotableBlockPos nb : nearbyScan.notableBlocks()) {
+                landmarks.add(nb.blockId());
+            }
+            root.add("nearby_landmarks", landmarks);
         }
-        if (liveRecipes != null && !liveRecipes.isEmpty()) {
+        if (!inSm64 && liveRecipes != null && !liveRecipes.isEmpty()) {
             JsonArray recArr = new JsonArray();
             for (RecipeLookupHelper.LiveRecipeSummary rec : liveRecipes) {
                 JsonObject rObj = new JsonObject();
@@ -190,7 +225,7 @@ public record WorldContextSnapshot(
             }
             root.add("live_recipes", recArr);
         }
-        if (!diagnostics.isEmpty()) {
+        if (!inSm64 && !diagnostics.isEmpty()) {
             JsonArray diagArr = new JsonArray();
             for (DiagnosticFinding finding : diagnostics) {
                 JsonObject obj = new JsonObject();
@@ -205,6 +240,57 @@ public record WorldContextSnapshot(
             root.add("diagnostics", diagArr);
         }
         return root;
+    }
+
+    private static JsonObject serializeMushroomKingdom(MushroomKingdomContext mk) {
+        JsonObject obj = new JsonObject();
+        obj.addProperty("area", mk.area());
+        obj.addProperty("power_stars", mk.starsCollected() + "/" + mk.totalStars());
+        obj.addProperty("coins", mk.coins());
+        obj.addProperty("red_coins", mk.redCoins() + "/8");
+        obj.addProperty("chain_chomp_freed", mk.chainChompFreed());
+        obj.addProperty("sun_carpet_star_spawned", mk.sunCarpetStarSpawned());
+        obj.addProperty("red_coin_star_spawned", mk.redCoinStarSpawned());
+        if (!mk.collectedStars().isEmpty()) {
+            JsonArray arr = new JsonArray();
+            for (String s : mk.collectedStars()) arr.add(s);
+            obj.add("collected_stars", arr);
+        }
+        if (!mk.remainingStars().isEmpty()) {
+            JsonArray arr = new JsonArray();
+            for (String s : mk.remainingStars()) arr.add(s);
+            obj.add("remaining_stars", arr);
+        }
+        return obj;
+    }
+
+    private static JsonObject serializePlayerMushroomKingdom(PlayerContext p, MushroomKingdomContext mk) {
+        JsonObject obj = new JsonObject();
+        obj.addProperty("name", p.username());
+        obj.addProperty("area", mk.area());
+        obj.addProperty("position", p.x() + ", " + p.y() + ", " + p.z());
+        obj.addProperty("health", Math.round(p.health()) + "/" + Math.round(p.maxHealth()));
+        return obj;
+    }
+
+    private static JsonObject serializeTargetEntitySm64(TargetEntityContext e) {
+        JsonObject obj = new JsonObject();
+        obj.addProperty("name", e.displayName());
+        obj.addProperty("distance", Math.round(e.distance() * 10.0) / 10.0);
+        if (e.living() && e.maxHealth() > 0.0f) {
+            obj.addProperty("hp", Math.round(e.health()) + "/" + Math.round(e.maxHealth()));
+            if (e.bossLike()) {
+                obj.addProperty("boss", true);
+            }
+        }
+        return obj;
+    }
+
+    private static JsonObject serializeTargetSm64(TargetBlockContext t) {
+        JsonObject obj = new JsonObject();
+        obj.addProperty("landmark", t.displayName());
+        obj.addProperty("distance", Math.round(t.distance() * 10.0) / 10.0);
+        return obj;
     }
 
     private static JsonObject serializeCompanion(CompanionContext c) {

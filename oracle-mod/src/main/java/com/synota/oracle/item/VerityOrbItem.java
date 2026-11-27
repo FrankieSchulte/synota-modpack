@@ -53,7 +53,7 @@ public final class VerityOrbItem extends Item {
     public static ItemStack createDefault(ServerPlayer owner) {
         ItemStack stack = new ItemStack(VerityRegistry.VERITY_ORB.get());
         CompoundTag tag = stack.getOrCreateTag();
-        tag.putString(TAG_EXPRESSION, "neutral");
+        tag.putString(TAG_EXPRESSION, "happy");
         tag.putBoolean(TAG_STAYING, false);
         tag.putUUID(TAG_OWNER, owner.getUUID());
         return stack;
@@ -97,7 +97,7 @@ public final class VerityOrbItem extends Item {
     }
 
     private static void releaseOrb(ServerPlayer player, ItemStack stack, Vec3 spawnPos) {
-        String expression = "neutral";
+        String expression = "happy";
         CompoundTag tag = stack.getTag();
         if (tag != null && tag.contains(TAG_EXPRESSION)) {
             expression = tag.getString(TAG_EXPRESSION);

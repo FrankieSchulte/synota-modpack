@@ -316,5 +316,193 @@
 				}
 			]
 		}
+		{
+			id: "5E4952F059C720F6"
+			title: "Chipped: Custom Craft Benches"
+			subtitle: "Optional: Unlock hundreds of decorative block styles"
+			x: 2.2d
+			y: -3.4d
+			shape: "rsquare"
+			optional: true
+			icon: "chipped:carpenters_table"
+			dependencies: ["7CD1AEA8BEA44142"]
+			description: [
+				"Chipped adds seven specialized drafting benches that restyle vanilla wood, stone, glass, wool, and terracotta into rich architectural variants.",
+				"",
+				"1. Craft a Carpenter's Table (for planks, logs, and doors) or check JEI for Mason Table, Botanist's Workbench, Glassblower, Loom Table, Alchemy Bench, and Tinkering Table.",
+				"",
+				"2. Place any supported building block inside the bench to pick a custom variant at zero extra material cost."
+			]
+			tasks: [
+				{
+					id: "29E649189E1A9560"
+					type: "item"
+					item: "chipped:carpenters_table"
+				}
+			]
+			rewards: [
+				{
+					id: "2879DE070129DECD"
+					type: "item"
+					item: "lightmanscurrency:coin_copper"
+					count: 25
+				}
+				{
+					id: "57E652E6ACD195BB"
+					type: "xp"
+					xp: 30
+				}
+			]
+		}
+		{
+			id: "24E9B56DCF7DD236"
+			title: "Dusty Decorations: Cozy Homestead"
+			subtitle: "Optional: Furnish kitchens, cabins, and workshops"
+			x: 4.4d
+			y: -3.4d
+			shape: "rsquare"
+			optional: true
+			icon: "dustydecorations:apple_barrel"
+			dependencies: ["5E4952F059C720F6"]
+			description: [
+				"Dusty Decorations supplies rustic shelves, crates, banisters, wicker baskets, jars, and pantry barrels to bring your starter base to life.",
+				"",
+				"1. Search @dustydecorations in JEI to browse shelves, barrels, lanterns, and farmhouse accents.",
+				"",
+				"2. Craft a few favorite pieces to dress up your Farmer's Delight kitchen or guild porch."
+			]
+			tasks: [
+				{
+					id: "2A0C7ABE08414DB9"
+					type: "checkmark"
+					title: "Browse @dustydecorations in JEI"
+				}
+			]
+			rewards: [
+				{
+					id: "178FD629DD1D5872"
+					type: "item"
+					item: "lightmanscurrency:coin_copper"
+					count: 20
+				}
+				{
+					id: "36CBF709C18C2B1C"
+					type: "xp"
+					xp: 25
+				}
+			]
+		}
+		{
+			id: "04C793E4C3FEF4F8"
+			title: "Spice of Life: Food Book \\& Lunchbox"
+			subtitle: "Optional: Track meal diversity for permanent hearts"
+			x: 6.6d
+			y: -3.4d
+			shape: "rsquare"
+			optional: true
+			icon: "solapplepie:food_book"
+			dependencies: ["5FE99C78AF6E1C9A"]
+			description: [
+				"Spice of Life: Apple Pie Edition rewards rotating different Farmer's Delight meals instead of eating the same bread forever.",
+				"",
+				"1. Craft a Food Book (and later a Lunchbag or Lunchbox) to monitor your rolling diversity score and active heart bonuses.",
+				"",
+				"2. Keep four or five different dishes stocked in your Lunchbox so you automatically eat the highest-variety option on the trail."
+			]
+			tasks: [
+				{
+					id: "4D455C21DBD0F3BF"
+					type: "item"
+					item: "solapplepie:food_book"
+				}
+			]
+			rewards: [
+				{
+					id: "6704D011AD0BB8DA"
+					type: "item"
+					item: "lightmanscurrency:coin_copper"
+					count: 30
+				}
+				{
+					id: "7EC20D3408BA9B6B"
+					type: "xp"
+					xp: 35
+				}
+			]
+		}
+		{
+			id: "6E31C99268B23A79"
+			title: "Supplementaries: Sacks \\& Homestead Tools"
+			subtitle: "Optional: Early carry sacks, signposts, and sconces"
+			x: 2.2d
+			y: 3.4d
+			shape: "rsquare"
+			optional: true
+			icon: "supplementaries:sack"
+			dependencies: ["7CD1AEA8BEA44142"]
+			description: [
+				"Supplementaries fills your early homestead with practical, low-tech tools and signage.",
+				"",
+				"1. Craft a Sack from flax or wool and string for portable extra inventory slots before upgrading to Sophisticated Backpacks.",
+				"",
+				"2. Search @supplementaries in JEI for Sign Posts, Sconces, Globes, Ropes, Pulleys, Notice Boards, and Quivers."
+			]
+			tasks: [
+				{
+					id: "53AF50DA30F87DED"
+					type: "item"
+					item: "supplementaries:sack"
+				}
+			]
+			rewards: [
+				{
+					id: "524539A237F0C7C4"
+					type: "item"
+					item: "lightmanscurrency:coin_copper"
+					count: 25
+				}
+				{
+					id: "69706175E761EBD6"
+					type: "xp"
+					xp: 30
+				}
+			]
+		}
+		{
+			id: "5DE5038F0F725BB3"
+			title: "Oh The Biomes We've Gone: Peaceful Wilds"
+			subtitle: "Optional: Scout starter meadows, groves, and orchards"
+			x: 4.4d
+			y: 3.4d
+			shape: "rsquare"
+			optional: true
+			icon: "biomeswevegone:red_maple_sapling"
+			dependencies: ["1D8327667A7F38DA"]
+			description: [
+				"Alongside Terralith's dramatic terrain, Oh The Biomes We've Gone adds 23 peaceful Tier 0 starter biomes including Sakura Groves, Rose Fields, Orchards, Prairies, Pumpkin Valleys, Maple Taigas, and Aspen Boreals.",
+				"",
+				"Tier 0 Homestead biomes are sheltered from dark Frontier horrors so you can forage saplings, exotic woods, and early crops safely before stepping out into wilder Tier 1 lands."
+			]
+			tasks: [
+				{
+					id: "43E3788CA02F8A04"
+					type: "checkmark"
+					title: "Scout nearby Overworld biomes"
+				}
+			]
+			rewards: [
+				{
+					id: "10DD9ABBE2309C87"
+					type: "item"
+					item: "lightmanscurrency:coin_copper"
+					count: 20
+				}
+				{
+					id: "553150DCED5FA3F9"
+					type: "xp"
+					xp: 25
+				}
+			]
+		}
 	]
 }

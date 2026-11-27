@@ -329,5 +329,157 @@
 				}
 			]
 		}
+		{
+			id: "52AB8958585B2C9E"
+			title: "Completionist: Full Relic \\& Curio Mastery"
+			subtitle: "Optional: Max leveled Relics and apply Eternal Stella"
+			x: 6.0d
+			y: -3.2d
+			shape: "rsquare"
+			optional: true
+			icon: "relics:infinity_ham"
+			dependencies: ["45E3D8F305BEAA70"]
+			description: [
+				"With all three permanent boss Curios Charm slots unlocked and your Convergence build online, polish every slot to perfection.",
+				"",
+				"1. Max out the skill trees on your favorite Relics curios and fill remaining Charm slots with Artifacts, Terramity, or Enigmatic Legacy relics.",
+				"",
+				"2. Apply Forbidden \\& Arcanus Eternal Stella in a Smithing Table to make your signature endgame armor and weapons permanently unbreakable."
+			]
+			tasks: [
+				{
+					id: "494C9EA16A791F62"
+					type: "checkmark"
+					title: "Finalize endgame Curios \\& Eternal Stella loadout"
+				}
+			]
+			rewards: [
+				{
+					id: "0765FDD4E859A285"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 25
+				}
+				{
+					id: "57B3559FE0A67D20"
+					type: "xp"
+					xp: 400
+				}
+			]
+		}
+		{
+			id: "71A1DA4D281DAA6B"
+			title: "Apex Mastery: Black Matter \\& Prismatic Relics"
+			subtitle: "Optional: Forge Terramity's post-convergence superweapons"
+			x: 12.4d
+			y: -2.6d
+			shape: "rsquare"
+			optional: true
+			icon: "terramity:prismatic_gauntlet"
+			dependencies: ["06FD9F631E3C7DE3"]
+			description: [
+				"Challenge Terramity's superbosses again to complete your Black Matter, Profanum, and Antiprism trophy arsenal.",
+				"",
+				"Check JEI and the Weapons Compendium for endgame showpieces including the Prismatic Gauntlet, Divergency Gauntlet, and Black Hole Bomb."
+			]
+			tasks: [
+				{
+					id: "0DF7CB546A332669"
+					type: "checkmark"
+					title: "Explore Terramity Tier 5 superweapons"
+				}
+			]
+			rewards: [
+				{
+					id: "5848A7392F61AECF"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 30
+				}
+				{
+					id: "48B8AE91ABC1D533"
+					type: "xp"
+					xp: 450
+				}
+			]
+		}
+		{
+			id: "39DE87F0F1D0D20C"
+			title: "Apex Mastery: Cataclysm Trophy Vault"
+			subtitle: "Optional: Test Tier 5 WoM Identity arts against Cataclysm bosses"
+			x: 12.4d
+			y: 2.6d
+			shape: "rsquare"
+			optional: true
+			icon: "cataclysm:the_annihilator"
+			dependencies: ["53227D6A94BE8916"]
+			description: [
+				"Pair Tier 5 Weapons of Miracles Identity manuals (Lunar Eclipse, Solar Arcano, Demonic Ascension, and Time Travel) with your perfected loadout for high-speed boss rematches.",
+				"",
+				"Collect every Cataclysm signature weapon across all six Guardians — The Annihilator, Void Forge, Soul Render, Tidal Claws, Ceraunus, and Laser Gatling — for your guild hall trophy wall."
+			]
+			tasks: [
+				{
+					id: "5CC646EB9AC46B55"
+					type: "checkmark"
+					title: "Review Cataclysm trophy gallery"
+				}
+			]
+			rewards: [
+				{
+					id: "532329CC55F468CD"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 30
+				}
+				{
+					id: "3404A520491F92C9"
+					type: "xp"
+					xp: 450
+				}
+			]
+		}
+		{
+			id: "1236D964CE37E573"
+			title: "Secret Realm: The Mushroom Kingdom"
+			subtitle: "Optional Easter Egg: Seek Peach's Castle and 6 Power Stars"
+			x: 15.4d
+			y: 0.0d
+			shape: "hexagon"
+			size: 1.30d
+			optional: true
+			icon: "mario64_dimension:power_star_trophy"
+			dependencies: ["3346170A57B979AD"]
+			description: [
+				"Whispered guild rumors describe an impossible relic hidden somewhere in the Overworld: a glossy Suspicious Green Warp Pipe or a rippling Mysterious Castle Painting.",
+				"",
+				"1. Sneak atop a Suspicious Green Warp Pipe or leap straight through a liquid Mysterious Castle Painting to arrive in Peach's Castle Courtyard.",
+				"",
+				"2. Cross the bridge into the Grand Lobby, dive into the Bob-omb Battlefield painting, and track all 6 Power Stars using /sm64 stars (climb Bob-omb Mountain to topple King Bob-omb for the wearable Red Plumber's Cap).",
+				"",
+				"3. Fall damage is disabled inside the Mushroom Kingdom, and sneaking on the gold Return Warp Pipe brings you straight back to your exact Overworld spot with all gear intact."
+			]
+			tasks: [
+				{
+					id: "79D4E88F01969F64"
+					type: "dimension"
+					dimension: "mario64_dimension:mushroom_kingdom"
+					title: "Discover the Mushroom Kingdom"
+					icon: "mario64_dimension:power_star_trophy"
+				}
+			]
+			rewards: [
+				{
+					id: "5D3704F9BA94E4A6"
+					type: "item"
+					item: "lightmanscurrency:coin_emerald"
+				}
+				{
+					id: "633A2F3607470811"
+					type: "xp"
+					xp: 640
+				}
+			]
+		}
 	]
 }

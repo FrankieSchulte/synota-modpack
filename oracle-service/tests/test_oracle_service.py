@@ -20,10 +20,11 @@ from app.config import (  # noqa: E402
     DEFAULT_PERSONALITY_MODE,
     DEFAULT_TTS_PROVIDER,
     DEFAULT_UPSTREAM_MODEL,
+    is_key_mismatched_for_provider,
     load_settings,
 )
 from app.indexer import build_knowledge_chunks  # noqa: E402
-from app.llm import build_rag_system_prompt, parse_verity_reply  # noqa: E402
+from app.llm import build_rag_system_prompt, is_mushroom_kingdom_context, parse_verity_reply  # noqa: E402
 from app.retriever import HybridRagRetriever  # noqa: E402
 from app.tts import (  # noqa: E402
     GROQ_ORPHEUS_VOICES,
@@ -322,6 +323,64 @@ class TestVerityVoiceCodec(unittest.TestCase):
         friendly_prompt = build_rag_system_prompt(settings, [], personality_mode_override="friendly")
         self.assertIn("zero eerie remarks", friendly_prompt)
         self.assertIn("[happy]", friendly_prompt)
+
+    def test_wave7_cross_provider_tts_key_collision_guard(self) -> None:
+        self.assertTrue(is_key_mismatched_for_provider("gemini", "https://generativelanguage.googleapis.com/v1beta", "gsk_test123"))
+        self.assertTrue(is_key_mismatched_for_provider("groq", "https://api.groq.com/openai/v1/audio/speech", "AIzaTest123"))
+        self.assertTrue(is_key_mismatched_for_provider("groq", "https://api.groq.com/openai/v1/audio/speech", "AQ.ATest123"))
+        self.assertFalse(is_key_mismatched_for_provider("groq", "https://api.groq.com/openai/v1/audio/speech", "gsk_valid123"))
+        self.assertFalse(is_key_mismatched_for_provider("gemini", "https://generativelanguage.googleapis.com/v1beta", "AQ.AValid123"))
+
+        env_gemini_with_groq_tts_key = {
+            "UPSTREAM_BASE_URL": "https://generativelanguage.googleapis.com/v1beta/openai",
+            "UPSTREAM_API_KEY": "AQ.A_dummy",
+            "TTS_PROVIDER": "gemini",
+            "TTS_API_KEY": "gsk_dummy",
+        }
+        with mock.patch.dict(os.environ, env_gemini_with_groq_tts_key, clear=True):
+            s = load_settings()
+        self.assertEqual(s.tts_provider, "gemini")
+        self.assertEqual(s.tts_api_key, "AQ.A_dummy")
+        self.assertTrue(s.tts_ready)
+
+        env_groq_with_google_tts_key = {
+            "UPSTREAM_BASE_URL": "https://generativelanguage.googleapis.com/v1beta/openai",
+            "UPSTREAM_API_KEY": "AQ.A_dummy",
+            "TTS_PROVIDER": "groq",
+            "TTS_API_KEY": "AIza_dummy",
+        }
+        with mock.patch.dict(os.environ, env_groq_with_google_tts_key, clear=True):
+            s2 = load_settings()
+        self.assertEqual(s2.tts_provider, "groq")
+        self.assertEqual(s2.tts_api_key, "")
+        self.assertFalse(s2.tts_ready)
+
+    def test_wave7_mushroom_kingdom_immersion_prompt(self) -> None:
+        clean_env = {k: v for k, v in os.environ.items() if k not in {"PERSONALITY_MODE", "SYNOTA_ORACLE_PERSONALITY_MODE"}}
+        with mock.patch.dict(os.environ, clean_env, clear=True):
+            settings = load_settings()
+
+        sm64_ctx = {
+            "world_mode": "mushroom_kingdom",
+            "mushroom_kingdom": {
+                "area": "Course 1: Bob-omb Battlefield",
+                "power_stars": "2/6",
+                "coins": 42,
+                "red_coins": "5/8",
+            },
+        }
+        self.assertTrue(is_mushroom_kingdom_context(sm64_ctx))
+        self.assertFalse(is_mushroom_kingdom_context({"player": {"dimension": "minecraft:overworld"}}))
+
+        prompt = build_rag_system_prompt(settings, [], world_context=sm64_ctx)
+        self.assertIn("Mushroom Kingdom", prompt)
+        self.assertIn("Peach's Castle Grand Lobby", prompt)
+        self.assertIn("Sun Carpet", prompt)
+        self.assertIn("King Bob-omb", prompt)
+        self.assertIn("Chain Chomp", prompt)
+        self.assertIn("8 Red Coins", prompt)
+        self.assertNotIn("HARD MODPACK LAWS", prompt)
+        self.assertNotIn("VERIFIED MODPACK KNOWLEDGE EXCERPTS", prompt)
 
 
 if __name__ == "__main__":

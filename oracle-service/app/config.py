@@ -76,6 +76,19 @@ def _normalize_personality_mode(raw: str) -> str:
     return "verity"
 
 
+def is_key_mismatched_for_provider(provider: str, base_url: str, candidate_key: str) -> bool:
+    if not candidate_key or not provider:
+        return False
+    k = candidate_key.strip()
+    if provider == "gemini":
+        return k.startswith("gsk_") or k.startswith("sk-")
+    if provider == "groq":
+        return k.startswith("AIza") or k.startswith("AQ.")
+    if provider == "openai" and "api.openai.com" in (base_url or ""):
+        return k.startswith("gsk_") or k.startswith("AIza") or k.startswith("AQ.")
+    return False
+
+
 def _is_local_host(url: str) -> bool:
     try:
         host = (urlparse(url).hostname or "").lower()
@@ -215,12 +228,29 @@ def load_settings() -> Settings:
         or _env_str("SYNOTA_ORACLE_TTS_VOICE")
         or default_tts_voices.get(tts_provider, "")
     )
-    tts_api_key = _env_str("TTS_API_KEY") or _env_str("SYNOTA_ORACLE_TTS_API_KEY")
-    if not tts_api_key and tts_provider == "gemini" and "generativelanguage.googleapis.com" in base_url:
+    raw_tts_key = _env_str("TTS_API_KEY") or _env_str("SYNOTA_ORACLE_TTS_API_KEY")
+    tts_api_key = "" if is_key_mismatched_for_provider(tts_provider, tts_base_url, raw_tts_key) else raw_tts_key
+    if (
+        not tts_api_key
+        and tts_provider == "gemini"
+        and "generativelanguage.googleapis.com" in base_url
+        and not is_key_mismatched_for_provider("gemini", tts_base_url, api_key)
+    ):
         tts_api_key = api_key
-    elif not tts_api_key and tts_provider == "groq" and "api.groq.com" in base_url:
+    elif (
+        not tts_api_key
+        and tts_provider == "groq"
+        and "api.groq.com" in base_url
+        and not is_key_mismatched_for_provider("groq", tts_base_url, api_key)
+    ):
         tts_api_key = api_key
-    elif not tts_api_key and tts_provider == "openai" and "api.openai.com" in tts_base_url and "api.openai.com" in base_url:
+    elif (
+        not tts_api_key
+        and tts_provider == "openai"
+        and "api.openai.com" in tts_base_url
+        and "api.openai.com" in base_url
+        and not is_key_mismatched_for_provider("openai", tts_base_url, api_key)
+    ):
         tts_api_key = api_key
 
     personality_mode = _normalize_personality_mode(

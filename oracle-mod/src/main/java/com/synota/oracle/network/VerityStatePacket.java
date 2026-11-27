@@ -27,7 +27,7 @@ public final class VerityStatePacket {
     private final String expression;
 
     public VerityStatePacket(Action action, int streamId, String subtitle, boolean expectsAudio) {
-        this(action, streamId, subtitle, expectsAudio, "neutral");
+        this(action, streamId, subtitle, expectsAudio, "happy");
     }
 
     public VerityStatePacket(Action action, int streamId, String subtitle, boolean expectsAudio, String expression) {
@@ -35,7 +35,7 @@ public final class VerityStatePacket {
         this.streamId = streamId;
         this.subtitle = subtitle == null ? "" : (subtitle.length() > 320 ? subtitle.substring(0, 320) + "..." : subtitle);
         this.expectsAudio = expectsAudio;
-        this.expression = (expression == null || expression.isBlank()) ? "neutral" : expression;
+        this.expression = (expression == null || expression.isBlank()) ? "happy" : expression;
     }
 
     public Action action() {

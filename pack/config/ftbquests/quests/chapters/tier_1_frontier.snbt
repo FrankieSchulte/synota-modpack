@@ -778,5 +778,280 @@
 				}
 			]
 		}
+		{
+			id: "06710FAAA622CA82"
+			title: "Wayfinding: Nature's \\& Explorer's Compasses"
+			subtitle: "Optional: Pinpoint biomes, villages, and YUNG's dungeons"
+			x: 2.2d
+			y: -5.0d
+			shape: "rsquare"
+			optional: true
+			icon: "naturescompass:naturescompass"
+			dependencies: ["73B304EF31724121"]
+			description: [
+				"With 264 Terralith and Oh The Biomes We've Gone biomes plus YUNG's Structures, CTOV Villages, and Dungeons \\& Taverns citadels across the Overworld, compasses turn aimless wandering into focused expeditions.",
+				"",
+				"1. Craft a Nature's Compass to search for any biome by name — useful for locating Weeping Witch Forests, Swamps, Deserts, or Frozen Peaks.",
+				"",
+				"2. Craft an Explorer's Compass (Silver, Amethyst, and an Ender Pearl in JEI) to track down YUNG's Dungeons, Better Mineshafts, Better Temples, CTOV Villages, and Wrought Chambers."
+			]
+			tasks: [
+				{
+					id: "289DF13034F1B496"
+					type: "item"
+					item: "naturescompass:naturescompass"
+				}
+			]
+			rewards: [
+				{
+					id: "4A1D88DC7341C8AD"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 3
+				}
+				{
+					id: "2D6A63B6301D2784"
+					type: "xp"
+					xp: 50
+				}
+			]
+		}
+		{
+			id: "25EB20809B5EB064"
+			title: "Waystones \\& Frontier Fast Travel"
+			subtitle: "Optional: Link homestead, mines, and distant biomes"
+			x: 4.4d
+			y: -5.0d
+			shape: "rsquare"
+			optional: true
+			icon: "waystones:waystone"
+			dependencies: ["06710FAAA622CA82"]
+			description: [
+				"Waystones connect your growing frontier without tedious multi-thousand-block runs.",
+				"",
+				"1. Activate wild Waystones inside CTOV Villages and crossroads, or craft your own Waystone using a Warp Stone (also purchasable in Market: Essentials \\& Decrees).",
+				"",
+				"2. Place Waystones at distant Oh The Biomes We've Gone frontier camps (Bayous, Red Rock Valleys, Black Forests) so your whole party can regroup quickly."
+			]
+			tasks: [
+				{
+					id: "691BCD61EA80018A"
+					type: "item"
+					item: "waystones:waystone"
+				}
+			]
+			rewards: [
+				{
+					id: "693BB3D998C14FB4"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 4
+				}
+				{
+					id: "5312290D1C88A8EA"
+					type: "xp"
+					xp: 60
+				}
+			]
+		}
+		{
+			id: "36F39D51E0641086"
+			title: "Relic \\& Curio Hunting (Artifacts \\& Relics)"
+			subtitle: "Optional: Raid campsites, mimics, and dungeon chests"
+			x: 6.6d
+			y: -5.0d
+			shape: "rsquare"
+			optional: true
+			icon: "artifacts:cloud_in_a_bottle"
+			dependencies: ["25EB20809B5EB064"]
+			description: [
+				"Underground campsites, Mimics, YUNG's Temples, and Dungeons \\& Taverns strongholds hide Artifacts and levelable Relics curios.",
+				"",
+				"1. Equip discovered curios in your Curios menu (check Controls for the Curios keybind).",
+				"",
+				"2. Relics curios level up as you trigger their abilities, letting you invest earned points into custom upgrades.",
+				"",
+				"3. Remember: defeating Tier 1, Tier 2, and Tier 4 gate bosses permanently unlocks +3 extra Charm slots."
+			]
+			tasks: [
+				{
+					id: "5CA3107528F63800"
+					type: "checkmark"
+					title: "Hunt Artifacts \\& Relics curios in structures"
+				}
+			]
+			rewards: [
+				{
+					id: "236DBD516BC8B188"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 3
+				}
+				{
+					id: "31571E2572BD7D99"
+					type: "xp"
+					xp: 50
+				}
+			]
+		}
+		{
+			id: "63CF477B705C4D3B"
+			title: "Co-op Survival: PlayerRevive \\& Corpse"
+			subtitle: "Optional: Revive downed allies and recover loot safely"
+			x: 6.6d
+			y: 1.5d
+			shape: "rsquare"
+			optional: true
+			icon: "minecraft:golden_apple"
+			dependencies: ["4697164021341509"]
+			description: [
+				"Dangerous Tier 1 frontier dungeons are built for teamwork without punishing lost gear.",
+				"",
+				"1. PlayerRevive: When a teammate's health hits zero, they enter a downed bleeding state instead of dying immediately. Walk up and hold right-click on them to revive them on the spot.",
+				"",
+				"2. Corpse: If a player does fall, their full inventory stays safely inside a lootable body until they return. Coins stored inside your Wallet are also protected from Death Stakes penalties."
+			]
+			tasks: [
+				{
+					id: "11779321F8007C64"
+					type: "checkmark"
+					title: "Review PlayerRevive \\& Corpse mechanics"
+				}
+			]
+			rewards: [
+				{
+					id: "309060BFB7C403F8"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 2
+				}
+				{
+					id: "5515DDE9BFD7DC69"
+					type: "xp"
+					xp: 40
+				}
+			]
+		}
+		{
+			id: "1BE09200A723F5C9"
+			title: "Hexerei: Book of Shadows \\& Herbs"
+			subtitle: "Optional: Begin Swamp Witchcraft and herb gathering"
+			x: 2.2d
+			y: 5.0d
+			shape: "rsquare"
+			optional: true
+			icon: "hexerei:book_of_shadows"
+			dependencies: ["73B304EF31724121"]
+			description: [
+				"Hexerei offers tactile, cauldron-driven witchcraft alongside Ars Nouveau and Iron's Spells.",
+				"",
+				"1. Craft the Book of Shadows (and optionally place it on a Book of Shadows Altar to turn its animated 3D pages in-world).",
+				"",
+				"2. Explore Swamps, Hexerei Willow Swamps, and Oh The Biomes We've Gone Weeping Witch Forests to forage Sage, Belladonna, Mugwort, Yellow Dock, and Willow saplings."
+			]
+			tasks: [
+				{
+					id: "1C42EECF66541587"
+					type: "item"
+					item: "hexerei:book_of_shadows"
+				}
+			]
+			rewards: [
+				{
+					id: "3CB65E9A0AD59C02"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 3
+				}
+				{
+					id: "30029D61EE3670BC"
+					type: "xp"
+					xp: 50
+				}
+			]
+		}
+		{
+			id: "132D1B82D4243000"
+			title: "Hexerei: Mixing Cauldron \\& Pestle"
+			subtitle: "Optional: Brew reagents, tallow, and herbal mixtures"
+			x: 4.4d
+			y: 5.0d
+			shape: "rsquare"
+			optional: true
+			icon: "hexerei:mixing_cauldron"
+			dependencies: ["1BE09200A723F5C9"]
+			description: [
+				"Hexerei recipes are brewed directly in-world inside a heated Mixing Cauldron.",
+				"",
+				"1. Place a Mixing Cauldron over a campfire or other heat source, fill it with water or liquid reagents, and toss ingredients in matching the Book of Shadows or JEI.",
+				"",
+				"2. Craft a Pestle and Mortar to grind herbs and minerals, plus a Herb Drying Rack to dry gathered bundles."
+			]
+			tasks: [
+				{
+					id: "462E95DD5DDF53A1"
+					type: "item"
+					item: "hexerei:mixing_cauldron"
+				}
+				{
+					id: "21F57536871A9885"
+					type: "item"
+					item: "hexerei:pestle_and_mortar"
+				}
+			]
+			rewards: [
+				{
+					id: "0183026991F369BE"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 4
+				}
+				{
+					id: "6D4A32E517F45A4A"
+					type: "xp"
+					xp: 65
+				}
+			]
+		}
+		{
+			id: "016D2570E80A3509"
+			title: "Hexerei: Witch Robes \\& Crow Familiars"
+			subtitle: "Optional: Brew Witch attire and tame helper Crows"
+			x: 6.6d
+			y: 5.0d
+			shape: "rsquare"
+			optional: true
+			icon: "hexerei:witch_chestplate"
+			dependencies: ["132D1B82D4243000"]
+			description: [
+				"Complete your Tier 1 witchcraft workshop before flying brooms unseal in Tier 2.",
+				"",
+				"1. Brew the 3-piece Witch Armor set (Witch Hat, Witch Robes, and Witch Boots) in your Mixing Cauldron.",
+				"",
+				"2. Tame Swampland Crows with seed mixtures and craft a Crow Flute to command them to gather nearby drops or perch on your shoulder.",
+				"",
+				"3. Once you reach Tier 2, return to your Mixing Cauldron to craft flying Willow and Mahogany Brooms."
+			]
+			tasks: [
+				{
+					id: "6A8FFEF0A83ED25B"
+					type: "item"
+					item: "hexerei:witch_chestplate"
+				}
+			]
+			rewards: [
+				{
+					id: "437C137CE890CB8B"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 5
+				}
+				{
+					id: "16566FBD2FE2C7D2"
+					type: "xp"
+					xp: 80
+				}
+			]
+		}
 	]
 }

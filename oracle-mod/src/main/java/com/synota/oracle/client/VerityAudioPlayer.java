@@ -69,13 +69,13 @@ public final class VerityAudioPlayer {
             prev.interrupt();
         }
 
-        Thread worker = new Thread(() -> runPlayback(gen, ulawBytes, effectiveRate, onFinished), "verity-voice-" + streamId);
+        Thread worker = new Thread(() -> runPlayback(streamId, gen, ulawBytes, effectiveRate, onFinished), "verity-voice-" + streamId);
         worker.setDaemon(true);
         activeThread = worker;
         worker.start();
     }
 
-    private static void runPlayback(int gen, byte[] ulawBytes, int sampleRate, Runnable onFinished) {
+    private static void runPlayback(int streamId, int gen, byte[] ulawBytes, int sampleRate, Runnable onFinished) {
         SourceDataLine line = null;
         try {
             short[] pcm = PcmAudioCodec.decodeUlaw(ulawBytes);
@@ -119,6 +119,17 @@ public final class VerityAudioPlayer {
             line.open(chosenFmt, bufferBytes);
             line.start();
             PLAYING.set(true);
+
+            VerityClientState.SpatialAudioState initialSpatial = VerityClientState.getSpatialAudioState();
+            SynotaOracle.LOGGER.info(
+                    "[Verity Audio] Playing stream #{} ({} bytes, {}s, stereo={}, gain={}, muffled={})",
+                    streamId,
+                    ulawBytes.length,
+                    String.format(java.util.Locale.ROOT, "%.1f", pcm.length / (double) sampleRate),
+                    stereo,
+                    String.format(java.util.Locale.ROOT, "%.2f", computeEffectiveGain()),
+                    initialSpatial.muffledInBag()
+            );
 
             byte[] frameBytes = new byte[samplesPerFrame * bytesPerFrame];
             int pos = 0;

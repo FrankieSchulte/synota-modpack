@@ -1222,5 +1222,195 @@
 				}
 			]
 		}
+		{
+			id: "759DA9A888CA5B7B"
+			title: "Deeper \\& Darker Endgame: Warden Gear \\& Soul Elytra"
+			subtitle: "Optional: Smith Warden Armor, Warden Sword, and Soul Elytra"
+			x: 2.4d
+			y: -2.0d
+			shape: "rsquare"
+			optional: true
+			icon: "deeperdarker:warden_chestplate"
+			dependencies: ["69F676D8F8B58D12"]
+			description: [
+				"Bring Netherite gear and Otherside materials together to forge Deeper \\& Darker's pinnacle Sculk equipment.",
+				"",
+				"1. Combine Netherite pieces with a Warden Upgrade Smithing Template and Reinforced Echo Shards at a Smithing Table to craft Warden Armor and the Warden Sword.",
+				"",
+				"2. Craft a Soul Elytra for self-propelled flight boosts without firework rockets (check Controls for Deeper \\& Darker's boost key)."
+			]
+			tasks: [
+				{
+					id: "0E81EA59A5ADF8A1"
+					type: "item"
+					item: "deeperdarker:warden_chestplate"
+				}
+			]
+			rewards: [
+				{
+					id: "41089F64BA96EEEE"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 8
+				}
+				{
+					id: "339354E5BDA5B8B1"
+					type: "xp"
+					xp: 300
+				}
+			]
+		}
+		{
+			id: "1DB178947554564C"
+			title: "Nullscape End, Better End Island \\& End's Delight"
+			subtitle: "Optional: Explore End spires and cook Dragon feasts"
+			x: 2.4d
+			y: 2.0d
+			shape: "rsquare"
+			optional: true
+			icon: "ends_delight:end_stove"
+			dependencies: ["69F676D8F8B58D12"]
+			description: [
+				"Your Tier 4 End features YUNG's Better End Island rework for the Ender Dragon arena plus Nullscape's towering outer End biomes.",
+				"",
+				"1. Venture across the outer islands for End Cities, Cataclysm's Ruined Citadel, and Skarrier Mobs' Endorah encounters.",
+				"",
+				"2. Craft an End Stove (End's Delight) and cook Dragon Meat Stew, Grilled Shulker, or Chorus Flower Tea — all End's Delight feasts count toward Spice of Life variety and Hands-On Delight cooking."
+			]
+			tasks: [
+				{
+					id: "479240ADEC728C76"
+					type: "item"
+					item: "ends_delight:end_stove"
+				}
+			]
+			rewards: [
+				{
+					id: "5ABAFE5D68FB0217"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 6
+				}
+				{
+					id: "7AF4C241B05F2CE0"
+					type: "xp"
+					xp: 260
+				}
+			]
+		}
+		{
+			id: "608E268340A9AACC"
+			title: "Ars Elemental: Mark of Mastery"
+			subtitle: "Optional: Unite all four elements for alternate Magic IV Proof"
+			x: 2.4d
+			y: 6.0d
+			shape: "rsquare"
+			optional: true
+			icon: "ars_elemental:mark_of_mastery"
+			dependencies: ["568AD1EF1D6D3763"]
+			description: [
+				"The Mark of Mastery represents peak elemental synthesis in Ars Elemental.",
+				"",
+				"1. Gather Fire, Water, Air, Earth, Manipulation, and Abjuration essences and fuse them into the Mark of Mastery in your Enchanting Apparatus.",
+				"",
+				"2. Archmages following Blood Magic and Ars Elemental can combine Mark of Mastery with an Ethereal Slate and Hellforged Ingot to craft the Archmage Astral Seal (Magic IV Proof) via the alternate recipe in JEI."
+			]
+			tasks: [
+				{
+					id: "1473A2E65946EFA4"
+					type: "item"
+					item: "ars_elemental:mark_of_mastery"
+				}
+			]
+			rewards: [
+				{
+					id: "465406FECC0DDA53"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 8
+				}
+				{
+					id: "10BA201E3AAD1C91"
+					type: "xp"
+					xp: 300
+				}
+			]
+		}
+		{
+			id: "1923AA99EAA632B0"
+			title: "Blood Magic Endgame: Ethereal Slates \\& Endless Realm"
+			subtitle: "Optional: Reach Tier 5 Altar and mine Demonite in the Dungeon"
+			x: 7.2d
+			y: 6.0d
+			shape: "rsquare"
+			optional: true
+			icon: "bloodmagic:etherealslate"
+			dependencies: ["06FEA6F90339D01D"]
+			description: [
+				"Push your Blood Altar to Tier 5 and open Blood Magic's Endless Realm dungeon dimension.",
+				"",
+				"1. Upgrade your Blood Altar with Demon Blood Shards and Beacons to craft an Archmage Blood Orb and Ethereal Slates.",
+				"",
+				"2. Perform the Edge of the Hidden Realm ritual (using a Ritual Diviner) to enter the Endless Realm (bloodmagic:dungeon), explore its sealed rooms, and smelt Demonite Ore into Hellforged Ingots."
+			]
+			tasks: [
+				{
+					id: "51881DBAC200C999"
+					type: "item"
+					item: "bloodmagic:etherealslate"
+				}
+			]
+			rewards: [
+				{
+					id: "0B6B04D836E12743"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 10
+				}
+				{
+					id: "34A59F4409B116EA"
+					type: "xp"
+					xp: 320
+				}
+			]
+		}
+		{
+			id: "71C9055FE1A96628"
+			title: "Enigmatic Legacy: Etherium \\& Eye of the Nebula"
+			subtitle: "Optional: Refine End Etherium for endgame curios"
+			x: 9.6d
+			y: 6.0d
+			shape: "rsquare"
+			optional: true
+			icon: "enigmaticlegacy:eye_of_nebula"
+			dependencies: ["3D4A269A5B72789C"]
+			description: [
+				"Nullscape's outer End hides Etherium Ore — the core material for Enigmatic Legacy's Tier 4 relics.",
+				"",
+				"1. Mine Etherium Ore in the End and refine Etherium Scraps into Etherium Ingots.",
+				"",
+				"2. Check JEI for craftable Tier 4 relics such as Eye of the Nebula (magic power, resistance, and attack phase-dodge), Enigmatic Elytra, and Ender Slayer."
+			]
+			tasks: [
+				{
+					id: "16DCC38558AFE80C"
+					type: "item"
+					item: "enigmaticlegacy:etherium_ingot"
+				}
+			]
+			rewards: [
+				{
+					id: "3E791635413B6AD4"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 10
+				}
+				{
+					id: "4761BDFE9C806085"
+					type: "xp"
+					xp: 320
+				}
+			]
+		}
 	]
 }
