@@ -1,0 +1,8 @@
+# ScrubNub Synota's Suite — Serene Seasons Fertility Config (GlitchCore 9.1.x)
+# Keeps seasonal visual foliage, atmosphere & weather shifts while disabling crop fertility penalties
+# so Farmer's Delight / Tier 0-2 farming progression is never blocked by winter.
+
+[general]
+	seasonal_crops = false
+	crop_tooltips = false
+	out_of_season_crop_behavior = 0

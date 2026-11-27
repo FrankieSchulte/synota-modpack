@@ -1,5 +1,5 @@
 // priority: 680
-// Boss Anti-Cheese Protections across all Phase 1 & Phase 3 capture/duplication/encasing mods
+// Boss Anti-Cheese Protections across all Phase 1, Phase 3 & Wave 2 capture/duplication/encasing mods
 // Prevents Mob Swabbing, Soul Vialing, Mob Imprisonment, Soul Gem capture, Amber encasing, and Mob Crusher instakills on bosses.
 
 ServerEvents.tags('entity_type', function (event) {
@@ -37,6 +37,29 @@ ServerEvents.tags('entity_type', function (event) {
 
     // Phase 3 Tier 4 Boss (Botania)
     'botania:doppleganger',
+
+    // Wave 2 Bosses & Mini-Bosses (Terramity)
+    'terramity:gob',
+    'terramity:super_sniffer',
+    'terramity:ultra_sniffer',
+    'terramity:trial_guardian',
+    'terramity:virtue',
+    'terramity:enchanter_merlin',
+    'terramity:sorceress_circe',
+    'terramity:gundalf',
+    'terramity:duskrok',
+    'terramity:hellrok',
+
+    // Wave 2 Bosses & Elite Encounters (Skarrier Mobs)
+    'skarrier_mobs:endorah_body',
+    'skarrier_mobs:endorah_head_main',
+    'skarrier_mobs:endorah_head_main_flying',
+    'skarrier_mobs:grave_construct',
+    'skarrier_mobs:grave_construct_phase_melee',
+    'skarrier_mobs:grave_construct_phase_ranged',
+    'skarrier_mobs:slither_matriarch',
+    'skarrier_mobs:colossadon',
+    'skarrier_mobs:tunnel_gore',
   ]
 
   var blacklistTags = [

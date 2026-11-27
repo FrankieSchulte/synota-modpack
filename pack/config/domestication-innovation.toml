@@ -1,0 +1,11 @@
+# ScrubNub Synota's Suite — Domestication Innovation Config
+# Enables swing_through_pets so wide Epic Fight melee sweeps never accidentally kill tamed companions.
+
+[general]
+	trinary_command_system = true
+	swing_through_pets = true
+	pet_bed_respawns = true
+	collar_tags = true
+
+[loot]
+	pet_curse_enchantments_loot_only = true

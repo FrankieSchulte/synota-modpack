@@ -12,10 +12,35 @@ key_key.epicfight.dodge:key.keyboard.left.alt
 key_key.epicfight.lock_on:key.keyboard.g
 key_key.epicfight.skill_gui:key.keyboard.j
 
-# Oculus Shaders (Moved to Function keys so combat never reloads/toggles shaders!)
+# Visual UI & Camera (Oculus, Spatial GUI, Cinematic Zoom, Diorama & FTB Chunks)
 key_iris.keybind.toggleShaders:key.keyboard.f8
 key_iris.keybind.reload:key.keyboard.f9
 key_iris.keybind.shaderPackSelection:key.keyboard.f10
+key_key.spatialgui.config:key.keyboard.f6
+key_key.spatialgui.toggle:key.keyboard.unknown
+key_key.cinematiczoom.zoom:key.keyboard.right.control
+
+# Diorama 3D Map (Owns 'M'; FTB Chunks corner minimap disabled, Claims accessed via sidebar button)
+key_key.diorama.open_map:key.keyboard.m
+key_key.diorama.zoom_in:key.keyboard.keypad.add
+key_key.diorama.zoom_out:key.keyboard.keypad.subtract
+key_key.diorama.enlarge_minimap:key.keyboard.keypad.multiply
+key_key.diorama.toggle_minimap:key.keyboard.keypad.divide
+key_key.diorama.new_waypoint:key.keyboard.keypad.decimal
+key_key.diorama.waypoints:key.keyboard.unknown
+key_key.diorama.toggle_waypoints_world:key.keyboard.unknown
+key_key.diorama.toggle_dimension:key.keyboard.unknown
+key_key.diorama.turn_map:key.keyboard.unknown
+key_key.diorama.settings:key.keyboard.unknown
+
+# FTB Chunks (Unbound 'M' & minimap hotkeys so Diorama cleanly owns the map screen)
+key_key.ftbchunks.map:key.keyboard.unknown
+key_key.ftbchunks.claim_manager:key.keyboard.keypad.enter
+key_key.ftbchunks.add_waypoint:key.keyboard.unknown
+key_key.ftbchunks.waypoint_manager:key.keyboard.unknown
+key_key.ftbchunks.toggle_minimap:key.keyboard.unknown
+key_key.ftbchunks.minimap.zoomIn:key.keyboard.unknown
+key_key.ftbchunks.minimap.zoomOut:key.keyboard.unknown
 
 # Iron's Spells 'n Spellbooks
 key_key.irons_spellbooks.spellbook_cast:key.keyboard.v
@@ -47,10 +72,10 @@ key_key.cofh.mode_change_increment:key.keyboard.home
 key_key.cofh.mode_change_decrement:key.keyboard.end
 key_key.corpse.death_history:key.keyboard.f7
 
-# Phase 3 — The Aether (Accessories unified into Curios 'I'; Gravitite Jump & Invisibility moved off conflicts)
+# Phase 3 — The Aether (Accessories unified into Curios 'I')
 key_key.aether.open_accessories.desc:key.keyboard.unknown
 key_key.aether.gravitite_jump_ability.desc:key.keyboard.equal
-key_key.aether.invisibility_toggle.desc:key.keyboard.f6
+key_key.aether.invisibility_toggle.desc:key.keyboard.keypad.0
 
 # Phase 3 — L_Ender's Cataclysm (Weapon & Boss Armor Abilities)
 key_key.cataclysm.ability:key.keyboard.u
@@ -97,6 +122,14 @@ key_key.occultism.familiar.headless_familiar:key.keyboard.unknown
 key_key.occultism.familiar.mummy_familiar:key.keyboard.unknown
 key_key.occultism.familiar.otherworld_bird:key.keyboard.unknown
 key_key.occultism.familiar.shub_niggurath_familiar:key.keyboard.unknown
+
+# Wave 2 — Terramity & Skarrier Mobs (Active abilities freed from K/C/V/H/X/Y conflicts)
+# Note: Terramity's fire_gun, sword_swing_keybind & double_jump intentionally remain on mouse/Space hooks.
+key_key.terramity.slam:key.keyboard.keypad.1
+key_key.terramity.dash_ability:key.keyboard.keypad.2
+key_key.terramity.active_ability:key.keyboard.keypad.3
+key_key.terramity.armor_set_bonus_ability:key.keyboard.keypad.4
+key_key.skarrier_mobs.semi_living_boots_dash_keybind:key.keyboard.keypad.5
 
 # Unbind Creative-only Vanilla Hotbar Savers to free C and X cleanly
 key_key.saveToolbarActivator:key.keyboard.unknown

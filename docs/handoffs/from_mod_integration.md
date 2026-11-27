@@ -1,8 +1,8 @@
 # Handoff from Agent 4 — Mod Integration & Cross-Mod Polish (`feat/mod-integration`)
 
-> **Status:** Phase 3 Mid-Game Mod Integration Complete (33 CurseForge mods added; **116 CurseForge mods + 1 local mod `synota_core` total**)  
+> **Status:** Wave 1 (33 Phase 3 mods) + Wave 2 (13 mods, P0 recipe fixes, Agent 5 config/keybind requests, Terramity/Skarrier/Delight integration) Complete (**151 CurseForge mods + 1 local mod `synota_core` total**)  
 > **Platform:** Minecraft `1.20.1` · Forge `47.4.29` · **Zero Create / Zero Flywheel / Zero AE2** · **Refined Storage** digital storage  
-> **Verification:** Every Mod ID, item ID, block ID, ore ID, entity/boss ID, dimension ID, biome ID, structure ID, keybinding, and config key below was **extracted directly from the downloaded Phase 3 JARs** and verified with zero missing mandatory dependencies (`META-INF/mods.toml` + `META-INF/jarjar/*.jar` audited).
+> **Verification:** Every Mod ID, item ID, block ID, ore ID, entity/boss ID, dimension ID, biome ID, structure ID, keybinding, and config key below was **extracted directly from the downloaded Phase 3 & Wave 2 JARs** and verified with zero missing mandatory dependencies (`META-INF/mods.toml` + `META-INF/jarjar/*.jar` audited).
 
 ---
 
@@ -196,3 +196,156 @@
 - **The Aether Skybox + Oculus:** If any shaderpack clashes with Aether's custom skybox, `pack/config/aether-client.toml` exposes `"Disables Aether custom skybox"`.
 - **Productive Bees TPS:** Already pre-tuned (`disableWanderGoal = true`, `allowBeeSimulation = true`, `hiveTickRate = 600`) for low-end clients and 4–6 player servers.
 - **Enigmatic Legacy + Epic Fight `20.15.2`:** Watch `latest.log` during first integrated launch for any unused texture warning from Enigmatic Legacy; add a tiny client-side resourcepack override if needed.
+
+---
+
+# Wave 2 Addendum — P0 Recipe Fixes, Agent 5 Requests & Curated Gameplay Additions
+
+> **Base:** Fast-forwarded to `main` (`9b6cd7d`, `138` baseline CF mods) + **13 Wave 2 CurseForge mods** = **`151` CurseForge mods + `1` local mod `synota_core` (`152` JARs total)**  
+> **Dependencies:** `0` missing mandatory dependencies across all 13 new JARs.
+
+---
+
+## 7. Wave 2 Mod Roster (13 Newly Added Mods)
+
+| CurseForge Slug | Display Name | Mod ID (`mods.toml`) | Project ID | File ID | JAR Filename | Side | Tier / Role |
+| :--- | :--- | :--- | :---: | :---: | :--- | :---: | :--- |
+| `serene-seasons` | Serene Seasons *(Agent 5 request)* | `sereneseasons` | `291874` | `8246702` | `SereneSeasons-forge-1.20.1-9.1.0.3.jar` | `both` | Atmosphere (All Tiers, `seasonal_crops = false`) |
+| `glitchcore` | GlitchCore *(dep: Serene Seasons)* | `glitchcore` | `955399` | `5787839` | `GlitchCore-forge-1.20.1-0.0.1.1.jar` | `both` | Library |
+| `naturalist` | Naturalist *(Agent 5 request; uses `geckolib`)* | `naturalist` | `627986` | `9289192` | `naturalist-2.0.9-forge-1.20.1.jar` | `both` | Overworld Wildlife / Culinary (T0+) |
+| `dusty-decorations` | Dusty Decorations *(uses `geckolib`)* | `dustydecorations` | `843344` | `7917126` | `DustyDecorations_1.20.1Forge_V1.13.jar` | `both` | Rustic Building / Decor (T0+) |
+| `domestication-innovation` | Domestication Innovation | `domesticationinnovation` | `591149` | `4911955` | `domesticationinnovation-1.7.1-1.20.1.jar` | `both` | Pet Companions / Enchants (T0–T2) |
+| `citadel` | Citadel *(dep: Domestication Innovation)* | `citadel` | `331936` | `7476570` | `citadel-2.6.3-1.20.1.jar` | `both` | Library |
+| `streams-reflowing` | Streams Reflowing *(JiJ: `mixinextras-0.4.1`)* | `streamsreflowing` | `1581408` | `9639262` | `StreamsReflowing-1.20.1-forge-2.17.5.jar` | `both` | Flowing Overworld Rivers / Worldgen |
+| `animal-weight` | Animal Weights | `animalweights` | `1544774` | `8974820` | `animalweights-1.20.1-Forge-1.2.1.jar` | `both` | Livestock Care / Husbandry (T0+) |
+| `nyfs-spiders` | Nyf's Spiders *(JiJ: `awcapi-1.0.3`)* | `nyfsspiders` | `686058` | `9013691` | `nyfsspiders-Forge-1.20.1-3.0.2.jar` | `both` | Improved Spider Climbing AI |
+| `skarrier-mobs` | Skarrier Mobs *(uses `geckolib`)* | `skarrier_mobs` | `1566041` | `9543936` | `skarrier_mobs-1.1.3-forge-1.20.1.jar` | `both` | **Tiers 2–4 Combat / Bosses** *(Needs Agent 2/3 gating!)* |
+| `hands-on-delight` | Hands-On Delight *(3D FD cooking)* | `handson_delight` | `1790221` | `9770852` | `handson_delight-forge-1.20.1-1.7.0.jar` | `both` | Culinary Immersion (T0+; crafting recipes kept!) |
+| `diegesis` | Diegesis *(dep: Hands-On Delight)* | `diegesis` | `1790227` | `9823842` | `diegesis-forge-1.20.1-1.0.0-beta.19.4.jar` | `both` | Library *(Flagged for Agent 5 render smoke test)* |
+| `terramity` | Terramity *(uses `curios`, `caelus`, `patchouli`, `geckolib`)* | `terramity` | `1084134` | `6054971` | `terramity-0.9.8-forge-1.20.1.jar` | `both` | **Tiers 2–5 Expansion** *(Needs Agent 2/3 gating!)* |
+
+> **Already Installed / Skipped User Wishlist Items:**
+> - **Waystones:** Already installed (`waystones-forge-1.20.1-14.1.21.jar`, balanced recipe in `03_recipes_and_unification.js`).
+> - **Cosy Critters & Creepy Crawlies:** Skipped by user agreement (avoids 4–6 player server TPS ambient entity bloat alongside `naturalist`).
+> - **Punchy! Moves + Fluid & Foolish:** Skipped (hard skeleton/camera animation conflict with `epic-fight-20.15.2`).
+> - **ImmersiveVFX:** Skipped (no Minecraft `1.20.1` Forge build exists).
+> - **Create: Sky:** Skipped (violates Zero Create hard rule; `Simple Clouds` recommended to Agent 5 instead — see §11).
+> - **Client-Only Visual/UI Wishlist Mods** (`Particular Reforged`, `3D Maps`, `AFK Cinematics`, `Undertale Death Screen`, `Studious Keybinds`, `Simple Clouds`): Handed off to Agent 5 in §11.
+
+---
+
+## 8. Confirmed Agent 2 P0 Fixes & Extra Verified Phase 3 Starter IDs
+
+### A. All Agent 2 P0 Tier 0–2 Recipe Fixes & Phase 3 Proof Recipes Applied
+- **Tier 0 (`03_recipes_and_unification.js`):**
+  - `farmersdelight:cooking_pot` — Added Tier 0 Copper + Bricks + Wooden Shovel + Bowl recipe (`synota:crafting/cooking_pot_copper_t0`), while retaining classic Iron + Water Bucket as an alt recipe (`synota:crafting/cooking_pot_iron_alt`).
+  - `bountiful:bountyboard` — Replaced Diamond recipe with Tier 0 Planks + Logs + Paper + Copper Ingot (`synota:crafting/bountyboard_copper_t0`).
+  - `synota:guild_catchup_t1` — **Removed** crafting recipe completely; all Catch-Up Charters (`guild_catchup_t1/t2/t3`) are strictly Market-only.
+- **Tier 1 Magic Stations (`03_recipes_and_unification.js`):**
+  - `irons_spellbooks:scroll_forge` — Overworld T1 recipe (Polished Deepslate + Arcane Essence + Amethyst Block + Copper Ingot).
+  - `irons_spellbooks:arcane_anvil` — Overworld T1 recipe (Amethyst Block + Arcane Essence + Polished Deepslate + Anvil).
+  - `irons_spellbooks:alchemist_cauldron` — Overworld T1 recipe (Iron Ingots + Cauldron + Arcane Essence + Gold Ingots).
+  - `ars_nouveau:enchanting_apparatus` — Overworld T1 recipe (Gold Nuggets + Sourcestone + Gold Ingots + Source Gem Block).
+- **Tier 2 Pre-Nether Bridges (`03_recipes_and_unification.js` & `05_compat_magic_tier2_3.js`):**
+  - `minecraft:glowstone_dust` (x4) — Pre-Nether synthesis from Redstone + Gold Nuggets + Amethyst Shard (`synota:crafting/pre_nether_glowstone_dust`).
+  - `ars_nouveau:apprentice_spell_book` — Replaced `ars_nouveau:apprentice_spell_book_upgrade` using exact `ars_nouveau:book_upgrade` type (preserves player spells/NBT!) with Novice Spell Book + Obsidian + 2× Diamond + 2× `aether:zanite_gemstone` + 2× `aether:ambrosium_shard` + `ars_nouveau:source_gem_block`.
+  - `botania:rune_fire` (x2) — Added Pre-Nether `botania:runic_altar` alt recipe using `aether:ambrosium_shard` + `minecraft:bricks` + Gunpowder + Mana Dust + Manasteel (`synota:compat/botania_rune_fire_pre_nether`).
+  - `botania:spark` — Added Pre-Nether craft using `aether:ambrosium_shard` + `#botania:petals` + Gold Nugget (`synota:compat/botania_spark_pre_nether`).
+- **Phase 3 Branch Proof Recipes (`03_recipes_and_unification.js`):**
+  - `synota:tech_proof_t2` — `#forge:ingots/invar` + `thermal:signalum_ingot` + `thermal:rf_coil` + `thermal:machine_frame` + `#forge:gears/iron`
+  - `synota:magic_proof_t2` — `aether:ambrosium_shard` + `botania:terrasteel_ingot` + `botania:rune_mana` + `ars_nouveau:source_gem_block` + `irons_spellbooks:arcane_essence` + `aether:enchanted_gravitite`
+  - `synota:tech_proof_t3` — `enderio:dark_steel_ingot` + `enderio:vibrant_alloy_ingot` + `industrialforegoing:plastic` + `industrialforegoing:pink_slime_ingot` + `refinedstorage:advanced_processor`
+  - `synota:magic_proof_t3` — `occultism:iesnium_ingot` + `malum:soul_stained_steel_ingot` + `forbidden_arcanus:deorum_ingot` + `forbidden_arcanus:arcane_crystal` + `botania:elementium_ingot`
+
+### B. Extra Verified Phase 3 Starter & Gear IDs (Answering `from_quests_gating.md` §3D)
+- **The Aether (extra dungeon sets):** `aether:neptune_{helmet,chestplate,leggings,boots,gloves}`, `aether:phoenix_{helmet,chestplate,leggings,boots,gloves,bow}`
+- **Thermal Dynamics & Foundation Note:** Thermal Dynamics `11.0.1.23` has **NO `item_duct`** in 1.20.1 — use `thermal:energy_duct`, `thermal:fluid_duct`, `thermal:fluid_duct_windowed` for energy/fluid and **`pipez:item_pipe`** + **`pipez:wrench`** for Tier 2 item transport! Thermal Foundation provides `thermal:wrench` and Integral Components (`thermal:upgrade_augment_1`, `thermal:upgrade_augment_2`, `thermal:upgrade_augment_3`).
+- **Botania (exact starter & tool IDs — watch suffixes!):** `botania:livingrock`, `botania:livingwood_log`, `botania:livingwood_twig`, `botania:twig_wand`, `botania:dreamwood_wand`, `botania:endoflame`, `botania:floating_endoflame`, `botania:hopperhock`, `botania:floating_hopperhock`, `botania:travel_belt`, `botania:super_travel_belt`, `botania:manasteel_{helmet,chestplate,leggings,boots,sword,pick,axe,shovel,hoe}`, `botania:terrasteel_{helmet,chestplate,leggings,boots}`, `botania:terra_{sword,pick,axe}` *(NOT `terrasteel_sword`/`manasteel_pickaxe`!)*, `botania:elementium_{helmet,chestplate,leggings,boots,sword,pickaxe,axe,shovel,hoe}`.
+- **Occultism (starters):** `occultism:datura_seeds` (Demon's Dream Seeds), `occultism:datura` (Demon's Dream Fruit).
+- **Malum (starters):** `malum:runewood_item_pedestal`, `malum:soulwood_item_pedestal`, `malum:runewood_totem_base`, `malum:soulwood_totem_base`, `malum:ritual_plinth`.
+- **Forbidden & Arcanus (starters & armor):** `forbidden_arcanus:clibano_core`, `forbidden_arcanus:reinforced_deorum_{sword,pickaxe,axe,shovel,hoe}`, `forbidden_arcanus:draco_arcanus_{helmet,chestplate,leggings,boots,sword,pickaxe,axe,shovel,hoe,staff,scepter}`, `forbidden_arcanus:tyr_{helmet,chestplate,leggings,boots}`, `forbidden_arcanus:mortem_{helmet,chestplate,leggings,boots}`.
+- **Ender IO (starter tool):** `enderio:yeta_wrench`.
+- **Cataclysm Signature Boss Gear (T3–T5 gating):** `cataclysm:ignitium_{helmet,chestplate,elytra_chestplate,leggings,boots,upgrade_smithing_template}`, `cataclysm:cursium_{helmet,chestplate,leggings,boots,upgrade_smithing_template}`, `cataclysm:the_incinerator`, `cataclysm:the_annihilator`, `cataclysm:the_immolator`, `cataclysm:bulwark_of_the_flame`, `cataclysm:infernal_forge`, `cataclysm:void_forge`, `cataclysm:gauntlet_of_{guard,bulwark,maelstrom}`, `cataclysm:meat_shredder`, `cataclysm:laser_gatling`, `cataclysm:wither_assault_shoulder_weapon`, `cataclysm:tidal_claws`, `cataclysm:soul_render`, `cataclysm:ceraunus`, `cataclysm:astrape`.
+- **Weapons of Miracles (`wom:*`):** Already JAR-verified in `docs/handoffs/from_integrator.md` §2.
+
+---
+
+## 9. Verified Wave 2 IDs for Gating, Quests & Economy (Agents 1, 2 & 3)
+
+### A. Terramity (`terramity-0.9.8-forge-1.20.1.jar`) — Needs Tier 2–5 Curation & Gating!
+- **Curios Safety Verified:** Terramity does **NOT** inject custom Curios entity slot counts (maps trinkets only into standard `belt`/`charm`/`hands`/`head`/`necklace`/`ring` tags), so Synota's boss-gated Curios slot progression stays 100% intact.
+- **Config Tuned (`pack/config/TerramityCommonConfig.toml`):** `Multiplayer Boss Health Scaling = true`, `Can Bosses Despawn = false`, `MobGriefing = false`.
+- **Guidebook:** `patchouli:guide_book` with NBT `{"patchouli:book":"terramity:terramity_guidebook"}` (directory `terramity_guidebook`).
+- **10 Bosses & Mini-Bosses (all protected in `05_compat_boss_anti_cheese.js`):**
+  - **Tier 2–3 (Overworld / Early Progression):** `terramity:gob` (Gnome King — drops `dimlite_upgrade_smithing_template`, `virentium_upgrade_smithing_template`), `terramity:super_sniffer` (drops `cosmilite_upgrade_smithing_template`, `virentium_upgrade_smithing_template`), `terramity:duskrok`
+  - **Tier 3 (Nether / Spire):** `terramity:hellrok`, `terramity:trial_guardian` (Trial Spire — drops `hellspec_upgrade_smithing_template`, `conductite_upgrade_smithing_template`, `void_upgrade_smithing_template`)
+  - **Tier 4–5 (End / Apex):** `terramity:ultra_sniffer` (drops `black_matter`, `prismatic_jewel`, `antiprism`, endgame templates), `terramity:gundalf`, `terramity:enchanter_merlin`, `terramity:sorceress_circe` (Shadow Wizards), `terramity:virtue`
+- **18 Ore Blocks (for Agent 2 AStages ore disguising!):**
+  - *Overworld (recommend T2–T3 gating):* `terramity:sapphire_ore` (`stone`), `terramity:deepslate_sapphire_ore` (`deepslate`), `terramity:topaz_ore` (`stone`), `terramity:deepslate_topaz_ore` (`deepslate`), `terramity:deepslate_dimlite_ore` (`deepslate`), `terramity:deepslate_iridescent_ore` (`deepslate`), `terramity:deepslate_iridium_ore` (`deepslate`), `terramity:gaianite_cluster_ore` (`deepslate`)
+  - *Nether (T3):* `terramity:nether_ruby_ore`, `terramity:igneo_ruby_ore`, `terramity:nether_iridium_ore`, `terramity:daemonium_ore` (`netherrack`)
+  - *End / Bedrock / Apex (T4–T5):* `terramity:end_onyx_ore`, `terramity:end_iridium_ore`, `terramity:cosmic_ore`, `terramity:profaned_ore`, `terramity:bedrock_black_matter_ore`, `terramity:decayed_black_matter_ore`
+- **Key Progression Metals, Gems & Templates:**
+  - Gems: `terramity:sapphire`, `terramity:topaz`, `terramity:ruby`, `terramity:onyx`, `terramity:iridium`, `terramity:iridium_chunk`, `terramity:prismatic_jewel`, `terramity:antiprism`
+  - Metals/Alloys: `terramity:dimlite_ingot`, `terramity:virentium_alloy_ingot`, `terramity:cosmilite_ingot`, `terramity:hellspec_alloy`, `terramity:conductite`, `terramity:void_alloy`, `terramity:nyxium`, `terramity:reverium`, `terramity:exodium_superalloy`, `terramity:profanum`, `terramity:black_matter`
+  - Smithing Templates: `terramity:{dimlite,virentium,cosmilite,hellspec,conductite,void}_upgrade_smithing_template`
+- **17 Structures:** `terramity:{ancient_outcrop,chthonian_breach,chthonic_cathedral,chthonic_dungeon,court_of_gnomes,fairy_fountain,fire_lookout_tower,infested_laboratory,mausoleum,mudhut,overgrown_facility,prismatic_pond,snow_fort,subterranean_shrine,suspicious_shrine,sword_shrine,trial_spire}`
+- **Economy & Anti-Skip Watchpoints for Agents 2 & 3:** Gate Terramity firearms (`terramity:advanced_pistol`, `anti_material_rifle`, `antimatter_rifle`, etc.), explosives (`antimatter_bomb`, `black_hole_bomb`), `terramity:warp_whistle`, `terramity:ocarina_of_power`, and `terramity:slot_machine` appropriately across Tiers 2–5 so Overworld chest loot doesn't bypass Tier 1–2 pacing or Lightman's Currency economy!
+
+### B. Skarrier Mobs (`skarrier_mobs-1.1.3-forge-1.20.1.jar`) — Needs Tier 2–4 Combat & Drop Integration!
+- **9 Boss / Elite Entity IDs (all protected in `05_compat_boss_anti_cheese.js`):**
+  - `skarrier_mobs:endorah_body`, `skarrier_mobs:endorah_head_main`, `skarrier_mobs:endorah_head_main_flying` *(Endorah — Tier 4 End boss)*
+  - `skarrier_mobs:grave_construct`, `skarrier_mobs:grave_construct_phase_melee`, `skarrier_mobs:grave_construct_phase_ranged` *(Grave Construct — Tier 2–3)*
+  - `skarrier_mobs:slither_matriarch`, `skarrier_mobs:colossadon`, `skarrier_mobs:tunnel_gore` *(Tier 2–3 elite encounters)*
+- **5 Structures:** `skarrier_mobs:stone_golem_circle`, `skarrier_mobs:tunnel_gore_lair_x`, `skarrier_mobs:tunnel_gore_tunnel_{1,2,3}`
+- **8 Custom Deep Ores:** `skarrier_mobs:{,tangled_}wrong_deepslate_ore_{diamond,emerald,gold,invulnerite}` *(Recommend gating `wrong_deepslate_ore_invulnerite` to Tier 3+ and checking `diamond`/`emerald` variants against Tier 2 AStages ore disguises!)*
+- **Armor / Tool Tiers (for Agent 2 AStages gating & Agent 3 Market/Bounties):**
+  - `skarrier_mobs:resisteel_{ingot,helmet,chestplate,leggings,boots,sword,pickaxe,axe,shovel,hoe}`
+  - `skarrier_mobs:deep_alloy_{ingot,armor_helmet,armor_chestplate,armor_leggings,armor_boots,sword,pickaxe,axe,shovel,hoe}`
+  - `skarrier_mobs:decayerite_{ingot,upgrade_template,sword,pickaxe,axe,shovel,hoe}`
+  - `skarrier_mobs:invulnerite_{chunk,nugget,upgrade_template,armor_helmet,armor_chestplate,armor_leggings,armor_boots,sword,pickaxe,axe,shovel,hoe}`
+  - `skarrier_mobs:semi_living_flesh`, `skarrier_mobs:semi_living_flesh_armor_{helmet,chestplate,leggings,boots}` *(Boots dash rebound to `keypad.5`)*
+  - `skarrier_mobs:tyrant_scale`, `skarrier_mobs:tyrant_armor_{helmet,chestplate,leggings,boots}`, `skarrier_mobs:ascendant_ingot`, `skarrier_mobs:contagium_ingot`, `skarrier_mobs:pristinium_ingot`
+  - Totems: `skarrier_mobs:totem_of_{extinction,freezing,repulsion,seething}`
+
+### C. Other Wave 2 Gameplay Mods (Verified IDs)
+- **Serene Seasons (`sereneseasons`):** `sereneseasons:calendar`, `sereneseasons:season_sensor`. Configs written at `pack/config/sereneseasons/fertility.toml` (`seasonal_crops = false`, `crop_tooltips = false`, `out_of_season_crop_behavior = 0`) and `pack/config/sereneseasons/seasons.toml` (`sub_season_duration = 8`, `progress_season_while_offline = false`). Biome tag bridge in `05_compat_wave2_additions.js` (`#forge:is_desert`/`savanna`/`jungle` -> `sereneseasons:tropical_biomes`; `#forge:is_cave` -> `sereneseasons:blacklisted_biomes`).
+- **Naturalist (`naturalist`):** 50 entities (`deer`, `bear`, `black_bear`, `boar`, `duck`, `alligator`, `bass`, `catfish`, `crab`, `butterfly`, `firefly`, `snail`, `tortoise`, `zebra`, `giraffe`, `elephant`, `lion`, `rhino`, `hippo`, `mammoth`, `great_white_shark`, `whale`, etc.). Foods integrated into `#synota:hearty_meals` (`cooked_venison`, `cooked_mammoth_meat`, `cooked_crab_meat`, `cooked_duck`) & `#forge:eggs` (`naturalist:duck_egg`); utility items: `naturalist:capture_net`, `naturalist:whistle`, `naturalist:knapsack`.
+- **Domestication Innovation (`domesticationinnovation`):** `domesticationinnovation:collar_tag`, `deed_of_ownership`, `wayward_lantern`, `drum`, `feather_on_a_stick`, `pet_bed_<color>` (16 colors), `rotten_apple`, `sinister_carrot`, plus 35 pet enchantments. Config tuned in `pack/config/domestication-innovation.toml` (`swing_through_pets = true`, `pet_bed_respawns = true`, `collar_tags = true`, `trinary_command_system = true`, `pet_curse_enchantments_loot_only = true`).
+- **Dusty Decorations (`dustydecorations`):** 487 rustic decorative blocks (barrels, wicker baskets, cushions, awnings, banisters, shelves, bookstacks, lanterns, murals, quoins — `dustydecorations:*`).
+- **Animal Weights (`animalweights`):** `animalweights:magnifying_glass` *(JEI tooltip added in `00_synota_tooltips.js`)*.
+- **Hands-On Delight (`handson_delight`):** Config tuned in `pack/config/handson_delight.properties` (`remove_crafting_recipes=false`, `stirring_required=false`, `recipe_book=true`) so crafting-grid & Refined Storage autocrafting remain 100% intact. Native `mynethersdelight:nether_stove` support verified; `aetherdelight` salads/drinks/swet syrup & `naturalist:duck_egg` wired into `handson_delight:{tossed,poured,cracked}` in `05_compat_wave2_additions.js`.
+- **Nyf's Spiders (`nyfsspiders`):** Config tuned in `pack/config/nyfsspiders-common.toml` (`prevent_climbing_in_rain = true`, `path_finder_debug_preview = false`).
+- **Streams Reflowing (`streamsreflowing`):** Flowing Overworld river streams alongside Terralith + Tectonic; default config preserved.
+
+---
+
+## 10. Wave 2 Keybind & Config Updates (Zero Conflicts Verified)
+
+- **`pack/defaultconfigs/ftbchunks/client-config.snbt`:** Set `{ minimap: { enabled: false } }` so Diorama renders the sole HUD minimap while FTB Chunks team claims remain active.
+- **`pack/config/defaultoptions/keybindings.txt`:**
+  - `key_key.spatialgui.config` -> `F6` (cleared `F8` Oculus shader toggle conflict!) · `key_key.spatialgui.toggle` -> `unknown`
+  - `key_key.cinematiczoom.zoom` -> `right.control` (avoids `C`/`Z`)
+  - `key_key.diorama.open_map` -> `M` (sole world map screen) · Diorama pan/zoom/toggle controls pinned cleanly (`Numpad +/-`, `keypad.multiply`, `keypad.divide`, `keypad.decimal`, `right.bracket`)
+  - `key_key.ftbchunks.map` & minimap toggles -> `unknown` · `key_key.ftbchunks.claim_manager` -> `keypad.enter`
+  - `key_key.aether.invisibility_toggle.desc` -> `keypad.0`
+  - Terramity active abilities rebound off conflicting `K/C/V/H/X/Y` defaults: `slam` -> `keypad.1`, `dash_ability` -> `keypad.2`, `active_ability` -> `keypad.3`, `armor_set_bonus_ability` -> `keypad.4` (`fire_gun` RMB, `sword_swing_keybind` LMB, and `double_jump` Space preserved as passive hooks)
+  - `key_key.skarrier_mobs.semi_living_boots_dash_keybind` -> `keypad.5` (cleared `Y` conflict)
+
+---
+
+## 11. Wave 2 Handoff for Agent 5 (`feat/visuals-and-perf`)
+
+1. **Completed Agent 5 Requests:** `serene-seasons` (+ `glitchcore`) installed with `pack/config/sereneseasons/fertility.toml` (`seasonal_crops = false`, note GlitchCore path is `config/sereneseasons/fertility.toml`, not `sereneseasons-server.toml`), `naturalist` installed, FTB Chunks corner minimap disabled (`pack/defaultconfigs/ftbchunks/client-config.snbt`), and `spatial-gui-forge` / `cinematic-zoom` / `diorama` / `ftb-chunks-forge` keybinds pinned cleanly with 0 conflicts.
+2. **New Boss Entity IDs to Append to `pack/config/entityculling.json`:**
+   - **Aether & Cataclysm & Botania (from §2):** `aether:slider`, `aether:valkyrie_queen`, `aether:sun_spirit`, `cataclysm:netherite_monstrosity`, `cataclysm:ignis`, `cataclysm:ender_guardian`, `cataclysm:the_harbinger`, `cataclysm:the_leviathan`, `cataclysm:ancient_remnant`, `cataclysm:maledictus`, `cataclysm:scylla`, `botania:doppleganger`
+   - **Wave 2 Terramity (10):** `terramity:gob`, `terramity:super_sniffer`, `terramity:ultra_sniffer`, `terramity:trial_guardian`, `terramity:virtue`, `terramity:enchanter_merlin`, `terramity:sorceress_circe`, `terramity:gundalf`, `terramity:duskrok`, `terramity:hellrok`
+   - **Wave 2 Skarrier Mobs (9):** `skarrier_mobs:endorah_body`, `skarrier_mobs:endorah_head_main`, `skarrier_mobs:endorah_head_main_flying`, `skarrier_mobs:grave_construct`, `skarrier_mobs:grave_construct_phase_melee`, `skarrier_mobs:grave_construct_phase_ranged`, `skarrier_mobs:slither_matriarch`, `skarrier_mobs:colossadon`, `skarrier_mobs:tunnel_gore`
+3. **Render / UI Smoke Test Required (`Diegesis` + `Spatial GUI` + `Oculus`):** `hands-on-delight` depends on `diegesis` (beta `1.0.0-beta.19.4`), which projects in-world 3D cooking interactions on Farmer's Delight stations. Please verify during integrated boot that `Diegesis` interacts cleanly with `Spatial GUI`, `Oculus 1.8.0` shaders, and `ImmediatelyFast`.
+4. **User's Client-Side Visual / UI Mod Wishlist (Owner: Agent 5):**
+   Per user request, the following pure client visual/UI mods fall under `feat/visuals-and-perf` — please evaluate/add as appropriate (all 1.20.1 Forge):
+   - **Volumetric Clouds (Zero-Create replacement for `Create: Sky`):** **Simple Clouds** (`simple-clouds`, CurseForge Forge 1.20.1) — note shader/Distant Horizons skybox interaction check!
+   - **Particular:** **Particular Reforged** (`particular-reforged`, Forge 1.20.1 port) — check GPU particle overhead with `Oculus` + `Embeddium` on low-end GPUs.
+   - **3D Maps:** (`maps-3d` / Forge 1.20.1) — 3D item-frame map rendering; check against `ImmediatelyFast` & `Entity Culling`.
+   - **AFK Cinematics:** (`absolute-afk-cinema` / `cinematicafk`) — **important watchpoint:** verify interaction with **`dynamic-fps`** (ensure idle FPS throttling doesn't turn the AFK camera pan into a 1 FPS slideshow!).
+   - **Undertale Death Screen:** (`undertale-death-screen`) — verify clean compatibility with **`PlayerRevive`** downed screen and **`Spatial GUI`**.
+   - **Studious Keybinds:** Verify 1.20.1 Forge availability and overlap with already-installed **`Controlling`**.

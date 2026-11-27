@@ -1,0 +1,10 @@
+# ScrubNub Synota's Suite — Serene Seasons World & Weather Config (GlitchCore 9.1.x)
+# Atmospheric seasons paused when no players are online on a 4-6 player co-op server.
+
+[weather_settings]
+	generate_snow_ice = true
+	change_weather_frequency = true
+
+[time_settings]
+	sub_season_duration = 8
+	progress_season_while_offline = false

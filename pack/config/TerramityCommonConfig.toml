@@ -1,0 +1,12 @@
+# ScrubNub Synota's Suite — Terramity Common Config
+# Scales bosses for 4-6 player co-op, prevents boss despawn during PlayerRevive downed states,
+# and disables terrain griefing so Terramity encounters don't wreck bases or structures.
+
+["Boss Health"]
+	"Multiplayer Boss Health Scaling" = true
+
+["Bosses"]
+	"Can Bosses Despawn" = false
+
+["Mob Griefing"]
+	MobGriefing = false

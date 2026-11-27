@@ -26,7 +26,7 @@ ItemEvents.tooltip(function (event) {
       'farmersdelight:cooking_pot',
     ],
     function (t) { return Text.green(t) },
-    '★ Tier 0: Primitive Homestead — Core Economy & Survival'
+    '★ Tier 0: Primitive Homestead — Core Economy & Survival (Copper-Craftable!)'
   )
 
   addNote(
@@ -44,13 +44,15 @@ ItemEvents.tooltip(function (event) {
     [
       'irons_spellbooks:scroll_forge',
       'irons_spellbooks:inscription_table',
+      'irons_spellbooks:arcane_anvil',
+      'irons_spellbooks:alchemist_cauldron',
       'irons_spellbooks:copper_spell_book',
       'ars_nouveau:novice_spell_book',
       'ars_nouveau:imbuement_chamber',
       'ars_nouveau:enchanting_apparatus',
     ],
     function (t) { return Text.lightPurple(t) },
-    '✦ Tier 1 Magic Branch: Apprentice Arcana (Requires Tier 1: Frontier)'
+    '✦ Tier 1 Magic Branch: Apprentice Arcana (Overworld-Craftable at Tier 1!)'
   )
 
   addNote(
@@ -88,6 +90,7 @@ ItemEvents.tooltip(function (event) {
       'mob_grinding_utils:saw',
       'pipez:item_pipe',
       'pipez:energy_pipe',
+      'synota:tech_proof_t2',
     ],
     function (t) { return Text.yellow(t) },
     '⚙ Tier 2 Tech Branch: Thermal Automation (Requires Tier 2: Sky & Steel)'
@@ -101,9 +104,11 @@ ItemEvents.tooltip(function (event) {
       'botania:terra_plate',
       'botania:terrasteel_ingot',
       'botania:lexicon',
+      'ars_nouveau:apprentice_spell_book',
+      'synota:magic_proof_t2',
     ],
     function (t) { return Text.lightPurple(t) },
-    '✦ Tier 2 Magic Branch: Source & Mana Automation (Requires Tier 2: Sky & Steel)'
+    '✦ Tier 2 Magic Branch: Source & Mana Automation (Pre-Nether Ready!)'
   )
 
   addNote(
@@ -124,6 +129,7 @@ ItemEvents.tooltip(function (event) {
       'hostilenetworks:sim_chamber',
       'hostilenetworks:loot_fabricator',
       'productivebees:advanced_oak_beehive',
+      'synota:tech_proof_t3',
     ],
     function (t) { return Text.yellow(t) },
     '⚙ Tier 3 Tech Branch: Conduits & Digital Storage (Requires Tier 3: Scorched Depths)'
@@ -143,6 +149,7 @@ ItemEvents.tooltip(function (event) {
       'forbidden_arcanus:orb_of_temporary_flight',
       'botania:alfheim_portal',
       'botania:elementium_ingot',
+      'synota:magic_proof_t3',
     ],
     function (t) { return Text.lightPurple(t) },
     '✦ Tier 3 Magic Branch: Spirits & Soul Alchemy (Requires Tier 3: Scorched Depths)'
@@ -180,5 +187,13 @@ ItemEvents.tooltip(function (event) {
     ],
     function (t) { return Text.green(t) },
     '★ Server-Friendly QoL: Simulates bee pollination inside the hive for peak co-op TPS!'
+  )
+
+  addNote(
+    [
+      'animalweights:magnifying_glass',
+    ],
+    function (t) { return Text.green(t) },
+    '★ Inspect livestock weight, health & care conditions (Higher weight = richer drops!)'
   )
 })
