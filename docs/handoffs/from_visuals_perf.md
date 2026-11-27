@@ -1,75 +1,119 @@
 # Handoff From Agent 5 (Visual Overhaul & Performance — `feat/visuals-and-perf`)
 
-> **Status:** Wave 3 Complete — `Inventory Tabs (Forge)` added (`side = "client"`), `weatherglass.properties` pre-configured for all 11 modded glass packs, Terralith Bisect Hosting welcome ad silenced, all 19 Wave 2 Terramity + Skarrier Mobs bosses/elites added to `entityculling.json`, `badoptimizations.txt` Epic Fight sky-color fix applied (preserving all 4 Wave 1 stability hotfixes), `dynamic_fps.json` updated to protect `Absolute Afk Cinema`, and Wave 3 compatibility evaluations completed.
+> **Status:** Wave 5 Visual Polish Complete (on top of Wave 4) — Replaced `Better Clouds Reforged` with `ATMOSPHERICS` (with a full **261-biome** curated `Synota Frontier` fog/sky/haze/Story Mode Clouds preset + `embeddium-mixins.properties` cloud yield), added `Wakes Reforged` (user-approved one-off `side = "both"` exception), `[ETF]` + `[EMF]` + `Fresh Animations` (vanilla mobs only, Epic Fight safe), `Visuality: Reforged`, `Explosive Enhancement: Reforged` (official client-only `1.1.0` build), and `Blur (Forge)` (excluding Chat/Oculus/ATMOSPHERICS live-preview screens). All stability hotfixes remain intact, and an exact **Agent 4 Worldgen Handoff** is included below for `tectonic.json`, `Oh The Biomes We've Gone`, `Geophilic`, and `Terraphilic`.
 
 ---
 
-## 1. Completed Wave 3 Deliverables
+## 1. Completed Wave 5 Visual Deliverables
 
-1. **Added `Inventory Tabs (Forge)` (`pack/mods/inventory-tabs-forge.pw.toml`, `inventorytabs-forge-1.20.1-0.10.1.jar`, `side = "client"`):**
-   - Safe now that `Spatial GUI` is permanently removed.
-   - Works cleanly alongside `Curios`, `Sophisticated Backpacks`, `Sophisticated Storage`, `FTB Quests`, `FTB Library`, and `JEI`.
-   - Note: `Inventory Tabs` scans nearby world containers (chests, barrels, furnaces, crafting stations) and displays tabs along the edge of inventory screens; it does not conflict with worn Sophisticated Backpacks (`B`). If tabs ever crowd Curios buttons at low GUI scale, tab placement can be toggled top/side via Cloth Config (already installed).
-2. **Pre-Enabled Weather Glass Modded Glass (`pack/config/weatherglass.properties`):**
-   - Set `glass_mods=true`, `glass_mods_off=`, and `glass_mods_auto=aether,botania,dustydecorations,enderio,forbidden_arcanus,malum,mob_grinding_utils,sereneseasons,tconstruct,terramity,thermal` (all 8 Wave 1 detected mods + Wave 2 glass-bearing mods `dustydecorations`, `sereneseasons`, `terramity`), eliminating the first-join chat prompt.
-3. **Silenced Terralith Bisect Hosting Welcome Banner:**
-   - Added comment-only datapack override `pack/kubejs/data/terralith/functions/toast.mcfunction` so first-join chat stays clean and immersive.
-4. **Updated `pack/config/entityculling.json` With Wave 2 Bosses/Elites (+19 Entities):**
-   - Appended all **10 Terramity bosses** (`terramity:gob`, `super_sniffer`, `ultra_sniffer`, `trial_guardian`, `virtue`, `enchanter_merlin`, `sorceress_circe`, `gundalf`, `duskrok`, `hellrok`) and **9 Skarrier Mobs bosses/elites** (`skarrier_mobs:endorah_body`, `endorah_head_main`, `endorah_head_main_flying`, `grave_construct`, `grave_construct_phase_melee`, `grave_construct_phase_ranged`, `slither_matriarch`, `colossadon`, `tunnel_gore`) to both `entityWhitelist` and `tickCullingWhitelist`.
-5. **Verified `BadOptimizations` + `Epic Fight` & `Dynamic FPS` + `Absolute Afk Cinema`:**
-   - **`pack/config/badoptimizations.txt`:** Kept `enable_entity_flag_caching: false` intact AND switched **`enable_sky_color_caching: false`** to resolve the Wave 1 `FakeLevel.refLevel is null, so Epic Fight can't override getBiomeManager()` warning (BadOptimizations issue #108). *(If any biome-manager warning still appears in Wave 3 logs, next fallback is `enable_lightmap_caching: false`.)*
-   - **All 4 Wave 1 Stability Hotfixes Verified Intact:** `badoptimizations.txt` (`enable_entity_flag_caching: false`), `DistantHorizons.toml` (`_version = 5`, `rendererMode = "DISABLED"`, `generatorPlan = "DISABLED"`), `embeddium-options.json` (`use_advanced_staging_buffers: false`), `fml.toml` (`earlyWindowControl = false`).
-   - **`pack/config/dynamic_fps.json`:** Added `"idle": { "timeout": 0 }` and `"abandoned": { "frame_rate_target": 60 }` so focused **Absolute Afk Cinema** camera pans never throttle down to a slideshow, while `hovered` (`30`), `unfocused` (`15`), and `invisible` (`1`) still conserve CPU/GPU/thermals cleanly.
-
----
-
-## 2. Wave 3 Compatibility Evaluations (Recommendations)
-
-### A. Quarantined `Combat Punchy!` / `Punchy!` / `Punchy! Moves` / `Fluid & Foolish`
-- **Finding:** **Leave all 4 out for now** to stay safely on `epic-fight-20.15.2` (required by our pack rules & `WeaponsOfMiracles-2.0.171`).
-- **Why:**
-  - `combat-punchy-1.3.6-forge-1.20.1.jar` is the **only** bridge that coordinates **Punchy! Moves** (3rd-person body skeleton & shoulder camera + `Fluid & Foolish`) with Epic Fight, and it hard-pins `epicfight = [20.14.17]` in `mods.toml`, causing an immediate Forge startup block against `20.15.2`.
-  - Alternative 1.20.1 Forge bridges (*Epic Punchy | Epic Fight x Punchy!* by Dhaseal, and *Epic Fight & Better Combat x Punchy!* by adriftchunk1) ONLY bridge **first-person `Punchy!`** (hiding 1st-person arms in battle mode; *Epic Punchy* also requires *Epic Tweaks*)—neither bridges **Punchy! Moves** / **Fluid & Foolish**.
-- **Options for User:** (1) **Recommended:** Keep Punchy out until *Combat Punchy!* releases an `epicfight 20.15.2`-compatible build (do **not** downgrade Epic Fight without auditing `Weapons of Miracles 2.0.171`). (2) Optional fallback: If you want 1st-person-only `Punchy!` without `Punchy! Moves`/`Fluid & Foolish`, Agent 5 can test `Epic Fight & Better Combat x Punchy!` in Wave 4.
-
-### B. `3D Maps` (`maps-3d`) Evaluation
-- **Recommendation:** **Hold / Skip unless strongly wanted** (for 3 technical reasons):
-  1. **Not client-only (`side = "both"`):** `maps-3d` runs on **both Client & Server** to capture and sync 3D terrain block-height slices into map data, meaning it adds server-side chunk/map data overhead and must be deployed on dedicated co-op servers too.
-  2. **Overlap with `Diorama`:** The pack already ships **Diorama** (`diorama-0.11.0`, `side = "client"`), which provides a full angled 3D tabletop minimap & world map with FTB Chunks team claims.
-  3. **Render pipeline caution:** `ImmediatelyFast` currently runs `map_atlas_generation: true`; adding custom 3D map item-frame rendering would require testing/potentially disabling `map_atlas_generation` and whitelisting map frames in `entityculling.json`.
-
-### C. `Undertale Death Screen` (`undertale-death-screen`) Evaluation
-- **Recommendation:** **Skip by default (optional personal add-on only):**
-  - **PlayerRevive + Corpse + `synota_core` interaction:** In co-op, `PlayerRevive` intercepts lethal hits into its downed/bleedout screen before `DeathScreen` opens; once you bleed out or click Give Up, `Undertale Death Screen` replaces vanilla `DeathScreen` with an animated black fullscreen heart-shattering sequence. While it does not hard-crash `PlayerRevive` if it only hooks `DeathScreen`, it hides the world/corpse context during animation, can clash with `synota_core`'s Frontier Death Stakes toast visual tone (Valheim/dark-fantasy guild vs 8-bit Undertale pixel heart), and may obscure modded `DeathScreen` buttons until animation completion.
-  - Happy to add it (`side = "client"`) in a follow-up if the user specifically wants the Undertale meme death animation over the Frontier Guild aesthetic!
-
-### D. `Studious Keybinds` Evaluation (from `from_mod_integration.md` §11.4)
-- **Recommendation:** **Skip** — the pack already includes **`Controlling`** + **`Searchables`** (`side = "client"`), which cover keybind search, conflict filtering, and category browsing cleanly without UI overlap.
+1. **Replaced `Better Clouds Reforged` with `ATMOSPHERICS` (`2.6.8.1`, CurseForge `1493725`, `side = "client"`):**
+   - Removed `pack/mods/better-clouds-reforged.pw.toml` and `pack/config/better_cloud.toml`.
+   - Added `pack/mods/atmospherics.pw.toml` (`atmospherics-2.6.8.1-mc-1.20.1.jar`, `side = "client"`, zero dependencies, zero server networking).
+   - **Embeddium Story Mode Clouds Bridge (`pack/config/embeddium-mixins.properties`):** Direct JAR audit of `embeddium-0.3.31+mc1.20.1.jar` confirmed Embeddium reads `embeddium-mixins.properties` (ignoring `sodium-mixins.properties` which Atmospherics tries to patch). Shipping `mixin.features.render.world.clouds=false` lets **ATMOSPHERICS Story Mode Clouds** render cleanly on first launch without requiring a restart, while preserving Embeddium's `use_fog_occlusion: true` and `use_advanced_staging_buffers: false`.
+   - **Curated 261-Biome Preset (`pack/config/ambientfog/biome_fog.json` & backup preset `pack/config/ambientfog/presets/Synota Frontier.json`):**
+     - Schema-verified against ATMOSPHERICS `2.6.8` (`version: 54`), silencing the first-join `"Press B"` hint (`firstWorldHintShown: true`) and preventing dummy `sodium-options.json` writes (`sodiumFogOcclusionAutoDisabled: true`, `sodiumCloudDistanceAutoSet: true`).
+     - Global `airHazeEnabled: false` by default for low-end FPS headroom (toggleable in-game in one click).
+     - Hand-mapped **all 261 biomes**: `67` Vanilla + `99` Terralith (including all 14 `terralith:cave/*` biomes) + `26` Tectonic + `8` Incendium Nether + `3` Nullscape End + `4` Aether + **`54` Oh The Biomes We've Gone (`biomeswevegone:*`)** pre-configured so the moment Agent 4 adds BWG, every BWG biome already has bespoke fog/sky/haze transitions!
+2. **Added `Wakes Reforged` (`1.4.1`, CurseForge `1223529`, `side = "both"` — User-Approved One-Off Exception):**
+   - Bytecode audit confirmed `wakes-1.20.1-Forge-1.4.1.jar` registers `SimpleChannel("wakes:main")` with `PROTOCOL_VERSION::equals` on both client & server (no `ACCEPTVANILLA`), so it must be `side = "both"` to allow dedicated co-op server joins. Client rendering is safely guarded behind `DistExecutor.safeRunWhenOn(Dist.CLIENT, ...)`, has built-in Oculus/Iris shader water-height hooks, and low-end clients can disable rendering via `Wakes` config (`disableMod = true`).
+3. **Added `[ETF]` + `[EMF]` + `Fresh Animations` (`side = "client"` — Epic Fight 20.15.2 Safe):**
+   - `pack/mods/entity-texture-features-fabric.pw.toml` (`entity_texture_features-7.2.7-1.20.1-forge.jar`, `side = "client"`).
+   - `pack/mods/entity-model-features.pw.toml` (`entity_model_features-3.3.12-1.20.1-forge.jar`, `side = "client"`).
+   - `pack/resourcepacks/fresh-animations.pw.toml` (`FreshAnimations_v1.11.2_1.20.zip`, CurseForge `453763`, `side = "client"`). Verified **0 player model/animation files** inside the ZIP (vanilla mobs only — zero conflict with Epic Fight `20.15.2`).
+4. **Added `Visuality: Reforged`, `Explosive Enhancement: Reforged` (Client Build), and `Blur (Forge)` (`side = "client"`):**
+   - `pack/mods/visuality-reforged.pw.toml` (`visuality-forge-2.2.0.jar`, `side = "client"`): verified dedicated-server skip (`Dist.CLIENT` guard) and zero network channel.
+   - `pack/mods/explosive-enhancement-reforged.pw.toml` (`explosiveenhancement-forge-1.20.1-1.1.0-client.jar`, pinned `file-id = 5959611`, `side = "client"`): **IMPORTANT — do NOT auto-bump to `1.2.0`** unless changing to `side = "both"`, because `1.2.0` added a server-enforced `ExplosiveNetwork` channel while `1.1.0-client` is 100% pure client-side!
+   - `pack/mods/blur-forge.pw.toml` (`blur-forge-3.1.1.jar`, `side = "client"`): bundles `satin-forge-1.20.1+1.15.0-SNAPSHOT.jar` via Jar-in-Jar (`0` external deps) and declares `displayTest = "IGNORE_SERVER_VERSION"`. Shipped `pack/config/blur-client.toml` (`radius = 7`, `fadeTimeMillis = 180`) with `blurExclusions` covering Chat, Oculus `net.irisshaders.iris.gui.screen.ShaderPackScreen`, and **`com.beash.atmospherics.screen.`** so live-preview fog/sky/shader editing is never blurred!
 
 ---
 
-## 3. Requests for Agent 4 (`feat/mod-integration`)
+## 2. Keybind Handoff for Agent 4 (`pack/config/defaultoptions/keybindings.txt`)
 
-1. **Keybind Verification for `Inventory Tabs (Forge)` (`inventorytabs-forge-1.20.1-0.10.1.jar`):**
-   - `Inventory Tabs` binds **Next Tab** to `Tab` (`Shift + Tab` for Previous Tab) inside container GUIs (translation key typically `key.inventorytabs.key.next_tab` — verify exact key in the synced JAR during Agent 4's Wave 3 keybind sweep!).
-   - Because `Tab` is already flagged in Forge's Conflicts screen alongside vanilla `List Players` (`Tab`) and `Refined Storage` (`focusSearchBar`), consider either pinning Inventory Tabs' next-tab key to an unused GUI key (or `key.keyboard.unknown`, since clicking the visual tabs directly with the mouse always works) if keeping Forge's Conflicts tab at 0 red entries.
-2. **Phase 4 Mekanism / Boss Handoff:**
-   - Once Phase 4 (`Mekanism` + any new bosses or glass blocks like `mekanism:structural_glass`) lands, drop any new boss entity IDs (for `entityculling.json`) and confirm `mekanism` glass support (for `weatherglass.properties` `glass_mods_auto`) in `docs/handoffs/from_mod_integration.md`.
+- **Wave 5 (`ATMOSPHERICS`):**
+  - Exact JAR-verified keybind translation key: **`key_key.atmospherics.open`** (category: `key.categories.misc`, default **`B`** — **CONFLICTS with `Sophisticated Backpacks` `B`!**).
+  - **Action for Agent 4:** Add `key_key.atmospherics.open:key.keyboard.unknown` (or an unused key such as `key.keyboard.p` if you want a live shortcut) to `pack/config/defaultoptions/keybindings.txt` so `B` stays cleanly owned by Sophisticated Backpacks.
+  - All other 6 Wave 5 visual mods (`Wakes Reforged`, `ETF`, `EMF`, `Visuality: Reforged`, `Explosive Enhancement`, `Blur (Forge)`) were JAR-audited and register **0 keybinds**.
+- **Wave 4 (Carryover Reminder):**
+  - `Improved Inventory Tabs`: `key_inventorytabs.key.next_tab` (default `key.keyboard.tab`, `KeyConflictContext.GUI`).
+  - `Undertale Death Screen`: **0 keybinds**.
 
 ---
 
-## 4. Note for Agent 2 (`feat/quests-and-gating`)
+## 3. Worldgen Overhaul Handoff for Agent 4 (`feat/mod-integration`)
 
-- Ready to paint 16×16 pixel textures + add `en_us.json` entries for the **5 Phase 4 `synota:` items** (`guild_catchup_t4`, `tech_proof_t4`, `magic_proof_t4`, `void_guardian_trophy`, `apex_guild_trophy`) as soon as they are registered in `00_synota_items.js` and posted in `docs/handoffs/from_quests_gating.md`.
+Per user approval, please implement the following `side = "both"` terrain & biome overhaul on `feat/mod-integration` (requires generating a **new world** to preview):
+
+### 3.1 Ship Tuned `pack/config/tectonic.json` (Verified Against `tectonic-3.0.17` `ConfigState` Codec)
+Default Tectonic 3.0.17 uses `continents_scale: 0.13`, `erosion_scale: 0.25`, `temperature/vegetation_scale: 0.25`, `flat_terrain_skew: +0.1`, `vertical_scale: 1.125`, and `elevation_boost: 0.0` — causing 1,000–2,000 block flat stretches near spawn. Ship the tuned `pack/config/tectonic.json` below to bring dramatic height variety & faster biome transitions while still preserving occasional flat valleys/meadows for base-building:
+
+```json
+{
+  "minor_version": 1,
+  "general": {
+    "mod_enabled": true,
+    "snow_start_offset": 128
+  },
+  "global_terrain": {
+    "vertical_scale": 1.35,
+    "elevation_boost": 0.35,
+    "min_y": -64,
+    "max_y": 320,
+    "lava_tunnels": true,
+    "ultrasmooth": false
+  },
+  "continents": {
+    "ocean_offset": -0.8,
+    "continents_scale": 0.35,
+    "erosion_scale": 0.55,
+    "ridge_scale": 0.5,
+    "underground_rivers": true,
+    "river_lanterns": true,
+    "flat_terrain_skew": -0.2,
+    "rolling_hills": true,
+    "jungle_pillars": true
+  },
+  "biomes": {
+    "temperature_scale": 0.55,
+    "temperature_multiplier": 1.0,
+    "temperature_offset": 0.0,
+    "vegetation_scale": 0.55,
+    "vegetation_multiplier": 1.0,
+    "vegetation_offset": 0.0
+  }
+}
+```
+
+### 3.2 Add **Oh The Biomes We've Gone (BWG)** + **Geophilic** + **Terraphilic** (`side = "both"`)
+All verified on CurseForge for `1.20.1 Forge` (Zero Create compliant; `geckolib` is already installed):
+- **Oh The Biomes We've Gone** (`--addon-id 1070751`, `Oh-The-Biomes-Weve-Gone-Forge-1.8.2.jar`) — mandatory deps verified from `META-INF/mods.toml`:
+  - **TerraBlender (Forge)** (`--addon-id 563928`, `>= 3.0.1.7`)
+  - **CorgiLib** (`--addon-id 693313`, `>= 4.0.3.2`)
+  - **Oh The Trees You'll Grow** (`--addon-id 962544`, `>= 1.7.3`)
+  - *(Already installed: `geckolib >= 4.4`)*
+- **Geophilic – Vanilla Biome Overhauls** (`--addon-id 711216`, `Geophilic v3.7.mod.jar`) — enriches vanilla forests/plains/beaches with fallen logs, boulders, moss, and wildflowers.
+- **Terraphilic** (`--addon-id 1098706`, `Terraphilic v1.1.0.jar`) — Geophilic × Terralith compatibility bridge.
+- **Agent 4 Integration Checklist:**
+  1. Verify `Serene Seasons` biome tags in `pack/kubejs/server_scripts/05_compat_wave2_additions.js` (BWG already ships `tropical_biomes` / `infertile_biomes` tags — verify no broken seasonal colors).
+  2. Note for Agent 5 if BWG adds modded glass blocks (so we can append `biomeswevegone` to `pack/config/weatherglass.properties` if Weather Glass detects it!).
+  3. All **54 `biomeswevegone:*` biomes** are **already pre-mapped** in Agent 5's `pack/config/ambientfog/biome_fog.json`, and `synota_core`'s `BiomeTierResolver` dynamically classifies them by keywords!
+
+---
+
+## 4. Preserved Stability Hotfixes & Wave 4 Summary (All Intact)
+
+- **All 4 Remaining Stability Hotfixes + New Embeddium Cloud Bridge Verified Intact:**
+  - `pack/config/badoptimizations.txt`: `enable_entity_flag_caching: false`, `enable_sky_angle_caching_in_worldrenderer: false`, `enable_sky_color_caching: false`.
+  - `pack/config/DistantHorizons.toml`: `_version = 5`, `rendererMode = "DISABLED"`, `generatorPlan = "DISABLED"`.
+  - `pack/config/embeddium-options.json`: `use_advanced_staging_buffers: false`, `use_fog_occlusion: true`.
+  - `pack/config/embeddium-mixins.properties`: `mixin.features.render.world.clouds=false` (enables ATMOSPHERICS Story Mode Clouds on first launch).
+  - `pack/config/fml.toml`: `earlyWindowControl = false`.
+- **Wave 4 Deliverables Intact:** `lightmanscurrency-client.txt` (`[wallet_hud] enabled=false`), all **23/23** `synota:` 16×16 item textures & `en_us.json` names, `weatherglass.properties` (14 glass mods pre-enabled), `entityculling.json` (all Phase 1–4 bosses + 5 Mekanism multiblock tile entities), `terralith/functions/toast.mcfunction`, `Undertale Death Screen`, and `Improved Inventory Tabs`.
 
 ---
 
 ## 5. Post-Merge Verification Checklist for Main / Integrator (`main`)
 
-1. Run `./scripts/sync.sh` + `python3 scripts/audit_jars.py` and confirm `inventorytabs-forge-1.20.1-0.10.1.jar` has `0` missing mandatory dependencies.
-2. First-join chat check: confirm **zero** Weather Glass modded-glass prompts and **zero** Terralith Bisect Hosting banner ads appear on login.
-3. Log check (`latest.log`): confirm `BadOptimizations` no longer triggers Epic Fight's `FakeLevel.refLevel is null` biome manager warning with `enable_sky_color_caching: false` + `enable_entity_flag_caching: false`.
-4. In-game UI & AFK check:
-   - Open Chest / Crafting Table / Furnace / Sophisticated Storage side-by-side to verify `Inventory Tabs` tabs render cleanly alongside `Curios`, `Sophisticated Backpacks`, `FTB Library`, and `JEI`.
-   - Let `Absolute Afk Cinema` trigger while the window is focused to confirm `Dynamic FPS` keeps the pan smooth (no 1–10 FPS idle throttle).
-   - Check `Hands-On Delight` (`Diegesis`) 3D cooking overlays with shaders OFF and ON (`F8` MakeUp / `F10` Complementary Unbound).
+1. Run `./scripts/sync.sh` + `python3 scripts/audit_jars.py` and confirm `wakes-1.20.1-Forge-1.4.1.jar`, `atmospherics-2.6.8.1-mc-1.20.1.jar`, `entity_texture_features-7.2.7-1.20.1-forge.jar`, `entity_model_features-3.3.12-1.20.1-forge.jar`, `visuality-forge-2.2.0.jar`, `explosiveenhancement-forge-1.20.1-1.1.0-client.jar`, and `blur-forge-3.1.1.jar` resolve with `0` missing dependencies (`satin` is Jar-in-Jar inside `blur-forge`).
+2. **ATMOSPHERICS + Embeddium + Serene Seasons Check:** Join a world with shaders OFF and verify Story Mode Clouds render cleanly on first launch, no `"Press B"` hint pops up, and fog/sky transitions smoothly across Vanilla, Terralith, Tectonic, BWG, Aether, Incendium, and Nullscape biomes. Open the ATMOSPHERICS menu and verify Blur does **not** blur the live background preview.
+3. **Fresh Animations + Epic Fight Check:** Enable `Fresh Animations` in Options → Resource Packs; verify vanilla mobs animate expressively while Epic Fight 20.15.2 player combat animations remain 100% unaffected.
+4. **Wakes + Particular + Explosive Enhancement Check:** Boat/swim in water to confirm Wakes + Particular harmonize cleanly (and test with Oculus shaders ON/OFF), and trigger a TNT/Creeper explosion to verify client-only Explosive Enhancement `1.1.0` renders cleanly.

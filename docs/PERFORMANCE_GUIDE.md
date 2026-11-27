@@ -14,14 +14,19 @@ Every heavy visual/audio feature is **client-side (`side = "client"`)** and ship
 | **Distant Horizons** | **OFF** (`rendererMode = "DISABLED"`, `generatorPlan = "DISABLED"`) | Keep **OFF** | Enable in DH Options (`128` chunks, Minimal CPU) | Enable in DH Options (`256` chunks, Balanced CPU) | Options → **DH Button** (next to FOV) |
 | **Sodium/Embeddium Dynamic Lights** | **Fast / Fancy** | Set to **OFF** or **Fast** | **Fast** (or OFF when shaders handle lighting) | **Fancy** (or OFF with Complementary) | Video Settings → **Dynamic Lights** |
 | **Sound Physics Remastered** | **ON** | Disable or lower ray count if CPU-bound | **ON** | **ON** | Mod Config (`Configured`) → `Sound Physics` |
-| **Better Clouds Reforged** | **ON** | Switch Clouds to **Fast / Off** | **ON** | Auto-yields to Shaders (or **ON** with shaders OFF) | Video Settings → **Clouds** / Better Clouds config |
+| **ATMOSPHERICS** | **ON** *(261-biome `Synota Frontier` preset + Story Mode Clouds via `embeddium-mixins.properties`; `airHaze` particles OFF by default)* | Set Clouds to **Fast / Off** or toggle master switch in ATMOSPHERICS GUI | **ON** (Story Mode Clouds + smooth biome fog/sky/stars/comets) | Auto-yields to Shaders (or **ON** with shaders OFF) | ATMOSPHERICS menu (rebound from `B` to avoid Backpack clash) |
+| **Wakes Reforged** | **ON** *(one-off `side = "both"` visual exception due to Forge SimpleChannel; client-toggleable)* | Set `disableMod = true` or `8x8` resolution in Wakes config | **ON** (`16x16` wakes behind boats & swimmers) | **ON** (built-in Oculus shader water-height hooks) | Mod Config (`Configured`) → `Wakes` |
+| **Visuality: Reforged** & **Explosive Enhancement** | **ON** *(client-only `1.1.0` Explosive Enhancement + Visuality `2.2.0`)* | Toggle individual particle types OFF if needed | **ON** | **ON** | Mod Config (`Configured`) → `Visuality` / `Explosive Enhancement` |
+| **Blur (Forge)** | **ON** *(subtle `radius = 7` GUI blur; Chat, Oculus, & ATMOSPHERICS editor excluded in `blur-client.toml`)* | Set `radius = 0` or remove on very weak iGPUs | **ON** | **ON** | Mod Config (`Configured`) → `Blur` |
+| **ETF + EMF + Fresh Animations** | **ON** *(vanilla mobs only — zero player files so Epic Fight 20.15.2 stays untouched)* | Disable *Fresh Animations* in Resource Packs if CPU-bound near big farms | Enable *Fresh Animations* | Enable *Fresh Animations* | Options → **Resource Packs** / `ETF`/`EMF` config |
 | **Particular Reforged** | **ON** | Disable heavier effects (cascades/leaves/fireflies) individually | **ON** | **ON** | Mod Config (`Configured`) → `Particular` |
 | **Biome Particle Weather** | **ON** (moderate) | Lower density or toggle **OFF** | Default | Default / Higher density | Mod Config (`Configured`) → `Biome Particle Weather` |
-| **Weather Glass** | **ON** *(all 11 modded glass packs pre-enabled in `weatherglass.properties`)* | Toggle **OFF** if GPU-bound in rain | **ON** | **ON** *(disable if shader translucency conflicts)* | Mod Config (`Configured`) → `Weather Glass` |
+| **Weather Glass** | **ON** *(all 14 modded glass packs pre-enabled in `weatherglass.properties`)* | Toggle **OFF** if GPU-bound in rain | **ON** | **ON** *(disable if shader translucency conflicts)* | Mod Config (`Configured`) → `Weather Glass` |
 | **Absolute Afk Cinema** | **ON** *(Dynamic FPS idle throttling disabled so AFK pans stay 60 FPS)* | Keep **ON** (only triggers while AFK) | **ON** | **ON** | Mod Config (`Configured`) → `Absolute Afk Cinema` |
 | **Diorama (3D Minimap)** | **ON** *(sole minimap; FTB Chunks corner minimap disabled)* | Lower map resolution or hide minimap | **ON** | **ON** | Diorama settings / hotkey (`M` world map) |
-| **Inventory Tabs (Forge)** | **ON** | Keep **ON** (0 FPS cost) | **ON** | **ON** | Click nearby container tabs / `Tab` in GUIs |
-| **3D Resource Packs** (*Crops 3D Reforged*, *Better Leaves*) | Bundled (toggleable in Resource Packs) | Keep optional or use *Crops 3D* only | Enable both | Enable both | Options → **Resource Packs** |
+| **Improved Inventory Tabs** | **ON** *(pure client, built-in Curios panel awareness)* | Keep **ON** (0 FPS cost) | **ON** | **ON** | Click nearby container tabs / `Tab` in GUIs |
+| **Undertale Death Screen** | **ON** *(triggers cleanly after `PlayerRevive` bleedout/Give Up)* | Keep **ON** (0 FPS cost) | **ON** | **ON** | Cloth Config (`Undertale Death Screen`) |
+| **3D & Animation Resource Packs** (*Fresh Animations*, *Crops 3D Reforged*, *Better Leaves*) | Bundled (toggleable in Resource Packs) | Keep optional or use *Crops 3D* only | Enable all three | Enable all three | Options → **Resource Packs** |
 | **Render / Simulation Distance** | Vanilla default | Render `8–10` · Sim `6–8` · Graphics `Fast` | Render `12` · Sim `8` · Graphics `Fancy` | Render `12–16` (+ DH) · Sim `10` | Options → **Video Settings** |
 
 ### Extra Low-End Boosts (Via Embeddium Extra)
@@ -39,8 +44,8 @@ Open **Options → Video Settings** and use the **Embeddium Extra** tabs to trim
 - **Embeddium** (`0.3.31`) + **Embeddium (Rubidium) Extra** (`0.5.4.4`): Core chunk renderer + granular particle/animation/fog/detail toggles. `use_advanced_staging_buffers: false` is pinned in `embeddium-options.json` for macOS/Apple Silicon & iGPU stability.
 - **Oculus** (`1.8.0`): Shader pipeline compatible with Embeddium and Distant Horizons 2.2+/3.x (`enableShaders=false` by default).
 - **ImmediatelyFast** (`1.5.5`): Batches HUD, text, and map rendering (`experimental_screen_batching=false` and `experimental_sign_text_buffering=false` for Epic Fight + Oculus stability).
-- **EntityCulling** (`1.12.2`): Async raytraced culling for hidden mobs & tile entities, with **Mowzie's Mobs, BoMD, The Aether, L_Ender's Cataclysm, Botania Gaia, Terramity (10 bosses), Skarrier Mobs (9 bosses/elites), and Vanilla bosses** plus key ritual/smeltery tile entities whitelisted so nothing pops out behind pillars.
-- **BadOptimizations** (`3.0.0`): Lightweight non-rendering client CPU optimizations. **`enable_entity_flag_caching: false`** (prevents Epic Fight `Invalid hand null` crashes) and **`enable_sky_color_caching: false`** (prevents Epic Fight `FakeLevel.refLevel is null` biome manager warnings / issue #108) are pinned in `badoptimizations.txt`.
+- **EntityCulling** (`1.12.2`): Async raytraced culling for hidden mobs & tile entities, with **Mowzie's Mobs, BoMD, The Aether, L_Ender's Cataclysm, Botania Gaia, Terramity (10 bosses), Skarrier Mobs (9 bosses/elites), and Vanilla bosses** plus key ritual/smeltery/Mekanism multiblock tile entities whitelisted so nothing pops out behind pillars.
+- **BadOptimizations** (`3.0.0`): Lightweight non-rendering client CPU optimizations. **`enable_entity_flag_caching: false`** (prevents Epic Fight `Invalid hand null` crashes), **`enable_sky_angle_caching_in_worldrenderer: false`** (prevents Citadel 2.6.3 `@Redirect` mixin crash), and **`enable_sky_color_caching: false`** (prevents Epic Fight `FakeLevel.refLevel is null` warnings / Serene Seasons sky tint clash) are pinned in `badoptimizations.txt`.
 - **Dynamic FPS** (`3.11.4`): Caps FPS to `30` hovered, `15` unfocused, and `1` minimized, with `idle.timeout = 0` and `abandoned = 60` so focused **Absolute Afk Cinema** camera pans never drop to a slideshow.
 - **Smooth Boot (Reloaded)** (`0.0.4`): Throttles bootstrap thread priority during startup so weaker laptops don't lock up at 100% CPU while loading.
 - **CullLessLeaves Reforged** (`1.0.5`): Culls interior leaf faces in dense Terralith forests without turning leaves into ugly solid blocks.
@@ -63,11 +68,11 @@ Open **Options → Video Settings** and use the **Embeddium Extra** tabs to trim
 - **Clumps** (`12.0.0.4`): Merges XP orbs near mob farms and bosses.
 - **spark** (`1.10.53`): Live TPS/FPS profiler (`/spark profiler --timeout 30`, `/sparkc profiler --timeout 30`).
 
-### Client Visual, Audio, UI & Optional Packs (`side = "client"`)
+### Client Visual, Audio, UI & Optional Packs (`side = "client"` unless noted)
 - **Audio:** **AmbientSounds 6** (reuses `CreativeCore`), **Cool Rain Reforged**, **Sound Physics Remastered** (cave reverb & wall occlusion), and **Presence Footsteps** (material-aware footsteps).
-- **Atmosphere & Sky:** **Better Clouds Reforged** (`1.1`), **Particular Reforged** (`1.6.1`), **Weather Glass** (`0.6.2`, pre-configured in `weatherglass.properties`), **Biome Particle Weather** (`4.1.0`), and **Distant Horizons** *(OFF by default)*.
-- **Camera & UI:** **Inventory Tabs (Forge)** (`0.10.1`), **Diorama** (`0.11.0`, 3D tabletop minimap + FTB Chunks claim overlay), **Cinematic Zoom** (`1.3.8`), **Absolute Afk Cinema** (`1.8.6`), **Legendary Tooltips** *(+ `Iceberg` & `Prism`)*, and **Chat Heads** (`0.15.7`).
-- **Resource Packs:** **Crops 3D Reforged**, **Motschen's Better Leaves** *(toggle freely in Options → Resource Packs)*.
+- **Atmosphere, Sky & Particles:** **ATMOSPHERICS** (`2.6.8.1`, replaces Better Clouds Reforged; Story Mode Clouds enabled cleanly via `embeddium-mixins.properties` + custom 261-biome `Synota Frontier` fog/sky/haze preset in `config/ambientfog/biome_fog.json`), **Particular Reforged** (`1.6.1`), **Visuality: Reforged** (`2.2.0`), **Explosive Enhancement: Reforged** (`1.1.0` official client-only JAR), **Wakes Reforged** (`1.4.1`, user-approved one-off `side = "both"` exception for Forge SimpleChannel handshake; client-toggleable), **Weather Glass** (`0.6.2`, pre-configured in `weatherglass.properties`), **Biome Particle Weather** (`4.1.0`), and **Distant Horizons** *(OFF by default)*.
+- **Entities, Camera & UI:** **`[ETF]` Entity Texture Features** (`7.2.7`) + **`[EMF]` Entity Model Features** (`3.3.12`), **Blur (Forge)** (`3.1.1`, bundles Satin Forge via Jar-in-Jar; excludes Chat, Oculus, and ATMOSPHERICS editor screens in `config/blur-client.toml`), **Improved Inventory Tabs** (`1.5.0`, pure client, Curios-aware), **Undertale Death Screen** (`1.3.3`, client-only `DeathScreen` mixin), **Diorama** (`0.11.0`, 3D tabletop minimap + FTB Chunks claim overlay), **Cinematic Zoom** (`1.3.8`), **Absolute Afk Cinema** (`1.8.6`), **Legendary Tooltips** *(+ `Iceberg` & `Prism`)*, and **Chat Heads** (`0.15.7`). *(Lightman's duplicate bottom-left wallet HUD is hidden via `config/lightmanscurrency-client.txt`.)*
+- **Resource Packs:** **Fresh Animations** (`1.11.2`, vanilla mobs only — no Player extension so Epic Fight stays untouched), **Crops 3D Reforged**, **Motschen's Better Leaves** *(toggle freely in Options → Resource Packs)*.
 - **Shader Packs:** **MakeUp - Ultra Fast** *(budget/mid GPUs)*, **Complementary Shaders - Unbound** *(mid/high GPUs, DH-compatible)*.
 
 ---
@@ -89,7 +94,7 @@ In `config/modernfix-mixins.properties`, `mixin.perf.dynamic_resources` is shipp
 
 ### Dedicated Co-op Server (4–6 Players)
 - **RAM:** `6–8 GB` (`-Xms6G -Xmx8G`) with Aikar's G1GC flags above.
-- **Server Safety:** All visual, audio, shader, HUD, and client-rendering mods are flagged `side = "client"` and must **never** be copied to a dedicated server's `mods/` folder.
+- **Server Safety:** All visual, audio, shader, HUD, and client-rendering mods are flagged `side = "client"` and must **never** be copied to a dedicated server's `mods/` folder — with **one explicit exception**: `wakes-reforged` (`wakes-1.20.1-Forge-1.4.1.jar`, `side = "both"`) is server-safe and required on dedicated servers because its Forge `SimpleChannel` handshake validates both sides (rendering remains guarded behind `Dist.CLIENT`).
 - **Server Distances (`server.properties`):** `view-distance=10`, `simulation-distance=8` (gives players smooth exploration alongside Terralith + Tectonic + ServerCore while keeping TPS locked at 20).
 - **Profiling Lag:** Run `/spark tps` and `/spark profiler --timeout 30` in server console to pinpoint entity/chunk hotspots.
 
@@ -98,8 +103,9 @@ In `config/modernfix-mixins.properties`, `mixin.perf.dynamic_resources` is shipp
 ## 4. Known Compatibility Notes & Quick Fixes
 
 1. **Preserved Stability Hotfixes (Do Not Revert):**
-   - `config/badoptimizations.txt`: Keep `enable_entity_flag_caching: false` and `enable_sky_color_caching: false` for **Epic Fight 20.15.2** stability.
+   - `config/badoptimizations.txt`: Keep `enable_entity_flag_caching: false`, `enable_sky_angle_caching_in_worldrenderer: false`, and `enable_sky_color_caching: false` for **Epic Fight 20.15.2**, **Citadel 2.6.3**, **Serene Seasons**, and **ATMOSPHERICS** sky stability.
    - `config/embeddium-options.json`: Keep `use_advanced_staging_buffers: false` (prevents Apple Silicon / iGPU buffer corruption).
+   - `config/embeddium-mixins.properties`: Keep `mixin.features.render.world.clouds=false` so **ATMOSPHERICS Story Mode Clouds** render cleanly on first launch without fighting Embeddium's cloud override.
    - `config/DistantHorizons.toml`: Keep `_version = 5`, `rendererMode = "DISABLED"`, `generatorPlan = "DISABLED"` so low-end PCs and macOS clients boot safely with zero LOD overhead.
    - `config/fml.toml`: Keep `earlyWindowControl = false` (prevents macOS OpenGL early-window crashes).
 2. **Distant Horizons + Shaders (Oculus 1.8.0):**
@@ -109,7 +115,7 @@ In `config/modernfix-mixins.properties`, `mixin.perf.dynamic_resources` is shipp
    - **The Aether Skybox + Shaders:** If a shader pack clashes with The Aether's custom skybox, toggle `"Disables Aether custom skybox"` in `config/aether-client.toml`.
    - **Malum + Lodestone + Shaders:** Lodestone uses custom translucent particle/lighting passes around Spirit Altars & Totems; runs cleanly with shaders OFF, and check Complementary's translucent/particle shader settings if anything looks dim with shaders ON.
    - **Hands-On Delight (`Diegesis`) + Shaders:** `Diegesis` renders in-world 3D cooking overlays on Farmer's Delight stations; verify lighting/depth alongside Oculus shaders during Wave 2/3 playtesting.
-   - **Weather Glass + Shaders:** All 11 modded glass packs are pre-enabled in `config/weatherglass.properties` (`glass_mods_off=` empty so no chat prompt appears on join). Certain shader translucency pipelines can draw glass rain/frost dimly; toggle Weather Glass off in config if artifacts appear with shaders active.
+   - **Weather Glass + Shaders:** All 14 modded glass packs are pre-enabled in `config/weatherglass.properties` (`glass_mods_off=` empty so no chat prompt appears on join). Certain shader translucency pipelines can draw glass rain/frost dimly; toggle Weather Glass off in config if artifacts appear with shaders active.
 4. **Audio Layer Balance (AmbientSounds 6 + Cool Rain Reforged + Sound Physics Remastered + Presence Footsteps):**
    - If rain sounds too loud indoors/outdoors, dial down AmbientSounds' weather layer or Cool Rain's volume slider in-game.
    - On older dual/quad-core CPUs, lowering Sound Physics' ray count (or toggling acoustic reverb off) recovers CPU headroom in huge caves.

@@ -1,0 +1,13 @@
+name = "ATMOSPHERICS"
+filename = "atmospherics-2.6.8.1-mc-1.20.1.jar"
+side = "client"
+
+[download]
+hash-format = "sha1"
+hash = "dc7cc99c1983a9c277f0f59a9b0958e80585e220"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9557045
+project-id = 1493725
