@@ -5,6 +5,18 @@ file = "config/DistantHorizons.toml"
 hash = "d803757a88e56b8a8bf971107221ed7ebd2fc288427d64c4a6e1372e1a904b08"
 
 [[files]]
+file = "config/Mekanism/general.toml"
+hash = "b76554768e434872a77aabbaf6eb4ca42ddb6d3f144f86ff12e39d7c145bc7b3"
+
+[[files]]
+file = "config/Mekanism/tools.toml"
+hash = "bba81fff7870324dfd71ee2a8b8858541ded21cfd559ef65cfa40e11dd47a94e"
+
+[[files]]
+file = "config/Mekanism/world.toml"
+hash = "1dada9d6efc598a04d1ff61f7797264b4d7f3e724452dc7bf58d1f65fa6895f4"
+
+[[files]]
 file = "config/TerramityCommonConfig.toml"
 hash = "514b8ed992aa41ce7a2bbe13b09cb3b153c5d5e11c39e18626918f54e1d0a8e0"
 
@@ -18,7 +30,7 @@ hash = "04915f787b1c04706a99e7545151df1f1786dcd77f98f64d85a2acd7563c74a7"
 
 [[files]]
 file = "config/almostunified/unify.json"
-hash = "442ad165eb510f59b75a2b2a4e628c9e955e8174d06a44462b117bad65744632"
+hash = "bdb5f876fe5cf89f03ac6a6d4b6339a5a221f81c30add0ed0f916c44e319ed8e"
 
 [[files]]
 file = "config/badoptimizations.txt"
@@ -26,7 +38,7 @@ hash = "f99cbc677c171875edacd9cc310af8bc34dbb4a1750ebb1598e2f13090111f06"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "65b316ac266cab9748d1465589ab11623d9839bd0a265ba6c0687d3a143235c6"
+hash = "7c0d4352d1aecfb56157351ac4d9ccc1204424edd49454df328463d12c2206f5"
 
 [[files]]
 file = "config/domestication-innovation.toml"
@@ -318,11 +330,11 @@ hash = "298d8609f3ba1d5ba0b71150ce7ccc28df7cb4f5d0b71431109f5f70dd41b429"
 
 [[files]]
 file = "kubejs/client_scripts/00_synota_tooltips.js"
-hash = "0c59ba1f5e36c389696b6738eec642e836ea3acd242f8b9af49569e7f0659f38"
+hash = "59253437da6df5be7ebd7324f6bef5637eeba8f373caa0532ca71029a8087a34"
 
 [[files]]
 file = "kubejs/client_scripts/01_jei_cleanup.js"
-hash = "b31cd86a27c4c7ca9da987b730d054248cf709a31c430f4980838e2a33fdde77"
+hash = "20ef754401eb38f587de144aea86b404a37a622a2c86c9abea08a0e58e547574"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_decrees/bountiful/frontier_guild.json"
@@ -367,6 +379,14 @@ hash = "5c038e6e0ffe71060648acc4782716289cb722244aabaa247c155c393505793f"
 [[files]]
 file = "kubejs/data/bountiful/bounty_pools/bountiful/synota_t3_rews.json"
 hash = "226563580345a3cdcd5fc0862308f0b18d7bc2cdb8092c47c4c01e161cc1d1c6"
+
+[[files]]
+file = "kubejs/data/mekanism/forge/biome_modifier/lead.json"
+hash = "a75d5d611e58e3c80bbf0244f82a8a8351c4e8c4aa0f3a1c56da5343aa6d5ae5"
+
+[[files]]
+file = "kubejs/data/mekanism/forge/biome_modifier/tin.json"
+hash = "a75d5d611e58e3c80bbf0244f82a8a8351c4e8c4aa0f3a1c56da5343aa6d5ae5"
 
 [[files]]
 file = "kubejs/data/occultism/forge/biome_modifier/add_ore_silver.json"
@@ -926,7 +946,7 @@ hash = "e37cd31e450cdcb28f7a218c94dfb245a9904ebe31a476580c9b37e1e4d5b03f"
 
 [[files]]
 file = "kubejs/server_scripts/03_recipes_and_unification.js"
-hash = "1b982014d0f13d2a4ae542bbc514758edaa3467ed67647bc1dc685cbe6cf1913"
+hash = "d3af3b538bc7fa19aa432baac26e79d1cf358525c3cf042d3722bc00588c5015"
 
 [[files]]
 file = "kubejs/server_scripts/04_loot_and_bosses.js"
@@ -947,6 +967,10 @@ hash = "1bb391501bff47b238d34d28f978ef236422a99d4060cd34d5a0703f981c7b71"
 [[files]]
 file = "kubejs/server_scripts/05_compat_magic_tier2_3.js"
 hash = "2d9af163592d79de389a44ec5bd3995a059b923b04ea07cfcf27c8d80c43ee00"
+
+[[files]]
+file = "kubejs/server_scripts/05_compat_mekanism.js"
+hash = "9f00d715dfd75841fc8987c3d8cc1e0f7cf889c7bf58b2e7c5312842cfa4b3bb"
 
 [[files]]
 file = "kubejs/server_scripts/05_compat_refined_storage.js"
@@ -1436,6 +1460,21 @@ metafile = true
 [[files]]
 file = "mods/mantle.pw.toml"
 hash = "87794d8ea2eefedf0c045fdfc9bb70b97f2b40130b95e61af773dfbbcd4205a1"
+metafile = true
+
+[[files]]
+file = "mods/mekanism-generators.pw.toml"
+hash = "a76a1f1d2139ebe5c31c628ed4bb01f3795cfae931dda4093047260507bbfd43"
+metafile = true
+
+[[files]]
+file = "mods/mekanism-tools.pw.toml"
+hash = "79d2c3838fee0967f3c26d84e33a4848045abfcea369b717021cb8b8becbb640"
+metafile = true
+
+[[files]]
+file = "mods/mekanism.pw.toml"
+hash = "7c411a566d022680769ddb8323984fff292ddeb35e7d8fcfe2cc41b9885d9557"
 metafile = true
 
 [[files]]

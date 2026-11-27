@@ -1,8 +1,8 @@
 # Handoff from Agent 4 — Mod Integration & Cross-Mod Polish (`feat/mod-integration`)
 
-> **Status:** Wave 1 (33 Phase 3 mods) + Wave 2 (13 mods, P0 recipe fixes, Agent 5 config/keybind requests, Terramity/Skarrier/Delight integration) Complete (**151 CurseForge mods + 1 local mod `synota_core` total**)  
+> **Status:** Wave 1 (33 Phase 3 mods) + Wave 2 (13 gameplay mods) + **Wave 3 (Phase 4 Mekanism suite + P0 keybind sweep + Phase 4 proof/convergence recipes)** Complete (**170 CurseForge mods + 2 local mods `synota_core` & `synota_oracle` = 172 JARs total**)  
 > **Platform:** Minecraft `1.20.1` · Forge `47.4.29` · **Zero Create / Zero Flywheel / Zero AE2** · **Refined Storage** digital storage  
-> **Verification:** Every Mod ID, item ID, block ID, ore ID, entity/boss ID, dimension ID, biome ID, structure ID, keybinding, and config key below was **extracted directly from the downloaded Phase 3 & Wave 2 JARs** and verified with zero missing mandatory dependencies (`META-INF/mods.toml` + `META-INF/jarjar/*.jar` audited).
+> **Verification:** Every Mod ID, item ID, block ID, ore ID, entity/boss ID, dimension ID, biome ID, structure ID, keybinding, and config key below was **extracted directly from the downloaded Phase 3, Wave 2 & Wave 3 JARs** and verified with zero missing mandatory dependencies (`META-INF/mods.toml` + `META-INF/jarjar/*.jar` audited).
 
 ---
 
@@ -349,3 +349,91 @@
    - **AFK Cinematics:** (`absolute-afk-cinema` / `cinematicafk`) — **important watchpoint:** verify interaction with **`dynamic-fps`** (ensure idle FPS throttling doesn't turn the AFK camera pan into a 1 FPS slideshow!).
    - **Undertale Death Screen:** (`undertale-death-screen`) — verify clean compatibility with **`PlayerRevive`** downed screen and **`Spatial GUI`**.
    - **Studious Keybinds:** Verify 1.20.1 Forge availability and overlap with already-installed **`Controlling`**.
+
+---
+
+# Wave 3 Addendum — Phase 4 Endgame Mekanism, P0 Keybind Sweep & Unification Audit
+
+> **Base:** Fast-forwarded to `main` (`0.5.0-wave2`, `167` CF mods + `2` local mods) + **3 Phase 4 Mekanism mods** = **`170` CurseForge mods + `2` local mods (`synota_core`, `synota_oracle`) = `172` JARs total**  
+> **Dependencies:** `0` missing mandatory dependencies across all 3 Mekanism JARs (`mekanism 10.4.16` requires Forge `>= 47.1.1`; `mekanismgenerators` & `mekanismtools` require `mekanism [10.4.16]`). **Zero Create / Zero Flywheel / Zero AE2.**
+
+---
+
+## 12. Phase 4 Mod Roster (3 Newly Added Mekanism Mods)
+
+| CurseForge Slug | Display Name | Mod ID (`mods.toml`) | Project ID | File ID | JAR Filename | Side | Tier Placement |
+| :--- | :--- | :--- | :---: | :---: | :--- | :---: | :--- |
+| `mekanism` | Mekanism | `mekanism` | `268560` | `6552911` | `Mekanism-1.20.1-10.4.16.80.jar` | `both` | **Tier 4 Tech (`tech_t4_quantum`)** |
+| `mekanism-generators` | Mekanism Generators | `mekanismgenerators` | `268566` | `6552914` | `MekanismGenerators-1.20.1-10.4.16.80.jar` | `both` | **Tier 4 Tech (`tech_t4_quantum`)** |
+| `mekanism-tools` | Mekanism Tools *(mob armor spawns disabled!)* | `mekanismtools` | `268567` | `6552915` | `MekanismTools-1.20.1-10.4.16.80.jar` | `both` | **Tier 4 Tech / Gear** |
+
+---
+
+## 13. Verified Phase 4 Mekanism Ores, Stations, Generators & Gear IDs (For Agents 1, 2, 3 & 6)
+
+### A. Verified Mekanism Ores (For Agent 2 `02d_gating_tier4_5.js`, Agent 1 `tier_4_ores.json` & Agent 6 Oracle Masking)
+| Tier Stage | Ore Block ID | Recommended Disguise Block | Notes |
+| :--- | :--- | :--- | :--- |
+| `tier_4_void_mastery` | `mekanism:osmium_ore` | `minecraft:stone` | Overworld Mekanism primary ore |
+| `tier_4_void_mastery` | `mekanism:deepslate_osmium_ore` | `minecraft:deepslate` | Deepslate Osmium ore |
+| `tier_4_void_mastery` | `mekanism:uranium_ore` | `minecraft:stone` | Overworld Fission fuel ore |
+| `tier_4_void_mastery` | `mekanism:deepslate_uranium_ore` | `minecraft:deepslate` | Deepslate Uranium ore |
+| `tier_4_void_mastery` | `mekanism:fluorite_ore` | `minecraft:stone` | Overworld Hydrofluoric / Fissile prep ore |
+| `tier_4_void_mastery` | `mekanism:deepslate_fluorite_ore` | `minecraft:deepslate` | Deepslate Fluorite ore |
+
+> **Duplicate Mekanism Tin & Lead Suppressed:** `mekanism:tin_ore`, `mekanism:deepslate_tin_ore`, `mekanism:lead_ore`, and `mekanism:deepslate_lead_ore` are **disabled in worldgen** via both `pack/config/Mekanism/world.toml` (`shouldGenerate = false`) and `pack/kubejs/data/mekanism/forge/biome_modifier/{tin,lead}.json` (`forge:none`), and hidden from JEI in `pack/kubejs/client_scripts/01_jei_cleanup.js`. Only canonical `thermal:tin_ore` / `thermal:lead_ore` spawn in Overworld chunks. `mekanism:block_salt` (surface salt patches) stays enabled natively.
+
+### B. Verified Key Mekanism Machines, Circuits, Pellets, Generators & Gear IDs
+- **Core Machines & Processing (`mekanism:`):** `steel_casing`, `metallurgic_infuser`, `enrichment_chamber`, `crusher`, `energized_smelter`, `osmium_compressor`, `combiner`, `purification_chamber`, `chemical_injection_chamber`, `chemical_dissolution_chamber`, `chemical_washer`, `chemical_crystallizer`, `chemical_infuser`, `chemical_oxidizer`, `pressurized_reaction_chamber`, `solar_neutron_activator`, `isotopic_centrifuge`, `digital_miner`, `antiprotonic_nucleosynthesizer`, `sps_casing`, `sps_port`, `supercharged_coil`, `teleporter`, `teleporter_frame`, `portable_teleporter`, `oredictionificator`, `cardboard_box`, `configurator`, `robit`
+- **QIO & Logistics (`mekanism:`):** `qio_drive_array`, `qio_dashboard`, `portable_qio_dashboard`, `qio_importer`, `qio_exporter`, `qio_drive_{base,hyper_dense,time_dilating,supermassive}`, `{basic,advanced,elite,ultimate}_{universal_cable,mechanical_pipe,logistical_transporter,pressurized_tube,energy_cube,induction_cell}`
+- **Circuits, Alloys, Metals & Endgame Pellets (`mekanism:`):** `{basic,advanced,elite,ultimate}_control_circuit`, `alloy_infused`, `alloy_reinforced`, `alloy_atomic`, `ingot_osmium`, `ingot_uranium`, `fluorite_gem`, `ingot_refined_obsidian`, `ingot_refined_glowstone`, `hdpe_pellet`, `hdpe_sheet`, `pellet_plutonium`, `pellet_polonium`, `pellet_antimatter`, `salt`
+- **Endgame Gear (`mekanism:`):** `atomic_disassembler`, `meka_tool`, `mekasuit_helmet`, `mekasuit_bodyarmor`, `mekasuit_pants`, `mekasuit_boots`, `jetpack`, `jetpack_armored`, `free_runners`, `free_runners_armored`, `hdpe_elytra`, `module_jetpack_unit`, `module_inhalation_purification_unit`
+- **Generators & Reactors (`mekanismgenerators:`):** `heat_generator`, `solar_generator`, `advanced_solar_generator`, `wind_generator`, `bio_generator`, `gas_burning_generator`, `turbine_casing`, `turbine_valve`, `turbine_vent`, `turbine_rotor`, `turbine_blade`, `rotational_complex`, `electromagnetic_coil`, `saturating_condenser`, `fission_reactor_casing`, `fission_reactor_port`, `fission_reactor_logic_adapter`, `fission_fuel_assembly`, `control_rod_assembly`, `reactor_glass`, `fusion_reactor_controller`, `fusion_reactor_frame`, `fusion_reactor_port`, `fusion_reactor_logic_adapter`, `laser_focus_matrix`, `hohlraum`
+- **Mekanism Tools (`mekanismtools:`):** `{osmium,refined_obsidian,refined_glowstone,bronze,lapis_lazuli,steel}_{helmet,chestplate,leggings,boots,sword,pickaxe,axe,shovel,hoe,paxel,shield}` *(Mob spawning with Mekanism Tools armor/weapons is set to `0.0` in `pack/config/Mekanism/tools.toml` so Overworld mobs never drop Tier 4 gear early!)*
+
+---
+
+## 14. Almost Unified, Phase 4 Recipes & Terramity/Skarrier Unification Audit
+
+### A. Unification (`pack/config/almostunified/unify.json` + `05_compat_mekanism.js`)
+- Added `"mekanism"` to `modPriorities` immediately after `"minecraft"`, `"thermal"`, and `"tconstruct"`:
+  - **`thermal`** remains canonical for `tin`, `lead`, `bronze`, `silver`, `nickel`, `sulfur`, `niter`, and shared dusts (`copper`, `iron`, `gold`, `diamond`, `emerald`, `lapis`, `quartz`, `netherite`, `forge:dusts/wood` sawdust).
+  - **`tconstruct`** remains canonical for `#forge:ingots/steel`, `#forge:nuggets/steel`, and `#forge:storage_blocks/steel` (keeping Tiers 1–3 Tinkers Steel cleanly decoupled from Tier 4 Mekanism item gating! Mekanism's 33 steel recipes natively consume `#forge:ingots/steel` and its `dust_steel` smelts into `tconstruct:steel_ingot`).
+  - **`mekanism`** is canonical for `osmium`, `uranium`, `fluorite`, `refined_obsidian`, `refined_glowstone`, `salt`, `dust_steel`, and `dust_obsidian`.
+  - **`refinedstorage`** remains canonical for `#forge:silicon` via `priorityOverrides`.
+- Added `pack/kubejs/server_scripts/05_compat_mekanism.js`:
+  - **Cardboard Box Blacklist (`mekanism:cardboard_blacklist` + `cardboardModBlacklist` in `config/Mekanism/general.toml`):** Blocks relocating `waystones`, `shippingbin`, `bountiful`, `lightmanscurrency`, `lootr`, `minecraft:spawner`, `aether:sun_altar`, `forbidden_arcanus:hephaestus_forge`, `malum:spirit_altar`, `occultism:golden_sacrificial_bowl`, and all 6 Cataclysm boss altars (`cataclysm:altar_of_{abyss,amethyst,fire,void}`, `boss_respawner`, `cursed_tombstone`).
+  - **Digital Miner Blacklist (`mekanism:miner_blacklist`):** Blocks mining spawners, Cataclysm altars, and `terramity:{bedrock,decayed}_black_matter_ore`.
+  - **Server TPS (`config/Mekanism/general.toml`):** `allowChunkloading = false` (delegates chunkloading to FTB Chunks), `easyMinerFilters = true`, `digital_miner.maxRadius = 24`.
+
+### B. Terramity & Skarrier Mobs Unification Audit (Zero Overlaps Confirmed!)
+- **Terramity (`terramity-0.9.8-forge-1.20.1.jar`):** Direct JAR inspection confirmed **0 overlapping `#forge:ingots/*`, `#forge:ores/*`, `#forge:dusts/*`, or `#forge:gems/*` tags** with Thermal, Tinkers, Ender IO, or Mekanism. Thermal Foundation does not generate Ruby/Sapphire ores in worldgen, so Terramity's Ruby/Sapphire/Topaz/Onyx/Iridium/Dimlite/Cosmilite/etc. progression stays 100% isolated.
+- **Skarrier Mobs (`skarrier_mobs-1.1.3-forge-1.20.1.jar`):** Confirmed **0 overlapping `#forge:ingots/*` or `#forge:dusts/*` tags**. Only `data/forge/tags/blocks/ores.json` tags its 4 `wrong_deepslate_ore_{diamond,emerald,gold,invulnerite}` blocks (already documented for Agent 2 AStages disguising).
+- **Streams Reflowing × Terralith × Tectonic:** No conflicting worldgen datapack overrides found in `pack/config/`; default config preserved cleanly.
+
+### C. Phase 4 Branch Proof & Tier 5 Convergence Catalyst Recipes (`03_recipes_and_unification.js`)
+Guarded via safe runtime item check (`synotaHasItem`) so `feat/mod-integration` boots cleanly before or after Agent 2's Wave 3 `00_synota_items.js` registration merges; all Catch-Up Charters (`guild_catchup_t1..t4`) remain strictly **uncraftable (Market-only)**:
+- **`synota:tech_proof_t4` (*Quantum Singularity Seal*):** `mekanism:alloy_atomic` + `mekanism:ultimate_control_circuit` + `mekanism:pellet_polonium` + `mekanism:hdpe_sheet` + `enderio:end_steel_ingot` + `refinedstorage:advanced_processor`
+- **`synota:magic_proof_t4` (*Archmage Astral Seal*):** `botania:gaia_ingot` + `forbidden_arcanus:dark_nether_star` + `botania:life_essence` + `forbidden_arcanus:stellarite_piece` + `irons_spellbooks:arcane_ingot` + `occultism:afrit_essence`
+- **`synota:convergence_catalyst` (*Magitech Convergence Catalyst*):** `synota:tech_proof_t4` + `synota:magic_proof_t4` + `mekanism:pellet_antimatter` + `forbidden_arcanus:dark_nether_star` + `cataclysm:void_core` + `cataclysm:witherite_ingot` + `botania:gaia_ingot`
+
+---
+
+## 15. Wave 3 P0 Keybind Sweep & Handoff for Agent 5
+
+### A. All P0 Keybind Conflicts Resolved (`pack/config/defaultoptions/keybindings.txt`)
+Every conflict flagged in `wave3_bug_triage.md` plus all Wave 2 client & Phase 4 Mekanism defaults were verified directly from JAR classfiles and pinned cleanly (**56 bound, 60 explicitly unbound, 0 duplicates, 0 vanilla collisions, 0 JEI/Oculus/Controlling Conflicts-tab overlaps**):
+- `key_key.dungeonconfig.open` -> `unknown` *(cleared `Ctrl+K` vs `K` Skill Tree)*
+- `key_key.sophisticatedcore.transfer_to_storage` (`[`) & `transfer_to_inventory` (`]`) pinned cleanly; Cataclysm `helmet_ability` moved to `keypad.6` & `chestplate_ability` to `keypad.7`
+- `key_key.sophisticatedbackpacks.toggle_upgrade_1..5` & `tool_swap` -> `unknown` *(cleared `Alt+Z` / `Alt+X` vs Tinkers `Z` / Iron's Spells `X`)*
+- `key_key.botania_corporea_request` & `key_keybinding.enderio.probe_mode` -> `unknown` *(freed `Page Up` / `Page Down` for JEI Recipe Pages)*
+- `key_key.refinedstorage.focusSearchBar` -> `unknown` *(cleared `Tab` vs vanilla List Players)*
+- `key_key.presencefootsteps.settings` -> `unknown` *(cleared `F10` vs Oculus)*
+- `key_key.absoluteafkcinema.{toggle,settings,nextTrack}` -> `unknown` *(cleared `F8`/`F9`/`F10` vs Oculus)*
+- `BetterClouds-1.1.jar`: Verified **0 keybinds** in JAR
+- **Mekanism (10 keys):** `module_tweaker` -> `F6` *(uses slot freed by Spatial GUI removal; cleared `\` Lightman's conflict)*, `mode` -> `keypad.8` *(cleared `N`)*, `key_hud` -> `keypad.9` *(cleared `H`)*, `key_boost` -> `right.shift` *(cleared `LCtrl` Sprint)*, `{head,chest,legs,feet}_mode` & `description` -> `unknown` *(cleared `V`/`G`/`J`/`B`/`Shift+N`; `details` stays GUI-only `LShift`)*
+
+### B. Wave 3 Notes for Agent 5 (`feat/visuals-and-perf`)
+1. **`pack/config/weatherglass.properties`:** Add **`mekanism`** and **`mekanismgenerators`** to `glass_mods_auto` (Mekanism adds `mekanism:structural_glass` and `mekanismgenerators:reactor_glass`!).
+2. **`pack/config/entityculling.json`:** Consider adding Mekanism multiblock tile entities (`mekanism:digital_miner`, `mekanism:sps_casing`, `mekanismgenerators:fission_reactor_casing`, `mekanismgenerators:fusion_reactor_controller`, `mekanismgenerators:turbine_casing`) to `blockEntityWhitelist` so large Tier 4 reactors/turbines don't flicker behind walls.
+3. **`Inventory Tabs` Keybind:** If `Inventory Tabs` registers any keybind in Wave 3, post the exact translation key in `docs/handoffs/from_visuals_perf.md` so Agent 4 can pin it cleanly.

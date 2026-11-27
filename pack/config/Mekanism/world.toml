@@ -1,0 +1,9 @@
+# Mekanism World Generation Settings (ScrubNub Synota's Suite — Phase 4)
+# Duplicate Tin & Lead worldgen are disabled in favor of canonical Thermal Foundation ores.
+# Osmium, Uranium, Fluorite & Salt generate natively for Tier 4+ Mekanism progression.
+
+[world_generation]
+	[world_generation.tin]
+		shouldGenerate = false
+	[world_generation.lead]
+		shouldGenerate = false

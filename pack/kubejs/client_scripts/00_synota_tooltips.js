@@ -168,9 +168,39 @@ ItemEvents.tooltip(function (event) {
       'rsinfinitybooster:dimension_card',
       'botania:gaia_ingot',
       'forbidden_arcanus:eternal_stella',
+      'forbidden_arcanus:dark_nether_star',
     ],
     function (t) { return Text.darkPurple(t) },
     '★ Tier 4: Void & Mastery — Endgame Artifact / Cross-Dimension Logistics'
+  )
+
+  addNote(
+    [
+      'mekanism:metallurgic_infuser',
+      'mekanism:enrichment_chamber',
+      'mekanism:osmium_compressor',
+      'mekanism:digital_miner',
+      'mekanism:atomic_disassembler',
+      'mekanism:mekasuit_helmet',
+      'mekanism:mekasuit_bodyarmor',
+      'mekanism:mekasuit_pants',
+      'mekanism:mekasuit_boots',
+      'mekanism:pellet_polonium',
+      'mekanism:pellet_antimatter',
+      'mekanism:sps_casing',
+      'mekanismgenerators:fission_reactor_casing',
+      'mekanismgenerators:fusion_reactor_controller',
+    ],
+    function (t) { return Text.yellow(t) },
+    '⚙ Tier 4 Tech Branch: Quantum & Antimatter (Requires Tier 4: Void & Mastery)'
+  )
+
+  addNote(
+    [
+      'synota:convergence_catalyst',
+    ],
+    function (t) { return Text.gold(t) },
+    '✦ Tier 5 Apex Finale — Unites Quantum Tech (T4) & Archmage Magic (T4)!'
   )
 
   addNote(

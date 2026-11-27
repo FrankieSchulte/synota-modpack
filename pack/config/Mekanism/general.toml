@@ -1,0 +1,12 @@
+# Mekanism General Config (ScrubNub Synota's Suite — Phase 4 Server TPS & Anti-Cheese)
+
+[general]
+	# Delegate chunkloading cleanly to FTB Chunks for 4-6 player server TPS stability.
+	allowChunkloading = false
+	# Allow dragging items from JEI into Digital Miner filter slots.
+	easyMinerFilters = true
+	# Block Cardboard Box from relocating economy, quest, loot, or travel blocks.
+	cardboardModBlacklist = ["waystones", "shippingbin", "bountiful", "lightmanscurrency", "lootr"]
+
+	[general.digital_miner]
+		maxRadius = 24
