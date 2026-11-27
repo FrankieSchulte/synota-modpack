@@ -1,0 +1,19 @@
+{
+  "unlocked_by_default": true,
+  "starting_points": 0,
+  "erase_on_death": false,
+  "title": "Exploration & Pathfinding",
+  "description": "Level by traversing the Frontier on foot, swimming, climbing, riding mounts, or gliding. Specialize in Gale Trailblazer (speed, fall reduction, mounts, stealth) or Mythic Wayfarer (loot luck, vitality, hazard wards).",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:compass"
+    }
+  },
+  "background": {
+    "texture": "textures/gui/advancements/backgrounds/stone.png",
+    "width": 16,
+    "height": 16,
+    "position": "tile"
+  }
+}

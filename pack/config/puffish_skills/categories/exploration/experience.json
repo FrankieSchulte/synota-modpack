@@ -1,0 +1,147 @@
+{
+  "level_limit": 12,
+  "reset_on_death": false,
+  "experience_per_level": {
+    "type": "expression",
+    "data": {
+      "expression": "min(level ^ 1.65 * 50000 + 80000, 1800000)"
+    }
+  },
+  "sources": [
+    {
+      "type": "puffish_skills:increase_stat",
+      "data": {
+        "variables": {
+          "is_walk": {
+            "operations": [
+              {
+                "type": "get_stat"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "stat": "minecraft.custom:minecraft.walk_one_cm"
+                }
+              }
+            ]
+          },
+          "is_sprint": {
+            "operations": [
+              {
+                "type": "get_stat"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "stat": "minecraft.custom:minecraft.sprint_one_cm"
+                }
+              }
+            ]
+          },
+          "is_swim": {
+            "operations": [
+              {
+                "type": "get_stat"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "stat": "minecraft.custom:minecraft.swim_one_cm"
+                }
+              }
+            ]
+          },
+          "is_climb": {
+            "operations": [
+              {
+                "type": "get_stat"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "stat": "minecraft.custom:minecraft.climb_one_cm"
+                }
+              }
+            ]
+          },
+          "is_boat": {
+            "operations": [
+              {
+                "type": "get_stat"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "stat": "minecraft.custom:minecraft.boat_one_cm"
+                }
+              }
+            ]
+          },
+          "is_horse": {
+            "operations": [
+              {
+                "type": "get_stat"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "stat": "minecraft.custom:minecraft.horse_one_cm"
+                }
+              }
+            ]
+          },
+          "is_aviate": {
+            "operations": [
+              {
+                "type": "get_stat"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "stat": "minecraft.custom:minecraft.aviate_one_cm"
+                }
+              }
+            ]
+          },
+          "amount": {
+            "operations": [
+              {
+                "type": "get_increase_amount"
+              }
+            ]
+          }
+        },
+        "experience": [
+          {
+            "condition": "is_sprint",
+            "expression": "amount * 2"
+          },
+          {
+            "condition": "is_walk",
+            "expression": "amount"
+          },
+          {
+            "condition": "is_swim",
+            "expression": "amount * 2"
+          },
+          {
+            "condition": "is_climb",
+            "expression": "amount * 3"
+          },
+          {
+            "condition": "is_boat",
+            "expression": "amount"
+          },
+          {
+            "condition": "is_horse",
+            "expression": "amount * 2"
+          },
+          {
+            "condition": "is_aviate",
+            "expression": "amount * 2"
+          }
+        ]
+      }
+    }
+  ]
+}

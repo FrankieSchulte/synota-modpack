@@ -1,0 +1,63 @@
+{
+  "origin": {
+    "definition": "mining_origin",
+    "x": 0,
+    "y": 140,
+    "root": true
+  },
+  "mining_2a": {
+    "definition": "mining_excavator",
+    "x": -75,
+    "y": 70
+  },
+  "mining_2b": {
+    "definition": "mining_smeltery",
+    "x": 75,
+    "y": 70
+  },
+  "mining_3a": {
+    "definition": "mining_fortune",
+    "x": -115,
+    "y": -5
+  },
+  "mining_3b": {
+    "definition": "mining_foundry_export",
+    "x": 115,
+    "y": -5
+  },
+  "mining_key": {
+    "definition": "mining_keystone",
+    "x": 0,
+    "y": -45
+  },
+  "mining_4a": {
+    "definition": "mining_rotary",
+    "x": -110,
+    "y": -95
+  },
+  "mining_4b": {
+    "definition": "mining_chassis",
+    "x": 110,
+    "y": -95
+  },
+  "mining_5a": {
+    "definition": "mining_rich_veins",
+    "x": -110,
+    "y": -175
+  },
+  "mining_5b": {
+    "definition": "mining_alloy_baron",
+    "x": 110,
+    "y": -175
+  },
+  "mining_apex_a": {
+    "definition": "mining_apex_excavator",
+    "x": -80,
+    "y": -255
+  },
+  "mining_apex_b": {
+    "definition": "mining_apex_forgemaster",
+    "x": 80,
+    "y": -255
+  }
+}

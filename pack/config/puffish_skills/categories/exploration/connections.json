@@ -1,0 +1,72 @@
+{
+  "normal": {
+    "bidirectional": [
+      [
+        "origin",
+        "explore_2a"
+      ],
+      [
+        "origin",
+        "explore_2b"
+      ],
+      [
+        "explore_2a",
+        "explore_3a"
+      ],
+      [
+        "explore_2b",
+        "explore_3b"
+      ],
+      [
+        "explore_3a",
+        "explore_key"
+      ],
+      [
+        "explore_3b",
+        "explore_key"
+      ],
+      [
+        "explore_3a",
+        "explore_4a"
+      ],
+      [
+        "explore_3b",
+        "explore_4b"
+      ],
+      [
+        "explore_key",
+        "explore_4a"
+      ],
+      [
+        "explore_key",
+        "explore_4b"
+      ],
+      [
+        "explore_4a",
+        "explore_5a"
+      ],
+      [
+        "explore_4b",
+        "explore_5b"
+      ],
+      [
+        "explore_5a",
+        "explore_apex_a"
+      ],
+      [
+        "explore_5b",
+        "explore_apex_b"
+      ]
+    ],
+    "unidirectional": []
+  },
+  "exclusive": {
+    "bidirectional": [
+      [
+        "explore_apex_a",
+        "explore_apex_b"
+      ]
+    ],
+    "unidirectional": []
+  }
+}

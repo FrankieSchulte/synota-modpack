@@ -1,0 +1,72 @@
+{
+  "normal": {
+    "bidirectional": [
+      [
+        "origin",
+        "farming_2a"
+      ],
+      [
+        "origin",
+        "farming_2b"
+      ],
+      [
+        "farming_2a",
+        "farming_3a"
+      ],
+      [
+        "farming_2b",
+        "farming_3b"
+      ],
+      [
+        "farming_3a",
+        "farming_key"
+      ],
+      [
+        "farming_3b",
+        "farming_key"
+      ],
+      [
+        "farming_3a",
+        "farming_4a"
+      ],
+      [
+        "farming_3b",
+        "farming_4b"
+      ],
+      [
+        "farming_key",
+        "farming_4a"
+      ],
+      [
+        "farming_key",
+        "farming_4b"
+      ],
+      [
+        "farming_4a",
+        "farming_5a"
+      ],
+      [
+        "farming_4b",
+        "farming_5b"
+      ],
+      [
+        "farming_5a",
+        "farming_apex_a"
+      ],
+      [
+        "farming_5b",
+        "farming_apex_b"
+      ]
+    ],
+    "unidirectional": []
+  },
+  "exclusive": {
+    "bidirectional": [
+      [
+        "farming_apex_a",
+        "farming_apex_b"
+      ]
+    ],
+    "unidirectional": []
+  }
+}

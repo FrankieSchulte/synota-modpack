@@ -1,13 +1,13 @@
 {
   "attribute": "shippingbin:gem_sell_multiplier",
   "input": {
-    "count": 8,
+    "count": 4,
     "ingredient": {
       "item": "thermal:lead_ingot"
     }
   },
   "output": {
-    "item": "lightmanscurrency:coin_iron",
-    "count": 1
+    "item": "lightmanscurrency:coin_copper",
+    "count": 40
   }
 }

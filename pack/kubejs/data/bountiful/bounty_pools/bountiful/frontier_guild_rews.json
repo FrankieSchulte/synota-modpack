@@ -1,36 +1,15 @@
 {
+  "replace": true,
   "content": {
     "guild_rew_silver_coins": {
       "type": "item",
       "content": "lightmanscurrency:coin_iron",
       "amount": {
-        "min": 4,
-        "max": 18
+        "min": 2,
+        "max": 8
       },
-      "unitWorth": 320,
+      "unitWorth": 1000,
       "weightMult": 2.0
-    },
-    "guild_rew_gold_coin": {
-      "type": "item",
-      "rarity": "EPIC",
-      "content": "lightmanscurrency:coin_gold",
-      "amount": {
-        "min": 1,
-        "max": 1
-      },
-      "unitWorth": 8500,
-      "weightMult": 0.25
-    },
-    "guild_rew_skill_tome": {
-      "type": "item",
-      "rarity": "EPIC",
-      "content": "synota:skill_tome_minor",
-      "amount": {
-        "min": 1,
-        "max": 1
-      },
-      "unitWorth": 4200,
-      "weightMult": 0.35
     },
     "guild_rew_roast_chicken": {
       "type": "item",
@@ -40,8 +19,19 @@
         "min": 2,
         "max": 4
       },
-      "unitWorth": 600,
-      "weightMult": 0.6
+      "unitWorth": 850,
+      "weightMult": 0.55
+    },
+    "guild_rew_skill_tome": {
+      "type": "item",
+      "rarity": "EPIC",
+      "content": "synota:skill_tome_minor",
+      "amount": {
+        "min": 1,
+        "max": 1
+      },
+      "unitWorth": 5500,
+      "weightMult": 0.12
     }
   }
 }

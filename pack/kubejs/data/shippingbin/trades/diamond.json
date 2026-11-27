@@ -1,13 +1,13 @@
 {
   "attribute": "shippingbin:gem_sell_multiplier",
   "input": {
-    "count": 1,
+    "count": 2,
     "ingredient": {
       "item": "minecraft:diamond"
     }
   },
   "output": {
     "item": "lightmanscurrency:coin_iron",
-    "count": 3
+    "count": 5
   }
 }

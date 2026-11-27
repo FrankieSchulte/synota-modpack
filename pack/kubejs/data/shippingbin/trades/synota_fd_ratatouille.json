@@ -1,13 +1,13 @@
 {
   "attribute": "shippingbin:crop_sell_multiplier",
   "input": {
-    "count": 2,
+    "count": 1,
     "ingredient": {
       "item": "farmersdelight:ratatouille"
     }
   },
   "output": {
-    "item": "lightmanscurrency:coin_iron",
-    "count": 2
+    "item": "lightmanscurrency:coin_copper",
+    "count": 40
   }
 }

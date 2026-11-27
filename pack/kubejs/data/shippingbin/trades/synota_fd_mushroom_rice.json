@@ -1,13 +1,13 @@
 {
   "attribute": "shippingbin:crop_sell_multiplier",
   "input": {
-    "count": 2,
+    "count": 1,
     "ingredient": {
       "item": "farmersdelight:mushroom_rice"
     }
   },
   "output": {
-    "item": "lightmanscurrency:coin_iron",
-    "count": 1
+    "item": "lightmanscurrency:coin_copper",
+    "count": 35
   }
 }

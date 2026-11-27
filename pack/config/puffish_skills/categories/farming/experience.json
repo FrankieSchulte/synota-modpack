@@ -1,0 +1,171 @@
+{
+  "level_limit": 12,
+  "reset_on_death": false,
+  "experience_per_level": {
+    "type": "expression",
+    "data": {
+      "expression": "min(level ^ 1.65 * 45 + 80, 3800)"
+    }
+  },
+  "sources": [
+    {
+      "type": "puffish_skills:break_block",
+      "data": {
+        "variables": {
+          "is_crop": {
+            "operations": [
+              {
+                "type": "get_broken_block_state"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "block": "#minecraft:crops"
+                }
+              }
+            ]
+          },
+          "is_pumpkin": {
+            "operations": [
+              {
+                "type": "get_broken_block_state"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "block": "minecraft:pumpkin"
+                }
+              }
+            ]
+          },
+          "is_melon": {
+            "operations": [
+              {
+                "type": "get_broken_block_state"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "block": "minecraft:melon"
+                }
+              }
+            ]
+          }
+        },
+        "experience": [
+          {
+            "condition": "is_crop",
+            "expression": "4"
+          },
+          {
+            "condition": "is_pumpkin",
+            "expression": "3"
+          },
+          {
+            "condition": "is_melon",
+            "expression": "3"
+          }
+        ],
+        "anti_farming": {
+          "limit_per_chunk": 64,
+          "reset_after_seconds": 600
+        }
+      }
+    },
+    {
+      "type": "puffish_skills:breed_animal",
+      "data": {
+        "experience": "16"
+      }
+    },
+    {
+      "type": "puffish_skills:fish_item",
+      "data": {
+        "experience": "18"
+      }
+    },
+    {
+      "type": "puffish_skills:eat_food",
+      "data": {
+        "experience": "6"
+      }
+    },
+    {
+      "type": "puffish_skills:craft_item",
+      "data": {
+        "variables": {
+          "is_meal": {
+            "operations": [
+              {
+                "type": "get_crafted_item_stack"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "item": "#synota:hearty_meals"
+                }
+              }
+            ]
+          },
+          "is_bread": {
+            "operations": [
+              {
+                "type": "get_crafted_item_stack"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "item": "minecraft:bread"
+                }
+              }
+            ]
+          },
+          "is_cake": {
+            "operations": [
+              {
+                "type": "get_crafted_item_stack"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "item": "minecraft:cake"
+                }
+              }
+            ]
+          },
+          "is_pie": {
+            "operations": [
+              {
+                "type": "get_crafted_item_stack"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "item": "farmersdelight:apple_pie"
+                }
+              }
+            ]
+          }
+        },
+        "experience": [
+          {
+            "condition": "is_meal",
+            "expression": "10"
+          },
+          {
+            "condition": "is_pie",
+            "expression": "10"
+          },
+          {
+            "condition": "is_cake",
+            "expression": "8"
+          },
+          {
+            "condition": "is_bread",
+            "expression": "2"
+          }
+        ]
+      }
+    }
+  ]
+}
