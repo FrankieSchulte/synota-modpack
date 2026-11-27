@@ -2591,7 +2591,7 @@ metafile = true
 
 [[files]]
 file = "mods/mario64_dimension-1.0.0.jar"
-hash = "2238ab67e4cf85d5af28c4b82037a717fc9aa8007c5ddb9c46dfe3129639ae2a"
+hash = "904efe09fe70c1b826297287db8ece51f142108df84f6058a1de6bb01ff0214f"
 
 [[files]]
 file = "mods/mekanism-generators.pw.toml"
@@ -2890,7 +2890,7 @@ metafile = true
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "e258b436a0e501e5ec8e7ec69ac35c6e553bb59cc934399135c2663057b8e933"
+hash = "f8d7e26aadbe5029b7de25c74f2d6b0bed61a127f60bdfc0cd325729c9587029"
 
 [[files]]
 file = "mods/synota_oracle-1.0.0.jar"
