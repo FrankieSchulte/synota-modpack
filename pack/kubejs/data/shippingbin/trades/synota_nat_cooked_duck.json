@@ -1,0 +1,13 @@
+{
+  "attribute": "shippingbin:meat_sell_multiplier",
+  "input": {
+    "count": 8,
+    "ingredient": {
+      "item": "naturalist:cooked_duck"
+    }
+  },
+  "output": {
+    "item": "lightmanscurrency:coin_copper",
+    "count": 40
+  }
+}

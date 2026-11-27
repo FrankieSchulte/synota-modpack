@@ -55,27 +55,50 @@
         "experience": [
           {
             "condition": "is_crop",
-            "expression": "4"
+            "expression": "2"
           },
           {
             "condition": "is_pumpkin",
-            "expression": "3"
+            "expression": "2"
           },
           {
             "condition": "is_melon",
-            "expression": "3"
+            "expression": "2"
           }
-        ],
-        "anti_farming": {
-          "limit_per_chunk": 64,
-          "reset_after_seconds": 600
-        }
+        ]
       }
     },
     {
-      "type": "puffish_skills:breed_animal",
+      "type": "puffish_skills:increase_stat",
       "data": {
-        "experience": "16"
+        "variables": {
+          "is_bred": {
+            "operations": [
+              {
+                "type": "get_stat"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "stat": "minecraft.custom:minecraft.animals_bred"
+                }
+              }
+            ]
+          },
+          "amount": {
+            "operations": [
+              {
+                "type": "get_increase_amount"
+              }
+            ]
+          }
+        },
+        "experience": [
+          {
+            "condition": "is_bred",
+            "expression": "amount * 16"
+          }
+        ]
       }
     },
     {
@@ -150,7 +173,7 @@
         "experience": [
           {
             "condition": "is_meal",
-            "expression": "10"
+            "expression": "12"
           },
           {
             "condition": "is_pie",

@@ -1,0 +1,13 @@
+{
+  "attribute": "shippingbin:meat_sell_multiplier",
+  "input": {
+    "count": 4,
+    "ingredient": {
+      "item": "naturalist:cooked_mammoth_meat"
+    }
+  },
+  "output": {
+    "item": "lightmanscurrency:coin_copper",
+    "count": 40
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "attribute": "shippingbin:gem_sell_multiplier",
+  "input": {
+    "count": 2,
+    "ingredient": {
+      "item": "skarrier_mobs:ascendant_ingot"
+    }
+  },
+  "output": {
+    "item": "lightmanscurrency:coin_gold",
+    "count": 8
+  }
+}
