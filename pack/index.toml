@@ -242,7 +242,7 @@ hash = "f48db0e5ea940fa28b5cdbe0e804f8a3d09df30da6180f40ebf95bb57fe5480d"
 
 [[files]]
 file = "config/lightmanscurrency-server.txt"
-hash = "af7fc9542632ed1eb37516604ecc42f2bd3ac7517e09403f8cbaf0b690163ecb"
+hash = "86c101003675a6c493dd9eec8d8e6c5ff8d0f3b666defcc13eb62e1fcfe87db6"
 
 [[files]]
 file = "config/lightmanscurrency/MasterCoinList.json"
@@ -354,7 +354,7 @@ hash = "f4489f4324d37f18aad502b1c7d23e01217d95cdf43c4f121e74ebaa8032625b"
 
 [[files]]
 file = "config/streamsreflowing.properties"
-hash = "4021b1e31cdc5dc6dcdee68a0e8c4eb2ab637a7063fed341166cd97de5da4f93"
+hash = "94c8f2ddd1290196a759194e6e4be58d284bc8470da7f751d234b25324c128d2"
 
 [[files]]
 file = "config/supplementaries-client.toml"
@@ -2591,7 +2591,7 @@ metafile = true
 
 [[files]]
 file = "mods/mario64_dimension-1.0.0.jar"
-hash = "904efe09fe70c1b826297287db8ece51f142108df84f6058a1de6bb01ff0214f"
+hash = "fd3fc20430889a8c89cca5100ca505ef1e0e9df3e1b89421caba53234e2cb316"
 
 [[files]]
 file = "mods/mekanism-generators.pw.toml"
