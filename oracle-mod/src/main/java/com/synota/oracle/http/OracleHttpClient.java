@@ -74,6 +74,7 @@ public final class OracleHttpClient {
             String expression,
             List<VerityReplyParser.CompanionAction> actions,
             String errorMessage,
+            String ttsError,
             String modelUsed,
             List<String> sources,
             long latencyMs,
@@ -96,13 +97,29 @@ public final class OracleHttpClient {
                 byte[] audioUlaw16k,
                 int audioSampleRate
         ) {
+            return ok(answer, spokenText, expression, actions, modelUsed, sources, latencyMs, audioUlaw16k, audioSampleRate, "");
+        }
+
+        public static OracleResponse ok(
+                String answer,
+                String spokenText,
+                String expression,
+                List<VerityReplyParser.CompanionAction> actions,
+                String modelUsed,
+                List<String> sources,
+                long latencyMs,
+                byte[] audioUlaw16k,
+                int audioSampleRate,
+                String ttsError
+        ) {
             return new OracleResponse(
                     true,
                     answer,
                     spokenText != null ? spokenText : "",
-                    (expression == null || expression.isBlank()) ? "neutral" : expression,
+                    (expression == null || expression.isBlank()) ? "happy" : expression,
                     actions != null ? List.copyOf(actions) : List.of(),
                     "",
+                    ttsError != null ? ttsError : "",
                     modelUsed,
                     sources,
                     latencyMs,
@@ -114,7 +131,7 @@ public final class OracleHttpClient {
 
         public static OracleResponse fail(String errorMessage, long latencyMs, boolean refundCooldown) {
             return new OracleResponse(
-                    false, "", "", "neutral", List.of(), errorMessage, "", List.of(),
+                    false, "", "", "happy", List.of(), errorMessage, "", "", List.of(),
                     latencyMs, refundCooldown, new byte[0], PcmAudioCodec.TARGET_SAMPLE_RATE
             );
         }
@@ -141,7 +158,7 @@ public final class OracleHttpClient {
         int timeoutSec = OracleConfig.SERVER.requestTimeoutSeconds.get();
         int maxTokens = OracleConfig.SERVER.maxOutputTokens.get();
         double temperature = OracleConfig.SERVER.temperature.get();
-        String systemPrompt = OracleSystemPrompt.build();
+        String systemPrompt = OracleSystemPrompt.build(snapshot);
         boolean wantAudio = clientCanPlayAudio && OracleConfig.SERVER.ttsEnabled.get();
 
         return CompletableFuture.supplyAsync(() -> {
@@ -151,20 +168,33 @@ public final class OracleHttpClient {
                     OracleResponse sidecarResp = sendSidecarRequest(
                             backend, question, snapshot, history, maxTokens, temperature, timeoutSec, wantAudio, startNs
                     );
-                    // Fallback: if sidecar didn't synthesize audio itself but direct TTS is configured, optionally synthesize
-                    if (sidecarResp.success() && wantAudio && !sidecarResp.hasAudio() && tts != null && tts.isReadyForDirectSynthesis()) {
-                        TtsHttpClient.TtsAudioResult synth = ttsClient.synthesizeBlocking(tts, sidecarResp.answer());
-                        if (synth.success()) {
+                    if (sidecarResp.success() && wantAudio && !sidecarResp.hasAudio() && tts != null && tts.enabled() && !"none".equals(tts.provider())) {
+                        if (tts.isReadyForDirectSynthesis()) {
+                            TtsHttpClient.TtsAudioResult synth = ttsClient.synthesizeBlocking(tts, sidecarResp.answer());
+                            if (synth.success()) {
+                                return OracleResponse.ok(
+                                        sidecarResp.answer(),
+                                        synth.spokenText(),
+                                        sidecarResp.expression(),
+                                        sidecarResp.actions(),
+                                        sidecarResp.modelUsed(),
+                                        sidecarResp.sources(),
+                                        elapsedMs(startNs),
+                                        synth.ulaw16k(),
+                                        synth.sampleRate()
+                                );
+                            }
                             return OracleResponse.ok(
                                     sidecarResp.answer(),
-                                    synth.spokenText(),
+                                    sidecarResp.spokenText(),
                                     sidecarResp.expression(),
                                     sidecarResp.actions(),
                                     sidecarResp.modelUsed(),
                                     sidecarResp.sources(),
                                     elapsedMs(startNs),
-                                    synth.ulaw16k(),
-                                    synth.sampleRate()
+                                    new byte[0],
+                                    PcmAudioCodec.TARGET_SAMPLE_RATE,
+                                    synth.errorDetail()
                             );
                         }
                     }
@@ -174,21 +204,51 @@ public final class OracleHttpClient {
                 OracleResponse directResp = sendDirectOpenAiRequest(
                         backend, systemPrompt, question, snapshot, history, maxTokens, temperature, timeoutSec, startNs
                 );
-                if (directResp.success() && wantAudio && tts != null && tts.isReadyForDirectSynthesis()) {
-                    TtsHttpClient.TtsAudioResult synth = ttsClient.synthesizeBlocking(tts, directResp.answer());
-                    if (synth.success()) {
+                if (directResp.success() && wantAudio && tts != null && tts.enabled() && !"none".equals(tts.provider())) {
+                    if (tts.isReadyForDirectSynthesis()) {
+                        TtsHttpClient.TtsAudioResult synth = ttsClient.synthesizeBlocking(tts, directResp.answer());
+                        if (synth.success()) {
+                            return OracleResponse.ok(
+                                    directResp.answer(),
+                                    synth.spokenText(),
+                                    directResp.expression(),
+                                    directResp.actions(),
+                                    directResp.modelUsed(),
+                                    directResp.sources(),
+                                    elapsedMs(startNs),
+                                    synth.ulaw16k(),
+                                    synth.sampleRate()
+                            );
+                        }
                         return OracleResponse.ok(
                                 directResp.answer(),
-                                synth.spokenText(),
+                                directResp.spokenText(),
                                 directResp.expression(),
                                 directResp.actions(),
                                 directResp.modelUsed(),
                                 directResp.sources(),
                                 elapsedMs(startNs),
-                                synth.ulaw16k(),
-                                synth.sampleRate()
+                                new byte[0],
+                                PcmAudioCodec.TARGET_SAMPLE_RATE,
+                                synth.errorDetail()
                         );
                     }
+                    String missingReason = tts.apiKeyRequired() && !tts.hasApiKey()
+                            ? tts.provider() + "/" + tts.voice() + " needs a TTS key (" + tts.apiKeySource()
+                                    + ") — run /oracle setttskey <key> or /oracle setvoice gemini Charon"
+                            : "TTS provider '" + tts.provider() + "' is not ready (host=" + tts.endpointHost() + ")";
+                    return OracleResponse.ok(
+                            directResp.answer(),
+                            directResp.spokenText(),
+                            directResp.expression(),
+                            directResp.actions(),
+                            directResp.modelUsed(),
+                            directResp.sources(),
+                            elapsedMs(startNs),
+                            new byte[0],
+                            PcmAudioCodec.TARGET_SAMPLE_RATE,
+                            missingReason
+                    );
                 }
                 return directResp;
             } catch (InterruptedException ie) {
@@ -201,6 +261,14 @@ public final class OracleHttpClient {
                 return OracleResponse.fail(friendlyNetworkError(ex, backend), ms, true);
             }
         }, pool);
+    }
+
+    /**
+     * Runs a quick 1-sentence direct TTS synthesis check on the background pool for {@code /oracle testvoice}.
+     */
+    public CompletableFuture<TtsHttpClient.TtsAudioResult> testVoiceAsync(OracleConfig.ResolvedTts tts, String testPhrase) {
+        ExecutorService pool = ensureExecutor();
+        return CompletableFuture.supplyAsync(() -> ttsClient.synthesizeBlocking(tts, testPhrase), pool);
     }
 
     /**

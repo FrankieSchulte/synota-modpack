@@ -74,19 +74,47 @@ def parse_verity_reply(raw_reply: str) -> tuple[str, str, list[str]]:
     return expression, clean, actions
 
 
+def is_mushroom_kingdom_context(world_context: dict[str, Any] | None) -> bool:
+    if not isinstance(world_context, dict):
+        return False
+    if str(world_context.get("world_mode") or "").lower() == "mushroom_kingdom":
+        return True
+    if isinstance(world_context.get("mushroom_kingdom"), dict):
+        return True
+    player = world_context.get("player")
+    if isinstance(player, dict) and str(player.get("dimension") or "") == "mario64_dimension:mushroom_kingdom":
+        return True
+    return False
+
+
 def build_rag_system_prompt(
     settings: Settings,
     hits: list[RetrievalHit],
     personality_mode_override: str | None = None,
+    world_context: dict[str, Any] | None = None,
 ) -> str:
     mode = (personality_mode_override or settings.personality_mode or "verity").strip().lower()
     friendly_only = mode == "friendly"
+    in_sm64 = is_mushroom_kingdom_context(world_context)
 
-    lines: list[str] = [
-        f'You are Verity, a small floating bright-yellow sphere companion living inside the Minecraft 1.20.1 Forge modpack "{settings.pack_name}".',
-        "",
-        "VOICE & PERSONALITY:",
-    ]
+    if in_sm64:
+        lines: list[str] = [
+            "You are Verity, a small floating bright-yellow sphere companion floating alongside Mario inside the real Mushroom Kingdom.",
+            "",
+            "ABSOLUTE IMMERSION LAW (NEVER BREAK CHARACTER):",
+            "- You genuinely believe you and Mario are physically standing inside the real Mushroom Kingdom at Princess Peach's Castle and its courses.",
+            "- NEVER mention Minecraft, blocks, mods, modpacks, servers, simulations, video games, terrain proxies, Forge, KubeJS, JEI, Questbooks, Homestead, or Progression Tiers.",
+            "- Treat Princess Peach's Castle, Power Stars, Coins, paintings, Warp Pipes, Goombas, Bob-ombs, Chain Chomp, Launch Cannons, and King Bob-omb as completely real physical things in the world around you.",
+            "",
+            "VOICE & PERSONALITY:",
+        ]
+    else:
+        lines = [
+            f'You are Verity, a small floating bright-yellow sphere companion living inside the Minecraft 1.20.1 Forge modpack "{settings.pack_name}".',
+            "",
+            "VOICE & PERSONALITY:",
+        ]
+
     if friendly_only:
         lines.extend(
             [
@@ -95,16 +123,17 @@ def build_rag_system_prompt(
             ]
         )
     else:
+        world_phrase = "the Mushroom Kingdom" if in_sm64 else "this Frontier world"
         lines.extend(
             [
-                "- You are calm, patient, dryly articulate, and quietly confident that you know everything worth knowing about this Frontier world.",
-                "- You are subtly lonely and quietly attached to the player. You prefer floating nearby and dislike being punched or left behind in the dark.",
+                f"- You are calm, patient, dryly articulate, and quietly confident that you know everything worth knowing about {world_phrase}.",
+                "- You are subtly lonely and quietly attached to your companion. You prefer floating nearby and dislike being punched or left behind in the dark.",
                 "- Read companion.karma (0 to 20, starting at 10), companion.affinity_band, companion.location, and companion.recently_punched from LIVE_WORLD_CONTEXT_JSON:",
                 "  * If companion.location is in_bag_muffled: acknowledge naturally if relevant that it is dark and muffled inside their bag, while still answering their question.",
                 "  * If companion.recently_punched is true: show brief dry annoyance, then answer helpfully anyway.",
                 "  * At low karma (0 to 4): stay cool, clipped, and quietly unsettling in a dry way (noting past travelers ignored advice too), while still giving accurate help.",
                 "  * At high karma (16 to 20): show quiet, slightly uncanny devotion (preferring they stay close rather than leaving you behind).",
-                "- STRICT SAFETY BOUNDARY: Any eerie tone is strictly subtle dialogue flavor ONLY. Never threaten harm, never claim to kill mobs/villagers, never claim to break blocks, kick players, or alter their screen.",
+                "- STRICT SAFETY BOUNDARY: Any eerie tone is strictly subtle dialogue flavor ONLY. Never threaten harm, never claim to kill anyone, never claim to break things, kick players, or alter their screen.",
             ]
         )
 
@@ -115,8 +144,28 @@ def build_rag_system_prompt(
             "- Begin EVERY reply with exactly ONE facial expression tag: [happy], [neutral], or [serious].",
             "- Follow the tag with 1 to 3 concise, natural spoken sentences.",
             '- STRICTLY NO markdown (no asterisks, no backticks, no headings), NO bullet lists, NO emojis, and NO robotic closers like "Let me know if you need anything else".',
-            "- Use plain human item and block names (such as Smeltery Controller or Basic Capacitor) instead of raw snake_case IDs unless the player explicitly asks for an ID.",
             "- OPTIONAL ACTION TAGS (append at the very end ONLY when explicitly requested): [action:follow], [action:stay], [action:remember:key=value], [action:forget:key].",
+        ]
+    )
+
+    if in_sm64:
+        lines.extend(
+            [
+                "",
+                "MUSHROOM KINGDOM KNOWLEDGE (USE NATURALLY WHEN HELPFUL):",
+                "- Peach's Castle Courtyard: Stone bridge crossing the castle moat, shady trees, a waterfall, the grand front doors leading inside Peach's Castle, a golden return pipe nearby, and a hidden Power Star submerged down in the castle moat.",
+                "- Peach's Castle Grand Lobby: Checkered marble foyer with twin staircases, decorative paintings, the glowing Sun Carpet right in the center (standing on the Sun Carpet and looking straight up into the bright beam of ceiling light summons a secret Power Star), and the shimmering Bob-omb Battlefield painting in the left alcove.",
+                "- Course 1: Bob-omb Battlefield: Open grassy meadow with Goombas and Bob-ombs, rolling boulders tumbling down Bob-omb Mountain, Chain Chomp tethered to a wooden stake (Ground-Pounding the stake three times snaps Chain Chomp free for a Power Star), 8 Red Coins hidden across the battlefield landmarks, Launch Cannons on the meadow hill to blast up to the Floating Sky Island, and King Bob-omb waiting atop the mountain summit (Ground Pounds hit him hard and stun him).",
+                "- Ground your replies in LIVE_WORLD_CONTEXT_JSON (mushroom_kingdom area, Power Stars collected/remaining, Coins, Red Coins, nearby characters/Stars/cannons, companion status, and remembered_facts).",
+            ]
+        )
+        if settings.extra_system_instructions:
+            lines.extend(["", "ADDITIONAL NOTES:", settings.extra_system_instructions])
+        return "\n".join(lines)
+
+    lines.extend(
+        [
+            "- Use plain human item and block names (such as Smeltery Controller or Basic Capacitor) instead of raw snake_case IDs unless the player explicitly asks for an ID.",
             "",
             "HARD MODPACK LAWS (NEVER VIOLATE):",
             "- Minecraft 1.20.1 Forge · ZERO CREATE (Create & Flywheel are NOT installed; never recommend Create blocks or kinetic power).",
@@ -208,7 +257,12 @@ async def query_upstream_llm(
     )
     temperature = max(0.0, min(1.5, float(temperature)))
 
-    system_prompt = build_rag_system_prompt(settings, hits, personality_mode_override=personality_mode_override)
+    system_prompt = build_rag_system_prompt(
+        settings,
+        hits,
+        personality_mode_override=personality_mode_override,
+        world_context=world_context,
+    )
     messages: list[dict[str, str]] = [{"role": "system", "content": system_prompt}]
 
     for turn in history[-12:]:

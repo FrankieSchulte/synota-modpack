@@ -27,6 +27,11 @@ TARGET_SAMPLE_RATE = 16000
 MAX_AUDIO_SECONDS = 35
 MAX_SAMPLES = TARGET_SAMPLE_RATE * MAX_AUDIO_SECONDS
 GROQ_ORPHEUS_VOICES = frozenset({"daniel", "austin", "troy", "autumn", "diana", "hannah"})
+GEMINI_TTS_FALLBACK_SLUGS = (
+    "gemini-3.8-flash-lite-tts",
+    "gemini-3.1-flash-tts",
+    "gemini-3.8-flash-tts",
+)
 
 CODE_FENCE_RE = re.compile(r"```[\s\S]*?```")
 VERITY_TAG_RE = re.compile(r"\[(?:happy|neutral|serious|action:[^\]]+)\]", re.IGNORECASE)
@@ -248,7 +253,11 @@ async def _call_gemini_tts(
     client: httpx.AsyncClient, settings: Settings, spoken_text: str
 ) -> tuple[list[int], int]:
     base = settings.tts_base_url if settings.tts_base_url.endswith("/models") else f"{settings.tts_base_url}/models"
-    url = f"{base}/{settings.tts_model}:generateContent"
+    primary = settings.tts_model or "gemini-2.5-flash-preview-tts"
+    candidates = [primary]
+    if primary.lower() == "gemini-2.5-flash-preview-tts":
+        candidates.extend(s for s in GEMINI_TTS_FALLBACK_SLUGS if s.lower() != primary.lower())
+
     style_cue = (
         "Speak calmly, warmly, and clearly: "
         if settings.personality_mode == "friendly"
@@ -273,24 +282,36 @@ async def _call_gemini_tts(
             },
         },
     }
-    resp = await client.post(
-        url,
-        headers={"Content-Type": "application/json", "x-goog-api-key": settings.tts_api_key},
-        json=payload,
-        timeout=settings.tts_timeout_seconds,
-    )
-    resp.raise_for_status()
-    data: dict[str, Any] = resp.json()
-    for cand in data.get("candidates") or []:
-        parts = (cand.get("content") or {}).get("parts") or []
-        for part in parts:
-            inline = part.get("inlineData") or part.get("inline_data")
-            if isinstance(inline, dict) and inline.get("data"):
-                raw = base64.b64decode(inline["data"])
-                if raw[:4] == b"RIFF":
-                    return parse_wav_to_mono_pcm16(raw)
-                mime = str(inline.get("mimeType") or inline.get("mime_type") or "")
-                return pcm16le_bytes_to_samples(raw), _parse_rate_from_mime(mime, 24000)
+
+    last_resp = None
+    for idx, slug in enumerate(candidates):
+        url = f"{base}/{slug}:generateContent"
+        resp = await client.post(
+            url,
+            headers={"Content-Type": "application/json", "x-goog-api-key": settings.tts_api_key},
+            json=payload,
+            timeout=settings.tts_timeout_seconds,
+        )
+        last_resp = resp
+        if resp.status_code == 404 and idx + 1 < len(candidates):
+            LOGGER.info("Gemini TTS model '%s' returned 404; trying fallback '%s'", slug, candidates[idx + 1])
+            continue
+        resp.raise_for_status()
+        data: dict[str, Any] = resp.json()
+        for cand in data.get("candidates") or []:
+            parts = (cand.get("content") or {}).get("parts") or []
+            for part in parts:
+                inline = part.get("inlineData") or part.get("inline_data")
+                if isinstance(inline, dict) and inline.get("data"):
+                    raw = base64.b64decode(inline["data"])
+                    if raw[:4] == b"RIFF":
+                        return parse_wav_to_mono_pcm16(raw)
+                    mime = str(inline.get("mimeType") or inline.get("mime_type") or "")
+                    return pcm16le_bytes_to_samples(raw), _parse_rate_from_mime(mime, 24000)
+        return [], TARGET_SAMPLE_RATE
+
+    if last_resp is not None:
+        last_resp.raise_for_status()
     return [], TARGET_SAMPLE_RATE
 
 

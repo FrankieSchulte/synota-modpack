@@ -94,7 +94,7 @@ public final class VerityEntity extends PathfinderMob {
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(DATA_OWNER_UUID, Optional.empty());
-        this.entityData.define(DATA_EXPRESSION, "neutral");
+        this.entityData.define(DATA_EXPRESSION, "happy");
         this.entityData.define(DATA_STAYING, false);
         this.entityData.define(DATA_TALKING, false);
         this.entityData.define(DATA_ANNOYED_TICKS, 0);
@@ -126,7 +126,7 @@ public final class VerityEntity extends PathfinderMob {
 
     public String getExpression() {
         String val = this.entityData.get(DATA_EXPRESSION);
-        return (val == null || val.isBlank()) ? "neutral" : val;
+        return (val == null || val.isBlank()) ? "happy" : val;
     }
 
     public void setExpression(String raw) {
@@ -178,6 +178,14 @@ public final class VerityEntity extends PathfinderMob {
         super.tick();
 
         if (!this.level().isClientSide) {
+            // Discard cleanly if replaced after an unloaded-chunk intra-dimension teleport (SM64 warps / Waystones)
+            if (VerityCompanionManager.consumeIfSuperseded(this.getUUID())) {
+                this.discard();
+                return;
+            }
+            if (this.tickCount == 1 || this.tickCount % 40 == 0) {
+                getOwnerUuid().ifPresent(ownerId -> VerityCompanionManager.trackLiveEntity(ownerId, this.getUUID()));
+            }
             // Keep Verity permanently healthy & unburnable
             if (this.getHealth() < this.getMaxHealth()) {
                 this.setHealth(this.getMaxHealth());

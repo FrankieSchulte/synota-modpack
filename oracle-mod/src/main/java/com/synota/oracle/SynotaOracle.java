@@ -13,6 +13,7 @@ import com.synota.oracle.registry.VerityRegistry;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.RegisterCommandsEvent;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.event.server.ServerStoppingEvent;
@@ -56,6 +57,7 @@ public final class SynotaOracle {
         MinecraftForge.EVENT_BUS.addListener(this::onPlayerLoggedOut);
         MinecraftForge.EVENT_BUS.addListener(this::onPlayerClone);
         MinecraftForge.EVENT_BUS.addListener(this::onPlayerChangedDimension);
+        MinecraftForge.EVENT_BUS.addListener(this::onPlayerTick);
 
         LOGGER.info("Initialized {} — Verity 3D AI Companion (/verity, /ask, /oracle) ready.", MOD_ID);
     }
@@ -110,6 +112,15 @@ public final class SynotaOracle {
     private void onPlayerChangedDimension(final PlayerEvent.PlayerChangedDimensionEvent event) {
         if (event.getEntity() instanceof ServerPlayer sp) {
             VerityCompanionManager.handlePlayerChangedDimension(sp);
+        }
+    }
+
+    private void onPlayerTick(final TickEvent.PlayerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) {
+            return;
+        }
+        if (event.player instanceof ServerPlayer sp && sp.tickCount % 20 == 0) {
+            VerityCompanionManager.tickPlayerFollow(sp);
         }
     }
 }

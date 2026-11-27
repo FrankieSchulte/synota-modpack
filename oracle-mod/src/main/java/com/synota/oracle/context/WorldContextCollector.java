@@ -90,7 +90,8 @@ public final class WorldContextCollector {
             "minecraft:spruce_leaves",
             "minecraft:dark_oak_leaves",
             "minecraft:jungle_leaves",
-            "minecraft:acacia_leaves"
+            "minecraft:acacia_leaves",
+            Sm64ReflectionBridge.TERRAIN_PROXY_BLOCK
     );
 
     private static final Set<String> KNOWN_BOSS_ENTITY_IDS = Set.of(
@@ -140,7 +141,9 @@ public final class WorldContextCollector {
             "deep_aether:eots_segment",
             "deeperdarker:stalker",
             "deeperdarker:shriek_worm",
-            "deeperdarker:shattered"
+            "deeperdarker:shattered",
+            "mario64_dimension:king_bob_omb",
+            "mario64_dimension:chain_chomp"
     );
 
     private WorldContextCollector() {}
@@ -151,6 +154,10 @@ public final class WorldContextCollector {
         StageInspector.StageProfile stages = StageInspector.inspect(player);
 
         String dimension = level.dimension().location().toString();
+        boolean inMushroomKingdom = Sm64ReflectionBridge.isMushroomKingdom(dimension);
+        WorldContextSnapshot.MushroomKingdomContext sm64Ctx = inMushroomKingdom
+                ? Sm64ReflectionBridge.inspect(level, player)
+                : null;
         String biome = level.getBiome(playerPos)
                 .unwrapKey()
                 .map(k -> k.location().toString())
@@ -234,12 +241,13 @@ public final class WorldContextCollector {
             if (entityHit != null && entityHit.getEntity() != null) {
                 double entityDistSq = eyePos.distanceToSqr(entityHit.getLocation());
                 if (entityDistSq <= blockDistSq) {
-                    targetEntityCtx = inspectTargetEntity(entityHit.getEntity(), Math.sqrt(entityDistSq));
+                    targetEntityCtx = inspectTargetEntity(entityHit.getEntity(), Math.sqrt(entityDistSq), inMushroomKingdom);
                 }
             }
         }
 
-        // 3. Looked-at block inspection (skip occluding distant wall if aiming directly at an entity in front of it)
+        // 3. Looked-at block inspection (skip occluding distant wall if aiming directly at an entity in front of it;
+        //    inside Mushroom Kingdom, strip sm64_terrain_proxy and only surface genuine SM64 landmarks!)
         TargetBlockContext targetCtx = null;
         BlockPos targetPos = null;
         BlockState targetState = null;
@@ -248,70 +256,98 @@ public final class WorldContextCollector {
         Item targetBlockItem = null;
 
         if (targetEntityCtx == null && blockHit.getType() == HitResult.Type.BLOCK) {
-            targetPos = blockHit.getBlockPos();
-            targetState = level.getBlockState(targetPos);
+            BlockPos hitPos = blockHit.getBlockPos();
+            BlockState hitState = level.getBlockState(hitPos);
             Direction hitFace = blockHit.getDirection();
-            String rawId = blockIdOf(targetState);
+            String rawId = blockIdOf(hitState);
 
-            // Non-X-ray masking for disguised locked ores above the player's current Party Tier
-            String maskedId = maskLockedOreIfNeeded(targetState, rawId, stages.partyTier());
-            boolean isMaskedOre = !maskedId.equals(rawId);
-            targetBlockId = maskedId;
-
-            double distance = eyePos.distanceTo(Vec3.atCenterOf(targetPos));
-            Map<String, String> props = isMaskedOre ? Map.of() : extractBlockStateProperties(targetState);
-            String displayName = isMaskedOre
-                    ? friendlyDisguiseName(maskedId)
-                    : targetState.getBlock().getName().getString();
-
-            if (!isMaskedOre) {
-                Item asItem = targetState.getBlock().asItem();
-                if (asItem != Items.AIR) {
-                    targetBlockItem = asItem;
+            if (inMushroomKingdom) {
+                String landmarkName = Sm64ReflectionBridge.friendlyLandmarkName(rawId);
+                if (landmarkName != null) {
+                    targetPos = hitPos;
+                    targetState = hitState;
+                    targetBlockId = rawId;
+                    double distance = eyePos.distanceTo(Vec3.atCenterOf(hitPos));
+                    targetCtx = new TargetBlockContext(
+                            rawId,
+                            landmarkName,
+                            hitPos.getX(),
+                            hitPos.getY(),
+                            hitPos.getZ(),
+                            distance,
+                            "",
+                            Map.of(),
+                            null
+                    );
                 }
-                if (OracleConfig.SERVER.includeBlockEntityNbt.get()) {
-                    BlockEntity be = level.getBlockEntity(targetPos);
-                    if (be != null) {
-                        targetBe = NbtSanitizer.inspectBlockEntity(be, hitFace, maxNbtChars);
+            } else {
+                targetPos = hitPos;
+                targetState = hitState;
+
+                // Non-X-ray masking for disguised locked ores above the player's current Party Tier
+                String maskedId = maskLockedOreIfNeeded(targetState, rawId, stages.partyTier());
+                boolean isMaskedOre = !maskedId.equals(rawId);
+                targetBlockId = maskedId;
+
+                double distance = eyePos.distanceTo(Vec3.atCenterOf(targetPos));
+                Map<String, String> props = isMaskedOre ? Map.of() : extractBlockStateProperties(targetState);
+                String displayName = isMaskedOre
+                        ? friendlyDisguiseName(maskedId)
+                        : targetState.getBlock().getName().getString();
+
+                if (!isMaskedOre) {
+                    Item asItem = targetState.getBlock().asItem();
+                    if (asItem != Items.AIR) {
+                        targetBlockItem = asItem;
+                    }
+                    if (OracleConfig.SERVER.includeBlockEntityNbt.get()) {
+                        BlockEntity be = level.getBlockEntity(targetPos);
+                        if (be != null) {
+                            targetBe = NbtSanitizer.inspectBlockEntity(be, hitFace, maxNbtChars);
+                        }
                     }
                 }
-            }
 
-            targetCtx = new TargetBlockContext(
-                    targetBlockId,
-                    displayName,
-                    targetPos.getX(),
-                    targetPos.getY(),
-                    targetPos.getZ(),
-                    distance,
-                    hitFace != null ? hitFace.getName() : "",
-                    props,
-                    targetBe
-            );
+                targetCtx = new TargetBlockContext(
+                        targetBlockId,
+                        displayName,
+                        targetPos.getX(),
+                        targetPos.getY(),
+                        targetPos.getZ(),
+                        distance,
+                        hitFace != null ? hitFace.getName() : "",
+                        props,
+                        targetBe
+                );
+            }
         }
 
-        // 4. Nearby notable living entities (bosses & close mobs within entityRaycastDistance)
+        // 4. Nearby notable entities (in Mushroom Kingdom, include non-living Power Stars, Coins & Launch Cannons!)
         List<NearbyEntitySummary> nearbyEntities = List.of();
         if (OracleConfig.SERVER.includeNearbyEntities.get()) {
-            nearbyEntities = scanNearbyEntities(level, player, entityReach);
+            nearbyEntities = inMushroomKingdom
+                    ? scanNearbySm64Entities(level, player, Math.max(entityReach, 28.0))
+                    : scanNearbyEntities(level, player, entityReach);
         }
 
-        // 5. Compact 3D scan around target block (or player feet if looking at entity/air)
+        // 5. Compact 3D scan around target block (or player feet)
         NearbyScanContext nearbyScan = null;
         if (OracleConfig.SERVER.includeNearbyScan.get()) {
             BlockPos scanCenter = targetPos != null ? targetPos : playerPos;
-            nearbyScan = scanNeighborhood(
-                    level,
-                    scanCenter,
-                    OracleConfig.SERVER.scanHorizontalRadius.get(),
-                    OracleConfig.SERVER.scanVerticalRadius.get(),
-                    stages.partyTier()
-            );
+            nearbyScan = inMushroomKingdom
+                    ? scanSm64Landmarks(level, scanCenter, 12, 6)
+                    : scanNeighborhood(
+                            level,
+                            scanCenter,
+                            OracleConfig.SERVER.scanHorizontalRadius.get(),
+                            OracleConfig.SERVER.scanVerticalRadius.get(),
+                            stages.partyTier()
+                    );
         }
 
-        // 6. Live RecipeManager lookup for held item / looked-at block
+        // 6. Live RecipeManager lookup (omitted inside Mushroom Kingdom for pure immersion)
         List<RecipeLookupHelper.LiveRecipeSummary> liveRecipes = List.of();
-        if (OracleConfig.SERVER.includeLiveRecipes.get()) {
+        if (!inMushroomKingdom && OracleConfig.SERVER.includeLiveRecipes.get()) {
             liveRecipes = RecipeLookupHelper.lookupRelevantRecipes(level, mainhandStack, targetBlockItem);
         }
 
@@ -330,24 +366,27 @@ public final class WorldContextCollector {
                 profile.facts()
         );
 
-        // 8. Deterministic pre-checks
-        List<DiagnosticFinding> diagnostics = DiagnosticEngine.runDiagnostics(
-                level,
-                stages,
-                mainhandStack,
-                offhandStack,
-                curios,
-                activeEffects,
-                hotbarAndKeyItems,
-                targetPos,
-                targetState,
-                targetBlockId,
-                targetBe
-        );
+        // 8. Deterministic pre-checks (omitted inside Mushroom Kingdom — no Synota/Minecraft diagnostics!)
+        List<DiagnosticFinding> diagnostics = inMushroomKingdom
+                ? List.of()
+                : DiagnosticEngine.runDiagnostics(
+                        level,
+                        stages,
+                        mainhandStack,
+                        offhandStack,
+                        curios,
+                        activeEffects,
+                        hotbarAndKeyItems,
+                        targetPos,
+                        targetState,
+                        targetBlockId,
+                        targetBe
+                );
 
         return new WorldContextSnapshot(
                 playerCtx,
                 companionCtx,
+                sm64Ctx,
                 targetEntityCtx,
                 targetCtx,
                 nearbyEntities,
@@ -438,10 +477,13 @@ public final class WorldContextCollector {
         return List.copyOf(out);
     }
 
-    private static TargetEntityContext inspectTargetEntity(Entity entity, double distance) {
+    private static TargetEntityContext inspectTargetEntity(Entity entity, double distance, boolean inMushroomKingdom) {
         ResourceLocation key = ForgeRegistries.ENTITY_TYPES.getKey(entity.getType());
         String entityId = key != null ? key.toString() : "unknown";
-        String displayName = entity.getDisplayName().getString();
+        String rawName = entity.getDisplayName().getString();
+        String displayName = (inMushroomKingdom || Sm64ReflectionBridge.isSm64EntityId(entityId))
+                ? Sm64ReflectionBridge.friendlyEntityName(entityId, rawName)
+                : rawName;
         BlockPos pos = entity.blockPosition();
 
         boolean living = false;
@@ -522,6 +564,106 @@ public final class WorldContextCollector {
             return List.copyOf(summaries.subList(0, MAX_NEARBY_ENTITIES));
         }
         return List.copyOf(summaries);
+    }
+
+    /**
+     * Scans ALL nearby Mushroom Kingdom entities (including non-living Power Stars, Red/Yellow Coins,
+     * and Launch Cannons alongside King Bob-omb, Chain Chomp, Bob-ombs, and Goombas) with clean human names.
+     */
+    private static List<NearbyEntitySummary> scanNearbySm64Entities(ServerLevel level, ServerPlayer player, double radius) {
+        AABB box = player.getBoundingBox().inflate(radius);
+        List<Entity> candidates = level.getEntities(
+                player,
+                box,
+                e -> e.isAlive() && !e.isSpectator() && !(e instanceof VerityEntity)
+        );
+        if (candidates.isEmpty()) {
+            return List.of();
+        }
+
+        Vec3 playerPos = player.position();
+        List<NearbyEntitySummary> notable = new ArrayList<>();
+        int yellowCoinCount = 0;
+        double closestYellowDist = Double.MAX_VALUE;
+
+        for (Entity e : candidates) {
+            ResourceLocation key = ForgeRegistries.ENTITY_TYPES.getKey(e.getType());
+            String id = key != null ? key.toString() : "unknown";
+            if (!Sm64ReflectionBridge.isSm64EntityId(id) && !(e instanceof LivingEntity)) {
+                continue;
+            }
+            double dist = playerPos.distanceTo(e.position());
+            if (id.equals("mario64_dimension:yellow_coin") || id.equals("mario64_dimension:coin")) {
+                yellowCoinCount++;
+                if (dist < closestYellowDist) {
+                    closestYellowDist = dist;
+                }
+                continue;
+            }
+
+            String friendlyName = Sm64ReflectionBridge.friendlyEntityName(id, e.getDisplayName().getString());
+            float hp = 0f;
+            float maxHp = 0f;
+            boolean boss = false;
+            if (e instanceof LivingEntity le) {
+                hp = le.getHealth();
+                maxHp = le.getMaxHealth();
+                boss = isBossLike(id, le);
+            }
+            notable.add(new NearbyEntitySummary(id, friendlyName, hp, maxHp, dist, boss));
+        }
+
+        notable.sort(Comparator
+                .comparingInt((NearbyEntitySummary s) -> sm64EntityPriority(s.entityId()))
+                .thenComparingDouble(NearbyEntitySummary::distance));
+
+        List<NearbyEntitySummary> out = new ArrayList<>();
+        int maxSlots = yellowCoinCount > 0 ? (MAX_NEARBY_ENTITIES - 1) : MAX_NEARBY_ENTITIES;
+        for (int i = 0; i < Math.min(notable.size(), maxSlots); i++) {
+            out.add(notable.get(i));
+        }
+        if (yellowCoinCount > 0) {
+            String coinLabel = yellowCoinCount == 1 ? "Yellow Coin" : (yellowCoinCount + " Yellow Coins");
+            out.add(new NearbyEntitySummary("mario64_dimension:yellow_coin", coinLabel, 0f, 0f, closestYellowDist, false));
+        }
+        return List.copyOf(out);
+    }
+
+    private static int sm64EntityPriority(String id) {
+        return switch (id) {
+            case "mario64_dimension:king_bob_omb" -> 0;
+            case "mario64_dimension:chain_chomp" -> 1;
+            case "mario64_dimension:power_star" -> 2;
+            case "mario64_dimension:launch_cannon" -> 3;
+            case "mario64_dimension:red_coin" -> 4;
+            case "mario64_dimension:bob_omb" -> 5;
+            case "mario64_dimension:goomba" -> 6;
+            default -> 8;
+        };
+    }
+
+    private static NearbyScanContext scanSm64Landmarks(ServerLevel level, BlockPos center, int rHoriz, int rVert) {
+        Map<String, Boolean> seen = new LinkedHashMap<>();
+        List<NotableBlockPos> landmarks = new ArrayList<>();
+        for (int dy = -rVert; dy <= rVert; dy++) {
+            for (int dx = -rHoriz; dx <= rHoriz; dx++) {
+                for (int dz = -rHoriz; dz <= rHoriz; dz++) {
+                    BlockPos p = center.offset(dx, dy, dz);
+                    BlockState st = level.getBlockState(p);
+                    if (st.isAir()) continue;
+                    String id = blockIdOf(st);
+                    String friendly = Sm64ReflectionBridge.friendlyLandmarkName(id);
+                    if (friendly != null && !seen.containsKey(friendly)) {
+                        seen.put(friendly, Boolean.TRUE);
+                        landmarks.add(new NotableBlockPos(friendly, dx, dy, dz, ""));
+                        if (landmarks.size() >= 8) {
+                            return new NearbyScanContext(center.getX(), center.getY(), center.getZ(), rHoriz, rVert, Map.of(), List.copyOf(landmarks));
+                        }
+                    }
+                }
+            }
+        }
+        return new NearbyScanContext(center.getX(), center.getY(), center.getZ(), rHoriz, rVert, Map.of(), List.copyOf(landmarks));
     }
 
     private static boolean isBossLike(String entityId, LivingEntity entity) {

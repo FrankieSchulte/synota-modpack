@@ -40,7 +40,7 @@ public final class VerityClientState {
     private static final long THINKING_TIMEOUT_MS = 45_000L;
 
     private static volatile Mood mood = Mood.HIDDEN;
-    private static volatile String activeExpression = "neutral";
+    private static volatile String activeExpression = "happy";
     private static volatile long stateChangedAtMs = 0L;
     private static volatile long simulatedTalkUntilMs = 0L;
     private static volatile String activeSubtitle = "";
@@ -174,7 +174,7 @@ public final class VerityClientState {
         VerityAudioPlayer.stop();
         clearChunks();
         mood = Mood.HIDDEN;
-        activeExpression = "neutral";
+        activeExpression = "happy";
         activeSubtitle = "";
         simulatedTalkUntilMs = 0L;
         stateChangedAtMs = 0L;

@@ -168,20 +168,36 @@ public final class OracleChatFormatter {
             );
         }
 
-        player.sendSystemMessage(
-                Component.literal("  Player: ").withStyle(ChatFormatting.GRAY)
-                        .append(Component.literal(p.dimension() + " · " + p.biome() + " (" + p.x() + ", " + p.y() + ", " + p.z() + ")")
-                                .withStyle(ChatFormatting.WHITE))
-        );
+        if (snapshot.isMushroomKingdom()) {
+            WorldContextSnapshot.MushroomKingdomContext mk = snapshot.mushroomKingdom();
+            player.sendSystemMessage(
+                    Component.literal("  Mushroom Kingdom: ").withStyle(ChatFormatting.GRAY)
+                            .append(Component.literal(mk.area() + " (" + p.x() + ", " + p.y() + ", " + p.z() + ")")
+                                    .withStyle(ChatFormatting.GOLD))
+            );
+            player.sendSystemMessage(
+                    Component.literal("  Progress: ").withStyle(ChatFormatting.GRAY)
+                            .append(Component.literal("Stars " + mk.starsCollected() + "/" + mk.totalStars()
+                                    + " · Coins " + mk.coins()
+                                    + " · Red Coins " + mk.redCoins() + "/8")
+                                    .withStyle(ChatFormatting.YELLOW))
+            );
+        } else {
+            player.sendSystemMessage(
+                    Component.literal("  Player: ").withStyle(ChatFormatting.GRAY)
+                            .append(Component.literal(p.dimension() + " · " + p.biome() + " (" + p.x() + ", " + p.y() + ", " + p.z() + ")")
+                                    .withStyle(ChatFormatting.WHITE))
+            );
 
-        player.sendSystemMessage(
-                Component.literal("  Progression: ").withStyle(ChatFormatting.GRAY)
-                        .append(Component.literal(p.stages().partyTierName()
-                                + " | Tech T" + p.stages().techTier()
-                                + " | Magic T" + p.stages().magicTier()
-                                + " [" + String.join(", ", p.stages().sources()) + "]")
-                                .withStyle(ChatFormatting.YELLOW))
-        );
+            player.sendSystemMessage(
+                    Component.literal("  Progression: ").withStyle(ChatFormatting.GRAY)
+                            .append(Component.literal(p.stages().partyTierName()
+                                    + " | Tech T" + p.stages().techTier()
+                                    + " | Magic T" + p.stages().magicTier()
+                                    + " [" + String.join(", ", p.stages().sources()) + "]")
+                                    .withStyle(ChatFormatting.YELLOW))
+            );
+        }
 
         if (p.mainhand() != null) {
             player.sendSystemMessage(
@@ -414,10 +430,11 @@ public final class OracleChatFormatter {
         ));
         String voiceDesc = !tts.enabled()
                 ? "disabled"
-                : tts.provider() + " · voice=" + (tts.voice().isBlank() ? "(default)" : tts.voice())
+                : tts.provider() + "/" + (tts.voice().isBlank() ? "(default)" : tts.voice())
+                + " · model=" + (tts.model().isBlank() ? "(default)" : tts.model())
                 + " · key=" + tts.apiKeySource()
                 + (backend.mode() == OracleConfig.BackendMode.SIDECAR ? " (sidecar TTS preferred if active)" : "");
-        source.sendSystemMessage(kvLine("Verity Voice", voiceDesc, tts.enabled() ? ChatFormatting.YELLOW : ChatFormatting.GRAY));
+        source.sendSystemMessage(kvLine("Verity Voice", voiceDesc, tts.enabled() && (!tts.apiKeyRequired() || tts.hasApiKey()) ? ChatFormatting.YELLOW : ChatFormatting.RED));
         source.sendSystemMessage(kvLine(
                 "Limits",
                 "cooldown=" + OracleConfig.SERVER.cooldownSeconds.get() + "s, memory=" + turnCount + "/" + OracleConfig.SERVER.memoryTurns.get() + " turns",
@@ -503,8 +520,9 @@ public final class OracleChatFormatter {
             source.sendSystemMessage(helpRow("/oracle setkey <apiKey> · /oracle clearkey", "Save or clear API key in local config/synota_oracle-server.toml."));
             source.sendSystemMessage(helpRow("/oracle models", "Query GET <baseUrl>/models and list live chat model slugs privately."));
             source.sendSystemMessage(helpRow("/oracle setmodel <model> · /oracle seturl <url|preset>", "Switch model (gemini-3.5-flash-lite [15 RPM], gemini-3.8-flash [5 RPM], gemini-3.1-flash-lite [15 RPM]) or URL preset."));
-            source.sendSystemMessage(helpRow("/oracle setvoice <provider> [voiceId]", "Switch TTS voice: gemini (Charon), groq (daniel), kokoro/openai (am_fenrir), cartesia (sonic-3.5), fish, none."));
-            source.sendSystemMessage(helpRow("/oracle setttskey <key> · /oracle setttsurl <url|preset>", "Set dedicated TTS key or endpoint (gemini, groq, fish, cartesia, kokoro, piper)."));
+            source.sendSystemMessage(helpRow("/oracle setvoice <provider> [voiceId]", "Switch TTS voice: groq (daniel default), gemini (Charon), kokoro/openai (am_fenrir), cartesia (sonic-3.5), fish, none."));
+            source.sendSystemMessage(helpRow("/oracle setttskey <key> · /oracle clearttskey · /oracle setttsmodel <model>", "Set/clear TTS key or pick TTS model (e.g. canopylabs/orpheus-v1-english, gemini-3.8-flash-lite-tts)."));
+            source.sendSystemMessage(helpRow("/oracle setttsurl <url|preset> · /oracle testvoice", "Override TTS URL or run a live 1-sentence voice playback diagnostic."));
             source.sendSystemMessage(helpRow("/oracle personality <verity|friendly> · /oracle voice <on|off>", "Switch personality mode (default: verity) or toggle server-side TTS."));
         }
     }
