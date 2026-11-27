@@ -1,0 +1,13 @@
+{
+  "attribute": "shippingbin:sell_multiplier",
+  "input": {
+    "count": 8,
+    "ingredient": {
+      "item": "mekanism:hdpe_sheet"
+    }
+  },
+  "output": {
+    "item": "lightmanscurrency:coin_gold",
+    "count": 4
+  }
+}

@@ -59,10 +59,10 @@
       "type": "item",
       "content": "terramity:onyx",
       "amount": {
-        "min": 6,
-        "max": 18
+        "min": 8,
+        "max": 24
       },
-      "unitWorth": 70000
+      "unitWorth": 33000
     },
     "t4_obj_void_alloy": {
       "type": "item",
@@ -113,10 +113,10 @@
       "type": "item",
       "content": "cataclysm:witherite_ingot",
       "amount": {
-        "min": 1,
-        "max": 3
+        "min": 2,
+        "max": 6
       },
-      "unitWorth": 780000
+      "unitWorth": 260000
     },
     "t4_obj_cursium": {
       "type": "item",
@@ -153,6 +153,60 @@
         "max": 36
       },
       "unitWorth": 35000
+    },
+    "t4_obj_mek_osmium": {
+      "type": "item",
+      "content": "mekanism:ingot_osmium",
+      "amount": {
+        "min": 10,
+        "max": 28
+      },
+      "unitWorth": 50000
+    },
+    "t4_obj_mek_refined_glowstone": {
+      "type": "item",
+      "content": "mekanism:ingot_refined_glowstone",
+      "amount": {
+        "min": 4,
+        "max": 12
+      },
+      "unitWorth": 135000
+    },
+    "t4_obj_mek_refined_obsidian": {
+      "type": "item",
+      "content": "mekanism:ingot_refined_obsidian",
+      "amount": {
+        "min": 4,
+        "max": 12
+      },
+      "unitWorth": 170000
+    },
+    "t4_obj_mek_atomic_alloy": {
+      "type": "item",
+      "content": "mekanism:alloy_atomic",
+      "amount": {
+        "min": 3,
+        "max": 10
+      },
+      "unitWorth": 200000
+    },
+    "t4_obj_mek_polonium": {
+      "type": "item",
+      "content": "mekanism:pellet_polonium",
+      "amount": {
+        "min": 1,
+        "max": 3
+      },
+      "unitWorth": 780000
+    },
+    "t4_obj_mek_plutonium": {
+      "type": "item",
+      "content": "mekanism:pellet_plutonium",
+      "amount": {
+        "min": 1,
+        "max": 3
+      },
+      "unitWorth": 780000
     }
   }
 }

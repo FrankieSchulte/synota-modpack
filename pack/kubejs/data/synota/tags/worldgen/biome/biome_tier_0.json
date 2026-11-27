@@ -1,0 +1,212 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:meadow",
+    "minecraft:forest",
+    "minecraft:flower_forest",
+    "minecraft:birch_forest",
+    "minecraft:old_growth_birch_forest",
+    "minecraft:cherry_grove",
+    "minecraft:taiga",
+    "minecraft:savanna",
+    "minecraft:savanna_plateau",
+    "minecraft:river",
+    "minecraft:beach",
+    "minecraft:stony_shore",
+    "minecraft:ocean",
+    "minecraft:warm_ocean",
+    "minecraft:lukewarm_ocean",
+    "minecraft:deep_lukewarm_ocean",
+    "minecraft:mushroom_fields",
+    "minecraft:lush_caves",
+    "minecraft:grove",
+    "minecraft:sparse_jungle",
+    "minecraft:the_void",
+    {
+      "id": "terralith:alpha_islands",
+      "required": false
+    },
+    {
+      "id": "terralith:birch_taiga",
+      "required": false
+    },
+    {
+      "id": "terralith:blooming_plateau",
+      "required": false
+    },
+    {
+      "id": "terralith:blooming_valley",
+      "required": false
+    },
+    {
+      "id": "terralith:brushland",
+      "required": false
+    },
+    {
+      "id": "terralith:cloud_forest",
+      "required": false
+    },
+    {
+      "id": "terralith:desert_oasis",
+      "required": false
+    },
+    {
+      "id": "terralith:forested_highlands",
+      "required": false
+    },
+    {
+      "id": "terralith:gravel_beach",
+      "required": false
+    },
+    {
+      "id": "terralith:highlands",
+      "required": false
+    },
+    {
+      "id": "terralith:hot_shrubland",
+      "required": false
+    },
+    {
+      "id": "terralith:lavender_forest",
+      "required": false
+    },
+    {
+      "id": "terralith:lavender_valley",
+      "required": false
+    },
+    {
+      "id": "terralith:lush_desert",
+      "required": false
+    },
+    {
+      "id": "terralith:lush_valley",
+      "required": false
+    },
+    {
+      "id": "terralith:red_oasis",
+      "required": false
+    },
+    {
+      "id": "terralith:sakura_grove",
+      "required": false
+    },
+    {
+      "id": "terralith:sakura_valley",
+      "required": false
+    },
+    {
+      "id": "terralith:sandstone_valley",
+      "required": false
+    },
+    {
+      "id": "terralith:savanna_slopes",
+      "required": false
+    },
+    {
+      "id": "terralith:shield",
+      "required": false
+    },
+    {
+      "id": "terralith:shield_clearing",
+      "required": false
+    },
+    {
+      "id": "terralith:shrubland",
+      "required": false
+    },
+    {
+      "id": "terralith:steppe",
+      "required": false
+    },
+    {
+      "id": "terralith:temperate_highlands",
+      "required": false
+    },
+    {
+      "id": "terralith:valley_clearing",
+      "required": false
+    },
+    {
+      "id": "terralith:warm_river",
+      "required": false
+    },
+    {
+      "id": "terralith:white_cliffs",
+      "required": false
+    },
+    {
+      "id": "terralith:yosemite_lowlands",
+      "required": false
+    },
+    {
+      "id": "terralith:cave/fungal_caves",
+      "required": false
+    },
+    {
+      "id": "terralith:cave/underground_jungle",
+      "required": false
+    },
+    {
+      "id": "tectonic:alpine_meadow",
+      "required": false
+    },
+    {
+      "id": "tectonic:autumn_birch_forest",
+      "required": false
+    },
+    {
+      "id": "tectonic:autumn_forest",
+      "required": false
+    },
+    {
+      "id": "tectonic:coral_river",
+      "required": false
+    },
+    {
+      "id": "tectonic:evergreen_forest",
+      "required": false
+    },
+    {
+      "id": "tectonic:island",
+      "required": false
+    },
+    {
+      "id": "tectonic:lagoon",
+      "required": false
+    },
+    {
+      "id": "tectonic:lantern_river",
+      "required": false
+    },
+    {
+      "id": "tectonic:lukewarm_beach",
+      "required": false
+    },
+    {
+      "id": "tectonic:lukewarm_cliffs",
+      "required": false
+    },
+    {
+      "id": "tectonic:lush_river",
+      "required": false
+    },
+    {
+      "id": "tectonic:warm_river",
+      "required": false
+    },
+    {
+      "id": "tectonic:white_cliffs",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:archwood_forest",
+      "required": false
+    },
+    {
+      "id": "streamsreflowing:stream",
+      "required": false
+    }
+  ]
+}

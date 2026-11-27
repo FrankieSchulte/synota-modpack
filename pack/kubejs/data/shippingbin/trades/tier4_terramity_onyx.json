@@ -1,7 +1,7 @@
 {
   "attribute": "shippingbin:gem_sell_multiplier",
   "input": {
-    "count": 4,
+    "count": 8,
     "ingredient": {
       "item": "terramity:onyx"
     }
