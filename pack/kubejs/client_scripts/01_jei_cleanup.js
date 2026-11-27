@@ -34,6 +34,10 @@ JEIEvents.hideItems(function (event) {
     // Suppressed duplicate worldgen ores & deprecated items
     'occultism:silver_ore',
     'occultism:silver_ore_deepslate',
+    'mekanism:tin_ore',
+    'mekanism:deepslate_tin_ore',
+    'mekanism:lead_ore',
+    'mekanism:deepslate_lead_ore',
     'industrialforegoing:tinydryrubber',
   ]
 

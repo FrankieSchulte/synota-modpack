@@ -5,6 +5,7 @@
 # Progression, Quests & Skill Tree
 key_key.puffish_skills.open:key.keyboard.k
 key_key.ftbquests.quests:key.keyboard.n
+key_key.dungeonconfig.open:key.keyboard.unknown
 
 # Epic Fight (Souls-Like Melee)
 key_key.epicfight.switch_mode:key.keyboard.r
@@ -12,11 +13,15 @@ key_key.epicfight.dodge:key.keyboard.left.alt
 key_key.epicfight.lock_on:key.keyboard.g
 key_key.epicfight.skill_gui:key.keyboard.j
 
-# Visual UI & Camera (Oculus, Cinematic Zoom, Diorama & FTB Chunks)
+# Visual UI, Audio & Camera (Oculus, Cinematic Zoom, Presence Footsteps, AFK Cinema)
 key_iris.keybind.toggleShaders:key.keyboard.f8
 key_iris.keybind.reload:key.keyboard.f9
 key_iris.keybind.shaderPackSelection:key.keyboard.f10
 key_key.cinematiczoom.zoom:key.keyboard.right.control
+key_key.presencefootsteps.settings:key.keyboard.unknown
+key_key.absoluteafkcinema.toggle:key.keyboard.unknown
+key_key.absoluteafkcinema.settings:key.keyboard.unknown
+key_key.absoluteafkcinema.nextTrack:key.keyboard.unknown
 
 # Diorama 3D Map (Owns 'M'; FTB Chunks corner minimap disabled, Claims accessed via sidebar button)
 key_key.diorama.open_map:key.keyboard.m
@@ -52,11 +57,19 @@ key_key.ars_nouveau.previous_slot:key.keyboard.comma
 key_key.ars_nouveau.next_slot:key.keyboard.period
 key_key.ars_nouveau.head_curio_hotkey:key.keyboard.y
 
-# Curios, Relics & Backpacks
+# Curios, Relics & Sophisticated Backpacks / Storage (Owns '[' & ']' GUI transfers cleanly)
 key_key.curios.open.desc:key.keyboard.i
 key_key.relics.ability_list:key.keyboard.grave.accent
 key_key.sophisticatedbackpacks.open_backpack:key.keyboard.b
 key_key.sophisticatedbackpacks.inventory_interaction:key.keyboard.unknown
+key_key.sophisticatedbackpacks.tool_swap:key.keyboard.unknown
+key_key.sophisticatedbackpacks.toggle_upgrade_1:key.keyboard.unknown
+key_key.sophisticatedbackpacks.toggle_upgrade_2:key.keyboard.unknown
+key_key.sophisticatedbackpacks.toggle_upgrade_3:key.keyboard.unknown
+key_key.sophisticatedbackpacks.toggle_upgrade_4:key.keyboard.unknown
+key_key.sophisticatedbackpacks.toggle_upgrade_5:key.keyboard.unknown
+key_key.sophisticatedcore.transfer_to_storage:key.keyboard.left.bracket
+key_key.sophisticatedcore.transfer_to_inventory:key.keyboard.right.bracket
 
 # Economy (Lightman's Currency)
 key_key.lightmanscurrency.open_wallet:key.keyboard.apostrophe
@@ -75,10 +88,10 @@ key_key.aether.open_accessories.desc:key.keyboard.unknown
 key_key.aether.gravitite_jump_ability.desc:key.keyboard.equal
 key_key.aether.invisibility_toggle.desc:key.keyboard.keypad.0
 
-# Phase 3 — L_Ender's Cataclysm (Weapon & Boss Armor Abilities)
+# Phase 3 — L_Ender's Cataclysm (Weapon & Boss Armor Abilities; freed '[' & ']' for Sophisticated Storage)
 key_key.cataclysm.ability:key.keyboard.u
-key_key.cataclysm.helmet_ability:key.keyboard.left.bracket
-key_key.cataclysm.chestplate_ability:key.keyboard.right.bracket
+key_key.cataclysm.helmet_ability:key.keyboard.keypad.6
+key_key.cataclysm.chestplate_ability:key.keyboard.keypad.7
 key_key.cataclysm.boots_ability:key.keyboard.minus
 
 # Phase 3 — Enigmatic Legacy (Freed from K/X/I conflicts)
@@ -86,12 +99,12 @@ key_key.spellstoneAbility:key.keyboard.o
 key_key.enderRing:key.keyboard.unknown
 key_key.xpScroll:key.keyboard.unknown
 
-# Phase 3 — Botania & Ender IO (Freed from C/Y conflicts with Ars Nouveau)
-key_key.botania_corporea_request:key.keyboard.page.up
-key_keybinding.enderio.probe_mode:key.keyboard.page.down
+# Phase 3 — Botania & Ender IO (Freed Page Up & Page Down cleanly for JEI Recipe Pages)
+key_key.botania_corporea_request:key.keyboard.unknown
+key_keybinding.enderio.probe_mode:key.keyboard.unknown
 
-# Phase 3 — Refined Storage & Addons (GUI-only search/clear + Wireless Crafting Grid)
-key_key.refinedstorage.focusSearchBar:key.keyboard.tab
+# Phase 3 — Refined Storage & Addons (Unbound Tab so Vanilla List Players never conflicts)
+key_key.refinedstorage.focusSearchBar:key.keyboard.unknown
 key_key.refinedstorage.clearGridCraftingMatrix:key.keyboard.delete
 key_key.refinedstorageaddons.openWirelessCraftingGrid:key.keyboard.f12
 key_key.refinedstorage.openWirelessGrid:key.keyboard.unknown
@@ -128,6 +141,17 @@ key_key.terramity.dash_ability:key.keyboard.keypad.2
 key_key.terramity.active_ability:key.keyboard.keypad.3
 key_key.terramity.armor_set_bonus_ability:key.keyboard.keypad.4
 key_key.skarrier_mobs.semi_living_boots_dash_keybind:key.keyboard.keypad.5
+
+# Phase 4 — Mekanism (Freed from N/V/G/J/B/H/LCtrl/\ conflicts; details stays GUI-only LShift)
+key_key.mekanism.module_tweaker:key.keyboard.f6
+key_key.mekanism.mode:key.keyboard.keypad.8
+key_key.mekanism.key_hud:key.keyboard.keypad.9
+key_key.mekanism.key_boost:key.keyboard.right.shift
+key_key.mekanism.head_mode:key.keyboard.unknown
+key_key.mekanism.chest_mode:key.keyboard.unknown
+key_key.mekanism.legs_mode:key.keyboard.unknown
+key_key.mekanism.feet_mode:key.keyboard.unknown
+key_key.mekanism.description:key.keyboard.unknown
 
 # Unbind Creative-only Vanilla Hotbar Savers to free C and X cleanly
 key_key.saveToolbarActivator:key.keyboard.unknown

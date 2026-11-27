@@ -1,0 +1,9 @@
+# Mekanism Tools Config (ScrubNub Synota's Suite — Phase 4 Anti-Skip)
+# Prevent Overworld zombies/skeletons from spawning with Tier 4 Osmium / Refined Obsidian /
+# Refined Glowstone / Steel / Bronze armor & weapons in Tiers 0–3.
+
+[tools]
+	[tools.mobArmorSpawnRate]
+		general = 0.0
+		weapon = 0.0
+		weaponHard = 0.0

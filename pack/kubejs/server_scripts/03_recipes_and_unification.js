@@ -291,4 +291,68 @@ ServerEvents.recipes(function (event) {
     C: 'forbidden_arcanus:arcane_crystal',
     E: 'botania:elementium_ingot',
   }).id('synota:crafting/magic_proof_t3')
+
+  // =========================================================================
+  // 5. TIERS 4 & 5: VOID & MASTERY -> MAGITECH CONVERGENCE (Phase 4)
+  // Guarded with runtime item check so branch boots cleanly before/after Agent 2's
+  // Phase 4 registration in 00_synota_items.js. Catch-Up Charters stay Market-only!
+  // =========================================================================
+
+  var synotaHasItem = function (id) {
+    try {
+      var stack = Item.of(id)
+      return stack && !stack.isEmpty()
+    } catch (e) {
+      return false
+    }
+  }
+
+  // Tech IV Mastery Proof: Quantum Singularity Seal (Mekanism Polonium/Atomic + End Steel + RS)
+  if (synotaHasItem('synota:tech_proof_t4')) {
+    event.shaped('synota:tech_proof_t4', [
+      'AUA',
+      'PCP',
+      'ERE',
+    ], {
+      A: 'mekanism:alloy_atomic',
+      U: 'mekanism:ultimate_control_circuit',
+      P: 'mekanism:pellet_polonium',
+      C: 'mekanism:hdpe_sheet',
+      E: 'enderio:end_steel_ingot',
+      R: 'refinedstorage:advanced_processor',
+    }).id('synota:crafting/tech_proof_t4')
+  }
+
+  // Magic IV Mastery Proof: Archmage Astral Seal (Botania Gaia + Hephaestus + Occultism + Iron's Spells)
+  if (synotaHasItem('synota:magic_proof_t4')) {
+    event.shaped('synota:magic_proof_t4', [
+      'GDG',
+      'LSL',
+      'IOI',
+    ], {
+      G: 'botania:gaia_ingot',
+      D: 'forbidden_arcanus:dark_nether_star',
+      L: 'botania:life_essence',
+      S: 'forbidden_arcanus:stellarite_piece',
+      I: 'irons_spellbooks:arcane_ingot',
+      O: 'occultism:afrit_essence',
+    }).id('synota:crafting/magic_proof_t4')
+  }
+
+  // Tier 5 Apex Finale: Magitech Convergence Catalyst (Unites Tech T4 + Magic T4 + Antimatter + Cataclysm)
+  if (synotaHasItem('synota:convergence_catalyst') && synotaHasItem('synota:tech_proof_t4') && synotaHasItem('synota:magic_proof_t4')) {
+    event.shaped('synota:convergence_catalyst', [
+      'VAV',
+      'TSM',
+      'WGW',
+    ], {
+      V: 'cataclysm:void_core',
+      A: 'mekanism:pellet_antimatter',
+      T: 'synota:tech_proof_t4',
+      S: 'forbidden_arcanus:dark_nether_star',
+      M: 'synota:magic_proof_t4',
+      W: 'cataclysm:witherite_ingot',
+      G: 'botania:gaia_ingot',
+    }).id('synota:crafting/convergence_catalyst')
+  }
 })
