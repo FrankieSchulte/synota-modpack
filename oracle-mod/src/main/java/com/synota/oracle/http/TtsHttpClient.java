@@ -111,7 +111,7 @@ public final class TtsHttpClient {
         contents.add(content);
 
         JsonObject prebuilt = new JsonObject();
-        prebuilt.addProperty("voiceName", tts.voice().isBlank() ? OracleConfig.DEFAULT_TTS_VOICE : tts.voice());
+        prebuilt.addProperty("voiceName", tts.voice().isBlank() ? OracleConfig.DEFAULT_GEMINI_TTS_VOICE : tts.voice());
 
         JsonObject voiceCfg = new JsonObject();
         voiceCfg.add("prebuiltVoiceConfig", prebuilt);

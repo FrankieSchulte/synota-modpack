@@ -45,10 +45,10 @@ Works in singleplayer with cheats, for server OPs (`permissionLevel = 2`), or de
 
 | Command | Permission | Description |
 | :--- | :--- | :--- |
-| `/oracle setkey <apiKey>` · `/oracle clearkey` | OP (`level 2`) | Save or clear the brain API key in local `config/synota_oracle-server.toml` immediately (if using Gemini, automatically powers both Verity's brain and Gemini `Charon` TTS voice!). |
+| `/oracle setkey <apiKey>` · `/oracle clearkey` | OP (`level 2`) | Save or clear the brain API key in local `config/synota_oracle-server.toml` immediately (pair with `/oracle setttskey <groq-key>` for the default Groq Orpheus `daniel` voice, or `/oracle setvoice gemini Charon` to reuse your Gemini key). |
 | `/oracle models` | OP (`level 2`) | Asynchronously calls `GET <baseUrl>/models` with Bearer auth, strips `models/` prefixes, filters to chat models, and prints clickable `[Use]` pills. |
 | `/oracle setmodel <model>` · `/oracle seturl <url\|preset>` | OP (`level 2`) | Switch brain model (`gemini-3.5-flash-lite` [15 RPM default], `gemini-3.8-flash` [5 RPM], `gemini-3.1-flash-lite` [15 RPM]) or URL preset (`gemini`, `ollama`, `groq`, `openai`, `openrouter`). |
-| `/oracle setvoice <provider> [voiceId]` | OP (`level 2`) | Switch Verity TTS provider & voice live (auto-resets provider URL/model defaults!): `gemini` (`Charon`), `groq` (`daniel`/`austin`/`troy`/`autumn`/`diana`/`hannah`), `kokoro`/`openai` (`am_fenrir`), `cartesia` (`sonic-3.5`), `fish`, or `none`. |
+| `/oracle setvoice <provider> [voiceId]` | OP (`level 2`) | Switch Verity TTS provider & voice live (auto-resets provider URL/model defaults!): `groq` (`daniel` default / `austin`/`troy`/`autumn`/`diana`/`hannah`), `gemini` (`Charon`), `kokoro`/`openai` (`am_fenrir`), `cartesia` (`sonic-3.5`), `fish`, or `none`. |
 | `/oracle setttskey <apiKey>` · `/oracle setttsurl <url\|preset>` | OP (`level 2`) | Set a dedicated TTS key or endpoint preset (`gemini`, `groq`, `fish`, `cartesia`, `openai`, `kokoro`, `piper`). |
 | `/oracle personality <verity\|friendly>` · `/oracle voice <on\|off>` | OP (`level 2`) | Toggle personality mode (`verity` default vs strictly warm `friendly`) or server-side TTS on/off. |
 
@@ -59,8 +59,8 @@ Works in singleplayer with cheats, for server OPs (`permissionLevel = 2`), or de
 ### Voice Backends (`TtsHttpClient.java` & `oracle-service/app/tts.py`)
 | Provider | Endpoint / Model | Default Voice | Notes |
 | :--- | :--- | :--- | :--- |
-| **`gemini`** *(Default)* | `gemini-2.5-flash-preview-tts` | **`Charon`** | Calm, measured male voice; automatically reuses your Gemini brain key! |
-| **`groq`** *(New!)* | `https://api.groq.com/openai/v1/audio/speech` · `canopylabs/orpheus-v1-english` | **`daniel`** | Supports `daniel`, `austin`, `troy`, `autumn`, `diana`, `hannah`; reuses Groq brain key if brain is Groq! |
+| **`groq`** *(Default)* | `https://api.groq.com/openai/v1/audio/speech` · `canopylabs/orpheus-v1-english` | **`daniel`** | Authentic Verity JE cloud voice (`daniel`, `austin`, `troy`, `autumn`, `diana`, `hannah`); set key via `/oracle setttskey <groq-key>` (or reuses Groq brain key if brain is Groq). |
+| **`gemini`** | `gemini-2.5-flash-preview-tts` | **`Charon`** | Single-key fallback — calm, measured male voice; automatically reuses your Gemini brain key! |
 | **`openai` / `kokoro`** | Local `http://127.0.0.1:8880/v1/audio/speech` · `kokoro` | **`am_fenrir`** | 100% free self-hosted Kokoro-FastAPI male voice (or Piper / OpenAI TTS). |
 | **`cartesia`** | `https://api.cartesia.ai/tts/bytes` · **`sonic-3.5`** | `<voice_uuid>` | Expressive low-latency cloud TTS. |
 | **`fish`** | `https://api.fish.audio/v1/tts` · `s1` | `<reference_id>` | Custom Fish Audio voice reference ID. |
@@ -85,4 +85,4 @@ Works in singleplayer with cheats, for server OPs (`permissionLevel = 2`), or de
 - `config/synota_oracle-server.toml` remains registered as `ModConfig.Type.COMMON` (NEVER `SERVER`) so Forge `ConfigSync` never transmits API keys to clients.
 - Voice audio is synthesized server-side and streamed only to the asking player in compact 20 KB µ-law packets — zero client API keys required.
 - Never commit `synota_oracle-server.toml` in `pack/config/` or `.env` in `oracle-service/`.
-- **Quick Singleplayer Test:** `/oracle setkey <gemini-key>` → `/verity summon` → `/verity hello, what am I holding?` (uses `gemini-3.5-flash-lite` + calm male `Charon` voice on one key!). To try Groq Orpheus: `/oracle setvoice groq daniel` + `/oracle setttskey <groq-key>`.
+- **Quick Singleplayer Test:** `/oracle setkey <gemini-key>` → `/oracle setttskey <groq-key>` → `/verity summon` → `/verity hello, what am I holding?` (uses `gemini-3.5-flash-lite` brain + default Groq Orpheus `daniel` voice! For single-key testing without Groq, run `/oracle setvoice gemini Charon`).

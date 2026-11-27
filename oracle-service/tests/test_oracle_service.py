@@ -18,6 +18,7 @@ from app.config import (  # noqa: E402
     DEFAULT_GROQ_TTS_VOICE,
     DEFAULT_KOKORO_TTS_VOICE,
     DEFAULT_PERSONALITY_MODE,
+    DEFAULT_TTS_PROVIDER,
     DEFAULT_UPSTREAM_MODEL,
     load_settings,
 )
@@ -260,23 +261,25 @@ class TestVerityVoiceCodec(unittest.TestCase):
             for k, v in os.environ.items()
             if not k.startswith(("TTS_", "SYNOTA_ORACLE_TTS_", "PERSONALITY_MODE", "SYNOTA_ORACLE_PERSONALITY_MODE"))
         }
+        # Out-of-the-box default is Groq Orpheus (daniel)
         with mock.patch.dict(os.environ, base_clean, clear=True):
+            s_default = load_settings()
+        self.assertEqual(DEFAULT_TTS_PROVIDER, "groq")
+        self.assertEqual(s_default.tts_provider, "groq")
+        self.assertEqual(s_default.tts_base_url, "https://api.groq.com/openai/v1/audio/speech")
+        self.assertEqual(s_default.tts_model, DEFAULT_GROQ_TTS_MODEL)
+        self.assertEqual(s_default.tts_voice, DEFAULT_GROQ_TTS_VOICE)
+        self.assertEqual(s_default.tts_model, "canopylabs/orpheus-v1-english")
+        self.assertEqual(s_default.tts_voice, "daniel")
+        self.assertEqual(DEFAULT_PERSONALITY_MODE, "verity")
+        self.assertEqual(s_default.personality_mode, "verity")
+        self.assertTrue({"daniel", "austin", "troy", "autumn", "diana", "hannah"}.issubset(GROQ_ORPHEUS_VOICES))
+
+        with mock.patch.dict(os.environ, {**base_clean, "TTS_PROVIDER": "gemini"}, clear=True):
             s_gemini = load_settings()
         self.assertEqual(DEFAULT_GEMINI_TTS_VOICE, "Charon")
         self.assertEqual(s_gemini.tts_provider, "gemini")
         self.assertEqual(s_gemini.tts_voice, "Charon")
-        self.assertEqual(DEFAULT_PERSONALITY_MODE, "verity")
-        self.assertEqual(s_gemini.personality_mode, "verity")
-
-        with mock.patch.dict(os.environ, {**base_clean, "TTS_PROVIDER": "groq"}, clear=True):
-            s_groq = load_settings()
-        self.assertEqual(s_groq.tts_provider, "groq")
-        self.assertEqual(s_groq.tts_base_url, "https://api.groq.com/openai/v1/audio/speech")
-        self.assertEqual(s_groq.tts_model, DEFAULT_GROQ_TTS_MODEL)
-        self.assertEqual(s_groq.tts_voice, DEFAULT_GROQ_TTS_VOICE)
-        self.assertEqual(s_groq.tts_model, "canopylabs/orpheus-v1-english")
-        self.assertEqual(s_groq.tts_voice, "daniel")
-        self.assertTrue({"daniel", "austin", "troy", "autumn", "diana", "hannah"}.issubset(GROQ_ORPHEUS_VOICES))
 
         with mock.patch.dict(os.environ, {**base_clean, "TTS_PROVIDER": "kokoro"}, clear=True):
             s_kokoro = load_settings()

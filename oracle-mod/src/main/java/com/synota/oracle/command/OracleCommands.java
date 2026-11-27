@@ -446,9 +446,16 @@ public final class OracleCommands {
         OracleChatFormatter.sendPrivateSuccess(
                 source,
                 "API key saved (" + result.maskedValue() + ") · Brain: " + backend.model()
-                        + " · Voice: " + (tts.isReadyForDirectSynthesis() ? tts.provider() + "/" + tts.voice() : "off")
+                        + " · Voice: " + (tts.isReadyForDirectSynthesis() ? tts.provider() + "/" + tts.voice() : tts.provider() + " (needs TTS key)")
                         + " — try /verity summon and /verity hello."
         );
+        if (tts.enabled() && tts.apiKeyRequired() && !tts.hasApiKey()) {
+            OracleChatFormatter.sendPrivateNote(
+                    source,
+                    "Voice tip: Default voice is " + tts.provider() + "/" + tts.voice()
+                            + " — run /oracle setttskey <groq-key> to enable voice, or /oracle setvoice gemini Charon to reuse your Gemini key."
+            );
+        }
         if (backend.isRetiredGemini25Model()) {
             OracleChatFormatter.sendPrivateNote(
                     source,

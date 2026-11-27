@@ -12,6 +12,7 @@ DEFAULT_UPSTREAM_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/op
 # alternatives: gemini-3.8-flash (5 RPM, higher reasoning), gemini-3.1-flash-lite (15 RPM).
 DEFAULT_UPSTREAM_MODEL = "gemini-3.5-flash-lite"
 DEFAULT_PERSONALITY_MODE = "verity"
+DEFAULT_TTS_PROVIDER = "groq"
 DEFAULT_GEMINI_TTS_VOICE = "Charon"
 DEFAULT_GROQ_TTS_MODEL = "canopylabs/orpheus-v1-english"
 DEFAULT_GROQ_TTS_VOICE = "daniel"
@@ -172,7 +173,7 @@ def load_settings() -> Settings:
     )
 
     tts_provider = _normalize_tts_provider(
-        _env_str("TTS_PROVIDER") or _env_str("SYNOTA_ORACLE_TTS_PROVIDER") or "gemini"
+        _env_str("TTS_PROVIDER") or _env_str("SYNOTA_ORACLE_TTS_PROVIDER") or DEFAULT_TTS_PROVIDER
     )
     default_tts_urls = {
         "gemini": "https://generativelanguage.googleapis.com/v1beta",

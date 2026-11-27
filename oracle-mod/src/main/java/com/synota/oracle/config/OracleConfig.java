@@ -42,8 +42,9 @@ public final class OracleConfig {
 
     public static final String DEFAULT_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai";
     public static final String DEFAULT_MODEL = "gemini-3.5-flash-lite";
-    public static final String DEFAULT_TTS_PROVIDER = "gemini";
-    public static final String DEFAULT_TTS_VOICE = "Charon";
+    public static final String DEFAULT_TTS_PROVIDER = "groq";
+    public static final String DEFAULT_TTS_VOICE = "daniel";
+    public static final String DEFAULT_GEMINI_TTS_VOICE = "Charon";
     public static final String DEFAULT_PERSONALITY_MODE = "verity";
 
     public static final ForgeConfigSpec SERVER_SPEC;
@@ -207,8 +208,8 @@ public final class OracleConfig {
 
     public static String defaultVoiceForProvider(String provider) {
         return switch (provider) {
-            case "gemini" -> DEFAULT_TTS_VOICE;
-            case "groq" -> "daniel";
+            case "groq" -> DEFAULT_TTS_VOICE;
+            case "gemini" -> DEFAULT_GEMINI_TTS_VOICE;
             case "openai" -> "am_fenrir";
             default -> "";
         };
@@ -767,7 +768,7 @@ public final class OracleConfig {
             ttsProvider = builder
                     .comment(
                             "Direct-mode TTS provider when not using oracle-service/ sidecar TTS (overridden by SYNOTA_ORACLE_TTS_PROVIDER).",
-                            "Options: gemini (calm male Charon, reuses your Gemini key!), groq (Groq Orpheus canopylabs/orpheus-v1-english, voice daniel), fish (Fish Audio), cartesia (Cartesia sonic-3.5), openai (Kokoro am_fenrir / Piper / OpenAI TTS), none."
+                            "Options: groq (DEFAULT — Groq Orpheus canopylabs/orpheus-v1-english, voice daniel), gemini (Charon, reuses your Gemini key!), openai (Kokoro am_fenrir / Piper / OpenAI TTS), cartesia (sonic-3.5), fish (Fish Audio), none."
                     )
                     .define("ttsProvider", DEFAULT_TTS_PROVIDER);
             ttsBaseUrl = builder
@@ -777,13 +778,13 @@ public final class OracleConfig {
                     )
                     .define("ttsBaseUrl", "");
             ttsApiKey = builder
-                    .comment("Dedicated TTS API key (optional for Gemini when backend.apiKey is already a Gemini key, optional for Groq when backend is Groq, and optional for local Kokoro/Piper). Overridden by SYNOTA_ORACLE_TTS_API_KEY.")
+                    .comment("Dedicated TTS API key (required for default Groq Orpheus via /oracle setttskey <groq-key> unless brain is also Groq; optional for Gemini when brain is Gemini and optional for local Kokoro/Piper). Overridden by SYNOTA_ORACLE_TTS_API_KEY.")
                     .define("ttsApiKey", "");
             ttsModel = builder
-                    .comment("TTS model ID (leave blank for provider default: gemini-2.5-flash-preview-tts, canopylabs/orpheus-v1-english, s1, sonic-3.5, or kokoro/tts-1). Overridden by SYNOTA_ORACLE_TTS_MODEL.")
+                    .comment("TTS model ID (leave blank for provider default: canopylabs/orpheus-v1-english, gemini-2.5-flash-preview-tts, s1, sonic-3.5, or kokoro/tts-1). Overridden by SYNOTA_ORACLE_TTS_MODEL.")
                     .define("ttsModel", "");
             ttsVoice = builder
-                    .comment("Voice name or custom voice/reference ID (Gemini 'Charon' default, Groq Orpheus 'daniel'/'austin'/'troy'/'autumn'/'diana'/'hannah', Kokoro 'am_fenrir', Fish Audio reference_id UUID, Cartesia voice UUID). Overridden by SYNOTA_ORACLE_TTS_VOICE.")
+                    .comment("Voice name or custom voice/reference ID (Groq Orpheus 'daniel' default / 'austin'/'troy'/'autumn'/'diana'/'hannah', Gemini 'Charon', Kokoro 'am_fenrir', Fish Audio reference_id UUID, Cartesia voice UUID). Overridden by SYNOTA_ORACLE_TTS_VOICE.")
                     .define("ttsVoice", DEFAULT_TTS_VOICE);
             ttsMaxChars = builder
                     .comment("Maximum spoken characters sent to TTS per answer (keeps voice replies snappy and low-bandwidth).")
