@@ -1,0 +1,9 @@
+# ScrubNub Synota's Suite — RSInfinityBooster Server Defaults
+# Balanced RF upkeep for Tier 3/4 infinite wireless access; chunk loading delegated to FTB Chunks to avoid RS network desync loops.
+
+[infinityCard]
+	energyUsage = 2000
+
+[dimensionCard]
+	energyUsage = 8000
+	chunkLoadingEnabled = false

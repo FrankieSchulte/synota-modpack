@@ -1,0 +1,6 @@
+# ScrubNub Synota's Suite — The Aether Client Config
+# Removes duplicate inventory accessory button (unified under Curios I) and keeps title screen clean.
+
+[Gui]
+	"Disables the accessories button" = true
+	"Enables Aether menu button" = false

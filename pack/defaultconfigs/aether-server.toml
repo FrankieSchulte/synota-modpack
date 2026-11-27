@@ -1,0 +1,9 @@
+# ScrubNub Synota's Suite — The Aether Server Defaults
+# Portal remains buildable (dimension entry gated to Tier 2 by AStages); Life Shards capped cleanly alongside Spice of Life + Skill Tree HP.
+
+[Gameplay]
+	"Beds explode" = true
+	"Maximum consumable Life Shards" = 5
+
+[Modpack]
+	"Disables Aether Portal creation" = false

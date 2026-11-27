@@ -47,6 +47,57 @@ key_key.cofh.mode_change_increment:key.keyboard.home
 key_key.cofh.mode_change_decrement:key.keyboard.end
 key_key.corpse.death_history:key.keyboard.f7
 
+# Phase 3 — The Aether (Accessories unified into Curios 'I'; Gravitite Jump & Invisibility moved off conflicts)
+key_key.aether.open_accessories.desc:key.keyboard.unknown
+key_key.aether.gravitite_jump_ability.desc:key.keyboard.equal
+key_key.aether.invisibility_toggle.desc:key.keyboard.f6
+
+# Phase 3 — L_Ender's Cataclysm (Weapon & Boss Armor Abilities)
+key_key.cataclysm.ability:key.keyboard.u
+key_key.cataclysm.helmet_ability:key.keyboard.left.bracket
+key_key.cataclysm.chestplate_ability:key.keyboard.right.bracket
+key_key.cataclysm.boots_ability:key.keyboard.minus
+
+# Phase 3 — Enigmatic Legacy (Freed from K/X/I conflicts)
+key_key.spellstoneAbility:key.keyboard.o
+key_key.enderRing:key.keyboard.unknown
+key_key.xpScroll:key.keyboard.unknown
+
+# Phase 3 — Botania & Ender IO (Freed from C/Y conflicts with Ars Nouveau)
+key_key.botania_corporea_request:key.keyboard.page.up
+key_keybinding.enderio.probe_mode:key.keyboard.page.down
+
+# Phase 3 — Refined Storage & Addons (GUI-only search/clear + Wireless Crafting Grid)
+key_key.refinedstorage.focusSearchBar:key.keyboard.tab
+key_key.refinedstorage.clearGridCraftingMatrix:key.keyboard.delete
+key_key.refinedstorageaddons.openWirelessCraftingGrid:key.keyboard.f12
+key_key.refinedstorage.openWirelessGrid:key.keyboard.unknown
+key_key.refinedstorage.openWirelessFluidGrid:key.keyboard.unknown
+key_key.refinedstorage.openWirelessCraftingMonitor:key.keyboard.unknown
+key_key.refinedstorage.openPortableGrid:key.keyboard.unknown
+
+# Phase 3 — Industrial Foregoing & Occultism (Freed from B/N conflicts; Familiars cleanly unbound)
+key_key.industrialforegoing.backpack.desc:key.keyboard.unknown
+key_key.occultism.backpack:key.keyboard.unknown
+key_key.occultism.storage_remote:key.keyboard.insert
+key_key.occultism.familiar.bat_familiar:key.keyboard.unknown
+key_key.occultism.familiar.beaver_familiar:key.keyboard.unknown
+key_key.occultism.familiar.beholder_familiar:key.keyboard.unknown
+key_key.occultism.familiar.blacksmith_familiar:key.keyboard.unknown
+key_key.occultism.familiar.chimera_familiar:key.keyboard.unknown
+key_key.occultism.familiar.cthulhu_familiar:key.keyboard.unknown
+key_key.occultism.familiar.deer_familiar:key.keyboard.unknown
+key_key.occultism.familiar.devil_familiar:key.keyboard.unknown
+key_key.occultism.familiar.dragon_familiar:key.keyboard.unknown
+key_key.occultism.familiar.fairy_familiar:key.keyboard.unknown
+key_key.occultism.familiar.goat_familiar:key.keyboard.unknown
+key_key.occultism.familiar.greedy_familiar:key.keyboard.unknown
+key_key.occultism.familiar.guardian_familiar:key.keyboard.unknown
+key_key.occultism.familiar.headless_familiar:key.keyboard.unknown
+key_key.occultism.familiar.mummy_familiar:key.keyboard.unknown
+key_key.occultism.familiar.otherworld_bird:key.keyboard.unknown
+key_key.occultism.familiar.shub_niggurath_familiar:key.keyboard.unknown
+
 # Unbind Creative-only Vanilla Hotbar Savers to free C and X cleanly
 key_key.saveToolbarActivator:key.keyboard.unknown
 key_key.loadToolbarActivator:key.keyboard.unknown

@@ -1,0 +1,10 @@
+# ScrubNub Synota's Suite — The Aether Common Config
+# Routes Aether accessories cleanly through Curios (I) and prevents free Day-1 portal skips.
+
+[Gameplay]
+	"Use default Curios' menu" = true
+	"Gives player Aether Portal Frame item" = false
+	"Show Patreon message" = false
+
+["Data Pack"]
+	"Add Ruined Portals automatically" = false

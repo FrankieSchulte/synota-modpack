@@ -68,8 +68,117 @@ ItemEvents.tooltip(function (event) {
       'minecraft:diamond_pickaxe',
       'minecraft:diamond_sword',
       'minecraft:diamond_chestplate',
+      'aether:altar',
+      'aether:freezer',
+      'aether:zanite_gemstone',
+      'aether:enchanted_gravitite',
     ],
     function (t) { return Text.gold(t) },
     '⚔ Unlocks at Tier 2: Sky & Steel (Defeat a Frontier Guardian)'
+  )
+
+  addNote(
+    [
+      'thermal:machine_frame',
+      'thermal:machine_pulverizer',
+      'thermal:machine_furnace',
+      'thermal:machine_smelter',
+      'thermal:dynamo_stirling',
+      'thermal:energy_duct',
+      'mob_grinding_utils:saw',
+      'pipez:item_pipe',
+      'pipez:energy_pipe',
+    ],
+    function (t) { return Text.yellow(t) },
+    '⚙ Tier 2 Tech Branch: Thermal Automation (Requires Tier 2: Sky & Steel)'
+  )
+
+  addNote(
+    [
+      'botania:mana_pool',
+      'botania:mana_spreader',
+      'botania:runic_altar',
+      'botania:terra_plate',
+      'botania:terrasteel_ingot',
+      'botania:lexicon',
+    ],
+    function (t) { return Text.lightPurple(t) },
+    '✦ Tier 2 Magic Branch: Source & Mana Automation (Requires Tier 2: Sky & Steel)'
+  )
+
+  addNote(
+    [
+      'enderio:alloy_smelter',
+      'enderio:sag_mill',
+      'enderio:powered_spawner',
+      'enderio:refined_storage_conduit',
+      'industrialforegoing:machine_frame_pity',
+      'industrialforegoing:dissolution_chamber',
+      'industrialforegoing:mob_crusher',
+      'industrialforegoing:ore_laser_base',
+      'refinedstorage:controller',
+      'refinedstorage:disk_drive',
+      'refinedstorage:crafting_grid',
+      'refinedstorageaddons:wireless_crafting_grid',
+      'laserio:laser_node',
+      'hostilenetworks:sim_chamber',
+      'hostilenetworks:loot_fabricator',
+      'productivebees:advanced_oak_beehive',
+    ],
+    function (t) { return Text.yellow(t) },
+    '⚙ Tier 3 Tech Branch: Conduits & Digital Storage (Requires Tier 3: Scorched Depths)'
+  )
+
+  addNote(
+    [
+      'occultism:dictionary_of_spirits',
+      'occultism:storage_controller',
+      'occultism:dimensional_mineshaft',
+      'occultism:iesnium_ingot',
+      'malum:spirit_altar',
+      'malum:spirit_crucible',
+      'malum:soul_stained_steel_ingot',
+      'forbidden_arcanus:hephaestus_forge',
+      'forbidden_arcanus:arcane_crystal',
+      'forbidden_arcanus:orb_of_temporary_flight',
+      'botania:alfheim_portal',
+      'botania:elementium_ingot',
+    ],
+    function (t) { return Text.lightPurple(t) },
+    '✦ Tier 3 Magic Branch: Spirits & Soul Alchemy (Requires Tier 3: Scorched Depths)'
+  )
+
+  addNote(
+    [
+      'rsinfinitybooster:infinity_card',
+    ],
+    function (t) { return Text.aqua(t) },
+    '◆ Late Tier 3 Tech — Unlimited Same-Dimension Wireless Grid Range (2,000 FE/t)'
+  )
+
+  addNote(
+    [
+      'rsinfinitybooster:dimension_card',
+      'botania:gaia_ingot',
+      'forbidden_arcanus:eternal_stella',
+    ],
+    function (t) { return Text.darkPurple(t) },
+    '★ Tier 4: Void & Mastery — Endgame Artifact / Cross-Dimension Logistics'
+  )
+
+  addNote(
+    [
+      'enigmaticlegacy:cursed_ring',
+    ],
+    function (t) { return Text.red(t) },
+    '☠ Optional High-Risk Challenge Relic (Opt-In Tier 3 Craft — Never Forced on Join!)'
+  )
+
+  addNote(
+    [
+      'productivebees:upgrade_simulator',
+    ],
+    function (t) { return Text.green(t) },
+    '★ Server-Friendly QoL: Simulates bee pollination inside the hive for peak co-op TPS!'
   )
 })
