@@ -20,6 +20,7 @@ public final class ConversationMemory {
 
     private static final class PlayerSession {
         final Deque<Turn> turns = new ArrayDeque<>();
+        final Deque<String> overflowLines = new ArrayDeque<>();
         long lastActivityMs = 0L;
         long lastRequestStartMs = 0L;
         boolean inFlight = false;
@@ -121,14 +122,54 @@ public final class ConversationMemory {
         }
     }
 
+    public void setOverflowLines(UUID playerId, List<String> remainingLines) {
+        PlayerSession session = sessions.computeIfAbsent(playerId, ignored -> new PlayerSession());
+        synchronized (session) {
+            session.overflowLines.clear();
+            if (remainingLines != null) {
+                for (String line : remainingLines) {
+                    session.overflowLines.addLast(line);
+                }
+            }
+        }
+    }
+
+    public List<String> pollOverflowPage(UUID playerId, int pageSize) {
+        PlayerSession session = sessions.get(playerId);
+        if (session == null) {
+            return List.of();
+        }
+        synchronized (session) {
+            if (session.overflowLines.isEmpty()) {
+                return List.of();
+            }
+            List<String> page = new ArrayList<>(Math.min(pageSize, session.overflowLines.size()));
+            for (int i = 0; i < pageSize && !session.overflowLines.isEmpty(); i++) {
+                page.add(session.overflowLines.removeFirst());
+            }
+            return List.copyOf(page);
+        }
+    }
+
+    public int getRemainingOverflowCount(UUID playerId) {
+        PlayerSession session = sessions.get(playerId);
+        if (session == null) {
+            return 0;
+        }
+        synchronized (session) {
+            return session.overflowLines.size();
+        }
+    }
+
     public boolean clear(UUID playerId) {
         PlayerSession session = sessions.get(playerId);
         if (session == null) {
             return false;
         }
         synchronized (session) {
-            boolean hadAny = !session.turns.isEmpty();
+            boolean hadAny = !session.turns.isEmpty() || !session.overflowLines.isEmpty();
             session.turns.clear();
+            session.overflowLines.clear();
             return hadAny;
         }
     }

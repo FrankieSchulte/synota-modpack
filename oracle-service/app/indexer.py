@@ -367,8 +367,10 @@ def _index_shipping_bin_trades(root: Path) -> tuple[list[KnowledgeChunk], int]:
             bucket = "Tier 2 Shipping Bin Trades"
         elif stem.startswith("tier3_"):
             bucket = "Tier 3 Shipping Bin Trades"
-        elif stem.startswith("tier4_") or stem.startswith("tier5_"):
-            bucket = "Tier 4-5 Shipping Bin Trades"
+        elif stem.startswith("tier4_"):
+            bucket = "Tier 4 Shipping Bin Trades"
+        elif stem.startswith("tier5_"):
+            bucket = "Tier 5 Shipping Bin Trades"
         else:
             bucket = "Base / Tier 0 Shipping Bin Trades"
 
