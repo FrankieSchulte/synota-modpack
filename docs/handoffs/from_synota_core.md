@@ -1,7 +1,26 @@
 # Handoff from Agent 1 (`synota_core` · `feat/synota-core`)
 
-> **Mod Version:** `1.0.0` (`pack/mods/synota_core-1.0.0.jar`, Wave 5 polish — fixed duplicate top-left HUD crest on Container/Pause screens, Wave 4b expansion biomes/dimensions/structures/ores across Deeper & Darker, Blood Magic, Deep Aether, Aether Redux, Ars Elemental, Hexerei, Dungeons & Taverns, and Oh The Biomes We've Gone)
+> **Mod Version:** `1.0.0` (`pack/mods/synota_core-1.0.0.jar`, Wave 6 — complete canonical Tier 1–5 armor & weapon lock tags from `docs/GEAR_TIER_BALANCE.md` + Epic Fight Battle Mode-safe server-side combat, use, and armor-slot hard enforcement)
 > **Compatibility:** 100% backwards-compatible with all existing `/synota` commands in [`docs/PROGRESSION_CONTRACT.md`](../PROGRESSION_CONTRACT.md). Zero hard mod dependencies (optional Lightman's Currency, Curios & PlayerRevive hooks use cached fail-safe reflection + NBT fallback).
+
+---
+
+## Wave 6 — Complete Gear Tier Lock Tags & Epic Fight-Safe Hard Enforcement
+
+1. **[P0] Canonical Tier 1–5 Item Lock Tags (`data/synota/tags/items/tier_{1..5}_locked.json`):**
+   - Populated all 5 canonical item tags directly from [`docs/GEAR_TIER_BALANCE.md`](../GEAR_TIER_BALANCE.md) (**1,061 unique entries** across Tiers 1–5, all with `"required": false`, zero duplicates across tiers, zero Tier 0 starter gear, and zero excluded cosmetics):
+     - `#synota:tier_1_locked`: `149` entries (`132` canonical Tier 1 armor/weapons + stations/tools)
+     - `#synota:tier_2_locked`: `343` entries (`269` canonical Tier 2 armor/weapons + stations/machines/tools)
+     - `#synota:tier_3_locked`: `313` entries (`203` canonical Tier 3 armor/weapons/tools + stations/machines)
+     - `#synota:tier_4_locked`: `249` entries (`146` canonical Tier 4 armor/weapons + Mekanism/endgame stations)
+     - `#synota:tier_5_locked` *(NEW!)*: `7` explicit Terramity Pinnacle/Prismatic entries (`prismatic_gauntlet`, `divergency_gauntlet`, `black_hole_bomb`, `profanum`, `black_matter`, `prismatic_jewel`, `antiprism`) plus a runtime fallback in `LockedContentHandler` catching any `terramity:*` non-ore item matching `profan` / `black_matter` / `black_hole` / `antiprism` / `prismatic`.
+   - Added `TIER_5_LOCKED_ITEMS` (`synota:tier_5_locked`) in `LockedContentHandler.java` and updated `getRequiredTierForItem(ItemStack)` to resolve Tiers `5 → 4 → 3 → 2 → 1` (automatically driving `SynotaHudOverlays.renderLockedItemPill` and `LockedFeedbackClientHandler` tooltips for Tiers 1–5 while staying silent in Creative/Spectator).
+2. **[P0] Hard Server-Side Combat, Use & Armor-Slot Enforcement (`LockedContentHandler.java`):**
+   - Applies strictly to non-Creative, non-Spectator `ServerPlayer`s whose `ProgressionSyncHandler.getPartyTier(player) < requiredTier`:
+     - **Vanilla + Epic Fight Battle Mode Combat Lock (`AttackEntityEvent` & `LivingAttackEvent` at `EventPriority.HIGHEST`):** Cancels direct melee swings, Epic Fight Battle Mode attacks/skills, offhand dual-wield weapon strikes, and projectiles fired while holding a locked weapon (`0` damage dealt; passive indirect DoTs/Thorns unaffected) + throttled `1.5s` `ShowToastPacket.Kind.LOCKED` toast & lock pulse sound.
+     - **Item Use / Firearm / Bow / Staff / Right-Click Equip Lock (`PlayerInteractEvent.RightClickItem`, `RightClickBlock`, `EntityInteract` at `EventPriority.HIGHEST`):** Cancels locked item activation and right-click armor equipping while preserving non-sneaking container/chest/table/door/waystone opening (`setUseItem(DENY)` only on interactive blocks) so players can safely stash locked loot.
+     - **Lossless Armor Slot Hard Lock (`LivingEquipmentChangeEvent` at `HIGHEST`, plus `PlayerLoggedInEvent` & `PlayerRespawnEvent` at `LOWEST`):** Immediately bounces any locked armor out of `HEAD`/`CHEST`/`LEGS`/`FEET` back into the player's inventory (or drops at feet if full — **never deletes items**), syncs container slots via `broadcastChanges()`, and sends a throttled `1.5s` lock toast.
+   - Added client-side `AttackEntityEvent` pill pulse in `LockedFeedbackClientHandler.java` for instant hotbar visual feedback.
 
 ---
 
@@ -67,7 +86,7 @@
 
 - **Network Protocol:** `SynotaNetwork` protocol version bumped to `"3"` (added `WalletActionPacket` C2S and `SyncWalletUiPacket` S2C).
 - **Soulbound (`#synota:soulbound`):** Includes all Phase 1–4 reserved trophies/relics (`guild_charter`, `convergence_catalyst`, `guild_initiation_seal`, `frontier_boss_trophy`, `sun_spirit_trophy`, `nether_lord_trophy`, `void_guardian_trophy`, `apex_guild_trophy`), `{synota_soulbound: 1b}` NBT, Soulbound enchants, and all `lightmanscurrency:wallet_*` (carried & equipped).
-- **Locked Items (`#synota:tier_1_locked` .. `#synota:tier_4_locked`):** Covers Vanilla, Tinkers, Iron's Spells, Ars Nouveau, Waystones, Aether, Thermal, Mob Grinding Utils, Pipez, Botania, Refined Storage + Addons, Ender IO, Industrial Foregoing, LaserIO, HNN, Productive Bees, Occultism, Malum, Forbidden & Arcanus, Cataclysm, Enigmatic Legacy, Weapons of Miracles, Terramity, Skarrier Mobs, and full Phase 4 Mekanism + Generators + Tools.
+- **Locked Items (`#synota:tier_1_locked` .. `#synota:tier_5_locked`):** **1,061 unique items** aligned 1:1 with `docs/GEAR_TIER_BALANCE.md` covering every Tier 1–5 armor piece & weapon (Vanilla, Epic Fight, WoM, Tinkers, Farmer's/Aether/My Nether's/End's Delight, Aether, Deep Aether, Aether Redux, Ars Nouveau, Ars Elemental, Iron's Spells, Hexerei, Mowzie's Mobs, BoMD, Botania, Malum, Occultism, Forbidden & Arcanus, Blood Magic, Deeper & Darker, Cataclysm, Enigmatic Legacy, Terramity, Skarrier Mobs, Mekanism + Tools, Ender IO, Industrial Foregoing) plus tier-gated stations/machines, enforced server-side in `LockedContentHandler` (Epic Fight Battle Mode safe).
 - **Locked Ores (`#synota:tier_1_ores` .. `#synota:tier_4_ores`):** Non-X-ray post-break hints covering Vanilla, Thermal, Aether, Deep Aether (`skyjade_ore`), Aether Redux (`veridium_ore`), Tinkers Cobalt, Occultism, Malum (8), F&A (4), Terramity (18), Skarrier Mobs (8), Mekanism (6), and Blood Magic (`dungeon_ore`).
 - **Structure Discovery (`StructureDiscoveryHandler`):** One-time Valheim-style discovery banners for Aether & Deep Aether Dungeons (`brass_dungeon`), Deeper & Darker (`ancient_temple`), Hexerei (`baba_yaga_hut`, `dark_coven`, `nature_coven`), Ars Elemental (`starbuncle_shrine`), 7 Dungeons & Taverns landmarks (`nova_structures:*`), all 8 Cataclysm Citadels, Mowzie's/BoMD Boss Lairs, Incendium Fortresses, 12 Terramity dungeons/citadels, 2 Skarrier Mobs boss lairs, and Vanilla/YUNG's landmarks.
 - **Global Biome `en_us.json` Translations:** Ships complete `assets/{terralith,tectonic,incendium,nullscape}/lang/en_us.json` biome names.

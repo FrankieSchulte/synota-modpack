@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "terramity:prismatic_gauntlet", "required": false },
+    { "id": "terramity:divergency_gauntlet", "required": false },
+    { "id": "terramity:black_hole_bomb", "required": false },
+    { "id": "terramity:profanum", "required": false },
+    { "id": "terramity:black_matter", "required": false },
+    { "id": "terramity:prismatic_jewel", "required": false },
+    { "id": "terramity:antiprism", "required": false }
+  ]
+}

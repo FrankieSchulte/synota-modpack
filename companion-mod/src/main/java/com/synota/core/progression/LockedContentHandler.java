@@ -4,27 +4,58 @@ import com.synota.core.config.SynotaConfig;
 import com.synota.core.network.ShowToastPacket;
 import com.synota.core.network.SynotaNetwork;
 import net.minecraft.Util;
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.npc.AbstractVillager;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.AnvilBlock;
+import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.ButtonBlock;
+import net.minecraft.world.level.block.CartographyTableBlock;
+import net.minecraft.world.level.block.CraftingTableBlock;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.FenceGateBlock;
+import net.minecraft.world.level.block.GrindstoneBlock;
+import net.minecraft.world.level.block.LeverBlock;
+import net.minecraft.world.level.block.LoomBlock;
+import net.minecraft.world.level.block.SmithingTableBlock;
+import net.minecraft.world.level.block.StonecutterBlock;
+import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.event.entity.living.LivingAttackEvent;
+import net.minecraftforge.event.entity.living.LivingEquipmentChangeEvent;
+import net.minecraftforge.event.entity.player.AttackEntityEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.event.server.ServerStoppingEvent;
+import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.registries.ForgeRegistries;
 
+import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Canonical data-driven Tier lock tags (#synota:tier_1..4_locked items, #synota:tier_1..4_ores blocks)
+ * Canonical data-driven Tier lock tags (#synota:tier_1..5_locked items, #synota:tier_1..4_ores blocks),
+ * hard server-side combat / item-use / armor-slot enforcement (Epic Fight Battle Mode safe),
  * and non-X-ray server feedback when an under-tiered player breaks a disguised locked ore vein.
  */
 public final class LockedContentHandler {
@@ -32,16 +63,28 @@ public final class LockedContentHandler {
     public static final TagKey<Item> TIER_2_LOCKED_ITEMS = ItemTags.create(ResourceLocation.fromNamespaceAndPath("synota", "tier_2_locked"));
     public static final TagKey<Item> TIER_3_LOCKED_ITEMS = ItemTags.create(ResourceLocation.fromNamespaceAndPath("synota", "tier_3_locked"));
     public static final TagKey<Item> TIER_4_LOCKED_ITEMS = ItemTags.create(ResourceLocation.fromNamespaceAndPath("synota", "tier_4_locked"));
+    public static final TagKey<Item> TIER_5_LOCKED_ITEMS = ItemTags.create(ResourceLocation.fromNamespaceAndPath("synota", "tier_5_locked"));
 
     public static final TagKey<Block> TIER_1_ORES = BlockTags.create(ResourceLocation.fromNamespaceAndPath("synota", "tier_1_ores"));
     public static final TagKey<Block> TIER_2_ORES = BlockTags.create(ResourceLocation.fromNamespaceAndPath("synota", "tier_2_ores"));
     public static final TagKey<Block> TIER_3_ORES = BlockTags.create(ResourceLocation.fromNamespaceAndPath("synota", "tier_3_ores"));
     public static final TagKey<Block> TIER_4_ORES = BlockTags.create(ResourceLocation.fromNamespaceAndPath("synota", "tier_4_ores"));
 
+    private static final EquipmentSlot[] ARMOR_SLOTS = {
+            EquipmentSlot.HEAD,
+            EquipmentSlot.CHEST,
+            EquipmentSlot.LEGS,
+            EquipmentSlot.FEET
+    };
+
+    private static final long LOCK_FEEDBACK_COOLDOWN_MS = 1500L;
+
     private final Map<String, Long> lastOreHintByPlayerTier = new ConcurrentHashMap<>();
+    private final Map<String, Long> lastLockFeedbackByKey = new ConcurrentHashMap<>();
 
     public static int getRequiredTierForItem(ItemStack stack) {
         if (stack == null || stack.isEmpty()) return 0;
+        if (stack.is(TIER_5_LOCKED_ITEMS) || isTerramityTier5Pinnacle(stack)) return 5;
         if (stack.is(TIER_4_LOCKED_ITEMS)) return 4;
         if (stack.is(TIER_3_LOCKED_ITEMS)) return 3;
         if (stack.is(TIER_2_LOCKED_ITEMS)) return 2;
@@ -57,6 +100,269 @@ public final class LockedContentHandler {
         if (state.is(TIER_1_ORES)) return 1;
         return 0;
     }
+
+    private static boolean isTerramityTier5Pinnacle(ItemStack stack) {
+        ResourceLocation key = ForgeRegistries.ITEMS.getKey(stack.getItem());
+        if (key == null || !"terramity".equals(key.getNamespace())) return false;
+        String path = key.getPath().toLowerCase(Locale.ROOT);
+        if (path.endsWith("_ore")) return false;
+        return path.contains("profan")
+                || path.contains("black_matter")
+                || path.contains("black_hole")
+                || path.contains("antiprism")
+                || path.contains("prismatic");
+    }
+
+    // ------------------------------------------------------------------------
+    // 1. Hard Server-Side Combat Locks (Vanilla + Epic Fight Battle Mode Safe)
+    // ------------------------------------------------------------------------
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public void onAttackEntity(AttackEntityEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        if (player.isCreative() || player.isSpectator()) return;
+
+        int partyTier = ProgressionSyncHandler.getPartyTier(player);
+        int reqTier = resolveHeldCombatLockTier(player, partyTier);
+        if (reqTier <= partyTier) return;
+
+        event.setCanceled(true);
+        sendLockedToast(player, "combat", reqTier, "to wield");
+    }
+
+    /**
+     * Enforces weapon tier locks at LivingAttackEvent so Epic Fight Battle Mode swings,
+     * weapon skills, and projectiles cannot deal damage with locked weapons.
+     */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public void onLivingAttack(LivingAttackEvent event) {
+        if (event.isCanceled()) return;
+        DamageSource source = event.getSource();
+        if (source == null || source.is(DamageTypes.THORNS)) return;
+        if (!(source.getEntity() instanceof ServerPlayer player)) return;
+        if (player.isCreative() || player.isSpectator()) return;
+        // Skip indirect passive DoT ticks (burn/poison/wither) with no direct attacker/projectile
+        if (source.getDirectEntity() == null) return;
+
+        int partyTier = ProgressionSyncHandler.getPartyTier(player);
+        int reqTier = resolveHeldCombatLockTier(player, partyTier);
+        if (reqTier <= partyTier) return;
+
+        event.setCanceled(true);
+        sendLockedToast(player, "combat", reqTier, "to wield");
+    }
+
+    private static int resolveHeldCombatLockTier(ServerPlayer player, int partyTier) {
+        ItemStack main = player.getMainHandItem();
+        int mainReq = getRequiredTierForItem(main);
+        if (mainReq > partyTier) {
+            return mainReq;
+        }
+        ItemStack off = player.getOffhandItem();
+        if (off.isEmpty()) return 0;
+        // Enforce offhand locked weapon if main hand is empty OR player is dual-wielding a locked non-block combat item
+        if (main.isEmpty() || !(off.getItem() instanceof BlockItem)) {
+            int offReq = getRequiredTierForItem(off);
+            if (offReq > partyTier) {
+                return offReq;
+            }
+        }
+        return 0;
+    }
+
+    // ------------------------------------------------------------------------
+    // 2. Hard Server-Side Item Use, Firearm, Staff & Right-Click Equip Locks
+    // ------------------------------------------------------------------------
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public void onRightClickItem(PlayerInteractEvent.RightClickItem event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        if (player.isCreative() || player.isSpectator()) return;
+
+        ItemStack stack = event.getItemStack();
+        int reqTier = getRequiredTierForItem(stack);
+        if (reqTier <= 0) return;
+
+        int partyTier = ProgressionSyncHandler.getPartyTier(player);
+        if (partyTier >= reqTier) return;
+
+        event.setCanceled(true);
+        event.setCancellationResult(InteractionResult.FAIL);
+        boolean armor = isArmorLike(stack);
+        sendLockedToast(player, armor ? "armor" : "use", reqTier, armor ? "to equip" : "to use");
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        if (player.isCreative() || player.isSpectator()) return;
+
+        ItemStack stack = event.getItemStack();
+        int reqTier = getRequiredTierForItem(stack);
+        if (reqTier <= 0) return;
+
+        int partyTier = ProgressionSyncHandler.getPartyTier(player);
+        if (partyTier >= reqTier) return;
+
+        // Always deny using/placing/firing/equipping the locked item on a block
+        event.setUseItem(Event.Result.DENY);
+
+        // Allow opening chests, crafting tables, doors, ATMs, and waystones while holding locked loot (when not sneaking)
+        if (!player.isSecondaryUseActive() && isInteractiveBlock(event.getLevel(), event.getPos())) {
+            return;
+        }
+
+        event.setUseBlock(Event.Result.DENY);
+        event.setCanceled(true);
+        event.setCancellationResult(InteractionResult.FAIL);
+        boolean armor = isArmorLike(stack);
+        sendLockedToast(player, armor ? "armor" : "use", reqTier, armor ? "to equip" : "to use");
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        if (player.isCreative() || player.isSpectator()) return;
+        if (event.getTarget() instanceof AbstractVillager || event.getTarget() instanceof Player) return;
+
+        ItemStack stack = event.getItemStack();
+        int reqTier = getRequiredTierForItem(stack);
+        if (reqTier <= 0) return;
+
+        int partyTier = ProgressionSyncHandler.getPartyTier(player);
+        if (partyTier >= reqTier) return;
+
+        event.setCanceled(true);
+        event.setCancellationResult(InteractionResult.FAIL);
+        boolean armor = isArmorLike(stack);
+        sendLockedToast(player, armor ? "armor" : "use", reqTier, armor ? "to equip" : "to use");
+    }
+
+    private static boolean isArmorLike(ItemStack stack) {
+        return !stack.isEmpty() && LivingEntity.getEquipmentSlotForItem(stack).getType() == EquipmentSlot.Type.ARMOR;
+    }
+
+    private static boolean isInteractiveBlock(Level level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        if (level.getBlockEntity(pos) != null) return true;
+        if (state.getMenuProvider(level, pos) != null) return true;
+        Block block = state.getBlock();
+        return block instanceof DoorBlock
+                || block instanceof TrapDoorBlock
+                || block instanceof FenceGateBlock
+                || block instanceof BedBlock
+                || block instanceof CraftingTableBlock
+                || block instanceof ButtonBlock
+                || block instanceof LeverBlock
+                || block instanceof AnvilBlock
+                || block instanceof GrindstoneBlock
+                || block instanceof LoomBlock
+                || block instanceof CartographyTableBlock
+                || block instanceof SmithingTableBlock
+                || block instanceof StonecutterBlock;
+    }
+
+    // ------------------------------------------------------------------------
+    // 3. Hard Server-Side Armor Slot Enforcement (Lossless Bounce to Inventory)
+    // ------------------------------------------------------------------------
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public void onEquipmentChange(LivingEquipmentChangeEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        if (player.isCreative() || player.isSpectator()) return;
+
+        EquipmentSlot slot = event.getSlot();
+        if (slot.getType() != EquipmentSlot.Type.ARMOR) return;
+
+        ItemStack newStack = event.getTo();
+        int reqTier = getRequiredTierForItem(newStack);
+        if (reqTier <= 0) return;
+
+        int partyTier = ProgressionSyncHandler.getPartyTier(player);
+        if (partyTier >= reqTier) return;
+
+        ItemStack bounce = newStack.copy();
+        player.setItemSlot(slot, ItemStack.EMPTY);
+        returnItemSafely(player, bounce);
+        syncPlayerInventory(player);
+        sendLockedToast(player, "armor", reqTier, "to equip");
+    }
+
+    /**
+     * Runs at LOWEST priority so KubeJS/ProgressionSyncHandler tier sync on login finishes first,
+     * then safely bounces any pre-equipped locked armor back into the player's inventory.
+     */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            enforceEquippedArmor(player);
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            enforceEquippedArmor(player);
+        }
+    }
+
+    private void enforceEquippedArmor(ServerPlayer player) {
+        if (player.isCreative() || player.isSpectator()) return;
+        int partyTier = ProgressionSyncHandler.getPartyTier(player);
+        int highestLockedTier = 0;
+
+        for (EquipmentSlot slot : ARMOR_SLOTS) {
+            ItemStack equipped = player.getItemBySlot(slot);
+            int reqTier = getRequiredTierForItem(equipped);
+            if (reqTier > partyTier) {
+                ItemStack bounce = equipped.copy();
+                player.setItemSlot(slot, ItemStack.EMPTY);
+                returnItemSafely(player, bounce);
+                highestLockedTier = Math.max(highestLockedTier, reqTier);
+            }
+        }
+
+        if (highestLockedTier > 0) {
+            syncPlayerInventory(player);
+            sendLockedToast(player, "armor", highestLockedTier, "to equip");
+        }
+    }
+
+    private static void returnItemSafely(ServerPlayer player, ItemStack stack) {
+        if (stack.isEmpty()) return;
+        if (!player.getInventory().add(stack)) {
+            player.drop(stack, false);
+        }
+    }
+
+    private static void syncPlayerInventory(ServerPlayer player) {
+        player.getInventory().setChanged();
+        player.inventoryMenu.broadcastChanges();
+        if (player.containerMenu != player.inventoryMenu) {
+            player.containerMenu.broadcastChanges();
+        }
+    }
+
+    private void sendLockedToast(ServerPlayer player, String category, int requiredTier, String actionVerb) {
+        long nowMs = Util.getMillis();
+        String key = player.getUUID() + ":" + category + ":" + requiredTier;
+        Long last = lastLockFeedbackByKey.get(key);
+        if (last != null && (nowMs - last) < LOCK_FEEDBACK_COOLDOWN_MS) {
+            return;
+        }
+        lastLockFeedbackByKey.put(key, nowMs);
+
+        FrontierTier tier = FrontierTier.byLevel(requiredTier);
+        SynotaNetwork.sendToPlayer(player, new ShowToastPacket(
+                ShowToastPacket.Kind.LOCKED,
+                "Tier-Locked Equipment",
+                "Requires Tier " + tier.roman + " " + actionVerb + " · " + tier.unlockRequirementHint()
+        ));
+    }
+
+    // ------------------------------------------------------------------------
+    // 4. Non-X-Ray Disguised Locked Ore Break Feedback
+    // ------------------------------------------------------------------------
 
     /**
      * Purely observational post-check on ore breaking (never cancels or alters AStages cobblestone drops).
@@ -98,10 +404,12 @@ public final class LockedContentHandler {
         UUID uid = event.getEntity().getUUID();
         String prefix = uid + ":";
         lastOreHintByPlayerTier.keySet().removeIf(k -> k.startsWith(prefix));
+        lastLockFeedbackByKey.keySet().removeIf(k -> k.startsWith(prefix));
     }
 
     @SubscribeEvent
     public void onServerStopping(ServerStoppingEvent event) {
         lastOreHintByPlayerTier.clear();
+        lastLockFeedbackByKey.clear();
     }
 }

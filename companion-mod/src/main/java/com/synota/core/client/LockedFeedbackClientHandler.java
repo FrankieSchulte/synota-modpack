@@ -12,6 +12,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientChatReceivedEvent;
+import net.minecraftforge.event.entity.player.AttackEntityEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
@@ -26,7 +27,7 @@ import java.util.regex.Pattern;
  * Client-side locked-item / locked-portal HUD bridge:
  * 1. Promotes AStages / Synota lock system messages ("✖ Locked: ...", "✖ The ... Portal is sealed!")
  *    into animated Frontier HUD Toasts & Danger Banners (optionally suppressing duplicate chat spam).
- * 2. Adds crisp Frontier Guild tier-lock tooltip lines for #synota:tier_1..4_locked items while under-tiered.
+ * 2. Adds crisp Frontier Guild tier-lock tooltip lines for #synota:tier_1..5_locked items while under-tiered.
  * 3. Pulses the hotbar Lock Pill whenever an under-tiered player attempts to swing or use a locked item.
  */
 @Mod.EventBusSubscriber(modid = SynotaCore.MOD_ID, value = Dist.CLIENT)
@@ -123,6 +124,13 @@ public final class LockedFeedbackClientHandler {
     public static void onClientLeftClickBlock(PlayerInteractEvent.LeftClickBlock event) {
         if (!event.getLevel().isClientSide()) return;
         pulseIfLocked(event.getItemStack());
+    }
+
+    @SubscribeEvent
+    public static void onClientAttackEntity(AttackEntityEvent event) {
+        if (event.getEntity() == null || !event.getEntity().level().isClientSide()) return;
+        var main = event.getEntity().getMainHandItem();
+        pulseIfLocked(main.isEmpty() ? event.getEntity().getOffhandItem() : main);
     }
 
     private static void pulseIfLocked(net.minecraft.world.item.ItemStack stack) {
