@@ -213,6 +213,17 @@ synotaRestrictArmorSoftLoot('synota/t1_iron_armor', T1, T1_LABEL, [
   'wom:golden_monocle',
 ])
 
+var t1MekToolsItems = synotaCollectModItemIds('mekanismtools', function (path) {
+  if (path == 'iron_paxel') return true
+  return (path.indexOf('lapis_lazuli_') === 0 || path.indexOf('bronze_') === 0) && !synotaIsArmorPath(path)
+})
+synotaRestrictItemsSoftLoot('synota/t1_mekanism_tools', T1, T1_LABEL, t1MekToolsItems)
+
+var t1MekToolsArmor = synotaCollectModItemIds('mekanismtools', function (path) {
+  return (path.indexOf('lapis_lazuli_') === 0 || path.indexOf('bronze_') === 0) && synotaIsArmorPath(path)
+})
+synotaRestrictArmorSoftLoot('synota/t1_mekanism_tools_armor', T1, T1_LABEL, t1MekToolsArmor)
+
 synotaRestrictItemsSoftLoot('synota/t1_stations', T1, T1_LABEL, [
   'tconstruct:seared_melter',
   'tconstruct:smeltery_controller',

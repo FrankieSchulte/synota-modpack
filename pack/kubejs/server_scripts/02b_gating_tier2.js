@@ -202,3 +202,15 @@ global.synotaRestrictArmorSoftLoot('synota/t2_skarrier_armor', T2_STAGE, T2_DESC
   'skarrier_mobs:semi_living_flesh_armor_leggings',
   'skarrier_mobs:semi_living_flesh_armor_boots',
 ])
+
+// 10. WAVE 4 — MEKANISM TOOLS TIER 2 (Diamond Paxel & Steel Tools/Armor)
+var t2MekToolsItems = global.synotaCollectModItemIds('mekanismtools', function (path) {
+  if (path == 'diamond_paxel') return true
+  return path.indexOf('steel_') === 0 && !global.synotaIsArmorPath(path)
+})
+global.synotaRestrictItemsSoftLoot('synota/t2_mekanism_tools', T2_STAGE, T2_DESC, t2MekToolsItems)
+
+var t2MekToolsArmor = global.synotaCollectModItemIds('mekanismtools', function (path) {
+  return path.indexOf('steel_') === 0 && global.synotaIsArmorPath(path)
+})
+global.synotaRestrictArmorSoftLoot('synota/t2_mekanism_tools_armor', T2_STAGE, T2_DESC, t2MekToolsArmor)

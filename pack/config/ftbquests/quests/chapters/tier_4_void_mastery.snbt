@@ -11,19 +11,20 @@
 		{
 			id: "7623BF98DF795424"
 			title: "Enter Tier 4: Void \\& Mastery"
-			subtitle: "The Sealed Nullscape End Portal \\& Cataclysm Citadels Open!"
+			subtitle: "The Nullscape End, Mekanism, Gaia, and Cataclysm Citadels open"
 			x: 0.0d
 			y: 0.0d
 			shape: "hexagon"
 			size: 1.30d
 			icon: "synota:nether_lord_trophy"
 			description: [
-				"The Nether Lord has fallen! The Sealed End Portal (overhauled by Nullscape) is open, and Tier 4 Cataclysm Citadels, Gaia Guardian rituals \\& Quantum Tech now unlock!",
+				"The End Portal is unsealed, and Osmium, Uranium, Fluorite, and Void ores are now harvestable.",
 				"",
-				"Choose your Tier 4 Mastery path:",
-				"• Top Lane — Tech IV: Refined Storage Autocrafting, ExtraStorage Mega-Disks, Cross-Dimensional Wireless, Supreme Industrial Foregoing \\& Quantum Tech -> Quantum Singularity Seal.",
-				"• Bottom Lane — Magic IV: Botania Guardian of Gaia, Archmage/Netherite/Dragonskin Spellbooks, Maxed Hephaestus Forge \\& Marid Spirits -> Archmage Astral Seal.",
-				"• Center Spine — Nullscape End, Terramity Void, Endorah, and ANY 2+ Tier 4 Cataclysm Guardians -> Tier 5: Magitech Convergence \\& +1 Curios Slot!"
+				"• Top Lane (Tech IV): Refined Storage autocrafting and full Mekanism 10.4.16 (Infuser -> Alloys \\& HDPE -> Fission \\& Polonium -> SPS Antimatter) leading to the Quantum Singularity Seal.",
+				"",
+				"• Bottom Lane (Magic IV): Botania Guardian of Gaia, Archmage \\& Netherite Grimoires, Dark Nether Star, and Marid Master Miner leading to the Archmage Astral Seal.",
+				"",
+				"• Center Spine: Conquer the Nullscape End Dragon and any 2 Cataclysm Void Guardians to open Tier 5: Magitech Convergence and earn your final Curios slot."
 			]
 			tasks: [
 				{
@@ -51,18 +52,21 @@
 		}
 		{
 			id: "446513C0505198E7"
-			title: "Tech IV Step 1: RS Pattern Autocrafting"
-			subtitle: "Automate complex crafts with Pattern Grid \\& Crafters"
-			x: 2.5d
+			title: "Tech IV: RS Pattern Autocrafting"
+			subtitle: "Automate complex crafts with Pattern Grid and Crafters"
+			x: 2.4d
 			y: -4.2d
 			shape: "rsquare"
 			icon: "refinedstorage:pattern_grid"
 			dependencies: ["7623BF98DF795424"]
 			description: [
-				"Play-by-Play Refined Storage Autocrafting (Requires Personal Tech III Mastery):",
-				"1. Attach a Pattern Grid, Crafter \\& Crafter Manager to your Refined Storage network.",
-				"2. Open the Pattern Grid, drop Blank Patterns inside, click any JEI recipe's '+' button to encode a Crafting Pattern (or toggle Processing Mode for Furnaces/Alloy Smelters!), and click Create.",
-				"3. Insert Crafting Patterns into any Crafter on your network, or point a Crafter's arrow face directly into a machine (with an Importer pulling results back!) -> now middle-click or request items from your Crafting Grid!"
+				"Set up on-demand autocrafting before scaling into Mekanism. Requires personal Tech III mastery.",
+				"",
+				"1. Attach a Pattern Grid, Crafter, and Crafter Manager to your Refined Storage network.",
+				"",
+				"2. Place Blank Patterns in the Pattern Grid, click a JEI recipe plus icon (toggle Processing mode for furnace or machine recipes), and create the encoded pattern.",
+				"",
+				"3. Load crafting patterns into any Crafter on the network, or point a Crafter's arrow directly into a processing machine with an Importer pulling finished goods back."
 			]
 			tasks: [
 				{
@@ -103,87 +107,176 @@
 			]
 		}
 		{
-			id: "4DBD20EFC80DC44B"
-			title: "Tech IV Step 2: Mega-Disks \\& Dim Wireless"
-			subtitle: "Scale to ExtraStorage disks \\& cross-dimensional wireless access"
-			x: 5.5d
+			id: "719E09D964BD8A7A"
+			title: "Tech IV: Mekanism — Osmium \\& Infuser"
+			subtitle: "Mine Osmium, build a Metallurgic Infuser, and craft Circuits"
+			x: 4.8d
 			y: -4.2d
 			shape: "rsquare"
-			icon: "rsinfinitybooster:dimension_card"
+			icon: "mekanism:metallurgic_infuser"
 			dependencies: ["446513C0505198E7"]
 			description: [
-				"Play-by-Play Endgame Digital Storage:",
-				"1. Craft an ExtraStorage 256k Disk (scales all the way up to 16,384k!) and upgrade your Crafters to Diamond or Netherite Crafters for huge pattern capacity \\& speed.",
-				"2. Craft a Dimension Card (requires Infinity Card + Dragon Breath + Shulker Shell + End Steel) \\& slot it into your Wireless Transmitter—now your Wireless Crafting Grid works across the Overworld, Aether, Nether \\& End! (Force-load your base chunk in FTB Chunks!)"
+				"Begin Mekanism's tech tree with Osmium and the Metallurgic Infuser.",
+				"",
+				"1. Mine newly revealed Osmium, Uranium, and Fluorite veins in Overworld caves and smelt Raw Osmium into ingots.",
+				"",
+				"2. Craft a Metallurgic Infuser and an Enrichment Chamber, powering them via Thermal Dynamos, Ender IO Conduits, or Mekanism Universal Cables.",
+				"",
+				"3. Run Redstone through your Enrichment Chamber first for Enriched Redstone (8x more efficient), load it into the Infuser's yellow left slot, and infuse Iron into Infused Alloy and Osmium into Basic Control Circuits."
 			]
 			tasks: [
 				{
-					id: "7AAE0A9571AB80D7"
+					id: "3CF4612C189E879C"
 					type: "item"
-					item: "extrastorage:disk_256k"
+					item: "mekanism:ingot_osmium"
+					count: 8L
 				}
 				{
-					id: "254AE04F2A7E36EA"
+					id: "764F83F467418DF8"
 					type: "item"
-					item: "extrastorage:diamond_crafter"
+					item: "mekanism:metallurgic_infuser"
 				}
 				{
-					id: "2EB111E3C8BA7075"
+					id: "3CB8A4F3A2C46C4E"
 					type: "item"
-					item: "rsinfinitybooster:dimension_card"
+					item: "mekanism:enrichment_chamber"
+				}
+				{
+					id: "7221C913EF220CA4"
+					type: "item"
+					item: "mekanism:basic_control_circuit"
+					count: 2L
 				}
 			]
 			rewards: [
 				{
-					id: "34BA946AE6B8B2F0"
+					id: "30482E162984A597"
 					type: "item"
 					item: "lightmanscurrency:coin_gold"
-					count: 15
+					count: 12
 				}
 				{
-					id: "6310824F5CE5EC99"
+					id: "4DE076EB71BAEB4B"
 					type: "xp"
-					xp: 450
+					xp: 420
 				}
 			]
 		}
 		{
-			id: "748ABF7EB7B3CDAE"
-			title: "Tech IV Step 3: End Steel \\& Supreme Frames"
-			subtitle: "Forge End Steel, Supreme Industrial Foregoing \\& Quantum Tech"
-			x: 8.5d
+			id: "3657EBB3CD9368D2"
+			title: "Tech IV: Mekanism — Alloys, HDPE \\& 3x+ Ore"
+			subtitle: "Forge Atomic Alloys, Ultimate Circuits, Refined Obsidian, and HDPE"
+			x: 7.2d
 			y: -4.2d
 			shape: "rsquare"
-			icon: "industrialforegoing:machine_frame_supreme"
-			dependencies: ["4DBD20EFC80DC44B"]
+			icon: "mekanism:alloy_atomic"
+			dependencies: ["719E09D964BD8A7A"]
 			description: [
-				"Play-by-Play Tier 4 Industrial Mastery:",
-				"1. Alloy End Steel (End Stone + Dark Steel + Obsidian) in your Ender IO Alloy Smelter to unlock top-tier capacitors \\& dimension hardware.",
-				"2. Craft a Supreme Machine Frame in your Dissolution Chamber (using Ether Gas harvested from a trapped Wither via a Stasis Chamber + Fluid Laser Base!).",
-				"3. Ready for nuclear/quantum power? Look for Osmium, Uranium \\& Fluorite veins (now unlocked in Tier 4!) as Mekanism processing, Fission/Fusion reactors \\& Antimatter systems come online!"
+				"Scale your Mekanism machinery to Tier 4 alloys and polymer sheets.",
+				"",
+				"1. Craft Steel Casings (Steel + Glass + Osmium) and step your Infused Alloys through Enriched Diamond (Reinforced Alloy) and Enriched Obsidian (Atomic Alloy), upgrading Control Circuits up to Ultimate.",
+				"",
+				"2. Build an Osmium Compressor (Obsidian Dust + Osmium -> Refined Obsidian Ingots) and chain Purification Chamber -> Crusher -> Enrichment Chamber -> Energized Smelter for 3x ore processing (apply Tier Installers to upgrade machines into Factories).",
+				"",
+				"3. Combine Bio Fuel, Water, and Hydrogen (from an Electrolytic Separator) in a Pressurized Reaction Chamber (PRC) to craft Substrate -> HDPE Pellets -> HDPE Sheets."
 			]
 			tasks: [
 				{
-					id: "020628FDBCF7E471"
+					id: "289B7CD470C3B4BA"
 					type: "item"
-					item: "enderio:end_steel_ingot"
+					item: "mekanism:steel_casing"
+					count: 2L
+				}
+				{
+					id: "0E241266A48D9005"
+					type: "item"
+					item: "mekanism:osmium_compressor"
+				}
+				{
+					id: "04F93A357838B254"
+					type: "item"
+					item: "mekanism:alloy_atomic"
 					count: 4L
 				}
 				{
-					id: "752FADF30B5F8641"
+					id: "69C145DB97A59361"
 					type: "item"
-					item: "industrialforegoing:machine_frame_supreme"
+					item: "mekanism:ultimate_control_circuit"
+					count: 2L
+				}
+				{
+					id: "7A47374F120DB3B3"
+					type: "item"
+					item: "mekanism:hdpe_sheet"
+					count: 4L
 				}
 			]
 			rewards: [
 				{
-					id: "644C481E6EA8536A"
+					id: "2E46353D2C28F21F"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 16
+				}
+				{
+					id: "786E252D600CDFA0"
+					type: "xp"
+					xp: 460
+				}
+			]
+		}
+		{
+			id: "5B66A306B8C78F00"
+			title: "Tech IV: Fission Reactor \\& Polonium"
+			subtitle: "Burn Fissile Fuel safely and synthesize Polonium Pellets"
+			x: 9.6d
+			y: -4.2d
+			shape: "rsquare"
+			icon: "mekanism:pellet_polonium"
+			dependencies: ["3657EBB3CD9368D2"]
+			description: [
+				"Generate nuclear steam power and process waste into Polonium.",
+				"",
+				"1. Process Uranium, Fluorite, and Sulfur into Fissile Fuel (check JEI: Chemical Oxidizer -> Dissolution Chamber -> Chemical Infuser -> Isotopic Centrifuge).",
+				"",
+				"2. Build a hollow Fission Reactor (at least 3x4x3 Fission Reactor Casings, Reactor Glass, and 4 Fission Reactor Ports) with vertical Fission Fuel Assemblies topped by Control Rod Assemblies inside.",
+				"",
+				"3. Keep coolant flowing before activating: pump abundant Water into the Coolant Input port, route Heated Steam to an Industrial Turbine, and start at a conservative burn rate (0.1 to 0.5 mB/t).",
+				"",
+				"4. Pipe Nuclear Waste via Pressurized Tubes into a Solar Neutron Activator under open sky to produce Polonium, then run Polonium + Water + Fluorite Dust in a PRC for Polonium Pellets."
+			]
+			tasks: [
+				{
+					id: "5A5CD80A623A2942"
+					type: "item"
+					item: "mekanismgenerators:fission_reactor_casing"
+					count: 16L
+				}
+				{
+					id: "79DA5DAAD4251464"
+					type: "item"
+					item: "mekanismgenerators:fission_fuel_assembly"
+				}
+				{
+					id: "440F7F09BAEC3534"
+					type: "item"
+					item: "mekanismgenerators:control_rod_assembly"
+				}
+				{
+					id: "1CB222A470C6FCBD"
+					type: "item"
+					item: "mekanism:pellet_polonium"
+				}
+			]
+			rewards: [
+				{
+					id: "3183C2934D456518"
 					type: "item"
 					item: "lightmanscurrency:coin_gold"
 					count: 20
 				}
 				{
-					id: "0775D95A4D73D68A"
+					id: "1DD1D7A8C2B95D2B"
 					type: "xp"
 					xp: 500
 				}
@@ -192,17 +285,19 @@
 		{
 			id: "5920E851F7590D18"
 			title: "Tech IV Mastery: Quantum Singularity Seal"
-			subtitle: "Forge the Quantum Singularity Seal -> Unlock Tech IV!"
-			x: 11.5d
+			subtitle: "Forge the Quantum Singularity Seal to unlock Tech IV mastery"
+			x: 12.0d
 			y: -4.2d
 			shape: "diamond"
 			size: 1.25d
 			icon: "synota:tech_proof_t4"
-			dependencies: ["748ABF7EB7B3CDAE"]
+			dependencies: ["5B66A306B8C78F00"]
 			description: [
-				"Forge your pinnacle Tier 4 Tech Proof: the Quantum Singularity Seal!",
+				"Forge your pinnacle Tier 4 Tech proof: the Quantum Singularity Seal.",
 				"",
-				"Claiming this unlocks personal stage Tech IV: Mekanism \\& Autocrafting—qualifying you to unlock Tier 5: Magitech Convergence and serving as the Science Pillar of the Convergence Catalyst!"
+				"Ingredients (check JEI): Atomic Alloy, Ultimate Control Circuit, Polonium Pellet, HDPE Sheet, End Steel Ingot (Ender IO Alloy Smelter), and RS Advanced Processor.",
+				"",
+				"Claiming this unlocks personal stage Tech IV: Mekanism \\& Autocrafting, qualifying you for Tier 5 and serving as the Science Pillar of the Convergence Catalyst."
 			]
 			tasks: [
 				{
@@ -240,92 +335,223 @@
 			]
 		}
 		{
-			id: "646DA7B1A2A348EF"
-			title: "Cable Tiers Ultra I/O (Optional)"
-			subtitle: "Move stacks per tick into \\& out of Refined Storage"
-			x: 5.5d
+			id: "4DBD20EFC80DC44B"
+			title: "RS Mega-Disks \\& Dim Wireless (Optional)"
+			subtitle: "ExtraStorage 256k Disks, Cable Tiers, and Dimension Card"
+			x: 2.4d
 			y: -6.0d
 			shape: "rsquare"
 			optional: true
-			icon: "cabletiers:elite_importer"
+			icon: "rsinfinitybooster:dimension_card"
 			dependencies: ["446513C0505198E7"]
 			description: [
-				"Upgrade sluggish basic RS Importers \\& Exporters into Elite, Ultra \\& Mega tiers from Cable Tiers to keep up with endgame ore processing \\& autocrafting!"
+				"Expand Refined Storage to endgame capacity and cross-dimensional wireless range.",
+				"",
+				"1. Craft an ExtraStorage 256k Disk, upgrade Crafters to Diamond Crafters, and use Cable Tiers Elite Importers/Exporters for rapid throughput.",
+				"",
+				"2. Slot a Dimension Card into your Wireless Transmitter and force-load your base chunk in FTB Chunks so your Wireless Crafting Grid works in every dimension."
 			]
 			tasks: [
 				{
-					id: "0679B59CEE1F72A9"
+					id: "7AAE0A9571AB80D7"
+					type: "item"
+					item: "extrastorage:disk_256k"
+				}
+				{
+					id: "254AE04F2A7E36EA"
+					type: "item"
+					item: "extrastorage:diamond_crafter"
+				}
+				{
+					id: "2EB111E3C8BA7075"
 					type: "item"
 					item: "cabletiers:elite_importer"
 				}
 				{
-					id: "48835BD497E71177"
+					id: "1918EAF2D0177E1D"
 					type: "item"
-					item: "cabletiers:elite_exporter"
+					item: "rsinfinitybooster:dimension_card"
 				}
 			]
 			rewards: [
 				{
-					id: "2054F36DBBDCD77C"
+					id: "34BA946AE6B8B2F0"
 					type: "item"
 					item: "lightmanscurrency:coin_gold"
-					count: 10
+					count: 15
 				}
 				{
-					id: "55E3F2A555428A63"
+					id: "6310824F5CE5EC99"
 					type: "xp"
-					xp: 300
+					xp: 450
 				}
 			]
 		}
 		{
-			id: "4D36BA6CAB28F080"
-			title: "Industrial Foregoing Infinity Gear (Optional)"
-			subtitle: "Charge up the upgradable Infinity Drill \\& Backpack"
-			x: 8.5d
+			id: "748ABF7EB7B3CDAE"
+			title: "End Steel \\& Supreme Frames (Optional)"
+			subtitle: "Alloy End Steel and craft Industrial Foregoing Supreme gear"
+			x: 7.2d
 			y: -6.0d
 			shape: "rsquare"
 			optional: true
-			icon: "industrialforegoing:infinity_drill"
-			dependencies: ["748ABF7EB7B3CDAE"]
+			icon: "industrialforegoing:machine_frame_supreme"
+			dependencies: ["719E09D964BD8A7A"]
 			description: [
-				"Craft an Infinity Drill, Hammer, or Backpack and charge it with massive RF (or Biofuel) to unlock huge AoE mining tiers \\& deep fluid/item storage!"
+				"Finish your Tier 4 Ender IO and Industrial Foregoing lines.",
+				"",
+				"1. Alloy End Steel (End Stone + Dark Steel + Obsidian) in your Ender IO Alloy Smelter — used in Dimension Cards and your Quantum Singularity Seal.",
+				"",
+				"2. Trap a Wither above a Stasis Chamber under a Fluid Laser Base to collect Ether Gas, then craft a Supreme Machine Frame and an upgradable Infinity Drill."
 			]
 			tasks: [
 				{
-					id: "03A35919B87CB981"
+					id: "020628FDBCF7E471"
+					type: "item"
+					item: "enderio:end_steel_ingot"
+					count: 4L
+				}
+				{
+					id: "752FADF30B5F8641"
+					type: "item"
+					item: "industrialforegoing:machine_frame_supreme"
+				}
+				{
+					id: "3FA87657E1C1CDAD"
 					type: "item"
 					item: "industrialforegoing:infinity_drill"
 				}
 			]
 			rewards: [
 				{
-					id: "241C47ED227408B8"
+					id: "644C481E6EA8536A"
 					type: "item"
 					item: "lightmanscurrency:coin_gold"
-					count: 15
+					count: 20
 				}
 				{
-					id: "63E2BCB4453C1CF9"
+					id: "0775D95A4D73D68A"
 					type: "xp"
-					xp: 400
+					xp: 450
+				}
+			]
+		}
+		{
+			id: "7A2A8936E0E993D4"
+			title: "MekaSuit, Disassembler \\& Digital Miner (Optional)"
+			subtitle: "Craft Mekanism endgame gear and automated ore mining"
+			x: 9.6d
+			y: -6.0d
+			shape: "rsquare"
+			optional: true
+			icon: "mekanism:mekasuit_bodyarmor"
+			dependencies: ["5B66A306B8C78F00"]
+			description: [
+				"Turn your Polonium and HDPE into modular endgame equipment.",
+				"",
+				"1. Craft an Atomic Disassembler (or modular Meka-Tool) and MekaSuit armor pieces. Install upgrades at a Modification Station and open Mekanism's Module Tweaker from Controls to configure them.",
+				"",
+				"2. Place a Digital Miner (up to 24-block radius; boss altars, spawners, and Bedrock Black Matter stay protected) with Tag Filters such as forge:ores/osmium, and force-load its chunk via FTB Chunks."
+			]
+			tasks: [
+				{
+					id: "4A4E0CEE62CAA2FD"
+					type: "item"
+					item: "mekanism:atomic_disassembler"
+				}
+				{
+					id: "2253461F800CAF8E"
+					type: "item"
+					item: "mekanism:digital_miner"
+				}
+				{
+					id: "1FC30AB1E3B88903"
+					type: "item"
+					item: "mekanism:mekasuit_bodyarmor"
+				}
+			]
+			rewards: [
+				{
+					id: "4A29127C5E43A250"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 20
+				}
+				{
+					id: "58A5D5707298B88C"
+					type: "xp"
+					xp: 480
+				}
+			]
+		}
+		{
+			id: "09051A1450F06248"
+			title: "Mekanism: SPS \\& Antimatter Pellets (Optional)"
+			subtitle: "Synthesize Antimatter for the Tier 5 Convergence Catalyst"
+			x: 12.0d
+			y: -6.0d
+			shape: "rsquare"
+			optional: true
+			icon: "mekanism:pellet_antimatter"
+			dependencies: ["5B66A306B8C78F00"]
+			description: [
+				"Build the Supercritical Phase Shifter (SPS) to turn Polonium into Antimatter.",
+				"",
+				"1. Construct the SPS multiblock using SPS Casings, Structural Glass, SPS Ports, and Supercharged Coils powered by your Industrial Turbine or a Fusion Reactor.",
+				"",
+				"2. Pipe Polonium gas into the SPS to generate Antimatter gas (1,000 mB Polonium -> 1 mB Antimatter), then crystallize it in a Chemical Crystallizer into Antimatter Pellets.",
+				"",
+				"3. Antimatter Pellets power the Antiprotonic Nucleosynthesizer and are required for the Tier 5 Convergence Catalyst (pure-Magic parties can also purchase one in Tier 5 Market: Materials \\& Trackers)."
+			]
+			tasks: [
+				{
+					id: "2537F176F47A89A7"
+					type: "item"
+					item: "mekanism:sps_casing"
+					count: 8L
+				}
+				{
+					id: "01C814CCACD6D886"
+					type: "item"
+					item: "mekanism:supercharged_coil"
+				}
+				{
+					id: "679AF3CC470D82CD"
+					type: "item"
+					item: "mekanism:pellet_antimatter"
+				}
+			]
+			rewards: [
+				{
+					id: "256F7D4C90C9A3A4"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 30
+				}
+				{
+					id: "26E4590414BEDA5C"
+					type: "xp"
+					xp: 550
 				}
 			]
 		}
 		{
 			id: "568AD1EF1D6D3763"
-			title: "Magic IV Step 1: Guardian of Gaia"
-			subtitle: "Build the Gaia Arena \\& claim Gaia Spirits"
-			x: 2.5d
+			title: "Magic IV: Guardian of Gaia"
+			subtitle: "Build the Gaia Arena and harvest Gaia Spirits"
+			x: 2.4d
 			y: 4.2d
 			shape: "rsquare"
 			icon: "botania:gaia_pylon"
 			dependencies: ["7623BF98DF795424"]
 			description: [
-				"Play-by-Play Summoning the Guardian of Gaia (Requires Personal Magic III Mastery):",
-				"1. Build a standard powered Beacon in a flat open area (preview the exact arena in Lexica Botania!).",
-				"2. Place 4 Gaia Pylons diagonally around the Beacon (3 blocks out on X \\& Z, 1 block above the Beacon).",
-				"3. Shift + Right-Click the Beacon with a Terrasteel Ingot to summon Gaia Guardian I (or a Gaia Spirit Ingot for Gaia Guardian II \\& Dice of Fate relics!) -> collect Gaia Spirits (life_essence)!"
+				"Summon and defeat Botania's signature boss. Requires personal Magic III mastery.",
+				"",
+				"1. Build a powered Beacon in a flat open area (preview the exact arena layout in Lexica Botania) and place 4 Gaia Pylons diagonally around it (3 blocks out on X and Z, 1 block above the Beacon).",
+				"",
+				"2. Shift-use a Terrasteel Ingot on the Beacon to summon Gaia Guardian I, or a Gaia Spirit Ingot for Gaia Guardian II and Dice of Fate relics.",
+				"",
+				"3. Collect Gaia Spirits (life_essence) and craft a Gaia Spirit Ingot."
 			]
 			tasks: [
 				{
@@ -372,17 +598,19 @@
 		}
 		{
 			id: "4774DA6071CF4C67"
-			title: "Magic IV Step 2: Archmage Grimoires"
-			subtitle: "Master Ars Tier 3 Glyphs \\& Netherite/Dragonskin Spell Books"
-			x: 5.5d
+			title: "Magic IV: Archmage Grimoires"
+			subtitle: "Craft the Archmage and Netherite Spell Books"
+			x: 4.8d
 			y: 4.2d
 			shape: "rsquare"
 			icon: "ars_nouveau:archmage_spell_book"
 			dependencies: ["568AD1EF1D6D3763"]
 			description: [
-				"Play-by-Play Pinnacle Spellcraft:",
-				"1. Upgrade your Apprentice Spell Book into an Archmage Spell Book (unlocking Tier 3 Glyphs like Orbit, Blink, Summon Vex \\& fire-immunity!).",
-				"2. Upgrade your Iron's Spells book into a Netherite Spell Book (or Dragonskin Spell Book!) and hunt Ancient Cities / End Cities for Eldritch Manuscripts \\& Legendary Ink!"
+				"Unlock peak spell capacity and Tier 3 glyphs.",
+				"",
+				"1. Upgrade your Apprentice Spell Book into an Archmage Spell Book to access Tier 3 Ars Nouveau glyphs such as Orbit, Blink, and Summon Vex.",
+				"",
+				"2. Upgrade your Iron's Spells book into a Netherite Spell Book and collect Eldritch Manuscripts and Legendary Ink from Ancient Cities and End structures."
 			]
 			tasks: [
 				{
@@ -411,29 +639,37 @@
 			]
 		}
 		{
-			id: "3D4A269A5B72789C"
-			title: "Magic IV Step 3: Hephaestus \\& Marid Mastery"
-			subtitle: "Forge an Eternal Stella \\& summon a Marid Master Miner"
-			x: 8.5d
+			id: "06FEA6F90339D01D"
+			title: "Magic IV: Dark Matter \\& Dark Star"
+			subtitle: "Max your Hephaestus Forge for Dark Nether Stars and Eternal Stella"
+			x: 7.2d
 			y: 4.2d
 			shape: "rsquare"
-			icon: "forbidden_arcanus:eternal_stella"
+			icon: "forbidden_arcanus:dark_nether_star"
 			dependencies: ["4774DA6071CF4C67"]
 			description: [
-				"Play-by-Play Endgame Rituals:",
-				"1. Upgrade your Hephaestus Forge to max tier using Darkstone Pedestals, Aureal, Souls, Blood \\& XP to craft an Eternal Stella (single-use Unbreakable enchantment—choose your favorite weapon wisely!) and Dark Nether Stars!",
-				"2. Perform Occultism's top-tier Marid ritual to bind a Marid Master Miner for your Dimensional Mineshaft!"
+				"Channel Forbidden \\& Arcanus's top Hephaestus Forge rituals.",
+				"",
+				"1. Gather Stellarite Pieces (mine Stella Arcanum carefully or blast-protect around it) and craft Dark Matter.",
+				"",
+				"2. Upgrade your Hephaestus Forge with Darkstone Pedestals, Aureal, Souls, Blood, and XP to forge a Dark Nether Star (required for your Magic IV Seal and Convergence Catalyst) and an Eternal Stella (single-use unbreakable upgrade)."
 			]
 			tasks: [
 				{
 					id: "7D3C1FB1559A9AFD"
 					type: "item"
-					item: "forbidden_arcanus:eternal_stella"
+					item: "forbidden_arcanus:stellarite_piece"
+					count: 2L
 				}
 				{
 					id: "08422BCD2C9A7104"
 					type: "item"
-					item: "occultism:miner_marid_master"
+					item: "forbidden_arcanus:dark_nether_star"
+				}
+				{
+					id: "196845B39DAC4ABD"
+					type: "item"
+					item: "forbidden_arcanus:eternal_stella"
 				}
 			]
 			rewards: [
@@ -446,6 +682,48 @@
 				{
 					id: "1AA89CED68E9FE0B"
 					type: "xp"
+					xp: 480
+				}
+			]
+		}
+		{
+			id: "3D4A269A5B72789C"
+			title: "Magic IV: Afrit Essence \\& Marid Miner"
+			subtitle: "Summon an Afrit and bind a Marid Master Miner"
+			x: 9.6d
+			y: 4.2d
+			shape: "rsquare"
+			icon: "occultism:miner_marid_master"
+			dependencies: ["06FEA6F90339D01D"]
+			description: [
+				"Complete Occultism's top-tier spirit rituals.",
+				"",
+				"1. Perform the Unbound Afrit summoning ritual to obtain Afrit Essence (required for Red Chalk and your Archmage Astral Seal).",
+				"",
+				"2. Draw the Marid pentacle to bind a Marid Master Miner for your Dimensional Mineshaft, harvesting rare End and Overworld ores passively."
+			]
+			tasks: [
+				{
+					id: "2E96CB0742C49D3D"
+					type: "item"
+					item: "occultism:afrit_essence"
+				}
+				{
+					id: "57F22C3555F7A9F9"
+					type: "item"
+					item: "occultism:miner_marid_master"
+				}
+			]
+			rewards: [
+				{
+					id: "5D9E9E8742685B4B"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 20
+				}
+				{
+					id: "261C41A8A3956148"
+					type: "xp"
 					xp: 500
 				}
 			]
@@ -453,17 +731,19 @@
 		{
 			id: "7D863EA745EA47DE"
 			title: "Magic IV Mastery: Archmage Astral Seal"
-			subtitle: "Imbue the Archmage Astral Seal -> Unlock Magic IV!"
-			x: 11.5d
+			subtitle: "Imbue the Archmage Astral Seal to unlock Magic IV mastery"
+			x: 12.0d
 			y: 4.2d
 			shape: "diamond"
 			size: 1.25d
 			icon: "synota:magic_proof_t4"
 			dependencies: ["3D4A269A5B72789C"]
 			description: [
-				"Forge your pinnacle Tier 4 Magic Proof: the Archmage Astral Seal!",
+				"Forge your pinnacle Tier 4 Magic proof: the Archmage Astral Seal.",
 				"",
-				"Claiming this unlocks personal stage Magic IV: Gaia \\& Hephaestus Mastery—qualifying you to unlock Tier 5: Magitech Convergence and serving as the Arcana Pillar of the Convergence Catalyst!"
+				"Ingredients (check JEI): Gaia Spirit Ingot, Dark Nether Star, Gaia Spirits (life_essence), Stellarite Piece, Arcane Ingot, and Afrit Essence.",
+				"",
+				"Claiming this unlocks personal stage Magic IV: Gaia \\& Hephaestus Mastery, qualifying you for Tier 5 and serving as the Arcana Pillar of the Convergence Catalyst."
 			]
 			tasks: [
 				{
@@ -503,15 +783,15 @@
 		{
 			id: "31A114F6C7C7C44E"
 			title: "Dragonskin Spell Book (Optional)"
-			subtitle: "Bind Dragon's power for +Ender Spell Power \\& 12 slots"
-			x: 5.5d
+			subtitle: "Bind Dragon power for 12 slots and boosted Ender magic"
+			x: 4.8d
 			y: 6.0d
 			shape: "rsquare"
 			optional: true
 			icon: "irons_spellbooks:dragonskin_spell_book"
 			dependencies: ["4774DA6071CF4C67"]
 			description: [
-				"Collect Dragonskin from the Ender Dragon to craft the Dragonskin Spell Book—12 spell slots, +200 Max Mana \\& boosted Ender Magic power!"
+				"Collect Dragonskin from the Ender Dragon to craft the Dragonskin Spell Book for 12 spell slots, +200 Max Mana, and stronger Ender spells."
 			]
 			tasks: [
 				{
@@ -535,52 +815,18 @@
 			]
 		}
 		{
-			id: "06FEA6F90339D01D"
-			title: "Forbidden \\& Arcanus: Dark Nether Star (Optional)"
-			subtitle: "Corrupt a Nether Star for Tier 4-5 Archmage relics"
-			x: 8.5d
-			y: 6.0d
-			shape: "rsquare"
-			optional: true
-			icon: "forbidden_arcanus:dark_nether_star"
-			dependencies: ["3D4A269A5B72789C"]
-			description: [
-				"Channel Corrupti Dust \\& high-tier Hephaestus energy into a Dark Nether Star to craft Tyr Armor \\& endgame convergence catalysts!"
-			]
-			tasks: [
-				{
-					id: "1F716BFB8EFC92DE"
-					type: "item"
-					item: "forbidden_arcanus:dark_nether_star"
-				}
-			]
-			rewards: [
-				{
-					id: "1D1CD763BFFB9BAC"
-					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 15
-				}
-				{
-					id: "7142F6D5D13F5C36"
-					type: "xp"
-					xp: 400
-				}
-			]
-		}
-		{
 			id: "69F676D8F8B58D12"
 			title: "Enter the Nullscape End"
-			subtitle: "Step into the Void \\& defeat the Ender Dragon"
-			x: 2.5d
+			subtitle: "Step into the Void and defeat the Ender Dragon"
+			x: 2.4d
 			y: 0.0d
 			shape: "rsquare"
 			icon: "minecraft:dragon_head"
 			dependencies: ["7623BF98DF795424"]
 			description: [
-				"Light your End Portal and enter the shattered, vertical vistas of the Nullscape End!",
+				"Light your End Portal and step into the vertical islands of the Nullscape End.",
 				"",
-				"Slay the Ender Dragon to open outer End gateways (and claim Dragonskin, Shulker Shells, End Onyx, Cosmic \\& Profaned ores!)."
+				"Defeat the Ender Dragon to open outer End gateways and gather Dragonskin, Shulker Shells, End Stone, and Void ores."
 			]
 			tasks: [
 				{
@@ -595,7 +841,7 @@
 					type: "kill"
 					entity: "minecraft:ender_dragon"
 					value: 1L
-					title: "Slay the Ender Dragon"
+					title: "Defeat the Ender Dragon"
 					icon: "minecraft:dragon_head"
 				}
 			]
@@ -614,92 +860,18 @@
 			]
 		}
 		{
-			id: "1F3A22A599900612"
-			title: "Terramity: Void Alloys \\& Wizards (Optional)"
-			subtitle: "Forge Void/Nyxium/Exodium gear \\& challenge Shadow Wizards"
-			x: 2.5d
-			y: -2.0d
-			shape: "rsquare"
-			optional: true
-			icon: "terramity:void_alloy"
-			dependencies: ["69F676D8F8B58D12"]
-			description: [
-				"End Onyx, End Iridium, Cosmic \\& Profaned ores are now unlocked! Forge Void Alloy, Nyxium, Reverium \\& Exodium gear, unlock the Ocarina of Power \\& Antimatter Rifle, and test your build against Gundalf, Merlin \\& Circe!"
-			]
-			tasks: [
-				{
-					id: "7DF282D9FEDEF0AB"
-					type: "item"
-					item: "terramity:void_alloy"
-					count: 4L
-				}
-				{
-					id: "6A812A9EE89BAEDB"
-					type: "item"
-					item: "terramity:exodium_superalloy"
-					count: 2L
-				}
-			]
-			rewards: [
-				{
-					id: "364BD6DC28477056"
-					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 15
-				}
-				{
-					id: "630DD630066A3CA1"
-					type: "xp"
-					xp: 450
-				}
-			]
-		}
-		{
-			id: "469CF05103A2C5AA"
-			title: "Skarrier Mobs: Endorah of the Void (Optional)"
-			subtitle: "Vanquish Endorah \\& forge Tyrant Armor"
-			x: 2.5d
-			y: 2.0d
-			shape: "rsquare"
-			optional: true
-			icon: "skarrier_mobs:tyrant_scale"
-			dependencies: ["69F676D8F8B58D12"]
-			description: [
-				"Track down Skarrier Mobs' massive End titan Endorah! Collect Tyrant Scales to forge Tier 4 Tyrant Armor—and claim Endorah's 10 Gold + Demonic Ascension Combat Manual drop!"
-			]
-			tasks: [
-				{
-					id: "04D0D5668FD98AAA"
-					type: "item"
-					item: "skarrier_mobs:tyrant_scale"
-					count: 2L
-				}
-			]
-			rewards: [
-				{
-					id: "31E5DD6C90916C03"
-					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 15
-				}
-				{
-					id: "22905A3A147836A9"
-					type: "xp"
-					xp: 450
-				}
-			]
-		}
-		{
 			id: "51B37541FB230656"
 			title: "Guardian: Ender Guardian"
 			subtitle: "Track Ruined Citadel with Eye of Void"
-			x: 5.5d
+			x: 5.6d
 			y: -2.4d
 			shape: "rsquare"
 			icon: "cataclysm:void_eye"
 			dependencies: ["69F676D8F8B58D12"]
 			description: [
-				"Throw an Eye of Void in the outer End islands to locate the Ruined Citadel and challenge the Ender Guardian! (Drops Void Guardian Trophy, 15 Gold \\& Ender Step Manual!)"
+				"Throw an Eye of Void in the outer End islands to locate the Ruined Citadel and defeat the Ender Guardian.",
+				"",
+				"Drops a Void Guardian Trophy, 15 Gold, and the Ender Step manual."
 			]
 			tasks: [
 				{
@@ -707,7 +879,7 @@
 					type: "kill"
 					entity: "cataclysm:ender_guardian"
 					value: 1L
-					title: "Slay the Ender Guardian"
+					title: "Defeat the Ender Guardian"
 					icon: "cataclysm:void_eye"
 				}
 			]
@@ -729,13 +901,15 @@
 			id: "5CF4858D37996A91"
 			title: "Guardian: The Harbinger"
 			subtitle: "Track Ancient Factory with Eye of Mech"
-			x: 5.5d
+			x: 5.6d
 			y: -1.2d
 			shape: "rsquare"
 			icon: "cataclysm:mech_eye"
 			dependencies: ["69F676D8F8B58D12"]
 			description: [
-				"Throw an Eye of Mech underground to locate the Ancient Factory \\& wake The Harbinger with a Nether Star! (Drops Void Guardian Trophy, 15 Gold \\& Orbital Beam Manual!)"
+				"Throw an Eye of Mech underground to locate the Ancient Factory, then awaken The Harbinger with a Nether Star.",
+				"",
+				"Drops a Void Guardian Trophy, 15 Gold, and the Orbital Beam manual."
 			]
 			tasks: [
 				{
@@ -743,7 +917,7 @@
 					type: "kill"
 					entity: "cataclysm:the_harbinger"
 					value: 1L
-					title: "Slay The Harbinger"
+					title: "Defeat The Harbinger"
 					icon: "cataclysm:mech_eye"
 				}
 			]
@@ -765,13 +939,15 @@
 			id: "1F1E6FFAFEED2D1B"
 			title: "Guardian: The Leviathan"
 			subtitle: "Track Sunken City with Eye of Abyss"
-			x: 5.5d
+			x: 5.6d
 			y: 0.0d
 			shape: "rsquare"
 			icon: "cataclysm:abyss_eye"
 			dependencies: ["69F676D8F8B58D12"]
 			description: [
-				"Throw an Eye of Abyss in deep oceans to find the Sunken City \\& summon The Leviathan at the Altar of Abyss! (Drops Void Guardian Trophy, 15 Gold \\& Charybdis Manual!)"
+				"Throw an Eye of Abyss in deep oceans to find the Sunken City and summon The Leviathan at the Altar of Abyss.",
+				"",
+				"Drops a Void Guardian Trophy, 15 Gold, and the Charybdis manual."
 			]
 			tasks: [
 				{
@@ -779,7 +955,7 @@
 					type: "kill"
 					entity: "cataclysm:the_leviathan"
 					value: 1L
-					title: "Slay The Leviathan"
+					title: "Defeat The Leviathan"
 					icon: "cataclysm:abyss_eye"
 				}
 			]
@@ -801,13 +977,15 @@
 			id: "3FB84BC802F6CF7C"
 			title: "Guardian: Ancient Remnant"
 			subtitle: "Track Cursed Pyramid with Eye of Desert"
-			x: 5.5d
+			x: 5.6d
 			y: 1.2d
 			shape: "rsquare"
 			icon: "cataclysm:desert_eye"
 			dependencies: ["69F676D8F8B58D12"]
 			description: [
-				"Throw an Eye of Desert to locate the Cursed Pyramid \\& awaken the Ancient Remnant with a Necklace of the Desert! (Drops Void Guardian Trophy, 15 Gold \\& Avatar of Might Manual!)"
+				"Throw an Eye of Desert to locate the Cursed Pyramid and awaken the Ancient Remnant with a Necklace of the Desert.",
+				"",
+				"Drops a Void Guardian Trophy, 15 Gold, and the Avatar of Might manual."
 			]
 			tasks: [
 				{
@@ -815,7 +993,7 @@
 					type: "kill"
 					entity: "cataclysm:ancient_remnant"
 					value: 1L
-					title: "Slay the Ancient Remnant"
+					title: "Defeat the Ancient Remnant"
 					icon: "cataclysm:desert_eye"
 				}
 			]
@@ -837,13 +1015,15 @@
 			id: "74A846FA73B4C3E0"
 			title: "Guardian: Maledictus"
 			subtitle: "Track Frosted Prison with Eye of Curse"
-			x: 5.5d
+			x: 5.6d
 			y: 2.4d
 			shape: "rsquare"
 			icon: "cataclysm:cursed_eye"
 			dependencies: ["69F676D8F8B58D12"]
 			description: [
-				"Throw an Eye of Curse in snowy biomes to locate the Frosted Prison \\& duel Maledictus! (Drops Void Guardian Trophy, 15 Gold \\& Soul Protection Manual!)"
+				"Throw an Eye of Curse in snowy biomes to locate the Frosted Prison and duel Maledictus.",
+				"",
+				"Drops a Void Guardian Trophy, 15 Gold, and the Soul Protection manual."
 			]
 			tasks: [
 				{
@@ -851,7 +1031,7 @@
 					type: "kill"
 					entity: "cataclysm:maledictus"
 					value: 1L
-					title: "Slay Maledictus"
+					title: "Defeat Maledictus"
 					icon: "cataclysm:cursed_eye"
 				}
 			]
@@ -873,14 +1053,14 @@
 			id: "0E8D883007DBBDA5"
 			title: "Bonus Guardian: Scylla (Optional)"
 			subtitle: "Track Acropolis with Eye of Storm"
-			x: 8.5d
+			x: 8.6d
 			y: 2.4d
 			shape: "rsquare"
 			optional: true
 			icon: "cataclysm:storm_eye"
 			dependencies: ["69F676D8F8B58D12"]
 			description: [
-				"Bonus Cataclysm Titan! Throw an Eye of Storm over oceans to find the Acropolis \\& battle Scylla for Ceraunus, Astrape, a Void Guardian Trophy, 18 Gold \\& Wrathful Lighting Manual!"
+				"Throw an Eye of Storm over oceans to find the Acropolis and battle Scylla for Ceraunus, Astrape, a Void Guardian Trophy, 18 Gold, and the Wrathful Lighting manual."
 			]
 			tasks: [
 				{
@@ -888,7 +1068,7 @@
 					type: "kill"
 					entity: "cataclysm:scylla"
 					value: 1L
-					title: "Slay Scylla"
+					title: "Defeat Scylla"
 					icon: "cataclysm:storm_eye"
 				}
 			]
@@ -908,9 +1088,9 @@
 		}
 		{
 			id: "191C2088CBE31111"
-			title: "2+ Void Guardians Defeated"
-			subtitle: "Slay ANY 2 Cataclysm Guardians to prove Void Mastery"
-			x: 8.5d
+			title: "Two Void Guardians Defeated"
+			subtitle: "Defeat any 2 Cataclysm Guardians to prove Void Mastery"
+			x: 8.6d
 			y: 0.0d
 			shape: "diamond"
 			size: 1.00d
@@ -918,13 +1098,13 @@
 			dependencies: ["51B37541FB230656", "5CF4858D37996A91", "1F1E6FFAFEED2D1B", "3FB84BC802F6CF7C", "74A846FA73B4C3E0", "0E8D883007DBBDA5"]
 			min_required_dependencies: 2
 			description: [
-				"Defeat ANY 2 Tier 4 Cataclysm Guardians above, then check this off alongside your Tech IV or Magic IV Proof to unlock the Tier 4 Boss Gate!"
+				"Defeat any 2 Tier 4 Cataclysm Guardians, then check this off alongside your Tech IV or Magic IV mastery to unlock the Tier 4 Gate."
 			]
 			tasks: [
 				{
 					id: "4BCB9A059E4E0B67"
 					type: "checkmark"
-					title: "Confirm 2+ Tier 4 Guardians Slain"
+					title: "Confirm 2+ Tier 4 Guardians defeated"
 				}
 			]
 			rewards: [
@@ -938,8 +1118,8 @@
 		{
 			id: "434E744FF63A3893"
 			title: "Tier 4 Branch Mastery Verified"
-			subtitle: "Complete Tech IV Mastery OR Magic IV Mastery"
-			x: 11.5d
+			subtitle: "Complete Tech IV Mastery or Magic IV Mastery"
+			x: 12.0d
 			y: -1.8d
 			shape: "diamond"
 			size: 1.00d
@@ -947,13 +1127,13 @@
 			dependencies: ["5920E851F7590D18", "7D863EA745EA47DE"]
 			min_required_dependencies: 1
 			description: [
-				"Complete EITHER Tech IV Mastery (Quantum Singularity Seal) OR Magic IV Mastery (Archmage Astral Seal) to qualify for Tier 5: Magitech Convergence!"
+				"Complete either Tech IV Mastery (Quantum Singularity Seal) or Magic IV Mastery (Archmage Astral Seal) to qualify for Tier 5: Magitech Convergence."
 			]
 			tasks: [
 				{
 					id: "69877D161865C57B"
 					type: "checkmark"
-					title: "Confirm Tech IV OR Magic IV Mastery Unlocked"
+					title: "Confirm Tech IV or Magic IV mastery"
 				}
 			]
 			rewards: [
@@ -966,18 +1146,18 @@
 		}
 		{
 			id: "525645310864FF4C"
-			title: "Tier 4 Gate: Enter Magitech Convergence"
-			subtitle: "Submit 2 Void Guardian Trophies + T4 Proof -> Tier 5 \\& +1 Curios!"
-			x: 13.8d
+			title: "Tier 4 Gate: Magitech Convergence"
+			subtitle: "Submit 2 Void Guardian Trophies + T4 Proof for Tier 5 \\& +1 Curios"
+			x: 14.4d
 			y: 0.0d
 			shape: "octagon"
 			size: 1.60d
 			icon: "synota:void_guardian_trophy"
 			dependencies: ["191C2088CBE31111", "434E744FF63A3893"]
 			description: [
-				"Present 2 Soulbound Void Guardian Trophies alongside Tech IV or Magic IV Mastery to unlock the final chapter: Tier 5 — Magitech Convergence!",
+				"Present 2 Soulbound Void Guardian Trophies alongside Tech IV or Magic IV mastery to unlock Tier 5: Magitech Convergence.",
 				"",
-				"Unlocks Tier 5 for your entire FTB Team, grants your final +1 permanent Curios Charm Slot (personal/idempotent), 2 Grand Mastery Tomes \\& 1 Platinum Coin!"
+				"Unlocks Tier 5 for your entire FTB Team, grants your final +1 permanent Curios Charm Slot, 2 Grand Mastery Tomes, and 1 Platinum Coin."
 			]
 			tasks: [
 				{
