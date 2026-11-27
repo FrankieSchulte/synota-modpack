@@ -15,6 +15,13 @@
     { "id": "forbidden_arcanus:arcane_crystal_ore", "required": false },
     { "id": "forbidden_arcanus:deepslate_arcane_crystal_ore", "required": false },
     { "id": "forbidden_arcanus:xpetrified_ore", "required": false },
-    { "id": "forbidden_arcanus:stella_arcanum", "required": false }
+    { "id": "forbidden_arcanus:stella_arcanum", "required": false },
+    { "id": "terramity:deepslate_iridium_ore", "required": false },
+    { "id": "terramity:nether_ruby_ore", "required": false },
+    { "id": "terramity:igneo_ruby_ore", "required": false },
+    { "id": "terramity:nether_iridium_ore", "required": false },
+    { "id": "terramity:daemonium_ore", "required": false },
+    { "id": "skarrier_mobs:wrong_deepslate_ore_invulnerite", "required": false },
+    { "id": "skarrier_mobs:tangled_wrong_deepslate_ore_invulnerite", "required": false }
   ]
 }

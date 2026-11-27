@@ -65,6 +65,24 @@ public final class StructureDiscoveryHandler {
         EXACT_LANDMARKS.put("incendium:pipeline", new LandmarkMeta("Nether Pipeline", "Incendium · Industrial Ruins", 3));
         EXACT_LANDMARKS.put("incendium:reactor", new LandmarkMeta("Nether Reactor", "Incendium · Molten Core", 3));
 
+        // Terramity Major Dungeons & Boss Citadels (Tiers II–III)
+        EXACT_LANDMARKS.put("terramity:court_of_gnomes", new LandmarkMeta("Court of Gnomes", "Terramity · Gnome King's Domain", 2));
+        EXACT_LANDMARKS.put("terramity:trial_spire", new LandmarkMeta("Trial Spire", "Terramity · Trial Guardian's Tower", 3));
+        EXACT_LANDMARKS.put("terramity:chthonic_cathedral", new LandmarkMeta("Chthonic Cathedral", "Terramity · Shadow Sanctum", 3));
+        EXACT_LANDMARKS.put("terramity:chthonic_dungeon", new LandmarkMeta("Chthonic Dungeon", "Terramity · Subterranean Vault", 3));
+        EXACT_LANDMARKS.put("terramity:chthonian_breach", new LandmarkMeta("Chthonian Breach", "Terramity · Abyssal Rift", 3));
+        EXACT_LANDMARKS.put("terramity:infested_laboratory", new LandmarkMeta("Infested Laboratory", "Terramity · Overgrown Complex", 2));
+        EXACT_LANDMARKS.put("terramity:overgrown_facility", new LandmarkMeta("Overgrown Facility", "Terramity · Forgotten Ruins", 2));
+        EXACT_LANDMARKS.put("terramity:mausoleum", new LandmarkMeta("Ancient Mausoleum", "Terramity · Cursed Crypt", 2));
+        EXACT_LANDMARKS.put("terramity:subterranean_shrine", new LandmarkMeta("Subterranean Shrine", "Terramity · Deep Sanctum", 2));
+        EXACT_LANDMARKS.put("terramity:sword_shrine", new LandmarkMeta("Sword Shrine", "Terramity · Relic Monument", 2));
+        EXACT_LANDMARKS.put("terramity:prismatic_pond", new LandmarkMeta("Prismatic Pond", "Terramity · Iridescent Spring", 2));
+        EXACT_LANDMARKS.put("terramity:fairy_fountain", new LandmarkMeta("Fairy Fountain", "Terramity · Arcane Spring", 2));
+
+        // Skarrier Mobs Major Boss Lairs (Tiers II–III)
+        EXACT_LANDMARKS.put("skarrier_mobs:tunnel_gore_lair_x", new LandmarkMeta("Tunnel Gore Lair", "Skarrier Mobs · Predator Den", 3));
+        EXACT_LANDMARKS.put("skarrier_mobs:stone_golem_circle", new LandmarkMeta("Stone Golem Circle", "Skarrier Mobs · Ancient Monolith Ring", 2));
+
         // Iconic Vanilla & YUNG's Landmarks
         EXACT_LANDMARKS.put("minecraft:ancient_city", new LandmarkMeta("Ancient City", "Deep Dark · Sculk Ruins", 2));
         EXACT_LANDMARKS.put("minecraft:stronghold", new LandmarkMeta("Ancient Stronghold", "End Portal Vault", 4));

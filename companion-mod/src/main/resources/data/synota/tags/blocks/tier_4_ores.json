@@ -6,6 +6,12 @@
     { "id": "mekanism:uranium_ore", "required": false },
     { "id": "mekanism:deepslate_uranium_ore", "required": false },
     { "id": "mekanism:fluorite_ore", "required": false },
-    { "id": "mekanism:deepslate_fluorite_ore", "required": false }
+    { "id": "mekanism:deepslate_fluorite_ore", "required": false },
+    { "id": "terramity:end_onyx_ore", "required": false },
+    { "id": "terramity:end_iridium_ore", "required": false },
+    { "id": "terramity:cosmic_ore", "required": false },
+    { "id": "terramity:profaned_ore", "required": false },
+    { "id": "terramity:bedrock_black_matter_ore", "required": false },
+    { "id": "terramity:decayed_black_matter_ore", "required": false }
   ]
 }
