@@ -1,0 +1,13 @@
+# ScrubNub Synota's Suite — Distant Horizons Defaults
+# Disabled by default so lower-end PCs incur zero CPU/RAM/GPU overhead.
+# Mid/high-end players can flip LOD rendering ON in 1 click via:
+#   Options -> Distant Horizons button (next to FOV) -> Enable Rendering = True
+
+[client.advanced.graphics]
+enableRendering = false
+
+[client.advanced.graphics.quality]
+lodChunkRenderDistanceRadius = 128
+
+[client.advanced.worldGenerator]
+enableDistantGeneration = false

@@ -1,0 +1,13 @@
+name = "Weather Glass"
+filename = "weatherglass-0.6.2-1.20.1-forge.jar"
+side = "client"
+
+[download]
+hash-format = "sha1"
+hash = "c0190b0fc144b53caedbad185caa5be43aacbc70"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9613287
+project-id = 1757481

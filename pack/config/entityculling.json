@@ -1,0 +1,46 @@
+{
+  "configVersion": 7,
+  "renderNametagsThroughWalls": true,
+  "blockEntityWhitelist": [
+    "minecraft:beacon",
+    "waystones:waystone",
+    "waystones:mossy_waystone",
+    "waystones:sandy_waystone",
+    "tconstruct:smeltery_controller",
+    "tconstruct:foundry_controller"
+  ],
+  "entityWhitelist": [
+    "minecraft:ender_dragon",
+    "minecraft:wither",
+    "minecraft:warden",
+    "minecraft:boat",
+    "minecraft:chest_boat",
+    "mowziesmobs:ferrous_wroughtnaut",
+    "mowziesmobs:frostmaw",
+    "mowziesmobs:umvuthi",
+    "bosses_of_mass_destruction:void_blossom",
+    "bosses_of_mass_destruction:lich",
+    "bosses_of_mass_destruction:gauntlet",
+    "bosses_of_mass_destruction:obsidilith"
+  ],
+  "tickCullingWhitelist": [
+    "minecraft:boat",
+    "minecraft:chest_boat",
+    "mowziesmobs:ferrous_wroughtnaut",
+    "mowziesmobs:frostmaw",
+    "mowziesmobs:umvuthi",
+    "bosses_of_mass_destruction:void_blossom",
+    "bosses_of_mass_destruction:lich",
+    "bosses_of_mass_destruction:gauntlet",
+    "bosses_of_mass_destruction:obsidilith"
+  ],
+  "tracingDistance": 128,
+  "debugMode": false,
+  "sleepDelay": 10,
+  "hitboxLimit": 50,
+  "skipMarkerArmorStands": true,
+  "tickCulling": true,
+  "disableF3": false,
+  "skipEntityCulling": false,
+  "skipBlockEntityCulling": false
+}
