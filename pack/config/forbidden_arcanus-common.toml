@@ -1,0 +1,22 @@
+# ScrubNub Synota's Suite — Forbidden & Arcanus Common Config
+# Prevents Stella Arcanum block griefing, balances Orb of Temporary Flight, and makes Eternal Stella a precious single-use investment.
+
+[aureal]
+	[aureal.corruption]
+		natural_decreasement = true
+		natural_decreasement_time = 4000
+
+[blocks]
+	[blocks.stella_arcanum]
+		explode = true
+		block_damage = false
+		explosion_radius = 3
+
+[items]
+	[items.orb_of_temporary_flight]
+		# 2 minutes (2400 ticks) instead of 5 minutes so temporary flight does not trivialize dungeons
+		time = 2400
+
+	[items.eternal_stella]
+		# Single-use late-game investment (default 3)
+		uses = 1

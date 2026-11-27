@@ -1,0 +1,5 @@
+# ScrubNub Synota's Suite — Occultism Server Defaults
+# Slightly snappier ritual duration for 4-6 player co-op pacing.
+
+[rituals]
+	ritualDurationMultiplier = 0.85

@@ -1,0 +1,71 @@
+# Configuration File
+# ScrubNub Synota's Suite — Curated & Strict Enigmatic Legacy Balance Profile
+# Preserves synota_core death stakes, Farmer's Delight / Spice of Life food pillar,
+# and Tier 3-5 progression by disabling spawn gifts, death bypasses, and OP flight/invincibility items.
+
+@CONFIG_VERSION: 2.2
+
+"Accessibility Options" {
+    # Prevent unnamed LootJS/modpack loot pool crash traps
+    B:CrashOnUnnamedPool=false
+    # Disable random early dungeon chest injection of Enigmatic Legacy relics
+    B:CustomDungeonLootEnabled=false
+
+    # Disable death-stakes & gravestone bypasses (conflicts with synota_core + Corpse + PlayerRevive)
+    B:EnigmaticAmuletEnabled=false
+    B:AmuletofAscensionEnabled=false
+    B:DeceptionAmuletEnabled=false
+    B:ScrollofPostmortalRecallEnabled=false
+
+    # Disable creative-flight, teleport-skip, and food-pillar-breaking items
+    B:GiftoftheHeavenEnabled=false
+    B:GraceoftheCreatorEnabled=false
+    B:ExtradimensionalEyeEnabled=false
+    B:ForbiddenFruitEnabled=false
+
+    # Disable OP endgame invincibility / curse-cheese / bedrock-tier items
+    B:NonEuclideanCubeEnabled=false
+    B:TheBurdenofDesolationEnabled=false
+    B:TheInfinitumEnabled=false
+    B:AstralBreakerEnabled=false
+    B:EtheriumArmorEnabled=false
+    B:EtheriumPickaxeEnabled=false
+    B:EtheriumWaraxeEnabled=false
+    B:EtheriumShovelEnabled=false
+    B:EtheriumBroadswordEnabled=false
+    B:EtheriumScytheEnabled=false
+
+    # Keep Ring of the Seven Curses enabled as an opt-in Tier 3 craft (spawn grant stripped in 05_compat_enigmatic_legacy.js)
+    B:RingoftheSevenCursesEnabled=true
+    B:TheAcknowledgmentEnabled=true
+}
+
+"Generic Config" {
+    # Disable Soul Crystal max-HP permadeath / death-hook overlap with synota_core death stakes
+    I:SoulCrystalsMode=0
+    I:MaxSoulCrystalLoss=0
+}
+
+"Balance Options" {
+    # Belt-and-suspenders: never summon Extradimensional Vessel on death
+    B:EnigmaticAmuletVesselEnabled=false
+
+    # Keep Scroll of a Thousand Curses meaningful without runaway damage scaling
+    I:CursedScrollDamageBoost=2
+    I:CursedScrollMiningBoost=4
+    I:CursedScrollRegenBoost=2
+}
+
+"The Seven Curses" {
+    # Opt-in only: never auto-equip or force Ring of the Seven Curses on world join or pickup
+    B:CursedRingUltraHardcore=false
+    B:CursedRingAutoEquip=false
+
+    # Protect Productive Bees from Second Curse aggro around player bases
+    B:CursedRingDontTouchMyBees=true
+
+    # Balanced risk/reward multipliers aligned with Synota economy & progression
+    I:CursedRingExperienceBonus=150
+    I:CursedRingFortuneBonus=1
+    I:CursedRingEnchantingBonus=5
+}
