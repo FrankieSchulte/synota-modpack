@@ -112,7 +112,7 @@
 			dependencies: ["24AFAEF6C899FD90", "2352D16971ED1BDA"]
 			description: [
 				"Play-by-Play Magitech Convergence Ritual:",
-				"1. Combine your Quantum Singularity Seal + Archmage Astral Seal (check JEI!) to forge the Soulbound Magitech Convergence Catalyst.",
+				"1. Combine Quantum Singularity Seal + Archmage Astral Seal + Antimatter Pellet + Dark Nether Star + Void Core + Witherite Ingot + Gaia Spirit Ingot (check JEI!) to forge the Soulbound Magitech Convergence Catalyst.",
 				"2. Stand in an open courtyard with your friends and RIGHT-CLICK the Convergence Catalyst to unleash the in-world golden-and-violet Helix, Lightning \\& Prismatic Burst spectacle (/synota convergence)!",
 				"3. Activating the Catalyst unlocks Apex Magitech Convergence (magitech_synergy_apex) without consuming your Catalyst!"
 			]

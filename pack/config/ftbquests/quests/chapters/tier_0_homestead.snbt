@@ -285,7 +285,7 @@
 				"Play-by-Play Shipping Bin Economy:",
 				"1. Craft a Shipping Bin (Copper Ingots + Trapdoor + Planks + Barrel) and place it at your homestead.",
 				"2. Drop Farmer's Delight meals, forged metals, arcane reagents, or monster drops inside—raw infinite blocks like cobble/dirt won't sell, while cooked \\& crafted goods pay big!",
-				"3. At midnight (or when you sleep), the Guild pays out Coins! 100 Copper auto-merges into 1 Silver, 100 Silver into 1 Gold, and 100 Gold into 1 Platinum."
+				"3. At midnight (or when you sleep), the Guild pays out Coins! 100 Copper auto-merges into 1 Silver (100 Silver -> 1 Gold, 100 Gold -> 1 Platinum) on pickup \\& inside your Wallet—while still letting you break down \\& carry >100 coins in your inventory!"
 			]
 			tasks: [
 				{

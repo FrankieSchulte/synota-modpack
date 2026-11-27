@@ -264,7 +264,7 @@
 		{
 			id: "2956986D707B7C00"
 			title: "Buy: Tier IV Catch-Up Charter"
-			subtitle: "15 Gold · Tier 4+ · Gift to late-joining friends"
+			subtitle: "10 Gold · Tier 4+ · Gift to late-joining friends"
 			x: 12.0d
 			y: 0.0d
 			shape: "circle"
@@ -285,7 +285,7 @@
 					id: "480FA367AFA0F105"
 					type: "item"
 					item: "lightmanscurrency:coin_gold"
-					count: 15L
+					count: 10L
 					consume_items: true
 				}
 			]
@@ -441,14 +441,14 @@
 		}
 		{
 			id: "480067255DA24867"
-			title: "Scholarship V: Apex Tomes (x2)"
-			subtitle: "2 Platinum · One-Time · Apex Mastery Bonus"
+			title: "Scholarship V: Apex Tomes (x3)"
+			subtitle: "1 Platinum · One-Time · +6 Combat \\& +3 All Utility"
 			x: 6.0d
 			y: 1.6d
 			shape: "diamond"
 			icon: "synota:skill_tome_major"
 			description: [
-				"One-time Tier 5 Convergence Scholarship granting 2 Grand Frontier Mastery Tomes."
+				"One-time Tier 5 Apex Guild Scholarship granting 3 Grand Frontier Mastery Tomes."
 			]
 			tasks: [
 				{
@@ -462,7 +462,6 @@
 					id: "290A141C9777445E"
 					type: "item"
 					item: "lightmanscurrency:coin_emerald"
-					count: 2L
 					consume_items: true
 				}
 			]
@@ -471,7 +470,7 @@
 					id: "20EF2CEBFD7989E6"
 					type: "item"
 					item: "synota:skill_tome_major"
-					count: 2
+					count: 3
 				}
 			]
 		}
@@ -627,10 +626,81 @@
 			]
 		}
 		{
+			id: "672A4519C548C81E"
+			title: "Buy: Tier IV Bounty Decree"
+			subtitle: "12 Gold · Void \\& Mastery Contracts"
+			x: 13.5d
+			y: 1.6d
+			shape: "circle"
+			icon: "bountiful:decree"
+			can_repeat: true
+			description: [
+				"Guaranteed Tier 4 Bountiful Decree (insert into your Bounty Board for 5-25 Gold contracts!)."
+			]
+			tasks: [
+				{
+					id: "03DB76488C88633B"
+					type: "gamestage"
+					stage: "tier_4_void_mastery"
+					title: "Requires Tier 4: Void \\& Mastery"
+					icon: "synota:nether_lord_trophy"
+				}
+				{
+					id: "56302BCABC68C7ED"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 12L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "05651D325B4122F3"
+					type: "item"
+					item: { id: "bountiful:decree", Count: 1b, tag: { "bountiful:decree_data": "{\"ids\":[\"frontier_void_mastery\"]}" } }
+				}
+			]
+		}
+		{
+			id: "291E52777537CEE7"
+			title: "Buy: Tier V Bounty Decree"
+			subtitle: "1 Platinum · Magitech Convergence Contracts"
+			x: 15.0d
+			y: 1.6d
+			shape: "circle"
+			icon: "bountiful:decree"
+			can_repeat: true
+			description: [
+				"Guaranteed Tier 5 Bountiful Decree (insert into your Bounty Board for 25-75 Gold \\& Platinum contracts!)."
+			]
+			tasks: [
+				{
+					id: "7141ED09AEEB5201"
+					type: "gamestage"
+					stage: "tier_5_convergence"
+					title: "Requires Tier 5: Magitech Convergence"
+					icon: "synota:convergence_catalyst"
+				}
+				{
+					id: "171C5A7C582F5DC4"
+					type: "item"
+					item: "lightmanscurrency:coin_emerald"
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "5F449AB68BE6A5BF"
+					type: "item"
+					item: { id: "bountiful:decree", Count: 1b, tag: { "bountiful:decree_data": "{\"ids\":[\"frontier_convergence\"]}" } }
+				}
+			]
+		}
+		{
 			id: "10EB024C40CD19DE"
 			title: "Buy: Player Commerce Kit"
 			subtitle: "3 Gold · Vending Machine for Co-op Shops"
-			x: 13.5d
+			x: 16.5d
 			y: 1.6d
 			shape: "circle"
 			icon: "lightmanscurrency:vending_machine"
@@ -2445,6 +2515,80 @@
 			]
 		}
 		{
+			id: "3CD04CF163B3AD90"
+			title: "Terramity T3: Hellspec Alloy (x2)"
+			subtitle: "2 Gold · Nether Terramity Alloy"
+			x: 12.0d
+			y: 13.4d
+			shape: "circle"
+			icon: "terramity:hellspec_alloy"
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (2 Gold · Nether Terramity Alloy)"
+			]
+			tasks: [
+				{
+					id: "5A1A205117F02B6A"
+					type: "gamestage"
+					stage: "tier_3_scorched_depths"
+					title: "Requires Tier 3: Scorched Depths"
+					icon: "synota:sun_spirit_trophy"
+				}
+				{
+					id: "40BEF4B28B88DA97"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "0B47E984405C78AF"
+					type: "item"
+					item: "terramity:hellspec_alloy"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "221F82F81DA2F016"
+			title: "Skarrier T3: Deep Alloy Ingots (x4)"
+			subtitle: "2 Gold · Skarrier Deep Metal"
+			x: 13.5d
+			y: 13.4d
+			shape: "circle"
+			icon: "skarrier_mobs:deep_alloy_ingot"
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (2 Gold · Skarrier Deep Metal)"
+			]
+			tasks: [
+				{
+					id: "7573648986C3B226"
+					type: "gamestage"
+					stage: "tier_3_scorched_depths"
+					title: "Requires Tier 3: Scorched Depths"
+					icon: "synota:sun_spirit_trophy"
+				}
+				{
+					id: "5D72184D2AD4B5DF"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "61098E15E2DB529E"
+					type: "item"
+					item: "skarrier_mobs:deep_alloy_ingot"
+					count: 4
+				}
+			]
+		}
+		{
 			id: "76CE396ACCE756A9"
 			title: "Magic T3: Epic Ink (x2)"
 			subtitle: "2 Gold · Iron's Spells Reagent"
@@ -2774,11 +2918,597 @@
 			]
 		}
 		{
+			id: "1C0C01A929865A90"
+			title: "Tech T4: End Steel Ingots (x4)"
+			subtitle: "10 Gold · Ender IO Void Alloy"
+			x: 0.0d
+			y: 16.8d
+			shape: "circle"
+			icon: "enderio:end_steel_ingot"
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (10 Gold · Ender IO Void Alloy)"
+			]
+			tasks: [
+				{
+					id: "1948A97C4D24D61A"
+					type: "gamestage"
+					stage: "tier_4_void_mastery"
+					title: "Requires Tier 4: Void \\& Mastery"
+					icon: "synota:nether_lord_trophy"
+				}
+				{
+					id: "3827F873C89E2A1F"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 10L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "2936569166BE9EB7"
+					type: "item"
+					item: "enderio:end_steel_ingot"
+					count: 4
+				}
+			]
+		}
+		{
+			id: "0BD67DB861273FED"
+			title: "Tech T4: Osmium Ingots (x8)"
+			subtitle: "12 Gold · Mekanism Core Metal"
+			x: 1.5d
+			y: 16.8d
+			shape: "circle"
+			icon: "mekanism:ingot_osmium"
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (12 Gold · Mekanism Core Metal)"
+			]
+			tasks: [
+				{
+					id: "778795F40C57D97D"
+					type: "gamestage"
+					stage: "tier_4_void_mastery"
+					title: "Requires Tier 4: Void \\& Mastery"
+					icon: "synota:nether_lord_trophy"
+				}
+				{
+					id: "22B90FCEEA0EC6D1"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 12L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "7525B126C2F56DFC"
+					type: "item"
+					item: "mekanism:ingot_osmium"
+					count: 8
+				}
+			]
+		}
+		{
+			id: "571914DCD4EA834C"
+			title: "Tech T4: Refined Obsidian (x4)"
+			subtitle: "18 Gold · Mekanism Compressed Alloy"
+			x: 3.0d
+			y: 16.8d
+			shape: "circle"
+			icon: "mekanism:ingot_refined_obsidian"
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (18 Gold · Mekanism Compressed Alloy)"
+			]
+			tasks: [
+				{
+					id: "0A8FE588F642A6BF"
+					type: "gamestage"
+					stage: "tier_4_void_mastery"
+					title: "Requires Tier 4: Void \\& Mastery"
+					icon: "synota:nether_lord_trophy"
+				}
+				{
+					id: "72B662CF5CBB0D95"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 18L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "7E036C7179F738D4"
+					type: "item"
+					item: "mekanism:ingot_refined_obsidian"
+					count: 4
+				}
+			]
+		}
+		{
+			id: "206A36C92DD3E4C3"
+			title: "Tech T4: Atomic Alloys (x4)"
+			subtitle: "24 Gold · Mekanism Pinnacle Alloy"
+			x: 4.5d
+			y: 16.8d
+			shape: "circle"
+			icon: "mekanism:alloy_atomic"
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (24 Gold · Mekanism Pinnacle Alloy)"
+			]
+			tasks: [
+				{
+					id: "3200715B5932299D"
+					type: "gamestage"
+					stage: "tier_4_void_mastery"
+					title: "Requires Tier 4: Void \\& Mastery"
+					icon: "synota:nether_lord_trophy"
+				}
+				{
+					id: "22FAF2D98485A707"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 24L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "7D319DC88EFD26B8"
+					type: "item"
+					item: "mekanism:alloy_atomic"
+					count: 4
+				}
+			]
+		}
+		{
+			id: "7341AA1DAA35FACA"
+			title: "Tech T4: Polonium Pellets (x2)"
+			subtitle: "40 Gold · Mekanism Fission Output"
+			x: 6.0d
+			y: 16.8d
+			shape: "circle"
+			icon: "mekanism:pellet_polonium"
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (40 Gold · Mekanism Fission Output)"
+			]
+			tasks: [
+				{
+					id: "76FD751A699B89DB"
+					type: "gamestage"
+					stage: "tier_4_void_mastery"
+					title: "Requires Tier 4: Void \\& Mastery"
+					icon: "synota:nether_lord_trophy"
+				}
+				{
+					id: "59312DAF5802E74B"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 40L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "0B52A1715226B0C2"
+					type: "item"
+					item: "mekanism:pellet_polonium"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "7F031165C2C7982A"
+			title: "Magic T4: Gaia Spirits (x4)"
+			subtitle: "12 Gold · Botania Gaia Essence"
+			x: 7.5d
+			y: 16.8d
+			shape: "circle"
+			icon: "botania:life_essence"
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (12 Gold · Botania Gaia Essence)"
+			]
+			tasks: [
+				{
+					id: "4699BEBEC20B168E"
+					type: "gamestage"
+					stage: "tier_4_void_mastery"
+					title: "Requires Tier 4: Void \\& Mastery"
+					icon: "synota:nether_lord_trophy"
+				}
+				{
+					id: "58E076709D291F00"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 12L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "0A066E722597DA12"
+					type: "item"
+					item: "botania:life_essence"
+					count: 4
+				}
+			]
+		}
+		{
+			id: "7BF8A76FC82B072A"
+			title: "Magic T4: Gaia Spirit Ingot (x1)"
+			subtitle: "16 Gold · Botania Guardian Catalyst"
+			x: 9.0d
+			y: 16.8d
+			shape: "circle"
+			icon: "botania:gaia_ingot"
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (16 Gold · Botania Guardian Catalyst)"
+			]
+			tasks: [
+				{
+					id: "47BB9808B8EB79F5"
+					type: "gamestage"
+					stage: "tier_4_void_mastery"
+					title: "Requires Tier 4: Void \\& Mastery"
+					icon: "synota:nether_lord_trophy"
+				}
+				{
+					id: "747959A6974F0FA2"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 16L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "1E451A644E34C899"
+					type: "item"
+					item: "botania:gaia_ingot"
+				}
+			]
+		}
+		{
+			id: "07CAECE6C0035A4E"
+			title: "Magic T4: Stellarite Pieces (x2)"
+			subtitle: "12 Gold · Forbidden \\& Arcanus"
+			x: 10.5d
+			y: 16.8d
+			shape: "circle"
+			icon: "forbidden_arcanus:stellarite_piece"
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (12 Gold · Forbidden \\& Arcanus)"
+			]
+			tasks: [
+				{
+					id: "68E768859A9949C9"
+					type: "gamestage"
+					stage: "tier_4_void_mastery"
+					title: "Requires Tier 4: Void \\& Mastery"
+					icon: "synota:nether_lord_trophy"
+				}
+				{
+					id: "5B794B1B8B2684A2"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 12L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "2E6DD35E745041D7"
+					type: "item"
+					item: "forbidden_arcanus:stellarite_piece"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "5DEE491702837C3B"
+			title: "Magic T4: Dark Matter (x2)"
+			subtitle: "20 Gold · Forbidden \\& Arcanus"
+			x: 12.0d
+			y: 16.8d
+			shape: "circle"
+			icon: "forbidden_arcanus:dark_matter"
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (20 Gold · Forbidden \\& Arcanus)"
+			]
+			tasks: [
+				{
+					id: "29B4725841A80323"
+					type: "gamestage"
+					stage: "tier_4_void_mastery"
+					title: "Requires Tier 4: Void \\& Mastery"
+					icon: "synota:nether_lord_trophy"
+				}
+				{
+					id: "2BC6CF465EE7941B"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 20L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "1A92FDF7E4A3757F"
+					type: "item"
+					item: "forbidden_arcanus:dark_matter"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "464FC3B9948C8BAB"
+			title: "Magic T4: Dark Nether Star (x1)"
+			subtitle: "32 Gold · Hephaestus Archmage Relic"
+			x: 13.5d
+			y: 16.8d
+			shape: "circle"
+			icon: "forbidden_arcanus:dark_nether_star"
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (32 Gold · Hephaestus Archmage Relic)"
+			]
+			tasks: [
+				{
+					id: "7F6A0E1E0622FB43"
+					type: "gamestage"
+					stage: "tier_4_void_mastery"
+					title: "Requires Tier 4: Void \\& Mastery"
+					icon: "synota:nether_lord_trophy"
+				}
+				{
+					id: "04440C733AA39676"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 32L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "471D0F6EC1D32A4C"
+					type: "item"
+					item: "forbidden_arcanus:dark_nether_star"
+				}
+			]
+		}
+		{
+			id: "391985149637822D"
+			title: "Terramity T4: Void Alloy (x2)"
+			subtitle: "16 Gold · Void Metallurgy"
+			x: 0.0d
+			y: 18.4d
+			shape: "circle"
+			icon: "terramity:void_alloy"
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (16 Gold · Void Metallurgy)"
+			]
+			tasks: [
+				{
+					id: "067D8C27EDA30BE6"
+					type: "gamestage"
+					stage: "tier_4_void_mastery"
+					title: "Requires Tier 4: Void \\& Mastery"
+					icon: "synota:nether_lord_trophy"
+				}
+				{
+					id: "5F073CE1CBB50865"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 16L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "2E6BA3BB8CE19DB6"
+					type: "item"
+					item: "terramity:void_alloy"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "73C9E7518E815CD8"
+			title: "Terramity T4: Exodium Superalloy (x1)"
+			subtitle: "16 Gold · Endgame Terramity Alloy"
+			x: 1.5d
+			y: 18.4d
+			shape: "circle"
+			icon: "terramity:exodium_superalloy"
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (16 Gold · Endgame Terramity Alloy)"
+			]
+			tasks: [
+				{
+					id: "424C318149DB192B"
+					type: "gamestage"
+					stage: "tier_4_void_mastery"
+					title: "Requires Tier 4: Void \\& Mastery"
+					icon: "synota:nether_lord_trophy"
+				}
+				{
+					id: "253CD997F18355EB"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 16L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "0F26E8AC8673E820"
+					type: "item"
+					item: "terramity:exodium_superalloy"
+				}
+			]
+		}
+		{
+			id: "21A2BE6D56AB698C"
+			title: "Skarrier T4: Ascendant Ingots (x2)"
+			subtitle: "30 Gold · Skarrier Endgame Metal"
+			x: 3.0d
+			y: 18.4d
+			shape: "circle"
+			icon: "skarrier_mobs:ascendant_ingot"
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (30 Gold · Skarrier Endgame Metal)"
+			]
+			tasks: [
+				{
+					id: "320E12713B20D4A6"
+					type: "gamestage"
+					stage: "tier_4_void_mastery"
+					title: "Requires Tier 4: Void \\& Mastery"
+					icon: "synota:nether_lord_trophy"
+				}
+				{
+					id: "0C77329F8170F34D"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 30L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "719FD2C4FBF7A97A"
+					type: "item"
+					item: "skarrier_mobs:ascendant_ingot"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "2F7588058C9EDD01"
+			title: "Cataclysm T4: Witherite Ingot (x1)"
+			subtitle: "25 Gold · Harbinger Boss Metal"
+			x: 4.5d
+			y: 18.4d
+			shape: "circle"
+			icon: "cataclysm:witherite_ingot"
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (25 Gold · Harbinger Boss Metal)"
+			]
+			tasks: [
+				{
+					id: "3A987E2B5DB56F53"
+					type: "gamestage"
+					stage: "tier_4_void_mastery"
+					title: "Requires Tier 4: Void \\& Mastery"
+					icon: "synota:nether_lord_trophy"
+				}
+				{
+					id: "3BEAD5E7EE9D892F"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 25L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "29F2B18E16DD27D4"
+					type: "item"
+					item: "cataclysm:witherite_ingot"
+				}
+			]
+		}
+		{
+			id: "2860EE7FD807E0F7"
+			title: "Cataclysm T4: Cursium Ingot (x1)"
+			subtitle: "25 Gold · Maledictus Boss Metal"
+			x: 6.0d
+			y: 18.4d
+			shape: "circle"
+			icon: "cataclysm:cursium_ingot"
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (25 Gold · Maledictus Boss Metal)"
+			]
+			tasks: [
+				{
+					id: "2F99E44506D2553C"
+					type: "gamestage"
+					stage: "tier_4_void_mastery"
+					title: "Requires Tier 4: Void \\& Mastery"
+					icon: "synota:nether_lord_trophy"
+				}
+				{
+					id: "04DCED412CE8BCFF"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 25L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "0C0174FBF1978847"
+					type: "item"
+					item: "cataclysm:cursium_ingot"
+				}
+			]
+		}
+		{
+			id: "4A0849CCEDEDAFBD"
+			title: "Cataclysm T4: Void Core (x1)"
+			subtitle: "30 Gold · Ender Guardian Relic"
+			x: 7.5d
+			y: 18.4d
+			shape: "circle"
+			icon: "cataclysm:void_core"
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (30 Gold · Ender Guardian Relic)"
+			]
+			tasks: [
+				{
+					id: "6C36FD15190BF7A7"
+					type: "gamestage"
+					stage: "tier_4_void_mastery"
+					title: "Requires Tier 4: Void \\& Mastery"
+					icon: "synota:nether_lord_trophy"
+				}
+				{
+					id: "194639FDB78BC6E4"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 30L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "72BE0A720EDEF790"
+					type: "item"
+					item: "cataclysm:void_core"
+				}
+			]
+		}
+		{
 			id: "7578FD5CF1A89118"
 			title: "Boss Tracker: Ender Guardian"
 			subtitle: "15 Gold · Locate Ruined Citadel"
-			x: 0.0d
-			y: 16.8d
+			x: 9.0d
+			y: 18.4d
 			shape: "circle"
 			icon: "cataclysm:void_eye"
 			can_repeat: true
@@ -2813,8 +3543,8 @@
 			id: "7C670422EB18623D"
 			title: "Boss Tracker: The Harbinger"
 			subtitle: "15 Gold · Locate Ancient Factory"
-			x: 1.5d
-			y: 16.8d
+			x: 10.5d
+			y: 18.4d
 			shape: "circle"
 			icon: "cataclysm:mech_eye"
 			can_repeat: true
@@ -2849,8 +3579,8 @@
 			id: "47F8C3EB0E256D8E"
 			title: "Boss Tracker: The Leviathan"
 			subtitle: "15 Gold · Locate Sunken City"
-			x: 3.0d
-			y: 16.8d
+			x: 12.0d
+			y: 18.4d
 			shape: "circle"
 			icon: "cataclysm:abyss_eye"
 			can_repeat: true
@@ -2885,8 +3615,8 @@
 			id: "2FBD882E6CCCFE72"
 			title: "Boss Tracker: Ancient Remnant"
 			subtitle: "15 Gold · Locate Cursed Pyramid"
-			x: 4.5d
-			y: 16.8d
+			x: 13.5d
+			y: 18.4d
 			shape: "circle"
 			icon: "cataclysm:desert_eye"
 			can_repeat: true
@@ -2921,8 +3651,8 @@
 			id: "2EBBFB3FCBBE868C"
 			title: "Boss Tracker: Maledictus"
 			subtitle: "15 Gold · Locate Frosted Prison"
-			x: 6.0d
-			y: 16.8d
+			x: 15.0d
+			y: 18.4d
 			shape: "circle"
 			icon: "cataclysm:cursed_eye"
 			can_repeat: true
@@ -2956,14 +3686,14 @@
 		{
 			id: "0F5742171674668A"
 			title: "Boss Tracker: Scylla"
-			subtitle: "20 Gold · Locate Acropolis"
-			x: 7.5d
-			y: 16.8d
+			subtitle: "18 Gold · Locate Acropolis"
+			x: 16.5d
+			y: 18.4d
 			shape: "circle"
 			icon: "cataclysm:storm_eye"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (20 Gold · Locate Acropolis)"
+				"Frontier Guild Market trade. (18 Gold · Locate Acropolis)"
 			]
 			tasks: [
 				{
@@ -2977,7 +3707,7 @@
 					id: "0FB1DE61D62C5DE0"
 					type: "item"
 					item: "lightmanscurrency:coin_gold"
-					count: 20L
+					count: 18L
 					consume_items: true
 				}
 			]
@@ -2990,16 +3720,160 @@
 			]
 		}
 		{
-			id: "7F1352AD34940D38"
-			title: "WoM Manual: Ender Step"
-			subtitle: "25 Gold · Void Blink Dodge"
-			x: 9.0d
-			y: 16.8d
+			id: "3B5116A87E842069"
+			title: "Combat Manual: Revelation"
+			subtitle: "20 Gold · Counter-Window Mastery"
+			x: 0.0d
+			y: 20.0d
 			shape: "circle"
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (25 Gold · Void Blink Dodge)"
+				"Frontier Guild Market trade. (20 Gold · Counter-Window Mastery)"
+			]
+			tasks: [
+				{
+					id: "791CA97458BF1F1C"
+					type: "gamestage"
+					stage: "tier_4_void_mastery"
+					title: "Requires Tier 4: Void \\& Mastery"
+					icon: "synota:nether_lord_trophy"
+				}
+				{
+					id: "3C98C6869B614C44"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 20L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "365DE520DFA75368"
+					type: "item"
+					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"epicfight:revelation"} }
+				}
+			]
+		}
+		{
+			id: "223AA1717620855C"
+			title: "Combat Manual: Meteor Slam"
+			subtitle: "20 Gold · Aerial Smash Art"
+			x: 1.5d
+			y: 20.0d
+			shape: "circle"
+			icon: "epicfight:skillbook"
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (20 Gold · Aerial Smash Art)"
+			]
+			tasks: [
+				{
+					id: "23644D32FB403DF1"
+					type: "gamestage"
+					stage: "tier_4_void_mastery"
+					title: "Requires Tier 4: Void \\& Mastery"
+					icon: "synota:nether_lord_trophy"
+				}
+				{
+					id: "107D803216C82FD6"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 20L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "3E6073A678890331"
+					type: "item"
+					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"epicfight:meteor_slam"} }
+				}
+			]
+		}
+		{
+			id: "74D0A2AE79C6B0C2"
+			title: "WoM Manual: Perfect Bulwark"
+			subtitle: "25 Gold · Endgame Guard Art"
+			x: 3.0d
+			y: 20.0d
+			shape: "circle"
+			icon: "epicfight:skillbook"
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (25 Gold · Endgame Guard Art)"
+			]
+			tasks: [
+				{
+					id: "5EBD53F59494289D"
+					type: "gamestage"
+					stage: "tier_4_void_mastery"
+					title: "Requires Tier 4: Void \\& Mastery"
+					icon: "synota:nether_lord_trophy"
+				}
+				{
+					id: "4A9E8A6BD20A8C59"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 25L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "2DD9C96CCAC90DB1"
+					type: "item"
+					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"wom:perfect_bulwark"} }
+				}
+			]
+		}
+		{
+			id: "01B9662F53772794"
+			title: "WoM Manual: Dodge Master"
+			subtitle: "25 Gold · Endgame Evasion Passive"
+			x: 4.5d
+			y: 20.0d
+			shape: "circle"
+			icon: "epicfight:skillbook"
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (25 Gold · Endgame Evasion Passive)"
+			]
+			tasks: [
+				{
+					id: "3FEE973386DFE2EB"
+					type: "gamestage"
+					stage: "tier_4_void_mastery"
+					title: "Requires Tier 4: Void \\& Mastery"
+					icon: "synota:nether_lord_trophy"
+				}
+				{
+					id: "588895FB46EB2242"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 25L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "16C41CCBFBCB0A87"
+					type: "item"
+					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"wom:dodge_master"} }
+				}
+			]
+		}
+		{
+			id: "7F1352AD34940D38"
+			title: "WoM Manual: Ender Step"
+			subtitle: "25 Gold · Void-Blink Dodge"
+			x: 6.0d
+			y: 20.0d
+			shape: "circle"
+			icon: "epicfight:skillbook"
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (25 Gold · Void-Blink Dodge)"
 			]
 			tasks: [
 				{
@@ -3026,16 +3900,88 @@
 			]
 		}
 		{
-			id: "0CCC1004F3F3D3E9"
-			title: "WoM Manual: Soul Protection"
-			subtitle: "30 Gold · Death-Defying Guard"
-			x: 10.5d
-			y: 16.8d
+			id: "6DC692E6543B5E64"
+			title: "WoM Manual: True Berserk"
+			subtitle: "30 Gold · High-Stakes Melee Art"
+			x: 7.5d
+			y: 20.0d
 			shape: "circle"
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (30 Gold · Death-Defying Guard)"
+				"Frontier Guild Market trade. (30 Gold · High-Stakes Melee Art)"
+			]
+			tasks: [
+				{
+					id: "0FB6DEF845293496"
+					type: "gamestage"
+					stage: "tier_4_void_mastery"
+					title: "Requires Tier 4: Void \\& Mastery"
+					icon: "synota:nether_lord_trophy"
+				}
+				{
+					id: "69BF1BD9C2678139"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 30L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "2F920539613C166F"
+					type: "item"
+					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"wom:true_berserk"} }
+				}
+			]
+		}
+		{
+			id: "526A29EF27BB16F9"
+			title: "WoM Manual: Vampirize"
+			subtitle: "30 Gold · Endgame Sustain Passive"
+			x: 9.0d
+			y: 20.0d
+			shape: "circle"
+			icon: "epicfight:skillbook"
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (30 Gold · Endgame Sustain Passive)"
+			]
+			tasks: [
+				{
+					id: "373A43D9BBC43E71"
+					type: "gamestage"
+					stage: "tier_4_void_mastery"
+					title: "Requires Tier 4: Void \\& Mastery"
+					icon: "synota:nether_lord_trophy"
+				}
+				{
+					id: "63727E49E2233D3A"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 30L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "437BE6CFB6834C8A"
+					type: "item"
+					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"wom:vampirize"} }
+				}
+			]
+		}
+		{
+			id: "0CCC1004F3F3D3E9"
+			title: "WoM Manual: Soul Protection"
+			subtitle: "30 Gold · Death-Ward Defensive Art"
+			x: 10.5d
+			y: 20.0d
+			shape: "circle"
+			icon: "epicfight:skillbook"
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (30 Gold · Death-Ward Defensive Art)"
 			]
 			tasks: [
 				{
@@ -3062,66 +4008,208 @@
 			]
 		}
 		{
-			id: "3ECC7EF9D7273754"
-			title: "WoM Manual: Avatar of Might"
-			subtitle: "35 Gold · Titan Combat Passive"
-			x: 12.0d
-			y: 16.8d
+			id: "613CD148174513E0"
+			title: "Endgame RS: Dimension Card"
+			subtitle: "2 Platinum · Cross-Dim Wireless"
+			x: 0.0d
+			y: 21.8d
 			shape: "circle"
-			icon: "epicfight:skillbook"
+			icon: "rsinfinitybooster:dimension_card"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (35 Gold · Titan Combat Passive)"
+				"Frontier Guild Market trade. (2 Platinum · Cross-Dim Wireless)"
 			]
 			tasks: [
 				{
-					id: "792793237D7DC26F"
+					id: "7D1162EB1B338C92"
 					type: "gamestage"
-					stage: "tier_4_void_mastery"
-					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
+					stage: "tier_5_convergence"
+					title: "Requires Tier 5: Magitech Convergence"
+					icon: "synota:convergence_catalyst"
 				}
 				{
-					id: "7A6ABCD7FDD3CA27"
+					id: "1249D3D6DD6BC49C"
 					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 35L
+					item: "lightmanscurrency:coin_emerald"
+					count: 2L
 					consume_items: true
 				}
 			]
 			rewards: [
 				{
-					id: "58FF640DE3E0C5CD"
+					id: "0B6C7E801C3ACBD8"
 					type: "item"
-					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"wom:avatar_of_might"} }
+					item: "rsinfinitybooster:dimension_card"
+				}
+			]
+		}
+		{
+			id: "196796A43EFD56AE"
+			title: "Endgame Magic: Eternal Stella"
+			subtitle: "2 Platinum · Unbreakable Artifact"
+			x: 1.5d
+			y: 21.8d
+			shape: "circle"
+			icon: "forbidden_arcanus:eternal_stella"
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (2 Platinum · Unbreakable Artifact)"
+			]
+			tasks: [
+				{
+					id: "54179AF8D75B295E"
+					type: "gamestage"
+					stage: "tier_5_convergence"
+					title: "Requires Tier 5: Magitech Convergence"
+					icon: "synota:convergence_catalyst"
+				}
+				{
+					id: "059D55C09DA072D9"
+					type: "item"
+					item: "lightmanscurrency:coin_emerald"
+					count: 2L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "6B2706BCEBBF6808"
+					type: "item"
+					item: "forbidden_arcanus:eternal_stella"
+				}
+			]
+		}
+		{
+			id: "597E481619DA35ED"
+			title: "Endgame Tech: Antimatter Pellet (x1)"
+			subtitle: "2 Platinum · Mekanism SPS Output"
+			x: 3.0d
+			y: 21.8d
+			shape: "circle"
+			icon: "mekanism:pellet_antimatter"
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (2 Platinum · Mekanism SPS Output)"
+			]
+			tasks: [
+				{
+					id: "7D6537098CC123BB"
+					type: "gamestage"
+					stage: "tier_5_convergence"
+					title: "Requires Tier 5: Magitech Convergence"
+					icon: "synota:convergence_catalyst"
+				}
+				{
+					id: "5B72A0BB8605030F"
+					type: "item"
+					item: "lightmanscurrency:coin_emerald"
+					count: 2L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "7CB7B3D4E5BF4C59"
+					type: "item"
+					item: "mekanism:pellet_antimatter"
+				}
+			]
+		}
+		{
+			id: "695EBC028F117F41"
+			title: "Endgame Terramity: Black Matter (x2)"
+			subtitle: "1 Platinum · Apex Void Material"
+			x: 4.5d
+			y: 21.8d
+			shape: "circle"
+			icon: "terramity:black_matter"
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (1 Platinum · Apex Void Material)"
+			]
+			tasks: [
+				{
+					id: "6916344D6B4696F1"
+					type: "gamestage"
+					stage: "tier_5_convergence"
+					title: "Requires Tier 5: Magitech Convergence"
+					icon: "synota:convergence_catalyst"
+				}
+				{
+					id: "630C4CD44E5362B8"
+					type: "item"
+					item: "lightmanscurrency:coin_emerald"
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "7F0CE59017EC48B1"
+					type: "item"
+					item: "terramity:black_matter"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "62347A53A8CFAF50"
+			title: "Endgame Terramity: Antiprism (x1)"
+			subtitle: "1 Platinum · Apex Prism Relic"
+			x: 6.0d
+			y: 21.8d
+			shape: "circle"
+			icon: "terramity:antiprism"
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (1 Platinum · Apex Prism Relic)"
+			]
+			tasks: [
+				{
+					id: "48CC4DC39E9D1C75"
+					type: "gamestage"
+					stage: "tier_5_convergence"
+					title: "Requires Tier 5: Magitech Convergence"
+					icon: "synota:convergence_catalyst"
+				}
+				{
+					id: "4E00F10F3B78FB9B"
+					type: "item"
+					item: "lightmanscurrency:coin_emerald"
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "1327274F89D6399F"
+					type: "item"
+					item: "terramity:antiprism"
 				}
 			]
 		}
 		{
 			id: "457A5CFBD69C8774"
-			title: "WoM Manual: Lunar Eclipse"
-			subtitle: "35 Gold · Archmage Combat Art"
-			x: 13.5d
-			y: 16.8d
+			title: "Apex WoM Art: Lunar Eclipse"
+			subtitle: "1 Platinum · Archmage Combat Art"
+			x: 7.5d
+			y: 21.8d
 			shape: "circle"
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (35 Gold · Archmage Combat Art)"
+				"Frontier Guild Market trade. (1 Platinum · Archmage Combat Art)"
 			]
 			tasks: [
 				{
 					id: "2F2E946381382757"
 					type: "gamestage"
-					stage: "tier_4_void_mastery"
-					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
+					stage: "tier_5_convergence"
+					title: "Requires Tier 5: Magitech Convergence"
+					icon: "synota:convergence_catalyst"
 				}
 				{
 					id: "3DC879EE2B619821"
 					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 35L
+					item: "lightmanscurrency:coin_emerald"
 					consume_items: true
 				}
 			]
@@ -3134,247 +4222,27 @@
 			]
 		}
 		{
-			id: "1C0C01A929865A90"
-			title: "Tech T4: End Steel Ingots (x4)"
-			subtitle: "12 Gold · Ender IO Void Alloy"
-			x: 0.0d
-			y: 18.4d
-			shape: "circle"
-			icon: "enderio:end_steel_ingot"
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (12 Gold · Ender IO Void Alloy)"
-			]
-			tasks: [
-				{
-					id: "1948A97C4D24D61A"
-					type: "gamestage"
-					stage: "tier_4_void_mastery"
-					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
-				}
-				{
-					id: "3827F873C89E2A1F"
-					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 12L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "2936569166BE9EB7"
-					type: "item"
-					item: "enderio:end_steel_ingot"
-					count: 4
-				}
-			]
-		}
-		{
-			id: "0984BBA025987F9B"
-			title: "Tech T4: Supreme Machine Frame"
-			subtitle: "30 Gold · Industrial Foregoing Apex"
-			x: 1.5d
-			y: 18.4d
-			shape: "circle"
-			icon: "industrialforegoing:machine_frame_supreme"
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (30 Gold · Industrial Foregoing Apex)"
-			]
-			tasks: [
-				{
-					id: "26E3B788EC479A66"
-					type: "gamestage"
-					stage: "tier_4_void_mastery"
-					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
-				}
-				{
-					id: "45FAC00CD060FAF3"
-					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 30L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "51A8B30FDF670DCC"
-					type: "item"
-					item: "industrialforegoing:machine_frame_supreme"
-				}
-			]
-		}
-		{
-			id: "7F031165C2C7982A"
-			title: "Magic T4: Gaia Spirits (x8)"
-			subtitle: "20 Gold · Botania Essence"
-			x: 3.0d
-			y: 18.4d
-			shape: "circle"
-			icon: "botania:life_essence"
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (20 Gold · Botania Essence)"
-			]
-			tasks: [
-				{
-					id: "4699BEBEC20B168E"
-					type: "gamestage"
-					stage: "tier_4_void_mastery"
-					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
-				}
-				{
-					id: "58E076709D291F00"
-					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 20L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "0A066E722597DA12"
-					type: "item"
-					item: "botania:life_essence"
-					count: 8
-				}
-			]
-		}
-		{
-			id: "464FC3B9948C8BAB"
-			title: "Magic T4: Dark Nether Star"
-			subtitle: "40 Gold · Hephaestus Relic"
-			x: 4.5d
-			y: 18.4d
-			shape: "circle"
-			icon: "forbidden_arcanus:dark_nether_star"
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (40 Gold · Hephaestus Relic)"
-			]
-			tasks: [
-				{
-					id: "7F6A0E1E0622FB43"
-					type: "gamestage"
-					stage: "tier_4_void_mastery"
-					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
-				}
-				{
-					id: "04440C733AA39676"
-					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 40L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "471D0F6EC1D32A4C"
-					type: "item"
-					item: "forbidden_arcanus:dark_nether_star"
-				}
-			]
-		}
-		{
-			id: "391985149637822D"
-			title: "Void T4: Terramity Void Alloy (x4)"
-			subtitle: "20 Gold · Void Metallurgy"
-			x: 6.0d
-			y: 18.4d
-			shape: "circle"
-			icon: "terramity:void_alloy"
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (20 Gold · Void Metallurgy)"
-			]
-			tasks: [
-				{
-					id: "067D8C27EDA30BE6"
-					type: "gamestage"
-					stage: "tier_4_void_mastery"
-					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
-				}
-				{
-					id: "5F073CE1CBB50865"
-					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 20L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "2E6BA3BB8CE19DB6"
-					type: "item"
-					item: "terramity:void_alloy"
-					count: 4
-				}
-			]
-		}
-		{
-			id: "25E5E06F80F8868C"
-			title: "Void T4: Tyrant Scales (x4)"
-			subtitle: "20 Gold · Skarrier Mobs Relic"
-			x: 7.5d
-			y: 18.4d
-			shape: "circle"
-			icon: "skarrier_mobs:tyrant_scale"
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (20 Gold · Skarrier Mobs Relic)"
-			]
-			tasks: [
-				{
-					id: "1A861E0AF84A4A29"
-					type: "gamestage"
-					stage: "tier_4_void_mastery"
-					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
-				}
-				{
-					id: "3D654A3B3E39886A"
-					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 20L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "464055A749EAC036"
-					type: "item"
-					item: "skarrier_mobs:tyrant_scale"
-					count: 4
-				}
-			]
-		}
-		{
-			id: "6DC692E6543B5E64"
-			title: "Apex Manual: True Berserk"
-			subtitle: "1 Platinum · Apex Fury Passive"
+			id: "279CFA647E0A7C84"
+			title: "Apex WoM Art: Solar Arcano"
+			subtitle: "1 Platinum · Solar Combat Art"
 			x: 9.0d
-			y: 18.4d
+			y: 21.8d
 			shape: "circle"
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (1 Platinum · Apex Fury Passive)"
+				"Frontier Guild Market trade. (1 Platinum · Solar Combat Art)"
 			]
 			tasks: [
 				{
-					id: "0FB6DEF845293496"
+					id: "580A29F7775A9AF7"
 					type: "gamestage"
 					stage: "tier_5_convergence"
 					title: "Requires Tier 5: Magitech Convergence"
 					icon: "synota:convergence_catalyst"
 				}
 				{
-					id: "69BF1BD9C2678139"
+					id: "0E891CB523899D43"
 					type: "item"
 					item: "lightmanscurrency:coin_emerald"
 					consume_items: true
@@ -3382,18 +4250,54 @@
 			]
 			rewards: [
 				{
-					id: "2F920539613C166F"
+					id: "375E19ED013EA73A"
 					type: "item"
-					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"wom:true_berserk"} }
+					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"wom:solar_arcano"} }
+				}
+			]
+		}
+		{
+			id: "42881561EA854AD6"
+			title: "Apex WoM Art: Demonic Ascension"
+			subtitle: "2 Platinum · Apex Ascension Art"
+			x: 10.5d
+			y: 21.8d
+			shape: "circle"
+			icon: "epicfight:skillbook"
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (2 Platinum · Apex Ascension Art)"
+			]
+			tasks: [
+				{
+					id: "73AAF39F47AC557D"
+					type: "gamestage"
+					stage: "tier_5_convergence"
+					title: "Requires Tier 5: Magitech Convergence"
+					icon: "synota:convergence_catalyst"
+				}
+				{
+					id: "3DBB5BB379D1A05F"
+					type: "item"
+					item: "lightmanscurrency:coin_emerald"
+					count: 2L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "739DA9360142D212"
+					type: "item"
+					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"wom:demonic_ascension"} }
 				}
 			]
 		}
 		{
 			id: "48C8B640C1C9A751"
-			title: "Apex Manual: Time Travel"
+			title: "Apex WoM Art: Time Travel"
 			subtitle: "2 Platinum · Apex Temporal Art"
-			x: 10.5d
-			y: 18.4d
+			x: 12.0d
+			y: 21.8d
 			shape: "circle"
 			icon: "epicfight:skillbook"
 			can_repeat: true
@@ -3425,37 +4329,38 @@
 			]
 		}
 		{
-			id: "2EE41FD02281E4EC"
-			title: "Apex Manual: Wrathful Lighting"
-			subtitle: "1 Platinum · Apex Storm Skill"
-			x: 12.0d
-			y: 18.4d
-			shape: "circle"
-			icon: "epicfight:skillbook"
+			id: "7BF5D3F77B32EDF3"
+			title: "Hall of Fame Prestige Trophy"
+			subtitle: "5 Platinum · Post-Game Trophy Replica"
+			x: 13.5d
+			y: 21.8d
+			shape: "octagon"
+			icon: "synota:apex_guild_trophy"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (1 Platinum · Apex Storm Skill)"
+				"Post-completion Prestige Replica of the Frontier Guild Hall of Fame Trophy for base display."
 			]
 			tasks: [
 				{
-					id: "6BFDA30909A6F461"
+					id: "0E711F0513F41FF4"
 					type: "gamestage"
-					stage: "tier_5_convergence"
-					title: "Requires Tier 5: Magitech Convergence"
-					icon: "synota:convergence_catalyst"
+					stage: "boss_t5_apex_conquered"
+					title: "Requires Hall of Fame Victory"
+					icon: "synota:apex_guild_trophy"
 				}
 				{
-					id: "245F8929D13C5E97"
+					id: "0EFC198DD755F3A3"
 					type: "item"
 					item: "lightmanscurrency:coin_emerald"
+					count: 5L
 					consume_items: true
 				}
 			]
 			rewards: [
 				{
-					id: "239F85385F098F88"
+					id: "21B30CCF72B2B991"
 					type: "item"
-					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"epicfight:wrathful_lighting"} }
+					item: "synota:apex_guild_trophy"
 				}
 			]
 		}

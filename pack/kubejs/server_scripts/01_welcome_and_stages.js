@@ -1,11 +1,9 @@
 // priority: 900
 // First-join onboarding, unified AStages + KubeJS + FTB Teams stage sync,
-// synota_core HUD Banner/Toast/Tier bridge, Terraria-style 100:1 coin auto-stacking,
-// custom Synota items & Tier 1 Boss triggers.
+// synota_core HUD Banner/Toast/Tier bridge, custom Synota items & Tier 1 Boss triggers.
 // NOTE: Uses `var` inside functions/callbacks to avoid Rhino 2001.2.3 `const` redeclaration errors.
 
 var $FTBTeamsAPI = Java.loadClass('dev.ftb.mods.ftbteams.api.FTBTeamsAPI')
-var _synotaCoinLock = {}
 var _synotaSilentSync = {}
 
 // Populate full display labels for Tiers 2–5, Curios & Hybrid stages without editing 00_stage_constants.js
@@ -323,63 +321,10 @@ PlayerEvents.loggedIn(function (event) {
   synotaComputeAndSyncHud(player)
 })
 
-// Terraria-style 100:1 automatic coin tier conversion in player inventory
-var SYNOTA_COIN_CHAIN = [
-  ['lightmanscurrency:coin_copper', 'lightmanscurrency:coin_iron'],
-  ['lightmanscurrency:coin_iron', 'lightmanscurrency:coin_gold'],
-  ['lightmanscurrency:coin_gold', 'lightmanscurrency:coin_emerald'],
-]
-
-function synotaAutoConvertCoins(player) {
-  if (!player || player.level.isClientSide()) return
-  var uid = player.uuid.toString()
-  if (_synotaCoinLock[uid]) return
-  _synotaCoinLock[uid] = true
-  try {
-    var inv = player.inventory
-    var convertedAny = false
-    for (var tier = 0; tier < SYNOTA_COIN_CHAIN.length; tier++) {
-      var fromId = SYNOTA_COIN_CHAIN[tier][0]
-      var toId = SYNOTA_COIN_CHAIN[tier][1]
-      var total = 0
-      for (var i = 0; i < inv.getContainerSize(); i++) {
-        var st = inv.getItem(i)
-        if (!st.isEmpty() && st.id == fromId) {
-          total += st.count
-        }
-      }
-      if (total >= 100) {
-        var upgrades = Math.floor(total / 100)
-        var toRemove = upgrades * 100
-        for (var j = 0; j < inv.getContainerSize() && toRemove > 0; j++) {
-          var slot = inv.getItem(j)
-          if (!slot.isEmpty() && slot.id == fromId) {
-            var take = Math.min(slot.count, toRemove)
-            slot.shrink(take)
-            toRemove -= take
-          }
-        }
-        player.give(Item.of(toId, upgrades))
-        convertedAny = true
-      }
-    }
-    if (convertedAny) {
-      player.server.runCommandSilent('playsound minecraft:entity.experience_orb.pickup player ' + player.username + ' ~ ~ ~ 0.45 1.7')
-    }
-  } finally {
-    delete _synotaCoinLock[uid]
-  }
-}
-
-PlayerEvents.inventoryChanged('lightmanscurrency:coin_copper', function (event) {
-  synotaAutoConvertCoins(event.player)
-})
-PlayerEvents.inventoryChanged('lightmanscurrency:coin_iron', function (event) {
-  synotaAutoConvertCoins(event.player)
-})
-PlayerEvents.inventoryChanged('lightmanscurrency:coin_gold', function (event) {
-  synotaAutoConvertCoins(event.player)
-})
+// NOTE (Wave 4 P0): Terraria-style 100:1 coin auto-condensation is handled exclusively
+// by synota_core's WalletCoinCondenser on ground pickup and Wallet deposit.
+// Main-inventory PlayerEvents.inventoryChanged auto-conversion hooks were intentionally removed
+// so players can freely break down coins and hold >100 coins of any tier in their inventory.
 
 // Right-click custom Synota progression items
 ItemEvents.rightClicked('synota:guild_initiation_seal', function (event) {

@@ -21,7 +21,7 @@
 				"The Nether Lord has fallen! The Sealed End Portal (overhauled by Nullscape) is open, and Tier 4 Cataclysm Citadels, Gaia Guardian rituals \\& Quantum Tech now unlock!",
 				"",
 				"Choose your Tier 4 Mastery path:",
-				"• Top Lane — Tech IV: Refined Storage Autocrafting, ExtraStorage Mega-Disks, Cross-Dimensional Wireless, Supreme Industrial Foregoing \\& Quantum Tech -> Quantum Singularity Seal.",
+				"• Top Lane — Tech IV: Refined Storage Autocrafting \\& full Mekanism 10.4.16 (Metallurgic Infuser -> Alloys/HDPE -> Fission Reactor/Polonium -> SPS Antimatter \\& MekaSuit) -> Quantum Singularity Seal.",
 				"• Bottom Lane — Magic IV: Botania Guardian of Gaia, Archmage/Netherite/Dragonskin Spellbooks, Maxed Hephaestus Forge \\& Marid Spirits -> Archmage Astral Seal.",
 				"• Center Spine — Nullscape End, Terramity Void, Endorah, and ANY 2+ Tier 4 Cataclysm Guardians -> Tier 5: Magitech Convergence \\& +1 Curios Slot!"
 			]
@@ -103,87 +103,166 @@
 			]
 		}
 		{
-			id: "4DBD20EFC80DC44B"
-			title: "Tech IV Step 2: Mega-Disks \\& Dim Wireless"
-			subtitle: "Scale to ExtraStorage disks \\& cross-dimensional wireless access"
-			x: 5.5d
+			id: "719E09D964BD8A7A"
+			title: "Tech IV Step 2: Mekanism — Osmium \\& Infuser"
+			subtitle: "Mine Osmium, build a Metallurgic Infuser \\& craft Control Circuits"
+			x: 4.8d
 			y: -4.2d
 			shape: "rsquare"
-			icon: "rsinfinitybooster:dimension_card"
+			icon: "mekanism:metallurgic_infuser"
 			dependencies: ["446513C0505198E7"]
 			description: [
-				"Play-by-Play Endgame Digital Storage:",
-				"1. Craft an ExtraStorage 256k Disk (scales all the way up to 16,384k!) and upgrade your Crafters to Diamond or Netherite Crafters for huge pattern capacity \\& speed.",
-				"2. Craft a Dimension Card (requires Infinity Card + Dragon Breath + Shulker Shell + End Steel) \\& slot it into your Wireless Transmitter—now your Wireless Crafting Grid works across the Overworld, Aether, Nether \\& End! (Force-load your base chunk in FTB Chunks!)"
+				"Play-by-Play Mekanism Getting Started:",
+				"1. Mine Osmium, Uranium \\& Fluorite ores (newly unlocked across Overworld caves in Tier 4!) and smelt Raw Osmium into Osmium Ingots.",
+				"2. Craft a Metallurgic Infuser \\& Enrichment Chamber (power them with Thermal Dynamos, Ender IO Conduits, or Mekanism Universal Cables!).",
+				"3. Feed Redstone through your Enrichment Chamber first for Enriched Redstone (8x more efficient!), load it into the Infuser's yellow left Infusion slot, then infuse Iron -> Infused Alloy \\& Osmium -> Basic Control Circuits!"
 			]
 			tasks: [
 				{
-					id: "7AAE0A9571AB80D7"
+					id: "3CF4612C189E879C"
 					type: "item"
-					item: "extrastorage:disk_256k"
+					item: "mekanism:ingot_osmium"
+					count: 8L
 				}
 				{
-					id: "254AE04F2A7E36EA"
+					id: "764F83F467418DF8"
 					type: "item"
-					item: "extrastorage:diamond_crafter"
+					item: "mekanism:metallurgic_infuser"
 				}
 				{
-					id: "2EB111E3C8BA7075"
+					id: "3CB8A4F3A2C46C4E"
 					type: "item"
-					item: "rsinfinitybooster:dimension_card"
+					item: "mekanism:enrichment_chamber"
+				}
+				{
+					id: "7221C913EF220CA4"
+					type: "item"
+					item: "mekanism:basic_control_circuit"
+					count: 2L
 				}
 			]
 			rewards: [
 				{
-					id: "34BA946AE6B8B2F0"
+					id: "30482E162984A597"
 					type: "item"
 					item: "lightmanscurrency:coin_gold"
-					count: 15
+					count: 12
 				}
 				{
-					id: "6310824F5CE5EC99"
+					id: "4DE076EB71BAEB4B"
 					type: "xp"
-					xp: 450
+					xp: 420
 				}
 			]
 		}
 		{
-			id: "748ABF7EB7B3CDAE"
-			title: "Tech IV Step 3: End Steel \\& Supreme Frames"
-			subtitle: "Forge End Steel, Supreme Industrial Foregoing \\& Quantum Tech"
-			x: 8.5d
+			id: "3657EBB3CD9368D2"
+			title: "Tech IV Step 3: Mekanism — Alloys, HDPE \\& 3x+ Ore"
+			subtitle: "Climb to Atomic Alloys, Ultimate Circuits, Refined Obsidian \\& HDPE"
+			x: 7.1d
 			y: -4.2d
 			shape: "rsquare"
-			icon: "industrialforegoing:machine_frame_supreme"
-			dependencies: ["4DBD20EFC80DC44B"]
+			icon: "mekanism:alloy_atomic"
+			dependencies: ["719E09D964BD8A7A"]
 			description: [
-				"Play-by-Play Tier 4 Industrial Mastery:",
-				"1. Alloy End Steel (End Stone + Dark Steel + Obsidian) in your Ender IO Alloy Smelter to unlock top-tier capacitors \\& dimension hardware.",
-				"2. Craft a Supreme Machine Frame in your Dissolution Chamber (using Ether Gas harvested from a trapped Wither via a Stasis Chamber + Fluid Laser Base!).",
-				"3. Ready for nuclear/quantum power? Look for Osmium, Uranium \\& Fluorite veins (now unlocked in Tier 4!) as Mekanism processing, Fission/Fusion reactors \\& Antimatter systems come online!"
+				"Play-by-Play Mid-Tier Mekanism Metallurgy \\& Plastics:",
+				"1. Craft Steel Casings (Tinkers/Thermal Steel + Glass + Osmium) and upgrade Infused Alloys with Enriched Diamond -> Reinforced Alloys -> Enriched Obsidian -> Atomic Alloys (and upgrade Control Circuits up to Ultimate Control Circuits!).",
+				"2. Build an Osmium Compressor (Obsidian Dust + Osmium -> Refined Obsidian Ingots!) and chain Purification Chamber -> Crusher -> Enrichment Chamber -> Energized Smelter for 3x-5x ore processing (apply Tier Installers to turn machines into multi-slot Factories!).",
+				"3. Run Bio Fuel + Water + Hydrogen (from an Electrolytic Separator) in a Pressurized Reaction Chamber (PRC) -> Substrate -> HDPE Pellets -> HDPE Sheets!"
 			]
 			tasks: [
 				{
-					id: "020628FDBCF7E471"
+					id: "289B7CD470C3B4BA"
 					type: "item"
-					item: "enderio:end_steel_ingot"
+					item: "mekanism:steel_casing"
+					count: 2L
+				}
+				{
+					id: "0E241266A48D9005"
+					type: "item"
+					item: "mekanism:osmium_compressor"
+				}
+				{
+					id: "04F93A357838B254"
+					type: "item"
+					item: "mekanism:alloy_atomic"
 					count: 4L
 				}
 				{
-					id: "752FADF30B5F8641"
+					id: "69C145DB97A59361"
 					type: "item"
-					item: "industrialforegoing:machine_frame_supreme"
+					item: "mekanism:ultimate_control_circuit"
+					count: 2L
+				}
+				{
+					id: "7A47374F120DB3B3"
+					type: "item"
+					item: "mekanism:hdpe_sheet"
+					count: 4L
 				}
 			]
 			rewards: [
 				{
-					id: "644C481E6EA8536A"
+					id: "2E46353D2C28F21F"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 16
+				}
+				{
+					id: "786E252D600CDFA0"
+					type: "xp"
+					xp: 460
+				}
+			]
+		}
+		{
+			id: "5B66A306B8C78F00"
+			title: "Tech IV Step 4: Fission Reactor \\& Polonium"
+			subtitle: "Burn Fissile Fuel safely \\& synthesize Polonium Pellets"
+			x: 9.4d
+			y: -4.2d
+			shape: "rsquare"
+			icon: "mekanism:pellet_polonium"
+			dependencies: ["3657EBB3CD9368D2"]
+			description: [
+				"Play-by-Play Mekanism Fission \\& Polonium:",
+				"1. Process Uranium + Fluorite + Sulfur into Fissile Fuel (check JEI: Chemical Oxidizer -> Dissolution Chamber -> Chemical Infuser -> Isotopic Centrifuge!).",
+				"2. Build a hollow Fission Reactor (min 3x4x3 Fission Reactor Casings + Reactor Glass + 4 Fission Reactor Ports) with vertical Fission Fuel Assemblies topped by Control Rod Assemblies inside.",
+				"3. SAFETY FIRST: Always pump abundant Water into Coolant Input \\& route Heated Steam into an Industrial Turbine (huge RF!) before activating at a low burn rate (0.1-0.5 mB/t)—never let Coolant run dry!",
+				"4. Pipe Nuclear Waste via Pressurized Tubes into a Solar Neutron Activator (open sky) -> Polonium -> PRC with Water \\& Fluorite Dust -> Polonium Pellets!"
+			]
+			tasks: [
+				{
+					id: "5A5CD80A623A2942"
+					type: "item"
+					item: "mekanismgenerators:fission_reactor_casing"
+					count: 16L
+				}
+				{
+					id: "79DA5DAAD4251464"
+					type: "item"
+					item: "mekanismgenerators:fission_fuel_assembly"
+				}
+				{
+					id: "440F7F09BAEC3534"
+					type: "item"
+					item: "mekanismgenerators:control_rod_assembly"
+				}
+				{
+					id: "1CB222A470C6FCBD"
+					type: "item"
+					item: "mekanism:pellet_polonium"
+				}
+			]
+			rewards: [
+				{
+					id: "3183C2934D456518"
 					type: "item"
 					item: "lightmanscurrency:coin_gold"
 					count: 20
 				}
 				{
-					id: "0775D95A4D73D68A"
+					id: "1DD1D7A8C2B95D2B"
 					type: "xp"
 					xp: 500
 				}
@@ -193,14 +272,16 @@
 			id: "5920E851F7590D18"
 			title: "Tech IV Mastery: Quantum Singularity Seal"
 			subtitle: "Forge the Quantum Singularity Seal -> Unlock Tech IV!"
-			x: 11.5d
+			x: 11.8d
 			y: -4.2d
 			shape: "diamond"
 			size: 1.25d
 			icon: "synota:tech_proof_t4"
-			dependencies: ["748ABF7EB7B3CDAE"]
+			dependencies: ["5B66A306B8C78F00"]
 			description: [
 				"Forge your pinnacle Tier 4 Tech Proof: the Quantum Singularity Seal!",
+				"",
+				"Recipe (check JEI): Atomic Alloy + Ultimate Control Circuit + Polonium Pellet + HDPE Sheet + End Steel Ingot (Ender IO Alloy Smelter) + RS Advanced Processor.",
 				"",
 				"Claiming this unlocks personal stage Tech IV: Mekanism \\& Autocrafting—qualifying you to unlock Tier 5: Magitech Convergence and serving as the Science Pillar of the Convergence Catalyst!"
 			]
@@ -240,10 +321,56 @@
 			]
 		}
 		{
+			id: "4DBD20EFC80DC44B"
+			title: "RS Mega-Disks \\& Dim Wireless (Optional)"
+			subtitle: "Scale to ExtraStorage disks \\& cross-dimensional wireless access"
+			x: 2.5d
+			y: -6.0d
+			shape: "rsquare"
+			optional: true
+			icon: "rsinfinitybooster:dimension_card"
+			dependencies: ["446513C0505198E7"]
+			description: [
+				"Play-by-Play Endgame Digital Storage:",
+				"1. Craft an ExtraStorage 256k Disk (scales all the way up to 16,384k!) and upgrade your Crafters to Diamond or Netherite Crafters for huge pattern capacity \\& speed.",
+				"2. Craft a Dimension Card (requires Infinity Card + Dragon Breath + Shulker Shell + End Steel) \\& slot it into your Wireless Transmitter—now your Wireless Crafting Grid works across the Overworld, Aether, Nether \\& End! (Force-load your base chunk in FTB Chunks!)"
+			]
+			tasks: [
+				{
+					id: "7AAE0A9571AB80D7"
+					type: "item"
+					item: "extrastorage:disk_256k"
+				}
+				{
+					id: "254AE04F2A7E36EA"
+					type: "item"
+					item: "extrastorage:diamond_crafter"
+				}
+				{
+					id: "2EB111E3C8BA7075"
+					type: "item"
+					item: "rsinfinitybooster:dimension_card"
+				}
+			]
+			rewards: [
+				{
+					id: "34BA946AE6B8B2F0"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 15
+				}
+				{
+					id: "6310824F5CE5EC99"
+					type: "xp"
+					xp: 450
+				}
+			]
+		}
+		{
 			id: "646DA7B1A2A348EF"
 			title: "Cable Tiers Ultra I/O (Optional)"
 			subtitle: "Move stacks per tick into \\& out of Refined Storage"
-			x: 5.5d
+			x: 4.8d
 			y: -6.0d
 			shape: "rsquare"
 			optional: true
@@ -279,11 +406,53 @@
 			]
 		}
 		{
+			id: "748ABF7EB7B3CDAE"
+			title: "End Steel \\& Supreme Frames (Optional)"
+			subtitle: "Forge End Steel \\& Industrial Foregoing Supreme Frames"
+			x: 7.1d
+			y: -6.0d
+			shape: "rsquare"
+			optional: true
+			icon: "industrialforegoing:machine_frame_supreme"
+			dependencies: ["719E09D964BD8A7A"]
+			description: [
+				"Play-by-Play Ender IO \\& Industrial Foregoing Endgame:",
+				"1. Alloy End Steel (End Stone + Dark Steel + Obsidian) in your Ender IO Alloy Smelter—used in Dimension Cards \\& your Quantum Singularity Seal!",
+				"2. Craft a Supreme Machine Frame in your Dissolution Chamber (using Ether Gas harvested from a trapped Wither via a Stasis Chamber + Fluid Laser Base!)."
+			]
+			tasks: [
+				{
+					id: "020628FDBCF7E471"
+					type: "item"
+					item: "enderio:end_steel_ingot"
+					count: 4L
+				}
+				{
+					id: "752FADF30B5F8641"
+					type: "item"
+					item: "industrialforegoing:machine_frame_supreme"
+				}
+			]
+			rewards: [
+				{
+					id: "644C481E6EA8536A"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 15
+				}
+				{
+					id: "0775D95A4D73D68A"
+					type: "xp"
+					xp: 450
+				}
+			]
+		}
+		{
 			id: "4D36BA6CAB28F080"
 			title: "Industrial Foregoing Infinity Gear (Optional)"
 			subtitle: "Charge up the upgradable Infinity Drill \\& Backpack"
-			x: 8.5d
-			y: -6.0d
+			x: 7.1d
+			y: -7.6d
 			shape: "rsquare"
 			optional: true
 			icon: "industrialforegoing:infinity_drill"
@@ -309,6 +478,101 @@
 					id: "63E2BCB4453C1CF9"
 					type: "xp"
 					xp: 400
+				}
+			]
+		}
+		{
+			id: "7A2A8936E0E993D4"
+			title: "MekaSuit, Disassembler \\& Digital Miner (Optional)"
+			subtitle: "Wield Mekanism endgame armor, tools \\& automated ore mining"
+			x: 9.4d
+			y: -6.0d
+			shape: "rsquare"
+			optional: true
+			icon: "mekanism:mekasuit_bodyarmor"
+			dependencies: ["5B66A306B8C78F00"]
+			description: [
+				"Play-by-Play Mekanism Endgame Gear \\& Mining:",
+				"1. Craft the Atomic Disassembler (or modular Meka-Tool!) and MekaSuit armor pieces—install Modules at a Modification Station and press F6 anytime to open the Module Tweaker!",
+				"2. Place a Digital Miner (up to 24-block radius; Boss Altars, Spawners \\& Bedrock Black Matter stay safely blacklisted!) and add Tag Filters like forge:ores/osmium (force-load its chunk via FTB Chunks!).",
+				"3. Explore QIO Storage (qio_drive_array) \\& Refined Obsidian / Glowstone Paxels from Mekanism Tools too!"
+			]
+			tasks: [
+				{
+					id: "4A4E0CEE62CAA2FD"
+					type: "item"
+					item: "mekanism:atomic_disassembler"
+				}
+				{
+					id: "2253461F800CAF8E"
+					type: "item"
+					item: "mekanism:digital_miner"
+				}
+				{
+					id: "1FC30AB1E3B88903"
+					type: "item"
+					item: "mekanism:mekasuit_bodyarmor"
+				}
+			]
+			rewards: [
+				{
+					id: "4A29127C5E43A250"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 20
+				}
+				{
+					id: "58A5D5707298B88C"
+					type: "xp"
+					xp: 480
+				}
+			]
+		}
+		{
+			id: "09051A1450F06248"
+			title: "Mekanism: SPS \\& Antimatter Pellets (Optional)"
+			subtitle: "Synthesize Antimatter for the Tier 5 Convergence Catalyst!"
+			x: 11.8d
+			y: -6.0d
+			shape: "rsquare"
+			optional: true
+			icon: "mekanism:pellet_antimatter"
+			dependencies: ["5B66A306B8C78F00"]
+			description: [
+				"Play-by-Play Supercritical Phase Shifter (SPS):",
+				"1. Build a hollow 7x7x7-style SPS multiblock (SPS Casings, Structural Glass, SPS Ports \\& Supercharged Coils powered by your Industrial Turbine or a Fusion Reactor!).",
+				"2. Pipe Polonium gas into the SPS to synthesize Antimatter (1,000 mB Polonium -> 1 mB Antimatter) and crystallize it in a Chemical Crystallizer into Antimatter Pellets!",
+				"3. Antimatter Pellets power the Antiprotonic Nucleosynthesizer AND are a key component of the Tier 5 Magitech Convergence Catalyst (also purchasable in the Tier 5 Market for pure-Magic parties!)."
+			]
+			tasks: [
+				{
+					id: "2537F176F47A89A7"
+					type: "item"
+					item: "mekanism:sps_casing"
+					count: 8L
+				}
+				{
+					id: "01C814CCACD6D886"
+					type: "item"
+					item: "mekanism:supercharged_coil"
+				}
+				{
+					id: "679AF3CC470D82CD"
+					type: "item"
+					item: "mekanism:pellet_antimatter"
+				}
+			]
+			rewards: [
+				{
+					id: "256F7D4C90C9A3A4"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 30
+				}
+				{
+					id: "26E4590414BEDA5C"
+					type: "xp"
+					xp: 550
 				}
 			]
 		}
@@ -454,7 +718,7 @@
 			id: "7D863EA745EA47DE"
 			title: "Magic IV Mastery: Archmage Astral Seal"
 			subtitle: "Imbue the Archmage Astral Seal -> Unlock Magic IV!"
-			x: 11.5d
+			x: 11.8d
 			y: 4.2d
 			shape: "diamond"
 			size: 1.25d
@@ -462,6 +726,8 @@
 			dependencies: ["3D4A269A5B72789C"]
 			description: [
 				"Forge your pinnacle Tier 4 Magic Proof: the Archmage Astral Seal!",
+				"",
+				"Recipe (check JEI): Gaia Spirit Ingot + Dark Nether Star + Gaia Spirits (life_essence) + Stellarite Piece + Arcane Ingot + Afrit Essence.",
 				"",
 				"Claiming this unlocks personal stage Magic IV: Gaia \\& Hephaestus Mastery—qualifying you to unlock Tier 5: Magitech Convergence and serving as the Arcana Pillar of the Convergence Catalyst!"
 			]
@@ -939,7 +1205,7 @@
 			id: "434E744FF63A3893"
 			title: "Tier 4 Branch Mastery Verified"
 			subtitle: "Complete Tech IV Mastery OR Magic IV Mastery"
-			x: 11.5d
+			x: 11.8d
 			y: -1.8d
 			shape: "diamond"
 			size: 1.00d
@@ -968,7 +1234,7 @@
 			id: "525645310864FF4C"
 			title: "Tier 4 Gate: Enter Magitech Convergence"
 			subtitle: "Submit 2 Void Guardian Trophies + T4 Proof -> Tier 5 \\& +1 Curios!"
-			x: 13.8d
+			x: 14.2d
 			y: 0.0d
 			shape: "octagon"
 			size: 1.60d
