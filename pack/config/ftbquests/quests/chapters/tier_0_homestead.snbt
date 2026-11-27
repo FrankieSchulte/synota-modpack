@@ -20,10 +20,10 @@
 			description: [
 				"Welcome to ScrubNub Synota's Super Slimy Scientifically Sanctimonious Suite of Mods!",
 				"",
-				"• Explore a gorgeous Terralith + Tectonic world, where higher-tier ores, stations \\& dimensions unlock through Tier \\& Boss gates.",
-				"• Major Tier \\& Boss unlocks are shared across your FTB Team (click the top-left Party icon in your inventory to join your friends!), while Tech/Magic mastery \\& Skill Trees are personal.",
-				"• Press K to open your 5-Wing Skill Tree (you start with 1 free Skill Point!), and press N anytime to open this Questbook.",
-				"• Death Stakes: Core Charters \\& Boss Trophies are Soulbound, while unbanked coins are at risk—store savings at an ATM!"
+				"How Progression Works:",
+				"1. Higher-tier ores, gear, stations \\& dimensions unlock through Tier \\& Boss gates—locked ores look like stone/deepslate until unlocked.",
+				"2. Press K to open your 5-Wing Skill Tree (you start with 1 free Skill Point!), and press N anytime to open this Questbook.",
+				"3. Every major mod has step-by-step play-by-play quests in these chapters—follow the main lanes to progress, and explore optional side spurs whenever you want to try new tools!"
 			]
 			tasks: [
 				{
@@ -47,6 +47,44 @@
 			]
 		}
 		{
+			id: "2C19A4E70D83F51B"
+			title: "Co-op Teams, Base Claims \\& Revives"
+			subtitle: "FTB Teams, FTB Chunks, PlayerRevive \\& Death Stakes"
+			x: 0.0d
+			y: -2.0d
+			shape: "rsquare"
+			optional: true
+			icon: "minecraft:oak_sign"
+			dependencies: ["1D8327667A7F38DA"]
+			description: [
+				"Quick 4-step Co-op Survival Checklist:",
+				"1. FTB Teams: Open your inventory \\& click the top-left Party icon to create or join your friends' team—Tier \\& Boss unlocks sync automatically across teammates (even offline!).",
+				"2. FTB Chunks: Click the top-left Map icon, left-click chunks to claim your base (prevents creeper griefing!), and Shift + Left-Click claimed chunks to force-load farms \\& machines.",
+				"3. PlayerRevive: When a friend falls to 0 HP, they enter a downed state—sneak + right-click them to rescue them mid-fight!",
+				"4. Corpse \\& Death Stakes: Press F7 for Death History. Soulbound Charters \\& Boss Trophies stay on you, while unbanked coins scatter on death—store savings at an ATM!"
+			]
+			tasks: [
+				{
+					id: "4E81B6D03F92A7C4"
+					type: "checkmark"
+					title: "Review Co-op Teams, Claims \\& Revive Controls"
+				}
+			]
+			rewards: [
+				{
+					id: "5B73D2A91E04C8F2"
+					type: "item"
+					item: "lightmanscurrency:coin_copper"
+					count: 25
+				}
+				{
+					id: "6A42E9C17B85D031"
+					type: "xp"
+					xp: 25
+				}
+			]
+		}
+		{
 			id: "7CD1AEA8BEA44142"
 			title: "Primitive Tools \\& Copper"
 			subtitle: "Gather Flint and smelt your first Copper"
@@ -55,9 +93,9 @@
 			shape: "rsquare"
 			dependencies: ["1D8327667A7F38DA"]
 			description: [
-				"In Tier 0, Iron, Tin, Silver, and Lead veins are sealed behind the Frontier Guild Charter.",
+				"In Tier 0, Iron, Tin, Silver, and Lead veins are disguised as stone/deepslate behind the Frontier Guild Charter.",
 				"",
-				"Start humble with Wood, Flint, Stone, Coal, and Copper to outfit your homestead."
+				"Start humble with Wood, Flint (break Gravel), Stone, Coal, and Copper to build your homestead, kitchen, and Shipping Bin."
 			]
 			tasks: [
 				{
@@ -89,23 +127,28 @@
 		}
 		{
 			id: "365F94A7A80C6141"
-			title: "Hearty Hearth Cooking"
-			subtitle: "Craft a Farmer's Delight Cooking Pot \\& Flint Knife"
+			title: "Farmer's Delight: Knife, Board \\& Pot"
+			subtitle: "Build your Tier 0 Hearth Kitchen step-by-step"
 			x: 4.0d
-			y: -1.5d
+			y: -2.0d
 			shape: "rsquare"
 			dependencies: ["7CD1AEA8BEA44142"]
 			description: [
-				"Food variety directly empowers your survival! Eating diverse hearty meals increases your Max Health, Armor, and Speed via Spice of Life: Apple Pie Edition.",
-				"",
-				"Place your Cooking Pot over a Campfire or Stove to cook rich stews and soups.",
-				"Tip: While Iron veins are still sealed in Tier 0, you can craft a Cooking Pot or buy a Guild Starter Cooking Pot for 1 Silver in the Frontier Guild Market!"
+				"Play-by-Play Farmer's Delight Kitchen Setup:",
+				"1. Craft a Flint Knife—use it on tall grass to harvest Straw (needed for rope \\& Rich Soil compost!), or on animals/crops for bonus cuts.",
+				"2. Craft a Cutting Board (4 Planks + 2 Sticks). Right-click food or logs onto the board, then right-click with your Knife or Axe to slice ingredients or strip Tree Bark.",
+				"3. Place a Cooking Pot directly over a lit Campfire (craft one or purchase a Guild Starter Cooking Pot for 1 Silver in the Frontier Guild Market while Iron is still sealed!)."
 			]
 			tasks: [
 				{
 					id: "1B5FDFAEB18313CB"
 					type: "item"
 					item: "farmersdelight:flint_knife"
+				}
+				{
+					id: "3D94F1B82C60E5A7"
+					type: "item"
+					item: "farmersdelight:cutting_board"
 				}
 				{
 					id: "7E14A89A8E220BCE"
@@ -128,17 +171,18 @@
 		}
 		{
 			id: "5FE99C78AF6E1C9A"
-			title: "First Gourmet Meal"
-			subtitle: "Cook any hearty Farmer's Delight stew or soup"
+			title: "First Gourmet Meal \\& Food Diversity"
+			subtitle: "Cook any hearty stew or soup for Spice of Life buffs"
 			x: 6.0d
-			y: -1.5d
+			y: -2.0d
 			shape: "rsquare"
 			icon: "farmersdelight:beef_stew"
 			dependencies: ["365F94A7A80C6141"]
 			description: [
-				"Prepare any hearty meal (Beef Stew, Chicken Soup, Vegetable Soup, Fried Rice, Mushroom Rice, etc.).",
-				"",
-				"You'll need a hearty meal both to stay strong and to craft your Guild Initiation Seal!"
+				"How Cooking Pots \\& Spice of Life Work:",
+				"1. Open your heated Cooking Pot, drop raw meat/veggies into the 6 top slots (check JEI for Beef Stew, Chicken Soup, Vegetable Soup, Fried Rice, or Mushroom Rice), and put Wooden Bowls in the bottom-left container slot.",
+				"2. Spice of Life: Apple Pie Edition tracks your recent food diversity—eating varied hearty meals permanently raises your Max Health, Armor \\& Speed!",
+				"3. Save 1 hearty meal to craft your Guild Initiation Seal!"
 			]
 			tasks: [
 				{
@@ -163,17 +207,85 @@
 			]
 		}
 		{
+			id: "1A62C8E49D3B70F5"
+			title: "Rich Soil Farming (Optional)"
+			subtitle: "Compost Straw into supercharged, trampling-proof soil"
+			x: 6.0d
+			y: -3.6d
+			shape: "rsquare"
+			optional: true
+			icon: "farmersdelight:organic_compost"
+			dependencies: ["365F94A7A80C6141"]
+			description: [
+				"Play-by-Play Rich Soil Setup:",
+				"1. Craft Organic Compost using Dirt + 2 Straw (cut grass with your Flint Knife!) + Bone Meal + either 2 Rotten Flesh or 4 Tree Bark (axe a log on your Cutting Board).",
+				"2. Place Organic Compost outdoors next to water (and mushrooms/podzol to speed it up!)—it decomposes into Rich Soil.",
+				"3. Hoe Rich Soil into Rich Soil Farmland: crops grow much faster, boost Farmer's Delight harvests, and can NEVER be trampled!"
+			]
+			tasks: [
+				{
+					id: "4F38E1C72A95D60B"
+					type: "item"
+					item: "farmersdelight:organic_compost"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "2B91D4F06E83C5A2"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+				}
+				{
+					id: "7C54A2E81D90B3F6"
+					type: "xp"
+					xp: 40
+				}
+			]
+		}
+		{
+			id: "17F4469BB5AE8493"
+			title: "Expedition Backpacks (Optional)"
+			subtitle: "Craft a Sophisticated Backpack for gathering trips"
+			x: 4.0d
+			y: 0.0d
+			shape: "rsquare"
+			optional: true
+			dependencies: ["7CD1AEA8BEA44142"]
+			description: [
+				"Play-by-Play Sophisticated Backpacks:",
+				"1. Craft a Backpack (String + Leather + Chest) and equip it in your Curios Back slot (press I)—then press B anytime to open it on the go!",
+				"2. In Tier 1, you'll be able to upgrade it to Iron/Gold/Diamond tiers and slot Pickup, Magnet, Feeding \\& Stack Upgrades into the right-side slots!"
+			]
+			tasks: [
+				{
+					id: "78B543BE5274C8B7"
+					type: "item"
+					item: "sophisticatedbackpacks:backpack"
+				}
+			]
+			rewards: [
+				{
+					id: "7FA07D43FEBC0690"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 2
+				}
+			]
+		}
+		{
 			id: "7251E179077BC8D1"
 			title: "The Frontier Shipping Bin"
 			subtitle: "Sell meals, goods \\& trophies overnight for Coins"
 			x: 4.0d
-			y: 1.5d
+			y: 2.0d
 			shape: "rsquare"
 			dependencies: ["7CD1AEA8BEA44142"]
 			description: [
-				"Drop Farmer's Delight meals, forged metals, arcane reagents, or monster drops into your Shipping Bin.",
-				"",
-				"At midnight (or when you sleep), the Guild pays out Coins! 100 Copper automatically merges into 1 Silver, 100 Silver into 1 Gold, and 100 Gold into 1 Platinum!"
+				"Play-by-Play Shipping Bin Economy:",
+				"1. Craft a Shipping Bin (Copper Ingots + Trapdoor + Planks + Barrel) and place it at your homestead.",
+				"2. Drop Farmer's Delight meals, forged metals, arcane reagents, or monster drops inside—raw infinite blocks like cobble/dirt won't sell, while cooked \\& crafted goods pay big!",
+				"3. At midnight (or when you sleep), the Guild pays out Coins! 100 Copper auto-merges into 1 Silver, 100 Silver into 1 Gold, and 100 Gold into 1 Platinum."
 			]
 			tasks: [
 				{
@@ -198,16 +310,18 @@
 		}
 		{
 			id: "14E4CABBC94ED361"
-			title: "Bounties \\& Coin Safety"
-			subtitle: "Craft a Bounty Board \\& equip your Wallet"
+			title: "Bounties, Decrees \\& Wallet"
+			subtitle: "Set up a Bounty Board \\& equip your Wallet"
 			x: 6.0d
-			y: 1.5d
+			y: 2.0d
 			shape: "rsquare"
 			dependencies: ["7251E179077BC8D1"]
 			description: [
-				"Obtain a Bountiful Bounty Board (craft one, harvest one from a village with an axe, or buy a Guild Bounty Board for 2 Silver in the Frontier Guild Market!) to take on Frontier contracts for Silver Coins \\& rare Mastery Tomes.",
-				"",
-				"Equip your Wallet in the Curios Wallet slot (press I for Curios, or apostrophe ' to open your Wallet) and bank savings at an ATM!"
+				"Play-by-Play Bountiful Contracts \\& Wallets:",
+				"1. Obtain a Bounty Board (harvest one from a village with an axe, craft one, or buy a Guild Bounty Board for 2 Silver in the Frontier Guild Market!).",
+				"2. Place the Bounty Board and put the Decree (rewarded here!) into its top-left Decree slot—contracts will appear over time!",
+				"3. Grab a Bounty paper, collect the listed goods, and right-click the Board with the Bounty in hand to claim Silver Coins \\& rare Mastery Tomes.",
+				"4. Equip your Leather Wallet in the Curios Wallet slot (I) and press apostrophe ' anytime to store coins cleanly!"
 			]
 			tasks: [
 				{
@@ -236,30 +350,39 @@
 			]
 		}
 		{
-			id: "17F4469BB5AE8493"
-			title: "Homestead Backpack (Optional)"
-			subtitle: "Craft an expedition Backpack for early gathering"
-			x: 4.0d
-			y: 0.0d
+			id: "5E14B9C20A7F38D6"
+			title: "ATM Banking \\& Coin Safety (Optional)"
+			subtitle: "Protect your savings in a Personal or Team Bank Account"
+			x: 6.0d
+			y: 3.6d
 			shape: "rsquare"
 			optional: true
-			dependencies: ["7CD1AEA8BEA44142"]
+			icon: "lightmanscurrency:atm"
+			dependencies: ["14E4CABBC94ED361"]
 			description: [
-				"Craft a Sophisticated Backpack (press B to open) before venturing into deep biomes, and pair it with Sophisticated Storage barrels/chests back at base."
+				"Play-by-Play Lightman's Currency Banking:",
+				"1. Grab a Guild ATM Terminal from the Frontier Guild Market (6 Silver) or craft one once Iron unlocks in Tier 1.",
+				"2. Open the ATM to deposit Coins into your Bank Account (100% protected from Frontier Death Stakes!), break Silver back down into Copper, or open a shared Team Bank Account with friends!",
+				"3. Later in Tier 1, you can link Vending Machines directly to your Bank Account to run co-op player shops."
 			]
 			tasks: [
 				{
-					id: "78B543BE5274C8B7"
+					id: "3C82F4A71E09B6D5"
 					type: "item"
-					item: "sophisticatedbackpacks:backpack"
+					item: "lightmanscurrency:atm"
 				}
 			]
 			rewards: [
 				{
-					id: "7FA07D43FEBC0690"
+					id: "6D49A1B82F70E3C1"
 					type: "item"
 					item: "lightmanscurrency:coin_iron"
 					count: 2
+				}
+				{
+					id: "4A75C0E93B18D2F4"
+					type: "xp"
+					xp: 50
 				}
 			]
 		}
