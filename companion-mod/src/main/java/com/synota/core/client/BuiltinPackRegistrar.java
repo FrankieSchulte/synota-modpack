@@ -18,9 +18,10 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 /**
- * Registers Synota Core's built-in 1:1 Terraria Coin sprite & Silver/Platinum naming pack
- * at fixed TOP client resource priority so it overrides both Lightman's Currency defaults
- * and legacy KubeJS coin PNGs cleanly without touching pack/kubejs/**.
+ * Registers Synota Core's built-in Terraria Coin sprites, Silver/Platinum naming, and
+ * Terramity-style Frontier Guild custom item models/art at fixed TOP client resource
+ * priority so it overrides Lightman's Currency defaults and KubeJS's generated item
+ * models cleanly without touching pack/kubejs/**.
  */
 @Mod.EventBusSubscriber(modid = SynotaCore.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class BuiltinPackRegistrar {

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "synota_core:item/custom_nether_lord_trophy"
+  }
+}
