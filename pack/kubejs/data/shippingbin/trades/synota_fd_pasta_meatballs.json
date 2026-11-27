@@ -1,7 +1,7 @@
 {
   "attribute": "shippingbin:meat_sell_multiplier",
   "input": {
-    "count": 2,
+    "count": 4,
     "ingredient": {
       "item": "farmersdelight:pasta_with_meatballs"
     }

@@ -1,0 +1,208 @@
+{
+  "origin": {
+    "definition": "combat_origin",
+    "x": 0,
+    "y": 0,
+    "root": true
+  },
+  "melee_1": {
+    "definition": "melee_entry",
+    "x": 0,
+    "y": -75
+  },
+  "melee_2a": {
+    "definition": "melee_sword_1",
+    "x": -65,
+    "y": -140
+  },
+  "melee_2b": {
+    "definition": "melee_axe_1",
+    "x": 65,
+    "y": -140
+  },
+  "melee_3a": {
+    "definition": "melee_footwork",
+    "x": -115,
+    "y": -215
+  },
+  "melee_3b": {
+    "definition": "melee_crusher",
+    "x": 115,
+    "y": -215
+  },
+  "melee_key": {
+    "definition": "melee_keystone",
+    "x": 0,
+    "y": -215
+  },
+  "melee_4a": {
+    "definition": "melee_whirlwind",
+    "x": -115,
+    "y": -295
+  },
+  "melee_4b": {
+    "definition": "melee_seismic",
+    "x": 115,
+    "y": -295
+  },
+  "melee_apex_a": {
+    "definition": "melee_apex_blade",
+    "x": -80,
+    "y": -375
+  },
+  "melee_apex_b": {
+    "definition": "melee_apex_breaker",
+    "x": 80,
+    "y": -375
+  },
+  "arcane_1": {
+    "definition": "arcane_entry",
+    "x": 75,
+    "y": 0
+  },
+  "arcane_2a": {
+    "definition": "arcane_amp",
+    "x": 140,
+    "y": -65
+  },
+  "arcane_2b": {
+    "definition": "arcane_reservoir",
+    "x": 140,
+    "y": 65
+  },
+  "arcane_3a": {
+    "definition": "arcane_weaving",
+    "x": 215,
+    "y": -115
+  },
+  "arcane_3b": {
+    "definition": "arcane_binding",
+    "x": 215,
+    "y": 115
+  },
+  "arcane_key": {
+    "definition": "arcane_keystone",
+    "x": 215,
+    "y": 0
+  },
+  "arcane_4a": {
+    "definition": "arcane_focus",
+    "x": 295,
+    "y": -115
+  },
+  "arcane_4b": {
+    "definition": "arcane_aegis",
+    "x": 295,
+    "y": 115
+  },
+  "arcane_apex_a": {
+    "definition": "arcane_apex_evoker",
+    "x": 375,
+    "y": -80
+  },
+  "arcane_apex_b": {
+    "definition": "arcane_apex_summoner",
+    "x": 375,
+    "y": 80
+  },
+  "ranged_1": {
+    "definition": "ranged_entry",
+    "x": 0,
+    "y": 75
+  },
+  "ranged_2a": {
+    "definition": "ranged_bow_1",
+    "x": 65,
+    "y": 140
+  },
+  "ranged_2b": {
+    "definition": "ranged_xbow_1",
+    "x": -65,
+    "y": 140
+  },
+  "ranged_3a": {
+    "definition": "ranged_bodkin",
+    "x": 115,
+    "y": 215
+  },
+  "ranged_3b": {
+    "definition": "ranged_ambush",
+    "x": -115,
+    "y": 215
+  },
+  "ranged_key": {
+    "definition": "ranged_keystone",
+    "x": 0,
+    "y": 215
+  },
+  "ranged_4a": {
+    "definition": "ranged_hawkeye",
+    "x": 115,
+    "y": 295
+  },
+  "ranged_4b": {
+    "definition": "ranged_repeater",
+    "x": -115,
+    "y": 295
+  },
+  "ranged_apex_a": {
+    "definition": "ranged_apex_deadeye",
+    "x": 80,
+    "y": 375
+  },
+  "ranged_apex_b": {
+    "definition": "ranged_apex_arbalest",
+    "x": -80,
+    "y": 375
+  },
+  "bulwark_1": {
+    "definition": "bulwark_entry",
+    "x": -75,
+    "y": 0
+  },
+  "bulwark_2a": {
+    "definition": "bulwark_plate",
+    "x": -140,
+    "y": -65
+  },
+  "bulwark_2b": {
+    "definition": "bulwark_conditioning",
+    "x": -140,
+    "y": 65
+  },
+  "bulwark_3a": {
+    "definition": "bulwark_unmovable",
+    "x": -215,
+    "y": -115
+  },
+  "bulwark_3b": {
+    "definition": "bulwark_second_wind",
+    "x": -215,
+    "y": 115
+  },
+  "bulwark_key": {
+    "definition": "bulwark_keystone",
+    "x": -215,
+    "y": 0
+  },
+  "bulwark_4a": {
+    "definition": "bulwark_aegis",
+    "x": -295,
+    "y": -115
+  },
+  "bulwark_4b": {
+    "definition": "bulwark_endurance",
+    "x": -295,
+    "y": 115
+  },
+  "bulwark_apex_a": {
+    "definition": "bulwark_apex_juggernaut",
+    "x": -375,
+    "y": -80
+  },
+  "bulwark_apex_b": {
+    "definition": "bulwark_apex_vanguard",
+    "x": -375,
+    "y": 80
+  }
+}

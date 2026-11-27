@@ -1,0 +1,19 @@
+{
+  "unlocked_by_default": true,
+  "starting_points": 0,
+  "erase_on_death": false,
+  "title": "Mining & Metallurgy",
+  "description": "Level by mining ores and smelting ingots. Specialize in Deep Prospector (mining speed, Fortune, XP) or Aegis Forgemaster (toughness, resistance, metal & gem export profits).",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:iron_pickaxe"
+    }
+  },
+  "background": {
+    "texture": "textures/gui/advancements/backgrounds/stone.png",
+    "width": 16,
+    "height": 16,
+    "position": "tile"
+  }
+}

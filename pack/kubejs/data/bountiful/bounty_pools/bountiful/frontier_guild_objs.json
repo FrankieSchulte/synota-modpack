@@ -1,40 +1,32 @@
 {
+  "replace": true,
   "content": {
     "guild_obj_copper": {
       "type": "item",
       "content": "minecraft:copper_ingot",
       "amount": {
-        "min": 8,
-        "max": 32
+        "min": 16,
+        "max": 48
       },
-      "unitWorth": 80
+      "unitWorth": 35
     },
     "guild_obj_flint": {
       "type": "item",
       "content": "minecraft:flint",
       "amount": {
-        "min": 6,
+        "min": 8,
         "max": 24
       },
-      "unitWorth": 70
+      "unitWorth": 30
     },
-    "guild_obj_beef_stew": {
+    "guild_obj_bones": {
       "type": "item",
-      "content": "farmersdelight:beef_stew",
+      "content": "minecraft:bone",
       "amount": {
-        "min": 2,
-        "max": 6
+        "min": 12,
+        "max": 32
       },
-      "unitWorth": 450
-    },
-    "guild_obj_chicken_soup": {
-      "type": "item",
-      "content": "farmersdelight:chicken_soup",
-      "amount": {
-        "min": 2,
-        "max": 6
-      },
-      "unitWorth": 400
+      "unitWorth": 30
     },
     "guild_obj_vegetable_soup": {
       "type": "item",
@@ -43,7 +35,25 @@
         "min": 2,
         "max": 6
       },
-      "unitWorth": 380
+      "unitWorth": 500
+    },
+    "guild_obj_chicken_soup": {
+      "type": "item",
+      "content": "farmersdelight:chicken_soup",
+      "amount": {
+        "min": 2,
+        "max": 6
+      },
+      "unitWorth": 550
+    },
+    "guild_obj_beef_stew": {
+      "type": "item",
+      "content": "farmersdelight:beef_stew",
+      "amount": {
+        "min": 2,
+        "max": 6
+      },
+      "unitWorth": 600
     },
     "guild_obj_seared_bricks": {
       "type": "item",
@@ -52,43 +62,61 @@
         "min": 8,
         "max": 24
       },
-      "unitWorth": 160
+      "unitWorth": 80
     },
     "guild_obj_bronze": {
       "type": "item",
       "content": "thermal:bronze_ingot",
       "amount": {
-        "min": 4,
-        "max": 12
+        "min": 6,
+        "max": 16
       },
-      "unitWorth": 280
+      "unitWorth": 140
     },
     "guild_obj_source_gem": {
       "type": "item",
       "content": "ars_nouveau:source_gem",
       "amount": {
-        "min": 2,
-        "max": 8
+        "min": 4,
+        "max": 12
       },
-      "unitWorth": 350
+      "unitWorth": 160
     },
     "guild_obj_arcane_essence": {
       "type": "item",
       "content": "irons_spellbooks:arcane_essence",
       "amount": {
-        "min": 4,
+        "min": 6,
         "max": 16
       },
-      "unitWorth": 220
+      "unitWorth": 170
     },
-    "guild_obj_bones": {
-      "type": "item",
-      "content": "minecraft:bone",
+    "guild_obj_hunt_zombies": {
+      "type": "entity",
+      "content": "minecraft:zombie",
       "amount": {
-        "min": 8,
-        "max": 32
+        "min": 6,
+        "max": 14
       },
-      "unitWorth": 65
+      "unitWorth": 120
+    },
+    "guild_obj_hunt_skeletons": {
+      "type": "entity",
+      "content": "minecraft:skeleton",
+      "amount": {
+        "min": 6,
+        "max": 14
+      },
+      "unitWorth": 135
+    },
+    "guild_obj_hunt_creepers": {
+      "type": "entity",
+      "content": "minecraft:creeper",
+      "amount": {
+        "min": 4,
+        "max": 10
+      },
+      "unitWorth": 180
     }
   }
 }

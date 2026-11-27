@@ -1,0 +1,46 @@
+{
+  "level_limit": 22,
+  "reset_on_death": false,
+  "experience_per_level": {
+    "type": "expression",
+    "data": {
+      "expression": "min(level ^ 1.72 * 24 + 80, 6500)"
+    }
+  },
+  "sources": [
+    {
+      "type": "puffish_skills:kill_entity",
+      "data": {
+        "variables": {
+          "dropped_xp": {
+            "operations": [
+              {
+                "type": "get_dropped_experience"
+              }
+            ]
+          }
+        },
+        "experience": "min(dropped_xp * 1.8, 120)",
+        "anti_farming": {
+          "limit_per_chunk": 18,
+          "reset_after_seconds": 600
+        }
+      }
+    },
+    {
+      "type": "puffish_skills:deal_damage",
+      "data": {
+        "variables": {
+          "damage": {
+            "operations": [
+              {
+                "type": "get_dealt_damage"
+              }
+            ]
+          }
+        },
+        "experience": "min(damage * 0.2, 8)"
+      }
+    }
+  ]
+}

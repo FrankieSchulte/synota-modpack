@@ -1,0 +1,19 @@
+{
+  "unlocked_by_default": true,
+  "starting_points": 0,
+  "erase_on_death": false,
+  "title": "Farming & Homestead",
+  "description": "Level by harvesting crops, breeding animals, fishing, cooking and eating hearty meals. Specialize in Hearth Culinarian (fast eating, healing, regen) or Frontier Trade Magnate (Shipping Bin profits & luck).",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "farmersdelight:cooking_pot"
+    }
+  },
+  "background": {
+    "texture": "textures/gui/advancements/backgrounds/stone.png",
+    "width": 16,
+    "height": 16,
+    "position": "tile"
+  }
+}

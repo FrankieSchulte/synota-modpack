@@ -1,0 +1,59 @@
+{
+  "replace": true,
+  "content": {
+    "all_obj_wheat": {
+      "type": "item",
+      "content": "minecraft:wheat",
+      "amount": {
+        "min": 16,
+        "max": 48
+      },
+      "unitWorth": 20
+    },
+    "all_obj_bread": {
+      "type": "item",
+      "content": "minecraft:bread",
+      "amount": {
+        "min": 8,
+        "max": 24
+      },
+      "unitWorth": 70
+    },
+    "all_obj_cooked_beef": {
+      "type": "item",
+      "content": "minecraft:cooked_beef",
+      "amount": {
+        "min": 6,
+        "max": 20
+      },
+      "unitWorth": 75
+    },
+    "all_obj_copper_ingot": {
+      "type": "item",
+      "content": "minecraft:copper_ingot",
+      "amount": {
+        "min": 12,
+        "max": 36
+      },
+      "unitWorth": 35
+    },
+    "all_obj_flint": {
+      "type": "item",
+      "content": "minecraft:flint",
+      "amount": {
+        "min": 8,
+        "max": 24
+      },
+      "unitWorth": 30
+    },
+    "all_obj_bones": {
+      "type": "item",
+      "content": "minecraft:bone",
+      "amount": {
+        "min": 12,
+        "max": 32
+      },
+      "unitWorth": 30
+    }
+  }
+}

@@ -1,13 +1,13 @@
 {
   "attribute": "shippingbin:gem_sell_multiplier",
   "input": {
-    "count": 16,
+    "count": 8,
     "ingredient": {
       "item": "tconstruct:seared_bricks"
     }
   },
   "output": {
-    "item": "lightmanscurrency:coin_iron",
-    "count": 2
+    "item": "lightmanscurrency:coin_copper",
+    "count": 40
   }
 }

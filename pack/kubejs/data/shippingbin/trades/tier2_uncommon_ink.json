@@ -1,0 +1,13 @@
+{
+  "attribute": "shippingbin:sell_multiplier",
+  "input": {
+    "count": 4,
+    "ingredient": {
+      "item": "irons_spellbooks:uncommon_ink"
+    }
+  },
+  "output": {
+    "item": "lightmanscurrency:coin_iron",
+    "count": 8
+  }
+}

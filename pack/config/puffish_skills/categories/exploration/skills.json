@@ -1,0 +1,63 @@
+{
+  "origin": {
+    "definition": "explore_origin",
+    "x": 0,
+    "y": 140,
+    "root": true
+  },
+  "explore_2a": {
+    "definition": "explore_stride",
+    "x": -75,
+    "y": 70
+  },
+  "explore_2b": {
+    "definition": "explore_seasoned",
+    "x": 75,
+    "y": 70
+  },
+  "explore_3a": {
+    "definition": "explore_climber",
+    "x": -115,
+    "y": -5
+  },
+  "explore_3b": {
+    "definition": "explore_treasure",
+    "x": 115,
+    "y": -5
+  },
+  "explore_key": {
+    "definition": "explore_keystone",
+    "x": 0,
+    "y": -45
+  },
+  "explore_4a": {
+    "definition": "explore_outrider",
+    "x": -110,
+    "y": -95
+  },
+  "explore_4b": {
+    "definition": "explore_hazard",
+    "x": 110,
+    "y": -95
+  },
+  "explore_5a": {
+    "definition": "explore_skybound",
+    "x": -110,
+    "y": -175
+  },
+  "explore_5b": {
+    "definition": "explore_veteran",
+    "x": 110,
+    "y": -175
+  },
+  "explore_apex_a": {
+    "definition": "explore_apex_trailblazer",
+    "x": -80,
+    "y": -255
+  },
+  "explore_apex_b": {
+    "definition": "explore_apex_wayfarer",
+    "x": 80,
+    "y": -255
+  }
+}

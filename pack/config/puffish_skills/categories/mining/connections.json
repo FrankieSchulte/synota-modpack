@@ -1,0 +1,72 @@
+{
+  "normal": {
+    "bidirectional": [
+      [
+        "origin",
+        "mining_2a"
+      ],
+      [
+        "origin",
+        "mining_2b"
+      ],
+      [
+        "mining_2a",
+        "mining_3a"
+      ],
+      [
+        "mining_2b",
+        "mining_3b"
+      ],
+      [
+        "mining_3a",
+        "mining_key"
+      ],
+      [
+        "mining_3b",
+        "mining_key"
+      ],
+      [
+        "mining_3a",
+        "mining_4a"
+      ],
+      [
+        "mining_3b",
+        "mining_4b"
+      ],
+      [
+        "mining_key",
+        "mining_4a"
+      ],
+      [
+        "mining_key",
+        "mining_4b"
+      ],
+      [
+        "mining_4a",
+        "mining_5a"
+      ],
+      [
+        "mining_4b",
+        "mining_5b"
+      ],
+      [
+        "mining_5a",
+        "mining_apex_a"
+      ],
+      [
+        "mining_5b",
+        "mining_apex_b"
+      ]
+    ],
+    "unidirectional": []
+  },
+  "exclusive": {
+    "bidirectional": [
+      [
+        "mining_apex_a",
+        "mining_apex_b"
+      ]
+    ],
+    "unidirectional": []
+  }
+}

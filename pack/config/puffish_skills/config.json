@@ -2,6 +2,9 @@
   "version": 3,
   "show_warnings": true,
   "categories": [
-    "synota_frontier"
+    "combat",
+    "mining",
+    "farming",
+    "exploration"
   ]
 }

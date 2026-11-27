@@ -1,0 +1,63 @@
+{
+  "origin": {
+    "definition": "farming_origin",
+    "x": 0,
+    "y": 140,
+    "root": true
+  },
+  "farming_2a": {
+    "definition": "farming_hearth",
+    "x": -75,
+    "y": 70
+  },
+  "farming_2b": {
+    "definition": "farming_harvest",
+    "x": 75,
+    "y": 70
+  },
+  "farming_3a": {
+    "definition": "farming_butcher",
+    "x": -115,
+    "y": -5
+  },
+  "farming_3b": {
+    "definition": "farming_ledger",
+    "x": 115,
+    "y": -5
+  },
+  "farming_key": {
+    "definition": "farming_keystone",
+    "x": 0,
+    "y": -45
+  },
+  "farming_4a": {
+    "definition": "farming_quick_feast",
+    "x": -110,
+    "y": -95
+  },
+  "farming_4b": {
+    "definition": "farming_orchards",
+    "x": 110,
+    "y": -95
+  },
+  "farming_5a": {
+    "definition": "farming_banquet",
+    "x": -110,
+    "y": -175
+  },
+  "farming_5b": {
+    "definition": "farming_caravan",
+    "x": 110,
+    "y": -175
+  },
+  "farming_apex_a": {
+    "definition": "farming_apex_hearthkeeper",
+    "x": -80,
+    "y": -255
+  },
+  "farming_apex_b": {
+    "definition": "farming_apex_magnate",
+    "x": 80,
+    "y": -255
+  }
+}

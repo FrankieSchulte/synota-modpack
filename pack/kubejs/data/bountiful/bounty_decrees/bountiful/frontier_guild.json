@@ -1,7 +1,6 @@
 {
   "objectives": [
-    "frontier_guild_objs",
-    "_all_objs"
+    "frontier_guild_objs"
   ],
   "rewards": [
     "frontier_guild_rews",
