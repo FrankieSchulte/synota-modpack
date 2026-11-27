@@ -2,10 +2,12 @@ package com.synota.mario64.dimension;
 
 import com.synota.mario64.Mario64Mod;
 import com.synota.mario64.config.Mario64Config;
+import com.synota.mario64.entity.BlueFishEntity;
 import com.synota.mario64.entity.BobOmbEntity;
 import com.synota.mario64.entity.ChainChompEntity;
 import com.synota.mario64.entity.GoombaEntity;
 import com.synota.mario64.entity.KingBobOmbEntity;
+import com.synota.mario64.entity.KoopaQuickEntity;
 import com.synota.mario64.movement.Sm64MovementPhysics;
 import com.synota.mario64.network.Sm64HealthPacket;
 import com.synota.mario64.network.Sm64Network;
@@ -27,6 +29,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingFallEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.living.MobSpawnEvent;
@@ -138,6 +141,16 @@ public final class Sm64DimensionEvents {
         event.setCanceled(true);
     }
 
+    /** Safety net: prevents any bypass-damage mod from triggering vanilla/Undertale/PlayerRevive death inside Mushroom Kingdom! */
+    @SubscribeEvent
+    public static void onLivingDeath(LivingDeathEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player && Sm64Dimension.isMushroomKingdom(player.level())) {
+            event.setCanceled(true);
+            player.setHealth(player.getMaxHealth());
+            Sm64Warper.warpToZone(player, Sm64Dimension.Zone.LOBBY, Sm64TransitionPacket.PIPE_CIRCLE);
+        }
+    }
+
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player)) {
@@ -173,23 +186,8 @@ public final class Sm64DimensionEvents {
         double py = player.getY();
         double pz = player.getZ();
 
-        // 2. Seamless 1:1 Peach's Castle Front Doorway <-> Grand Lobby walk-through warps!
-        Vec3 frontDoor = Sm64Dimension.COURTYARD_FRONT_DOOR;
-        if (Math.hypot(px - frontDoor.x, pz - frontDoor.z) < 2.8 && Math.abs(py - frontDoor.y) < 3.5) {
-            if (Sm64Warper.canWarpNow(player)) {
-                Sm64Warper.warpToZone(player, Sm64Dimension.Zone.LOBBY, Sm64TransitionPacket.DOOR_FADE);
-                return;
-            }
-        }
-        Vec3 exitDoor = Sm64Dimension.LOBBY_EXIT_DOOR;
-        if (Math.hypot(px - exitDoor.x, pz - exitDoor.z) < 2.8 && Math.abs(py - exitDoor.y) < 3.5) {
-            if (Sm64Warper.canWarpNow(player)) {
-                Sm64Warper.warpToCourtyardFrontSteps(player);
-                return;
-            }
-        }
-
-        // 3. Iconic Castle Sun Carpet Secret Star (#5)!
+        // 2. Iconic Castle Sun Carpet Secret Star (#5)!
+        // (Peach's Castle Front Double Doors <-> Grand Lobby transitions are now handled authentically by Sm64DoorEntity!)
         // Stand on the glowing Sun Carpet at exact 1996 Lobby coordinates (-1024, 0, 717) & look up!
         Vec3 sun = Sm64Dimension.LOBBY_SUN_CARPET;
         boolean nearLobbySun = Math.hypot(px - sun.x, pz - sun.z) <= 4.0 && Math.abs(py - sun.y) <= 3.5;
@@ -331,7 +329,9 @@ public final class Sm64DimensionEvents {
             boolean isSm64Mob = e instanceof GoombaEntity
                     || e instanceof BobOmbEntity
                     || e instanceof ChainChompEntity
-                    || e instanceof KingBobOmbEntity;
+                    || e instanceof KingBobOmbEntity
+                    || e instanceof KoopaQuickEntity
+                    || e instanceof BlueFishEntity;
             if (!isSm64Mob) {
                 event.setSpawnCancelled(true);
             }

@@ -1,5 +1,7 @@
 package com.synota.mario64.dimension;
 
+import com.synota.mario64.network.PaintingSplashPacket;
+import com.synota.mario64.network.Sm64ActSelectPacket;
 import com.synota.mario64.network.Sm64Network;
 import com.synota.mario64.network.Sm64TransitionPacket;
 import com.synota.mario64.network.SyncSm64HudPacket;
@@ -86,6 +88,34 @@ public final class Sm64Warper {
                 transitionType,
                 Sm64Dimension.Zone.LOBBY.displayName
         );
+    }
+
+    /**
+     * Authentic 1996 SM64 Painting Exit! Spawns Mario right in the Bob-omb Battlefield painting canvas,
+     * ripples the liquid painting for all nearby players, and triggers the client Painting Exit Cutscene
+     * (ACT_EXIT_AIRBORNE -> landing -> ACT_EXIT_LAND_SAVE_DIALOG hat adjust -> ACT_IDLE)!
+     */
+    public static boolean warpToLobbyPaintingExit(ServerPlayer player, boolean victoryStar) {
+        boolean ok = warpToCoords(
+                player,
+                Sm64Dimension.LOBBY_PAINTING_EXIT_POS,
+                -90.0f, // Facing +X out of the painting into the room!
+                0.0f,
+                Sm64TransitionPacket.PAINTING_SPLASH,
+                Sm64Dimension.Zone.LOBBY.displayName
+        );
+        if (ok) {
+            BlockPos paintingPos = BlockPos.containing(Sm64Dimension.LOBBY_BOB_PAINTING_CENTER);
+            if (player.level() instanceof ServerLevel sl) {
+                for (ServerPlayer sp : sl.players()) {
+                    if (sp.distanceToSqr(Sm64Dimension.LOBBY_BOB_PAINTING_CENTER) < 48.0 * 48.0) {
+                        Sm64Network.sendToPlayer(sp, new PaintingSplashPacket(paintingPos, 0.5f, 0.5f, 1.0f));
+                    }
+                }
+            }
+            Sm64Network.sendToPlayer(player, new Sm64ActSelectPacket(Sm64ActSelectPacket.S2C_PLAY_PAINTING_EXIT, victoryStar ? 1 : 0));
+        }
+        return ok;
     }
 
     private static boolean warpToCoords(

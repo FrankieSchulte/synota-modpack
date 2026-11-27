@@ -22,11 +22,11 @@ import org.lwjgl.glfw.GLFW;
 public final class Sm64StarSelectScreen extends Screen {
     private static final Sm64Stars[] COURSE_STARS = new Sm64Stars[]{
             Sm64Stars.KING_BOBOMB_SUMMIT,
-            Sm64Stars.CHAIN_CHOMP_FREED,
-            Sm64Stars.EIGHT_RED_COINS,
+            Sm64Stars.FOOTRACE_WITH_KOOPA,
             Sm64Stars.FLOATING_SKY_ISLAND,
-            Sm64Stars.CASTLE_SUN_CARPET,
-            Sm64Stars.COURTYARD_MOAT_SECRET
+            Sm64Stars.EIGHT_RED_COINS,
+            Sm64Stars.CHAIN_CHOMP_FREED,
+            Sm64Stars.ONE_HUNDRED_COINS
     };
 
     private int selectedIdx = 0;

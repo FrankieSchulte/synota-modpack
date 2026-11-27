@@ -135,7 +135,8 @@ public class PowerStarEntity extends Entity {
         );
 
         // Trigger authentic Star Dance + Banner for collector AND broadcast server-wide shared Star count!
-        Sm64Network.sendToPlayer(player, new StarCollectedPacket(title, isNew, stars));
+        boolean exitsCourse = Sm64Stars.byId(starId).map(s -> s.exitsCourse).orElse(true);
+        Sm64Network.sendToPlayer(player, new StarCollectedPacket(title, isNew, exitsCourse, stars));
         Sm64Warper.syncHudToAll(level);
 
         if (isNew) {

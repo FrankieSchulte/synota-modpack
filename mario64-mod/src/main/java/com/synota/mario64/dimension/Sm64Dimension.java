@@ -45,10 +45,27 @@ public final class Sm64Dimension {
     // Outside Bob-omb Battlefield painting room in Grand Lobby (floor = 307 SM64 -> MC Y = 82.79)
     public static final Vec3 LOBBY_NEAR_PAINTING = fromSm64(ORIGIN_LOBBY, -4350, 345, -460);
     public static final float LOBBY_NEAR_PAINTING_YAW = 90.0f;
+    // Exact spot right inside Bob-omb Painting canvas where Mario leaps OUT during the Painting Exit Cutscene!
+    public static final Vec3 LOBBY_PAINTING_EXIT_POS = fromSm64(ORIGIN_LOBBY, -5080, 610, -460);
 
     // bob MARIO_POS(-6558, 0, 6464), yaw 135 (facing Bob-omb Mountain!)
     public static final Vec3 BOBOMB_SPAWN = fromSm64(ORIGIN_BOBOMB, -6558, 40, 6464);
     public static final float BOBOMB_SPAWN_YAW = -135.0f;
+
+    // Exact 1996 Course 1 Moving Platforms, Chain Chomp Post & Iron Gate (from bob/script.c & macro.inc.c)
+    public static final Vec3 CHECKERBOARD_GROUP_POS = fromSm64(ORIGIN_BOBOMB, 1612, 300, 4611);
+    public static final Vec3 SEESAW_PLATFORM_POS = fromSm64(ORIGIN_BOBOMB, -2303, 717, 1024);
+    public static final float SEESAW_PLATFORM_YAW = 45.0f;
+    public static final Vec3 CHAIN_CHOMP_GATE_POS = fromSm64(ORIGIN_BOBOMB, 1456, 768, 446);
+    public static final float CHAIN_CHOMP_GATE_YAW = 326.0f;
+    public static final Vec3 CHAIN_CHOMP_POST_POS = fromSm64(ORIGIN_BOBOMB, 260, 735, 1920);
+
+    // Castle Courtyard Moat underwater fish school centers (all verified underwater below Y=79.26!)
+    public static final Vec3[] MOAT_FISH_SCHOOLS = new Vec3[]{
+            fromSm64(ORIGIN_COURTYARD, 2200, -420, 950),
+            fromSm64(ORIGIN_COURTYARD, 2600, -420, -1400),
+            fromSm64(ORIGIN_COURTYARD, -2400, -420, -1500)
+    };
 
     // Exact 1996 Doorway & Sun Carpet landmark positions
     public static final Vec3 COURTYARD_FRONT_DOOR = fromSm64(ORIGIN_COURTYARD, 0, 803, -3155);
@@ -71,6 +88,19 @@ public final class Sm64Dimension {
     public static final Vec3 LAUNCH_CANNON_POS = fromSm64(ORIGIN_BOBOMB, 5376, 1340, 4610);        // Meadow hill cannon -> aims right at Floating Sky Island!
     public static final Vec3 LAUNCH_CANNON_START_POS = fromSm64(ORIGIN_BOBOMB, -5694, 30, 5600);   // Starting meadow cannon!
     public static final Vec3 LAUNCH_CANNON_ISLAND_POS = fromSm64(ORIGIN_BOBOMB, 4352, 2900, 1229); // Floating Island cannon!
+
+    // Exact 1996 Koopa the Quick Start (-4004, 0, 5221), Summit Flag (3304, 4242, -4603), & Blue Coin Switch!
+    public static final Vec3 KOOPA_START_POS = fromSm64(ORIGIN_BOBOMB, -4004, 30, 5221);
+    public static final Vec3 KOOPA_FLAG_POS = fromSm64(ORIGIN_BOBOMB, 3304, 4242, -4603);
+    public static final Vec3 KOOPA_STAR_POS = fromSm64(ORIGIN_BOBOMB, 3030, 4420, -4600);
+    public static final Vec3 BLUE_COIN_SWITCH_POS = fromSm64(ORIGIN_BOBOMB, -4650, 20, 4700);
+    public static final Vec3[] BLUE_COIN_SPOTS = new Vec3[]{
+            fromSm64(ORIGIN_BOBOMB, -4200, 55, 4880),
+            fromSm64(ORIGIN_BOBOMB, -3720, 55, 5060),
+            fromSm64(ORIGIN_BOBOMB, -3240, 75, 5240),
+            fromSm64(ORIGIN_BOBOMB, -2760, 145, 5420),
+            fromSm64(ORIGIN_BOBOMB, -2280, 255, 5580)
+    };
 
     // Castle Courtyard Moat Secret Star (#6) & Sun Carpet Secret Star (#5)
     public static final Vec3 MOAT_SECRET_STAR_POS = fromSm64(ORIGIN_COURTYARD, -3379, -290, -2025);

@@ -6,7 +6,9 @@ import com.mojang.math.Axis;
 import com.synota.mario64.Mario64Mod;
 import com.synota.mario64.client.model.ChainChompModel;
 import com.synota.mario64.client.sm64.Sm64LevelMeshRenderer;
+import com.synota.mario64.client.sm64.Sm64SkeletalActor;
 import com.synota.mario64.entity.ChainChompEntity;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -20,8 +22,8 @@ import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
 /**
- * Renders Chain Chomp using the authentic 1996 3D N64 Chain Chomp mesh (with fallback to ChainChompModel)
- * AND its iconic heavy 3D metallic chain links curving smoothly from its wooden stake!
+ * Renders Chain Chomp using our authentic 1996 SM64 7-bone hinged-jaw skeletal animation rig
+ * (chain_chomp.sm64skel) plus its heavy 3D metallic chain links curving smoothly from its stake!
  */
 public class ChainChompRenderer extends MobRenderer<ChainChompEntity, ChainChompModel> {
     private static final ResourceLocation TEXTURE =
@@ -40,14 +42,15 @@ public class ChainChompRenderer extends MobRenderer<ChainChompEntity, ChainChomp
     public void render(ChainChompEntity entity, float yaw, float partialTick, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
         poseStack.pushPose();
         float bodyYaw = Mth.rotLerp(partialTick, entity.yBodyRotO, entity.yBodyRot);
-        float chompBounce = entity.getJawOpen() * 0.12f;
-        poseStack.translate(0.0, 1.15 + chompBounce, 0.0);
-        poseStack.mulPose(Axis.YP.rotationDegrees(180.0f - bodyYaw));
-        poseStack.mulPose(Axis.XP.rotationDegrees(-entity.getJawOpen() * 14.0f));
-        poseStack.scale(0.88f, 0.88f, 0.88f);
+        poseStack.translate(0.0, 1.18, 0.0);
+        poseStack.mulPose(Axis.YP.rotationDegrees(-bodyYaw));
+        poseStack.scale(0.92f, 0.92f, 0.92f);
 
-        boolean drewN64 = Sm64LevelMeshRenderer.renderActorMesh(
-                "chain_chomp", poseStack, buffer, packedLight, 1.0f, 1.0f, 1.0f, 1.0f
+        float frame30 = (entity.tickCount + partialTick) * 1.5f;
+        boolean drewN64 = Sm64SkeletalActor.render(
+                "chain_chomp", 0, frame30,
+                poseStack, buffer, this.entityRenderDispatcher.cameraOrientation(),
+                LightTexture.FULL_BRIGHT, 1.0f, 1.0f, 1.0f, 1.0f
         );
         poseStack.popPose();
 
@@ -55,9 +58,25 @@ public class ChainChompRenderer extends MobRenderer<ChainChompEntity, ChainChomp
             super.render(entity, yaw, partialTick, poseStack, buffer, packedLight);
         }
 
+        // Always render the authentic 1996 3D ground-poundable wooden post (poundable_pole.sm64actor, scale 0.50)!
+        renderWoodenPost(entity, partialTick, poseStack, buffer);
+
         if (!entity.isFreed()) {
             renderChainLinks(entity, partialTick, poseStack, buffer, packedLight);
         }
+    }
+
+    private void renderWoodenPost(ChainChompEntity entity, float partialTick, PoseStack poseStack, MultiBufferSource buffer) {
+        double ex = Mth.lerp(partialTick, entity.xo, entity.getX());
+        double ey = Mth.lerp(partialTick, entity.yo, entity.getY());
+        double ez = Mth.lerp(partialTick, entity.zo, entity.getZ());
+        Vec3 postPos = entity.getWoodenPostPos();
+
+        poseStack.pushPose();
+        poseStack.translate(postPos.x - ex, postPos.y - ey, postPos.z - ez);
+        poseStack.scale(0.50f, 0.50f, 0.50f);
+        Sm64LevelMeshRenderer.renderActorMesh("poundable_pole", poseStack, buffer, LightTexture.FULL_BRIGHT, 1f, 1f, 1f, 1f);
+        poseStack.popPose();
     }
 
     private void renderChainLinks(ChainChompEntity entity, float partialTick, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
@@ -65,10 +84,10 @@ public class ChainChompRenderer extends MobRenderer<ChainChompEntity, ChainChomp
         double ey = Mth.lerp(partialTick, entity.yo, entity.getY()) + 0.65;
         double ez = Mth.lerp(partialTick, entity.zo, entity.getZ());
 
-        BlockPos anchor = entity.getAnchorPos();
-        double ax = anchor.getX() + 0.5;
-        double ay = anchor.getY() + 1.0 - (entity.getStakeHits() * 0.35);
-        double az = anchor.getZ() + 0.5;
+        Vec3 postPos = entity.getWoodenPostPos();
+        double ax = postPos.x;
+        double ay = postPos.y + 0.85;
+        double az = postPos.z;
 
         Vec3 delta = new Vec3(ax - ex, ay - ey, az - ez);
         VertexConsumer vc = buffer.getBuffer(RenderType.entitySolid(TEXTURE));

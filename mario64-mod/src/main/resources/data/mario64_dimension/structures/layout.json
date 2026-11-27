@@ -11,7 +11,7 @@
       87,
       136
     ],
-    "block_count": 59105
+    "block_count": 59104
   },
   "lobby": {
     "template": "mario64_dimension:lobby",
@@ -39,6 +39,6 @@
       44,
       150
     ],
-    "block_count": 31153
+    "block_count": 31009
   }
 }

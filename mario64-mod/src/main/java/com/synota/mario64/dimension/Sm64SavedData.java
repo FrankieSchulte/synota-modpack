@@ -21,17 +21,20 @@ import java.util.UUID;
 public final class Sm64SavedData extends SavedData {
     private static final String DATA_NAME = "mario64_dimension_state";
 
-    public static final int CURRENT_SCHEMA_VERSION = 3;
+    public static final int CURRENT_SCHEMA_VERSION = 5;
 
     private boolean structuresPlaced = false;
     private int schemaVersion = 0;
     private boolean sunCarpetStarSpawned = false;
     private boolean redCoinStarSpawned = false;
+    private boolean hundredCoinStarSpawned = false;
+    private boolean koopaStarSpawned = false;
     private boolean chainChompFreed = false;
     private int courseResetVersion = 0;
 
     // Server-wide shared Star progression: collecting any Star marks it collected for ALL players!
     private final Set<String> serverStars = new HashSet<>();
+    private final Set<String> unlockedDoors = new HashSet<>();
     private final Map<UUID, Integer> playerCoins = new HashMap<>();
     private final Map<UUID, Set<Integer>> playerRedCoins = new HashMap<>();
 
@@ -75,6 +78,24 @@ public final class Sm64SavedData extends SavedData {
         setDirty();
     }
 
+    public boolean isHundredCoinStarSpawned() {
+        return hundredCoinStarSpawned;
+    }
+
+    public void setHundredCoinStarSpawned(boolean spawned) {
+        this.hundredCoinStarSpawned = spawned;
+        setDirty();
+    }
+
+    public boolean isKoopaStarSpawned() {
+        return koopaStarSpawned;
+    }
+
+    public void setKoopaStarSpawned(boolean spawned) {
+        this.koopaStarSpawned = spawned;
+        setDirty();
+    }
+
     public boolean isChainChompFreed() {
         return chainChompFreed;
     }
@@ -90,6 +111,8 @@ public final class Sm64SavedData extends SavedData {
 
     public void resetCourseProgress() {
         this.redCoinStarSpawned = false;
+        this.hundredCoinStarSpawned = false;
+        this.koopaStarSpawned = false;
         this.chainChompFreed = false;
         this.playerRedCoins.clear();
         this.courseResetVersion++;
@@ -114,6 +137,16 @@ public final class Sm64SavedData extends SavedData {
             setDirty();
         }
         return added;
+    }
+
+    public boolean isDoorUnlocked(String doorKey) {
+        return unlockedDoors.contains(doorKey);
+    }
+
+    public void unlockDoor(String doorKey) {
+        if (unlockedDoors.add(doorKey)) {
+            setDirty();
+        }
     }
 
     public int getCoins(UUID uuid) {
@@ -146,6 +179,8 @@ public final class Sm64SavedData extends SavedData {
         tag.putInt("schemaVersion", schemaVersion);
         tag.putBoolean("sunCarpetStarSpawned", sunCarpetStarSpawned);
         tag.putBoolean("redCoinStarSpawned", redCoinStarSpawned);
+        tag.putBoolean("hundredCoinStarSpawned", hundredCoinStarSpawned);
+        tag.putBoolean("koopaStarSpawned", koopaStarSpawned);
         tag.putBoolean("chainChompFreed", chainChompFreed);
         tag.putInt("courseResetVersion", courseResetVersion);
 
@@ -154,6 +189,12 @@ public final class Sm64SavedData extends SavedData {
             serverStarList.add(StringTag.valueOf(s));
         }
         tag.put("serverStars", serverStarList);
+
+        ListTag doorList = new ListTag();
+        for (String d : unlockedDoors) {
+            doorList.add(StringTag.valueOf(d));
+        }
+        tag.put("unlockedDoors", doorList);
 
         CompoundTag coinsTag = new CompoundTag();
         for (Map.Entry<UUID, Integer> entry : playerCoins.entrySet()) {
@@ -176,6 +217,8 @@ public final class Sm64SavedData extends SavedData {
         data.schemaVersion = tag.getInt("schemaVersion");
         data.sunCarpetStarSpawned = tag.getBoolean("sunCarpetStarSpawned");
         data.redCoinStarSpawned = tag.getBoolean("redCoinStarSpawned");
+        data.hundredCoinStarSpawned = tag.getBoolean("hundredCoinStarSpawned");
+        data.koopaStarSpawned = tag.getBoolean("koopaStarSpawned");
         data.chainChompFreed = tag.getBoolean("chainChompFreed");
         data.courseResetVersion = tag.getInt("courseResetVersion");
 
@@ -183,6 +226,12 @@ public final class Sm64SavedData extends SavedData {
             ListTag list = tag.getList("serverStars", Tag.TAG_STRING);
             for (int i = 0; i < list.size(); i++) {
                 data.serverStars.add(list.getString(i));
+            }
+        }
+        if (tag.contains("unlockedDoors")) {
+            ListTag list = tag.getList("unlockedDoors", Tag.TAG_STRING);
+            for (int i = 0; i < list.size(); i++) {
+                data.unlockedDoors.add(list.getString(i));
             }
         }
         // Migrate any legacy per-player stars into the server-wide shared Star pool

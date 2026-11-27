@@ -3,10 +3,12 @@ package com.synota.mario64.movement;
 import com.synota.mario64.block.ExclamationBlock;
 import com.synota.mario64.config.Mario64Config;
 import com.synota.mario64.dimension.Sm64Dimension;
+import com.synota.mario64.entity.BlueCoinSwitchEntity;
 import com.synota.mario64.entity.BobOmbEntity;
 import com.synota.mario64.entity.ChainChompEntity;
 import com.synota.mario64.entity.GoombaEntity;
 import com.synota.mario64.entity.KingBobOmbEntity;
+import com.synota.mario64.entity.KoopaQuickEntity;
 import com.synota.mario64.entity.LaunchCannonEntity;
 import com.synota.mario64.network.Sm64MovePacket;
 import com.synota.mario64.registry.ModItems;
@@ -116,8 +118,14 @@ public final class Sm64MovementPhysics {
                 }
             }
         }
-        // Let Retro64 Mario punches/dives/kicks knock Goombas, Bob-ombs, and damage King Bob-omb!
-        AABB strikeBox = player.getBoundingBox().inflate(1.9, 1.1, 1.9);
+        // Let Retro64 Mario punches/dives/kicks grab/throw King Bob-omb, challenge Koopa, and knock Goombas/Bob-ombs!
+        AABB strikeBox = player.getBoundingBox().inflate(2.1, 1.3, 2.1);
+        for (KingBobOmbEntity king : level.getEntitiesOfClass(KingBobOmbEntity.class, strikeBox.inflate(1.2))) {
+            king.tryGrabOrThrow(player);
+        }
+        for (KoopaQuickEntity koopa : level.getEntitiesOfClass(KoopaQuickEntity.class, strikeBox.inflate(0.9))) {
+            koopa.tryStartRace(player);
+        }
         for (GoombaEntity goomba : level.getEntitiesOfClass(GoombaEntity.class, strikeBox)) {
             goomba.squashBy(player, false);
         }
@@ -128,9 +136,6 @@ public final class Sm64MovementPhysics {
                 away = away.normalize();
                 bob.setDeltaMovement(away.x * 0.75, 0.42, away.z * 0.75);
             }
-        }
-        for (KingBobOmbEntity king : level.getEntitiesOfClass(KingBobOmbEntity.class, strikeBox.inflate(0.8))) {
-            king.hurt(level.damageSources().playerAttack(player), 6.0f);
         }
     }
 
@@ -162,16 +167,22 @@ public final class Sm64MovementPhysics {
             }
         }
 
-        // 2. Drive down Chain Chomp's wooden stake if Ground-Pounding on/next to it!
+        // 2. Drive down Chain Chomp's 3D wooden post if Ground-Pounding on top of it!
         AABB stakeSearch = new AABB(p.x - 14, p.y - 6, p.z - 14, p.x + 14, p.y + 6, p.z + 14);
         for (ChainChompEntity chomp : level.getEntitiesOfClass(ChainChompEntity.class, stakeSearch)) {
             if (!chomp.isFreed()) {
-                Vec3 stakeCenter = Vec3.atCenterOf(chomp.getAnchorPos());
-                double horizDistSq = Math.pow(p.x - stakeCenter.x, 2) + Math.pow(p.z - stakeCenter.z, 2);
-                if (horizDistSq <= 6.25 && Math.abs(p.y - stakeCenter.y) <= 4.5) {
+                Vec3 postPos = chomp.getWoodenPostPos();
+                double horizDistSq = Math.pow(p.x - postPos.x, 2) + Math.pow(p.z - postPos.z, 2);
+                if (horizDistSq <= 2.56 && Math.abs(p.y - postPos.y) <= 3.5) {
                     chomp.onStakeGroundPounded(level, player);
                 }
             }
+        }
+
+        // 2b. Activate any 1996 Blue Coin Switch beneath or beside the Ground Pound!
+        AABB switchBox = player.getBoundingBox().inflate(2.2, 1.8, 2.2);
+        for (BlueCoinSwitchEntity sw : level.getEntitiesOfClass(BlueCoinSwitchEntity.class, switchBox)) {
+            sw.activate(level, player);
         }
 
         // 3. Stomp Goombas, launch Bob-ombs, and deal 2.5x bonus damage + stun to King Bob-omb!

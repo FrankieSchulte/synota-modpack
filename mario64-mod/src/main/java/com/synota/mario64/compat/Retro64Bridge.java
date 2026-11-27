@@ -4,6 +4,7 @@ import com.synota.mario64.Mario64Mod;
 import com.synota.mario64.client.ClientSm64State;
 import com.synota.mario64.client.sm64.Sm64BinaryMesh;
 import com.synota.mario64.client.sm64.Sm64CutsceneController;
+import com.synota.mario64.client.sm64.Sm64DynamicCollision;
 import com.synota.mario64.client.sm64.Sm64LevelObjects;
 import com.synota.mario64.dimension.Sm64Dimension;
 import com.synota.mario64.entity.KingBobOmbEntity;
@@ -14,6 +15,7 @@ import com.synota.mario64.network.Sm64Network;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
@@ -21,6 +23,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.InputEvent;
+import net.minecraftforge.client.event.MovementInputUpdateEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -48,16 +51,28 @@ import java.util.List;
 @Mod.EventBusSubscriber(modid = Mario64Mod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public final class Retro64Bridge {
     // SM64 C action constants (from sm64-master/include/sm64.h)
-    private static final int ACT_GROUND_POUND = 0x008008A9;
-    private static final int ACT_GROUND_POUND_LAND = 0x0080023C;
-    private static final int ACT_PUNCHING = 0x00800380;
-    private static final int ACT_MOVE_PUNCHING = 0x00800457;
-    private static final int ACT_JUMP_KICK = 0x018008AC;
-    private static final int ACT_DIVE = 0x0188088A;
-    private static final int ACT_DIVE_SLIDE = 0x00880456;
-    private static final int ACT_BACKFLIP = 0x01000883;
-    private static final int ACT_STAR_DANCE_EXIT = 0x00001302;
-    private static final int ACT_STAR_DANCE_NO_EXIT = 0x00001307;
+    public static final int ACT_IDLE = 0x0C400201;
+    public static final int ACT_GROUND_POUND = 0x008008A9;
+    public static final int ACT_GROUND_POUND_LAND = 0x0080023C;
+    public static final int ACT_PUNCHING = 0x00800380;
+    public static final int ACT_MOVE_PUNCHING = 0x00800457;
+    public static final int ACT_JUMP_KICK = 0x018008AC;
+    public static final int ACT_DIVE = 0x0188088A;
+    public static final int ACT_DIVE_SLIDE = 0x00880456;
+    public static final int ACT_BACKFLIP = 0x01000883;
+    public static final int ACT_STAR_DANCE_EXIT = 0x00001302;
+    public static final int ACT_STAR_DANCE_NO_EXIT = 0x00001307;
+    public static final int ACT_PULLING_DOOR = 0x00001320;
+    public static final int ACT_PUSHING_DOOR = 0x00001321;
+    public static final int ACT_EMERGE_FROM_PIPE = 0x00001923;
+    public static final int ACT_EXIT_AIRBORNE = 0x00001926;
+    public static final int ACT_EXIT_LAND_SAVE_DIALOG = 0x00001327;
+    public static final int ACT_UNLOCKING_STAR_DOOR = 0x0000132F;
+    public static final int ACT_ENTERING_STAR_DOOR = 0x00001331;
+    public static final int ACT_GROUP_MASK = 0x000001C0;
+    public static final int ACT_GROUP_SUBMERGED = 0x000000C0;
+
+    public record DynamicSurfaceHandle(int handle, Object surfArrRef, Object surfObjRef) {}
 
     // SM64 surface type sanitization
     private static final short SURFACE_DEFAULT = 0x0000;
@@ -80,6 +95,7 @@ public final class Retro64Bridge {
     private static Method mCharOffMethod;
     private static Method getMToggleMethod;
     private static Method getMMenuMethod;
+    private static Method getActKeyMethod;
 
     private static Class<?> sm64SurfaceClass;
     private static Method surfaceToArrayMethod;
@@ -106,10 +122,16 @@ public final class Retro64Bridge {
     private static Method mCharHealMethod;
     private static Field stateActionField;
     private static Field stateHealthField;
+    private static Field stateFaceAngleField;
 
     private static Object libsm64Instance;
     private static Method stopBgMusicMethod;
     private static Method getCurrentBgMusicMethod;
+    private static Method surfaceObjectMoveMethod;
+    private static Method mCharSetAngleMethod;
+
+    private static boolean attackMirroredToAct = false;
+    private static int cachedMarioAction = 0;
 
     private static Class<?> seqIdEnumClass;
     private static Method seqIdGetValueMethod;
@@ -232,6 +254,7 @@ public final class Retro64Bridge {
             Class<?> keybindsCls = Class.forName("com.dylanpdx.retro64.Keybinds");
             getMToggleMethod = keybindsCls.getMethod("getMToggle");
             getMMenuMethod = keybindsCls.getMethod("getMMenu");
+            getActKeyMethod = keybindsCls.getMethod("getActKey");
 
             sm64SurfaceClass = Class.forName("com.dylanpdx.retro64.sm64.libsm64.SM64Surface");
             surfaceToArrayMethod = sm64SurfaceClass.getMethod("toArray", int.class);
@@ -271,11 +294,14 @@ public final class Retro64Bridge {
             Class<?> stateCls = Class.forName("com.dylanpdx.retro64.sm64.libsm64.SM64MCharState");
             stateActionField = stateCls.getField("action");
             stateHealthField = stateCls.getField("health");
+            stateFaceAngleField = stateCls.getField("faceAngle");
 
             Class<?> libIfaceCls = Class.forName("com.dylanpdx.retro64.sm64.libsm64.Libsm64Library");
             libsm64Instance = libIfaceCls.getField("INSTANCE").get(null);
             stopBgMusicMethod = libIfaceCls.getMethod("sm64_stop_background_music", short.class);
             getCurrentBgMusicMethod = libIfaceCls.getMethod("sm64_get_current_background_music");
+            surfaceObjectMoveMethod = libIfaceCls.getMethod("sm64_surface_object_move", int.class, xformCls);
+            mCharSetAngleMethod = libIfaceCls.getMethod("sm64_mChar_set_angle", int.class, float.class);
 
             available = true;
             Mario64Mod.LOGGER.info("[mario64_dimension] Retro64 1.2.4 Hybrid A 1:1 bridge ACTIVE!");
@@ -292,7 +318,11 @@ public final class Retro64Bridge {
         }
     }
 
-    /** Handles Space/Esc/Mouse input for Signpost Dialog Box & Opening Intro Cutscene! */
+    /**
+     * Handles Attack/Destroy keybind (default Left-Click, works with ANY custom keyboard OR mouse binding!)
+     * for Opening Intro prompt, Peach's Letter, and Wooden Signpost Dialog Boxes!
+     * Space NO LONGER advances signs — strictly matches the Attack/Destroy ([B]) button!
+     */
     @SubscribeEvent
     public static void onKeyInput(InputEvent.Key event) {
         Minecraft mc = Minecraft.getInstance();
@@ -303,20 +333,17 @@ public final class Retro64Bridge {
             return;
         }
         int key = event.getKey();
-        if (Sm64CutsceneController.isIntroActive() && (key == GLFW.GLFW_KEY_SPACE || key == GLFW.GLFW_KEY_ESCAPE || key == GLFW.GLFW_KEY_ENTER)) {
-            Sm64CutsceneController.skipIntro();
+        if (key == GLFW.GLFW_KEY_ESCAPE && Sm64CutsceneController.isDialogOpen()) {
+            Sm64CutsceneController.closeDialog();
             return;
         }
-        if (Sm64CutsceneController.isDialogOpen() && (key == GLFW.GLFW_KEY_SPACE || key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_ESCAPE)) {
-            if (key == GLFW.GLFW_KEY_ESCAPE) {
-                Sm64CutsceneController.closeDialog();
-            } else {
-                Sm64CutsceneController.advanceOrCloseDialog();
-            }
+        // Only handle if the user bound Attack/Destroy to a keyboard key
+        if (mc.options.keyAttack.matches(key, event.getScanCode())) {
+            handleAttackButtonPress();
         }
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onMouseButton(InputEvent.MouseButton.Pre event) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.player == null || mc.screen != null || !Sm64Dimension.isMushroomKingdom(mc.level)) {
@@ -325,16 +352,67 @@ public final class Retro64Bridge {
         if (event.getAction() != GLFW.GLFW_PRESS) {
             return;
         }
-        if (Sm64CutsceneController.isDialogOpen()) {
-            Sm64CutsceneController.advanceOrCloseDialog();
-            event.setCanceled(true);
+        if (mc.options.keyAttack.matchesMouse(event.getButton())) {
+            if (handleAttackButtonPress()) {
+                event.setCanceled(true);
+            }
+        }
+    }
+
+    /** Suppress vanilla block-breaking / fist-swing when Left-Clicking as Mario (Attack/Destroy = SM64 [B] Punch!). */
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onInteractionKey(InputEvent.InteractionKeyMappingTriggered event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null || mc.player == null || !Sm64Dimension.isMushroomKingdom(mc.level)) {
             return;
         }
-        // Right-clicking near a 1996 wooden signpost opens its authentic SM64 Dialog Box!
-        if (event.getButton() == GLFW.GLFW_MOUSE_BUTTON_RIGHT && nearestSignpost != null) {
-            Sm64CutsceneController.openDialog(nearestSignpost.lines());
+        if (event.isAttack() && (isRetro64MarioActive() || Sm64CutsceneController.isInputLocked() || Sm64CutsceneController.isDialogOpen())) {
+            event.setSwingHand(false);
             event.setCanceled(true);
         }
+    }
+
+    /** Zeroes movement input during cutscenes, door animations, and sign reading so Mario stays locked! */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onMovementInputUpdate(MovementInputUpdateEvent event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null || !Sm64Dimension.isMushroomKingdom(mc.level)) {
+            return;
+        }
+        if (Sm64CutsceneController.isInputLocked() || Sm64CutsceneController.isDialogOpen()) {
+            event.getInput().forwardImpulse = 0.0f;
+            event.getInput().leftImpulse = 0.0f;
+            event.getInput().up = false;
+            event.getInput().down = false;
+            event.getInput().left = false;
+            event.getInput().right = false;
+            event.getInput().jumping = false;
+            event.getInput().shiftKeyDown = false;
+        }
+    }
+
+    /** Returns true if Attack/Destroy press was consumed by an intro prompt, Peach's letter, dialog, or signpost. */
+    private static boolean handleAttackButtonPress() {
+        if (Sm64CutsceneController.isWaitingForIntroStart()) {
+            Sm64CutsceneController.confirmIntroStart();
+            return true;
+        }
+        if (Sm64CutsceneController.isShowingPeachLetter()) {
+            Sm64CutsceneController.advancePeachLetter();
+            return true;
+        }
+        if (Sm64CutsceneController.isDialogOpen()) {
+            Sm64CutsceneController.advanceOrCloseDialog();
+            return true;
+        }
+        if (Sm64CutsceneController.isInputLocked()) {
+            return true;
+        }
+        if (nearestSignpost != null) {
+            Sm64CutsceneController.openSignDialog(nearestSignpost.lines());
+            return true;
+        }
+        return false;
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
@@ -364,17 +442,41 @@ public final class Retro64Bridge {
             if (!inMk) {
                 suppressKey((KeyMapping) getMToggleMethod.invoke(null));
                 suppressKey((KeyMapping) getMMenuMethod.invoke(null));
+                if (attackMirroredToAct) {
+                    KeyMapping actKey = (KeyMapping) getActKeyMethod.invoke(null);
+                    if (actKey != null) {
+                        actKey.setDown(false);
+                    }
+                    attackMirroredToAct = false;
+                }
                 if (Boolean.TRUE.equals(getIsMCharMethod.invoke(null, player))) {
                     mCharOffMethod.invoke(null, player);
                 }
                 if (loadedSurfaceObjectId >= 0) {
                     unloadActiveCollisionMesh();
                 }
+                Sm64DynamicCollision.clearAll();
                 if (currentMusicSeqId >= 0) {
                     stopBackgroundMusic();
                 }
             } else {
                 suppressKey((KeyMapping) getMToggleMethod.invoke(null));
+                KeyMapping actKey = (KeyMapping) getActKeyMethod.invoke(null);
+                boolean locked = Sm64CutsceneController.isInputLocked() || Sm64CutsceneController.isDialogOpen();
+                if (locked) {
+                    suppressKey(actKey);
+                    attackMirroredToAct = false;
+                } else if (mc.screen == null && actKey != null) {
+                    // Mirror Minecraft's Attack/Destroy button (default Left-Click) directly into SM64's [B] Punch/Kick/Grab/Throw!
+                    boolean attackHeld = mc.options.keyAttack.isDown() && nearestSignpost == null;
+                    if (attackHeld) {
+                        actKey.setDown(true);
+                        attackMirroredToAct = true;
+                    } else if (attackMirroredToAct) {
+                        actKey.setDown(false);
+                        attackMirroredToAct = false;
+                    }
+                }
                 if (isLibInitialized()) {
                     Sm64Dimension.Zone zone = Sm64Dimension.detectZone(player.getZ());
                     ensureZoneCollisionLoaded(zone);
@@ -437,19 +539,42 @@ public final class Retro64Bridge {
                 Object state = mCharStateField.get(selfMChar);
                 if (state != null) {
                     curAction = stateActionField.getInt(state);
+                    cachedMarioAction = curAction;
                     checkSm64FatalHealth(state, selfMChar);
                 }
+                spawnSwimmingBubbles(mc, player, curAction);
                 pollMarioActionInteractions(curAction);
                 updateTreeClimbing(mc, player, zone, selfMChar);
                 updateNearestSignpost(player, zone);
             } else {
+                cachedMarioAction = 0;
                 climbingTreeWorldPos = null;
                 nearestSignpost = null;
             }
 
             ModCompatBridges.tickInsideMushroomKingdom(isMario && selfMChar != null, curAction);
-            updateZoneMusic(mc, player, zone);
+            if (!Sm64CutsceneController.isIntroActive()) {
+                updateZoneMusic(mc, player, zone);
+            }
         } catch (Throwable ignored) {
+        }
+    }
+
+    /** Emits authentic rising underwater bubbles whenever Mario is swimming inside Peach's Castle moat! */
+    private static void spawnSwimmingBubbles(Minecraft mc, LocalPlayer player, int curAction) {
+        if ((curAction & ACT_GROUP_MASK) != ACT_GROUP_SUBMERGED) {
+            return;
+        }
+        int interval = player.getDeltaMovement().lengthSqr() > 0.008 ? 2 : 5;
+        if (player.tickCount % interval != 0) {
+            return;
+        }
+        double bx = player.getX() + (mc.level.random.nextDouble() - 0.5) * 0.65;
+        double by = player.getY() + 0.45 + mc.level.random.nextDouble() * 0.55;
+        double bz = player.getZ() + (mc.level.random.nextDouble() - 0.5) * 0.65;
+        mc.level.addParticle(ParticleTypes.BUBBLE, bx, by, bz, 0.0, 0.08 + mc.level.random.nextDouble() * 0.05, 0.0);
+        if (mc.level.random.nextInt(4) == 0) {
+            mc.level.addParticle(ParticleTypes.BUBBLE_POP, bx, by + 0.15, bz, 0.0, 0.04, 0.0);
         }
     }
 
@@ -464,7 +589,7 @@ public final class Retro64Bridge {
             if (rawHealth < 0x0100) {
                 deathRespawnCooldown = 50;
                 climbingTreeWorldPos = null;
-                mCharHealMethod.invoke(selfMChar, (byte) 8);
+                mCharHealMethod.invoke(selfMChar, (byte) 32); // 32 * 64 HP = full 2048+ heal!
                 playRomSound("SOUND_MCHAR_WAAAOOOW");
                 Sm64Network.sendToServer(new Sm64ActSelectPacket(Sm64ActSelectPacket.C2S_MARIO_DIED_EXIT, 0));
             }
@@ -593,20 +718,23 @@ public final class Retro64Bridge {
             }
         }
         nearestSignpost = best;
-        if (best == null && Sm64CutsceneController.isDialogOpen()) {
-            Sm64CutsceneController.closeDialog();
+        if (best == null) {
+            Sm64CutsceneController.closeSignDialogIfOpen();
         }
     }
 
     @SubscribeEvent
     public static void onClientDisconnect(ClientPlayerNetworkEvent.LoggingOut event) {
         unloadActiveCollisionMesh();
+        Sm64DynamicCollision.clearAll();
         stopBackgroundMusic();
         ModCompatBridges.tickOutsideMushroomKingdom();
         Sm64CutsceneController.resetAll();
         climbingTreeWorldPos = null;
         nearestSignpost = null;
         prevMarioAction = 0;
+        cachedMarioAction = 0;
+        attackMirroredToAct = false;
         autoEnableCooldown = 0;
     }
 
@@ -716,7 +844,7 @@ public final class Retro64Bridge {
                 || action == ACT_DIVE || action == ACT_DIVE_SLIDE) && prevMarioAction != action) {
             if (nearestSignpost != null && !Sm64CutsceneController.isDialogOpen()) {
                 // Classic SM64: punching next to a wooden signpost reads it!
-                Sm64CutsceneController.openDialog(nearestSignpost.lines());
+                Sm64CutsceneController.openSignDialog(nearestSignpost.lines());
             } else if (groundPoundPacketCooldown == 0) {
                 Sm64Network.sendToServer(new Sm64MovePacket(Sm64MovePacket.ACTION_PUNCH_HIT, 0, 0, 0));
                 groundPoundPacketCooldown = 6;
@@ -781,10 +909,134 @@ public final class Retro64Bridge {
                 return;
             }
             if (wedgesDelta > 0) {
-                mCharHealMethod.invoke(selfMChar, (byte) Math.min(8, wedgesDelta));
+                // Exact SM64 healCounter math: +64 HP/tick -> 4 ticks = 256 HP = 1 full Power Meter wedge!
+                mCharHealMethod.invoke(selfMChar, (byte) Math.min(32, wedgesDelta * 4));
             } else if (wedgesDelta < 0) {
                 mCharDamageMethod.invoke(selfMChar, Math.min(8, -wedgesDelta), srcPos);
             }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** Directly sets Mario's exact SM64 action hex state (e.g. ACT_IDLE, ACT_EMERGE_FROM_PIPE, ACT_EXIT_AIRBORNE). */
+    public static void setMarioAction(int actionHex) {
+        ensureInit();
+        if (!available || !isLibInitialized()) {
+            return;
+        }
+        try {
+            Object selfMChar = envSelfMCharField.get(null);
+            if (selfMChar != null) {
+                int id = mCharIdField.getInt(selfMChar);
+                mCharChangeActionIntMethod.invoke(null, id, actionHex);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** Directly sets Mario's facing angle in radians (used so Mario faces the camera in Star Get & Door animations!). */
+    public static void setMarioFaceAngle(float angleRad) {
+        ensureInit();
+        if (!available || !isLibInitialized() || mCharSetAngleMethod == null) {
+            return;
+        }
+        try {
+            Object selfMChar = envSelfMCharField.get(null);
+            if (selfMChar != null) {
+                int id = mCharIdField.getInt(selfMChar);
+                mCharSetAngleMethod.invoke(libsm64Instance, id, angleRad);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    public static int getMarioAction() {
+        return cachedMarioAction;
+    }
+
+    public static float getMarioFaceAngle() {
+        ensureInit();
+        if (!available || !isLibInitialized()) {
+            return 0.0f;
+        }
+        try {
+            Object selfMChar = envSelfMCharField.get(null);
+            if (selfMChar != null) {
+                Object state = mCharStateField.get(selfMChar);
+                if (state != null) {
+                    return stateFaceAngleField.getFloat(state);
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return 0.0f;
+    }
+
+    public static boolean isDynamicCollisionReady() {
+        ensureInit();
+        return available && isLibInitialized() && surfaceObjectMoveMethod != null;
+    }
+
+    public static DynamicSurfaceHandle createDynamicSurfaceObject(
+            List<Sm64BinaryMesh.ColTri> tris, Vec3 worldPos, float rxDeg, float ryDeg, float rzDeg) {
+        if (!isDynamicCollisionReady() || tris == null || tris.isEmpty()) {
+            return null;
+        }
+        try {
+            int count = tris.size();
+            Object proto = sm64SurfaceClass.getDeclaredConstructor().newInstance();
+            Object arr = surfaceToArrayMethod.invoke(proto, count);
+            for (int i = 0; i < count; i++) {
+                Sm64BinaryMesh.ColTri ct = tris.get(i);
+                Object surf = Array.get(arr, i);
+                surfaceTypeField.setShort(surf, sanitizeSurfaceType(ct.type()));
+                surfaceForceField.setShort(surf, (short) 0);
+                surfaceTerrainField.setShort(surf, ct.terrain());
+                surfaceVerticesField.set(surf, ct.verts());
+                surfaceWriteMethod.invoke(surf);
+            }
+            Object first = Array.get(arr, 0);
+            surfaceWriteMethod.invoke(first);
+            Object ptr = surfaceGetPointerMethod.invoke(first);
+
+            float[] pos = new float[]{
+                    (float) (worldPos.x * Sm64Dimension.SM64_SCALE),
+                    (float) (worldPos.y * Sm64Dimension.SM64_SCALE),
+                    (float) (worldPos.z * Sm64Dimension.SM64_SCALE)
+            };
+            float[] rot = new float[]{rxDeg, ryDeg, rzDeg};
+            Object xform = objectTransformCtor.newInstance(pos, rot);
+            Object surfObj = surfaceObjectCtor.newInstance(xform, count, ptr);
+            int handle = (Integer) movingSurfacesLoadMethod.invoke(null, surfObj);
+            return new DynamicSurfaceHandle(handle, arr, surfObj);
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    public static void moveDynamicSurfaceObject(int handle, Vec3 worldPos, float rxDeg, float ryDeg, float rzDeg) {
+        if (handle < 0 || !isDynamicCollisionReady()) {
+            return;
+        }
+        try {
+            float[] pos = new float[]{
+                    (float) (worldPos.x * Sm64Dimension.SM64_SCALE),
+                    (float) (worldPos.y * Sm64Dimension.SM64_SCALE),
+                    (float) (worldPos.z * Sm64Dimension.SM64_SCALE)
+            };
+            float[] rot = new float[]{rxDeg, ryDeg, rzDeg};
+            Object xform = objectTransformCtor.newInstance(pos, rot);
+            surfaceObjectMoveMethod.invoke(libsm64Instance, handle, xform);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    public static void deleteDynamicSurfaceObject(int handle) {
+        if (handle < 0 || !available || !isLibInitialized()) {
+            return;
+        }
+        try {
+            surfaceObjectDeleteMethod.invoke(null, handle);
         } catch (Throwable ignored) {
         }
     }
@@ -873,7 +1125,7 @@ public final class Retro64Bridge {
         }
     }
 
-    private static void stopBackgroundMusic() {
+    public static void stopBackgroundMusic() {
         if (!available || !isLibInitialized()) {
             currentMusicSeqId = -1;
             return;

@@ -6,13 +6,22 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.synota.mario64.Mario64Mod;
 import com.synota.mario64.block.ExclamationBlock;
+import com.synota.mario64.block.WarpPipeBlock;
+import com.synota.mario64.entity.BlueCoinSwitchEntity;
+import com.synota.mario64.entity.BlueFishEntity;
 import com.synota.mario64.entity.BobOmbEntity;
 import com.synota.mario64.entity.ChainChompEntity;
+import com.synota.mario64.entity.ChainChompGateEntity;
+import com.synota.mario64.entity.CheckerboardPlatformEntity;
 import com.synota.mario64.entity.CoinEntity;
 import com.synota.mario64.entity.GoombaEntity;
 import com.synota.mario64.entity.KingBobOmbEntity;
+import com.synota.mario64.entity.KoopaFlagEntity;
+import com.synota.mario64.entity.KoopaQuickEntity;
 import com.synota.mario64.entity.LaunchCannonEntity;
 import com.synota.mario64.entity.PowerStarEntity;
+import com.synota.mario64.entity.SeesawPlatformEntity;
+import com.synota.mario64.entity.Sm64DoorEntity;
 import com.synota.mario64.registry.ModBlocks;
 import com.synota.mario64.registry.ModEntities;
 import net.minecraft.core.BlockPos;
@@ -30,6 +39,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
+import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.LinkedHashMap;
@@ -70,7 +80,9 @@ public final class Sm64StructurePlacer {
             clearLegacyV1Regions(level);
         }
         placeAllStructures(level);
+        clearLegacyProps(level);
         spawnCourtyardEntities(level);
+        spawnCastleDoors(level);
         resetCourse(level);
         data.setStructuresPlaced(true);
         data.setSchemaVersion(Sm64SavedData.CURRENT_SCHEMA_VERSION);
@@ -81,11 +93,44 @@ public final class Sm64StructurePlacer {
         configureWorldBorder(level);
         clearLegacyV1Regions(level);
         placeAllStructures(level);
+        clearLegacyProps(level);
         Sm64SavedData data = Sm64SavedData.get(level);
         data.setStructuresPlaced(true);
         data.setSchemaVersion(Sm64SavedData.CURRENT_SCHEMA_VERSION);
         spawnCourtyardEntities(level);
+        spawnCastleDoors(level);
         resetCourse(level);
+    }
+
+    /** Removes any legacy bootleg WarpPipeBlocks & blocky oak-log stakes from pre-v5 worlds! */
+    private static void clearLegacyProps(ServerLevel level) {
+        BlockState air = Blocks.AIR.defaultBlockState();
+        // Clear old blocky oak-log Chain Chomp stake
+        BlockPos stake = Sm64Dimension.CHAIN_CHOMP_STAKE_BASE;
+        for (int dy = 0; dy <= 4; dy++) {
+            BlockPos bp = stake.above(dy);
+            Block b = level.getBlockState(bp).getBlock();
+            if (b == Blocks.STRIPPED_OAK_LOG || b == Blocks.OAK_SLAB) {
+                level.setBlock(bp, air, Block.UPDATE_CLIENTS);
+            }
+        }
+        // Clear old bootleg WarpPipeBlocks near Courtyard spawn (-12, 82, 42) and BoB spawn (-60, 80, 709)
+        BlockPos[] oldPipeCenters = new BlockPos[]{
+                new BlockPos(-12, 82, 42),
+                new BlockPos(-60, 80, 709)
+        };
+        for (BlockPos c : oldPipeCenters) {
+            for (int dx = -4; dx <= 4; dx++) {
+                for (int dy = -3; dy <= 4; dy++) {
+                    for (int dz = -4; dz <= 4; dz++) {
+                        BlockPos bp = c.offset(dx, dy, dz);
+                        if (level.getBlockState(bp).getBlock() instanceof WarpPipeBlock) {
+                            level.setBlock(bp, air, Block.UPDATE_CLIENTS);
+                        }
+                    }
+                }
+            }
+        }
     }
 
     private static void clearLegacyV1Regions(ServerLevel level) {
@@ -182,33 +227,81 @@ public final class Sm64StructurePlacer {
         // Star #6: Secret of the Castle Moat (shimmering cleanly beneath the castle moat water!)
         spawnPowerStar(level, Sm64Stars.COURTYARD_MOAT_SECRET, Sm64Dimension.MOAT_SECRET_STAR_POS);
 
-        // Classic Yellow Coins guiding players across Peach's Castle bridge & courtyard lawn!
-        Vec3 o = Sm64Dimension.ORIGIN_COURTYARD;
-        Vec3[] courtyardCoins = new Vec3[]{
-                Sm64Dimension.fromSm64(o, -800, 320, 3600),
-                Sm64Dimension.fromSm64(o, -300, 520, 2600),
-                Sm64Dimension.fromSm64(o, 0, 860, 1400),
-                Sm64Dimension.fromSm64(o, 0, 860, 800),
-                Sm64Dimension.fromSm64(o, 0, 860, 200),
-                Sm64Dimension.fromSm64(o, 0, 860, -400),
-                Sm64Dimension.fromSm64(o, -1400, 860, -1400),
-                Sm64Dimension.fromSm64(o, 1400, 860, -1400)
-        };
-        for (Vec3 c : courtyardCoins) {
-            spawnYellowCoin(level, c);
+        // Authentic 1996 SM64 Underwater Schooling Blue Fish swimming inside Peach's Castle moat!
+        for (Vec3 schoolCenter : Sm64Dimension.MOAT_FISH_SCHOOLS) {
+            for (int i = 0; i < 5; i++) {
+                BlueFishEntity fish = ModEntities.BLUE_FISH.get().create(level);
+                if (fish != null) {
+                    double ox = (level.random.nextDouble() - 0.5) * 4.0;
+                    double oy = (level.random.nextDouble() - 0.5) * 1.4;
+                    double oz = (level.random.nextDouble() - 0.5) * 4.0;
+                    fish.setHomeAnchor(schoolCenter);
+                    fish.moveTo(schoolCenter.x + ox, Math.min(78.1, schoolCenter.y + oy), schoolCenter.z + oz,
+                            level.random.nextFloat() * 360.0f, 0.0f);
+                    level.addFreshEntity(fish);
+                }
+            }
         }
+    }
+
+    /**
+     * Spawns all exact 1996 SM64 Castle Doors & Star Doors for Peach's Castle Courtyard (2 front double doors)
+     * and Grand Lobby (11 interior, Star & double doors) directly from level_objects.json!
+     */
+    public static void spawnCastleDoors(ServerLevel level) {
+        preloadChunks(level, new BlockPos(-76, 62, -76), new Vec3i(152, 88, 140));
+        preloadChunks(level, new BlockPos(-72, 68, 240), new Vec3i(130, 50, 90));
+        discardDoorsIn(level, new AABB(-85, 55, -85, 85, 165, 85));
+        discardDoorsIn(level, new AABB(-85, 55, 225, 85, 165, 360));
+
+        try (InputStream stream = Mario64Mod.class.getResourceAsStream("/assets/mario64_dimension/sm64/level_objects.json")) {
+            if (stream == null) {
+                return;
+            }
+            try (InputStreamReader reader = new InputStreamReader(stream, StandardCharsets.UTF_8)) {
+                JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
+                spawnZoneDoorsFromJson(level, root, Sm64Dimension.Zone.COURTYARD);
+                spawnZoneDoorsFromJson(level, root, Sm64Dimension.Zone.LOBBY);
+            }
+        } catch (Exception ex) {
+            Mario64Mod.LOGGER.error("[mario64_dimension] Could not spawn SM64 doors from level_objects.json: {}", ex.getMessage());
+        }
+    }
+
+    private static void spawnZoneDoorsFromJson(ServerLevel level, JsonObject root, Sm64Dimension.Zone zone) {
+        if (!root.has(zone.meshId)) {
+            return;
+        }
+        JsonObject zoneObj = root.getAsJsonObject(zone.meshId);
+        if (!zoneObj.has("doors")) {
+            return;
+        }
+        int spawned = 0;
+        for (JsonElement elem : zoneObj.getAsJsonArray("doors")) {
+            JsonObject d = elem.getAsJsonObject();
+            Sm64DoorEntity door = ModEntities.SM64_DOOR.get().create(level);
+            if (door != null) {
+                String model = d.get("model").getAsString();
+                double wx = zone.origin.x + d.get("x").getAsDouble();
+                double wy = zone.origin.y + d.get("y").getAsDouble();
+                double wz = zone.origin.z + d.get("z").getAsDouble();
+                float yaw = d.get("yaw").getAsFloat();
+                int stars = d.get("stars").getAsInt();
+                boolean dbl = d.get("doubleDoor").getAsBoolean();
+                String warpTo = d.has("warpTo") ? d.get("warpTo").getAsString() : "";
+                door.configure(model, yaw, stars, dbl, warpTo);
+                door.moveTo(wx, wy, wz, yaw, 0.0f);
+                level.addFreshEntity(door);
+                spawned++;
+            }
+        }
+        Mario64Mod.LOGGER.info("[mario64_dimension] Spawned {} authentic 1996 SM64 doors for {}", spawned, zone.displayName);
     }
 
     public static void resetCourse(ServerLevel level) {
         Sm64SavedData data = Sm64SavedData.get(level);
         data.resetCourseProgress();
-
-        // Restore Chain Chomp's 3-block wooden stake at exact 1996 (260, 770, 1920) -> MC (2, 87, 667)!
-        BlockPos stake = Sm64Dimension.CHAIN_CHOMP_STAKE_BASE;
-        level.setBlockAndUpdate(stake, Blocks.STRIPPED_OAK_LOG.defaultBlockState());
-        level.setBlockAndUpdate(stake.above(1), Blocks.STRIPPED_OAK_LOG.defaultBlockState());
-        level.setBlockAndUpdate(stake.above(2), Blocks.STRIPPED_OAK_LOG.defaultBlockState());
-        level.setBlockAndUpdate(stake.above(3), Blocks.OAK_SLAB.defaultBlockState());
+        clearLegacyProps(level);
 
         // Reactivate all 3 exact 1996 '!' Exclamation Blocks across Bob-omb Battlefield!
         BlockPos[] exBlocks = new BlockPos[]{
@@ -241,7 +334,7 @@ public final class Sm64StructurePlacer {
             level.addFreshEntity(king);
         }
 
-        // 2. Chain Chomp tethered to its wooden stake at exact 1996 (260, 770, 1920)!
+        // 2. Chain Chomp tethered to its authentic 3D wooden post (260, 735, 1920), plus Iron Cage Gate & Star #2 behind it!
         ChainChompEntity chomp = ModEntities.CHAIN_CHOMP.get().create(level);
         if (chomp != null) {
             chomp.setAnchorPos(Sm64Dimension.CHAIN_CHOMP_STAKE_BASE);
@@ -249,11 +342,60 @@ public final class Sm64StructurePlacer {
             chomp.moveTo(chompStart.x, chompStart.y, chompStart.z, 90.0f, 0.0f);
             level.addFreshEntity(chomp);
         }
+        ChainChompGateEntity gate = ModEntities.CHAIN_CHOMP_GATE.get().create(level);
+        if (gate != null) {
+            Vec3 gp = Sm64Dimension.CHAIN_CHOMP_GATE_POS;
+            gate.setGateYaw(Sm64Dimension.CHAIN_CHOMP_GATE_YAW);
+            gate.moveTo(gp.x, gp.y, gp.z, Sm64Dimension.CHAIN_CHOMP_GATE_YAW, 0.0f);
+            level.addFreshEntity(gate);
+        }
+        // Star #2 sits visibly behind the Iron Cage Gate from the start (authentic 1996 SM64!)
+        spawnPowerStar(level, Sm64Stars.CHAIN_CHOMP_FREED, Sm64Dimension.CHAIN_CHOMP_STAR_POS);
+
+        // 2b. Course 1 Moving Platforms: Alternating Checkerboard Elevators (1612, 300, 4611) & Tilting Seesaw (-2303, 717, 1024)!
+        double cbZOff = 145.0 / Sm64Dimension.SM64_SCALE;
+        Vec3 cbBase = Sm64Dimension.CHECKERBOARD_GROUP_POS;
+        for (int slot = 0; slot <= 1; slot++) {
+            CheckerboardPlatformEntity plat = ModEntities.CHECKERBOARD_PLATFORM.get().create(level);
+            if (plat != null) {
+                double pz = cbBase.z + (slot == 0 ? -cbZOff : cbZOff);
+                plat.configure(cbBase.y, slot);
+                plat.moveTo(cbBase.x, cbBase.y, pz, 0.0f, 0.0f);
+                level.addFreshEntity(plat);
+            }
+        }
+        SeesawPlatformEntity seesaw = ModEntities.SEESAW_PLATFORM.get().create(level);
+        if (seesaw != null) {
+            Vec3 sp = Sm64Dimension.SEESAW_PLATFORM_POS;
+            seesaw.setPlatformYaw(Sm64Dimension.SEESAW_PLATFORM_YAW);
+            seesaw.moveTo(sp.x, sp.y, sp.z, Sm64Dimension.SEESAW_PLATFORM_YAW, 0.0f);
+            level.addFreshEntity(seesaw);
+        }
 
         // 3. Interactive Launch Cannons at exact 1996 bob/areas/1/macro.inc.c cannon pits!
         spawnCannon(level, Sm64Dimension.LAUNCH_CANNON_POS, 178.0f, -38.0f);        // Meadow hill cannon -> Sky Island!
         spawnCannon(level, Sm64Dimension.LAUNCH_CANNON_START_POS, -145.0f, -32.0f); // Starting meadow cannon!
         spawnCannon(level, Sm64Dimension.LAUNCH_CANNON_ISLAND_POS, 155.0f, -24.0f); // Floating Sky Island cannon!
+
+        // 3b. Koopa the Quick at exact 1996 (-4004, 0, 5221), Summit Finish Flag (3304, 4242, -4603), & Blue Coin Switch!
+        KoopaQuickEntity koopa = ModEntities.KOOPA_QUICK.get().create(level);
+        if (koopa != null) {
+            Vec3 ks = Sm64Dimension.KOOPA_START_POS;
+            koopa.moveTo(ks.x, ks.y, ks.z, -135.0f, 0.0f);
+            level.addFreshEntity(koopa);
+        }
+        KoopaFlagEntity flag = ModEntities.KOOPA_FLAG.get().create(level);
+        if (flag != null) {
+            Vec3 kf = Sm64Dimension.KOOPA_FLAG_POS;
+            flag.moveTo(kf.x, kf.y, kf.z, 0.0f, 0.0f);
+            level.addFreshEntity(flag);
+        }
+        BlueCoinSwitchEntity bcs = ModEntities.BLUE_COIN_SWITCH.get().create(level);
+        if (bcs != null) {
+            Vec3 bp = Sm64Dimension.BLUE_COIN_SWITCH_POS;
+            bcs.moveTo(bp.x, bp.y, bp.z, 0.0f, 0.0f);
+            level.addFreshEntity(bcs);
+        }
 
         // 4. Floating Sky Island Power Star (#4)!
         spawnPowerStar(level, Sm64Stars.FLOATING_SKY_ISLAND, Sm64Dimension.SKY_ISLAND_STAR_POS);
@@ -363,8 +505,22 @@ public final class Sm64StructurePlacer {
                         || e instanceof GoombaEntity
                         || e instanceof BobOmbEntity
                         || e instanceof ChainChompEntity
+                        || e instanceof ChainChompGateEntity
+                        || e instanceof CheckerboardPlatformEntity
+                        || e instanceof SeesawPlatformEntity
+                        || e instanceof BlueFishEntity
                         || e instanceof KingBobOmbEntity
+                        || e instanceof KoopaQuickEntity
+                        || e instanceof KoopaFlagEntity
+                        || e instanceof BlueCoinSwitchEntity
                         || e instanceof LaunchCannonEntity);
+        for (Entity e : existing) {
+            e.discard();
+        }
+    }
+
+    private static void discardDoorsIn(ServerLevel level, AABB box) {
+        List<Entity> existing = level.getEntities((Entity) null, box, e -> e instanceof Sm64DoorEntity);
         for (Entity e : existing) {
             e.discard();
         }

@@ -55,10 +55,10 @@
     "mio0_off": 1083968,
     "digits_start": 0,
     "letters_start": 5120,
-    "multiply": 22016,
-    "coin": 22528,
-    "mario_head": 23040,
-    "star": 23552
+    "multiply": 16896,
+    "coin": 17408,
+    "mario_head": 17920,
+    "star": 18432
   },
   "power_meter": {
     "mio0_off": 2102288,

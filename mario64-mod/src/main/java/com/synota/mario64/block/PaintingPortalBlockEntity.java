@@ -28,16 +28,17 @@ import java.util.List;
 
 /**
  * Drives the iconic Super Mario 64 liquid-surface painting portal!
- * Tracks real-time 3D radial splash waves (u, v, startTimeMs, strength) rendered by
- * PaintingPortalRenderer, triggers ripples when players approach or dive in, and
- * warps players with splash particles & sound into Peach's Castle or Bob-omb Battlefield!
+ *  - Multiplayer-safe non-stacking proximity wobble: tracks the single closest player (local OR remote)
+ *    so ALL players see the painting smoothly wobble & bulge whenever anyone approaches, without ever
+ *    stacking amplitude when multiple players crowd or jump in together!
+ *  - Cooldown-gated, merged splash ripples on dive-in so simultaneous jumps never blow up the surface!
  */
 public class PaintingPortalBlockEntity extends BlockEntity {
     public static final class Ripple {
-        public final float u;
-        public final float v;
-        public final long startTimeMs;
-        public final float strength;
+        public float u;
+        public float v;
+        public long startTimeMs;
+        public float strength;
 
         public Ripple(float u, float v, long startTimeMs, float strength) {
             this.u = u;
@@ -48,7 +49,13 @@ public class PaintingPortalBlockEntity extends BlockEntity {
     }
 
     private final List<Ripple> ripples = new ArrayList<>();
-    private int proximityCooldown = 0;
+    private long lastServerSplashTick = -999L;
+
+    // Client-side smoothed single-source proximity wobble (strictly capped in [0, 1] -> never stacks!)
+    private float proximityStrength = 0.0f;
+    private float prevProximityStrength = 0.0f;
+    private float proximityU = 0.5f;
+    private float proximityV = 0.5f;
 
     public PaintingPortalBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlocks.PAINTING_PORTAL_BE.get(), pos, state);
@@ -63,10 +70,38 @@ public class PaintingPortalBlockEntity extends BlockEntity {
         return isBobombCourse() ? 2.79f : 1.5f;
     }
 
+    public float getProximityStrength(float partialTick) {
+        return Mth.lerp(partialTick, prevProximityStrength, proximityStrength);
+    }
+
+    public float getProximityU() {
+        return proximityU;
+    }
+
+    public float getProximityV() {
+        return proximityV;
+    }
+
+    /**
+     * Adds a splash ripple without stacking: merges into any ripple created within the last 300ms
+     * using max(strength) and caps total concurrent ripples to 4!
+     */
     public void addRipple(float u, float v, float strength) {
         long now = System.currentTimeMillis();
-        ripples.add(new Ripple(Mth.clamp(u, 0.0f, 1.0f), Mth.clamp(v, 0.0f, 1.0f), now, strength));
-        if (ripples.size() > 12) {
+        float cu = Mth.clamp(u, 0.05f, 0.95f);
+        float cv = Mth.clamp(v, 0.05f, 0.95f);
+        float clampedStrength = Mth.clamp(strength, 0.0f, 1.5f);
+
+        for (Ripple existing : ripples) {
+            if (now - existing.startTimeMs < 300L) {
+                existing.strength = Math.max(existing.strength, clampedStrength);
+                existing.u = Mth.lerp(0.35f, existing.u, cu);
+                existing.v = Mth.lerp(0.35f, existing.v, cv);
+                return;
+            }
+        }
+        ripples.add(new Ripple(cu, cv, now, clampedStrength));
+        if (ripples.size() > 4) {
             ripples.remove(0);
         }
     }
@@ -74,7 +109,7 @@ public class PaintingPortalBlockEntity extends BlockEntity {
     public List<Ripple> getActiveRipples(long nowMs) {
         Iterator<Ripple> it = ripples.iterator();
         while (it.hasNext()) {
-            if (nowMs - it.next().startTimeMs > 2600L) {
+            if (nowMs - it.next().startTimeMs > 2400L) {
                 it.remove();
             }
         }
@@ -94,21 +129,39 @@ public class PaintingPortalBlockEntity extends BlockEntity {
         Direction facing = state.getValue(PaintingPortalBlock.FACING);
         float half = be.getCanvasHalfSize();
         AABB canvasBox = computePortalAABB(pos, facing, half, be.isBobombCourse() ? 1.15 : 0.72);
-        AABB senseBox = computePortalAABB(pos, facing, half + 0.4f, 2.6);
+        double senseRadius = be.isBobombCourse() ? 5.2 : 3.8;
+        AABB senseBox = computePortalAABB(pos, facing, half + 1.4f, senseRadius);
 
         if (level.isClientSide) {
-            // Subtle local ripple whenever any player moves close to the liquid painting surface!
-            if (be.proximityCooldown > 0) {
-                be.proximityCooldown--;
+            // Multiplayer-safe proximity wobble: tracks the SINGLE closest player (local OR remote!)
+            // so wobble strength is ALWAYS in [0, 1] and NEVER stacks when multiple players gather!
+            be.prevProximityStrength = be.proximityStrength;
+            Vec3 canvasCenter = new Vec3(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5);
+            List<Player> nearby = level.getEntitiesOfClass(Player.class, senseBox, p -> !p.isSpectator() && p.isAlive());
+
+            Player closest = null;
+            double bestDistSq = Double.MAX_VALUE;
+            for (Player p : nearby) {
+                double dSq = p.position().add(0, p.getBbHeight() * 0.5, 0).distanceToSqr(canvasCenter);
+                if (dSq < bestDistSq) {
+                    bestDistSq = dSq;
+                    closest = p;
+                }
+            }
+
+            if (closest != null) {
+                double dist = Math.sqrt(bestDistSq);
+                float targetProx = Mth.clamp((float) (1.0 - (dist / (senseRadius + half * 0.55))), 0.0f, 1.0f);
+                // Smooth quadratic falloff matching SM64's painting_update_floors_near_mario proximity curve!
+                targetProx = Mth.sqrt(targetProx);
+                float[] uv = projectToCanvasUV(pos, facing, half, closest.position().add(0, closest.getBbHeight() * 0.5, 0));
+                be.proximityStrength = Mth.lerp(0.18f, be.proximityStrength, targetProx);
+                be.proximityU = Mth.lerp(0.22f, be.proximityU, uv[0]);
+                be.proximityV = Mth.lerp(0.22f, be.proximityV, uv[1]);
             } else {
-                List<Player> nearby = level.getEntitiesOfClass(Player.class, senseBox);
-                for (Player p : nearby) {
-                    if (p.getDeltaMovement().lengthSqr() > 0.004) {
-                        float[] uv = projectToCanvasUV(pos, facing, half, p.position().add(0, p.getBbHeight() * 0.5, 0));
-                        be.addRipple(uv[0], uv[1], 0.35f);
-                        be.proximityCooldown = 6;
-                        break;
-                    }
+                be.proximityStrength = Mth.lerp(0.12f, be.proximityStrength, 0.0f);
+                if (be.proximityStrength < 0.005f) {
+                    be.proximityStrength = 0.0f;
                 }
             }
             return;
@@ -119,6 +172,7 @@ public class PaintingPortalBlockEntity extends BlockEntity {
             return;
         }
         List<ServerPlayer> jumpers = serverLevel.getEntitiesOfClass(ServerPlayer.class, canvasBox);
+        long nowTick = serverLevel.getGameTime();
         for (ServerPlayer player : jumpers) {
             if (!Sm64Warper.canWarpNow(player)) {
                 continue;
@@ -126,28 +180,29 @@ public class PaintingPortalBlockEntity extends BlockEntity {
             Vec3 center = player.position().add(0, player.getBbHeight() * 0.5, 0);
             float[] uv = projectToCanvasUV(pos, facing, half, center);
 
-            // Broadcast huge liquid splash wave to all nearby clients!
-            Sm64Network.sendAround(serverLevel, pos, 48.0, new PaintingSplashPacket(pos, uv[0], uv[1], 1.45f));
+            // Cooldown-gated splash broadcast so simultaneous multiplayer dives never stack!
+            if (nowTick - be.lastServerSplashTick >= 10L) {
+                be.lastServerSplashTick = nowTick;
+                Sm64Network.sendAround(serverLevel, pos, 48.0, new PaintingSplashPacket(pos, uv[0], uv[1], 1.35f));
 
-            // Spray glistening liquid water/sparkle droplets outward along the painting normal!
-            Vec3 out = Vec3.atLowerCornerOf(facing.getNormal()).scale(0.35);
-            serverLevel.sendParticles(
-                    ParticleTypes.SPLASH,
-                    center.x + out.x, center.y, center.z + out.z,
-                    42, 0.85, 0.85, 0.85, 0.25
-            );
-            serverLevel.sendParticles(
-                    ParticleTypes.BUBBLE_POP,
-                    center.x + out.x, center.y, center.z + out.z,
-                    20, 0.7, 0.7, 0.7, 0.12
-            );
-            serverLevel.sendParticles(
-                    ParticleTypes.END_ROD,
-                    center.x + out.x, center.y, center.z + out.z,
-                    18, 0.65, 0.65, 0.65, 0.08
-            );
-
-            serverLevel.playSound(null, pos, ModSounds.PAINTING_SPLASH.get(), SoundSource.BLOCKS, 1.0f, 1.0f);
+                Vec3 out = Vec3.atLowerCornerOf(facing.getNormal()).scale(0.35);
+                serverLevel.sendParticles(
+                        ParticleTypes.SPLASH,
+                        center.x + out.x, center.y, center.z + out.z,
+                        42, 0.85, 0.85, 0.85, 0.25
+                );
+                serverLevel.sendParticles(
+                        ParticleTypes.BUBBLE_POP,
+                        center.x + out.x, center.y, center.z + out.z,
+                        20, 0.7, 0.7, 0.7, 0.12
+                );
+                serverLevel.sendParticles(
+                        ParticleTypes.END_ROD,
+                        center.x + out.x, center.y, center.z + out.z,
+                        18, 0.65, 0.65, 0.65, 0.08
+                );
+                serverLevel.playSound(null, pos, ModSounds.PAINTING_SPLASH.get(), SoundSource.BLOCKS, 1.0f, 1.0f);
+            }
 
             if (portalBlock.isBobombCourse()) {
                 // Authentic 1996 SM64: jumping into the Bob-omb Painting opens the Course 1 Star Select Screen!

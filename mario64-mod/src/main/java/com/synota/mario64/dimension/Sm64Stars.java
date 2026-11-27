@@ -7,32 +7,50 @@ public enum Sm64Stars {
     KING_BOBOMB_SUMMIT(
             "king_bobomb_summit",
             "Big Bob-omb on the Summit",
-            "Defeat King Bob-omb atop Bob-omb Summit"
+            "Grab King Bob-omb from behind and throw him 3 times atop the Summit",
+            true
     ),
-    CHAIN_CHOMP_FREED(
-            "chain_chomp_freed",
-            "Behind Chain Chomp's Gate",
-            "Ground-pound Chain Chomp's wooden stake 3 times"
+    FOOTRACE_WITH_KOOPA(
+            "footrace_with_koopa",
+            "Footrace with Koopa the Quick",
+            "Talk to Koopa the Quick near the starting meadow and beat him to the Summit Flag",
+            true
+    ),
+    FLOATING_SKY_ISLAND(
+            "floating_sky_island",
+            "Shoot to the Island in the Sky",
+            "Use the meadow Launch Cannon to blast onto the Floating Sky Island",
+            true
     ),
     EIGHT_RED_COINS(
             "eight_red_coins",
             "Find the 8 Red Coins",
-            "Collect all 8 Red Coins across Bob-omb Battlefield"
+            "Collect all 8 Red Coins across Bob-omb Battlefield",
+            true
     ),
-    FLOATING_SKY_ISLAND(
-            "floating_sky_island",
-            "Mario Wings to the Sky",
-            "Launch up to the Floating Sky Island in Bob-omb Battlefield"
+    CHAIN_CHOMP_FREED(
+            "chain_chomp_freed",
+            "Behind Chain Chomp's Gate",
+            "Ground-pound Chain Chomp's wooden stake 3 times",
+            true
+    ),
+    ONE_HUNDRED_COINS(
+            "one_hundred_coins",
+            "100-Coin Power Star",
+            "Collect 100 Coins in Course 1 (does not exit the course!)",
+            false
     ),
     CASTLE_SUN_CARPET(
             "castle_sun_carpet",
             "Tower of the Sun Carpet",
-            "Stand on Peach's Castle Sun Carpet and look straight up into the light"
+            "Stand on Peach's Castle Sun Carpet and look straight up into the light",
+            false
     ),
     COURTYARD_MOAT_SECRET(
             "courtyard_moat_secret",
             "Secret of the Castle Moat",
-            "Discover the hidden waterfall grotto in Peach's Castle Courtyard moat"
+            "Dive into Peach's Castle Courtyard moat to claim the hidden Star",
+            false
     );
 
     public static final int TOTAL_STARS = values().length;
@@ -40,11 +58,14 @@ public enum Sm64Stars {
     public final String id;
     public final String title;
     public final String hint;
+    /** True for standard Course Stars that kick Mario back to Castle Lobby; false for 100-Coin & Castle Secret Stars! */
+    public final boolean exitsCourse;
 
-    Sm64Stars(String id, String title, String hint) {
+    Sm64Stars(String id, String title, String hint, boolean exitsCourse) {
         this.id = id;
         this.title = title;
         this.hint = hint;
+        this.exitsCourse = exitsCourse;
     }
 
     public static Optional<Sm64Stars> byId(String id) {
