@@ -4,6 +4,10 @@
     { "id": "synota:guild_charter", "required": false },
     { "id": "synota:convergence_catalyst", "required": false },
     { "id": "synota:guild_initiation_seal", "required": false },
-    { "id": "synota:frontier_boss_trophy", "required": false }
+    { "id": "synota:frontier_boss_trophy", "required": false },
+    { "id": "synota:sun_spirit_trophy", "required": false },
+    { "id": "synota:nether_lord_trophy", "required": false },
+    { "id": "synota:void_guardian_trophy", "required": false },
+    { "id": "synota:apex_guild_trophy", "required": false }
   ]
 }

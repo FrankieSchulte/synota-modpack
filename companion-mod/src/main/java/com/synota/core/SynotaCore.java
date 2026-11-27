@@ -4,15 +4,19 @@ import com.mojang.logging.LogUtils;
 import com.synota.core.command.SynotaCommands;
 import com.synota.core.config.SynotaConfig;
 import com.synota.core.death.DeathStakesHandler;
+import com.synota.core.economy.WalletCoinCondenser;
 import com.synota.core.network.SynotaNetwork;
+import com.synota.core.progression.LockedContentHandler;
 import com.synota.core.progression.ProgressionSyncHandler;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
+import net.minecraftforge.fml.event.config.ModConfigEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.server.ServerLifecycleHooks;
 import org.slf4j.Logger;
 
 @Mod(SynotaCore.MOD_ID)
@@ -28,16 +32,25 @@ public final class SynotaCore {
         context.registerConfig(ModConfig.Type.SERVER, SynotaConfig.SERVER_SPEC);
 
         modBus.addListener(this::onCommonSetup);
+        modBus.addListener(this::onConfigReload);
 
         MinecraftForge.EVENT_BUS.register(new ProgressionSyncHandler());
         MinecraftForge.EVENT_BUS.register(new DeathStakesHandler());
+        MinecraftForge.EVENT_BUS.register(new WalletCoinCondenser());
+        MinecraftForge.EVENT_BUS.register(new LockedContentHandler());
         MinecraftForge.EVENT_BUS.addListener(this::onRegisterCommands);
 
-        LOGGER.info("Initialized {} — Frontier Guild HUD, Biome Banners & Selective Death Stakes ready.", MOD_ID);
+        LOGGER.info("Initialized {} — Frontier Guild HUD, Terraria Coins/Wallet Condenser, Biome Themes & Selective Death Stakes ready.", MOD_ID);
     }
 
     private void onCommonSetup(final FMLCommonSetupEvent event) {
         event.enqueueWork(SynotaNetwork::register);
+    }
+
+    private void onConfigReload(final ModConfigEvent.Reloading event) {
+        if (event.getConfig().getSpec() == SynotaConfig.SERVER_SPEC) {
+            ProgressionSyncHandler.syncAllOnlinePlayers(ServerLifecycleHooks.getCurrentServer());
+        }
     }
 
     private void onRegisterCommands(final RegisterCommandsEvent event) {

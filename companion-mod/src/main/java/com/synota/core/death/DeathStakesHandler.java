@@ -1,8 +1,13 @@
 package com.synota.core.death;
 
 import com.synota.core.config.SynotaConfig;
+import com.synota.core.economy.LightmansWalletBridge;
+import com.synota.core.economy.TerrariaCoinHelper;
 import com.synota.core.network.ShowToastPacket;
 import com.synota.core.network.SynotaNetwork;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -14,6 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.GameRules;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.server.ServerStoppingEvent;
@@ -24,41 +30,66 @@ import net.minecraftforge.registries.ForgeRegistries;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Selective Death Stakes designed to harmonize with PlayerRevive and Corpse:
- * - Only triggers on true death (after PlayerRevive bleedout expires or player gives up).
- * - Protects Soulbound core gear (#synota:soulbound, synota_soulbound NBT, or Soulbound enchants) across death.
- * - Puts a configurable % of unbanked physical carried coins at risk (scattering them physically at the death site
- *   with a small Frontier Recovery Toll, while ATM/Bank savings remain 100% protected!).
+ * Selective Death Stakes harmonized with PlayerRevive, Corpse, Curios, and Lightman's Currency:
+ * - Persists soulbound items (including Lightman's Currency wallets, equipped or carried!) in player NBT
+ *   so disconnects or server restarts before clicking Respawn never lose items.
+ * - Aggregates ALL unbanked carried wealth (loose coins, coin piles/blocks, and wallet coins) into a single
+ *   Terraria 100:1 copper total so single high-tier coins make proper change instead of suffering 100% loss.
+ * - Respects Lightman's Currency's keepWallet / coinDropPercent gamerules so players are never double-taxed.
  */
 public final class DeathStakesHandler {
     public static final TagKey<Item> SOULBOUND_TAG = ItemTags.create(ResourceLocation.fromNamespaceAndPath("synota", "soulbound"));
+
+    private static final String NBT_STAKES = "synota_core_death_stakes";
+    private static final String KEY_SOULBOUND_LIST = "soulbound_items";
+    private static final String KEY_EQUIPPED_WALLET = "equipped_wallet";
+    private static final String KEY_HAS_REPORT = "has_report";
+    private static final String KEY_REPORT_SOULBOUND = "report_soulbound";
+    private static final String KEY_REPORT_SCATTERED = "report_scattered";
+    private static final String KEY_REPORT_TOLLED = "report_tolled";
+    private static final String KEY_REPORT_VOID = "report_void";
 
     private static final Set<String> BUILTIN_SOULBOUND_IDS = Set.of(
             "synota:guild_charter",
             "synota:convergence_catalyst",
             "synota:guild_initiation_seal",
-            "synota:frontier_boss_trophy"
+            "synota:frontier_boss_trophy",
+            "synota:sun_spirit_trophy",
+            "synota:nether_lord_trophy",
+            "synota:void_guardian_trophy",
+            "synota:apex_guild_trophy"
     );
 
-    private static final Map<String, Long> COIN_COPPER_VALUES = Map.of(
-            "lightmanscurrency:coin_copper", 1L,
-            "lightmanscurrency:coin_iron", 100L,
-            "lightmanscurrency:coin_gold", 10_000L,
-            "lightmanscurrency:coin_emerald", 1_000_000L,
-            "lightmanscurrency:coin_diamond", 100_000_000L,
-            "lightmanscurrency:coin_netherite", 10_000_000_000L
-    );
+    /**
+     * Tracks the item ID of the player's equipped wallet recorded at LivingDeathEvent (HIGHEST)
+     * so if Curios drops it into LivingDropsEvent before our HIGH handler runs, we re-equip it
+     * straight back into the wallet slot on respawn!
+     */
+    private final Map<UUID, String> equippedWalletBeforeDeath = new ConcurrentHashMap<>();
 
-    private record RespawnReport(int soulboundCount, long scatteredCopperValue, long tolledCopperValue) {}
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public void onPlayerDeath(LivingDeathEvent event) {
+        if (!SynotaConfig.SERVER.enableSelectiveDeathStakes.get()) return;
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        if (player.level().getGameRules().getBoolean(GameRules.RULE_KEEPINVENTORY)) return;
 
-    private final Map<UUID, List<ItemStack>> savedSoulbound = new ConcurrentHashMap<>();
-    private final Map<UUID, RespawnReport> pendingReports = new ConcurrentHashMap<>();
+        ItemStack equipped = LightmansWalletBridge.getEquippedWallet(player);
+        if (TerrariaCoinHelper.isLightmansWallet(equipped)) {
+            ResourceLocation id = ForgeRegistries.ITEMS.getKey(equipped.getItem());
+            if (id != null) {
+                equippedWalletBeforeDeath.put(player.getUUID(), id.toString());
+            }
+        } else {
+            equippedWalletBeforeDeath.remove(player.getUUID());
+        }
+    }
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public void onPlayerDrops(LivingDropsEvent event) {
@@ -68,14 +99,28 @@ public final class DeathStakesHandler {
 
         ServerLevel level = player.serverLevel();
         boolean protectSoulbound = SynotaConfig.SERVER.protectSoulboundItems.get();
+        boolean keepWallets = SynotaConfig.SERVER.keepWalletsSoulbound.get();
+        boolean riskWalletCoins = SynotaConfig.SERVER.riskWalletCoins.get();
         int lossPct = SynotaConfig.SERVER.unbankedCoinLossPercent.get();
         int feePct = SynotaConfig.SERVER.guildRecoveryFeePercent.get();
         boolean scatterPhysically = SynotaConfig.SERVER.dropLostCoinsPhysically.get();
+        boolean glowScattered = SynotaConfig.SERVER.glowScatteredCoins.get();
+
+        boolean lightmansKeepWallet = LightmansWalletBridge.isLightmansKeepWalletEnabled(level);
+        int lightmansDropPct = LightmansWalletBridge.getLightmansCoinDropPercent(level);
+        boolean canTaxEquippedWallet = riskWalletCoins && lightmansDropPct <= 0;
+
+        String prevEquippedWalletId = equippedWalletBeforeDeath.remove(player.getUUID());
 
         List<ItemStack> keptStacks = new ArrayList<>();
-        List<ItemStack> toScatter = new ArrayList<>();
-        long scatteredValue = 0L;
-        long tolledValue = 0L;
+        ItemStack savedEquippedWallet = ItemStack.EMPTY;
+
+        // Track loose coins & dropped wallets separately so we compute exact aggregate Terraria change
+        List<ItemEntity> looseCoinEntities = new ArrayList<>();
+        long looseCopperTotal = 0L;
+
+        List<ItemStack> droppedWalletStacks = new ArrayList<>();
+        List<ItemEntity> droppedWalletEntities = new ArrayList<>();
 
         Iterator<ItemEntity> it = event.getDrops().iterator();
         while (it.hasNext()) {
@@ -83,45 +128,131 @@ public final class DeathStakesHandler {
             ItemStack stack = dropEntity.getItem();
             if (stack.isEmpty()) continue;
 
-            // 1. Soulbound preservation (removed before Corpse sweeps drops)
+            // 1. Lightman's Currency Wallets present in LivingDropsEvent (inventory or Curios-dropped)
+            if (TerrariaCoinHelper.isLightmansWallet(stack)) {
+                droppedWalletStacks.add(stack);
+                droppedWalletEntities.add(dropEntity);
+                continue;
+            }
+
+            // 2. Standard Soulbound items (#synota:soulbound, NBT, trophies, Soulbound enchant)
             if (protectSoulbound && isSoulbound(stack)) {
                 keptStacks.add(stack.copy());
                 it.remove();
                 continue;
             }
 
-            // 2. Unbanked carried coins risk
-            if (lossPct > 0) {
-                ResourceLocation itemId = ForgeRegistries.ITEMS.getKey(stack.getItem());
-                if (itemId != null) {
-                    Long unitCopper = COIN_COPPER_VALUES.get(itemId.toString());
-                    if (unitCopper != null) {
-                        int count = stack.getCount();
-                        int risked = Math.max(1, (int) Math.round(count * (lossPct / 100.0)));
-                        risked = Math.min(count, risked);
-                        int tolled = feePct > 0 ? Math.min(risked, (int) Math.round(risked * (feePct / 100.0))) : 0;
-                        int scattered = risked - tolled;
+            // 3. Loose carried coins / coin piles / coin blocks
+            long stackVal = TerrariaCoinHelper.getStackCopperValue(stack);
+            if (stackVal > 0L) {
+                looseCoinEntities.add(dropEntity);
+                looseCopperTotal += stackVal;
+            }
+        }
 
-                        stack.shrink(risked);
-                        if (stack.isEmpty()) {
-                            it.remove();
-                        }
+        // 4. Check if an equipped wallet is STILL in the player's equipped slot (not yet dropped by Curios/Lightman's)
+        ItemStack liveEquippedWallet = LightmansWalletBridge.getEquippedWallet(player);
+        boolean hasLiveEquippedWallet = TerrariaCoinHelper.isLightmansWallet(liveEquippedWallet);
 
-                        tolledValue += tolled * unitCopper;
-                        if (scattered > 0 && scatterPhysically) {
-                            ItemStack scatteredStack = new ItemStack(stack.getItem(), scattered);
-                            toScatter.add(scatteredStack);
-                            scatteredValue += scattered * unitCopper;
-                        } else if (scattered > 0) {
-                            tolledValue += scattered * unitCopper;
+        // Sum aggregate unbanked carried copper value across all taxable sources
+        long walletCopperTotal = 0L;
+        if (riskWalletCoins) {
+            for (ItemStack w : droppedWalletStacks) {
+                walletCopperTotal += LightmansWalletBridge.getWalletCopperValue(w);
+            }
+        }
+        long equippedWalletCopper = (hasLiveEquippedWallet && canTaxEquippedWallet)
+                ? LightmansWalletBridge.getWalletCopperValue(liveEquippedWallet)
+                : 0L;
+
+        long totalTaxableCopper = looseCopperTotal + walletCopperTotal + equippedWalletCopper;
+        long scatteredCopper = 0L;
+        long tolledCopper = 0L;
+        boolean diedInVoid = player.getY() < level.getMinBuildHeight();
+
+        if (lossPct > 0 && totalTaxableCopper > 0L) {
+            long totalRisked = Math.round(totalTaxableCopper * (lossPct / 100.0));
+            totalRisked = Math.min(totalTaxableCopper, totalRisked);
+
+            if (totalRisked > 0L) {
+                tolledCopper = feePct > 0 ? Math.min(totalRisked, Math.round(totalRisked * (feePct / 100.0))) : 0L;
+                long candidateScatter = totalRisked - tolledCopper;
+                if (scatterPhysically && !diedInVoid) {
+                    scatteredCopper = candidateScatter;
+                } else {
+                    // Fold unrecoverable void / non-scatter coins cleanly into the report
+                    tolledCopper += candidateScatter;
+                }
+
+                long remainingToDeduct = totalRisked;
+
+                // Deduct from loose carried coins first, making exact 100:1 change back into drops (for Corpse)
+                if (remainingToDeduct > 0L && looseCopperTotal > 0L) {
+                    long deductLoose = Math.min(looseCopperTotal, remainingToDeduct);
+                    long looseRemaining = looseCopperTotal - deductLoose;
+                    remainingToDeduct -= deductLoose;
+
+                    for (ItemEntity coinEnt : looseCoinEntities) {
+                        event.getDrops().remove(coinEnt);
+                    }
+                    if (looseRemaining > 0L) {
+                        for (ItemStack change : TerrariaCoinHelper.toTerrariaCoinStacks(looseRemaining)) {
+                            event.getDrops().add(new ItemEntity(level, player.getX(), player.getY(), player.getZ(), change));
                         }
+                    }
+                }
+
+                // Deduct from dropped wallets next, preserving non-coin items & making exact 100:1 change inside wallet
+                if (remainingToDeduct > 0L && riskWalletCoins) {
+                    for (ItemStack walletStack : droppedWalletStacks) {
+                        if (remainingToDeduct <= 0L) break;
+                        long deducted = deductCopperFromWallet(walletStack, remainingToDeduct, player);
+                        remainingToDeduct -= deducted;
+                    }
+                }
+
+                // Deduct from live equipped wallet last (when not already taxed by Lightman's coinDropPercent)
+                if (remainingToDeduct > 0L && hasLiveEquippedWallet && canTaxEquippedWallet) {
+                    long deducted = deductCopperFromWallet(liveEquippedWallet, remainingToDeduct, player);
+                    if (deducted > 0L) {
+                        LightmansWalletBridge.setEquippedWallet(player, liveEquippedWallet);
                     }
                 }
             }
         }
 
-        // Spawn glittering physical coins around death point (outside Corpse's sweep!)
-        if (!toScatter.isEmpty()) {
+        // 5. Preserve wallets as soulbound (both carried & equipped!)
+        if (keepWallets) {
+            boolean matchedPrevEquipped = false;
+            for (int i = 0; i < droppedWalletStacks.size(); i++) {
+                ItemStack walletStack = droppedWalletStacks.get(i);
+                ItemEntity walletEnt = droppedWalletEntities.get(i);
+                event.getDrops().remove(walletEnt);
+
+                ResourceLocation wid = ForgeRegistries.ITEMS.getKey(walletStack.getItem());
+                if (!matchedPrevEquipped
+                        && savedEquippedWallet.isEmpty()
+                        && prevEquippedWalletId != null
+                        && wid != null
+                        && prevEquippedWalletId.equals(wid.toString())) {
+                    savedEquippedWallet = walletStack.copy();
+                    matchedPrevEquipped = true;
+                } else {
+                    keptStacks.add(walletStack.copy());
+                }
+            }
+
+            // If equipped wallet is still in the slot and Lightman's keepWallet gamerule is OFF,
+            // pull it into persistent soulbound storage now so Lightman's NORMAL handler won't drop it into Corpse!
+            if (hasLiveEquippedWallet && !lightmansKeepWallet) {
+                savedEquippedWallet = liveEquippedWallet.copy();
+                LightmansWalletBridge.setEquippedWallet(player, ItemStack.EMPTY);
+            }
+        }
+
+        // 6. Physically scatter non-tolled risked coins around the death site (outside Corpse's sweep!)
+        if (scatteredCopper > 0L) {
+            List<ItemStack> toScatter = TerrariaCoinHelper.toTerrariaCoinStacks(scatteredCopper);
             double px = player.getX();
             double py = player.getY() + 0.35;
             double pz = player.getZ();
@@ -132,46 +263,144 @@ public final class DeathStakesHandler {
                 ItemEntity coinEntity = new ItemEntity(level, px, py, pz, coinStack);
                 coinEntity.setDeltaMovement(Math.cos(angle) * speed, 0.24, Math.sin(angle) * speed);
                 coinEntity.setDefaultPickUpDelay();
+                if (glowScattered) {
+                    coinEntity.setGlowingTag(true);
+                }
                 level.addFreshEntity(coinEntity);
             }
         }
 
-        if (!keptStacks.isEmpty()) {
-            savedSoulbound.computeIfAbsent(player.getUUID(), k -> new ArrayList<>()).addAll(keptStacks);
-        }
+        int totalSoulboundPreserved = keptStacks.size() + (savedEquippedWallet.isEmpty() ? 0 : 1);
+        boolean shouldReport = SynotaConfig.SERVER.sendRespawnStakesReport.get()
+                && (totalSoulboundPreserved > 0 || scatteredCopper > 0L || tolledCopper > 0L);
 
-        if (SynotaConfig.SERVER.sendRespawnStakesReport.get()
-                && (!keptStacks.isEmpty() || scatteredValue > 0 || tolledValue > 0)) {
-            pendingReports.put(player.getUUID(), new RespawnReport(keptStacks.size(), scatteredValue, tolledValue));
+        // 7. Save soulbound items + equipped wallet + report to player persistent NBT (survives disconnects/restarts!)
+        if (totalSoulboundPreserved > 0 || shouldReport) {
+            savePendingStakes(player, keptStacks, savedEquippedWallet, shouldReport, totalSoulboundPreserved, scatteredCopper, tolledCopper, diedInVoid);
+        }
+    }
+
+    @SubscribeEvent
+    public void onPlayerClone(PlayerEvent.Clone event) {
+        if (!event.isWasDeath()) return;
+        CompoundTag oldStakes = event.getOriginal().getPersistentData().getCompound(NBT_STAKES);
+        if (!oldStakes.isEmpty()) {
+            event.getEntity().getPersistentData().put(NBT_STAKES, oldStakes.copy());
+            event.getOriginal().getPersistentData().remove(NBT_STAKES);
         }
     }
 
     @SubscribeEvent
     public void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
+        if (event.isEndConquered()) return;
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        restorePendingStakes(player);
+    }
 
-        List<ItemStack> kept = savedSoulbound.remove(player.getUUID());
-        if (kept != null) {
-            for (ItemStack stack : kept) {
-                if (!player.getInventory().add(stack)) {
+    @SubscribeEvent
+    public void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        if (!player.isAlive()) return;
+        // Safety net: if a player disconnected/restarted mid-respawn, restore any pending soulbound items!
+        if (player.getPersistentData().contains(NBT_STAKES, Tag.TAG_COMPOUND)) {
+            restorePendingStakes(player);
+        }
+    }
+
+    @SubscribeEvent
+    public void onServerStopping(ServerStoppingEvent event) {
+        equippedWalletBeforeDeath.clear();
+    }
+
+    private static void savePendingStakes(
+            ServerPlayer player,
+            List<ItemStack> keptStacks,
+            ItemStack equippedWallet,
+            boolean hasReport,
+            int soulboundCount,
+            long scatteredCopper,
+            long tolledCopper,
+            boolean diedInVoid
+    ) {
+        CompoundTag root = player.getPersistentData().getCompound(NBT_STAKES);
+        ListTag list = root.contains(KEY_SOULBOUND_LIST, Tag.TAG_LIST)
+                ? root.getList(KEY_SOULBOUND_LIST, Tag.TAG_COMPOUND)
+                : new ListTag();
+
+        for (ItemStack stack : keptStacks) {
+            if (!stack.isEmpty()) {
+                list.add(stack.save(new CompoundTag()));
+            }
+        }
+        if (!list.isEmpty()) {
+            root.put(KEY_SOULBOUND_LIST, list);
+        }
+
+        if (!equippedWallet.isEmpty()) {
+            root.put(KEY_EQUIPPED_WALLET, equippedWallet.save(new CompoundTag()));
+        }
+
+        if (hasReport) {
+            root.putBoolean(KEY_HAS_REPORT, true);
+            root.putInt(KEY_REPORT_SOULBOUND, soulboundCount);
+            root.putLong(KEY_REPORT_SCATTERED, scatteredCopper);
+            root.putLong(KEY_REPORT_TOLLED, tolledCopper);
+            root.putBoolean(KEY_REPORT_VOID, diedInVoid);
+        }
+
+        player.getPersistentData().put(NBT_STAKES, root);
+    }
+
+    private static void restorePendingStakes(ServerPlayer player) {
+        CompoundTag persistent = player.getPersistentData();
+        if (!persistent.contains(NBT_STAKES, Tag.TAG_COMPOUND)) return;
+
+        // Remove immediately before giving items so no exception or re-entry can ever duplicate items
+        CompoundTag root = persistent.getCompound(NBT_STAKES).copy();
+        persistent.remove(NBT_STAKES);
+
+        // 1. Re-equip soulbound equipped wallet straight back into the wallet slot (fallback to inventory)
+        if (root.contains(KEY_EQUIPPED_WALLET, Tag.TAG_COMPOUND)) {
+            ItemStack wallet = ItemStack.of(root.getCompound(KEY_EQUIPPED_WALLET));
+            if (!wallet.isEmpty()) {
+                boolean reEquipped = LightmansWalletBridge.getEquippedWallet(player).isEmpty()
+                        && LightmansWalletBridge.setEquippedWallet(player, wallet);
+                if (!reEquipped && !player.getInventory().add(wallet)) {
+                    player.drop(wallet, false);
+                }
+            }
+        }
+
+        // 2. Restore soulbound inventory items & carried wallets
+        if (root.contains(KEY_SOULBOUND_LIST, Tag.TAG_LIST)) {
+            ListTag list = root.getList(KEY_SOULBOUND_LIST, Tag.TAG_COMPOUND);
+            for (int i = 0; i < list.size(); i++) {
+                ItemStack stack = ItemStack.of(list.getCompound(i));
+                if (!stack.isEmpty() && !player.getInventory().add(stack)) {
                     player.drop(stack, false);
                 }
             }
         }
 
-        RespawnReport report = pendingReports.remove(player.getUUID());
-        if (report != null) {
+        // 3. Send animated Death Stakes Respawn Report toast
+        if (root.getBoolean(KEY_HAS_REPORT)) {
+            long scattered = root.getLong(KEY_REPORT_SCATTERED);
+            long tolled = root.getLong(KEY_REPORT_TOLLED);
+            int soulboundCount = root.getInt(KEY_REPORT_SOULBOUND);
+            boolean diedInVoid = root.getBoolean(KEY_REPORT_VOID);
+
             StringBuilder sub = new StringBuilder();
-            if (report.scatteredCopperValue() > 0) {
-                sub.append(formatTerrariaCoins(report.scatteredCopperValue())).append(" scattered");
+            if (scattered > 0L) {
+                sub.append(TerrariaCoinHelper.formatTerrariaCoins(scattered)).append(" scattered");
             }
-            if (report.tolledCopperValue() > 0) {
+            if (tolled > 0L) {
                 if (!sub.isEmpty()) sub.append(" · ");
-                sub.append(formatTerrariaCoins(report.tolledCopperValue())).append(" Guild toll");
+                sub.append(TerrariaCoinHelper.formatTerrariaCoins(tolled))
+                        .append(diedInVoid ? " lost to the Void" : " Guild toll");
             }
-            if (report.soulboundCount() > 0) {
+            if (soulboundCount > 0) {
                 if (!sub.isEmpty()) sub.append(" · ");
-                sub.append(report.soulboundCount()).append(" soulbound kept");
+                sub.append(soulboundCount).append(" soulbound kept");
             }
             if (sub.isEmpty()) {
                 sub.append("Banked wealth remained safe.");
@@ -184,13 +413,63 @@ public final class DeathStakesHandler {
         }
     }
 
-    @SubscribeEvent
-    public void onServerStopping(ServerStoppingEvent event) {
-        savedSoulbound.clear();
-        pendingReports.clear();
+    /**
+     * Deducts up to {@code copperToDeduct} from a Lightman's Currency wallet ItemStack,
+     * preserving non-coin items and writing exact Terraria 100:1 change back into the wallet.
+     */
+    private static long deductCopperFromWallet(ItemStack walletStack, long copperToDeduct, ServerPlayer owner) {
+        LightmansWalletBridge.WalletContents contents = LightmansWalletBridge.readWalletInventory(walletStack);
+        if (contents.capacity() <= 0 || contents.slots().isEmpty()) return 0L;
+
+        long walletTotal = 0L;
+        for (ItemStack st : contents.slots()) {
+            walletTotal += TerrariaCoinHelper.getStackCopperValue(st);
+        }
+        if (walletTotal <= 0L) return 0L;
+
+        long deducted = Math.min(walletTotal, copperToDeduct);
+        long remaining = walletTotal - deducted;
+
+        List<ItemStack> updatedSlots = new ArrayList<>(contents.capacity());
+        for (int i = 0; i < contents.capacity(); i++) {
+            ItemStack st = i < contents.slots().size() ? contents.slots().get(i) : ItemStack.EMPTY;
+            if (!st.isEmpty() && TerrariaCoinHelper.isCoinOrCoinBlock(st)) {
+                updatedSlots.add(ItemStack.EMPTY);
+            } else {
+                updatedSlots.add(st.copy());
+            }
+        }
+
+        List<ItemStack> changeStacks = TerrariaCoinHelper.toTerrariaCoinStacks(remaining);
+        List<ItemStack> overflow = new ArrayList<>();
+        for (ItemStack coinStack : changeStacks) {
+            boolean placed = false;
+            for (int i = 0; i < updatedSlots.size(); i++) {
+                if (updatedSlots.get(i).isEmpty()) {
+                    updatedSlots.set(i, coinStack);
+                    placed = true;
+                    break;
+                }
+            }
+            if (!placed) {
+                overflow.add(coinStack);
+            }
+        }
+
+        LightmansWalletBridge.writeWalletInventory(walletStack, updatedSlots, owner);
+
+        // If change overflowed a tiny full wallet, place extra coins safely in drops rather than deleting them
+        if (!overflow.isEmpty() && owner != null) {
+            ServerLevel level = owner.serverLevel();
+            for (ItemStack extra : overflow) {
+                level.addFreshEntity(new ItemEntity(level, owner.getX(), owner.getY() + 0.2, owner.getZ(), extra));
+            }
+        }
+        return deducted;
     }
 
-    private static boolean isSoulbound(ItemStack stack) {
+    public static boolean isSoulbound(ItemStack stack) {
+        if (stack.isEmpty()) return false;
         if (stack.is(SOULBOUND_TAG)) return true;
         if (stack.hasTag() && stack.getTag().getBoolean("synota_soulbound")) return true;
 
@@ -202,27 +481,41 @@ public final class DeathStakesHandler {
         Map<Enchantment, Integer> enchants = EnchantmentHelper.getEnchantments(stack);
         for (Enchantment ench : enchants.keySet()) {
             ResourceLocation enchId = ForgeRegistries.ENCHANTMENTS.getKey(ench);
-            if (enchId != null && enchId.getPath().toLowerCase().contains("soulbound")) {
+            if (enchId != null && enchId.getPath().toLowerCase(Locale.ROOT).contains("soulbound")) {
                 return true;
             }
         }
         return false;
     }
 
-    public static String formatTerrariaCoins(long totalCopper) {
-        if (totalCopper <= 0) return "0c";
-        long platinum = totalCopper / 1_000_000L;
-        long rem = totalCopper % 1_000_000L;
-        long gold = rem / 10_000L;
-        rem %= 10_000L;
-        long silver = rem / 100L;
-        long copper = rem % 100L;
+    /**
+     * Computes total unbanked carried copper value (inventory coins + carried wallets + equipped wallet)
+     * for diagnostic commands like /synota status.
+     */
+    public static long computeTotalCarriedCopper(ServerPlayer player) {
+        long total = 0L;
+        for (ItemStack st : player.getInventory().items) {
+            if (TerrariaCoinHelper.isLightmansWallet(st)) {
+                total += LightmansWalletBridge.getWalletCopperValue(st);
+            } else {
+                total += TerrariaCoinHelper.getStackCopperValue(st);
+            }
+        }
+        for (ItemStack st : player.getInventory().offhand) {
+            if (TerrariaCoinHelper.isLightmansWallet(st)) {
+                total += LightmansWalletBridge.getWalletCopperValue(st);
+            } else {
+                total += TerrariaCoinHelper.getStackCopperValue(st);
+            }
+        }
+        ItemStack equipped = LightmansWalletBridge.getEquippedWallet(player);
+        if (TerrariaCoinHelper.isLightmansWallet(equipped)) {
+            total += LightmansWalletBridge.getWalletCopperValue(equipped);
+        }
+        return total;
+    }
 
-        StringBuilder sb = new StringBuilder();
-        if (platinum > 0) sb.append(platinum).append("p ");
-        if (gold > 0) sb.append(gold).append("g ");
-        if (silver > 0) sb.append(silver).append("s ");
-        if (copper > 0 || sb.isEmpty()) sb.append(copper).append("c");
-        return sb.toString().trim();
+    public static String formatTerrariaCoins(long totalCopper) {
+        return TerrariaCoinHelper.formatTerrariaCoins(totalCopper);
     }
 }

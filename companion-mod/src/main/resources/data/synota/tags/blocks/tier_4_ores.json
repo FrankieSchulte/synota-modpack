@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "mekanism:osmium_ore", "required": false },
+    { "id": "mekanism:deepslate_osmium_ore", "required": false },
+    { "id": "mekanism:uranium_ore", "required": false },
+    { "id": "mekanism:deepslate_uranium_ore", "required": false },
+    { "id": "mekanism:fluorite_ore", "required": false },
+    { "id": "mekanism:deepslate_fluorite_ore", "required": false }
+  ]
+}

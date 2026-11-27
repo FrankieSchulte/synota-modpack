@@ -9,15 +9,49 @@ import java.util.Set;
 
 /**
  * Classifies Vanilla, Terralith, Tectonic, Incendium, Nullscape, Aether, and modded biomes
- * into cohesive Frontier Guild Tiers for Valheim-style Biome Banners and danger warnings.
+ * into cohesive Frontier Guild Tiers with biome-specific atmospheric palettes, region tags,
+ * and audio cue profiles for Valheim-style Biome Banners.
  */
 public final class BiomeTierResolver {
+    public enum SoundProfile {
+        HOMESTEAD,
+        FRONTIER,
+        CELESTIAL_AETHER,
+        SCORCHED_NETHER,
+        SOUL_NETHER,
+        TOXIC_NETHER,
+        CRYSTAL_VOID,
+        ABYSSAL_VOID,
+        DANGER
+    }
+
+    public record BiomePresentation(
+            FrontierTier tier,
+            String biomeName,
+            String regionLabel,
+            String flavorTag,
+            int primaryRgb,
+            int accentRgb,
+            int titleRgb,
+            SoundProfile soundProfile
+    ) {}
+
+    private static final Set<String> TIER_2_EXACT_PATHS = Set.of(
+            "deep_dark",
+            "cave/thermal_caves",
+            "cave/mantle_caves",
+            "cave/frostfire_caves",
+            "cave/deep_caves",
+            "icy_cliff"
+    );
+
     private static final Set<String> TIER_2_KEYWORDS = Set.of(
             "deep_dark", "frozen_peaks", "jagged_peaks", "stony_peaks", "ice_spikes",
             "volcanic", "caldera", "basalt", "scarlet_mountains", "mirage",
             "skyland", "emerald_peaks", "glacial", "alpha_islands", "ancient_sands",
             "bryce", "amethyst", "moonlight", "wintry_lowlands", "snowy_shield",
-            "rocky_mountains", "obsidian", "ash", "crater", "frost"
+            "rocky_mountains", "obsidian", "ashen", "crater", "frost", "thermal_caves",
+            "mantle_caves", "icy_cliff"
     );
 
     private static final Set<String> TIER_1_KEYWORDS = Set.of(
@@ -26,21 +60,26 @@ public final class BiomeTierResolver {
             "dark_forest", "cold_ocean", "deep_ocean", "frozen_ocean", "windswept",
             "mountain", "alpine", "oasis", "arid", "brushland", "cave", "yosemite",
             "yellowstone", "siberian", "tundra", "snowy", "cliff", "mesa", "gravel",
-            "redwood", "spruce", "shield", "marsh", "bog", "bayou", "moor", "crag"
+            "redwood", "spruce", "shield", "marsh", "bog", "bayou", "moor", "crag",
+            "spire", "dunes", "old_growth", "stony", "valley"
     );
 
     private BiomeTierResolver() {}
 
     public static FrontierTier resolveTier(ResourceLocation dimensionId, ResourceLocation biomeId, Map<String, Integer> overrides) {
-        if (biomeId != null && overrides != null) {
+        if (biomeId != null && overrides != null && !overrides.isEmpty()) {
             Integer exact = overrides.get(biomeId.toString());
             if (exact != null) {
                 return FrontierTier.byLevel(exact);
             }
+            Integer wildcard = overrides.get(biomeId.getNamespace() + ":*");
+            if (wildcard != null) {
+                return FrontierTier.byLevel(wildcard);
+            }
         }
 
         if (dimensionId != null) {
-            String dim = dimensionId.toString();
+            String dim = dimensionId.toString().toLowerCase(Locale.ROOT);
             if ("minecraft:the_end".equals(dim)) {
                 return FrontierTier.TIER_4;
             }
@@ -65,10 +104,13 @@ public final class BiomeTierResolver {
         if ("incendium".equals(ns)) {
             return FrontierTier.TIER_3;
         }
-        if ("aether".equals(ns)) {
+        if ("aether".equals(ns) || "deep_aether".equals(ns) || "aether_redux".equals(ns)) {
             return FrontierTier.TIER_2;
         }
 
+        if (TIER_2_EXACT_PATHS.contains(path)) {
+            return FrontierTier.TIER_2;
+        }
         for (String kw : TIER_2_KEYWORDS) {
             if (path.contains(kw)) {
                 return FrontierTier.TIER_2;
@@ -81,6 +123,126 @@ public final class BiomeTierResolver {
         }
 
         return FrontierTier.TIER_0;
+    }
+
+    /**
+     * Resolves full visual & atmospheric presentation (Tier, palette, region tag, lore flavor, sound profile)
+     * for Aether (T2), Incendium (T3), Nullscape (T4), Vanilla Nether/End, and Terralith/Tectonic Overworld biomes.
+     */
+    public static BiomePresentation resolvePresentation(
+            ResourceLocation dimensionId,
+            ResourceLocation biomeId,
+            Map<String, Integer> overrides
+    ) {
+        FrontierTier tier = resolveTier(dimensionId, biomeId, overrides);
+        String name = formatBiomeName(biomeId);
+        String ns = biomeId != null ? biomeId.getNamespace().toLowerCase(Locale.ROOT) : "minecraft";
+        String path = biomeId != null ? biomeId.getPath().toLowerCase(Locale.ROOT) : "";
+        String dim = dimensionId != null ? dimensionId.toString().toLowerCase(Locale.ROOT) : "minecraft:overworld";
+
+        // 1. THE AETHER (Tier II — Skyrealm & Addons)
+        if (dim.contains("aether") || "aether".equals(ns) || "deep_aether".equals(ns) || "aether_redux".equals(ns)) {
+            if (path.contains("blight") || path.contains("corrupt")) {
+                return new BiomePresentation(tier, name, "The Aether", "Blighted Canopy", 0x9C6BFF, 0xDFC4FF, 0xF5EBFF, SoundProfile.ABYSSAL_VOID);
+            }
+            if (path.contains("golden") || path.contains("gilded") || path.contains("amber")) {
+                return new BiomePresentation(tier, name, "The Aether", "Sunlit Skyrealm", 0xF2C14E, 0xFFF0A6, 0xFFFCE0, SoundProfile.CELESTIAL_AETHER);
+            }
+            if (path.contains("lavender") || path.contains("violet")) {
+                return new BiomePresentation(tier, name, "The Aether", "Aerlavender Wilds", 0xB392FF, 0xE6D9FF, 0xF7F2FF, SoundProfile.CELESTIAL_AETHER);
+            }
+            if (path.contains("woodland") || path.contains("forest") || path.contains("grove")) {
+                return new BiomePresentation(tier, name, "The Aether", "Skyroot Canopy", 0x5CC9D6, 0xB8F5EC, 0xE8FFFC, SoundProfile.CELESTIAL_AETHER);
+            }
+            return new BiomePresentation(tier, name, "The Aether", "Celestial Skyrealm", 0x6FD8FF, 0xD6F0FF, 0xEFF9FF, SoundProfile.CELESTIAL_AETHER);
+        }
+
+        // 2. INCENDIUM & VANILLA NETHER (Tier III — Scorched Depths)
+        if ("minecraft:the_nether".equals(dim) || "incendium".equals(ns)) {
+            String netherRegion = "incendium".equals(ns) ? "Incendium" : "The Nether";
+            if (path.contains("toxic_heap")) {
+                return new BiomePresentation(tier, name, "Incendium", "Toxic Miasma", 0x7ED957, 0xD6FF8F, 0xEEFFD6, SoundProfile.TOXIC_NETHER);
+            }
+            if (path.contains("weeping_valley") || path.contains("soul_sand_valley")) {
+                return new BiomePresentation(tier, name, netherRegion, "Soulfire Valley", 0x45D9D9, 0xB3FFF9, 0xE8FFFD, SoundProfile.SOUL_NETHER);
+            }
+            if (path.contains("quartz_flats")) {
+                return new BiomePresentation(tier, name, "Incendium", "Quartz Expanse", 0xE8B4C4, 0xFFE6EE, 0xFFF5F8, SoundProfile.CRYSTAL_VOID);
+            }
+            if (path.contains("inverted_forest") || path.contains("warped_forest")) {
+                return new BiomePresentation(tier, name, netherRegion, "Warped Canopy", 0x2EC4B6, 0x9EF0E6, 0xE0FFFB, SoundProfile.SOUL_NETHER);
+            }
+            if (path.contains("withered_forest")) {
+                return new BiomePresentation(tier, name, "Incendium", "Withered Woods", 0xB84A5E, 0xF0A3B0, 0xFCE6EA, SoundProfile.SOUL_NETHER);
+            }
+            if (path.contains("infernal_dunes")) {
+                return new BiomePresentation(tier, name, "Incendium", "Scorching Dunes", 0xF58A38, 0xFFD08A, 0xFFF0D6, SoundProfile.SCORCHED_NETHER);
+            }
+            if (path.contains("ash_barrens") || path.contains("basalt_deltas")) {
+                return new BiomePresentation(tier, name, netherRegion, "Ashen Caldera", 0xC47A5E, 0xF2BFA8, 0xFCEEE6, SoundProfile.SCORCHED_NETHER);
+            }
+            if (path.contains("volcanic_deltas")) {
+                return new BiomePresentation(tier, name, "Incendium", "Molten Deltas", 0xF24B30, 0xFFB04D, 0xFFE8D1, SoundProfile.SCORCHED_NETHER);
+            }
+            if (path.contains("crimson_forest")) {
+                return new BiomePresentation(tier, name, "The Nether", "Crimson Thicket", 0xD93B52, 0xFF9EAB, 0xFFE6EA, SoundProfile.SCORCHED_NETHER);
+            }
+            return new BiomePresentation(tier, name, netherRegion, "Scorched Depths", tier.primaryRgb, tier.accentRgb, tier.titleRgb, SoundProfile.SCORCHED_NETHER);
+        }
+
+        // 3. NULLSCAPE & VANILLA END (Tier IV — Void & Mastery)
+        if ("minecraft:the_end".equals(dim) || "nullscape".equals(ns)) {
+            String endRegion = "nullscape".equals(ns) ? "Nullscape" : "The End";
+            if (path.contains("crystal_peaks")) {
+                return new BiomePresentation(tier, name, "Nullscape", "Prismatic Peaks", 0x7CE8FF, 0xE5C7FF, 0xF5F0FF, SoundProfile.CRYSTAL_VOID);
+            }
+            if (path.contains("shadowlands")) {
+                return new BiomePresentation(tier, name, "Nullscape", "Abyssal Shadowlands", 0x6F78D9, 0xC4CCFF, 0xEBEEFF, SoundProfile.ABYSSAL_VOID);
+            }
+            if (path.contains("void_barrens") || path.contains("end_barrens")) {
+                return new BiomePresentation(tier, name, endRegion, "Void Barrens", 0xC45CFF, 0xF2B8FF, 0xFBE8FF, SoundProfile.ABYSSAL_VOID);
+            }
+            return new BiomePresentation(tier, name, endRegion, "The Outer Void", tier.primaryRgb, tier.accentRgb, tier.titleRgb, SoundProfile.ABYSSAL_VOID);
+        }
+
+        // 4. OVERWORLD (Vanilla, Terralith, Tectonic & Modded)
+        String region = formatRegionSource(dimensionId, biomeId);
+        if (path.contains("deep_dark")) {
+            return new BiomePresentation(tier, name, region, "Ancient Sculk Depths", 0x2299A8, 0x78E6F0, 0xD9FCFF, SoundProfile.ABYSSAL_VOID);
+        }
+        if (path.contains("volcanic") || path.contains("caldera") || path.contains("thermal_caves") || path.contains("mantle_caves")) {
+            return new BiomePresentation(tier, name, region, "Volcanic Zone", 0xEB6B38, 0xFFC273, 0xFFECD6, SoundProfile.SCORCHED_NETHER);
+        }
+        if (path.contains("frozen") || path.contains("glacial") || path.contains("ice_spikes") || path.contains("frost") || path.contains("icy_cliff")) {
+            return new BiomePresentation(tier, name, region, "Frozen Peaks", 0x75C8F0, 0xD4F1FF, 0xF0FAFF, SoundProfile.CELESTIAL_AETHER);
+        }
+        if (path.contains("amethyst") || path.contains("crystal")) {
+            return new BiomePresentation(tier, name, region, "Crystal Grotto", 0xB478F5, 0xE6CCFF, 0xF7EDFF, SoundProfile.CRYSTAL_VOID);
+        }
+        if (path.contains("skyland")) {
+            return new BiomePresentation(tier, name, region, "Floating Highlands", 0x7AD4EB, 0xD8F5FF, 0xF0FBFF, SoundProfile.CELESTIAL_AETHER);
+        }
+        if (path.contains("sakura") || path.contains("cherry") || path.contains("lavender") || path.contains("blooming")) {
+            return new BiomePresentation(tier, name, region, "Blossom Grove", 0xE68FB5, 0xFFD1E6, 0xFFF0F7, SoundProfile.HOMESTEAD);
+        }
+
+        SoundProfile profile = (tier.level <= 0) ? SoundProfile.HOMESTEAD : SoundProfile.FRONTIER;
+        return new BiomePresentation(tier, name, region, tier.displayName, tier.primaryRgb, tier.accentRgb, tier.titleRgb, profile);
+    }
+
+    /**
+     * Identifies narrow transitional water/shore biomes so players aren't interrupted when crossing a creek.
+     */
+    public static boolean isMinorWaterBiome(ResourceLocation biomeId) {
+        if (biomeId == null) return false;
+        String path = biomeId.getPath().toLowerCase(Locale.ROOT);
+        return path.equals("river")
+                || path.equals("frozen_river")
+                || path.equals("beach")
+                || path.equals("snowy_beach")
+                || path.equals("stony_shore")
+                || path.endsWith("_river")
+                || path.endsWith("_beach");
     }
 
     /**
@@ -104,15 +266,15 @@ public final class BiomeTierResolver {
 
     public static String formatRegionSource(ResourceLocation dimensionId, ResourceLocation biomeId) {
         if (dimensionId != null) {
-            String dim = dimensionId.toString();
-            if ("minecraft:the_nether".equals(dim)) return "THE NETHER";
-            if ("minecraft:the_end".equals(dim)) return "THE END";
-            if (dim.contains("aether")) return "THE AETHER";
+            String dim = dimensionId.toString().toLowerCase(Locale.ROOT);
+            if ("minecraft:the_nether".equals(dim)) return "The Nether";
+            if ("minecraft:the_end".equals(dim)) return "The End";
+            if (dim.contains("aether")) return "The Aether";
         }
         if (biomeId != null && !"minecraft".equals(biomeId.getNamespace())) {
-            return biomeId.getNamespace().toUpperCase(Locale.ROOT);
+            return toTitleCase(biomeId.getNamespace());
         }
-        return "OVERWORLD";
+        return "Overworld";
     }
 
     private static String toTitleCase(String snakePath) {

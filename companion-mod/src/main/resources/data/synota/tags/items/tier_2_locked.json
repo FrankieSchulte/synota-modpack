@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "minecraft:diamond_pickaxe", "required": false },
+    { "id": "minecraft:diamond_axe", "required": false },
+    { "id": "minecraft:diamond_shovel", "required": false },
+    { "id": "minecraft:diamond_hoe", "required": false },
+    { "id": "minecraft:diamond_sword", "required": false },
+    { "id": "minecraft:diamond_helmet", "required": false },
+    { "id": "minecraft:diamond_chestplate", "required": false },
+    { "id": "minecraft:diamond_leggings", "required": false },
+    { "id": "minecraft:diamond_boots", "required": false },
+    { "id": "thermal:machine_frame", "required": false },
+    { "id": "thermal:machine_pulverizer", "required": false },
+    { "id": "thermal:machine_furnace", "required": false },
+    { "id": "thermal:machine_smelter", "required": false },
+    { "id": "ars_nouveau:apprentice_spell_book", "required": false },
+    { "id": "irons_spellbooks:gold_spell_book", "required": false },
+    { "id": "irons_spellbooks:diamond_spell_book", "required": false },
+    { "id": "botania:runic_altar", "required": false },
+    { "id": "botania:terra_plate", "required": false }
+  ]
+}

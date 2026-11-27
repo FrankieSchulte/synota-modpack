@@ -3,7 +3,7 @@ package com.synota.core.client;
 import com.synota.core.SynotaCore;
 import com.synota.core.config.SynotaConfig;
 import com.synota.core.progression.BiomeTierResolver;
-import com.synota.core.progression.FrontierTier;
+import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
@@ -14,11 +14,13 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Optional;
 
 /**
  * Watches the local player's biome & dimension smoothly with boundary debouncing,
- * triggering Valheim-style Biome & Tier Banners on region entry.
+ * post-dimension loading warmup, per-biome cooldown memory, and live danger-zone tracking.
  */
 @Mod.EventBusSubscriber(modid = SynotaCore.MOD_ID, value = Dist.CLIENT)
 public final class ClientBiomeTracker {
@@ -28,10 +30,14 @@ public final class ClientBiomeTracker {
     private static int pendingTicks = 0;
     private static int tickCounter = 0;
     private static int warmupTicks = 0;
+    private static int dimensionArrivalDelay = 0;
+
+    private static final Map<ResourceLocation, Long> lastAnnouncedMs = new HashMap<>();
 
     private static final int CHECK_INTERVAL_TICKS = 10;
-    private static final int DEBOUNCE_TICKS = 20; // ~1.0s steady in new biome before announcing
-    private static final int LOGIN_WARMUP_TICKS = 40; // ~2.0s after join so initial banner feels cinematic
+    private static final int DEBOUNCE_TICKS = 20;         // ~1.0s steady in new biome before announcing
+    private static final int LOGIN_WARMUP_TICKS = 40;     // ~2.0s after join so initial banner feels cinematic
+    private static final int DIMENSION_WARMUP_TICKS = 20; // ~1.0s after dimension change so loading screen clears first
 
     private ClientBiomeTracker() {}
 
@@ -42,18 +48,36 @@ public final class ClientBiomeTracker {
         pendingTicks = 0;
         tickCounter = 0;
         warmupTicks = 0;
+        dimensionArrivalDelay = 0;
+        lastAnnouncedMs.clear();
     }
 
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
-        if (!SynotaConfig.CLIENT.enableBiomeBanners.get()) return;
 
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null || mc.isPaused()) return;
 
         if (warmupTicks < LOGIN_WARMUP_TICKS) {
             warmupTicks++;
+            return;
+        }
+
+        if (dimensionArrivalDelay > 0) {
+            dimensionArrivalDelay--;
+            if (dimensionArrivalDelay == 0) {
+                ResourceLocation dimId = mc.level.dimension().location();
+                Optional<ResourceKey<Biome>> keyOpt = mc.level.getBiome(mc.player.blockPosition()).unwrapKey();
+                if (keyOpt.isPresent()) {
+                    ResourceLocation biomeId = keyOpt.get().location();
+                    confirmedBiome = biomeId;
+                    confirmedDimension = dimId;
+                    pendingBiome = null;
+                    pendingTicks = 0;
+                    announceBiome(dimId, biomeId, true);
+                }
+            }
             return;
         }
 
@@ -68,14 +92,22 @@ public final class ClientBiomeTracker {
         ResourceLocation biomeId = keyOpt.get().location();
 
         boolean dimensionChanged = confirmedDimension != null && !confirmedDimension.equals(dimId);
+        if (dimensionChanged) {
+            // Wait ~1s so Minecraft's portal/dimension loading screen clears before playing the arrival banner!
+            confirmedDimension = dimId;
+            confirmedBiome = null;
+            pendingBiome = null;
+            pendingTicks = 0;
+            dimensionArrivalDelay = DIMENSION_WARMUP_TICKS;
+            return;
+        }
 
-        if (confirmedBiome == null || dimensionChanged) {
-            // Immediate announcement on world join (after warmup) or dimension change
+        if (confirmedBiome == null) {
             confirmedBiome = biomeId;
             confirmedDimension = dimId;
             pendingBiome = null;
             pendingTicks = 0;
-            announceBiome(dimId, biomeId);
+            announceBiome(dimId, biomeId, true);
             return;
         }
 
@@ -92,7 +124,7 @@ public final class ClientBiomeTracker {
                 confirmedDimension = dimId;
                 pendingBiome = null;
                 pendingTicks = 0;
-                announceBiome(dimId, biomeId);
+                announceBiome(dimId, biomeId, false);
             }
         } else {
             pendingBiome = biomeId;
@@ -100,11 +132,35 @@ public final class ClientBiomeTracker {
         }
     }
 
-    private static void announceBiome(ResourceLocation dimId, ResourceLocation biomeId) {
-        FrontierTier biomeTier = BiomeTierResolver.resolveTier(dimId, biomeId, ClientProgressState.getBiomeOverrides());
-        boolean isDanger = biomeTier.level > ClientProgressState.getPartyTier();
-        String biomeName = BiomeTierResolver.formatBiomeName(biomeId);
-        String regionTag = BiomeTierResolver.formatRegionSource(dimId, biomeId);
-        ClientProgressState.showBiomeBanner(biomeName, regionTag, biomeTier, isDanger);
+    private static void announceBiome(ResourceLocation dimId, ResourceLocation biomeId, boolean forceShow) {
+        BiomeTierResolver.BiomePresentation pres = BiomeTierResolver.resolvePresentation(
+                dimId, biomeId, ClientProgressState.getBiomeOverrides()
+        );
+        boolean isDanger = pres.tier().level > ClientProgressState.getPartyTier();
+
+        // Always update live state so the Tier Crest danger indicator stays accurate even when banners are disabled
+        ClientProgressState.updateCurrentBiome(pres, isDanger);
+
+        if (!SynotaConfig.CLIENT.enableBiomeBanners.get()) return;
+
+        // Optional river/beach crossing suppression (never suppresses danger zones or forced arrivals)
+        if (!forceShow && !isDanger
+                && SynotaConfig.CLIENT.suppressMinorRiverBanners.get()
+                && BiomeTierResolver.isMinorWaterBiome(biomeId)) {
+            return;
+        }
+
+        // Per-biome cooldown memory prevents spam when weaving along a biome border
+        long nowMs = Util.getMillis();
+        long cooldownMs = SynotaConfig.CLIENT.biomeReannounceCooldownSeconds.get() * 1000L;
+        if (!forceShow && !isDanger && cooldownMs > 0L) {
+            Long last = lastAnnouncedMs.get(biomeId);
+            if (last != null && (nowMs - last) < cooldownMs) {
+                return;
+            }
+        }
+
+        lastAnnouncedMs.put(biomeId, nowMs);
+        ClientProgressState.showBiomeBanner(pres, isDanger);
     }
 }

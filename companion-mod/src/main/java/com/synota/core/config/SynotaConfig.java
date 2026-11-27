@@ -25,18 +25,30 @@ public final class SynotaConfig {
 
     public enum CrestPosition {
         TOP_LEFT,
-        BOTTOM_LEFT
+        BOTTOM_LEFT,
+        TOP_RIGHT,
+        BOTTOM_RIGHT
     }
 
     public static final class Client {
         public final ForgeConfigSpec.BooleanValue enableBiomeBanners;
         public final ForgeConfigSpec.BooleanValue enableMilestoneFanfare;
         public final ForgeConfigSpec.BooleanValue enableTierCrestHud;
+        public final ForgeConfigSpec.BooleanValue enableToasts;
+        public final ForgeConfigSpec.BooleanValue enableLockedItemHud;
+        public final ForgeConfigSpec.BooleanValue suppressDuplicateLockChat;
         public final ForgeConfigSpec.BooleanValue enableTitleWatermark;
         public final ForgeConfigSpec.BooleanValue enableHudSounds;
+        public final ForgeConfigSpec.BooleanValue enableDangerBiomeSound;
+        public final ForgeConfigSpec.DoubleValue hudSoundVolume;
         public final ForgeConfigSpec.DoubleValue biomeBannerDurationSeconds;
         public final ForgeConfigSpec.IntValue biomeBannerYOffset;
+        public final ForgeConfigSpec.IntValue biomeReannounceCooldownSeconds;
+        public final ForgeConfigSpec.BooleanValue suppressMinorRiverBanners;
         public final ForgeConfigSpec.EnumValue<CrestPosition> tierCrestPosition;
+        public final ForgeConfigSpec.IntValue tierCrestXOffset;
+        public final ForgeConfigSpec.IntValue tierCrestYOffset;
+        public final ForgeConfigSpec.IntValue maxVisibleToasts;
 
         Client(ForgeConfigSpec.Builder builder) {
             builder.push("hud");
@@ -44,26 +56,56 @@ public final class SynotaConfig {
                     .comment("Show animated Valheim-style Biome & Tier entry banners when entering new regions.")
                     .define("enableBiomeBanners", true);
             enableMilestoneFanfare = builder
-                    .comment("Show animated center-screen Frontier Guild banners for Tier unlocks and Boss triumphs.")
+                    .comment("Show animated center-screen Frontier Guild banners for Tier unlocks, Sealed Portals, and Boss triumphs.")
                     .define("enableMilestoneFanfare", true);
             enableTierCrestHud = builder
-                    .comment("Show the compact Frontier Guild Tier Crest medallion on screen.")
+                    .comment("Show the compact Frontier Guild Tier Crest medallion (with Tech/Magic pips and danger indicator) on screen.")
                     .define("enableTierCrestHud", true);
+            enableToasts = builder
+                    .comment("Show animated slide-in Frontier Guild notification toast cards.")
+                    .define("enableToasts", true);
+            enableLockedItemHud = builder
+                    .comment("Show a compact Frontier lock pill above the hotbar when holding an under-tiered item and promote AStages lock messages to HUD feedback.")
+                    .define("enableLockedItemHud", true);
+            suppressDuplicateLockChat = builder
+                    .comment("Suppress raw duplicate 'Locked' / 'Portal is sealed' system chat lines when promoted into a Frontier HUD Toast or Banner.")
+                    .define("suppressDuplicateLockChat", true);
             enableTitleWatermark = builder
-                    .comment("Show the Frontier Guild pack badge on the Minecraft title screen.")
+                    .comment("Show the Frontier Guild crest badge on the Minecraft title screen.")
                     .define("enableTitleWatermark", true);
             enableHudSounds = builder
-                    .comment("Play atmospheric harmonic chimes when Biome Banners, Milestones, or Toasts trigger.")
+                    .comment("Play subtle atmospheric chimes and chords when Biome Banners, Milestones, or Toasts trigger.")
                     .define("enableHudSounds", true);
+            enableDangerBiomeSound = builder
+                    .comment("Play a subtle low atmospheric chime when entering a biome above your current Party Tier (set false for silence).")
+                    .define("enableDangerBiomeSound", true);
+            hudSoundVolume = builder
+                    .comment("Master volume multiplier for Synota Core HUD audio cues (0.0 = mute, 1.0 = default, 2.0 = loud).")
+                    .defineInRange("hudSoundVolume", 1.0, 0.0, 2.0);
             biomeBannerDurationSeconds = builder
                     .comment("Total duration (in seconds) that a Biome Entry Banner stays visible.")
                     .defineInRange("biomeBannerDurationSeconds", 4.6, 2.0, 10.0);
             biomeBannerYOffset = builder
                     .comment("Vertical offset (pixels from top of screen) for the Biome Entry Banner.")
                     .defineInRange("biomeBannerYOffset", 24, 6, 120);
+            biomeReannounceCooldownSeconds = builder
+                    .comment("Cooldown (seconds) before re-announcing the same safe biome when crossing borders back and forth (bypassed on dimension change or danger biomes).")
+                    .defineInRange("biomeReannounceCooldownSeconds", 45, 0, 300);
+            suppressMinorRiverBanners = builder
+                    .comment("Avoid interrupting exploration with banners when briefly crossing narrow rivers or beaches.")
+                    .define("suppressMinorRiverBanners", true);
             tierCrestPosition = builder
-                    .comment("Corner position for the compact Frontier Tier Crest (TOP_LEFT stays clear of minimap).")
+                    .comment("Corner position for the compact Frontier Tier Crest (TOP_LEFT stays clear of most minimaps).")
                     .defineEnum("tierCrestPosition", CrestPosition.TOP_LEFT);
+            tierCrestXOffset = builder
+                    .comment("Additional horizontal pixel offset for the Tier Crest (positive moves right, negative moves left).")
+                    .defineInRange("tierCrestXOffset", 0, -200, 200);
+            tierCrestYOffset = builder
+                    .comment("Additional vertical pixel offset for the Tier Crest (positive moves down, negative moves up).")
+                    .defineInRange("tierCrestYOffset", 0, -200, 200);
+            maxVisibleToasts = builder
+                    .comment("Maximum number of Frontier Guild toast cards stacked on screen simultaneously.")
+                    .defineInRange("maxVisibleToasts", 3, 1, 5);
             builder.pop();
         }
     }
@@ -73,17 +115,26 @@ public final class SynotaConfig {
         public final ForgeConfigSpec.IntValue unbankedCoinLossPercent;
         public final ForgeConfigSpec.IntValue guildRecoveryFeePercent;
         public final ForgeConfigSpec.BooleanValue dropLostCoinsPhysically;
+        public final ForgeConfigSpec.BooleanValue glowScatteredCoins;
+        public final ForgeConfigSpec.BooleanValue riskWalletCoins;
+        public final ForgeConfigSpec.BooleanValue keepWalletsSoulbound;
         public final ForgeConfigSpec.BooleanValue protectSoulboundItems;
         public final ForgeConfigSpec.BooleanValue sendRespawnStakesReport;
+
+        public final ForgeConfigSpec.BooleanValue enableWalletAutoCondense;
+
+        public final ForgeConfigSpec.BooleanValue enableLockedOreBreakFeedback;
+        public final ForgeConfigSpec.IntValue lockedOreHintCooldownSeconds;
+
         public final ForgeConfigSpec.ConfigValue<List<? extends String>> customBiomeTierOverrides;
 
         Server(ForgeConfigSpec.Builder builder) {
             builder.push("death_stakes");
             enableSelectiveDeathStakes = builder
-                    .comment("Enable Selective Death Stakes (unbanked coin risk + soulbound relic protection, compatible with PlayerRevive & Corpse).")
+                    .comment("Enable Selective Death Stakes (unbanked coin risk + soulbound relic/wallet protection, compatible with PlayerRevive & Corpse).")
                     .define("enableSelectiveDeathStakes", true);
             unbankedCoinLossPercent = builder
-                    .comment("Percentage of loose unbanked coins carried in inventory that are put at risk on full death (banked ATM savings are 100% safe).")
+                    .comment("Percentage of total unbanked coins (loose + coin piles/blocks + wallets) put at risk on full death. Banked ATM savings are 100% safe.")
                     .defineInRange("unbankedCoinLossPercent", 35, 0, 100);
             guildRecoveryFeePercent = builder
                     .comment("Percentage of the risked coins claimed as a permanent Frontier Recovery Toll; the remainder scatters physically at the death site.")
@@ -91,17 +142,41 @@ public final class SynotaConfig {
             dropLostCoinsPhysically = builder
                     .comment("If true, non-tolled risked coins scatter physically on the ground around your body so you or teammates can grab them mid-fight.")
                     .define("dropLostCoinsPhysically", true);
+            glowScatteredCoins = builder
+                    .comment("If true, physically scattered death-stakes coins emit a subtle glowing outline so players can spot them in dark arenas.")
+                    .define("glowScatteredCoins", true);
+            riskWalletCoins = builder
+                    .comment("If true, unbanked coins stored inside carried or equipped Lightman's Currency wallets are included in death-stakes coin risk (skipped automatically if Lightman's coinDropPercent gamerule > 0).")
+                    .define("riskWalletCoins", true);
+            keepWalletsSoulbound = builder
+                    .comment("If true, Lightman's Currency wallet items remain soulbound across death (both carried in inventory and equipped in the wallet slot), while unbanked coins inside still respect death stakes.")
+                    .define("keepWalletsSoulbound", true);
             protectSoulboundItems = builder
-                    .comment("If true, items in #synota:soulbound or with NBT tag 'synota_soulbound: 1b' stay in your inventory across death.")
+                    .comment("If true, items in #synota:soulbound, with NBT tag 'synota_soulbound: 1b', or with a Soulbound enchantment stay in your inventory across death.")
                     .define("protectSoulboundItems", true);
             sendRespawnStakesReport = builder
                     .comment("Show an animated Frontier Death Stakes toast upon respawning summarizing coins scattered/tolled and soulbound items kept.")
                     .define("sendRespawnStakesReport", true);
             builder.pop();
 
+            builder.push("economy");
+            enableWalletAutoCondense = builder
+                    .comment("Automatically condense 100:1 Terraria coin chains (Copper -> Silver -> Gold -> Platinum) inside carried and equipped Lightman's Currency wallets.")
+                    .define("enableWalletAutoCondense", true);
+            builder.pop();
+
+            builder.push("progression");
+            enableLockedOreBreakFeedback = builder
+                    .comment("When an under-tiered player breaks a disguised tier-locked ore vein (#synota:tier_1_ores .. tier_4_ores), show a subtle rate-limited Frontier Toast explaining why it crumbled to stone.")
+                    .define("enableLockedOreBreakFeedback", true);
+            lockedOreHintCooldownSeconds = builder
+                    .comment("Minimum seconds between disguised locked-ore break hints per player & tier.")
+                    .defineInRange("lockedOreHintCooldownSeconds", 45, 5, 300);
+            builder.pop();
+
             builder.push("biome_tiers");
             customBiomeTierOverrides = builder
-                    .comment("Optional manual biome tier overrides formatted as 'namespace:biome_path=tier' (tier 0-5). Example: 'terralith:volcanic_crater=2'.")
+                    .comment("Optional manual biome tier overrides formatted as 'namespace:biome_path=tier' or wildcard 'namespace:*=tier' (tier 0-5). Example: 'terralith:volcanic_crater=2'.")
                     .defineListAllowEmpty(
                             List.of("customBiomeTierOverrides"),
                             List.of(),
