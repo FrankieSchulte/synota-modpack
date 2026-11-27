@@ -1,0 +1,13 @@
+{
+  "attribute": "shippingbin:meat_sell_multiplier",
+  "input": {
+    "count": 8,
+    "ingredient": {
+      "item": "deep_aether:cooked_quail"
+    }
+  },
+  "output": {
+    "item": "lightmanscurrency:coin_iron",
+    "count": 4
+  }
+}

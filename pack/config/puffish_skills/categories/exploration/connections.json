@@ -3,62 +3,83 @@
     "bidirectional": [
       [
         "origin",
-        "explore_2a"
+        "explore_1"
       ],
       [
-        "origin",
-        "explore_2b"
+        "explore_1",
+        "explore_2a"
       ],
       [
         "explore_2a",
         "explore_3a"
       ],
       [
-        "explore_2b",
-        "explore_3b"
-      ],
-      [
-        "explore_3a",
-        "explore_key"
-      ],
-      [
-        "explore_3b",
-        "explore_key"
-      ],
-      [
         "explore_3a",
         "explore_4a"
-      ],
-      [
-        "explore_3b",
-        "explore_4b"
-      ],
-      [
-        "explore_key",
-        "explore_4a"
-      ],
-      [
-        "explore_key",
-        "explore_4b"
       ],
       [
         "explore_4a",
         "explore_5a"
       ],
       [
+        "explore_5a",
+        "explore_6a"
+      ],
+      [
+        "explore_6a",
+        "explore_7a"
+      ],
+      [
+        "explore_7a",
+        "explore_8a"
+      ],
+      [
+        "explore_8a",
+        "explore_apex_a"
+      ],
+      [
+        "explore_1",
+        "explore_2b"
+      ],
+      [
+        "explore_2b",
+        "explore_3b"
+      ],
+      [
+        "explore_3b",
+        "explore_4b"
+      ],
+      [
         "explore_4b",
         "explore_5b"
       ],
       [
-        "explore_5a",
-        "explore_apex_a"
+        "explore_5b",
+        "explore_6b"
       ],
       [
-        "explore_5b",
+        "explore_6b",
+        "explore_7b"
+      ],
+      [
+        "explore_7b",
+        "explore_8b"
+      ],
+      [
+        "explore_8b",
         "explore_apex_b"
       ]
     ],
-    "unidirectional": []
+    "unidirectional": [
+      [
+        "explore_5a",
+        "explore_key"
+      ],
+      [
+        "explore_5b",
+        "explore_key"
+      ]
+    ]
   },
   "exclusive": {
     "bidirectional": [

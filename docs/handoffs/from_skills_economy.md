@@ -142,3 +142,65 @@ All agents read the 5 mutually exclusive tags in `pack/kubejs/data/synota/tags/w
    - `terramity:duskrok_greatsword` & `terramity:overclocked_microwave` → `tier_2_sky_and_steel`
    - `relics:magic_mirror` → `tier_1_frontier` (matching Waystones)
 2. Optionally align `frontier_guild_market.snbt` Row 11 Black Matter / Antiprism buy prices with §3B above (existing `1 P` prices remain safely `> 16×` above bin base with zero arbitrage!).
+
+---
+
+## 6. Wave 5 Expansion — Deepened Skill Trees & Wave 4b Economy / Loot
+
+### 6A. Expanded Pufferfish's Skills 0.19.2 Trees (`122` Total Skills, Zero Bridging Keystones)
+All 4 categories under `pack/config/puffish_skills/categories/{combat,mining,farming,exploration}/` have been expanded with deeper intermediate stepping-stones, **strictly dead-end unidirectional Keystones**, and steeper Combat multi-classing XP curves:
+
+| Category | Skills | Structure | Keystone Wiring (Non-Bridging) | `level_limit` | XP Expression (`experience_per_level`) |
+| :--- | :---: | :--- | :--- | :---: | :--- |
+| **`combat`** | **65** | `origin` + 4 branches × `16` (`1 → 2a..7a → apex_a`, `1 → 2b..7b → apex_b`, dead-end `key`) | `normal.unidirectional`: `[<branch>_4a, <branch>_key]` & `[<branch>_4b, <branch>_key]` (**0 outgoing edges!**) | **30** *(+1 start)* | `min(level ^ 2.6 * 3.5 + level * 28 + 75, 22000)` |
+| **`mining`** | **19** | `origin → 1 → 2a..8a → apex_a` / `2b..8b → apex_b` + dead-end `mining_key` | `normal.unidirectional`: `[mining_5a, mining_key]` & `[mining_5b, mining_key]` | **18** | `min(level ^ 1.8 * 20 + level * 16 + 55, 5000)` |
+| **`farming`** | **19** | `origin → 1 → 2a..8a → apex_a` / `2b..8b → apex_b` + dead-end `farming_key` | `normal.unidirectional`: `[farming_5a, farming_key]` & `[farming_5b, farming_key]` | **18** | `min(level ^ 1.8 * 18 + level * 18 + 55, 5000)` |
+| **`exploration`** | **19** | `origin → 1 → 2a..8a → apex_a` / `2b..8b → apex_b` + dead-end `explore_key` | `normal.unidirectional`: `[explore_5a, explore_key]` & `[explore_5b, explore_key]` | **18** | `min(level ^ 1.8 * 14000 + level * 12000 + 50000, 2800000)` |
+
+- **Combat Point Budget & Curve:**
+  - One sub-branch (`1` + `2a..7a` + `key` + `apex` [cost 2]) = **10 points** (achievable across Tiers 0–2).
+  - Full class branch (both halves + `key` + chosen `apex`) = **16 points** (comfortably achieved across Tier 2–4 play).
+  - Multi-classing into a 2nd/3rd/4th combat class (Levels 19–30) requires steep endgame grinding (`level ^ 2.6` scaling up to `22,000` XP/level).
+- **Mutually Exclusive Apex Ultimates:** All 7 Apex pairs remain wired via `exclusive.bidirectional` (`melee_apex_a ↔ b`, `arcane_apex_a ↔ b`, `ranged_apex_a ↔ b`, `bulwark_apex_a ↔ b`, `mining_apex_a ↔ b`, `farming_apex_a ↔ b`, `explore_apex_a ↔ b`).
+- **Structural & Anti-Arbitrage Verification:**
+  - Minimum inter-node grid spacing: **`72.0px`** across all 4 tabs (zero overlaps, zero crossing lines, zero orphan nodes, zero paths bridging side A ↔ side B through any keystone).
+  - Max Shipping Bin multipliers across max-spec Mining + Farming remain strictly `< 2.50×` Market floor:
+    - Global + Crop: **`1.95×`** (`+0.57` global + `+0.38` crop)
+    - Global + Meat: **`1.99×`** (`+0.57` global + `+0.42` meat)
+    - Global + Gem: **`2.15×`** (`+0.57` global + `+0.58` gem)
+
+### 6B. Wave 4b Shipping Bin Expansion (`+37` JAR-Verified Trades → `222` Total)
+All 37 new trades live in `pack/kubejs/data/shippingbin/trades/`, strictly use JAR-verified item IDs, obey `2 <= output.count <= 42` for smooth multiplier scaling, and exclude exploit-prone raw/stone/redundant items (`bloodmagic:blankslate`, `aether_redux:gravitite_ingot`, `aether_redux:refined_sentrite`):
+
+- **Hexerei (Tier 1–2 Magic, 8 trades):**
+  - `8x hexerei:dried_{belladonna,mandrake,mugwort,yellow_dock}_flowers` → `4 Silver` (`crop`)
+  - `4x hexerei:dried_sage_bundle` → `6 Silver` (`crop`)
+  - `16x hexerei:selenite_shard` → `2 Silver` (`gem` — priced conservatively like Amethyst due to budding selenite growth)
+  - `4x hexerei:infused_fabric` → `8 Silver` (`general`) · `4x hexerei:quicksilver_bottle` → `10 Silver` (`general`)
+- **Deep Aether & The Aether: Redux (Tier 2 Aether, 8 trades):**
+  - `8x deep_aether:skyjade` → `14 Silver` (`gem`) · `2x deep_aether:stratus_ingot` → `20 Silver` (`gem`)
+  - `8x deep_aether:cooked_quail` → `4 Silver` (`meat`) · `8x deep_aether:cooked_aerglow_fish` → `5 Silver` (`meat`)
+  - `4x aether_redux:veridium_ingot` → `10 Silver` (`gem`) · `8x aether_redux:blueberry_bagel` → `6 Silver` (`crop`)
+  - `4x aether_redux:mouse_ear_soup` → `6 Silver` (`crop`) · `4x aether_redux:enchanted_blueberry_pie` → `8 Silver` (`crop`)
+- **Blood Magic (Tier 3–4 Sanguine Alchemy, 5 trades):**
+  - `4x bloodmagic:reinforcedslate` → `14 Silver` (`general`) · `4x bloodmagic:infusedslate` → `32 Silver` (`general`)
+  - `2x bloodmagic:demonslate` → `40 Silver` (`general`) · `2x bloodmagic:etherealslate` → `2 Gold` (`general`)
+  - `2x bloodmagic:ingot_hellforged` → `4 Gold` (`gem`)
+- **Deeper and Darker (Tier 3–4 Otherside, 5 trades):**
+  - `4x deeperdarker:resonarium` → `24 Silver` (`gem`) · `2x deeperdarker:soul_crystal` → `24 Silver` (`gem`)
+  - `2x deeperdarker:warden_carapace` → `2 Gold` (`general`) · `2x deeperdarker:reinforced_echo_shard` → `3 Gold` (`gem`)
+  - `1x deeperdarker:heart_of_the_deep` → `3 Gold` (`general`)
+- **End's Delight (Tier 4 End Culinary, 11 trades):**
+  - `4x ends_delight:chorus_flower_tea` → `22 Silver` (`crop`) · `4x ends_delight:end_mixed_salad` → `24 Silver` (`crop`)
+  - `4x ends_delight:bubble_tea` → `26 Silver` (`crop`) · `4x ends_delight:ender_noodle` → `28 Silver` (`crop`)
+  - `4x ends_delight:ender_bamboo_rice` → `28 Silver` (`crop`) · `4x ends_delight:dragon_breath_soda` → `34 Silver` (`crop`)
+  - `2x ends_delight:shulker_soup` → `24 Silver` (`meat`) · `2x ends_delight:grilled_shulker` → `30 Silver` (`meat`)
+  - `2x ends_delight:roasted_dragon_steak` → `36 Silver` (`meat`) · `2x ends_delight:dragon_meat_stew` → `2 Gold` (`meat`)
+  - `2x ends_delight:dragon_leg_with_sauce` → `2 Gold` (`meat`)
+
+### 6C. Wave 4b Boss & Elite Coin Drops (`pack/kubejs/server_scripts/06_loot_balance.js`)
+Added curated player-kill coin drops + added all 4 entities to `SYNOTA_CURATED_BOSS_EXCLUSIONS` (preventing spawn-tier mob bonus double-dropping; zero overlap with `04*.js`):
+- `deep_aether:eots_controller` (Tier 2 Brass Dungeon Boss — Eye of the Storm): **`75 Silver`**
+- `deeperdarker:shattered` (Tier 3 Otherside Elite): `80%` chance for **`6–12 Silver`**
+- `deeperdarker:shriek_worm` (Tier 3 Otherside Ambush Mini-Boss): **`45 Silver`**
+- `deeperdarker:stalker` (Tier 3–4 Otherside Apex Hunter): **`2 Gold`**

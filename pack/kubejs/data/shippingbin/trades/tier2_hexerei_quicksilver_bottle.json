@@ -1,0 +1,13 @@
+{
+  "attribute": "shippingbin:sell_multiplier",
+  "input": {
+    "count": 4,
+    "ingredient": {
+      "item": "hexerei:quicksilver_bottle"
+    }
+  },
+  "output": {
+    "item": "lightmanscurrency:coin_iron",
+    "count": 10
+  }
+}

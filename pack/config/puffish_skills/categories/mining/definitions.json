@@ -1,7 +1,7 @@
 {
   "mining_origin": {
     "title": "Frontier Miner",
-    "description": "+10% Mining Speed and unlocks Deep Prospector & Foundry Forgesmith paths.",
+    "description": "+6% Mining Speed and unlocks Deep Prospector & Foundry Forgesmith paths.",
     "icon": {
       "type": "item",
       "data": {
@@ -21,7 +21,43 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:mining_speed",
-          "value": 0.1,
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "mining_foundation": {
+    "title": "Delver's Technique",
+    "description": "+6% Mining Speed and +6% Pickaxe Speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:stone_pickaxe"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.2,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:mining_speed",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:pickaxe_speed",
+          "value": 0.06,
           "operation": "multiply_base"
         }
       }
@@ -29,7 +65,7 @@
   },
   "mining_excavator": {
     "title": "Excavator's Rhythm",
-    "description": "+12% Mining Speed and +12% Pickaxe Speed.",
+    "description": "+6% Mining Speed and +8% Pickaxe Speed.",
     "icon": {
       "type": "item",
       "data": {
@@ -49,7 +85,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:mining_speed",
-          "value": 0.12,
+          "value": 0.06,
           "operation": "multiply_base"
         }
       },
@@ -57,7 +93,43 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:pickaxe_speed",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "mining_earthmover": {
+    "title": "Tunnel Earthmover",
+    "description": "+12% Shovel Speed and +6% Experience Gain.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_shovel"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:shovel_speed",
           "value": 0.12,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:experience",
+          "value": 0.06,
           "operation": "multiply_base"
         }
       }
@@ -91,9 +163,45 @@
       }
     ]
   },
+  "mining_shaft_work": {
+    "title": "Deep Shaft Cadence",
+    "description": "+8% Pickaxe Speed and +6% Mining Speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:deepslate"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:pickaxe_speed",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:mining_speed",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
   "mining_rotary": {
     "title": "Rotary Bore",
-    "description": "+15% Pickaxe Speed, +15% Shovel Speed & +12% Experience Gain.",
+    "description": "+10% Pickaxe Speed, +10% Shovel Speed & +8% Experience Gain.",
     "icon": {
       "type": "item",
       "data": {
@@ -103,17 +211,17 @@
     "frame": {
       "type": "advancement",
       "data": {
-        "frame": "goal"
+        "frame": "task"
       }
     },
-    "size": 1.15,
-    "cost": 2,
+    "size": 1.0,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:pickaxe_speed",
-          "value": 0.15,
+          "value": 0.1,
           "operation": "multiply_base"
         }
       },
@@ -121,7 +229,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:shovel_speed",
-          "value": 0.15,
+          "value": 0.1,
           "operation": "multiply_base"
         }
       },
@@ -129,15 +237,51 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:experience",
-          "value": 0.12,
+          "value": 0.08,
           "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "mining_crystal_sense": {
+    "title": "Crystalline Sense",
+    "description": "+10% Experience Gain and +6% Gem & Metal Shipping Value.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:experience",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "shippingbin:gem_sell_multiplier",
+          "value": 0.06,
+          "operation": "addition"
         }
       }
     ]
   },
   "mining_rich_veins": {
     "title": "Rich Veins",
-    "description": "+15% Mining Speed, +15% Experience Gain & +10% Gem & Metal Shipping Value.",
+    "description": "+10% Mining Speed, +10% Experience Gain & +6% Gem & Metal Shipping Value.",
     "icon": {
       "type": "item",
       "data": {
@@ -151,13 +295,13 @@
       }
     },
     "size": 1.15,
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:mining_speed",
-          "value": 0.15,
+          "value": 0.1,
           "operation": "multiply_base"
         }
       },
@@ -165,7 +309,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:experience",
-          "value": 0.15,
+          "value": 0.1,
           "operation": "multiply_base"
         }
       },
@@ -173,7 +317,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "shippingbin:gem_sell_multiplier",
-          "value": 0.1,
+          "value": 0.06,
           "operation": "addition"
         }
       }
@@ -181,7 +325,7 @@
   },
   "mining_apex_excavator": {
     "title": "Apex: Grand Excavator",
-    "description": "Mutually exclusive with Aegis Forgemaster. +1 Bonus Fortune (+2 max), +20% Mining Speed, +20% Experience Gain & +12% Gem & Metal Shipping Value.",
+    "description": "Mutually exclusive with Aegis Forgemaster. +1 Bonus Fortune (+2 max), +16% Mining Speed, +16% Experience Gain & +10% Gem & Metal Shipping Value.",
     "icon": {
       "type": "item",
       "data": {
@@ -195,7 +339,7 @@
       }
     },
     "size": 1.45,
-    "cost": 3,
+    "cost": 2,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -209,7 +353,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:mining_speed",
-          "value": 0.2,
+          "value": 0.16,
           "operation": "multiply_base"
         }
       },
@@ -217,7 +361,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:experience",
-          "value": 0.2,
+          "value": 0.16,
           "operation": "multiply_base"
         }
       },
@@ -225,7 +369,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "shippingbin:gem_sell_multiplier",
-          "value": 0.12,
+          "value": 0.1,
           "operation": "addition"
         }
       }
@@ -233,7 +377,7 @@
   },
   "mining_smeltery": {
     "title": "Smeltery Endurance",
-    "description": "+1 Armor Toughness and +10% Knockback Resistance.",
+    "description": "+1 Armor Toughness and +6% Knockback Resistance.",
     "icon": {
       "type": "item",
       "data": {
@@ -261,15 +405,51 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.1,
+          "value": 0.06,
           "operation": "addition"
+        }
+      }
+    ]
+  },
+  "mining_slag_guard": {
+    "title": "Foundry Apron",
+    "description": "+1 Armor and +4% All Damage Resistance.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:blast_furnace"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 1.0,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:resistance",
+          "value": 0.04,
+          "operation": "multiply_base"
         }
       }
     ]
   },
   "mining_foundry_export": {
     "title": "Guild Foundry Export",
-    "description": "+12% Gem & Metal Shipping Value and +5% All Damage Resistance.",
+    "description": "+8% Gem & Metal Shipping Value and +1 Armor Toughness.",
     "icon": {
       "type": "item",
       "data": {
@@ -289,23 +469,59 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "shippingbin:gem_sell_multiplier",
-          "value": 0.12,
+          "value": 0.08,
           "operation": "addition"
         }
       },
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "puffish_attributes:resistance",
-          "value": 0.05,
-          "operation": "multiply_base"
+          "attribute": "minecraft:generic.armor_toughness",
+          "value": 1.0,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "mining_anvil_craft": {
+    "title": "Anvil Tempering",
+    "description": "+1 Armor and +10% Knockback Resistance.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:anvil"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 1.0,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.knockback_resistance",
+          "value": 0.1,
+          "operation": "addition"
         }
       }
     ]
   },
   "mining_chassis": {
     "title": "Reinforced Chassis",
-    "description": "+2 Armor, +2 Armor Toughness & +15% Knockback Resistance.",
+    "description": "+1.5 Armor, +1.5 Armor Toughness & +10% Knockback Resistance.",
     "icon": {
       "type": "item",
       "data": {
@@ -315,17 +531,17 @@
     "frame": {
       "type": "advancement",
       "data": {
-        "frame": "goal"
+        "frame": "task"
       }
     },
-    "size": 1.15,
-    "cost": 2,
+    "size": 1.0,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.armor",
-          "value": 2.0,
+          "value": 1.5,
           "operation": "addition"
         }
       },
@@ -333,7 +549,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.armor_toughness",
-          "value": 2.0,
+          "value": 1.5,
           "operation": "addition"
         }
       },
@@ -341,7 +557,43 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.15,
+          "value": 0.1,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "mining_slag_ward": {
+    "title": "Alloyed Ward",
+    "description": "+8% Ranged Resistance and +8% Gem & Metal Shipping Value.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "thermal:tin_ingot"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:ranged_resistance",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "shippingbin:gem_sell_multiplier",
+          "value": 0.08,
           "operation": "addition"
         }
       }
@@ -349,7 +601,7 @@
   },
   "mining_alloy_baron": {
     "title": "Alloy Baron",
-    "description": "+12% Gem & Metal Shipping Value, +10% Ranged Resistance & +10% Mining Speed.",
+    "description": "+8% Gem & Metal Shipping Value, +6% Ranged Resistance & +8% Mining Speed.",
     "icon": {
       "type": "item",
       "data": {
@@ -363,13 +615,13 @@
       }
     },
     "size": 1.15,
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "shippingbin:gem_sell_multiplier",
-          "value": 0.12,
+          "value": 0.08,
           "operation": "addition"
         }
       },
@@ -377,7 +629,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:ranged_resistance",
-          "value": 0.1,
+          "value": 0.06,
           "operation": "multiply_base"
         }
       },
@@ -385,7 +637,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:mining_speed",
-          "value": 0.1,
+          "value": 0.08,
           "operation": "multiply_base"
         }
       }
@@ -393,7 +645,7 @@
   },
   "mining_apex_forgemaster": {
     "title": "Apex: Aegis Forgemaster",
-    "description": "Mutually exclusive with Grand Excavator. +3 Armor, +3 Armor Toughness, +8% All Damage Resistance & +15% Gem & Metal Shipping Value.",
+    "description": "Mutually exclusive with Grand Excavator. +3 Armor, +2.5 Armor Toughness, +7% All Damage Resistance & +14% Gem & Metal Shipping Value.",
     "icon": {
       "type": "item",
       "data": {
@@ -407,7 +659,7 @@
       }
     },
     "size": 1.45,
-    "cost": 3,
+    "cost": 2,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -421,7 +673,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.armor_toughness",
-          "value": 3.0,
+          "value": 2.5,
           "operation": "addition"
         }
       },
@@ -429,7 +681,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:resistance",
-          "value": 0.08,
+          "value": 0.07,
           "operation": "multiply_base"
         }
       },
@@ -437,7 +689,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "shippingbin:gem_sell_multiplier",
-          "value": 0.15,
+          "value": 0.14,
           "operation": "addition"
         }
       }
@@ -445,7 +697,7 @@
   },
   "mining_keystone": {
     "title": "Keystone: Master Prospector",
-    "description": "+15% Mining Speed, +1 Armor Toughness & +10% Gem & Metal Shipping Value.",
+    "description": "Dead-end reward unlocked deep down either Mining path. +12% Mining Speed, +1 Armor Toughness & +8% Gem & Metal Shipping Value.",
     "icon": {
       "type": "item",
       "data": {
@@ -459,13 +711,13 @@
       }
     },
     "size": 1.3,
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:mining_speed",
-          "value": 0.15,
+          "value": 0.12,
           "operation": "multiply_base"
         }
       },
@@ -481,7 +733,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "shippingbin:gem_sell_multiplier",
-          "value": 0.1,
+          "value": 0.08,
           "operation": "addition"
         }
       }

@@ -2,62 +2,97 @@
   "origin": {
     "definition": "farming_origin",
     "x": 0,
-    "y": 140,
+    "y": 320,
     "root": true
+  },
+  "farming_1": {
+    "definition": "farming_homestead_roots",
+    "x": 0,
+    "y": 248
   },
   "farming_2a": {
     "definition": "farming_hearth",
-    "x": -75,
-    "y": 70
-  },
-  "farming_2b": {
-    "definition": "farming_harvest",
-    "x": 75,
-    "y": 70
+    "x": -76,
+    "y": 184
   },
   "farming_3a": {
     "definition": "farming_butcher",
-    "x": -115,
-    "y": -5
+    "x": -120,
+    "y": 112
+  },
+  "farming_4a": {
+    "definition": "farming_seasoning",
+    "x": -128,
+    "y": 36
+  },
+  "farming_5a": {
+    "definition": "farming_ranch_vigor",
+    "x": -128,
+    "y": -40
+  },
+  "farming_6a": {
+    "definition": "farming_quick_feast",
+    "x": -128,
+    "y": -116
+  },
+  "farming_7a": {
+    "definition": "farming_steward_table",
+    "x": -124,
+    "y": -192
+  },
+  "farming_8a": {
+    "definition": "farming_banquet",
+    "x": -112,
+    "y": -268
+  },
+  "farming_apex_a": {
+    "definition": "farming_apex_hearthkeeper",
+    "x": -72,
+    "y": -348
+  },
+  "farming_2b": {
+    "definition": "farming_harvest",
+    "x": 76,
+    "y": 184
   },
   "farming_3b": {
     "definition": "farming_ledger",
-    "x": 115,
-    "y": -5
+    "x": 120,
+    "y": 112
+  },
+  "farming_4b": {
+    "definition": "farming_greenhouse",
+    "x": 128,
+    "y": 36
+  },
+  "farming_5b": {
+    "definition": "farming_broker",
+    "x": 128,
+    "y": -40
+  },
+  "farming_6b": {
+    "definition": "farming_orchards",
+    "x": 128,
+    "y": -116
+  },
+  "farming_7b": {
+    "definition": "farming_charter",
+    "x": 124,
+    "y": -192
+  },
+  "farming_8b": {
+    "definition": "farming_caravan",
+    "x": 112,
+    "y": -268
+  },
+  "farming_apex_b": {
+    "definition": "farming_apex_magnate",
+    "x": 72,
+    "y": -348
   },
   "farming_key": {
     "definition": "farming_keystone",
     "x": 0,
-    "y": -45
-  },
-  "farming_4a": {
-    "definition": "farming_quick_feast",
-    "x": -110,
-    "y": -95
-  },
-  "farming_4b": {
-    "definition": "farming_orchards",
-    "x": 110,
-    "y": -95
-  },
-  "farming_5a": {
-    "definition": "farming_banquet",
-    "x": -110,
-    "y": -175
-  },
-  "farming_5b": {
-    "definition": "farming_caravan",
-    "x": 110,
-    "y": -175
-  },
-  "farming_apex_a": {
-    "definition": "farming_apex_hearthkeeper",
-    "x": -80,
-    "y": -255
-  },
-  "farming_apex_b": {
-    "definition": "farming_apex_magnate",
-    "x": 80,
-    "y": -255
+    "y": -40
   }
 }

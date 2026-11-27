@@ -1,7 +1,7 @@
 {
   "explore_origin": {
     "title": "Frontier Scout",
-    "description": "+6% Sprinting Speed and +2 Max Health.",
+    "description": "+4% Sprinting Speed and +2 Max Health.",
     "icon": {
       "type": "item",
       "data": {
@@ -21,7 +21,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:sprinting_speed",
-          "value": 0.06,
+          "value": 0.04,
           "operation": "multiply_base"
         }
       },
@@ -35,9 +35,45 @@
       }
     ]
   },
+  "explore_trailcraft": {
+    "title": "Trailcraft Basics",
+    "description": "+4% Movement Speed and +10% Fall Damage Reduction.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:lantern"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.2,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.movement_speed",
+          "value": 0.04,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:fall_reduction",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
   "explore_stride": {
     "title": "Windrunner Stride",
-    "description": "+8% Sprinting Speed and +8% Jump Height.",
+    "description": "+5% Sprinting Speed and +5% Jump Height.",
     "icon": {
       "type": "item",
       "data": {
@@ -57,7 +93,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:sprinting_speed",
-          "value": 0.08,
+          "value": 0.05,
           "operation": "multiply_base"
         }
       },
@@ -65,7 +101,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:jump",
-          "value": 0.08,
+          "value": 0.05,
           "operation": "multiply_base"
         }
       }
@@ -73,7 +109,7 @@
   },
   "explore_climber": {
     "title": "Mountain Climber",
-    "description": "+25% Fall Damage Reduction and +6% Movement Speed.",
+    "description": "+16% Fall Damage Reduction and +4% Movement Speed.",
     "icon": {
       "type": "item",
       "data": {
@@ -93,7 +129,231 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:fall_reduction",
-          "value": 0.25,
+          "value": 0.16,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.movement_speed",
+          "value": 0.04,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "explore_silent_step": {
+    "title": "Silent Footfalls",
+    "description": "+10% Stealth and +5% Sprinting Speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:phantom_membrane"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:stealth",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:sprinting_speed",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "explore_leap": {
+    "title": "Canyon Vaulter",
+    "description": "+6% Jump Height and +16% Fall Damage Reduction.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:slime_ball"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:jump",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:fall_reduction",
+          "value": 0.16,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "explore_outrider": {
+    "title": "Outrider's Saddle",
+    "description": "+14% Mount Speed and +8% Stealth.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:saddle"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:mount_speed",
+          "value": 0.14,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:stealth",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "explore_jetstream": {
+    "title": "Jetstream Sprint",
+    "description": "+7% Sprinting Speed and +12% Mount Speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:sugar"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:sprinting_speed",
+          "value": 0.07,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:mount_speed",
+          "value": 0.12,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "explore_skybound": {
+    "title": "Skybound Acrobat",
+    "description": "+18% Fall Damage Reduction, +7% Jump Height & +7% Sprinting Speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:elytra"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.15,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:fall_reduction",
+          "value": 0.18,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:jump",
+          "value": 0.07,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:sprinting_speed",
+          "value": 0.07,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "explore_apex_trailblazer": {
+    "title": "Apex: Gale Trailblazer",
+    "description": "Mutually exclusive with Mythic Wayfarer. +12% Sprinting Speed, +6% Movement Speed, +20% Fall Reduction, +18% Mount Speed & +12% Stealth.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "waystones:warp_stone"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.45,
+    "cost": 2,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:sprinting_speed",
+          "value": 0.12,
           "operation": "multiply_base"
         }
       },
@@ -104,27 +364,15 @@
           "value": 0.06,
           "operation": "multiply_base"
         }
-      }
-    ]
-  },
-  "explore_outrider": {
-    "title": "Outrider's Saddle",
-    "description": "+18% Mount Speed and +12% Stealth.",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:saddle"
-      }
-    },
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "size": 1.15,
-    "cost": 2,
-    "rewards": [
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:fall_reduction",
+          "value": 0.2,
+          "operation": "multiply_base"
+        }
+      },
       {
         "type": "puffish_skills:attribute",
         "data": {
@@ -143,113 +391,9 @@
       }
     ]
   },
-  "explore_skybound": {
-    "title": "Skybound Acrobat",
-    "description": "+25% Fall Damage Reduction, +10% Jump Height & +10% Sprinting Speed.",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:elytra"
-      }
-    },
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "size": 1.15,
-    "cost": 2,
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:fall_reduction",
-          "value": 0.25,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:jump",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:sprinting_speed",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      }
-    ]
-  },
-  "explore_apex_trailblazer": {
-    "title": "Apex: Gale Trailblazer",
-    "description": "Mutually exclusive with Mythic Wayfarer. +14% Sprinting Speed, +8% Movement Speed, +25% Fall Reduction, +22% Mount Speed & +15% Stealth.",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "waystones:warp_stone"
-      }
-    },
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "size": 1.45,
-    "cost": 3,
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:sprinting_speed",
-          "value": 0.14,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.movement_speed",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:fall_reduction",
-          "value": 0.25,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:mount_speed",
-          "value": 0.22,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:stealth",
-          "value": 0.15,
-          "operation": "multiply_base"
-        }
-      }
-    ]
-  },
   "explore_seasoned": {
     "title": "Seasoned Explorer",
-    "description": "+2 Max Health and +1.0 Loot Luck.",
+    "description": "+2 Max Health and +0.75 Loot Luck.",
     "icon": {
       "type": "item",
       "data": {
@@ -277,7 +421,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.luck",
-          "value": 1.0,
+          "value": 0.75,
           "operation": "addition"
         }
       }
@@ -285,7 +429,7 @@
   },
   "explore_treasure": {
     "title": "Treasure Seeker",
-    "description": "+1.5 Loot Luck and +10% Experience Gain.",
+    "description": "+1.0 Loot Luck and +6% Experience Gain.",
     "icon": {
       "type": "item",
       "data": {
@@ -305,7 +449,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.luck",
-          "value": 1.5,
+          "value": 1.0,
           "operation": "addition"
         }
       },
@@ -313,43 +457,35 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:experience",
-          "value": 0.1,
+          "value": 0.06,
           "operation": "multiply_base"
         }
       }
     ]
   },
-  "explore_hazard": {
-    "title": "Hazard Ward",
-    "description": "+10% Ranged Resistance, +10% Magic Resistance & +2 Max Health.",
+  "explore_campfire": {
+    "title": "Campfire Recovery",
+    "description": "+8% Natural Regeneration and +2 Max Health.",
     "icon": {
       "type": "item",
       "data": {
-        "item": "minecraft:blaze_powder"
+        "item": "minecraft:campfire"
       }
     },
     "frame": {
       "type": "advancement",
       "data": {
-        "frame": "goal"
+        "frame": "task"
       }
     },
-    "size": 1.15,
-    "cost": 2,
+    "size": 1.0,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "puffish_attributes:ranged_resistance",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:magic_resistance",
-          "value": 0.1,
+          "attribute": "puffish_attributes:natural_regeneration",
+          "value": 0.08,
           "operation": "multiply_base"
         }
       },
@@ -363,9 +499,125 @@
       }
     ]
   },
+  "explore_cartographer": {
+    "title": "Ruins Cartographer",
+    "description": "+1.0 Loot Luck and +8% Experience Gain.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:filled_map"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.luck",
+          "value": 1.0,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:experience",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "explore_hazard": {
+    "title": "Hazard Ward",
+    "description": "+8% Ranged Resistance, +8% Magic Resistance & +2 Max Health.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:blaze_powder"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:ranged_resistance",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:magic_resistance",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 2.0,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "explore_relic_hunter": {
+    "title": "Relic Hunter",
+    "description": "+1.25 Loot Luck and +6% Magic Resistance.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:gold_ingot"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.luck",
+          "value": 1.25,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:magic_resistance",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
   "explore_veteran": {
     "title": "Dungeon Veteran",
-    "description": "+2.0 Loot Luck, +4 Max Health & +10% Natural Regeneration.",
+    "description": "+1.5 Loot Luck, +3 Max Health & +10% Natural Regeneration.",
     "icon": {
       "type": "item",
       "data": {
@@ -379,13 +631,13 @@
       }
     },
     "size": 1.15,
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.luck",
-          "value": 2.0,
+          "value": 1.5,
           "operation": "addition"
         }
       },
@@ -393,7 +645,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": 4.0,
+          "value": 3.0,
           "operation": "addition"
         }
       },
@@ -409,7 +661,7 @@
   },
   "explore_apex_wayfarer": {
     "title": "Apex: Mythic Wayfarer",
-    "description": "Mutually exclusive with Gale Trailblazer. +3.0 Loot Luck, +6 Max Health, +8% All Damage Resistance, +10% Magic Resistance & +15% Experience Gain.",
+    "description": "Mutually exclusive with Gale Trailblazer. +2.5 Loot Luck, +5 Max Health, +7% All Damage Resistance, +8% Magic Resistance & +14% Experience Gain.",
     "icon": {
       "type": "item",
       "data": {
@@ -423,13 +675,13 @@
       }
     },
     "size": 1.45,
-    "cost": 3,
+    "cost": 2,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.luck",
-          "value": 3.0,
+          "value": 2.5,
           "operation": "addition"
         }
       },
@@ -437,7 +689,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": 6.0,
+          "value": 5.0,
           "operation": "addition"
         }
       },
@@ -445,7 +697,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:resistance",
-          "value": 0.08,
+          "value": 0.07,
           "operation": "multiply_base"
         }
       },
@@ -453,7 +705,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:magic_resistance",
-          "value": 0.1,
+          "value": 0.08,
           "operation": "multiply_base"
         }
       },
@@ -461,7 +713,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:experience",
-          "value": 0.15,
+          "value": 0.14,
           "operation": "multiply_base"
         }
       }
@@ -469,7 +721,7 @@
   },
   "explore_keystone": {
     "title": "Keystone: Frontier Trailblazer",
-    "description": "+8% Sprinting Speed, +2 Max Health, +15% Fall Reduction & +1.5 Loot Luck.",
+    "description": "Dead-end reward unlocked deep down either Exploration path. +6% Sprinting Speed, +2 Max Health, +12% Fall Reduction & +1.25 Loot Luck.",
     "icon": {
       "type": "item",
       "data": {
@@ -483,13 +735,13 @@
       }
     },
     "size": 1.3,
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:sprinting_speed",
-          "value": 0.08,
+          "value": 0.06,
           "operation": "multiply_base"
         }
       },
@@ -505,7 +757,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:fall_reduction",
-          "value": 0.15,
+          "value": 0.12,
           "operation": "multiply_base"
         }
       },
@@ -513,7 +765,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.luck",
-          "value": 1.5,
+          "value": 1.25,
           "operation": "addition"
         }
       }

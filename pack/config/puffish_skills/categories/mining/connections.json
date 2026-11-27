@@ -3,62 +3,83 @@
     "bidirectional": [
       [
         "origin",
-        "mining_2a"
+        "mining_1"
       ],
       [
-        "origin",
-        "mining_2b"
+        "mining_1",
+        "mining_2a"
       ],
       [
         "mining_2a",
         "mining_3a"
       ],
       [
-        "mining_2b",
-        "mining_3b"
-      ],
-      [
-        "mining_3a",
-        "mining_key"
-      ],
-      [
-        "mining_3b",
-        "mining_key"
-      ],
-      [
         "mining_3a",
         "mining_4a"
-      ],
-      [
-        "mining_3b",
-        "mining_4b"
-      ],
-      [
-        "mining_key",
-        "mining_4a"
-      ],
-      [
-        "mining_key",
-        "mining_4b"
       ],
       [
         "mining_4a",
         "mining_5a"
       ],
       [
+        "mining_5a",
+        "mining_6a"
+      ],
+      [
+        "mining_6a",
+        "mining_7a"
+      ],
+      [
+        "mining_7a",
+        "mining_8a"
+      ],
+      [
+        "mining_8a",
+        "mining_apex_a"
+      ],
+      [
+        "mining_1",
+        "mining_2b"
+      ],
+      [
+        "mining_2b",
+        "mining_3b"
+      ],
+      [
+        "mining_3b",
+        "mining_4b"
+      ],
+      [
         "mining_4b",
         "mining_5b"
       ],
       [
-        "mining_5a",
-        "mining_apex_a"
+        "mining_5b",
+        "mining_6b"
       ],
       [
-        "mining_5b",
+        "mining_6b",
+        "mining_7b"
+      ],
+      [
+        "mining_7b",
+        "mining_8b"
+      ],
+      [
+        "mining_8b",
         "mining_apex_b"
       ]
     ],
-    "unidirectional": []
+    "unidirectional": [
+      [
+        "mining_5a",
+        "mining_key"
+      ],
+      [
+        "mining_5b",
+        "mining_key"
+      ]
+    ]
   },
   "exclusive": {
     "bidirectional": [

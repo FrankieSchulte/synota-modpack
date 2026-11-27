@@ -3,62 +3,83 @@
     "bidirectional": [
       [
         "origin",
-        "farming_2a"
+        "farming_1"
       ],
       [
-        "origin",
-        "farming_2b"
+        "farming_1",
+        "farming_2a"
       ],
       [
         "farming_2a",
         "farming_3a"
       ],
       [
-        "farming_2b",
-        "farming_3b"
-      ],
-      [
-        "farming_3a",
-        "farming_key"
-      ],
-      [
-        "farming_3b",
-        "farming_key"
-      ],
-      [
         "farming_3a",
         "farming_4a"
-      ],
-      [
-        "farming_3b",
-        "farming_4b"
-      ],
-      [
-        "farming_key",
-        "farming_4a"
-      ],
-      [
-        "farming_key",
-        "farming_4b"
       ],
       [
         "farming_4a",
         "farming_5a"
       ],
       [
+        "farming_5a",
+        "farming_6a"
+      ],
+      [
+        "farming_6a",
+        "farming_7a"
+      ],
+      [
+        "farming_7a",
+        "farming_8a"
+      ],
+      [
+        "farming_8a",
+        "farming_apex_a"
+      ],
+      [
+        "farming_1",
+        "farming_2b"
+      ],
+      [
+        "farming_2b",
+        "farming_3b"
+      ],
+      [
+        "farming_3b",
+        "farming_4b"
+      ],
+      [
         "farming_4b",
         "farming_5b"
       ],
       [
-        "farming_5a",
-        "farming_apex_a"
+        "farming_5b",
+        "farming_6b"
       ],
       [
-        "farming_5b",
+        "farming_6b",
+        "farming_7b"
+      ],
+      [
+        "farming_7b",
+        "farming_8b"
+      ],
+      [
+        "farming_8b",
         "farming_apex_b"
       ]
     ],
-    "unidirectional": []
+    "unidirectional": [
+      [
+        "farming_5a",
+        "farming_key"
+      ],
+      [
+        "farming_5b",
+        "farming_key"
+      ]
+    ]
   },
   "exclusive": {
     "bidirectional": [

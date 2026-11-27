@@ -3,7 +3,7 @@
   "starting_points": 1,
   "erase_on_death": false,
   "title": "Combat Mastery",
-  "description": "Specialize across Melee (Blade Dancer / Titan Breaker), Arcane (Astral Evoker / Sovereign Summoner), Ranged (Gale Deadeye / Nightfall Arbalest), and Bulwark (Juggernaut / Immortal Vanguard). Tier 4 Apex Capstones are mutually exclusive per path; respec anytime with a Guild Respec Scroll.",
+  "description": "Specialize across Melee (Sovereign Blade / Titan Breaker), Arcane (Astral Archmage / Sovereign Summoner), Ranged (Gale Deadeye / Nightfall Arbalest), and Bulwark (Unyielding Juggernaut / Immortal Vanguard). Deep branch Keystones unlock one-way without bridging sides, and Apex Ultimates are mutually exclusive per class; respec anytime with a Guild Respec Scroll.",
   "icon": {
     "type": "item",
     "data": {

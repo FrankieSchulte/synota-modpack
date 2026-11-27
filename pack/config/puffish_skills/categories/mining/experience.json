@@ -1,10 +1,10 @@
 {
-  "level_limit": 12,
+  "level_limit": 18,
   "reset_on_death": false,
   "experience_per_level": {
     "type": "expression",
     "data": {
-      "expression": "min(level ^ 1.65 * 45 + 75, 3600)"
+      "expression": "min(level ^ 1.8 * 20 + level * 16 + 55, 5000)"
     }
   },
   "sources": [

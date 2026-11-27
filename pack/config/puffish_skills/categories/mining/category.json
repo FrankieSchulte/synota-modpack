@@ -3,7 +3,7 @@
   "starting_points": 0,
   "erase_on_death": false,
   "title": "Mining & Metallurgy",
-  "description": "Level by mining ores and smelting ingots. Specialize in Deep Prospector (mining speed, Fortune, XP) or Aegis Forgemaster (toughness, resistance, metal & gem export profits).",
+  "description": "Level by mining ores and smelting ingots. Specialize in Deep Prospector (mining speed, Fortune, XP) or Aegis Forgemaster (toughness, resistance, metal & gem export profits). Master Prospector unlocks one-way deep down either path; Apex Ultimates are mutually exclusive.",
   "icon": {
     "type": "item",
     "data": {
