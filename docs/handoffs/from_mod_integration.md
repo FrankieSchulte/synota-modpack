@@ -616,3 +616,17 @@ Audited and assigned **100% of all 264 verified biomes** across Vanilla (`64`), 
   - `bosses_of_mass_destruction`: `collections/cold` (`#forge:is_snowy`), `collections/in_end` (Nullscape outer End biomes).
   - `naturalist`: `has_mammoth` (`#forge:is_snowy`), `has_desert_scorpion` (`#forge:is_desert`).
   - `hexerei`: `dark_coven_biomes` & `witch_hut_biomes` (`#forge:is_swamp` + `biomeswevegone:weeping_witch_forest`).
+
+---
+
+## 22. Wave 6 Clean First-Join Polish (Native Starter-Book Disables & Terramity Root Advancement Silence)
+
+### A. Native Starter-Book Config Overrides (JAR-Verified Section Paths)
+Created minimal, Forge-safe override configs (Forge auto-populates all remaining default keys untouched on first boot):
+- **`pack/config/ars_nouveau-common.toml`:** `[general]` `spawnBook = false` *(verified in `com/hollingsworth/arsnouveau/setup/config/Config.class` `COMMON_CONFIG`)*
+- **`pack/config/botania-common.toml`:** `[gardenOfGlass]` `spawnWithLexicon = false` *(verified in `vazkii/botania/forge/ForgeBotaniaConfig$Common.class` `gardenOfGlass.spawnWithLexicon`)*
+- **`pack/config/tconstruct-common.toml`:** `[gameplay]` `shouldSpawnWithTinkersBook = false` *(verified in `slimeknights/tconstruct/common/config/Config$Common.class`)*
+
+### B. Terramity Auto-Join Advancement & Guidebook Reward Silenced
+- Inspected `terramity-0.9.8-forge-1.20.1.jar` (`data/terramity/advancements/`): confirmed `terramity_parent_advancement.json` (`"title": "advancements.terramity_parent_advancement.title"` → `"Terramity"`) is the **only** auto-trigger advancement (`"trigger": "minecraft:tick"`) and also granted `"loot": ["minecraft:gameplay/terramity_guidebook_loot"]` on login.
+- Overrode **`pack/kubejs/data/terramity/advancements/terramity_parent_advancement.json`** keeping exact `"criteria"` (`minecraft:tick`) intact so child advancements stay cleanly parented, setting `"show_toast": false`, `"announce_to_chat": false`, `"hidden": true`, and removing the login guidebook loot table (`"rewards": { "experience": 0 }`).
