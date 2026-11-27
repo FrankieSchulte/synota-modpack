@@ -6,6 +6,7 @@
 > 1. Added missing mandatory dependency `pack/mods/dungeonconfig.pw.toml` (`DungeonConfig-1.20.1-forge-1.26.11.1.jar`, required by `almanac` & `letmedespawn` `1.26.11.1`).
 > 2. Upgraded `scripts/sync_curseforge.py` to download `*.pw.toml` resourcepacks & shaderpacks directly into CurseForge (instead of symlinking `.pw.toml` manifests).
 > 3. Patched `pack/kubejs/server_scripts/01_welcome_and_stages.js` lines 449–489 (`skill_tome_minor`, `skill_tome_major`, `guild_respec_scroll`) from deleted `puffish_skills:synota_frontier` to Agent 3's 4-tab Skill Tree (`combat`, `mining`, `farming`, `exploration`) so Wave 1 is immediately playtestable.
+> 4. **Wave 1 Playtest Hotfix (for Agent 5):** Added `pack/config/badoptimizations.txt` with `enable_entity_flag_caching: false`. BadOptimizations 3.0.0's `entitydata.MixinLivingEntity` caches `LivingEntity.getUsedItemHand()` (`bo$activeHand`), which stayed `null` on newly spawned client skeletons and crashed Epic Fight (`MobPatch.commonAggressiveRangedMobUpdateMotion` -> `IllegalArgumentException: Invalid hand null`). It is also redundant alongside Radium Re-Reforged (Lithium). Always keep `enable_entity_flag_caching: false`!
 
 ---
 

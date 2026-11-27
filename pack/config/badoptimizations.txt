@@ -1,0 +1,44 @@
+# BadOptimizations configuration (ScrubNub Synota's Suite)
+# Toggle and configure optimizations here.
+# *All* of these require restarts.
+
+# Whether we should cancel updating the lightmap if not needed.
+enable_lightmap_caching: true
+lightmap_time_change_needed_for_update: 80
+
+# Whether the sky's color should be cached unless you're on a biome border.
+enable_sky_color_caching: true
+skycolor_time_change_needed_for_update: 3
+
+# Whether we should avoid calling debug renderers if there are no debug entries.
+enable_debug_renderer_disable_if_not_needed: true
+
+#
+# Micro optimizations
+#
+
+enable_particle_manager_optimization: true
+enable_toast_optimizations: true
+enable_sky_angle_caching_in_worldrenderer: true
+enable_entity_renderer_caching: true
+enable_block_entity_renderer_caching: true
+
+# DISABLED: Unneeded alongside Radium Re-Reforged (Lithium fork) and causes
+# `IllegalArgumentException: Invalid hand null` in Epic Fight's SkeletonPatch /
+# MobPatch.commonAggressiveRangedMobUpdateMotion when `bo$activeHand` is null on spawn.
+enable_entity_flag_caching: false
+
+enable_remove_redundant_fov_calculations: true
+enable_remove_tutorial_if_not_demo: true
+
+#
+# Other
+#
+
+show_f3_text: true
+ignore_mod_incompatibilities: false
+ignore_mod_cache_hooks: false
+log_config: false
+
+# Do not change this
+config_version: 6
