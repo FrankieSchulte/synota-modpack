@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "mario64_dimension:block/course_warp_pad"
+    }
+  }
+}

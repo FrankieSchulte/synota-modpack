@@ -1,0 +1,110 @@
+{
+  "pipe_warp": {
+    "subtitle": "subtitles.mario64_dimension.pipe_warp",
+    "sounds": [
+      "mario64_dimension:pipe_warp"
+    ]
+  },
+  "painting_splash": {
+    "subtitle": "subtitles.mario64_dimension.painting_splash",
+    "sounds": [
+      "mario64_dimension:painting_splash"
+    ]
+  },
+  "jump_1": {
+    "subtitle": "subtitles.mario64_dimension.jump_1",
+    "sounds": [
+      "mario64_dimension:jump_1"
+    ]
+  },
+  "jump_2": {
+    "subtitle": "subtitles.mario64_dimension.jump_2",
+    "sounds": [
+      "mario64_dimension:jump_2"
+    ]
+  },
+  "jump_3": {
+    "subtitle": "subtitles.mario64_dimension.jump_3",
+    "sounds": [
+      "mario64_dimension:jump_3"
+    ]
+  },
+  "long_jump": {
+    "subtitle": "subtitles.mario64_dimension.long_jump",
+    "sounds": [
+      "mario64_dimension:long_jump"
+    ]
+  },
+  "ground_pound_spin": {
+    "subtitle": "subtitles.mario64_dimension.ground_pound_spin",
+    "sounds": [
+      "mario64_dimension:ground_pound_spin"
+    ]
+  },
+  "ground_pound_thud": {
+    "subtitle": "subtitles.mario64_dimension.ground_pound_thud",
+    "sounds": [
+      "mario64_dimension:ground_pound_thud"
+    ]
+  },
+  "wall_kick": {
+    "subtitle": "subtitles.mario64_dimension.wall_kick",
+    "sounds": [
+      "mario64_dimension:wall_kick"
+    ]
+  },
+  "coin_yellow": {
+    "subtitle": "subtitles.mario64_dimension.coin_yellow",
+    "sounds": [
+      "mario64_dimension:coin_yellow"
+    ]
+  },
+  "coin_red": {
+    "subtitle": "subtitles.mario64_dimension.coin_red",
+    "sounds": [
+      "mario64_dimension:coin_red"
+    ]
+  },
+  "star_fanfare": {
+    "subtitle": "subtitles.mario64_dimension.star_fanfare",
+    "sounds": [
+      "mario64_dimension:star_fanfare"
+    ]
+  },
+  "star_spawn": {
+    "subtitle": "subtitles.mario64_dimension.star_spawn",
+    "sounds": [
+      "mario64_dimension:star_spawn"
+    ]
+  },
+  "cannon_fire": {
+    "subtitle": "subtitles.mario64_dimension.cannon_fire",
+    "sounds": [
+      "mario64_dimension:cannon_fire"
+    ]
+  },
+  "goomba_stomp": {
+    "subtitle": "subtitles.mario64_dimension.goomba_stomp",
+    "sounds": [
+      "mario64_dimension:goomba_stomp"
+    ]
+  },
+  "chomp_bark": {
+    "subtitle": "subtitles.mario64_dimension.chomp_bark",
+    "sounds": [
+      "mario64_dimension:chomp_bark"
+    ]
+  },
+  "lakitu_rescue": {
+    "subtitle": "subtitles.mario64_dimension.lakitu_rescue",
+    "sounds": [
+      "mario64_dimension:lakitu_rescue"
+    ]
+  },
+  "star_door_chime": {
+    "subtitle": "subtitles.mario64_dimension.star_door_chime",
+    "sounds": [
+      "mario64_dimension:star_door_chime"
+    ]
+  }
+}

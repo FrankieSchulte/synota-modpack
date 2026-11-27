@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "mario64_dimension:block/sun_carpet"
+  }
+}

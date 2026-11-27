@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "red=false,active=true": {
+      "model": "mario64_dimension:block/exclamation_block_yellow"
+    },
+    "red=true,active=true": {
+      "model": "mario64_dimension:block/exclamation_block_red"
+    },
+    "red=false,active=false": {
+      "model": "mario64_dimension:block/exclamation_block_empty"
+    },
+    "red=true,active=false": {
+      "model": "mario64_dimension:block/exclamation_block_empty"
+    }
+  }
+}

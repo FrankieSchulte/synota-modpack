@@ -1,0 +1,13 @@
+{
+  "type": "mario64_dimension:mushroom_kingdom",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "mario64_dimension:mushroom_kingdom",
+      "lakes": false,
+      "features": false,
+      "layers": [],
+      "structure_overrides": []
+    }
+  }
+}

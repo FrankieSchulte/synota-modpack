@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mario64_dimension:block/star_door"
+    },
+    "facing=east": {
+      "model": "mario64_dimension:block/star_door",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mario64_dimension:block/star_door",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mario64_dimension:block/star_door",
+      "y": 270
+    }
+  }
+}
