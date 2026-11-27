@@ -93,7 +93,8 @@
      - `lightmanscurrency:coin_gold` (Gold): **`Worth 100 Silver coins`**
      - `lightmanscurrency:coin_emerald` (Platinum): **`Worth 100 Gold coins`**
      - `lightmanscurrency:coin_copper` (Copper): *(base coin — no conversion tooltip needed!)*
-3. **Verify Keybinds (`pack/config/defaultoptions/keybindings.txt`):**
+3. **Silence Streams Reflowing First-Join Chat Banner & Verify Keybinds:**
+   - Create `pack/config/streamsreflowing.properties` setting **`welcomeMessage=false`** (verified key at line 376 of live config — silences the `"Rivers and streams are now weaving across your world..."` first-join chat block!).
    - *(Note: `inventory-tabs-forge` `0.10.1` was removed in a Wave 3 hotfix because its `TabProviderRegistry.init` calls `EntityType.create(new FakeLevel())` with no `try/catch`, crashing on `Bosses of Mass Destruction`'s `ObsidilithEntity` and freezing world join on `Joining world...`.)* Verify `keybindings.txt` has 0 remaining conflicts.
 4. **Verify Phase 4 Recipes:** Cross-check `tech_proof_t4`, `magic_proof_t4`, and `convergence_catalyst` in `03_recipes_and_unification.js` against Agent 2's `tier_4_void_mastery.snbt` & `tier_5_magitech_convergence.snbt`.
 
@@ -121,19 +122,27 @@
    - Create `pack/config/better_cloud.toml` with **`usePersistentBuffers = false`** and **`gpuIncompatibleMessageEnabled = false`** (fixes Better Clouds' macOS OpenGL 4.1 GPU warning & raw `betterclouds.message.disable` chat line!).
    - Add Mekanism multiblock tile entities (`mekanism:digital_miner`, `mekanism:sps_casing`, `mekanismgenerators:fission_reactor_casing`, `mekanismgenerators:fusion_reactor_controller`, `mekanismgenerators:turbine_casing`) to `blockEntityWhitelist` in `pack/config/entityculling.json`.
    - Keep all 5 stability hotfixes intact (`badoptimizations.txt` must keep `enable_entity_flag_caching: false`, `enable_sky_angle_caching_in_worldrenderer: false`, `enable_sky_color_caching: false` — do NOT re-enable any of those three!).
-   - *(Note: `inventory-tabs-forge` `0.10.1` was removed in a Wave 3 hotfix due to an unguarded `EntityType.create(new FakeLevel())` crash with `Bosses of Mass Destruction`'s `ObsidilithEntity` that froze world join on `Joining world...`.)*
+4. **Install User-Requested Client Visual/UI Mods (Wave 3 Playtest Follow-Up):**
+   - **Add `Undertale Death Screen` (`1.20.1` Forge, `side = "client"`):** User specifically wants this active (it was skipped in Wave 3 pending confirmation). Add it and verify compatibility/load order with `PlayerRevive` and `Corpse`.
+   - **Replace Crashed `Inventory Tabs` With a Crash-Free 1.20.1 Forge Container-Tabs Mod (`side = "client"`):** `inventory-tabs-forge` `0.10.1` had to be removed because `TabProviderRegistry.init` blindly calls `EntityType.create(new FakeLevel())` with no `try/catch` and crashes on `Bosses of Mass Destruction`'s `ObsidilithEntity`. Search CurseForge for a safe 1.20.1 Forge alternative — specifically **`Quick Container Tabs`** (or `Nearby Inventory Tabs` / `Improved Inventory Tabs`) — inspect its JAR/bytecode to confirm it does NOT instantiate unguarded `EntityType.create(FakeLevel)` on login, add it as `side = "client"`, and record any keybind in `from_visuals_perf.md` for Agent 4!
 
 ---
 
 ## Agent 6 — `synota_oracle` Standalone AI Helper (`feat/synota-oracle`)
 
-### Wave 4 Final Polish & Mekanism Diagnostics
-1. **Add Mekanism Multiblock & Machine Pre-Checks (`DiagnosticEngine.java`):**
+### Wave 4 Final Polish, In-Chat API Key Testing & Mekanism Diagnostics
+1. **P0 User Request — In-Chat Gemini API Key Setup for Easy Pre-Server Testing (`OracleCommands.java` & `OracleConfig.java`):**
+   - Add OP-only (`permissionLevel = 2`, works immediately in singleplayer with cheats or for server admins) subcommands so the user can paste a Gemini API key directly in chat and test `/ask` immediately without restarting Minecraft:
+     - **`/oracle setkey <apiKey>`** — saves `<apiKey>` to runtime `config/synota_oracle-server.toml` (`OracleConfig.COMMON.apiKey.set(...)` + `.save()`) and updates the active runtime key immediately! **Security rules:** NEVER broadcast the key to other players, NEVER print the full key to logs or chat, only reply to the command sender with a masked confirmation (e.g., `Oracle API key updated (AIza...xxxx) · Model: gemini-2.5-flash — run /ask to test!`). If `SYNOTA_ORACLE_API_KEY` env var is set, notify the caller clearly (or allow runtime override until restart).
+     - **`/oracle clearkey`** — clears the saved API key from `config/synota_oracle-server.toml`.
+     - **`/oracle setmodel <model>`** and **`/oracle seturl <baseUrl>`** — handy OP commands to test Gemini (`gemini-2.5-flash`), local Ollama, Groq, or OpenAI live in-game.
+   - Keep `synota_oracle-server.toml` registered as `ModConfig.Type.COMMON` (NEVER `SERVER`) so secrets never sync to connecting clients and never enter `pack/config/`.
+2. **Add Mekanism Multiblock & Machine Pre-Checks (`DiagnosticEngine.java`):**
    - Using Agent 4's verified Mekanism IDs (`from_mod_integration.md` §13), add deterministic diagnostics for:
      - **Metallurgic Infuser** (missing/empty infusion chemical or missing power/item)
      - **Fission Reactor / Industrial Turbine / SPS** (structure formed vs unformed state, missing ports/coolant/fuel assembly warning)
      - **Digital Miner** (0 FE / missing filter / `maxRadius = 24` / blacklisted spawners & black-matter reminder)
      - **Cardboard Box** (remind players Waystones / Lootr / Boss Altars / Shipping Bin are blacklisted)
-2. **Re-Verify `oracle-service/` Indexer & Unit Tests Against Wave 3 Content:**
+3. **Re-Verify `oracle-service/` Indexer & Unit Tests Against Wave 3 Content:**
    - Ensure `oracle-service/app/indexer.py` cleanly indexes the newly merged `tier_4_void_mastery.snbt`, `tier_5_magitech_convergence.snbt`, `05_compat_mekanism.js`, and new Tier 4–5 Shipping Bin trades, and verify `pytest` / unit tests pass 100%.
-3. **Rebuild `pack/mods/synota_oracle-1.0.0.jar`** via `./scripts/build_oracle_mod.sh`, update `docs/handoffs/from_oracle.md`, and run `python3 scripts/validate_pack.py`.
+4. **Rebuild `pack/mods/synota_oracle-1.0.0.jar`** via `./scripts/build_oracle_mod.sh`, update `docs/handoffs/from_oracle.md`, and run `python3 scripts/validate_pack.py`.
