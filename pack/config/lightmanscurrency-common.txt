@@ -1,0 +1,30 @@
+# Lightman's Currency Common Config (ScrubNub Synota's Suite — Wave 4 / Full-Pack Loot Audit)
+# Permanently disables Coin Mint crafting/minting/melting, Chocolate/Event rewards, Piglin coin
+# bartering, Cashier villager, and ALL native LC mob/chest coin loot drops upstream (eliminating
+# 6 Platinum Coins in Buried Treasure & Enderman/Raider Platinum drops). Agent 3's 06_loot_balance.js
+# is the sole curated source of Terraria 100:1 coin drops.
+
+[crafting.coin_mint]
+	canCraftCoinMint=false
+	canMint=false
+	canMelt=false
+
+[events]
+	chocolate=false
+	startingRewards=false
+	lootReplacements=false
+
+[villagers]
+	piglinsBarterCoins=false
+	addCashier=false
+
+[loot]
+	lootItemT5=""
+	lootItemT6=""
+
+[loot.entities]
+	enabled=false
+	allowFakePlayerDrops=false
+
+[loot.chests]
+	enabled=false

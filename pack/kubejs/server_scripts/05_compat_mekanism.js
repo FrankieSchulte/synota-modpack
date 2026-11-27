@@ -34,7 +34,22 @@ ServerEvents.tags('block', function (event) {
 })
 
 ServerEvents.recipes(function (event) {
-  // 1. Canonical Ingot Fallback Conversions (if stray loot yields non-canonical Mekanism metals)
+  // 1. Industrial Foregoing Ore Laser Base Cleanup (keeps Laser Drill at Tier 3 cleanly!):
+  //    - Remove unused Thermal Ruby/Sapphire ores (Terramity owns Ruby & Sapphire!)
+  //    - Remove Tier 4 Mekanism Osmium/Uranium/Fluorite so Tier 3 Laser Drills cannot skip
+  //      Tier 4 Mekanism ore discovery & Digital Miner progression.
+  var removedLaserOres = [
+    'industrialforegoing:laser_drill_ore/ores/ruby',
+    'industrialforegoing:laser_drill_ore/ores/sapphire',
+    'industrialforegoing:laser_drill_ore/ores/fluorite',
+    'industrialforegoing:laser_drill_ore/raw_materials/osmium',
+    'industrialforegoing:laser_drill_ore/raw_materials/uranium',
+  ]
+  removedLaserOres.forEach(function (recipeId) {
+    event.remove({ id: recipeId })
+  })
+
+  // 2. Canonical Ingot Fallback Conversions (if stray loot yields non-canonical Mekanism metals)
   event.shapeless('thermal:tin_ingot', ['mekanism:ingot_tin'])
     .id('synota:compat/mekanism_tin_to_thermal')
   event.shapeless('thermal:lead_ingot', ['mekanism:ingot_lead'])
@@ -44,7 +59,7 @@ ServerEvents.recipes(function (event) {
   event.shapeless('tconstruct:steel_ingot', ['mekanism:ingot_steel'])
     .id('synota:compat/mekanism_steel_to_tconstruct')
 
-  // 2. Tier 4 Magitech Synergy Bridge (Hybrid Tech + Magic atomic alloy amplification)
+  // 3. Tier 4 Magitech Synergy Bridge (Hybrid Tech + Magic atomic alloy amplification)
   event.shapeless(Item.of('mekanism:alloy_atomic', 4), [
     'mekanism:alloy_reinforced',
     'mekanism:alloy_reinforced',

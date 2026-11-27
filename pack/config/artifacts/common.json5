@@ -1,0 +1,9 @@
+{
+  // Artifacts Common Config (ScrubNub Synota's Suite — Full-Pack Loot Audit)
+  // Tunes rarity & underground campsite attempts so Artifacts don't oversaturate chests
+  // alongside Relics, Terramity, Iron's Spells, and Cataclysm accessories.
+  "artifactRarity": 2.0,
+  "campsite": {
+    "count": 2
+  }
+}

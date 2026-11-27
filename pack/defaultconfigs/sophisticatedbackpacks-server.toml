@@ -1,0 +1,32 @@
+# Sophisticated Backpacks Server Config (ScrubNub Synota's Suite — Full-Pack Loot Audit)
+# Removes End City Treasure (Enderman) and Buried Treasure (Witch) loot tables from Overworld mob
+# backpacks and caps mob-equipped backpack tiers so Day-1 Overworld mobs never leak endgame loot.
+
+[server]
+	[server.entityBackpackAdditions]
+		leatherWeight = 30
+		copperWeight = 12
+		ironWeight = 4
+		goldWeight = 1
+		diamondWeight = 0
+		netheriteWeight = 0
+		minBackpackTierMidDifficulty = 0
+		minBackpackTierHighDifficulty = 1
+		entityLootTableList = [
+			"minecraft:creeper|minecraft:chests/desert_pyramid",
+			"minecraft:drowned|minecraft:chests/shipwreck_treasure",
+			"minecraft:enderman|minecraft:chests/stronghold_corridor",
+			"minecraft:evoker|minecraft:chests/woodland_mansion",
+			"minecraft:husk|minecraft:chests/desert_pyramid",
+			"minecraft:piglin|minecraft:chests/bastion_treasure",
+			"minecraft:piglin_brute|minecraft:chests/bastion_treasure",
+			"minecraft:pillager|minecraft:chests/pillager_outpost",
+			"minecraft:skeleton|minecraft:chests/simple_dungeon",
+			"minecraft:stray|minecraft:chests/igloo_chest",
+			"minecraft:vindicator|minecraft:chests/woodland_mansion",
+			"minecraft:witch|betterwitchhuts:chests/hut_0",
+			"minecraft:wither_skeleton|minecraft:chests/nether_bridge",
+			"minecraft:zombie|minecraft:chests/simple_dungeon",
+			"minecraft:zombie_villager|minecraft:chests/village/village_armorer",
+			"minecraft:zombified_piglin|minecraft:chests/bastion_other"
+		]

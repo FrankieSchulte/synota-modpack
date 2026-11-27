@@ -1,7 +1,7 @@
 // priority: 700
-// Cohesive Phase 1-3 cross-mod tags, P0 Tier 0-2 progression recipe fixes,
-// Pre-Nether Tier 2 bridges, and Phase 3 Branch Proof recipes.
-// NOTE: Catch-Up Charters (guild_catchup_t1/t2/t3) are intentionally uncraftable (Market-only).
+// Cohesive Phase 1-4 cross-mod tags, P0 Tier 0-2 progression recipe fixes,
+// Pre-Nether Tier 2 bridges, Lightman's Currency cleanup, and Phase 3-4 Branch Proof recipes.
+// NOTE: Catch-Up Charters (guild_catchup_t1/t2/t3/t4) are intentionally uncraftable (Market-only).
 
 ServerEvents.tags('item', function (event) {
   event.add('synota:hearty_meals', [
@@ -22,9 +22,64 @@ ServerEvents.tags('item', function (event) {
     'minecraft:rabbit_stew',
     'minecraft:beetroot_soup',
   ])
+
+  // Any Tier 4 Cataclysm Guardian signature drop feeds into the Tier 5 Convergence Catalyst
+  event.add('synota:cataclysm_t4_drops', [
+    'cataclysm:void_core',
+    'cataclysm:witherite_ingot',
+    'cataclysm:abyssal_egg',
+    'cataclysm:remnant_skull',
+    'cataclysm:cursium_ingot',
+    'cataclysm:essence_of_the_storm',
+  ])
 })
 
 ServerEvents.recipes(function (event) {
+  // =========================================================================
+  // 0. LIGHTMAN'S CURRENCY CLEANUP (Keep ONLY our 4 Terraria Coins!)
+  // =========================================================================
+  var removedLightmansCoins = [
+    'lightmanscurrency:coin_diamond',
+    'lightmanscurrency:coin_netherite',
+    'lightmanscurrency:coin_ancient',
+    'lightmanscurrency:coinmint',
+    'lightmanscurrency:coin_chocolate_copper',
+    'lightmanscurrency:coin_chocolate_iron',
+    'lightmanscurrency:coin_chocolate_gold',
+    'lightmanscurrency:coin_chocolate_emerald',
+    'lightmanscurrency:coin_chocolate_diamond',
+    'lightmanscurrency:coin_chocolate_netherite',
+    'lightmanscurrency:coinpile_copper',
+    'lightmanscurrency:coinpile_iron',
+    'lightmanscurrency:coinpile_gold',
+    'lightmanscurrency:coinpile_emerald',
+    'lightmanscurrency:coinpile_diamond',
+    'lightmanscurrency:coinpile_netherite',
+    'lightmanscurrency:coinpile_chocolate_copper',
+    'lightmanscurrency:coinpile_chocolate_iron',
+    'lightmanscurrency:coinpile_chocolate_gold',
+    'lightmanscurrency:coinpile_chocolate_emerald',
+    'lightmanscurrency:coinpile_chocolate_diamond',
+    'lightmanscurrency:coinpile_chocolate_netherite',
+    'lightmanscurrency:coinblock_copper',
+    'lightmanscurrency:coinblock_iron',
+    'lightmanscurrency:coinblock_gold',
+    'lightmanscurrency:coinblock_emerald',
+    'lightmanscurrency:coinblock_diamond',
+    'lightmanscurrency:coinblock_netherite',
+    'lightmanscurrency:coinblock_chocolate_copper',
+    'lightmanscurrency:coinblock_chocolate_iron',
+    'lightmanscurrency:coinblock_chocolate_gold',
+    'lightmanscurrency:coinblock_chocolate_emerald',
+    'lightmanscurrency:coinblock_chocolate_diamond',
+    'lightmanscurrency:coinblock_chocolate_netherite',
+  ]
+
+  removedLightmansCoins.forEach(function (itemId) {
+    event.remove({ output: itemId })
+    event.remove({ input: itemId })
+  })
+  event.remove({ type: 'lightmanscurrency:coin_mint' })
   // =========================================================================
   // 1. TIER 0: PRIMITIVE HOMESTEAD (Zero Iron / Zero Diamond Softlocks!)
   // =========================================================================
@@ -339,19 +394,18 @@ ServerEvents.recipes(function (event) {
     }).id('synota:crafting/magic_proof_t4')
   }
 
-  // Tier 5 Apex Finale: Magitech Convergence Catalyst (Unites Tech T4 + Magic T4 + Antimatter + Cataclysm)
+  // Tier 5 Apex Finale: Magitech Convergence Catalyst (Unites Tech T4 + Magic T4 + Antimatter + Any T4 Cataclysm Guardian Drops)
   if (synotaHasItem('synota:convergence_catalyst') && synotaHasItem('synota:tech_proof_t4') && synotaHasItem('synota:magic_proof_t4')) {
     event.shaped('synota:convergence_catalyst', [
-      'VAV',
+      'CAC',
       'TSM',
-      'WGW',
+      'CGC',
     ], {
-      V: 'cataclysm:void_core',
+      C: '#synota:cataclysm_t4_drops',
       A: 'mekanism:pellet_antimatter',
       T: 'synota:tech_proof_t4',
       S: 'forbidden_arcanus:dark_nether_star',
       M: 'synota:magic_proof_t4',
-      W: 'cataclysm:witherite_ingot',
       G: 'botania:gaia_ingot',
     }).id('synota:crafting/convergence_catalyst')
   }
