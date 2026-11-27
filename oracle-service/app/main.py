@@ -15,6 +15,7 @@ from .config import Settings, load_settings
 from .indexer import IndexBuildReport, build_knowledge_chunks
 from .llm import query_upstream_llm
 from .retriever import HybridRagRetriever
+from .tts import prepare_for_speech, synthesize_voice
 
 LOGGER = logging.getLogger("synota_oracle_sidecar")
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
@@ -35,14 +36,20 @@ class AskRequest(BaseModel):
     model: str | None = None
     max_tokens: int | None = Field(default=None, ge=64, le=4096)
     temperature: float | None = Field(default=None, ge=0.0, le=1.5)
+    include_audio: bool = Field(default=False)
+    audio_container: str = Field(default="ulaw")  # "ulaw" (Minecraft packets) or "wav" (Web UI)
 
 
 class AskResponse(BaseModel):
     answer: str
+    spoken_text: str
     model: str
     sources: list[str]
     retrieved_chunks: int
     latency_ms: int
+    audio_b64: str | None = None
+    audio_encoding: str | None = None
+    audio_sample_rate: int | None = None
 
 
 class SearchRequest(BaseModel):
@@ -95,9 +102,11 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
         state.reindex()
         state.http_client = httpx.AsyncClient(follow_redirects=True)
         LOGGER.info(
-            "Synota Oracle Sidecar ready (upstream=%s, model=%s, auth=%s)",
+            "Verity Oracle Sidecar ready (upstream=%s, model=%s, tts=%s/%s, auth=%s)",
             state.settings.upstream_host,
             state.settings.upstream_model,
+            state.settings.tts_provider if state.settings.tts_ready else "off",
+            state.settings.tts_voice or "-",
             "bearer-token" if state.settings.sidecar_auth_token else "open-lan",
         )
         try:
@@ -107,9 +116,9 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
                 await state.http_client.aclose()
 
     app = FastAPI(
-        title="Synota Frontier Oracle Sidecar",
+        title="Verity (Synota Frontier Oracle) Sidecar",
         version="1.0.0",
-        description="Lightweight local BM25/TF-IDF RAG sidecar for the Synota Forge 1.20.1 modpack.",
+        description="Lightweight local BM25/TF-IDF RAG + pluggable Verity TTS voice sidecar for the Synota Forge 1.20.1 modpack.",
         lifespan=lifespan,
     )
     app.state.oracle = state
@@ -119,21 +128,24 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
         if not expected:
             return
         if not authorization or not authorization.startswith("Bearer "):
-            raise HTTPException(status_code=401, detail="Missing Bearer token for Oracle sidecar.")
+            raise HTTPException(status_code=401, detail="Missing Bearer token for Verity sidecar.")
         provided = authorization[len("Bearer ") :].strip()
         if not secrets.compare_digest(provided, expected):
-            raise HTTPException(status_code=403, detail="Invalid Bearer token for Oracle sidecar.")
+            raise HTTPException(status_code=403, detail="Invalid Bearer token for Verity sidecar.")
 
     @app.get("/health")
     async def health() -> dict[str, Any]:
         return {
             "status": "ok",
+            "companion": "Verity",
             "indexed_files": state.report.file_count,
             "indexed_chunks": len(state.report.chunks),
             "categories": state.report.counts_by_category,
             "pack_root": str(state.settings.pack_root),
             "upstream_host": state.settings.upstream_host,
             "upstream_model": state.settings.upstream_model,
+            "tts_provider": state.settings.tts_provider if state.settings.tts_ready else "off",
+            "tts_voice": state.settings.tts_voice,
             "auth_required": bool(state.settings.sidecar_auth_token),
         }
 
@@ -182,7 +194,6 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
             top_k=state.settings.rag_top_k,
         )
 
-        # Deduplicate top source labels for clean in-game chat footer display
         sources: list[str] = []
         seen_sources: set[str] = set()
         for hit in hits:
@@ -216,12 +227,30 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
         except RuntimeError as exc:
             raise HTTPException(status_code=500, detail=str(exc))
 
+        spoken = prepare_for_speech(result.answer, state.settings.tts_max_chars)
+        audio_b64: str | None = None
+        audio_encoding: str | None = None
+        audio_sample_rate: int | None = None
+
+        if req.include_audio and state.settings.tts_ready:
+            container = "wav" if req.audio_container == "wav" else "ulaw"
+            synth = await synthesize_voice(state.http_client, state.settings, result.answer, container=container)
+            if synth is not None:
+                audio_b64 = synth.audio_b64
+                audio_encoding = synth.encoding
+                audio_sample_rate = synth.sample_rate
+                spoken = synth.spoken_text
+
         return AskResponse(
             answer=result.answer,
+            spoken_text=spoken,
             model=result.model_used,
             sources=sources[:4],
             retrieved_chunks=len(hits),
             latency_ms=result.latency_ms,
+            audio_b64=audio_b64,
+            audio_encoding=audio_encoding,
+            audio_sample_rate=audio_sample_rate,
         )
 
     if state.settings.enable_web_ui:
@@ -230,7 +259,7 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
         async def web_ui() -> HTMLResponse:
             if STATIC_INDEX_HTML.exists():
                 return HTMLResponse(STATIC_INDEX_HTML.read_text(encoding="utf-8"))
-            return HTMLResponse("<h1>Synota Frontier Oracle Sidecar</h1><p>Use POST /v1/ask or GET /health.</p>")
+            return HTMLResponse("<h1>Verity (Synota Oracle) Sidecar</h1><p>Use POST /v1/ask or GET /health.</p>")
 
     return app
 

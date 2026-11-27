@@ -1,42 +1,47 @@
-# Synota Frontier Oracle — Proxmox / Pelican RAG Sidecar (`oracle-service`)
+# Verity (Synota Frontier Oracle) — Proxmox / Pelican RAG & Voice Sidecar (`oracle-service`)
 
 Lightweight, zero-GPU Python/FastAPI service designed to run on Proxmox alongside your Pelican Minecraft server container.
 
-It automatically indexes this modpack's live repository into a pure-Python hybrid **BM25 + TF-IDF cosine + exact Minecraft ID** retriever so in-game `/ask` replies are grounded in **this modpack's exact custom gates, recipes, Market prices, Shipping Bin payouts, and quest steps** with near-zero hallucination.
+It powers **Verity** (your friendly yellow smiley companion in-game) with:
+1. **Pack-Accurate Hybrid RAG:** Automatically indexes live docs, FTB Quests, KubeJS recipes/gating (including Wave 4b expansion mods: Blood Magic, Ars Elemental, Hexerei, Deep Aether, Aether Redux, Deeper & Darker, End's Delight, Supplementaries, Chipped, Nature's/Explorer's Compass), and Shipping Bin trades into a fast pure-Python BM25 + TF-IDF cosine + exact Minecraft ID retriever (<5ms/query).
+2. **Pluggable Spoken Verity Voice (TTS):** Synthesizes friendly spoken voice replies server-side and streams compact 16 kHz µ-law audio (~16 KB/sec) back through the Minecraft server so **no TTS API keys ever touch clients** and **no extra Proxmox ports need to be exposed**.
 
-## What Gets Indexed Automatically
+## Recommended Gemini Brain Models
 
-Mounted read-only at `PACK_ROOT` (`/data/pack` in Docker):
+Google retired `gemini-2.5-flash` for new Gemini API keys (HTTP 404). Configure `UPSTREAM_MODEL` in `.env`:
 
-- **Canonical Docs & Handoffs:** `docs/PROGRESSION_CONTRACT.md`, `docs/stages_and_tiers.md`, `docs/DESIGN_BLUEPRINT.md`, `docs/PERFORMANCE_GUIDE.md`, and `docs/handoffs/from_*.md`.
-- **FTB Quests Chapters & Market:** `pack/config/ftbquests/quests/chapters/*.snbt` (every quest & Frontier Guild Market trade parsed cleanly with SNBT escaping removed and Terraria coin labels normalized).
-- **KubeJS Custom Scripts:** `pack/kubejs/startup_scripts/*.js` & `pack/kubejs/server_scripts/*.js` (custom items, Tier 0–5 AStages gating, pre-Nether recipes, unification, boss rules).
-- **Shipping Bin Economy:** `pack/kubejs/data/shippingbin/trades/*.json` (converted into compact searchable payout tables using Copper/Silver/Gold/Platinum coin names).
+- **`gemini-3.5-flash-lite`** *(Default)* — 15 RPM on free tier, ideal for 4–6 co-op players.
+- **`gemini-3.1-flash-lite`** — 15 RPM on free tier, lightweight fallback.
+- **`gemini-3.8-flash`** — 5 RPM on free tier, deeper reasoning when latency/rate limits allow.
+
+## Supported TTS Voice Backends
+
+Configure `TTS_PROVIDER` in `.env`:
+
+| `TTS_PROVIDER` | Best For | Key Env Vars |
+| :--- | :--- | :--- |
+| **`gemini`** *(Default)* | Instant testing — reuses your Gemini `UPSTREAM_API_KEY` automatically! | `TTS_MODEL=gemini-2.5-flash-preview-tts`, `TTS_VOICE=Leda` *(or `Aoede`, `Kore`, `Puck`)* |
+| **`fish`** | Exact *Verity / Smiley's Better Voice* ecosystem — plug in any Fish Audio voice UUID! | `TTS_BASE_URL=https://api.fish.audio/v1/tts`, `TTS_MODEL=s1`, `TTS_VOICE=<reference_id>`, `TTS_API_KEY=<key>` |
+| **`cartesia`** | Expressive low-latency Sonic voices | `TTS_BASE_URL=https://api.cartesia.ai/tts/bytes`, `TTS_MODEL=sonic-2`, `TTS_VOICE=<voice_uuid>`, `TTS_API_KEY=<key>` |
+| **`openai`** | OpenAI TTS **OR** 100% free self-hosted **Kokoro-FastAPI** / **Piper** on Proxmox! | `TTS_BASE_URL=http://kokoro-tts:8880/v1`, `TTS_MODEL=kokoro`, `TTS_VOICE=af_heart` *(uncomment `kokoro-tts` in `docker-compose.yml`)* |
+| **`none`** | Silent HUD/chat mode (Verity still animates on HUD) | `TTS_PROVIDER=none` |
 
 ## Quick Start on Proxmox / Docker
 
 ```bash
 cd oracle-service
 cp .env.example .env
-# Edit .env and set UPSTREAM_API_KEY (for Gemini/Groq/OpenAI) or point UPSTREAM_BASE_URL to Ollama
+# Edit .env and set UPSTREAM_API_KEY (and optional TTS_* overrides)
 docker compose up -d --build
 ```
 
-Verify health & index stats:
+Verify health, RAG index & active voice:
 
 ```bash
 curl http://127.0.0.1:8787/health
 ```
 
-Test local retrieval without spending AI tokens:
-
-```bash
-curl -X POST http://127.0.0.1:8787/v1/search \
-  -H "Content-Type: application/json" \
-  -d '{"question": "How do I craft the Tier 2 Magic Proof?"}'
-```
-
-Open the optional web chat & search UI at `http://<proxmox-host>:8787/` (disable anytime via `ENABLE_WEB_UI=false`).
+Open the Verity web chat & RAG inspector UI at `http://<proxmox-host>:8787/` (includes in-browser voice playback!).
 
 ## Connecting Your Pelican Minecraft Container (`synota_oracle`)
 
@@ -48,34 +53,20 @@ SYNOTA_ORACLE_SIDECAR_URL=http://<proxmox-sidecar-ip-or-docker-host>:8787
 SYNOTA_ORACLE_API_KEY=<same-as-SIDECAR_AUTH_TOKEN>
 ```
 
-> **Notice:** With the sidecar enabled, your Gemini/OpenAI API key lives **only** inside `oracle-service/.env` on Proxmox — the Minecraft container never even holds your upstream LLM key!
+> Both your LLM brain key and TTS voice key stay strictly inside `oracle-service/.env` on Proxmox.
 
 ## Hot-Reindexing After `git pull`
 
-Whenever you pull a new modpack wave onto your Proxmox host, trigger an instant in-memory reindex with zero downtime:
-
 ```bash
 curl -X POST http://127.0.0.1:8787/v1/reindex
-# If SIDECAR_AUTH_TOKEN is set:
-# curl -X POST -H "Authorization: Bearer <token>" http://127.0.0.1:8787/v1/reindex
 ```
 
 ## API Contract
 
 | Endpoint | Method | Purpose |
 | :--- | :--- | :--- |
-| `/health` | `GET` | Health check, chunk/file counts by category, active upstream host & model. |
-| `/v1/ask` | `POST` | Main `synota_oracle` mod endpoint: `{ player, question, world_context, history, model?, max_tokens?, temperature? }` → `{ answer, model, sources, retrieved_chunks, latency_ms }`. |
+| `/health` | `GET` | Health check, chunk/file counts by category, active brain & TTS voice provider. |
+| `/v1/ask` | `POST` | Main mod endpoint: `{ player, question, world_context, history, include_audio?, audio_container? }` → `{ answer, spoken_text, model, sources, retrieved_chunks, latency_ms, audio_b64?, audio_encoding?, audio_sample_rate? }`. |
 | `/v1/search` | `POST` | Local RAG retrieval debug endpoint (0 LLM tokens). |
 | `/v1/reindex` | `POST` | Reloads all docs/quests/KubeJS/Shipping Bin chunks from `PACK_ROOT`. |
-| `/` | `GET` | Lightweight dark Frontier web chat & RAG inspector UI (`ENABLE_WEB_UI=true`). |
-
-## Running Locally Without Docker (Dev / Testing)
-
-```bash
-cd oracle-service
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-PACK_ROOT=.. uvicorn app.main:app --reload --port 8787
-```
+| `/` | `GET` | Lightweight Verity web chat, voice preview & RAG inspector UI (`ENABLE_WEB_UI=true`). |

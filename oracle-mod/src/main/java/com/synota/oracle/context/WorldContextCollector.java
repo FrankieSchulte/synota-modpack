@@ -131,7 +131,12 @@ public final class WorldContextCollector {
             "skarrier_mobs:grave_construct_phase_ranged",
             "skarrier_mobs:slither_matriarch",
             "skarrier_mobs:colossadon",
-            "skarrier_mobs:tunnel_gore"
+            "skarrier_mobs:tunnel_gore",
+            "deep_aether:eots_controller",
+            "deep_aether:eots_segment",
+            "deeperdarker:stalker",
+            "deeperdarker:shriek_worm",
+            "deeperdarker:shattered"
     );
 
     private WorldContextCollector() {}
@@ -398,7 +403,12 @@ public final class WorldContextCollector {
             }
             ResourceLocation key = ForgeRegistries.ITEMS.getKey(st.getItem());
             String id = key != null ? key.toString() : "";
-            if (id.startsWith("synota:") || id.contains("trophy") || id.contains("spell_book") || id.contains("wallet")) {
+            if (id.startsWith("synota:")
+                    || id.contains("trophy")
+                    || id.contains("spell_book")
+                    || id.contains("wallet")
+                    || id.equals("deeperdarker:heart_of_the_deep")
+                    || id.contains("bloodorb")) {
                 out.add("inv:" + id + (st.getCount() > 1 ? " x" + st.getCount() : ""));
                 if (out.size() >= 16) {
                     break;
@@ -597,6 +607,13 @@ public final class WorldContextCollector {
                 || id.contains("sps_")
                 || id.contains("supercharged_coil")
                 || id.contains("fusion_reactor")
+                || id.contains("rune")
+                || id.contains("cauldron")
+                || id.contains("soulforge")
+                || id.contains("ritualstone")
+                || id.contains("campfire")
+                || id.contains("stove")
+                || id.equals("minecraft:reinforced_deepslate")
                 || id.contains("conduit")
                 || id.contains("pipe")
                 || id.contains("cable");
@@ -633,7 +650,9 @@ public final class WorldContextCollector {
         if (requiredTier <= 0 || playerPartyTier >= requiredTier) {
             return rawId;
         }
-        if (rawId.startsWith("aether:")) {
+        if (rawId.startsWith("aether:")
+                || rawId.startsWith("deep_aether:")
+                || rawId.startsWith("aether_redux:")) {
             return "aether:holystone";
         }
         if (rawId.contains("deepslate") || rawId.contains("black_matter_ore") || rawId.equals("terramity:gaianite_cluster_ore") || rawId.equals("malum:cthonic_gold_ore")) {

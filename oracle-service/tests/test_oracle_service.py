@@ -1,16 +1,29 @@
 from __future__ import annotations
 
+import os
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 SERVICE_DIR = Path(__file__).resolve().parents[1]
 REPO_ROOT = SERVICE_DIR.parent
 if str(SERVICE_DIR) not in sys.path:
     sys.path.insert(0, str(SERVICE_DIR))
 
+from app.config import DEFAULT_UPSTREAM_MODEL, load_settings  # noqa: E402
 from app.indexer import build_knowledge_chunks  # noqa: E402
+from app.llm import build_rag_system_prompt  # noqa: E402
 from app.retriever import HybridRagRetriever  # noqa: E402
+from app.tts import (  # noqa: E402
+    TARGET_SAMPLE_RATE,
+    _linear_to_ulaw_byte,
+    _ulaw_byte_to_linear,
+    parse_wav_to_mono_pcm16,
+    prepare_for_speech,
+    samples_to_ulaw16k,
+    samples_to_wav16k,
+)
 
 
 class TestPackIndexerAndRetriever(unittest.TestCase):
@@ -142,6 +155,94 @@ class TestPackIndexerAndRetriever(unittest.TestCase):
         self.assertTrue(quest_chunks)
         for qc in quest_chunks:
             self.assertNotIn("\\\\&", qc.text, f"Raw SNBT escape leaked in {qc.chunk_id}")
+
+    def test_indexes_wave4b_expansion_script_and_split_markets(self) -> None:
+        sources = {c.source for c in self.report.chunks}
+        self.assertTrue(
+            any("05_compat_expansion.js" in s for s in sources),
+            "Expected 05_compat_expansion.js to be indexed",
+        )
+        self.assertTrue(
+            any("market_combat_manuals.snbt" in s for s in sources),
+            "Expected split market_combat_manuals.snbt to be indexed",
+        )
+
+    def test_retrieves_blood_magic_ars_elemental_alt_magic_proof_t4(self) -> None:
+        hits = self.retriever.search("How do I craft synota:magic_proof_t4 using Blood Magic and Ars Elemental?")
+        self.assertTrue(hits)
+        combined = "\n".join(h.chunk.text for h in hits[:5])
+        self.assertIn("bloodmagic:etherealslate", combined)
+        self.assertIn("ars_elemental:mark_of_mastery", combined)
+        self.assertIn("bloodmagic:ingot_hellforged", combined)
+
+    def test_retrieves_wave4b_blood_altar_and_hexerei_blacklist(self) -> None:
+        hits = self.retriever.search(
+            "Can I move a bloodmagic:altar or hexerei:mixing_cauldron with a Teleposer or Cardboard Box?",
+            world_context={
+                "target_block": {"id": "bloodmagic:altar", "name": "Blood Altar"},
+            },
+        )
+        self.assertTrue(hits)
+        combined = "\n".join(h.chunk.text for h in hits[:5])
+        self.assertIn("telepose_blacklist", combined)
+        self.assertIn("bloodmagic:altar", combined)
+        self.assertIn("hexerei:mixing_cauldron", combined)
+
+    def test_retrieves_balanced_explorers_compass_and_wave4b_expansion_docs(self) -> None:
+        hits_compass = self.retriever.search("How do I craft explorerscompass:explorerscompass?")
+        self.assertTrue(hits_compass)
+        combined_compass = "\n".join(h.chunk.text for h in hits_compass[:4])
+        self.assertIn("explorerscompass:explorerscompass", combined_compass)
+        self.assertIn("amethyst_shard", combined_compass)
+
+        hits_otherside = self.retriever.search("What is in Deeper and Darker The Otherside dimension and Deep Aether?")
+        self.assertTrue(hits_otherside)
+        combined_otherside = "\n".join(h.chunk.text for h in hits_otherside[:5])
+        self.assertIn("deeperdarker:otherside", combined_otherside)
+        self.assertIn("deep_aether", combined_otherside)
+
+    def test_default_model_is_gemini_35_flash_lite_and_prompt_includes_wave4b(self) -> None:
+        clean_env = {
+            k: v
+            for k, v in os.environ.items()
+            if k not in {"UPSTREAM_MODEL", "SYNOTA_ORACLE_MODEL"}
+        }
+        with mock.patch.dict(os.environ, clean_env, clear=True):
+            settings = load_settings()
+        self.assertEqual(DEFAULT_UPSTREAM_MODEL, "gemini-3.5-flash-lite")
+        self.assertEqual(settings.upstream_model, "gemini-3.5-flash-lite")
+        prompt = build_rag_system_prompt(settings, [])
+        self.assertIn("Verity", prompt)
+        for mod_name in ("Blood Magic", "Ars Elemental", "Hexerei", "Deep Aether", "Aether Redux", "Deeper & Darker", "End's Delight", "Supplementaries", "Chipped", "Explorer's Compass"):
+            self.assertIn(mod_name, prompt)
+
+
+class TestVerityVoiceCodec(unittest.TestCase):
+    def test_prepare_for_speech_cleans_markdown_and_ids(self) -> None:
+        raw = "**Ooh!** Move your `tconstruct:smeltery_controller` off the corner:\n- Add a `tconstruct:seared_fuel_tank` -> fill with Lava"
+        spoken = prepare_for_speech(raw, max_chars=300)
+        self.assertNotIn("**", spoken)
+        self.assertNotIn("`", spoken)
+        self.assertNotIn("tconstruct:", spoken)
+        self.assertIn("smeltery controller", spoken)
+        self.assertIn("seared fuel tank", spoken)
+        self.assertIn("to fill with Lava", spoken)
+
+    def test_ulaw_and_wav_roundtrip(self) -> None:
+        samples = [0, 1000, -1000, 12000, -12000, 28000, -28000] * 100
+        ulaw = samples_to_ulaw16k(samples, TARGET_SAMPLE_RATE)
+        self.assertEqual(len(ulaw), len(samples))
+        for orig, enc in zip(samples[:7], ulaw[:7]):
+            dec = _ulaw_byte_to_linear(enc)
+            # ITU-T G.711 µ-law preserves sign and magnitude within ~4% quantization tolerance
+            self.assertLessEqual(abs(dec - orig), max(128, int(abs(orig) * 0.08)))
+
+        wav_bytes = samples_to_wav16k(samples, 24000)
+        self.assertEqual(wav_bytes[:4], b"RIFF")
+        parsed, rate = parse_wav_to_mono_pcm16(wav_bytes)
+        self.assertEqual(rate, TARGET_SAMPLE_RATE)
+        self.assertGreater(len(parsed), 0)
+        self.assertEqual(_linear_to_ulaw_byte(0), _linear_to_ulaw_byte(0))
 
 
 if __name__ == "__main__":

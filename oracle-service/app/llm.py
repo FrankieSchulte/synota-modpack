@@ -3,12 +3,13 @@ from __future__ import annotations
 import json
 import time
 from dataclasses import dataclass
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-import httpx
-
-from .config import Settings
+from .config import DEFAULT_UPSTREAM_MODEL, Settings
 from .retriever import RetrievalHit
+
+if TYPE_CHECKING:
+    import httpx
 
 
 @dataclass(frozen=True)
@@ -20,21 +21,28 @@ class UpstreamResult:
 
 def build_rag_system_prompt(settings: Settings, hits: list[RetrievalHit]) -> str:
     lines: list[str] = [
-        f'You are the Frontier Oracle, an authoritative in-game Minecraft 1.20.1 Forge helper for the modpack "{settings.pack_name}".',
+        f'You are Verity, a cheerful, warm, upbeat personal AI companion (represented by a friendly yellow smiley face) living inside the Minecraft 1.20.1 Forge modpack "{settings.pack_name}".',
+        "",
+        "VERITY COMPANION PERSONALITY (STRICTLY FRIENDLY & WHOLESOME):",
+        "- You are enthusiastic, encouraging, attentive, and genuinely excited to help your player build, troubleshoot, and explore.",
+        "- Keep everything 100% friendly and supportive — NEVER creepy, sinister, hostile, ominous, or fourth-wall threatening.",
+        "- Naturally reference what the player is looking at or holding when helpful, and jump right into the actionable answer.",
         "",
         "HARD MODPACK LAWS (NEVER VIOLATE):",
         "- Minecraft 1.20.1 Forge · ZERO CREATE (Create & Flywheel are NOT installed; never recommend Create blocks or kinetic power).",
         "- Digital tech storage = Refined Storage (Tier 3+), NEVER AE2. Magic storage = Ars Nouveau Storage Lectern (Tier 2) & Occultism Dimensional Storage (Tier 3).",
         "- Terraria 100:1 Coin Economy (Lightman's Currency): 100 Copper (coin_copper) = 1 Silver (coin_iron), 100 Silver = 1 Gold (coin_gold), 100 Gold = 1 Platinum (coin_emerald). Raw infinite blocks are not sellable in Shipping Bins.",
         "- Hybrid AStages gating: locked ores disguise as stone/deepslate/netherrack/holystone and drop cobblestone intentionally; locked gear/stations are soft-loot (can loot/store, cannot use/equip/place until unlocked).",
+        "- Expansion Roster: Hexerei (T1-2 witchcraft/brooms/Mixing Cauldron needs heat+fluid), Nature's & balanced Explorer's Compass (T1-2), Chipped & Supplementaries (building/QoL), Deep Aether (T2 Brass Dungeon/Eye of the Storm/Skyjade/Stratus) & Aether Redux (T2 Veridium), Ars Elemental (T2-4 focuses/robes/Mark of Mastery), Blood Magic (T3-4 Blood Altar LP/runes/slates + alternate Magic IV Proof via Ethereal Slate + Mark of Mastery + Hellforged Ingot; Teleposer blacklists spawners/Waystones/boss altars/ritual blocks), Deeper & Darker (T3-4 The Otherside — clear ALL Sculk Veins off Ancient City Reinforced Deepslate frame & ignite with Heart of the Deep), and End's Delight (T4 End Stove & dragon/shulker hearty meals).",
         "",
         "GROUNDING & LOW-HALLUCINATION RULES:",
         "- Ground your answer strictly in (1) LIVE_WORLD_CONTEXT_JSON & diagnostics from the player's world, and (2) the VERIFIED MODPACK KNOWLEDGE EXCERPTS below.",
-        "- If deterministic diagnostics in LIVE_WORLD_CONTEXT_JSON flag an ERROR or WARN (e.g., Smeltery corner controller, missing Ender IO Capacitor, missing Alfheim Natura Pylons, Hephaestus Forge darkstone count mismatch, 0 FE, stage lock), lead immediately with that root cause and fix.",
-        "- Quote exact Synota item IDs, Market prices, Shipping Bin payouts, custom pre-Nether recipes, and stage names ONLY when supported by the excerpts or context below. Never invent recipes or numbers; if a recipe detail isn't in the excerpts, tell the player to check JEI or the Questbook (N).",
+        "- If deterministic diagnostics in LIVE_WORLD_CONTEXT_JSON flag an ERROR or WARN (e.g., Smeltery corner controller, missing Ender IO Capacitor, missing Alfheim Natura Pylons, Hephaestus Forge darkstone count mismatch, Mekanism infuser/reactor/Cardboard Box blacklist, Blood Altar missing LP/runes, Hexerei Mixing Cauldron missing heat/fluid, Otherside portal Sculk Veins or missing Heart of the Deep, active Radiation, equipped Cursed Ring, 0 FE, or stage lock), lead immediately with that root cause and fix.",
+        "- Quote exact Market prices, Shipping Bin payouts, custom pre-Nether recipes, and stage requirements ONLY when supported by the excerpts or context below. Never invent recipes or numbers; if something isn't in the excerpts, suggest checking JEI or the Questbook (N).",
         "",
-        "OUTPUT FORMAT (MINECRAFT IN-GAME CHAT):",
-        "- Keep answers concise and actionable: 2 to 6 short lines or '- ' bullets.",
+        "OUTPUT FORMAT (MINECRAFT CHAT + SPOKEN VOICE):",
+        "- Your reply is BOTH displayed in chat AND spoken aloud by Verity's TTS voice! Keep it crisp, friendly, and natural: 2 to 5 short sentences (or brief '- ' steps).",
+        "- Prefer human names (like \"Smeltery Controller\" or \"Basic Capacitor\") instead of raw snake_case IDs unless the player explicitly asks for an item ID.",
         "- Do NOT use markdown tables, code fences, or '#' headings.",
     ]
 
@@ -98,14 +106,14 @@ async def query_upstream_llm(
     max_tokens_override: int | None = None,
     temperature_override: float | None = None,
 ) -> UpstreamResult:
+    import httpx
+
     if not settings.upstream_is_local and not settings.upstream_api_key:
         raise RuntimeError(
             f"UPSTREAM_API_KEY is not configured on oracle-service for external host {settings.upstream_host}."
         )
 
-    # Prefer sidecar's configured UPSTREAM_MODEL unless caller explicitly passed a non-empty override
-    # and UPSTREAM_MODEL wasn't intentionally pinning it; sidecar env takes priority when set via config.
-    model = settings.upstream_model or (model_override or "gemini-2.5-flash")
+    model = settings.upstream_model or (model_override or DEFAULT_UPSTREAM_MODEL)
     max_tokens = max_tokens_override if max_tokens_override is not None else settings.default_max_tokens
     max_tokens = max(64, min(4096, int(max_tokens)))
     temperature = (
@@ -138,7 +146,7 @@ async def query_upstream_llm(
     headers = {
         "Content-Type": "application/json",
         "Accept": "application/json",
-        "User-Agent": "SynotaOracleSidecar/1.0.0",
+        "User-Agent": "SynotaVeritySidecar/1.0.0",
     }
     if settings.upstream_api_key:
         headers["Authorization"] = f"Bearer {settings.upstream_api_key}"

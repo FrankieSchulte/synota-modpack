@@ -7,6 +7,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.synota.oracle.SynotaOracle;
+import com.synota.oracle.audio.PcmAudioCodec;
 import com.synota.oracle.config.OracleConfig;
 import com.synota.oracle.context.WorldContextSnapshot;
 import com.synota.oracle.memory.ConversationMemory;
@@ -19,7 +20,12 @@ import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.Base64;
+import java.util.Comparator;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -31,31 +37,76 @@ import java.util.concurrent.atomic.AtomicInteger;
  *
  * <p>NEVER runs on the Minecraft server tick thread. Supports both:
  * <ul>
- *   <li>Direct OpenAI-compatible {@code /chat/completions} endpoints (Gemini, Ollama, Groq, OpenAI, OpenRouter)</li>
- *   <li>Optional Proxmox RAG sidecar {@code POST <sidecarUrl>/v1/ask}</li>
+ *   <li>Direct OpenAI-compatible {@code /chat/completions} endpoints + optional direct {@link TtsHttpClient} synthesis</li>
+ *   <li>Proxmox RAG sidecar {@code POST <sidecarUrl>/v1/ask} (including optional sidecar-synthesized Verity voice audio)</li>
  * </ul>
  */
 public final class OracleHttpClient {
     private static final Gson GSON = new GsonBuilder().disableHtmlEscaping().create();
+    private static final int MAX_API_ERROR_CHARS = 260;
 
     private final HttpClient httpClient;
+    private final TtsHttpClient ttsClient;
     private volatile ExecutorService executor;
+
+    public record ModelListResult(
+            boolean success,
+            List<String> models,
+            int totalReturned,
+            String endpointHost,
+            String errorMessage,
+            long latencyMs
+    ) {
+        public static ModelListResult ok(List<String> models, int totalReturned, String endpointHost, long latencyMs) {
+            return new ModelListResult(true, List.copyOf(models), totalReturned, endpointHost, "", latencyMs);
+        }
+
+        public static ModelListResult fail(String endpointHost, String errorMessage, long latencyMs) {
+            return new ModelListResult(false, List.of(), 0, endpointHost, errorMessage, latencyMs);
+        }
+    }
 
     public record OracleResponse(
             boolean success,
             String answer,
+            String spokenText,
             String errorMessage,
             String modelUsed,
             List<String> sources,
             long latencyMs,
-            boolean refundCooldown
+            boolean refundCooldown,
+            byte[] audioUlaw16k,
+            int audioSampleRate
     ) {
-        public static OracleResponse ok(String answer, String modelUsed, List<String> sources, long latencyMs) {
-            return new OracleResponse(true, answer, "", modelUsed, sources, latencyMs, false);
+        public boolean hasAudio() {
+            return audioUlaw16k != null && audioUlaw16k.length > 0;
+        }
+
+        public static OracleResponse ok(
+                String answer,
+                String spokenText,
+                String modelUsed,
+                List<String> sources,
+                long latencyMs,
+                byte[] audioUlaw16k,
+                int audioSampleRate
+        ) {
+            return new OracleResponse(
+                    true,
+                    answer,
+                    spokenText != null ? spokenText : "",
+                    "",
+                    modelUsed,
+                    sources,
+                    latencyMs,
+                    false,
+                    audioUlaw16k != null ? audioUlaw16k : new byte[0],
+                    audioSampleRate > 0 ? audioSampleRate : PcmAudioCodec.TARGET_SAMPLE_RATE
+            );
         }
 
         public static OracleResponse fail(String errorMessage, long latencyMs, boolean refundCooldown) {
-            return new OracleResponse(false, "", errorMessage, "", List.of(), latencyMs, refundCooldown);
+            return new OracleResponse(false, "", "", errorMessage, "", List.of(), latencyMs, refundCooldown, new byte[0], PcmAudioCodec.TARGET_SAMPLE_RATE);
         }
     }
 
@@ -64,11 +115,14 @@ public final class OracleHttpClient {
                 .connectTimeout(Duration.ofSeconds(10))
                 .followRedirects(HttpClient.Redirect.NORMAL)
                 .build();
+        this.ttsClient = new TtsHttpClient(this.httpClient);
         this.executor = createExecutor(4);
     }
 
     public CompletableFuture<OracleResponse> askAsync(
             OracleConfig.ResolvedBackend backend,
+            OracleConfig.ResolvedTts tts,
+            boolean clientCanPlayAudio,
             String question,
             WorldContextSnapshot snapshot,
             List<ConversationMemory.Turn> history
@@ -78,22 +132,107 @@ public final class OracleHttpClient {
         int maxTokens = OracleConfig.SERVER.maxOutputTokens.get();
         double temperature = OracleConfig.SERVER.temperature.get();
         String systemPrompt = OracleSystemPrompt.build();
+        boolean wantAudio = clientCanPlayAudio && OracleConfig.SERVER.ttsEnabled.get();
 
         return CompletableFuture.supplyAsync(() -> {
             long startNs = System.nanoTime();
             try {
                 if (backend.mode() == OracleConfig.BackendMode.SIDECAR) {
-                    return sendSidecarRequest(backend, question, snapshot, history, maxTokens, temperature, timeoutSec, startNs);
+                    OracleResponse sidecarResp = sendSidecarRequest(
+                            backend, question, snapshot, history, maxTokens, temperature, timeoutSec, wantAudio, startNs
+                    );
+                    // Fallback: if sidecar didn't synthesize audio itself but direct TTS is configured, optionally synthesize
+                    if (sidecarResp.success() && wantAudio && !sidecarResp.hasAudio() && tts != null && tts.isReadyForDirectSynthesis()) {
+                        TtsHttpClient.TtsAudioResult synth = ttsClient.synthesizeBlocking(tts, sidecarResp.answer());
+                        if (synth.success()) {
+                            return OracleResponse.ok(
+                                    sidecarResp.answer(),
+                                    synth.spokenText(),
+                                    sidecarResp.modelUsed(),
+                                    sidecarResp.sources(),
+                                    elapsedMs(startNs),
+                                    synth.ulaw16k(),
+                                    synth.sampleRate()
+                            );
+                        }
+                    }
+                    return sidecarResp;
                 }
-                return sendDirectOpenAiRequest(backend, systemPrompt, question, snapshot, history, maxTokens, temperature, timeoutSec, startNs);
+
+                OracleResponse directResp = sendDirectOpenAiRequest(
+                        backend, systemPrompt, question, snapshot, history, maxTokens, temperature, timeoutSec, startNs
+                );
+                if (directResp.success() && wantAudio && tts != null && tts.isReadyForDirectSynthesis()) {
+                    TtsHttpClient.TtsAudioResult synth = ttsClient.synthesizeBlocking(tts, directResp.answer());
+                    if (synth.success()) {
+                        return OracleResponse.ok(
+                                directResp.answer(),
+                                synth.spokenText(),
+                                directResp.modelUsed(),
+                                directResp.sources(),
+                                elapsedMs(startNs),
+                                synth.ulaw16k(),
+                                synth.sampleRate()
+                        );
+                    }
+                }
+                return directResp;
             } catch (InterruptedException ie) {
                 Thread.currentThread().interrupt();
-                return OracleResponse.fail("Oracle request was interrupted.", elapsedMs(startNs), true);
+                return OracleResponse.fail("Verity's request was interrupted.", elapsedMs(startNs), true);
             } catch (Exception ex) {
                 long ms = elapsedMs(startNs);
                 String safeDetail = sanitizeErrorMessage(ex.getClass().getSimpleName() + ": " + ex.getMessage(), backend.apiKey());
-                SynotaOracle.LOGGER.warn("[Synota Oracle] Request to {} failed after {}ms: {}", backend.endpointHost(), ms, safeDetail);
+                SynotaOracle.LOGGER.warn("[Verity] Request to {} failed after {}ms: {}", backend.endpointHost(), ms, safeDetail);
                 return OracleResponse.fail(friendlyNetworkError(ex, backend), ms, true);
+            }
+        }, pool);
+    }
+
+    /**
+     * Asynchronously queries {@code GET <baseUrl>/models} with Bearer auth so OPs can inspect live
+     * available chat model slugs directly from chat via {@code /oracle models}.
+     */
+    public CompletableFuture<ModelListResult> listModelsAsync(OracleConfig.ResolvedBackend backend) {
+        ExecutorService pool = ensureExecutor();
+        int timeoutSec = Math.min(30, Math.max(15, OracleConfig.SERVER.requestTimeoutSeconds.get()));
+
+        return CompletableFuture.supplyAsync(() -> {
+            long startNs = System.nanoTime();
+            String endpoint = buildModelsUrl(backend.baseUrl());
+            String host = extractSafeHostForUrl(endpoint, backend.endpointHost());
+            try {
+                URI uri = URI.create(endpoint);
+                HttpRequest.Builder reqBuilder = HttpRequest.newBuilder(uri)
+                        .timeout(Duration.ofSeconds(timeoutSec))
+                        .header("Accept", "application/json")
+                        .header("User-Agent", "SynotaVerityOracle/1.0.0 (Minecraft Forge 1.20.1)")
+                        .GET();
+                if (backend.hasApiKey()) {
+                    reqBuilder.header("Authorization", "Bearer " + backend.apiKey());
+                }
+
+                HttpResponse<String> response = httpClient.send(reqBuilder.build(), HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
+                long ms = elapsedMs(startNs);
+
+                if (response.statusCode() < 200 || response.statusCode() >= 300) {
+                    String apiErr = extractApiError(response.body(), backend.apiKey());
+                    SynotaOracle.LOGGER.warn("[Verity] GET /models HTTP {} from {} ({}ms): {}",
+                            response.statusCode(), host, ms, apiErr);
+                    return ModelListResult.fail(host, friendlyHttpError(response.statusCode(), apiErr, backend), ms);
+                }
+
+                List<String> rawModels = parseModelSlugs(response.body());
+                List<String> chatModels = filterAndSortChatModels(rawModels);
+                return ModelListResult.ok(chatModels, rawModels.size(), host, ms);
+            } catch (InterruptedException ie) {
+                Thread.currentThread().interrupt();
+                return ModelListResult.fail(host, "Model lookup was interrupted.", elapsedMs(startNs));
+            } catch (Exception ex) {
+                long ms = elapsedMs(startNs);
+                String safeDetail = sanitizeErrorMessage(ex.getClass().getSimpleName() + ": " + ex.getMessage(), backend.apiKey());
+                SynotaOracle.LOGGER.warn("[Verity] GET /models to {} failed after {}ms: {}", host, ms, safeDetail);
+                return ModelListResult.fail(host, friendlyNetworkError(ex, backend), ms);
             }
         }, pool);
     }
@@ -134,7 +273,7 @@ public final class OracleHttpClient {
                 .timeout(Duration.ofSeconds(timeoutSec))
                 .header("Content-Type", "application/json")
                 .header("Accept", "application/json")
-                .header("User-Agent", "SynotaOracle/1.0.0 (Minecraft Forge 1.20.1)")
+                .header("User-Agent", "SynotaVerityOracle/1.0.0 (Minecraft Forge 1.20.1)")
                 .POST(HttpRequest.BodyPublishers.ofString(GSON.toJson(payload), StandardCharsets.UTF_8));
 
         if (backend.hasApiKey()) {
@@ -146,7 +285,7 @@ public final class OracleHttpClient {
 
         if (response.statusCode() < 200 || response.statusCode() >= 300) {
             String apiErr = extractApiError(response.body(), backend.apiKey());
-            SynotaOracle.LOGGER.warn("[Synota Oracle] HTTP {} from {} ({}ms): {}",
+            SynotaOracle.LOGGER.warn("[Verity] HTTP {} from {} ({}ms): {}",
                     response.statusCode(), backend.endpointHost(), ms, apiErr);
             return OracleResponse.fail(friendlyHttpError(response.statusCode(), apiErr, backend), ms, response.statusCode() >= 500 || response.statusCode() == 429);
         }
@@ -165,7 +304,8 @@ public final class OracleHttpClient {
             return OracleResponse.fail("The AI backend returned an empty reply.", ms, true);
         }
 
-        return OracleResponse.ok(content.trim(), modelUsed, List.of(), ms);
+        String spoken = PcmAudioCodec.prepareForSpeech(content, OracleConfig.SERVER.ttsMaxChars.get());
+        return OracleResponse.ok(content.trim(), spoken, modelUsed, List.of(), ms, new byte[0], PcmAudioCodec.TARGET_SAMPLE_RATE);
     }
 
     private OracleResponse sendSidecarRequest(
@@ -176,6 +316,7 @@ public final class OracleHttpClient {
             int maxTokens,
             double temperature,
             int timeoutSec,
+            boolean includeAudio,
             long startNs
     ) throws Exception {
         String endpoint = buildSidecarAskUrl(backend.sidecarUrl());
@@ -188,6 +329,7 @@ public final class OracleHttpClient {
         payload.addProperty("model", backend.model());
         payload.addProperty("max_tokens", maxTokens);
         payload.addProperty("temperature", temperature);
+        payload.addProperty("include_audio", includeAudio);
 
         JsonArray histArr = new JsonArray();
         for (ConversationMemory.Turn turn : history) {
@@ -196,10 +338,10 @@ public final class OracleHttpClient {
         payload.add("history", histArr);
 
         HttpRequest.Builder reqBuilder = HttpRequest.newBuilder(uri)
-                .timeout(Duration.ofSeconds(timeoutSec))
+                .timeout(Duration.ofSeconds(Math.max(timeoutSec, 45)))
                 .header("Content-Type", "application/json")
                 .header("Accept", "application/json")
-                .header("User-Agent", "SynotaOracle/1.0.0 (Minecraft Forge 1.20.1)")
+                .header("User-Agent", "SynotaVerityOracle/1.0.0 (Minecraft Forge 1.20.1)")
                 .POST(HttpRequest.BodyPublishers.ofString(GSON.toJson(payload), StandardCharsets.UTF_8));
 
         if (backend.hasApiKey()) {
@@ -211,7 +353,7 @@ public final class OracleHttpClient {
 
         if (response.statusCode() < 200 || response.statusCode() >= 300) {
             String apiErr = extractApiError(response.body(), backend.apiKey());
-            SynotaOracle.LOGGER.warn("[Synota Oracle] Sidecar HTTP {} from {} ({}ms): {}",
+            SynotaOracle.LOGGER.warn("[Verity] Sidecar HTTP {} from {} ({}ms): {}",
                     response.statusCode(), backend.endpointHost(), ms, apiErr);
             return OracleResponse.fail(friendlyHttpError(response.statusCode(), apiErr, backend), ms, true);
         }
@@ -221,8 +363,12 @@ public final class OracleHttpClient {
                 ? root.get("answer").getAsString()
                 : extractOpenAiContent(root);
         if (answer == null || answer.isBlank()) {
-            return OracleResponse.fail("The Oracle sidecar returned an empty answer.", ms, true);
+            return OracleResponse.fail("The sidecar returned an empty answer.", ms, true);
         }
+
+        String spokenText = root.has("spoken_text") && root.get("spoken_text").isJsonPrimitive()
+                ? root.get("spoken_text").getAsString()
+                : PcmAudioCodec.prepareForSpeech(answer, OracleConfig.SERVER.ttsMaxChars.get());
 
         String modelUsed = root.has("model") && root.get("model").isJsonPrimitive()
                 ? root.get("model").getAsString()
@@ -236,7 +382,34 @@ public final class OracleHttpClient {
                 }
             }
         }
-        return OracleResponse.ok(answer.trim(), modelUsed, List.copyOf(sources), ms);
+
+        byte[] ulawAudio = new byte[0];
+        int sampleRate = PcmAudioCodec.TARGET_SAMPLE_RATE;
+        if (includeAudio && root.has("audio_b64") && root.get("audio_b64").isJsonPrimitive()) {
+            try {
+                byte[] decoded = Base64.getDecoder().decode(root.get("audio_b64").getAsString());
+                String encoding = root.has("audio_encoding") && root.get("audio_encoding").isJsonPrimitive()
+                        ? root.get("audio_encoding").getAsString()
+                        : "ulaw";
+                int srcRate = root.has("audio_sample_rate") && root.get("audio_sample_rate").isJsonPrimitive()
+                        ? root.get("audio_sample_rate").getAsInt()
+                        : PcmAudioCodec.TARGET_SAMPLE_RATE;
+                if ("ulaw".equalsIgnoreCase(encoding)) {
+                    ulawAudio = decoded;
+                    sampleRate = srcRate;
+                } else if ("wav".equalsIgnoreCase(encoding)) {
+                    ulawAudio = PcmAudioCodec.wavToUlaw16k(decoded);
+                    sampleRate = PcmAudioCodec.TARGET_SAMPLE_RATE;
+                } else if ("pcm_s16le".equalsIgnoreCase(encoding)) {
+                    ulawAudio = PcmAudioCodec.rawPcm16LeToUlaw16k(decoded, srcRate);
+                    sampleRate = PcmAudioCodec.TARGET_SAMPLE_RATE;
+                }
+            } catch (Exception ex) {
+                SynotaOracle.LOGGER.warn("[Verity] Failed decoding sidecar audio payload: {}", ex.getMessage());
+            }
+        }
+
+        return OracleResponse.ok(answer.trim(), spokenText, modelUsed, List.copyOf(sources), ms, ulawAudio, sampleRate);
     }
 
     public void shutdown() {
@@ -263,7 +436,7 @@ public final class OracleHttpClient {
     private static ExecutorService createExecutor(int threads) {
         AtomicInteger counter = new AtomicInteger(1);
         ThreadFactory factory = runnable -> {
-            Thread t = new Thread(runnable, "synota-oracle-worker-" + counter.getAndIncrement());
+            Thread t = new Thread(runnable, "synota-verity-worker-" + counter.getAndIncrement());
             t.setDaemon(true);
             return t;
         };
@@ -286,6 +459,130 @@ public final class OracleHttpClient {
             return trimmed;
         }
         return trimmed + "/chat/completions";
+    }
+
+    private static String buildModelsUrl(String baseUrl) {
+        String trimmed = baseUrl == null ? "" : baseUrl.trim();
+        while (trimmed.endsWith("/")) {
+            trimmed = trimmed.substring(0, trimmed.length() - 1);
+        }
+        if (trimmed.endsWith("/chat/completions")) {
+            trimmed = trimmed.substring(0, trimmed.length() - "/chat/completions".length());
+        }
+        if (trimmed.endsWith("/models")) {
+            return trimmed;
+        }
+        return trimmed + "/models";
+    }
+
+    private static String extractSafeHostForUrl(String url, String fallback) {
+        try {
+            URI uri = URI.create(url);
+            if (uri.getHost() != null && !uri.getHost().isBlank()) {
+                return uri.getPort() > 0 ? uri.getHost() + ":" + uri.getPort() : uri.getHost();
+            }
+        } catch (Exception ignored) {
+        }
+        return fallback;
+    }
+
+    private static List<String> parseModelSlugs(String responseBody) {
+        Set<String> slugs = new LinkedHashSet<>();
+        if (responseBody == null || responseBody.isBlank()) {
+            return List.of();
+        }
+        JsonElement parsed = JsonParser.parseString(responseBody);
+        if (!parsed.isJsonObject()) {
+            return List.of();
+        }
+        JsonObject root = parsed.getAsJsonObject();
+        // OpenAI-compatible format: { "data": [ { "id": "models/gemini-3.5-flash-lite" } ] }
+        if (root.has("data") && root.get("data").isJsonArray()) {
+            for (JsonElement elem : root.getAsJsonArray("data")) {
+                if (elem.isJsonObject()) {
+                    JsonObject obj = elem.getAsJsonObject();
+                    if (obj.has("id") && obj.get("id").isJsonPrimitive()) {
+                        String cleaned = stripModelsPrefix(obj.get("id").getAsString());
+                        if (!cleaned.isEmpty()) {
+                            slugs.add(cleaned);
+                        }
+                    }
+                }
+            }
+        }
+        // Native Google AI fallback: { "models": [ { "name": "models/gemini-3.5-flash-lite" } ] }
+        if (slugs.isEmpty() && root.has("models") && root.get("models").isJsonArray()) {
+            for (JsonElement elem : root.getAsJsonArray("models")) {
+                if (elem.isJsonObject()) {
+                    JsonObject obj = elem.getAsJsonObject();
+                    if (obj.has("name") && obj.get("name").isJsonPrimitive()) {
+                        String cleaned = stripModelsPrefix(obj.get("name").getAsString());
+                        if (!cleaned.isEmpty()) {
+                            slugs.add(cleaned);
+                        }
+                    }
+                }
+            }
+        }
+        return new ArrayList<>(slugs);
+    }
+
+    private static String stripModelsPrefix(String raw) {
+        if (raw == null) {
+            return "";
+        }
+        String trimmed = raw.trim();
+        if (trimmed.startsWith("models/")) {
+            trimmed = trimmed.substring("models/".length());
+        }
+        return trimmed;
+    }
+
+    private static List<String> filterAndSortChatModels(List<String> rawModels) {
+        if (rawModels.isEmpty()) {
+            return List.of();
+        }
+        List<String> chatOnly = new ArrayList<>();
+        for (String id : rawModels) {
+            String low = id.toLowerCase(Locale.ROOT);
+            if (isNonChatModelSlug(low)) {
+                continue;
+            }
+            chatOnly.add(id);
+        }
+        List<String> result = chatOnly.isEmpty() ? new ArrayList<>(rawModels) : chatOnly;
+        result.sort(Comparator.comparingInt(OracleHttpClient::modelPriorityRank)
+                .thenComparing(String::compareToIgnoreCase));
+        return result;
+    }
+
+    private static boolean isNonChatModelSlug(String low) {
+        return low.contains("embedding")
+                || low.contains("embed-")
+                || low.contains("imagen")
+                || low.contains("veo")
+                || low.contains("lyria")
+                || low.contains("chirp")
+                || low.contains("whisper")
+                || low.contains("dall-e")
+                || low.contains("moderation")
+                || low.contains("-tts")
+                || low.startsWith("tts-")
+                || low.equals("aqa")
+                || low.contains("text-bison")
+                || low.contains("gecko");
+    }
+
+    private static int modelPriorityRank(String id) {
+        String low = id.toLowerCase(Locale.ROOT);
+        if (low.equals("gemini-3.5-flash-lite")) return 0;
+        if (low.equals("gemini-3.8-flash")) return 1;
+        if (low.equals("gemini-3.1-flash-lite")) return 2;
+        if (low.startsWith("gemini-3")) return 3;
+        if (low.startsWith("gemini-")) return 4;
+        if (low.startsWith("gpt-") || low.startsWith("o3") || low.startsWith("o4")) return 5;
+        if (low.startsWith("claude-") || low.startsWith("qwen") || low.startsWith("llama") || low.startsWith("deepseek")) return 6;
+        return 10;
     }
 
     private static String buildSidecarAskUrl(String sidecarUrl) {
@@ -363,38 +660,48 @@ public final class OracleHttpClient {
                 if (obj.has("error")) {
                     JsonElement err = obj.get("error");
                     if (err.isJsonObject() && err.getAsJsonObject().has("message")) {
-                        return sanitizeErrorMessage(err.getAsJsonObject().get("message").getAsString(), apiKey);
+                        return capAndSanitizeError(err.getAsJsonObject().get("message").getAsString(), apiKey);
                     }
                     if (err.isJsonPrimitive()) {
-                        return sanitizeErrorMessage(err.getAsString(), apiKey);
+                        return capAndSanitizeError(err.getAsString(), apiKey);
                     }
                 }
                 if (obj.has("detail") && obj.get("detail").isJsonPrimitive()) {
-                    return sanitizeErrorMessage(obj.get("detail").getAsString(), apiKey);
+                    return capAndSanitizeError(obj.get("detail").getAsString(), apiKey);
                 }
             } else if (parsed.isJsonArray() && !parsed.getAsJsonArray().isEmpty()) {
                 JsonElement first = parsed.getAsJsonArray().get(0);
                 if (first.isJsonObject() && first.getAsJsonObject().has("error")) {
                     JsonElement err = first.getAsJsonObject().get("error");
                     if (err.isJsonObject() && err.getAsJsonObject().has("message")) {
-                        return sanitizeErrorMessage(err.getAsJsonObject().get("message").getAsString(), apiKey);
+                        return capAndSanitizeError(err.getAsJsonObject().get("message").getAsString(), apiKey);
                     }
                 }
             }
         } catch (Exception ignored) {
         }
-        String snippet = body.replace('\n', ' ').trim();
-        if (snippet.length() > 160) {
-            snippet = snippet.substring(0, 160) + "...";
+        return capAndSanitizeError(body, apiKey);
+    }
+
+    private static String capAndSanitizeError(String raw, String apiKey) {
+        String clean = sanitizeErrorMessage(raw, apiKey).replace('\r', ' ').replace('\n', ' ').trim();
+        if (clean.length() > MAX_API_ERROR_CHARS) {
+            return clean.substring(0, MAX_API_ERROR_CHARS) + "...";
         }
-        return sanitizeErrorMessage(snippet, apiKey);
+        return clean;
     }
 
     private static String friendlyHttpError(int status, String apiErr, OracleConfig.ResolvedBackend backend) {
         return switch (status) {
             case 401, 403 -> "Authentication failed (HTTP " + status + ") for " + backend.endpointHost()
-                    + ". Verify SYNOTA_ORACLE_API_KEY or synota_oracle-server.toml.";
-            case 404 -> "Endpoint or model '" + backend.model() + "' was not found (HTTP 404) at " + backend.endpointHost() + ".";
+                    + ". Verify SYNOTA_ORACLE_API_KEY or run /oracle setkey <key>.";
+            case 404 -> {
+                String detail = (apiErr != null && !apiErr.isBlank() && !"empty error response".equals(apiErr))
+                        ? " — " + apiErr
+                        : "";
+                yield "Endpoint or model '" + backend.model() + "' was not found (HTTP 404) at " + backend.endpointHost()
+                        + detail + ". Run /oracle models to list available models, or /oracle setmodel gemini-3.5-flash-lite (or gemini-3.8-flash).";
+            }
             case 429 -> "Rate limit reached (HTTP 429) on " + backend.endpointHost() + ". Please wait a moment and try again.";
             default -> "AI backend returned HTTP " + status + ": " + apiErr;
         };
@@ -403,12 +710,12 @@ public final class OracleHttpClient {
     private static String friendlyNetworkError(Exception ex, OracleConfig.ResolvedBackend backend) {
         String name = ex.getClass().getSimpleName();
         if (name.contains("Timeout")) {
-            return "Oracle timed out waiting for " + backend.endpointHost() + ". Try again in a moment.";
+            return "Verity timed out waiting for " + backend.endpointHost() + ". Try again in a moment.";
         }
         if (name.contains("Connect")) {
-            return "Could not connect to Oracle backend (" + backend.endpointHost() + "). Check if the service is reachable.";
+            return "Could not connect to Verity's backend (" + backend.endpointHost() + "). Check if the service is reachable.";
         }
-        return "Oracle request failed (" + name + "). Check server logs for details.";
+        return "Verity request failed (" + name + "). Check server logs for details.";
     }
 
     private static String sanitizeErrorMessage(String raw, String apiKey) {

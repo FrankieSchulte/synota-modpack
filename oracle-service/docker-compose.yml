@@ -13,12 +13,22 @@ services:
       # Bind to 0.0.0.0:8787 (or restrict to LAN/Docker IP like 127.0.0.1:8787:8787 if on same host)
       - "${ORACLE_BIND_ADDR:-0.0.0.0}:${ORACLE_PORT:-8787}:8787"
     volumes:
-      # Mount the modpack repository read-only so the sidecar indexes live docs, quests, KubeJS, and Shipping Bin trades
+      # Mount the modpack repository read-only so Verity indexes live docs, quests, KubeJS, and Shipping Bin trades
       - "${PACK_REPO_HOST_PATH:-..}:/data/pack:ro"
     extra_hosts:
-      # Lets the container reach a local Ollama instance running on the Proxmox/Docker host via http://host.docker.internal:11434/v1
+      # Lets the container reach a local Ollama or Kokoro/Piper instance on the Proxmox host via host.docker.internal
       - "host.docker.internal:host-gateway"
     security_opt:
       - no-new-privileges:true
     mem_limit: 512m
     cpus: "1.0"
+
+  # Optional 100% Free & Self-Hosted CPU Voice Service on Proxmox (Kokoro-FastAPI)
+  # Uncomment below and set TTS_PROVIDER=openai, TTS_BASE_URL=http://kokoro-tts:8880/v1, TTS_MODEL=kokoro, TTS_VOICE=af_heart in .env
+  # kokoro-tts:
+  #   image: ghcr.io/remsky/kokoro-fastapi-cpu:latest
+  #   container_name: synota-verity-kokoro
+  #   restart: unless-stopped
+  #   expose:
+  #     - "8880"
+  #   mem_limit: 2g

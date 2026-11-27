@@ -33,19 +33,32 @@ public final class OracleConfig {
     public static final String ENV_MODEL = "SYNOTA_ORACLE_MODEL";
     public static final String ENV_SIDECAR_URL = "SYNOTA_ORACLE_SIDECAR_URL";
 
+    public static final String ENV_TTS_PROVIDER = "SYNOTA_ORACLE_TTS_PROVIDER";
+    public static final String ENV_TTS_API_KEY = "SYNOTA_ORACLE_TTS_API_KEY";
+    public static final String ENV_TTS_BASE_URL = "SYNOTA_ORACLE_TTS_BASE_URL";
+    public static final String ENV_TTS_MODEL = "SYNOTA_ORACLE_TTS_MODEL";
+    public static final String ENV_TTS_VOICE = "SYNOTA_ORACLE_TTS_VOICE";
+
     public static final String DEFAULT_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai";
-    public static final String DEFAULT_MODEL = "gemini-2.5-flash";
+    public static final String DEFAULT_MODEL = "gemini-3.5-flash-lite";
+    public static final String DEFAULT_TTS_PROVIDER = "gemini";
+    public static final String DEFAULT_TTS_VOICE = "Leda";
 
     public static final ForgeConfigSpec SERVER_SPEC;
     public static final Server SERVER;
     /** Alias for {@link #SERVER}, clarifying that this spec is registered as {@code ModConfig.Type.COMMON}. */
     public static final Server COMMON;
 
-    // Optional live in-memory overrides set via OP commands (/oracle setkey|setmodel|seturl)
+    // Optional live in-memory overrides set via OP commands (/oracle setkey|setmodel|seturl|setvoice|setttskey)
     // so live testing works immediately even when a process-level env var is also present.
     private static volatile String runtimeApiKeyOverride = null;
     private static volatile String runtimeBaseUrlOverride = null;
     private static volatile String runtimeModelOverride = null;
+    private static volatile String runtimeTtsProviderOverride = null;
+    private static volatile String runtimeTtsApiKeyOverride = null;
+    private static volatile String runtimeTtsBaseUrlOverride = null;
+    private static volatile String runtimeTtsModelOverride = null;
+    private static volatile String runtimeTtsVoiceOverride = null;
 
     static {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
@@ -84,6 +97,18 @@ public final class OracleConfig {
             }
             return !apiKeyRequired || hasApiKey();
         }
+
+        public boolean isRetiredGemini25Model() {
+            if (mode != BackendMode.DIRECT || baseUrl == null || model == null) {
+                return false;
+            }
+            String m = model.trim().toLowerCase(Locale.ROOT);
+            if (m.startsWith("models/")) {
+                m = m.substring("models/".length());
+            }
+            return baseUrl.toLowerCase(Locale.ROOT).contains("generativelanguage.googleapis.com")
+                    && (m.equals("gemini-2.5-flash") || m.equals("gemini-2.5-flash-preview"));
+        }
     }
 
     public record ConfigUpdateResult(
@@ -91,6 +116,35 @@ public final class OracleConfig {
             boolean envVarPresent,
             String maskedValue
     ) {}
+
+    public record ResolvedTts(
+            boolean enabled,
+            String provider,
+            String baseUrl,
+            String model,
+            String voice,
+            String apiKey,
+            String apiKeySource,
+            String endpointHost,
+            boolean apiKeyRequired
+    ) {
+        public boolean hasApiKey() {
+            return apiKey != null && !apiKey.isBlank();
+        }
+
+        public boolean isReadyForDirectSynthesis() {
+            if (!enabled || provider == null || provider.isBlank() || provider.equals("none") || provider.equals("off")) {
+                return false;
+            }
+            if (apiKeyRequired && !hasApiKey()) {
+                return false;
+            }
+            if (provider.equals("fish") || provider.equals("cartesia") || provider.equals("openai")) {
+                return baseUrl != null && !baseUrl.isBlank();
+            }
+            return provider.equals("gemini");
+        }
+    }
 
     public static boolean hasEnvApiKey() {
         return !readEnv(ENV_API_KEY).isEmpty();
@@ -102,6 +156,160 @@ public final class OracleConfig {
 
     public static boolean hasEnvModel() {
         return !readEnv(ENV_MODEL).isEmpty();
+    }
+
+    public static boolean hasEnvTtsProvider() {
+        return !readEnv(ENV_TTS_PROVIDER).isEmpty();
+    }
+
+    public static boolean hasEnvTtsApiKey() {
+        return !readEnv(ENV_TTS_API_KEY).isEmpty();
+    }
+
+    public static ConfigUpdateResult updateTtsEnabled(boolean enabled) {
+        boolean saved = persistValue(() -> {
+            SERVER.ttsEnabled.set(enabled);
+            SERVER.ttsEnabled.save();
+        });
+        return new ConfigUpdateResult(saved, false, enabled ? "on" : "off");
+    }
+
+    public static ConfigUpdateResult updateTtsProviderAndVoice(String rawProvider, String rawVoice) {
+        String provider = normalizeTtsProvider(rawProvider);
+        String voice = stripSurroundingQuotes(trimToEmpty(rawVoice));
+        boolean saved = persistValue(() -> {
+            SERVER.ttsProvider.set(provider);
+            if (!voice.isEmpty()) {
+                SERVER.ttsVoice.set(voice);
+            }
+            SERVER.ttsProvider.save();
+        });
+        runtimeTtsProviderOverride = hasEnvTtsProvider() ? provider : null;
+        if (!voice.isEmpty()) {
+            runtimeTtsVoiceOverride = !readEnv(ENV_TTS_VOICE).isEmpty() ? voice : null;
+        }
+        String label = provider + (voice.isEmpty() ? "" : " (" + voice + ")");
+        return new ConfigUpdateResult(saved, hasEnvTtsProvider(), label);
+    }
+
+    public static ConfigUpdateResult updateTtsApiKey(String rawKey) {
+        String cleaned = stripSurroundingQuotes(trimToEmpty(rawKey));
+        boolean saved = persistValue(() -> {
+            SERVER.ttsApiKey.set(cleaned);
+            SERVER.ttsApiKey.save();
+        });
+        boolean envSet = hasEnvTtsApiKey();
+        runtimeTtsApiKeyOverride = envSet ? cleaned : null;
+        return new ConfigUpdateResult(saved, envSet, maskSecret(cleaned));
+    }
+
+    public static ConfigUpdateResult updateTtsBaseUrl(String rawUrl) {
+        String expanded = expandTtsUrlPreset(rawUrl);
+        boolean saved = persistValue(() -> {
+            SERVER.ttsBaseUrl.set(expanded);
+            SERVER.ttsBaseUrl.save();
+        });
+        boolean envSet = !readEnv(ENV_TTS_BASE_URL).isEmpty();
+        runtimeTtsBaseUrlOverride = envSet ? expanded : null;
+        return new ConfigUpdateResult(saved, envSet, expanded);
+    }
+
+    public static String expandTtsUrlPreset(String rawUrl) {
+        String cleaned = stripSurroundingQuotes(trimToEmpty(rawUrl));
+        return switch (cleaned.toLowerCase(Locale.ROOT)) {
+            case "gemini" -> "https://generativelanguage.googleapis.com/v1beta";
+            case "fish" -> "https://api.fish.audio/v1/tts";
+            case "cartesia" -> "https://api.cartesia.ai/tts/bytes";
+            case "openai" -> "https://api.openai.com/v1";
+            case "kokoro" -> "http://127.0.0.1:8880/v1";
+            case "piper" -> "http://127.0.0.1:8000/v1";
+            default -> stripTrailingSlashes(cleaned);
+        };
+    }
+
+    public static String normalizeTtsProvider(String raw) {
+        String s = stripSurroundingQuotes(trimToEmpty(raw)).toLowerCase(Locale.ROOT);
+        return switch (s) {
+            case "gemini", "google" -> "gemini";
+            case "fish", "fishaudio", "fish_audio" -> "fish";
+            case "cartesia" -> "cartesia";
+            case "openai", "kokoro", "piper", "local" -> "openai";
+            case "none", "off", "disabled" -> "none";
+            default -> s;
+        };
+    }
+
+    public static ResolvedTts resolveTts(ResolvedBackend mainBackend) {
+        boolean enabled = SERVER.ttsEnabled.get();
+        String provider = normalizeTtsProvider(firstNonBlank(runtimeTtsProviderOverride, readEnv(ENV_TTS_PROVIDER), SERVER.ttsProvider.get(), DEFAULT_TTS_PROVIDER));
+        if (provider.equals("none") || provider.isBlank()) {
+            return new ResolvedTts(false, "none", "", "", "", "", "disabled", "(off)", false);
+        }
+
+        String defaultUrl = switch (provider) {
+            case "gemini" -> "https://generativelanguage.googleapis.com/v1beta";
+            case "fish" -> "https://api.fish.audio/v1/tts";
+            case "cartesia" -> "https://api.cartesia.ai/tts/bytes";
+            case "openai" -> "http://127.0.0.1:8880/v1";
+            default -> "";
+        };
+        String defaultModel = switch (provider) {
+            case "gemini" -> "gemini-2.5-flash-preview-tts";
+            case "fish" -> "s1";
+            case "cartesia" -> "sonic-2";
+            case "openai" -> "kokoro";
+            default -> "";
+        };
+        String defaultVoice = switch (provider) {
+            case "gemini" -> DEFAULT_TTS_VOICE;
+            case "openai" -> "af_heart";
+            default -> "";
+        };
+
+        String baseUrl = stripTrailingSlashes(firstNonBlank(runtimeTtsBaseUrlOverride, readEnv(ENV_TTS_BASE_URL), SERVER.ttsBaseUrl.get(), defaultUrl));
+        String model = firstNonBlank(runtimeTtsModelOverride, readEnv(ENV_TTS_MODEL), SERVER.ttsModel.get(), defaultModel);
+        String voice = firstNonBlank(runtimeTtsVoiceOverride, readEnv(ENV_TTS_VOICE), SERVER.ttsVoice.get(), defaultVoice);
+
+        String liveKey = trimToEmpty(runtimeTtsApiKeyOverride);
+        String envKey = readEnv(ENV_TTS_API_KEY);
+        String cfgKey = trimToEmpty(SERVER.ttsApiKey.get());
+        String apiKey;
+        String keySource;
+        if (!liveKey.isEmpty()) {
+            apiKey = liveKey;
+            keySource = "runtime-override (" + maskSecret(liveKey) + ")";
+        } else if (!envKey.isEmpty()) {
+            apiKey = envKey;
+            keySource = "env:" + ENV_TTS_API_KEY;
+        } else if (!cfgKey.isEmpty()) {
+            apiKey = cfgKey;
+            keySource = "config:" + CONFIG_FILENAME + " (" + maskSecret(cfgKey) + ")";
+        } else if (provider.equals("gemini") && mainBackend != null && mainBackend.hasApiKey()
+                && mainBackend.baseUrl().contains("generativelanguage.googleapis.com")) {
+            // Seamlessly reuse the Gemini brain API key for Gemini TTS!
+            apiKey = mainBackend.apiKey();
+            keySource = "shared-gemini-key";
+        } else if (provider.equals("openai") && mainBackend != null && mainBackend.hasApiKey()
+                && baseUrl.contains("api.openai.com") && mainBackend.baseUrl().contains("api.openai.com")) {
+            apiKey = mainBackend.apiKey();
+            keySource = "shared-openai-key";
+        } else {
+            apiKey = "";
+            keySource = "not set";
+        }
+
+        boolean keyRequired = !isLocalOrLanEndpoint(baseUrl);
+        return new ResolvedTts(
+                enabled,
+                provider,
+                baseUrl,
+                model,
+                voice,
+                apiKey,
+                keySource,
+                extractSafeHost(baseUrl),
+                keyRequired
+        );
     }
 
     /**
@@ -385,6 +593,15 @@ public final class OracleConfig {
         public final ForgeConfigSpec.ConfigValue<String> packName;
         public final ForgeConfigSpec.ConfigValue<String> extraSystemInstructions;
 
+        public final ForgeConfigSpec.BooleanValue ttsEnabled;
+        public final ForgeConfigSpec.ConfigValue<String> ttsProvider;
+        public final ForgeConfigSpec.ConfigValue<String> ttsBaseUrl;
+        public final ForgeConfigSpec.ConfigValue<String> ttsApiKey;
+        public final ForgeConfigSpec.ConfigValue<String> ttsModel;
+        public final ForgeConfigSpec.ConfigValue<String> ttsVoice;
+        public final ForgeConfigSpec.IntValue ttsMaxChars;
+        public final ForgeConfigSpec.IntValue ttsTimeoutSeconds;
+
         Server(ForgeConfigSpec.Builder builder) {
             builder.comment(
                     "Synota Frontier Oracle server configuration.",
@@ -416,13 +633,13 @@ public final class OracleConfig {
                     .comment("Bearer API key for external endpoints. Leave blank here and set SYNOTA_ORACLE_API_KEY in Pelican/Proxmox env vars whenever possible, or use /oracle setkey <key> for local testing. Optional for local Ollama/LAN endpoints.")
                     .define("apiKey", "");
             model = builder
-                    .comment("Model name for the configured backend (e.g. gemini-2.5-flash, qwen2.5:7b, llama-3.3-70b-versatile, gpt-4o-mini). Overridden by SYNOTA_ORACLE_MODEL.")
+                    .comment("Model name for the configured backend (Gemini 3.x: gemini-3.5-flash-lite [15 RPM default], gemini-3.8-flash [5 RPM deeper reasoning], gemini-3.1-flash-lite [15 RPM]; Ollama: qwen2.5:7b; Groq: llama-3.3-70b-versatile; OpenAI: gpt-4o-mini). Overridden by SYNOTA_ORACLE_MODEL.")
                     .define("model", DEFAULT_MODEL);
             requestTimeoutSeconds = builder
                     .comment("HTTP request timeout in seconds.")
                     .defineInRange("requestTimeoutSeconds", 30, 5, 120);
             maxOutputTokens = builder
-                    .comment("Maximum tokens requested from the AI model per answer (1024 gives reasoning models like gemini-2.5-flash headroom while the prompt keeps chat replies concise).")
+                    .comment("Maximum tokens requested from the AI model per answer (1024 gives reasoning models like gemini-3.5-flash-lite / gemini-3.8-flash headroom while the prompt keeps chat replies concise).")
                     .defineInRange("maxOutputTokens", 1024, 64, 4096);
             temperature = builder
                     .comment("Sampling temperature for AI replies (lower = more deterministic technical troubleshooting).")
@@ -482,11 +699,44 @@ public final class OracleConfig {
 
             builder.push("prompt");
             packName = builder
-                    .comment("Display name of this modpack injected into the Oracle system prompt.")
+                    .comment("Display name of this modpack injected into Verity's system prompt.")
                     .define("packName", "ScrubNub Synota's Super Slimy Scientifically Sanctimonious Suite of Mods");
             extraSystemInstructions = builder
-                    .comment("Optional extra house rules or server-specific hints appended to the Oracle system prompt.")
+                    .comment("Optional extra house rules or server-specific hints appended to Verity's system prompt.")
                     .define("extraSystemInstructions", "");
+            builder.pop();
+
+            builder.push("voice");
+            ttsEnabled = builder
+                    .comment("Enable spoken Verity voice replies (synthesized server-side or via Proxmox sidecar and streamed safely to clients). Set false for silent HUD/chat only.")
+                    .define("ttsEnabled", true);
+            ttsProvider = builder
+                    .comment(
+                            "Direct-mode TTS provider when not using oracle-service/ sidecar TTS (overridden by SYNOTA_ORACLE_TTS_PROVIDER).",
+                            "Options: gemini (reuses your Gemini API key!), fish (Fish Audio), cartesia (Cartesia Sonic), openai (OpenAI TTS / local Kokoro-FastAPI / Piper), none."
+                    )
+                    .define("ttsProvider", DEFAULT_TTS_PROVIDER);
+            ttsBaseUrl = builder
+                    .comment(
+                            "Optional custom TTS endpoint URL (leave blank to use provider default). Overridden by SYNOTA_ORACLE_TTS_BASE_URL.",
+                            "Examples: https://api.fish.audio/v1/tts, https://api.cartesia.ai/tts/bytes, http://127.0.0.1:8880/v1 (Kokoro-FastAPI)."
+                    )
+                    .define("ttsBaseUrl", "");
+            ttsApiKey = builder
+                    .comment("Dedicated TTS API key (optional for Gemini when backend.apiKey is already a Gemini key, and optional for local Kokoro/Piper). Overridden by SYNOTA_ORACLE_TTS_API_KEY.")
+                    .define("ttsApiKey", "");
+            ttsModel = builder
+                    .comment("TTS model ID (leave blank for provider default: gemini-2.5-flash-preview-tts, s1, sonic-2, or kokoro/tts-1). Overridden by SYNOTA_ORACLE_TTS_MODEL.")
+                    .define("ttsModel", "");
+            ttsVoice = builder
+                    .comment("Voice name or custom voice/reference ID (e.g., Gemini 'Leda'/'Aoede'/'Kore', Fish Audio reference_id UUID, Cartesia voice UUID, Kokoro 'af_heart'/'af_sky'). Overridden by SYNOTA_ORACLE_TTS_VOICE.")
+                    .define("ttsVoice", DEFAULT_TTS_VOICE);
+            ttsMaxChars = builder
+                    .comment("Maximum spoken characters sent to TTS per answer (keeps voice replies snappy and low-bandwidth).")
+                    .defineInRange("ttsMaxChars", 480, 120, 1200);
+            ttsTimeoutSeconds = builder
+                    .comment("HTTP timeout in seconds for TTS voice synthesis.")
+                    .defineInRange("ttsTimeoutSeconds", 25, 5, 90);
             builder.pop();
         }
     }
