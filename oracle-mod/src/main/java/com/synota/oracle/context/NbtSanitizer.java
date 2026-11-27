@@ -4,6 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
+import net.minecraft.core.Direction;
 import net.minecraft.nbt.ByteArrayTag;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.IntArrayTag;
@@ -17,8 +18,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.energy.IEnergyStorage;
 import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.capability.IFluidHandler;
+import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.ArrayList;
@@ -30,7 +35,8 @@ import java.util.Set;
 
 /**
  * Extracts sanitized, size-capped Forge capability summaries (FE energy, fluid tanks, inventory stacks)
- * and filtered NBT snapshots from BlockEntities and ItemStacks without leaking huge or sensitive payloads.
+ * with sided {@link Direction} fallback (null -> hitFace -> cardinal faces) and filtered NBT snapshots
+ * from BlockEntities and ItemStacks without leaking huge or sensitive payloads.
  */
 public final class NbtSanitizer {
     private static final int MAX_DEPTH = 4;
@@ -48,7 +54,7 @@ public final class NbtSanitizer {
 
     private NbtSanitizer() {}
 
-    public record EnergySummary(int stored, int capacity, boolean canReceive, boolean canExtract) {}
+    public record EnergySummary(int stored, int capacity, boolean canReceive, boolean canExtract, String probedSide) {}
 
     public record FluidTankSummary(int tankIndex, String fluidId, int amountMb, int capacityMb) {}
 
@@ -58,7 +64,9 @@ public final class NbtSanitizer {
             String blockEntityType,
             EnergySummary energy,
             List<FluidTankSummary> fluidTanks,
+            String fluidSide,
             List<ItemSlotSummary> inventorySummary,
+            String itemSide,
             int totalSlots,
             int occupiedSlots,
             JsonObject sanitizedNbt,
@@ -75,7 +83,17 @@ public final class NbtSanitizer {
             JsonObject sanitizedNbt
     ) {}
 
+    private record SidedCapResult<T>(T capability, Direction side) {
+        String sideLabel() {
+            return side == null ? "any" : side.getName();
+        }
+    }
+
     public static BlockEntityInspection inspectBlockEntity(BlockEntity be, int maxNbtChars) {
+        return inspectBlockEntity(be, null, maxNbtChars);
+    }
+
+    public static BlockEntityInspection inspectBlockEntity(BlockEntity be, Direction hitFace, int maxNbtChars) {
         if (be == null) {
             return null;
         }
@@ -83,77 +101,100 @@ public final class NbtSanitizer {
         ResourceLocation beKey = ForgeRegistries.BLOCK_ENTITY_TYPES.getKey(be.getType());
         String beType = beKey != null ? beKey.toString() : be.getClass().getSimpleName();
 
-        // 1. Forge Energy capability (mod-agnostic FE/RF inspection)
-        final EnergySummary[] energyHolder = new EnergySummary[1];
-        try {
-            be.getCapability(ForgeCapabilities.ENERGY).ifPresent(storage ->
-                    energyHolder[0] = new EnergySummary(
-                            storage.getEnergyStored(),
-                            storage.getMaxEnergyStored(),
-                            storage.canReceive(),
-                            storage.canExtract()
-                    )
+        // 1. Forge Energy capability with sided fallback (null -> hitFace -> all 6 sides)
+        EnergySummary energySummary = null;
+        SidedCapResult<IEnergyStorage> energyCap = probeCapability(be, ForgeCapabilities.ENERGY, hitFace);
+        if (energyCap != null) {
+            IEnergyStorage storage = energyCap.capability();
+            // If unsided returned 0 capacity, also check hitFace/other sides (common for Thermal/Mekanism/Ender IO!)
+            if (storage.getMaxEnergyStored() <= 0 && energyCap.side() == null) {
+                SidedCapResult<IEnergyStorage> sided = probeSidedOnly(be, ForgeCapabilities.ENERGY, hitFace);
+                if (sided != null && sided.capability().getMaxEnergyStored() > 0) {
+                    energyCap = sided;
+                    storage = sided.capability();
+                }
+            }
+            energySummary = new EnergySummary(
+                    storage.getEnergyStored(),
+                    storage.getMaxEnergyStored(),
+                    storage.canReceive(),
+                    storage.canExtract(),
+                    energyCap.sideLabel()
             );
-        } catch (Throwable ignored) {
-            // Some modded BlockEntities throw if queried without a side; fail gracefully
         }
 
-        // 2. Forge Fluid Handler capability (mod-agnostic fluid tanks)
+        // 2. Forge Fluid Handler capability with sided fallback
         List<FluidTankSummary> tanks = new ArrayList<>();
-        try {
-            be.getCapability(ForgeCapabilities.FLUID_HANDLER).ifPresent(handler -> {
-                int count = Math.min(handler.getTanks(), 8);
-                for (int i = 0; i < count; i++) {
-                    FluidStack stack = handler.getFluidInTank(i);
-                    int capacity = handler.getTankCapacity(i);
-                    String fluidId = "minecraft:empty";
-                    int amount = 0;
-                    if (!stack.isEmpty()) {
-                        ResourceLocation flKey = ForgeRegistries.FLUIDS.getKey(stack.getFluid());
-                        fluidId = flKey != null ? flKey.toString() : "unknown";
-                        amount = stack.getAmount();
-                    }
-                    tanks.add(new FluidTankSummary(i, fluidId, amount, capacity));
+        String fluidSide = null;
+        SidedCapResult<IFluidHandler> fluidCap = probeCapability(be, ForgeCapabilities.FLUID_HANDLER, hitFace);
+        if (fluidCap != null) {
+            IFluidHandler handler = fluidCap.capability();
+            if (handler.getTanks() <= 0 && fluidCap.side() == null) {
+                SidedCapResult<IFluidHandler> sided = probeSidedOnly(be, ForgeCapabilities.FLUID_HANDLER, hitFace);
+                if (sided != null && sided.capability().getTanks() > 0) {
+                    fluidCap = sided;
+                    handler = sided.capability();
                 }
-            });
-        } catch (Throwable ignored) {
+            }
+            fluidSide = fluidCap.sideLabel();
+            int count = Math.min(handler.getTanks(), 8);
+            for (int i = 0; i < count; i++) {
+                FluidStack stack = handler.getFluidInTank(i);
+                int capacity = handler.getTankCapacity(i);
+                String fluidId = "minecraft:empty";
+                int amount = 0;
+                if (!stack.isEmpty()) {
+                    ResourceLocation flKey = ForgeRegistries.FLUIDS.getKey(stack.getFluid());
+                    fluidId = flKey != null ? flKey.toString() : "unknown";
+                    amount = stack.getAmount();
+                }
+                tanks.add(new FluidTankSummary(i, fluidId, amount, capacity));
+            }
         }
 
-        // 3. Forge Item Handler capability (compact aggregated stack counts)
+        // 3. Forge Item Handler capability with sided fallback (compact aggregated stack counts)
         List<ItemSlotSummary> items = new ArrayList<>();
-        final int[] slotCounts = new int[]{0, 0}; // [totalSlots, occupiedSlots]
-        try {
-            be.getCapability(ForgeCapabilities.ITEM_HANDLER).ifPresent(handler -> {
-                int slots = handler.getSlots();
-                slotCounts[0] = slots;
-                Map<String, Integer> counts = new LinkedHashMap<>();
-                int inspectCap = Math.min(slots, 108);
-                for (int i = 0; i < inspectCap; i++) {
-                    ItemStack st = handler.getStackInSlot(i);
-                    if (!st.isEmpty()) {
-                        slotCounts[1]++;
-                        ResourceLocation itemKey = ForgeRegistries.ITEMS.getKey(st.getItem());
-                        String id = itemKey != null ? itemKey.toString() : "unknown";
-                        counts.merge(id, st.getCount(), Integer::sum);
-                    }
+        String itemSide = null;
+        int totalSlots = 0;
+        int occupiedSlots = 0;
+        SidedCapResult<IItemHandler> itemCap = probeCapability(be, ForgeCapabilities.ITEM_HANDLER, hitFace);
+        if (itemCap != null) {
+            IItemHandler handler = itemCap.capability();
+            if (handler.getSlots() <= 0 && itemCap.side() == null) {
+                SidedCapResult<IItemHandler> sided = probeSidedOnly(be, ForgeCapabilities.ITEM_HANDLER, hitFace);
+                if (sided != null && sided.capability().getSlots() > 0) {
+                    itemCap = sided;
+                    handler = sided.capability();
                 }
-                int added = 0;
-                for (Map.Entry<String, Integer> entry : counts.entrySet()) {
-                    if (added++ >= 16) {
-                        break;
-                    }
-                    items.add(new ItemSlotSummary(entry.getKey(), entry.getValue()));
+            }
+            itemSide = itemCap.sideLabel();
+            totalSlots = handler.getSlots();
+            Map<String, Integer> counts = new LinkedHashMap<>();
+            int inspectCap = Math.min(totalSlots, 108);
+            for (int i = 0; i < inspectCap; i++) {
+                ItemStack st = handler.getStackInSlot(i);
+                if (!st.isEmpty()) {
+                    occupiedSlots++;
+                    ResourceLocation itemKey = ForgeRegistries.ITEMS.getKey(st.getItem());
+                    String id = itemKey != null ? itemKey.toString() : "unknown";
+                    counts.merge(id, st.getCount(), Integer::sum);
                 }
-            });
-        } catch (Throwable ignored) {
+            }
+            int added = 0;
+            for (Map.Entry<String, Integer> entry : counts.entrySet()) {
+                if (added++ >= 16) {
+                    break;
+                }
+                items.add(new ItemSlotSummary(entry.getKey(), entry.getValue()));
+            }
         }
 
-        // 4. Sanitized & capped raw NBT (captures mod-specific fields like Tinkers structure/fuel, Botania mana, Ars source, furnace BurnTime)
+        // 4. Sanitized & capped raw NBT (captures mod-specific fields like Tinkers structure/fuel, Botania mana, Ars source, Mekanism InfusionTanks)
         JsonObject nbtJson = new JsonObject();
         boolean truncated = false;
         try {
             CompoundTag rawTag = be.saveWithoutMetadata();
-            boolean skipRawItems = slotCounts[0] > 0;
+            boolean skipRawItems = totalSlots > 0;
             SanitizeBudget budget = new SanitizeBudget(Math.max(200, maxNbtChars));
             JsonElement converted = sanitizeCompound(rawTag, 0, skipRawItems, budget);
             if (converted instanceof JsonObject obj) {
@@ -165,14 +206,51 @@ public final class NbtSanitizer {
 
         return new BlockEntityInspection(
                 beType,
-                energyHolder[0],
+                energySummary,
                 List.copyOf(tanks),
+                fluidSide,
                 List.copyOf(items),
-                slotCounts[0],
-                slotCounts[1],
+                itemSide,
+                totalSlots,
+                occupiedSlots,
                 nbtJson,
                 truncated
         );
+    }
+
+    private static <T> SidedCapResult<T> probeCapability(BlockEntity be, Capability<T> cap, Direction hitFace) {
+        T unsided = tryGetCapability(be, cap, null);
+        if (unsided != null) {
+            return new SidedCapResult<>(unsided, null);
+        }
+        return probeSidedOnly(be, cap, hitFace);
+    }
+
+    private static <T> SidedCapResult<T> probeSidedOnly(BlockEntity be, Capability<T> cap, Direction hitFace) {
+        if (hitFace != null) {
+            T onHit = tryGetCapability(be, cap, hitFace);
+            if (onHit != null) {
+                return new SidedCapResult<>(onHit, hitFace);
+            }
+        }
+        for (Direction dir : Direction.values()) {
+            if (dir == hitFace) {
+                continue;
+            }
+            T onDir = tryGetCapability(be, cap, dir);
+            if (onDir != null) {
+                return new SidedCapResult<>(onDir, dir);
+            }
+        }
+        return null;
+    }
+
+    private static <T> T tryGetCapability(BlockEntity be, Capability<T> cap, Direction side) {
+        try {
+            return be.getCapability(cap, side).resolve().orElse(null);
+        } catch (Throwable ignored) {
+            return null;
+        }
     }
 
     public static ItemInspection inspectItem(ItemStack stack, int maxNbtChars) {

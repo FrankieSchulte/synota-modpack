@@ -1,0 +1,4 @@
+# ScrubNub Synota's Suite — Lightman's Currency Client Config
+# Hides Lightman's duplicate bottom-left wallet & coin HUD (synota_core displays Terraria coins cleanly in top-left).
+[wallet_hud]
+	enabled=false

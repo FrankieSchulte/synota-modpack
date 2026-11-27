@@ -7,14 +7,18 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Immutable server-side snapshot of player state, looked-at block/BlockEntity,
- * compact 3D neighborhood scan, and deterministic diagnostics.
+ * Immutable server-side snapshot of player state (progression, gear, Curios, status effects, hotbar),
+ * looked-at entity or block/BlockEntity, nearby notable entities, compact 3D neighborhood scan,
+ * live {@link net.minecraft.world.item.crafting.RecipeManager} entries, and deterministic diagnostics.
  * Safe to pass across threads to background HTTP workers.
  */
 public record WorldContextSnapshot(
         PlayerContext player,
+        TargetEntityContext targetEntity,
         TargetBlockContext targetBlock,
+        List<NearbyEntitySummary> nearbyEntities,
         NearbyScanContext nearbyScan,
+        List<RecipeLookupHelper.LiveRecipeSummary> liveRecipes,
         List<DiagnosticFinding> diagnostics
 ) {
     public enum Severity {
@@ -30,6 +34,19 @@ public record WorldContextSnapshot(
             String suggestion
     ) {}
 
+    public record StatusEffectSummary(
+            String effectId,
+            int level,
+            int durationSeconds,
+            boolean infinite,
+            boolean beneficial
+    ) {
+        public String compactLabel() {
+            String dur = infinite ? "inf" : (durationSeconds + "s");
+            return effectId + " lv" + level + " (" + dur + ")";
+        }
+    }
+
     public record PlayerContext(
             String username,
             String gamemode,
@@ -43,7 +60,36 @@ public record WorldContextSnapshot(
             int foodLevel,
             StageInspector.StageProfile stages,
             NbtSanitizer.ItemInspection mainhand,
-            NbtSanitizer.ItemInspection offhand
+            NbtSanitizer.ItemInspection offhand,
+            Map<String, NbtSanitizer.ItemInspection> armor,
+            List<CuriosInspector.EquippedCurio> curios,
+            List<StatusEffectSummary> activeEffects,
+            List<String> hotbarAndKeyItems
+    ) {}
+
+    public record TargetEntityContext(
+            String entityId,
+            String displayName,
+            int x,
+            int y,
+            int z,
+            double distance,
+            boolean living,
+            float health,
+            float maxHealth,
+            int armorValue,
+            boolean bossLike,
+            List<StatusEffectSummary> statusEffects,
+            String droppedItemSummary
+    ) {}
+
+    public record NearbyEntitySummary(
+            String entityId,
+            String displayName,
+            float health,
+            float maxHealth,
+            double distance,
+            boolean bossLike
     ) {}
 
     public record TargetBlockContext(
@@ -53,6 +99,7 @@ public record WorldContextSnapshot(
             int y,
             int z,
             double distance,
+            String hitFace,
             Map<String, String> blockStateProperties,
             NbtSanitizer.BlockEntityInspection blockEntity
     ) {}
@@ -75,14 +122,58 @@ public record WorldContextSnapshot(
             List<NotableBlockPos> notableBlocks
     ) {}
 
+    public String primaryFocusLabel() {
+        if (targetEntity != null) {
+            return targetEntity.displayName();
+        }
+        if (targetBlock != null) {
+            return targetBlock.displayName();
+        }
+        return null;
+    }
+
     public JsonObject toJson() {
         JsonObject root = new JsonObject();
         root.add("player", serializePlayer(player));
+        if (targetEntity != null) {
+            root.add("target_entity", serializeTargetEntity(targetEntity));
+        }
         if (targetBlock != null) {
             root.add("target_block", serializeTarget(targetBlock));
         }
+        if (nearbyEntities != null && !nearbyEntities.isEmpty()) {
+            JsonArray arr = new JsonArray();
+            for (NearbyEntitySummary ne : nearbyEntities) {
+                JsonObject obj = new JsonObject();
+                obj.addProperty("id", ne.entityId());
+                obj.addProperty("name", ne.displayName());
+                obj.addProperty("hp", Math.round(ne.health()) + "/" + Math.round(ne.maxHealth()));
+                obj.addProperty("distance", Math.round(ne.distance() * 10.0) / 10.0);
+                if (ne.bossLike()) {
+                    obj.addProperty("boss", true);
+                }
+                arr.add(obj);
+            }
+            root.add("nearby_entities", arr);
+        }
         if (nearbyScan != null && (!nearbyScan.blockCounts().isEmpty() || !nearbyScan.notableBlocks().isEmpty())) {
             root.add("nearby_scan", serializeNearby(nearbyScan));
+        }
+        if (liveRecipes != null && !liveRecipes.isEmpty()) {
+            JsonArray recArr = new JsonArray();
+            for (RecipeLookupHelper.LiveRecipeSummary rec : liveRecipes) {
+                JsonObject rObj = new JsonObject();
+                rObj.addProperty("id", rec.recipeId());
+                rObj.addProperty("type", rec.recipeType());
+                rObj.addProperty("output", rec.outputCount() + "x " + rec.outputItemId());
+                JsonArray ingArr = new JsonArray();
+                for (String ing : rec.ingredients()) {
+                    ingArr.add(ing);
+                }
+                rObj.add("ingredients", ingArr);
+                recArr.add(rObj);
+            }
+            root.add("live_recipes", recArr);
         }
         if (!diagnostics.isEmpty()) {
             JsonArray diagArr = new JsonArray();
@@ -131,6 +222,62 @@ public record WorldContextSnapshot(
         if (p.offhand() != null) {
             obj.add("offhand", serializeItem(p.offhand()));
         }
+        if (p.armor() != null && !p.armor().isEmpty()) {
+            JsonObject armorObj = new JsonObject();
+            for (Map.Entry<String, NbtSanitizer.ItemInspection> entry : p.armor().entrySet()) {
+                armorObj.add(entry.getKey(), serializeItem(entry.getValue()));
+            }
+            obj.add("armor", armorObj);
+        }
+        if (p.curios() != null && !p.curios().isEmpty()) {
+            JsonArray curiosArr = new JsonArray();
+            for (CuriosInspector.EquippedCurio c : p.curios()) {
+                curiosArr.add(c.slotType() + ":" + c.itemId());
+            }
+            obj.add("curios", curiosArr);
+        }
+        if (p.activeEffects() != null && !p.activeEffects().isEmpty()) {
+            JsonArray effArr = new JsonArray();
+            for (StatusEffectSummary eff : p.activeEffects()) {
+                effArr.add(eff.compactLabel());
+            }
+            obj.add("status_effects", effArr);
+        }
+        if (p.hotbarAndKeyItems() != null && !p.hotbarAndKeyItems().isEmpty()) {
+            JsonArray hbArr = new JsonArray();
+            for (String item : p.hotbarAndKeyItems()) {
+                hbArr.add(item);
+            }
+            obj.add("hotbar_and_key_items", hbArr);
+        }
+        return obj;
+    }
+
+    private static JsonObject serializeTargetEntity(TargetEntityContext e) {
+        JsonObject obj = new JsonObject();
+        obj.addProperty("id", e.entityId());
+        obj.addProperty("name", e.displayName());
+        obj.addProperty("pos", e.x() + ", " + e.y() + ", " + e.z());
+        obj.addProperty("distance", Math.round(e.distance() * 10.0) / 10.0);
+        if (e.living()) {
+            obj.addProperty("hp", Math.round(e.health()) + "/" + Math.round(e.maxHealth()));
+            if (e.armorValue() > 0) {
+                obj.addProperty("armor", e.armorValue());
+            }
+            if (e.bossLike()) {
+                obj.addProperty("boss", true);
+            }
+            if (e.statusEffects() != null && !e.statusEffects().isEmpty()) {
+                JsonArray effArr = new JsonArray();
+                for (StatusEffectSummary eff : e.statusEffects()) {
+                    effArr.add(eff.compactLabel());
+                }
+                obj.add("status_effects", effArr);
+            }
+        }
+        if (e.droppedItemSummary() != null && !e.droppedItemSummary().isBlank()) {
+            obj.addProperty("dropped_item", e.droppedItemSummary());
+        }
         return obj;
     }
 
@@ -161,6 +308,9 @@ public record WorldContextSnapshot(
         obj.addProperty("name", t.displayName());
         obj.addProperty("pos", t.x() + ", " + t.y() + ", " + t.z());
         obj.addProperty("distance", Math.round(t.distance() * 10.0) / 10.0);
+        if (t.hitFace() != null && !t.hitFace().isBlank()) {
+            obj.addProperty("hit_face", t.hitFace());
+        }
 
         if (!t.blockStateProperties().isEmpty()) {
             JsonObject props = new JsonObject();
@@ -179,6 +329,9 @@ public record WorldContextSnapshot(
                 JsonObject e = new JsonObject();
                 e.addProperty("stored_fe", be.energy().stored());
                 e.addProperty("capacity_fe", be.energy().capacity());
+                if (be.energy().probedSide() != null && !"any".equals(be.energy().probedSide())) {
+                    e.addProperty("side", be.energy().probedSide());
+                }
                 beObj.add("energy", e);
             }
             if (!be.fluidTanks().isEmpty()) {
@@ -192,11 +345,17 @@ public record WorldContextSnapshot(
                     tanks.add(tk);
                 }
                 beObj.add("fluid_tanks", tanks);
+                if (be.fluidSide() != null && !"any".equals(be.fluidSide())) {
+                    beObj.addProperty("fluid_side", be.fluidSide());
+                }
             }
             if (be.totalSlots() > 0) {
                 JsonObject inv = new JsonObject();
                 inv.addProperty("occupied_slots", be.occupiedSlots());
                 inv.addProperty("total_slots", be.totalSlots());
+                if (be.itemSide() != null && !"any".equals(be.itemSide())) {
+                    inv.addProperty("side", be.itemSide());
+                }
                 if (!be.inventorySummary().isEmpty()) {
                     JsonArray items = new JsonArray();
                     for (NbtSanitizer.ItemSlotSummary slot : be.inventorySummary()) {

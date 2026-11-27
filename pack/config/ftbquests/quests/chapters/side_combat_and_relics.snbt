@@ -1,0 +1,451 @@
+{
+	id: "5E83B9D20F47C615"
+	group: "3B8D4F129C60A7E5"
+	order_index: 2
+	filename: "side_combat_and_relics"
+	title: "Combat Arts, Relics \\& Arsenal"
+	icon: "epicfight:skillbook"
+	default_quest_shape: "rsquare"
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "517567AF9FE78243"
+			title: "Epic Fight: Combat Mode \\& Stamina"
+			subtitle: "Master melee stance, dodging, guarding, and weapon arts"
+			x: 0.0d
+			y: 0.0d
+			shape: "hexagon"
+			size: 1.20d
+			icon: "epicfight:iron_greatsword"
+			description: [
+				"Epic Fight overhauls melee combat with telegraphed swings, stamina management, and weapon-specific combos.",
+				"",
+				"1. Toggle Combat Mode using the Epic Fight Switch Mode action in Controls whenever entering battle (switch back to Mining Mode for normal block breaking).",
+				"",
+				"2. Each weapon class (Longsword, Tachi, Greatsword, Spear, Dagger, Uchigatana) has its own attack animations and an Innate Skill charged by landing hits.",
+				"",
+				"3. Watch your Stamina bar — dodging, guarding, and heavy attacks consume stamina that regenerates between exchanges."
+			]
+			tasks: [
+				{
+					id: "6E3917A002B5D419"
+					type: "checkmark"
+					title: "Review Epic Fight combat fundamentals"
+				}
+			]
+			rewards: [
+				{
+					id: "289462F761E7A358"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 2
+				}
+				{
+					id: "00F75C8CDCF4F49B"
+					type: "xp"
+					xp: 50
+				}
+			]
+		}
+		{
+			id: "60632D218AEA90B6"
+			title: "Learning Combat Skill Books"
+			subtitle: "Fill your Dodge, Guard, Passive, Mover, and Identity slots"
+			x: 2.4d
+			y: 0.0d
+			shape: "rsquare"
+			icon: "epicfight:skillbook"
+			dependencies: ["517567AF9FE78243"]
+			description: [
+				"Combat Manuals (Skill Books) unlock new moves that transform how melee combat feels.",
+				"",
+				"1. Buy Tier 1-5 manuals in Market: Combat Manuals or earn signature manuals directly from Frontier, Aether, Nether, and Void bosses.",
+				"",
+				"2. Use a Skill Book to open the learning screen and slot it into its category (Dodge, Guard, Passive, Identity, or Mover). Open your Epic Fight Skill GUI from Controls anytime to review equipped skills."
+			]
+			tasks: [
+				{
+					id: "612FABDBFE9EB713"
+					type: "gamestage"
+					stage: "tier_1_frontier"
+					title: "Requires Tier 1: The Frontier"
+					icon: "synota:guild_initiation_seal"
+				}
+				{
+					id: "031E2AF9D7F1AA2A"
+					type: "checkmark"
+					title: "Learn how Skill Book slots work"
+				}
+			]
+			rewards: [
+				{
+					id: "308421AFAB0BCDDD"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 4
+				}
+				{
+					id: "6828A6819B5F65E1"
+					type: "xp"
+					xp: 75
+				}
+			]
+		}
+		{
+			id: "7597F52F80FF1EBE"
+			title: "Weapons of Miracles Arsenal"
+			subtitle: "Craft Greataxes, Staves, and Tier 3+ Legendary Weapons"
+			x: 4.8d
+			y: 0.0d
+			shape: "rsquare"
+			icon: "wom:iron_greataxe"
+			dependencies: ["60632D218AEA90B6"]
+			description: [
+				"Weapons of Miracles expands Epic Fight with custom weapon classes, unique armor sets, and legendary endgame blades.",
+				"",
+				"1. In Tiers 1-2, forge Iron, Gold, or Diamond Greataxes and Staves alongside Emerald armor pieces.",
+				"",
+				"2. Once Tier 3 opens The Nether, unlock Netherite weapons and signature blades such as Agony, Moonless, Satsujin, Tormented Mind, and Ruine (search @wom in JEI), paired with WoM Combat Manuals from Market: Combat Manuals."
+			]
+			tasks: [
+				{
+					id: "44A6CEB7878CD26A"
+					type: "gamestage"
+					stage: "tier_1_frontier"
+					title: "Requires Tier 1: The Frontier"
+					icon: "synota:guild_initiation_seal"
+				}
+				{
+					id: "6EC417264BBEBFEF"
+					type: "item"
+					item: "wom:iron_greataxe"
+				}
+			]
+			rewards: [
+				{
+					id: "6333B1AF8E442EB1"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 8
+				}
+				{
+					id: "39474396E51C3029"
+					type: "xp"
+					xp: 100
+				}
+			]
+		}
+		{
+			id: "7C6D6F8402996AB1"
+			title: "Tier 2: Upgraded Spell Books"
+			subtitle: "Forge Gold and Diamond Spell Books for more slots"
+			x: 7.2d
+			y: 0.0d
+			shape: "rsquare"
+			icon: "irons_spellbooks:diamond_spell_book"
+			dependencies: ["7597F52F80FF1EBE"]
+			description: [
+				"Upgrade your Iron's Spells book alongside your melee kit to carry extra spells and higher rarity scrolls.",
+				"",
+				"1. Craft a Gold Spell Book and then a Diamond Spell Book (or loot Evoker/Druidic books from structures) as Tier 2 unlocks.",
+				"",
+				"2. Brew Uncommon and Rare Ink in your Alchemist Cauldron to craft stronger scrolls at your Scroll Forge."
+			]
+			tasks: [
+				{
+					id: "346004753F4985C5"
+					type: "gamestage"
+					stage: "tier_2_sky_and_steel"
+					title: "Requires Tier 2: Sky \\& Steel"
+					icon: "synota:frontier_boss_trophy"
+				}
+				{
+					id: "40EEA99BC6635375"
+					type: "item"
+					item: "irons_spellbooks:gold_spell_book"
+				}
+				{
+					id: "0D852C1DD44ED6AE"
+					type: "item"
+					item: "irons_spellbooks:diamond_spell_book"
+				}
+			]
+			rewards: [
+				{
+					id: "0FD5AD6FB76EFDDF"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 30
+				}
+				{
+					id: "61DBA563849A499F"
+					type: "xp"
+					xp: 160
+				}
+			]
+		}
+		{
+			id: "64540A733CF74806"
+			title: "Curios Loadouts \\& Boss Charm Slots"
+			subtitle: "Equip accessories and earn +3 permanent Charm slots"
+			x: 0.0d
+			y: 2.4d
+			shape: "rsquare"
+			icon: "minecraft:totem_of_undying"
+			dependencies: ["517567AF9FE78243"]
+			description: [
+				"Curios adds dedicated accessory slots for Rings, Necklaces, Belts, Charms, Backpacks, Wallets, and Spell Books without sacrificing armor.",
+				"",
+				"1. Open your Curios menu from your inventory button (or the Curios hotkey in Controls).",
+				"",
+				"2. Defeating the Tier 1 Frontier Guardian, Tier 2 Aether Sun Spirit, and Tier 4 Void Guardians permanently unlocks +1 extra Curios Charm Slot each (+3 total)."
+			]
+			tasks: [
+				{
+					id: "29200E2FD75CD6F7"
+					type: "checkmark"
+					title: "Review Curios slots and boss bonuses"
+				}
+			]
+			rewards: [
+				{
+					id: "31A492CCB5C3605D"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 3
+				}
+				{
+					id: "57A6F5DB12860F6B"
+					type: "xp"
+					xp: 50
+				}
+			]
+		}
+		{
+			id: "3DDD824F04A02B8D"
+			title: "Relics: Research \\& XP Leveling"
+			subtitle: "Hold Shift over looted Relics to unlock and level powers"
+			x: 2.4d
+			y: 2.4d
+			shape: "rsquare"
+			icon: "minecraft:experience_bottle"
+			dependencies: ["64540A733CF74806"]
+			description: [
+				"Relics looted from dungeon chests grow dramatically stronger as you research and level them.",
+				"",
+				"1. Hover over any Relic in your inventory and hold Left Shift to open its Research and Upgrade screen.",
+				"",
+				"2. Spend XP to unlock hidden abilities, raise ability levels, or reroll stats.",
+				"",
+				"3. Equip the Relic in Curios and use the Relics Ability List action in Controls to trigger active powers."
+			]
+			tasks: [
+				{
+					id: "7DE430FA81539C5B"
+					type: "checkmark"
+					title: "Learn Relics Shift-hold Research"
+				}
+			]
+			rewards: [
+				{
+					id: "391BF6E614C3C2FE"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 4
+				}
+				{
+					id: "5D8D9A63F58D8D05"
+					type: "xp"
+					xp: 60
+				}
+			]
+		}
+		{
+			id: "772DFF43E17C602D"
+			title: "Artifacts: Mimics \\& Dungeon Charms"
+			subtitle: "Hunt underground campsites for passive movement and combat perks"
+			x: 4.8d
+			y: 2.4d
+			shape: "rsquare"
+			icon: "minecraft:chest"
+			dependencies: ["3DDD824F04A02B8D"]
+			description: [
+				"Artifacts adds rare passive trinkets found inside underground campsites and dungeon chests.",
+				"",
+				"1. Watch out when opening chests in underground campsites — some are Mimics that spring to life and drop a guaranteed Artifact when defeated.",
+				"",
+				"2. Combine Artifacts like Running Shoes, Cloud in a Bottle, or Cross Necklaces with your Relics and Curios Charm slots."
+			]
+			tasks: [
+				{
+					id: "31590C4D2EEBE9D6"
+					type: "checkmark"
+					title: "Learn Artifacts campsite hunting"
+				}
+			]
+			rewards: [
+				{
+					id: "1750CB6CA325B698"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 4
+				}
+				{
+					id: "2679BC39EF0917B2"
+					type: "xp"
+					xp: 60
+				}
+			]
+		}
+		{
+			id: "002157462728CDBF"
+			title: "Tier 2: Botania Utility Flora \\& Baubles"
+			subtitle: "Automate pickups with Hopperhocks and dash with Soujourner's Sash"
+			x: 7.2d
+			y: 2.4d
+			shape: "rsquare"
+			icon: "botania:super_travel_belt"
+			dependencies: ["772DFF43E17C602D"]
+			description: [
+				"Botania offers strong utility accessories and base-helper flowers alongside its core progression.",
+				"",
+				"1. Plant a Hopperhock next to any chest to vacuum nearby dropped items into storage without needing Mana (supply Mana to extend its range).",
+				"",
+				"2. Craft a Globetrotter's Sash (upgraded from Soujourner's Sash) for boosted movement speed, step-assist, and jump height in your Curios Belt slot."
+			]
+			tasks: [
+				{
+					id: "1B4318C3C54E348F"
+					type: "gamestage"
+					stage: "tier_2_sky_and_steel"
+					title: "Requires Tier 2: Sky \\& Steel"
+					icon: "synota:frontier_boss_trophy"
+				}
+				{
+					id: "6D71BA9DF99CA925"
+					type: "item"
+					item: "botania:hopperhock"
+				}
+				{
+					id: "635621F43CA0FA63"
+					type: "item"
+					item: "botania:super_travel_belt"
+				}
+			]
+			rewards: [
+				{
+					id: "4A512F6EC8743B6A"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 30
+				}
+				{
+					id: "4BC5CC7D156A551B"
+					type: "xp"
+					xp: 160
+				}
+			]
+		}
+		{
+			id: "315AB88B2F372785"
+			title: "Tier 3: Enigmatic Legacy Curios"
+			subtitle: "Consult The Acknowledgment and forge Tier 3 charms"
+			x: 9.6d
+			y: 2.4d
+			shape: "rsquare"
+			icon: "enigmaticlegacy:the_acknowledgment"
+			dependencies: ["002157462728CDBF"]
+			description: [
+				"Enigmatic Legacy provides curated high-tier rings, charms, and utility artifacts starting in Tier 3.",
+				"",
+				"1. Read The Acknowledgment to browse every active Enigmatic Legacy relic and recipe.",
+				"",
+				"2. Craft the Magnet Ring (or Dislocation Ring) and Golem Heart for strong Tier 3 dungeon survivability. Grief-prone items like the Ring of the Seven Curses remain disabled for balanced co-op play."
+			]
+			tasks: [
+				{
+					id: "20E902933788192A"
+					type: "gamestage"
+					stage: "tier_3_scorched_depths"
+					title: "Requires Tier 3: Scorched Depths"
+					icon: "synota:sun_spirit_trophy"
+				}
+				{
+					id: "66B329D4459C0B55"
+					type: "item"
+					item: "enigmaticlegacy:the_acknowledgment"
+				}
+				{
+					id: "27B9CD0227625B54"
+					type: "item"
+					item: "enigmaticlegacy:magnet_ring"
+				}
+				{
+					id: "62323377223DED07"
+					type: "item"
+					item: "enigmaticlegacy:golem_heart"
+				}
+			]
+			rewards: [
+				{
+					id: "0F28DAE3616327A8"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "6025989BE4F4DB6B"
+					type: "xp"
+					xp: 230
+				}
+			]
+		}
+		{
+			id: "4B11311E84F1EA2C"
+			title: "Tier 4: Enigmatic Void Relics"
+			subtitle: "Unlock Eye of Nebula, Void Pearl, and Angel's Blessing"
+			x: 12.0d
+			y: 2.4d
+			shape: "rsquare"
+			icon: "enigmaticlegacy:eye_of_nebula"
+			dependencies: ["315AB88B2F372785"]
+			description: [
+				"In Tier 4, Enigmatic Legacy's apex relics open up for Nullscape End and Cataclysm Citadel expeditions.",
+				"",
+				"Craft or recover the Eye of Nebula, Void Pearl, and Angel's Blessing (use the Enigmatic Legacy Spellstone Ability key in Controls when equipping spellstones)."
+			]
+			tasks: [
+				{
+					id: "0E597A2BB001633A"
+					type: "gamestage"
+					stage: "tier_4_void_mastery"
+					title: "Requires Tier 4: Void \\& Mastery"
+					icon: "synota:nether_lord_trophy"
+				}
+				{
+					id: "66FC5D3B47430C77"
+					type: "item"
+					item: "enigmaticlegacy:eye_of_nebula"
+				}
+				{
+					id: "6983E77BC6ECAEF8"
+					type: "item"
+					item: "enigmaticlegacy:void_pearl"
+				}
+			]
+			rewards: [
+				{
+					id: "3D17E99A180A6D7A"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 15
+				}
+				{
+					id: "2DAC2874AE514B59"
+					type: "xp"
+					xp: 400
+				}
+			]
+		}
+	]
+}

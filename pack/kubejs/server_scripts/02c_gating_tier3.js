@@ -293,4 +293,10 @@ global.synotaRestrictArmorSoftLoot('synota/t3_skarrier_armor', T3_STAGE, T3_DESC
   'skarrier_mobs:invulnerite_armor_boots',
 ])
 
+// 12. WAVE 4 — MEKANISM TOOLS TIER 3 (Netherite Paxel)
+var t3MekToolsItems = global.synotaCollectModItemIds('mekanismtools', function (path) {
+  return path == 'netherite_paxel'
+})
+global.synotaRestrictItemsSoftLoot('synota/t3_mekanism_tools', T3_STAGE, T3_DESC, t3MekToolsItems)
+
 // (Tier 4 & Tier 5 locks live in modular 02d_gating_tier4_5.js!)

@@ -18,9 +18,16 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Registers server-side {@code /ask <question>} and {@code /oracle <ask|inspect|clear|status|help>} commands.
+ * Registers server-side {@code /ask <question>} and
+ * {@code /oracle <ask|inspect|clear|status|help|setkey|clearkey|setmodel|seturl>} commands.
+ *
+ * <p>Security: OP config subcommands ({@code permissionLevel = 2}) reply strictly to the sender
+ * via {@link CommandSourceStack#sendSystemMessage} (never broadcast to other players and never
+ * print full API keys to chat or logs).
  */
 public final class OracleCommands {
+    private static final int OP_PERMISSION_LEVEL = 2;
+
     private OracleCommands() {}
 
     public static void register(
@@ -31,7 +38,7 @@ public final class OracleCommands {
         // Primary player-friendly command: /ask <question>
         dispatcher.register(
                 Commands.literal("ask")
-                        .requires(src -> hasOraclePermission(src))
+                        .requires(OracleCommands::hasOraclePermission)
                         .then(Commands.argument("question", StringArgumentType.greedyString())
                                 .executes(ctx -> handleAsk(
                                         ctx.getSource(),
@@ -40,16 +47,16 @@ public final class OracleCommands {
                                         httpClient
                                 )))
                         .executes(ctx -> {
-                            ServerPlayer player = ctx.getSource().getPlayerOrException();
-                            OracleChatFormatter.sendHelp(player);
+                            CommandSourceStack src = ctx.getSource();
+                            OracleChatFormatter.sendHelp(src, src.hasPermission(OP_PERMISSION_LEVEL));
                             return 1;
                         })
         );
 
-        // Management & inspection namespace: /oracle ...
+        // Management, inspection & OP live-testing namespace: /oracle ...
         dispatcher.register(
                 Commands.literal("oracle")
-                        .requires(src -> hasOraclePermission(src))
+                        .requires(OracleCommands::hasOraclePermission)
                         .then(Commands.literal("ask")
                                 .then(Commands.argument("question", StringArgumentType.greedyString())
                                         .executes(ctx -> handleAsk(
@@ -63,6 +70,18 @@ public final class OracleCommands {
                                     ServerPlayer player = ctx.getSource().getPlayerOrException();
                                     WorldContextSnapshot snapshot = WorldContextCollector.capture(player);
                                     OracleChatFormatter.sendInspectReport(player, snapshot);
+                                    return 1;
+                                }))
+                        .then(Commands.literal("more")
+                                .executes(ctx -> {
+                                    ServerPlayer player = ctx.getSource().getPlayerOrException();
+                                    List<String> page = memory.pollOverflowPage(player.getUUID(), OracleChatFormatter.OVERFLOW_PAGE_SIZE);
+                                    if (page.isEmpty()) {
+                                        OracleChatFormatter.sendInfo(player, "No additional lines left from your last Oracle reply.");
+                                        return 0;
+                                    }
+                                    int remaining = memory.getRemainingOverflowCount(player.getUUID());
+                                    OracleChatFormatter.sendOverflowPage(player, page, remaining);
                                     return 1;
                                 }))
                         .then(Commands.literal("clear")
@@ -79,21 +98,48 @@ public final class OracleCommands {
                                 }))
                         .then(Commands.literal("status")
                                 .executes(ctx -> {
-                                    ServerPlayer player = ctx.getSource().getPlayerOrException();
+                                    CommandSourceStack src = ctx.getSource();
                                     OracleConfig.ResolvedBackend backend = OracleConfig.resolveBackend();
-                                    int turns = memory.getTurnCount(player.getUUID(), System.currentTimeMillis());
-                                    OracleChatFormatter.sendStatusReport(player, backend, turns);
+                                    int turns = 0;
+                                    if (src.getEntity() instanceof ServerPlayer sp) {
+                                        turns = memory.getTurnCount(sp.getUUID(), System.currentTimeMillis());
+                                    }
+                                    OracleChatFormatter.sendStatusReport(src, backend, turns);
                                     return 1;
                                 }))
+                        .then(Commands.literal("setkey")
+                                .requires(src -> src.hasPermission(OP_PERMISSION_LEVEL))
+                                .then(Commands.argument("apiKey", StringArgumentType.greedyString())
+                                        .executes(ctx -> handleSetKey(
+                                                ctx.getSource(),
+                                                StringArgumentType.getString(ctx, "apiKey")
+                                        ))))
+                        .then(Commands.literal("clearkey")
+                                .requires(src -> src.hasPermission(OP_PERMISSION_LEVEL))
+                                .executes(ctx -> handleClearKey(ctx.getSource())))
+                        .then(Commands.literal("setmodel")
+                                .requires(src -> src.hasPermission(OP_PERMISSION_LEVEL))
+                                .then(Commands.argument("model", StringArgumentType.greedyString())
+                                        .executes(ctx -> handleSetModel(
+                                                ctx.getSource(),
+                                                StringArgumentType.getString(ctx, "model")
+                                        ))))
+                        .then(Commands.literal("seturl")
+                                .requires(src -> src.hasPermission(OP_PERMISSION_LEVEL))
+                                .then(Commands.argument("baseUrl", StringArgumentType.greedyString())
+                                        .executes(ctx -> handleSetUrl(
+                                                ctx.getSource(),
+                                                StringArgumentType.getString(ctx, "baseUrl")
+                                        ))))
                         .then(Commands.literal("help")
                                 .executes(ctx -> {
-                                    ServerPlayer player = ctx.getSource().getPlayerOrException();
-                                    OracleChatFormatter.sendHelp(player);
+                                    CommandSourceStack src = ctx.getSource();
+                                    OracleChatFormatter.sendHelp(src, src.hasPermission(OP_PERMISSION_LEVEL));
                                     return 1;
                                 }))
                         .executes(ctx -> {
-                            ServerPlayer player = ctx.getSource().getPlayerOrException();
-                            OracleChatFormatter.sendHelp(player);
+                            CommandSourceStack src = ctx.getSource();
+                            OracleChatFormatter.sendHelp(src, src.hasPermission(OP_PERMISSION_LEVEL));
                             return 1;
                         })
         );
@@ -102,6 +148,103 @@ public final class OracleCommands {
     private static boolean hasOraclePermission(CommandSourceStack source) {
         int required = OracleConfig.SERVER.permissionLevel.get();
         return source.hasPermission(required);
+    }
+
+    private static int handleSetKey(CommandSourceStack source, String rawKey) {
+        String trimmed = rawKey == null ? "" : rawKey.trim();
+        if (trimmed.isEmpty()) {
+            OracleChatFormatter.sendPrivateError(source, "Usage: /oracle setkey <apiKey> (or /oracle clearkey to remove it).");
+            return 0;
+        }
+        OracleConfig.ConfigUpdateResult result = OracleConfig.updateApiKey(trimmed);
+        OracleConfig.ResolvedBackend backend = OracleConfig.resolveBackend();
+
+        OracleChatFormatter.sendPrivateSuccess(
+                source,
+                "Oracle API key saved (" + result.maskedValue() + ") · Model: " + backend.model()
+                        + " · Host: " + backend.endpointHost() + " — run /ask to test!"
+        );
+        if (!result.savedToDisk()) {
+            OracleChatFormatter.sendPrivateNote(
+                    source,
+                    "Note: Could not flush config/" + OracleConfig.CONFIG_FILENAME + " to disk; key is active in memory."
+            );
+        }
+        if (result.envVarPresent()) {
+            OracleChatFormatter.sendPrivateNote(
+                    source,
+                    "Note: " + OracleConfig.ENV_API_KEY + " env var is set on this server — your new key is active as a live runtime override until restart or /oracle clearkey."
+            );
+        }
+        return 1;
+    }
+
+    private static int handleClearKey(CommandSourceStack source) {
+        OracleConfig.ConfigUpdateResult result = OracleConfig.clearApiKey();
+        OracleChatFormatter.sendPrivateSuccess(
+                source,
+                "Cleared saved Oracle API key from config/" + OracleConfig.CONFIG_FILENAME + "."
+        );
+        if (result.envVarPresent()) {
+            OracleChatFormatter.sendPrivateNote(
+                    source,
+                    "Note: " + OracleConfig.ENV_API_KEY + " environment variable is still set on this process and will be used."
+            );
+        }
+        return 1;
+    }
+
+    private static int handleSetModel(CommandSourceStack source, String rawModel) {
+        String trimmed = rawModel == null ? "" : rawModel.trim();
+        if (trimmed.isEmpty()) {
+            OracleChatFormatter.sendPrivateError(source, "Usage: /oracle setmodel <model> (e.g., gemini-2.5-flash, qwen2.5:7b, gpt-4o-mini).");
+            return 0;
+        }
+        OracleConfig.ConfigUpdateResult result = OracleConfig.updateModel(trimmed);
+        OracleConfig.ResolvedBackend backend = OracleConfig.resolveBackend();
+
+        OracleChatFormatter.sendPrivateSuccess(
+                source,
+                "Oracle model updated to '" + result.maskedValue() + "' (Host: " + backend.endpointHost() + ")."
+        );
+        if (result.envVarPresent()) {
+            OracleChatFormatter.sendPrivateNote(
+                    source,
+                    "Note: " + OracleConfig.ENV_MODEL + " env var is set — your new model is active as a live runtime override until restart."
+            );
+        }
+        return 1;
+    }
+
+    private static int handleSetUrl(CommandSourceStack source, String rawUrl) {
+        String expanded = OracleConfig.expandBaseUrlPreset(rawUrl);
+        if (!OracleConfig.isValidHttpUrl(expanded)) {
+            OracleChatFormatter.sendPrivateError(
+                    source,
+                    "Invalid URL. Provide http(s)://... or a preset: gemini, ollama, groq, openai, openrouter."
+            );
+            return 0;
+        }
+        OracleConfig.ConfigUpdateResult result = OracleConfig.updateBaseUrl(expanded);
+        OracleConfig.ResolvedBackend backend = OracleConfig.resolveBackend();
+
+        OracleChatFormatter.sendPrivateSuccess(
+                source,
+                "Oracle base URL updated to " + result.maskedValue() + " (Model: " + backend.model() + ")."
+        );
+        if (backend.mode() == OracleConfig.BackendMode.SIDECAR) {
+            OracleChatFormatter.sendPrivateNote(
+                    source,
+                    "Note: Sidecar mode is currently active (" + backend.endpointHost() + "); direct baseUrl applies only when sidecarUrl / "
+                            + OracleConfig.ENV_SIDECAR_URL + " is unset."
+            );
+        } else if (result.envVarPresent()) {
+            OracleChatFormatter.sendPrivateNote(
+                    source,
+                    "Note: " + OracleConfig.ENV_BASE_URL + " env var is set — your new URL is active as a live runtime override until restart."
+            );
+        }
+        return 1;
     }
 
     private static int handleAsk(
@@ -131,17 +274,19 @@ public final class OracleCommands {
 
         OracleConfig.ResolvedBackend backend = OracleConfig.resolveBackend();
         if (!backend.isReady()) {
+            String setupHint = player.hasPermissions(OP_PERMISSION_LEVEL)
+                    ? "Run /oracle setkey <your-api-key> (or set " + OracleConfig.ENV_API_KEY + ") to start testing immediately!"
+                    : "Ask a server admin to set " + OracleConfig.ENV_API_KEY + " (or edit config/" + OracleConfig.CONFIG_FILENAME + ").";
             OracleChatFormatter.sendError(
                     player,
-                    "Oracle backend is not configured yet. Set " + OracleConfig.ENV_API_KEY
-                            + " (or edit config/" + OracleConfig.CONFIG_FILENAME + ") for " + backend.endpointHost() + "."
+                    "Oracle backend is not configured yet for " + backend.endpointHost() + ". " + setupHint
             );
             return 0;
         }
 
         UUID playerId = player.getUUID();
         long nowMs = System.currentTimeMillis();
-        boolean bypassCooldown = player.hasPermissions(2);
+        boolean bypassCooldown = player.hasPermissions(OP_PERMISSION_LEVEL);
         ConversationMemory.RequestSlotResult slot = memory.tryAcquireSlot(playerId, nowMs, bypassCooldown);
         if (!slot.allowed()) {
             OracleChatFormatter.sendError(player, slot.rejectReason());
@@ -188,7 +333,7 @@ public final class OracleCommands {
                 server.execute(() -> {
                     ServerPlayer online = server.getPlayerList().getPlayer(playerId);
                     if (online != null && !online.hasDisconnected()) {
-                        OracleChatFormatter.sendAnswer(online, snapshot, response);
+                        OracleChatFormatter.sendAnswer(online, snapshot, response, memory);
                     }
                 });
             } else {

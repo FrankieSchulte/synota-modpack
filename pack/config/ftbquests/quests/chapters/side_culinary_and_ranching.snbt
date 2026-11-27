@@ -1,0 +1,754 @@
+{
+	id: "3C91E4B27D05A8F6"
+	group: "3B8D4F129C60A7E5"
+	order_index: 0
+	filename: "side_culinary_and_ranching"
+	title: "Culinary Arts \\& Ranching"
+	icon: "farmersdelight:cooking_pot"
+	default_quest_shape: "rsquare"
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "674F4717C8AA6E4E"
+			title: "Farmer's Delight: Knife \\& Cutting Board"
+			subtitle: "Prep ingredients, harvest straw, and strip bark"
+			x: 0.0d
+			y: 0.0d
+			shape: "hexagon"
+			size: 1.20d
+			icon: "farmersdelight:cutting_board"
+			description: [
+				"Farmer's Delight expands Minecraft cooking across the Overworld, Aether, and Nether.",
+				"",
+				"1. Cut tall grass with a Flint Knife (or higher knife) to gather Straw for rope, canvas, and compost.",
+				"",
+				"2. Place raw meats, vegetables, or logs onto a Cutting Board and strike them with a knife or axe to yield extra cuts, slices, and Tree Bark."
+			]
+			tasks: [
+				{
+					id: "04C3030CF25E4069"
+					type: "item"
+					item: "farmersdelight:flint_knife"
+				}
+				{
+					id: "34E5D19BD4370098"
+					type: "item"
+					item: "farmersdelight:cutting_board"
+				}
+			]
+			rewards: [
+				{
+					id: "74A51E06A7AB8C53"
+					type: "item"
+					item: "lightmanscurrency:coin_copper"
+					count: 40
+				}
+				{
+					id: "5549333A9726D343"
+					type: "xp"
+					xp: 40
+				}
+			]
+		}
+		{
+			id: "4029CB08354C30F0"
+			title: "Cooking Pot \\& Kitchen Stove"
+			subtitle: "Upgrade from a Campfire to a fuel-free Stove"
+			x: 2.2d
+			y: 0.0d
+			shape: "rsquare"
+			icon: "farmersdelight:stove"
+			dependencies: ["674F4717C8AA6E4E"]
+			description: [
+				"Build a permanent kitchen station for hearty meals and high-value Shipping Bin goods.",
+				"",
+				"1. In Tier 0, heat your Copper Cooking Pot over a Campfire.",
+				"",
+				"2. Once Iron unlocks in Tier 1, craft a Farmer's Delight Stove (Iron + Bricks + Campfire). Place a Cooking Pot on top for permanent heat, or set up to 6 raw foods directly on the bare stovetop to cook them together."
+			]
+			tasks: [
+				{
+					id: "1B021DF8D3C0BEDF"
+					type: "item"
+					item: "farmersdelight:cooking_pot"
+				}
+				{
+					id: "3C1557391B497D02"
+					type: "item"
+					item: "farmersdelight:stove"
+				}
+			]
+			rewards: [
+				{
+					id: "27E8A98A22073716"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 4
+				}
+				{
+					id: "1B2FA06BA0EEEF67"
+					type: "xp"
+					xp: 60
+				}
+			]
+		}
+		{
+			id: "70787921C9762BAD"
+			title: "Organic Compost \\& Rich Soil"
+			subtitle: "Grow crops faster on trampling-proof farmland"
+			x: 4.4d
+			y: 0.0d
+			shape: "rsquare"
+			icon: "farmersdelight:organic_compost"
+			dependencies: ["4029CB08354C30F0"]
+			description: [
+				"Turn farm waste into supercharged soil for crops and mushrooms.",
+				"",
+				"1. Craft Organic Compost from Dirt, Straw, Bone Meal, and either Rotten Flesh or Tree Bark.",
+				"",
+				"2. Place Organic Compost outdoors next to water (adjacent mushrooms or podzol speed decay). Once it turns into Rich Soil, hoe it into Rich Soil Farmland — crops grow faster and can never be trampled."
+			]
+			tasks: [
+				{
+					id: "2528E3229F2C8C82"
+					type: "item"
+					item: "farmersdelight:organic_compost"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "610188C803A4C32A"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 2
+				}
+				{
+					id: "0249440F894BB1B2"
+					type: "xp"
+					xp: 60
+				}
+			]
+		}
+		{
+			id: "43F6F5D477E6A88E"
+			title: "Placeable Feast Blocks"
+			subtitle: "Cook shareable Roast Chicken, Ham, and Stuffed Pumpkin"
+			x: 6.6d
+			y: 0.0d
+			shape: "rsquare"
+			icon: "farmersdelight:roast_chicken"
+			dependencies: ["70787921C9762BAD"]
+			description: [
+				"Feast blocks serve four hearty plated portions and sell well in the Shipping Bin.",
+				"",
+				"1. Cook a Roast Chicken, Honey Glazed Ham, or Stuffed Pumpkin in your Cooking Pot (check JEI for exact ingredients).",
+				"",
+				"2. Place the finished feast on a table and use an empty Bowl on it to serve individual portions to your party."
+			]
+			tasks: [
+				{
+					id: "451FA19F7C793725"
+					type: "item"
+					item: "farmersdelight:roast_chicken"
+				}
+				{
+					id: "37AD52968360C377"
+					type: "item"
+					item: "farmersdelight:honey_glazed_ham"
+				}
+				{
+					id: "798E469C7CC6BA1A"
+					type: "item"
+					item: "farmersdelight:stuffed_pumpkin"
+				}
+			]
+			rewards: [
+				{
+					id: "533C80AAC9690782"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 10
+				}
+				{
+					id: "52DF747C6DDE361E"
+					type: "xp"
+					xp: 110
+				}
+			]
+		}
+		{
+			id: "1BD869A7D2D310B9"
+			title: "Hands-On Delight Cooking"
+			subtitle: "Interactive pouring, cracking, and tossing in-world"
+			x: 8.8d
+			y: 0.0d
+			shape: "rsquare"
+			icon: "farmersdelight:apple_pie"
+			dependencies: ["4029CB08354C30F0"]
+			description: [
+				"Hands-On Delight brings tactile, in-world food preparation to Farmer's Delight stations.",
+				"",
+				"1. Crack eggs, pour liquids (including Aether Delight drinks and Swet Syrup), and toss salads directly in the world alongside your kitchen blocks.",
+				"",
+				"2. Standard crafting-grid recipes remain enabled so both manual crafting and Refined Storage autocrafting work seamlessly."
+			]
+			tasks: [
+				{
+					id: "1460DE3A7AE89F9B"
+					type: "checkmark"
+					title: "Learn Hands-On Delight mechanics"
+				}
+			]
+			rewards: [
+				{
+					id: "0BDBC2F91869C35B"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 2
+				}
+				{
+					id: "5E52110FFAFEF758"
+					type: "xp"
+					xp: 45
+				}
+			]
+		}
+		{
+			id: "3966808CC2F8A0B3"
+			title: "Spice of Life: Food Diversity"
+			subtitle: "Rotate hearty dishes for permanent combat buffs"
+			x: 11.0d
+			y: 0.0d
+			shape: "rsquare"
+			icon: "farmersdelight:beef_stew"
+			dependencies: ["1BD869A7D2D310B9"]
+			description: [
+				"Spice of Life: Apple Pie Edition tracks the variety of foods you have eaten recently.",
+				"",
+				"1. Search JEI for Spice of Life to craft the Food Book and view your current diversity score and upcoming buff thresholds.",
+				"",
+				"2. Eating a rotating mix of Farmer's Delight, Aether Delight, My Nether's Delight, and Naturalist dishes grants stacking Max Health, Armor, and movement bonuses."
+			]
+			tasks: [
+				{
+					id: "352B20FDF9456E1C"
+					type: "item"
+					item: "farmersdelight:beef_stew"
+				}
+				{
+					id: "500637A7451C4FAA"
+					type: "item"
+					item: "farmersdelight:chicken_soup"
+				}
+				{
+					id: "76A0947650A3DE4F"
+					type: "item"
+					item: "farmersdelight:fried_rice"
+				}
+			]
+			rewards: [
+				{
+					id: "4EE495E71C5F1D4E"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 6
+				}
+				{
+					id: "4C97866520BE175F"
+					type: "xp"
+					xp: 90
+				}
+			]
+		}
+		{
+			id: "0CD8973912E3AD73"
+			title: "Tier 2: Aether Delight Kitchen"
+			subtitle: "Brew Aetherflower Tea and cook Quail Stew in the sky"
+			x: 2.2d
+			y: 2.4d
+			shape: "rsquare"
+			icon: "aetherdelight:quail_stew"
+			dependencies: ["4029CB08354C30F0"]
+			description: [
+				"Once Tier 2 opens The Aether, Aether Delight introduces sky-island ingredients and high-saturation dishes.",
+				"",
+				"1. Harvest Aether berries, goldenleaf, wild herbs, and Swet drops across floating islands.",
+				"",
+				"2. Brew Aetherflower Tea, refine Swet Syrup, and simmer Quail Stew in your Cooking Pot — all count toward Food Diversity and sell cleanly in the Shipping Bin."
+			]
+			tasks: [
+				{
+					id: "2E5AD5E9171C44F1"
+					type: "gamestage"
+					stage: "tier_2_sky_and_steel"
+					title: "Requires Tier 2: Sky \\& Steel"
+					icon: "synota:frontier_boss_trophy"
+				}
+				{
+					id: "368A5EAF84CE57E1"
+					type: "item"
+					item: "aetherdelight:quail_stew"
+				}
+				{
+					id: "206F12043A4B9F87"
+					type: "item"
+					item: "aetherdelight:aetherflower_tea"
+				}
+				{
+					id: "73B4F04BF0DEC0A7"
+					type: "item"
+					item: "aetherdelight:swet_syrup"
+				}
+			]
+			rewards: [
+				{
+					id: "7977847D95886B46"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 20
+				}
+				{
+					id: "1DB580BBF7FA1AFD"
+					type: "xp"
+					xp: 140
+				}
+			]
+		}
+		{
+			id: "6FBE80817CEFD3B6"
+			title: "Tier 2: Aether Salads \\& Pastries"
+			subtitle: "Prepare Ambrosia Glazed Apples, Aerfillets, and Pies"
+			x: 4.4d
+			y: 2.4d
+			shape: "rsquare"
+			icon: "aetherdelight:ambrosia_glazed_apple"
+			dependencies: ["0CD8973912E3AD73"]
+			description: [
+				"Expand your sky cookbook with high-tier Aether expedition rations.",
+				"",
+				"1. Combine Ambrosium and Aether produce to prepare Ambrosia Glazed Apples, Goldenleaf Salad, and Cooked Aerfillet.",
+				"",
+				"2. Bake Blueberry or Enchanted Pies and slice them on your Cutting Board for quick dungeon snacks."
+			]
+			tasks: [
+				{
+					id: "208F1363356BB6F1"
+					type: "item"
+					item: "aetherdelight:ambrosia_glazed_apple"
+				}
+				{
+					id: "4FAA572286FD7E7E"
+					type: "item"
+					item: "aetherdelight:cooked_aerfillet"
+				}
+				{
+					id: "07F73619B5181192"
+					type: "item"
+					item: "aetherdelight:goldenleaf_salad"
+				}
+			]
+			rewards: [
+				{
+					id: "1BB8F843FD80D2B0"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 25
+				}
+				{
+					id: "30B27E673715A88E"
+					type: "xp"
+					xp: 160
+				}
+			]
+		}
+		{
+			id: "5BA649967C6FB604"
+			title: "Tier 3: My Nether's Delight"
+			subtitle: "Build a Nether Stove and harvest Bullet Peppers"
+			x: 6.6d
+			y: 2.4d
+			shape: "rsquare"
+			icon: "mynethersdelight:nether_stove"
+			dependencies: ["6FBE80817CEFD3B6"]
+			description: [
+				"Once Tier 3 opens The Nether, My Nether's Delight lets you turn Nether wildlife into fiery gourmet meals.",
+				"",
+				"1. Craft a Nether Stove from Nether Bricks and Soul Fire to heat your Nether kitchen.",
+				"",
+				"2. Harvest Bullet Peppers and butcher Hoglins or Striders on your Cutting Board for Fried Hoglin Chops and spicy dishes."
+			]
+			tasks: [
+				{
+					id: "0FAF52FF0C9D8E0A"
+					type: "gamestage"
+					stage: "tier_3_scorched_depths"
+					title: "Requires Tier 3: Scorched Depths"
+					icon: "synota:sun_spirit_trophy"
+				}
+				{
+					id: "7A427EC12D853A4F"
+					type: "item"
+					item: "mynethersdelight:nether_stove"
+				}
+				{
+					id: "28178451241C014E"
+					type: "item"
+					item: "mynethersdelight:bullet_pepper"
+					count: 4L
+				}
+				{
+					id: "336C648681F515A8"
+					type: "item"
+					item: "mynethersdelight:fried_hoglin_chop"
+				}
+			]
+			rewards: [
+				{
+					id: "0924B04D955982ED"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2
+				}
+				{
+					id: "791C45E43D51BAC5"
+					type: "xp"
+					xp: 220
+				}
+			]
+		}
+		{
+			id: "5FD6C827E51105CE"
+			title: "Tier 3: Nether Feasts \\& Strider Cuts"
+			subtitle: "Prepare Crimson Stroganoff, Striderloaf, and Stuffed Hoglin"
+			x: 8.8d
+			y: 2.4d
+			shape: "rsquare"
+			icon: "mynethersdelight:stuffed_hoglin"
+			dependencies: ["5BA649967C6FB604"]
+			description: [
+				"Master Nether gastronomy for endgame Food Diversity and lucrative Shipping Bin payouts.",
+				"",
+				"1. Cook Crimson Stroganoff and Cold Striderloaf for potent meal buffs.",
+				"",
+				"2. Assemble a Stuffed Hoglin feast block for your dining hall before heading into Tier 4 Cataclysm Citadels."
+			]
+			tasks: [
+				{
+					id: "2F435CD9E4791BA0"
+					type: "item"
+					item: "mynethersdelight:crimson_stroganoff"
+				}
+				{
+					id: "054885C313871C3E"
+					type: "item"
+					item: "mynethersdelight:plate_of_cold_striderloaf"
+				}
+				{
+					id: "6991086B66B81356"
+					type: "item"
+					item: "mynethersdelight:stuffed_hoglin"
+				}
+			]
+			rewards: [
+				{
+					id: "56E46A741BA6F441"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 4
+				}
+				{
+					id: "5749CD2BEF11F5A0"
+					type: "xp"
+					xp: 260
+				}
+			]
+		}
+		{
+			id: "689E403AE455310C"
+			title: "Naturalist: Wildlife \\& Hunting"
+			subtitle: "Use a Capture Net and cook wild Venison and Duck"
+			x: 0.0d
+			y: 4.8d
+			shape: "rsquare"
+			icon: "naturalist:capture_net"
+			dependencies: ["674F4717C8AA6E4E"]
+			description: [
+				"Naturalist populates biomes with 50 ambient creatures including deer, ducks, bears, crabs, and mammoths.",
+				"",
+				"1. Craft a Capture Net to catch butterflies, fireflies, and small critters safely.",
+				"",
+				"2. Hunt or farm Venison, Duck, Crab Meat, and Duck Eggs — all integrate cleanly into Farmer's Delight recipes, Food Diversity, and Shipping Bin trades."
+			]
+			tasks: [
+				{
+					id: "4432E721675E98D4"
+					type: "item"
+					item: "naturalist:capture_net"
+				}
+				{
+					id: "1B0B0110C65F2ACA"
+					type: "item"
+					item: "naturalist:cooked_venison"
+					count: 2L
+				}
+				{
+					id: "3216F7A2918DF4E2"
+					type: "item"
+					item: "naturalist:cooked_duck"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "2C5BA079BF6D8078"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 4
+				}
+				{
+					id: "0CC44ECAC320FF07"
+					type: "xp"
+					xp: 70
+				}
+			]
+		}
+		{
+			id: "6F243B0F70FC3AF8"
+			title: "Animal Weights: Selective Breeding"
+			subtitle: "Inspect livestock weight with a Magnifying Glass"
+			x: 2.2d
+			y: 4.8d
+			shape: "rsquare"
+			icon: "animalweights:magnifying_glass"
+			dependencies: ["689E403AE455310C"]
+			description: [
+				"Animal Weights adds individual weight traits to farm livestock.",
+				"",
+				"1. Craft a Magnifying Glass and inspect cows, pigs, sheep, or chickens to see their weight class.",
+				"",
+				"2. Feed and selectively breed heavier animals to raise larger offspring that yield extra meat and drops."
+			]
+			tasks: [
+				{
+					id: "27EFB409B4E2246C"
+					type: "item"
+					item: "animalweights:magnifying_glass"
+				}
+			]
+			rewards: [
+				{
+					id: "153275F813CE3E2C"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 3
+				}
+				{
+					id: "5FA69043088DFA09"
+					type: "xp"
+					xp: 60
+				}
+			]
+		}
+		{
+			id: "371D4B50888F39D0"
+			title: "Domestication Innovation: Pet Care"
+			subtitle: "Respawn pets with Pet Beds and enchant Collar Tags"
+			x: 4.4d
+			y: 4.8d
+			shape: "rsquare"
+			icon: "domesticationinnovation:collar_tag"
+			dependencies: ["6F243B0F70FC3AF8"]
+			description: [
+				"Protect and upgrade tamed wolves, cats, and companions with Domestication Innovation.",
+				"",
+				"1. Place a Pet Bed (any color) and guide your tamed pet onto it. If the pet falls in battle, it respawns safely at its bed the next morning.",
+				"",
+				"2. Enchant a Collar Tag on an Enchanting Table or Anvil (such as Health Boost, Fireproof, Deflection, or Tethered Teleport) and apply it to your pet. Friendly-fire swings pass cleanly through pets.",
+				"",
+				"3. Craft a Wayward Lantern to recall lost wandering pets, or a Command Drum to coordinate nearby companions."
+			]
+			tasks: [
+				{
+					id: "11840846A3AD4084"
+					type: "item"
+					item: "domesticationinnovation:collar_tag"
+				}
+				{
+					id: "0D36CCE89D65CC75"
+					type: "item"
+					item: "domesticationinnovation:pet_bed_red"
+				}
+				{
+					id: "0F70ECF28887CC15"
+					type: "item"
+					item: "domesticationinnovation:wayward_lantern"
+				}
+			]
+			rewards: [
+				{
+					id: "1BD7827E690770D5"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 8
+				}
+				{
+					id: "46BC56B2DA987EEC"
+					type: "xp"
+					xp: 100
+				}
+			]
+		}
+		{
+			id: "3B636E2540074554"
+			title: "Tier 2: Phytogenic Insolator"
+			subtitle: "Automate crops, flowers, and trees with RF and Water"
+			x: 6.6d
+			y: 4.8d
+			shape: "rsquare"
+			icon: "thermal:machine_insolator"
+			dependencies: ["371D4B50888F39D0"]
+			description: [
+				"Thermal Cultivation lets you grow crops, Mystical Flowers, and trees inside a single compact machine.",
+				"",
+				"1. Craft a Phytogenic Insolator, supply it with Water and RF, and insert a seed or sapling.",
+				"",
+				"2. Feed Phyto-Gro (fertilizer) into the catalyst slot to boost output speed and multiply yields cleanly without large outdoor fields."
+			]
+			tasks: [
+				{
+					id: "13DEFCE14C74D599"
+					type: "gamestage"
+					stage: "tier_2_sky_and_steel"
+					title: "Requires Tier 2: Sky \\& Steel"
+					icon: "synota:frontier_boss_trophy"
+				}
+				{
+					id: "38EF729B96079A14"
+					type: "item"
+					item: "thermal:machine_insolator"
+				}
+			]
+			rewards: [
+				{
+					id: "3909D027A781D473"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 30
+				}
+				{
+					id: "5E53BD5C74A47744"
+					type: "xp"
+					xp: 160
+				}
+			]
+		}
+		{
+			id: "392C1B0372BC4F9D"
+			title: "Tier 3: Productive Bees Basics"
+			subtitle: "Build an Advanced Beehive, Expansion Box, and Centrifuge"
+			x: 8.8d
+			y: 4.8d
+			shape: "rsquare"
+			icon: "productivebees:advanced_oak_beehive"
+			dependencies: ["3B636E2540074554"]
+			description: [
+				"Productive Bees generates renewable metals, gems, and arcane resources through specialized bees.",
+				"",
+				"1. Craft Bee Cages to capture wild bees and Honey Treats to lure specialty bees out of Biome Nests.",
+				"",
+				"2. Craft an Advanced Beehive, place an Expansion Box directly on top (adding 5 bee slots plus upgrade slots), and spin combs in a Powered Centrifuge."
+			]
+			tasks: [
+				{
+					id: "5EFD2D185D2B56EE"
+					type: "gamestage"
+					stage: "tier_3_scorched_depths"
+					title: "Requires Tier 3: Scorched Depths"
+					icon: "synota:sun_spirit_trophy"
+				}
+				{
+					id: "5C8302DCD107D844"
+					type: "item"
+					item: "productivebees:bee_cage"
+					count: 2L
+				}
+				{
+					id: "138184495BD5822A"
+					type: "item"
+					item: "productivebees:advanced_oak_beehive"
+				}
+				{
+					id: "71E626303CA0B2F6"
+					type: "item"
+					item: "productivebees:expansion_box_oak"
+				}
+				{
+					id: "0FA069CA82F6F646"
+					type: "item"
+					item: "productivebees:powered_centrifuge"
+				}
+			]
+			rewards: [
+				{
+					id: "47C5073C5F3F5048"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "11C79D969FAC24EE"
+					type: "xp"
+					xp: 230
+				}
+			]
+		}
+		{
+			id: "2C7B6E2A5D2AC7B4"
+			title: "Tier 3: Simulation \\& Bee Genetics"
+			subtitle: "Run lag-free Simulated Hives and breed max traits"
+			x: 11.0d
+			y: 4.8d
+			shape: "rsquare"
+			icon: "productivebees:upgrade_simulator"
+			dependencies: ["392C1B0372BC4F9D"]
+			description: [
+				"Keep your apiary fast and server-friendly while breeding top stats.",
+				"",
+				"1. Craft a Simulation Upgrade and place it in your Advanced Beehive, with a Feeding Slab directly in front of the hive entrance holding each bee's flowering block — bees stay safely inside the hive with zero entity lag.",
+				"",
+				"2. Use a Breeding Chamber, Incubator, and Gene Indexer to extract and pass Very High productivity and Metaturnal traits onto new resource bees."
+			]
+			tasks: [
+				{
+					id: "74E92B071B21D3ED"
+					type: "item"
+					item: "productivebees:upgrade_simulator"
+				}
+				{
+					id: "39B5584C7C1F54B9"
+					type: "item"
+					item: "productivebees:breeding_chamber"
+				}
+				{
+					id: "6F86C7F13DF4571C"
+					type: "item"
+					item: "productivebees:incubator"
+				}
+			]
+			rewards: [
+				{
+					id: "4D2AA74178134DDA"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 4
+				}
+				{
+					id: "06AA3831C154DC13"
+					type: "xp"
+					xp: 260
+				}
+			]
+		}
+	]
+}

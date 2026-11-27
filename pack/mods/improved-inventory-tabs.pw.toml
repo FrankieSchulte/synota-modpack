@@ -1,0 +1,13 @@
+name = "Improved Inventory Tabs"
+filename = "improved-inventory-tabs-forge-1.20.1-1.5.0.jar"
+side = "client"
+
+[download]
+hash-format = "sha1"
+hash = "272d1ecdfb76635d1584e39a4ed8c824318fe721"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8888311
+project-id = 1675769

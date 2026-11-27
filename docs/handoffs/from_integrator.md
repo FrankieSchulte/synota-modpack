@@ -1,4 +1,29 @@
-# Integration Wave 3 Report & Wave 4 Queue (`main` · `0.6.0-wave3`)
+# Integration Wave 4 Report (`main` · `0.7.0-wave4`)
+
+> **Pack Version:** `0.7.0-wave4` (`198` CurseForge mods + `2` local mods `synota_core` & `synota_oracle` = **`200` JARs, `218` provided modIds**)
+> **Audit Status:** `scripts/validate_pack.py` PASSED · `scripts/audit_jars.py` PASSED (`0` missing mandatory dependencies & `0` exact version pin mismatches — upgraded `audit_jars.py` to also scan `META-INF/jars/*.jar` for `blur-forge`'s bundled `satin`!) · `dist/scrubnub-synota-suite.zip` exported.
+>
+> **Wave 4 Integration Summary (All 6 Branches Merged With 0 Code Conflicts):**
+> 1. **Agent 1 (`synota_core`):** Even-width `6×6` Silver & `6×8` Platinum coins, `empty_coin_slot.png` coin silhouette, Terramity-style art overhaul for all 23 `synota:*` items, live in-wallet 100:1 auto-condensing + pickup-only loose condensing, injected `WalletScreen` **Auto Pick-Up** toggle & **Break Down** (lossless 100:1 split) buttons, Pause & Inventory HUD clearance (no more FTB Library or Pause button clipping!), and Phase 4 Mekanism tags.
+> 2. **Agent 2 (`quests-and-gating`):** Removed `PlayerEvents.inventoryChanged` coin auto-convert (so players can hold >100 coins in inventory), wired full Mekanism 10.4.16 Tech IV gating & quests, and overhauled the Questbook into **15 chapters across 4 sidebar groups** (`Guild Handbook`, 6 Progression chapters, 5 Side Guides, 3 split Market tabs — 290 quests/trades with clean prose).
+> 3. **Agent 3 (`skills-and-economy`):** Activated Mekanism & Phase 4 Boss Trophy Shipping Bin trades, Tier 5 Bountiful Decree (`frontier_convergence`), `#synota:biome_tier_0..4` biome tags, and Lightman's Currency loot overrides (`06_loot_balance.js` overhaul).
+> 4. **Agent 4 (`mod-integration`):** Lightman's Currency coin/pile/block cleanup (kept our 4 canonical coins, hid 34 unused coins/piles/blocks, disabled Coin Mint & native coin loot, simplified coin tooltips to `"Worth 100 ___ coins"`), silenced `Streams Reflowing` first-join chat (`welcomeMessage=false`), added **`FTB XMod Compat`** (fixing Smart Filter tag quests!), added **19 expansion mods** (`Blood Magic`, `Ars Elemental`, `Hexerei`, `Deep Aether`, `The Aether: Redux`, `Deeper and Darker`, `YUNG's Better End Island`, `End's Delight`, `CTOV`, `Dungeons and Taverns`, `Supplementaries`, `Chipped`, `Nature's Compass`, `Explorer's Compass` + libs), and added hybrid biome-tier bonus ores + tier-gated Skarrier/Terramity mob spawn overrides! *(Note: `synota-wt-mods` was NOT fast-forwarded yet because Agent 4 was still finishing mob tier reorganization — merge Agent 4's follow-up commit when ready.)*
+> 5. **Agent 5 (`visuals-and-perf`):** Hid Lightman's bottom-left wallet HUD (`lightmanscurrency-client.txt`), replaced `Better Clouds` with **`ATMOSPHERICS`** (`261`-biome `Synota Frontier` preset + `embeddium-mixins.properties`), added **`Undertale Death Screen`**, **`Improved Inventory Tabs`** (verified `FakeLevel`-free!), **`Wakes Reforged`**, **`[ETF]` + `[EMF]` + `Fresh Animations`**, **`Visuality: Reforged`**, **`Explosive Enhancement` (`1.1.0-client`)**, and **`Blur (Forge)`**; updated `weatherglass.properties` & `entityculling.json`; pinned `key_key.atmospherics.open:key.keyboard.unknown` during integration so `B` stays cleanly owned by Sophisticated Backpacks.
+> 6. **Agent 6 (`synota_oracle`):** Added OP-only in-chat live testing commands (**`/oracle setkey <key>`**, **`/oracle clearkey`**, **`/oracle setmodel`**, **`/oracle seturl`**), Mekanism multiblock/Cardboard Box diagnostics, `CuriosInspector`, `RecipeLookupHelper`, entity/boss raycasting, and updated `oracle-service/` RAG indexer (209 files → 534 chunks, 10/10 tests).
+>
+> **All 5 Stability Hotfixes Preserved Intact:** `badoptimizations.txt` (`enable_entity_flag_caching: false`, `enable_sky_angle_caching_in_worldrenderer: false`, `enable_sky_color_caching: false`), `DistantHorizons.toml` (`_version = 5`, `DISABLED`), `embeddium-options.json` (`use_advanced_staging_buffers: false`), `embeddium-mixins.properties` (`clouds=false`), `fml.toml` (`earlyWindowControl = false`).
+>
+> ---
+>
+> ## Next Wave / Pre-Release Hardening Queue (Wave 5)
+> - **Agent 4 (`feat/mod-integration`):** Finish mob tier reorganization; evaluate Agent 5's worldgen handoff (`from_visuals_perf.md` §3: tuned `tectonic.json` + `Oh The Biomes We've Gone` + `Geophilic` + `Terraphilic`) and double-check `key_key.atmospherics.open` + `Improved Inventory Tabs` keybind.
+> - **Agent 5 (`feat/visuals-and-perf`):** Append `chipped,deeperdarker,hexerei,supplementaries` to `pack/config/weatherglass.properties` `glass_mods_auto` and add `deep_aether:eots_*`, `deeperdarker:{stalker,shriek_worm,shattered}`, `bloodmagic:altar`, `hexerei:mixing_cauldron` to `pack/config/entityculling.json` (per `from_mod_integration.md` §19).
+> - **Agents 1, 2, 3, 6:** Integrate Agent 4's Wave 4b expansion mods (`Blood Magic`, `Ars Elemental`, `Hexerei`, `Deep Aether`, `Aether Redux`, `Deeper & Darker`, `End's Delight`) into AStages gating, Questbook side guides, Shipping Bin trades, `synota_core` tags/discovery banners, and `oracle-service` index (picking up Agent 2's 8 new Questbook chapter files!).
+> - **Main / Integrator:** Run headless dedicated Forge 1.20.1 server boot test + `scripts/export_server.sh` for Proxmox/Pelican deployment!
+
+---
+
+## Integration Wave 3 Historical Reference (`0.6.0-wave3`)
 
 > **Pack Version:** `0.6.0-wave3` (`171` CurseForge mods + `2` local mods `synota_core` & `synota_oracle` = `173` JARs, `186` provided modIds)
 > **Audit Status:** `scripts/validate_pack.py` PASSED · `scripts/audit_jars.py` PASSED (`0` missing mandatory dependencies & `0` exact version pin mismatches!) · `dist/scrubnub-synota-suite.zip` exported.

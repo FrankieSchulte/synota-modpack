@@ -11,7 +11,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 import java.util.Optional;
 
 public final class SynotaNetwork {
-    private static final String PROTOCOL_VERSION = "2";
+    private static final String PROTOCOL_VERSION = "3";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             ResourceLocation.fromNamespaceAndPath(SynotaCore.MOD_ID, "main"),
             () -> PROTOCOL_VERSION,
@@ -56,9 +56,29 @@ public final class SynotaNetwork {
                 SyncCoinBalancePacket::handle,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT)
         );
+        CHANNEL.registerMessage(
+                nextId++,
+                SyncWalletUiPacket.class,
+                SyncWalletUiPacket::encode,
+                SyncWalletUiPacket::decode,
+                SyncWalletUiPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT)
+        );
+        CHANNEL.registerMessage(
+                nextId++,
+                WalletActionPacket.class,
+                WalletActionPacket::encode,
+                WalletActionPacket::decode,
+                WalletActionPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_SERVER)
+        );
     }
 
     public static void sendToPlayer(ServerPlayer player, Object packet) {
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), packet);
+    }
+
+    public static void sendToServer(Object packet) {
+        CHANNEL.sendToServer(packet);
     }
 }

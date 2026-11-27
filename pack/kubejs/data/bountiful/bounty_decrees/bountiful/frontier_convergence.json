@@ -1,0 +1,10 @@
+{
+  "canSpawn": false,
+  "canReveal": true,
+  "objectives": [
+    "synota_t5_objs"
+  ],
+  "rewards": [
+    "synota_t5_rews"
+  ]
+}

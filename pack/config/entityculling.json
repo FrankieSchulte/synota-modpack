@@ -13,7 +13,12 @@
     "botania:mana_pool",
     "malum:spirit_altar",
     "occultism:golden_sacrificial_bowl",
-    "forbidden_arcanus:hephaestus_forge"
+    "forbidden_arcanus:hephaestus_forge",
+    "mekanism:digital_miner",
+    "mekanism:sps_casing",
+    "mekanismgenerators:fission_reactor_casing",
+    "mekanismgenerators:fusion_reactor_controller",
+    "mekanismgenerators:turbine_casing"
   ],
   "entityWhitelist": [
     "minecraft:ender_dragon",

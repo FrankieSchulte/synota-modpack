@@ -1,0 +1,692 @@
+{
+	id: "4D72A8C19E36B504"
+	group: "3B8D4F129C60A7E5"
+	order_index: 1
+	filename: "side_homestead_and_utilities"
+	title: "Homestead, Storage \\& Utilities"
+	icon: "sophisticatedstorage:controller"
+	default_quest_shape: "rsquare"
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "53C2C99DB1961D5F"
+			title: "Sophisticated Backpacks"
+			subtitle: "Craft a wearable backpack for mining and dungeon runs"
+			x: 0.0d
+			y: 0.0d
+			shape: "hexagon"
+			size: 1.20d
+			icon: "sophisticatedbackpacks:backpack"
+			description: [
+				"Carry far more loot without cluttering your main inventory.",
+				"",
+				"1. Craft a Backpack (String, Leather, and a Chest) and equip it in the Curios Back slot.",
+				"",
+				"2. Open your worn backpack anytime using the Sophisticated Backpacks action in Controls, and upgrade its tier (Iron, Gold, Diamond, Netherite) in a crafting grid as you advance."
+			]
+			tasks: [
+				{
+					id: "46E9E71D4702B7AA"
+					type: "item"
+					item: "sophisticatedbackpacks:backpack"
+				}
+			]
+			rewards: [
+				{
+					id: "027D4165D3476DBF"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 2
+				}
+				{
+					id: "15D4D8B74C4EDFE8"
+					type: "xp"
+					xp: 50
+				}
+			]
+		}
+		{
+			id: "3E72D8C887A40FFC"
+			title: "Backpack Upgrades"
+			subtitle: "Add Pickup, Magnet, Feeding, and Stack Upgrades"
+			x: 2.2d
+			y: 0.0d
+			shape: "rsquare"
+			icon: "sophisticatedbackpacks:pickup_upgrade"
+			dependencies: ["53C2C99DB1961D5F"]
+			description: [
+				"Upgrades turn a backpack into an active expedition utility kit.",
+				"",
+				"1. Craft a Pickup Upgrade and drop it into an upgrade slot on the right side of your backpack screen.",
+				"",
+				"2. Click the upgrade tab to configure allow or block filters. Later, explore Magnet, Feeding, Compacting, Void, and Stack Upgrades in JEI."
+			]
+			tasks: [
+				{
+					id: "3C8CF087656E4C3E"
+					type: "item"
+					item: "sophisticatedbackpacks:pickup_upgrade"
+				}
+			]
+			rewards: [
+				{
+					id: "364DCF8FB8CB77E8"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 5
+				}
+				{
+					id: "198466B23F542CD3"
+					type: "xp"
+					xp: 80
+				}
+			]
+		}
+		{
+			id: "1D782A1DF4F81CC2"
+			title: "Sophisticated Storage Network"
+			subtitle: "Upgrade chests in place and link them with a Controller"
+			x: 4.4d
+			y: 0.0d
+			shape: "rsquare"
+			icon: "sophisticatedstorage:controller"
+			dependencies: ["3E72D8C887A40FFC"]
+			description: [
+				"Organize your Tier 1-2 base storage cleanly before Digital Storage arrives in Tier 3.",
+				"",
+				"1. Apply a Basic Tier Upgrade directly onto any vanilla Chest or Barrel to convert it into a Sophisticated container with upgrade slots.",
+				"",
+				"2. Place a Storage Controller touching your wall of Sophisticated chests or barrels. Every connected container within 15 blocks links into one unified drop-off point (and later connects to Refined Storage via an External Storage bus)."
+			]
+			tasks: [
+				{
+					id: "34F92A6377474BE1"
+					type: "item"
+					item: "sophisticatedstorage:basic_tier_upgrade"
+				}
+				{
+					id: "46C9F21D91A4A0A9"
+					type: "item"
+					item: "sophisticatedstorage:controller"
+				}
+			]
+			rewards: [
+				{
+					id: "6F11EBE4B11F9ACC"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 8
+				}
+				{
+					id: "562D5A2C2A99BD16"
+					type: "xp"
+					xp: 95
+				}
+			]
+		}
+		{
+			id: "670D9D5CECC09405"
+			title: "Tier 2: Ars Storage Lectern"
+			subtitle: "Magical searchable storage powered by Bookwyrms"
+			x: 6.6d
+			y: 0.0d
+			shape: "rsquare"
+			icon: "ars_nouveau:storage_lectern"
+			dependencies: ["1D782A1DF4F81CC2"]
+			description: [
+				"Magic specialists can build a searchable crafting-storage network as early as Tier 2.",
+				"",
+				"1. Craft a Storage Lectern and bind nearby chests or a Sophisticated Storage Controller to it with a Dominion Wand.",
+				"",
+				"2. Summon a Bookwyrm on the Lectern to search and craft across all linked inventories from one screen."
+			]
+			tasks: [
+				{
+					id: "2260C24B222615CD"
+					type: "gamestage"
+					stage: "tier_2_sky_and_steel"
+					title: "Requires Tier 2: Sky \\& Steel"
+					icon: "synota:frontier_boss_trophy"
+				}
+				{
+					id: "361F9623852F9342"
+					type: "item"
+					item: "ars_nouveau:storage_lectern"
+				}
+			]
+			rewards: [
+				{
+					id: "407D90F88F6B2E1E"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 30
+				}
+				{
+					id: "2174BC5BBB8D1CD5"
+					type: "xp"
+					xp: 160
+				}
+			]
+		}
+		{
+			id: "0C71825AABB3EC06"
+			title: "Tier 1: Waystones Fast Travel"
+			subtitle: "Link bases, villages, and dimensional outposts"
+			x: 8.8d
+			y: 0.0d
+			shape: "rsquare"
+			icon: "waystones:waystone"
+			dependencies: ["53C2C99DB1961D5F"]
+			description: [
+				"Connect your team's homestead, Aether portal, and distant boss hunting camps.",
+				"",
+				"1. Discover Waystones in villages, craft one once Iron unlocks, or buy a Waystone Permit in Market: Essentials \\& Decrees.",
+				"",
+				"2. Interact with each Waystone to activate it, and craft a Warp Stone to teleport back to any activated Waystone on a cooldown."
+			]
+			tasks: [
+				{
+					id: "45937FC46DEA2BB7"
+					type: "gamestage"
+					stage: "tier_1_frontier"
+					title: "Requires Tier 1: The Frontier"
+					icon: "synota:guild_initiation_seal"
+				}
+				{
+					id: "224877D4732EF475"
+					type: "item"
+					item: "waystones:waystone"
+				}
+				{
+					id: "385C6C4CA45E2C8D"
+					type: "item"
+					item: "waystones:warp_stone"
+				}
+			]
+			rewards: [
+				{
+					id: "084955350CD6BE3E"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 10
+				}
+				{
+					id: "7E02F5928B35C193"
+					type: "xp"
+					xp: 95
+				}
+			]
+		}
+		{
+			id: "50FEE19075149BEB"
+			title: "Serene Seasons Calendar"
+			subtitle: "Track spring, summer, autumn, and winter skies"
+			x: 11.0d
+			y: 0.0d
+			shape: "rsquare"
+			icon: "sereneseasons:calendar"
+			dependencies: ["0C71825AABB3EC06"]
+			description: [
+				"Serene Seasons cycles foliage colors, weather, and snowfall smoothly across the year.",
+				"",
+				"1. Craft a Season Calendar (or hang a Season Sensor for redstone automation) to check the current sub-season.",
+				"",
+				"2. Crop fertility restrictions are disabled in this pack, so all crops grow reliably year-round while you enjoy seasonal atmosphere."
+			]
+			tasks: [
+				{
+					id: "00967D40801F2435"
+					type: "item"
+					item: "sereneseasons:calendar"
+				}
+			]
+			rewards: [
+				{
+					id: "4D2B0CEA0B7DD883"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 4
+				}
+				{
+					id: "370A8408DDA8989E"
+					type: "xp"
+					xp: 60
+				}
+			]
+		}
+		{
+			id: "42AA98BE9597FAF6"
+			title: "Tier 2: Pipez Logistics \\& Filtering"
+			subtitle: "Route items, fluids, and RF with upgradable pipes"
+			x: 0.0d
+			y: 2.4d
+			shape: "rsquare"
+			icon: "pipez:item_pipe"
+			dependencies: ["1D782A1DF4F81CC2"]
+			description: [
+				"Pipez offers simple, high-speed item, fluid, and energy routing between machines and chests.",
+				"",
+				"1. Craft Item Pipes or Energy Pipes and connect your machines and storage.",
+				"",
+				"2. Shift-use a Pipez Wrench on the side pulling items or RF out to switch that end into Extract mode.",
+				"",
+				"3. Insert a Basic or Improved Pipe Upgrade into the extract connector to raise transfer speed and configure whitelist or blacklist filters."
+			]
+			tasks: [
+				{
+					id: "128A691A618D14B8"
+					type: "gamestage"
+					stage: "tier_2_sky_and_steel"
+					title: "Requires Tier 2: Sky \\& Steel"
+					icon: "synota:frontier_boss_trophy"
+				}
+				{
+					id: "42D7765256186960"
+					type: "item"
+					item: "pipez:item_pipe"
+					count: 8L
+				}
+				{
+					id: "1CE7E1FB220CABB7"
+					type: "item"
+					item: "pipez:energy_pipe"
+					count: 8L
+				}
+				{
+					id: "10DCF2B995A240B6"
+					type: "item"
+					item: "pipez:basic_upgrade"
+				}
+				{
+					id: "3B5E0039E46C2584"
+					type: "item"
+					item: "pipez:improved_upgrade"
+				}
+			]
+			rewards: [
+				{
+					id: "459707CDCD6F2F28"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 25
+				}
+				{
+					id: "5541843F54BDCA15"
+					type: "xp"
+					xp: 150
+				}
+			]
+		}
+		{
+			id: "00A40ED105DBD880"
+			title: "Tier 3: LaserIO Wireless Routing"
+			subtitle: "Route items, fluids, energy, and redstone over laser nodes"
+			x: 2.2d
+			y: 2.4d
+			shape: "rsquare"
+			icon: "laserio:laser_node"
+			dependencies: ["42AA98BE9597FAF6"]
+			description: [
+				"LaserIO excels at compact, multi-channel automation without spaghetti piping.",
+				"",
+				"1. Place Laser Nodes next to machines or chests and link nodes up to 8 blocks apart using a Laser Wrench (or use Advanced Laser Connectors across long distances).",
+				"",
+				"2. Insert Item, Fluid, Energy, or Redstone Cards into each side face, set Insert/Extract channels, and slot Node or Card Overclockers for instant stack transfer."
+			]
+			tasks: [
+				{
+					id: "4875FD98E30B5189"
+					type: "gamestage"
+					stage: "tier_3_scorched_depths"
+					title: "Requires Tier 3: Scorched Depths"
+					icon: "synota:sun_spirit_trophy"
+				}
+				{
+					id: "00F34E2851F554FF"
+					type: "item"
+					item: "laserio:laser_wrench"
+				}
+				{
+					id: "25E9BCC4FFC75521"
+					type: "item"
+					item: "laserio:laser_node"
+					count: 2L
+				}
+				{
+					id: "589DAF0A3F9D99C6"
+					type: "item"
+					item: "laserio:card_item"
+					count: 2L
+				}
+				{
+					id: "5B6A3CC84DD00EB0"
+					type: "item"
+					item: "laserio:overclocker_node"
+				}
+			]
+			rewards: [
+				{
+					id: "4919239BC9586890"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "6635FE0F85B49CEA"
+					type: "xp"
+					xp: 220
+				}
+			]
+		}
+		{
+			id: "7268CEC21B281C9A"
+			title: "Tier 2: Mob Grinding Utils Farm"
+			subtitle: "Automate mob drops and XP with Dreadful Dirt and Mashers"
+			x: 4.4d
+			y: 2.4d
+			shape: "rsquare"
+			icon: "mob_grinding_utils:saw"
+			dependencies: ["42AA98BE9597FAF6"]
+			description: [
+				"Build a compact, controllable mob farm for drops and XP.",
+				"",
+				"1. Craft a Mob Fan to push mobs, a Mob Masher (upgradeable with Looting, Sharpness, and Beheading) to harvest them, and an Absorption Hopper to vacuum drops and XP automatically.",
+				"",
+				"2. Use Rotten Egg on Dirt inside a dark room to create Dreadful Dirt for rapid hostile spawns (turn off spawns anytime with a redstone lamp).",
+				"",
+				"3. Bonus trick: swab a mob with a Mob Swab -> craft GM Chicken Feed -> feed a chicken to obtain that mob's Spawn Egg (bosses remain protected)."
+			]
+			tasks: [
+				{
+					id: "580AFEF4C186C272"
+					type: "gamestage"
+					stage: "tier_2_sky_and_steel"
+					title: "Requires Tier 2: Sky \\& Steel"
+					icon: "synota:frontier_boss_trophy"
+				}
+				{
+					id: "1823881450F6A3BE"
+					type: "item"
+					item: "mob_grinding_utils:dreadful_dirt"
+					count: 4L
+				}
+				{
+					id: "10841EAFDFEE110D"
+					type: "item"
+					item: "mob_grinding_utils:saw"
+				}
+				{
+					id: "621F6EE399008ECB"
+					type: "item"
+					item: "mob_grinding_utils:absorption_hopper"
+				}
+				{
+					id: "1ED4B35A3C5271B4"
+					type: "item"
+					item: "mob_grinding_utils:mob_swab"
+				}
+			]
+			rewards: [
+				{
+					id: "2504662EA8B71476"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 35
+				}
+				{
+					id: "427D989BA7648BBE"
+					type: "xp"
+					xp: 175
+				}
+			]
+		}
+		{
+			id: "1CF8534B36E62B9B"
+			title: "Tier 3: Ender IO Powered Spawner"
+			subtitle: "Capture a mob soul and spin up an RF spawner"
+			x: 6.6d
+			y: 2.4d
+			shape: "rsquare"
+			icon: "enderio:powered_spawner"
+			dependencies: ["7268CEC21B281C9A"]
+			description: [
+				"Create targeted RF-powered spawners for specific non-boss mobs.",
+				"",
+				"1. Capture a mob inside an Empty Soul Vial (bosses are blacklisted).",
+				"",
+				"2. Combine the filled Soul Vial with a Broken Spawner inside a Soul Binder (powered by RF and XP), then craft it into a Powered Spawner.",
+				"",
+				"3. Supply RF and a Capacitor to spawn that mob on demand."
+			]
+			tasks: [
+				{
+					id: "5A2DE5B2E4D0615E"
+					type: "gamestage"
+					stage: "tier_3_scorched_depths"
+					title: "Requires Tier 3: Scorched Depths"
+					icon: "synota:sun_spirit_trophy"
+				}
+				{
+					id: "096A7700898B9BD2"
+					type: "item"
+					item: "enderio:empty_soul_vial"
+				}
+				{
+					id: "3638378D356FA75B"
+					type: "item"
+					item: "enderio:soul_binder"
+				}
+				{
+					id: "2DE72168ACC89E6C"
+					type: "item"
+					item: "enderio:powered_spawner"
+				}
+			]
+			rewards: [
+				{
+					id: "2178454FF743DA66"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "503F1FE2E17844D1"
+					type: "xp"
+					xp: 240
+				}
+			]
+		}
+		{
+			id: "66B903AF703CDE36"
+			title: "Tier 3: Hostile Neural Networks"
+			subtitle: "Simulate mob loot cleanly with zero live entities"
+			x: 8.8d
+			y: 2.4d
+			shape: "rsquare"
+			icon: "hostilenetworks:sim_chamber"
+			dependencies: ["1CF8534B36E62B9B"]
+			description: [
+				"Hostile Neural Networks turns RF and Prediction Matrices into Blaze Rods, Ender Pearls, Ghast Tears, and Wither Skulls with zero lag.",
+				"",
+				"1. Craft a Deep Learner and bind a Blank Data Model to a mob type by using it on that mob, then defeat a few with the Deep Learner in your inventory until it reaches Basic tier.",
+				"",
+				"2. Insert the trained Data Model plus Prediction Matrices into a powered Simulation Chamber to produce Generalized Predictions and Mob Predictions.",
+				"",
+				"3. Feed Mob Predictions into a Loot Fabricator and select your desired output drop."
+			]
+			tasks: [
+				{
+					id: "52EE13390088C77C"
+					type: "gamestage"
+					stage: "tier_3_scorched_depths"
+					title: "Requires Tier 3: Scorched Depths"
+					icon: "synota:sun_spirit_trophy"
+				}
+				{
+					id: "692898EB0F566105"
+					type: "item"
+					item: "hostilenetworks:deep_learner"
+				}
+				{
+					id: "7F2501178CA8C0A0"
+					type: "item"
+					item: "hostilenetworks:sim_chamber"
+				}
+				{
+					id: "2F0212A9EB1BE0CF"
+					type: "item"
+					item: "hostilenetworks:loot_fabricator"
+				}
+			]
+			rewards: [
+				{
+					id: "7B4C6DE91C49F30D"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 4
+				}
+				{
+					id: "197E1CABE473FA38"
+					type: "xp"
+					xp: 260
+				}
+			]
+		}
+		{
+			id: "41DA44E8F33D3B40"
+			title: "Tier 3: IF Mob Crusher \\& Ore Laser"
+			subtitle: "Harvest Essence and mine renewable ores from bedrock"
+			x: 11.0d
+			y: 2.4d
+			shape: "rsquare"
+			icon: "industrialforegoing:ore_laser_base"
+			dependencies: ["66B903AF703CDE36"]
+			description: [
+				"Pair Industrial Foregoing's Mob Crusher with an automated Ore Laser array.",
+				"",
+				"1. Place a Mob Crusher with a Range Addon to harvest mobs in front of it, collecting loot and Liquid Essence (useful for Enchantment Applicators and Extractors).",
+				"",
+				"2. Place an Ore Laser Base surrounded by up to 4 powered Laser Drills (slot a colored Laser Lens matching the ore you want — check JEI) to generate infinite ores passively."
+			]
+			tasks: [
+				{
+					id: "4A2D1C76B9223833"
+					type: "gamestage"
+					stage: "tier_3_scorched_depths"
+					title: "Requires Tier 3: Scorched Depths"
+					icon: "synota:sun_spirit_trophy"
+				}
+				{
+					id: "58CCD2BF371C5657"
+					type: "item"
+					item: "industrialforegoing:mob_crusher"
+				}
+				{
+					id: "4E3E43A4BE9A2A6E"
+					type: "item"
+					item: "industrialforegoing:ore_laser_base"
+				}
+				{
+					id: "198C723319660719"
+					type: "item"
+					item: "industrialforegoing:laser_drill"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "7E147D7739C9DC9E"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 4
+				}
+				{
+					id: "26D72E7F052D9EEA"
+					type: "xp"
+					xp: 260
+				}
+			]
+		}
+		{
+			id: "71CA030F323F1544"
+			title: "Lightman's Banking \\& Player Shops"
+			subtitle: "Deposit savings in an ATM and open a Vending Machine"
+			x: 0.0d
+			y: 4.8d
+			shape: "rsquare"
+			icon: "lightmanscurrency:vending_machine"
+			dependencies: ["53C2C99DB1961D5F"]
+			description: [
+				"Keep your coins safe from Death Stakes and trade crafted goods with friends.",
+				"",
+				"1. Place an ATM (craft or buy in Market: Essentials \\& Decrees) to deposit coins into a Personal or Team Bank Account.",
+				"",
+				"2. Place a Vending Machine to sell alloys, spells, or meals to teammates even while offline. Open its Storage tab to stock goods, Trades tab to set prices, and link it to your Bank Account.",
+				"",
+				"3. Later, add a Network Upgrade and open a Trading Terminal (or Portable Terminal) to browse server shops from anywhere."
+			]
+			tasks: [
+				{
+					id: "4285C7E307DF361D"
+					type: "item"
+					item: "lightmanscurrency:atm"
+				}
+				{
+					id: "6DD96AC9057FC5F6"
+					type: "item"
+					item: "lightmanscurrency:vending_machine"
+				}
+			]
+			rewards: [
+				{
+					id: "66143ADF48E3FADB"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 6
+				}
+				{
+					id: "0DA92889A65053FD"
+					type: "xp"
+					xp: 90
+				}
+			]
+		}
+		{
+			id: "62ED6E3C87DD07D5"
+			title: "Dusty Decorations: Cozy Homesteads"
+			subtitle: "Browse 487 rustic props, shelves, baskets, and lanterns"
+			x: 2.2d
+			y: 4.8d
+			shape: "rsquare"
+			icon: "minecraft:lantern"
+			dependencies: ["71CA030F323F1544"]
+			description: [
+				"Dusty Decorations adds 487 rustic building blocks and cozy props for taverns, workshops, and cottages.",
+				"",
+				"1. Type @dustydecorations into the JEI search bar to browse barrels, wicker baskets, cushions, awnings, banisters, bookshelves, bookstacks, hanging lanterns, murals, and quoins.",
+				"",
+				"2. Most blocks craft cleanly from everyday wood, clay, wool, and stone right from Tier 0 onward."
+			]
+			tasks: [
+				{
+					id: "1B8CF08BD2D2D5B5"
+					type: "checkmark"
+					title: "Browse @dustydecorations in JEI"
+				}
+			]
+			rewards: [
+				{
+					id: "382B6DF4069BEC36"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 2
+				}
+				{
+					id: "10C660D2E26687BA"
+					type: "xp"
+					xp: 40
+				}
+			]
+		}
+	]
+}

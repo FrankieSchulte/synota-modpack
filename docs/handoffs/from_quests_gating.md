@@ -1,6 +1,23 @@
 # Handoff from Agent 2 — Quests, Bosses & Gating (`feat/quests-and-gating`)
 
 > **Owner:** Agent 2 (Quests, Bosses & Gating)  
+> **Wave 4 Status:** Complete & validated (`python3 scripts/validate_pack.py` PASSED · `170` CurseForge mods + `2` local mods · `9` JS files + `17` SNBT files across `15` chapters & `4` sidebar groups · `290` quests/trades · `1,414` unique positive hex IDs · `32` JAR-verified Epic Fight/WoM skills · `0` `const`/`let` in KubeJS · `0` coordinate overlaps / dangling deps / unescaped `& ` / prose lint issues).
+> - **P0 Handoff for Agent 4 (`FTB XMod Compat` Missing!):** Playtesting revealed that Smart Filter tasks (`First Gourmet Meal & Food Diversity` in `tier_0_homestead.snbt` using `ftbfiltersystem:item_tag(synota:hearty_meals)`) reject valid meals like `farmersdelight:beef_stew` and instead accept a literal `ftbfiltersystem:smart_filter` item. Root cause: `ftb-quests-forge` (`2001.4.22`) and `ftb-filter-system` (`20.0.1`) are installed, **but `FTB XMod Compat` (`ftb-xmod-compat`, Forge 1.20.1, `side = "both"`) is missing from `pack/mods/`**. In 1.20.1, `FTB XMod Compat` provides the required bridge between FTB Quests and FTB Filter System (as well as KubeJS stages & JEI). See §3A below for the copy-paste P0 handoff!
+> - **Questbook Structural Overhaul & Readability Pass:**
+>   - Reorganized `pack/config/ftbquests/quests/chapter_groups.snbt` into **4 clean sidebar groups** across **15 chapters**:
+>     1. **Getting Started:** `guild_handbook.snbt` (8 quick-reference cards covering progression, Controls categories, 4-tab Skill Trees, 100:1 currency/wallets, Death Stakes, FTB Teams/Claims/Catch-Up, Synota Oracle, and sidebar navigation).
+>     2. **Progression Chapters:** Core-focused, expanded `tier_0_homestead.snbt` (7), `tier_1_frontier.snbt` (15), `tier_2_sky_and_steel.snbt` (19), `tier_3_scorched_depths.snbt` (20 — expanded step-by-step Ender IO, Industrial Foregoing, Occultism, Malum & Hephaestus Forge), `tier_4_void_mastery.snbt` (26 — full Mekanism 10.4.16 + Gaia/Hephaestus/Marid + 6 Cataclysm Guardians), and `tier_5_magitech_convergence.snbt` (7).
+>     3. **Side Guides & Expeditions (5 New Dedicated Tabs):** `side_culinary_and_ranching.snbt` (16 — Farmer's Delight, Hands-On Delight, Spice of Life, Aether Delight, My Nether's Delight, Naturalist, Animal Weights, Domestication Innovation, Thermal Cultivation, Productive Bees), `side_homestead_and_utilities.snbt` (14 — Sophisticated Backpacks/Storage, Ars Lectern, Waystones, Serene Seasons, Pipez, LaserIO, Mob Grinding Utils, Ender IO Spawners, HNN, IF Crusher/Ore Laser, Lightman's Commerce, Dusty Decorations), `side_combat_and_relics.snbt` (10 — Epic Fight, WoM, Iron's Spells upgrades, Curios, Relics, Artifacts, Botania Baubles, Enigmatic Legacy), `side_terramity_and_skarrier.snbt` (12 — full Tier 2→5 Terramity & Tier 2→4 Skarrier arcs), and `side_boss_bestiary.snbt` (15 — complete boss wall with locate/summon steps & combat tips, zero duplicate boss drops).
+>     4. **Frontier Guild Economy (Split Into 3 Tidy Tabs — All 121 Approved Trades Preserved Verbatim):** `frontier_guild_market.snbt` (`Market: Essentials & Decrees`, 23 trades), `market_combat_manuals.snbt` (`Market: Combat Manuals`, 32 trades), and `market_materials_and_trackers.snbt` (`Market: Materials & Trackers`, 66 trades).
+>   - **Prose & UX Polish Across All 290 Quests:** Removed `"Play-by-Play ...:"` boilerplate lead-ins, eliminated exclamation marks and shouting ALL-CAPS, added blank lines between numbered steps and paragraphs, and replaced hardcoded keyboard letters with Controls-menu action/category names so player keybind customizations never go stale.
+>   - **Note for Agent 6 (`feat/synota-oracle`):** Re-index `pack/config/ftbquests/quests/chapters/*.snbt` after merge to pick up the 8 new chapter files (`guild_handbook`, 5 `side_*` tabs, and 2 split `market_*` tabs).
+> - **P0 Coin Inventory Fix (For Agent 1):** Removed `SYNOTA_COIN_CHAIN`, `synotaAutoConvertCoins`, `_synotaCoinLock`, and all 3 `PlayerEvents.inventoryChanged('lightmanscurrency:coin_*')` hooks from `pack/kubejs/server_scripts/01_welcome_and_stages.js` so players can freely break down coins and hold >100 coins of any tier in their main inventory (`synota_core`'s `WalletCoinCondenser` is now the sole 100:1 auto-condenser on ground pickup and wallet deposit).
+> - **Mekanism 10.4.16 Complete Gating (For Agents 4 & 6):** Audited & expanded Mekanism gating cleanly with zero item/armor overlaps in `02d_gating_tier4_5.js` (core machines/logistics/generators/reactors, MekaSuit/Jetpack/Free Runners/HDPE Elytra, and `mekanismtools:{osmium,refined_obsidian,refined_glowstone}_*`), plus tiered earlier `mekanismtools` cleanly across `02_astages_gating.js` (T1: `iron_paxel`, `lapis_lazuli_*`, `bronze_*`), `02b_gating_tier2.js` (T2: `diamond_paxel`, `steel_*`), and `02c_gating_tier3.js` (T3: `netherite_paxel`).
+
+---
+
+## Wave 3 Historical Summary
+
 > **Wave 3 Status:** Complete & validated (`python3 scripts/validate_pack.py` PASSED · `167` CurseForge mods + `2` local mods · `9` SNBT files · `1,004` unique hex IDs · `35` JAR-verified Epic Fight/WoM skill IDs · `0` `const`/`let` in KubeJS · `0` coordinate overlaps / dangling deps).
 > - **P0 Playtest Fix:** Silenced `⚠ Warning: stage tier_0_homestead not recognized!` on first join in `01_welcome_and_stages.js` (tracks `tier_0_homestead` on KubeJS `player.stages` + unified `global.synotaHasStage` helper without calling `AStages.addStageToPlayer` on the zero-restriction starting stage).
 > - **Wave 2 Mod Gating:** Disguised all **18 Terramity ores** & all **8 Skarrier Mobs deep ores**, and soft-loot gated Terramity firearms, bombs (`antimatter_bomb`, `black_hole_bomb`), `slot_machine`, `warp_whistle`, `ocarina_of_power`, alloy/boss gear, Skarrier Mobs gear (`resisteel`, `semi_living_flesh`, `deep_alloy`, `decayerite`, `invulnerite`, `tyrant_armor`, totems), Cataclysm Tier 3–4 boss gear, extra Aether Neptune/Phoenix sets, and Forbidden & Arcanus Draco Arcanus/Mortem/Tyr sets across `02b_gating_tier2.js`, `02c_gating_tier3.js`, and `02d_gating_tier4_5.js` (plus auto-activating Mekanism Tier 4 hooks!).
@@ -36,7 +53,16 @@ All 5 reserved Phase 4 items from `docs/PROGRESSION_CONTRACT.md` are now registe
 
 ---
 
-## 3. For Agent 4 (`feat/mod-integration`) — Phase 4 Proof & Convergence Recipes Needed
+## 3. For Agent 4 (`feat/mod-integration`) — P0 `FTB XMod Compat` Addition & Phase 4 Recipes
+
+### A. P0 Playtest Bug Fix — Install `FTB XMod Compat` (`ftb-xmod-compat`, Forge 1.20.1)
+- **Symptom:** Multi-option tag quests using `ftbfiltersystem:smart_filter` (such as `First Gourmet Meal & Food Diversity` in `tier_0_homestead.snbt` matching `ftbfiltersystem:item_tag(synota:hearty_meals)`) cannot accept matching items like `farmersdelight:beef_stew`, and instead require submitting a literal `ftbfiltersystem:smart_filter` item.
+- **Root Cause:** `pack/mods/` currently has `ftb-quests-forge-2001.4.22.jar` and `ftb-filter-system-forge-20.0.1.jar`, but is missing **`FTB XMod Compat`** (`ftb-xmod-compat`, CurseForge project `889915`, `side = "both"`, Forge 1.20.1). In Minecraft 1.20.1, FTB Quests delegates its `FTB Filter System`, `KubeJS` stages, and `JEI` integration bridges to `FTB XMod Compat`.
+- **Action Required:**
+  1. Add `ftb-xmod-compat` (1.20.1 Forge matching `ftb-quests-forge 2001.4.22` & `ftb-filter-system 20.0.1`, `side = "both"`) to `pack/mods/` via `packwiz cf add` (check `audit_jars.py` for zero dependency mismatches and zero new keybind conflicts).
+  2. No SNBT changes needed once added — `tier_0_homestead.snbt` already uses the exact 1.20.1 Smart Filter SNBT format (`tag: { "ftbfiltersystem:filter": "ftbfiltersystem:item_tag(synota:hearty_meals)" }`) and `#synota:hearty_meals` is already registered in `03_recipes_and_unification.js`.
+
+### B. Phase 4 Recipes (Verified Live!)
 
 All Wave 2 P0 Tier 0–2 recipe fixes and Phase 3 Proof recipes landed cleanly — thank you! For Wave 3 / Phase 4 (`03_recipes_and_unification.js`), please add crafting recipes for the 3 newly wired Phase 4 progression crafts:
 
@@ -51,10 +77,9 @@ All Wave 2 P0 Tier 0–2 recipe fixes and Phase 3 Proof recipes landed cleanly �
 
 ---
 
-## 4. For Agent 3 (`feat/skills-and-economy`) — Tier 4–5 Market & Trophy Payout Sync
+## 4. For Agent 3 (`feat/skills-and-economy`) — Tier 3–5 Market & Bountiful Decree Sync (Completed Wave 4)
 
-- **Wave 2 Market Sync Complete:** Applied all adjustments from `from_skills_economy.md` §§2–4 in `frontier_guild_market.snbt` (`aetherdelight:quail_stew` T2 feast at `20 S`, `botania:mana_pearl` x4 at `45 S`, updated T2–T3 cross-branch prices, plus repeatable Tier II & Tier III Bountiful Decree trades with exact `bountiful:decree_data` NBT!).
-- **Provisional Tier 4–5 Market Shelves Added (`frontier_guild_market.snbt` Rows 10–11):**
-  - **Tier 4 (`tier_4_void_mastery`):** `guild_catchup_t4` (`15 G`), Cataclysm T4 Boss Eyes (`void`/`mech`/`abyss`/`desert`/`cursed_eye` = `15 G`, `storm_eye` = `20 G`), WoM Manuals (`ender_step` `25 G`, `soul_protection` `30 G`, `avatar_of_might` `35 G`, `lunar_eclipse` `35 G`), Cross-Branch (`4x end_steel_ingot` `12 G`, `1x machine_frame_supreme` `30 G`, `8x botania:life_essence` `20 G`, `1x dark_nether_star` `40 G`, `4x terramity:void_alloy` `20 G`, `4x skarrier_mobs:tyrant_scale` `20 G`).
-  - **Tier 5 (`tier_5_convergence`):** One-time `Scholarship V` (`2 P` → `2x skill_tome_major`), Apex Combat Manuals (`wom:true_berserk` `1 P`, `epicfight:wrathful_lighting` `1 P`, `wom:time_travel` `2 P`).
-  - Please cross-check these prices against your Wave 3 Tier 4–5 Shipping Bin trades (ensuring ≥ 2.5× anti-arbitrage margin) and add repeat Shipping Bin trade(s) for `synota:void_guardian_trophy` (recommended `25–30 Gold` vs `1 Platinum` first-clear quest reward).
+- **Wave 4 Full Economy Sync Complete:** `frontier_guild_market.snbt` (121 trades across Rows 0–13) now matches `docs/handoffs/from_skills_economy.md` §§2–6 verbatim:
+  - **Tier 3 Additions:** `terramity:hellspec_alloy` (`2 G` for `2x`) & `skarrier_mobs:deep_alloy_ingot` (`2 G` for `4x`).
+  - **Tier 4 (`tier_4_void_mastery`):** `guild_catchup_t4` (`10 G`), `Scholarship IV` (`40 G` → `2x skill_tome_major`), repeatable Tier IV Bounty Decree (`12 G` → `frontier_void_mastery`), Cataclysm Boss Eyes (`void`/`mech`/`abyss`/`desert`/`cursed_eye` = `15 G`, `storm_eye` = `18 G`), all **8 approved Tier 4 Combat Manuals** (`revelation`, `meteor_slam`, `perfect_bulwark`, `dodge_master`, `ender_step`, `true_berserk`, `vampirize`, `soul_protection`), and all **16 approved Tier 4 cross-branch materials** (`end_steel_ingot`, `ingot_osmium`, `ingot_refined_obsidian`, `alloy_atomic`, `pellet_polonium`, `life_essence`, `gaia_ingot`, `stellarite_piece`, `dark_matter`, `dark_nether_star`, `void_alloy`, `exodium_superalloy`, `ascendant_ingot`, `witherite_ingot`, `cursium_ingot`, `void_core`).
+  - **Tier 5 (`tier_5_convergence`):** One-time `Scholarship V` (`1 P` → `3x skill_tome_major`), repeatable Tier V Bounty Decree (`1 P` → `frontier_convergence`), `dimension_card` (`2 P`), `eternal_stella` (`2 P`), `pellet_antimatter` (`2 P`), `2x black_matter` (`1 P`), `antiprism` (`1 P`), all **4 Apex WoM Combat Manuals** (`lunar_eclipse`, `solar_arcano`, `demonic_ascension`, `time_travel`), and post-game `Hall of Fame Prestige Trophy` (`5 P`, gated by `boss_t5_apex_conquered`, `2.5×` safe margin above `2 P` Shipping Bin sell value).

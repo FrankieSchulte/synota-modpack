@@ -13,10 +13,11 @@ key_key.epicfight.dodge:key.keyboard.left.alt
 key_key.epicfight.lock_on:key.keyboard.g
 key_key.epicfight.skill_gui:key.keyboard.j
 
-# Visual UI, Audio & Camera (Oculus, Cinematic Zoom, Presence Footsteps, AFK Cinema)
+# Visual UI, Audio & Camera (Oculus, ATMOSPHERICS, Cinematic Zoom, Presence Footsteps, AFK Cinema)
 key_iris.keybind.toggleShaders:key.keyboard.f8
 key_iris.keybind.reload:key.keyboard.f9
 key_iris.keybind.shaderPackSelection:key.keyboard.f10
+key_key.atmospherics.open:key.keyboard.unknown
 key_key.cinematiczoom.zoom:key.keyboard.right.control
 key_key.presencefootsteps.settings:key.keyboard.unknown
 key_key.absoluteafkcinema.toggle:key.keyboard.unknown

@@ -200,6 +200,16 @@ class HybridRagRetriever:
         if not world_context or not isinstance(world_context, dict):
             return " ".join(parts), exact_ids
 
+        target_entity = world_context.get("target_entity")
+        if isinstance(target_entity, dict):
+            eid = str(target_entity.get("id") or "").strip()
+            ename = str(target_entity.get("name") or "").strip()
+            if eid:
+                parts.append(eid)
+                exact_ids.add(eid.lower())
+            if ename:
+                parts.append(ename)
+
         target = world_context.get("target_block")
         if isinstance(target, dict):
             tid = str(target.get("id") or "").strip()
@@ -224,6 +234,13 @@ class HybridRagRetriever:
                 tier_name = str(prog.get("party_tier_name") or "").strip()
                 if tier_name:
                     parts.append(tier_name)
+            curios = player.get("curios")
+            if isinstance(curios, list):
+                for entry in curios[:8]:
+                    entry_s = str(entry)
+                    if "cursed_ring" in entry_s:
+                        parts.append(entry_s)
+                        exact_ids.add("enigmaticlegacy:cursed_ring")
 
         diagnostics = world_context.get("diagnostics")
         if isinstance(diagnostics, list):

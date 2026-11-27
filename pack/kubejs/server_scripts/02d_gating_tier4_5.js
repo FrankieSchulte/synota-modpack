@@ -3,7 +3,7 @@
 // Covers: Terramity T4-T5 ores/bombs/ocarina/alloy gear, Skarrier Mobs T4 Tyrant armor,
 //         Cataclysm T4 Guardians boss gear, Botania Gaia, Forbidden & Arcanus endgame,
 //         Industrial Foregoing Supreme/Infinity, RSInfinityBooster Dimension Card,
-//         Enigmatic Legacy T4 relics, and future-proof Mekanism T4 hooks (auto-activates when installed!).
+//         Enigmatic Legacy T4 relics, and Mekanism 10.4.16 (core, generators & tools).
 // NOTE: Strictly uses `var` (KubeJS 2001.6.5 / Rhino rule — never `const`/`let`).
 
 var T4_STAGE = global.SYNOTA_STAGES.TEAM_TIERS.T4
@@ -20,7 +20,7 @@ global.synotaRestrictOre('synota/ore_terramity_end_iridium', T4_STAGE, 'terramit
 global.synotaRestrictOre('synota/ore_terramity_cosmic', T4_STAGE, 'terramity:cosmic_ore', 'minecraft:end_stone')
 global.synotaRestrictOre('synota/ore_terramity_profaned', T4_STAGE, 'terramity:profaned_ore', 'minecraft:end_stone')
 
-// Mekanism ores (safely skipped until Agent 4 installs Mekanism in Wave 3, then activates automatically!)
+// Mekanism 10.4.16 Tier 4 disguised ores (Tin/Lead worldgen disabled by Agent 4)
 global.synotaRestrictOre('synota/ore_mekanism_osmium', T4_STAGE, 'mekanism:osmium_ore', 'minecraft:stone')
 global.synotaRestrictOre('synota/ore_mekanism_deepslate_osmium', T4_STAGE, 'mekanism:deepslate_osmium_ore', 'minecraft:deepslate')
 global.synotaRestrictOre('synota/ore_mekanism_uranium', T4_STAGE, 'mekanism:uranium_ore', 'minecraft:stone')
@@ -97,31 +97,77 @@ var t4TerramityArmor = global.synotaCollectModItemIds('terramity', function (pat
 })
 global.synotaRestrictArmorSoftLoot('synota/t4_terramity_armor', T4_STAGE, T4_DESC, t4TerramityArmor)
 
-// Mekanism Core Machines, Generators, Tools & MekaSuit (auto-activates once Mekanism is added!)
+// Mekanism 10.4.16 Core Machines, Logistics, Reactors, MekaSuit & Mekanism Tools
 var t4MekanismMachines = global.synotaCollectModItemIds('mekanism', function (path) {
+  if (
+    path.indexOf('mekasuit_') === 0 ||
+    path == 'jetpack' ||
+    path == 'jetpack_armored' ||
+    path == 'free_runners' ||
+    path == 'free_runners_armored' ||
+    path == 'hdpe_elytra' ||
+    global.synotaIsArmorPath(path)
+  ) {
+    return false
+  }
   var blockedKeywords = [
-    'metallurgic_infuser', 'enrichment_chamber', 'osmium_compressor', 'crusher',
+    'steel_casing', 'metallurgic_infuser', 'enrichment_chamber', 'osmium_compressor', 'crusher',
     'purification_chamber', 'chemical_', 'electrolytic_separator', 'pressurized_reaction',
-    'isotopic_centrifuge', 'solar_neutron', 'sps_', 'digital_miner', 'teleporter',
-    'quantum_entangloporter', 'qio_', 'atomic_disassembler', 'meka_tool',
-    'jetpack', 'free_runners', 'robit', 'factory', 'combiner', 'energized_smelter',
+    'isotopic_centrifuge', 'solar_neutron', 'antiprotonic_nucleosynthesizer', 'sps_',
+    'supercharged_coil', 'digital_miner', 'teleporter', 'quantum_entangloporter',
+    'qio_', 'oredictionificator', 'cardboard_box', 'configurator', 'modification_station',
+    'atomic_disassembler', 'meka_tool', 'robit', 'factory', 'combiner', 'energized_smelter',
+    'universal_cable', 'mechanical_pipe', 'logistical_transporter', 'pressurized_tube',
+    'energy_cube', 'induction_', 'laser',
   ]
   for (var i = 0; i < blockedKeywords.length; i++) {
-    if (path.indexOf(blockedKeywords[i]) !== -1) return !global.synotaIsArmorPath(path)
+    if (path.indexOf(blockedKeywords[i]) !== -1) return true
   }
   return false
 })
 global.synotaRestrictItemsSoftLoot('synota/t4_mekanism_machines', T4_STAGE, T4_DESC, t4MekanismMachines)
 
 var t4MekanismArmor = global.synotaCollectModItemIds('mekanism', function (path) {
-  return path.indexOf('mekasuit') !== -1 || path.indexOf('jetpack') !== -1 || path.indexOf('free_runners') !== -1
+  return (
+    path.indexOf('mekasuit_') === 0 ||
+    path == 'jetpack' ||
+    path == 'jetpack_armored' ||
+    path == 'free_runners' ||
+    path == 'free_runners_armored' ||
+    path == 'hdpe_elytra'
+  )
 })
 global.synotaRestrictArmorSoftLoot('synota/t4_mekanism_armor', T4_STAGE, T4_DESC, t4MekanismArmor)
 
 var t4MekGenItems = global.synotaCollectModItemIds('mekanismgenerators', function (path) {
-  return path.indexOf('generator') !== -1 || path.indexOf('reactor') !== -1 || path.indexOf('turbine') !== -1
+  var genKeywords = [
+    'generator', 'reactor', 'turbine', 'fission_', 'fusion_',
+    'control_rod_assembly', 'rotational_complex', 'electromagnetic_coil',
+    'saturating_condenser', 'laser_focus_matrix', 'hohlraum',
+  ]
+  for (var i = 0; i < genKeywords.length; i++) {
+    if (path.indexOf(genKeywords[i]) !== -1) return true
+  }
+  return false
 })
 global.synotaRestrictItemsSoftLoot('synota/t4_mekanism_generators', T4_STAGE, T4_DESC, t4MekGenItems)
+
+var t4MekToolsPrefixes = ['osmium_', 'refined_obsidian_', 'refined_glowstone_']
+var t4MekToolsItems = global.synotaCollectModItemIds('mekanismtools', function (path) {
+  for (var i = 0; i < t4MekToolsPrefixes.length; i++) {
+    if (path.indexOf(t4MekToolsPrefixes[i]) === 0) return !global.synotaIsArmorPath(path)
+  }
+  return false
+})
+global.synotaRestrictItemsSoftLoot('synota/t4_mekanism_tools', T4_STAGE, T4_DESC, t4MekToolsItems)
+
+var t4MekToolsArmor = global.synotaCollectModItemIds('mekanismtools', function (path) {
+  for (var i = 0; i < t4MekToolsPrefixes.length; i++) {
+    if (path.indexOf(t4MekToolsPrefixes[i]) === 0) return global.synotaIsArmorPath(path)
+  }
+  return false
+})
+global.synotaRestrictArmorSoftLoot('synota/t4_mekanism_tools_armor', T4_STAGE, T4_DESC, t4MekToolsArmor)
 
 // =========================================================================
 // 3. TIER 5: MAGITECH CONVERGENCE APEX LOCKS (tier_5_convergence)

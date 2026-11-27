@@ -1,0 +1,161 @@
+package com.synota.oracle.context;
+
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.items.IItemHandler;
+import net.minecraftforge.registries.ForgeRegistries;
+
+import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+/**
+ * Safely reads equipped Curios accessory slots via cached reflection with ZERO hard dependency on Curios API.
+ * Supports Curios 5.x for Minecraft 1.20.1 ({@code CuriosApi.getCuriosInventory(LivingEntity)}).
+ */
+public final class CuriosInspector {
+    private static final int MAX_CURIOS_REPORTED = 24;
+
+    private static volatile boolean initialized = false;
+    private static Method getCuriosInventoryMethod = null;
+    private static Method lazyResolveMethod = null;
+    private static Method getCuriosMapMethod = null;
+    private static Method getEquippedCuriosMethod = null;
+    private static Method getStacksMethod = null;
+
+    private CuriosInspector() {}
+
+    public record EquippedCurio(
+            String slotType,
+            String itemId,
+            String displayName
+    ) {}
+
+    public static List<EquippedCurio> inspect(ServerPlayer player) {
+        ensureInit();
+        if (getCuriosInventoryMethod == null) {
+            return List.of();
+        }
+
+        List<EquippedCurio> equipped = new ArrayList<>();
+        try {
+            Object lazyOpt = getCuriosInventoryMethod.invoke(null, player);
+            if (lazyOpt == null) {
+                return List.of();
+            }
+            Object handler = unwrapOptionalOrLazy(lazyOpt);
+            if (handler == null) {
+                return List.of();
+            }
+
+            // Preferred path: getCurios() map gives exact slot type names (ring, charm, belt, necklace, back, etc.)
+            if (getCuriosMapMethod != null && getStacksMethod != null) {
+                Object mapObj = getCuriosMapMethod.invoke(handler);
+                if (mapObj instanceof Map<?, ?> map) {
+                    for (Map.Entry<?, ?> entry : map.entrySet()) {
+                        if (equipped.size() >= MAX_CURIOS_REPORTED) {
+                            break;
+                        }
+                        String slotName = String.valueOf(entry.getKey());
+                        Object stacksHandler = entry.getValue();
+                        if (stacksHandler == null) {
+                            continue;
+                        }
+                        Object itemHandlerObj = getStacksMethod.invoke(stacksHandler);
+                        if (itemHandlerObj instanceof IItemHandler itemHandler) {
+                            collectStacks(slotName, itemHandler, equipped);
+                        }
+                    }
+                    return List.copyOf(equipped);
+                }
+            }
+
+            // Fallback path: getEquippedCurios() flat IItemHandlerModifiable
+            if (getEquippedCuriosMethod != null) {
+                Object itemHandlerObj = getEquippedCuriosMethod.invoke(handler);
+                if (itemHandlerObj instanceof IItemHandler itemHandler) {
+                    collectStacks("curio", itemHandler, equipped);
+                }
+            }
+        } catch (Throwable ignored) {
+            // Soft fallback — never fail /ask if Curios version or API differs
+        }
+        return List.copyOf(equipped);
+    }
+
+    private static void collectStacks(String slotName, IItemHandler handler, List<EquippedCurio> out) {
+        int slots = Math.min(handler.getSlots(), 32);
+        for (int i = 0; i < slots && out.size() < MAX_CURIOS_REPORTED; i++) {
+            ItemStack st = handler.getStackInSlot(i);
+            if (!st.isEmpty()) {
+                ResourceLocation key = ForgeRegistries.ITEMS.getKey(st.getItem());
+                String itemId = key != null ? key.toString() : "unknown";
+                out.add(new EquippedCurio(slotName, itemId, st.getHoverName().getString()));
+            }
+        }
+    }
+
+    private static Object unwrapOptionalOrLazy(Object wrapper) throws Exception {
+        if (wrapper instanceof Optional<?> opt) {
+            return opt.orElse(null);
+        }
+        if (lazyResolveMethod != null && lazyResolveMethod.getDeclaringClass().isInstance(wrapper)) {
+            Object resolved = lazyResolveMethod.invoke(wrapper);
+            if (resolved instanceof Optional<?> opt) {
+                return opt.orElse(null);
+            }
+            return resolved;
+        }
+        return wrapper;
+    }
+
+    private static void ensureInit() {
+        if (initialized) {
+            return;
+        }
+        synchronized (CuriosInspector.class) {
+            if (initialized) {
+                return;
+            }
+            try {
+                Class<?> apiClass = Class.forName("top.theillusivec4.curios.api.CuriosApi");
+                getCuriosInventoryMethod = apiClass.getMethod("getCuriosInventory", LivingEntity.class);
+
+                Class<?> returnType = getCuriosInventoryMethod.getReturnType();
+                if (!Optional.class.isAssignableFrom(returnType)) {
+                    try {
+                        lazyResolveMethod = returnType.getMethod("resolve");
+                    } catch (NoSuchMethodException ignored) {
+                        lazyResolveMethod = null;
+                    }
+                }
+
+                Class<?> handlerClass = Class.forName("top.theillusivec4.curios.api.type.capability.ICuriosItemHandler");
+                try {
+                    getCuriosMapMethod = handlerClass.getMethod("getCurios");
+                } catch (NoSuchMethodException ignored) {
+                    getCuriosMapMethod = null;
+                }
+                try {
+                    getEquippedCuriosMethod = handlerClass.getMethod("getEquippedCurios");
+                } catch (NoSuchMethodException ignored) {
+                    getEquippedCuriosMethod = null;
+                }
+
+                Class<?> stacksHandlerClass = Class.forName("top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler");
+                try {
+                    getStacksMethod = stacksHandlerClass.getMethod("getStacks");
+                } catch (NoSuchMethodException ignored) {
+                    getStacksMethod = null;
+                }
+            } catch (Throwable ignored) {
+                getCuriosInventoryMethod = null;
+            }
+            initialized = true;
+        }
+    }
+}

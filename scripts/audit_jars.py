@@ -74,9 +74,9 @@ def extract_mods_from_jar(jar_path: Path) -> tuple[dict[str, str], list[tuple[st
                             )
                         )
 
-        # Also inspect jar-in-jar nested jars!
+        # Also inspect jar-in-jar nested jars (both META-INF/jarjar/ and META-INF/jars/)!
         for name in zf.namelist():
-            if name.startswith("META-INF/jarjar/") and name.endswith(".jar"):
+            if (name.startswith("META-INF/jarjar/") or name.startswith("META-INF/jars/")) and name.endswith(".jar"):
                 import io
 
                 try:
