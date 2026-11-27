@@ -7,5 +7,7 @@ Each parallel agent owns **only its own handoff file** in this directory so agen
 - `from_skills_economy.md` — Agent 3 (`feat/skills-and-economy`)
 - `from_mod_integration.md` — Agent 4 (`feat/mod-integration`)
 - `from_visuals_perf.md` — Agent 5 (`feat/visuals-and-perf`)
+- `from_oracle.md` — Agent 6 (`feat/synota-oracle`)
+- `from_integrator.md` — Main / Integrator (`main`)
 
 See [`../AGENT_OWNERSHIP.md`](../AGENT_OWNERSHIP.md) for the full ownership matrix and merge workflow.
