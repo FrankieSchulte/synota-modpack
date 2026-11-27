@@ -1,0 +1,13 @@
+{
+  "attribute": "shippingbin:sell_multiplier",
+  "input": {
+    "count": 1,
+    "ingredient": {
+      "item": "synota:void_guardian_trophy"
+    }
+  },
+  "output": {
+    "item": "lightmanscurrency:coin_gold",
+    "count": 40
+  }
+}

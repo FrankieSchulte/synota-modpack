@@ -1,219 +1,144 @@
-# Handoff from Agent 3 (Skill Tree, Economy & Loot) — Wave 3 Complete
+# Handoff from Agent 3 (Skill Tree, Economy & Loot) — Wave 4 + Biome-Tier Loot Overhaul
 
 > **Branch:** `feat/skills-and-economy`
 > **Canonical Coin Curve (Terraria 100:1):** `100` Copper (`lightmanscurrency:coin_copper`) = `1` Silver (`lightmanscurrency:coin_iron`) · `100` Silver = `1` Gold (`lightmanscurrency:coin_gold`) · `100` Gold = `1` Platinum (`lightmanscurrency:coin_emerald`).
-> **Anti-Arbitrage Law:** Every Frontier Guild Market buy price MUST be **≥ 2.5×** the item's base Shipping Bin sell value (so even maxed Farming + Mining sell multipliers can never buy-and-resell for profit). Raw infinite blocks (`logs`, `planks`, stone/cobble) and `minecraft:emerald` are strictly excluded from the Shipping Bin.
+> **Anti-Arbitrage Law:** Every Frontier Guild Market buy price is verified **≥ 2.5×** the item's base Shipping Bin sell value (zero buy-and-resell or Market→Bounty arbitrage even at maxed Farming + Mining sell multipliers). Raw infinite blocks (`logs`, `planks`, stone/cobble) and `minecraft:emerald` are strictly excluded from the Shipping Bin.
 
 ---
 
-## 1. Status of Economy, Skill Tree & Loot Systems (Live on `feat/skills-and-economy`)
+## 1. Final Status Across All Agent 3 Systems (Tiers 0–5 Complete)
 
-- **P0 Skill Tree Fix (`pack/config/puffish_skills/`):** Fixed all 4 Wave 1 `latest.log` schema errors in Pufferfish's Skills `0.19.2`:
-  - Removed unsupported `anti_farming` from `categories/mining/experience.json` (also removed stone source to block cobblegen farming; Mining now levels cleanly from `#forge:ores` + `#forge:ingots` smelting) and `categories/farming/experience.json` (`break_block`).
-  - Replaced invalid `puffish_skills:breed_animal` in `categories/farming/experience.json` with verified `puffish_skills:increase_stat` on `minecraft.custom:minecraft.animals_bred` (`amount * 16`).
-  - Audited all 4 tabs (`combat`, `mining`, `farming`, `exploration`, 77 nodes total) — ready to boot with **0 errors and 0 warnings**.
-- **Shipping Bin (`pack/kubejs/data/shippingbin/trades/`):** **174 live trades** — all 49 built-in `ShippingBin-forge-1.20.1-5.jar` defaults overridden (zero vanilla Emeralds, zero raw logs/planks, zero storage-block arbitrage), all Phase 3 trades active, PLUS **42 new Wave 3 trades** covering `naturalist` cooked meats, `terramity` Tiers 2–5 gems/alloys, `skarrier_mobs` Tiers 2–4 drops, and installed Tier 4–5 Endgame materials (`cataclysm`, `botania` Gaia, `forbidden_arcanus` T4, `enderio:end_steel_ingot`).
-- **Bountiful Decrees & Pools (`pack/kubejs/data/bountiful/`):** Strictly locked to **`10 unitWorth = 1 Copper`** (`1,000 = 1 Silver`, `100,000 = 1 Gold`) with `"replace": true` on every pool:
-  - Tier 0–1: `frontier_guild` (`frontier_guild_objs`, `frontier_guild_rews` + `_all_rews`; `30–80 C` to `2–8 S`)
-  - Tier 2: `frontier_sky_and_steel` (`synota_t2_objs`, `synota_t2_rews`; `canSpawn: false, canReveal: true`; `10–40 S` + rare `synota:skill_tome_minor`)
-  - Tier 3: `frontier_scorched_depths` (`synota_t3_objs`, `synota_t3_rews`; `canSpawn: false, canReveal: true`; `40 S – 3 G` + rare `synota:skill_tome_major`)
-  - **NEW Tier 4:** `frontier_void_mastery` (`synota_t4_objs`, `synota_t4_rews`; `canSpawn: false, canReveal: true`; `5–25 G` + rare `synota:skill_tome_major`, 100% currently installed Tier 4 items/mobs)
-- **Loot Balance (`pack/kubejs/server_scripts/06_loot_balance.js`):** Strips generic non-boss mob `epicfight:skillbook` drops and Terramity progression/economy-bypass chest items (`slot_machine`, `antimatter_bomb`, `black_hole_bomb`, `warp_whistle`, `ocarina_of_power`), and adds `killedByPlayer()` Terraria coin drops for vanilla, Aether, Terramity (10 bosses: `50 S – 25 G`), and Skarrier Mobs (elites/bosses: `40 S – 15 G`, single-part targeting on multi-phase bosses).
+- **4-Tab Skill Tree (`pack/config/puffish_skills/`):** Live & schema-clean for Pufferfish's Skills `0.19.2` (`combat`, `mining`, `farming`, `exploration`, 77 nodes total, mutually exclusive Tier 4 Apexes, 0 invalid sources, 0 unsupported `anti_farming` fields).
+- **Shipping Bin (`pack/kubejs/data/shippingbin/trades/`):** **185 live trades** across Tiers 0–5:
+  - All **49/49** built-in `ShippingBin-forge-1.20.1-5.jar` vanilla defaults overridden (0 vanilla Emerald leaks, `logs.json`/`planks.json` shadowed with Farmer's Delight feasts, all storage blocks priced `≤ 9×` unpacked items, `golden_carrot` anti-villager-loop capped).
+  - Wave 4 activated **11 Phase 4 trades**: Mekanism (`ingot_osmium`, `ingot_uranium`, `ingot_refined_glowstone`, `ingot_refined_obsidian`, `hdpe_sheet`, `alloy_atomic`, `pellet_polonium`, `pellet_plutonium`, `pellet_antimatter`) + Phase 4 Boss Trophies (`synota:void_guardian_trophy` → `40 Gold`, `synota:apex_guild_trophy` → `2 Platinum`).
+  - **Boss-Drop Audit Rebalance (5 trades adjusted to match verified JAR boss drop quantities):**
+    - `tier5_terramity_antiprism.json`: `4x terramity:antiprism` → **`6 Gold`** (`1.5 G`/ea; Gundalf drops `18–24` per kill → `27–36 G`, down from `324–432 G`!)
+    - `tier5_terramity_black_matter.json`: `2x terramity:black_matter` → **`6 Gold`** (`3 G`/ea; Ultra Sniffer drops ~4–5/kill)
+    - `tier4_terramity_prismatic_jewel.json`: `2x terramity:prismatic_jewel` → **`4 Gold`** (`2 G`/ea; Ultra Sniffer drops ~4–5/kill)
+    - `tier4_cataclysm_witherite.json`: `2x cataclysm:witherite_ingot` → **`4 Gold`** (`2 G`/ea; Harbinger drops `1x witherite_block` = 9 ingots → `18 G`/kill!)
+    - `tier4_terramity_onyx.json`: `8x terramity:onyx` → **`2 Gold`** (`25 S`/ea; safe alongside Gob/Super Sniffer drops)
+- **Bountiful Decrees & Pools (`pack/kubejs/data/bountiful/`):** **5 Decrees & 12 Pools** strictly locked to **`10 unitWorth = 1 Copper`** (`1,000 = 1 Silver`, `100,000 = 1 Gold`, `10,000,000 = 1 Platinum`) with `"replace": true` on every pool:
+  - Tier 0–1 (`frontier_guild`), Tier 2 (`frontier_sky_and_steel`), Tier 3 (`frontier_scorched_depths`), Tier 4 (`frontier_void_mastery`, +6 Mekanism objectives, synced `onyx`/`witherite`), Tier 5 (`frontier_convergence`, 14 endgame objectives synced with the boss-drop rebalance → `25–64 Gold`, rare `1 Platinum`, `1–2x synota:skill_tome_major`).
+- **Canonical Biome Tier Tags (`pack/kubejs/data/synota/tags/worldgen/biome/biome_tier_{0,1,2,3,4}.json`):**
+  - Exhaustive, mutually exclusive biome classification across Vanilla (64), Terralith (96), Tectonic (26), Aether, Incendium, Nullscape, Terramity (`scorched_caves`), Ars Nouveau, Skarrier Mobs, and Streams Reflowing (**zero overlaps, 100% coverage**).
+  - Expands Tier 0 to ~45–50% of the Overworld, narrows Tier 1 to ~30%, keeps Tier 2 at ~12–15% (+ The Aether), and designates 6 rare extreme Overworld pockets (`deep_dark`, `terramity:scorched_caves`, `terralith:volcanic_crater`, `volcanic_peaks`, `caldera`, `cave/mantle_caves`) + The Nether as Tier 3, with The End / Nullscape as Tier 4.
+- **Lightman's Currency Native Loot Neutralization:**
+  - `pack/kubejs/data/lightmanscurrency/loot_tables/loot_addons/{chest,entity,boss}/tier{1..6}.json` (18 empty datapack overrides) + `event.removeGlobalModifier('lightmanscurrency:coins_in_chests')` in `06_loot_balance.js` immediately eliminate the **6 Platinum Coins in Buried Treasure** bug and all native Lightman's mob/boss/chest coin injections!
+  - *(Note: `pack/config/lightmanscurrency/MasterCoinList.json` remains intentionally untouched by Agent 3 so Agent 4's Wave 4 SideChains/emeralds cleanup merges with zero conflict.)*
+- **Biome-Tier Loot Balance (`pack/kubejs/server_scripts/06_loot_balance.js`):**
+  - Strictly `var`-only; removes `lightmanscurrency:coins_in_chests` & `epicfight:skillbook_modifier` GLMs globally; strips all 33 unused Lightman's coin/pile/block items + Lightman's village archaeology Platinum/Gold leaks + Terramity grief/skip gadgets + Overworld `artifacts:helium_flamingo`.
+  - Surgical P0 Overworld anti-skip nerfs (Terramity Desert `ancient_outcrop_loot` Ancient Debris/Netherite/Iridium, Overworld Terramity Onyx/Daemonium/Wither Skulls/early flight curios, Tier 5 Black Matter in Tier 3 Nether, Ender IO Tier 3 alloys & Dark Steel Sword in Tier 0–1 Overworld chests, Terralith Day-1 Village Emerald Blocks/Diamond Ore/Enchanted Golden Apples & Spire Trident) while preserving every mod's unique structure loot tables!
+  - **Additive Biome-Tier Chest Caches (`#synota:biome_tier_0..4`):** Layers scaled Terraria Coins + tier-appropriate bonus ores/supplies on top of ANY vanilla or modded chest.
+  - **Spawn-Locked Tiered Mob Bonus (`EntityEvents.death`):** Reads `synota_biome_tier` stamped on spawn by Agent 1 (no biome-edge kiting cheese, real players only, excludes all curated bosses) to drop tier-scaled Coins + bonus XP.
+  - **Dungeon & Boss Buffs:** Restores vanilla `minecraft:sculk_catalyst` on Warden (+ `80 S`), adds missing Vanilla/Modded boss coin payouts (`elder_guardian` `15 S`, `sculptor` `30 S`, `dead_king` `60 S`, `wither` `3 G`, `gauntlet` `3 G`, `ender_dragon` `10 G`, `obsidilith` `12 G`), retains 7 non-overlapping Wave 2 side encounters, and buffs barren dungeon chests (Aether Bronze/Silver/Gold, Mowzie's Monastery/Grove, YUNG's Ocean Monument & Witch Hut, BOMD Lich Tower & Gauntlet).
 
 ---
 
-## 2. Tier 0–1 Market Baseline (For Reference — Already Applied / Verified)
+## 2. Final Tier 0–5 Anti-Arbitrage Audit Results
 
-| Existing Market Quest | Approved Price / Rule | Reason |
-| :--- | :--- | :--- |
-| `Buy: Gourmet Beef Stew (x4)` | **`6 Silver`**, repeatable | `3.75×` safe margin above `4x beef_stew` (`1.60 S` Shipping Bin base). |
-| Guild Mastery Scholarships | **One-time per tier (`can_repeat: false`):**<br>• T1 (`tier_1_frontier`): `40 Silver` → `1x synota:skill_tome_minor`<br>• T2 (`tier_2_sky_and_steel`): `2 Gold` → `2x synota:skill_tome_minor`<br>• T3 (`tier_3_scorched_depths`): `10 Gold` → `1x synota:skill_tome_major`<br>• T4 (`tier_4_void_mastery`): `40 Gold` → `2x synota:skill_tome_major`<br>• T5 (`tier_5_convergence`): `1 Platinum` → `3x synota:skill_tome_major` | Protects 4-tab build identity once Tier 2–5 bosses pay `5 G – 5 P`. |
-| Tier 1 Cross-Branch (`seared_bricks`, `bronze`, `source_gem`, `arcane_essence`) | `5–6 Silver` | Shipping Bin values are `12%–32%` of Market buy price — exploit-proof. |
+Verified programmatically across all **96 live Market quests** in `pack/config/ftbquests/quests/chapters/frontier_guild_market.snbt` against all **185 live Shipping Bin trades** and all **5 Bountiful Decrees**:
+- **Market ↔ Shipping Bin:** `39` overlapping items audited — **0 violations**, minimum buy/sell ratio = **`2.50×`**, median = **`3.75×`**.
+- **Market → Bountiful:** **0 arbitrage paths** across all 12 pools (every item objective worth stays `< 65%` of Market buy price and inside `1.1×–1.75×` Shipping Bin base).
+- **Storage Blocks:** All 7 vanilla storage block overrides strictly `≤ 9×` unpacked item rate.
+- **Boss Coin Overlap:** **0 overlapping entities** between `06_loot_balance.js` and `04_loot_and_bosses.js` / `04b_bosses_tier2_3.js` / `04c_bosses_tier4_5.js`.
 
 ---
 
-## 3. Tier 2 Frontier Guild Market Pricing Table (`tier_2_sky_and_steel`)
+## 3. Approved Tier 4–5 Market Reference for Agent 2
 
-> **Target Band:** `20 Silver – 3 Gold` · **Boss Quest Reward:** `5 Gold` · **Single-denomination coins** for clean FTB Quests tasks.
+> All IDs below are **100% JAR-verified** (`from_mod_integration.md` §13 & `from_integrator.md` §2) and verified **≥ 2.5×** live Shipping Bin base.
 
-### A. Utility, Catch-Up & Boss Trackers (Tier 2)
-| Market Entry | Stage Gate | Price | Reward Item & Qty | Repeatable | Notes |
-| :--- | :--- | :--- | :--- | :---: | :--- |
-| Guild Respec Scroll | *(Tier 0)* | `5 Silver` | `1x synota:guild_respec_scroll` | Yes | Resets all 4 tabs |
-| Tier II Catch-Up Charter | `tier_2_sky_and_steel` | `35 Silver` | `1x synota:guild_catchup_t2` | Yes | Late-joining friend catch-up |
-| Tier II Guild Mastery Scholarship | `tier_2_sky_and_steel` | `2 Gold` | `2x synota:skill_tome_minor` | **No** | One-time per player |
-| Tier II Expedition Feast (x4) | `tier_2_sky_and_steel` | `20 Silver` | `4x aetherdelight:quail_stew` | Yes | `3.3×` Bin base (`6 S` per 4) |
-| Boss Tracker: Night Lich | `tier_2_sky_and_steel` | `50 Silver` | `1x bosses_of_mass_destruction:soul_star` | Yes | Optional Tier 2 side boss |
-| Aether Portal Starter Kit | `tier_2_sky_and_steel` | `40 Silver` | `10x minecraft:glowstone` + `1x minecraft:water_bucket` | Yes | Aether Portal QoL |
-| Tier II Bounty Decree | `tier_2_sky_and_steel` | `25 Silver` | `bountiful:decree` NBT `{"bountiful:decree_data":"{\"ids\":[\"frontier_sky_and_steel\"]}"}` | Yes | Guaranteed Tier 2 Decree |
-
-### B. Tier 2 Combat Manuals (`epicfight:skillbook`)
-| Market Entry | Price | Skill NBT |
-| :--- | :--- | :--- |
-| Combat Manual: Stamina Pillager | `45 Silver` | `{skill:"epicfight:stamina_pillager"}` |
-| Combat Manual: Endurance | `50 Silver` | `{skill:"epicfight:endurance"}` |
-| Combat Manual: Berserker | `75 Silver` | `{skill:"epicfight:berserker"}` |
-| Combat Manual: Impact Guard | `80 Silver` | `{skill:"epicfight:impact_guard"}` |
-| Combat Manual: Phantom Ascent | `1 Gold` | `{skill:"epicfight:phantom_ascent"}` |
-| Combat Manual: Hypervitality | `1 Gold` | `{skill:"epicfight:hypervitality"}` |
-
-### C. Tier 2 Cross-Branch Materials (All ≥ 3.1× Live Shipping Bin Base)
-| Market Entry | Price | Reward Item & Qty | Live Bin Base | Buy/Sell Ratio |
+### A. Tier 4 Market (`tier_4_void_mastery`, `10 Gold – 1 Platinum` Band)
+| Market Entry | Price | Reward Item & Qty | Live Bin Base (same qty) | Buy/Sell Ratio |
 | :--- | :--- | :--- | :---: | :---: |
-| Tech T2: Invar Ingots (x8) | `35 Silver` | `8x thermal:invar_ingot` | `10 S` | `3.5×` |
-| Tech T2: Electrum Ingots (x8) | `40 Silver` | `8x thermal:electrum_ingot` | `12 S` | `3.3×` |
-| Tech T2: Signalum Ingots (x4) | `45 Silver` | `4x thermal:signalum_ingot` | `10 S` | `4.5×` |
-| Tech T2: Lumium Ingots (x4) | `50 Silver` | `4x thermal:lumium_ingot` | `12 S` | `4.2×` |
-| Tech T2: Machine Frame | `1 Gold` | `1x thermal:machine_frame` | — | Safe |
-| Magic T2: Uncommon Ink (x4) | `25 Silver` | `4x irons_spellbooks:uncommon_ink` | `8 S` | `3.1×` |
-| Magic T2: Rare Ink (x2) | `50 Silver` | `2x irons_spellbooks:rare_ink` | `16 S` | `3.1×` |
-| Magic T2: Manasteel Ingots (x8) | `35 Silver` | `8x botania:manasteel_ingot` | `10 S` | `3.5×` |
-| Magic T2: Mana Pearls (x4) | `45 Silver` | `4x botania:mana_pearl` | `14 S` | `3.2×` |
-| Magic T2: Mana Diamonds (x4) | `60 Silver` | `4x botania:mana_diamond` | `18 S` | `3.3×` |
-| Magic T2: Terrasteel Ingots (x2) | `2 Gold` | `2x botania:terrasteel_ingot` | `50 S` | `4.0×` |
-| Aether T2: Ambrosium Shards (x16) | `25 Silver` | `16x aether:ambrosium_shard` | `8 S` | `3.1×` |
-| Aether T2: Zanite Gemstones (x8) | `40 Silver` | `8x aether:zanite_gemstone` | `12 S` | `3.3×` |
-| Aether T2: Enchanted Gravitite (x4) | `1 Gold` | `4x aether:enchanted_gravitite` | `30 S` | `3.3×` |
-| Terramity T2: Dimlite Ingots (x4) | `50 Silver` | `4x terramity:dimlite_ingot` | `14 S` | `3.6×` |
-| Skarrier T2: Resisteel Ingots (x4) | `50 Silver` | `4x skarrier_mobs:resisteel_ingot` | `14 S` | `3.6×` |
+| Tier IV Catch-Up Charter | `10–15 Gold` | `1x synota:guild_catchup_t4` | — | Market-only |
+| Tier IV Guild Mastery Scholarship *(1×)* | `40 Gold` | `2x synota:skill_tome_major` | — | Non-repeatable |
+| Tier IV Bounty Decree | `12 Gold` | `bountiful:decree` NBT `{"bountiful:decree_data":"{\"ids\":[\"frontier_void_mastery\"]}"}` | — | `5–25 G` bounties |
+| Tech T4: Osmium Ingots (x8) | `12 Gold` | `8x mekanism:ingot_osmium` | `3 G` | `4.0×` |
+| Tech T4: Refined Obsidian (x4) | `18 Gold` | `4x mekanism:ingot_refined_obsidian` | `5 G` | `3.6×` |
+| Tech T4: Atomic Alloys (x4) | `24 Gold` | `4x mekanism:alloy_atomic` | `6 G` | `4.0×` |
+| Tech T4: Polonium Pellets (x2) | `40 Gold` | `2x mekanism:pellet_polonium` | `12 G` | `3.3×` |
+| Tech T4: End Steel Ingots (x4) | `12 Gold` | `4x enderio:end_steel_ingot` | `2 G` | `6.0×` |
+| Magic T4: Gaia Spirits (x8) | `20 Gold` | `8x botania:life_essence` | `6 G` | `3.3×` |
+| Magic T4: Gaia Spirit Ingot (x1) | `16 Gold` | `1x botania:gaia_ingot` | `4 G` | `4.0×` |
+| Magic T4: Stellarite Pieces (x2) | `12 Gold` | `2x forbidden_arcanus:stellarite_piece` | `3 G` | `4.0×` |
+| Magic T4: Dark Matter (x2) | `20 Gold` | `2x forbidden_arcanus:dark_matter` | `5 G` | `4.0×` |
+| Magic T4: Dark Nether Star (x1) | `40 Gold` | `1x forbidden_arcanus:dark_nether_star` | `8 G` | `5.0×` |
+| Void T4: Terramity Void Alloy (x4) | `20 Gold` | `4x terramity:void_alloy` | `8 G` | `2.5×` |
+| Void T4: Tyrant Scales (x4) | `20 Gold` | `4x skarrier_mobs:tyrant_scale` | `8 G` | `2.5×` |
+| Cataclysm T4 Boss Eyes *(6 eyes)* | `15–20 Gold` | `cataclysm:{void,mech,abyss,desert,cursed,storm}_eye` | — | Live in Market |
 
----
-
-## 4. Tier 3 Frontier Guild Market Pricing Table (`tier_3_scorched_depths`)
-
-> **Target Band:** `1 Gold – 25 Gold` · **Boss Quest Reward:** `20 Gold`
-
-### A. Utility, Catch-Up & Co-op Commerce (Tier 3)
-| Market Entry | Price | Reward Item & Qty | Repeatable | Notes |
-| :--- | :--- | :--- | :---: | :--- |
-| Tier III Catch-Up Charter | `2 Gold` | `1x synota:guild_catchup_t3` | Yes | Late-joining friend catch-up |
-| Tier III Guild Mastery Scholarship | `10 Gold` | `1x synota:skill_tome_major` | **No** | One-time per player |
-| Player Commerce Kit (Vending Machine) | `3 Gold` | `1x lightmanscurrency:vending_machine` | Yes | Player co-op shops |
-| Tier III Bounty Decree | `2 Gold` | `bountiful:decree` NBT `{"bountiful:decree_data":"{\"ids\":[\"frontier_scorched_depths\"]}"}` | Yes | Guaranteed Tier 3 Decree |
-| Boss Tracker: Netherite Monstrosity | `6 Gold` | `1x cataclysm:monstrous_eye` | Yes | Soul Blacksmith locator |
-| Boss Tracker: Ignis | `6 Gold` | `1x cataclysm:flame_eye` | Yes | Burning Arena locator |
-
-### B. Tier 3 Combat Manuals (`epicfight:skillbook`)
-| Market Entry | Price | Skill NBT |
-| :--- | :--- | :--- |
-| Combat Manual: Forbidden Strength | `3 Gold` | `{skill:"epicfight:forbidden_strength"}` |
-| Combat Manual: Emergency Escape | `3 Gold` | `{skill:"epicfight:emergency_escape"}` |
-| Combat Manual: Demolition Leap | `4 Gold` | `{skill:"epicfight:demolition_leap"}` |
-| Combat Manual: Death Harvest | `5 Gold` | `{skill:"epicfight:death_harvest"}` |
-| WoM Manual: Counter Attack | `5 Gold` | `{skill:"wom:counter_attack"}` |
-| WoM Manual: Vengeful Parry | `6 Gold` | `{skill:"wom:vengeful_parry"}` |
-| WoM Manual: Shadow Step | `6 Gold` | `{skill:"wom:shadow_step"}` |
-| WoM Manual: Mindset | `8 Gold` | `{skill:"wom:mindset"}` |
-
-### C. Tier 3 Cross-Branch Materials (All ≥ 2.9× Live Shipping Bin Base)
-| Market Entry | Price | Reward Item & Qty | Live Bin Base | Buy/Sell Ratio |
+### B. Tier 5 Market (`tier_5_convergence`, `25 Gold – 5 Platinum` Band)
+| Market Entry | Price | Reward Item & Qty | Live Bin Base (same qty) | Buy/Sell Ratio |
 | :--- | :--- | :--- | :---: | :---: |
-| Tech T3: Enderium Ingots (x4) | `2 Gold` | `4x thermal:enderium_ingot` | `60 S` | `3.3×` |
-| Tech T3: Cobalt Ingots (x8) | `1 Gold` | `8x tconstruct:cobalt_ingot` | `35 S` | `2.9×` |
-| Tech T3: Dark Steel Ingots (x8) | `2 Gold` | `8x enderio:dark_steel_ingot` | `60 S` | `3.3×` |
-| Tech T3: Vibrant Alloy (x4) | `2 Gold` | `4x enderio:vibrant_alloy_ingot` | `48 S` | `4.2×` |
-| Tech T3: Plastic Sheets (x16) | `1 Gold` | `16x industrialforegoing:plastic` | `8 S` | `12.5×` |
-| Tech T3: Pink Slime Ingots (x4) | `3 Gold` | `4x industrialforegoing:pink_slime_ingot` | `60 S` | `5.0×` |
-| Tech T3: Quartz Enriched Iron (x16) | `1 Gold` | `16x refinedstorage:quartz_enriched_iron` | `24 S` | `4.2×` |
-| Tech T3: Advanced Processors (x4) | `3 Gold` | `4x refinedstorage:advanced_processor` | `80 S` | `3.75×` |
-| Magic T3: Epic Ink (x2) | `2 Gold` | `2x irons_spellbooks:epic_ink` | `60 S` | `3.3×` |
-| Magic T3: Legendary Ink (x1) | `8 Gold` | `1x irons_spellbooks:legendary_ink` | `2 G` | `4.0×` |
-| Magic T3: Iesnium Ingots (x4) | `3 Gold` | `4x occultism:iesnium_ingot` | `80 S` | `3.75×` |
-| Magic T3: Soul Stained Steel (x8) | `3 Gold` | `8x malum:soul_stained_steel_ingot` | `80 S` | `3.75×` |
-| Magic T3: Elementium Ingots (x4) | `2 Gold` | `4x botania:elementium_ingot` | `60 S` | `3.3×` |
-| Magic T3: Arcane Crystals (x4) | `2 Gold` | `4x forbidden_arcanus:arcane_crystal` | `50 S` | `4.0×` |
-| Nether T3: Netherite Ingot (x1) | `8 Gold` | `1x minecraft:netherite_ingot` | `2 G` | `4.0×` |
-| Terramity T3: Hellspec Alloy (x2) | `2 Gold` | `2x terramity:hellspec_alloy` | `36 S` | `5.6×` |
-| Skarrier T3: Deep Alloy Ingots (x4) | `2 Gold` | `4x skarrier_mobs:deep_alloy_ingot` | `36 S` | `5.6×` |
+| Tier V Apex Guild Scholarship *(1×)* | `1–2 Platinum` | `2–3x synota:skill_tome_major` | — | Non-repeatable |
+| Tier V Bounty Decree | `50 Gold` | `bountiful:decree` NBT `{"bountiful:decree_data":"{\"ids\":[\"frontier_convergence\"]}"}` | — | `25–64 G` & `1 P` bounties |
+| Tech T5: Antimatter Pellet (x1) | `2 Platinum` | `1x mekanism:pellet_antimatter` | `25 G` | `8.0×` |
+| Endgame RS: Dimension Card | `2 Platinum` | `1x rsinfinitybooster:dimension_card` | — | Cross-dim RS |
+| Endgame Magic: Eternal Stella | `2 Platinum` | `1x forbidden_arcanus:eternal_stella` | — | Single-use |
+| Terramity T5: Black Matter (x2) | `25–40 Gold` *(or `1 P`)* | `2x terramity:black_matter` | `6 G` *(rebalanced)* | `4.2×–16.7×` |
+| Terramity T5: Antiprism (x4) | `25–30 Gold` *(or `1x = 1 P`)* | `4x terramity:antiprism` | `6 G` *(rebalanced)* | `4.2×–5.0×` |
+| Apex Combat Manuals | `1–2 Platinum` | `wom:{true_berserk,time_travel,lunar_eclipse,solar_arcano,demonic_ascension}`, `epicfight:wrathful_lighting` | — | Verified IDs |
 
 ---
 
-## 5. Approved Tier 4 Frontier Guild Market Pricing Table (`tier_4_void_mastery`)
+## 4. Complete Live Boss Trophy Shipping Bin Scale (Tiers 1–5)
 
-> **Target Band (`PROGRESSION_CONTRACT.md`):** `10 Gold – 1 Platinum` (`100 Gold`) · **Boss Quest Reward:** `1 Platinum` (`lightmanscurrency:coin_emerald` x1).
-> Items marked `[Verify w/ Agent 4 Wave 3]` belong to Mekanism (being added in Wave 3).
-
-### A. Utility, Catch-Up, Decrees & Cataclysm T4 Boss Trackers
-| Market Entry | Stage Gate | Price | Reward Item & Qty | Repeatable | Notes |
-| :--- | :--- | :--- | :--- | :---: | :--- |
-| Tier IV Catch-Up Charter | `tier_4_void_mastery` | `10 Gold` | `1x synota:guild_catchup_t4` | Yes | Late-joining friend catch-up (Market-only!) |
-| Tier IV Guild Mastery Scholarship | `tier_4_void_mastery` | `40 Gold` | `2x synota:skill_tome_major` | **No** | One-time per player |
-| Tier IV Bounty Decree | `tier_4_void_mastery` | `12 Gold` | `bountiful:decree` NBT `{"bountiful:decree_data":"{\"ids\":[\"frontier_void_mastery\"]}"}` | Yes | Guaranteed Tier 4 Decree (`5–25 G` bounties) |
-| Boss Tracker: Ender Guardian | `tier_4_void_mastery` | `15 Gold` | `1x cataclysm:void_eye` | Yes | Ruined Citadel locator |
-| Boss Tracker: The Harbinger | `tier_4_void_mastery` | `15 Gold` | `1x cataclysm:mech_eye` | Yes | Ancient Factory locator |
-| Boss Tracker: The Leviathan | `tier_4_void_mastery` | `15 Gold` | `1x cataclysm:abyss_eye` | Yes | Sunken City locator |
-| Boss Tracker: Ancient Remnant | `tier_4_void_mastery` | `15 Gold` | `1x cataclysm:desert_eye` | Yes | Cursed Pyramid locator |
-| Boss Tracker: Maledictus | `tier_4_void_mastery` | `15 Gold` | `1x cataclysm:cursed_eye` | Yes | Frosted Prison locator |
-| Boss Tracker: Scylla *(Bonus)* | `tier_4_void_mastery` | `18 Gold` | `1x cataclysm:storm_eye` | Yes | Acropolis locator |
-
-### B. Tier 4 Combat Manuals (`epicfight:skillbook` — JAR-Verified in `from_integrator.md` §2)
-| Market Entry | Stage Gate | Price | Skill NBT | Notes |
-| :--- | :--- | :--- | :--- | :--- |
-| Combat Manual: Revelation | `tier_4_void_mastery` | `20 Gold` | `{skill:"epicfight:revelation"}` | Counter-window mastery passive |
-| Combat Manual: Meteor Slam | `tier_4_void_mastery` | `20 Gold` | `{skill:"epicfight:meteor_slam"}` | Aerial smash combat art |
-| WoM Manual: Perfect Bulwark | `tier_4_void_mastery` | `25 Gold` | `{skill:"wom:perfect_bulwark"}` | Endgame Bulwark guard art |
-| WoM Manual: Dodge Master | `tier_4_void_mastery` | `25 Gold` | `{skill:"wom:dodge_master"}` | Endgame agile evasion passive |
-| WoM Manual: Ender Step | `tier_4_void_mastery` | `25 Gold` | `{skill:"wom:ender_step"}` | Void-blink dodge (thematic for The End!) |
-| WoM Manual: True Berserk | `tier_4_void_mastery` | `30 Gold` | `{skill:"wom:true_berserk"}` | High-stakes endgame melee art |
-| WoM Manual: Vampirize | `tier_4_void_mastery` | `30 Gold` | `{skill:"wom:vampirize"}` | Endgame sustain combat passive |
-| WoM Manual: Soul Protection | `tier_4_void_mastery` | `30 Gold` | `{skill:"wom:soul_protection"}` | Endgame death-ward defensive art |
-
-### C. Tier 4 Cross-Branch Materials (All ≥ 3.3× Live/Planned Shipping Bin Base)
-| Market Entry | Stage Gate | Price | Reward Item & Qty | Bin Base (same qty) | Buy/Sell Ratio |
-| :--- | :--- | :--- | :--- | :---: | :---: |
-| Tech T4: End Steel Ingots (x4) | `tier_4_void_mastery` | `10 Gold` | `4x enderio:end_steel_ingot` | `2 G` *(live)* | `5.0×` |
-| Tech T4: Osmium Ingots (x8) | `tier_4_void_mastery` | `12 Gold` | `8x mekanism:ingot_osmium` `[Verify w/ Agent 4]` | `3 G` *(planned)* | `4.0×` |
-| Tech T4: Refined Obsidian (x4) | `tier_4_void_mastery` | `18 Gold` | `4x mekanism:ingot_refined_obsidian` `[Verify w/ Agent 4]` | `5 G` *(planned)* | `3.6×` |
-| Tech T4: Atomic Alloys (x4) | `tier_4_void_mastery` | `24 Gold` | `4x mekanism:alloy_atomic` `[Verify w/ Agent 4]` | `6 G` *(planned)* | `4.0×` |
-| Tech T4: Polonium Pellets (x2) | `tier_4_void_mastery` | `40 Gold` | `2x mekanism:pellet_polonium` `[Verify w/ Agent 4]` | `12 G` *(planned)* | `3.3×` |
-| Magic T4: Gaia Spirits (x4) | `tier_4_void_mastery` | `12 Gold` | `4x botania:life_essence` | `3 G` *(live)* | `4.0×` |
-| Magic T4: Gaia Spirit Ingot (x1) | `tier_4_void_mastery` | `16 Gold` | `1x botania:gaia_ingot` | `4 G` *(live)* | `4.0×` |
-| Magic T4: Stellarite Pieces (x2) | `tier_4_void_mastery` | `12 Gold` | `2x forbidden_arcanus:stellarite_piece` | `3 G` *(live)* | `4.0×` |
-| Magic T4: Dark Matter (x2) | `tier_4_void_mastery` | `20 Gold` | `2x forbidden_arcanus:dark_matter` | `5 G` *(live)* | `4.0×` |
-| Magic T4: Dark Nether Star (x1) | `tier_4_void_mastery` | `32 Gold` | `1x forbidden_arcanus:dark_nether_star` | `8 G` *(live)* | `4.0×` |
-| Terramity T4: Void Alloy (x2) | `tier_4_void_mastery` | `16 Gold` | `2x terramity:void_alloy` | `4 G` *(live)* | `4.0×` |
-| Terramity T4: Exodium Superalloy (x1) | `tier_4_void_mastery` | `16 Gold` | `1x terramity:exodium_superalloy` | `4 G` *(live)* | `4.0×` |
-| Skarrier T4: Ascendant Ingots (x2) | `tier_4_void_mastery` | `30 Gold` | `2x skarrier_mobs:ascendant_ingot` | `8 G` *(live)* | `3.75×` |
-| Cataclysm T4: Witherite Ingot (x1) | `tier_4_void_mastery` | `25 Gold` | `1x cataclysm:witherite_ingot` | `6 G` *(live)* | `4.2×` |
-| Cataclysm T4: Cursium Ingot (x1) | `tier_4_void_mastery` | `25 Gold` | `1x cataclysm:cursium_ingot` | `6 G` *(live)* | `4.2×` |
-| Cataclysm T4: Void Core (x1) | `tier_4_void_mastery` | `30 Gold` | `1x cataclysm:void_core` | `8 G` *(live)* | `3.75×` |
+| Trophy Item | Shipping Bin File | First-Clear Quest Reward | Repeat Shipping Bin Payout |
+| :--- | :--- | :---: | :---: |
+| `synota:frontier_boss_trophy` | `synota_adv_boss_trophy.json` | `1 Gold` | **`40 Silver`** |
+| `synota:sun_spirit_trophy` | `tier2_boss_sun_spirit_trophy.json` | `5 Gold` | **`3 Gold`** |
+| `synota:nether_lord_trophy` | `tier3_boss_nether_lord_trophy.json` | `20 Gold` | **`10 Gold`** |
+| `synota:void_guardian_trophy` | `tier4_boss_void_guardian_trophy.json` | `1 Platinum` (`100 G`) | **`40 Gold`** |
+| `synota:apex_guild_trophy` | `tier5_boss_apex_guild_trophy.json` | `5 Platinum` | **`2 Platinum`** |
 
 ---
 
-## 6. Approved Tier 5 Frontier Guild Market Pricing Table (`tier_5_convergence`)
+## 5. Canonical Biome Difficulty & Progression Spec (Handoffs for Agents 1, 2 & 4)
 
-> **Target Band (`PROGRESSION_CONTRACT.md`):** `1 Platinum – 10 Platinum` (`lightmanscurrency:coin_emerald`, `1 P = 100 G`) · **Boss Quest Reward:** `5 Platinum + Mastery Relics`.
+### Single Source of Truth: Biome Tags
+All agents read the 5 mutually exclusive tags in `pack/kubejs/data/synota/tags/worldgen/biome/`:
+- **`#synota:biome_tier_0`** (`69` entries — ~45–50% Overworld safe Homestead biomes)
+- **`#synota:biome_tier_1`** (`75` entries — ~30% Overworld Frontier Wilds)
+- **`#synota:biome_tier_2`** (`38` entries — ~12–15% Harsh Overworld Peaks/Caves + all `#aether:is_aether`)
+- **`#synota:biome_tier_3`** (`21` entries — 6 rare extreme Overworld pockets: `minecraft:deep_dark`, `terramity:scorched_caves`, `terralith:volcanic_crater`, `volcanic_peaks`, `caldera`, `cave/mantle_caves` + all `#minecraft:is_nether` & `#incendium:all_incendium_biomes`)
+- **`#synota:biome_tier_4`** (`10` entries — all `#minecraft:is_end` & `#nullscape:all_nullscape_biomes`)
 
-| Market Entry | Stage Gate | Price | Reward Item & Qty | Repeatable | Bin Base / Ratio |
-| :--- | :--- | :--- | :--- | :---: | :--- |
-| Tier V Apex Guild Scholarship | `tier_5_convergence` | `1 Platinum` | `3x synota:skill_tome_major` | **No** | One-time per player |
-| Endgame RS: Dimension Card | `tier_5_convergence` | `2 Platinum` | `1x rsinfinitybooster:dimension_card` | Yes | Cross-dimension wireless storage |
-| Endgame Magic: Eternal Stella | `tier_5_convergence` | `2 Platinum` | `1x forbidden_arcanus:eternal_stella` | Yes | Single-use unbreakable artifact |
-| Endgame Tech: Antimatter Pellet (x1) | `tier_5_convergence` | `2 Platinum` | `1x mekanism:pellet_antimatter` `[Verify w/ Agent 4]` | Yes | `25 G` planned Bin (`8.0×` safe) |
-| Endgame Terramity: Black Matter (x2) | `tier_5_convergence` | `1 Platinum` | `2x terramity:black_matter` | Yes | `20 G` live Bin (`5.0×` safe) |
-| Endgame Terramity: Antiprism (x1) | `tier_5_convergence` | `1 Platinum` | `1x terramity:antiprism` | Yes | `18 G` live Bin (`5.6×` safe) |
-| Apex WoM Art: Lunar Eclipse | `tier_5_convergence` | `1 Platinum` | `epicfight:skillbook` `{skill:"wom:lunar_eclipse"}` | Yes | Verified WoM skill |
-| Apex WoM Art: Solar Arcano | `tier_5_convergence` | `1 Platinum` | `epicfight:skillbook` `{skill:"wom:solar_arcano"}` | Yes | Verified WoM skill |
-| Apex WoM Art: Demonic Ascension | `tier_5_convergence` | `2 Platinum` | `epicfight:skillbook` `{skill:"wom:demonic_ascension"}` | Yes | Verified WoM skill |
-| Apex WoM Art: Time Travel | `tier_5_convergence` | `2 Platinum` | `epicfight:skillbook` `{skill:"wom:time_travel"}` | Yes | Verified WoM skill |
-| Hall of Fame Prestige Relic *(Optional)* | `boss_t5_apex_conquered` | `5 Platinum` | Curated post-game Mastery Relic / Prestige Trophy replica | Yes | Post-completion Platinum sink |
+> **Important Validation Note:** Tag names intentionally use `biome_tier_0..4` (NOT `tier_0..4_*`) so `scripts/validate_pack.py`'s `stage_ref_re` never confuses them with canonical AStages IDs.
 
----
+### Shared Spawn-Locked Mob Tier Contract (Agent 1 ↔ Agent 3)
+- **Persistent NBT Key:** `synota_biome_tier` (`int`, `0..4`) written onto `mob.getPersistentData()` at spawn time (`FinalizeSpawn` / first `EntityJoinLevelEvent` when `!mob.getPersistentData().contains("synota_biome_tier")`) **and synced to clients** (e.g., via lightweight sync packet or entity tracking sync so client target UI can render stars!).
+- **Recommended Non-Boss Hostile Scaling Curve (exclude `#forge:bosses` & passive/tamed mobs):**
+  - **Tier 0 (`synota_biome_tier = 0`):** `1.0×` HP · `1.0×` Attack · `+0` Armor · *(no stars)*
+  - **Tier 1 (`synota_biome_tier = 1`):** `1.35×` HP · `1.20×` Attack · `+2` Armor · **`★`**
+  - **Tier 2 (`synota_biome_tier = 2`):** `1.80×` HP · `1.45×` Attack · `+4` Armor · **`★★`**
+  - **Tier 3 (`synota_biome_tier = 3`):** `2.35×` HP · `1.75×` Attack · `+8` Armor · **`★★★`**
+  - **Tier 4 (`synota_biome_tier = 4`):** `2.80×` HP · `2.00×` Attack · `+10` Armor · **`★★★★`**
+- **Agent 3 (`06_loot_balance.js`) is ALREADY wired** to read `entity.persistentData.getInt('synota_biome_tier')` on `EntityEvents.death` and grant scaled Coin pouches + bonus XP (anti-kiting, anti-fake-player).
 
-## 7. Complete Tier 1–5 Repeat Boss Trophy Shipping Bin Scale & Wave 4 Activation Queue
+### Handoff Checklist — Agent 1 (`synota_core`)
+1. **Sync `BiomeTierResolver.java`** to read `#synota:biome_tier_0..4` biome tags first (with fallback keyword rules matching the new expanded Tier 0 / rare Tier 3 Overworld split!).
+2. **Safe Tier 0 World Spawn Guarantee:** On Overworld spawn initialization (`LevelEvent.CreateSpawnPosition` / first player join fallback), spiral-search outward until world spawn lands on a safe surface inside `#synota:biome_tier_0` so players never spawn inside a Tier 2–3 biome.
+3. **Spawn-Locked Hostile Mob Scaling:** On non-boss hostile spawn, resolve the spawn biome's tier (`0..4`), stamp `synota_biome_tier` in `persistentData`, apply persistent attribute modifiers (HP, Attack Damage, Armor) using fixed UUIDs (idempotent on chunk reload!), and sync `synota_biome_tier` to tracking clients.
+4. **Target Mob Tier Stars UI:** Render `1–4` crisp tier-colored stars (`★`..`★★★★`) above a targeted/locked-on/looked-at scaled mob (integrating cleanly with Epic Fight's red lock-on arrow/highlight AND standard crosshair look-at so players immediately recognize mob tier before engaging!).
 
-### A. Boss Trophy Repeat Sell Values (40%–60% of One-Time Quest Reward)
-| Trophy Item | Status | First-Clear Quest Reward | Repeat Shipping Bin Payout | Notes |
-| :--- | :---: | :---: | :---: | :--- |
-| `synota:frontier_boss_trophy` | **Live** | `1 Gold` | **`40 Silver`** | Scales cleanly with Commerce multipliers |
-| `synota:sun_spirit_trophy` | **Live** | `5 Gold` | **`3 Gold`** | Rewards extra Aether Gold Dungeon clears |
-| `synota:nether_lord_trophy` | **Live** | `20 Gold` | **`10 Gold`** | Rewards repeat Monstrosity / Ignis hunts |
-| `synota:void_guardian_trophy` | *Activate post-Wave 3 merge* | `1 Platinum` (`100 G`) | **`40 Gold`** | Stays `≤ 42` for safe multiplier scaling |
-| `synota:apex_guild_trophy` | *Activate post-Wave 3 merge* | `5 Platinum` | **`2 Platinum`** | `count: 2` scales smoothly |
+### Handoff Checklist — Agent 4 (`mod-integration`)
+1. **Hybrid Ore Motherlodes (Forge Biome Modifiers):** Keep baseline ores spawning lightly everywhere (AStages-gated), and add Forge `biome_modifier` bonus ore veins (`forge:add_features`) targeting:
+   - `#synota:biome_tier_1`: rich Iron, Tin, Silver, Lead, Gold veins
+   - `#synota:biome_tier_2`: rich Diamond, Emerald, Nickel, Sapphire, Topaz, Dimlite, Gaianite veins
+   - `#synota:biome_tier_3` (Overworld pockets): rich Malum Soulstone/Cthonic Gold, F&A Arcane Crystal/Stella Arcanum, Terramity Iridium/Iridescent, Skarrier Invulnerite veins
+2. **Tier-Gated Scary Mob Spawns (`forge/biome_modifier` overrides):** Override `skarrier_mobs`'s `{"type": "forge:any"}` Overworld spawn modifiers (`bowlder`, `breacher`, `colossadon`, `dragger`, `eater`, `freeze`, `frost`, `gadlisk`, `glowin`, `gorger`, `slither_matriarch`, `slither_spawner_dummy`, `vicemaw`, `viruleon`, `voidrake`, `wretch`, `wrought`) and `terramity:uvogre` (`uvogre_biome_modifier.json`) so scarier horrors only spawn in `#synota:biome_tier_1` / `#synota:biome_tier_2` / `#synota:biome_tier_3` (never wandering into cozy Tier 0 Homesteads!).
+3. **Upstream Config Fixes From Full-Pack Loot Audit:**
+   - `pack/config/lightmanscurrency-common.txt`: set `[loot.chests] enabled=false`, `[loot.entities] enabled=false`, `allowFakePlayerDrops=false`, `[events] chocolate=false`, `startingRewards=false`, `lootReplacements=false`, `[villagers] piglinsBarterCoins=false`, `addCashier=false`.
+   - `pack/defaultconfigs/sophisticatedbackpacks-server.toml`: remove `minecraft:enderman|minecraft:chests/end_city_treasure` and `minecraft:witch|minecraft:chests/buried_treasure` from `entityLootTableList` (replace with `stronghold_corridor` / `betterwitchhuts:chests/hut_0`) and cap Day-1 mob backpack tiers.
+   - `pack/config/artifacts/common.json5`: raise `artifactRarity` from `1.0` → `2.0` and set `campsite.count` from `4` → `2` (prevents curio spam across 5 stacked curio mods).
+   - `pack/config/epicfight-common.toml`: set `skill_book_mob_drop_chance_modifier = -100` and `skill_book_chest_drop_chance_modifier = -100`.
 
-### B. Pending Wave 4 Shipping Bin & Bountiful Activation (Awaiting Agent 4 Mekanism + Agent 2 Phase 4 Items)
-Once Wave 3 merges and `mekanism:*` + Phase 4 `synota:*` items exist in the workspace, Agent 3 will activate:
-- **Mekanism Shipping Bin Trades (`tier4_mek_*.json`, `tier5_mek_*.json`):**
-  - `mekanism:ingot_osmium` (`8x -> 3 G`), `mekanism:ingot_refined_glowstone` (`4x -> 4 G`), `mekanism:ingot_refined_obsidian` (`4x -> 5 G`), `mekanism:alloy_atomic` (`2x -> 3 G`), `mekanism:pellet_polonium` (`1x -> 6 G`), `mekanism:pellet_plutonium` (`1x -> 6 G`), `mekanism:pellet_antimatter` (`1x -> 25 G`).
-- **Phase 4 Boss Trophy Shipping Bin Trades:** `tier4_boss_void_guardian_trophy.json` (`1x -> 40 G`), `tier5_boss_apex_guild_trophy.json` (`1x -> 2 P`).
-- **Bountiful Expansion:** Append verified Mekanism objectives to `synota_t4_objs.json`, and activate Tier 5 Decree `frontier_convergence` (`synota_t5_objs`, `synota_t5_rews`, `25–75 Gold` + rare `1 Platinum` & `synota:skill_tome_major` band).
+### Handoff Checklist — Agent 2 (`quests-and-gating`)
+1. Add soft-loot AStages gates for the 4 ungated Overworld drops caught in the JAR audit:
+   - `enderio:dark_steel_sword` → `tier_3_scorched_depths`
+   - Cataclysm Overworld `black_steel` / `ancient_metal` weapons & accessories (`ring_of_grudged`, `berserker_soul_amulet`, `unbreakable_skull`, `vitality_ankh`, `sturdy_boots`) → `tier_2_sky_and_steel` / `tier_3_scorched_depths`
+   - `terramity:duskrok_greatsword` & `terramity:overclocked_microwave` → `tier_2_sky_and_steel`
+   - `relics:magic_mirror` → `tier_1_frontier` (matching Waystones)
+2. Optionally align `frontier_guild_market.snbt` Row 11 Black Matter / Antiprism buy prices with §3B above (existing `1 P` prices remain safely `> 16×` above bin base with zero arbitrage!).

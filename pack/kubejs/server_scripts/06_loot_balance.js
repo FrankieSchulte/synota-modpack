@@ -1,51 +1,91 @@
 // priority: 650
-// Agent 3 (Skill Tree, Economy & Loot) — Tier 0-5 Loot Balance (Wave 3)
-// 1. Removes random Epic Fight / Weapons of Miracles skillbook drops from generic non-boss mobs
-//    so Combat Manuals remain curated rewards from Quests, Frontier Bosses (04_loot_and_bosses.js),
-//    and the Frontier Guild Market.
-// 2. Strips Terramity progression/economy-bypass items from generic dungeon chests.
-// 3. Injects Terraria 100:1 Coin drops into dungeon chests, player-killed hostile/Aether mobs,
-//    and Wave 2 Terramity & Skarrier Mobs bosses/elites (killedByPlayer prevents farm cheese).
-// NOTE: Uses `var` strictly (KubeJS 2001.6.5 / Rhino rule — never `const` or `let` in callbacks).
+// Agent 3 (Skill Tree, Economy & Loot) — Biome-Tier Loot Progression & Balance (Tiers 0-5)
+//
+// 1. Disables Lightman's Currency's native chest GLM & Epic Fight's global random skillbook GLM
+//    (paired with empty datapack overrides for lightmanscurrency:loot_addons/{chest,entity,boss}/*)
+//    so Day-1 Buried Treasure never drops Platinum Coins and Combat Manuals stay curated rewards.
+// 2. Strips all 33 unused non-Terraria Lightman's coins/piles/blocks + village archaeology coin leaks
+//    + Terramity progression/grief-bypass items + Overworld Helium Flamingo.
+// 3. Surgical P0 Overworld anti-skip nerfs (preserving every mod's unique structure personality!):
+//    no Day-1 Desert Ancient Debris/Netherite, no Tier 4 Onyx / Tier 3 Daemonium / Wither Skulls in
+//    Overworld Terramity structures, no Tier 5 Black Matter in Tier 3 Nether, no Tier 3 Ender IO
+//    Dark Steel / Vibrant alloys in Tier 0-1 Overworld chests, and toned-down Terralith Day-1 villages.
+// 4. Additive Biome-Tier Chest Caches (#synota:biome_tier_0 .. #synota:biome_tier_4) layering
+//    Terraria 100:1 Coin caches + tier-appropriate bonus ores/supplies on top of ANY chest.
+// 5. Spawn-Locked Tiered Mob Coin & XP Rewards (reads synota_biome_tier stamped on spawn by
+//    synota_core so kiting a Tier 2-3 mob across a biome border never cheeses rewards) + baseline
+//    mob coins + non-overlapping Wave 2 side encounters + missing Vanilla/Modded boss coin payouts
+//    + Warden Sculk Catalyst restoration + barren dungeon chest buffs (Aether, Mowzie's, Ocean
+//    Monuments, Witch Huts, BOMD Lich Tower & Gauntlet).
+//
+// NOTE: Strictly uses `var` (KubeJS 2001.6.5 / Rhino rule — never `const` or `let`).
 
 LootJS.modifiers(function (event) {
-  var genericSkillbookMobs = [
-    'minecraft:zombie',
-    'minecraft:husk',
-    'minecraft:drowned',
-    'minecraft:zombie_villager',
-    'minecraft:skeleton',
-    'minecraft:stray',
-    'minecraft:wither_skeleton',
-    'minecraft:creeper',
-    'minecraft:spider',
-    'minecraft:cave_spider',
-    'minecraft:enderman',
-    'minecraft:witch',
-    'minecraft:pillager',
-    'minecraft:vindicator',
-    'minecraft:evoker',
-    'minecraft:ravager',
-    'minecraft:piglin',
-    'minecraft:piglin_brute',
-    'minecraft:zombified_piglin',
-    'minecraft:ghast',
-    'minecraft:blaze',
-    'minecraft:shulker',
-    'minecraft:phantom',
-    'minecraft:hoglin',
-    'minecraft:zoglin',
-    'minecraft:guardian',
-    'minecraft:elder_guardian',
+  // =========================================================================
+  // 1. DISABLE UNCURATED GLOBAL LOOT MODIFIERS (P0 FIX)
+  // =========================================================================
+  // Kills Lightman's Currency T3/T4/T5 chest coin injection (6 Platinum in Buried Treasure!)
+  event.removeGlobalModifier('lightmanscurrency:coins_in_chests')
+  // Kills random Epic Fight skillbook drops across ALL vanilla & modded mobs/chests
+  // (04_loot_and_bosses.js / 04b / 04c run at lower priority 600-580 and still award boss manuals!)
+  event.removeGlobalModifier('epicfight:skillbook_modifier')
+
+  // =========================================================================
+  // 2. STRIP UNUSED LIGHTMAN'S CURRENCY ITEMS & ARCHAEOLOGY COIN LEAKS
+  // =========================================================================
+  var removedLightmansCoins = [
+    'lightmanscurrency:coin_diamond',
+    'lightmanscurrency:coin_netherite',
+    'lightmanscurrency:coin_ancient',
+    'lightmanscurrency:coin_chocolate_copper',
+    'lightmanscurrency:coin_chocolate_iron',
+    'lightmanscurrency:coin_chocolate_gold',
+    'lightmanscurrency:coin_chocolate_emerald',
+    'lightmanscurrency:coin_chocolate_diamond',
+    'lightmanscurrency:coin_chocolate_netherite',
+    'lightmanscurrency:coinpile_copper',
+    'lightmanscurrency:coinpile_iron',
+    'lightmanscurrency:coinpile_gold',
+    'lightmanscurrency:coinpile_emerald',
+    'lightmanscurrency:coinpile_diamond',
+    'lightmanscurrency:coinpile_netherite',
+    'lightmanscurrency:coinpile_chocolate_copper',
+    'lightmanscurrency:coinpile_chocolate_iron',
+    'lightmanscurrency:coinpile_chocolate_gold',
+    'lightmanscurrency:coinpile_chocolate_emerald',
+    'lightmanscurrency:coinpile_chocolate_diamond',
+    'lightmanscurrency:coinpile_chocolate_netherite',
+    'lightmanscurrency:coinblock_copper',
+    'lightmanscurrency:coinblock_iron',
+    'lightmanscurrency:coinblock_gold',
+    'lightmanscurrency:coinblock_emerald',
+    'lightmanscurrency:coinblock_diamond',
+    'lightmanscurrency:coinblock_netherite',
+    'lightmanscurrency:coinblock_chocolate_copper',
+    'lightmanscurrency:coinblock_chocolate_iron',
+    'lightmanscurrency:coinblock_chocolate_gold',
+    'lightmanscurrency:coinblock_chocolate_emerald',
+    'lightmanscurrency:coinblock_chocolate_diamond',
+    'lightmanscurrency:coinblock_chocolate_netherite',
   ]
 
-  genericSkillbookMobs.forEach(function (mobId) {
-    event
-      .addEntityLootModifier(mobId)
-      .removeLoot('epicfight:skillbook')
+  removedLightmansCoins.forEach(function (coinId) {
+    event.addLootTypeModifier(LootType.CHEST).removeLoot(coinId)
+    event.addLootTypeModifier(LootType.ENTITY).removeLoot(coinId)
   })
 
-  // Prevent Terramity economy/grief/skip items from leaking out of generic Overworld chests
+  // Strip Lightman's Desert Banker & Village Shop archaeology Platinum/Gold coin leaks
+  event
+    .addLootTableModifier(/^lightmanscurrency:(archaeology|chest)\/.*/)
+    .removeLoot('lightmanscurrency:coin_emerald')
+    .removeLoot('lightmanscurrency:coin_gold')
+    .removeLoot('lightmanscurrency:coin_iron')
+    .removeLoot('lightmanscurrency:coin_ancient')
+
+  // =========================================================================
+  // 3. SURGICAL P0 PROGRESSION-SKIP NERFS (KEEPING UNIQUE LOOT INTACT)
+  // =========================================================================
+  // Block Terramity grief/economy-skip gadgets from generic chests
   var blockedChestItems = [
     'terramity:slot_machine',
     'terramity:antimatter_bomb',
@@ -53,14 +93,311 @@ LootJS.modifiers(function (event) {
     'terramity:warp_whistle',
     'terramity:ocarina_of_power',
   ]
-
   blockedChestItems.forEach(function (itemId) {
-    event
-      .addLootTypeModifier(LootType.CHEST)
-      .removeLoot(itemId)
+    event.addLootTypeModifier(LootType.CHEST).removeLoot(itemId)
   })
 
-  // Standard hostile mobs: light Copper Coin pocket change on player kill
+  // Keep Helium Flamingo flight End City-only (remove from Overworld Strongholds/Ancient Cities)
+  event
+    .addLootTypeModifier(LootType.CHEST)
+    .anyDimension('minecraft:overworld')
+    .removeLoot('artifacts:helium_flamingo')
+
+  // Terramity Overworld Desert Ancient Outcrop: no Day-1 Ancient Debris, Netherite Scrap, or Iridium
+  event
+    .addLootTableModifier('terramity:chests/ancient_outcrop_loot')
+    .replaceLoot('minecraft:ancient_debris', 'terramity:sapphire')
+    .replaceLoot('minecraft:netherite_scrap', 'terramity:topaz')
+    .replaceLoot('terramity:iridium_chunk', 'minecraft:gold_ingot')
+
+  // Terramity Overworld Structures: strip Tier 3-4 ores/materials, pre-Nether Wither Skulls,
+  // and OP early flight/immortality curios (keep all other themed Terramity loot intact!)
+  var terramityOverworldTables = [
+    'terramity:chests/infested_lab_loot',
+    'terramity:chests/overgrown_facility_loot',
+    'terramity:chests/subterranean_shrine_loot',
+    'terramity:chests/catacombs_loot',
+    'terramity:chests/suspicious_shrine_loot',
+  ]
+  terramityOverworldTables.forEach(function (tableId) {
+    event
+      .addLootTableModifier(tableId)
+      .replaceLoot('terramity:onyx', 'terramity:sapphire')
+      .replaceLoot('terramity:daemonium_chunk', 'minecraft:iron_ingot')
+      .replaceLoot('terramity:deepslate_iridescent_ore', 'terramity:topaz')
+      .removeLoot('minecraft:wither_skeleton_skull')
+      .removeLoot('terramity:hover_charm')
+      .removeLoot('terramity:anti_gravity_belt')
+      .removeLoot('terramity:tome_of_ascension')
+      .removeLoot('terramity:die_of_revival')
+  })
+
+  // Terramity Overworld Mobs: stop Duskrok Netherite Scrap & Gatmancer Tier 4 Onyx farming
+  event
+    .addEntityLootModifier('terramity:duskrok')
+    .replaceLoot('minecraft:netherite_scrap', 'minecraft:gold_ingot')
+
+  event
+    .addEntityLootModifier('terramity:gatmancer')
+    .replaceLoot('terramity:onyx', 'terramity:sapphire')
+
+  // Terramity Tier 3 Nether Chthonic Dungeon: keep Tier 5 Black Matter & Prismatic Jewel in T4-5!
+  event
+    .addLootTableModifier('terramity:chests/chthonic_dungeon_loot')
+    .replaceLoot('terramity:black_matter', 'terramity:daemonium_chunk')
+    .replaceLoot('terramity:prismatic_jewel', 'terramity:ruby')
+
+  // Ender IO Tier 3 Alloys & Ungated Dark Steel Sword: strip from Tier 0-1 Overworld chests only
+  // (Players braving Tier 2-3 Overworld hotspots or the Nether/End can still find them!)
+  var earlyBiomeTags = ['#synota:biome_tier_0', '#synota:biome_tier_1']
+  earlyBiomeTags.forEach(function (bTag) {
+    event
+      .addLootTypeModifier(LootType.CHEST)
+      .anyBiome(bTag)
+      .removeLoot('enderio:dark_steel_sword')
+      .removeLoot('enderio:dark_steel_ingot')
+      .removeLoot('enderio:vibrant_alloy_ingot')
+      .removeLoot('enderio:pulsating_alloy_ingot')
+      .removeLoot('enderio:vibrant_gear')
+      .removeLoot('enderio:energized_gear')
+  })
+
+  // Terralith Day-1 Fortified/Desert Villages: prevent Day-1 Emerald Blocks, Diamond Ore & Notch Apples
+  event
+    .addLootTableModifier(/^terralith:village\/.*/)
+    .replaceLoot('minecraft:emerald_block', 'minecraft:gold_ingot')
+    .replaceLoot('minecraft:deepslate_diamond_ore', 'minecraft:raw_iron')
+    .replaceLoot('minecraft:enchanted_golden_apple', 'minecraft:golden_apple')
+
+  event
+    .addLootTableModifier('terralith:spire/treasure')
+    .removeLoot('minecraft:trident')
+
+  // =========================================================================
+  // 4. ADDITIVE BIOME-TIER CHEST CACHES (SCALES WITH #synota:biome_tier_0..4)
+  //    Adds scaled Terraria Coins + tier ores/supplies ON TOP of native loot!
+  // =========================================================================
+  // Tier 0 (Homestead): light Copper pocket change
+  event
+    .addLootTypeModifier(LootType.CHEST)
+    .anyBiome('#synota:biome_tier_0')
+    .randomChance(0.45)
+    .addWeightedLoot([1, 2], [
+      Item.of('lightmanscurrency:coin_copper', 6).weight(5),
+      Item.of('lightmanscurrency:coin_copper', 12).weight(3),
+      Item.of('lightmanscurrency:coin_copper', 18).weight(1),
+    ])
+
+  // Modest 1-2 Silver bonus specifically on classic Overworld Treasure chests (Buried Treasure,
+  // Pyramids, Jungle Temples, Shipwreck Treasure) so finding a treasure map still feels rewarding!
+  var overworldTreasureTables = [
+    'minecraft:chests/buried_treasure',
+    'minecraft:chests/desert_pyramid',
+    'minecraft:chests/jungle_temple',
+    'minecraft:chests/shipwreck_treasure',
+    'betterdeserttemples:chests/tomb_pharaoh',
+    'betterjungletemples:chests/treasure',
+  ]
+  overworldTreasureTables.forEach(function (tableId) {
+    event
+      .addLootTableModifier(tableId)
+      .addWeightedLoot([1, 2], [
+        Item.of('lightmanscurrency:coin_iron', 1).weight(3),
+        Item.of('lightmanscurrency:coin_iron', 2).weight(2),
+      ])
+  })
+
+  // Tier 1 (Frontier Wilds): 2-6 Silver + Frontier ore/arcane supplies
+  event
+    .addLootTypeModifier(LootType.CHEST)
+    .anyBiome('#synota:biome_tier_1')
+    .randomChance(0.65)
+    .addWeightedLoot([1, 2], [
+      Item.of('lightmanscurrency:coin_iron', 2).weight(4),
+      Item.of('lightmanscurrency:coin_iron', 3).weight(3),
+      Item.of('lightmanscurrency:coin_iron', 4).weight(1),
+    ])
+
+  event
+    .addLootTypeModifier(LootType.CHEST)
+    .anyBiome('#synota:biome_tier_1')
+    .randomChance(0.4)
+    .addWeightedLoot([1, 1], [
+      Item.of('minecraft:raw_iron', 3).weight(4),
+      Item.of('thermal:raw_tin', 3).weight(3),
+      Item.of('thermal:raw_silver', 2).weight(3),
+      Item.of('thermal:raw_lead', 2).weight(3),
+      Item.of('minecraft:raw_gold', 2).weight(2),
+      Item.of('irons_spellbooks:arcane_essence', 3).weight(2),
+    ])
+
+  // Tier 2 (Harsh Overworld Peaks/Caves + The Aether): 8-20 Silver + Tier 2 ores & alloys
+  event
+    .addLootTypeModifier(LootType.CHEST)
+    .anyBiome('#synota:biome_tier_2')
+    .randomChance(0.8)
+    .addWeightedLoot([1, 2], [
+      Item.of('lightmanscurrency:coin_iron', 6).weight(4),
+      Item.of('lightmanscurrency:coin_iron', 10).weight(3),
+      Item.of('lightmanscurrency:coin_iron', 14).weight(1),
+    ])
+
+  event
+    .addLootTypeModifier(LootType.CHEST)
+    .anyBiome('#synota:biome_tier_2')
+    .randomChance(0.5)
+    .addWeightedLoot([1, 1], [
+      Item.of('minecraft:diamond', 2).weight(3),
+      Item.of('thermal:raw_nickel', 3).weight(3),
+      Item.of('terramity:sapphire', 2).weight(3),
+      Item.of('terramity:topaz', 2).weight(3),
+      Item.of('aether:zanite_gemstone', 2).weight(2),
+      Item.of('tconstruct:steel_ingot', 2).weight(2),
+      Item.of('botania:manasteel_ingot', 2).weight(2),
+      Item.of('irons_spellbooks:uncommon_ink', 1).weight(2),
+    ])
+
+  // Tier 3 (Rare Overworld Volcanic/Deep Dark/Scorched + The Nether): 35-75 Silver / 1-2 Gold + T3 ores
+  event
+    .addLootTypeModifier(LootType.CHEST)
+    .anyBiome('#synota:biome_tier_3')
+    .randomChance(0.85)
+    .addWeightedLoot([1, 1], [
+      Item.of('lightmanscurrency:coin_iron', 45).weight(4),
+      Item.of('lightmanscurrency:coin_iron', 75).weight(3),
+      Item.of('lightmanscurrency:coin_gold', 1).weight(3),
+      Item.of('lightmanscurrency:coin_gold', 2).weight(1),
+    ])
+
+  event
+    .addLootTypeModifier(LootType.CHEST)
+    .anyBiome('#synota:biome_tier_3')
+    .randomChance(0.55)
+    .addWeightedLoot([1, 1], [
+      Item.of('minecraft:netherite_scrap', 1).weight(2),
+      Item.of('tconstruct:raw_cobalt', 3).weight(3),
+      Item.of('forbidden_arcanus:arcane_crystal', 2).weight(3),
+      Item.of('malum:raw_soulstone', 3).weight(3),
+      Item.of('terramity:ruby', 2).weight(3),
+      Item.of('terramity:iridium_chunk', 2).weight(2),
+      Item.of('enderio:dark_steel_ingot', 2).weight(2),
+      Item.of('irons_spellbooks:rare_ink', 1).weight(2),
+    ])
+
+  // Tier 4 (The End / Nullscape): 2-5 Gold + Tier 4 Void Mastery materials (zero Platinum in chests!)
+  event
+    .addLootTypeModifier(LootType.CHEST)
+    .anyBiome('#synota:biome_tier_4')
+    .randomChance(0.9)
+    .addWeightedLoot([1, 1], [
+      Item.of('lightmanscurrency:coin_gold', 2).weight(4),
+      Item.of('lightmanscurrency:coin_gold', 3).weight(3),
+      Item.of('lightmanscurrency:coin_gold', 5).weight(2),
+    ])
+
+  event
+    .addLootTypeModifier(LootType.CHEST)
+    .anyBiome('#synota:biome_tier_4')
+    .randomChance(0.6)
+    .addWeightedLoot([1, 1], [
+      Item.of('mekanism:raw_osmium', 3).weight(3),
+      Item.of('mekanism:raw_uranium', 2).weight(3),
+      Item.of('mekanism:fluorite_gem', 4).weight(3),
+      Item.of('terramity:onyx', 2).weight(2),
+      Item.of('botania:mana_diamond', 2).weight(2),
+      Item.of('irons_spellbooks:epic_ink', 1).weight(2),
+    ])
+
+  // =========================================================================
+  // 5. BARREN MODDED DUNGEON CHEST BUFFS (MAKING HARD LANDMARKS WORTH CLEARING!)
+  // =========================================================================
+  // The Aether (Tier 2 Hub): Bronze & Silver Dungeons get Aether Delight & T2 synergy fuel; Gold gets Gold Coins
+  event
+    .addLootTableModifier('aether:chests/dungeon/bronze/bronze_dungeon_loot')
+    .randomChance(0.65)
+    .addWeightedLoot([1, 2], [
+      Item.of('aetherdelight:ambrosia_dew', 1).weight(3),
+      Item.of('aetherdelight:swet_syrup', 1).weight(3),
+      Item.of('tconstruct:steel_ingot', 2).weight(2),
+      Item.of('botania:manasteel_ingot', 2).weight(2),
+    ])
+
+  event
+    .addLootTableModifier('aether:chests/dungeon/silver/silver_dungeon_loot')
+    .randomChance(0.75)
+    .addWeightedLoot([1, 2], [
+      Item.of('aetherdelight:ambrosia_dew', 2).weight(3),
+      Item.of('tconstruct:steel_ingot', 3).weight(3),
+      Item.of('botania:manasteel_ingot', 3).weight(3),
+      Item.of('irons_spellbooks:rare_ink', 1).weight(2),
+    ])
+
+  event
+    .addLootTableModifier('aether:chests/dungeon/gold/gold_dungeon_reward')
+    .addLoot(LootEntry.of('lightmanscurrency:coin_gold', 2))
+
+  // Mowzie's Mobs Monastery & Umvuthana Grove (currently 90%+ stone/grass/paper)
+  event
+    .addLootTableModifier('mowziesmobs:chests/monastery_chest')
+    .addLoot(
+      LootEntry.of('lightmanscurrency:coin_iron', 10),
+      LootEntry.of('farmersdelight:roast_chicken', 1),
+      LootEntry.of('irons_spellbooks:arcane_essence', 6)
+    )
+
+  event
+    .addLootTableModifier('mowziesmobs:chests/umvuthana_grove_chest')
+    .addLoot(
+      LootEntry.of('lightmanscurrency:coin_iron', 8),
+      LootEntry.of('minecraft:gold_ingot', 3),
+      LootEntry.of('irons_spellbooks:arcane_essence', 4)
+    )
+
+  // YUNG's Better Ocean Monument (currently only Nautilus Shells + Prismarine)
+  event
+    .addLootTableModifier('betteroceanmonuments:chests/upper_side_chamber')
+    .addLoot(
+      LootEntry.of('lightmanscurrency:coin_iron', 20),
+      LootEntry.of('minecraft:gold_ingot', 6),
+      LootEntry.of('minecraft:diamond', 2)
+    )
+    .addWeightedLoot([1, 1], [
+      Item.of('minecraft:trident', 1).weight(1),
+      Item.of('irons_spellbooks:rare_ink', 1).weight(2),
+      Item.of('minecraft:heart_of_the_sea', 1).weight(1),
+    ])
+
+  // YUNG's Better Witch Hut (modest early alchemical/coin boost)
+  event
+    .addLootTableModifier('betterwitchhuts:chests/hut_0')
+    .addLoot(
+      LootEntry.of('lightmanscurrency:coin_iron', 5),
+      LootEntry.of('irons_spellbooks:arcane_essence', 5)
+    )
+
+  // BOMD Lich Tower (currently generic iron/ice/basalt) & Nether Gauntlet (currently ONLY 1x blazing_eye!)
+  event
+    .addLootTableModifier('bosses_of_mass_destruction:chests/lich_tower')
+    .addLoot(
+      LootEntry.of('lightmanscurrency:coin_iron', 18),
+      LootEntry.of('irons_spellbooks:arcane_essence', 10),
+      LootEntry.of('irons_spellbooks:rare_ink', 1)
+    )
+
+  event
+    .addLootTableModifier('bosses_of_mass_destruction:chests/gauntlet')
+    .addLoot(
+      LootEntry.of('lightmanscurrency:coin_gold', 2),
+      LootEntry.of('minecraft:netherite_scrap', 2),
+      LootEntry.of('minecraft:blaze_rod', 3),
+      LootEntry.of('irons_spellbooks:epic_ink', 1)
+    )
+
+  // =========================================================================
+  // 6. BASELINE MOB COINS + MISSING VANILLA/MODDED BOSS PAYOUTS + WARDEN FIX
+  //    (Zero overlap with 04_loot_and_bosses.js, 04b_bosses_tier2_3.js, 04c!)
+  // =========================================================================
+  // Standard hostile mobs: light Copper Coin pocket change on player kill (Tier 0 baseline)
   var standardMobs = [
     'minecraft:zombie',
     'minecraft:husk',
@@ -74,7 +411,6 @@ LootJS.modifiers(function (event) {
     'minecraft:pillager',
     'minecraft:zombified_piglin',
   ]
-
   standardMobs.forEach(function (mobId) {
     event
       .addEntityLootModifier(mobId)
@@ -100,7 +436,6 @@ LootJS.modifiers(function (event) {
     'aether:cockatrice',
     'aether:sentry',
   ]
-
   toughMobs.forEach(function (mobId) {
     event
       .addEntityLootModifier(mobId)
@@ -112,63 +447,171 @@ LootJS.modifiers(function (event) {
       ])
   })
 
-  // Elite / Raid mini-bosses: 1-2 Silver Coins on player kill
+  // Elite / Raid mini-bosses: 2-4 Silver Coins on player kill
   var eliteMobs = [
     'minecraft:evoker',
     'minecraft:ravager',
     'minecraft:piglin_brute',
-    'minecraft:elder_guardian',
   ]
-
   eliteMobs.forEach(function (mobId) {
     event
       .addEntityLootModifier(mobId)
       .killedByPlayer()
       .randomChance(0.85)
       .addWeightedLoot([1, 2], [
-        Item.of('lightmanscurrency:coin_iron', 1).weight(1),
+        Item.of('lightmanscurrency:coin_iron', 2).weight(1),
       ])
   })
 
-  // Wave 2 Terramity & Skarrier Mobs boss/elite coin drops (Terraria 100:1 curve)
-  // Note: Multi-phase/multi-part bosses (grave_construct, endorah_head_main) only target the
-  // primary kill entity so coins never duplicate across phase transitions or body segments.
-  var wave2BossCoins = [
-    // Tier 2-3 Overworld / Deep Encounters (40-60 Silver)
+  // Restore vanilla Sculk Catalyst on Warden (wiped out by skarrier_mobs' warden.json override!)
+  // + award 80 Silver for conquering the Deep Dark's apex threat
+  event
+    .addEntityLootModifier('minecraft:warden')
+    .addLoot(LootEntry.of('minecraft:sculk_catalyst', 1))
+
+  event
+    .addEntityLootModifier('minecraft:warden')
+    .killedByPlayer()
+    .addLoot(LootEntry.of('lightmanscurrency:coin_iron', 80))
+
+  // Elder Guardian (Ocean Monument mini-boss): buffed from 1-2 S -> 15 Silver + rare Heart of the Sea
+  event
+    .addEntityLootModifier('minecraft:elder_guardian')
+    .killedByPlayer()
+    .addLoot(LootEntry.of('lightmanscurrency:coin_iron', 15))
+
+  event
+    .addEntityLootModifier('minecraft:elder_guardian')
+    .killedByPlayer()
+    .randomChance(0.25)
+    .addLoot(LootEntry.of('minecraft:heart_of_the_sea', 1))
+
+  // Curated coin payouts for Vanilla & Modded Bosses NOT covered by 04 / 04b / 04c
+  var curatedExtraBossCoins = [
+    // Tier 1-2 Overworld Martial / Crypt Bosses
+    { entity: 'mowziesmobs:sculptor', coin: 'lightmanscurrency:coin_iron', count: 30 },
+    { entity: 'irons_spellbooks:dead_king', coin: 'lightmanscurrency:coin_iron', count: 60 },
+    // Tier 2-3 Wave 2 Non-Overlapping Side Encounters
     { entity: 'skarrier_mobs:slither_matriarch', coin: 'lightmanscurrency:coin_iron', count: 40 },
     { entity: 'skarrier_mobs:colossadon', coin: 'lightmanscurrency:coin_iron', count: 45 },
     { entity: 'skarrier_mobs:tunnel_gore', coin: 'lightmanscurrency:coin_iron', count: 50 },
-    { entity: 'skarrier_mobs:grave_construct', coin: 'lightmanscurrency:coin_iron', count: 60 },
-    { entity: 'terramity:gob', coin: 'lightmanscurrency:coin_iron', count: 50 },
     { entity: 'terramity:duskrok', coin: 'lightmanscurrency:coin_iron', count: 50 },
-    { entity: 'terramity:super_sniffer', coin: 'lightmanscurrency:coin_iron', count: 60 },
-    // Tier 3 Nether / Trial Spire Bosses (3-4 Gold)
+    // Tier 3 Nether Bosses
     { entity: 'terramity:hellrok', coin: 'lightmanscurrency:coin_gold', count: 3 },
-    { entity: 'terramity:trial_guardian', coin: 'lightmanscurrency:coin_gold', count: 4 },
-    // Tier 4-5 Endgame & Shadow Wizard Bosses (12-25 Gold)
-    { entity: 'terramity:gundalf', coin: 'lightmanscurrency:coin_gold', count: 12 },
+    { entity: 'minecraft:wither', coin: 'lightmanscurrency:coin_gold', count: 3 },
+    { entity: 'bosses_of_mass_destruction:gauntlet', coin: 'lightmanscurrency:coin_gold', count: 3 },
+    // Tier 4 End & Shadow Wizard Side Bosses
+    { entity: 'minecraft:ender_dragon', coin: 'lightmanscurrency:coin_gold', count: 10 },
+    { entity: 'bosses_of_mass_destruction:obsidilith', coin: 'lightmanscurrency:coin_gold', count: 12 },
     { entity: 'terramity:enchanter_merlin', coin: 'lightmanscurrency:coin_gold', count: 12 },
     { entity: 'terramity:sorceress_circe', coin: 'lightmanscurrency:coin_gold', count: 12 },
-    { entity: 'terramity:virtue', coin: 'lightmanscurrency:coin_gold', count: 12 },
-    { entity: 'skarrier_mobs:endorah_head_main', coin: 'lightmanscurrency:coin_gold', count: 15 },
-    { entity: 'terramity:ultra_sniffer', coin: 'lightmanscurrency:coin_gold', count: 25 },
   ]
 
-  wave2BossCoins.forEach(function (entry) {
+  curatedExtraBossCoins.forEach(function (entry) {
     event
       .addEntityLootModifier(entry.entity)
       .killedByPlayer()
       .addLoot(LootEntry.of(entry.coin, entry.count))
   })
+})
 
-  // Dungeon / Structure chests (including Lootr instanced chests):
-  // 40% chance for 1-3 Terraria-scale coin pouches (Copper or occasional Silver)
-  event
-    .addLootTypeModifier(LootType.CHEST)
-    .randomChance(0.4)
-    .addWeightedLoot([1, 3], [
-      Item.of('lightmanscurrency:coin_copper', 6).weight(5),
-      Item.of('lightmanscurrency:coin_copper', 12).weight(3),
-      Item.of('lightmanscurrency:coin_iron', 1).weight(1),
-    ])
+// =========================================================================
+// 7. SPAWN-LOCKED TIERED MOB BONUS REWARDS (ZERO BIOME-EDGE CHEESE!)
+//    Reads `synota_biome_tier` stamped on mob spawn by synota_core (Agent 1).
+//    Even if kited out of a Tier 2-4 biome into Tier 0, killing a scaled mob
+//    still rewards its true spawn-tier Coins & bonus XP (real players only!).
+// =========================================================================
+var SYNOTA_CURATED_BOSS_EXCLUSIONS = [
+  'minecraft:wither',
+  'minecraft:ender_dragon',
+  'minecraft:warden',
+  'minecraft:elder_guardian',
+  'mowziesmobs:ferrous_wroughtnaut',
+  'mowziesmobs:frostmaw',
+  'mowziesmobs:umvuthi',
+  'mowziesmobs:sculptor',
+  'irons_spellbooks:dead_king',
+  'bosses_of_mass_destruction:void_blossom',
+  'bosses_of_mass_destruction:lich',
+  'bosses_of_mass_destruction:gauntlet',
+  'bosses_of_mass_destruction:obsidilith',
+  'aether:slider',
+  'aether:valkyrie_queen',
+  'aether:sun_spirit',
+  'cataclysm:netherite_monstrosity',
+  'cataclysm:ignis',
+  'cataclysm:ender_guardian',
+  'cataclysm:the_harbinger',
+  'cataclysm:the_leviathan',
+  'cataclysm:ancient_remnant',
+  'cataclysm:maledictus',
+  'cataclysm:scylla',
+  'botania:doppleganger',
+  'terramity:gob',
+  'terramity:super_sniffer',
+  'terramity:ultra_sniffer',
+  'terramity:trial_guardian',
+  'terramity:virtue',
+  'terramity:enchanter_merlin',
+  'terramity:sorceress_circe',
+  'terramity:gundalf',
+  'terramity:duskrok',
+  'terramity:hellrok',
+  'skarrier_mobs:endorah_body',
+  'skarrier_mobs:endorah_head_main',
+  'skarrier_mobs:endorah_head_main_flying',
+  'skarrier_mobs:grave_construct',
+  'skarrier_mobs:grave_construct_phase_melee',
+  'skarrier_mobs:grave_construct_phase_ranged',
+  'skarrier_mobs:slither_matriarch',
+  'skarrier_mobs:colossadon',
+  'skarrier_mobs:tunnel_gore',
+]
+
+function synotaRandInt(minVal, maxVal) {
+  return minVal + Math.floor(Math.random() * (maxVal - minVal + 1))
+}
+
+EntityEvents.death(function (event) {
+  try {
+    var entity = event.entity
+    var source = event.source
+    if (!entity || !source || entity.level.isClientSide()) return
+
+    var player = source.player
+    if (!player || player.fake) return
+
+    var mobTier = entity.persistentData.getInt('synota_biome_tier')
+    if (!mobTier || mobTier <= 0) return
+
+    var etype = entity.type
+    if (SYNOTA_CURATED_BOSS_EXCLUSIONS.indexOf(etype) !== -1) return
+
+    // Grant spawn-tier scaled coin pouch & bonus XP matching the extra combat threat
+    if (mobTier === 1) {
+      if (Math.random() < 0.6) {
+        if (Math.random() < 0.25) {
+          entity.block.popItem(Item.of('lightmanscurrency:coin_iron', 1))
+        } else {
+          entity.block.popItem(Item.of('lightmanscurrency:coin_copper', synotaRandInt(8, 18)))
+        }
+      }
+      player.giveExperiencePoints(6)
+    } else if (mobTier === 2) {
+      if (Math.random() < 0.75) {
+        entity.block.popItem(Item.of('lightmanscurrency:coin_iron', synotaRandInt(1, 3)))
+      }
+      player.giveExperiencePoints(14)
+    } else if (mobTier === 3) {
+      if (Math.random() < 0.85) {
+        entity.block.popItem(Item.of('lightmanscurrency:coin_iron', synotaRandInt(4, 10)))
+      }
+      player.giveExperiencePoints(28)
+    } else if (mobTier >= 4) {
+      entity.block.popItem(Item.of('lightmanscurrency:coin_iron', synotaRandInt(12, 24)))
+      player.giveExperiencePoints(45)
+    }
+  } catch (err) {
+    console.warn('[Synota Loot Balance] Spawn-tier mob bonus skipped: ' + err)
+  }
 })
