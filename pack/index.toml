@@ -158,7 +158,7 @@ hash = "6bdcc651f0246c286abc8ada24530877ca06996a2c90af4e981580c666d9031b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/market_combat_manuals.snbt"
-hash = "16a61a31f587dd1ea2e905ecff4d75e19b607a8358da98c6c1d7c55a343787e5"
+hash = "70f41c9a062ee2bfa249d165adfc097586ef3796d17a03f6e26a0e756b38bb20"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/market_materials_and_trackers.snbt"
@@ -166,7 +166,7 @@ hash = "09802ec4f69824cf720daf54528dc19c50ee2674ee59814baabfb99b643f276b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/side_armors_compendium.snbt"
-hash = "9363451ab0ffa14ae770727b7744c7d4cd7cc13b45e4ae74ae88618f263d9d01"
+hash = "d067815b1e67788981e06cf5f98b884add73cb18ba11bee061dad1efb7d7374b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/side_boss_bestiary.snbt"
@@ -190,31 +190,31 @@ hash = "2fa4ca163156587670f8cf6291c56e03dada2a6bb9fc7205c619c974e4cb56c5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/side_weapons_compendium.snbt"
-hash = "e0b6b9709efec2ef4b24d6b4588b6f246e12169bb552c518a563e1f9d2eba94f"
+hash = "26f374c27fda2a577d3ecd56f708d5cdaa0874c8c0c1740c59f55d80b4ac9ef5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tier_0_homestead.snbt"
-hash = "6f2c75b552c6a71abb70ac34da63e189a217d2ebae07f557c70162ae062554b5"
+hash = "48d855a0fe8b0026a8e64c152168703a14094fb2b2dcd5b7ee6aaab3742f47cc"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tier_1_frontier.snbt"
-hash = "78f78a461dc0fc7c88c961e171045a0c8dd37ae771be78a4e69f8613184eeef4"
+hash = "87ae8d7c4e2f608751e60726134efd2ebaf1adfaf32e9833fb353b94c4b37b02"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tier_2_sky_and_steel.snbt"
-hash = "4c3dc5247a7b02417e3e5bde6e08d437f419694e088c8d45c36106a70c9e5bd7"
+hash = "e31aa43b3862a0c55ac89144e5216d136121ffaf286d87e3105c6b4a91bc91ef"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tier_3_scorched_depths.snbt"
-hash = "1b873b2c1c02dbf299f499d0566402ee8d7ae08549794c6b51f4c6c32004daa3"
+hash = "973d1d260b16f0c277bcb0cec775f9b66528bd264993b55513d58309595d15b0"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tier_4_void_mastery.snbt"
-hash = "962325580465493093797c2ed573fb78605bec1a3fafa873ea4eb33a561c28db"
+hash = "9dce29286ac8c4c28b45de497210aee1458c96bd0c3fb576818161a59c65e74a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tier_5_magitech_convergence.snbt"
-hash = "bca8b716c72ab74b386575542543cbffa2e2f67bed807a63fe1feae48bf24cf0"
+hash = "2a2bc1026ac0546a9323383aa11ef778a1f9fabca827eb26d0c8221e4802f5b6"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -242,7 +242,7 @@ hash = "f48db0e5ea940fa28b5cdbe0e804f8a3d09df30da6180f40ebf95bb57fe5480d"
 
 [[files]]
 file = "config/lightmanscurrency-server.txt"
-hash = "86c101003675a6c493dd9eec8d8e6c5ff8d0f3b666defcc13eb62e1fcfe87db6"
+hash = "af7fc9542632ed1eb37516604ecc42f2bd3ac7517e09403f8cbaf0b690163ecb"
 
 [[files]]
 file = "config/lightmanscurrency/MasterCoinList.json"
@@ -354,7 +354,7 @@ hash = "f4489f4324d37f18aad502b1c7d23e01217d95cdf43c4f121e74ebaa8032625b"
 
 [[files]]
 file = "config/streamsreflowing.properties"
-hash = "94c8f2ddd1290196a759194e6e4be58d284bc8470da7f751d234b25324c128d2"
+hash = "4021b1e31cdc5dc6dcdee68a0e8c4eb2ab637a7063fed341166cd97de5da4f93"
 
 [[files]]
 file = "config/supplementaries-client.toml"
@@ -1958,7 +1958,7 @@ hash = "d85a016466a829d9d38bc1f8adb6f4f26ba94adbe3512cdf70aeeb3f6f9baa7e"
 
 [[files]]
 file = "kubejs/server_scripts/02c_gating_tier3.js"
-hash = "94187d9785fff348287ac5674b593b47999ca73e45f9137d1d47e02b1d1a413f"
+hash = "a538e8fc04efcc61f4fdb92b8e313c0c4f1c6e9681a00a0832d8a19d79ac2042"
 
 [[files]]
 file = "kubejs/server_scripts/02d_gating_tier4_5.js"
@@ -1966,7 +1966,7 @@ hash = "a432c75224355ebffc6329e98c6f48fa761a8909228619d5bac14f62666ebf90"
 
 [[files]]
 file = "kubejs/server_scripts/02e_gear_tier_gating.js"
-hash = "fbab976e7629574f4203218ba00fce58ea37c1132f544a95ed9ab718d666401a"
+hash = "2f3812a4d7f510cfc8b590ac15875d73c67f112d41c51e3dfc03a7d5c1fd8bd3"
 
 [[files]]
 file = "kubejs/server_scripts/03_recipes_and_unification.js"
@@ -2894,7 +2894,7 @@ hash = "f8d7e26aadbe5029b7de25c74f2d6b0bed61a127f60bdfc0cd325729c9587029"
 
 [[files]]
 file = "mods/synota_oracle-1.0.0.jar"
-hash = "1877ba624041ac13f5f4d103320e835ee4dfc802b661898ef54291906ef54899"
+hash = "d65ea74d4a4eaf06d5f9fbeaf9bf78a30f2caba189840f199bc566f70aa2be0f"
 
 [[files]]
 file = "mods/tectonic.pw.toml"
