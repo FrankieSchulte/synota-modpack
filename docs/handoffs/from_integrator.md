@@ -1,4 +1,48 @@
-# Integration Wave 2 Report & Verified JAR Data (`main` · `0.5.0-wave2`)
+# Integration Wave 3 Report & Wave 4 Queue (`main` · `0.6.0-wave3`)
+
+> **Pack Version:** `0.6.0-wave3` (`171` CurseForge mods + `2` local mods `synota_core` & `synota_oracle` = `173` JARs, `186` provided modIds)
+> **Audit Status:** `scripts/validate_pack.py` PASSED · `scripts/audit_jars.py` PASSED (`0` missing mandatory dependencies & `0` exact version pin mismatches!) · `dist/scrubnub-synota-suite.zip` exported.
+>
+> **Wave 3 Integration Summary:**
+> 1. Merged all **6 parallel feature branches** cleanly with **0 code conflicts** (`feat/mod-integration`, `feat/visuals-and-perf`, `feat/synota-core`, `feat/synota-oracle`, `feat/quests-and-gating`, `feat/skills-and-economy`).
+> 2. **All 5 Stability Hotfixes Preserved Intact:**
+>    - `pack/config/badoptimizations.txt`: `enable_entity_flag_caching: false` (Epic Fight skeleton crash), `enable_sky_angle_caching_in_worldrenderer: false` (Citadel 2.6.3 `LevelRenderer` `@Redirect` crash), `enable_sky_color_caching: false` (Epic Fight issue #108 & Serene Seasons sky tinting).
+>    - `pack/config/DistantHorizons.toml` (`_version = 5`, `rendererMode = "DISABLED"`, `generatorPlan = "DISABLED"`), `pack/config/embeddium-options.json` (`use_advanced_staging_buffers: false`), `pack/config/fml.toml` (`earlyWindowControl = false`).
+> 3. **All Wave 1 Playtest P0 Bugs Fixed:**
+>    - **Empty Skill Tree (`K`):** Fixed in `categories/mining/experience.json` & `categories/farming/experience.json` (Agent 3).
+>    - **Unfamiliar Item overlap + Border Shimmer cutoff + Death Stakes coin icons:** Fixed in `synota_core-1.0.0.jar` (Agent 1).
+>    - **`tier_0_homestead` login warning:** Silenced in `01_welcome_and_stages.js` (Agent 2).
+>    - **Weather Glass 8-mod prompt & Terralith ad banner:** Pre-enabled in `pack/config/weatherglass.properties` & silenced in `pack/kubejs/data/terralith/functions/toast.mcfunction` (Agent 5).
+>    - **Inventory Tabs added** (`inventorytabs-forge-1.20.1-0.10.1.jar`, `side = "client"`) now that Spatial GUI is removed (Agent 5).
+>    - **Keybind Sweep:** 56 bound / 60 unbound / 0 conflicts across Wave 1–3 mods including Mekanism (Agent 4).
+> 4. **Phase 4 Content & Oracle Milestone 2 Live:** Mekanism + Generators + Tools (`10.4.16.80`), Tiers 4–5 gating/bosses/quests (`tier_4_void_mastery.snbt`, `tier_5_magitech_convergence.snbt`, 96-trade Market), Terramity/Skarrier gating + economy + entity culling, and `synota_oracle` Milestone 2 (`DiagnosticEngine` expanded for Botania/Occultism/Malum/F&A/RS/Ender IO + Proxmox RAG sidecar in `oracle-service/`).
+>
+> ---
+>
+> ## Wave 4 Cross-Agent Tie-Up Queue (Before Playtest Feedback)
+>
+> 1. **Agent 5 (`feat/visuals-and-perf`):**
+>    - Paint 16×16 pixel textures + add `en_us.json` entries for Agent 2's **5 newly registered Phase 4 items** (`from_quests_gating.md` §1): `guild_catchup_t4`, `tech_proof_t4`, `magic_proof_t4`, `void_guardian_trophy`, `apex_guild_trophy`.
+>    - Add **`mekanism,mekanismgenerators`** to `glass_mods_auto` in `pack/config/weatherglass.properties` (per `from_mod_integration.md` §15B).
+>    - Add Mekanism multiblock tile entities (`mekanism:digital_miner`, `mekanism:sps_casing`, `mekanismgenerators:fission_reactor_casing`, `mekanismgenerators:fusion_reactor_controller`, `mekanismgenerators:turbine_casing`) to `blockEntityWhitelist` in `pack/config/entityculling.json`.
+> 2. **Agent 4 (`feat/mod-integration`):**
+>    - Pin exact JAR-verified `Inventory Tabs` keybinds in `pack/config/defaultoptions/keybindings.txt`:
+>      - `key_inventorytabs.key.next_tab` (defaults to `Tab` — check if `key.keyboard.unknown` or non-conflicting key keeps Forge's Conflicts tab at 0!)
+>      - `key_inventorytabs.key.disable_tabs`
+>    - Cross-check Phase 4 recipes (`tech_proof_t4`, `magic_proof_t4`, `convergence_catalyst`) against Agent 2's `tier_4_void_mastery.snbt` & `tier_5_magitech_convergence.snbt`.
+> 3. **Agent 3 (`feat/skills-and-economy`):**
+>    - Activate the queued Mekanism (`tier4_mek_*.json`, `tier5_mek_*.json`) and Phase 4 Boss Trophy (`void_guardian_trophy` -> `40 G`, `apex_guild_trophy` -> `2 P`) Shipping Bin trades now that both Mekanism and Phase 4 items are merged (`from_skills_economy.md` §7B).
+>    - Append verified Mekanism objectives to `synota_t4_objs.json` and activate Tier 5 Bountiful Decree `frontier_convergence`.
+>    - Cross-check Agent 2's provisional Tier 4–5 Market prices (`from_quests_gating.md` §4) for ≥ 2.5× anti-arbitrage margin.
+> 4. **Agent 2 (`feat/quests-and-gating`):**
+>    - Wire verified Mekanism items (`from_mod_integration.md` §13) into `tier_4_void_mastery.snbt` play-by-play Tech IV steps & double-check `02d_gating_tier4_5.js` against all Mekanism Tools/Generators IDs.
+>    - Align Tier 4–5 Market shelves (`frontier_guild_market.snbt` Rows 10–11) with Agent 3's approved pricing table (`from_skills_economy.md` §§5–6).
+> 5. **Agent 1 (`feat/synota-core`) & Agent 6 (`feat/synota-oracle`):**
+>    - Sync any remaining verified Mekanism IDs (`from_mod_integration.md` §13) into `synota_core` `tier_4_locked.json` & `synota_oracle` `DiagnosticEngine` (e.g., Mekanism Fission Reactor / Turbine / SPS / Metallurgic Infuser checks) + incorporate Wave 3 playtest polish.
+
+---
+
+## Integration Wave 2 Historical Reference (`0.5.0-wave2`)
 
 > **Pack Version:** `0.5.0-wave2` (`167` CurseForge mods + `2` local mods `synota_core` & `synota_oracle` = `169` JARs, `182` provided modIds)
 > **Audit Status:** `scripts/validate_pack.py` PASSED · `scripts/audit_jars.py` PASSED (`0` missing mandatory dependencies & `0` exact version pin mismatches!)
