@@ -1,10 +1,32 @@
 # Handoff From Agent 5 (Visual Overhaul & Performance — `feat/visuals-and-perf`)
 
-> **Status:** Wave 5 Visual Polish Complete (on top of Wave 4) — Replaced `Better Clouds Reforged` with `ATMOSPHERICS` (with a full **261-biome** curated `Synota Frontier` fog/sky/haze/Story Mode Clouds preset + `embeddium-mixins.properties` cloud yield), added `Wakes Reforged` (user-approved one-off `side = "both"` exception), `[ETF]` + `[EMF]` + `Fresh Animations` (vanilla mobs only, Epic Fight safe), `Visuality: Reforged`, `Explosive Enhancement: Reforged` (official client-only `1.1.0` build), and `Blur (Forge)` (excluding Chat/Oculus/ATMOSPHERICS live-preview screens). All stability hotfixes remain intact, and an exact **Agent 4 Worldgen Handoff** is included below for `tectonic.json`, `Oh The Biomes We've Gone`, `Geophilic`, and `Terraphilic`.
+> **Status:** Wave 5 Polish Triage Complete (`main` @ `72b1ac8`) — Reverted main menu to default vanilla Minecraft title screen (`cumulus_menus-client.toml` + `aether-client.toml`), silenced Wave 4b + BWG Weather Glass first-join chat nags (`19` glass mods pre-enabled in `weatherglass.properties`), whitelisted all 5 Wave 4b bosses/elites + 2 ritual stations in `entityculling.json`, and preserved all 5 stability hotfixes intact (without touching `pack/index.toml`, `supplementaries-client.toml`, `pack/mods/*.pw.toml`, `pack/kubejs/**`, or `companion-mod/**`).
 
 ---
 
-## 1. Completed Wave 5 Visual Deliverables
+## 0. Completed Wave 5 Polish Triage Deliverables (`wave5_polish_triage.md` & `from_mod_integration.md` §19)
+
+1. **[P0] Restored Normal Default Minecraft Title Screen (`pack/config/cumulus_menus-client.toml` + `pack/config/aether-client.toml`):**
+   - Created `pack/config/cumulus_menus-client.toml` under `[Menu]` with `"Enable Menu API" = false`, `"Active Menu" = "cumulus_menus:minecraft"`, and `"Enables menu selection button" = false`.
+   - Updated `pack/config/aether-client.toml`: kept `"Enables Aether menu button" = false` and `"Enables world preview" = false`, and set `"Enables toggle world button" = false`, `"Enables quick load button" = false`, and `"Disable Cumulus button" = true` so no Aether/Cumulus corner buttons or Aether Redux title screen override appear on launch.
+2. **[P0] Silenced Weather Glass First-Join Chat Nag (`pack/config/weatherglass.properties`):**
+   - Appended `chipped`, `deeperdarker`, `hexerei`, `supplementaries`, and `biomeswevegone` into `glass_mods_auto` (**19** total pre-enabled glass mods, sorted cleanly) with `glass_mods_off=` empty.
+3. **[P1] Updated Entity Culling Whitelists for Wave 4b Bosses & Ritual Stations (`pack/config/entityculling.json`):**
+   - Appended `deep_aether:eots_controller`, `deep_aether:eots_segment`, `deeperdarker:stalker`, `deeperdarker:shriek_worm`, and `deeperdarker:shattered` to both `entityWhitelist` and `tickCullingWhitelist`.
+   - Appended `bloodmagic:altar` and `hexerei:mixing_cauldron` to `blockEntityWhitelist`.
+4. **[P1] All 5 Stability Hotfixes Verified 100% Intact:**
+   - `pack/config/badoptimizations.txt`: `enable_entity_flag_caching: false`, `enable_sky_angle_caching_in_worldrenderer: false`, `enable_sky_color_caching: false`.
+   - `pack/config/DistantHorizons.toml`: `_version = 5`, `rendererMode = "DISABLED"`, `generatorPlan = "DISABLED"`.
+   - `pack/config/embeddium-options.json`: `"use_advanced_staging_buffers": false`.
+   - `pack/config/embeddium-mixins.properties`: `mixin.features.render.world.clouds=false`.
+   - `pack/config/fml.toml`: `earlyWindowControl = false`.
+5. **Notes for Integrator / Future Polish:**
+   - Intentionally did **not** touch `pack/index.toml` (owned by Agent 4 in Wave 5; Integrator will run `packwiz refresh` on `main` post-merge to index `config/cumulus_menus-client.toml`).
+   - Note: `Chipped` (`Athena` CTM) glass & `Supplementaries` dynamic models (`sconce`, `globe`, `sign_post`) should be spot-checked with shaders ON/OFF during boot testing (per `from_mod_integration.md` §19). Also ready in a future pass to add the 21 Wave 4b biomes (`deep_aether`, `aether_redux`, `deeperdarker`, `ars_elemental`, `hexerei:willow_swamp`) to `pack/config/ambientfog/biome_fog.json` if custom per-biome fog tuning is desired there.
+
+---
+
+## 1. Completed Wave 5 Visual Deliverables (Merged in `72b1ac8`)
 
 1. **Replaced `Better Clouds Reforged` with `ATMOSPHERICS` (`2.6.8.1`, CurseForge `1493725`, `side = "client"`):**
    - Removed `pack/mods/better-clouds-reforged.pw.toml` and `pack/config/better_cloud.toml`.
