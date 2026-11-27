@@ -77,6 +77,12 @@ function synotaRestrictArmorSoftLoot(id, stage, tierLabel, armorIds) {
   })
 }
 
+// Export reusable helpers for modular gating scripts (02b_gating_tier2.js, 02c_gating_tier3.js, etc.)
+global.synotaSafe = synotaSafe
+global.synotaRestrictOre = synotaRestrictOre
+global.synotaRestrictItemsSoftLoot = synotaRestrictItemsSoftLoot
+global.synotaRestrictArmorSoftLoot = synotaRestrictArmorSoftLoot
+
 // 1. SEALED DIMENSION GATES
 synotaSafe('synota/dim_nether', function () {
   AStages.addRestrictionForDimension('synota/dim_nether', global.SYNOTA_STAGES.TEAM_TIERS.T3, 'minecraft:the_nether')
@@ -107,6 +113,11 @@ synotaRestrictItemsSoftLoot('synota/t1_iron_tools', T1, T1_LABEL, [
   'minecraft:iron_shovel',
   'minecraft:iron_hoe',
   'minecraft:iron_sword',
+  'epicfight:iron_greatsword',
+  'epicfight:iron_spear',
+  'epicfight:iron_tachi',
+  'epicfight:iron_longsword',
+  'epicfight:iron_dagger',
 ])
 
 synotaRestrictArmorSoftLoot('synota/t1_iron_armor', T1, T1_LABEL, [
@@ -122,8 +133,10 @@ synotaRestrictItemsSoftLoot('synota/t1_stations', T1, T1_LABEL, [
   'irons_spellbooks:scroll_forge',
   'irons_spellbooks:inscription_table',
   'irons_spellbooks:arcane_anvil',
+  'irons_spellbooks:alchemist_cauldron',
   'irons_spellbooks:copper_spell_book',
   'irons_spellbooks:iron_spell_book',
+  'irons_spellbooks:rotten_spell_book',
   'ars_nouveau:novice_spell_book',
   'ars_nouveau:imbuement_chamber',
   'ars_nouveau:enchanting_apparatus',
@@ -131,6 +144,7 @@ synotaRestrictItemsSoftLoot('synota/t1_stations', T1, T1_LABEL, [
   'waystones:waystone',
   'waystones:mossy_waystone',
   'waystones:sandy_waystone',
+  'waystones:warp_stone',
 ])
 
 // 3. TIER 1 -> TIER 2 HARD GATES (tier_2_sky_and_steel)
@@ -150,6 +164,12 @@ synotaRestrictItemsSoftLoot('synota/t2_diamond_tools', T2, T2_LABEL, [
   'minecraft:diamond_shovel',
   'minecraft:diamond_hoe',
   'minecraft:diamond_sword',
+  'epicfight:diamond_greatsword',
+  'epicfight:diamond_spear',
+  'epicfight:diamond_tachi',
+  'epicfight:diamond_longsword',
+  'epicfight:diamond_dagger',
+  'epicfight:uchigatana',
 ])
 
 synotaRestrictArmorSoftLoot('synota/t2_diamond_armor', T2, T2_LABEL, [
@@ -159,9 +179,22 @@ synotaRestrictArmorSoftLoot('synota/t2_diamond_armor', T2, T2_LABEL, [
   'minecraft:diamond_boots',
 ])
 
-// 4. TIER 3 NETHERITE PREVIEW GATE (tier_3_scorched_depths)
+synotaRestrictItemsSoftLoot('synota/t2_magic_gear', T2, T2_LABEL, [
+  'irons_spellbooks:gold_spell_book',
+  'irons_spellbooks:diamond_spell_book',
+  'irons_spellbooks:evoker_spell_book',
+  'irons_spellbooks:villager_spell_book',
+  'irons_spellbooks:druidic_spell_book',
+  'ars_nouveau:apprentice_spell_book',
+  'ars_nouveau:storage_lectern',
+])
+
+// 4. TIER 3 NETHER & SCORCHED DEPTHS GATES (tier_3_scorched_depths)
 var T3 = global.SYNOTA_STAGES.TEAM_TIERS.T3
-var T3_LABEL = 'Tier 3: Scorched Depths'
+var T3_LABEL = 'Tier 3: Scorched Depths (Defeat the Aether Sun Spirit)'
+
+synotaRestrictOre('synota/ore_ancient_debris', T3, 'minecraft:ancient_debris', 'minecraft:netherrack')
+synotaRestrictOre('synota/ore_cobalt', T3, 'tconstruct:cobalt_ore', 'minecraft:netherrack')
 
 synotaRestrictItemsSoftLoot('synota/t3_netherite_tools', T3, T3_LABEL, [
   'minecraft:netherite_pickaxe',
@@ -169,6 +202,11 @@ synotaRestrictItemsSoftLoot('synota/t3_netherite_tools', T3, T3_LABEL, [
   'minecraft:netherite_shovel',
   'minecraft:netherite_hoe',
   'minecraft:netherite_sword',
+  'epicfight:netherite_greatsword',
+  'epicfight:netherite_spear',
+  'epicfight:netherite_tachi',
+  'epicfight:netherite_longsword',
+  'epicfight:netherite_dagger',
 ])
 
 synotaRestrictArmorSoftLoot('synota/t3_netherite_armor', T3, T3_LABEL, [
@@ -176,4 +214,21 @@ synotaRestrictArmorSoftLoot('synota/t3_netherite_armor', T3, T3_LABEL, [
   'minecraft:netherite_chestplate',
   'minecraft:netherite_leggings',
   'minecraft:netherite_boots',
+])
+
+synotaRestrictItemsSoftLoot('synota/t3_foundry_and_magic', T3, T3_LABEL, [
+  'tconstruct:foundry_controller',
+  'tconstruct:scorched_alloyer',
+  'irons_spellbooks:blaze_spell_book',
+  'irons_spellbooks:necronomicon_spell_book',
+])
+
+// 5. TIER 4 ENDGAME SPELLBOOK ANTI-SKIP GATES (tier_4_void_mastery)
+var T4 = global.SYNOTA_STAGES.TEAM_TIERS.T4
+var T4_LABEL = 'Tier 4: Void & Mastery (Conquer a Tier 3 Nether Lord)'
+
+synotaRestrictItemsSoftLoot('synota/t4_archmage_books', T4, T4_LABEL, [
+  'irons_spellbooks:netherite_spell_book',
+  'irons_spellbooks:dragonskin_spell_book',
+  'ars_nouveau:archmage_spell_book',
 ])

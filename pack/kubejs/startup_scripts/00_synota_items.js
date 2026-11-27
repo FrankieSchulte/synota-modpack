@@ -10,7 +10,7 @@ StartupEvents.registry('item', event => {
 
   event.create('synota:guild_initiation_seal')
     .displayName('Guild Initiation Seal')
-    .tooltip('§aTier 0 Capstone — Right-click to unlock Tier 1: The Frontier & Forges')
+    .tooltip('§aTier 0 Capstone — Claim in Questbook or Right-click to unlock Tier 1!')
     .tooltip('§7Unlocks Iron, Tin, Silver, Lead, Tinkers, Magic & Market Tier 1 for your party.')
     .glow(true)
     .maxStackSize(16)
@@ -48,8 +48,67 @@ StartupEvents.registry('item', event => {
 
   event.create('synota:frontier_boss_trophy')
     .displayName('Frontier Guardian Trophy')
-    .tooltip('§6Tier 1 Boss Proof — Right-click to claim Tier 2 & +1 Curios Slot!')
+    .tooltip('§6Tier 1 Boss Proof — Claim in Questbook or Right-click for Tier 2 & +1 Curios!')
     .tooltip('§7Dropped by Ferrous Wroughtnaut, Frostmaw, Umvuthi, or Void Blossom.')
+    .glow(true)
+    .maxStackSize(16)
+
+  // --- Phase 3 Reserved Progression Items (Tiers 2 & 3) ---
+
+  event.create('synota:guild_catchup_t2')
+    .displayName('Tier II Catch-Up Charter')
+    .tooltip('§eRight-click to sync Tiers 0–2 (Sky & Steel) for a late-joining teammate.')
+    .tooltip('§7Purchasable in Market Tier 2 by established Tier 2+ players.')
+    .maxStackSize(16)
+
+  event.create('synota:guild_catchup_t3')
+    .displayName('Tier III Catch-Up Charter')
+    .tooltip('§eRight-click to sync Tiers 0–3 (Scorched Depths) for a late-joining teammate.')
+    .tooltip('§7Purchasable in Market Tier 3 by established Tier 3+ players.')
+    .maxStackSize(16)
+
+  event.create('synota:tech_proof_t2')
+    .displayName('Industrial Alloy Seal (Tier II)')
+    .tooltip('§eTech Branch Proof — Thermal Automation')
+    .tooltip('§7Forged from Thermal Induction alloys & RF automation components.')
+    .maxStackSize(16)
+
+  event.create('synota:magic_proof_t2')
+    .displayName('Verdant Mana Seal (Tier II)')
+    .tooltip('§dMagic Branch Proof — Source & Mana Automation')
+    .tooltip('§7Imbued with Botania Terrasteel/Runes & Apprentice Ars Source.')
+    .maxStackSize(16)
+
+  event.create('synota:tech_proof_t3')
+    .displayName('Logistics Core Seal (Tier III)')
+    .tooltip('§eTech Branch Proof — Conduits & Digital Storage')
+    .tooltip('§7Assembled from Refined Storage, Ender IO & Industrial Foregoing tech.')
+    .maxStackSize(16)
+
+  event.create('synota:magic_proof_t3')
+    .displayName('Spirit Conduit Seal (Tier III)')
+    .tooltip('§dMagic Branch Proof — Spirits & Soul Alchemy')
+    .tooltip('§7Bound with Occultism Iesnium, Malum Soul Steel & Elven Mana.')
+    .maxStackSize(16)
+
+  event.create('synota:sun_spirit_trophy')
+    .displayName('Sun Spirit Trophy')
+    .tooltip('§6Tier 2 Boss Proof — Claim in Questbook or Right-click for Tier 3 & +1 Curios!')
+    .tooltip('§7Dropped by the Aether Sun Spirit. Unseals the Incendium Nether Portal.')
+    .glow(true)
+    .maxStackSize(16)
+
+  event.create('synota:nether_lord_trophy')
+    .displayName('Nether Lord Trophy')
+    .tooltip('§cTier 3 Boss Proof — Claim in Questbook or Right-click (with T3 Branch Proof) for Tier 4!')
+    .tooltip('§7Dropped by Netherite Monstrosity or Ignis. Unseals the Nullscape End Portal.')
+    .glow(true)
+    .maxStackSize(16)
+
+  event.create('synota:skill_tome_major')
+    .displayName('Grand Frontier Mastery Tome')
+    .tooltip('§bRight-click to gain +2 Skill Tree Points.')
+    .tooltip('§7Earned through Tier 3+ Milestones, Boss Hunts & Grand Bounties.')
     .glow(true)
     .maxStackSize(16)
 

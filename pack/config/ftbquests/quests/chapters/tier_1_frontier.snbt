@@ -20,12 +20,12 @@
 			description: [
 				"Your party has graduated from Tier 0! Iron, Tin, Silver, and Lead veins are now revealed across the Overworld.",
 				"",
-				"From here, advance through:",
-				"• Top Lane: Tech I (Tinkers' Construct + Thermal Metallurgy)",
-				"• Bottom Lane: Magic I (Ars Nouveau + Iron's Spells)",
-				"• Center Spine: Epic Fight Souls-Like Combat \\& the Tier 1 Boss Gate!",
+				"Follow step-by-step play-by-play lanes from here:",
+				"• Top Lane — Tech I: Tinkers' Construct (Part Builder -> Melter -> Multi-Block Smeltery) \\& Thermal Metallurgy -> Foundry Mastery Seal (prereq for Tier 2 Tech!).",
+				"• Bottom Lane — Magic I: Ars Nouveau (Spell Composer -> Source -> Glyphs) \\& Iron's Spells (Inscription -> Ironbound Tome) -> Arcane Initiate Seal (prereq for Tier 2 Magic!).",
+				"• Center Spine \\& Spurs — Epic Fight Combat, Weapons of Miracles, Curios/Relics/Artifacts, Sophisticated Storage/Backpacks, Player Shops, Waystones \\& the Tier 1 Boss Gate!",
 				"",
-				"Specialize in Tech, Magic, or Both—every path moves your team forward."
+				"Specialize in Tech, Magic, Combat, or Both—every playstyle moves your team forward."
 			]
 			tasks: [
 				{
@@ -55,9 +55,11 @@
 			icon: "minecraft:iron_sword"
 			dependencies: ["73B304EF31724121"]
 			description: [
-				"Press R to toggle Epic Fight Combat Mode, Left Alt to Dodge, G to Lock-On, and J to open the Epic Fight Skill Editor!",
-				"",
-				"Claim this quest to receive your starter Roll and Guard Skill Books—right-click them to learn them, and earn stronger skills from Frontier Bosses \\& the Guild Market!"
+				"Play-by-Play Epic Fight Combat Controls:",
+				"1. Press R to toggle between Mining Mode and Epic Fight Combat Mode (watch your stance \\& stamina bar!).",
+				"2. Claim this quest for your starter Roll \\& Guard Skill Books, then RIGHT-CLICK both books to learn them.",
+				"3. Press J to open the Epic Fight Skill Editor \\& equip skills into your Dodge, Guard, and Passive slots.",
+				"4. Press Left Alt to Dodge, G to Lock-On to a boss, and earn stronger combat skills from Frontier Bosses \\& the Guild Market!"
 			]
 			tasks: [
 				{
@@ -86,18 +88,56 @@
 			]
 		}
 		{
+			id: "4E21C9A70B85D316"
+			title: "Epic Fight \\& Weapons of Miracles"
+			subtitle: "Optional: Try Weapon Classes \\& Weapon Innate Skills"
+			x: 5.0d
+			y: -1.4d
+			shape: "rsquare"
+			optional: true
+			icon: "epicfight:iron_longsword"
+			dependencies: ["4697164021341509"]
+			description: [
+				"Play-by-Play Modded Melee Arsenal:",
+				"1. Search @epicfight in JEI to craft dedicated weapon classes: Longswords (balanced stances), Greatswords (heavy sweeps), Spears (long reach), Tachi (fast dashes), and Daggers.",
+				"2. Search @wom (Weapons of Miracles) in JEI to explore Staves, Greataxes \\& legendary weapons with custom movesets!",
+				"3. Weapon Innate Skills: Landing hits in Combat Mode (R) charges the bottom-right weapon art meter—when it hits 100%, right-click (or hold right-click) to unleash your weapon's signature special attack!"
+			]
+			tasks: [
+				{
+					id: "2D74A1F93C60E8B2"
+					type: "checkmark"
+					title: "Explore @epicfight \\& @wom Weapons in JEI"
+				}
+			]
+			rewards: [
+				{
+					id: "5A90E3C81D47B6F4"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 2
+				}
+				{
+					id: "3C68B2D50E91F4A7"
+					type: "xp"
+					xp: 50
+				}
+			]
+		}
+		{
 			id: "1CD5BF195021DF52"
-			title: "Frontier Fast Travel"
-			subtitle: "Craft an economy-balanced Waystone"
+			title: "Frontier Fast Travel (Waystones)"
+			subtitle: "Optional: Place linked Waystones for your party"
 			x: 5.0d
 			y: 0.0d
 			shape: "rsquare"
 			optional: true
 			dependencies: ["4697164021341509"]
 			description: [
-				"Terralith + Tectonic worlds are vast! Place Waystones at your base and remote biome outposts to rally your friends quickly.",
-				"",
-				"Tip: Lootr gives every friend their own instanced chest loot in dungeons—explore together!"
+				"Play-by-Play Waystones Setup:",
+				"1. Craft a Warp Stone (Amethyst + Purple Dye + Ender Pearl) and combine it with Stone Bricks, 2 Silver Coins, and 3 Obsidian to forge a Waystone—or buy a Waystone Permit in the Frontier Guild Market (20 Silver)!",
+				"2. Need Obsidian before Tier 2 Diamond Pickaxes? Alloy Water + Lava inside your Tinkers' Smeltery \\& pour into a Casting Basin, or loot Ruined Portal chests.",
+				"3. Right-click any Waystone to activate it, then teleport between your base, boss outposts \\& village Waystones! (Lootr gives every friend their own chest loot while exploring!)"
 			]
 			tasks: [
 				{
@@ -121,24 +161,134 @@
 			]
 		}
 		{
+			id: "3F85A2D09C41E7B6"
+			title: "Curios, Relics \\& Artifacts"
+			subtitle: "Optional: Equip Trinkets \\& Level Up Relics with XP!"
+			x: 5.0d
+			y: 1.4d
+			shape: "rsquare"
+			optional: true
+			icon: "minecraft:totem_of_undying"
+			dependencies: ["4697164021341509"]
+			description: [
+				"Play-by-Play Accessories \\& Relics Upgrading (Easy to Miss!):",
+				"1. Press I to open your Curios menu—equip Rings, Necklaces, Belts, Charms, Backpacks, Wallets \\& Spell Books without giving up armor slots.",
+				"2. Relics Research \\& Leveling: Whenever you loot a Relic from dungeons, hover over it in your inventory and HOLD Left Shift to open its upgrade screen! Spend XP to unlock \\& level up its abilities, and press grave accent (`) for active Relic abilities.",
+				"3. Artifacts provide passive dungeon perks—and defeating Tier 1, 2 \\& 4 Bosses permanently grants +1 extra Curios Charm Slot each!"
+			]
+			tasks: [
+				{
+					id: "6B12D8F34A79C0E5"
+					type: "checkmark"
+					title: "Learn Curios (I) \\& Relics Shift-Hold Research"
+				}
+			]
+			rewards: [
+				{
+					id: "4C79E0A25F38B1D6"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 3
+				}
+				{
+					id: "1E53B9C76D20A4F8"
+					type: "xp"
+					xp: 50
+				}
+			]
+		}
+		{
+			id: "6D41B8E27F90C3A5"
+			title: "Frontier Kitchen Upgrade: Stove"
+			subtitle: "Optional: Fuel-free Farmer's Delight Kitchen Burner"
+			x: 7.5d
+			y: -1.4d
+			shape: "rsquare"
+			optional: true
+			icon: "farmersdelight:stove"
+			dependencies: ["4697164021341509"]
+			description: [
+				"Now that Iron is unlocked, upgrade your Campfire to a Farmer's Delight Stove (3 Iron Ingots + 4 Brick Blocks + 1 Campfire)!",
+				"",
+				"How to Use: Place a Cooking Pot or Skillet on top for permanent fuel-free cooking, OR right-click up to 6 raw meats/foods onto the bare stovetop to sizzle them all at once!"
+			]
+			tasks: [
+				{
+					id: "2A86C3F01E74D9B5"
+					type: "item"
+					item: "farmersdelight:stove"
+				}
+			]
+			rewards: [
+				{
+					id: "7B39D5A14C62E8F0"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 4
+				}
+				{
+					id: "3E15A7C92B48F6D0"
+					type: "xp"
+					xp: 50
+				}
+			]
+		}
+		{
+			id: "2B64E9D18A30F5C7"
+			title: "Co-op Player Shops (Vending Machine)"
+			subtitle: "Optional: Trade Tech, Magic \\& Meals with Friends"
+			x: 7.5d
+			y: 1.4d
+			shape: "rsquare"
+			optional: true
+			icon: "lightmanscurrency:vending_machine"
+			dependencies: ["4697164021341509"]
+			description: [
+				"Play-by-Play Lightman's Currency Player Shops:",
+				"1. Craft a Vending Machine to sell your Bronze, Source Gems, Spells, or Gourmet Stews to teammates—even while you're offline!",
+				"2. Open the Storage tab to stock items, open the Trades tab to set prices in Copper/Silver/Gold, and link the shop to your ATM Bank Account so profits deposit automatically!",
+				"3. Later, add a Network Upgrade \\& open a Trading Terminal (or Portable Terminal on backslash) to shop across the entire server!"
+			]
+			tasks: [
+				{
+					id: "5C91A3E70D42B8F6"
+					type: "item"
+					item: "lightmanscurrency:vending_machine"
+				}
+			]
+			rewards: [
+				{
+					id: "4F27B8C01A95E3D6"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 5
+				}
+				{
+					id: "1D68F4A23C79E0B5"
+					type: "xp"
+					xp: 75
+				}
+			]
+		}
+		{
 			id: "5C2D84C973387537"
 			title: "Tier 1 Boss Gate: Frontier Guardian"
 			subtitle: "Slay Ferrous Wroughtnaut, Frostmaw, Umvuthi, or Void Blossom"
-			x: 8.5d
+			x: 10.5d
 			y: 0.0d
 			shape: "octagon"
 			size: 1.6d
 			icon: "synota:frontier_boss_trophy"
 			dependencies: ["4697164021341509"]
 			description: [
-				"Seek out and defeat ANY Tier 1 Frontier Guardian:",
-				"• Ferrous Wroughtnaut (Underground Wrought Chamber)",
-				"• Frostmaw (Snowy Peaks \\& Frozen Biomes)",
-				"• Umvuthi, the Sunbird (Savanna Groves)",
-				"• Void Blossom (Deep Cavern — track with a Void Lily from the Market!)",
+				"Seek out and defeat ANY Tier 1 Frontier Guardian (Combat Tips!):",
+				"• Ferrous Wroughtnaut (Underground Wrought Chamber): Invulnerable from the front! Dodge his vertical axe slam until his axe sticks in the floor, then strike his glowing back!",
+				"• Frostmaw (Snowy Peaks \\& Frozen Biomes): Guard/dodge his frost breath \\& punish during recovery!",
+				"• Umvuthi, the Sunbird (Savanna Groves): Clear Barakoa guards \\& take cover behind pillars during his Solar Beam!",
+				"• Void Blossom (Deep Cavern — buy a Void Lily for 15S in the Market to locate it!): Dodge root spikes \\& attack between petal volleys!",
 				"",
-				"Each Guardian drops a Frontier Guardian Trophy, Silver Coins, and a signature Epic Fight Skill Book.",
-				"Submitting the Trophy here unlocks Tier 2: Sky \\& Steel (Diamond/Nickel harvesting \\& Tier 2 gear), +1 permanent Curios Charm Slot, 2 Mastery Tomes \\& 1 Gold Coin!"
+				"Claiming this quest (or right-clicking the Trophy) unlocks Tier 2: Sky \\& Steel (The Aether portal, Diamond/Emerald/Nickel harvesting \\& Tier 2 gear), +1 permanent Curios Charm Slot, 2 Mastery Tomes \\& 1 Gold Coin!",
+				"Co-op Tip: The Trophy is NOT consumed—pass it to teammates who fought alongside you so everyone can claim their personal Curios Slot \\& Mastery Tomes!"
 			]
 			tasks: [
 				{
@@ -203,15 +353,65 @@
 			]
 		}
 		{
-			id: "25144C231AD9F128"
-			title: "Tech I: Frontier Metallurgy"
-			subtitle: "Smelt Tin \\& craft Grout for your Foundry"
+			id: "3A94D1E62C70B5F8"
+			title: "Tech Step 1: Tinkers' Part Builder"
+			subtitle: "Forge, repair \\& upgrade modular Tinkers' tools"
 			x: 2.0d
-			y: -2.5d
+			y: -3.0d
 			shape: "rsquare"
+			icon: "tconstruct:tinker_station"
 			dependencies: ["73B304EF31724121"]
 			description: [
-				"Welcome to the Tech Lane! Craft Grout (Clay + Sand + Gravel) and smelt Tin to begin alloying Bronze and building your Tinkers' Foundry."
+				"Play-by-Play Tinkers' Construct (Before the Smeltery!):",
+				"1. Craft Blank Patterns (Planks + Sticks), then turn them into a Part Builder \\& Tinker Station.",
+				"2. Open the Part Builder: insert a Pattern + Flint/Stone/Wood/Copper/Iron to craft a Pickaxe Head, Tool Binding \\& Tool Rod.",
+				"3. Open the Tinker Station: assemble those 3 parts into a modular tool! Broken Tinkers' tools NEVER disappear—repair them right here with raw materials, and apply Modifiers (Redstone = Haste, Lapis = Luck, Quartz = Sharpness)!"
+			]
+			tasks: [
+				{
+					id: "5E18B7D49A30C2F6"
+					type: "item"
+					item: "tconstruct:pattern"
+					count: 4L
+				}
+				{
+					id: "1C63F9A20B84D7E5"
+					type: "item"
+					item: "tconstruct:part_builder"
+				}
+				{
+					id: "6A27E5C18D93F0B4"
+					type: "item"
+					item: "tconstruct:tinker_station"
+				}
+			]
+			rewards: [
+				{
+					id: "4D82C0B61E59A3F7"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 3
+				}
+				{
+					id: "7F41A6E30C28B9D5"
+					type: "xp"
+					xp: 50
+				}
+			]
+		}
+		{
+			id: "25144C231AD9F128"
+			title: "Tech Step 2: Grout \\& Frontier Metals"
+			subtitle: "Bake Grout into Seared Bricks \\& smelt Tin"
+			x: 4.0d
+			y: -3.0d
+			shape: "rsquare"
+			dependencies: ["3A94D1E62C70B5F8"]
+			description: [
+				"Play-by-Play Foundry Preparation:",
+				"1. Combine Clay + Sand + Gravel into Grout, then smelt Grout in a Furnace to produce Seared Bricks (4 bricks craft 1 Seared Bricks block).",
+				"2. Mine newly revealed Tin, Silver \\& Lead veins underground alongside Iron!",
+				"3. Early Bronze Tip: You can craft primitive Bronze right at a Crafting Table (3 Copper + 1 Tin + Coal -> 4 Bronze) OR wait 2 steps to alloy it inside your multi-block Smeltery!"
 			]
 			tasks: [
 				{
@@ -229,37 +429,32 @@
 			]
 			rewards: [
 				{
-					id: "743949858B2F09D1"
-					type: "gamestage"
-					stage: "tech_t1_foundry"
-				}
-				{
-					id: "35E267372FEEA977"
-					type: "command"
-					title: "Personal Stage: Tech I Foundry"
-					icon: "tconstruct:seared_bricks"
-					command: "/astages add @p tech_t1_foundry"
-					elevate_perms: true
-					silent: true
-				}
-				{
 					id: "65D9B89432ABFFFA"
 					type: "item"
 					item: "lightmanscurrency:coin_iron"
 					count: 3
 				}
+				{
+					id: "2A4E81C90B7D3F12"
+					type: "xp"
+					xp: 50
+				}
 			]
 		}
 		{
 			id: "2001E38B9C16C7B0"
-			title: "Tinkers' Melter \\& Smeltery"
-			subtitle: "Build a Seared Melter and bake Seared Bricks"
-			x: 4.5d
-			y: -2.5d
+			title: "Tech Step 3: Seared Melter \\& Casting"
+			subtitle: "Melt Copper to pour your Smeltery Controller!"
+			x: 6.0d
+			y: -3.0d
 			shape: "rsquare"
 			dependencies: ["25144C231AD9F128"]
 			description: [
-				"Melt down ores, cast modular weapon parts, and alloy Molten Copper + Molten Tin into Molten Bronze inside your Tinkers' Smeltery!"
+				"Play-by-Play Mini-Melter Setup (Builds Your Full Smeltery!):",
+				"1. Place a Seared Heater on the ground \\& fuel it with Coal/Charcoal.",
+				"2. Place the Seared Melter directly on top of the Heater.",
+				"3. Attach a Seared Faucet to the Melter's side, with your Casting Basin directly underneath.",
+				"4. Melt 4 Copper Ingots inside the Melter, right-click a spare Seared Heater into the Casting Basin, and right-click the Faucet to pour Molten Copper over it -> you just created a Smeltery Controller!"
 			]
 			tasks: [
 				{
@@ -269,12 +464,32 @@
 					count: 16L
 				}
 				{
+					id: "3B75E2A91C48F0D6"
+					type: "item"
+					item: "tconstruct:seared_heater"
+				}
+				{
 					id: "1D018BDCABD9CC9B"
 					type: "item"
 					item: "tconstruct:seared_melter"
 				}
+				{
+					id: "5F90C4D12E63A8B7"
+					type: "item"
+					item: "tconstruct:seared_faucet"
+				}
+				{
+					id: "2E84A7B63D19C5F0"
+					type: "item"
+					item: "tconstruct:seared_basin"
+				}
 			]
 			rewards: [
+				{
+					id: "6C13F8E42B97A5D0"
+					type: "item"
+					item: "tconstruct:seared_table"
+				}
 				{
 					id: "354157808DFF66E0"
 					type: "item"
@@ -289,16 +504,71 @@
 			]
 		}
 		{
-			id: "78709627C35A7044"
-			title: "Tech I Mastery: Foundry Seal"
-			subtitle: "Forge the Foundry Mastery Seal (Tier I)"
-			x: 7.0d
-			y: -2.5d
-			shape: "diamond"
-			size: 1.2d
+			id: "5B29E6A41D73C8F0"
+			title: "Tech Step 4: Multi-Block Smeltery"
+			subtitle: "Alloy Bronze \\& cast Gold Casts for metal tool parts"
+			x: 8.0d
+			y: -3.0d
+			shape: "rsquare"
+			icon: "tconstruct:smeltery_controller"
 			dependencies: ["2001E38B9C16C7B0"]
 			description: [
-				"Combine Tinkers' Seared Bricks, Thermal Bronze Ingots, Copper Gears, Copper Block, and Iron into your personal Tech I Mastery Proof!"
+				"Play-by-Play Multi-Block Smeltery Construction:",
+				"1. Build a solid 3x3 floor of Seared Bricks, then build 1+ block high walls around the outside (corners are optional!).",
+				"2. Place your Smeltery Controller, Seared Fuel Tank (fill with Lava Buckets!), and Seared Drain flush in the walls, then attach Faucets over your Casting Table \\& Basin.",
+				"3. Alloying: Melt Copper + Tin together to auto-alloy Molten Bronze!",
+				"4. Metal Tool Parts: Place a stone Pickaxe Head on your Casting Table \\& pour 1 ingot of Molten Gold over it to create a permanent Gold Cast—now pour Molten Iron or Bronze into that cast!"
+			]
+			tasks: [
+				{
+					id: "1A47D9C25E80B3F6"
+					type: "item"
+					item: "tconstruct:smeltery_controller"
+				}
+				{
+					id: "4C83F1B72A69E5D0"
+					type: "item"
+					item: "tconstruct:seared_drain"
+				}
+				{
+					id: "7E50B2D84C19A6F3"
+					type: "item"
+					item: "tconstruct:seared_fuel_tank"
+				}
+			]
+			rewards: [
+				{
+					id: "2D96A4F18B35C7E0"
+					type: "item"
+					item: "thermal:bronze_ingot"
+					count: 4
+				}
+				{
+					id: "6F14C8E29A57D3B0"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 8
+				}
+				{
+					id: "3C72E9A51D48B6F0"
+					type: "xp"
+					xp: 125
+				}
+			]
+		}
+		{
+			id: "78709627C35A7044"
+			title: "Tech I Mastery: Foundry Seal"
+			subtitle: "Forge the Foundry Mastery Seal -> Unlock Tech I!"
+			x: 10.0d
+			y: -3.0d
+			shape: "diamond"
+			size: 1.25d
+			dependencies: ["5B29E6A41D73C8F0"]
+			description: [
+				"Combine Tinkers' Seared Bricks, Thermal Bronze Ingots, Copper Gears, Copper Block, and Iron into your personal Tech I Mastery Proof!",
+				"",
+				"Claiming this unlocks personal stage Tech I: Foundry \\& Flux on your Frontier HUD and opens the Tier 2 Tech Lane (Thermal Automation) once your party reaches Tier 2!"
 			]
 			tasks: [
 				{
@@ -308,6 +578,20 @@
 				}
 			]
 			rewards: [
+				{
+					id: "743949858B2F09D1"
+					type: "gamestage"
+					stage: "tech_t1_foundry"
+				}
+				{
+					id: "35E267372FEEA977"
+					type: "command"
+					title: "Personal Stage: Tech I Foundry"
+					icon: "synota:tech_proof_t1"
+					command: "/astages add @p tech_t1_foundry"
+					elevate_perms: true
+					silent: true
+				}
 				{
 					id: "5A3724D17B939445"
 					type: "item"
@@ -322,15 +606,98 @@
 			]
 		}
 		{
-			id: "6876057AAC91AB85"
-			title: "Magic I: Novice Spellcraft"
-			subtitle: "Craft an Ars Nouveau Novice Spell Book \\& Imbuement Chamber"
+			id: "4A71E3C92B58D0F6"
+			title: "Sophisticated Storage Network"
+			subtitle: "Optional: Upgrade Chests \\& Unify Your Storage Wall"
 			x: 2.0d
-			y: 2.5d
+			y: -4.8d
+			shape: "rsquare"
+			optional: true
+			icon: "sophisticatedstorage:controller"
+			dependencies: ["73B304EF31724121"]
+			description: [
+				"Play-by-Play Sophisticated Storage Setup:",
+				"1. Craft Basic Tier Upgrades and right-click placed vanilla Chests or Barrels to convert them in-place WITHOUT spilling items! (Double chests take 2 upgrades.)",
+				"2. Place a Storage Controller touching your wall of Sophisticated Chests/Barrels—it links every connected container within 15 blocks!",
+				"3. Right-click the Controller to quick-dump matching items from your inventory into your entire wall, and later hook Refined Storage (Tier 3) straight into this Controller!"
+			]
+			tasks: [
+				{
+					id: "1F68C4A29D37E5B0"
+					type: "item"
+					item: "sophisticatedstorage:basic_tier_upgrade"
+					count: 2L
+				}
+				{
+					id: "5D29A7E14B86C3F0"
+					type: "item"
+					item: "sophisticatedstorage:controller"
+				}
+			]
+			rewards: [
+				{
+					id: "3B84E2C61F90A5D7"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 5
+				}
+				{
+					id: "6E51D9A38C24F7B0"
+					type: "xp"
+					xp: 75
+				}
+			]
+		}
+		{
+			id: "6B82F4D19E30A7C5"
+			title: "Backpack Upgrades (Pickup \\& Magnet)"
+			subtitle: "Optional: Automate loot collection on expeditions"
+			x: 4.5d
+			y: -4.8d
+			shape: "rsquare"
+			optional: true
+			icon: "sophisticatedbackpacks:pickup_upgrade"
+			dependencies: ["4A71E3C92B58D0F6"]
+			description: [
+				"Play-by-Play Sophisticated Backpack Upgrades:",
+				"1. Craft a Pickup Upgrade (or upgrade it to a Magnet Upgrade to pull loot from afar!) and drop it into the right-hand Upgrade Slots inside your Backpack (B).",
+				"2. Click the upgrade tab on the right side of the GUI to set allow/block filters!",
+				"3. Other awesome upgrades to check in JEI: Feeding Upgrade (auto-eats hearty meals!), Stack Upgrade (multiplies stack sizes!), and Iron/Gold/Diamond Backpack tiers!"
+			]
+			tasks: [
+				{
+					id: "2C95A1F83D64E0B7"
+					type: "item"
+					item: "sophisticatedbackpacks:pickup_upgrade"
+				}
+			]
+			rewards: [
+				{
+					id: "7A38E6B24F19C5D0"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 5
+				}
+				{
+					id: "4E17C9D52A83B6F0"
+					type: "xp"
+					xp: 75
+				}
+			]
+		}
+		{
+			id: "6876057AAC91AB85"
+			title: "Magic Step 1: Ars Spell Book \\& Imbuement"
+			subtitle: "Compose custom spells \\& distill Source Gems"
+			x: 2.0d
+			y: 3.0d
 			shape: "rsquare"
 			dependencies: ["73B304EF31724121"]
 			description: [
-				"Welcome to the Magic Lane! Craft a Novice Spell Book (press C to open) and Imbuement Chamber to begin distilling Lapis or Amethyst into glowing Source Gems."
+				"Play-by-Play Ars Nouveau Basics:",
+				"1. Craft a Novice Spell Book, hold it, and press C to open the Spell Composer!",
+				"2. Every spell needs a Form (e.g., Projectile, Touch, Self) + an Effect (Break, Harm, Light, Heal) + optional Augments (Amplify, AOE). Type a name, hit Create, and right-click to cast!",
+				"3. Place your Imbuement Chamber (Archwood Planks + Gold) and right-click Lapis or Amethyst into it—even passively, it slowly turns them into glowing Source Gems!"
 			]
 			tasks: [
 				{
@@ -346,50 +713,95 @@
 			]
 			rewards: [
 				{
-					id: "500D9BE2B4C5F2E1"
-					type: "gamestage"
-					stage: "magic_t1_initiate"
-				}
-				{
-					id: "65C06A8E17DF6DC9"
-					type: "command"
-					title: "Personal Stage: Magic I Initiate"
-					icon: "ars_nouveau:source_gem"
-					command: "/astages add @p magic_t1_initiate"
-					elevate_perms: true
-					silent: true
-				}
-				{
 					id: "1F1A24B407CCAFB6"
 					type: "item"
 					item: "lightmanscurrency:coin_iron"
 					count: 3
 				}
+				{
+					id: "3B5F92DA1C8E4023"
+					type: "xp"
+					xp: 50
+				}
+			]
+		}
+		{
+			id: "2D57A8C19F40E3B6"
+			title: "Magic Step 2: Source Power \\& New Glyphs"
+			subtitle: "Generate Source from crops \\& unlock Glyphs on a Scribe's Table"
+			x: 4.0d
+			y: 3.0d
+			shape: "rsquare"
+			icon: "ars_nouveau:source_jar"
+			dependencies: ["6876057AAC91AB85"]
+			description: [
+				"Play-by-Play Generating Source \\& Unlocking Glyphs:",
+				"1. Place a Source Jar within 5 blocks of an Agronomic Sourcelink, then plant crops or Sourceberry Bushes within 15 blocks—natural crop growth fills the Source Jar automatically (supercharging your Imbuement Chamber!).",
+				"2. Place a Scribe's Table, right-click your Spell Book onto it, then press C (or click the Glyph Codex) to select a new Tier 1 Glyph (try Light, Leap, Harvest, or Heal).",
+				"3. Toss the required items onto the Scribe's Table to craft the Glyph, then right-click the Glyph item to learn it forever!"
+			]
+			tasks: [
+				{
+					id: "4B19E7F26C83D5A0"
+					type: "item"
+					item: "ars_nouveau:source_jar"
+				}
+				{
+					id: "7C42D6A81E95B3F0"
+					type: "item"
+					item: "ars_nouveau:agronomic_sourcelink"
+				}
+				{
+					id: "3E86F1B49A27C5D0"
+					type: "item"
+					item: "ars_nouveau:scribes_table"
+				}
+			]
+			rewards: [
+				{
+					id: "5A63B9D18E42F7C0"
+					type: "item"
+					item: "ars_nouveau:source_gem"
+					count: 4
+				}
+				{
+					id: "1F94C2E73B58A6D0"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 6
+				}
+				{
+					id: "6D28A5F14C73E9B0"
+					type: "xp"
+					xp: 100
+				}
 			]
 		}
 		{
 			id: "6808BC23843F0E70"
-			title: "Iron's Spells: Scroll Forge"
-			subtitle: "Craft a Scroll Forge \\& Inscription Table"
-			x: 4.5d
-			y: 2.5d
+			title: "Magic Step 3: Iron's Spells Inscription"
+			subtitle: "Slot scrolls into your Spell Book \\& cast in combat"
+			x: 6.0d
+			y: 3.0d
 			shape: "rsquare"
-			dependencies: ["6876057AAC91AB85"]
+			dependencies: ["2D57A8C19F40E3B6"]
 			description: [
-				"Combine Iron's Spells active combat casting (V to cast, X for Spell Wheel) with Ars Nouveau utility!",
-				"",
-				"Forge scrolls with Arcane Essence \\& Ink at your Scroll Forge, then slot them into your Spell Book at the Inscription Table."
+				"Play-by-Play Iron's Spells Combat Casting:",
+				"1. Craft an Inscription Table (Wood Slabs + Fences + Book) and gather 8 Arcane Essence (dropped by Witches, Necromancers \\& Wizard Towers—or buy 16 for 6 Silver in the Market!).",
+				"2. Claim your free Copper Spell Book here, open the Inscription Table, put your Spell Book inside, and slot looted Spell Scrolls into it!",
+				"3. Equip the Spell Book in your Curios Spellbook slot (I), hold X to pick an active spell on the Spell Wheel, and press V to unleash it in combat!"
 			]
 			tasks: [
-				{
-					id: "733DCE3FBDF835FE"
-					type: "item"
-					item: "irons_spellbooks:scroll_forge"
-				}
 				{
 					id: "19E02644D82F2E4A"
 					type: "item"
 					item: "irons_spellbooks:inscription_table"
+				}
+				{
+					id: "733DCE3FBDF835FE"
+					type: "item"
+					item: "irons_spellbooks:arcane_essence"
+					count: 8L
 				}
 			]
 			rewards: [
@@ -412,16 +824,54 @@
 			]
 		}
 		{
-			id: "36481F669FB4D43D"
-			title: "Magic I Mastery: Arcane Seal"
-			subtitle: "Imbue the Arcane Initiate Seal (Tier I)"
-			x: 7.0d
-			y: 2.5d
-			shape: "diamond"
-			size: 1.2d
+			id: "4C61F8B32E95D0A7"
+			title: "Magic Step 4: Ironbound Tome \\& Mage Gear"
+			subtitle: "Upgrade your Spell Book capacity \\& learn school gear"
+			x: 8.0d
+			y: 3.0d
+			shape: "rsquare"
+			icon: "irons_spellbooks:iron_spell_book"
 			dependencies: ["6808BC23843F0E70"]
 			description: [
-				"Unite Ars Nouveau Source Gems with Iron's Spells Arcane Essence \\& Common Ink to forge your personal Magic I Mastery Proof!"
+				"Play-by-Play Upgrading Your Combat Mage Build:",
+				"1. Craft an Ironbound Tome (4 Leather + 2 Paper + 3 Chains) for more spell slots than your starter Copper Spell Book—use the Inscription Table to transfer scrolls right over!",
+				"2. Check @irons_spellbooks in JEI for Wandering Magician / school robes that boost Max Mana, Spell Power \\& Cooldown Reduction.",
+				"3. Watch for Wizard Towers \\& Evoker Forts while exploring: they hold Common Ink, high-level Scrolls, Scroll Forges (craft custom scrolls), and Arcane Anvils (upgrade scroll levels \\& imbue swords with spells!)."
+			]
+			tasks: [
+				{
+					id: "2B93E5C71A48F6D0"
+					type: "item"
+					item: "irons_spellbooks:iron_spell_book"
+				}
+			]
+			rewards: [
+				{
+					id: "5F47D1A98C26E3B0"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 8
+				}
+				{
+					id: "1E72A9C45D38B6F0"
+					type: "xp"
+					xp: 125
+				}
+			]
+		}
+		{
+			id: "36481F669FB4D43D"
+			title: "Magic I Mastery: Arcane Seal"
+			subtitle: "Imbue the Arcane Initiate Seal -> Unlock Magic I!"
+			x: 10.0d
+			y: 3.0d
+			shape: "diamond"
+			size: 1.25d
+			dependencies: ["4C61F8B32E95D0A7"]
+			description: [
+				"Unite Ars Nouveau Source Gems with Iron's Spells Arcane Essence, Common Ink (found in Wizard Towers/dungeons), Gold, and Amethyst to forge your personal Magic I Mastery Proof!",
+				"",
+				"Claiming this unlocks personal stage Magic I: Apprentice Arcana on your Frontier HUD and opens the Tier 2 Magic Lane (Source \\& Mana Automation) once your party reaches Tier 2!"
 			]
 			tasks: [
 				{
@@ -431,6 +881,20 @@
 				}
 			]
 			rewards: [
+				{
+					id: "500D9BE2B4C5F2E1"
+					type: "gamestage"
+					stage: "magic_t1_initiate"
+				}
+				{
+					id: "65C06A8E17DF6DC9"
+					type: "command"
+					title: "Personal Stage: Magic I Initiate"
+					icon: "synota:magic_proof_t1"
+					command: "/astages add @p magic_t1_initiate"
+					elevate_perms: true
+					silent: true
+				}
 				{
 					id: "7487789E816E5311"
 					type: "item"
