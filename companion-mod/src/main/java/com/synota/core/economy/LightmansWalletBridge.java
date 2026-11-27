@@ -10,11 +10,14 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameRules;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.items.IItemHandlerModifiable;
+import net.minecraftforge.registries.ForgeRegistries;
 
 import javax.annotation.Nullable;
 import java.lang.reflect.Method;
@@ -32,6 +35,8 @@ import java.util.concurrent.atomic.AtomicInteger;
  * so synota_core remains lightweight and crash-free regardless of installed optional mods.
  */
 public final class LightmansWalletBridge {
+    public static final String NBT_AUTO_PICKUP = "synota_auto_pickup";
+
     private static volatile boolean initialized = false;
 
     // Lightman's Currency WalletItem inventory methods
@@ -588,5 +593,103 @@ public final class LightmansWalletBridge {
             total += TerrariaCoinHelper.getStackCopperValue(st);
         }
         return total;
+    }
+
+    /**
+     * Returns whether Synota's Auto Pick-Up toggle is enabled on this wallet (defaults to true for all wallet tiers).
+     */
+    public static boolean isAutoPickupEnabled(ItemStack walletStack) {
+        if (!TerrariaCoinHelper.isLightmansWallet(walletStack)) return false;
+        CompoundTag tag = walletStack.getTag();
+        return tag == null || !tag.contains(NBT_AUTO_PICKUP) || tag.getBoolean(NBT_AUTO_PICKUP);
+    }
+
+    /**
+     * Persists Synota's Auto Pick-Up flag on a wallet ItemStack's NBT.
+     */
+    public static void setAutoPickupEnabled(ItemStack walletStack, boolean enabled) {
+        if (!TerrariaCoinHelper.isLightmansWallet(walletStack)) return;
+        walletStack.getOrCreateTag().putBoolean(NBT_AUTO_PICKUP, enabled);
+    }
+
+    /**
+     * Locates the ItemStack backing the player's currently open Lightman's Currency WalletMenu
+     * (works for both equipped wallets and wallets right-clicked from main/offhand inventory).
+     */
+    public static ItemStack resolveOpenWalletStack(ServerPlayer player) {
+        if (player == null || !isWalletMenuOpen(player)) return ItemStack.EMPTY;
+
+        // 1. Probe Lightman's WalletMenuBase.getWallet() reflectively (exact authoritative reference!)
+        Object menu = player.containerMenu;
+        for (String methodName : new String[]{"getWallet", "getWalletItem"}) {
+            try {
+                Method m = menu.getClass().getMethod(methodName);
+                Object res = m.invoke(menu);
+                if (res instanceof ItemStack st && TerrariaCoinHelper.isLightmansWallet(st)) {
+                    return st;
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+
+        // 2. Fallback: check held hands first, then equipped wallet slot
+        if (TerrariaCoinHelper.isLightmansWallet(player.getMainHandItem())) {
+            return player.getMainHandItem();
+        }
+        if (TerrariaCoinHelper.isLightmansWallet(player.getOffhandItem())) {
+            return player.getOffhandItem();
+        }
+        return getEquippedWallet(player);
+    }
+
+    /**
+     * Syncs a mutated open wallet ItemStack (e.g. after toggling synota_auto_pickup) back to its slot/capability.
+     */
+    public static void syncOpenWalletStack(ServerPlayer player, ItemStack walletStack) {
+        if (player == null || !TerrariaCoinHelper.isLightmansWallet(walletStack)) return;
+
+        boolean syncedEquipped = false;
+        if (isWalletMenuOpen(player)) {
+            try {
+                Method isEq = player.containerMenu.getClass().getMethod("isEquippedWallet");
+                Object res = isEq.invoke(player.containerMenu);
+                if (res instanceof Boolean b && b) {
+                    setEquippedWallet(player, walletStack);
+                    syncedEquipped = true;
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        if (!syncedEquipped) {
+            ItemStack eq = getEquippedWallet(player);
+            if (!eq.isEmpty() && eq == walletStack) {
+                setEquippedWallet(player, walletStack);
+            } else {
+                player.getInventory().setChanged();
+            }
+        }
+    }
+
+    /**
+     * Returns all live coin Slot instances inside the player's currently open WalletMenu
+     * (strictly excluding player inventory slots and non-coin upgrade/display slots).
+     */
+    public static List<Slot> getLiveWalletCoinSlots(ServerPlayer player) {
+        List<Slot> result = new ArrayList<>();
+        if (player == null || !isWalletMenuOpen(player)) return result;
+
+        Item copperItem = ForgeRegistries.ITEMS.getValue(TerrariaCoinHelper.COPPER_RL);
+        ItemStack copperProbe = copperItem != null ? new ItemStack(copperItem) : ItemStack.EMPTY;
+
+        for (Slot slot : player.containerMenu.slots) {
+            if (slot == null || slot.container == player.getInventory()) continue;
+            if (slot.getMaxStackSize() <= 1) continue;
+            ItemStack cur = slot.getItem();
+            if ((!cur.isEmpty() && TerrariaCoinHelper.isCoreTerrariaCoin(cur))
+                    || (!copperProbe.isEmpty() && slot.mayPlace(copperProbe))) {
+                result.add(slot);
+            }
+        }
+        return result;
     }
 }

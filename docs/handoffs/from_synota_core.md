@@ -1,68 +1,58 @@
 # Handoff from Agent 1 (`synota_core` · `feat/synota-core`)
 
-> **Mod Version:** `1.0.0` (`pack/mods/synota_core-1.0.0.jar`, Wave 3 HUD polish + Terramity/Skarrier Mobs/Phase 4 tag sync)
+> **Mod Version:** `1.0.0` (`pack/mods/synota_core-1.0.0.jar`, Wave 4 final polish — even-width 6×8 Platinum & 6×6 Silver coins, Terramity-style art overhaul for all 23 `synota:*` items, Wallet Auto Pick-Up / Break Down / Live In-Wallet Condensing, Pause & Inventory UI clearance, Phase 4 Mekanism tag sync)
 > **Compatibility:** 100% backwards-compatible with all existing `/synota` commands in [`docs/PROGRESSION_CONTRACT.md`](../PROGRESSION_CONTRACT.md). Zero hard mod dependencies (optional Lightman's Currency, Curios & PlayerRevive hooks use cached fail-safe reflection + NBT fallback).
 
 ---
 
-## 1. Wave 3 Playtest HUD Polish Summary
+## 1. Wave 4 Final Polish Summary
 
-1. **Held-Item Lock Pill Clearance (`SynotaHudOverlays.renderLockedItemPill`):**
-   - Dynamically anchors above BOTH `Math.max(gui.leftHeight, gui.rightHeight)` (vanilla/AStages `"Unfamiliar Item"` held-item name + armor/extra hearts/oxygen bars) AND the actionbar overlay (`screenH - 74`), eliminating overlap across GUI scales `2`, `3`, and `4`.
-2. **Continuous Closed-Perimeter Border Shimmer (`FrontierTheme.drawPerimeterShimmer`):**
-   - Rewrote the panel border highlight into a smooth tapered modulo-perimeter loop traversing the entire closed 1px bezel (`top-left → top-right → bottom-right → bottom-left → top-left`) with zero cutoff or abrupt corner reset across all Frontier HUD panels, toasts, pills, and drawers.
-3. **Inline Miniature Terraria Coin Sprites (`SynotaHudOverlays.drawInlineCoinLine`):**
-   - Replaced `c`/`s`/`g`/`p` text units in **Death Stakes Toasts**, **Live Coin HUD +/- delta badges**, and the **Guild Drawer Unbanked Risk readout** with crisp inline miniature 1:1 Terraria coin sprites (`coin_copper`, `coin_iron` Silver, `coin_gold`, `coin_emerald` Platinum), with automatic token-aware multi-line wrapping so numbers and sprites never split across lines.
+1. **Coin, Wallet & Custom Item Art Overhaul (`resourcepacks/synota_terraria_coins/` & `assets/synota_core/textures/item/`):**
+   - **Coins & Empty Slot (`assets/lightmanscurrency/textures/item/`):**
+     - Shrunk `coin_iron.png` (Silver Coin) from `6×7` to **`6×6`** (`x=5..10, y=5..10`) to match `coin_copper.png`.
+     - Thinned `coin_emerald.png` (Platinum Coin) from odd `7×8` to even **`6×8`** (`x=5..10, y=4..11`) so all 4 coins + `empty_coin_slot.png` share identical even horizontal centering (`x=5..10`) with zero inventory offset.
+     - Added **`empty_coin_slot.png`**: subtle muted-gray `6×6` circular coin silhouette (`x=5..10, y=5..10`) replacing Lightman's square `¢` placeholder inside empty wallet/coin slots.
+   - **Terramity-Style Overhaul for All 23 `synota:*` Progression Items:**
+     - **6 Medieval Tavern Rolled Scrolls** (`guild_charter`, `guild_respec_scroll`, `guild_catchup_t1..t4`): diagonal rolled parchment cylinders with curled scroll ends, fluttering ribbon tails, gleaming wax/gem clasps, and distinct center bindings (Royal Crimson, Emerald-Teal, Forge Amber, Aether Sky-Blue, Blazing Scarlet-Orange, Void Amethyst).
+     - **2 Gilded Mastery Tomes** (`skill_tome_minor`, `skill_tome_major`): centered emerald-teal and royal-amethyst gold-trimmed grimoires.
+     - **9 Guild & Branch Seals** (`guild_initiation_seal`, `tech_proof_t1..t4`, `magic_proof_t1..t4`): symmetric crests, gears, circuits, and astral star sigils.
+     - **6 Boss Trophies & Apex Relic** (`frontier_boss_trophy`, `sun_spirit_trophy`, `nether_lord_trophy`, `void_guardian_trophy`, `apex_guild_trophy`, `convergence_catalyst`): Winged Guardian Helm, Solar Crown, Ignitium Horned Crown, Levitating Void Monolith, Twin-Handled Victory Cup, and Gear-Cradled Magitech Catalyst.
+     - **KubeJS Override Architecture (Zero `pack/kubejs/**` Edits):** Ships `assets/synota/models/item/<id>.json` in `synota_core`'s fixed-TOP built-in pack (`builtin/synota_core_terraria_coins`) pointing `layer0` to `synota_core:item/custom_<id>` (in `synota_core`'s own namespace, unshadowable by KubeJS's high-priority disk `kubejs/assets/synota/textures/item/`), plus matching PNGs in `assets/synota/textures/item/<id>.png`. Covers all 23 items including the 5 Phase 4 items that previously had no PNGs in `pack/kubejs/assets/`. Agent 5 may optionally prune the 18 legacy PNGs in `pack/kubejs/assets/synota/textures/item/` in a future cleanup pass.
+2. **Unified Wallet Auto-Convert, Auto Pick-Up Toggle & Lossless Break Down (`WalletCoinCondenser`, `LightmansWalletBridge`, `WalletScreenButtons`, `WalletActionPacket`, `SyncWalletUiPacket`):**
+   - **Live In-Wallet 100:1 Auto-Convert:** Condenses `Copper → Silver → Gold → Platinum` inside all wallet tiers (starting from Basic Leather Wallet) immediately on deposit/pickup — **including live while `WalletMenu` is open**, syncing slots via `broadcastChanges()`.
+   - **Pickup-Only Loose Coin Condensation:** Ground coin pickups (`EntityItemPickupEvent`) route straight into the equipped wallet when **`Auto Pick-Up: ON`** (default `true`, stored on wallet NBT `synota_auto_pickup`) and condense 100:1 on arrival. When `Auto Pick-Up` is `OFF` (or no wallet is equipped), ground pickups condense 100:1 once on pickup — **never re-converting coins sitting in main player inventory** (so players can freely hold >100 coins in inventory after breaking down or withdrawing).
+   - **Injected `WalletScreen` Buttons (`WalletScreenButtons`):**
+     - **`Auto Pick-Up: ON` / `OFF`:** Persists `synota_auto_pickup` on the wallet NBT via C2S `WalletActionPacket` + S2C `SyncWalletUiPacket` across all wallet tiers.
+     - **`Break Down`:** Losslessly splits `1` coin into exact `100` (`64 + 36`) lower-tier coins inside the wallet (overflowing safely into player inventory if full). Click splits the lowest breakable tier (`1 Silver → 100 Copper`, else Gold, else Platinum); **Shift+Click** splits the highest breakable tier. Automatically suppresses re-condensation for that wallet until fresh coins are deposited!
+3. **Pause & Inventory Screen Clearance (`GuildDrawerScreenOverlay` & `SynotaHudOverlays`):**
+   - **`PauseScreen`:** Dynamically measures `(screen.width - 208) / 2 - 14` left of centered Pause buttons — clamps width or collapses to compact hover-only mode whenever `availW < 160` so `"Back to Game"` and Pause buttons are never clipped at any window width or GUI scale.
+   - **`AbstractContainerScreen` (Inventory / Market / Chest / Wallet):** Scans top-left widgets with a safe baseline floor (`y >= 66`) cleanly below FTB Library's top-left sidebar buttons (`y = 0..60`), and clamps/scales header & hover drawer strictly left of `getGuiLeft() - 6` (skipping cleanly if `availW < 76`).
+   - **Inline Terraria Coin Sprites Everywhere:** Live Coin Pill, +/- delta float, Death Stakes Toast, and Guild Drawer Unbanked Risk readout all render crisp miniature 1:1 coin sprites with **zero redundant `c`/`s`/`g`/`p` suffix letters**.
+4. **Phase 4 Mekanism Tag Sync (`tier_4_locked.json` & `tier_4_ores.json`):**
+   - Synced all JAR-verified Mekanism machines, QIO logistics, endgame gear, Mekanism Generators/Reactors, and Tier 4 Mekanism Tools (`osmium`, `refined_obsidian`, `refined_glowstone`) from `from_mod_integration.md` §13 into `tier_4_locked.json` (and confirmed all 6 Mekanism ores in `tier_4_ores.json`).
 
 ---
 
 ## 2. `/synota` Command Bridge (All Backwards-Compatible)
 
-All subcommands provide Brigadier tab-completion suggestions for branch, banner style, toast kind, and preview mode.
-
 | Command | Status | Description |
 | :--- | :--- | :--- |
-| `/synota sync <players> <partyTier 0..5> [techTier 0..4] [magicTier 0..4]` | Existing | Syncs Party / Tech / Magic HUD tiers & server biome overrides (tier increases trigger a celebratory Tier Crest flash). |
-| `/synota branch <players> <tech\|magic> <tier 0..4>` | Existing | Updates personal Tech or Magic branch pips (`I`–`IV`) and Magitech Synergy indicator on the Tier Crest & Guild Summary Drawer. |
-| `/synota banner <players> <milestone\|boss\|warning\|biome> <tier 0..5> <Title \| Subtitle>` | Upgraded | `biome` routes cleanly through the Valheim Biome Banner renderer (feathered veil, Title Case, subtle audio); `milestone`, `boss`, and `warning` play staggered animations & rhythmic multi-note chords. |
-| `/synota toast <players> <info\|unlock\|locked\|death> <Title \| Subtitle>` | Upgraded | Multi-line auto-wrapped subtitles, inline Terraria coin icons for `death` toasts, smooth vertical spring glide, and active deduplication for `locked`/`info` toasts. |
-| `/synota convergence <player> [Title \| Subtitle]` | Ready (Phase 4) | Triggers the **Tier V Magitech Convergence in-world spectacle** at `<player>` (3s counter-rotating Tech gold/spark + Magic violet/soulfire helixes, visual-only harmless lightning bolt, prismatic burst ring, harmonic swell, and server-wide Tier V Convergence Banner). Ready for Agent 2's `synota:convergence_catalyst` ritual hook! |
-| `/synota preview [all\|biome\|milestone\|boss\|danger\|toast\|locked\|death\|convergence]` | Extended | No-arg `/synota preview` still works; optional `mode` previews any HUD element or the in-world Convergence spectacle locally. |
-| `/synota status [player]` | Available | Prints player's Party/Tech/Magic tiers, Synergy state, current biome ID + resolved Frontier Tier/Region/Theme + `[SAFE]`/`[DANGER]`, total unbanked carried Terraria coins (loose + wallets), and equipped wallet slot status. |
-| `/synota resync [players]` | Available | Force-pushes server progression & `customBiomeTierOverrides` to target players (or all online players if omitted). Also triggers automatically on server config reload. |
+| `/synota sync <players> <partyTier 0..5> [techTier 0..4] [magicTier 0..4]` | Existing | Syncs Party / Tech / Magic HUD tiers & server biome overrides. |
+| `/synota branch <players> <tech\|magic> <tier 0..4>` | Existing | Updates personal Tech or Magic branch pips (`I`–`IV`) and Magitech Synergy indicator. |
+| `/synota banner <players> <milestone\|boss\|warning\|biome> <tier 0..5> <Title \| Subtitle>` | Upgraded | `biome` routes through the Valheim Biome Banner; `milestone`/`boss`/`warning` play staggered animations & rhythmic chords. |
+| `/synota toast <players> <info\|unlock\|locked\|death> <Title \| Subtitle>` | Upgraded | Multi-line auto-wrapped subtitles, inline Terraria coin sprites for `death` toasts, continuous closed-perimeter border shimmer, spring glide, and active deduplication. |
+| `/synota convergence <player> [Title \| Subtitle]` | Ready (Phase 4) | Triggers the Tier V Magitech Convergence in-world spectacle (3s twin Tech/Magic helixes, visual-only lightning climax, prismatic burst, harmonic swell, server-wide Tier V banner). |
+| `/synota preview [all\|biome\|milestone\|boss\|danger\|toast\|locked\|death\|convergence]` | Extended | Previews any HUD banner, toast, or the Convergence spectacle locally. |
+| `/synota status [player]` | Available | Prints Party/Tech/Magic tiers, Synergy, current biome classification, total carried unbanked coins, and equipped wallet status. |
+| `/synota resync [players]` | Available | Force-pushes server progression & `customBiomeTierOverrides` to target/all online players. |
 
 ---
 
-## 3. JAR-Verified Data-Driven Tags (Wave 2 Terramity, Skarrier Mobs & Phase 3–4 Aligned)
+## 3. Data-Driven Tags & Network Protocol
 
-All tags use `"required": false` entries and can be extended via KubeJS/datapacks without recompiling `synota_core`:
-
-### Soulbound Preservation (`DeathStakesHandler`)
-- `#synota:soulbound` (`data/synota/tags/items/soulbound.json`)
-  - Aligned with all Phase 1–4 reserved trophies & relics: `synota:guild_charter`, `synota:convergence_catalyst`, `synota:guild_initiation_seal`, `synota:frontier_boss_trophy`, `synota:sun_spirit_trophy`, `synota:nether_lord_trophy`, `synota:void_guardian_trophy`, `synota:apex_guild_trophy`.
-  - Also preserves any item with NBT `{synota_soulbound: 1b}`, any enchantment whose path contains `soulbound`, and all **Lightman's Currency Wallets (`lightmanscurrency:wallet_*`)** (carried or equipped, re-equipped directly on respawn while unbanked coins inside still respect death stakes with exact 100:1 change-making).
-
-### Proactive Held-Item Lock HUD Pill & Tooltips (`LockedContentHandler` / `LockedFeedbackClientHandler`)
-- `#synota:tier_1_locked` (`data/synota/tags/items/tier_1_locked.json`) — Iron tools/armor, `wom:iron_*` & `golden_*` weapons, Tinkers Melter/Smeltery, Iron's Spells T1, Ars Novice/stations, Waystones.
-- `#synota:tier_2_locked` (`data/synota/tags/items/tier_2_locked.json`) — Diamond gear, **The Aether** (stations + Zanite/Gravitite/Valkyrie/Neptune/Phoenix gear), **Thermal Expansion/Dynamics**, **Mob Grinding Utils**, **Pipez** T2, Ars Apprentice, Iron's Gold/Diamond books, **Botania** (stations + Manasteel/Terrasteel/Terra tools), `wom:diamond_*`/`emerald_*`, **Terramity** T2 (`dimlite`/`virentium` alloys & templates, `slot_machine`), **Skarrier Mobs** T2 (`resisteel`, `deep_alloy`, `totem_of_{freezing,repulsion}`).
-- `#synota:tier_3_locked` (`data/synota/tags/items/tier_3_locked.json`) — Netherite gear, **Refined Storage** + Addons + `rsinfinitybooster:infinity_card`, **Ender IO**, **Industrial Foregoing**, **LaserIO**, **HNN**, **Productive Bees**, **Occultism**, **Malum**, **Forbidden & Arcanus** (Clibano/Hephaestus/Draco Arcanus/Tyr/Mortem/Reinforced Deorum), **Botania** Alfheim/Elementium, **Cataclysm** Ignitium/Nether boss gear, **Enigmatic Legacy** curated T3 rings/axe, `wom:netherite_*` & legendary weapons, **Terramity** T3 (`cosmilite`/`hellspec`/`conductite`, `advanced_pistol`, `warp_whistle`, `ocarina_of_power`), **Skarrier Mobs** T3 (`decayerite`, `invulnerite`, `semi_living_flesh_armor_*`, `totem_of_{extinction,seething}`).
-- `#synota:tier_4_locked` (`data/synota/tags/items/tier_4_locked.json`) — **Mekanism** core/MekaSuit, **IF** Supreme frame & Infinity gear, `rsinfinitybooster:dimension_card`, `enderio:end_steel_ingot`, **Botania** Gaia Pylon/Ingot, **F&A** Eternal Stella/Dark Nether Star, Iron's Netherite/Dragonskin books, **Cataclysm** T4 Cursium & Guardian weapons, **Terramity** T4–5 (`void_alloy`, `nyxium`, `reverium`, `exodium_superalloy`, `profanum`, `black_matter`, `prismatic_jewel`, `antiprism`, `anti_material_rifle`, `antimatter_rifle`, `antimatter_bomb`, `black_hole_bomb`), **Skarrier Mobs** T4 (`tyrant_armor_*`, `ascendant`/`contagium`/`pristinium` ingots).
-- **AStages Chat Bridge (for Agent 2):** Any AStages system/actionbar message starting with `✖ Locked:` or containing `Portal is sealed` is automatically promoted into an animated `LOCKED` Toast or `DANGER_WARNING` Portal Sealed Banner (with optional raw-chat deduplication).
-
-### Non-X-Ray Disguised Locked-Ore Break Hints (`LockedContentHandler`)
-- `#synota:tier_1_ores` (`data/synota/tags/blocks/tier_1_ores.json`) — Iron, Tin, Silver, Lead (stone + deepslate).
-- `#synota:tier_2_ores` (`data/synota/tags/blocks/tier_2_ores.json`) — Diamond, Emerald, Nickel, Aether (`ambrosium_ore`, `zanite_ore`, `gravitite_ore`), **Terramity** Overworld (`sapphire_ore`, `deepslate_sapphire_ore`, `topaz_ore`, `deepslate_topaz_ore`, `deepslate_dimlite_ore`, `deepslate_iridescent_ore`, `gaianite_cluster_ore`), **Skarrier Mobs** (`wrong_deepslate_ore_{diamond,emerald,gold}` & `tangled_` variants).
-- `#synota:tier_3_ores` (`data/synota/tags/blocks/tier_3_ores.json`) — `ancient_debris`, `tconstruct:cobalt_ore`, `occultism:iesnium_ore`, **Malum** (all 8 ores), **F&A** (all 4 ores), **Terramity** Nether/Iridium (`deepslate_iridium_ore`, `nether_ruby_ore`, `igneo_ruby_ore`, `nether_iridium_ore`, `daemonium_ore`), **Skarrier Mobs** (`wrong_deepslate_ore_invulnerite`, `tangled_wrong_deepslate_ore_invulnerite`).
-- `#synota:tier_4_ores` (`data/synota/tags/blocks/tier_4_ores.json`) — Mekanism Osmium, Uranium, Fluorite + **Terramity** End/Apex (`end_onyx_ore`, `end_iridium_ore`, `cosmic_ore`, `profaned_ore`, `bedrock_black_matter_ore`, `decayed_black_matter_ore`).
-- Purely observational (`EventPriority.LOWEST` on `BlockEvent.BreakEvent`, never alters AStages cobblestone drops).
-
----
-
-## 4. Structure Discovery, Co-op, Economy & Config Overview
-
-- **Structure Discovery Banners (`StructureDiscoveryHandler`):** Now includes **12 signature Terramity dungeons/citadels** (`court_of_gnomes`, `trial_spire`, `chthonic_cathedral`, `chthonic_dungeon`, `chthonian_breach`, `infested_laboratory`, `overgrown_facility`, `mausoleum`, `subterranean_shrine`, `sword_shrine`, `prismatic_pond`, `fairy_fountain`) and **2 Skarrier Mobs boss lairs** (`tunnel_gore_lair_x`, `stone_golem_circle`), alongside Aether Dungeons, all 8 Cataclysm Citadels, Mowzie's/BoMD Boss Lairs, Incendium Fortresses, and Vanilla/YUNG's landmarks.
+- **Network Protocol:** `SynotaNetwork` protocol version bumped to `"3"` (added `WalletActionPacket` C2S and `SyncWalletUiPacket` S2C).
+- **Soulbound (`#synota:soulbound`):** Includes all Phase 1–4 reserved trophies/relics (`guild_charter`, `convergence_catalyst`, `guild_initiation_seal`, `frontier_boss_trophy`, `sun_spirit_trophy`, `nether_lord_trophy`, `void_guardian_trophy`, `apex_guild_trophy`), `{synota_soulbound: 1b}` NBT, Soulbound enchants, and all `lightmanscurrency:wallet_*` (carried & equipped).
+- **Locked Items (`#synota:tier_1_locked` .. `#synota:tier_4_locked`):** Covers Vanilla, Tinkers, Iron's Spells, Ars Nouveau, Waystones, Aether, Thermal, Mob Grinding Utils, Pipez, Botania, Refined Storage + Addons, Ender IO, Industrial Foregoing, LaserIO, HNN, Productive Bees, Occultism, Malum, Forbidden & Arcanus, Cataclysm, Enigmatic Legacy, Weapons of Miracles, Terramity, Skarrier Mobs, and full Phase 4 Mekanism + Generators + Tools.
+- **Locked Ores (`#synota:tier_1_ores` .. `#synota:tier_4_ores`):** Non-X-ray post-break hints covering Vanilla, Thermal, Aether, Tinkers Cobalt, Occultism, Malum (8), F&A (4), Terramity (18), Skarrier Mobs (8), and Mekanism (6).
+- **Structure Discovery (`StructureDiscoveryHandler`):** One-time Valheim-style discovery banners for Aether Dungeons, all 8 Cataclysm Citadels, Mowzie's/BoMD Boss Lairs, Incendium Fortresses, 12 Terramity dungeons/citadels, 2 Skarrier Mobs boss lairs, and Vanilla/YUNG's landmarks.
 - **Global Biome `en_us.json` Translations:** Ships complete `assets/{terralith,tectonic,incendium,nullscape}/lang/en_us.json` biome names.
-- **Built-in 1:1 Terraria Coin Resource Pack (`builtin/synota_core_terraria_coins`):** Fixed `TOP`-priority client resource pack shipping 1:1 Terraria Copper/Silver/Gold/Platinum sprites + Silver/Platinum `en_us.json`.
-- **Automatic Wallet Coin Condensing & Live Coin HUD (`WalletCoinCondenser`, `SyncCoinBalancePacket`):** Condenses 100:1 Copper → Silver → Gold → Platinum inside all carried & equipped Lightman's Currency wallets and syncs live carried balances to the client HUD & Pause/Inventory Guild Drawer.
-- **Co-op Teammate Downed Alerts (`CoopDownedAlertHandler`):** Zero-dependency `PlayerReviveServer` hook firing directional HUD alerts (`42m NE · Revive before bleedout!`).
-- **Config Keys (`synota_core-client.toml` & `synota_core-server.toml`):** Unchanged from Wave 2 — all keys backwards-compatible.
