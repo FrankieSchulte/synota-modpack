@@ -11,11 +11,21 @@ REPO_ROOT = SERVICE_DIR.parent
 if str(SERVICE_DIR) not in sys.path:
     sys.path.insert(0, str(SERVICE_DIR))
 
-from app.config import DEFAULT_UPSTREAM_MODEL, load_settings  # noqa: E402
+from app.config import (  # noqa: E402
+    DEFAULT_CARTESIA_TTS_MODEL,
+    DEFAULT_GEMINI_TTS_VOICE,
+    DEFAULT_GROQ_TTS_MODEL,
+    DEFAULT_GROQ_TTS_VOICE,
+    DEFAULT_KOKORO_TTS_VOICE,
+    DEFAULT_PERSONALITY_MODE,
+    DEFAULT_UPSTREAM_MODEL,
+    load_settings,
+)
 from app.indexer import build_knowledge_chunks  # noqa: E402
-from app.llm import build_rag_system_prompt  # noqa: E402
+from app.llm import build_rag_system_prompt, parse_verity_reply  # noqa: E402
 from app.retriever import HybridRagRetriever  # noqa: E402
 from app.tts import (  # noqa: E402
+    GROQ_ORPHEUS_VOICES,
     TARGET_SAMPLE_RATE,
     _linear_to_ulaw_byte,
     _ulaw_byte_to_linear,
@@ -243,6 +253,72 @@ class TestVerityVoiceCodec(unittest.TestCase):
         self.assertEqual(rate, TARGET_SAMPLE_RATE)
         self.assertGreater(len(parsed), 0)
         self.assertEqual(_linear_to_ulaw_byte(0), _linear_to_ulaw_byte(0))
+
+    def test_wave6_calm_male_voice_defaults_and_groq_orpheus(self) -> None:
+        base_clean = {
+            k: v
+            for k, v in os.environ.items()
+            if not k.startswith(("TTS_", "SYNOTA_ORACLE_TTS_", "PERSONALITY_MODE", "SYNOTA_ORACLE_PERSONALITY_MODE"))
+        }
+        with mock.patch.dict(os.environ, base_clean, clear=True):
+            s_gemini = load_settings()
+        self.assertEqual(DEFAULT_GEMINI_TTS_VOICE, "Charon")
+        self.assertEqual(s_gemini.tts_provider, "gemini")
+        self.assertEqual(s_gemini.tts_voice, "Charon")
+        self.assertEqual(DEFAULT_PERSONALITY_MODE, "verity")
+        self.assertEqual(s_gemini.personality_mode, "verity")
+
+        with mock.patch.dict(os.environ, {**base_clean, "TTS_PROVIDER": "groq"}, clear=True):
+            s_groq = load_settings()
+        self.assertEqual(s_groq.tts_provider, "groq")
+        self.assertEqual(s_groq.tts_base_url, "https://api.groq.com/openai/v1/audio/speech")
+        self.assertEqual(s_groq.tts_model, DEFAULT_GROQ_TTS_MODEL)
+        self.assertEqual(s_groq.tts_voice, DEFAULT_GROQ_TTS_VOICE)
+        self.assertEqual(s_groq.tts_model, "canopylabs/orpheus-v1-english")
+        self.assertEqual(s_groq.tts_voice, "daniel")
+        self.assertTrue({"daniel", "austin", "troy", "autumn", "diana", "hannah"}.issubset(GROQ_ORPHEUS_VOICES))
+
+        with mock.patch.dict(os.environ, {**base_clean, "TTS_PROVIDER": "kokoro"}, clear=True):
+            s_kokoro = load_settings()
+        self.assertEqual(s_kokoro.tts_provider, "openai")
+        self.assertEqual(s_kokoro.tts_voice, DEFAULT_KOKORO_TTS_VOICE)
+        self.assertEqual(s_kokoro.tts_voice, "am_fenrir")
+
+        with mock.patch.dict(os.environ, {**base_clean, "TTS_PROVIDER": "cartesia"}, clear=True):
+            s_cartesia = load_settings()
+        self.assertEqual(s_cartesia.tts_model, DEFAULT_CARTESIA_TTS_MODEL)
+        self.assertEqual(s_cartesia.tts_model, "sonic-3.5")
+
+    def test_wave6_verity_reply_parser_strips_tags_markdown_and_emojis(self) -> None:
+        raw = "[serious] Your **Smeltery Controller** is on a corner 🙂. Move it to a flat wall. [action:remember:base=120, 68, -340] [action:stay]"
+        expr, clean, actions = parse_verity_reply(raw)
+        self.assertEqual(expr, "serious")
+        self.assertNotIn("[serious]", clean)
+        self.assertNotIn("[action:", clean)
+        self.assertNotIn("**", clean)
+        self.assertNotIn("🙂", clean)
+        self.assertIn("Your Smeltery Controller is on a corner", clean)
+        self.assertEqual(actions, ["remember:base=120, 68, -340", "stay"])
+
+        spoken = prepare_for_speech("[happy] Glad you asked. [action:follow]", max_chars=200)
+        self.assertEqual(spoken, "Glad you asked.")
+
+    def test_wave6_personality_modes_enforce_dialogue_only_safety(self) -> None:
+        clean_env = {k: v for k, v in os.environ.items() if k not in {"PERSONALITY_MODE", "SYNOTA_ORACLE_PERSONALITY_MODE"}}
+        with mock.patch.dict(os.environ, clean_env, clear=True):
+            settings = load_settings()
+
+        verity_prompt = build_rag_system_prompt(settings, [], personality_mode_override="verity")
+        self.assertIn("[happy]", verity_prompt)
+        self.assertIn("[neutral]", verity_prompt)
+        self.assertIn("[serious]", verity_prompt)
+        self.assertIn("[action:follow]", verity_prompt)
+        self.assertIn("in_bag_muffled", verity_prompt)
+        self.assertIn("STRICT SAFETY BOUNDARY", verity_prompt)
+
+        friendly_prompt = build_rag_system_prompt(settings, [], personality_mode_override="friendly")
+        self.assertIn("zero eerie remarks", friendly_prompt)
+        self.assertIn("[happy]", friendly_prompt)
 
 
 if __name__ == "__main__":

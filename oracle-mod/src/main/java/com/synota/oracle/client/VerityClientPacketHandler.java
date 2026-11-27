@@ -1,27 +1,44 @@
 package com.synota.oracle.client;
 
 import com.synota.oracle.SynotaOracle;
+import com.synota.oracle.entity.VerityEntity;
 import com.synota.oracle.network.VerityAudioChunkPacket;
 import com.synota.oracle.network.VerityStatePacket;
+import com.synota.oracle.registry.VerityRegistry;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import org.joml.Vector3f;
+
+import java.util.List;
+import java.util.UUID;
 
 /**
- * Pure client-side packet handler and logout cleanup for Verity.
+ * Pure client-side packet handler, logout cleanup, and per-tick 3D spatial / muffled-bag audio tracker.
  */
 @Mod.EventBusSubscriber(modid = SynotaOracle.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public final class VerityClientPacketHandler {
+    private static final double SPATIAL_MAX_RANGE = 40.0;
+    private static final double HUD_AUTOHIDE_RANGE = 32.0;
+
     private VerityClientPacketHandler() {}
 
     public static void handleState(VerityStatePacket pkt) {
         switch (pkt.action()) {
             case THINKING -> VerityClientState.onThinking(pkt.streamId(), pkt.subtitle());
-            case SPEAKING_TEXT -> VerityClientState.onSpeakingText(pkt.streamId(), pkt.subtitle(), pkt.expectsAudio());
+            case SPEAKING_TEXT -> VerityClientState.onSpeakingText(
+                    pkt.streamId(), pkt.subtitle(), pkt.expectsAudio(), pkt.expression()
+            );
             case IDLE -> VerityClientState.onIdle();
             case STOP_AUDIO -> VerityClientState.onStopAudio();
             case TOGGLE_MUTE -> {
@@ -29,8 +46,8 @@ public final class VerityClientPacketHandler {
                 Minecraft mc = Minecraft.getInstance();
                 if (mc.player != null) {
                     mc.player.displayClientMessage(
-                            Component.literal("☺ ").withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD)
-                                    .append(Component.literal("Verity voice ").withStyle(ChatFormatting.GOLD))
+                            Component.literal("[Verity] ").withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD)
+                                    .append(Component.literal("Voice ").withStyle(ChatFormatting.GRAY))
                                     .append(Component.literal(nowMuted ? "MUTED" : "UNMUTED")
                                             .withStyle(nowMuted ? ChatFormatting.RED : ChatFormatting.GREEN, ChatFormatting.BOLD)),
                             false
@@ -48,6 +65,97 @@ public final class VerityClientPacketHandler {
                 pkt.sampleRate(),
                 pkt.ulawData()
         );
+    }
+
+    @SubscribeEvent
+    public static void onClientTick(TickEvent.ClientTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) {
+            return;
+        }
+        Minecraft mc = Minecraft.getInstance();
+        Player player = mc.player;
+        if (player == null || mc.level == null) {
+            VerityClientState.updateSpatialAudioState(VerityClientState.SpatialAudioState.CENTER_CLEAR);
+            return;
+        }
+
+        VerityEntity nearestOwned = findNearestOwnedVerity(mc, player);
+        if (nearestOwned != null) {
+            Camera cam = mc.gameRenderer.getMainCamera();
+            Vec3 camPos = cam.getPosition();
+            Vec3 verityPos = nearestOwned.getEyePosition();
+            Vec3 delta = verityPos.subtract(camPos);
+            double dist = delta.length();
+
+            boolean hudHideNearby = dist <= HUD_AUTOHIDE_RANGE;
+            float atten;
+            if (dist <= 3.0) {
+                atten = 1.0f;
+            } else {
+                atten = (float) Math.max(0.08, 1.0 / (1.0 + 0.14 * (dist - 3.0)));
+            }
+
+            float pan = 0.0f;
+            if (dist > 0.25) {
+                Vec3 dir = delta.scale(1.0 / dist);
+                Vector3f leftVec = cam.getLeftVector();
+                // Negate left vector -> camera right vector (+1 = full right, -1 = full left)
+                double dotRight = dir.x * (-leftVec.x()) + dir.y * (-leftVec.y()) + dir.z * (-leftVec.z());
+                pan = Mth.clamp((float) dotRight, -0.88f, 0.88f);
+            }
+
+            VerityClientState.updateSpatialAudioState(
+                    new VerityClientState.SpatialAudioState(hudHideNearby, false, atten, pan)
+            );
+            return;
+        }
+
+        // No 3D Verity in world -> check if Verity Orb is held vs tucked inside inventory bag
+        boolean holdingOrb = player.getMainHandItem().is(VerityRegistry.VERITY_ORB.get())
+                || player.getOffhandItem().is(VerityRegistry.VERITY_ORB.get());
+        if (holdingOrb) {
+            VerityClientState.updateSpatialAudioState(
+                    new VerityClientState.SpatialAudioState(false, false, 0.95f, 0.0f)
+            );
+            return;
+        }
+
+        boolean inBag = false;
+        var inv = player.getInventory();
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            if (inv.getItem(i).is(VerityRegistry.VERITY_ORB.get())) {
+                inBag = true;
+                break;
+            }
+        }
+        if (inBag) {
+            VerityClientState.updateSpatialAudioState(
+                    new VerityClientState.SpatialAudioState(false, true, 0.58f, 0.0f)
+            );
+        } else {
+            VerityClientState.updateSpatialAudioState(VerityClientState.SpatialAudioState.CENTER_CLEAR);
+        }
+    }
+
+    private static VerityEntity findNearestOwnedVerity(Minecraft mc, Player player) {
+        AABB box = player.getBoundingBox().inflate(SPATIAL_MAX_RANGE);
+        List<VerityEntity> entities = mc.level.getEntitiesOfClass(VerityEntity.class, box, VerityEntity::isAlive);
+        if (entities.isEmpty()) {
+            return null;
+        }
+        UUID localId = player.getUUID();
+        VerityEntity bestOwned = null;
+        double bestOwnedDist = Double.MAX_VALUE;
+        for (VerityEntity ve : entities) {
+            if (ve.getOwnerUuid().map(localId::equals).orElse(false)) {
+                double d = ve.distanceToSqr(player);
+                if (d < bestOwnedDist) {
+                    bestOwnedDist = d;
+                    bestOwned = ve;
+                }
+            }
+        }
+        return bestOwned;
     }
 
     @SubscribeEvent

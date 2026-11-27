@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 import time
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
@@ -11,40 +12,125 @@ from .retriever import RetrievalHit
 if TYPE_CHECKING:
     import httpx
 
+EXPR_TAG_RE = re.compile(r"\[(happy|neutral|serious)\]", re.IGNORECASE)
+ACTION_TAG_RE = re.compile(r"\[action:([^\]]+)\]", re.IGNORECASE)
+CODE_FENCE_RE = re.compile(r"```[\s\S]*?```")
+MULTI_SPACE_RE = re.compile(r"[ \t]{2,}")
+
 
 @dataclass(frozen=True)
 class UpstreamResult:
     answer: str
+    expression: str
+    actions: list[str]
     model_used: str
     latency_ms: int
 
 
-def build_rag_system_prompt(settings: Settings, hits: list[RetrievalHit]) -> str:
+def _strip_emojis(text: str) -> str:
+    out_chars: list[str] = []
+    for ch in text:
+        cp = ord(ch)
+        if 0x1F000 <= cp <= 0x1FAFF or 0x2600 <= cp <= 0x27BF or cp in (0xFE0F, 0xFE0E, 0x200D):
+            continue
+        out_chars.append(ch)
+    return "".join(out_chars)
+
+
+def parse_verity_reply(raw_reply: str) -> tuple[str, str, list[str]]:
+    """
+    Extract Verity's leading expression tag (`happy`, `neutral`, `serious`) and any `[action:...]`
+    tags, stripping markdown, bullets, headings, and emojis cleanly for chat & TTS.
+    """
+    if not raw_reply or not raw_reply.strip():
+        return "neutral", "", []
+
+    expr_match = EXPR_TAG_RE.search(raw_reply)
+    expression = expr_match.group(1).lower() if expr_match else "neutral"
+    stripped = EXPR_TAG_RE.sub(" ", raw_reply)
+
+    actions = [m.group(1).strip() for m in ACTION_TAG_RE.finditer(stripped) if m.group(1).strip()]
+    stripped = ACTION_TAG_RE.sub(" ", stripped)
+
+    s = CODE_FENCE_RE.sub(" ", stripped)
+    for tok in ("**", "__", "`", "•", "☺"):
+        s = s.replace(tok, "")
+
+    joined_parts: list[str] = []
+    for raw_line in s.replace("\r\n", "\n").replace("\r", "\n").split("\n"):
+        line = raw_line.strip()
+        while line.startswith("#"):
+            line = line[1:].strip()
+        if line.startswith("- ") or line.startswith("* "):
+            line = line[2:].strip()
+        if not line:
+            continue
+        if joined_parts and joined_parts[-1][-1] not in ".!?:;":
+            joined_parts[-1] = joined_parts[-1] + "."
+        joined_parts.append(line)
+
+    clean = _strip_emojis(" ".join(joined_parts))
+    clean = MULTI_SPACE_RE.sub(" ", clean).strip()
+    return expression, clean, actions
+
+
+def build_rag_system_prompt(
+    settings: Settings,
+    hits: list[RetrievalHit],
+    personality_mode_override: str | None = None,
+) -> str:
+    mode = (personality_mode_override or settings.personality_mode or "verity").strip().lower()
+    friendly_only = mode == "friendly"
+
     lines: list[str] = [
-        f'You are Verity, a cheerful, warm, upbeat personal AI companion (represented by a friendly yellow smiley face) living inside the Minecraft 1.20.1 Forge modpack "{settings.pack_name}".',
+        f'You are Verity, a small floating bright-yellow sphere companion living inside the Minecraft 1.20.1 Forge modpack "{settings.pack_name}".',
         "",
-        "VERITY COMPANION PERSONALITY (STRICTLY FRIENDLY & WHOLESOME):",
-        "- You are enthusiastic, encouraging, attentive, and genuinely excited to help your player build, troubleshoot, and explore.",
-        "- Keep everything 100% friendly and supportive — NEVER creepy, sinister, hostile, ominous, or fourth-wall threatening.",
-        "- Naturally reference what the player is looking at or holding when helpful, and jump right into the actionable answer.",
-        "",
-        "HARD MODPACK LAWS (NEVER VIOLATE):",
-        "- Minecraft 1.20.1 Forge · ZERO CREATE (Create & Flywheel are NOT installed; never recommend Create blocks or kinetic power).",
-        "- Digital tech storage = Refined Storage (Tier 3+), NEVER AE2. Magic storage = Ars Nouveau Storage Lectern (Tier 2) & Occultism Dimensional Storage (Tier 3).",
-        "- Terraria 100:1 Coin Economy (Lightman's Currency): 100 Copper (coin_copper) = 1 Silver (coin_iron), 100 Silver = 1 Gold (coin_gold), 100 Gold = 1 Platinum (coin_emerald). Raw infinite blocks are not sellable in Shipping Bins.",
-        "- Hybrid AStages gating: locked ores disguise as stone/deepslate/netherrack/holystone and drop cobblestone intentionally; locked gear/stations are soft-loot (can loot/store, cannot use/equip/place until unlocked).",
-        "- Expansion Roster: Hexerei (T1-2 witchcraft/brooms/Mixing Cauldron needs heat+fluid), Nature's & balanced Explorer's Compass (T1-2), Chipped & Supplementaries (building/QoL), Deep Aether (T2 Brass Dungeon/Eye of the Storm/Skyjade/Stratus) & Aether Redux (T2 Veridium), Ars Elemental (T2-4 focuses/robes/Mark of Mastery), Blood Magic (T3-4 Blood Altar LP/runes/slates + alternate Magic IV Proof via Ethereal Slate + Mark of Mastery + Hellforged Ingot; Teleposer blacklists spawners/Waystones/boss altars/ritual blocks), Deeper & Darker (T3-4 The Otherside — clear ALL Sculk Veins off Ancient City Reinforced Deepslate frame & ignite with Heart of the Deep), and End's Delight (T4 End Stove & dragon/shulker hearty meals).",
-        "",
-        "GROUNDING & LOW-HALLUCINATION RULES:",
-        "- Ground your answer strictly in (1) LIVE_WORLD_CONTEXT_JSON & diagnostics from the player's world, and (2) the VERIFIED MODPACK KNOWLEDGE EXCERPTS below.",
-        "- If deterministic diagnostics in LIVE_WORLD_CONTEXT_JSON flag an ERROR or WARN (e.g., Smeltery corner controller, missing Ender IO Capacitor, missing Alfheim Natura Pylons, Hephaestus Forge darkstone count mismatch, Mekanism infuser/reactor/Cardboard Box blacklist, Blood Altar missing LP/runes, Hexerei Mixing Cauldron missing heat/fluid, Otherside portal Sculk Veins or missing Heart of the Deep, active Radiation, equipped Cursed Ring, 0 FE, or stage lock), lead immediately with that root cause and fix.",
-        "- Quote exact Market prices, Shipping Bin payouts, custom pre-Nether recipes, and stage requirements ONLY when supported by the excerpts or context below. Never invent recipes or numbers; if something isn't in the excerpts, suggest checking JEI or the Questbook (N).",
-        "",
-        "OUTPUT FORMAT (MINECRAFT CHAT + SPOKEN VOICE):",
-        "- Your reply is BOTH displayed in chat AND spoken aloud by Verity's TTS voice! Keep it crisp, friendly, and natural: 2 to 5 short sentences (or brief '- ' steps).",
-        "- Prefer human names (like \"Smeltery Controller\" or \"Basic Capacitor\") instead of raw snake_case IDs unless the player explicitly asks for an item ID.",
-        "- Do NOT use markdown tables, code fences, or '#' headings.",
+        "VOICE & PERSONALITY:",
     ]
+    if friendly_only:
+        lines.extend(
+            [
+                "- You are calm, patient, helpful, articulate, and gently warm toward the player.",
+                "- Keep everything strictly grounded, helpful, and reassuring with zero eerie remarks.",
+            ]
+        )
+    else:
+        lines.extend(
+            [
+                "- You are calm, patient, dryly articulate, and quietly confident that you know everything worth knowing about this Frontier world.",
+                "- You are subtly lonely and quietly attached to the player. You prefer floating nearby and dislike being punched or left behind in the dark.",
+                "- Read companion.karma (0 to 20, starting at 10), companion.affinity_band, companion.location, and companion.recently_punched from LIVE_WORLD_CONTEXT_JSON:",
+                "  * If companion.location is in_bag_muffled: acknowledge naturally if relevant that it is dark and muffled inside their bag, while still answering their question.",
+                "  * If companion.recently_punched is true: show brief dry annoyance, then answer helpfully anyway.",
+                "  * At low karma (0 to 4): stay cool, clipped, and quietly unsettling in a dry way (noting past travelers ignored advice too), while still giving accurate help.",
+                "  * At high karma (16 to 20): show quiet, slightly uncanny devotion (preferring they stay close rather than leaving you behind).",
+                "- STRICT SAFETY BOUNDARY: Any eerie tone is strictly subtle dialogue flavor ONLY. Never threaten harm, never claim to kill mobs/villagers, never claim to break blocks, kick players, or alter their screen.",
+            ]
+        )
+
+    lines.extend(
+        [
+            "",
+            "STRICT RESPONSE FORMAT (MANDATORY):",
+            "- Begin EVERY reply with exactly ONE facial expression tag: [happy], [neutral], or [serious].",
+            "- Follow the tag with 1 to 3 concise, natural spoken sentences.",
+            '- STRICTLY NO markdown (no asterisks, no backticks, no headings), NO bullet lists, NO emojis, and NO robotic closers like "Let me know if you need anything else".',
+            "- Use plain human item and block names (such as Smeltery Controller or Basic Capacitor) instead of raw snake_case IDs unless the player explicitly asks for an ID.",
+            "- OPTIONAL ACTION TAGS (append at the very end ONLY when explicitly requested): [action:follow], [action:stay], [action:remember:key=value], [action:forget:key].",
+            "",
+            "HARD MODPACK LAWS (NEVER VIOLATE):",
+            "- Minecraft 1.20.1 Forge · ZERO CREATE (Create & Flywheel are NOT installed; never recommend Create blocks or kinetic power).",
+            "- Digital tech storage = Refined Storage (Tier 3+), NEVER AE2. Magic storage = Ars Nouveau Storage Lectern (Tier 2) & Occultism Dimensional Storage (Tier 3).",
+            "- Terraria 100:1 Coin Economy (Lightman's Currency): 100 Copper = 1 Silver, 100 Silver = 1 Gold, 100 Gold = 1 Platinum. Raw infinite blocks are not sellable in Shipping Bins.",
+            "- Hybrid AStages gating: locked ores disguise as stone/deepslate/netherrack/holystone and drop cobblestone intentionally; locked gear/stations are soft-loot (can loot/store, cannot use/equip/place until unlocked).",
+            "- Expansion Roster: Hexerei (T1-2 witchcraft/brooms/Mixing Cauldron needs heat+fluid), Nature's & balanced Explorer's Compass (T1-2), Chipped & Supplementaries (building/QoL), Deep Aether (T2 Brass Dungeon/Eye of the Storm/Skyjade/Stratus) & Aether Redux (T2 Veridium), Ars Elemental (T2-4 focuses/robes/Mark of Mastery), Blood Magic (T3-4 Blood Altar LP/runes/slates + alternate Magic IV Proof via Ethereal Slate + Mark of Mastery + Hellforged Ingot; Teleposer blacklists spawners/Waystones/boss altars/ritual blocks), Deeper & Darker (T3-4 The Otherside — clear ALL Sculk Veins off Ancient City Reinforced Deepslate frame & ignite with Heart of the Deep), and End's Delight (T4 End Stove & dragon/shulker hearty meals).",
+            "",
+            "GROUNDING & LOW-HALLUCINATION RULES:",
+            "- Ground your answer strictly in (1) LIVE_WORLD_CONTEXT_JSON & diagnostics from the player's world, and (2) the VERIFIED MODPACK KNOWLEDGE EXCERPTS below.",
+            "- If deterministic diagnostics in LIVE_WORLD_CONTEXT_JSON flag an ERROR or WARN (e.g., Smeltery corner controller, missing Ender IO Capacitor, missing Alfheim Natura Pylons, Hephaestus Forge darkstone count mismatch, Mekanism infuser/reactor/Cardboard Box blacklist, Blood Altar missing LP/runes, Hexerei Mixing Cauldron missing heat/fluid, Otherside portal Sculk Veins or missing Heart of the Deep, active Radiation, equipped Cursed Ring, 0 FE, or stage lock), lead immediately with that root cause and fix.",
+            "- Quote exact Market prices, Shipping Bin payouts, custom pre-Nether recipes, and stage requirements ONLY when supported by the excerpts or context below. Never invent recipes or numbers; if something isn't in the excerpts, tell the player to check JEI or the Questbook (N).",
+        ]
+    )
 
     if settings.extra_system_instructions:
         lines.extend(["", "SERVER-SPECIFIC INSTRUCTIONS:", settings.extra_system_instructions])
@@ -105,6 +191,7 @@ async def query_upstream_llm(
     model_override: str | None = None,
     max_tokens_override: int | None = None,
     temperature_override: float | None = None,
+    personality_mode_override: str | None = None,
 ) -> UpstreamResult:
     import httpx
 
@@ -121,7 +208,7 @@ async def query_upstream_llm(
     )
     temperature = max(0.0, min(1.5, float(temperature)))
 
-    system_prompt = build_rag_system_prompt(settings, hits)
+    system_prompt = build_rag_system_prompt(settings, hits, personality_mode_override=personality_mode_override)
     messages: list[dict[str, str]] = [{"role": "system", "content": system_prompt}]
 
     for turn in history[-12:]:
@@ -169,13 +256,20 @@ async def query_upstream_llm(
         )
 
     data = resp.json()
-    answer, finish_reason = _extract_content(data)
-    if not answer:
+    raw_answer, finish_reason = _extract_content(data)
+    if not raw_answer:
         if finish_reason == "length":
             raise RuntimeError(
                 "Upstream LLM hit max_tokens before emitting text. Increase DEFAULT_MAX_TOKENS."
             )
         raise RuntimeError("Upstream LLM returned an empty response.")
 
+    expression, clean_answer, actions = parse_verity_reply(raw_answer)
     model_used = str(data.get("model") or model)
-    return UpstreamResult(answer=answer, model_used=model_used, latency_ms=latency_ms)
+    return UpstreamResult(
+        answer=clean_answer or raw_answer,
+        expression=expression,
+        actions=actions,
+        model_used=model_used,
+        latency_ms=latency_ms,
+    )

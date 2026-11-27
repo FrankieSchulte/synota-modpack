@@ -12,6 +12,7 @@ import com.synota.oracle.config.OracleConfig;
 import com.synota.oracle.context.WorldContextSnapshot;
 import com.synota.oracle.memory.ConversationMemory;
 import com.synota.oracle.prompt.OracleSystemPrompt;
+import com.synota.oracle.prompt.VerityReplyParser;
 
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -70,6 +71,8 @@ public final class OracleHttpClient {
             boolean success,
             String answer,
             String spokenText,
+            String expression,
+            List<VerityReplyParser.CompanionAction> actions,
             String errorMessage,
             String modelUsed,
             List<String> sources,
@@ -85,6 +88,8 @@ public final class OracleHttpClient {
         public static OracleResponse ok(
                 String answer,
                 String spokenText,
+                String expression,
+                List<VerityReplyParser.CompanionAction> actions,
                 String modelUsed,
                 List<String> sources,
                 long latencyMs,
@@ -95,6 +100,8 @@ public final class OracleHttpClient {
                     true,
                     answer,
                     spokenText != null ? spokenText : "",
+                    (expression == null || expression.isBlank()) ? "neutral" : expression,
+                    actions != null ? List.copyOf(actions) : List.of(),
                     "",
                     modelUsed,
                     sources,
@@ -106,7 +113,10 @@ public final class OracleHttpClient {
         }
 
         public static OracleResponse fail(String errorMessage, long latencyMs, boolean refundCooldown) {
-            return new OracleResponse(false, "", "", errorMessage, "", List.of(), latencyMs, refundCooldown, new byte[0], PcmAudioCodec.TARGET_SAMPLE_RATE);
+            return new OracleResponse(
+                    false, "", "", "neutral", List.of(), errorMessage, "", List.of(),
+                    latencyMs, refundCooldown, new byte[0], PcmAudioCodec.TARGET_SAMPLE_RATE
+            );
         }
     }
 
@@ -148,6 +158,8 @@ public final class OracleHttpClient {
                             return OracleResponse.ok(
                                     sidecarResp.answer(),
                                     synth.spokenText(),
+                                    sidecarResp.expression(),
+                                    sidecarResp.actions(),
                                     sidecarResp.modelUsed(),
                                     sidecarResp.sources(),
                                     elapsedMs(startNs),
@@ -168,6 +180,8 @@ public final class OracleHttpClient {
                         return OracleResponse.ok(
                                 directResp.answer(),
                                 synth.spokenText(),
+                                directResp.expression(),
+                                directResp.actions(),
                                 directResp.modelUsed(),
                                 directResp.sources(),
                                 elapsedMs(startNs),
@@ -304,8 +318,20 @@ public final class OracleHttpClient {
             return OracleResponse.fail("The AI backend returned an empty reply.", ms, true);
         }
 
-        String spoken = PcmAudioCodec.prepareForSpeech(content, OracleConfig.SERVER.ttsMaxChars.get());
-        return OracleResponse.ok(content.trim(), spoken, modelUsed, List.of(), ms, new byte[0], PcmAudioCodec.TARGET_SAMPLE_RATE);
+        VerityReplyParser.ParsedReply parsed = VerityReplyParser.parse(content);
+        String cleanAnswer = parsed.cleanText().isBlank() ? content.trim() : parsed.cleanText();
+        String spoken = PcmAudioCodec.prepareForSpeech(cleanAnswer, OracleConfig.SERVER.ttsMaxChars.get());
+        return OracleResponse.ok(
+                cleanAnswer,
+                spoken,
+                parsed.expression(),
+                parsed.actions(),
+                modelUsed,
+                List.of(),
+                ms,
+                new byte[0],
+                PcmAudioCodec.TARGET_SAMPLE_RATE
+        );
     }
 
     private OracleResponse sendSidecarRequest(
@@ -330,6 +356,7 @@ public final class OracleHttpClient {
         payload.addProperty("max_tokens", maxTokens);
         payload.addProperty("temperature", temperature);
         payload.addProperty("include_audio", includeAudio);
+        payload.addProperty("personality_mode", OracleConfig.resolvePersonalityMode());
 
         JsonArray histArr = new JsonArray();
         for (ConversationMemory.Turn turn : history) {
@@ -366,9 +393,28 @@ public final class OracleHttpClient {
             return OracleResponse.fail("The sidecar returned an empty answer.", ms, true);
         }
 
+        VerityReplyParser.ParsedReply parsed = VerityReplyParser.parse(answer);
+        String cleanAnswer = parsed.cleanText().isBlank() ? answer.trim() : parsed.cleanText();
+
+        String expression = root.has("expression") && root.get("expression").isJsonPrimitive()
+                ? root.get("expression").getAsString()
+                : parsed.expression();
+
+        List<VerityReplyParser.CompanionAction> actions = new ArrayList<>(parsed.actions());
+        if (root.has("actions") && root.get("actions").isJsonArray()) {
+            for (JsonElement elem : root.getAsJsonArray("actions")) {
+                if (elem.isJsonPrimitive()) {
+                    VerityReplyParser.CompanionAction act = VerityReplyParser.parseSingleAction(elem.getAsString());
+                    if (act != null && !actions.contains(act)) {
+                        actions.add(act);
+                    }
+                }
+            }
+        }
+
         String spokenText = root.has("spoken_text") && root.get("spoken_text").isJsonPrimitive()
                 ? root.get("spoken_text").getAsString()
-                : PcmAudioCodec.prepareForSpeech(answer, OracleConfig.SERVER.ttsMaxChars.get());
+                : PcmAudioCodec.prepareForSpeech(cleanAnswer, OracleConfig.SERVER.ttsMaxChars.get());
 
         String modelUsed = root.has("model") && root.get("model").isJsonPrimitive()
                 ? root.get("model").getAsString()
@@ -409,7 +455,7 @@ public final class OracleHttpClient {
             }
         }
 
-        return OracleResponse.ok(answer.trim(), spokenText, modelUsed, List.copyOf(sources), ms, ulawAudio, sampleRate);
+        return OracleResponse.ok(cleanAnswer, spokenText, expression, actions, modelUsed, List.copyOf(sources), ms, ulawAudio, sampleRate);
     }
 
     public void shutdown() {

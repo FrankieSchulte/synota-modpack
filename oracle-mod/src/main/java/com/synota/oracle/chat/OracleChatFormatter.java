@@ -77,15 +77,11 @@ public final class OracleChatFormatter {
             OracleHttpClient.OracleResponse response,
             ConversationMemory memory
     ) {
-        MutableComponent header = Component.literal("☺ ")
-                .withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD)
-                .append(Component.literal("Verity").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+        MutableComponent header = Component.literal("[Verity]")
+                .withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD);
         String focus = snapshot.primaryFocusLabel();
         if (focus != null && !focus.isBlank()) {
             header.append(Component.literal(" · " + focus).withStyle(ChatFormatting.DARK_GRAY));
-        }
-        if (response.hasAudio()) {
-            header.append(Component.literal(" ♪").withStyle(ChatFormatting.YELLOW));
         }
         player.sendSystemMessage(header);
 
@@ -136,8 +132,8 @@ public final class OracleChatFormatter {
 
     public static void sendOverflowPage(ServerPlayer player, List<String> pageLines, int remainingAfter) {
         player.sendSystemMessage(
-                Component.literal("☺ ").withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD)
-                        .append(Component.literal("Verity (Continued)").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD))
+                Component.literal("[Verity] ").withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD)
+                        .append(Component.literal("(Continued)").withStyle(ChatFormatting.GRAY))
         );
         for (String line : pageLines) {
             player.sendSystemMessage(formatAnswerLine(line));
@@ -158,9 +154,19 @@ public final class OracleChatFormatter {
     public static void sendInspectReport(ServerPlayer player, WorldContextSnapshot snapshot) {
         WorldContextSnapshot.PlayerContext p = snapshot.player();
         player.sendSystemMessage(
-                Component.literal("☺ ").withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD)
-                        .append(Component.literal("Verity Live World Snapshot (Local Debug · 0 Tokens)").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD))
+                Component.literal("[Verity] ").withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD)
+                        .append(Component.literal("Live World Snapshot (Local Debug · 0 Tokens)").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD))
         );
+
+        if (snapshot.companion() != null) {
+            WorldContextSnapshot.CompanionContext c = snapshot.companion();
+            String compSummary = c.location() + " (" + c.mode() + ") · Affinity " + c.karma() + "/20 (" + c.affinityBand()
+                    + ") · Facts: " + (c.rememberedFacts() != null ? c.rememberedFacts().size() : 0);
+            player.sendSystemMessage(
+                    Component.literal("  Companion: ").withStyle(ChatFormatting.GRAY)
+                            .append(Component.literal(compSummary).withStyle(ChatFormatting.YELLOW))
+            );
+        }
 
         player.sendSystemMessage(
                 Component.literal("  Player: ").withStyle(ChatFormatting.GRAY)
@@ -361,10 +367,11 @@ public final class OracleChatFormatter {
     ) {
         boolean enabled = OracleConfig.SERVER.enabled.get();
         source.sendSystemMessage(
-                Component.literal("☺ ").withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD)
-                        .append(Component.literal("Verity (Synota Oracle) Status").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD))
+                Component.literal("[Verity] ").withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD)
+                        .append(Component.literal("Companion Status").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD))
         );
         source.sendSystemMessage(kvLine("Enabled", enabled ? "yes" : "no", enabled ? ChatFormatting.GREEN : ChatFormatting.RED));
+        source.sendSystemMessage(kvLine("Personality", OracleConfig.resolvePersonalityMode(), ChatFormatting.YELLOW));
         source.sendSystemMessage(kvLine("Brain Mode", backend.mode().name().toLowerCase() + " (" + backend.endpointHost() + ")", ChatFormatting.YELLOW));
         source.sendSystemMessage(kvLine("Brain Model", backend.model(), backend.isRetiredGemini25Model() ? ChatFormatting.RED : ChatFormatting.WHITE));
         if (backend.isRetiredGemini25Model()) {
@@ -428,8 +435,8 @@ public final class OracleChatFormatter {
             return;
         }
         source.sendSystemMessage(
-                Component.literal("☺ ").withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD)
-                        .append(Component.literal("Verity Available Models · " + result.endpointHost()
+                Component.literal("[Verity] ").withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD)
+                        .append(Component.literal("Available Models · " + result.endpointHost()
                                 + " (" + result.latencyMs() + "ms)").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD))
         );
 
@@ -482,22 +489,23 @@ public final class OracleChatFormatter {
 
     public static void sendHelp(CommandSourceStack source, boolean showOpCommands) {
         source.sendSystemMessage(
-                Component.literal("☺ ").withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD)
-                        .append(Component.literal("Verity Companion Commands").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD))
+                Component.literal("[Verity] ").withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD)
+                        .append(Component.literal("Companion Commands").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD))
         );
-        source.sendSystemMessage(helpRow("/verity <question> (or /ask <question>)", "Chat with Verity about what you're looking at, holding, or building!"));
+        source.sendSystemMessage(helpRow("/verity <question> (or /ask <question>)", "Talk to Verity about what you're looking at, holding, or building."));
+        source.sendSystemMessage(helpRow("/verity summon · /verity pocket", "Summon Verity beside you or tuck into inventory as a Verity Orb (Shift+Right-Click works too)."));
+        source.sendSystemMessage(helpRow("/verity follow · /verity stay", "Tell Verity to follow your shoulder or stay hovering in place."));
+        source.sendSystemMessage(helpRow("/verity remember <fact> · /verity forget <key>", "Store or clear persistent memories (e.g. /verity remember base=120, 68, -340). Use /verity memory to list."));
         source.sendSystemMessage(helpRow("/verity stop · /verity mute", "Stop current voice playback or toggle Verity's voice mute locally."));
-        source.sendSystemMessage(helpRow("/verity inspect", "Preview the live world/entity/gear/recipe snapshot & diagnostics (0 tokens)."));
-        source.sendSystemMessage(helpRow("/verity more · /verity clear", "Read remaining lines of a reply or reset conversation memory."));
-        source.sendSystemMessage(helpRow("/verity status", "Show active brain & voice TTS configuration."));
+        source.sendSystemMessage(helpRow("/verity inspect · /verity more · /verity clear · /verity status", "Debug live snapshot (0 tokens), show extra lines, clear chat memory, or check config."));
         if (showOpCommands) {
             source.sendSystemMessage(Component.literal("  OP Live Testing Commands (private, never broadcast):").withStyle(ChatFormatting.GOLD));
             source.sendSystemMessage(helpRow("/oracle setkey <apiKey> · /oracle clearkey", "Save or clear API key in local config/synota_oracle-server.toml."));
             source.sendSystemMessage(helpRow("/oracle models", "Query GET <baseUrl>/models and list live chat model slugs privately."));
             source.sendSystemMessage(helpRow("/oracle setmodel <model> · /oracle seturl <url|preset>", "Switch model (gemini-3.5-flash-lite [15 RPM], gemini-3.8-flash [5 RPM], gemini-3.1-flash-lite [15 RPM]) or URL preset."));
-            source.sendSystemMessage(helpRow("/oracle setvoice <provider> [voiceId]", "Switch Verity TTS provider/voice (gemini, fish, cartesia, openai, none)."));
-            source.sendSystemMessage(helpRow("/oracle setttskey <key> · /oracle setttsurl <url|preset>", "Set dedicated TTS key or endpoint (gemini, fish, cartesia, kokoro, piper)."));
-            source.sendSystemMessage(helpRow("/oracle voice <on|off>", "Toggle server-side Verity voice synthesis on/off."));
+            source.sendSystemMessage(helpRow("/oracle setvoice <provider> [voiceId]", "Switch TTS voice: gemini (Charon), groq (daniel), kokoro/openai (am_fenrir), cartesia (sonic-3.5), fish, none."));
+            source.sendSystemMessage(helpRow("/oracle setttskey <key> · /oracle setttsurl <url|preset>", "Set dedicated TTS key or endpoint (gemini, groq, fish, cartesia, kokoro, piper)."));
+            source.sendSystemMessage(helpRow("/oracle personality <verity|friendly> · /oracle voice <on|off>", "Switch personality mode (default: verity) or toggle server-side TTS."));
         }
     }
 
@@ -529,8 +537,7 @@ public final class OracleChatFormatter {
     }
 
     private static MutableComponent prefix() {
-        return Component.literal("☺ ").withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD)
-                .append(Component.literal("[Verity]").withStyle(ChatFormatting.GOLD));
+        return Component.literal("[Verity]").withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD);
     }
 
     private static MutableComponent kvLine(String key, String value, ChatFormatting valueColor) {

@@ -20,6 +20,7 @@ public final class PcmAudioCodec {
     public static final int MAX_ULAW_BYTES = TARGET_SAMPLE_RATE * MAX_AUDIO_SECONDS; // 560 KB cap
 
     private static final Pattern CODE_FENCE_RE = Pattern.compile("```[\\s\\S]*?```");
+    private static final Pattern VERITY_TAG_RE = Pattern.compile("\\[(?:happy|neutral|serious|action:[^\\]]+)\\]", Pattern.CASE_INSENSITIVE);
     private static final Pattern NAMESPACED_ID_RE = Pattern.compile("\\b([a-z0-9_]+):([a-z0-9_/]+)\\b");
     private static final Pattern URL_RE = Pattern.compile("https?://\\S+");
     private static final Pattern MULTI_SPACE_RE = Pattern.compile("\\s+");
@@ -36,6 +37,7 @@ public final class PcmAudioCodec {
             return "";
         }
         String text = CODE_FENCE_RE.matcher(rawAnswer).replaceAll(" ");
+        text = VERITY_TAG_RE.matcher(text).replaceAll(" ");
         text = URL_RE.matcher(text).replaceAll("");
         // Strip markdown styling characters while keeping natural punctuation
         text = text.replace("**", "")

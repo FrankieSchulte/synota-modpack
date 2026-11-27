@@ -20,11 +20,12 @@ Configure `TTS_PROVIDER` in `.env`:
 
 | `TTS_PROVIDER` | Best For | Key Env Vars |
 | :--- | :--- | :--- |
-| **`gemini`** *(Default)* | Instant testing — reuses your Gemini `UPSTREAM_API_KEY` automatically! | `TTS_MODEL=gemini-2.5-flash-preview-tts`, `TTS_VOICE=Leda` *(or `Aoede`, `Kore`, `Puck`)* |
-| **`fish`** | Exact *Verity / Smiley's Better Voice* ecosystem — plug in any Fish Audio voice UUID! | `TTS_BASE_URL=https://api.fish.audio/v1/tts`, `TTS_MODEL=s1`, `TTS_VOICE=<reference_id>`, `TTS_API_KEY=<key>` |
-| **`cartesia`** | Expressive low-latency Sonic voices | `TTS_BASE_URL=https://api.cartesia.ai/tts/bytes`, `TTS_MODEL=sonic-2`, `TTS_VOICE=<voice_uuid>`, `TTS_API_KEY=<key>` |
-| **`openai`** | OpenAI TTS **OR** 100% free self-hosted **Kokoro-FastAPI** / **Piper** on Proxmox! | `TTS_BASE_URL=http://kokoro-tts:8880/v1`, `TTS_MODEL=kokoro`, `TTS_VOICE=af_heart` *(uncomment `kokoro-tts` in `docker-compose.yml`)* |
-| **`none`** | Silent HUD/chat mode (Verity still animates on HUD) | `TTS_PROVIDER=none` |
+| **`gemini`** *(Default)* | Instant single-key setup — calm, dry male voice **`Charon`** (reuses your Gemini `UPSTREAM_API_KEY` automatically!) | `TTS_MODEL=gemini-2.5-flash-preview-tts`, `TTS_VOICE=Charon` |
+| **`groq`** | First-class **Groq Orpheus** calm dry male voice **`daniel`** (`daniel`, `austin`, `troy`, `autumn`, `diana`, `hannah`) | `TTS_BASE_URL=https://api.groq.com/openai/v1/audio/speech`, `TTS_MODEL=canopylabs/orpheus-v1-english`, `TTS_VOICE=daniel`, `TTS_API_KEY=<groq-key>` |
+| **`openai`** | 100% free self-hosted **Kokoro-FastAPI** (`am_fenrir`) / **Piper** on Proxmox OR OpenAI TTS | `TTS_BASE_URL=http://kokoro-tts:8880/v1`, `TTS_MODEL=kokoro`, `TTS_VOICE=am_fenrir` *(uncomment `kokoro-tts` in `docker-compose.yml`)* |
+| **`cartesia`** | Expressive low-latency **Cartesia Sonic 3.5** voices | `TTS_BASE_URL=https://api.cartesia.ai/tts/bytes`, `TTS_MODEL=sonic-3.5`, `TTS_VOICE=<voice_uuid>`, `TTS_API_KEY=<key>` |
+| **`fish`** | Custom Fish Audio `reference_id` voice UUIDs | `TTS_BASE_URL=https://api.fish.audio/v1/tts`, `TTS_MODEL=s1`, `TTS_VOICE=<reference_id>`, `TTS_API_KEY=<key>` |
+| **`none`** | Silent mode (3D Verity sphere still animates with lip-sync) | `TTS_PROVIDER=none` |
 
 ## Quick Start on Proxmox / Docker
 

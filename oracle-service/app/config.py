@@ -11,6 +11,12 @@ DEFAULT_UPSTREAM_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/op
 # gemini-3.5-flash-lite (15 RPM free tier) is ideal for 4-6 co-op players;
 # alternatives: gemini-3.8-flash (5 RPM, higher reasoning), gemini-3.1-flash-lite (15 RPM).
 DEFAULT_UPSTREAM_MODEL = "gemini-3.5-flash-lite"
+DEFAULT_PERSONALITY_MODE = "verity"
+DEFAULT_GEMINI_TTS_VOICE = "Charon"
+DEFAULT_GROQ_TTS_MODEL = "canopylabs/orpheus-v1-english"
+DEFAULT_GROQ_TTS_VOICE = "daniel"
+DEFAULT_KOKORO_TTS_VOICE = "am_fenrir"
+DEFAULT_CARTESIA_TTS_MODEL = "sonic-3.5"
 
 
 def _env_str(name: str, default: str = "") -> str:
@@ -49,6 +55,8 @@ def _normalize_tts_provider(raw: str) -> str:
     s = raw.strip().lower()
     if s in {"gemini", "google"}:
         return "gemini"
+    if s in {"groq", "orpheus", "groq_orpheus"}:
+        return "groq"
     if s in {"fish", "fishaudio", "fish_audio"}:
         return "fish"
     if s == "cartesia":
@@ -58,6 +66,13 @@ def _normalize_tts_provider(raw: str) -> str:
     if s in {"", "none", "off", "disabled"}:
         return "none"
     return s
+
+
+def _normalize_personality_mode(raw: str) -> str:
+    s = raw.strip().lower()
+    if s in {"friendly", "warm", "wholesome"}:
+        return "friendly"
+    return "verity"
 
 
 def _is_local_host(url: str) -> bool:
@@ -91,6 +106,7 @@ class Settings:
     rag_top_k: int
     rag_max_context_chars: int
     pack_name: str
+    personality_mode: str
     extra_system_instructions: str
     enable_web_ui: bool
     # Verity Voice / TTS settings
@@ -160,6 +176,7 @@ def load_settings() -> Settings:
     )
     default_tts_urls = {
         "gemini": "https://generativelanguage.googleapis.com/v1beta",
+        "groq": "https://api.groq.com/openai/v1/audio/speech",
         "fish": "https://api.fish.audio/v1/tts",
         "cartesia": "https://api.cartesia.ai/tts/bytes",
         "openai": "http://host.docker.internal:8880/v1",
@@ -167,14 +184,16 @@ def load_settings() -> Settings:
     }
     default_tts_models = {
         "gemini": "gemini-2.5-flash-preview-tts",
+        "groq": DEFAULT_GROQ_TTS_MODEL,
         "fish": "s1",
-        "cartesia": "sonic-2",
+        "cartesia": DEFAULT_CARTESIA_TTS_MODEL,
         "openai": "kokoro",
         "none": "",
     }
     default_tts_voices = {
-        "gemini": "Leda",
-        "openai": "af_heart",
+        "gemini": DEFAULT_GEMINI_TTS_VOICE,
+        "groq": DEFAULT_GROQ_TTS_VOICE,
+        "openai": DEFAULT_KOKORO_TTS_VOICE,
         "fish": "",
         "cartesia": "",
         "none": "",
@@ -198,8 +217,14 @@ def load_settings() -> Settings:
     tts_api_key = _env_str("TTS_API_KEY") or _env_str("SYNOTA_ORACLE_TTS_API_KEY")
     if not tts_api_key and tts_provider == "gemini" and "generativelanguage.googleapis.com" in base_url:
         tts_api_key = api_key
+    elif not tts_api_key and tts_provider == "groq" and "api.groq.com" in base_url:
+        tts_api_key = api_key
     elif not tts_api_key and tts_provider == "openai" and "api.openai.com" in tts_base_url and "api.openai.com" in base_url:
         tts_api_key = api_key
+
+    personality_mode = _normalize_personality_mode(
+        _env_str("PERSONALITY_MODE") or _env_str("SYNOTA_ORACLE_PERSONALITY_MODE") or DEFAULT_PERSONALITY_MODE
+    )
 
     return Settings(
         pack_root=pack_root,
@@ -216,6 +241,7 @@ def load_settings() -> Settings:
             "PACK_NAME",
             "ScrubNub Synota's Super Slimy Scientifically Sanctimonious Suite of Mods",
         ),
+        personality_mode=personality_mode,
         extra_system_instructions=_env_str("EXTRA_SYSTEM_INSTRUCTIONS", ""),
         enable_web_ui=_env_bool("ENABLE_WEB_UI", True),
         tts_provider=tts_provider,
