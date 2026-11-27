@@ -229,7 +229,7 @@ public final class FrontierTheme {
 
     /**
      * Draws a dark obsidian glass panel framed with a cohesive metallic bezel, subtle inner recess,
-     * matching corner studs, and smooth top border shimmer (no harsh seams or clashing side bars).
+     * matching corner studs, and a continuous closed-perimeter metallic glint loop.
      */
     public static void drawFrontierPanel(
             GuiGraphics gg,
@@ -283,15 +283,6 @@ public final class FrontierTheme {
         gg.fill(x, y, x + 1, y + h, borderCol);
         gg.fill(x + w - 1, y, x + w, y + h, borderCol);
 
-        // Harmonized animated metallic highlight sweep along top rim
-        int metallicHighlight = lerpRgb(primaryRgb, 0xFFF8E1, 0.65f);
-        int shimmerX = x + Math.round((shimmerPhase % 1.0f) * w);
-        int sx1 = Math.max(x + 2, shimmerX - 18);
-        int sx2 = Math.min(x + w - 2, shimmerX + 18);
-        if (sx2 > sx1) {
-            gg.fill(sx1, y, sx2, y + 1, withAlpha(metallicHighlight, alpha * 0.88f));
-        }
-
         // Optional sleek 1px inner accent strip (used on Toasts & Locked Pill, omitted on Tier Crest)
         if (showLeftAccentStripe) {
             gg.fill(x + 2, y + 2, x + 3, y + h - 2, withAlpha(accentRgb, alpha * 0.92f));
@@ -303,6 +294,62 @@ public final class FrontierTheme {
         gg.fill(x + w - 2, y, x + w, y + 2, rivet);
         gg.fill(x, y + h - 2, x + 2, y + h, rivet);
         gg.fill(x + w - 2, y + h - 2, x + w, y + h, rivet);
+
+        // Continuous closed-perimeter metallic shimmer glint (top -> right -> bottom -> left -> top)
+        int metallicHighlight = lerpRgb(primaryRgb, 0xFFF8E1, 0.72f);
+        drawPerimeterShimmer(gg, x, y, w, h, shimmerPhase, metallicHighlight, alpha);
+    }
+
+    /**
+     * Smoothly loops a tapered metallic highlight glint around the entire closed 1px perimeter
+     * of a panel (top-left -> top-right -> bottom-right -> bottom-left -> top-left) with zero cutoff or snap.
+     */
+    public static void drawPerimeterShimmer(
+            GuiGraphics gg,
+            int x,
+            int y,
+            int w,
+            int h,
+            float shimmerPhase,
+            int highlightRgb,
+            float alpha
+    ) {
+        if (w < 4 || h < 4 || alpha <= 0.01f) return;
+
+        int topLen = w - 1;
+        int rightLen = h - 1;
+        int bottomLen = w - 1;
+        int leftLen = h - 1;
+        int perimeter = topLen + rightLen + bottomLen + leftLen;
+        if (perimeter <= 0) return;
+
+        float wrappedPhase = shimmerPhase - (float) Math.floor(shimmerPhase);
+        int headPos = Math.floorMod(Math.round(wrappedPhase * perimeter), perimeter);
+        int halfArc = Math.max(10, Math.min(26, perimeter / 10));
+
+        for (int offset = -halfArc; offset <= halfArc; offset++) {
+            float t = 1.0f - Math.abs(offset) / (float) (halfArc + 1);
+            float intensity = t * t;
+            if (intensity <= 0.02f) continue;
+
+            int p = Math.floorMod(headPos + offset, perimeter);
+            int px;
+            int py;
+            if (p < topLen) {
+                px = x + p;
+                py = y;
+            } else if (p < topLen + rightLen) {
+                px = x + w - 1;
+                py = y + (p - topLen);
+            } else if (p < topLen + rightLen + bottomLen) {
+                px = x + w - 1 - (p - topLen - rightLen);
+                py = y + h - 1;
+            } else {
+                px = x;
+                py = y + h - 1 - (p - topLen - rightLen - bottomLen);
+            }
+            gg.fill(px, py, px + 1, py + 1, withAlpha(highlightRgb, alpha * 0.94f * intensity));
+        }
     }
 
     /**

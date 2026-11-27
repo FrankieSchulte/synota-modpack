@@ -189,13 +189,17 @@ public final class GuildDrawerScreenOverlay {
         }
         curY += 10;
 
-        // Section 4: Unbanked Death-Stakes Risk Reminder
+        // Section 4: Unbanked Death-Stakes Risk Reminder (with inline miniature Terraria coin sprites!)
         long carried = ClientProgressState.getCarriedCopper();
         int riskPct = ClientProgressState.getUnbankedRiskPercent();
         if (carried > 0L && riskPct > 0) {
             long atRisk = Math.round(carried * (riskPct / 100.0));
-            String riskLine = "Unbanked Risk: " + TerrariaCoinHelper.formatTerrariaCoins(atRisk) + " (" + riskPct + "%) — Bank at ATM";
-            drawSmallLine(gg, font, padX, curY, trimToWidth(font, riskLine, w - 16, 0.70f), 0xFFD27D, alpha * 0.96f, 0.70f, false);
+            String riskLine = "At Risk (" + riskPct + "%): " + TerrariaCoinHelper.formatTerrariaCoins(atRisk) + " — Bank at ATM";
+            var tokens = SynotaHudOverlays.parseInlineCoinTokens(riskLine, 0xFFD27D);
+            var lines = SynotaHudOverlays.wrapInlineCoinTokens(font, tokens, w - 16, 0.70f);
+            if (!lines.isEmpty()) {
+                SynotaHudOverlays.drawInlineCoinLine(gg, font, lines.get(0), padX, curY, 0.70f, alpha * 0.96f, false);
+            }
         } else {
             drawSmallLine(gg, font, padX, curY, "Banked savings are 100% protected", FrontierTheme.TEXT_MUTED, alpha * 0.90f, 0.70f, false);
         }

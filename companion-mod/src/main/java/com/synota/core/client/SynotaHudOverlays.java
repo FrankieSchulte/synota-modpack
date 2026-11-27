@@ -4,6 +4,7 @@ import com.synota.core.SynotaCore;
 import com.synota.core.config.SynotaConfig;
 import com.synota.core.economy.TerrariaCoinHelper;
 import com.synota.core.network.ShowBannerPacket;
+import com.synota.core.network.ShowToastPacket;
 import com.synota.core.progression.FrontierTier;
 import com.synota.core.progression.LockedContentHandler;
 import com.synota.core.progression.ProgressionSyncHandler;
@@ -24,7 +25,11 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * Renders the cohesive Frontier Guild HUD Suite:
@@ -48,6 +53,14 @@ public final class SynotaHudOverlays {
     private static ItemStack cachedGoldIcon = ItemStack.EMPTY;
     private static ItemStack cachedPlatinumIcon = ItemStack.EMPTY;
     private static boolean coinIconsResolved = false;
+
+    private static final Pattern INLINE_COIN_TOKEN = Pattern.compile("(?<![A-Za-z0-9])(\\d+)([pPgGsScC])(?![A-Za-z0-9])");
+
+    public record InlineToken(String text, ItemStack coinIcon, String fallbackSuffix, int rgb, boolean leadingSpace) {
+        public boolean isCoin() {
+            return coinIcon != null;
+        }
+    }
 
     private SynotaHudOverlays() {}
 
@@ -411,18 +424,19 @@ public final class SynotaHudOverlays {
 
         int w = 10;
         int segments = 0;
-        if (platinum > 0L) { w += segmentWidth(font, platinum + "p", !cachedPlatinumIcon.isEmpty()); segments++; }
-        if (gold > 0L)     { w += segmentWidth(font, gold + "g", !cachedGoldIcon.isEmpty()); segments++; }
-        if (silver > 0L)   { w += segmentWidth(font, silver + "s", !cachedSilverIcon.isEmpty()); segments++; }
-        if (copper > 0L || segments == 0) { w += segmentWidth(font, copper + "c", !cachedCopperIcon.isEmpty()); segments++; }
+        if (platinum > 0L) { w += segmentWidth(font, String.valueOf(platinum), "p", !cachedPlatinumIcon.isEmpty()); segments++; }
+        if (gold > 0L)     { w += segmentWidth(font, String.valueOf(gold), "g", !cachedGoldIcon.isEmpty()); segments++; }
+        if (silver > 0L)   { w += segmentWidth(font, String.valueOf(silver), "s", !cachedSilverIcon.isEmpty()); segments++; }
+        if (copper > 0L || segments == 0) { w += segmentWidth(font, String.valueOf(copper), "c", !cachedCopperIcon.isEmpty()); segments++; }
         if (segments > 1) {
             w += (segments - 1) * 5;
         }
-        return Math.max(46, w);
+        return Math.max(38, w);
     }
 
-    private static int segmentWidth(Font font, String text, boolean hasIcon) {
-        return (hasIcon ? 11 : 0) + Math.round(font.width(text) * 0.80f);
+    private static int segmentWidth(Font font, String numberText, String fallbackSuffix, boolean hasIcon) {
+        String shown = hasIcon ? numberText : (numberText + fallbackSuffix);
+        return (hasIcon ? 11 : 0) + Math.round(font.width(shown) * 0.80f);
     }
 
     /**
@@ -446,26 +460,26 @@ public final class SynotaHudOverlays {
         int cx = x + 5;
         int drawn = 0;
         if (platinum > 0L) {
-            cx = drawCoinSegment(gg, font, cx, y, cachedPlatinumIcon, platinum + "p", 0xE2E8FF, alpha);
+            cx = drawCoinSegment(gg, font, cx, y, cachedPlatinumIcon, String.valueOf(platinum), "p", 0xE2E8FF, alpha);
             drawn++;
         }
         if (gold > 0L) {
             if (drawn > 0) cx += 5;
-            cx = drawCoinSegment(gg, font, cx, y, cachedGoldIcon, gold + "g", 0xFFE47A, alpha);
+            cx = drawCoinSegment(gg, font, cx, y, cachedGoldIcon, String.valueOf(gold), "g", 0xFFE47A, alpha);
             drawn++;
         }
         if (silver > 0L) {
             if (drawn > 0) cx += 5;
-            cx = drawCoinSegment(gg, font, cx, y, cachedSilverIcon, silver + "s", 0xD6DEE8, alpha);
+            cx = drawCoinSegment(gg, font, cx, y, cachedSilverIcon, String.valueOf(silver), "s", 0xD6DEE8, alpha);
             drawn++;
         }
         if (copper > 0L || drawn == 0) {
             if (drawn > 0) cx += 5;
             int col = (totalCopper == 0L) ? FrontierTheme.TEXT_MUTED : 0xEB9C6E;
-            drawCoinSegment(gg, font, cx, y, cachedCopperIcon, copper + "c", col, alpha);
+            drawCoinSegment(gg, font, cx, y, cachedCopperIcon, String.valueOf(copper), "c", col, alpha);
         }
 
-        // Animated +/- delta float badge beside pill right after picking up / spending coins
+        // Animated +/- delta float badge beside pill right after picking up / spending coins (with inline coin sprites!)
         if (showDelta && ClientProgressState.getLastCoinDeltaCopper() != 0L) {
             float deltaSec = (nowMs - ClientProgressState.getLastCoinChangeMs()) / 1000.0f;
             if (deltaSec >= 0.0f && deltaSec < 3.2f) {
@@ -473,36 +487,37 @@ public final class SynotaHudOverlays {
                 long delta = ClientProgressState.getLastCoinDeltaCopper();
                 String deltaStr = (delta > 0L ? "+" : "-") + TerrariaCoinHelper.formatTerrariaCoins(Math.abs(delta));
                 int dCol = delta > 0L ? 0x82EBAA : 0xF57A7A;
-                gg.pose().pushPose();
-                gg.pose().translate(x + pillW + 5, y + 4.5f - Math.min(2.0f, deltaSec * 1.2f), 0.0f);
-                gg.pose().scale(0.80f, 0.80f, 1.0f);
-                gg.drawString(font, deltaStr, 0, 0, FrontierTheme.withAlpha(dCol, dAlpha), true);
-                gg.pose().popPose();
+                List<InlineToken> deltaTokens = parseInlineCoinTokens(deltaStr, dCol);
+                drawInlineCoinLine(gg, font, deltaTokens, x + pillW + 5, Math.round(y + 4.5f - Math.min(2.0f, deltaSec * 1.2f)), 0.80f, dAlpha, true);
             }
         }
         return pillW;
     }
 
-    private static int drawCoinSegment(GuiGraphics gg, Font font, int x, int y, ItemStack icon, String text, int textRgb, float alpha) {
+    private static int drawCoinSegment(GuiGraphics gg, Font font, int x, int y, ItemStack icon, String numberText, String fallbackSuffix, int textRgb, float alpha) {
         int cur = x;
-        if (!icon.isEmpty() && alpha >= 0.28f) {
-            gg.pose().pushPose();
-            gg.pose().translate(cur - 1.0f, y + 2.5f, 0.0f);
-            gg.pose().scale(0.68f, 0.68f, 1.0f);
-            gg.renderFakeItem(icon, 0, 0);
-            gg.pose().popPose();
+        boolean hasIcon = !icon.isEmpty();
+        if (hasIcon) {
+            if (alpha >= 0.28f) {
+                gg.pose().pushPose();
+                gg.pose().translate(cur - 1.0f, y + 2.5f, 0.0f);
+                gg.pose().scale(0.68f, 0.68f, 1.0f);
+                gg.renderFakeItem(icon, 0, 0);
+                gg.pose().popPose();
+            }
             cur += 11;
         }
+        String shown = hasIcon ? numberText : (numberText + fallbackSuffix);
         gg.pose().pushPose();
         gg.pose().translate(cur, y + 5.0f, 0.0f);
         gg.pose().scale(0.80f, 0.80f, 1.0f);
-        gg.drawString(font, text, 0, 0, FrontierTheme.withAlpha(textRgb, alpha * 0.96f), true);
+        gg.drawString(font, shown, 0, 0, FrontierTheme.withAlpha(textRgb, alpha * 0.96f), true);
         gg.pose().popPose();
-        return cur + Math.round(font.width(text) * 0.80f);
+        return cur + Math.round(font.width(shown) * 0.80f);
     }
 
     // ------------------------------------------------------------------------
-    // 5. Proactive Held Locked-Item HUD Pill (Above Hotbar)
+    // 5. Proactive Held Locked-Item HUD Pill (Cleanly Above Held-Item Name & Actionbar)
     // ------------------------------------------------------------------------
     private static void renderLockedItemPill(ForgeGui gui, GuiGraphics gg, float partialTick, int screenW, int screenH) {
         if (!SynotaConfig.CLIENT.enableLockedItemHud.get()) return;
@@ -549,11 +564,16 @@ public final class SynotaHudOverlays {
         int w = textW + 16;
         int h = 15;
         int x = (screenW - w) / 2 + shakeX;
-        int y = screenH - 59;
+
+        // Dynamically clear BOTH vanilla/AStages held-item tooltip ("Unfamiliar Item") and the actionbar line
+        // across all GUI scales (2, 3, 4) and variable heart/armor/oxygen bar heights.
+        int hudStackHeight = Math.max(gui.leftHeight, gui.rightHeight);
+        int anchorBottom = Math.min(screenH - hudStackHeight - 16, screenH - 74);
+        int y = Math.max(40, anchorBottom - h);
 
         int primary = FrontierTheme.lerpRgb(FrontierTheme.DANGER_RED, 0xFF7B7B, pulse * 0.65f);
         int accent = FrontierTheme.lerpRgb(FrontierTheme.DANGER_AMBER, 0xFFFFFF, pulse * 0.55f);
-        FrontierTheme.drawFrontierPanel(gg, x, y, w, h, lockedPillAlpha * 0.90f, primary, accent, (now % 4000L) / 4000.0f, true);
+        FrontierTheme.drawFrontierPanel(gg, x, y, w, h, lockedPillAlpha * 0.90f, primary, accent, (now % 4500L) / 4500.0f, true);
 
         gg.pose().pushPose();
         gg.pose().translate(x + 8, y + 4.5f, 0.0f);
@@ -563,7 +583,7 @@ public final class SynotaHudOverlays {
     }
 
     // ------------------------------------------------------------------------
-    // 6. Animated Slide-In Frontier Guild Toast Cards (Wrapped & Spring-Gliding)
+    // 6. Animated Slide-In Frontier Guild Toast Cards (Inline Coin Sprites & Spring-Gliding)
     // ------------------------------------------------------------------------
     private static void renderToasts(ForgeGui gui, GuiGraphics gg, float partialTick, int screenW, int screenH) {
         if (!SynotaConfig.CLIENT.enableToasts.get()) return;
@@ -624,31 +644,58 @@ public final class SynotaHudOverlays {
             float arriveFlash = (pulseSec >= 0.0f && pulseSec < 0.45f) ? (1.0f - pulseSec / 0.45f) : 0.0f;
             int flashAccent = FrontierTheme.lerpRgb(accentRgb, 0xFFFFFF, arriveFlash * 0.55f);
 
-            int maxPanelW = Math.min(276, screenW / 2 - 12);
+            int maxPanelW = Math.min(284, screenW / 2 - 12);
             int titleW = font.width(iconGlyph + " " + toast.title());
-            int wrapBudgetUnscaled = Math.max(120, Math.round((maxPanelW - 18) / 0.82f));
-            List<FormattedCharSequence> subLines = toast.subtitle().isEmpty()
-                    ? List.of()
-                    : font.split(Component.literal(toast.subtitle()), wrapBudgetUnscaled);
 
-            int maxSubLineW = 0;
-            for (FormattedCharSequence line : subLines) {
-                maxSubLineW = Math.max(maxSubLineW, Math.round(font.width(line) * 0.82f));
+            boolean useInlineCoins = toast.kind() == ShowToastPacket.Kind.DEATH_STAKES
+                    && !toast.subtitle().isEmpty()
+                    && INLINE_COIN_TOKEN.matcher(toast.subtitle()).find();
+
+            int w;
+            int h;
+            List<FormattedCharSequence> plainSubLines = List.of();
+            List<List<InlineToken>> coinSubLines = List.of();
+
+            if (useInlineCoins) {
+                ensureCoinIcons();
+                List<InlineToken> tokens = parseInlineCoinTokens(toast.subtitle(), FrontierTheme.TEXT_LIGHT);
+                coinSubLines = wrapInlineCoinTokens(font, tokens, maxPanelW - 18, 0.82f);
+                int maxSubW = 0;
+                for (List<InlineToken> line : coinSubLines) {
+                    maxSubW = Math.max(maxSubW, measureInlineCoinLine(font, line, 0.82f));
+                }
+                w = Math.max(154, Math.min(maxPanelW, Math.max(titleW, maxSubW) + 20));
+                h = 20 + coinSubLines.size() * 10 + 4;
+            } else {
+                int wrapBudgetUnscaled = Math.max(120, Math.round((maxPanelW - 18) / 0.82f));
+                plainSubLines = toast.subtitle().isEmpty()
+                        ? List.of()
+                        : font.split(Component.literal(toast.subtitle()), wrapBudgetUnscaled);
+
+                int maxSubLineW = 0;
+                for (FormattedCharSequence line : plainSubLines) {
+                    maxSubLineW = Math.max(maxSubLineW, Math.round(font.width(line) * 0.82f));
+                }
+                w = Math.max(148, Math.min(maxPanelW, Math.max(titleW, maxSubLineW) + 20));
+                h = plainSubLines.isEmpty() ? 22 : (20 + plainSubLines.size() * 9 + 4);
             }
-
-            int w = Math.max(148, Math.min(maxPanelW, Math.max(titleW, maxSubLineW) + 20));
-            int h = subLines.isEmpty() ? 22 : (20 + subLines.size() * 9 + 4);
 
             int drawY = Math.round(toast.stepY(targetY));
             int x = 8 - Math.round((1.0f - vis) * (w + 18));
 
-            FrontierTheme.drawFrontierPanel(gg, x, drawY, w, h, vis * 0.94f, primaryRgb, flashAccent, elapsed * 0.42f, true);
+            FrontierTheme.drawFrontierPanel(gg, x, drawY, w, h, vis * 0.94f, primaryRgb, flashAccent, elapsed * 0.24f, true);
 
             gg.drawString(font, iconGlyph + " " + toast.title(), x + 8, drawY + 5, FrontierTheme.withAlpha(flashAccent, vis), true);
 
-            if (!subLines.isEmpty()) {
+            if (useInlineCoins) {
                 int lineY = drawY + 17;
-                for (FormattedCharSequence line : subLines) {
+                for (List<InlineToken> line : coinSubLines) {
+                    drawInlineCoinLine(gg, font, line, x + 8, lineY, 0.82f, vis * 0.96f, false);
+                    lineY += 10;
+                }
+            } else if (!plainSubLines.isEmpty()) {
+                int lineY = drawY + 17;
+                for (FormattedCharSequence line : plainSubLines) {
                     gg.pose().pushPose();
                     gg.pose().translate(x + 8, lineY, 0.0f);
                     gg.pose().scale(0.82f, 0.82f, 1.0f);
@@ -666,5 +713,163 @@ public final class SynotaHudOverlays {
 
             targetY += h + 5;
         }
+    }
+
+    // ------------------------------------------------------------------------
+    // Inline Miniature Terraria Coin Text Parser & Renderer (Death Stakes / Risk Readouts)
+    // ------------------------------------------------------------------------
+    public static List<InlineToken> parseInlineCoinTokens(String text, int defaultTextRgb) {
+        ensureCoinIcons();
+        List<InlineToken> tokens = new ArrayList<>();
+        if (text == null || text.isEmpty()) return tokens;
+
+        String[] words = text.split("\\s+");
+        for (int i = 0; i < words.length; i++) {
+            String word = words[i];
+            if (word.isEmpty()) continue;
+            boolean leadSpace = i > 0;
+            Matcher m = INLINE_COIN_TOKEN.matcher(word);
+            if (!m.find()) {
+                tokens.add(new InlineToken(word, null, "", defaultTextRgb, leadSpace));
+                continue;
+            }
+            int cursor = 0;
+            boolean firstPart = true;
+            do {
+                if (m.start() > cursor) {
+                    tokens.add(new InlineToken(word.substring(cursor, m.start()), null, "", defaultTextRgb, firstPart && leadSpace));
+                    firstPart = false;
+                }
+                String num = m.group(1);
+                String unit = m.group(2).toLowerCase(Locale.ROOT);
+                ItemStack icon = coinIconForUnit(unit);
+                int rgb = coinColorForUnit(unit);
+                tokens.add(new InlineToken(num, icon, unit, rgb, firstPart && leadSpace));
+                firstPart = false;
+                cursor = m.end();
+            } while (m.find());
+
+            if (cursor < word.length()) {
+                tokens.add(new InlineToken(word.substring(cursor), null, "", defaultTextRgb, false));
+            }
+        }
+        return tokens;
+    }
+
+    public static List<List<InlineToken>> wrapInlineCoinTokens(Font font, List<InlineToken> tokens, int maxWidthPx, float scale) {
+        List<List<InlineToken>> lines = new ArrayList<>();
+        List<InlineToken> current = new ArrayList<>();
+        int curWidth = 0;
+
+        for (InlineToken tok : tokens) {
+            boolean spaceBefore = !current.isEmpty() && tok.leadingSpace();
+            int tokW = measureInlineToken(font, tok, scale, spaceBefore);
+            if (!current.isEmpty() && curWidth + tokW > maxWidthPx) {
+                lines.add(current);
+                current = new ArrayList<>();
+                curWidth = 0;
+                spaceBefore = false;
+                tokW = measureInlineToken(font, tok, scale, false);
+            }
+            current.add(spaceBefore ? tok : new InlineToken(tok.text(), tok.coinIcon(), tok.fallbackSuffix(), tok.rgb(), false));
+            curWidth += tokW;
+        }
+        if (!current.isEmpty()) {
+            lines.add(current);
+        }
+        return lines;
+    }
+
+    public static int measureInlineCoinLine(Font font, List<InlineToken> line, float scale) {
+        int total = 0;
+        for (int i = 0; i < line.size(); i++) {
+            InlineToken tok = line.get(i);
+            total += measureInlineToken(font, tok, scale, i > 0 && tok.leadingSpace());
+        }
+        return total;
+    }
+
+    private static int measureInlineToken(Font font, InlineToken tok, float scale, boolean includeLeadingSpace) {
+        int spaceW = includeLeadingSpace ? Math.max(2, Math.round(font.width(" ") * scale)) : 0;
+        if (!tok.isCoin()) {
+            return spaceW + Math.round(font.width(tok.text()) * scale);
+        }
+        boolean hasIcon = !tok.coinIcon().isEmpty();
+        if (!hasIcon) {
+            return spaceW + Math.round(font.width(tok.text() + tok.fallbackSuffix()) * scale);
+        }
+        int iconW = Math.max(8, Math.round(16 * (scale * 0.72f)));
+        return spaceW + Math.round(font.width(tok.text()) * scale) + 1 + iconW;
+    }
+
+    public static int drawInlineCoinLine(
+            GuiGraphics gg,
+            Font font,
+            List<InlineToken> line,
+            int x,
+            int y,
+            float scale,
+            float alpha,
+            boolean dropShadow
+    ) {
+        int cx = x;
+        int spaceW = Math.max(2, Math.round(font.width(" ") * scale));
+        float iconScale = scale * 0.72f;
+        int iconAdvance = Math.max(8, Math.round(16 * iconScale));
+
+        for (int i = 0; i < line.size(); i++) {
+            InlineToken tok = line.get(i);
+            if (i > 0 && tok.leadingSpace()) {
+                cx += spaceW;
+            }
+            if (!tok.isCoin()) {
+                gg.pose().pushPose();
+                gg.pose().translate(cx, y, 0.0f);
+                gg.pose().scale(scale, scale, 1.0f);
+                gg.drawString(font, tok.text(), 0, 0, FrontierTheme.withAlpha(tok.rgb(), alpha), dropShadow);
+                gg.pose().popPose();
+                cx += Math.round(font.width(tok.text()) * scale);
+            } else {
+                boolean hasIcon = !tok.coinIcon().isEmpty();
+                String numShown = hasIcon ? tok.text() : (tok.text() + tok.fallbackSuffix());
+                gg.pose().pushPose();
+                gg.pose().translate(cx, y, 0.0f);
+                gg.pose().scale(scale, scale, 1.0f);
+                gg.drawString(font, numShown, 0, 0, FrontierTheme.withAlpha(tok.rgb(), alpha), dropShadow);
+                gg.pose().popPose();
+                cx += Math.round(font.width(numShown) * scale);
+
+                if (hasIcon) {
+                    cx += 1;
+                    if (alpha >= 0.25f) {
+                        gg.pose().pushPose();
+                        gg.pose().translate(cx - 1.0f, y - 1.5f, 0.0f);
+                        gg.pose().scale(iconScale, iconScale, 1.0f);
+                        gg.renderFakeItem(tok.coinIcon(), 0, 0);
+                        gg.pose().popPose();
+                    }
+                    cx += iconAdvance;
+                }
+            }
+        }
+        return cx - x;
+    }
+
+    private static ItemStack coinIconForUnit(String unit) {
+        return switch (unit) {
+            case "p" -> cachedPlatinumIcon;
+            case "g" -> cachedGoldIcon;
+            case "s" -> cachedSilverIcon;
+            default -> cachedCopperIcon;
+        };
+    }
+
+    private static int coinColorForUnit(String unit) {
+        return switch (unit) {
+            case "p" -> 0xE2E8FF;
+            case "g" -> 0xFFE47A;
+            case "s" -> 0xD6DEE8;
+            default -> 0xEB9C6E;
+        };
     }
 }
