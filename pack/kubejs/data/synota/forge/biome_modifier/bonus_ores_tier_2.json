@@ -1,0 +1,20 @@
+{
+  "type": "forge:add_features",
+  "biomes": {
+    "type": "forge:and",
+    "values": [
+      "#minecraft:is_overworld",
+      "#synota:biome_tier_2"
+    ]
+  },
+  "features": [
+    "synota:bonus_diamond_ore",
+    "synota:bonus_emerald_ore",
+    "synota:bonus_nickel_ore",
+    "synota:bonus_terramity_sapphire_ore",
+    "synota:bonus_terramity_topaz_ore",
+    "synota:bonus_terramity_dimlite_ore",
+    "synota:bonus_terramity_gaianite_ore"
+  ],
+  "step": "underground_ores"
+}

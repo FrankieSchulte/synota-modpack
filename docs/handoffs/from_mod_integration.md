@@ -1,6 +1,6 @@
 # Handoff from Agent 4 — Mod Integration & Cross-Mod Polish (`feat/mod-integration`)
 
-> **Status:** Wave 1 (33 Phase 3 mods) + Wave 2 (13 gameplay mods) + **Wave 3 (Phase 4 Mekanism suite + P0 keybind sweep + Phase 4 proof/convergence recipes)** Complete (**170 CurseForge mods + 2 local mods `synota_core` & `synota_oracle` = 172 JARs total**)  
+> **Status:** Waves 1–4 + Content Expansion + P0 `ftb-xmod-compat` Complete (**190 CurseForge mods + 2 local mods `synota_core` & `synota_oracle` = 192 JARs total**)  
 > **Platform:** Minecraft `1.20.1` · Forge `47.4.29` · **Zero Create / Zero Flywheel / Zero AE2** · **Refined Storage** digital storage  
 > **Verification:** Every Mod ID, item ID, block ID, ore ID, entity/boss ID, dimension ID, biome ID, structure ID, keybinding, and config key below was **extracted directly from the downloaded Phase 3, Wave 2 & Wave 3 JARs** and verified with zero missing mandatory dependencies (`META-INF/mods.toml` + `META-INF/jarjar/*.jar` audited).
 
@@ -437,3 +437,135 @@ Every conflict flagged in `wave3_bug_triage.md` plus all Wave 2 client & Phase 4
 1. **`pack/config/weatherglass.properties`:** Add **`mekanism`** and **`mekanismgenerators`** to `glass_mods_auto` (Mekanism adds `mekanism:structural_glass` and `mekanismgenerators:reactor_glass`!).
 2. **`pack/config/entityculling.json`:** Consider adding Mekanism multiblock tile entities (`mekanism:digital_miner`, `mekanism:sps_casing`, `mekanismgenerators:fission_reactor_casing`, `mekanismgenerators:fusion_reactor_controller`, `mekanismgenerators:turbine_casing`) to `blockEntityWhitelist` so large Tier 4 reactors/turbines don't flicker behind walls.
 3. **`Inventory Tabs` Keybind:** If `Inventory Tabs` registers any keybind in Wave 3, post the exact translation key in `docs/handoffs/from_visuals_perf.md` so Agent 4 can pin it cleanly.
+
+---
+
+# Wave 4 Addendum — Lightman's Currency Cleanup, Coin Tooltips, Streams Silence & Phase 4 Recipe Cross-Check
+
+## 16. Wave 4 Deliverables Completed
+
+### A. Lightman's Currency Coins, Piles, Blocks & Wallets Cleanup (4 Canonical Terraria Coins Preserved!)
+- **Preserved Canonical Coins:** `lightmanscurrency:coin_copper` (Copper), `lightmanscurrency:coin_iron` (Silver), `lightmanscurrency:coin_gold` (Gold), and `lightmanscurrency:coin_emerald` (Platinum).
+- **`pack/config/lightmanscurrency/MasterCoinList.json`:** Removed the `"emeralds"` chain and set `"SideChains": []` (eliminating all `coinpile_*` and `coinblock_*` entries while preserving our 100:1 `"main"` chain & `"ATMData"` buttons).
+- **`pack/config/lightmanscurrency-server.txt`:** Enabled `exchangeAbility` across all 9 wallet tiers (`wallet_leather`, `wallet_copper`, `wallet_iron`, `wallet_gold`, `wallet_emerald`, `wallet_diamond`, `wallet_netherite`, `wallet_nether_star`, `wallet_ender_dragon`) and set `pickupAbility=[]` so Agent 1's `synota_core` Wallet UI **Auto Pick-Up ON/OFF** toggle cleanly owns coin collection across every wallet tier.
+- **`pack/config/lightmanscurrency-common.txt`:** Disabled Coin Mint crafting/minting/melting (`[crafting.coin_mint]` `canCraftCoinMint=false`, `canMint=false`, `canMelt=false`), Chocolate Event Coins (`[events]` `chocolate=false`), and native Lightman's mob/chest coin loot drops (`[loot]` `lootItemT5=""`, `lootItemT6=""`; `[loot.entities]` `enabled=false`; `[loot.chests]` `enabled=false`) so removed Diamond/Netherite coins can never leak and Agent 3's `06_loot_balance.js` is the single clean source of truth for coin drops. *(Left `lightmanscurrency-client.txt` untouched for Agent 5.)*
+- **Industrial Foregoing Ore Laser Drill Cleanup (`05_compat_mekanism.js`):** Removed `laser_drill_ore` recipes for unused `ruby`/`sapphire` and Tier 4 Mekanism `osmium`/`uranium`/`fluorite` (`industrialforegoing:laser_drill_ore/{ores/ruby,ores/sapphire,ores/fluorite,raw_materials/osmium,raw_materials/uranium}`), keeping the Ore Laser Base cleanly in Tier 3 without bypassing Tier 4 Mekanism mining & Digital Miner progression.
+- **Recipes (`03_recipes_and_unification.js`) & JEI (`01_jei_cleanup.js`):** Removed all crafting/input/output & `lightmanscurrency:coin_mint` recipes and hid all **34** unused Lightman's Currency items from JEI (`coin_diamond`, `coin_netherite`, `coin_ancient`, `coinmint`, all 6 `coin_chocolate_*`, all 12 `coinpile_*`, and all 12 `coinblock_*`). Zero wallet/ATM/terminal recipes affected.
+
+### B. Simplified Coin Tooltips (`pack/kubejs/client_scripts/00_synota_tooltips.js`)
+- Removed the multi-tier conversion chain and `(Auto-Converts!)` text.
+- Set crisp per-coin tooltips: `coin_iron` -> `"Worth 100 Copper coins"`, `coin_gold` -> `"Worth 100 Silver coins"`, `coin_emerald` -> `"Worth 100 Gold coins"`, and `coin_copper` -> no conversion line. Also added Tier 4 JEI tooltips for `synota:tech_proof_t4` and `synota:magic_proof_t4`.
+
+### C. Streams Reflowing Welcome Message & Keybind Audit
+- Created `pack/config/streamsreflowing.properties` with `welcomeMessage=false` to silence the first-join chat block.
+- Verified `pack/config/defaultoptions/keybindings.txt` still has **0 conflicts** (**56 bound, 60 unbound**; `inventory-tabs-forge` was removed cleanly and no stale lines remain). If Agent 5 adds a safe container-tabs replacement in Wave 4 that registers a keybind, drop the key in `docs/handoffs/from_visuals_perf.md`.
+
+### D. Phase 4 Recipes Cross-Checked Against Agent 2's Tier 4–5 Quests (`tier_4_void_mastery.snbt` & `tier_5_magitech_convergence.snbt`)
+- Verified `synota:tech_proof_t4`, `synota:magic_proof_t4`, and `synota:convergence_catalyst` are all live in `00_synota_items.js` (so all 3 recipes in `03_recipes_and_unification.js` activate cleanly), and Catch-Up Charters (`guild_catchup_t1..t4`) remain strictly uncraftable.
+- **Polish Improvement (`#synota:cataclysm_t4_drops`):** Added item tag `#synota:cataclysm_t4_drops` (`cataclysm:void_core`, `witherite_ingot`, `abyssal_egg`, `remnant_skull`, `cursium_ingot`, `essence_of_the_storm`) and wired `synota:convergence_catalyst` to accept `#synota:cataclysm_t4_drops` in its 4 corners alongside `synota:tech_proof_t4`, `synota:magic_proof_t4`, `mekanism:pellet_antimatter`, `forbidden_arcanus:dark_nether_star`, and `botania:gaia_ingot`. Parties who unlock Tier 5 via **any** 2+ Cataclysm Guardians can now forge `convergence_catalyst` with zero forced backtrack to specific guardians!
+
+---
+
+# Wave 4b / Expansion Addendum — Magic Depth, Aether + Otherside + End Overhauls, Structures & Building
+
+> **Delta:** +**19** CurseForge `.pw.toml` manifests (`14` content mods + `5` required libraries; `aeroblender` is cleanly provided via `deep_aether`'s bundled JiJ `1.0.2-rc1` with redundant older standalone `1.0.1` removed!) = **`189` CurseForge mods + `2` local JARs (`191` total)**  
+> **Dependencies:** `0` missing mandatory dependencies & `0` exact version pin mismatches verified across all 19 JARs (`META-INF/mods.toml` + `META-INF/jarjar/`).
+
+---
+
+## 17. Expansion Mod Roster (19 Newly Added Manifests)
+
+| CurseForge Slug | Display Name | Mod ID | Project ID | File ID | JAR Filename | Side | Tier / Role |
+| :--- | :--- | :--- | :---: | :---: | :--- | :---: | :--- |
+| `blood-magic` | Blood Magic | `bloodmagic` | `224791` | `8516586` | `BloodMagic-1.18-1.20.1-3.3.8-50.jar` | `both` | **Tiers 3–4 Magic** *(Alt T4 Proof route!)* |
+| `ars-elemental` | Ars Elemental | `ars_elemental` | `561470` | `8399870` | `ars_elemental-1.20.1-0.6.8.0.jar` | `both` | **Tiers 2–4 Magic** *(Ars expansion)* |
+| `hexerei` | Hexerei *(JiJ: `Registrate`)* | `hexerei` | `548599` | `6314111` | `hexerei-0.4.2.3.jar` | `both` | **Tiers 1–2 Magic** *(Witchcraft/Brooms)* |
+| `yungs-better-end-island` | YUNG's Better End Island | `betterendisland` | `901344` | `5193815` | `YungsBetterEndIsland-1.20-Forge-2.0.6.jar` | `both` | **Tier 4 End** *(Completes all 11 YUNG's)* |
+| `ends-delight` | End's Delight | `ends_delight` | `662675` | `8675193` | `ends_delight-2.6.1+forge.1.20.1.jar` | `both` | **Tier 4 Culinary** *(Native Hands-On Delight!)* |
+| `deep-aether` | Deep Aether *(JiJ: `aeroblender 1.0.2-rc1`)* | `deep_aether` | `852465` | `6839617` | `deep_aether-1.20.1-1.1.7.jar` | `both` | **Tier 2 Aether** *(Biomes/Brass Dungeon)* |
+| `aether-redux` | The Aether: Redux | `aether_redux` | `867237` | `6596294` | `aether-redux-2.0.19-1.20.1-neoforge.jar` | `both` | **Tier 2 Aether** *(Paired with Deep Aether)* |
+| `terrablender` | TerraBlender *(dep: AeroBlender)* | `terrablender` | `563928` | `6290448` | `TerraBlender-forge-1.20.1-3.0.1.10.jar` | `both` | Library |
+| `deeperdarker` | Deeper and Darker | `deeperdarker` | `659011` | `5906086` | `deeperdarker-forge-1.20.1-1.3.3.jar` | `both` | **Tiers 3–4 Dimension** *(The Otherside)* |
+| `choicetheorems-overhauled-village` | ChoiceTheorem's Overhauled Village | `ctov` | `623908` | `6459777` | `[forge]ctov-3.4.14.jar` | `both` | Overworld Villages *(Uses `lithostitched`)* |
+| `dungeon-and-taverns` | Dungeons and Taverns | `mr_dungeons_andtaverns` | `853794` | `5206484` | `dungeons-and-taverns-3.0.3.f[Forge].jar` | `both` | Overworld/Nether/End Taverns & Dungeons |
+| `structure-essentials-forge-fabric` | Structure Essentials *(dep: D&T)* | `structureessentials` | `832882` | `9278573` | `structureessentials-1.20.1-5.1.jar` | `both` | Library *(Structure spacing/safety)* |
+| `supplementaries` | Supplementaries | `supplementaries` | `412082` | `9635391` | `supplementaries-1.20-3.1.45-forge.jar` | `both` | Building / Waystone Signposts / RPG QoL |
+| `selene` | Moonlight Lib *(dep: Supplementaries)* | `moonlight` | `499980` | `9493250` | `moonlight-1.20-2.16.39-forge.jar` | `both` | Library |
+| `chipped` | Chipped | `chipped` | `456956` | `5813138` | `chipped-forge-1.20.1-3.0.7.jar` | `both` | Decorative Building Variants *(Zero worldgen)* |
+| `athena` | Athena *(dep: Chipped)* | `athena` | `841890` | `5176879` | `athena-forge-1.20.1-3.1.2.jar` | `both` | Library *(CTM rendering)* |
+| `resourceful-lib` | Resourceful Lib *(dep: Chipped)* | `resourcefullib` | `570073` | `5659871` | `resourcefullib-forge-1.20.1-2.1.29.jar` | `both` | Library |
+| `natures-compass` | Nature's Compass | `naturescompass` | `252848` | `7892948` | `NaturesCompass-1.20.1-1.12.0-forge.jar` | `both` | Tier 1 Biome Locator |
+| `explorers-compass` | Explorer's Compass | `explorerscompass` | `491794` | `7892927` | `ExplorersCompass-1.20.1-1.4.0-forge.jar` | `both` | Tier 1–2 Structure Locator *(Re-recipied)* |
+
+> **Compatibility Verified:**
+> - **Deep Aether + The Aether: Redux:** Fully compatible; `aether-delight` already includes compat items (`skyjade_knife`, `stratus_knife`, `veridium_knife`) for both! Standalone `aeroblender` (`1.0.1`) was removed so Forge cleanly loads `deep_aether`'s newer bundled `aeroblender-1.20.1-1.0.2-rc1-neoforge.jar`.
+> - **Dungeons and Taverns + YUNG's (All 11) + CTOV:** Verified zero overlap with YUNG's Strongholds, Fortresses, Mineshafts, Desert/Jungle Temples, Ocean Monuments, Witch Huts, or End Island (`D&T` only adds `nova_structures:*`, updates `woodland_mansions`, and touches `village_taiga`, coexisting with CTOV's Lithostitched village overhaul).
+
+---
+
+## 18. Verified Expansion IDs (Dimensions, Biomes, Ores, Bosses, Stations & Gear — For Agents 1, 2, 3 & 6)
+
+### Dimensions, Biomes & Structures
+- **Deeper and Darker — The Otherside (Tier 3–4 gate recommended):** Dimension `deeperdarker:otherside`; Biomes `deeperdarker:{blooming_caverns,deeplands,echoing_forest,overcast_columns}`; Structure `deeperdarker:ancient_temple`.
+- **Blood Magic Endless Realm:** Dimension `bloodmagic:dungeon`.
+- **Deep Aether (Tier 2 Aether):** Biomes `deep_aether:{aerglow_forest,aerlavender_fields,blue_aerglow_forest,cloud,golden_grove,golden_heights,luminescent_forest,mystic_aerglow_forest,yagroot_swamp}`; Structure `deep_aether:brass_dungeon`.
+- **The Aether: Redux (Tier 2 Aether):** Biomes `aether_redux:{cloudcaps,frosted_forests,gilded_grasslands}` (+ blighted/fungal cave & sky overhauls).
+- **Ars Elemental & Hexerei:** Biomes `ars_elemental:{blazing_forest,cascading_forest,flashing_forest,flourishing_forest}`, `hexerei:willow_swamp`; Structures `ars_elemental:starbuncle_shrine`, `hexerei:{baba_yaga_hut,dark_coven,nature_coven,owl_post_office,witch_hut}`.
+- **CTOV & Dungeons and Taverns:** `ctov:village_*` (`106` village/outpost structure tags & pools), `nova_structures:{badlands_miner_outpost,bunker,conduit_ruin,creeping_crypt,desert_ruins,donjon,firewatch_tower_*,illager_hideout,illager_manor,jungle_ruins,ruin_town,stray_fort,undead_crypt,witch_villa}` + taverns.
+
+### Verified Ores & Bosses / Elites (All Protected in `05_compat_boss_anti_cheese.js`!)
+- **New Protected Bosses/Elites (also added `supplementaries:capture_blacklist` & `bloodmagic:telepose_blacklist` across all 42 pack bosses!):**
+  - `deep_aether:eots_controller`, `deep_aether:eots_segment` *(Eye of the Storm — Brass Dungeon Boss, Tier 2)*
+  - `deeperdarker:stalker`, `deeperdarker:shriek_worm`, `deeperdarker:shattered` *(Otherside Elites, Tier 3–4)*
+- **Verified New Ores:**
+  - `deep_aether:skyjade_ore` *(Aether Tier 2 — disguise: `aether:holystone`)*
+  - `aether_redux:veridium_ore` *(Aether Tier 2 — disguise: `aether:holystone`)*
+  - `bloodmagic:dungeon_ore` *(Blood Magic Demonite / Hellforged ore inside `bloodmagic:dungeon`, Tier 4)*
+  - `deeperdarker:{sculk_stone,gloomslate}_{coal,copper,iron,gold,diamond,emerald,lapis,redstone}_ore` *(16 Otherside ores)*
+
+### Verified Key Items & Stations by Tier
+- **Hexerei (Tier 1–2 Magic):** `hexerei:book_of_shadows`, `book_of_shadows_altar`, `mixing_cauldron`, `pestle_and_mortar`, `herb_drying_rack`, `candle_dipper`, `crystal_ball`, `coffer`, `mahogany_broom`, `willow_broom`, `witch_hazel_broom`, `witch_{helmet,chestplate,boots}`, `mushroom_witch_hat`, `crow_flute`, `sage_bundle`, `selenite_shard`, `quicksilver_bottle`.
+- **Ars Elemental (Tier 2–4 Magic):** `ars_elemental:{fire,water,air,earth}_focus`, `necrotic_focus`, `{fire,aqua,air,earth}_{hat,robes,leggings,boots}`, `{fire,water,air,earth,anima,summon}_bangle`, `caster_bag`, `siren_charm`, `firenando_charm`, `mark_of_mastery`.
+- **Blood Magic (Tier 3–4 Magic):** `bloodmagic:altar`, `sacrificialdagger`, `daggerofsacrifice`, `soulforge`, `alchemytable`, `alchemicalreactionchamber`, `incensealtar`, `masterritualstone`, `ritualstone`, `ritualdiviner`, `ritualdivinerdusk`, `{weak,apprentice,magician,master,archmage}bloodorb`, `{blank,reinforced,infused,demon,ethereal}slate`, `living{helmet,plate,leggings,boots}`, `ingot_hellforged`, `rawdemonite`, `teleposer`, `divinationsigil`, `sigilofholding`.
+  - *Alternate Magic IV Proof (`05_compat_expansion.js`):* Added `synota:crafting/magic_proof_t4_blood_elemental_alt` (`botania:gaia_ingot` + `bloodmagic:etherealslate` + `botania:life_essence` + `ars_elemental:mark_of_mastery` + `irons_spellbooks:arcane_ingot` + `bloodmagic:ingot_hellforged`) so Blood Magic / Ars Elemental Archmages have a direct route to `synota:magic_proof_t4`!
+- **Deep Aether & Aether Redux (Tier 2):** `deep_aether:skyjade`, `skyjade_{helmet,chestplate,leggings,boots,gloves,sword,pickaxe,axe,shovel,hoe,shield,ring}`, `stratus_ingot`, `stratus_{helmet,chestplate,leggings,boots,gloves,sword,pickaxe,axe,shovel,hoe,shield,ring}`, `stormforged_{helmet,chestplate,leggings,boots,gloves}`, `combiner`, `aerwhale_saddle`, `slider_eye`, `sun_core`; `aether_redux:veridium_ingot`, `{,infused_}veridium_{sword,pickaxe,axe,shovel,hoe,dart_shooter}`, `gravitite_ingot`, `solar_emblem`, `subzero_crossbow`, `vampire_amulet`, `sentry_ring`.
+- **Deeper and Darker (Tier 3–4):** `deeperdarker:heart_of_the_deep`, `reinforced_echo_shard`, `warden_carapace`, `warden_upgrade_smithing_template`, `warden_{helmet,chestplate,leggings,boots,sword,pickaxe,axe,shovel,hoe}`, `resonarium`, `resonarium_{helmet,chestplate,leggings,boots,sword,pickaxe,axe,shovel,hoe}`, `sonorous_staff`, `soul_elytra`, `sculk_transmitter`.
+- **End's Delight (Tier 4 Culinary):** `ends_delight:end_stove` *(native Hands-On Delight support!)*, `dragon_meat_stew`, `dragon_leg_with_sauce`, `grilled_shulker`, `shulker_soup`, `ender_noodle`, `ender_bamboo_rice`, `end_mixed_salad`, `roasted_dragon_steak`, `chorus_flower_tea`, `bubble_tea`, `dragon_breath_soda` *(all wired into `#synota:hearty_meals` & `handson_delight` tags in `05_compat_expansion.js`!)*.
+- **Building & Exploration:** `chipped:{botanist_workbench,glassblower,carpenters_table,loom_table,mason_table,alchemy_bench,tinkering_table}`, `supplementaries:{sign_post_oak,notice_board,globe,hourglass,quiver,slingshot,sack,rope,pulley_block,urn,sconce,cage,jar,bellows,cannon,safe,wrench}`, `naturescompass:naturescompass`, `explorerscompass:explorerscompass` *(balanced Tier 1–2 Silver + Amethyst + Ender Pearl recipe in `05_compat_expansion.js`)*.
+
+---
+
+## 19. Expansion Keybinds & Notes for Agent 5 (`feat/visuals-and-perf`)
+
+- **Keybinds (`pack/config/defaultoptions/keybindings.txt`):** Pinned all **14** newly discovered expansion keybinds cleanly to `unknown` to prevent collisions with Epic Fight (`R`/`LAlt`/`J`), Iron's Spells (`V`), Ars Nouveau (`H`/`Y`), Backpacks (`B`), Cataclysm (`U`), Tinkers (`Z`), and Sprint (`LCtrl`): `bloodmagic.keybind.{open_holding,cycle_holding_pos,cycle_holding_neg}`, `supplementaries.keybind.quiver`, `key.ars_elemental.open_pouch`, `key.aether_redux.shoot_fireball.desc`, `key.deep_aether.{stratus_dash_ability.desc,slider_eye_ability}`, `key.deeperdarker.{boost,transmit}`, `key.hexerei.{broomDescend,book_hovering_recipe,book_hovering_uses,glasses_zoom}`. (**56 bound, 74 unbound, 0 conflicts.**)
+- **`pack/config/weatherglass.properties` (For Agent 5):** Add **`chipped`**, **`deeperdarker`**, **`hexerei`**, and **`supplementaries`** to `glass_mods_auto` (`chipped` stained glass pillars, `deeperdarker:soundproof_glass`, `hexerei` witch-hazel windows, `supplementaries:hourglass`).
+- **`pack/config/entityculling.json` (For Agent 5):** Append `deep_aether:eots_controller`, `deep_aether:eots_segment`, `deeperdarker:stalker`, `deeperdarker:shriek_worm`, `deeperdarker:shattered` to entity whitelists, and `bloodmagic:altar`, `hexerei:mixing_cauldron` to `blockEntityWhitelist`.
+- **Render Watchpoint:** `Chipped` (`Athena` CTM) + `Moonlight Lib` (`Supplementaries`) + `Embeddium` + `Oculus` are widely compatible on Forge 1.20.1, but verify Chipped connected-texture glass and Supplementaries dynamic models (`sconce`, `globe`, `sign_post`) with shaders ON/OFF during the next boot test.
+
+---
+
+## 20. Biome-Tier Hybrid Ore Motherlodes, Tier-Gated Scary Mob Spawns & Full-Pack Upstream Loot Audit Configs
+
+### A. Hybrid Ore Distribution ("Light Baseline + Rich Biome Motherlodes")
+- Baseline Overworld ore generation stays intact (so AStages gating never soft-locks bad seeds), while **19 unique `synota:bonus_*` `configured_feature` + `placed_feature` pairs** (under `pack/kubejs/data/synota/worldgen/`) are injected via 3 Forge `forge:add_features` modifiers intersected with `#minecraft:is_overworld` (using unique `synota:` feature IDs guarantees **zero `FeatureSorter` feature-order cycle crashes**!):
+  - **`pack/kubejs/data/synota/forge/biome_modifier/bonus_ores_tier_1.json`** (`#minecraft:is_overworld` ∩ `#synota:biome_tier_1`): `synota:bonus_{iron,tin,silver,lead,gold}_ore`
+  - **`pack/kubejs/data/synota/forge/biome_modifier/bonus_ores_tier_2.json`** (`#minecraft:is_overworld` ∩ `#synota:biome_tier_2`): `synota:bonus_{diamond,emerald,nickel,terramity_sapphire,terramity_topaz,terramity_dimlite,terramity_gaianite}_ore`
+  - **`pack/kubejs/data/synota/forge/biome_modifier/bonus_ores_tier_3.json`** (`#minecraft:is_overworld` ∩ `#synota:biome_tier_3`): `synota:bonus_{malum_soulstone,malum_cthonic_gold,fa_arcane_crystal,fa_stella_arcanum,terramity_iridium,terramity_iridescent,skarrier_invulnerite}_ore` *(uses `skarrier_mobs:wrong_deepslate_ore_invulnerite` directly since `skarrier_mobs` has no built-in `placed_feature`)*
+- *(Depends on Agent 3's `pack/kubejs/data/synota/tags/worldgen/biome/biome_tier_{0,1,2,3,4}.json` once merged on `main`!)*
+
+### B. Tier-Gated Scary Mob Spawns (Keeping `#synota:biome_tier_0` Homestead Safe!)
+Overrode all **17** `skarrier_mobs` `forge:any` spawn modifiers (`pack/kubejs/data/skarrier_mobs/forge/biome_modifier/`) and `terramity/uvogre_biome_modifier.json` (`pack/kubejs/data/terramity/forge/biome_modifier/`), intersecting with `#minecraft:is_overworld` so Nether/Aether/End mobs remain strictly native:
+- **Mild-to-Mid Horrors (`#minecraft:is_overworld` ∩ (`#synota:biome_tier_1` ∪ `#synota:biome_tier_2`)):** `bowlder`, `dragger`, `eater`, `freeze`, `frost`, `gadlisk`, `glowin`, `gorger`, `wretch`
+- **Heavy & Apex Horrors (`#minecraft:is_overworld` ∩ (`#synota:biome_tier_2` ∪ `#synota:biome_tier_3`)):** `breacher`, `colossadon`, `slither_matriarch`, `slither_spawner_dummy`, `vicemaw`, `viruleon`, `voidrake`, `wrought`, and `terramity:uvogre`
+- **Tier 0 (`#synota:biome_tier_0`):** Zero `skarrier_mobs` `forge:any` horrors or `terramity:uvogre` spawn in Homestead starter biomes!
+
+### C. Full-Pack Loot Audit Upstream Config Fixes
+- **`pack/config/lightmanscurrency-common.txt`:** Disabled Coin Mint (`canCraftCoinMint=false`, `canMint=false`, `canMelt=false`), events (`chocolate=false`, `startingRewards=false`, `lootReplacements=false`), villagers (`piglinsBarterCoins=false`, `addCashier=false`), and ALL native coin loot drops (`[loot]` `lootItemT5=""`, `lootItemT6=""`; `[loot.entities]` `enabled=false`, `allowFakePlayerDrops=false`; `[loot.chests]` `enabled=false`) — permanently fixes upstream 6 Platinum Buried Treasure & Enderman/Raider Platinum coin leaks!
+- **`pack/defaultconfigs/sophisticatedbackpacks-server.toml`:** Replaced `minecraft:enderman|minecraft:chests/end_city_treasure` -> `minecraft:chests/stronghold_corridor` and `minecraft:witch|minecraft:chests/buried_treasure` -> `betterwitchhuts:chests/hut_0` (verified from `YungsBetterWitchHuts-1.20-Forge-3.0.3.jar`), and capped Overworld mob backpack tiers (`diamondWeight = 0`, `netheriteWeight = 0`, `minBackpackTierMidDifficulty = 0`, `minBackpackTierHighDifficulty = 1`).
+- **`pack/config/artifacts/common.json5`:** Set `"artifactRarity": 2.0` and `"campsite": { "count": 2 }` so Artifacts don't oversaturate dungeon chests alongside Relics, Terramity, Iron's Spells, and Cataclysm curios.
+- **`pack/config/epicfight-common.toml`:** Set `[loot]` `skill_book_mob_drop_chance_modifier = -100` and `skill_book_chest_drop_chance_modifier = -100` (verified `[loot]` section in `yesman/epicfight/config/CommonConfig.class`), pairing cleanly with Agent 3's GLM removal.
+
+### D. P0 Agent 2 Fix — FTB XMod Compat Added (`ftb-xmod-compat`)
+- Added `pack/mods/ftb-xmod-compat.pw.toml` (`FTB XMod Compat`, modId `ftbxmodcompat`, PID `889915`, FID `6402486`, `ftb-xmod-compat-forge-2.1.3.jar`, `side = "both"`).
+- Verified directly from `ftb-xmod-compat-forge-2.1.3.jar`: provides `FFSSetup` (FTB Filter System ↔ FTB Quests bridge fixing `ftbfiltersystem:item_tag(synota:hearty_meals)` tasks), `KubeJSIntegration` (KubeJS stages ↔ FTB Quests), and `FTBQuestsJEIIntegration`.
+- Verified **0 missing dependencies**, full range compatibility with `ftb-quests-forge 2001.4.22`, `ftb-filter-system 20.0.1`, `ftb-library-forge 2001.2.13`, `kubejs`, and `jei`, and **0 new keybinds**.

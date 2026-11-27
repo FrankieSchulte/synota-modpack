@@ -9,14 +9,21 @@ ItemEvents.tooltip(function (event) {
   }
 
   addNote(
-    [
-      'lightmanscurrency:coin_copper',
-      'lightmanscurrency:coin_iron',
-      'lightmanscurrency:coin_gold',
-      'lightmanscurrency:coin_emerald',
-    ],
+    ['lightmanscurrency:coin_iron'],
     function (t) { return Text.gray(t) },
-    '100 Copper = 1 Silver · 100 Silver = 1 Gold · 100 Gold = 1 Platinum (Auto-Converts!)'
+    'Worth 100 Copper coins'
+  )
+
+  addNote(
+    ['lightmanscurrency:coin_gold'],
+    function (t) { return Text.gray(t) },
+    'Worth 100 Silver coins'
+  )
+
+  addNote(
+    ['lightmanscurrency:coin_emerald'],
+    function (t) { return Text.gray(t) },
+    'Worth 100 Gold coins'
   )
 
   addNote(
@@ -190,9 +197,18 @@ ItemEvents.tooltip(function (event) {
       'mekanism:sps_casing',
       'mekanismgenerators:fission_reactor_casing',
       'mekanismgenerators:fusion_reactor_controller',
+      'synota:tech_proof_t4',
     ],
     function (t) { return Text.yellow(t) },
     '⚙ Tier 4 Tech Branch: Quantum & Antimatter (Requires Tier 4: Void & Mastery)'
+  )
+
+  addNote(
+    [
+      'synota:magic_proof_t4',
+    ],
+    function (t) { return Text.lightPurple(t) },
+    '✦ Tier 4 Magic Branch: Gaia & Hephaestus Mastery (Requires Tier 4: Void & Mastery)'
   )
 
   addNote(
@@ -225,5 +241,85 @@ ItemEvents.tooltip(function (event) {
     ],
     function (t) { return Text.green(t) },
     '★ Inspect livestock weight, health & care conditions (Higher weight = richer drops!)'
+  )
+
+  addNote(
+    [
+      'hexerei:mixing_cauldron',
+      'hexerei:book_of_shadows',
+      'hexerei:mahogany_broom',
+      'hexerei:willow_broom',
+      'hexerei:witch_hazel_broom',
+    ],
+    function (t) { return Text.lightPurple(t) },
+    '✦ Tier 1–2 Magic: Hexerei Witchcraft, Herbs & Flying Brooms'
+  )
+
+  addNote(
+    [
+      'ars_elemental:fire_focus',
+      'ars_elemental:water_focus',
+      'ars_elemental:air_focus',
+      'ars_elemental:earth_focus',
+      'ars_elemental:mark_of_mastery',
+      'ars_elemental:caster_bag',
+    ],
+    function (t) { return Text.lightPurple(t) },
+    '✦ Tier 2–4 Magic: Ars Elemental Schools & Archmage Mastery'
+  )
+
+  addNote(
+    [
+      'bloodmagic:altar',
+      'bloodmagic:soulforge',
+      'bloodmagic:alchemytable',
+      'bloodmagic:alchemicalreactionchamber',
+      'bloodmagic:masterritualstone',
+      'bloodmagic:etherealslate',
+      'bloodmagic:ingot_hellforged',
+    ],
+    function (t) { return Text.darkRed(t) },
+    '✦ Tier 3–4 Magic: Blood Magic Altars, Rituals & Demon Will (Feeds Magic IV!)'
+  )
+
+  addNote(
+    [
+      'deep_aether:skyjade',
+      'deep_aether:stratus_ingot',
+      'aether_redux:veridium_ingot',
+    ],
+    function (t) { return Text.gold(t) },
+    '⚔ Tier 2: Deep Aether & Aether Redux — Expanded Sky Realm Metallurgy'
+  )
+
+  addNote(
+    [
+      'deeperdarker:heart_of_the_deep',
+      'deeperdarker:warden_carapace',
+      'deeperdarker:resonarium',
+      'deeperdarker:soul_elytra',
+      'deeperdarker:sculk_transmitter',
+    ],
+    function (t) { return Text.darkAqua(t) },
+    '◆ Tier 3–4 Dimension: The Otherside (Deeper and Darker — Ancient City Portal)'
+  )
+
+  addNote(
+    [
+      'ends_delight:end_stove',
+      'ends_delight:dragon_meat_stew',
+      'ends_delight:grilled_shulker',
+    ],
+    function (t) { return Text.darkPurple(t) },
+    '★ Tier 4 Culinary: End\'s Delight (Supports Hands-On Delight 3D Cooking!)'
+  )
+
+  addNote(
+    [
+      'naturescompass:naturescompass',
+      'explorerscompass:explorerscompass',
+    ],
+    function (t) { return Text.aqua(t) },
+    '◆ Frontier Exploration Tool — Locate Terralith Biomes & Modded Structures'
   )
 })

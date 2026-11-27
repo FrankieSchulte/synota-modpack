@@ -1,0 +1,7 @@
+# Epic Fight Common Config (ScrubNub Synota's Suite — Full-Pack Loot Audit)
+# Disables random Skill Book drops from generic mobs & dungeon chests upstream
+# (pairs cleanly with Agent 3's GLM removal so Combat Manuals stay curated quest/boss/Market rewards).
+
+[loot]
+	skill_book_mob_drop_chance_modifier = -100
+	skill_book_chest_drop_chance_modifier = -100

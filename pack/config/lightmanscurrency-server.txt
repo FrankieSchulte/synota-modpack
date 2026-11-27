@@ -1,0 +1,7 @@
+# Lightman's Currency Server Config (ScrubNub Synota's Suite — Wave 4)
+# All wallets support 100:1 coin exchange; native wallet auto-pickup is disabled so
+# synota_core's Wallet UI Auto Pick-Up ON/OFF toggle cleanly controls coin collection.
+
+[wallet]
+	exchangeAbility=["lightmanscurrency:wallet_leather","lightmanscurrency:wallet_copper","lightmanscurrency:wallet_iron","lightmanscurrency:wallet_gold","lightmanscurrency:wallet_emerald","lightmanscurrency:wallet_diamond","lightmanscurrency:wallet_netherite","lightmanscurrency:wallet_nether_star","lightmanscurrency:wallet_ender_dragon"]
+	pickupAbility=[]

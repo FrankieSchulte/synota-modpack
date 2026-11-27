@@ -70,7 +70,11 @@ hash = "890402afba6d1316b9d17f8b54b47276b8ebaea4c0f67123cc76b47317376dd6"
 
 [[files]]
 file = "config/almostunified/unify.json"
-hash = "bdb5f876fe5cf89f03ac6a6d4b6339a5a221f81c30add0ed0f916c44e319ed8e"
+hash = "dd13074e121e6b8dcd06117424a6023ee167a36fcb2710f2917295210e669bbf"
+
+[[files]]
+file = "config/artifacts/common.json5"
+hash = "110a502ec69c98e6e4af88d6cc84a555a2d379aa1e6d1ee6f373790dfe24825e"
 
 [[files]]
 file = "config/badoptimizations.txt"
@@ -78,7 +82,7 @@ hash = "f99cbc677c171875edacd9cc310af8bc34dbb4a1750ebb1598e2f13090111f06"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "7c0d4352d1aecfb56157351ac4d9ccc1204424edd49454df328463d12c2206f5"
+hash = "7c43ab045ad1cb65dc70930baf276f465eeb920c8d6025a87a2263fa859d7cd6"
 
 [[files]]
 file = "config/domestication-innovation.toml"
@@ -99,6 +103,10 @@ hash = "755253a43d966b49323ed536a09f1519d244da91a97424532f2af4a7a4cbb009"
 [[files]]
 file = "config/entityculling.json"
 hash = "0594e919217679a4c4e270cc72d158b3070e75e2f29828fb749fabab4012352b"
+
+[[files]]
+file = "config/epicfight-common.toml"
+hash = "c4840ca32c6b9690fb5f7dc006ee8007498b33f8334a56ba28608efed8c4724f"
 
 [[files]]
 file = "config/fml.toml"
@@ -157,8 +165,16 @@ file = "config/immediatelyfast.json"
 hash = "f2b7f219198f0a911d04b09f545f2c1256e8d114951443924878dc10963e16aa"
 
 [[files]]
+file = "config/lightmanscurrency-common.txt"
+hash = "f48db0e5ea940fa28b5cdbe0e804f8a3d09df30da6180f40ebf95bb57fe5480d"
+
+[[files]]
+file = "config/lightmanscurrency-server.txt"
+hash = "86c101003675a6c493dd9eec8d8e6c5ff8d0f3b666defcc13eb62e1fcfe87db6"
+
+[[files]]
 file = "config/lightmanscurrency/MasterCoinList.json"
-hash = "83b6a6f843643842ef4a3225aab8ae2be670e46d91fea5c954fa30583f66e22d"
+hash = "aabd2b3b6e80cdc4d0cd1a67ee658b2e51c1bb5260de4025978c14cef2bd3f01"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
@@ -265,6 +281,10 @@ file = "config/sereneseasons/seasons.toml"
 hash = "f4489f4324d37f18aad502b1c7d23e01217d95cdf43c4f121e74ebaa8032625b"
 
 [[files]]
+file = "config/streamsreflowing.properties"
+hash = "94c8f2ddd1290196a759194e6e4be58d284bc8470da7f751d234b25324c128d2"
+
+[[files]]
 file = "config/weatherglass.properties"
 hash = "4b027b6ec98ab9b04c3a8862c2a07e74f8d3c90b04fcdd567a10ac65545e944c"
 
@@ -299,6 +319,10 @@ hash = "ffdaa5169fd092749e2813a819abd5ae5f1a9ba1632de58b846df90e8b2a35f2"
 [[files]]
 file = "defaultconfigs/rsinfinitybooster-server.toml"
 hash = "a19dc81ab3479708df0515464a56df168a3616a37a2a14c9cc6e5d3de68e3e8b"
+
+[[files]]
+file = "defaultconfigs/sophisticatedbackpacks-server.toml"
+hash = "c8411699a848772c7193c8babbcfd291de806fd96eac18f8aca40fdd0d29e5ff"
 
 [[files]]
 file = "kubejs/assets/lightmanscurrency/lang/en_us.json"
@@ -382,11 +406,11 @@ hash = "298d8609f3ba1d5ba0b71150ce7ccc28df7cb4f5d0b71431109f5f70dd41b429"
 
 [[files]]
 file = "kubejs/client_scripts/00_synota_tooltips.js"
-hash = "59253437da6df5be7ebd7324f6bef5637eeba8f373caa0532ca71029a8087a34"
+hash = "0a95e34ec922ef9101537adbabd36dce5b3e964d0b55c882237ad973ac64a5b8"
 
 [[files]]
 file = "kubejs/client_scripts/01_jei_cleanup.js"
-hash = "20ef754401eb38f587de144aea86b404a37a622a2c86c9abea08a0e58e547574"
+hash = "8113aa71cde2412a024566b832ff506db151065cf43a9f5e74313b0783af1e92"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_decrees/bountiful/frontier_guild.json"
@@ -1157,8 +1181,244 @@ file = "kubejs/data/shippingbin/trades/wheat.json"
 hash = "b6f86d72bb7f74326928de2dddd98bf2b3cbae5817e9ea90040a1574f2cad551"
 
 [[files]]
+file = "kubejs/data/skarrier_mobs/forge/biome_modifier/bowlder_biome_modifier.json"
+hash = "ac828fe2e0f9472c0d1004ec1c52a7009861b56f5f1cf3f650bf4af7e2eeb1ed"
+
+[[files]]
+file = "kubejs/data/skarrier_mobs/forge/biome_modifier/breacher_biome_modifier.json"
+hash = "b113fea67c1dc3da0ad4fdee4b54a54092d979fe2135d2b432dfe82617b63448"
+
+[[files]]
+file = "kubejs/data/skarrier_mobs/forge/biome_modifier/colossadon_biome_modifier.json"
+hash = "fa5d8e87639cd4e0500dd0f1f2d552212d9210faa9547916bd19b88baca1d6f8"
+
+[[files]]
+file = "kubejs/data/skarrier_mobs/forge/biome_modifier/dragger_biome_modifier.json"
+hash = "7c88e26898ed1f2ebd27b969d6030263d62043cc32987f7a8645c36104c38a43"
+
+[[files]]
+file = "kubejs/data/skarrier_mobs/forge/biome_modifier/eater_biome_modifier.json"
+hash = "1bb6e91ae5e7a4c70a73f45830021f6e7de0627f192fa6e5711cf4164bce1f08"
+
+[[files]]
+file = "kubejs/data/skarrier_mobs/forge/biome_modifier/freeze_biome_modifier.json"
+hash = "94ba6efbd7ee35938c9b552c06b91a4f3b2c131354d1ef8e1755ab24bf237b28"
+
+[[files]]
+file = "kubejs/data/skarrier_mobs/forge/biome_modifier/frost_biome_modifier.json"
+hash = "80369e84fa9f52d36cc0574df11d9f9487d8b973e62c52d1f5c274bf83bdc3c1"
+
+[[files]]
+file = "kubejs/data/skarrier_mobs/forge/biome_modifier/gadlisk_biome_modifier.json"
+hash = "92353b9b878147cd93e08e69604605d2e7a49212c1cd8f8ca1b1a1bb8695a04f"
+
+[[files]]
+file = "kubejs/data/skarrier_mobs/forge/biome_modifier/glowin_biome_modifier.json"
+hash = "23d44cf71ad05a8b68054a3a829dabecc45b2b48f4c151959ae7381ebf138104"
+
+[[files]]
+file = "kubejs/data/skarrier_mobs/forge/biome_modifier/gorger_biome_modifier.json"
+hash = "84b970044f4800dc6ca42304624ce6afb0a8d823d854efda20991892fca43710"
+
+[[files]]
+file = "kubejs/data/skarrier_mobs/forge/biome_modifier/slither_matriarch_biome_modifier.json"
+hash = "a69c6cc541f4673a9d4d5c242cf690deb4e0200dcc3c82ab823efe8acbbd2594"
+
+[[files]]
+file = "kubejs/data/skarrier_mobs/forge/biome_modifier/slither_spawner_dummy_biome_modifier.json"
+hash = "1a2d8003562b94cbdafed3474e63eeca22b5f19ad2f165a8fd40df2548a986c7"
+
+[[files]]
+file = "kubejs/data/skarrier_mobs/forge/biome_modifier/vicemaw_biome_modifier.json"
+hash = "bc7043d87538902537e4bed19b89271af627ca98af52a39ed5203072111dac0e"
+
+[[files]]
+file = "kubejs/data/skarrier_mobs/forge/biome_modifier/viruleon_biome_modifier.json"
+hash = "1dc2044464a2fdd1ec70a73d18fbe808d3b4ca2c9b3eb0f8b2527db0e2366179"
+
+[[files]]
+file = "kubejs/data/skarrier_mobs/forge/biome_modifier/voidrake_biome_modifier.json"
+hash = "4ca139bcd825e653acfeda0da78fb19a304d517f932d95c9ccfc15704ce883fc"
+
+[[files]]
+file = "kubejs/data/skarrier_mobs/forge/biome_modifier/wretch_biome_modifier.json"
+hash = "f924bf4c096fe7d7b9c3020aab2cc635b355c62b1d23fce65a3fcfc8ddc208a8"
+
+[[files]]
+file = "kubejs/data/skarrier_mobs/forge/biome_modifier/wrought_biome_modifier.json"
+hash = "6100968fc8f89ecfc8f46a78dc1a71a9f13d8fdef5cebebac92dc4eed30d82f6"
+
+[[files]]
+file = "kubejs/data/synota/forge/biome_modifier/bonus_ores_tier_1.json"
+hash = "35a4a183ee2402d083d532888fe11c5a1d5192cacd91c2869f3d7f59d1c6f08b"
+
+[[files]]
+file = "kubejs/data/synota/forge/biome_modifier/bonus_ores_tier_2.json"
+hash = "a70e9c36025c3f8d833267852bf178cefa75bafa72467d853691cf6947d21301"
+
+[[files]]
+file = "kubejs/data/synota/forge/biome_modifier/bonus_ores_tier_3.json"
+hash = "e2a8fd7194338d39920473371435d453b8c382dda87d5cd3d94c0fc2e3dd5c31"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/configured_feature/bonus_diamond_ore.json"
+hash = "c79c29c4166d092a62cc69f78dd037e1b5e432c8ae0537bf744059fb26572cfa"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/configured_feature/bonus_emerald_ore.json"
+hash = "b723376880cc5a16fcf9b91b0432e8f1ad8d821bf92e16090235287c93a8c529"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/configured_feature/bonus_fa_arcane_crystal_ore.json"
+hash = "3d875bf034098269161f41271b1ff902956c24b4b94f857c2e78a45a9b0b7ed9"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/configured_feature/bonus_fa_stella_arcanum_ore.json"
+hash = "27cbbd1f92cab32c6684062461d586f90b9cf4757f061a7354103a9bc98299ef"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/configured_feature/bonus_gold_ore.json"
+hash = "db32c820de79d6ce5f048443f3fd498473dffbe6326863f88b61a2f66e9134c8"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/configured_feature/bonus_iron_ore.json"
+hash = "a1da42162d29299d54f119a09a258a3540cf7be902e3e299152b7d21a0680f8d"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/configured_feature/bonus_lead_ore.json"
+hash = "ae0f42a223cede5409721f3905188d671163eb3c651e27ef1de1ad1601a2e66b"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/configured_feature/bonus_malum_cthonic_gold_ore.json"
+hash = "de5406e4f212053c0b8fa18dce97a5251dea311b941a2c5f0a3f77c348a36198"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/configured_feature/bonus_malum_soulstone_ore.json"
+hash = "071671ec1625646822de1637aa8d718611beb6dab562ced98f11adeb3a3cee9c"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/configured_feature/bonus_nickel_ore.json"
+hash = "22e4c2319adc451062c318bfa2e0d8ea673c6fc654d5ce785d3054ed8b4ddc0d"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/configured_feature/bonus_silver_ore.json"
+hash = "a107fd4c5f2a9b88f9620e5e4f461f98109c6170d09978b68d5cb4fa08fa7b8c"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/configured_feature/bonus_skarrier_invulnerite_ore.json"
+hash = "ba44185ade9ce2892833f46664a2261addaa0364b016daa6572a2b0b63e16259"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/configured_feature/bonus_terramity_dimlite_ore.json"
+hash = "e095d458eefe198a565621fe8d800cf0ec087b0b131b53f9a811b024a85a2755"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/configured_feature/bonus_terramity_gaianite_ore.json"
+hash = "c068847944158be2662019049fe41302710308f914d60ab8c128a6d612da691d"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/configured_feature/bonus_terramity_iridescent_ore.json"
+hash = "4d65b7a2afaf0df3ff81642b46a7c8e09b49c516ba44569310ef93b5546c0a37"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/configured_feature/bonus_terramity_iridium_ore.json"
+hash = "ba9871ee56dca32c48d24f92848fa2d7f7df50d725e660dcc41a8c5b77301320"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/configured_feature/bonus_terramity_sapphire_ore.json"
+hash = "d7c2c475b3b258bd30f043dacf4da6d0f251f479b5b0d7bb82bcd8cdab10543f"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/configured_feature/bonus_terramity_topaz_ore.json"
+hash = "b38225c1ff37d7f1c12f8a65a1396447b9a3524700d571272c8f6a579dfb575d"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/configured_feature/bonus_tin_ore.json"
+hash = "903e29c052bbd82a4c5ededde6602053e11fe53b3242a4a30f965e1ec346f9f5"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/placed_feature/bonus_diamond_ore.json"
+hash = "d604af5d20c99e41ca7d0e2fae80d6dec1507003a23040660ccde21551b96854"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/placed_feature/bonus_emerald_ore.json"
+hash = "64bbcf950c805724a18c143b98b3089dc79d632fbe037ce1d2bfc8aedf07d4a9"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/placed_feature/bonus_fa_arcane_crystal_ore.json"
+hash = "7f603aacdb1ccfc9582bf838f7dbc9139378e1c44ecb3cb5ffb0dee1daffeecc"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/placed_feature/bonus_fa_stella_arcanum_ore.json"
+hash = "27a1161b89c795ff7cc98e440407feba311ba6cba0ae9daf05e27ac2731768db"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/placed_feature/bonus_gold_ore.json"
+hash = "c4759a60da49e553697b5bde64f85e43b15434558b10f5ddc26bfe6609d46e54"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/placed_feature/bonus_iron_ore.json"
+hash = "5a08caf368f3fd854d0185c6acd5d7eaddbdba9d201d9f73ab4481edbd756d45"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/placed_feature/bonus_lead_ore.json"
+hash = "e2f0e41669b8b18e9dbf6be5593502c9e3357b10fdb66600cf1c44cad2f458b2"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/placed_feature/bonus_malum_cthonic_gold_ore.json"
+hash = "db11f4c36ce9c724e5fef5739e4aac2286789404e366ec14b8fc5319180211dd"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/placed_feature/bonus_malum_soulstone_ore.json"
+hash = "26bb0d4ac57625a34d3f98989cffb55377916f5c1fc77f4029d4028e36f95f43"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/placed_feature/bonus_nickel_ore.json"
+hash = "7952229046c42be760a0518273b7eb4959f1a93fd284048e50a33661a7ecd060"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/placed_feature/bonus_silver_ore.json"
+hash = "950463c1ec75add996460d176fafefe84f5d89c055433ce9b01538c297c6fa74"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/placed_feature/bonus_skarrier_invulnerite_ore.json"
+hash = "f279c5d6e9a437a304ec0c7fedd1e2c65ed67b658bc2d22d271e44575cdfaa91"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/placed_feature/bonus_terramity_dimlite_ore.json"
+hash = "b0d352d1398e946d9ae9b8c2d315bfa078639d3ddb9a6d055559322023833f93"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/placed_feature/bonus_terramity_gaianite_ore.json"
+hash = "0092023229b5c065832a6aba407b2619a0de848188d629846586ad240aa95491"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/placed_feature/bonus_terramity_iridescent_ore.json"
+hash = "e6fd2994e9082276b2e63addc2749a30c57ec72d56eca5cb6bc7bc8b10156b31"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/placed_feature/bonus_terramity_iridium_ore.json"
+hash = "3ad859277bdbbb3428ba127e0384a1a4f10d7376e21317cd804b75169eecd574"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/placed_feature/bonus_terramity_sapphire_ore.json"
+hash = "e8159abb7aa4856acdafd77bbc650148c825cd27c233172ff57c555c3a6fb432"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/placed_feature/bonus_terramity_topaz_ore.json"
+hash = "ddd150976cb7775e36025f3336cc7dd4c7e001406ccad07d7c91f8f82defece2"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/placed_feature/bonus_tin_ore.json"
+hash = "87b8a4ae8e4a080b54e2c5424d2da845f17b62915c3797fd5afc60992ee9c68f"
+
+[[files]]
 file = "kubejs/data/terralith/functions/toast.mcfunction"
 hash = "a7bc4778d05953f811ee25e767013580ab48224f29ddffe2d1874d53648c519f"
+
+[[files]]
+file = "kubejs/data/terramity/forge/biome_modifier/uvogre_biome_modifier.json"
+hash = "f5d780c9c68dcdb6047448c8b0e3b21c1ab4beb27519912b65329b8fd116c0b7"
 
 [[files]]
 file = "kubejs/server_scripts/00_stage_constants.js"
@@ -1186,7 +1446,7 @@ hash = "a076499e17159b3b8a0d5fbfeb4882e6795b1cf825741ef7f2e0a04188e8a76b"
 
 [[files]]
 file = "kubejs/server_scripts/03_recipes_and_unification.js"
-hash = "d3af3b538bc7fa19aa432baac26e79d1cf358525c3cf042d3722bc00588c5015"
+hash = "2019fcd767de2b6eef6acfe154a6bc8d7894ba9dc3f308846bbe9e0c9bd8e952"
 
 [[files]]
 file = "kubejs/server_scripts/04_loot_and_bosses.js"
@@ -1202,11 +1462,15 @@ hash = "a80a7748a2287f971ce13539aac37f0d694eba3de205c7e6954c55a0789130dc"
 
 [[files]]
 file = "kubejs/server_scripts/05_compat_boss_anti_cheese.js"
-hash = "1c68cfbb897fcbbda37ef13944b2409a795cdeaa445f929c55fa553f0c41067c"
+hash = "8c868678dc6ec89f8edf2b49bcc2996df35589ff9eb9e3078db534da0b13f8d2"
 
 [[files]]
 file = "kubejs/server_scripts/05_compat_enigmatic_legacy.js"
 hash = "1bb391501bff47b238d34d28f978ef236422a99d4060cd34d5a0703f981c7b71"
+
+[[files]]
+file = "kubejs/server_scripts/05_compat_expansion.js"
+hash = "2052a06e29ea93601fd14fbe07efa640538364ba9c8b4ec78f9134b330afe2be"
 
 [[files]]
 file = "kubejs/server_scripts/05_compat_magic_tier2_3.js"
@@ -1214,7 +1478,7 @@ hash = "2d9af163592d79de389a44ec5bd3995a059b923b04ea07cfcf27c8d80c43ee00"
 
 [[files]]
 file = "kubejs/server_scripts/05_compat_mekanism.js"
-hash = "9f00d715dfd75841fc8987c3d8cc1e0f7cf889c7bf58b2e7c5312842cfa4b3bb"
+hash = "dfbd49d270a2089abf54a464d4fafc1c9103cd1f35aa8077f52197f27227ce80"
 
 [[files]]
 file = "kubejs/server_scripts/05_compat_refined_storage.js"
@@ -1244,6 +1508,11 @@ metafile = true
 [[files]]
 file = "mods/aether-delight.pw.toml"
 hash = "c1e73cda7be31eaa0cb6afbd430eae9ad811e6cbb1091abf09c6bc86f527dc0e"
+metafile = true
+
+[[files]]
+file = "mods/aether-redux.pw.toml"
+hash = "d048f98d10417b021af855c88f294939ea01967aa34ae5f7fb4acab99142388c"
 metafile = true
 
 [[files]]
@@ -1292,6 +1561,11 @@ hash = "5e9edd1fd2395f14a0c8a4acbdbdd61e1047be1f0033deb3140d2ce0d093e9d8"
 metafile = true
 
 [[files]]
+file = "mods/ars-elemental.pw.toml"
+hash = "75f86a754e146de4246da9efa839bab8a0becd9d637567bafd2d02ca813a7f48"
+metafile = true
+
+[[files]]
 file = "mods/ars-nouveau.pw.toml"
 hash = "44505ec6c8d7ac5948b3f192cff3db191b07c4d39d501ce3af916006cda3c5a6"
 metafile = true
@@ -1304,6 +1578,11 @@ metafile = true
 [[files]]
 file = "mods/astages.pw.toml"
 hash = "7b8edb4a1325ec5050fe8b656e871cc1851b1d794fc4a7a0d7c80fd15e0c6811"
+metafile = true
+
+[[files]]
+file = "mods/athena.pw.toml"
+hash = "9638d8a308563842fd989970919a51f37ed1bcc82372bff47fc5a5c2e6de738e"
 metafile = true
 
 [[files]]
@@ -1324,6 +1603,11 @@ metafile = true
 [[files]]
 file = "mods/biome-particle-weather.pw.toml"
 hash = "2c8665cdf5e8fd5d5a38864f2b24ecf8d14b8e757a333a18a0fd4e3021dd2e69"
+metafile = true
+
+[[files]]
+file = "mods/blood-magic.pw.toml"
+hash = "b9db465dc932e15bc8b652bb6b675f4b53abc12367eac2a451fc380008474663"
 metafile = true
 
 [[files]]
@@ -1359,6 +1643,16 @@ metafile = true
 [[files]]
 file = "mods/chat-heads.pw.toml"
 hash = "ebcc4d25891c6fcf456064ca2591b02c0cb4c4f03aee96290f94dfea97d5275c"
+metafile = true
+
+[[files]]
+file = "mods/chipped.pw.toml"
+hash = "71a33fe41bead909b3e95643351ef8015def70d3cb083916469f492f66434b45"
+metafile = true
+
+[[files]]
+file = "mods/choicetheorems-overhauled-village.pw.toml"
+hash = "78bcb2e1589baaa14ecccb6fca39293a5b4ac8d7f6f5a6ee1a6a812e3a5a958c"
 metafile = true
 
 [[files]]
@@ -1432,6 +1726,16 @@ hash = "55d77d596c2d805f28b47ea53725ccaa220d2857177cad3909e48d8c12b2a2cb"
 metafile = true
 
 [[files]]
+file = "mods/deep-aether.pw.toml"
+hash = "90484736d203b7fcc858d6f87425bd333326311aa593c75cc53ffb09529d7472"
+metafile = true
+
+[[files]]
+file = "mods/deeperdarker.pw.toml"
+hash = "e50740a50bdeef70e78fc991fbc8eee9dbb4bacd11f5e7cbf10f4c46cb5fd0aa"
+metafile = true
+
+[[files]]
 file = "mods/default-options.pw.toml"
 hash = "4dd29a42972a5ab03609a0ee76156f005f7a7d3bd332bcdf57b25edd9e1310f9"
 metafile = true
@@ -1454,6 +1758,11 @@ metafile = true
 [[files]]
 file = "mods/domestication-innovation.pw.toml"
 hash = "2aa8e99103e73af719667f2c03ab4380b1febed92cce4724aff8a5ec0e3cafea"
+metafile = true
+
+[[files]]
+file = "mods/dungeon-and-taverns.pw.toml"
+hash = "a1a8bc2e5625917e45cdf2360dfaeff24447b261579e8220d1e4748852c30e48"
 metafile = true
 
 [[files]]
@@ -1492,6 +1801,11 @@ hash = "15802a30f25d18ed9282941ad717a1e231bf72d7f05662dec60a4bd7ac66a905"
 metafile = true
 
 [[files]]
+file = "mods/ends-delight.pw.toml"
+hash = "67f9ba9e62279606317c876fba0fe05750e1e5fd50fcbf1c46ba713049a3f344"
+metafile = true
+
+[[files]]
 file = "mods/enigmatic-legacy.pw.toml"
 hash = "76700218b9a2e6ca8854512ca7c90511c756ae7f76a93fa81518d9d0e81ef084"
 metafile = true
@@ -1509,6 +1823,11 @@ metafile = true
 [[files]]
 file = "mods/expandability.pw.toml"
 hash = "a9c35b5265445218f14be7bce6c01bcaf7f6c3e456e8ef675ae41b3d0298e3a5"
+metafile = true
+
+[[files]]
+file = "mods/explorers-compass.pw.toml"
+hash = "0db85b53cd32bb1d23c33273deaef58bd0f0429a180d171e3f02fe0ab86b0fe2"
 metafile = true
 
 [[files]]
@@ -1572,6 +1891,11 @@ hash = "efda76423b21f9bfab4ad8d0411f0b06a199ab7e3e12ca16dc0586c1828b8f07"
 metafile = true
 
 [[files]]
+file = "mods/ftb-xmod-compat.pw.toml"
+hash = "39e65bf3c47517cdb2f9b4b49c6632dd56db797744faaf8b1a3726b1b95aacb4"
+metafile = true
+
+[[files]]
 file = "mods/geckolib.pw.toml"
 hash = "5d3e048430ab826a34860bbce8ffd3f4088c5740ea6e2099694d66ad4ebcc108"
 metafile = true
@@ -1584,6 +1908,11 @@ metafile = true
 [[files]]
 file = "mods/hands-on-delight.pw.toml"
 hash = "c901a876ea2f74d35be4534691e54906a103f8e34571f68879e716da29754a9e"
+metafile = true
+
+[[files]]
+file = "mods/hexerei.pw.toml"
+hash = "79bfdf5bd4e7cc009b4ae84ab27b1f358bf2da1aa8f30102e77e1aae66aed688"
 metafile = true
 
 [[files]]
@@ -1762,6 +2091,11 @@ hash = "16af2b02b6d53fef2a350842a1cfec27885d7f7aa4810e6c0838a11d85418fa1"
 metafile = true
 
 [[files]]
+file = "mods/natures-compass.pw.toml"
+hash = "937c7ae4c8274ee0717546a2ca736099b1640a178b8f06027f62ca310517e413"
+metafile = true
+
+[[files]]
 file = "mods/noisiumed.pw.toml"
 hash = "0f29aae51e0838cc4c20b73bcb4f097834d1e76ab429175935f4c2108e347859"
 metafile = true
@@ -1872,6 +2206,11 @@ hash = "fa3c0a19b839ec89df408368ae4886ffa36179c1973335ce7cd4654f2fa842ca"
 metafile = true
 
 [[files]]
+file = "mods/resourceful-lib.pw.toml"
+hash = "ef0264b7d819848f72ab2f34643306187e712965a8246e1f733e1bd39d8fd681"
+metafile = true
+
+[[files]]
 file = "mods/rhino.pw.toml"
 hash = "ca4411ac6d8a9a892948bb63cd0ba52ae5523ca5e257632d6ae8c933b660c5ee"
 metafile = true
@@ -1889,6 +2228,11 @@ metafile = true
 [[files]]
 file = "mods/searchables.pw.toml"
 hash = "a84f8e46ba2d693bfbdec682ca66213e2e0783395c9af34f8b22d460d3952a4c"
+metafile = true
+
+[[files]]
+file = "mods/selene.pw.toml"
+hash = "7f073e56ebad4ad34119c1502b62f9e70526bbe6e8a8550a6bffdaebcda45aa1"
 metafile = true
 
 [[files]]
@@ -1967,6 +2311,16 @@ hash = "e55a2c810db11022efc092ab7f2215e23145ee8d2a0bddc60980f9fd04f80d6c"
 metafile = true
 
 [[files]]
+file = "mods/structure-essentials-forge-fabric.pw.toml"
+hash = "021977e176fc928586c7dd6793b788be01a524e7d8547226d30d9ec9c5fb454a"
+metafile = true
+
+[[files]]
+file = "mods/supplementaries.pw.toml"
+hash = "b686aa66797d05d76a8669099eb24a90630c32af39012ee50b86f1942b797eb9"
+metafile = true
+
+[[files]]
 file = "mods/synota_core-1.0.0.jar"
 hash = "44ee7bfcd2dbbb4541b0069727ba24cbf37e262b467d8e3640ef9930bd9097cd"
 
@@ -1977,6 +2331,11 @@ hash = "24014ddacc2249276b9a2263577d78435d49dd71d8a2079cb74abc829a0ee25a"
 [[files]]
 file = "mods/tectonic.pw.toml"
 hash = "a01449c29314bff0ad2047911d8253641801e01997709f53fa5b3f52954232a3"
+metafile = true
+
+[[files]]
+file = "mods/terrablender.pw.toml"
+hash = "fde3d3b1607636100e382dce1bba80ab4608ebfa1ef888a37b86bc8c7dcbafe5"
 metafile = true
 
 [[files]]
@@ -2052,6 +2411,11 @@ metafile = true
 [[files]]
 file = "mods/yungs-better-dungeons.pw.toml"
 hash = "31fca121c5b55c624ed203937c8f9b4d13cfe32f80bb85405aa4c65238378b15"
+metafile = true
+
+[[files]]
+file = "mods/yungs-better-end-island.pw.toml"
+hash = "24876f77eefbda53cbeb1b3261dadd63e37f46389d184380e1e3f1f04d1f93f3"
 metafile = true
 
 [[files]]
