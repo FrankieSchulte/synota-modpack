@@ -22,7 +22,7 @@ hash = "442ad165eb510f59b75a2b2a4e628c9e955e8174d06a44462b117bad65744632"
 
 [[files]]
 file = "config/badoptimizations.txt"
-hash = "dfcf582a5e1ad4f039950aded7455fea58243287f309fa433032f2e359fa6a84"
+hash = "f99cbc677c171875edacd9cc310af8bc34dbb4a1750ebb1598e2f13090111f06"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
@@ -42,7 +42,7 @@ hash = "494bc5424a31473c2ed4a6c4d4f8a140b15db5583d146678884334bb36807c7a"
 
 [[files]]
 file = "config/enigmaticlegacy-common.omniconf"
-hash = "22389f877ddca42eb96c2df440cde498e2bb2de09d73256654d9b3f54aada13a"
+hash = "755253a43d966b49323ed536a09f1519d244da91a97424532f2af4a7a4cbb009"
 
 [[files]]
 file = "config/entityculling.json"
@@ -50,11 +50,11 @@ hash = "9ad6eb981ad5309e7f96cdf9f8b4991a9ec1c4c9b0e509189f07923723a98c7e"
 
 [[files]]
 file = "config/fml.toml"
-hash = "febe993d742bbbf9e49f2c4b3dfb8f01ce6527ffdd298ef007dfe66cfea69a96"
+hash = "95d11f747f7c72c6a94f2bbd9184598868a6221e5d7e5ec142c0cd06bbee54f3"
 
 [[files]]
 file = "config/forbidden_arcanus-common.toml"
-hash = "180e9e4a3fb41607e96cf1bd06b1851257cba653f4737141116dbb1c5b521dd9"
+hash = "0793c1a2b6122756e880678f2254b1f24e4b2a9f00613bfab0d1c09ec25b3617"
 
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
@@ -86,15 +86,15 @@ hash = "c393bce6e4524688e6197b0da886964e5f8313741b43417180dccc312fa72943"
 
 [[files]]
 file = "config/handson_delight.properties"
-hash = "b43323fe6cbca43f05076f90a10fbe60db031b79841634337ee5de5877cb02ad"
+hash = "ecd9a3a754f259810d64a6aed7a12ad29766cdaa2936b8ee27bed22db98d16d5"
 
 [[files]]
 file = "config/hostilenetworks.cfg"
-hash = "02c79e863e1647615a76cf6b747cf928d4a5abcdc55d31d167f4b9b68bba1ac0"
+hash = "1447c18eb104669d0a65ea65271f89c29252f2889cf232e7820494426a806244"
 
 [[files]]
 file = "config/immediatelyfast.json"
-hash = "36dccf749d39bc9d70f4d7ad8819afb9b6d110265bec6ce887d7b497395fe50e"
+hash = "f2b7f219198f0a911d04b09f545f2c1256e8d114951443924878dc10963e16aa"
 
 [[files]]
 file = "config/lightmanscurrency/MasterCoinList.json"
@@ -102,7 +102,7 @@ hash = "83b6a6f843643842ef4a3225aab8ae2be670e46d91fea5c954fa30583f66e22d"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
-hash = "5f2dfe22eb2a2f4e5378f7d657cd9fd3be155d4acdd441c6574363e31c6d8227"
+hash = "4f20caa35087e1f0b6b85c51ba0475080a53bd9994f9a0b5e9ddcbee5b81a9bc"
 
 [[files]]
 file = "config/nyfsspiders-common.toml"
@@ -110,7 +110,7 @@ hash = "4a5c6ebcee81070c2e8794ce20416b11c8543c3c764bbefeb60030f7b14285bf"
 
 [[files]]
 file = "config/oculus.properties"
-hash = "99196a126f8a97746eacd0a341fe37ca288bbec0f1e0e3ae725c328ccb35411c"
+hash = "62b225eb0f3cff15672b94fd4252aec862f054371aa382b6c7b410d6b9e5348a"
 
 [[files]]
 file = "config/puffish_skills/categories/combat/category.json"
@@ -198,11 +198,11 @@ hash = "a0c5d83e4bb04247ac3dc271b51549ede9df73451135f73f3c878ee6ed55012d"
 
 [[files]]
 file = "config/sereneseasons/fertility.toml"
-hash = "b7806e4cfa3d3b24406d09e4fe0f0d3a53bf59334512a76135a82d081def40ae"
+hash = "20d67bfad02733825b7b0655d2fbc341921e897f67c749f582fc9c21c047caf6"
 
 [[files]]
 file = "config/sereneseasons/seasons.toml"
-hash = "e38c10258ae0f881d04eee8562289b2e51e93c438c51129a4efcb3793402817a"
+hash = "6ab95806c192f12cd95d0ddfa252bcef04686a204aab0d53319936c1f575298c"
 
 [[files]]
 file = "defaultconfigs/aether-server.toml"
