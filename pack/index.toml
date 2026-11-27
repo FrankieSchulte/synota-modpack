@@ -41,6 +41,10 @@ file = "config/entityculling.json"
 hash = "af9e425bc300fb75098e80b6f20793bc52d0d919212dbfa92c830a2a90b6b837"
 
 [[files]]
+file = "config/fml.toml"
+hash = "febe993d742bbbf9e49f2c4b3dfb8f01ce6527ffdd298ef007dfe66cfea69a96"
+
+[[files]]
 file = "config/forbidden_arcanus-common.toml"
 hash = "0793c1a2b6122756e880678f2254b1f24e4b2a9f00613bfab0d1c09ec25b3617"
 
@@ -82,7 +86,7 @@ hash = "46671fd920812f178c3776041f17a87b03194b14f4cfe0d6bb7603e91d983f08"
 
 [[files]]
 file = "config/oculus.properties"
-hash = "64f9a3a7dd506054efa00cf88cf45423abd927fe7e4a47b6d2760b20820602de"
+hash = "62393aee52048fd33ddabb7b2b2e4567a74650e1d72128646b56a7eac70fe94a"
 
 [[files]]
 file = "config/puffish_skills/categories/combat/category.json"

@@ -1,0 +1,17 @@
+# Forge FML Configuration (ScrubNub Synota's Suite)
+# Disables Forge's flaky early OpenGL loading window (`fmlearlydisplay`), preventing
+# macOS / iGPU font-init popups and `SimpleBufferBuilder: Already building` crashes.
+earlyWindowControl = false
+earlyWindowWidth = 1024
+earlyWindowHeight = 768
+earlyWindowFBScale = 1
+earlyWindowMaximized = false
+earlyWindowProvider = "fmlearlywindow"
+earlyWindowSkipGLVersions = []
+earlyWindowLogHelpMessage = false
+earlyWindowSquir = false
+earlyWindowShowCPU = false
+defaultConfigPath = "defaultconfigs"
+disableOptimizedDFU = true
+versionCheck = false
+maxThreads = -1
