@@ -1,0 +1,13 @@
+{
+  "attribute": "shippingbin:gem_sell_multiplier",
+  "input": {
+    "count": 16,
+    "ingredient": {
+      "item": "aether:ambrosium_shard"
+    }
+  },
+  "output": {
+    "item": "lightmanscurrency:coin_iron",
+    "count": 8
+  }
+}

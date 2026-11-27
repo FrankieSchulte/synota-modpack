@@ -1,0 +1,167 @@
+{
+  "replace": true,
+  "content": {
+    "t3_obj_enderium": {
+      "type": "item",
+      "content": "thermal:enderium_ingot",
+      "amount": {
+        "min": 3,
+        "max": 10
+      },
+      "unitWorth": 20000
+    },
+    "t3_obj_cobalt": {
+      "type": "item",
+      "content": "tconstruct:cobalt_ingot",
+      "amount": {
+        "min": 8,
+        "max": 24
+      },
+      "unitWorth": 6000
+    },
+    "t3_obj_manyullyn": {
+      "type": "item",
+      "content": "tconstruct:manyullyn_ingot",
+      "amount": {
+        "min": 3,
+        "max": 10
+      },
+      "unitWorth": 23000
+    },
+    "t3_obj_dark_steel": {
+      "type": "item",
+      "content": "enderio:dark_steel_ingot",
+      "amount": {
+        "min": 6,
+        "max": 18
+      },
+      "unitWorth": 10000
+    },
+    "t3_obj_vibrant_alloy": {
+      "type": "item",
+      "content": "enderio:vibrant_alloy_ingot",
+      "amount": {
+        "min": 4,
+        "max": 12
+      },
+      "unitWorth": 16000
+    },
+    "t3_obj_pink_slime_ingot": {
+      "type": "item",
+      "content": "industrialforegoing:pink_slime_ingot",
+      "amount": {
+        "min": 2,
+        "max": 8
+      },
+      "unitWorth": 20000
+    },
+    "t3_obj_advanced_processor": {
+      "type": "item",
+      "content": "refinedstorage:advanced_processor",
+      "amount": {
+        "min": 2,
+        "max": 8
+      },
+      "unitWorth": 26000
+    },
+    "t3_obj_iesnium": {
+      "type": "item",
+      "content": "occultism:iesnium_ingot",
+      "amount": {
+        "min": 2,
+        "max": 8
+      },
+      "unitWorth": 26000
+    },
+    "t3_obj_soul_stained_steel": {
+      "type": "item",
+      "content": "malum:soul_stained_steel_ingot",
+      "amount": {
+        "min": 6,
+        "max": 16
+      },
+      "unitWorth": 13500
+    },
+    "t3_obj_elementium": {
+      "type": "item",
+      "content": "botania:elementium_ingot",
+      "amount": {
+        "min": 4,
+        "max": 12
+      },
+      "unitWorth": 20000
+    },
+    "t3_obj_arcane_crystal": {
+      "type": "item",
+      "content": "forbidden_arcanus:arcane_crystal",
+      "amount": {
+        "min": 4,
+        "max": 14
+      },
+      "unitWorth": 17000
+    },
+    "t3_obj_deorum": {
+      "type": "item",
+      "content": "forbidden_arcanus:deorum_ingot",
+      "amount": {
+        "min": 4,
+        "max": 12
+      },
+      "unitWorth": 17000
+    },
+    "t3_obj_epic_ink": {
+      "type": "item",
+      "content": "irons_spellbooks:epic_ink",
+      "amount": {
+        "min": 2,
+        "max": 6
+      },
+      "unitWorth": 38000
+    },
+    "t3_obj_crimson_stroganoff": {
+      "type": "item",
+      "content": "mynethersdelight:crimson_stroganoff",
+      "amount": {
+        "min": 6,
+        "max": 16
+      },
+      "unitWorth": 6800
+    },
+    "t3_obj_fried_hoglin_chop": {
+      "type": "item",
+      "content": "mynethersdelight:fried_hoglin_chop",
+      "amount": {
+        "min": 6,
+        "max": 16
+      },
+      "unitWorth": 6000
+    },
+    "t3_obj_hunt_blaze": {
+      "type": "entity",
+      "content": "minecraft:blaze",
+      "amount": {
+        "min": 8,
+        "max": 18
+      },
+      "unitWorth": 5500
+    },
+    "t3_obj_hunt_wither_skeleton": {
+      "type": "entity",
+      "content": "minecraft:wither_skeleton",
+      "amount": {
+        "min": 6,
+        "max": 16
+      },
+      "unitWorth": 7500
+    },
+    "t3_obj_hunt_ghast": {
+      "type": "entity",
+      "content": "minecraft:ghast",
+      "amount": {
+        "min": 4,
+        "max": 10
+      },
+      "unitWorth": 10000
+    }
+  }
+}

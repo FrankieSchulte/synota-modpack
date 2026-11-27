@@ -1,0 +1,48 @@
+{
+  "replace": true,
+  "content": {
+    "t2_rew_silver_pouch": {
+      "type": "item",
+      "content": "lightmanscurrency:coin_iron",
+      "amount": {
+        "min": 10,
+        "max": 40
+      },
+      "unitWorth": 1000,
+      "weightMult": 2.2
+    },
+    "t2_rew_aether_feast": {
+      "type": "item",
+      "rarity": "UNCOMMON",
+      "content": "aetherdelight:quail_stew",
+      "amount": {
+        "min": 4,
+        "max": 8
+      },
+      "unitWorth": 1800,
+      "weightMult": 0.55
+    },
+    "t2_rew_decree": {
+      "type": "item",
+      "rarity": "UNCOMMON",
+      "content": "bountiful:decree",
+      "amount": {
+        "min": 1,
+        "max": 1
+      },
+      "unitWorth": 10000,
+      "weightMult": 0.25
+    },
+    "t2_rew_skill_tome": {
+      "type": "item",
+      "rarity": "EPIC",
+      "content": "synota:skill_tome_minor",
+      "amount": {
+        "min": 1,
+        "max": 1
+      },
+      "unitWorth": 30000,
+      "weightMult": 0.14
+    }
+  }
+}

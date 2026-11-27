@@ -1,0 +1,13 @@
+{
+  "attribute": "shippingbin:sell_multiplier",
+  "input": {
+    "count": 16,
+    "ingredient": {
+      "item": "industrialforegoing:plastic"
+    }
+  },
+  "output": {
+    "item": "lightmanscurrency:coin_iron",
+    "count": 8
+  }
+}

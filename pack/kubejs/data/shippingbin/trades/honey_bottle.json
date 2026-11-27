@@ -1,0 +1,13 @@
+{
+  "attribute": "shippingbin:crop_sell_multiplier",
+  "input": {
+    "count": 4,
+    "ingredient": {
+      "item": "minecraft:honey_bottle"
+    }
+  },
+  "output": {
+    "item": "lightmanscurrency:coin_copper",
+    "count": 40
+  }
+}

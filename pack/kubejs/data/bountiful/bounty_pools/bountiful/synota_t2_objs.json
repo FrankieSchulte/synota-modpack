@@ -1,0 +1,158 @@
+{
+  "replace": true,
+  "content": {
+    "t2_obj_invar": {
+      "type": "item",
+      "content": "thermal:invar_ingot",
+      "amount": {
+        "min": 6,
+        "max": 18
+      },
+      "unitWorth": 1700
+    },
+    "t2_obj_electrum": {
+      "type": "item",
+      "content": "thermal:electrum_ingot",
+      "amount": {
+        "min": 6,
+        "max": 16
+      },
+      "unitWorth": 2000
+    },
+    "t2_obj_signalum": {
+      "type": "item",
+      "content": "thermal:signalum_ingot",
+      "amount": {
+        "min": 4,
+        "max": 12
+      },
+      "unitWorth": 3200
+    },
+    "t2_obj_lumium": {
+      "type": "item",
+      "content": "thermal:lumium_ingot",
+      "amount": {
+        "min": 4,
+        "max": 12
+      },
+      "unitWorth": 3800
+    },
+    "t2_obj_ambrosium": {
+      "type": "item",
+      "content": "aether:ambrosium_shard",
+      "amount": {
+        "min": 12,
+        "max": 36
+      },
+      "unitWorth": 700
+    },
+    "t2_obj_zanite": {
+      "type": "item",
+      "content": "aether:zanite_gemstone",
+      "amount": {
+        "min": 6,
+        "max": 18
+      },
+      "unitWorth": 2000
+    },
+    "t2_obj_gravitite": {
+      "type": "item",
+      "content": "aether:enchanted_gravitite",
+      "amount": {
+        "min": 2,
+        "max": 6
+      },
+      "unitWorth": 9500
+    },
+    "t2_obj_quail_stew": {
+      "type": "item",
+      "content": "aetherdelight:quail_stew",
+      "amount": {
+        "min": 4,
+        "max": 12
+      },
+      "unitWorth": 2000
+    },
+    "t2_obj_goldenleaf_salad": {
+      "type": "item",
+      "content": "aetherdelight:goldenleaf_salad",
+      "amount": {
+        "min": 4,
+        "max": 12
+      },
+      "unitWorth": 2000
+    },
+    "t2_obj_manasteel": {
+      "type": "item",
+      "content": "botania:manasteel_ingot",
+      "amount": {
+        "min": 6,
+        "max": 18
+      },
+      "unitWorth": 1700
+    },
+    "t2_obj_mana_pearl": {
+      "type": "item",
+      "content": "botania:mana_pearl",
+      "amount": {
+        "min": 3,
+        "max": 10
+      },
+      "unitWorth": 4500
+    },
+    "t2_obj_mana_diamond": {
+      "type": "item",
+      "content": "botania:mana_diamond",
+      "amount": {
+        "min": 2,
+        "max": 8
+      },
+      "unitWorth": 6000
+    },
+    "t2_obj_uncommon_ink": {
+      "type": "item",
+      "content": "irons_spellbooks:uncommon_ink",
+      "amount": {
+        "min": 4,
+        "max": 12
+      },
+      "unitWorth": 2600
+    },
+    "t2_obj_rare_ink": {
+      "type": "item",
+      "content": "irons_spellbooks:rare_ink",
+      "amount": {
+        "min": 2,
+        "max": 5
+      },
+      "unitWorth": 10000
+    },
+    "t2_obj_hunt_zephyr": {
+      "type": "entity",
+      "content": "aether:zephyr",
+      "amount": {
+        "min": 4,
+        "max": 10
+      },
+      "unitWorth": 2200
+    },
+    "t2_obj_hunt_cockatrice": {
+      "type": "entity",
+      "content": "aether:cockatrice",
+      "amount": {
+        "min": 5,
+        "max": 12
+      },
+      "unitWorth": 1800
+    },
+    "t2_obj_hunt_sentry": {
+      "type": "entity",
+      "content": "aether:sentry",
+      "amount": {
+        "min": 6,
+        "max": 14
+      },
+      "unitWorth": 1600
+    }
+  }
+}

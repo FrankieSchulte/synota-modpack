@@ -1,0 +1,13 @@
+{
+  "attribute": "shippingbin:gem_sell_multiplier",
+  "input": {
+    "count": 1,
+    "ingredient": {
+      "item": "minecraft:netherite_block"
+    }
+  },
+  "output": {
+    "item": "lightmanscurrency:coin_gold",
+    "count": 16
+  }
+}

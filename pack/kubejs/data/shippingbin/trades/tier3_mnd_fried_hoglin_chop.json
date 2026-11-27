@@ -1,0 +1,13 @@
+{
+  "attribute": "shippingbin:meat_sell_multiplier",
+  "input": {
+    "count": 4,
+    "ingredient": {
+      "item": "mynethersdelight:fried_hoglin_chop"
+    }
+  },
+  "output": {
+    "item": "lightmanscurrency:coin_iron",
+    "count": 18
+  }
+}
