@@ -1,17 +1,29 @@
-# Forge FML Configuration (ScrubNub Synota's Suite)
-# Disables Forge's flaky early OpenGL loading window (`fmlearlydisplay`), preventing
-# macOS / iGPU font-init popups and `SimpleBufferBuilder: Already building` crashes.
-earlyWindowControl = false
-earlyWindowWidth = 1024
+#Early window height
 earlyWindowHeight = 768
-earlyWindowFBScale = 1
-earlyWindowMaximized = false
-earlyWindowProvider = "fmlearlywindow"
-earlyWindowSkipGLVersions = []
-earlyWindowLogHelpMessage = false
-earlyWindowSquir = false
-earlyWindowShowCPU = false
-defaultConfigPath = "defaultconfigs"
-disableOptimizedDFU = true
+#Enable forge global version checking
 versionCheck = false
+#Should we control the window. Disabling this disables new GL features and can be bad for mods that rely on them.
+earlyWindowControl = false
+#Early window framebuffer scale
+earlyWindowFBScale = 1
+#Early window width
+earlyWindowWidth = 1024
+#Early window provider
+earlyWindowProvider = "fmlearlywindow"
+#Early window starts maximized
+earlyWindowMaximized = false
+#Skip specific GL versions, may help with buggy graphics card drivers
+earlyWindowSkipGLVersions = []
+#Default config path for servers
+defaultConfigPath = "defaultconfigs"
+#Disables Optimized DFU client-side - already disabled on servers
+disableOptimizedDFU = true
+#Whether to log a help message on first attempt, to aid troubleshooting. This setting should automatically disable itself after a successful launch
+earlyWindowLogHelpMessage = false
+#Squir?
+earlyWindowSquir = false
+#Max threads for early initialization parallelism,  -1 is based on processor count
 maxThreads = -1
+#Whether to show CPU usage stats in early window
+earlyWindowShowCPU = false
+

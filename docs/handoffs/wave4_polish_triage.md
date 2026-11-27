@@ -93,10 +93,8 @@
      - `lightmanscurrency:coin_gold` (Gold): **`Worth 100 Silver coins`**
      - `lightmanscurrency:coin_emerald` (Platinum): **`Worth 100 Gold coins`**
      - `lightmanscurrency:coin_copper` (Copper): *(base coin — no conversion tooltip needed!)*
-3. **Pin `Inventory Tabs` Keybinds (`pack/config/defaultoptions/keybindings.txt`):**
-   - Verified directly from `inventorytabs-forge-1.20.1-0.10.1.jar`:
-     - `key_inventorytabs.key.next_tab:key.keyboard.unknown` *(clears `Tab` conflict vs Vanilla `List Players`; clicking tabs directly works cleanly — or pin to an unused key if preferred, ensuring 0 red Conflicts entries!)*
-     - `key_inventorytabs.key.disable_tabs:key.keyboard.unknown`
+3. **Verify Keybinds (`pack/config/defaultoptions/keybindings.txt`):**
+   - *(Note: `inventory-tabs-forge` `0.10.1` was removed in a Wave 3 hotfix because its `TabProviderRegistry.init` calls `EntityType.create(new FakeLevel())` with no `try/catch`, crashing on `Bosses of Mass Destruction`'s `ObsidilithEntity` and freezing world join on `Joining world...`.)* Verify `keybindings.txt` has 0 remaining conflicts.
 4. **Verify Phase 4 Recipes:** Cross-check `tech_proof_t4`, `magic_proof_t4`, and `convergence_catalyst` in `03_recipes_and_unification.js` against Agent 2's `tier_4_void_mastery.snbt` & `tier_5_magitech_convergence.snbt`.
 
 ---
@@ -118,10 +116,12 @@
      - `magic_proof_t4` (*Archmage Astral Seal (Tier IV)*)
      - `void_guardian_trophy` (*Void Guardian Trophy*)
      - `apex_guild_trophy` (*Frontier Guild Hall of Fame Trophy*)
-3. **Update Weather Glass & Entity Culling for Mekanism (`from_mod_integration.md` §15B):**
-   - Add **`mekanism,mekanismgenerators`** to `glass_mods_auto` in `pack/config/weatherglass.properties` (`structural_glass`, `reactor_glass`).
+3. **Update Weather Glass, Better Clouds & Entity Culling (`from_mod_integration.md` §15B + Wave 3 Playtest):**
+   - Add **`mekanism,mekanismgenerators,naturalist`** to `glass_mods_auto` in `pack/config/weatherglass.properties` (`structural_glass`, `reactor_glass`, and Naturalist's detected glass blocks — silences all 3 remaining Wave 3 Weather Glass prompts!).
+   - Create `pack/config/better_cloud.toml` with **`usePersistentBuffers = false`** and **`gpuIncompatibleMessageEnabled = false`** (fixes Better Clouds' macOS OpenGL 4.1 GPU warning & raw `betterclouds.message.disable` chat line!).
    - Add Mekanism multiblock tile entities (`mekanism:digital_miner`, `mekanism:sps_casing`, `mekanismgenerators:fission_reactor_casing`, `mekanismgenerators:fusion_reactor_controller`, `mekanismgenerators:turbine_casing`) to `blockEntityWhitelist` in `pack/config/entityculling.json`.
-   - Keep all 5 stability hotfixes intact (`badoptimizations.txt` has `enable_entity_flag_caching: false`, `enable_sky_angle_caching_in_worldrenderer: false`, `enable_sky_color_caching: false` — do NOT re-enable any of those three!).
+   - Keep all 5 stability hotfixes intact (`badoptimizations.txt` must keep `enable_entity_flag_caching: false`, `enable_sky_angle_caching_in_worldrenderer: false`, `enable_sky_color_caching: false` — do NOT re-enable any of those three!).
+   - *(Note: `inventory-tabs-forge` `0.10.1` was removed in a Wave 3 hotfix due to an unguarded `EntityType.create(new FakeLevel())` crash with `Bosses of Mass Destruction`'s `ObsidilithEntity` that froze world join on `Joining world...`.)*
 
 ---
 
