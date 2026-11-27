@@ -1,0 +1,7 @@
+# Gradle / ForgeGradle build and run artifacts
+.gradle/
+build/
+run/
+logs/
+__pycache__/
+*.pyc

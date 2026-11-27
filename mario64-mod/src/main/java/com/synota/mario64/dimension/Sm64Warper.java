@@ -1,0 +1,186 @@
+package com.synota.mario64.dimension;
+
+import com.synota.mario64.network.Sm64Network;
+import com.synota.mario64.network.Sm64TransitionPacket;
+import com.synota.mario64.network.SyncSm64HudPacket;
+import com.synota.mario64.registry.ModSounds;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+
+/**
+ * Handles all seamless warping between the Overworld and the Mushroom Kingdom zones,
+ * preserving exact player Overworld return coordinates in persistent NBT!
+ */
+public final class Sm64Warper {
+    public static final String RETURN_TAG_KEY = "mario64_return";
+    private static final Map<UUID, Long> WARP_COOLDOWNS = new HashMap<>();
+
+    private Sm64Warper() {}
+
+    public static boolean canWarpNow(ServerPlayer player) {
+        long now = System.currentTimeMillis();
+        long last = WARP_COOLDOWNS.getOrDefault(player.getUUID(), 0L);
+        return (now - last) >= 1500L;
+    }
+
+    private static void markWarped(ServerPlayer player) {
+        WARP_COOLDOWNS.put(player.getUUID(), System.currentTimeMillis());
+    }
+
+    public static void saveReturnLocationIfOutside(ServerPlayer player) {
+        if (Sm64Dimension.isMushroomKingdom(player.level())) {
+            return;
+        }
+        CompoundTag ret = new CompoundTag();
+        ret.putString("dim", player.level().dimension().location().toString());
+        ret.putDouble("x", player.getX());
+        ret.putDouble("y", player.getY() + 0.25);
+        ret.putDouble("z", player.getZ());
+        ret.putFloat("yaw", player.getYRot());
+        ret.putFloat("pitch", player.getXRot());
+        player.getPersistentData().put(RETURN_TAG_KEY, ret);
+    }
+
+    public static boolean warpToZone(ServerPlayer player, Sm64Dimension.Zone zone, byte transitionType) {
+        return warpToCoords(player, zone.spawnPos, zone.spawnYaw, 0.0f, transitionType, zone.displayName);
+    }
+
+    public static boolean warpToCourtyardFrontSteps(ServerPlayer player) {
+        return warpToCoords(
+                player,
+                Sm64Dimension.COURTYARD_FRONT_STEPS,
+                Sm64Dimension.COURTYARD_FRONT_STEPS_YAW,
+                0.0f,
+                Sm64TransitionPacket.DOOR_FADE,
+                Sm64Dimension.Zone.COURTYARD.displayName
+        );
+    }
+
+    public static boolean warpToLobbyNearPainting(ServerPlayer player, byte transitionType) {
+        return warpToCoords(
+                player,
+                Sm64Dimension.LOBBY_NEAR_PAINTING,
+                Sm64Dimension.LOBBY_NEAR_PAINTING_YAW,
+                0.0f,
+                transitionType,
+                Sm64Dimension.Zone.LOBBY.displayName
+        );
+    }
+
+    private static boolean warpToCoords(
+            ServerPlayer player,
+            Vec3 dest,
+            float yaw,
+            float pitch,
+            byte transitionType,
+            String subtitle
+    ) {
+        MinecraftServer server = player.getServer();
+        if (server == null) {
+            return false;
+        }
+        ServerLevel mkLevel = server.getLevel(Sm64Dimension.MUSHROOM_KINGDOM);
+        if (mkLevel == null) {
+            player.sendSystemMessage(Component.literal("Mushroom Kingdom dimension is not loaded!").withStyle(ChatFormatting.RED));
+            return false;
+        }
+
+        saveReturnLocationIfOutside(player);
+        Sm64StructurePlacer.ensurePlaced(mkLevel);
+        markWarped(player);
+
+        // Send screen wipe before warp so the transition covers chunk rendering seamlessly!
+        Sm64Network.sendToPlayer(player, new Sm64TransitionPacket(transitionType, subtitle));
+
+        player.stopRiding();
+        player.setDeltaMovement(Vec3.ZERO);
+        player.resetFallDistance();
+        player.teleportTo(mkLevel, dest.x, dest.y, dest.z, yaw, pitch);
+        player.setDeltaMovement(Vec3.ZERO);
+        player.hurtMarked = true;
+
+        SoundEvent sound = switch (transitionType) {
+            case Sm64TransitionPacket.PAINTING_SPLASH -> ModSounds.PAINTING_SPLASH.get();
+            case Sm64TransitionPacket.DOOR_FADE -> ModSounds.STAR_DOOR_CHIME.get();
+            default -> ModSounds.PIPE_WARP.get();
+        };
+        mkLevel.playSound(null, player.blockPosition(), sound, SoundSource.PLAYERS, 0.95f, 1.0f);
+        syncHudToPlayer(player, mkLevel);
+        return true;
+    }
+
+    public static boolean warpBackToOverworld(ServerPlayer player) {
+        MinecraftServer server = player.getServer();
+        if (server == null) {
+            return false;
+        }
+        markWarped(player);
+        Sm64Network.sendToPlayer(player, new Sm64TransitionPacket(Sm64TransitionPacket.PIPE_CIRCLE, "Returning Home..."));
+
+        ServerLevel targetLevel = server.overworld();
+        BlockPos fallback = targetLevel.getSharedSpawnPos();
+        double x = fallback.getX() + 0.5;
+        double y = fallback.getY() + 1.0;
+        double z = fallback.getZ() + 0.5;
+        float yaw = 0.0f;
+        float pitch = 0.0f;
+
+        CompoundTag persistent = player.getPersistentData();
+        if (persistent.contains(RETURN_TAG_KEY)) {
+            CompoundTag ret = persistent.getCompound(RETURN_TAG_KEY);
+            ResourceLocation dimId = ResourceLocation.tryParse(ret.getString("dim"));
+            if (dimId != null) {
+                ResourceKey<Level> key = ResourceKey.create(Registries.DIMENSION, dimId);
+                ServerLevel saved = server.getLevel(key);
+                if (saved != null && !Sm64Dimension.isMushroomKingdom(saved)) {
+                    targetLevel = saved;
+                    x = ret.getDouble("x");
+                    y = ret.getDouble("y");
+                    z = ret.getDouble("z");
+                    yaw = ret.getFloat("yaw");
+                    pitch = ret.getFloat("pitch");
+                }
+            }
+        }
+
+        player.stopRiding();
+        player.setDeltaMovement(Vec3.ZERO);
+        player.resetFallDistance();
+        player.teleportTo(targetLevel, x, y, z, yaw, pitch);
+        player.hurtMarked = true;
+        targetLevel.playSound(null, player.blockPosition(), ModSounds.PIPE_WARP.get(), SoundSource.PLAYERS, 0.95f, 1.08f);
+        return true;
+    }
+
+    public static void syncHudToPlayer(ServerPlayer player, ServerLevel mkLevel) {
+        Sm64SavedData data = Sm64SavedData.get(mkLevel);
+        Set<String> stars = data.getPlayerStars(player.getUUID());
+        int coins = data.getCoins(player.getUUID());
+        int red = data.getRedCoinCount(player.getUUID());
+        Sm64Dimension.Zone zone = Sm64Dimension.detectZone(player.getZ());
+        Sm64Network.sendToPlayer(player, new SyncSm64HudPacket(
+                stars,
+                coins,
+                red,
+                zone.displayName,
+                zone == Sm64Dimension.Zone.BOBOMB
+        ));
+    }
+}
