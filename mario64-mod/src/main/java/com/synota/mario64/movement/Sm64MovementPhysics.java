@@ -167,13 +167,13 @@ public final class Sm64MovementPhysics {
             }
         }
 
-        // 2. Drive down Chain Chomp's wooden stake if Ground-Pounding on/next to it!
+        // 2. Drive down Chain Chomp's 3D wooden post if Ground-Pounding on top of it!
         AABB stakeSearch = new AABB(p.x - 14, p.y - 6, p.z - 14, p.x + 14, p.y + 6, p.z + 14);
         for (ChainChompEntity chomp : level.getEntitiesOfClass(ChainChompEntity.class, stakeSearch)) {
             if (!chomp.isFreed()) {
-                Vec3 stakeCenter = Vec3.atCenterOf(chomp.getAnchorPos());
-                double horizDistSq = Math.pow(p.x - stakeCenter.x, 2) + Math.pow(p.z - stakeCenter.z, 2);
-                if (horizDistSq <= 6.25 && Math.abs(p.y - stakeCenter.y) <= 4.5) {
+                Vec3 postPos = chomp.getWoodenPostPos();
+                double horizDistSq = Math.pow(p.x - postPos.x, 2) + Math.pow(p.z - postPos.z, 2);
+                if (horizDistSq <= 2.56 && Math.abs(p.y - postPos.y) <= 3.5) {
                     chomp.onStakeGroundPounded(level, player);
                 }
             }

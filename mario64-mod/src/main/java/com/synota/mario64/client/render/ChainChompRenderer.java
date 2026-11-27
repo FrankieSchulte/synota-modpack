@@ -5,6 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import com.synota.mario64.Mario64Mod;
 import com.synota.mario64.client.model.ChainChompModel;
+import com.synota.mario64.client.sm64.Sm64LevelMeshRenderer;
 import com.synota.mario64.client.sm64.Sm64SkeletalActor;
 import com.synota.mario64.entity.ChainChompEntity;
 import net.minecraft.client.renderer.LightTexture;
@@ -57,9 +58,25 @@ public class ChainChompRenderer extends MobRenderer<ChainChompEntity, ChainChomp
             super.render(entity, yaw, partialTick, poseStack, buffer, packedLight);
         }
 
+        // Always render the authentic 1996 3D ground-poundable wooden post (poundable_pole.sm64actor, scale 0.50)!
+        renderWoodenPost(entity, partialTick, poseStack, buffer);
+
         if (!entity.isFreed()) {
             renderChainLinks(entity, partialTick, poseStack, buffer, packedLight);
         }
+    }
+
+    private void renderWoodenPost(ChainChompEntity entity, float partialTick, PoseStack poseStack, MultiBufferSource buffer) {
+        double ex = Mth.lerp(partialTick, entity.xo, entity.getX());
+        double ey = Mth.lerp(partialTick, entity.yo, entity.getY());
+        double ez = Mth.lerp(partialTick, entity.zo, entity.getZ());
+        Vec3 postPos = entity.getWoodenPostPos();
+
+        poseStack.pushPose();
+        poseStack.translate(postPos.x - ex, postPos.y - ey, postPos.z - ez);
+        poseStack.scale(0.50f, 0.50f, 0.50f);
+        Sm64LevelMeshRenderer.renderActorMesh("poundable_pole", poseStack, buffer, LightTexture.FULL_BRIGHT, 1f, 1f, 1f, 1f);
+        poseStack.popPose();
     }
 
     private void renderChainLinks(ChainChompEntity entity, float partialTick, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
@@ -67,10 +84,10 @@ public class ChainChompRenderer extends MobRenderer<ChainChompEntity, ChainChomp
         double ey = Mth.lerp(partialTick, entity.yo, entity.getY()) + 0.65;
         double ez = Mth.lerp(partialTick, entity.zo, entity.getZ());
 
-        BlockPos anchor = entity.getAnchorPos();
-        double ax = anchor.getX() + 0.5;
-        double ay = anchor.getY() + 1.0 - (entity.getStakeHits() * 0.35);
-        double az = anchor.getZ() + 0.5;
+        Vec3 postPos = entity.getWoodenPostPos();
+        double ax = postPos.x;
+        double ay = postPos.y + 0.85;
+        double az = postPos.z;
 
         Vec3 delta = new Vec3(ax - ex, ay - ey, az - ez);
         VertexConsumer vc = buffer.getBuffer(RenderType.entitySolid(TEXTURE));

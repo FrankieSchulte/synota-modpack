@@ -45,10 +45,27 @@ public final class Sm64Dimension {
     // Outside Bob-omb Battlefield painting room in Grand Lobby (floor = 307 SM64 -> MC Y = 82.79)
     public static final Vec3 LOBBY_NEAR_PAINTING = fromSm64(ORIGIN_LOBBY, -4350, 345, -460);
     public static final float LOBBY_NEAR_PAINTING_YAW = 90.0f;
+    // Exact spot right inside Bob-omb Painting canvas where Mario leaps OUT during the Painting Exit Cutscene!
+    public static final Vec3 LOBBY_PAINTING_EXIT_POS = fromSm64(ORIGIN_LOBBY, -5080, 610, -460);
 
     // bob MARIO_POS(-6558, 0, 6464), yaw 135 (facing Bob-omb Mountain!)
     public static final Vec3 BOBOMB_SPAWN = fromSm64(ORIGIN_BOBOMB, -6558, 40, 6464);
     public static final float BOBOMB_SPAWN_YAW = -135.0f;
+
+    // Exact 1996 Course 1 Moving Platforms, Chain Chomp Post & Iron Gate (from bob/script.c & macro.inc.c)
+    public static final Vec3 CHECKERBOARD_GROUP_POS = fromSm64(ORIGIN_BOBOMB, 1612, 300, 4611);
+    public static final Vec3 SEESAW_PLATFORM_POS = fromSm64(ORIGIN_BOBOMB, -2303, 717, 1024);
+    public static final float SEESAW_PLATFORM_YAW = 45.0f;
+    public static final Vec3 CHAIN_CHOMP_GATE_POS = fromSm64(ORIGIN_BOBOMB, 1456, 768, 446);
+    public static final float CHAIN_CHOMP_GATE_YAW = 326.0f;
+    public static final Vec3 CHAIN_CHOMP_POST_POS = fromSm64(ORIGIN_BOBOMB, 260, 735, 1920);
+
+    // Castle Courtyard Moat underwater fish school centers (all verified underwater below Y=79.26!)
+    public static final Vec3[] MOAT_FISH_SCHOOLS = new Vec3[]{
+            fromSm64(ORIGIN_COURTYARD, 2200, -420, 950),
+            fromSm64(ORIGIN_COURTYARD, 2600, -420, -1400),
+            fromSm64(ORIGIN_COURTYARD, -2400, -420, -1500)
+    };
 
     // Exact 1996 Doorway & Sun Carpet landmark positions
     public static final Vec3 COURTYARD_FRONT_DOOR = fromSm64(ORIGIN_COURTYARD, 0, 803, -3155);

@@ -38,11 +38,24 @@ public final class Sm64LevelObjects {
         }
     }
 
-    public record ZoneObjects(List<TreeSpot> trees, List<Signpost> signposts) {}
+    public record DoorSpot(
+            String model,
+            double relX, double relY, double relZ,
+            float yaw,
+            int stars,
+            boolean doubleDoor,
+            String warpTo
+    ) {
+        public Vec3 worldPos(Sm64Dimension.Zone zone) {
+            return new Vec3(zone.origin.x + relX, zone.origin.y + relY, zone.origin.z + relZ);
+        }
+    }
+
+    public record ZoneObjects(List<TreeSpot> trees, List<Signpost> signposts, List<DoorSpot> doors) {}
 
     private static boolean loaded = false;
     private static final Map<String, ZoneObjects> ZONES = new HashMap<>();
-    private static final ZoneObjects EMPTY = new ZoneObjects(Collections.emptyList(), Collections.emptyList());
+    private static final ZoneObjects EMPTY = new ZoneObjects(Collections.emptyList(), Collections.emptyList(), Collections.emptyList());
 
     private Sm64LevelObjects() {}
 
@@ -94,7 +107,27 @@ public final class Sm64LevelObjects {
                             ));
                         }
                     }
-                    ZONES.put(entry.getKey(), new ZoneObjects(Collections.unmodifiableList(trees), Collections.unmodifiableList(signs)));
+                    List<DoorSpot> doors = new ArrayList<>();
+                    if (obj.has("doors")) {
+                        for (JsonElement de : obj.getAsJsonArray("doors")) {
+                            JsonObject doObj = de.getAsJsonObject();
+                            doors.add(new DoorSpot(
+                                    doObj.get("model").getAsString(),
+                                    doObj.get("x").getAsDouble(),
+                                    doObj.get("y").getAsDouble(),
+                                    doObj.get("z").getAsDouble(),
+                                    doObj.get("yaw").getAsFloat(),
+                                    doObj.get("stars").getAsInt(),
+                                    doObj.get("doubleDoor").getAsBoolean(),
+                                    doObj.has("warpTo") ? doObj.get("warpTo").getAsString() : ""
+                            ));
+                        }
+                    }
+                    ZONES.put(entry.getKey(), new ZoneObjects(
+                            Collections.unmodifiableList(trees),
+                            Collections.unmodifiableList(signs),
+                            Collections.unmodifiableList(doors)
+                    ));
                 }
             }
         } catch (Exception ex) {

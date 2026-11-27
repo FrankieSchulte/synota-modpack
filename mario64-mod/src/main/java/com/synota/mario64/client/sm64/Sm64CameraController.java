@@ -96,7 +96,7 @@ public final class Sm64CameraController {
         if (player == null || mc.level == null || mc.screen != null || !Sm64Dimension.isMushroomKingdom(mc.level)) {
             return;
         }
-        if (player.getVehicle() instanceof LaunchCannonEntity) {
+        if (player.getVehicle() instanceof LaunchCannonEntity || Sm64CutsceneController.isCameraLocked()) {
             return;
         }
         // Hold Shift + Scroll if player explicitly wants to cycle hotbar slots
@@ -150,6 +150,10 @@ public final class Sm64CameraController {
         } else if (!inMk && wasInDimension) {
             restoreCamera(mc);
         } else if (inMk) {
+            // Keep camera detached in 3rd-person during cutscenes so Mario is always visible!
+            if (Sm64CutsceneController.isCameraLocked() && mc.options.getCameraType() == CameraType.FIRST_PERSON) {
+                mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+            }
             // Keep targetZoomDist synchronized if player manually presses F5!
             CameraType cur = mc.options.getCameraType();
             if (cur == CameraType.FIRST_PERSON && targetZoomDist > MIN_THIRD_PERSON_DIST) {
@@ -188,15 +192,38 @@ public final class Sm64CameraController {
             return;
         }
         Camera camera = event.getCamera();
+        ensureReflection();
+        if (setPositionMethod == null) {
+            return;
+        }
+
+        // Authentic 1996 SM64 Cutscene Camera Lock (Opening Intro splines, Star Get, Painting Exit, Chain Chomp, Doors!)
+        float partialTick = (float) event.getPartialTick();
+        Sm64CutsceneController.CameraOverride cutsceneCam = Sm64CutsceneController.getActiveCameraOverride(partialTick);
+        if (cutsceneCam != null) {
+            Vec3 cp = cutsceneCam.pos();
+            Vec3 fp = cutsceneCam.focus();
+            double dx = fp.x - cp.x;
+            double dy = fp.y - cp.y;
+            double dz = fp.z - cp.z;
+            double horiz = Math.max(1e-4, Math.hypot(dx, dz));
+            float lockYaw = (float) Math.toDegrees(Math.atan2(-dx, dz));
+            float lockPitch = (float) -Math.toDegrees(Math.atan2(dy, horiz));
+            event.setYaw(lockYaw);
+            event.setPitch(lockPitch);
+            event.setRoll(0.0f);
+            try {
+                setPositionMethod.invoke(camera, cp.x, cp.y, cp.z);
+            } catch (Throwable ignored) {
+            }
+            return;
+        }
+
         if (!camera.isDetached()) {
             return;
         }
         Entity entity = camera.getEntity();
         if (entity == null || entity.getVehicle() instanceof LaunchCannonEntity) {
-            return;
-        }
-        ensureReflection();
-        if (setPositionMethod == null) {
             return;
         }
 
@@ -208,7 +235,6 @@ public final class Sm64CameraController {
         float blend = 1.0f - (float) Math.exp(-14.0f * dt);
         currentZoomDist = Mth.lerp(blend, currentZoomDist, desired);
 
-        float partialTick = (float) event.getPartialTick();
         double pivotX = Mth.lerp(partialTick, entity.xo, entity.getX());
         double pivotY = Mth.lerp(partialTick, entity.yo, entity.getY()) + entity.getEyeHeight() * 0.88;
         double pivotZ = Mth.lerp(partialTick, entity.zo, entity.getZ());

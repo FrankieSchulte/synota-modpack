@@ -24,11 +24,13 @@ public final class ModCompatBridges {
     private static final int ACT_WAKING_UP = 0x0C000205;
     private static final int ACT_SHIVERING = 0x0C40020B;
 
-    // 1. Dynamic FPS handles
+    // 1. Dynamic FPS silent config handles (never triggers the "Dynamic FPS Disabled" keybind banner!)
     private static boolean dynamicFpsInit = false;
     private static boolean dynamicFpsAvail = false;
-    private static Method dfIsDisabled;
-    private static Method dfToggleDisabled;
+    private static Object dfConfigInstance;
+    private static Method dfConfigEnabled;
+    private static Method dfConfigSetEnabled;
+    private static Method dfOnConfigChanged;
     private static boolean weDisabledDynamicFps = false;
 
     // 2. Diorama Minimap handles
@@ -61,7 +63,9 @@ public final class ModCompatBridges {
     }
 
     // =========================================================================
-    // 1. Dynamic FPS — disable unfocused throttle ONLY while inside Mushroom Kingdom
+    // 1. Dynamic FPS — silently pause unfocused throttle inside Mushroom Kingdom
+    //    via DynamicFPSConfig.INSTANCE.setEnabled(...) without calling save() or
+    //    toggleDisabled(), so ZERO "Dynamic FPS Disabled" banner ever appears!
     // =========================================================================
     private static void initDynamicFps() {
         if (dynamicFpsInit) {
@@ -72,11 +76,14 @@ public final class ModCompatBridges {
             return;
         }
         try {
-            Class<?> cls = Class.forName("dynamic_fps.impl.DynamicFPSMod");
-            dfIsDisabled = cls.getMethod("isDisabled");
-            dfToggleDisabled = cls.getMethod("toggleDisabled");
-            dynamicFpsAvail = true;
-            Mario64Mod.LOGGER.info("[mario64_dimension] Dynamic FPS bridge ready (prevents unfocused Mario jitter).");
+            Class<?> cfgCls = Class.forName("dynamic_fps.impl.config.DynamicFPSConfig");
+            dfConfigInstance = cfgCls.getField("INSTANCE").get(null);
+            dfConfigEnabled = cfgCls.getMethod("enabled");
+            dfConfigSetEnabled = cfgCls.getMethod("setEnabled", boolean.class);
+            Class<?> modCls = Class.forName("dynamic_fps.impl.DynamicFPSMod");
+            dfOnConfigChanged = modCls.getMethod("onConfigChanged");
+            dynamicFpsAvail = (dfConfigInstance != null);
+            Mario64Mod.LOGGER.info("[mario64_dimension] Dynamic FPS silent bridge ready (zero banner, zero unfocused jitter).");
         } catch (Throwable ignored) {
         }
     }
@@ -87,15 +94,17 @@ public final class ModCompatBridges {
             return;
         }
         try {
-            boolean currentlyDisabled = Boolean.TRUE.equals(dfIsDisabled.invoke(null));
+            boolean currentlyEnabled = Boolean.TRUE.equals(dfConfigEnabled.invoke(dfConfigInstance));
             if (inMushroomKingdom) {
-                if (!currentlyDisabled) {
-                    dfToggleDisabled.invoke(null);
+                if (currentlyEnabled) {
+                    dfConfigSetEnabled.invoke(dfConfigInstance, false);
+                    dfOnConfigChanged.invoke(null);
                     weDisabledDynamicFps = true;
                 }
             } else if (weDisabledDynamicFps) {
-                if (currentlyDisabled) {
-                    dfToggleDisabled.invoke(null);
+                if (!currentlyEnabled) {
+                    dfConfigSetEnabled.invoke(dfConfigInstance, true);
+                    dfOnConfigChanged.invoke(null);
                 }
                 weDisabledDynamicFps = false;
             }

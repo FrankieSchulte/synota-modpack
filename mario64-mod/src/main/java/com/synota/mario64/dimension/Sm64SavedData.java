@@ -21,7 +21,7 @@ import java.util.UUID;
 public final class Sm64SavedData extends SavedData {
     private static final String DATA_NAME = "mario64_dimension_state";
 
-    public static final int CURRENT_SCHEMA_VERSION = 4;
+    public static final int CURRENT_SCHEMA_VERSION = 5;
 
     private boolean structuresPlaced = false;
     private int schemaVersion = 0;
@@ -34,6 +34,7 @@ public final class Sm64SavedData extends SavedData {
 
     // Server-wide shared Star progression: collecting any Star marks it collected for ALL players!
     private final Set<String> serverStars = new HashSet<>();
+    private final Set<String> unlockedDoors = new HashSet<>();
     private final Map<UUID, Integer> playerCoins = new HashMap<>();
     private final Map<UUID, Set<Integer>> playerRedCoins = new HashMap<>();
 
@@ -138,6 +139,16 @@ public final class Sm64SavedData extends SavedData {
         return added;
     }
 
+    public boolean isDoorUnlocked(String doorKey) {
+        return unlockedDoors.contains(doorKey);
+    }
+
+    public void unlockDoor(String doorKey) {
+        if (unlockedDoors.add(doorKey)) {
+            setDirty();
+        }
+    }
+
     public int getCoins(UUID uuid) {
         return playerCoins.getOrDefault(uuid, 0);
     }
@@ -179,6 +190,12 @@ public final class Sm64SavedData extends SavedData {
         }
         tag.put("serverStars", serverStarList);
 
+        ListTag doorList = new ListTag();
+        for (String d : unlockedDoors) {
+            doorList.add(StringTag.valueOf(d));
+        }
+        tag.put("unlockedDoors", doorList);
+
         CompoundTag coinsTag = new CompoundTag();
         for (Map.Entry<UUID, Integer> entry : playerCoins.entrySet()) {
             coinsTag.putInt(entry.getKey().toString(), entry.getValue());
@@ -209,6 +226,12 @@ public final class Sm64SavedData extends SavedData {
             ListTag list = tag.getList("serverStars", Tag.TAG_STRING);
             for (int i = 0; i < list.size(); i++) {
                 data.serverStars.add(list.getString(i));
+            }
+        }
+        if (tag.contains("unlockedDoors")) {
+            ListTag list = tag.getList("unlockedDoors", Tag.TAG_STRING);
+            for (int i = 0; i < list.size(); i++) {
+                data.unlockedDoors.add(list.getString(i));
             }
         }
         // Migrate any legacy per-player stars into the server-wide shared Star pool

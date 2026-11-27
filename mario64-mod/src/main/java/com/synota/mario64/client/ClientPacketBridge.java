@@ -7,6 +7,7 @@ import com.synota.mario64.compat.Retro64Bridge;
 import com.synota.mario64.dimension.Sm64Dimension;
 import com.synota.mario64.network.PaintingSplashPacket;
 import com.synota.mario64.network.Sm64ActSelectPacket;
+import com.synota.mario64.network.Sm64DoorPacket;
 import com.synota.mario64.network.Sm64HealthPacket;
 import com.synota.mario64.network.Sm64TransitionPacket;
 import com.synota.mario64.network.StarCollectedPacket;
@@ -36,6 +37,7 @@ public final class ClientPacketBridge {
         }
 
         ClientSm64State.triggerTransition(msg.type(), msg.subtitle());
+        Sm64CutsceneController.cancelDoorCutsceneOnWarp();
         if (msg.hasDest()) {
             Vec3 dest = new Vec3(msg.destX(), msg.destY(), msg.destZ());
             Retro64Bridge.teleportMario(dest);
@@ -79,6 +81,15 @@ public final class ClientPacketBridge {
 
     public static void handleHealth(Sm64HealthPacket msg) {
         Retro64Bridge.applySm64HealthDelta(msg.wedgesDelta(), new Vec3(msg.srcX(), msg.srcY(), msg.srcZ()));
+        Minecraft mc = Minecraft.getInstance();
+        boolean underwater = mc.player != null && mc.player.isInWater();
+        switch (msg.coinSoundType()) {
+            case Sm64HealthPacket.SOUND_COIN_YELLOW, Sm64HealthPacket.SOUND_COIN_BLUE ->
+                    Retro64Bridge.playRomSound(underwater ? "SOUND_GENERAL_COIN_WATER" : "SOUND_GENERAL_COIN");
+            case Sm64HealthPacket.SOUND_COIN_RED ->
+                    Retro64Bridge.playRomSound("SOUND_MENU_COLLECT_RED_COIN");
+            default -> {}
+        }
     }
 
     public static void handleActSelect(Sm64ActSelectPacket msg) {
@@ -88,7 +99,33 @@ public final class ClientPacketBridge {
             Retro64Bridge.playRomSound("SOUND_MENU_ENTER_HOLE");
             mc.setScreen(new Sm64StarSelectScreen());
         } else if (msg.action() == Sm64ActSelectPacket.S2C_PLAY_INTRO_CUTSCENE) {
-            Sm64CutsceneController.startOpeningIntro();
+            Sm64CutsceneController.startOpeningIntro(false);
+        } else if (msg.action() == Sm64ActSelectPacket.S2C_PLAY_PAINTING_EXIT) {
+            Sm64CutsceneController.startPaintingExitCutscene(msg.actIndex() != 0);
+        } else if (msg.action() == Sm64ActSelectPacket.S2C_PLAY_CHAIN_CHOMP_CUTSCENE) {
+            Sm64CutsceneController.startChainChompFreedCutscene();
+        }
+    }
+
+    public static void handleDoorPacket(Sm64DoorPacket msg) {
+        if (msg.action() == Sm64DoorPacket.S2C_DOOR_LOCKED) {
+            int need = Math.max(1, msg.starsRequired() - msg.starsHave());
+            String plural = (msg.starsRequired() == 1) ? "Star" : "Stars";
+            String morePlural = (need == 1) ? "Star" : "Stars";
+            Retro64Bridge.playRomSound("SOUND_MENU_CAMERA_BUZZ");
+            Sm64CutsceneController.openDialog(java.util.List.of(
+                    "It takes the power of " + msg.starsRequired() + " " + plural,
+                    "to open this door.",
+                    "You need " + need + " more " + morePlural + "."
+            ));
+        } else if (msg.action() == Sm64DoorPacket.S2C_DOOR_OPEN_CUTSCENE) {
+            Sm64CutsceneController.startDoorCutscene(
+                    msg.starSlidingDoor(),
+                    msg.unlockingStarDoor(),
+                    new Vec3(msg.doorX(), msg.doorY(), msg.doorZ()),
+                    msg.walkYawDeg(),
+                    new Vec3(msg.exitX(), msg.exitY(), msg.exitZ())
+            );
         }
     }
 }

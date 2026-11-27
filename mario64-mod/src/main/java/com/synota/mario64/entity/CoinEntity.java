@@ -168,12 +168,10 @@ public class CoinEntity extends Entity {
             }
             data.collectRedCoin(player.getUUID(), idx);
             int redCount = data.getRedCoinCount(player.getUUID());
-            float pitch = 0.76f + (Math.min(8, redCount) - 1) * 0.095f;
-            level.playSound(null, this.blockPosition(), ModSounds.COIN_RED.get(), SoundSource.PLAYERS, 0.95f, pitch);
             level.sendParticles(ParticleTypes.FLAME, getX(), getY() + 0.4, getZ(), 10, 0.25, 0.25, 0.25, 0.04);
 
             player.heal(4.0f);
-            Sm64Network.sendToPlayer(player, new Sm64HealthPacket(2, getX(), getY(), getZ()));
+            Sm64Network.sendToPlayer(player, new Sm64HealthPacket(2, getX(), getY(), getZ(), Sm64HealthPacket.SOUND_COIN_RED));
             player.displayClientMessage(
                     Component.literal("♦ RED COIN " + redCount + " / 8!").withStyle(ChatFormatting.RED, ChatFormatting.BOLD),
                     true
@@ -189,20 +187,18 @@ public class CoinEntity extends Entity {
             }
         } else if (isBlueCoin()) {
             newCoins = data.addCoins(player.getUUID(), 5); // Blue Coins = 5 coins + 2 health wedges!
-            level.playSound(null, this.blockPosition(), ModSounds.COIN_RED.get(), SoundSource.PLAYERS, 1.0f, 1.42f);
             level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, getX(), getY() + 0.45, getZ(), 14, 0.3, 0.3, 0.3, 0.05);
             player.heal(4.0f);
-            Sm64Network.sendToPlayer(player, new Sm64HealthPacket(2, getX(), getY(), getZ()));
+            Sm64Network.sendToPlayer(player, new Sm64HealthPacket(2, getX(), getY(), getZ(), Sm64HealthPacket.SOUND_COIN_BLUE));
             player.displayClientMessage(
                     Component.literal("◆ BLUE COIN! (+5 Coins)").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD),
                     true
             );
         } else {
             newCoins = data.addCoins(player.getUUID(), 1);
-            level.playSound(null, this.blockPosition(), ModSounds.COIN_YELLOW.get(), SoundSource.PLAYERS, 0.75f, 1.0f);
             level.sendParticles(ParticleTypes.WAX_ON, getX(), getY() + 0.4, getZ(), 6, 0.2, 0.2, 0.2, 0.03);
             player.heal(2.0f);
-            Sm64Network.sendToPlayer(player, new Sm64HealthPacket(1, getX(), getY(), getZ()));
+            Sm64Network.sendToPlayer(player, new Sm64HealthPacket(1, getX(), getY(), getZ(), Sm64HealthPacket.SOUND_COIN_YELLOW));
         }
 
         // Authentic 1996 SM64 100-Coin Power Star (spawns above Mario and does NOT exit the course!)

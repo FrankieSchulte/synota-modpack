@@ -81,6 +81,14 @@ public final class Sm64Network {
                 Sm64ActSelectPacket::decode,
                 Sm64ActSelectPacket::handle
         );
+        CHANNEL.registerMessage(
+                nextId++,
+                Sm64DoorPacket.class,
+                Sm64DoorPacket::encode,
+                Sm64DoorPacket::decode,
+                Sm64DoorPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT)
+        );
     }
 
     public static void sendToServer(Object packet) {

@@ -9,12 +9,14 @@ import com.synota.mario64.config.Mario64Config;
 import com.synota.mario64.dimension.Sm64Dimension;
 import com.synota.mario64.entity.LaunchCannonEntity;
 import com.synota.mario64.network.Sm64TransitionPacket;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.CustomizeGuiOverlayEvent;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.client.event.RenderGuiOverlayEvent;
 import net.minecraftforge.client.gui.overlay.ForgeGui;
@@ -65,14 +67,29 @@ public final class Sm64HudOverlay {
                 return;
             }
             ResourceLocation id = event.getOverlay().id();
+            // Hide vanilla/Mantle/Retro64 health hearts, armor bar, ALL boss bars, and Synota's Tier 0 Homestead HUD!
             if (id.equals(VanillaGuiOverlay.PLAYER_HEALTH.id())
                     || id.equals(RETRO64_HEART_OVERLAY_ID)
-                    || id.equals(VanillaGuiOverlay.ARMOR_LEVEL.id())) {
+                    || id.equals(VanillaGuiOverlay.ARMOR_LEVEL.id())
+                    || id.equals(VanillaGuiOverlay.BOSS_EVENT_PROGRESS.id())
+                    || "synota_core".equals(id.getNamespace())) {
+                event.setCanceled(true);
+                return;
+            }
+            // Hide vanilla crosshair during cannons, cutscenes, or dialogs!
+            if (id.equals(VanillaGuiOverlay.CROSSHAIR.id())
+                    && (mc.player.getVehicle() instanceof LaunchCannonEntity
+                    || Sm64CutsceneController.isAnyCutsceneActive()
+                    || Sm64CutsceneController.isDialogOpen())) {
                 event.setCanceled(true);
             }
-            // Also hide vanilla crosshair while aiming inside a Launch Cannon (we draw the authentic N64 cannon circle!)
-            if (id.equals(VanillaGuiOverlay.CROSSHAIR.id())
-                    && (mc.player.getVehicle() instanceof LaunchCannonEntity || Sm64CutsceneController.isIntroActive())) {
+        }
+
+        /** Ensures NO boss health bar (King Bob-omb or any other entity) EVER appears in Mushroom Kingdom! */
+        @SubscribeEvent(priority = EventPriority.HIGHEST)
+        public static void onBossEventProgress(CustomizeGuiOverlayEvent.BossEventProgress event) {
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.level != null && Sm64Dimension.isMushroomKingdom(mc.level)) {
                 event.setCanceled(true);
             }
         }
@@ -143,7 +160,7 @@ public final class Sm64HudOverlay {
         if (!Sm64Dimension.isMushroomKingdom(mc.level) || !Mario64Config.COMMON.showN64HudInDimension.get()) {
             return;
         }
-        if (Sm64CutsceneController.isIntroActive()) {
+        if (Sm64CutsceneController.isAnyCutsceneActive()) {
             return;
         }
 
@@ -165,9 +182,9 @@ public final class Sm64HudOverlay {
             gg.drawString(font, redLabel, coinBlockX + 4, topY + 20, 0xFFFF4D4F, true);
         }
 
-        // Subtle wooden signpost interact hint when standing right beside a 1996 signpost
+        // Subtle wooden signpost interact hint using the player's actual Attack/Destroy keybind!
         if (!Sm64CutsceneController.isDialogOpen() && Retro64Bridge.isNearSignpost()) {
-            String hint = "[Right-Click] Read Signpost";
+            String hint = "[" + getFriendlyKeyName(mc.options.keyAttack) + "] Read Signpost";
             int hw = font.width(hint) + 14;
             int hx = screenW / 2 - hw / 2;
             int hy = screenH - 66;
@@ -241,13 +258,21 @@ public final class Sm64HudOverlay {
         }
         Font font = mc.font;
 
-        // 1. Opening Peach's Letter + Lakitu Intro Cutscene
+        // 1. Opening Peach's Letter + Exact 1996 Lakitu N64 Spline Intro Cutscene
         if (Sm64CutsceneController.isIntroActive()) {
-            long elapsed = Sm64CutsceneController.getIntroElapsedMs();
-            if (Sm64CutsceneController.isShowingPeachLetter()) {
-                // Classic cream/pink bordered Princess Peach letter card!
-                int cw = Math.min(300, screenW - 40);
-                int ch = 132;
+            String attackKey = getFriendlyKeyName(mc.options.keyAttack);
+            if (Sm64CutsceneController.isWaitingForIntroStart()) {
+                // First Courtyard entry: wait for player click before starting Peach's Letter!
+                gg.fill(0, 0, screenW, screenH, 0xD804060E);
+                int cx = screenW / 2;
+                int cy = screenH / 2;
+                gg.drawCenteredString(font, "★ SUPER MARIO 64 — PEACH'S CASTLE ★", cx, cy - 22, 0xFFFFE14D);
+                gg.drawCenteredString(font, "Press [" + attackKey + "] to begin", cx, cy + 2, 0xFFFFFFFF);
+            } else if (Sm64CutsceneController.isShowingPeachLetter()) {
+                // Classic cream/pink bordered Princess Peach letter card (DIALOG_020)!
+                List<String> letterLines = Sm64CutsceneController.getPeachLetterLines();
+                int cw = Math.min(312, screenW - 36);
+                int ch = Math.max(122, 42 + letterLines.size() * 14);
                 int cx = screenW / 2;
                 int bx = cx - cw / 2;
                 int by = screenH / 2 - ch / 2;
@@ -256,41 +281,100 @@ public final class Sm64HudOverlay {
                 gg.fill(bx - 4, by - 4, bx + cw + 4, by + ch + 4, 0xFFF472B6);
                 gg.fill(bx, by, bx + cw, by + ch, 0xFFFFF8E7);
 
-                gg.drawCenteredString(font, "Dear Mario:", cx, by + 16, 0xFF9D174D);
-                gg.drawCenteredString(font, "Please come to the castle.", cx, by + 36, 0xFF374151);
-                gg.drawCenteredString(font, "I've baked a cake for you.", cx, by + 50, 0xFF374151);
-                gg.drawCenteredString(font, "Yours truly--", cx, by + 72, 0xFF6B7280);
-                gg.drawCenteredString(font, "Princess Toadstool, Peach", cx, by + 88, 0xFFDB2777);
-                gg.drawCenteredString(font, "[Space / Esc] Skip Intro", cx, by + ch + 12, 0xFFE5E7EB);
+                int ly = by + 18;
+                for (int i = 0; i < letterLines.size(); i++) {
+                    String line = letterLines.get(i);
+                    int col = (i == 0) ? 0xFF9D174D : (i == letterLines.size() - 1 ? 0xFFDB2777 : 0xFF374151);
+                    gg.drawCenteredString(font, line, cx, ly, col);
+                    ly += 14;
+                }
+                gg.drawCenteredString(font, "▼ Press [" + attackKey + "] to continue", cx, by + ch + 12, 0xFFFFE14D);
             } else {
-                // Lakitu cinematic letterbox bars as Lakitu swoops over Peach's Castle Courtyard!
+                // Authentic 1996 SM64 cinematic letterbox bars during Lakitu flyover & Green Warp Pipe exit!
                 int barH = Math.max(24, screenH / 10);
                 gg.fill(0, 0, screenW, barH, 0xFF000000);
                 gg.fill(0, screenH - barH, screenW, screenH, 0xFF000000);
-                if (elapsed < 6800L) {
-                    gg.drawCenteredString(font, "Lakitu Bros. Camera • Peach's Castle Grounds", screenW / 2, screenH - barH + 8, 0xFFFFE14D);
-                }
             }
             return;
         }
 
-        // 2. Authentic 1996 SM64 Translucent Black Signpost Dialog Box!
+        // 1b. Cinema letterbox bars during Painting Exit, Star Get, Door Animation, or Chain Chomp Freed cutscenes!
+        if (Sm64CutsceneController.isCinemaCutsceneActive()) {
+            int barH = Math.max(20, screenH / 12);
+            gg.fill(0, 0, screenW, barH, 0xFF000000);
+            gg.fill(0, screenH - barH, screenW, screenH, 0xFF000000);
+        }
+
+        // 2. Authentic 1996 SM64 Translucent Black Signpost / Door Dialog Box (with dynamic keybind substitution!)
         if (Sm64CutsceneController.isDialogOpen()) {
-            List<String> lines = Sm64CutsceneController.getCurrentDialogPageLines();
-            int bw = 248;
+            List<String> rawLines = Sm64CutsceneController.getCurrentDialogPageLines();
+            String attackKey = getFriendlyKeyName(mc.options.keyAttack);
+            int maxLineW = 228;
+            String[] formatted = new String[rawLines.size()];
+            for (int i = 0; i < rawLines.size(); i++) {
+                formatted[i] = formatDialogKeybinds(mc, rawLines.get(i));
+                maxLineW = Math.max(maxLineW, font.width(formatted[i]));
+            }
+            int bw = Math.min(screenW - 24, maxLineW + 28);
             int bh = 74;
             int bx = screenW / 2 - bw / 2;
             int by = 34;
 
-            gg.fill(bx, by, bx + bw, by + bh, 0xC4000000);
+            gg.fill(bx, by, bx + bw, by + bh, 0xC8000000);
             int ly = by + 11;
-            for (String line : lines) {
+            for (String line : formatted) {
                 gg.drawString(font, line, bx + 14, ly, 0xFFFFFFFF, true);
                 ly += 12;
             }
-            String prompt = Sm64CutsceneController.hasMoreDialogPages() ? "▼ [Space / Click] More" : "■ [Space / Click] Close";
+            String prompt = Sm64CutsceneController.hasMoreDialogPages()
+                    ? "▼ [" + attackKey + "] More"
+                    : "■ [" + attackKey + "] Close";
             gg.drawString(font, prompt, bx + bw - font.width(prompt) - 10, by + bh - 12, 0xFFFFE14D, true);
         }
+    }
+
+    /** Formats a Minecraft KeyMapping cleanly into concise readable text (e.g. "Left Click", "Space", "Shift"). */
+    public static String getFriendlyKeyName(KeyMapping mapping) {
+        if (mapping == null) {
+            return "Left Click";
+        }
+        String raw = mapping.getTranslatedKeyMessage().getString();
+        if (raw.equalsIgnoreCase("Left Button") || raw.equalsIgnoreCase("Button 1")) {
+            return "Left Click";
+        }
+        if (raw.equalsIgnoreCase("Right Button") || raw.equalsIgnoreCase("Button 2")) {
+            return "Right Click";
+        }
+        if (raw.equalsIgnoreCase("Middle Button") || raw.equalsIgnoreCase("Button 3")) {
+            return "Middle Click";
+        }
+        if (raw.equalsIgnoreCase("Left Shift") || raw.equalsIgnoreCase("Right Shift")) {
+            return "Shift";
+        }
+        if (raw.equalsIgnoreCase("Left Control") || raw.equalsIgnoreCase("Right Control")) {
+            return "Ctrl";
+        }
+        return raw;
+    }
+
+    /**
+     * Dynamically substitutes N64 button glyphs ([A], [B], [Z], [C], [R]) in authentic 1996 SM64 sign dialogs
+     * with the player's actual bound Minecraft keys!
+     */
+    private static String formatDialogKeybinds(Minecraft mc, String line) {
+        String aKey = "[" + getFriendlyKeyName(mc.options.keyJump) + "]";
+        String bKey = "[" + getFriendlyKeyName(mc.options.keyAttack) + "]";
+        String zKey = "[" + getFriendlyKeyName(mc.options.keyShift) + "]";
+        return line
+                .replace("[A]", aKey)
+                .replace("[B]", bKey)
+                .replace("[Z]", zKey)
+                .replace("[C]▲", "[Scroll In]")
+                .replace("[C]▼", "[Scroll Out]")
+                .replace("[C]▶", "[Mouse]")
+                .replace("[C]◀", "[Mouse]")
+                .replace("[C]", "[Scroll]")
+                .replace("[R]", "[F5]");
     }
 
     private static void renderCourseClearBanner(ForgeGui gui, GuiGraphics gg, float partialTick, int screenW, int screenH) {

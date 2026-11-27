@@ -20,6 +20,8 @@ public final class Sm64BinaryMesh {
     public static final int LAYER_OPAQUE = 0;
     public static final int LAYER_CUTOUT = 1;
     public static final int LAYER_TRANSLUCENT = 2;
+    public static final int LAYER_OPAQUE_DECAL = 3;
+    public static final int LAYER_TRANSPARENT_DECAL = 4;
 
     public record TexDesc(
             int mio0Off, int innerOff,

@@ -74,29 +74,43 @@ public final class Sm64LevelMeshRenderer {
         poseStack.pushPose();
         poseStack.translate(zone.origin.x - camPos.x, zone.origin.y - camPos.y, zone.origin.z - camPos.z);
 
-        renderMeshBatches(mesh, poseStack, bufferSource, translucentPass, LightTexture.FULL_BRIGHT, 1.0f, 1.0f, 1.0f, 1.0f, scrollU, scrollV, false);
+        // Pass 1: Non-decal geometry (solid/cutout in solidPass, water/glass in translucentPass)
+        renderMeshBatches(mesh, poseStack, bufferSource, translucentPass, false, LightTexture.FULL_BRIGHT, 1.0f, 1.0f, 1.0f, 1.0f, scrollU, scrollV, false);
+        bufferSource.endBatch();
+
+        // Pass 2: True N64 ZMODE_DEC hardware polygon-offset decals (bridge shadows, carpets, sun compass, tree shadows)
+        RenderSystem.polygonOffset(-3.0f, -3.0f);
+        RenderSystem.enablePolygonOffset();
+        renderMeshBatches(mesh, poseStack, bufferSource, translucentPass, true, LightTexture.FULL_BRIGHT, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, 0.0f, false);
+        bufferSource.endBatch();
+        RenderSystem.disablePolygonOffset();
+        RenderSystem.polygonOffset(0.0f, 0.0f);
 
         if (solidPass) {
             renderZoneDynamicObjects(zone, camPos, poseStack, bufferSource);
+            bufferSource.endBatch();
         }
 
-        bufferSource.endBatch();
         poseStack.popPose();
     }
 
     /**
      * Renders the iconic 1996 SM64 sunny blue cloud & mountain skybox cylinder + zenith/nadir caps
      * centered on the camera so Mushroom Kingdom ALWAYS has authentic SM64 daylight sky!
+     * Inside Peach's Castle Lobby, renders a solid dark castle-interior stone backdrop (#1A1E28)
+     * so bright sky NEVER peeks through any micro-seam around frames or doorways!
      */
     private static void renderSm64Skybox(PoseStack poseStack, MultiBufferSource.BufferSource bufferSource, Sm64Dimension.Zone zone) {
-        ResourceLocation skyTex = Sm64RomTextureLoader.getWaterSkyboxTexture();
+        boolean isIndoor = (zone == Sm64Dimension.Zone.LOBBY);
+        ResourceLocation skyTex = isIndoor
+                ? Sm64RomTextureLoader.getWhiteTexture()
+                : Sm64RomTextureLoader.getWaterSkyboxTexture();
         if (skyTex == null) {
             skyTex = Sm64RomTextureLoader.getWhiteTexture();
         }
-        boolean isIndoor = (zone == Sm64Dimension.Zone.LOBBY);
-        int skyR = isIndoor ? 120 : 255;
-        int skyG = isIndoor ? 185 : 255;
-        int skyB = isIndoor ? 255 : 255;
+        int skyR = isIndoor ? 26 : 255;
+        int skyG = isIndoor ? 30 : 255;
+        int skyB = isIndoor ? 40 : 255;
 
         RenderSystem.depthMask(false);
         poseStack.pushPose();
@@ -177,7 +191,7 @@ public final class Sm64LevelMeshRenderer {
                 poseStack.pushPose();
                 poseStack.translate(tree.relX(), tree.relY(), tree.relZ());
                 poseStack.mulPose(Axis.YP.rotationDegrees(billboardYaw));
-                renderMeshBatches(treeMesh, poseStack, bufferSource, false, LightTexture.FULL_BRIGHT, 1f, 1f, 1f, 1f, 0f, 0f, false);
+                renderMeshBatches(treeMesh, poseStack, bufferSource, false, false, LightTexture.FULL_BRIGHT, 1f, 1f, 1f, 1f, 0f, 0f, false);
                 poseStack.popPose();
             }
         }
@@ -188,19 +202,25 @@ public final class Sm64LevelMeshRenderer {
                 poseStack.pushPose();
                 poseStack.translate(sign.relX(), sign.relY(), sign.relZ());
                 poseStack.mulPose(Axis.YP.rotationDegrees(sign.yaw()));
-                renderMeshBatches(signMesh, poseStack, bufferSource, false, LightTexture.FULL_BRIGHT, 1f, 1f, 1f, 1f, 0f, 0f, false);
+                renderMeshBatches(signMesh, poseStack, bufferSource, false, false, LightTexture.FULL_BRIGHT, 1f, 1f, 1f, 1f, 0f, 0f, false);
                 poseStack.popPose();
             }
         }
 
-        // Authentic 1996 3D N64 Green Arrival Warp Pipe at Mario's Courtyard spawn (-1328, 260, 4664)!
-        if (zone == Sm64Dimension.Zone.COURTYARD) {
+        // Authentic 1996 3D N64 Green Arrival Warp Pipe at Mario's Courtyard spawn (-1328, 260, 4664):
+        // ONLY visible during the opening intro cutscene and retracts completely underground after Mario jumps out!
+        if (zone == Sm64Dimension.Zone.COURTYARD && Sm64CutsceneController.isIntroPipeVisible()) {
             Sm64BinaryMesh pipeMesh = Sm64BinaryMesh.getActorMesh("warp_pipe");
             if (pipeMesh != null) {
+                float sinkBlocks = Sm64CutsceneController.getIntroPipeSinkBlocks();
                 poseStack.pushPose();
-                poseStack.translate(-1328.0 / Sm64Dimension.SM64_SCALE, 260.0 / Sm64Dimension.SM64_SCALE - 0.15, 4664.0 / Sm64Dimension.SM64_SCALE);
+                poseStack.translate(
+                        -1328.0 / Sm64Dimension.SM64_SCALE,
+                        260.0 / Sm64Dimension.SM64_SCALE - 0.15 - sinkBlocks,
+                        4664.0 / Sm64Dimension.SM64_SCALE
+                );
                 poseStack.scale(0.65f, 0.55f, 0.65f);
-                renderMeshBatches(pipeMesh, poseStack, bufferSource, false, LightTexture.FULL_BRIGHT, 1f, 1f, 1f, 1f, 0f, 0f, false);
+                renderMeshBatches(pipeMesh, poseStack, bufferSource, false, false, LightTexture.FULL_BRIGHT, 1f, 1f, 1f, 1f, 0f, 0f, false);
                 poseStack.popPose();
             }
         }
@@ -221,8 +241,10 @@ public final class Sm64LevelMeshRenderer {
             return false;
         }
         boolean forceTranslucent = tintA < 0.99f;
-        renderMeshBatches(mesh, poseStack, buffer, false, packedLight, tintR, tintG, tintB, tintA, 0.0f, 0.0f, forceTranslucent);
-        renderMeshBatches(mesh, poseStack, buffer, true, packedLight, tintR, tintG, tintB, tintA, 0.0f, 0.0f, forceTranslucent);
+        renderMeshBatches(mesh, poseStack, buffer, false, false, packedLight, tintR, tintG, tintB, tintA, 0.0f, 0.0f, forceTranslucent);
+        renderMeshBatches(mesh, poseStack, buffer, false, true, packedLight, tintR, tintG, tintB, tintA, 0.0f, 0.0f, forceTranslucent);
+        renderMeshBatches(mesh, poseStack, buffer, true, false, packedLight, tintR, tintG, tintB, tintA, 0.0f, 0.0f, forceTranslucent);
+        renderMeshBatches(mesh, poseStack, buffer, true, true, packedLight, tintR, tintG, tintB, tintA, 0.0f, 0.0f, forceTranslucent);
         return true;
     }
 
@@ -231,6 +253,7 @@ public final class Sm64LevelMeshRenderer {
             PoseStack poseStack,
             MultiBufferSource buffer,
             boolean translucentPass,
+            boolean decalPass,
             int packedLight,
             float tintR, float tintG, float tintB, float tintA,
             float scrollU, float scrollV,
@@ -240,8 +263,11 @@ public final class Sm64LevelMeshRenderer {
         Matrix3f normal = poseStack.last().normal();
 
         for (Sm64BinaryMesh.Batch batch : mesh.batches) {
-            boolean isTrans = batch.layer == Sm64BinaryMesh.LAYER_TRANSLUCENT;
-            if (isTrans != translucentPass) {
+            boolean isTrans = (batch.layer == Sm64BinaryMesh.LAYER_TRANSLUCENT
+                    || batch.layer == Sm64BinaryMesh.LAYER_TRANSPARENT_DECAL);
+            boolean isDecal = (batch.layer == Sm64BinaryMesh.LAYER_OPAQUE_DECAL
+                    || batch.layer == Sm64BinaryMesh.LAYER_TRANSPARENT_DECAL);
+            if (isTrans != translucentPass || isDecal != decalPass) {
                 continue;
             }
             if (batch.triCount <= 0) {
@@ -258,8 +284,9 @@ public final class Sm64LevelMeshRenderer {
             float[] uv = batch.uv;
             float[] nrm = batch.nrm;
             byte[] rgba = batch.rgba;
-            float uAdd = isTrans ? scrollU : 0.0f;
-            float vAdd = isTrans ? scrollV : 0.0f;
+            // Only scroll animated water (LAYER_TRANSLUCENT), never decals!
+            float uAdd = (batch.layer == Sm64BinaryMesh.LAYER_TRANSLUCENT) ? scrollU : 0.0f;
+            float vAdd = (batch.layer == Sm64BinaryMesh.LAYER_TRANSLUCENT) ? scrollV : 0.0f;
 
             for (int t = 0; t < batch.triCount; t++) {
                 int vBase = t * 3;

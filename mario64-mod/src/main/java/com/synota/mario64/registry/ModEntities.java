@@ -2,8 +2,11 @@ package com.synota.mario64.registry;
 
 import com.synota.mario64.Mario64Mod;
 import com.synota.mario64.entity.BlueCoinSwitchEntity;
+import com.synota.mario64.entity.BlueFishEntity;
 import com.synota.mario64.entity.BobOmbEntity;
 import com.synota.mario64.entity.ChainChompEntity;
+import com.synota.mario64.entity.ChainChompGateEntity;
+import com.synota.mario64.entity.CheckerboardPlatformEntity;
 import com.synota.mario64.entity.CoinEntity;
 import com.synota.mario64.entity.GoombaEntity;
 import com.synota.mario64.entity.KingBobOmbEntity;
@@ -11,6 +14,8 @@ import com.synota.mario64.entity.KoopaFlagEntity;
 import com.synota.mario64.entity.KoopaQuickEntity;
 import com.synota.mario64.entity.LaunchCannonEntity;
 import com.synota.mario64.entity.PowerStarEntity;
+import com.synota.mario64.entity.SeesawPlatformEntity;
+import com.synota.mario64.entity.Sm64DoorEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
@@ -105,6 +110,41 @@ public final class ModEntities {
                     .clientTrackingRange(10)
                     .updateInterval(2)
                     .build("launch_cannon"));
+
+    public static final RegistryObject<EntityType<CheckerboardPlatformEntity>> CHECKERBOARD_PLATFORM = ENTITIES.register("checkerboard_platform", () ->
+            EntityType.Builder.of(CheckerboardPlatformEntity::new, MobCategory.MISC)
+                    .sized(3.2f, 0.8f)
+                    .clientTrackingRange(16)
+                    .updateInterval(2)
+                    .build("checkerboard_platform"));
+
+    public static final RegistryObject<EntityType<SeesawPlatformEntity>> SEESAW_PLATFORM = ENTITIES.register("seesaw_platform", () ->
+            EntityType.Builder.of(SeesawPlatformEntity::new, MobCategory.MISC)
+                    .sized(3.2f, 1.0f)
+                    .clientTrackingRange(16)
+                    .updateInterval(1)
+                    .build("seesaw_platform"));
+
+    public static final RegistryObject<EntityType<ChainChompGateEntity>> CHAIN_CHOMP_GATE = ENTITIES.register("chain_chomp_gate", () ->
+            EntityType.Builder.of(ChainChompGateEntity::new, MobCategory.MISC)
+                    .sized(4.5f, 5.8f)
+                    .clientTrackingRange(16)
+                    .updateInterval(2)
+                    .build("chain_chomp_gate"));
+
+    public static final RegistryObject<EntityType<BlueFishEntity>> BLUE_FISH = ENTITIES.register("blue_fish", () ->
+            EntityType.Builder.of(BlueFishEntity::new, MobCategory.WATER_AMBIENT)
+                    .sized(0.75f, 0.55f)
+                    .clientTrackingRange(10)
+                    .updateInterval(2)
+                    .build("blue_fish"));
+
+    public static final RegistryObject<EntityType<Sm64DoorEntity>> SM64_DOOR = ENTITIES.register("sm64_door", () ->
+            EntityType.Builder.of(Sm64DoorEntity::new, MobCategory.MISC)
+                    .sized(1.45f, 2.35f)
+                    .clientTrackingRange(14)
+                    .updateInterval(1)
+                    .build("sm64_door"));
 
     private ModEntities() {}
 

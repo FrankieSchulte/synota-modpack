@@ -11,11 +11,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.BossEvent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -50,12 +48,6 @@ public class KingBobOmbEntity extends Monster {
             SynchedEntityData.defineId(KingBobOmbEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> DATA_THROWS_TAKEN =
             SynchedEntityData.defineId(KingBobOmbEntity.class, EntityDataSerializers.INT);
-
-    private final ServerBossEvent bossEvent = new ServerBossEvent(
-            Component.literal("★ King Bob-omb — Monarch of the Summit ★").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD),
-            BossEvent.BossBarColor.PURPLE,
-            BossEvent.BossBarOverlay.NOTCHED_10
-    );
 
     private int throwCooldown = 100;
     private int holdTicks = 0;
@@ -231,8 +223,6 @@ public class KingBobOmbEntity extends Monster {
             return;
         }
 
-        bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
-
         // 1. Currently carried overhead by a player!
         int holderId = getHolderId();
         if (holderId >= 0) {
@@ -377,26 +367,16 @@ public class KingBobOmbEntity extends Monster {
             capDrop.setGlowingTag(true);
             serverLevel.addFreshEntity(capDrop);
 
-            for (ServerPlayer sp : bossEvent.getPlayers()) {
-                sp.sendSystemMessage(
-                        Component.literal("★ King Bob-omb has been defeated! Claim your Summit Power Star and the Red Plumber's Cap!")
-                                .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
-                );
+            for (ServerPlayer sp : serverLevel.players()) {
+                if (sp.distanceToSqr(this) < 64.0 * 64.0) {
+                    sp.sendSystemMessage(
+                            Component.literal("★ King Bob-omb has been defeated! Claim your Summit Power Star and the Red Plumber's Cap!")
+                                    .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
+                    );
+                }
             }
         }
         super.die(source);
-    }
-
-    @Override
-    public void startSeenByPlayer(ServerPlayer player) {
-        super.startSeenByPlayer(player);
-        this.bossEvent.addPlayer(player);
-    }
-
-    @Override
-    public void stopSeenByPlayer(ServerPlayer player) {
-        super.stopSeenByPlayer(player);
-        this.bossEvent.removePlayer(player);
     }
 
     @Override

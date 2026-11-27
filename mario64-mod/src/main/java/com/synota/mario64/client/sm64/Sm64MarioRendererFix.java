@@ -140,6 +140,12 @@ public final class Sm64MarioRendererFix {
                 return;
             }
 
+            // Hide Mario cleanly inside the Green Warp Pipe before he emerges during the Opening Intro!
+            if (player.isLocalPlayer() && Sm64CutsceneController.isMarioHiddenInPipe()) {
+                event.setCanceled(true);
+                return;
+            }
+
             // Preserve Retro64's exact physics/animation tick inside RenderPlayerEvent.Pre before cancelling!
             boolean isInventoryPreview = (event.getPackedLight() == 15728880 && event.getPartialTick() == 1.0f);
             if (!player.isLocalPlayer()) {

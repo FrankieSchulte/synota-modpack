@@ -52,7 +52,8 @@ public class PaintingPortalRenderer implements BlockEntityRenderer<PaintingPorta
     ) {
         Direction facing = be.getBlockState().getValue(PaintingPortalBlock.FACING);
         boolean isBobomb = be.isBobombCourse();
-        float half = be.getCanvasHalfSize();
+        // Expand Bob-omb painting canvas slightly into the gilded picture frame so zero seam sliver appears!
+        float half = isBobomb ? (be.getCanvasHalfSize() + 0.085f) : be.getCanvasHalfSize();
         long nowMs = System.currentTimeMillis();
         float timeSec = (nowMs % 100000L) / 1000.0f;
         List<PaintingPortalBlockEntity.Ripple> ripples = be.getActiveRipples(nowMs);

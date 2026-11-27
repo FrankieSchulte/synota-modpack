@@ -2,6 +2,7 @@ package com.synota.mario64.dimension;
 
 import com.synota.mario64.Mario64Mod;
 import com.synota.mario64.config.Mario64Config;
+import com.synota.mario64.entity.BlueFishEntity;
 import com.synota.mario64.entity.BobOmbEntity;
 import com.synota.mario64.entity.ChainChompEntity;
 import com.synota.mario64.entity.GoombaEntity;
@@ -185,23 +186,8 @@ public final class Sm64DimensionEvents {
         double py = player.getY();
         double pz = player.getZ();
 
-        // 2. Seamless 1:1 Peach's Castle Front Doorway <-> Grand Lobby walk-through warps!
-        Vec3 frontDoor = Sm64Dimension.COURTYARD_FRONT_DOOR;
-        if (Math.hypot(px - frontDoor.x, pz - frontDoor.z) < 2.8 && Math.abs(py - frontDoor.y) < 3.5) {
-            if (Sm64Warper.canWarpNow(player)) {
-                Sm64Warper.warpToZone(player, Sm64Dimension.Zone.LOBBY, Sm64TransitionPacket.DOOR_FADE);
-                return;
-            }
-        }
-        Vec3 exitDoor = Sm64Dimension.LOBBY_EXIT_DOOR;
-        if (Math.hypot(px - exitDoor.x, pz - exitDoor.z) < 2.8 && Math.abs(py - exitDoor.y) < 3.5) {
-            if (Sm64Warper.canWarpNow(player)) {
-                Sm64Warper.warpToCourtyardFrontSteps(player);
-                return;
-            }
-        }
-
-        // 3. Iconic Castle Sun Carpet Secret Star (#5)!
+        // 2. Iconic Castle Sun Carpet Secret Star (#5)!
+        // (Peach's Castle Front Double Doors <-> Grand Lobby transitions are now handled authentically by Sm64DoorEntity!)
         // Stand on the glowing Sun Carpet at exact 1996 Lobby coordinates (-1024, 0, 717) & look up!
         Vec3 sun = Sm64Dimension.LOBBY_SUN_CARPET;
         boolean nearLobbySun = Math.hypot(px - sun.x, pz - sun.z) <= 4.0 && Math.abs(py - sun.y) <= 3.5;
@@ -344,7 +330,8 @@ public final class Sm64DimensionEvents {
                     || e instanceof BobOmbEntity
                     || e instanceof ChainChompEntity
                     || e instanceof KingBobOmbEntity
-                    || e instanceof KoopaQuickEntity;
+                    || e instanceof KoopaQuickEntity
+                    || e instanceof BlueFishEntity;
             if (!isSm64Mob) {
                 event.setSpawnCancelled(true);
             }
