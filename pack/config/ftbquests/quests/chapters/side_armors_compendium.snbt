@@ -6,16 +6,16 @@
 	title: "Armor Compendium"
 	icon: "cataclysm:ignitium_chestplate"
 	default_quest_shape: "rsquare"
-	default_hide_dependency_lines: false
+	default_hide_dependency_lines: true
 	quests: [
 		{
 			id: "33B187C7DE9AF5AD"
 			title: "Tier 0: Primitive Homestead Armors"
 			subtitle: "Tier 0 Overview · Hover any icon to check JEI"
-			x: 0.0d
+			x: -2.0d
 			y: 0.0d
-			shape: "hexagon"
-			size: 1.25d
+			shape: "diamond"
+			size: 1.45d
 			optional: true
 			icon: "minecraft:leather_chestplate"
 			description: [
@@ -36,12 +36,11 @@
 			id: "0637171AE2F69AF1"
 			title: "Vanilla: Leather \\& Turtle Armor"
 			subtitle: "Tier 0 · Starter Defense \\& Water Breathing"
-			x: 1.6d
+			x: 0.0d
 			y: 0.0d
 			shape: "rsquare"
 			optional: true
 			icon: "minecraft:leather_chestplate"
-			dependencies: ["33B187C7DE9AF5AD"]
 			description: [
 				"Pieces: Leather Helmet, Tunic, Pants, Boots, plus Turtle Shell Helmet.",
 				"",
@@ -60,12 +59,11 @@
 			id: "56A3DF01C40B40E0"
 			title: "Tinkers': Traveler's Gear"
 			subtitle: "Tier 0 · Modular Utility Set"
-			x: 3.2d
+			x: 1.6d
 			y: 0.0d
 			shape: "rsquare"
 			optional: true
 			icon: "tconstruct:travelers_chestplate"
-			dependencies: ["0637171AE2F69AF1"]
 			description: [
 				"Pieces: Traveler's Goggles, Vest, Pants, and Boots.",
 				"",
@@ -84,12 +82,11 @@
 			id: "1EF535FD8D59D674"
 			title: "Epic Fight: Stray Set"
 			subtitle: "Tier 0 · Rare Mob Drop Utility Set"
-			x: 4.8d
+			x: 3.2d
 			y: 0.0d
 			shape: "rsquare"
 			optional: true
 			icon: "epicfight:stray_robe"
-			dependencies: ["56A3DF01C40B40E0"]
 			description: [
 				"Pieces: Stray Hat, Stray Robe, and Stray Pants.",
 				"",
@@ -108,12 +105,11 @@
 			id: "71ECDF957229B32F"
 			title: "Hexerei: Mushroom Witch Hat"
 			subtitle: "Tier 0 · Early Utility Hat"
-			x: 6.4d
+			x: 4.8d
 			y: 0.0d
 			shape: "rsquare"
 			optional: true
 			icon: "hexerei:mushroom_witch_hat"
-			dependencies: ["1EF535FD8D59D674"]
 			description: [
 				"Piece: Mushroom Witch Hat.",
 				"",
@@ -132,12 +128,11 @@
 			id: "41D54A51D6ED1A38"
 			title: "Terramity: Gnome Hats \\& Stone Mask"
 			subtitle: "Tier 0 · Early Explorer Headwear"
-			x: 8.0d
+			x: 6.4d
 			y: 0.0d
 			shape: "rsquare"
 			optional: true
 			icon: "terramity:blue_gnome_hat_helmet"
-			dependencies: ["71ECDF957229B32F"]
 			description: [
 				"Pieces: Blue Gnome Hat, Red Gnome Hat, and Ancient Stone Mask.",
 				"",
@@ -156,10 +151,10 @@
 			id: "2FAD25BFBD6C8C1E"
 			title: "Tier 1: The Frontier \\& Forges Armors"
 			subtitle: "Tier 1 Overview · Hover any icon to check JEI"
-			x: 0.0d
+			x: -2.0d
 			y: 2.5d
-			shape: "hexagon"
-			size: 1.25d
+			shape: "diamond"
+			size: 1.45d
 			optional: true
 			icon: "minecraft:iron_chestplate"
 			description: [
@@ -180,12 +175,11 @@
 			id: "79A3BC21F47DD50E"
 			title: "Vanilla: Chainmail Armor"
 			subtitle: "Tier 1 · Full 4-Piece Set"
-			x: 1.6d
+			x: 0.0d
 			y: 2.5d
 			shape: "rsquare"
 			optional: true
 			icon: "minecraft:chainmail_chestplate"
-			dependencies: ["2FAD25BFBD6C8C1E"]
 			description: [
 				"Pieces: Chainmail Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -204,12 +198,11 @@
 			id: "4EFB4CE5C80E633F"
 			title: "Vanilla: Iron Armor"
 			subtitle: "Tier 1 · Full 4-Piece Set"
-			x: 3.2d
+			x: 1.6d
 			y: 2.5d
 			shape: "rsquare"
 			optional: true
 			icon: "minecraft:iron_chestplate"
-			dependencies: ["79A3BC21F47DD50E"]
 			description: [
 				"Pieces: Iron Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -228,12 +221,11 @@
 			id: "1E88E7415F778F2C"
 			title: "Vanilla: Golden Armor"
 			subtitle: "Tier 1 · Full 4-Piece Set"
-			x: 4.8d
+			x: 3.2d
 			y: 2.5d
 			shape: "rsquare"
 			optional: true
 			icon: "minecraft:golden_chestplate"
-			dependencies: ["4EFB4CE5C80E633F"]
 			description: [
 				"Pieces: Golden Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -252,12 +244,11 @@
 			id: "6ABF2D15E72C336A"
 			title: "Mekanism Tools: Bronze Armor"
 			subtitle: "Tier 1 · Full 4-Piece Set"
-			x: 6.4d
+			x: 4.8d
 			y: 2.5d
 			shape: "rsquare"
 			optional: true
 			icon: "mekanismtools:bronze_chestplate"
-			dependencies: ["1E88E7415F778F2C"]
 			description: [
 				"Pieces: Bronze Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -276,12 +267,11 @@
 			id: "2224C3B0EAC9285F"
 			title: "Mekanism Tools: Lapis Lazuli Armor"
 			subtitle: "Tier 1 · Full 4-Piece Set"
-			x: 8.0d
+			x: 6.4d
 			y: 2.5d
 			shape: "rsquare"
 			optional: true
 			icon: "mekanismtools:lapis_lazuli_chestplate"
-			dependencies: ["6ABF2D15E72C336A"]
 			description: [
 				"Pieces: Lapis Lazuli Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -300,12 +290,11 @@
 			id: "22034B7E4746984F"
 			title: "Tinkers': Plate Armor"
 			subtitle: "Tier 1 · Modular 4-Piece Set"
-			x: 9.6d
+			x: 8.0d
 			y: 2.5d
 			shape: "rsquare"
 			optional: true
 			icon: "tconstruct:plate_chestplate"
-			dependencies: ["2224C3B0EAC9285F"]
 			description: [
 				"Pieces: Plate Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -324,12 +313,11 @@
 			id: "6A16634D392D99D6"
 			title: "Ars Nouveau: Sorcerer Robes"
 			subtitle: "Tier 1 · Mage Set \\& Wixie Hat"
-			x: 11.2d
+			x: 9.6d
 			y: 2.5d
 			shape: "rsquare"
 			optional: true
 			icon: "ars_nouveau:sorcerer_robes"
-			dependencies: ["22034B7E4746984F"]
 			description: [
 				"Pieces: Sorcerer Hood, Robes, Leggings, Boots, plus Wixie Hat.",
 				"",
@@ -348,12 +336,11 @@
 			id: "07B3AC3C89F9256C"
 			title: "Iron's Spells: Wandering Magician"
 			subtitle: "Tier 1 · Starter Spellcaster Set"
-			x: 12.8d
+			x: 11.2d
 			y: 2.5d
 			shape: "rsquare"
 			optional: true
 			icon: "irons_spellbooks:wandering_magician_chestplate"
-			dependencies: ["6A16634D392D99D6"]
 			description: [
 				"Pieces: Wandering Magician Hat, Robes, Leggings, and Boots.",
 				"",
@@ -372,12 +359,11 @@
 			id: "251C37C432AB4FF5"
 			title: "Iron's Spells: Wizard \\& Pumpkin Sets"
 			subtitle: "Tier 1 · Mage Sets \\& Early Pieces"
-			x: 14.4d
+			x: 12.8d
 			y: 2.5d
 			shape: "rsquare"
 			optional: true
 			icon: "irons_spellbooks:wizard_chestplate"
-			dependencies: ["07B3AC3C89F9256C"]
 			description: [
 				"Includes: Wizard set, Pumpkin set, Tarnished Helmet, Gold Crown, and Speed Boots.",
 				"",
@@ -396,12 +382,11 @@
 			id: "6CEB00024D0CE15D"
 			title: "Hexerei: Witch Armor"
 			subtitle: "Tier 1 · 3-Piece Witchcraft Set"
-			x: 16.0d
+			x: 14.4d
 			y: 2.5d
 			shape: "rsquare"
 			optional: true
 			icon: "hexerei:witch_chestplate"
-			dependencies: ["251C37C432AB4FF5"]
 			description: [
 				"Pieces: Witch Hat, Witch Robes, and Witch Boots.",
 				"",
@@ -417,63 +402,14 @@
 			rewards: []
 		}
 		{
-			id: "0809571FD09B14ED"
-			title: "Hexerei: Druid Armor"
-			subtitle: "Tier 1 · Full 4-Piece Set"
-			x: 17.6d
-			y: 2.5d
-			shape: "rsquare"
-			optional: true
-			icon: "hexerei:druid_chestplate"
-			dependencies: ["6CEB00024D0CE15D"]
-			description: [
-				"Pieces: Druid Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Nature-themed Hexerei armor set for Tier 1 exploration."
-			]
-			tasks: [
-				{
-					id: "22E34F5671A03F10"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "575E296076A17E99"
-			title: "Hexerei: Scrap Armor"
-			subtitle: "Tier 1 · Full 4-Piece Set"
-			x: 19.2d
-			y: 2.5d
-			shape: "rsquare"
-			optional: true
-			icon: "hexerei:scrap_chestplate"
-			dependencies: ["0809571FD09B14ED"]
-			description: [
-				"Pieces: Scrap Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Sturdy patchwork Tier 1 armor option from Hexerei."
-			]
-			tasks: [
-				{
-					id: "5A13A9FDD9BAF3B8"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
 			id: "3CE27F498BF456B6"
 			title: "WoM: Golden Set"
 			subtitle: "Tier 1 · 4-Piece Agile Set"
-			x: 20.8d
+			x: 16.0d
 			y: 2.5d
 			shape: "rsquare"
 			optional: true
 			icon: "wom:golden_kit"
-			dependencies: ["575E296076A17E99"]
 			description: [
 				"Pieces: Golden Monocle, Golden Suspenders (Kit), Golden Pocket Watch (Chrono), and Golden Moccasins.",
 				"",
@@ -492,14 +428,13 @@
 			id: "13593E39ABAED3AC"
 			title: "Mowzie's Mobs: Boss Drops"
 			subtitle: "Tier 1 · Frontier Guardian Relics"
-			x: 22.4d
+			x: 17.6d
 			y: 2.5d
 			shape: "rsquare"
 			optional: true
 			icon: "mowziesmobs:wrought_helmet"
-			dependencies: ["3CE27F498BF456B6"]
 			description: [
-				"Pieces: Wrought Helmet (unbreakable), Umvuthana Mask, and Geomancer Robe.",
+				"Pieces: Wrought Helmet (unbreakable) and Geomancer Robe.",
 				"",
 				"Claimed by defeating Tier 1 Frontier Guardians and elite Mowzie's Mobs encounters."
 			]
@@ -516,10 +451,10 @@
 			id: "37F78A44327F4BD5"
 			title: "Tier 2: Sky \\& Steel Armors"
 			subtitle: "Tier 2 Overview · Hover any icon to check JEI"
-			x: 0.0d
+			x: -2.0d
 			y: 5.0d
-			shape: "hexagon"
-			size: 1.25d
+			shape: "diamond"
+			size: 1.45d
 			optional: true
 			icon: "minecraft:diamond_chestplate"
 			description: [
@@ -540,12 +475,11 @@
 			id: "52444621758CE6A5"
 			title: "Vanilla: Diamond Armor"
 			subtitle: "Tier 2 · Full 4-Piece Set"
-			x: 1.6d
+			x: 0.0d
 			y: 5.0d
 			shape: "rsquare"
 			optional: true
 			icon: "minecraft:diamond_chestplate"
-			dependencies: ["37F78A44327F4BD5"]
 			description: [
 				"Pieces: Diamond Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -564,12 +498,11 @@
 			id: "47A65E17A755BC33"
 			title: "Mekanism Tools: Steel Armor"
 			subtitle: "Tier 2 · Full 4-Piece Set"
-			x: 3.2d
+			x: 1.6d
 			y: 5.0d
 			shape: "rsquare"
 			optional: true
 			icon: "mekanismtools:steel_chestplate"
-			dependencies: ["52444621758CE6A5"]
 			description: [
 				"Pieces: Steel Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -588,12 +521,11 @@
 			id: "29F9BBD144D550C5"
 			title: "Aether: Zanite Armor"
 			subtitle: "Tier 2 · Full 4-Piece Set"
-			x: 4.8d
+			x: 3.2d
 			y: 5.0d
 			shape: "rsquare"
 			optional: true
 			icon: "aether:zanite_chestplate"
-			dependencies: ["47A65E17A755BC33"]
 			description: [
 				"Pieces: Zanite Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -612,12 +544,11 @@
 			id: "138C0C6E554BE7C5"
 			title: "Aether: Gravitite Armor"
 			subtitle: "Tier 2 · Full 4-Piece Set"
-			x: 6.4d
+			x: 4.8d
 			y: 5.0d
 			shape: "rsquare"
 			optional: true
 			icon: "aether:gravitite_chestplate"
-			dependencies: ["29F9BBD144D550C5"]
 			description: [
 				"Pieces: Gravitite Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -636,12 +567,11 @@
 			id: "18BBF32F814F2B47"
 			title: "Aether: Valkyrie Armor"
 			subtitle: "Tier 2 · Silver Dungeon Set"
-			x: 8.0d
+			x: 6.4d
 			y: 5.0d
 			shape: "rsquare"
 			optional: true
 			icon: "aether:valkyrie_chestplate"
-			dependencies: ["138C0C6E554BE7C5"]
 			description: [
 				"Pieces: Valkyrie Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -660,12 +590,11 @@
 			id: "05E435452BAD27AD"
 			title: "Aether: Neptune Armor"
 			subtitle: "Tier 2 · Dungeon Water Set"
-			x: 9.6d
+			x: 8.0d
 			y: 5.0d
 			shape: "rsquare"
 			optional: true
 			icon: "aether:neptune_chestplate"
-			dependencies: ["18BBF32F814F2B47"]
 			description: [
 				"Pieces: Neptune Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -684,12 +613,11 @@
 			id: "515F472CF50C57BB"
 			title: "Aether: Phoenix Armor"
 			subtitle: "Tier 2 · Gold Dungeon Fire Set"
-			x: 11.2d
+			x: 9.6d
 			y: 5.0d
 			shape: "rsquare"
 			optional: true
 			icon: "aether:phoenix_chestplate"
-			dependencies: ["05E435452BAD27AD"]
 			description: [
 				"Pieces: Phoenix Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -708,12 +636,11 @@
 			id: "5FCD9217C7874D32"
 			title: "Aether: Obsidian \\& Sentry Boots"
 			subtitle: "Tier 2 · Heavy Aether Set"
-			x: 12.8d
+			x: 11.2d
 			y: 5.0d
 			shape: "rsquare"
 			optional: true
 			icon: "aether:obsidian_chestplate"
-			dependencies: ["515F472CF50C57BB"]
 			description: [
 				"Pieces: Obsidian Helmet, Chestplate, Leggings, Boots, plus Sentry Boots (fall damage immunity).",
 				"",
@@ -732,12 +659,11 @@
 			id: "564F7012516D8D34"
 			title: "Deep Aether: Skyjade Armor"
 			subtitle: "Tier 2 · Full 4-Piece Set"
-			x: 14.4d
+			x: 12.8d
 			y: 5.0d
 			shape: "rsquare"
 			optional: true
 			icon: "deep_aether:skyjade_chestplate"
-			dependencies: ["5FCD9217C7874D32"]
 			description: [
 				"Pieces: Skyjade Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -756,12 +682,11 @@
 			id: "59E2601DFDEC51F6"
 			title: "Deep Aether: Stratus Armor"
 			subtitle: "Tier 2 · Full 4-Piece Dash Set"
-			x: 16.0d
+			x: 14.4d
 			y: 5.0d
 			shape: "rsquare"
 			optional: true
 			icon: "deep_aether:stratus_chestplate"
-			dependencies: ["564F7012516D8D34"]
 			description: [
 				"Pieces: Stratus Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -780,12 +705,11 @@
 			id: "4ED0C9D9BDB40757"
 			title: "Deep Aether: Stormforged Armor"
 			subtitle: "Tier 2 · Brass Dungeon Set"
-			x: 17.6d
+			x: 16.0d
 			y: 5.0d
 			shape: "rsquare"
 			optional: true
 			icon: "deep_aether:stormforged_chestplate"
-			dependencies: ["59E2601DFDEC51F6"]
 			description: [
 				"Pieces: Stormforged Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -804,12 +728,11 @@
 			id: "11E07712B6ECE009"
 			title: "Botania: Manaweave Robes"
 			subtitle: "Tier 2 · Mana Discount Set"
-			x: 19.2d
+			x: 17.6d
 			y: 5.0d
 			shape: "rsquare"
 			optional: true
 			icon: "botania:manaweave_chestplate"
-			dependencies: ["4ED0C9D9BDB40757"]
 			description: [
 				"Pieces: Manaweave Cowl, Robe Top, Robe Bottom, and Boots.",
 				"",
@@ -828,12 +751,11 @@
 			id: "640E3B6361AB5ED0"
 			title: "Botania: Manasteel Armor"
 			subtitle: "Tier 2 · Self-Repairing Set"
-			x: 20.8d
+			x: 19.2d
 			y: 5.0d
 			shape: "rsquare"
 			optional: true
 			icon: "botania:manasteel_chestplate"
-			dependencies: ["11E07712B6ECE009"]
 			description: [
 				"Pieces: Manasteel Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -852,12 +774,11 @@
 			id: "591B4648CE5F0E7B"
 			title: "Ars Nouveau: Arcanist Robes"
 			subtitle: "Tier 2 · Balanced Mage Set"
-			x: 22.4d
+			x: 20.8d
 			y: 5.0d
 			shape: "rsquare"
 			optional: true
 			icon: "ars_nouveau:arcanist_robes"
-			dependencies: ["640E3B6361AB5ED0"]
 			description: [
 				"Pieces: Arcanist Hood, Robes, Leggings, Boots, plus Alchemist's Crown.",
 				"",
@@ -876,12 +797,11 @@
 			id: "7C1483E9BA336F6C"
 			title: "Ars Elemental: Fire Robes"
 			subtitle: "Tier 2 · Pyromancy Mage Set"
-			x: 24.0d
+			x: 22.4d
 			y: 5.0d
 			shape: "rsquare"
 			optional: true
 			icon: "ars_elemental:fire_robes"
-			dependencies: ["591B4648CE5F0E7B"]
 			description: [
 				"Pieces: Pyromancer Hat, Robes, Leggings, and Boots.",
 				"",
@@ -900,12 +820,11 @@
 			id: "7B3511FF99163F2B"
 			title: "Ars Elemental: Aqua Robes"
 			subtitle: "Tier 2 · Hydromancy Mage Set"
-			x: 25.6d
+			x: 24.0d
 			y: 5.0d
 			shape: "rsquare"
 			optional: true
 			icon: "ars_elemental:aqua_robes"
-			dependencies: ["7C1483E9BA336F6C"]
 			description: [
 				"Pieces: Aquamancer Hat, Robes, Leggings, and Boots.",
 				"",
@@ -924,12 +843,11 @@
 			id: "51B4F250D8E90EEA"
 			title: "Ars Elemental: Air Robes"
 			subtitle: "Tier 2 · Aeromancy Mage Set"
-			x: 27.2d
+			x: 25.6d
 			y: 5.0d
 			shape: "rsquare"
 			optional: true
 			icon: "ars_elemental:air_robes"
-			dependencies: ["7B3511FF99163F2B"]
 			description: [
 				"Pieces: Aeromancer Hat, Robes, Leggings, and Boots.",
 				"",
@@ -948,12 +866,11 @@
 			id: "0D23E378C99A24EB"
 			title: "Ars Elemental: Earth Robes"
 			subtitle: "Tier 2 · Geomancy Mage Set"
-			x: 28.8d
+			x: 27.2d
 			y: 5.0d
 			shape: "rsquare"
 			optional: true
 			icon: "ars_elemental:earth_robes"
-			dependencies: ["51B4F250D8E90EEA"]
 			description: [
 				"Pieces: Geomancer Hat, Robes, Leggings, and Boots.",
 				"",
@@ -972,12 +889,11 @@
 			id: "647CBA64B68C0E06"
 			title: "Iron's Spells: Pyromancer"
 			subtitle: "Tier 2 · Fire School Set"
-			x: 30.4d
+			x: 28.8d
 			y: 5.0d
 			shape: "rsquare"
 			optional: true
 			icon: "irons_spellbooks:pyromancer_chestplate"
-			dependencies: ["0D23E378C99A24EB"]
 			description: [
 				"Pieces: Pyromancer Hat, Chestplate, Leggings, and Boots.",
 				"",
@@ -996,12 +912,11 @@
 			id: "05D4528502049253"
 			title: "Iron's Spells: Cryomancer"
 			subtitle: "Tier 2 · Ice School Set"
-			x: 32.0d
+			x: 30.4d
 			y: 5.0d
 			shape: "rsquare"
 			optional: true
 			icon: "irons_spellbooks:cryomancer_chestplate"
-			dependencies: ["647CBA64B68C0E06"]
 			description: [
 				"Pieces: Cryomancer Hat, Chestplate, Leggings, and Boots.",
 				"",
@@ -1020,12 +935,11 @@
 			id: "1EB2A3B5E85D3371"
 			title: "Iron's Spells: Electromancer"
 			subtitle: "Tier 2 · Lightning School Set"
-			x: 33.6d
+			x: 32.0d
 			y: 5.0d
 			shape: "rsquare"
 			optional: true
 			icon: "irons_spellbooks:electromancer_chestplate"
-			dependencies: ["05D4528502049253"]
 			description: [
 				"Pieces: Electromancer Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -1044,12 +958,11 @@
 			id: "0CEDEE08CCA21516"
 			title: "Iron's Spells: Archevoker"
 			subtitle: "Tier 2 · Evocation School Set"
-			x: 35.2d
+			x: 33.6d
 			y: 5.0d
 			shape: "rsquare"
 			optional: true
 			icon: "irons_spellbooks:archevoker_chestplate"
-			dependencies: ["1EB2A3B5E85D3371"]
 			description: [
 				"Pieces: Archevoker Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -1068,12 +981,11 @@
 			id: "08BDA84DBB275E9B"
 			title: "Iron's Spells: Cultist"
 			subtitle: "Tier 2 · Blood School Set"
-			x: 36.8d
+			x: 35.2d
 			y: 5.0d
 			shape: "rsquare"
 			optional: true
 			icon: "irons_spellbooks:cultist_chestplate"
-			dependencies: ["0CEDEE08CCA21516"]
 			description: [
 				"Pieces: Cultist Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -1092,12 +1004,11 @@
 			id: "54D55472910DD6D6"
 			title: "Iron's Spells: Priest \\& Paladin"
 			subtitle: "Tier 2 · Holy School Set"
-			x: 38.4d
+			x: 36.8d
 			y: 5.0d
 			shape: "rsquare"
 			optional: true
 			icon: "irons_spellbooks:priest_chestplate"
-			dependencies: ["08BDA84DBB275E9B"]
 			description: [
 				"Pieces: Priest Helmet, Chestplate, Leggings, Boots, plus Paladin Chestplate.",
 				"",
@@ -1116,12 +1027,11 @@
 			id: "29123BC6A1A895E3"
 			title: "Iron's Spells: Plagued"
 			subtitle: "Tier 2 · Nature School Set"
-			x: 40.0d
+			x: 38.4d
 			y: 5.0d
 			shape: "rsquare"
 			optional: true
 			icon: "irons_spellbooks:plagued_chestplate"
-			dependencies: ["54D55472910DD6D6"]
 			description: [
 				"Pieces: Plagued Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -1140,12 +1050,11 @@
 			id: "28886DF350223079"
 			title: "Iron's Spells: Shadowwalker"
 			subtitle: "Tier 2 · Ender School Set"
-			x: 41.6d
+			x: 40.0d
 			y: 5.0d
 			shape: "rsquare"
 			optional: true
 			icon: "irons_spellbooks:shadowwalker_chestplate"
-			dependencies: ["29123BC6A1A895E3"]
 			description: [
 				"Pieces: Shadowwalker Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -1161,39 +1070,14 @@
 			rewards: []
 		}
 		{
-			id: "0A418663CCBE997F"
-			title: "Hexerei: Orc Armor"
-			subtitle: "Tier 2 · Full 4-Piece Set"
-			x: 43.2d
-			y: 5.0d
-			shape: "rsquare"
-			optional: true
-			icon: "hexerei:orc_chestplate"
-			dependencies: ["28886DF350223079"]
-			description: [
-				"Pieces: Orc Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Heavy combat armor set from Hexerei."
-			]
-			tasks: [
-				{
-					id: "3D94CD5DC9DBE22B"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
 			id: "1EA6E59967572003"
 			title: "Tinkers': Slimesuit"
 			subtitle: "Tier 2 · Modular Slime Armor"
-			x: 44.8d
+			x: 41.6d
 			y: 5.0d
 			shape: "rsquare"
 			optional: true
 			icon: "tconstruct:slimy_chestplate"
-			dependencies: ["0A418663CCBE997F"]
 			description: [
 				"Pieces: Slime Helmet, Slimy Chestplate, Slime Leggings, and Slime Boots.",
 				"",
@@ -1212,12 +1096,11 @@
 			id: "76E7A18DE641B494"
 			title: "WoM: Diamond Set"
 			subtitle: "Tier 2 · 4-Piece Combat Set"
-			x: 46.4d
+			x: 43.2d
 			y: 5.0d
 			shape: "rsquare"
 			optional: true
 			icon: "wom:diamond_armbracelet"
-			dependencies: ["1EA6E59967572003"]
 			description: [
 				"Pieces: Diamond Crown, Armlet, Thigh Strap, and Calf Strap.",
 				"",
@@ -1236,12 +1119,11 @@
 			id: "035984255AD603F0"
 			title: "WoM: Emerald Set"
 			subtitle: "Tier 2 · 4-Piece Agile Set"
-			x: 48.0d
+			x: 44.8d
 			y: 5.0d
 			shape: "rsquare"
 			optional: true
 			icon: "wom:emerald_tasset"
-			dependencies: ["76E7A18DE641B494"]
 			description: [
 				"Pieces: Emerald Chakra, Earrings, Tasset, and Ankle Bracelet.",
 				"",
@@ -1260,12 +1142,11 @@
 			id: "0837B2B84652035B"
 			title: "Terramity: Dimlite Armor"
 			subtitle: "Tier 2 · Full 4-Piece Set"
-			x: 49.6d
+			x: 46.4d
 			y: 5.0d
 			shape: "rsquare"
 			optional: true
 			icon: "terramity:dimlite_chestplate"
-			dependencies: ["035984255AD603F0"]
 			description: [
 				"Pieces: Dimlite Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -1284,12 +1165,11 @@
 			id: "6C3D3380D2A323B7"
 			title: "Terramity: Virentium Armor"
 			subtitle: "Tier 2 · Full 4-Piece Set"
-			x: 51.2d
+			x: 48.0d
 			y: 5.0d
 			shape: "rsquare"
 			optional: true
 			icon: "terramity:virentium_armor_chestplate"
-			dependencies: ["0837B2B84652035B"]
 			description: [
 				"Pieces: Virentium Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -1308,12 +1188,11 @@
 			id: "41C80781179BADA7"
 			title: "Terramity: Cosmilite Armor"
 			subtitle: "Tier 2 · Full 4-Piece Set"
-			x: 52.8d
+			x: 49.6d
 			y: 5.0d
 			shape: "rsquare"
 			optional: true
 			icon: "terramity:cosmilite_armor_chestplate"
-			dependencies: ["6C3D3380D2A323B7"]
 			description: [
 				"Pieces: Cosmilite Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -1332,12 +1211,11 @@
 			id: "4F7B7F9B1BAEA898"
 			title: "Terramity: Sapphire Armor"
 			subtitle: "Tier 2 · Gem 4-Piece Set"
-			x: 54.4d
+			x: 51.2d
 			y: 5.0d
 			shape: "rsquare"
 			optional: true
 			icon: "terramity:sapphire_armor_chestplate"
-			dependencies: ["41C80781179BADA7"]
 			description: [
 				"Pieces: Sapphire Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -1356,12 +1234,11 @@
 			id: "71D89B0B20EB330F"
 			title: "Terramity: Topaz Armor"
 			subtitle: "Tier 2 · Gem 4-Piece Set"
-			x: 56.0d
+			x: 52.8d
 			y: 5.0d
 			shape: "rsquare"
 			optional: true
 			icon: "terramity:topaz_armor_chestplate"
-			dependencies: ["4F7B7F9B1BAEA898"]
 			description: [
 				"Pieces: Topaz Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -1380,12 +1257,11 @@
 			id: "5F43E18ABDD471A7"
 			title: "Terramity: Conjuror \\& Gob's Hat"
 			subtitle: "Tier 2 · Caster \\& Boss Drops"
-			x: 57.6d
+			x: 54.4d
 			y: 5.0d
 			shape: "rsquare"
 			optional: true
 			icon: "terramity:conjuror_chestplate"
-			dependencies: ["71D89B0B20EB330F"]
 			description: [
 				"Pieces: Conjuror Helmet, Chestplate, Leggings, Boots, plus Gob's Gilded Hat.",
 				"",
@@ -1404,12 +1280,11 @@
 			id: "60F926E56020571B"
 			title: "Skarrier: Resisteel Armor"
 			subtitle: "Tier 2 · Heavy 4-Piece Set"
-			x: 59.2d
+			x: 56.0d
 			y: 5.0d
 			shape: "rsquare"
 			optional: true
 			icon: "skarrier_mobs:resisteel_chestplate"
-			dependencies: ["5F43E18ABDD471A7"]
 			description: [
 				"Pieces: Resisteel Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -1428,12 +1303,11 @@
 			id: "2DA03F34AD2F518D"
 			title: "Skarrier: Semi-Living Flesh"
 			subtitle: "Tier 2 · Dash-Boot Set \\& Quake Boots"
-			x: 60.8d
+			x: 57.6d
 			y: 5.0d
 			shape: "rsquare"
 			optional: true
 			icon: "skarrier_mobs:semi_living_flesh_armor_chestplate"
-			dependencies: ["60F926E56020571B"]
 			description: [
 				"Pieces: Semi-Living Flesh Helmet, Chestplate, Leggings, Boots (dash ability), plus Quake Boots.",
 				"",
@@ -1452,16 +1326,16 @@
 			id: "16B05C7B292037AB"
 			title: "Tier 3: Scorched Depths Armors"
 			subtitle: "Tier 3 Overview · Hover any icon to check JEI"
-			x: 0.0d
+			x: -2.0d
 			y: 7.5d
-			shape: "hexagon"
-			size: 1.25d
+			shape: "diamond"
+			size: 1.45d
 			optional: true
 			icon: "minecraft:netherite_chestplate"
 			description: [
 				"Unlocks after defeating the Aether Sun Spirit (Tier 3).",
 				"",
-				"Covers Netherite, Elementium, Malum, Occultism, Forbidden \\& Arcanus, Blood Magic Living Armor, Resonarium, Ignitium, Battlemage, Enigmatic Legacy, Terramity Tier 3, and Skarrier Tier 3."
+				"Covers Netherite, Elementium, Malum, Occultism, Forbidden \\& Arcanus, Blood Magic Living Armor, Resonarium, Ignitium, Battlemage, Terramity Tier 3, and Skarrier Tier 3."
 			]
 			tasks: [
 				{
@@ -1476,12 +1350,11 @@
 			id: "1D79310916AD42BE"
 			title: "Vanilla: Netherite Armor"
 			subtitle: "Tier 3 · Full 4-Piece Set"
-			x: 1.6d
+			x: 0.0d
 			y: 7.5d
 			shape: "rsquare"
 			optional: true
 			icon: "minecraft:netherite_chestplate"
-			dependencies: ["16B05C7B292037AB"]
 			description: [
 				"Pieces: Netherite Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -1500,12 +1373,11 @@
 			id: "5FA21B044C003335"
 			title: "Botania: Elementium Armor"
 			subtitle: "Tier 3 · Elven 4-Piece Set"
-			x: 3.2d
+			x: 1.6d
 			y: 7.5d
 			shape: "rsquare"
 			optional: true
 			icon: "botania:elementium_chestplate"
-			dependencies: ["1D79310916AD42BE"]
 			description: [
 				"Pieces: Elementium Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -1524,12 +1396,11 @@
 			id: "5B874F839F6B3C0E"
 			title: "Malum: Soul Hunter Cloak"
 			subtitle: "Tier 3 · Spirit Harvester Set"
-			x: 4.8d
+			x: 3.2d
 			y: 7.5d
 			shape: "rsquare"
 			optional: true
 			icon: "malum:soul_hunter_robe"
-			dependencies: ["5FA21B044C003335"]
 			description: [
 				"Pieces: Soul Hunter Cloak/Robe, Leggings, and Boots.",
 				"",
@@ -1548,12 +1419,11 @@
 			id: "5566FF69664E311F"
 			title: "Malum: Soul Stained Steel"
 			subtitle: "Tier 3 · Heavy Spirit Armor"
-			x: 6.4d
+			x: 4.8d
 			y: 7.5d
 			shape: "rsquare"
 			optional: true
 			icon: "malum:soul_stained_steel_chestplate"
-			dependencies: ["5B874F839F6B3C0E"]
 			description: [
 				"Pieces: Soul Stained Steel Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -1569,39 +1439,14 @@
 			rewards: []
 		}
 		{
-			id: "6388C9457AB231E4"
-			title: "Malum: Ancient Cloth \\& Metal"
-			subtitle: "Tier 3 · Relic Malum Sets"
-			x: 8.0d
-			y: 7.5d
-			shape: "rsquare"
-			optional: true
-			icon: "malum:ancient_metal_chestplate"
-			dependencies: ["5566FF69664E311F"]
-			description: [
-				"Includes: Ancient Cloth (Robe, Leggings, Boots) and Ancient Metal (Helmet, Chestplate, Leggings, Boots).",
-				"",
-				"Alternate spirit-warded Malum armor lines."
-			]
-			tasks: [
-				{
-					id: "3EBE54AFBA1EE6AA"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
 			id: "267272856FFBE615"
 			title: "Occultism: Otherworld Goggles"
 			subtitle: "Tier 3 · Spirit Vision Headwear"
-			x: 9.6d
+			x: 6.4d
 			y: 7.5d
 			shape: "rsquare"
 			optional: true
 			icon: "occultism:otherworld_goggles"
-			dependencies: ["6388C9457AB231E4"]
 			description: [
 				"Piece: Otherworld Goggles.",
 				"",
@@ -1620,12 +1465,11 @@
 			id: "0B15FB03F1EA5BB2"
 			title: "F&A: Mortem Armor"
 			subtitle: "Tier 3 · Full 4-Piece Set"
-			x: 11.2d
+			x: 8.0d
 			y: 7.5d
 			shape: "rsquare"
 			optional: true
 			icon: "forbidden_arcanus:mortem_chestplate"
-			dependencies: ["267272856FFBE615"]
 			description: [
 				"Pieces: Mortem Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -1644,12 +1488,11 @@
 			id: "276FFBB6F313F2E9"
 			title: "F&A: Draco Arcanus Armor"
 			subtitle: "Tier 3 · Full 4-Piece Set"
-			x: 12.8d
+			x: 9.6d
 			y: 7.5d
 			shape: "rsquare"
 			optional: true
 			icon: "forbidden_arcanus:draco_arcanus_chestplate"
-			dependencies: ["0B15FB03F1EA5BB2"]
 			description: [
 				"Pieces: Draco Arcanus Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -1668,12 +1511,11 @@
 			id: "4A32347606BA6E0C"
 			title: "Blood Magic: Living Armor"
 			subtitle: "Tier 3 · Evolving 4-Piece Set"
-			x: 14.4d
+			x: 11.2d
 			y: 7.5d
 			shape: "rsquare"
 			optional: true
 			icon: "bloodmagic:livingplate"
-			dependencies: ["276FFBB6F313F2E9"]
 			description: [
 				"Pieces: Living Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -1692,12 +1534,11 @@
 			id: "159EE5B0544F7AEA"
 			title: "Deeper \\& Darker: Resonarium"
 			subtitle: "Tier 3 · Otherside 4-Piece Set"
-			x: 16.0d
+			x: 12.8d
 			y: 7.5d
 			shape: "rsquare"
 			optional: true
 			icon: "deeperdarker:resonarium_chestplate"
-			dependencies: ["4A32347606BA6E0C"]
 			description: [
 				"Pieces: Resonarium Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -1716,12 +1557,11 @@
 			id: "2D4981B5E36AD6F4"
 			title: "Cataclysm: Bone Reptile \\& Relics"
 			subtitle: "Tier 3 · Nether Elite Pieces"
-			x: 17.6d
+			x: 14.4d
 			y: 7.5d
 			shape: "rsquare"
 			optional: true
 			icon: "cataclysm:bone_reptile_chestplate"
-			dependencies: ["159EE5B0544F7AEA"]
 			description: [
 				"Pieces: Bone Reptile Helmet \\& Chestplate, Bloom Stone Pauldrons, and Sturdy Boots.",
 				"",
@@ -1740,12 +1580,11 @@
 			id: "5A4C5B377A0628D5"
 			title: "Cataclysm: Ignitium Armor"
 			subtitle: "Tier 3 · Ignis Boss Set"
-			x: 19.2d
+			x: 16.0d
 			y: 7.5d
 			shape: "rsquare"
 			optional: true
 			icon: "cataclysm:ignitium_chestplate"
-			dependencies: ["2D4981B5E36AD6F4"]
 			description: [
 				"Pieces: Ignitium Helmet, Chestplate (or Ignitium Elytra Chestplate), Leggings, and Boots.",
 				"",
@@ -1764,12 +1603,11 @@
 			id: "152CB588DC6D71B8"
 			title: "Iron's Spells: Infernal Sorcerer"
 			subtitle: "Tier 3 · Nether Caster Chest"
-			x: 20.8d
+			x: 17.6d
 			y: 7.5d
 			shape: "rsquare"
 			optional: true
 			icon: "irons_spellbooks:infernal_sorcerer_chestplate"
-			dependencies: ["5A4C5B377A0628D5"]
 			description: [
 				"Piece: Infernal Sorcerer Chestplate.",
 				"",
@@ -1788,12 +1626,11 @@
 			id: "24588C2A0E69C42E"
 			title: "Ars Nouveau: Battlemage Robes"
 			subtitle: "Tier 3 · Armored Mage Set"
-			x: 22.4d
+			x: 19.2d
 			y: 7.5d
 			shape: "rsquare"
 			optional: true
 			icon: "ars_nouveau:battlemage_robes"
-			dependencies: ["152CB588DC6D71B8"]
 			description: [
 				"Pieces: Battlemage Hood, Robes, Leggings, and Boots.",
 				"",
@@ -1812,12 +1649,11 @@
 			id: "0263C31B55915AD9"
 			title: "WoM: Netherite Set"
 			subtitle: "Tier 3 · 3-Piece Warrior Set"
-			x: 24.0d
+			x: 20.8d
 			y: 7.5d
 			shape: "rsquare"
 			optional: true
 			icon: "wom:netherite_manicle"
-			dependencies: ["24588C2A0E69C42E"]
 			description: [
 				"Pieces: Netherite Mask, Netherite Manicle, and Netherite Belt.",
 				"",
@@ -1833,63 +1669,14 @@
 			rewards: []
 		}
 		{
-			id: "39E5FB54AD22A64C"
-			title: "Enigmatic Legacy: Crying Armor"
-			subtitle: "Tier 3 · Full 4-Piece Set"
-			x: 25.6d
-			y: 7.5d
-			shape: "rsquare"
-			optional: true
-			icon: "enigmaticlegacy:crying_chestplate"
-			dependencies: ["0263C31B55915AD9"]
-			description: [
-				"Pieces: Crying Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Obsidian-infused Enigmatic Legacy armor with strong arcane resistance."
-			]
-			tasks: [
-				{
-					id: "1A0939263426CB17"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "19E2B3B8E28C3764"
-			title: "Enigmatic Legacy: Dark Armor"
-			subtitle: "Tier 3 · Full 4-Piece Set"
-			x: 27.2d
-			y: 7.5d
-			shape: "rsquare"
-			optional: true
-			icon: "enigmaticlegacy:dark_chestplate"
-			dependencies: ["39E5FB54AD22A64C"]
-			description: [
-				"Pieces: Dark Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"High-durability Tier 3 Enigmatic Legacy defensive set."
-			]
-			tasks: [
-				{
-					id: "74C9F8DFCB5E5CB0"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
 			id: "7273E1791329F719"
 			title: "Terramity: Ruby Armor"
 			subtitle: "Tier 3 · Nether Gem Set"
-			x: 28.8d
+			x: 22.4d
 			y: 7.5d
 			shape: "rsquare"
 			optional: true
 			icon: "terramity:ruby_armor_chestplate"
-			dependencies: ["19E2B3B8E28C3764"]
 			description: [
 				"Pieces: Ruby Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -1908,12 +1695,11 @@
 			id: "0365D3292CB4CAF0"
 			title: "Terramity: Iridium Armor"
 			subtitle: "Tier 3 · Full 4-Piece Set"
-			x: 30.4d
+			x: 24.0d
 			y: 7.5d
 			shape: "rsquare"
 			optional: true
 			icon: "terramity:iridium_armor_chestplate"
-			dependencies: ["7273E1791329F719"]
 			description: [
 				"Pieces: Iridium Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -1932,12 +1718,11 @@
 			id: "1746E9CE34360608"
 			title: "Terramity: Hellspec Armor"
 			subtitle: "Tier 3 · Nether Alloy Set"
-			x: 32.0d
+			x: 25.6d
 			y: 7.5d
 			shape: "rsquare"
 			optional: true
 			icon: "terramity:hellspec_chestplate"
-			dependencies: ["0365D3292CB4CAF0"]
 			description: [
 				"Pieces: Hellspec Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -1956,12 +1741,11 @@
 			id: "1059162A328F725A"
 			title: "Terramity: Conductite \\& Scouter"
 			subtitle: "Tier 3 · Tech-Alloy Set"
-			x: 33.6d
+			x: 27.2d
 			y: 7.5d
 			shape: "rsquare"
 			optional: true
 			icon: "terramity:conductite_armor_chestplate"
-			dependencies: ["1746E9CE34360608"]
 			description: [
 				"Pieces: Conductite Scouter Helmet plus Conductite Armor Chestplate, Leggings, and Boots.",
 				"",
@@ -1980,12 +1764,11 @@
 			id: "5EB480CCC87191F4"
 			title: "Terramity: Evil King Armor"
 			subtitle: "Tier 3 · Boss Trophy Set"
-			x: 35.2d
+			x: 28.8d
 			y: 7.5d
 			shape: "rsquare"
 			optional: true
 			icon: "terramity:evil_king_armor_chestplate"
-			dependencies: ["1059162A328F725A"]
 			description: [
 				"Pieces: Evil King Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -2004,12 +1787,11 @@
 			id: "3DB4E68DEB73DEB6"
 			title: "Skarrier: Deep Alloy Armor"
 			subtitle: "Tier 3 · Full 4-Piece Set"
-			x: 36.8d
+			x: 30.4d
 			y: 7.5d
 			shape: "rsquare"
 			optional: true
 			icon: "skarrier_mobs:deep_alloy_armor_chestplate"
-			dependencies: ["5EB480CCC87191F4"]
 			description: [
 				"Pieces: Deep Alloy Helmet, Chestplate, Leggings, Boots, plus Crushing Pauldron.",
 				"",
@@ -2028,12 +1810,11 @@
 			id: "1E222CD180928EDB"
 			title: "Skarrier: Invulnerite Armor"
 			subtitle: "Tier 3 · Heavy 4-Piece Set"
-			x: 38.4d
+			x: 32.0d
 			y: 7.5d
 			shape: "rsquare"
 			optional: true
 			icon: "skarrier_mobs:invulnerite_armor_chestplate"
-			dependencies: ["3DB4E68DEB73DEB6"]
 			description: [
 				"Pieces: Invulnerite Helmet, Chestplate, Leggings, Boots, plus Infernal Crown.",
 				"",
@@ -2052,10 +1833,10 @@
 			id: "0337749F5AE2F818"
 			title: "Tier 4: Void \\& Mastery Armors"
 			subtitle: "Tier 4 Overview · Hover any icon to check JEI"
-			x: 0.0d
+			x: -2.0d
 			y: 10.0d
-			shape: "hexagon"
-			size: 1.25d
+			shape: "diamond"
+			size: 1.45d
 			optional: true
 			icon: "mekanism:mekasuit_bodyarmor"
 			description: [
@@ -2076,12 +1857,11 @@
 			id: "4AC0549FC7079677"
 			title: "Mekanism: MekaSuit \\& HDPE Elytra"
 			subtitle: "Tier 4 · Modular FE-Powered Armor"
-			x: 1.6d
+			x: 0.0d
 			y: 10.0d
 			shape: "rsquare"
 			optional: true
 			icon: "mekanism:mekasuit_bodyarmor"
-			dependencies: ["0337749F5AE2F818"]
 			description: [
 				"Pieces: MekaSuit Helmet, Bodyarmor, Pants, Boots, plus HDPE Elytra.",
 				"",
@@ -2100,12 +1880,11 @@
 			id: "27E79EE4297B94A7"
 			title: "Mekanism: Hazmat \\& Scuba Gear"
 			subtitle: "Tier 4 · Radiation \\& Diving Protection"
-			x: 3.2d
+			x: 1.6d
 			y: 10.0d
 			shape: "rsquare"
 			optional: true
 			icon: "mekanism:hazmat_mask"
-			dependencies: ["4AC0549FC7079677"]
 			description: [
 				"Pieces: Hazmat Mask, Pants, Boots, and Scuba Mask.",
 				"",
@@ -2124,12 +1903,11 @@
 			id: "640700E877AAEB8C"
 			title: "Mekanism Tools: Osmium Armor"
 			subtitle: "Tier 4 · Full 4-Piece Set"
-			x: 4.8d
+			x: 3.2d
 			y: 10.0d
 			shape: "rsquare"
 			optional: true
 			icon: "mekanismtools:osmium_chestplate"
-			dependencies: ["27E79EE4297B94A7"]
 			description: [
 				"Pieces: Osmium Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -2148,12 +1926,11 @@
 			id: "4EF07B4FC7579146"
 			title: "Mekanism Tools: Refined Glowstone"
 			subtitle: "Tier 4 · Full 4-Piece Set"
-			x: 6.4d
+			x: 4.8d
 			y: 10.0d
 			shape: "rsquare"
 			optional: true
 			icon: "mekanismtools:refined_glowstone_chestplate"
-			dependencies: ["640700E877AAEB8C"]
 			description: [
 				"Pieces: Refined Glowstone Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -2172,12 +1949,11 @@
 			id: "275F55E10DA75F1D"
 			title: "Mekanism Tools: Refined Obsidian"
 			subtitle: "Tier 4 · Heavy 4-Piece Set"
-			x: 8.0d
+			x: 6.4d
 			y: 10.0d
 			shape: "rsquare"
 			optional: true
 			icon: "mekanismtools:refined_obsidian_chestplate"
-			dependencies: ["4EF07B4FC7579146"]
 			description: [
 				"Pieces: Refined Obsidian Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -2196,12 +1972,11 @@
 			id: "7342AEBA4C3E3BEE"
 			title: "Botania: Terrasteel Armor"
 			subtitle: "Tier 4 · Gaia-Tier Magic Set"
-			x: 9.6d
+			x: 8.0d
 			y: 10.0d
 			shape: "rsquare"
 			optional: true
 			icon: "botania:terrasteel_chestplate"
-			dependencies: ["275F55E10DA75F1D"]
 			description: [
 				"Pieces: Terrasteel Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -2220,12 +1995,11 @@
 			id: "20C834F3F9D8F505"
 			title: "Malum: Malignant Stronghold"
 			subtitle: "Tier 4 · Apex Spirit Armor"
-			x: 11.2d
+			x: 9.6d
 			y: 10.0d
 			shape: "rsquare"
 			optional: true
 			icon: "malum:malignant_stronghold_chestplate"
-			dependencies: ["7342AEBA4C3E3BEE"]
 			description: [
 				"Pieces: Malignant Stronghold Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -2244,12 +2018,11 @@
 			id: "1879861F11B14914"
 			title: "F&A: Tyr Armor"
 			subtitle: "Tier 4 · Hephaestus Apex Set"
-			x: 12.8d
+			x: 11.2d
 			y: 10.0d
 			shape: "rsquare"
 			optional: true
 			icon: "forbidden_arcanus:tyr_chestplate"
-			dependencies: ["20C834F3F9D8F505"]
 			description: [
 				"Pieces: Tyr Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -2268,12 +2041,11 @@
 			id: "28CB0154FB6BE471"
 			title: "Deeper \\& Darker: Warden \\& Soul Elytra"
 			subtitle: "Tier 4 · Sculk Apex Set"
-			x: 14.4d
+			x: 12.8d
 			y: 10.0d
 			shape: "rsquare"
 			optional: true
 			icon: "deeperdarker:warden_chestplate"
-			dependencies: ["1879861F11B14914"]
 			description: [
 				"Pieces: Warden Helmet, Chestplate, Leggings, Boots, plus boostable Soul Elytra.",
 				"",
@@ -2292,12 +2064,11 @@
 			id: "16F1075A6875371A"
 			title: "Cataclysm: Cursium Armor"
 			subtitle: "Tier 4 · Maledictus Boss Set"
-			x: 16.0d
+			x: 14.4d
 			y: 10.0d
 			shape: "rsquare"
 			optional: true
 			icon: "cataclysm:cursium_chestplate"
-			dependencies: ["28CB0154FB6BE471"]
 			description: [
 				"Pieces: Cursium Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -2316,12 +2087,11 @@
 			id: "1233EDBF239B435D"
 			title: "Iron's Spells: Netherite Mage"
 			subtitle: "Tier 4 · Apex Caster Armor"
-			x: 17.6d
+			x: 16.0d
 			y: 10.0d
 			shape: "rsquare"
 			optional: true
 			icon: "irons_spellbooks:netherite_mage_chestplate"
-			dependencies: ["16F1075A6875371A"]
 			description: [
 				"Pieces: Netherite Battlemage Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -2340,12 +2110,11 @@
 			id: "33EA0B21DE05F6FF"
 			title: "Enigmatic Legacy: Etherium"
 			subtitle: "Tier 4 · Void Alloy \\& Elytra"
-			x: 19.2d
+			x: 17.6d
 			y: 10.0d
 			shape: "rsquare"
 			optional: true
 			icon: "enigmaticlegacy:etherium_chestplate"
-			dependencies: ["1233EDBF239B435D"]
 			description: [
 				"Pieces: Etherium Helmet, Chestplate, Leggings, Boots, plus Enigmatic Elytra.",
 				"",
@@ -2364,12 +2133,11 @@
 			id: "4F6080BF2D2C345B"
 			title: "Terramity: Onyx Armor"
 			subtitle: "Tier 4 · End Ore Set"
-			x: 20.8d
+			x: 19.2d
 			y: 10.0d
 			shape: "rsquare"
 			optional: true
 			icon: "terramity:onyx_armor_chestplate"
-			dependencies: ["33EA0B21DE05F6FF"]
 			description: [
 				"Pieces: Onyx Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -2388,12 +2156,11 @@
 			id: "3FC09020080E1B97"
 			title: "Terramity: Void Mage Armor"
 			subtitle: "Tier 4 · Void Caster Set"
-			x: 22.4d
+			x: 20.8d
 			y: 10.0d
 			shape: "rsquare"
 			optional: true
 			icon: "terramity:void_mage_chestplate"
-			dependencies: ["4F6080BF2D2C345B"]
 			description: [
 				"Pieces: Void Mage Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -2412,12 +2179,11 @@
 			id: "652B1CB49215F26E"
 			title: "Terramity: Nyxium Knight"
 			subtitle: "Tier 4 · Heavy Void Set"
-			x: 24.0d
+			x: 22.4d
 			y: 10.0d
 			shape: "rsquare"
 			optional: true
 			icon: "terramity:nyxium_knight_chestplate"
-			dependencies: ["3FC09020080E1B97"]
 			description: [
 				"Pieces: Nyxium Knight Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -2436,12 +2202,11 @@
 			id: "41D9D5B02652FFD9"
 			title: "Terramity: Reverium Paladin"
 			subtitle: "Tier 4 · Tank / Sustain Set"
-			x: 25.6d
+			x: 24.0d
 			y: 10.0d
 			shape: "rsquare"
 			optional: true
 			icon: "terramity:reverium_paladin_chestplate"
-			dependencies: ["652B1CB49215F26E"]
 			description: [
 				"Pieces: Reverium Paladin Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -2460,12 +2225,11 @@
 			id: "6B833E88CFFD41B2"
 			title: "Terramity: Exodium Warlock"
 			subtitle: "Tier 4 · Superalloy Set \\& Gundalf's Hat"
-			x: 27.2d
+			x: 25.6d
 			y: 10.0d
 			shape: "rsquare"
 			optional: true
 			icon: "terramity:exodium_warlock_chestplate"
-			dependencies: ["41D9D5B02652FFD9"]
 			description: [
 				"Pieces: Exodium Warlock Helmet, Chestplate, Leggings, Boots, plus Gundalf's Hat.",
 				"",
@@ -2484,12 +2248,11 @@
 			id: "63053C291992246E"
 			title: "Skarrier: Tyrant Armor"
 			subtitle: "Tier 4 · Endorah Boss Set"
-			x: 28.8d
+			x: 27.2d
 			y: 10.0d
 			shape: "rsquare"
 			optional: true
 			icon: "skarrier_mobs:tyrant_armor_chestplate"
-			dependencies: ["6B833E88CFFD41B2"]
 			description: [
 				"Pieces: Tyrant Helmet, Chestplate, Leggings, and Boots.",
 				"",
@@ -2508,10 +2271,10 @@
 			id: "12BF881552C735E9"
 			title: "Tier 5: Magitech Convergence Armors"
 			subtitle: "Tier 5 Overview · Hover any icon to check JEI"
-			x: 0.0d
+			x: -2.0d
 			y: 12.5d
-			shape: "hexagon"
-			size: 1.25d
+			shape: "diamond"
+			size: 1.45d
 			optional: true
 			icon: "synota:convergence_catalyst"
 			description: [
@@ -2532,12 +2295,11 @@
 			id: "6C9510D9D2C4D5CB"
 			title: "Tier 5: Convergence Synthesis Builds"
 			subtitle: "Tier 5 · Cross-Mod Endgame Defense"
-			x: 1.6d
+			x: 0.0d
 			y: 12.5d
 			shape: "rsquare"
 			optional: true
 			icon: "forbidden_arcanus:eternal_stella"
-			dependencies: ["12BF881552C735E9"]
 			description: [
 				"Pair fully upgraded MekaSuit, Warden, Cursium, Tyr, or Exodium Warlock armor with Forbidden \\& Arcanus Eternal Stella, all +3 boss Curios Charm slots, and leveled Relics."
 			]
@@ -2554,12 +2316,11 @@
 			id: "381FEAF8D18E6659"
 			title: "Tier 5: Black Matter \\& Prismatic"
 			subtitle: "Tier 5 · Apex Terramity Synergy"
-			x: 3.2d
+			x: 1.6d
 			y: 12.5d
 			shape: "rsquare"
 			optional: true
 			icon: "terramity:black_matter"
-			dependencies: ["6C9510D9D2C4D5CB"]
 			description: [
 				"Combine Tier 4 Void/Exodium/Nyxium sets with newly unlocked Black Matter, Profanum, and Antiprism curios and gauntlets."
 			]
@@ -2576,12 +2337,11 @@
 			id: "2082467F681CBC1B"
 			title: "Tier 5: Hall of Fame Defense"
 			subtitle: "Tier 5 · Final Gauntlet Readiness"
-			x: 4.8d
+			x: 3.2d
 			y: 12.5d
 			shape: "rsquare"
 			optional: true
 			icon: "synota:apex_guild_trophy"
-			dependencies: ["381FEAF8D18E6659"]
 			description: [
 				"Test your finalized armor build against Terramity's Ultra Sniffer and Virtue or the Cataclysm 6-Guardian Gauntlet to claim the Hall of Fame Trophy."
 			]

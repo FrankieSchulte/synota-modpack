@@ -1051,5 +1051,407 @@
 				}
 			]
 		}
+		{
+			id: "764BD05201D44D6F"
+			title: "Refined Storage Addons: Wireless Crafting Grid"
+			subtitle: "Optional: Craft straight from digital storage anywhere in base"
+			x: 4.4d
+			y: -5.8d
+			shape: "rsquare"
+			optional: true
+			icon: "refinedstorageaddons:wireless_crafting_grid"
+			dependencies: ["2D474617EE6C8F4E"]
+			description: [
+				"Once your Refined Storage Controller and Crafting Grid are running, cut the cord around your workshop.",
+				"",
+				"1. Attach a Wireless Transmitter to your Refined Storage network and slot Range Upgrades into it.",
+				"",
+				"2. Craft a Wireless Crafting Grid, right-click your Controller to link it, and craft directly from your entire storage network from anywhere in range."
+			]
+			tasks: [
+				{
+					id: "29FD1F08A2BC1CA0"
+					type: "item"
+					item: "refinedstorageaddons:wireless_crafting_grid"
+				}
+			]
+			rewards: [
+				{
+					id: "5388C61F3154503F"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2
+				}
+				{
+					id: "0E7F2035296A3D17"
+					type: "xp"
+					xp: 160
+				}
+			]
+		}
+		{
+			id: "14FA45ADD6E7D386"
+			title: "LaserIO: High-Speed Wireless Logistics"
+			subtitle: "Optional: Multi-channel laser routing without cable sprawl"
+			x: 8.8d
+			y: -5.8d
+			shape: "rsquare"
+			optional: true
+			icon: "laserio:laser_node"
+			dependencies: ["09BFBF21908F56A2"]
+			description: [
+				"LaserIO complements Ender IO Conduits when you need surgical, multi-channel item, fluid, energy, and redstone transfers across a room.",
+				"",
+				"1. Craft Laser Nodes and a Laser Wrench, then link Nodes within range using the wrench.",
+				"",
+				"2. Insert Item, Fluid, Energy, or Redstone Cards with Filters and Overclockers to route complex machine banks cleanly."
+			]
+			tasks: [
+				{
+					id: "05DC550D92EA0112"
+					type: "item"
+					item: "laserio:laser_node"
+				}
+			]
+			rewards: [
+				{
+					id: "2686E5F80221D2B9"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2
+				}
+				{
+					id: "52B351F28C08624F"
+					type: "xp"
+					xp: 160
+				}
+			]
+		}
+		{
+			id: "58B43386F654C005"
+			title: "Hostile Neural Networks: Mob Simulation"
+			subtitle: "Optional: Synthesize mob drops from RF and Data Models"
+			x: 11.0d
+			y: -5.8d
+			shape: "rsquare"
+			optional: true
+			icon: "hostilenetworks:sim_chamber"
+			dependencies: ["784F637C093F90DE"]
+			description: [
+				"Hostile Neural Networks replaces laggy late-game mob spawners with clean RF simulation.",
+				"",
+				"1. Craft a Deep Learner and Blank Data Models, attune a Data Model to a mob (Blaze, Enderman, Ghast, or Wither Skeleton), and slay a handful while holding the Deep Learner to reach Basic tier.",
+				"",
+				"2. Insert the Data Model and Prediction Matrices into a Simulation Chamber, then pipe Generalized and Mob Predictions into a Loot Fabricator for steady boss-prep drops."
+			]
+			tasks: [
+				{
+					id: "2789B15A986C4D99"
+					type: "item"
+					item: "hostilenetworks:sim_chamber"
+				}
+				{
+					id: "055A268F64D4DFC3"
+					type: "item"
+					item: "hostilenetworks:loot_fabricator"
+				}
+			]
+			rewards: [
+				{
+					id: "58351AAFE0AF20CE"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "1F8050D12899730F"
+					type: "xp"
+					xp: 180
+				}
+			]
+		}
+		{
+			id: "2D1DFCBB997D976C"
+			title: "Industrial Foregoing: Mob Crusher \\& Ore Laser"
+			subtitle: "Optional: Essence harvesting and RF ore mining"
+			x: 13.2d
+			y: -5.8d
+			shape: "rsquare"
+			optional: true
+			icon: "industrialforegoing:mob_crusher"
+			dependencies: ["7B5096BCA4E00452"]
+			description: [
+				"Industrial Foregoing's machine frames unlock two of Tier 3's strongest utility setups.",
+				"",
+				"1. Mob Crusher: Clears mobs in its working area into normal drops plus liquid Essence, which powers Industrial Foregoing's Enchantment Factory and Enchantment Applicator.",
+				"",
+				"2. Ore Laser Base \\& Laser Drills: Place Laser Drills pointing at an Ore Laser Base with colored Laser Lenses to mine deep ores directly from RF."
+			]
+			tasks: [
+				{
+					id: "64F48FDE42A2F535"
+					type: "item"
+					item: "industrialforegoing:mob_crusher"
+				}
+			]
+			rewards: [
+				{
+					id: "4FE010522B4066EA"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "49E0450385128932"
+					type: "xp"
+					xp: 180
+				}
+			]
+		}
+		{
+			id: "09385DB5C7BB6420"
+			title: "Deeper \\& Darker: Heart of the Deep"
+			subtitle: "Optional: Defeat the Warden to unseal Ancient City portals"
+			x: 2.2d
+			y: -1.9d
+			shape: "rsquare"
+			optional: true
+			icon: "deeperdarker:heart_of_the_deep"
+			dependencies: ["29A3491DA848A472"]
+			description: [
+				"Beneath the Overworld's Deep Dark, the massive Reinforced Deepslate frame inside every Ancient City is a dormant portal to The Otherside.",
+				"",
+				"1. Locate an Ancient City (an Explorer's Compass helps) and defeat the Warden to claim a Heart of the Deep.",
+				"",
+				"2. Clear all Sculk Veins off the inner edges of the giant Ancient City frame, then right-click the frame with the Heart of the Deep to ignite the portal."
+			]
+			tasks: [
+				{
+					id: "38DD76F83E457F24"
+					type: "item"
+					item: "deeperdarker:heart_of_the_deep"
+				}
+			]
+			rewards: [
+				{
+					id: "2C3C938D1E0E575A"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "7293BA0626EF8A14"
+					type: "xp"
+					xp: 180
+				}
+			]
+		}
+		{
+			id: "0BBC94C196C948FE"
+			title: "The Otherside: Resonarium \\& Sculk Wilds"
+			subtitle: "Optional: Explore four Otherside biomes and forge Resonarium"
+			x: 5.4d
+			y: -1.9d
+			shape: "rsquare"
+			optional: true
+			icon: "deeperdarker:resonarium"
+			dependencies: ["09385DB5C7BB6420"]
+			description: [
+				"Step through the ignited Ancient City portal into The Otherside — home to Blooming Caverns, Echoing Forests, Deeplands, and Overcast Columns.",
+				"",
+				"1. Harvest Resonarium and reinforced Sculk resources to craft Tier 3 Resonarium armor, tools, and the sonic Sonorous Staff.",
+				"",
+				"2. Hunt Stalkers, Shattered, and Shriek Worms to stockpile Warden Carapace and Soul Crystals for Tier 4 Warden Armor and Soul Elytra."
+			]
+			tasks: [
+				{
+					id: "345A347D0C469AC5"
+					type: "dimension"
+					dimension: "deeperdarker:otherside"
+					title: "Enter The Otherside"
+					icon: "deeperdarker:heart_of_the_deep"
+				}
+				{
+					id: "23EFD15F44E4D559"
+					type: "item"
+					item: "deeperdarker:resonarium"
+				}
+			]
+			rewards: [
+				{
+					id: "5CE75DEC1CC1039B"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 4
+				}
+				{
+					id: "012CE092606498CC"
+					type: "xp"
+					xp: 220
+				}
+			]
+		}
+		{
+			id: "2C2BD8DF8E646495"
+			title: "Blood Magic: Blood Altar \\& Sacrificial Knife"
+			subtitle: "Optional: Channel Life Essence and transmute Blank Slates"
+			x: 2.2d
+			y: 5.8d
+			shape: "rsquare"
+			optional: true
+			icon: "bloodmagic:altar"
+			dependencies: ["3464C13E8F446999"]
+			description: [
+				"Blood Magic opens an independent dark-alchemy path that scales all the way to Tier 4 Magic Mastery.",
+				"",
+				"1. Craft a Blood Altar and a Sacrificial Knife (or Dagger of Sacrifice to harvest Life Essence from mobs instead of yourself).",
+				"",
+				"2. Fill the Altar with LP, imbue a Diamond into a Weak Blood Orb (right-click once to bind it to your Soul Network), and transmute Stone into Blank Slates."
+			]
+			tasks: [
+				{
+					id: "59B575C1D0B1F439"
+					type: "item"
+					item: "bloodmagic:altar"
+				}
+				{
+					id: "7842D4D364F26E60"
+					type: "item"
+					item: "bloodmagic:sacrificialdagger"
+				}
+			]
+			rewards: [
+				{
+					id: "534819FAAA402AF8"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2
+				}
+				{
+					id: "62CA380BA4CFB01F"
+					type: "xp"
+					xp: 150
+				}
+			]
+		}
+		{
+			id: "26ED2A8F4800A883"
+			title: "Blood Magic: Reinforced Slates \\& Hellfire Forge"
+			subtitle: "Optional: Upgrade your Altar and harness Demon Will"
+			x: 4.4d
+			y: 5.8d
+			shape: "rsquare"
+			optional: true
+			icon: "bloodmagic:reinforcedslate"
+			dependencies: ["2C2BD8DF8E646495"]
+			description: [
+				"Expand your Blood Altar into a multi-tier structure while unlocking Demon Will weaponry.",
+				"",
+				"1. Surround the Altar base with 8 Blood Runes (Tier 2 Altar) to upgrade Blank Slates into Reinforced Slates and craft an Apprentice Blood Orb.",
+				"",
+				"2. Build a Hellfire Forge (Soul Forge) and toss Soul Snares at hostile mobs before slaying them to gather Demon Will for Tartaric Gems and scaling Sentient Weapons."
+			]
+			tasks: [
+				{
+					id: "2736D57B8CF5F591"
+					type: "item"
+					item: "bloodmagic:reinforcedslate"
+				}
+				{
+					id: "0485E9B766E937D6"
+					type: "item"
+					item: "bloodmagic:soulforge"
+				}
+			]
+			rewards: [
+				{
+					id: "1F90980FFFCF375F"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "363B91AB108B3724"
+					type: "xp"
+					xp: 180
+				}
+			]
+		}
+		{
+			id: "00BD64A948CCDD4E"
+			title: "Blood Magic: Living Armor \\& Alchemy Table"
+			subtitle: "Optional: Wear evolving armor that learns from your playstyle"
+			x: 6.6d
+			y: 5.8d
+			shape: "rsquare"
+			optional: true
+			icon: "bloodmagic:livingplate"
+			dependencies: ["26ED2A8F4800A883"]
+			description: [
+				"Living Armor dynamically levels up perks tailored to how you actually play.",
+				"",
+				"1. Craft an Alchemy Table and a Binding Reagent to forge Living Armor (Helmet, Chestplate, Leggings, and Boots).",
+				"",
+				"2. Wear the full set while sprinting, fighting, mining, or tanking hits to earn Upgrade Points automatically — check Blood Magic's Sanguine Scientiem or JEI for Training Bracelets to focus specific perks."
+			]
+			tasks: [
+				{
+					id: "1BD53B652D18010C"
+					type: "item"
+					item: "bloodmagic:livingplate"
+				}
+			]
+			rewards: [
+				{
+					id: "4929FAC788527AB1"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "494A8EC87DEB59FE"
+					type: "xp"
+					xp: 200
+				}
+			]
+		}
+		{
+			id: "561517EF8574B844"
+			title: "Enigmatic Legacy: Relics \\& Forbidden Curios"
+			subtitle: "Optional: Craft curated curios or accept the Seven Curses"
+			x: 11.0d
+			y: 5.8d
+			shape: "rsquare"
+			optional: true
+			icon: "enigmaticlegacy:the_acknowledgment"
+			dependencies: ["3C74F43479B84BDB"]
+			description: [
+				"Enigmatic Legacy introduces high-impact curios, scrolls, and optional hard-mode relics.",
+				"",
+				"1. Craft The Acknowledgment guidebook to explore curated Tier 3 curios such as the Ring of Magnetism, Heart of the Golem, Blazing Core, Grace of the Creator, Scroll of a Thousand Curses, and Forbidden Axe.",
+				"",
+				"2. Optional challenge: The Ring of the Seven Curses is enabled for players who want permanent combat handicaps in exchange for access to exclusive cursed relics."
+			]
+			tasks: [
+				{
+					id: "15541809D769ACCC"
+					type: "item"
+					item: "enigmaticlegacy:the_acknowledgment"
+				}
+			]
+			rewards: [
+				{
+					id: "2AF736CC73F19631"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2
+				}
+				{
+					id: "0616F9394B1EE15E"
+					type: "xp"
+					xp: 170
+				}
+			]
+		}
 	]
 }

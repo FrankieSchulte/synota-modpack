@@ -9,6 +9,126 @@
 	default_hide_dependency_lines: true
 	quests: [
 		{
+			id: "636B672A7D7681C0"
+			title: "Tier 1: Frontier Manuals"
+			subtitle: "Unlocked at Tier 1 · Foundational Epic Fight Skills"
+			x: -2.0d
+			y: 0.0d
+			shape: "diamond"
+			size: 1.45d
+			optional: true
+			icon: "synota:guild_initiation_seal"
+			description: [
+				"Core movement, blocking, and early melee passives available right after crafting your Guild Initiation Seal.",
+				"",
+				"Right-click any purchased Skill Book to learn it, then equip it in your Epic Fight Skill Editor menu."
+			]
+			tasks: [
+				{
+					id: "7E929FB4B46434E2"
+					type: "checkmark"
+					title: "View Tier 1 Manuals"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "7AA1743C22AACD98"
+			title: "Tier 2: Sky \\& Steel Manuals"
+			subtitle: "Unlocked at Tier 2 · Sustain, Mobility \\& Heavy Guard"
+			x: -2.0d
+			y: 1.8d
+			shape: "diamond"
+			size: 1.45d
+			optional: true
+			icon: "synota:frontier_boss_trophy"
+			description: [
+				"Unlocks after defeating a Tier 1 Frontier Guardian.",
+				"",
+				"Adds mid-air jumps (Phantom Ascent), stamina recovery on kill, stun resistance, and projectile-blocking Impact Guard."
+			]
+			tasks: [
+				{
+					id: "4EC156A19D9952E4"
+					type: "checkmark"
+					title: "View Tier 2 Manuals"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "0D011BCDE93D835C"
+			title: "Tier 3: Scorched Depths Manuals"
+			subtitle: "Unlocked at Tier 3 · Advanced Epic Fight \\& WoM Arts"
+			x: -2.0d
+			y: 3.6d
+			shape: "diamond"
+			size: 1.45d
+			optional: true
+			icon: "synota:sun_spirit_trophy"
+			description: [
+				"Unlocks after defeating the Aether Sun Spirit.",
+				"",
+				"Introduces emergency dodge cancels, Demolition Leap, and your first tier of Weapons of Miracles counter and shadow skills."
+			]
+			tasks: [
+				{
+					id: "700200C5E8497C91"
+					type: "checkmark"
+					title: "View Tier 3 Manuals"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "7CAB8552291E445D"
+			title: "Tier 4: Void \\& Mastery Manuals"
+			subtitle: "Unlocked at Tier 4 · Identity Strikes, Lifesteal \\& Blink"
+			x: -2.0d
+			y: 5.4d
+			shape: "diamond"
+			size: 1.45d
+			optional: true
+			icon: "synota:nether_lord_trophy"
+			description: [
+				"Unlocks after conquering a Tier 3 Nether Lord and Tier 3 Branch Mastery.",
+				"",
+				"Home to omnidirectional Perfect Bulwark, Void-blink Ender Step, Meteor Slam, lifesteal Essence Extortion, and passive Soul Protection."
+			]
+			tasks: [
+				{
+					id: "7FEA0AA6EAF67D1B"
+					type: "checkmark"
+					title: "View Tier 4 Manuals"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "71912B6B205D04C8"
+			title: "Tier 5: Convergence Manuals"
+			subtitle: "Unlocked at Tier 5 · Apex Weapons of Miracles Arts"
+			x: -2.0d
+			y: 7.2d
+			shape: "diamond"
+			size: 1.45d
+			optional: true
+			icon: "synota:convergence_catalyst"
+			description: [
+				"Unlocks after conquering 2+ Tier 4 Guardians and Tier 4 Branch Mastery.",
+				"",
+				"Pinnacle Identity combat arts including Lunar Eclipse, Solar Arcano, Demonic Ascension, and Time Travel."
+			]
+			tasks: [
+				{
+					id: "0954E9B23138BDF2"
+					type: "checkmark"
+					title: "View Tier 5 Manuals"
+				}
+			]
+			rewards: []
+		}
+		{
 			id: "79B38CB9F4AB51AE"
 			title: "Combat Manual: Roll"
 			subtitle: "4 Silver · Dodge Skill"
