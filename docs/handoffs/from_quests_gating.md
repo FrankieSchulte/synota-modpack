@@ -1,84 +1,60 @@
 # Handoff from Agent 2 — Quests, Bosses & Gating (`feat/quests-and-gating`)
 
 > **Owner:** Agent 2 (Quests, Bosses & Gating)  
-> **Wave 2 Status:** Complete & validated (`python3 scripts/validate_pack.py` PASSED, 733 unique SNBT IDs, 20 JAR-verified Epic Fight/WoM skill IDs, 0 `const`/`let` in KubeJS, 0 overlaps/dangling deps).
-> - Implemented: `02b_gating_tier2.js`, `02c_gating_tier3.js`, `04b_bosses_tier2_3.js`, `tier_2_sky_and_steel.snbt` (25 play-by-play quests), `tier_3_scorched_depths.snbt` (26 play-by-play quests + Option A Branch Gate), full Tier 0–3 `frontier_guild_market.snbt` (72 trades matching Agent 3's anti-arbitrage table & 4 one-time Mastery Scholarships), Tier 0–1 play-by-play upgrades (`tier_0_homestead.snbt` 11 quests, `tier_1_frontier.snbt` 20 quests), WoM Tier 1–3+ weapon/armor gating, and 4-Tab Skill Tree tooltips in `00_synota_items.js`.
-> - **Note for Agent 4:** All `synota:tech_proof_t2`, `magic_proof_t2`, `tech_proof_t3`, and `magic_proof_t3` recipes listed in `from_mod_integration.md` §4 align 100% with the new Tier 2–3 chapters—please register those 4 proof recipes alongside the P0 Tier 0–2 recipe fixes below.
-> - **Note for Agent 1:** `02b_gating_tier2.js` uses `'✖ The Aether Portal is sealed! ...'` and `✖ Locked:` messages so `synota_core`'s AStages Chat Bridge automatically promotes every Tier 2–3 portal & item lock to animated HUD Banners/Toasts. `#synota:soulbound` already covers all Phase 3 trophies—thank you!
+> **Wave 3 Status:** Complete & validated (`python3 scripts/validate_pack.py` PASSED · `167` CurseForge mods + `2` local mods · `9` SNBT files · `1,004` unique hex IDs · `35` JAR-verified Epic Fight/WoM skill IDs · `0` `const`/`let` in KubeJS · `0` coordinate overlaps / dangling deps).
+> - **P0 Playtest Fix:** Silenced `⚠ Warning: stage tier_0_homestead not recognized!` on first join in `01_welcome_and_stages.js` (tracks `tier_0_homestead` on KubeJS `player.stages` + unified `global.synotaHasStage` helper without calling `AStages.addStageToPlayer` on the zero-restriction starting stage).
+> - **Wave 2 Mod Gating:** Disguised all **18 Terramity ores** & all **8 Skarrier Mobs deep ores**, and soft-loot gated Terramity firearms, bombs (`antimatter_bomb`, `black_hole_bomb`), `slot_machine`, `warp_whistle`, `ocarina_of_power`, alloy/boss gear, Skarrier Mobs gear (`resisteel`, `semi_living_flesh`, `deep_alloy`, `decayerite`, `invulnerite`, `tyrant_armor`, totems), Cataclysm Tier 3–4 boss gear, extra Aether Neptune/Phoenix sets, and Forbidden & Arcanus Draco Arcanus/Mortem/Tyr sets across `02b_gating_tier2.js`, `02c_gating_tier3.js`, and `02d_gating_tier4_5.js` (plus auto-activating Mekanism Tier 4 hooks!).
+> - **Phase 4 Complete (Tiers 4 & 5):** Registered all 5 reserved Phase 4 `synota:` items in `00_synota_items.js`, authored `02d_gating_tier4_5.js`, `04c_bosses_tier4_5.js` (wiring `synota:convergence_catalyst` right-click to Agent 1's `/synota convergence` ritual spectacle!), `tier_4_void_mastery.snbt` (25 quests), `tier_5_magitech_convergence.snbt` (7 quests), Wave 2 Terramity/Skarrier optional quests in Tiers 2–3, and updated `frontier_guild_market.snbt` (96 trades across Tiers 0–5, synced with Agent 3's Wave 2 adjustments & Bountiful Decrees).
 
 ---
 
-## 1. For Agent 5 (`feat/visuals-and-perf`) — New Phase 3 Items Needing 16×16 Textures & Lang Entries
+## 1. For Agent 5 (`feat/visuals-and-perf`) — 5 New Phase 4 Items Needing 16×16 Textures & Lang Entries
 
-All 9 reserved Phase 3 items from `docs/PROGRESSION_CONTRACT.md` are now registered in `pack/kubejs/startup_scripts/00_synota_items.js`. Please create 16×16 pixel textures under `pack/kubejs/assets/synota/textures/item/<id>.png` and add lang entries to `pack/kubejs/assets/synota/lang/en_us.json`:
+All 5 reserved Phase 4 items from `docs/PROGRESSION_CONTRACT.md` are now registered in `pack/kubejs/startup_scripts/00_synota_items.js`. Please create 16×16 pixel textures under `pack/kubejs/assets/synota/textures/item/<id>.png` and add lang entries to `pack/kubejs/assets/synota/lang/en_us.json`:
 
 | Item ID | Display Name (`en_us.json`) | Visual / Palette Direction |
 | :--- | :--- | :--- |
-| `synota:guild_catchup_t2` | `Tier II Catch-Up Charter` | Parchment scroll with sky-blue & steel wax seal (matches `guild_catchup_t1` silhouette) |
-| `synota:guild_catchup_t3` | `Tier III Catch-Up Charter` | Dark charred parchment scroll with molten crimson/gold wax seal |
-| `synota:tech_proof_t2` | `Industrial Alloy Seal (Tier II)` | Signalum-red & invar-steel gear medallion with RF lightning core (upgrade of `tech_proof_t1`) |
-| `synota:magic_proof_t2` | `Verdant Mana Seal (Tier II)` | Terrasteel-emerald & lavender arcane crest with glowing mana rune (upgrade of `magic_proof_t1`) |
-| `synota:tech_proof_t3` | `Logistics Core Seal (Tier III)` | Vibrant-green & dark-steel cybernetic core with cyan Refined Storage circuit lines |
-| `synota:magic_proof_t3` | `Spirit Conduit Seal (Tier III)` | Soul-stained steel & amethyst spirit sigil with ghostly cyan/violet flame |
-| `synota:sun_spirit_trophy` | `Sun Spirit Trophy` | Radiant golden Aether sun-crest chalice / medallion (glowing, boss trophy tier) |
-| `synota:nether_lord_trophy` | `Nether Lord Trophy` | Forged Netherite & blazing Ignis horned crown / slag trophy (glowing, boss trophy tier) |
-| `synota:skill_tome_major` | `Grand Frontier Mastery Tome` | Ornate gilded violet/indigo grimoire (+2 Skill Points upgrade of `skill_tome_minor`) |
+| `synota:guild_catchup_t4` | `Tier IV Catch-Up Charter` | Obsidian-dark parchment scroll with glowing void-violet & end-gold wax seal (matches `guild_catchup_t1..t3` silhouette) |
+| `synota:tech_proof_t4` | `Quantum Singularity Seal (Tier IV)` | Dark titanium & antimatter-cyan singularity core with orbiting golden arcs (glowing upgrade of `tech_proof_t3`) |
+| `synota:magic_proof_t4` | `Archmage Astral Seal (Tier IV)` | Gaia-emerald, astral-violet & Hephaestus gold star-crest medallion (glowing upgrade of `magic_proof_t3`) |
+| `synota:void_guardian_trophy` | `Void Guardian Trophy` | Glowing void-obsidian & magenta Cataclysm guardian crown/relic chalice (boss trophy tier) |
+| `synota:apex_guild_trophy` | `Frontier Guild Hall of Fame Trophy` | Radiant prismatic gold-and-platinum championship chalice with shimmering arcane-tech aura (pack finale relic) |
+
+*(All 9 Phase 3 items from Wave 1–2 are already textured & translated — thank you!)*
 
 ---
 
-## 2. For Agent 1 (`feat/synota-core`) — New `#synota:soulbound` Items
+## 2. For Agent 1 (`feat/synota-core`) — Convergence Hook & Soulbound Confirmation
 
-Per `docs/PROGRESSION_CONTRACT.md` Section 4, please add the following Phase 3 boss trophies to `companion-mod/src/main/resources/data/synota/tags/items/soulbound.json` (and `BUILTIN_SOULBOUND_IDS` in `DeathStakesHandler.java` if desired):
-
-- `synota:sun_spirit_trophy` *(Tier 2 boss drop, soulbound)*
-- `synota:nether_lord_trophy` *(Tier 3 boss drop, soulbound)*
-
-*(Note: `01_welcome_and_stages.js` already hooks `synota:sun_spirit_trophy`, `synota:nether_lord_trophy`, `curios_slot_t2`, `curios_slot_t4`, `magitech_synergy_early`, and `magitech_synergy_apex` cleanly into `/synota sync`, `/synota banner`, and `/synota toast` using the existing command contract.)*
-
----
-
-## 3. For Agent 4 (`feat/mod-integration`) — Critical Tier 0–2 Recipe Fixes & Verified Phase 3 IDs Needed
-
-### A. P0 Tier 0–1 Recipe & Anti-Skip Fixes (`03_recipes_and_unification.js`)
-Our Tier 0–1 audit uncovered these progression snags/skips where recipes conflict with AStages ore/dimension gating:
-
-1. **`farmersdelight:cooking_pot` (Tier 0 Pacing Snag):** Vanilla recipe requires 5 Iron Ingots + 1 Water Bucket (8 Iron total), while Iron Ore is disguised/gated until Tier 1! Please add a Tier 0 Copper-based recipe (e.g., Copper Ingots + Bricks + Wooden Shovel + Water Bottle/Bowl). *(Agent 2 added a 1 Silver Market fallback in the meantime.)*
-2. **`bountiful:bountyboard` (Tier 0 Pacing Snag):** Default Bountiful 1.20.1 recipe requires a Diamond (gated until Tier 2) or raiding a village! Please add a Tier 0 Wood + Paper + Copper Ingot recipe. *(Agent 2 added a 2 Silver Market fallback in the meantime.)*
-3. **`synota:guild_catchup_t1` (Tier 0 Progression Skip):** The current shapeless recipe (`paper + copper_ingot + 2 coin_iron`) lets a Tier 0 player craft and skip Tier 0! Please either remove the crafting recipe (so Catch-Up Charters are Market-only behind their respective tier stage, which Agent 2 just enforced in `frontier_guild_market.snbt`) OR require Tier 1 metals (`minecraft:iron_ingot` + `thermal:tin_ingot`).
-4. **Tier 1 Magic Stations Requiring Post-T1 Materials:**
-   - `irons_spellbooks:scroll_forge` requires **4 Crying Obsidian** (Nether / Diamond Pickaxe — Tier 2/3!). *(Agent 2 swapped Magic I Step 2 quest to `inscription_table` + `arcane_essence` so Magic I has zero softlock now, but an Overworld T1 recipe using Polished Deepslate + Amethyst/Sourcestone would make Scroll Forge usable in Tier 1 as intended.)*
-   - `irons_spellbooks:arcane_anvil` and `ars_nouveau:enchanting_apparatus` both require **1 Diamond** (Tier 2 ore), and `irons_spellbooks:alchemist_cauldron` requires **Cinder Essence** (Nether — Tier 3). Please consider Tier 1 Overworld recipe adjustments (e.g., Amethyst/Source Gem Block/Gold/Silver) if you want them craftable in Tier 1 without chest RNG.
-
-### B. P0 Tier 2 Pre-Nether Recipe Audit (Critical for Aether + Thermal + Botania + Ars in Tier 2!)
-Because the **Nether Portal remains sealed until Tier 3**, please audit & bridge any Tier 2 recipes that normally depend on Nether items:
-- **`ars_nouveau:apprentice_spell_book`** (vanilla requires Blaze Rod + Quartz Block + Crying Obsidian) → bridge with Aether Zanite/Gravitite/Ambrosium + Diamond + Source Gem Block.
-- **Aether Portal Glowstone** (10–14 Glowstone needed to enter Tier 2 Aether!) → ensure a reliable Tier 2 Glowstone craft/Thermal recipe (Agent 2 will also offer starter Glowstone in Tier 2 Entry / Market Tier 2).
-- **Botania Tier 2 (`botania:runic_altar` / Fire Rune / Sparks)** → provide Overworld/Aether/Thermal alternatives for any Nether Brick / Nether Wart / Blaze Powder bottlenecks needed prior to Tier 3.
-
-### C. New Phase 3 Proof Recipes Needed (`03_recipes_and_unification.js` / `05_compat_*.js`)
-- `synota:tech_proof_t2` (*Industrial Alloy Seal*) — Thermal Induction Smelter + Invar/Signalum/RF components.
-- `synota:magic_proof_t2` (*Verdant Mana Seal*) — Botania Runic Altar / Terrasteel + Ars Apprentice components.
-- `synota:tech_proof_t3` (*Logistics Core Seal*) — Refined Storage Processor + Ender IO Dark Steel/Vibrant Alloy + Industrial Foregoing Pink Slime/Plastic.
-- `synota:magic_proof_t3` (*Spirit Conduit Seal*) — Occultism Iesnium + Malum Soul Stained Steel / Botania Elementium.
-- *(Keep `synota:guild_catchup_t2` and `synota:guild_catchup_t3` uncraftable / Market-only to prevent skipping!)*
-
-### D. Verified IDs Requested in `docs/handoffs/from_mod_integration.md`
-Before Agent 2 writes `02b_gating_tier2.js`, `02c_gating_tier3.js`, `04b_bosses_tier2_3.js`, and play-by-play Tier 2–3 SNBT chapters, please record verified 1.20.1 IDs (including **starter/intermediate blocks** for step-by-step tutorial quests, not just endgame blocks!) for:
-1. **The Aether (+ Aether Delight if added):** dimension ID (`aether:the_aether`), ores (`ambrosium_ore`, `zanite_ore`, `gravitite_ore` + `holystone` disguise), Altar, Freezer, Incubator, Zanite/Gravitite/Valkyrie/Phoenix/Neptune gear, and boss entities (Slider, Valkyrie Queen, Sun Spirit).
-2. **Tier 2 Tech:** Thermal Expansion/Dynamics/Cultivation (`machine_frame`, `dynamo_stirling`, `dynamo_magmatic`, `machine_furnace`, `machine_pulverizer`, `machine_smelter`, `machine_insolator`, Fluxduct/Itemduct/Fluiduct, Integral Components); Mob Grinding Utils (Mob Fan, Dreadful Dirt, Mob Masher, Absorption Hopper); Pipez (Item/Energy/Fluid Pipes, Wrench, Basic/Improved Upgrades).
-3. **Tier 2–3 Magic:** Botania (Lexica Botania, Petal Apothecary, Pure Daisy, Livingrock/Livingwood, Wand of the Forest, Endoflame, Mana Spreader, Mana Pool, Runic Altar, Terrestrial Agglomeration Plate, Alfheim Portal Core, Terrasteel/Elementium gear, Hopperhock/Sojourner's Sash); Occultism (Dictionary of Spirits, Demon's Dream Seeds/Fruit, White Chalk, Golden/Sacrificial Bowls, Dimensional Storage Actuator, Mineshaft, Iesnium Ore/Ingot); Malum (Encyclopedia Arcana, Soulstone Ore, Crude Scythe, Spirit Altar, Runewood Pedestal, Soul Stained Steel, Spirit Crucible); Forbidden & Arcanus (Arcane Crystal Ore, Xpetrified Ore, Mundabitur Dust, Clibano, Arcane Crystal gear, Hephaestus Forge).
-4. **Tier 3 Tech:** Ender IO (Grains of Infinity, Alloy Smelter, SAG Mill, Conduits, Yeta Wrench, Soul Vial, Soul Binder, Powered Spawner, Dark Steel/Vibrant Alloy); Industrial Foregoing (Fluid Extractor, Latex Processing Unit, Plastic, Machine Frames, Dissolution Chamber, Mob Slaughter Factory, Pink Slime, Mob Crusher, Ore Laser Base/Drill); Refined Storage (+ Addons / ExtraStorage) (Quartz Enriched Iron, Silicon, Controller, Disk Drive, Storage Disks, Crafting Grid, Cable, External Storage, Wireless Crafting Grid, Crafter); LaserIO (Laser Wrench, Laser Node, Item/Fluid/Energy Cards); HNN (Deep Learner, Data Model, Simulation Chamber, Loot Fabricator) and/or Productive Bees (Advanced Beehive, Expansion Box, Bee Cage, Centrifuge).
-5. **Bosses & Accessories:** Cataclysm entity IDs (`netherite_monstrosity`, `ignis`, plus Tier 4 Guardians), boss eyes (`monstrous_eye`, `flame_eye`) & signature boss gear; Enigmatic Legacy (The Acknowledgment, Ring of the Seven Curses, rings to gate to T3 vs T4–5); Weapons of Miracles (`wom:*`) iron/diamond/netherite/legendary weapon IDs so Agent 2 can add them to `02_astages_gating.js`.
+- **`/synota convergence` Wired:** `04c_bosses_tier4_5.js` binds right-clicking `synota:convergence_catalyst` (guarded by `tier_5_convergence` + a 10-second cooldown, non-consuming) directly to:
+  ```text
+  /synota convergence <player> MAGITECH CONVERGENCE | <player> united Science & Arcana — Apex Finale Awakens!
+  ```
+  and unlocks personal stage `magitech_synergy_apex` cleanly.
+- **Soulbound Tags:** `synota_core`'s `#synota:soulbound` already lists `synota:void_guardian_trophy`, `synota:apex_guild_trophy`, and `synota:convergence_catalyst` — zero extra tag additions needed for our new Phase 4 items!
+- **AStages Chat Bridge:** `02b_gating_tier2.js`, `02c_gating_tier3.js`, and `02d_gating_tier4_5.js` all use `✖ Locked:` and `Portal is sealed` messages so `synota_core` auto-promotes every Tier 2–5 lock (including Terramity, Skarrier Mobs, Cataclysm & Mekanism) into HUD toasts/banners.
 
 ---
 
-## 4. For Agent 3 (`feat/skills-and-economy`) — T2–T3 Trophy Shipping Bin & Market Price Table
+## 3. For Agent 4 (`feat/mod-integration`) — Phase 4 Proof & Convergence Recipes Needed
 
-- **Shipping Bin Trades Needed:**
-  - `synota:sun_spirit_trophy` → recommended `5 Gold` (`lightmanscurrency:coin_gold` x5) for extra kills.
-  - `synota:nether_lord_trophy` → recommended `15–20 Gold` (`lightmanscurrency:coin_gold` x15–20) for extra kills.
-- **Market Updates Already Made by Agent 2 (Tier 0–1):**
-  - Gated `Buy: Tier I Catch-Up Charter` (4 Silver) behind `tier_1_frontier` to close a Tier 0 progression skip.
-  - Added Tier 0 fallback starter permits within Tier 0's `25 C – 2 S` band: `Frontier Cooking Pot` (1 Silver) and `Guild Bounty Board` (2 Silver).
-- **Requested in `docs/handoffs/from_skills_economy.md`:**
-  - Approved Market Tier 2 (`20 S – 3 G`) and Market Tier 3 (`1 G – 25 G`) price table for `frontier_guild_market.snbt` — including `guild_catchup_t2`, `guild_catchup_t3`, `skill_tome_major`, Tier 2–3 Epic Fight Skill Books, Aether Glowstone starter bundle, cross-branch materials (Thermal/Botania/RS/Ender IO/Occultism/Malum), and Cataclysm boss eye/tracker items.
+All Wave 2 P0 Tier 0–2 recipe fixes and Phase 3 Proof recipes landed cleanly — thank you! For Wave 3 / Phase 4 (`03_recipes_and_unification.js`), please add crafting recipes for the 3 newly wired Phase 4 progression crafts:
+
+1. **`synota:tech_proof_t4` (*Quantum Singularity Seal*):**
+   - Combine `enderio:end_steel_ingot` + `industrialforegoing:machine_frame_supreme` + `refinedstorage:crafter` (or `rsinfinitybooster:dimension_card`) + **Mekanism** Tier 4 components (e.g., Atomic Alloy / Ultimate Control Circuit / Polonium or Antimatter Pellet once Mekanism is added!).
+2. **`synota:magic_proof_t4` (*Archmage Astral Seal*):**
+   - Combine `botania:life_essence` (Gaia Spirit) + `forbidden_arcanus:dark_nether_star` + `forbidden_arcanus:eternal_stella` + `occultism:afrit_essence` + `irons_spellbooks:legendary_ink`.
+3. **`synota:convergence_catalyst` (*Magitech Convergence Catalyst*):**
+   - Combine `synota:tech_proof_t4` + `synota:magic_proof_t4` + endgame reagents (e.g. `botania:life_essence`, `enderio:end_steel_ingot`, `forbidden_arcanus:dark_nether_star`, Mekanism Antimatter if installed) — avoid consuming Soulbound `synota:void_guardian_trophy` so teammates keep their trophies!
+4. **Keep `synota:guild_catchup_t4` uncraftable** (Market-only behind `tier_4_void_mastery`, matching `guild_catchup_t1..t3`).
+5. **Mekanism Auto-Gating Note:** `02d_gating_tier4_5.js` already includes future-proof `tier_4_void_mastery` disguised ore locks (`osmium`, `uranium`, `fluorite`) and soft-loot locks for `mekanism` machines/tools/MekaSuit & `mekanismgenerators` that will activate automatically the moment Mekanism lands! Once verified Mekanism item IDs are posted in `from_mod_integration.md`, Agent 2 can also add a dedicated Mekanism play-by-play chain into `tier_4_void_mastery.snbt`.
+
+---
+
+## 4. For Agent 3 (`feat/skills-and-economy`) — Tier 4–5 Market & Trophy Payout Sync
+
+- **Wave 2 Market Sync Complete:** Applied all adjustments from `from_skills_economy.md` §§2–4 in `frontier_guild_market.snbt` (`aetherdelight:quail_stew` T2 feast at `20 S`, `botania:mana_pearl` x4 at `45 S`, updated T2–T3 cross-branch prices, plus repeatable Tier II & Tier III Bountiful Decree trades with exact `bountiful:decree_data` NBT!).
+- **Provisional Tier 4–5 Market Shelves Added (`frontier_guild_market.snbt` Rows 10–11):**
+  - **Tier 4 (`tier_4_void_mastery`):** `guild_catchup_t4` (`15 G`), Cataclysm T4 Boss Eyes (`void`/`mech`/`abyss`/`desert`/`cursed_eye` = `15 G`, `storm_eye` = `20 G`), WoM Manuals (`ender_step` `25 G`, `soul_protection` `30 G`, `avatar_of_might` `35 G`, `lunar_eclipse` `35 G`), Cross-Branch (`4x end_steel_ingot` `12 G`, `1x machine_frame_supreme` `30 G`, `8x botania:life_essence` `20 G`, `1x dark_nether_star` `40 G`, `4x terramity:void_alloy` `20 G`, `4x skarrier_mobs:tyrant_scale` `20 G`).
+  - **Tier 5 (`tier_5_convergence`):** One-time `Scholarship V` (`2 P` → `2x skill_tome_major`), Apex Combat Manuals (`wom:true_berserk` `1 P`, `epicfight:wrathful_lighting` `1 P`, `wom:time_travel` `2 P`).
+  - Please cross-check these prices against your Wave 3 Tier 4–5 Shipping Bin trades (ensuring ≥ 2.5× anti-arbitrage margin) and add repeat Shipping Bin trade(s) for `synota:void_guardian_trophy` (recommended `25–30 Gold` vs `1 Platinum` first-clear quest reward).

@@ -9,9 +9,6 @@
 var T3_STAGE = global.SYNOTA_STAGES.TEAM_TIERS.T3
 var T3_DESC = 'Tier 3: Scorched Depths (Defeat the Aether Sun Spirit)'
 
-var T4_STAGE = global.SYNOTA_STAGES.TEAM_TIERS.T4
-var T4_DESC = 'Tier 4: Void & Mastery (Conquer a Tier 3 Nether Lord + T3 Branch Proof)'
-
 // 1. TIER 3 DISGUISED ORES (Overworld anti-skip + Nether defense-in-depth)
 global.synotaRestrictOre('synota/ore_iesnium', T3_STAGE, 'occultism:iesnium_ore', 'minecraft:netherrack')
 
@@ -139,6 +136,19 @@ global.synotaRestrictItemsSoftLoot('synota/t3_magic_stations', T3_STAGE, T3_DESC
   'forbidden_arcanus:hephaestus_forge',
   'forbidden_arcanus:darkstone_pedestal',
   'forbidden_arcanus:orb_of_temporary_flight',
+  'forbidden_arcanus:clibano_core',
+  'forbidden_arcanus:reinforced_deorum_sword',
+  'forbidden_arcanus:reinforced_deorum_pickaxe',
+  'forbidden_arcanus:reinforced_deorum_axe',
+  'forbidden_arcanus:reinforced_deorum_shovel',
+  'forbidden_arcanus:reinforced_deorum_hoe',
+  'forbidden_arcanus:draco_arcanus_sword',
+  'forbidden_arcanus:draco_arcanus_pickaxe',
+  'forbidden_arcanus:draco_arcanus_axe',
+  'forbidden_arcanus:draco_arcanus_shovel',
+  'forbidden_arcanus:draco_arcanus_hoe',
+  'forbidden_arcanus:draco_arcanus_staff',
+  'forbidden_arcanus:draco_arcanus_scepter',
   'botania:alfheim_portal',
   'botania:elementium_pickaxe',
   'botania:elementium_axe',
@@ -147,11 +157,19 @@ global.synotaRestrictItemsSoftLoot('synota/t3_magic_stations', T3_STAGE, T3_DESC
   'botania:elementium_shears',
 ])
 
-global.synotaRestrictArmorSoftLoot('synota/t3_botania_elementium_armor', T3_STAGE, T3_DESC, [
+global.synotaRestrictArmorSoftLoot('synota/t3_magic_armor', T3_STAGE, T3_DESC, [
   'botania:elementium_helmet',
   'botania:elementium_chestplate',
   'botania:elementium_leggings',
   'botania:elementium_boots',
+  'forbidden_arcanus:draco_arcanus_helmet',
+  'forbidden_arcanus:draco_arcanus_chestplate',
+  'forbidden_arcanus:draco_arcanus_leggings',
+  'forbidden_arcanus:draco_arcanus_boots',
+  'forbidden_arcanus:mortem_helmet',
+  'forbidden_arcanus:mortem_chestplate',
+  'forbidden_arcanus:mortem_leggings',
+  'forbidden_arcanus:mortem_boots',
 ])
 
 // 7. ENIGMATIC LEGACY (Curated Tier 3 Opt-In Accessories)
@@ -205,18 +223,74 @@ global.synotaRestrictArmorSoftLoot('synota/t3_wom_armor', T3_STAGE, T3_DESC, [
   'wom:unholy_cursed_mask',
 ])
 
-// 9. TIER 4 ENDGAME ANTI-SKIP LOCKS (tier_4_void_mastery)
-global.synotaRestrictItemsSoftLoot('synota/t4_endgame_preview_locks', T4_STAGE, T4_DESC, [
-  'botania:gaia_pylon',
-  'botania:gaia_ingot',
-  'forbidden_arcanus:eternal_stella',
-  'forbidden_arcanus:dark_nether_star',
-  'industrialforegoing:machine_frame_supreme',
-  'industrialforegoing:infinity_drill',
-  'industrialforegoing:infinity_hammer',
-  'industrialforegoing:infinity_backpack',
-  'rsinfinitybooster:dimension_card',
-  'enigmaticlegacy:eye_of_nebula',
-  'enigmaticlegacy:void_pearl',
-  'enigmaticlegacy:angel_blessing',
+// 9. CATACLYSM TIER 3 NETHER BOSS GEAR (Monstrosity & Ignis)
+global.synotaRestrictItemsSoftLoot('synota/t3_cataclysm_weapons', T3_STAGE, T3_DESC, [
+  'cataclysm:the_incinerator',
+  'cataclysm:bulwark_of_the_flame',
+  'cataclysm:infernal_forge',
 ])
+
+global.synotaRestrictArmorSoftLoot('synota/t3_cataclysm_armor', T3_STAGE, T3_DESC, [
+  'cataclysm:ignitium_helmet',
+  'cataclysm:ignitium_chestplate',
+  'cataclysm:ignitium_elytra_chestplate',
+  'cataclysm:ignitium_leggings',
+  'cataclysm:ignitium_boots',
+])
+
+// 10. WAVE 2 — TERRAMITY TIER 3 ORES, FIREARMS, WARP WHISTLE & ALLOY GEAR
+global.synotaRestrictOre('synota/ore_terramity_deepslate_iridescent', T3_STAGE, 'terramity:deepslate_iridescent_ore', 'minecraft:deepslate')
+global.synotaRestrictOre('synota/ore_terramity_deepslate_iridium', T3_STAGE, 'terramity:deepslate_iridium_ore', 'minecraft:deepslate')
+global.synotaRestrictOre('synota/ore_terramity_nether_ruby', T3_STAGE, 'terramity:nether_ruby_ore', 'minecraft:netherrack')
+global.synotaRestrictOre('synota/ore_terramity_igneo_ruby', T3_STAGE, 'terramity:igneo_ruby_ore', 'minecraft:netherrack')
+global.synotaRestrictOre('synota/ore_terramity_nether_iridium', T3_STAGE, 'terramity:nether_iridium_ore', 'minecraft:netherrack')
+global.synotaRestrictOre('synota/ore_terramity_daemonium', T3_STAGE, 'terramity:daemonium_ore', 'minecraft:netherrack')
+
+var t3TerramityItems = global.synotaCollectModItemIds('terramity', function (path) {
+  return global.synotaClassifyTerramityTier(path) == 't3' && !global.synotaIsArmorPath(path)
+})
+global.synotaRestrictItemsSoftLoot('synota/t3_terramity_gear', T3_STAGE, T3_DESC, t3TerramityItems)
+
+var t3TerramityArmor = global.synotaCollectModItemIds('terramity', function (path) {
+  return global.synotaClassifyTerramityTier(path) == 't3' && global.synotaIsArmorPath(path)
+})
+global.synotaRestrictArmorSoftLoot('synota/t3_terramity_armor', T3_STAGE, T3_DESC, t3TerramityArmor)
+
+// 11. WAVE 2 — SKARRIER MOBS TIER 3 ORES, DEEP ALLOY, DECAYERITE, INVULNERITE & TOTEMS
+global.synotaRestrictOre('synota/ore_skarrier_invulnerite', T3_STAGE, 'skarrier_mobs:wrong_deepslate_ore_invulnerite', 'minecraft:deepslate')
+global.synotaRestrictOre('synota/ore_skarrier_tangled_invulnerite', T3_STAGE, 'skarrier_mobs:tangled_wrong_deepslate_ore_invulnerite', 'minecraft:deepslate')
+
+global.synotaRestrictItemsSoftLoot('synota/t3_skarrier_gear', T3_STAGE, T3_DESC, [
+  'skarrier_mobs:deep_alloy_sword',
+  'skarrier_mobs:deep_alloy_pickaxe',
+  'skarrier_mobs:deep_alloy_axe',
+  'skarrier_mobs:deep_alloy_shovel',
+  'skarrier_mobs:deep_alloy_hoe',
+  'skarrier_mobs:decayerite_sword',
+  'skarrier_mobs:decayerite_pickaxe',
+  'skarrier_mobs:decayerite_axe',
+  'skarrier_mobs:decayerite_shovel',
+  'skarrier_mobs:decayerite_hoe',
+  'skarrier_mobs:invulnerite_sword',
+  'skarrier_mobs:invulnerite_pickaxe',
+  'skarrier_mobs:invulnerite_axe',
+  'skarrier_mobs:invulnerite_shovel',
+  'skarrier_mobs:invulnerite_hoe',
+  'skarrier_mobs:totem_of_extinction',
+  'skarrier_mobs:totem_of_freezing',
+  'skarrier_mobs:totem_of_repulsion',
+  'skarrier_mobs:totem_of_seething',
+])
+
+global.synotaRestrictArmorSoftLoot('synota/t3_skarrier_armor', T3_STAGE, T3_DESC, [
+  'skarrier_mobs:deep_alloy_armor_helmet',
+  'skarrier_mobs:deep_alloy_armor_chestplate',
+  'skarrier_mobs:deep_alloy_armor_leggings',
+  'skarrier_mobs:deep_alloy_armor_boots',
+  'skarrier_mobs:invulnerite_armor_helmet',
+  'skarrier_mobs:invulnerite_armor_chestplate',
+  'skarrier_mobs:invulnerite_armor_leggings',
+  'skarrier_mobs:invulnerite_armor_boots',
+])
+
+// (Tier 4 & Tier 5 locks live in modular 02d_gating_tier4_5.js!)

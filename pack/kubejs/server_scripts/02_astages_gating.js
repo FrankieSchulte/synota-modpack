@@ -77,11 +77,89 @@ function synotaRestrictArmorSoftLoot(id, stage, tierLabel, armorIds) {
   })
 }
 
-// Export reusable helpers for modular gating scripts (02b_gating_tier2.js, 02c_gating_tier3.js, etc.)
+// Export reusable helpers for modular gating scripts (02b, 02c, 02d)
+var $ForgeRegistries = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
+
+function synotaCollectModItemIds(namespace, filterFn) {
+  var matches = []
+  try {
+    var keys = $ForgeRegistries.ITEMS.getKeys()
+    keys.forEach(function (rl) {
+      if (rl.getNamespace() == namespace) {
+        var path = rl.getPath()
+        var fullId = rl.toString()
+        if (filterFn(path, fullId)) {
+          matches.push(fullId)
+        }
+      }
+    })
+  } catch (err) {
+    console.warn('[Synota AStages] Registry scan skipped for ' + namespace + ': ' + err)
+  }
+  return matches
+}
+
+function synotaHasAnySuffix(path, suffixes) {
+  for (var i = 0; i < suffixes.length; i++) {
+    if (path.endsWith(suffixes[i])) return true
+  }
+  return false
+}
+
+function synotaHasAnySubstr(path, parts) {
+  for (var i = 0; i < parts.length; i++) {
+    if (path.indexOf(parts[i]) !== -1) return true
+  }
+  return false
+}
+
+var SYNOTA_ARMOR_SUFFIXES = [
+  '_helmet', '_chestplate', '_leggings', '_boots',
+  '_scouter', '_hood', '_mask', '_crown',
+]
+
+var SYNOTA_GEAR_SUFFIXES = [
+  '_sword', '_pickaxe', '_axe', '_shovel', '_hoe',
+  '_greatsword', '_katana', '_spear', '_lance', '_hammer',
+  '_dagger', '_scythe', '_claymore', '_bow', '_crossbow',
+  '_staff', '_wand', '_gun', '_pistol', '_rifle', '_shotgun',
+  '_revolver', '_smg', '_carbine', '_launcher', '_cannon',
+  '_blunderbuss', '_flintlock', '_minigun', '_sniper', '_railgun',
+  '_bomb', '_grenade', '_blade', '_claws', '_gauntlet', '_saw',
+]
+
+function synotaIsArmorPath(path) {
+  return synotaHasAnySuffix(path, SYNOTA_ARMOR_SUFFIXES)
+}
+
+function synotaIsGearPath(path) {
+  return synotaHasAnySuffix(path, SYNOTA_GEAR_SUFFIXES)
+}
+
+// Mutually exclusive Terramity Tier classifier (zero duplicate restrictions across T2-T5)
+function synotaClassifyTerramityTier(path) {
+  if (path == 'black_hole_bomb') return 't5'
+  if (path == 'ocarina_of_power' || path == 'antimatter_bomb' || path == 'antimatter_rifle') return 't4'
+  if (path == 'warp_whistle' || path == 'advanced_pistol' || path == 'anti_material_rifle') return 't3'
+  if (path == 'slot_machine') return 't2'
+
+  if (!synotaIsArmorPath(path) && !synotaIsGearPath(path)) return null
+
+  if (synotaHasAnySubstr(path, ['profan', 'black_matter', 'black_hole', 'antiprism', 'prismatic'])) return 't5'
+  if (synotaHasAnySubstr(path, ['void', 'nyxium', 'reverium', 'exodium', 'onyx', 'cosmic', 'antimatter'])) return 't4'
+  if (synotaHasAnySubstr(path, ['hellspec', 'conductite', 'daemonium', 'ruby', 'iridescent', 'anti_material', 'rifle', 'sniper', 'railgun', 'launcher', 'minigun', 'cannon', 'smg', 'carbine'])) return 't3'
+  if (synotaHasAnySubstr(path, ['dimlite', 'virentium', 'cosmilite', 'sapphire', 'topaz', 'iridium', 'gaianite', 'pistol', 'shotgun', 'revolver', 'blunderbuss', 'flintlock', 'gun', 'bomb', 'grenade'])) return 't2'
+  return null
+}
+
 global.synotaSafe = synotaSafe
 global.synotaRestrictOre = synotaRestrictOre
 global.synotaRestrictItemsSoftLoot = synotaRestrictItemsSoftLoot
 global.synotaRestrictArmorSoftLoot = synotaRestrictArmorSoftLoot
+global.synotaCollectModItemIds = synotaCollectModItemIds
+global.synotaIsArmorPath = synotaIsArmorPath
+global.synotaIsGearPath = synotaIsGearPath
+global.synotaClassifyTerramityTier = synotaClassifyTerramityTier
 
 // 1. SEALED DIMENSION GATES
 synotaSafe('synota/dim_nether', function () {

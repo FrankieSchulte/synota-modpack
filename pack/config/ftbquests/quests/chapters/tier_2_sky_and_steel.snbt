@@ -948,6 +948,87 @@
 			]
 		}
 		{
+			id: "2533EB92BE56715B"
+			title: "Terramity: Gnome King \\& Alloys (Optional)"
+			subtitle: "Mine Sapphire/Dimlite, hunt Gob \\& craft early firearms"
+			x: 2.5d
+			y: -1.6d
+			shape: "rsquare"
+			optional: true
+			icon: "terramity:dimlite_ingot"
+			dependencies: ["055AE144814B57BD"]
+			description: [
+				"Play-by-Play Terramity Tier 2 Entry:",
+				"1. Sapphire, Topaz, Dimlite \\& Gaianite ores are now revealed underground! Craft the Terramity Guidebook (check JEI!) to browse alloy sets \\& firearms.",
+				"2. Challenge Gob the Gnome King (Court of Gnomes) and the Super Sniffer to earn Dimlite, Virentium \\& Cosmilite Upgrade Templates (plus 50-65 Silver \\& Combat Manuals!).",
+				"3. Remember: High-tier rifles, Warp Whistle, Ocarina \\& Void/Black Matter gear unlock progressively across Tiers 3-5!"
+			]
+			tasks: [
+				{
+					id: "414F26DEA4B68D5C"
+					type: "item"
+					item: "terramity:sapphire"
+					count: 4L
+				}
+				{
+					id: "2A91ADAC810CA880"
+					type: "item"
+					item: "terramity:dimlite_ingot"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "7855089134963128"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 30
+				}
+				{
+					id: "4A7D3A69016613E3"
+					type: "xp"
+					xp: 175
+				}
+			]
+		}
+		{
+			id: "1C5E28AF0FCC0536"
+			title: "Skarrier Mobs: Resisteel \\& Constructs (Optional)"
+			subtitle: "Forge Resisteel gear \\& battle the Grave Construct"
+			x: 2.5d
+			y: 1.6d
+			shape: "rsquare"
+			optional: true
+			icon: "skarrier_mobs:resisteel_ingot"
+			dependencies: ["055AE144814B57BD"]
+			description: [
+				"Play-by-Play Skarrier Mobs Tier 2:",
+				"1. Watch for Stone Golem Circles, Tunnel Gore Lairs \\& deep Wrong Deepslate veins underground.",
+				"2. Forge Resisteel tools/armor \\& Semi-Living Flesh armor (boots dash is bound to Numpad 5!), and challenge the Grave Construct for 60 Silver + Bonebreaker Manual!"
+			]
+			tasks: [
+				{
+					id: "7E7FA237D7140BF0"
+					type: "item"
+					item: "skarrier_mobs:resisteel_ingot"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "451F8798DB5CB0C9"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 30
+				}
+				{
+					id: "35B624E43E5B6001"
+					type: "xp"
+					xp: 175
+				}
+			]
+		}
+		{
 			id: "5CB31150BEDD1719"
 			title: "Side Hunt: The Night Lich (Optional)"
 			subtitle: "Track the Night Lich Tower with a Soul Star in cold biomes"

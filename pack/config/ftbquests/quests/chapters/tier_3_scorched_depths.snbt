@@ -1053,6 +1053,78 @@
 			]
 		}
 		{
+			id: "1E94613ECBD93B6F"
+			title: "Terramity: Trial Spire \\& Hellspec (Optional)"
+			subtitle: "Conquer the Trial Guardian \\& forge Hellspec/Conductite"
+			x: 2.5d
+			y: -1.6d
+			shape: "rsquare"
+			optional: true
+			icon: "terramity:hellspec_alloy"
+			dependencies: ["29A3491DA848A472"]
+			description: [
+				"Play-by-Play Terramity Tier 3:",
+				"1. Nether Ruby, Iridium, Iridescent \\& Daemonium ores are now revealed! Use them to forge Hellspec \\& Conductite alloys, Tier 3 rifles \\& the Warp Whistle.",
+				"2. Seek out a Trial Spire \\& defeat the Trial Guardian for Hellspec/Conductite/Void Upgrade Templates, 4 Gold \\& the Perfect Bulwark Manual!"
+			]
+			tasks: [
+				{
+					id: "3D15C09BB16B1FA3"
+					type: "item"
+					item: "terramity:hellspec_alloy"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "0D9CB27DF91D32EF"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "11B7C6B68DC882C2"
+					type: "xp"
+					xp: 250
+				}
+			]
+		}
+		{
+			id: "25CF223DE4066ECA"
+			title: "Skarrier Mobs: Deep Alloy \\& Invulnerite (Optional)"
+			subtitle: "Mine Invulnerite \\& forge elemental Totems"
+			x: 2.5d
+			y: 1.6d
+			shape: "rsquare"
+			optional: true
+			icon: "skarrier_mobs:deep_alloy_ingot"
+			dependencies: ["29A3491DA848A472"]
+			description: [
+				"Deep Invulnerite ores are now revealed underground! Forge Deep Alloy, Decayerite \\& Invulnerite gear alongside Skarrier Mobs' combat Totems (Extinction, Freezing, Repulsion, Seething) to prepare for Endorah in Tier 4!"
+			]
+			tasks: [
+				{
+					id: "7480831BAF8239D2"
+					type: "item"
+					item: "skarrier_mobs:deep_alloy_ingot"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "3127684A05330362"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "1C0B23299D962008"
+					type: "xp"
+					xp: 250
+				}
+			]
+		}
+		{
 			id: "561517EF8574B844"
 			title: "Enigmatic Legacy Curios (Optional)"
 			subtitle: "Read The Acknowledgment \\& explore opt-in Curios"

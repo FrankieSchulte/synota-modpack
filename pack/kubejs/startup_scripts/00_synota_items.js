@@ -112,9 +112,46 @@ StartupEvents.registry('item', event => {
     .glow(true)
     .maxStackSize(16)
 
+  // --- Phase 4 Reserved Progression Items (Tiers 4 & 5) ---
+
+  event.create('synota:guild_catchup_t4')
+    .displayName('Tier IV Catch-Up Charter')
+    .tooltip('§5Right-click to sync Tiers 0–4 (Void & Mastery) for a late-joining teammate.')
+    .tooltip('§7Purchasable in Market Tier 4 by established Tier 4+ players.')
+    .maxStackSize(16)
+
+  event.create('synota:tech_proof_t4')
+    .displayName('Quantum Singularity Seal (Tier IV)')
+    .tooltip('§eTech Branch Proof — Mekanism & Autocrafting Mastery')
+    .tooltip('§7Forged from Refined Storage autocrafting, Supreme frames & Quantum tech.')
+    .glow(true)
+    .maxStackSize(16)
+
+  event.create('synota:magic_proof_t4')
+    .displayName('Archmage Astral Seal (Tier IV)')
+    .tooltip('§dMagic Branch Proof — Gaia & Hephaestus Mastery')
+    .tooltip('§7Imbued with Gaia Spirit, Hephaestus rituals & Legendary Spellcraft.')
+    .glow(true)
+    .maxStackSize(16)
+
+  event.create('synota:void_guardian_trophy')
+    .displayName('Void Guardian Trophy')
+    .tooltip('§5Tier 4 Boss Proof — Claim in Questbook or Right-click (with T4 Proof) for Tier 5 & +1 Curios!')
+    .tooltip('§7Dropped by Cataclysm Tier 4 Guardians (Ender Guardian, Harbinger, Leviathan, Remnant, Maledictus, Scylla).')
+    .glow(true)
+    .maxStackSize(16)
+
+  event.create('synota:apex_guild_trophy')
+    .displayName('Frontier Guild Hall of Fame Trophy')
+    .tooltip('§6Tier 5 Apex Relic — Claim in Questbook or Right-click for Hall of Fame honors!')
+    .tooltip('§7Awarded for conquering the Magitech Convergence Apex Finale.')
+    .glow(true)
+    .maxStackSize(16)
+
   event.create('synota:convergence_catalyst')
     .displayName('Magitech Convergence Catalyst')
-    .tooltip('§6Forged where high science and deep arcana finally unite.')
+    .tooltip('§6Tier 5 Convergence Relic — Right-click to unleash the Magitech Convergence Ritual!')
+    .tooltip('§7Forged where high science and deep arcana finally unite (solo or co-op).')
     .glow(true)
     .maxStackSize(1)
 })
