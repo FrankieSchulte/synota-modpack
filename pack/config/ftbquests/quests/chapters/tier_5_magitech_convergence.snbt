@@ -11,19 +11,20 @@
 		{
 			id: "23D772C6A0BF4A39"
 			title: "Enter Tier 5: Magitech Convergence"
-			subtitle: "Where High Science \\& Deep Arcana Finally Unite!"
+			subtitle: "Unite high science and deep arcana for the finale"
 			x: 0.0d
 			y: 0.0d
 			shape: "hexagon"
 			size: 1.40d
 			icon: "synota:convergence_catalyst"
 			description: [
-				"Welcome to the Endgame! Through Tiers 1-4, Pure Tech and Pure Magic could advance independently. Now in Tier 5, both pillars MUST converge—either solo (dual-mastery) or by pooling crafts across your Tech \\& Magic teammates!",
+				"Through Tiers 1-4, pure Tech and pure Magic could advance independently. In Tier 5, both pillars unite — either solo through dual-mastery or by pooling crafts with your Tech and Magic teammates.",
 				"",
-				"Final Path to the Frontier Guild Hall of Fame:",
-				"1. Pool BOTH the Quantum Singularity Seal (Tech IV) and Archmage Astral Seal (Magic IV).",
-				"2. Forge \\& channel the Magitech Convergence Catalyst (Right-Click in the open air for the in-world Convergence Ritual spectacle!).",
-				"3. Conquer the Apex Finale (Terramity's Ultra Sniffer/Virtue OR the Cataclysm All-6 Guardian Gauntlet) to claim the Hall of Fame Trophy \\& 5 Platinum!"
+				"1. Pool both the Quantum Singularity Seal (Tech IV) and the Archmage Astral Seal (Magic IV).",
+				"",
+				"2. Forge and channel the Magitech Convergence Catalyst in the open air to perform the Convergence Ritual.",
+				"",
+				"3. Complete either Apex Finale (Terramity's Ultra Sniffer/Virtue or the Cataclysm 6-Guardian Gauntlet) to claim the Hall of Fame Trophy and 5 Platinum."
 			]
 			tasks: [
 				{
@@ -45,7 +46,7 @@
 		{
 			id: "24AFAEF6C899FD90"
 			title: "Science Pillar: Quantum Singularity Seal"
-			subtitle: "Contribute the Tier IV Tech Mastery Proof (Solo or Co-op)"
+			subtitle: "Contribute the Tier IV Tech Mastery Proof (solo or co-op)"
 			x: 2.8d
 			y: -2.0d
 			shape: "diamond"
@@ -53,7 +54,7 @@
 			icon: "synota:tech_proof_t4"
 			dependencies: ["23D772C6A0BF4A39"]
 			description: [
-				"Bring forth the Quantum Singularity Seal crafted by your party's Artificer (or your own Tech IV Mastery)!"
+				"Present the Quantum Singularity Seal crafted through your party's Tech IV mastery."
 			]
 			tasks: [
 				{
@@ -74,7 +75,7 @@
 		{
 			id: "2352D16971ED1BDA"
 			title: "Arcana Pillar: Archmage Astral Seal"
-			subtitle: "Contribute the Tier IV Magic Mastery Proof (Solo or Co-op)"
+			subtitle: "Contribute the Tier IV Magic Mastery Proof (solo or co-op)"
 			x: 2.8d
 			y: 2.0d
 			shape: "diamond"
@@ -82,7 +83,7 @@
 			icon: "synota:magic_proof_t4"
 			dependencies: ["23D772C6A0BF4A39"]
 			description: [
-				"Bring forth the Archmage Astral Seal imbued by your party's Archmage (or your own Magic IV Mastery)!"
+				"Present the Archmage Astral Seal imbued through your party's Magic IV mastery."
 			]
 			tasks: [
 				{
@@ -102,8 +103,8 @@
 		}
 		{
 			id: "45E3D8F305BEAA70"
-			title: "Channel the Magitech Convergence Catalyst"
-			subtitle: "Forge \\& Right-Click the Catalyst to trigger the Convergence Ritual!"
+			title: "Channel the Convergence Catalyst"
+			subtitle: "Forge and activate the Catalyst to trigger the Convergence Ritual"
 			x: 6.0d
 			y: 0.0d
 			shape: "hexagon"
@@ -111,10 +112,13 @@
 			icon: "synota:convergence_catalyst"
 			dependencies: ["24AFAEF6C899FD90", "2352D16971ED1BDA"]
 			description: [
-				"Play-by-Play Magitech Convergence Ritual:",
-				"1. Combine Quantum Singularity Seal + Archmage Astral Seal + Antimatter Pellet + Dark Nether Star + Void Core + Witherite Ingot + Gaia Spirit Ingot (check JEI!) to forge the Soulbound Magitech Convergence Catalyst.",
-				"2. Stand in an open courtyard with your friends and RIGHT-CLICK the Convergence Catalyst to unleash the in-world golden-and-violet Helix, Lightning \\& Prismatic Burst spectacle (/synota convergence)!",
-				"3. Activating the Catalyst unlocks Apex Magitech Convergence (magitech_synergy_apex) without consuming your Catalyst!"
+				"Forge the centerpiece relic of the pack and perform the in-world ritual.",
+				"",
+				"1. Combine Quantum Singularity Seal, Archmage Astral Seal, Antimatter Pellet, Dark Nether Star, Void Core, Witherite Ingot, and Gaia Spirit Ingot (check JEI) to craft the Soulbound Magitech Convergence Catalyst.",
+				"",
+				"2. Stand in an open area with your party and use the Convergence Catalyst to trigger the in-world helix and burst ritual.",
+				"",
+				"3. Channeling unlocks Apex Magitech Convergence without consuming your Catalyst."
 			]
 			tasks: [
 				{
@@ -126,7 +130,7 @@
 					id: "096F627F0382878A"
 					type: "gamestage"
 					stage: "magitech_synergy_apex"
-					title: "Channel the Catalyst (Right-Click in World!)"
+					title: "Channel the Catalyst in world"
 					icon: "synota:convergence_catalyst"
 				}
 			]
@@ -146,7 +150,7 @@
 		{
 			id: "06FD9F631E3C7DE3"
 			title: "Apex Path A: Terramity Ultra Sniffer \\& Virtue"
-			subtitle: "Optional: Conquer Terramity's Apex Titans \\& Black Matter"
+			subtitle: "Optional: Defeat Terramity's Apex Titans"
 			x: 9.0d
 			y: -2.2d
 			shape: "rsquare"
@@ -154,7 +158,9 @@
 			icon: "terramity:black_matter"
 			dependencies: ["45E3D8F305BEAA70"]
 			description: [
-				"Black Matter \\& Profanum endgame gear are now unlocked! Defeat Terramity's Ultra Sniffer OR Virtue—either Apex Titan directly drops the Soulbound Frontier Guild Hall of Fame Trophy, 50 Gold \\& True Berserk / Time Travel Combat Manuals!"
+				"Black Matter and Profanum gear are now unlocked.",
+				"",
+				"Defeat Terramity's Ultra Sniffer or Virtue — either titan drops the Soulbound Frontier Guild Hall of Fame Trophy directly alongside 50 Gold and an apex Combat Manual."
 			]
 			tasks: [
 				{
@@ -181,7 +187,7 @@
 		{
 			id: "53227D6A94BE8916"
 			title: "Apex Path B: Cataclysm 6-Guardian Gauntlet"
-			subtitle: "Optional: Vanquish ALL 6 Cataclysm Guardians -> Earn Hall of Fame Trophy!"
+			subtitle: "Optional: Defeat all 6 Cataclysm Guardians for the Trophy"
 			x: 9.0d
 			y: 2.2d
 			shape: "rsquare"
@@ -189,7 +195,7 @@
 			icon: "cataclysm:storm_eye"
 			dependencies: ["45E3D8F305BEAA70"]
 			description: [
-				"Prefer a pure Cataclysm Apex Finale? Hunt down and defeat ALL SIX Tier 4 Cataclysm Guardians (Ender Guardian, The Harbinger, The Leviathan, Ancient Remnant, Maledictus \\& Scylla) to earn the Frontier Guild Hall of Fame Trophy directly!"
+				"Prefer a Cataclysm finale? Defeat all six Tier 4 Cataclysm Guardians (Ender Guardian, The Harbinger, The Leviathan, Ancient Remnant, Maledictus, and Scylla) to earn the Frontier Guild Hall of Fame Trophy directly."
 			]
 			tasks: [
 				{
@@ -197,7 +203,7 @@
 					type: "kill"
 					entity: "cataclysm:ender_guardian"
 					value: 1L
-					title: "Slay Ender Guardian"
+					title: "Defeat Ender Guardian"
 					icon: "cataclysm:void_eye"
 				}
 				{
@@ -205,7 +211,7 @@
 					type: "kill"
 					entity: "cataclysm:the_harbinger"
 					value: 1L
-					title: "Slay The Harbinger"
+					title: "Defeat The Harbinger"
 					icon: "cataclysm:mech_eye"
 				}
 				{
@@ -213,7 +219,7 @@
 					type: "kill"
 					entity: "cataclysm:the_leviathan"
 					value: 1L
-					title: "Slay The Leviathan"
+					title: "Defeat The Leviathan"
 					icon: "cataclysm:abyss_eye"
 				}
 				{
@@ -221,7 +227,7 @@
 					type: "kill"
 					entity: "cataclysm:ancient_remnant"
 					value: 1L
-					title: "Slay Ancient Remnant"
+					title: "Defeat Ancient Remnant"
 					icon: "cataclysm:desert_eye"
 				}
 				{
@@ -229,7 +235,7 @@
 					type: "kill"
 					entity: "cataclysm:maledictus"
 					value: 1L
-					title: "Slay Maledictus"
+					title: "Defeat Maledictus"
 					icon: "cataclysm:cursed_eye"
 				}
 				{
@@ -237,7 +243,7 @@
 					type: "kill"
 					entity: "cataclysm:scylla"
 					value: 1L
-					title: "Slay Scylla"
+					title: "Defeat Scylla"
 					icon: "cataclysm:storm_eye"
 				}
 			]
@@ -263,17 +269,17 @@
 		{
 			id: "3346170A57B979AD"
 			title: "Apex Finale: Frontier Guild Hall of Fame"
-			subtitle: "Submit the Hall of Fame Trophy -> Complete the Modpack!"
-			x: 12.5d
+			subtitle: "Submit the Hall of Fame Trophy to complete the pack"
+			x: 12.4d
 			y: 0.0d
 			shape: "octagon"
 			size: 1.80d
 			icon: "synota:apex_guild_trophy"
 			dependencies: ["45E3D8F305BEAA70"]
 			description: [
-				"From primitive Flint \\& Copper to Sky \\& Steel, Scorched Depths, Void Citadels, and finally uniting High Science with Deep Arcana—your party has conquered ScrubNub Synota's Super Slimy Scientifically Sanctimonious Suite of Mods!",
+				"From primitive Flint and Copper to Sky \\& Steel, Scorched Depths, Void Citadels, and finally uniting high science with deep arcana, your party has conquered ScrubNub Synota's Super Slimy Scientifically Sanctimonious Suite of Mods.",
 				"",
-				"Submit your Soulbound Frontier Guild Hall of Fame Trophy (earned from Terramity's Ultra Sniffer/Virtue OR the Cataclysm 6-Guardian Gauntlet) to enshrine your party in the Hall of Fame \\& claim 5 Platinum Coins + 2 Grand Mastery Tomes!"
+				"Submit your Soulbound Frontier Guild Hall of Fame Trophy (earned from Terramity's Ultra Sniffer/Virtue or the Cataclysm 6-Guardian Gauntlet) to enshrine your party in the Hall of Fame and claim 5 Platinum Coins and 2 Grand Mastery Tomes."
 			]
 			tasks: [
 				{
@@ -304,7 +310,7 @@
 					type: "command"
 					title: "Broadcast Hall of Fame Celebration"
 					icon: "synota:convergence_catalyst"
-					command: "/synota banner @a milestone 5 HALL OF FAME | @p conquered Magitech Convergence — Frontier Guild Legend!"
+					command: "/synota banner @a milestone 5 HALL OF FAME | @p conquered Magitech Convergence — Frontier Guild Legend"
 					elevate_perms: true
 					silent: true
 					team_reward: true

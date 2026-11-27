@@ -1,0 +1,559 @@
+{
+	id: "6F94C0E31A58D726"
+	group: "3B8D4F129C60A7E5"
+	order_index: 3
+	filename: "side_terramity_and_skarrier"
+	title: "Terramity \\& Skarrier Expeditions"
+	icon: "terramity:terramity_guidebook"
+	default_quest_shape: "rsquare"
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "09AF18BC2038DB90"
+			title: "Terramity Tier 2: Guidebook \\& Ores"
+			subtitle: "Mine Dimlite and Cosmilite and consult the Guidebook"
+			x: 0.0d
+			y: 0.0d
+			shape: "hexagon"
+			size: 1.20d
+			icon: "terramity:terramity_guidebook"
+			description: [
+				"Terramity is a sprawling adventure mod spanning Tiers 2 through 5 with 18 custom ores, firearms, curios, dungeons, and bosses.",
+				"",
+				"1. Craft the Terramity Guidebook to track every alloy, firearm, and boss altar.",
+				"",
+				"2. Once Tier 2 unlocks, Sapphire, Topaz, Gaianite, and Dimlite ores appear underground. Smelt Dimlite and Cosmilite Ingots to forge your first Terramity gear."
+			]
+			tasks: [
+				{
+					id: "785445BC69A3E7A4"
+					type: "gamestage"
+					stage: "tier_2_sky_and_steel"
+					title: "Requires Tier 2: Sky \\& Steel"
+					icon: "synota:frontier_boss_trophy"
+				}
+				{
+					id: "76C1D72FD283878F"
+					type: "item"
+					item: "terramity:terramity_guidebook"
+				}
+				{
+					id: "09449AA569A2FDC2"
+					type: "item"
+					item: "terramity:dimlite_ingot"
+					count: 4L
+				}
+				{
+					id: "185B5549C5271176"
+					type: "item"
+					item: "terramity:cosmilite_ingot"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "04483BC9E52032F3"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 30
+				}
+				{
+					id: "3CF670BB3720F1C1"
+					type: "xp"
+					xp: 160
+				}
+			]
+		}
+		{
+			id: "0463E8C914711DE0"
+			title: "Terramity Tier 2: Virentium \\& Gadgets"
+			subtitle: "Forge Virentium Alloy and explore early firearms"
+			x: 2.4d
+			y: 0.0d
+			shape: "rsquare"
+			icon: "terramity:virentium_alloy_ingot"
+			dependencies: ["09AF18BC2038DB90"]
+			description: [
+				"Terramity blends fantasy alloys with black-powder pistols, accessories, and active armor abilities.",
+				"",
+				"1. Craft Virentium Alloy Ingots and browse Terramity's early pistols, ammo, and utility curios in JEI.",
+				"",
+				"2. Active Terramity abilities (Slam, Dash, Armor Set Bonus, Active Ability) can be inspected or rebound under Terramity in Controls."
+			]
+			tasks: [
+				{
+					id: "1A88567240407A10"
+					type: "item"
+					item: "terramity:virentium_alloy_ingot"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "32B3A670ADE33C8E"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 35
+				}
+				{
+					id: "685E2A8CAC9113A2"
+					type: "xp"
+					xp: 170
+				}
+			]
+		}
+		{
+			id: "3D8717B55FFD8536"
+			title: "Terramity Tier 2: Court of Gnomes"
+			subtitle: "Find the Court of Gnomes and defeat Gob"
+			x: 4.8d
+			y: 0.0d
+			shape: "rsquare"
+			icon: "terramity:slot_machine"
+			dependencies: ["0463E8C914711DE0"]
+			description: [
+				"Explore Overworld plains and forests to discover the Court of Gnomes.",
+				"",
+				"Challenge Gob, King of Gnomes inside the court to earn Terramity loot and unlock your first boss trophy progression within the mod."
+			]
+			tasks: [
+				{
+					id: "450898A8796F3793"
+					type: "kill"
+					entity: "terramity:gob"
+					value: 1L
+					title: "Defeat Gob, King of Gnomes"
+					icon: "terramity:terramity_guidebook"
+				}
+			]
+			rewards: [
+				{
+					id: "49E31FB0854AF603"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+				}
+				{
+					id: "7898F736CD7F4E30"
+					type: "xp"
+					xp: 200
+				}
+			]
+		}
+		{
+			id: "49BBD068E89B5CEE"
+			title: "Terramity Tier 3: Hellspec \\& Trial Spire"
+			subtitle: "Mine Nether Ruby and Daemonium, and forge Hellspec Alloy"
+			x: 7.2d
+			y: 0.0d
+			shape: "rsquare"
+			icon: "terramity:hellspec_alloy"
+			dependencies: ["3D8717B55FFD8536"]
+			description: [
+				"In Tier 3, Iridescent, Deepslate Iridium, Nether Ruby, and Daemonium ores unseal, along with rifles and the Warp Whistle.",
+				"",
+				"1. Forge Hellspec Alloy and Conductite from Nether and deep Overworld ores.",
+				"",
+				"2. Explore a Trial Spire to battle the Trial Guardian and unlock heavy Terramity firearms and mobility gear."
+			]
+			tasks: [
+				{
+					id: "2B6AD4C338A94A2C"
+					type: "gamestage"
+					stage: "tier_3_scorched_depths"
+					title: "Requires Tier 3: Scorched Depths"
+					icon: "synota:sun_spirit_trophy"
+				}
+				{
+					id: "55769BCAA50592DC"
+					type: "item"
+					item: "terramity:hellspec_alloy"
+					count: 4L
+				}
+				{
+					id: "081E6A728A298802"
+					type: "item"
+					item: "terramity:conductite"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "6497C22A468C3683"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 4
+				}
+				{
+					id: "2516191212333713"
+					type: "xp"
+					xp: 260
+				}
+			]
+		}
+		{
+			id: "687AC3A763F724F0"
+			title: "Terramity Tier 4: Void \\& Exodium"
+			subtitle: "Harvest End Onyx, Cosmic, and Profaned ores"
+			x: 9.6d
+			y: 0.0d
+			shape: "rsquare"
+			icon: "terramity:void_alloy"
+			dependencies: ["49BBD068E89B5CEE"]
+			description: [
+				"Tier 4 unlocks End Onyx, End Iridium, Cosmic, and Profaned ores in the Nullscape End, along with the Ocarina of Power and Antimatter weaponry.",
+				"",
+				"Forge Void Alloy and Exodium Superalloy to craft Nyxium, Reverium, and Void armor sets."
+			]
+			tasks: [
+				{
+					id: "415630882D7B9D40"
+					type: "gamestage"
+					stage: "tier_4_void_mastery"
+					title: "Requires Tier 4: Void \\& Mastery"
+					icon: "synota:nether_lord_trophy"
+				}
+				{
+					id: "74C90DA19964F62E"
+					type: "item"
+					item: "terramity:void_alloy"
+					count: 4L
+				}
+				{
+					id: "4C2160C4207CD504"
+					type: "item"
+					item: "terramity:exodium_superalloy"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "148D0F0FA76180B4"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 15
+				}
+				{
+					id: "1729609D6EB07FAA"
+					type: "xp"
+					xp: 420
+				}
+			]
+		}
+		{
+			id: "7A8281EE94EE549E"
+			title: "Terramity Tier 4: Shadow Wizards"
+			subtitle: "Duel Gundalf, Enchanter Merlin, or Sorceress Circe"
+			x: 12.0d
+			y: 0.0d
+			shape: "rsquare"
+			icon: "terramity:ocarina_of_power"
+			dependencies: ["687AC3A763F724F0"]
+			description: [
+				"Seek out Terramity's Tier 4 spellcasting bosses (Gundalf, Enchanter Merlin, and Sorceress Circe) in their themed arenas.",
+				"",
+				"Bring strong magic resistance and mobility — defeating Gundalf tests your Tier 4 build before Tier 5."
+			]
+			tasks: [
+				{
+					id: "00A4DF7D839FE73D"
+					type: "kill"
+					entity: "terramity:gundalf"
+					value: 1L
+					title: "Defeat Gundalf"
+					icon: "terramity:ocarina_of_power"
+				}
+			]
+			rewards: [
+				{
+					id: "6FEFEB83F3BB5928"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 20
+				}
+				{
+					id: "0513FCC246CDBD14"
+					type: "xp"
+					xp: 460
+				}
+			]
+		}
+		{
+			id: "2150497055705905"
+			title: "Terramity Tier 5: Black Matter \\& Titans"
+			subtitle: "Harvest Black Matter and challenge Ultra Sniffer or Virtue"
+			x: 14.4d
+			y: 0.0d
+			shape: "octagon"
+			size: 1.30d
+			icon: "terramity:black_matter"
+			dependencies: ["7A8281EE94EE549E"]
+			description: [
+				"In Tier 5, Bedrock Black Matter and Decayed Black Matter unseal alongside Profanum and Antiprism gear.",
+				"",
+				"1. Refine Black Matter and Antiprism for Terramity's pinnacle weapons.",
+				"",
+				"2. Challenge Ultra Sniffer or Virtue — defeating either titan drops the Soulbound Frontier Guild Hall of Fame Trophy directly."
+			]
+			tasks: [
+				{
+					id: "517E72E78B5ACCB5"
+					type: "gamestage"
+					stage: "tier_5_convergence"
+					title: "Requires Tier 5: Magitech Convergence"
+					icon: "synota:convergence_catalyst"
+				}
+				{
+					id: "6D4E4864FA8FEF48"
+					type: "item"
+					item: "terramity:black_matter"
+					count: 2L
+				}
+				{
+					id: "7BC0D0E6C79F455A"
+					type: "item"
+					item: "terramity:antiprism"
+				}
+			]
+			rewards: [
+				{
+					id: "2697EB5DC38E0DC0"
+					type: "item"
+					item: "lightmanscurrency:coin_emerald"
+				}
+				{
+					id: "5E1469B1D8BE61C6"
+					type: "xp"
+					xp: 600
+				}
+			]
+		}
+		{
+			id: "54583D6C5CDB13B9"
+			title: "Skarrier Mobs Tier 2: Resisteel"
+			subtitle: "Mine Wrong Deepslate ores and craft Resisteel"
+			x: 0.0d
+			y: 2.6d
+			shape: "hexagon"
+			size: 1.20d
+			icon: "skarrier_mobs:resisteel_ingot"
+			description: [
+				"Skarrier Mobs adds deep-cave horrors, corrupted ore veins, utility totems, and tiered heavy armor across Tiers 2 through 4.",
+				"",
+				"1. Once Tier 2 unlocks, look for Wrong Deepslate ores in deep caves and harvest materials for Resisteel Ingots and Semi-Living Flesh.",
+				"",
+				"2. Semi-Living Flesh Boots feature a built-in dash ability (check Controls under Skarrier Mobs to view or rebind it)."
+			]
+			tasks: [
+				{
+					id: "5C71C9FF0CEC4B41"
+					type: "gamestage"
+					stage: "tier_2_sky_and_steel"
+					title: "Requires Tier 2: Sky \\& Steel"
+					icon: "synota:frontier_boss_trophy"
+				}
+				{
+					id: "659F8A5D34D36CE5"
+					type: "item"
+					item: "skarrier_mobs:resisteel_ingot"
+					count: 4L
+				}
+				{
+					id: "4AE892D677D99D40"
+					type: "item"
+					item: "skarrier_mobs:semi_living_flesh"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "71C88D7DE8779025"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 30
+				}
+				{
+					id: "2254D7F674572BC5"
+					type: "xp"
+					xp: 160
+				}
+			]
+		}
+		{
+			id: "62C3CDB19542CFC4"
+			title: "Skarrier Mobs Tier 2: Grave Construct"
+			subtitle: "Track a Stone Golem Circle and defeat the Grave Construct"
+			x: 2.4d
+			y: 2.6d
+			shape: "rsquare"
+			icon: "skarrier_mobs:resisteel_chestplate"
+			dependencies: ["54583D6C5CDB13B9"]
+			description: [
+				"Watch for Stone Golem Circles and Tunnel Gore lairs while exploring the Overworld and deep caverns.",
+				"",
+				"Defeat a Grave Construct (shifting between melee and ranged phases) to gather rare components for Tier 3 alloys."
+			]
+			tasks: [
+				{
+					id: "22FB821E8D6FC678"
+					type: "kill"
+					entity: "skarrier_mobs:grave_construct"
+					value: 1L
+					title: "Defeat a Grave Construct"
+					icon: "skarrier_mobs:resisteel_helmet"
+				}
+			]
+			rewards: [
+				{
+					id: "605F48DF1800AFA1"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+				}
+				{
+					id: "31CCFF3F7E6B7FDC"
+					type: "xp"
+					xp: 200
+				}
+			]
+		}
+		{
+			id: "7A054EE46AC0AC9E"
+			title: "Skarrier Mobs Tier 3: Deep Alloy \\& Decayerite"
+			subtitle: "Forge Deep Alloy Armor and Decayerite weaponry"
+			x: 4.8d
+			y: 2.6d
+			shape: "rsquare"
+			icon: "skarrier_mobs:deep_alloy_ingot"
+			dependencies: ["62C3CDB19542CFC4"]
+			description: [
+				"Tier 3 unlocks Skarrier Mobs' Deep Alloy and Decayerite tiers.",
+				"",
+				"Smelt Deep Alloy Ingots and Decayerite Ingots (check JEI for upgrade templates) to build durable Tier 3 combat sets."
+			]
+			tasks: [
+				{
+					id: "46EF437061FC1384"
+					type: "gamestage"
+					stage: "tier_3_scorched_depths"
+					title: "Requires Tier 3: Scorched Depths"
+					icon: "synota:sun_spirit_trophy"
+				}
+				{
+					id: "6EDC7661DB0D2333"
+					type: "item"
+					item: "skarrier_mobs:deep_alloy_ingot"
+					count: 4L
+				}
+				{
+					id: "42456EBAB0D1F2C7"
+					type: "item"
+					item: "skarrier_mobs:decayerite_ingot"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "3CF7D5549A95748C"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 4
+				}
+				{
+					id: "7CB1314272C26108"
+					type: "xp"
+					xp: 250
+				}
+			]
+		}
+		{
+			id: "4C360E38C0693615"
+			title: "Skarrier Mobs Tier 3: Invulnerite \\& Totems"
+			subtitle: "Mine Invulnerite veins and craft elemental Totems"
+			x: 7.2d
+			y: 2.6d
+			shape: "rsquare"
+			icon: "skarrier_mobs:totem_of_repulsion"
+			dependencies: ["7A054EE46AC0AC9E"]
+			description: [
+				"Deep Wrong Invulnerite veins unseal in Tier 3, unlocking heavy Invulnerite armor and specialized combat totems.",
+				"",
+				"Gather Invulnerite Chunks and craft a Totem of Repulsion (or explore Totems of Freezing, Extinction, and Seething in JEI)."
+			]
+			tasks: [
+				{
+					id: "457D82D37C888358"
+					type: "item"
+					item: "skarrier_mobs:invulnerite_chunk"
+					count: 4L
+				}
+				{
+					id: "60F3B9DBC1BB7369"
+					type: "item"
+					item: "skarrier_mobs:totem_of_repulsion"
+				}
+			]
+			rewards: [
+				{
+					id: "71EADDA01DE32981"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 5
+				}
+				{
+					id: "08F4FF0E4B31BC45"
+					type: "xp"
+					xp: 280
+				}
+			]
+		}
+		{
+			id: "3C3026A636A10346"
+			title: "Skarrier Mobs Tier 4: Endorah \\& Tyrant Armor"
+			subtitle: "Challenge Endorah in The End and forge Tyrant Armor"
+			x: 9.6d
+			y: 2.6d
+			shape: "octagon"
+			size: 1.30d
+			icon: "skarrier_mobs:tyrant_scale"
+			dependencies: ["4C360E38C0693615"]
+			description: [
+				"Hunt down Skarrier Mobs' massive Void titan Endorah in the Nullscape End.",
+				"",
+				"Collect Tyrant Scales and Ascendant Ingots to forge Tier 4 Tyrant Armor — defeating Endorah also drops 10 Gold and the Demonic Ascension Combat Manual directly."
+			]
+			tasks: [
+				{
+					id: "6ECF3F430175C0DE"
+					type: "gamestage"
+					stage: "tier_4_void_mastery"
+					title: "Requires Tier 4: Void \\& Mastery"
+					icon: "synota:nether_lord_trophy"
+				}
+				{
+					id: "2C4739D2D8A157BC"
+					type: "item"
+					item: "skarrier_mobs:tyrant_scale"
+					count: 2L
+				}
+				{
+					id: "497A325212D32084"
+					type: "item"
+					item: "skarrier_mobs:ascendant_ingot"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "2A413398A041D379"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 18
+				}
+				{
+					id: "696937F49D2BB647"
+					type: "xp"
+					xp: 460
+				}
+			]
+		}
+	]
+}

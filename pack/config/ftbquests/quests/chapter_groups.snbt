@@ -1,8 +1,16 @@
 {
 	chapter_groups: [
 		{
+			id: "2A7E91C4B805F3D2"
+			title: "Getting Started"
+		}
+		{
 			id: "55F94CFF4AAC95E3"
 			title: "Progression Chapters"
+		}
+		{
+			id: "3B8D4F129C60A7E5"
+			title: "Side Guides \\& Expeditions"
 		}
 		{
 			id: "1642C0683DDEBE96"

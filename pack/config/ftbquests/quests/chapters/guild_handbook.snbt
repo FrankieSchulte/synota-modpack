@@ -1,0 +1,278 @@
+{
+	id: "1F8E2C4A9B07D513"
+	group: "2A7E91C4B805F3D2"
+	order_index: 0
+	filename: "guild_handbook"
+	title: "Frontier Guild Handbook"
+	icon: "synota:guild_charter"
+	default_quest_shape: "rsquare"
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "27A64D8E0F8258AC"
+			title: "How Progression Works"
+			subtitle: "Tiers 0-5, Tech \\& Magic lanes, and soft-loot gating"
+			x: 0.0d
+			y: 0.0d
+			shape: "hexagon"
+			size: 1.30d
+			icon: "synota:guild_charter"
+			description: [
+				"Progression moves from Tier 0 (Primitive Homestead) through Tier 5 (Magitech Convergence).",
+				"",
+				"1. Main Tier unlocks are shared across your FTB Team when a boss gate or tier capstone is completed.",
+				"",
+				"2. Within Tiers 1-4, you can specialize in pure Tech, pure Magic, or hybrid Magitech. Both pillars unite in Tier 5, either solo or by teaming up.",
+				"",
+				"3. Higher-tier ores stay disguised as stone, deepslate, netherrack, or end stone until their tier unlocks. Locked dungeon loot can always be picked up and stored in chests, then equipped once you reach its tier."
+			]
+			tasks: [
+				{
+					id: "563822352A389937"
+					type: "checkmark"
+					title: "Read progression overview"
+				}
+			]
+			rewards: [
+				{
+					id: "3198403593519854"
+					type: "xp"
+					xp: 25
+				}
+			]
+		}
+		{
+			id: "5E1AACE9900B8352"
+			title: "Controls \\& Key Binds"
+			subtitle: "Viewing and customizing mod hotkeys in Options"
+			x: 2.2d
+			y: 0.0d
+			shape: "rsquare"
+			icon: "minecraft:compass"
+			dependencies: ["27A64D8E0F8258AC"]
+			description: [
+				"Every mod hotkey in this pack is pre-configured with zero conflicts, and you can view or rebind any action anytime under Options -> Controls -> Key Binds.",
+				"",
+				"Useful categories to search in Key Binds:",
+				"",
+				"• FTB Quests (quest book) and Puffish Skills (four-tab Skill Tree).",
+				"",
+				"• Curios (accessory menu), Relics (active abilities), and Sophisticated Backpacks (open worn backpack).",
+				"",
+				"• Epic Fight (switch Combat Mode, dodge, lock-on, skill menu) and Diorama (3D world map).",
+				"",
+				"• Lightman's Currency (wallet, portable ATM, portable trading terminal), Ars Nouveau, Iron's Spells, and Mekanism (Module Tweaker)."
+			]
+			tasks: [
+				{
+					id: "27C71E06E48FC09D"
+					type: "checkmark"
+					title: "Review Controls menu categories"
+				}
+			]
+			rewards: [
+				{
+					id: "1EC1C7AECA2743F3"
+					type: "xp"
+					xp: 25
+				}
+			]
+		}
+		{
+			id: "4EADB5C635B22BAD"
+			title: "Skill Trees \\& Respec Scrolls"
+			subtitle: "Four independent skill tabs and Mastery Tomes"
+			x: 4.4d
+			y: 0.0d
+			shape: "rsquare"
+			icon: "synota:skill_tome_minor"
+			dependencies: ["5E1AACE9900B8352"]
+			description: [
+				"Open your Skill Tree from the Controls menu (Puffish Skills) to view four independent progression tabs: Combat, Mining, Farming, and Exploration.",
+				"",
+				"1. Each tab levels naturally as you fight, mine, harvest, cook, trade, and explore.",
+				"",
+				"2. Boss milestones and Guild Scholarships award Mastery Tomes for bonus skill points.",
+				"",
+				"3. Want to rebuild your character? Buy a Guild Respec Scroll in Market: Essentials \\& Decrees to refund every spent point across all four tabs."
+			]
+			tasks: [
+				{
+					id: "7056C37825625594"
+					type: "checkmark"
+					title: "Learn how Skill Trees work"
+				}
+			]
+			rewards: [
+				{
+					id: "3515041E4BC1003E"
+					type: "xp"
+					xp: 25
+				}
+			]
+		}
+		{
+			id: "76C95F3CB1843067"
+			title: "Coins, Wallets \\& Banking"
+			subtitle: "100:1 currency ladder, Shipping Bin, and Bounties"
+			x: 6.6d
+			y: 0.0d
+			shape: "rsquare"
+			icon: "lightmanscurrency:coin_gold"
+			dependencies: ["4EADB5C635B22BAD"]
+			description: [
+				"The Frontier Guild uses a 100:1 four-tier currency: 100 Copper = 1 Silver, 100 Silver = 1 Gold, and 100 Gold = 1 Platinum.",
+				"",
+				"1. Coins condense automatically at 100:1 when picked up from the ground or placed in a Wallet, while still letting you break down and carry more than 100 coins in your inventory.",
+				"",
+				"2. Sell cooked meals, crafted goods, and repeat boss trophies in a Shipping Bin for overnight coin payouts.",
+				"",
+				"3. Insert a Decree into a Bounty Board to complete contracts for coins and rare Mastery Tomes."
+			]
+			tasks: [
+				{
+					id: "266BDC925D964D86"
+					type: "checkmark"
+					title: "Learn currency and trading basics"
+				}
+			]
+			rewards: [
+				{
+					id: "7720F4A98F8E82B5"
+					type: "xp"
+					xp: 25
+				}
+			]
+		}
+		{
+			id: "72861E5DE4FF18ED"
+			title: "Death Stakes \\& Co-op Revives"
+			subtitle: "Bank safety, corpses, and Soulbound relics"
+			x: 0.0d
+			y: 2.2d
+			shape: "rsquare"
+			icon: "lightmanscurrency:atm"
+			dependencies: ["27A64D8E0F8258AC"]
+			description: [
+				"Dying carries light coin stakes so banking matters, without punishing item loss.",
+				"",
+				"1. Your items stay safely inside a Corpse at your death point until you retrieve them.",
+				"",
+				"2. Coins deposited in an ATM Personal or Team Bank Account are completely protected. Only unbanked coins carried in your pockets or wallet risk a death drop.",
+				"",
+				"3. In co-op, teammates can revive downed players with PlayerRevive before bleed-out. Key progression Seals and Boss Trophies are Soulbound and remain with you on death."
+			]
+			tasks: [
+				{
+					id: "3E2C78053D61BBD1"
+					type: "checkmark"
+					title: "Understand Death Stakes and banking"
+				}
+			]
+			rewards: [
+				{
+					id: "37745ED31DCDABB3"
+					type: "xp"
+					xp: 25
+				}
+			]
+		}
+		{
+			id: "160B16734ACF12A3"
+			title: "FTB Teams, Claims \\& Catch-Up"
+			subtitle: "Sharing tier unlocks, base claims, and instanced loot"
+			x: 2.2d
+			y: 2.2d
+			shape: "rsquare"
+			icon: "synota:guild_catchup_t1"
+			dependencies: ["72861E5DE4FF18ED"]
+			description: [
+				"Multiplayer progression is designed so groups can play together smoothly at any pace.",
+				"",
+				"1. Create or join an FTB Team using the Teams button on the top-left of your inventory screen. Tier unlocks and boss gates sync across teammates.",
+				"",
+				"2. Use the FTB Chunks button beside it to claim base chunks and force-load key automation chunks.",
+				"",
+				"3. Dungeon chests are instanced per player through Lootr. If a friend joins later, buy a Catch-Up Charter in the Market so they can catch up to your tier immediately."
+			]
+			tasks: [
+				{
+					id: "126B4B008E86C069"
+					type: "checkmark"
+					title: "Review co-op team tools"
+				}
+			]
+			rewards: [
+				{
+					id: "7B2B1EBD38BBB8BF"
+					type: "xp"
+					xp: 25
+				}
+			]
+		}
+		{
+			id: "39739DE0FC5779F5"
+			title: "Synota Oracle \\& Multiblock Help"
+			subtitle: "In-game troubleshooting for tricky mod setups"
+			x: 4.4d
+			y: 2.2d
+			shape: "rsquare"
+			icon: "minecraft:writable_book"
+			dependencies: ["160B16734ACF12A3"]
+			description: [
+				"If a Smeltery, Botania altar, Hephaestus Forge, Occultism pentacle, Refined Storage grid, or Mekanism reactor refuses to work, Synota Oracle can help diagnose it.",
+				"",
+				"1. Check JEI first for exact recipes and structure blocks, and consult mod guidebooks such as Lexica Botania, Dictionary of Spirits, and Encyclopedia Arcana.",
+				"",
+				"2. Use the in-game Oracle command or inspect your multiblock with the Oracle diagnostics to see missing blocks, power gaps, or stage requirements."
+			]
+			tasks: [
+				{
+					id: "497A8917ADB226AD"
+					type: "checkmark"
+					title: "Note troubleshooting tools"
+				}
+			]
+			rewards: [
+				{
+					id: "2688FA9F656C5C03"
+					type: "xp"
+					xp: 25
+				}
+			]
+		}
+		{
+			id: "5755A4B236F9305C"
+			title: "Using the Questbook Tabs"
+			subtitle: "How Progression, Side Guides, and Market tabs are organized"
+			x: 6.6d
+			y: 2.2d
+			shape: "rsquare"
+			icon: "minecraft:bookshelf"
+			dependencies: ["39739DE0FC5779F5"]
+			description: [
+				"Open the sidebar on the left edge of the questbook to browse all four sections:",
+				"",
+				"• Progression Chapters: Focused core Tech, Magic, and Boss routes for Tiers 0 through 5.",
+				"",
+				"• Side Guides \\& Expeditions: Dedicated walkthroughs for Culinary Arts, Storage \\& Utilities, Combat \\& Relics, Terramity \\& Skarrier Mobs, and the Boss Bestiary.",
+				"",
+				"• Frontier Guild Economy: Three clean Market tabs covering Essentials \\& Decrees, Combat Manuals, and Cross-Branch Materials \\& Boss Trackers."
+			]
+			tasks: [
+				{
+					id: "26A59820CF556A22"
+					type: "checkmark"
+					title: "Explore the sidebar groups"
+				}
+			]
+			rewards: [
+				{
+					id: "6FCDBB90334A59C0"
+					type: "xp"
+					xp: 25
+				}
+			]
+		}
+	]
+}

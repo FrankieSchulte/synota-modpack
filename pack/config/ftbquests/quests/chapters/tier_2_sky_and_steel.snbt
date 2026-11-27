@@ -4,30 +4,31 @@
 	order_index: 2
 	filename: "tier_2_sky_and_steel"
 	title: "Tier 2: Sky \\& Steel"
-	icon: "aether:enchanted_gravitite"
+	icon: "aether:sun_altar"
 	default_quest_shape: "rsquare"
 	default_hide_dependency_lines: false
 	quests: [
 		{
 			id: "6D5EEEAD40CB0917"
 			title: "Enter Tier 2: Sky \\& Steel"
-			subtitle: "Party Milestone — The Aether, Diamonds \\& Automation Open!"
+			subtitle: "The Aether portal, Diamonds, Thermal, and Botania open"
 			x: 0.0d
 			y: 0.0d
 			shape: "hexagon"
 			size: 1.30d
 			icon: "synota:frontier_boss_trophy"
 			description: [
-				"Your party felled a Frontier Guardian! Diamond, Emerald \\& Nickel veins are now revealed in the Overworld, and the portal to The Aether is unsealed!",
+				"Diamond, Emerald, and Nickel veins are now harvestable, and the Aether sky dimension is unsealed.",
 				"",
-				"Choose your play-by-play lanes from here:",
-				"• Top Lane — Tech II: Thermal Expansion (Dynamo -> Redstone Furnace -> Pulverizer 2x Ore Doubling -> Induction Smelter), plus Pipez, Mob Grinding Utils \\& Cultivation.",
-				"• Bottom Lane — Magic II: Botania (Pure Daisy -> Mana Pool -> Runic Altar -> Terrasteel), Ars Apprentice \\& Storage Lectern, and Iron's Spells Gold/Diamond Tomes.",
-				"• Center Spine — The Aether (Starter Glowstone rewarded right here!), Aether Delight, Side Bosses \\& the Sun Spirit Boss Gate!"
+				"• Top Lane (Tech II): Thermal Expansion power, ore doubling, and advanced alloys leading to the Industrial Alloy Seal.",
+				"",
+				"• Bottom Lane (Magic II): Botania mana production, Runic Altar, Terrasteel, and Apprentice Ars leading to the Verdant Mana Seal.",
+				"",
+				"• Center Spine: Ascend to The Aether, explore its sky dungeons, and conquer the Sun Spirit to unseal The Nether."
 			]
 			tasks: [
 				{
-					id: "5907EB178062FEAE"
+					id: "2C52E73A8EB07FC0"
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Unlock Tier 2: Sky \\& Steel"
@@ -36,482 +37,478 @@
 			]
 			rewards: [
 				{
-					id: "2B68A1F99765D53F"
-					type: "item"
-					item: "minecraft:glowstone"
-					count: 10
-				}
-				{
-					id: "5E1735E5F26D96BA"
+					id: "594731D450C3A0E2"
 					type: "item"
 					item: "lightmanscurrency:coin_iron"
-					count: 15
+					count: 25
 				}
 			]
 		}
 		{
 			id: "10C1B81DAE466906"
-			title: "Tech II Step 1: Machine Frame \\& First RF"
-			subtitle: "Build your first Thermal Machine Frame \\& Stirling Dynamo"
-			x: 2.0d
-			y: -3.2d
+			title: "Tech II: Machine Frame \\& First RF"
+			subtitle: "Craft a Machine Frame and Stirling Dynamo"
+			x: 2.2d
+			y: -3.4d
 			shape: "rsquare"
 			icon: "thermal:dynamo_stirling"
 			dependencies: ["6D5EEEAD40CB0917"]
 			description: [
-				"Play-by-Play RF Power Startup (Requires Personal Tech I Mastery):",
-				"1. Craft a Thermal Machine Frame—this is the core chassis used to build every Thermal Expansion machine.",
-				"2. Craft a Stirling Dynamo (burns Coal/Charcoal) or Magmatic Dynamo (burns Lava) to generate Redstone Flux (RF) energy.",
-				"3. Place your Dynamo down—its red coil side outputs RF power directly into adjacent machines or Fluxducts!"
+				"Thermal Expansion introduces RF power and clean, upgradable machines. Requires personal Tech I mastery.",
+				"",
+				"1. Craft a Redstone Flux Coil (Gold + Redstone) and a Machine Frame (Iron + Glass + Tin Gear).",
+				"",
+				"2. Craft a Stirling Dynamo and feed it coal, charcoal, or wood to begin generating RF.",
+				"",
+				"3. Rotate the dynamo's red output coil with a Crescent Hammer (Thermal Wrench) so it faces your cables or machines."
 			]
 			tasks: [
 				{
-					id: "7F2667DA41B43543"
+					id: "19B0FD4CD1DD7E14"
 					type: "gamestage"
 					stage: "tech_t1_foundry"
 					title: "Requires Personal Tech I: Foundry"
 					icon: "synota:tech_proof_t1"
 				}
 				{
-					id: "26B386CD45341A0C"
+					id: "2E6FF54C673E317C"
+					type: "item"
+					item: "thermal:rf_coil"
+				}
+				{
+					id: "2D552AA07D826287"
 					type: "item"
 					item: "thermal:machine_frame"
 				}
 				{
-					id: "392F912242260957"
+					id: "119F7FEA73D3F837"
 					type: "item"
 					item: "thermal:dynamo_stirling"
 				}
 			]
 			rewards: [
 				{
-					id: "72DEE2E4FA1B1805"
+					id: "20B8E012497F2059"
 					type: "item"
 					item: "lightmanscurrency:coin_iron"
 					count: 20
 				}
 				{
-					id: "4111060B592FE480"
+					id: "6DCB3B24EBDAF1D0"
 					type: "xp"
-					xp: 150
+					xp: 120
 				}
 			]
 		}
 		{
 			id: "453304510B8AF638"
-			title: "Tech II Step 2: Redstone Furnace \\& Fluxducts"
-			subtitle: "Wire RF power \\& configure machine I/O sides"
-			x: 4.5d
-			y: -3.2d
+			title: "Tech II: Fluxducts \\& Redstone Furnace"
+			subtitle: "Wire RF power into your first electric furnace"
+			x: 4.4d
+			y: -3.4d
 			shape: "rsquare"
 			icon: "thermal:machine_furnace"
 			dependencies: ["10C1B81DAE466906"]
 			description: [
-				"Play-by-Play Wiring Your First Powered Machine:",
-				"1. Craft a Redstone Furnace \\& Thermal Fluxducts (energy_duct).",
-				"2. Run Fluxducts from your Dynamo's red output coil into the Redstone Furnace (or place them touching!) and feed Coal into the Dynamo.",
-				"3. Open the Redstone Furnace \\& click the orange/blue Configuration tab on the right side: click any face to set Blue (Input) or Orange (Auto-Output) and toggle Auto-Output ON!"
+				"Connect your power generator to electric processing machines.",
+				"",
+				"1. Craft Fluxducts (Thermal Dynamics) and run them from the red coil of your Stirling Dynamo into a Redstone Furnace.",
+				"",
+				"2. Open the Redstone Furnace's Configuration tab (right side) to assign blue Input and orange Output faces, and toggle Auto-Input/Output to connect directly with adjacent chests."
 			]
 			tasks: [
 				{
-					id: "4D7E429E5547A01E"
+					id: "641221B20104CA90"
+					type: "item"
+					item: "thermal:energy_duct"
+					count: 6L
+				}
+				{
+					id: "2A6839C7FAD9A9D0"
 					type: "item"
 					item: "thermal:machine_furnace"
 				}
+			]
+			rewards: [
 				{
-					id: "29A46FBAFD43D24D"
+					id: "138F9845294AC302"
 					type: "item"
-					item: "thermal:energy_duct"
+					item: "lightmanscurrency:coin_iron"
+					count: 25
+				}
+				{
+					id: "0BA6C95B6E6985F1"
+					type: "xp"
+					xp: 130
+				}
+			]
+		}
+		{
+			id: "43F3628E7FD359F9"
+			title: "Tech II: Pulverizer \\& Ore Doubling"
+			subtitle: "Crush raw ores into dusts for bonus metal yield"
+			x: 6.6d
+			y: -3.4d
+			shape: "rsquare"
+			icon: "thermal:machine_pulverizer"
+			dependencies: ["453304510B8AF638"]
+			description: [
+				"Set up your first automated ore-processing line.",
+				"",
+				"1. Craft a Pulverizer and connect it to your Fluxduct power line beside your Redstone Furnace.",
+				"",
+				"2. Feed Raw Iron, Copper, Gold, Tin, Silver, Lead, or newly unlocked Nickel into the Pulverizer to produce bonus metal dusts plus secondary byproducts (such as Gold dust from Copper).",
+				"",
+				"3. Set the Pulverizer's facing side to orange Output and the Redstone Furnace's matching side to blue Input so dusts smelt automatically."
+			]
+			tasks: [
+				{
+					id: "5824203E1DB5088D"
+					type: "item"
+					item: "thermal:machine_pulverizer"
+				}
+				{
+					id: "1A4FA5D43824CF13"
+					type: "item"
+					item: "thermal:nickel_ingot"
 					count: 4L
 				}
 			]
 			rewards: [
 				{
-					id: "6E3E46EF58F40E6C"
+					id: "411011BDDE5F1864"
 					type: "item"
 					item: "lightmanscurrency:coin_iron"
-					count: 20
+					count: 30
 				}
 				{
-					id: "6649CCBDA8A6A2FE"
+					id: "2D655A89D7CE0DFE"
 					type: "xp"
 					xp: 150
 				}
 			]
 		}
 		{
-			id: "43F3628E7FD359F9"
-			title: "Tech II Step 3: Pulverizer \\& 2x Ore Doubling"
-			subtitle: "Crush Raw Ores into Dust \\& auto-smelt them for double yield!"
-			x: 7.0d
-			y: -3.2d
-			shape: "rsquare"
-			icon: "thermal:machine_pulverizer"
-			dependencies: ["453304510B8AF638"]
-			description: [
-				"Play-by-Play Automated 2x Ore Doubling:",
-				"1. Craft a Pulverizer and connect it to your Fluxduct power line right beside your Redstone Furnace.",
-				"2. Drop Raw Iron, Copper, Tin, Gold, Silver, Lead, or Nickel into the Pulverizer—each raw ore crushes into Dust + bonus secondary metal byproducts!",
-				"3. In the Pulverizer's Configuration tab, set the side touching your Redstone Furnace to Orange (Auto-Output ON), and set the matching side on the Furnace to Blue (Auto-Input ON)—dusts now smelt automatically!"
-			]
-			tasks: [
-				{
-					id: "08CA747EAED728E4"
-					type: "item"
-					item: "thermal:machine_pulverizer"
-				}
-			]
-			rewards: [
-				{
-					id: "48081975F439675D"
-					type: "item"
-					item: "pipez:item_pipe"
-					count: 8
-				}
-				{
-					id: "6A59AEE16FE9B3F2"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 30
-				}
-				{
-					id: "181FD9C5EFC66632"
-					type: "xp"
-					xp: 200
-				}
-			]
-		}
-		{
 			id: "372D17B200B0561A"
-			title: "Tech II Step 4: Induction Smelter \\& Alloys"
-			subtitle: "Smelt Invar, Electrum \\& Signalum + boost machines with Augments"
-			x: 9.5d
-			y: -3.2d
+			title: "Tech II: Induction Smelter \\& Core Alloys"
+			subtitle: "Blend Invar and Electrum directly in an Induction Smelter"
+			x: 8.8d
+			y: -3.4d
 			shape: "rsquare"
 			icon: "thermal:machine_smelter"
 			dependencies: ["43F3628E7FD359F9"]
 			description: [
-				"Play-by-Play Advanced Metallurgy:",
-				"1. Craft \\& power an Induction Smelter—it combines 2-3 inputs at once into essential Tier 2 alloys!",
-				"2. Smelt Iron + Nickel into Invar, Gold + Silver into Electrum, and Copper + Silver + Redstone into Signalum (check JEI for Lumium \\& Enderium too!).",
-				"3. Speed Tip: Open any Thermal machine's Augments tab \\& install Hardened/Reinforced Integral Components to multiply speed \\& RF storage!"
+				"The Induction Smelter alloys metals cleanly without needing a Smeltery.",
+				"",
+				"1. Craft and power an Induction Smelter.",
+				"",
+				"2. Combine 2 Iron + 1 Nickel for Invar Ingots, and 1 Gold + 1 Silver for Electrum Ingots.",
+				"",
+				"3. Invar and Electrum unlock Integral Components and higher Thermal machines."
 			]
 			tasks: [
 				{
-					id: "1EE8E628D1D9BA40"
+					id: "1BD70DF33FA6A48A"
 					type: "item"
 					item: "thermal:machine_smelter"
 				}
 				{
-					id: "5B28F14CEBAFE719"
+					id: "4501C70D122729F0"
 					type: "item"
 					item: "thermal:invar_ingot"
 					count: 4L
 				}
 				{
-					id: "438AF9AB5FDDA456"
+					id: "5426A9AFA4EEC5C0"
 					type: "item"
-					item: "thermal:signalum_ingot"
-					count: 2L
+					item: "thermal:electrum_ingot"
+					count: 4L
 				}
 			]
 			rewards: [
 				{
-					id: "3CBBC8C6D28935E6"
+					id: "6EA6B5A6C3A6D198"
 					type: "item"
 					item: "lightmanscurrency:coin_iron"
 					count: 35
 				}
 				{
-					id: "5B7CC37CE689BCBC"
+					id: "4BCA58FFB4B0E660"
 					type: "xp"
-					xp: 250
+					xp: 170
+				}
+			]
+		}
+		{
+			id: "482EB4A289BA0D9A"
+			title: "Tech II: Augments, Press \\& Signalum"
+			subtitle: "Upgrade machines and forge Signalum and Lumium"
+			x: 11.0d
+			y: -3.4d
+			shape: "rsquare"
+			icon: "thermal:signalum_ingot"
+			dependencies: ["372D17B200B0561A"]
+			description: [
+				"Speed up your workshop and forge Tier 2's top alloys.",
+				"",
+				"1. Craft a Hardened Integral Component and slot it into any Thermal machine's Augments tab to raise speed and energy capacity.",
+				"",
+				"2. Build a Multiservo Press (with Gear and Plate dies) to stamp plates and gears efficiently.",
+				"",
+				"3. Alloy Signalum (Copper + Silver + Redstone) and Lumium (Tin + Silver + Glowstone) in your Induction Smelter."
+			]
+			tasks: [
+				{
+					id: "5A8DF46CDA09445B"
+					type: "item"
+					item: "thermal:upgrade_augment_1"
+				}
+				{
+					id: "676C7392078363AD"
+					type: "item"
+					item: "thermal:machine_press"
+				}
+				{
+					id: "2AA52CDD8E39DB42"
+					type: "item"
+					item: "thermal:signalum_ingot"
+					count: 4L
+				}
+				{
+					id: "28E46C473111D5D1"
+					type: "item"
+					item: "thermal:lumium_ingot"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "2BD451315B107C8E"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 45
+				}
+				{
+					id: "6C32D04005E2989D"
+					type: "xp"
+					xp: 200
 				}
 			]
 		}
 		{
 			id: "7EC61BB37349A546"
 			title: "Tech II Mastery: Industrial Alloy Seal"
-			subtitle: "Forge the Industrial Alloy Seal -> Unlock Tech II!"
-			x: 12.0d
-			y: -3.2d
+			subtitle: "Craft the Industrial Alloy Seal to unlock Tech II mastery"
+			x: 13.2d
+			y: -3.4d
 			shape: "diamond"
 			size: 1.25d
 			icon: "synota:tech_proof_t2"
-			dependencies: ["372D17B200B0561A"]
+			dependencies: ["482EB4A289BA0D9A"]
 			description: [
-				"Combine your Thermal Machine Frame, Signalum, Invar \\& RF Coils into your personal Tech II Mastery Proof!",
+				"Forge your Tier 2 Tech proof: the Industrial Alloy Seal (check JEI for exact ingredients).",
 				"",
-				"Claiming this unlocks personal stage Tech II: Thermal Automation on your Frontier HUD and opens the Tier 3 Tech Lane (Refined Storage, Ender IO \\& Industrial Foregoing) once your party reaches Tier 3!"
+				"Claiming this unlocks personal stage Tech II: Thermal Automation, qualifying you for Tier 3 Refined Storage, Ender IO, and Industrial Foregoing progression."
 			]
 			tasks: [
 				{
-					id: "45011841EA60708E"
+					id: "7599D1464C397048"
 					type: "item"
 					item: "synota:tech_proof_t2"
 				}
 			]
 			rewards: [
 				{
-					id: "5A7FB3FC0391809B"
+					id: "34EEDAB7720883B8"
 					type: "gamestage"
 					stage: "tech_t2_industrial"
 				}
 				{
-					id: "0F51BF4BBF2F1D3C"
+					id: "38F3B0B77D0593B4"
 					type: "command"
-					title: "Personal Stage: Tech II Thermal Automation"
+					title: "Personal Stage: Tech II Industrial"
 					icon: "synota:tech_proof_t2"
 					command: "/astages add @p tech_t2_industrial"
 					elevate_perms: true
 					silent: true
 				}
 				{
-					id: "749A1DD376B7E7A5"
+					id: "3A79EB01AEC08273"
 					type: "item"
 					item: "synota:skill_tome_minor"
 				}
 				{
-					id: "391B9F0065933B5D"
+					id: "0D8927FBACBC27A0"
 					type: "item"
 					item: "lightmanscurrency:coin_gold"
 				}
 			]
 		}
 		{
-			id: "4B0567240EA94D3C"
-			title: "Pipez Logistics \\& Filtering (Optional)"
-			subtitle: "Route items, fluids \\& RF cleanly between machines"
-			x: 4.5d
-			y: -5.2d
-			shape: "rsquare"
-			optional: true
-			icon: "pipez:item_pipe"
-			dependencies: ["453304510B8AF638"]
-			description: [
-				"Play-by-Play Pipez Automation:",
-				"1. Connect Item Pipes, Energy Pipes, or Fluid Pipes between chests, machines \\& dynamos.",
-				"2. IMPORTANT: Pipes won't pull until you set an extract end! Craft a Pipe Wrench and Shift + Right-Click the pipe connection touching the source chest/machine to switch it to Extract Mode.",
-				"3. Right-click the extract end to insert a Basic or Improved Pipe Upgrade—unlocking faster transfer rates \\& whitelist/blacklist filters!"
-			]
-			tasks: [
-				{
-					id: "281D61EF57495F89"
-					type: "item"
-					item: "pipez:item_pipe"
-					count: 8L
-				}
-				{
-					id: "3FDAF770A8851721"
-					type: "item"
-					item: "pipez:energy_pipe"
-					count: 4L
-				}
-				{
-					id: "5B048FB975604D96"
-					type: "item"
-					item: "pipez:basic_upgrade"
-				}
-			]
-			rewards: [
-				{
-					id: "35E527EC576BA6B6"
-					type: "item"
-					item: "pipez:improved_upgrade"
-				}
-				{
-					id: "1C6DD3CC90C4FFE7"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 20
-				}
-			]
-		}
-		{
-			id: "6C7CFF5DA39CDFD2"
-			title: "Mob Grinding Utils Farm (Optional)"
-			subtitle: "Build an automated dark-room mob drop \\& XP farm"
-			x: 7.0d
-			y: -5.2d
-			shape: "rsquare"
-			optional: true
-			icon: "mob_grinding_utils:saw"
-			dependencies: ["43F3628E7FD359F9"]
-			description: [
-				"Play-by-Play Mob Grinding Utils Farm:",
-				"1. Build a dark mob room (or place Dreadful Dirt for rapid spawns!) and place Mob Fans along one wall powered by a Redstone lever to push mobs into a kill corner.",
-				"2. Place a Mob Masher (saw) in the kill zone \\& power it with Redstone—slot Looting, Sharpness, or Beheading Upgrades inside for huge drops! (Note: Bosses are protected from mob farms.)",
-				"3. Place an Absorption Hopper nearby to automatically vacuum all dropped items \\& Liquid XP into chests and tanks!"
-			]
-			tasks: [
-				{
-					id: "15036D03121681F4"
-					type: "item"
-					item: "mob_grinding_utils:fan"
-				}
-				{
-					id: "00C1EF893579B25C"
-					type: "item"
-					item: "mob_grinding_utils:saw"
-				}
-				{
-					id: "625735A1C8CFA6F0"
-					type: "item"
-					item: "mob_grinding_utils:absorption_hopper"
-				}
-			]
-			rewards: [
-				{
-					id: "1D3B2E3A763CE451"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 30
-				}
-				{
-					id: "39672FF1893EC5CE"
-					type: "xp"
-					xp: 200
-				}
-			]
-		}
-		{
-			id: "3F964515B0439445"
-			title: "Thermal Cultivation: Insolator (Optional)"
-			subtitle: "Grow crops, trees \\& flowers inside a single powered block"
-			x: 9.5d
-			y: -5.2d
-			shape: "rsquare"
-			optional: true
-			icon: "thermal:machine_insolator"
-			dependencies: ["372D17B200B0561A"]
-			description: [
-				"Play-by-Play Phytogenic Insolator:",
-				"1. Craft a Phytogenic Insolator \\& connect RF power plus Water via Thermal Fluiducts (use an Aqueous Accumulator or Sink/pump to supply endless water!).",
-				"2. Insert any Seed, Sapling, or Flower (plus optional Phyto-Gro fertilizer) to passively harvest crops, wood \\& culinary ingredients for your Shipping Bin!"
-			]
-			tasks: [
-				{
-					id: "1A55E0DBA1A6F12B"
-					type: "item"
-					item: "thermal:machine_insolator"
-				}
-				{
-					id: "7C35DD7D36E8D3C3"
-					type: "item"
-					item: "thermal:fluid_duct"
-					count: 4L
-				}
-			]
-			rewards: [
-				{
-					id: "6D455A57B81ECDE5"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 25
-				}
-				{
-					id: "06F92D200A784588"
-					type: "xp"
-					xp: 175
-				}
-			]
-		}
-		{
 			id: "3383042A9E0D1AC7"
-			title: "Magic II Step 1: Botania \\& Pure Daisy"
-			subtitle: "Start your botanical sanctuary with Petal Apothecary \\& Pure Daisy"
-			x: 2.0d
-			y: 3.2d
+			title: "Magic II: Botania \\& Pure Daisy"
+			subtitle: "Craft Lexica Botania, Petal Apothecary, and Pure Daisy"
+			x: 2.2d
+			y: 3.4d
 			shape: "rsquare"
 			icon: "botania:pure_daisy"
 			dependencies: ["6D5EEEAD40CB0917"]
 			description: [
-				"Play-by-Play Botania Startup (Requires Personal Magic I Mastery):",
-				"1. Craft a Lexica Botania (Book + Sapling)—it has built-in 3D multiblock previews for every Botania setup!",
-				"2. Gather colorful Mystical Flowers around the Overworld \\& craft them into Petals.",
-				"3. Place a Petal Apothecary, fill it with a Water Bucket, toss 4 White Petals inside, then toss 1 Wheat Seed -> out pops your first Pure Daisy!"
+				"Botania is a flower-driven natural magic system powered by Mana. Requires personal Magic I mastery.",
+				"",
+				"1. Craft a Lexica Botania (Book + Sapling) — it documents every flower, ritual, and multiblock in detail.",
+				"",
+				"2. Place a Petal Apothecary, fill it with a Water Bucket, toss in 4 White Mystical Petals, and finish by tossing in Wheat Seeds to create a Pure Daisy.",
+				"",
+				"3. Plant the Pure Daisy on grass and ring it with 8 Wood Logs or 8 Stone blocks. After a minute, they transmute into Livingwood and Livingrock."
 			]
 			tasks: [
 				{
-					id: "0317823DB4C14458"
+					id: "07F0AC8D58448402"
 					type: "gamestage"
 					stage: "magic_t1_initiate"
 					title: "Requires Personal Magic I: Initiate"
 					icon: "synota:magic_proof_t1"
 				}
 				{
-					id: "67E46AB2013722A8"
+					id: "2E972462DAE008BB"
 					type: "item"
 					item: "botania:lexicon"
 				}
 				{
-					id: "127D3DDD86709750"
+					id: "5D0A769DC5E27968"
 					type: "item"
 					item: "botania:apothecary_default"
 				}
 				{
-					id: "33477D2001B967F4"
+					id: "5840814365F1BAB5"
 					type: "item"
 					item: "botania:pure_daisy"
 				}
 			]
 			rewards: [
 				{
-					id: "67CD0DA6846BB1AF"
+					id: "7F279B24AD868B7F"
 					type: "item"
 					item: "lightmanscurrency:coin_iron"
 					count: 20
 				}
 				{
-					id: "7DA066003322323D"
+					id: "60EE4974C95B1C7B"
 					type: "xp"
-					xp: 150
+					xp: 120
 				}
 			]
 		}
 		{
 			id: "0EFFA7D10D1838CA"
-			title: "Magic II Step 2: Livingrock, Endoflames \\& Mana"
-			subtitle: "Generate Mana, bind Spreaders \\& infuse Manasteel!"
-			x: 4.5d
-			y: 3.2d
+			title: "Magic II: Endoflames \\& Mana Pool"
+			subtitle: "Generate Mana and store it inside a Mana Pool"
+			x: 4.4d
+			y: 3.4d
 			shape: "rsquare"
 			icon: "botania:mana_pool"
 			dependencies: ["3383042A9E0D1AC7"]
 			description: [
-				"Play-by-Play Generating \\& Storing Botania Mana:",
-				"1. Place Stone \\& Wood Logs in the 8 blocks touching your Pure Daisy and wait ~60 seconds -> harvest Livingrock \\& Livingwood!",
-				"2. Craft a Wand of the Forest, an Endoflame (generating flower), a Mana Spreader \\& a Mana Pool.",
-				"3. Bind the Spreader to the Pool: hold your Wand of the Forest (Bind Mode), Shift + Right-Click the Mana Spreader, then Shift + Right-Click the Mana Pool!",
-				"4. Drop Coal/Charcoal beside the Endoflame to fill the Pool with glowing Mana—now toss Iron Ingots into the Pool to craft Manasteel!"
+				"Set up your first automated Mana loop.",
+				"",
+				"1. Craft a Wand of the Forest, a Mana Spreader (Livingwood), a Mana Pool (Livingrock), and 2 or more Endoflames in your Petal Apothecary.",
+				"",
+				"2. Plant the Endoflames near the Mana Spreader, then shift-use the Wand of the Forest on the Spreader and on the Mana Pool to link them.",
+				"",
+				"3. Drop burnable fuel (Coal, Charcoal, or Coal Blocks) onto the ground near the Endoflames. They absorb the fuel and fire green Mana bursts into your Pool."
 			]
 			tasks: [
 				{
-					id: "6D95C5F91F2A7176"
+					id: "6DAAEE90C2148B88"
+					type: "item"
+					item: "botania:livingwood_log"
+					count: 8L
+				}
+				{
+					id: "56E0FCADDFAB5327"
+					type: "item"
+					item: "botania:livingrock"
+					count: 8L
+				}
+				{
+					id: "53845CFC70656ACF"
+					type: "item"
+					item: "botania:endoflame"
+					count: 2L
+				}
+				{
+					id: "135F4FF50193110A"
 					type: "item"
 					item: "botania:mana_spreader"
 				}
 				{
-					id: "3CF4A8C4DFF86D31"
+					id: "4E1CD8F30A4B3E75"
 					type: "item"
 					item: "botania:mana_pool"
-				}
-				{
-					id: "33518CA553314799"
-					type: "item"
-					item: "botania:manasteel_ingot"
-					count: 4L
 				}
 			]
 			rewards: [
 				{
-					id: "6534F3CAFE3F0BFA"
+					id: "411C9D2A4835D4BB"
 					type: "item"
 					item: "lightmanscurrency:coin_iron"
 					count: 25
 				}
 				{
-					id: "5867F0993EB61D2A"
+					id: "4F6F943A47689761"
+					type: "xp"
+					xp: 140
+				}
+			]
+		}
+		{
+			id: "55A2E9BEB7842023"
+			title: "Magic II: Manasteel \\& Mana Gems"
+			subtitle: "Infuse Iron, Ender Pearls, and Diamonds in your Mana Pool"
+			x: 6.6d
+			y: 3.4d
+			shape: "rsquare"
+			icon: "botania:manasteel_ingot"
+			dependencies: ["0EFFA7D10D1838CA"]
+			description: [
+				"Once your Mana Pool holds Mana, toss base materials directly into the pool to transmute them.",
+				"",
+				"1. Drop Iron Ingots into the Mana Pool to create Manasteel Ingots.",
+				"",
+				"2. Drop Ender Pearls for Mana Pearls and Diamonds for Mana Diamonds.",
+				"",
+				"3. These three infused materials are required for Runes, Sparks, and Terrasteel."
+			]
+			tasks: [
+				{
+					id: "1025ADB434A43686"
+					type: "item"
+					item: "botania:manasteel_ingot"
+					count: 8L
+				}
+				{
+					id: "41A2B5BA73E4B407"
+					type: "item"
+					item: "botania:mana_pearl"
+					count: 2L
+				}
+				{
+					id: "1E62D496D99B9935"
+					type: "item"
+					item: "botania:mana_diamond"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "62F98F9DE09CC560"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 30
+				}
+				{
+					id: "74D938515CD5222E"
 					type: "xp"
 					xp: 150
 				}
@@ -519,121 +516,138 @@
 		}
 		{
 			id: "6EFC47ECF4B14582"
-			title: "Magic II Step 3: Runic Altar \\& Elemental Runes"
-			subtitle: "Channel Mana into Runic crafting"
-			x: 7.0d
-			y: 3.2d
+			title: "Magic II: Runic Altar \\& Runes"
+			subtitle: "Craft elemental Runes for advanced Botania rituals"
+			x: 8.8d
+			y: 3.4d
 			shape: "rsquare"
 			icon: "botania:runic_altar"
-			dependencies: ["0EFFA7D10D1838CA"]
+			dependencies: ["55A2E9BEB7842023"]
 			description: [
-				"Play-by-Play Runic Altar Crafting:",
-				"1. Place a Runic Altar and bind a Mana Spreader to shoot Mana directly into it.",
-				"2. Right-click a Rune's ingredients onto the Altar (check JEI for Rune of Water, Earth, Air, Fire \\& Mana—toss Diamonds/Ender Pearls into your Mana Pool first for Mana Diamonds \\& Mana Pearls!).",
-				"3. Once lightning particles crackle around the Altar, toss 1 Livingrock onto it \\& right-click with your Wand of the Forest to claim your Runes! (Runes used in higher rune recipes are refunded!)"
+				"Runes unlock advanced flowers, baubles, and Terrasteel crafting.",
+				"",
+				"1. Place a Runic Altar and point a Mana Spreader at it from a filled Mana Pool.",
+				"",
+				"2. Place or drop the ingredients for a Rune (check JEI or Lexica Botania) onto the altar and wait until the blue circle fills and sparks appear.",
+				"",
+				"3. Drop 1 Livingrock onto the altar and tap it with your Wand of the Forest to complete the Rune."
 			]
 			tasks: [
 				{
-					id: "40DC31A272801230"
+					id: "73C14F9A0F02CD16"
 					type: "item"
 					item: "botania:runic_altar"
 				}
 				{
-					id: "2FF550ECEC13A35E"
+					id: "30FED23D9A993C30"
+					type: "item"
+					item: "botania:rune_fire"
+				}
+				{
+					id: "2FE7982B04135DEE"
 					type: "item"
 					item: "botania:rune_mana"
 				}
 			]
 			rewards: [
 				{
-					id: "68A6D1BF8AA0301E"
+					id: "48D5FE62178B42FE"
 					type: "item"
 					item: "lightmanscurrency:coin_iron"
-					count: 30
+					count: 35
 				}
 				{
-					id: "60912693432D98F8"
+					id: "1AA51391D974ABD1"
 					type: "xp"
-					xp: 200
+					xp: 175
 				}
 			]
 		}
 		{
 			id: "5E47C04956D60184"
-			title: "Magic II Step 4: Terrasteel \\& Apprentice Ars"
-			subtitle: "Forge Terrasteel on the Terra Plate \\& upgrade your Ars Spell Book"
-			x: 9.5d
-			y: 3.2d
+			title: "Magic II: Terrasteel \\& Apprentice Ars"
+			subtitle: "Forge Terrasteel and upgrade your Ars Spell Book"
+			x: 11.0d
+			y: 3.4d
 			shape: "rsquare"
 			icon: "botania:terrasteel_ingot"
 			dependencies: ["6EFC47ECF4B14582"]
 			description: [
-				"Play-by-Play Forging Terrasteel (Half a Full Mana Pool!):",
-				"1. Build a 3x3 floor checkerboard of 5 Livingrock + 4 Lapis Lazuli Blocks (corners = Livingrock, edges = Lapis, center = Livingrock) and place the Terrestrial Agglomeration Plate on the center block!",
-				"2. Place Sparks on top of BOTH your filled Mana Pool(s) AND the Terra Plate so Mana streams rapidly during the ritual.",
-				"3. Toss 1 Manasteel + 1 Mana Pearl + 1 Mana Diamond onto the Plate (never leave halfway or mana dissipates!) -> claim your Terrasteel Ingot! Also upgrade to an Ars Apprentice Spell Book for Tier 2 Glyphs!"
+				"Reach the peak of Tier 2 magic across Botania and Ars Nouveau.",
+				"",
+				"1. Build the 3x3 checkerboard of 5 Livingrock and 4 Lapis Blocks with a Terrestrial Agglomeration Plate on the center block (preview in Lexica Botania).",
+				"",
+				"2. Place a Spark on the Plate and Sparks on nearby filled Mana Pools (half a full pool is needed per ingot), then drop 1 Manasteel, 1 Mana Pearl, and 1 Mana Diamond onto the Plate to forge Terrasteel.",
+				"",
+				"3. Upgrade your Novice Spell Book into an Apprentice Spell Book (unlocking Tier 2 Ars glyphs — pre-Nether bridge recipes are enabled in JEI)."
 			]
 			tasks: [
 				{
-					id: "0E958A93DDC6AC2A"
+					id: "06625392B6FD39EB"
 					type: "item"
 					item: "botania:terra_plate"
 				}
 				{
-					id: "6F0F40F70AF08572"
+					id: "54CE8BA959A97E4A"
+					type: "item"
+					item: "botania:spark"
+					count: 2L
+				}
+				{
+					id: "48C9ECBAE007763D"
 					type: "item"
 					item: "botania:terrasteel_ingot"
 				}
 				{
-					id: "1F7BA3D067813132"
+					id: "5260D553ED507803"
 					type: "item"
 					item: "ars_nouveau:apprentice_spell_book"
 				}
 			]
 			rewards: [
 				{
-					id: "1E23A95863237C0E"
+					id: "30843A4328E00A66"
 					type: "item"
 					item: "lightmanscurrency:coin_iron"
-					count: 35
+					count: 45
 				}
 				{
-					id: "1ABDB995C97D9C25"
+					id: "2389B1BE6843DAD8"
 					type: "xp"
-					xp: 250
+					xp: 210
 				}
 			]
 		}
 		{
 			id: "72B566383B16F151"
 			title: "Magic II Mastery: Verdant Mana Seal"
-			subtitle: "Imbue the Verdant Mana Seal -> Unlock Magic II!"
-			x: 12.0d
-			y: 3.2d
+			subtitle: "Imbue the Verdant Mana Seal to unlock Magic II mastery"
+			x: 13.2d
+			y: 3.4d
 			shape: "diamond"
 			size: 1.25d
 			icon: "synota:magic_proof_t2"
 			dependencies: ["5E47C04956D60184"]
 			description: [
-				"Combine Botania Terrasteel \\& Rune of Mana with Ars Nouveau Source \\& Aether Enchanted Gravitite into your personal Magic II Mastery Proof!",
+				"Craft your Tier 2 Magic proof: the Verdant Mana Seal (check JEI for exact ingredients).",
 				"",
-				"Claiming this unlocks personal stage Magic II: Source \\& Mana Automation on your Frontier HUD and opens the Tier 3 Magic Lane (Occultism, Malum, Botania Alfheim \\& Forbidden Arcana) once your party reaches Tier 3!"
+				"Claiming this unlocks personal stage Magic II: Source \\& Mana Automation, qualifying you for Tier 3 Occultism, Malum, and Forbidden \\& Arcanus progression."
 			]
 			tasks: [
 				{
-					id: "4641FCBFA36EF6A0"
+					id: "35BB0A663AF4E744"
 					type: "item"
 					item: "synota:magic_proof_t2"
 				}
 			]
 			rewards: [
 				{
-					id: "26DF4EC9329DCC97"
+					id: "10F7029C69E3781F"
 					type: "gamestage"
 					stage: "magic_t2_botanical"
 				}
 				{
-					id: "02F20C7F97AF0156"
+					id: "3897E94AF6F2E7FE"
 					type: "command"
 					title: "Personal Stage: Magic II Botanical"
 					icon: "synota:magic_proof_t2"
@@ -642,444 +656,189 @@
 					silent: true
 				}
 				{
-					id: "547ABE11EC8D7FB2"
+					id: "3CD29816E518BC19"
 					type: "item"
 					item: "synota:skill_tome_minor"
 				}
 				{
-					id: "3C82D09A8BD05655"
+					id: "434D09E911B87F54"
 					type: "item"
 					item: "lightmanscurrency:coin_gold"
-				}
-			]
-		}
-		{
-			id: "08C7400D86BAFA91"
-			title: "Ars Storage Lectern \\& Critters (Optional)"
-			subtitle: "Magical unified crafting terminal + Starbuncle \\& Drygmy automation"
-			x: 4.5d
-			y: 5.2d
-			shape: "rsquare"
-			optional: true
-			icon: "ars_nouveau:storage_lectern"
-			dependencies: ["0EFFA7D10D1838CA"]
-			description: [
-				"Play-by-Play Ars Nouveau Base Automation:",
-				"1. Craft a Storage Lectern \\& bind nearby Chests/Sophisticated Barrels to it with a Dominion Wand + Bookwyrm Charm—you now have a searchable magical storage \\& crafting grid with zero RF!",
-				"2. Check @ars_nouveau in JEI for creature Charms: Starbuncles zip items between chests, Drygmys passively farm mob loot from nearby penned mobs, and Whirlisprigs duplicate crops \\& flowers!"
-			]
-			tasks: [
-				{
-					id: "6B551899488CC34B"
-					type: "item"
-					item: "ars_nouveau:storage_lectern"
-				}
-			]
-			rewards: [
-				{
-					id: "742BCBA27C5A6D79"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 25
-				}
-				{
-					id: "788D14842F30D0DD"
-					type: "xp"
-					xp: 175
-				}
-			]
-		}
-		{
-			id: "08C3C315BBA51006"
-			title: "Iron's Spells: Gold \\& Diamond Tomes (Optional)"
-			subtitle: "Upgrade combat casting capacity \\& slot Upgrade Orbs"
-			x: 7.0d
-			y: 5.2d
-			shape: "rsquare"
-			optional: true
-			icon: "irons_spellbooks:gold_spell_book"
-			dependencies: ["6EFC47ECF4B14582"]
-			description: [
-				"Now that Tier 2 is open, craft a Gold Spell Book (and later Diamond Spell Book!) for more spell slots \\& spell power.",
-				"",
-				"Tip: Use Uncommon \\& Rare Ink at an Arcane Anvil to level up your favorite combat scrolls, and apply Upgrade Orbs to boost Mana, Cooldown Reduction, or elemental school power!"
-			]
-			tasks: [
-				{
-					id: "5336E7E9E23AC457"
-					type: "item"
-					item: "irons_spellbooks:gold_spell_book"
-				}
-			]
-			rewards: [
-				{
-					id: "419CC8E2B63D8AC5"
-					type: "item"
-					item: "irons_spellbooks:uncommon_ink"
-					count: 2
-				}
-				{
-					id: "4FEDBC80AC4588B1"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 25
-				}
-			]
-		}
-		{
-			id: "1634E023874496FE"
-			title: "Botania Functional Flora \\& Baubles (Optional)"
-			subtitle: "Craft movement belts, Mana Bands \\& Hopperhock collectors"
-			x: 9.5d
-			y: 5.2d
-			shape: "rsquare"
-			optional: true
-			icon: "botania:mana_diamond"
-			dependencies: ["5E47C04956D60184"]
-			description: [
-				"Botania shines in Curios trinkets \\& functional flowers! Check your Lexica Botania for:",
-				"• Hopperhock: Picks up dropped items around your base into adjacent chests (zero power!).",
-				"• Sojourner's Sash: Huge movement speed, step-assist \\& jump height in your Curios Belt slot!",
-				"• Band of Mana \\& Ring of Magnetization: Portable Mana battery \\& item magnet!"
-			]
-			tasks: [
-				{
-					id: "42605991B48F659B"
-					type: "item"
-					item: "botania:mana_diamond"
-					count: 2L
-				}
-			]
-			rewards: [
-				{
-					id: "4DD0A94FA7DB2CED"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 25
-				}
-				{
-					id: "122FC29DBEC1BD64"
-					type: "xp"
-					xp: 175
 				}
 			]
 		}
 		{
 			id: "0C4694CEA845F5F6"
 			title: "Early Magitech Synergy (Optional)"
-			subtitle: "Master BOTH Tech II \\& Magic II for hybrid cross-branch shortcuts!"
-			x: 14.0d
-			y: -1.8d
-			shape: "hexagon"
-			size: 1.15d
+			subtitle: "Bridge Tech II and Magic II for cross-branch recipes"
+			x: 13.2d
+			y: 0.0d
+			shape: "diamond"
+			size: 1.10d
 			optional: true
-			icon: "thermal:signalum_ingot"
+			icon: "synota:convergence_catalyst"
 			dependencies: ["7EC61BB37349A546", "72B566383B16F151"]
 			description: [
-				"Holding both Tech II: Thermal Automation and Magic II: Botanical Mana automatically unlocks Early Magitech Synergy!",
+				"Mastered both Tech II and Magic II (or pooled proofs with a teammate)?",
 				"",
-				"Check JEI for hybrid efficiency recipes uniting Tech \\& Magic (such as combining Manasteel + Invar + Source Gem + Redstone directly into 2x Signalum Ingots!)—and enjoy a bonus Guild payout!"
+				"Unlocking Early Magitech Synergy rewards hybrid players who blend Thermal automation with Botania and Ars Nouveau early."
 			]
 			tasks: [
 				{
-					id: "36AF56974376603B"
-					type: "gamestage"
-					stage: "magitech_synergy_early"
-					title: "Unlock Early Magitech Synergy"
-					icon: "thermal:signalum_ingot"
+					id: "1BD28A2A10D8A60F"
+					type: "item"
+					item: "synota:tech_proof_t2"
+				}
+				{
+					id: "254730A66285B9D6"
+					type: "item"
+					item: "synota:magic_proof_t2"
 				}
 			]
 			rewards: [
 				{
-					id: "4D36684655CF41A7"
+					id: "76834DF474FDC8AB"
+					type: "gamestage"
+					stage: "magitech_synergy_early"
+				}
+				{
+					id: "6D89A5449F91B445"
+					type: "command"
+					title: "Unlock Early Magitech Synergy"
+					icon: "synota:convergence_catalyst"
+					command: "/astages add @p magitech_synergy_early"
+					elevate_perms: true
+					silent: true
+				}
+				{
+					id: "389C20A0EBF0F257"
 					type: "item"
 					item: "synota:skill_tome_minor"
 				}
 				{
-					id: "1236C6390F946325"
+					id: "2E09DAE90AB4B6A1"
 					type: "item"
 					item: "lightmanscurrency:coin_gold"
-					count: 2
 				}
 			]
 		}
 		{
 			id: "055AE144814B57BD"
 			title: "Ascend to The Aether"
-			subtitle: "Light a Glowstone Portal with Water \\& gather sky minerals"
-			x: 2.5d
+			subtitle: "Build a Glowstone frame and light it with water"
+			x: 2.2d
 			y: 0.0d
 			shape: "rsquare"
-			icon: "aether:ambrosium_shard"
+			icon: "minecraft:glowstone"
 			dependencies: ["6D5EEEAD40CB0917"]
 			description: [
-				"Play-by-Play Entering The Aether:",
-				"1. Build a vertical 4x5 portal frame out of Glowstone (use the 10 Glowstone rewarded in Enter Tier 2, or buy an Aether Portal Starter Kit in Market Tier 2!).",
-				"2. Right-click the inside bottom of the frame with a Water Bucket to ignite the shimmering blue Aether Portal!",
-				"3. Mine Ambrosium Ore (fuels Aether Altars \\& heals small wounds!) and Zanite Ore (Zanite tools mine faster as their durability wears down!)."
+				"The Nether remains sealed until Tier 3, so The Aether is your Tier 2 home dimension.",
+				"",
+				"1. Obtain 10 Glowstone blocks via pre-Nether recipes (check JEI), Cleric trades, or the Aether Portal Starter Kit in Market: Essentials \\& Decrees.",
+				"",
+				"2. Build a 4x5 portal frame out of Glowstone and use a Water Bucket on the bottom inside edge to open the Aether Portal.",
+				"",
+				"3. Step through, bring a parachute or slow-fall item, and mine Ambrosium Shards from floating islands."
 			]
 			tasks: [
 				{
-					id: "41915E7DC8EDF381"
+					id: "3777A593F497E064"
 					type: "dimension"
 					dimension: "aether:the_aether"
 					title: "Enter The Aether"
 					icon: "minecraft:glowstone"
 				}
 				{
-					id: "76CFC533697E0013"
+					id: "62B63F6F6D3DA970"
 					type: "item"
 					item: "aether:ambrosium_shard"
 					count: 8L
 				}
-				{
-					id: "3D90C73C36A3385F"
-					type: "item"
-					item: "aether:zanite_gemstone"
-					count: 4L
-				}
 			]
 			rewards: [
 				{
-					id: "548491491C666DF1"
+					id: "607077DF033DA65C"
 					type: "item"
 					item: "lightmanscurrency:coin_iron"
 					count: 25
 				}
 				{
-					id: "59495341E79497AC"
+					id: "43728CB1EA74C84C"
 					type: "xp"
-					xp: 200
+					xp: 140
 				}
 			]
 		}
 		{
 			id: "4ACB243794E70469"
-			title: "Aether Altar, Freezer \\& Sky Steel"
-			subtitle: "Enchant Gravitite, chill relics \\& mine Overworld Diamonds"
-			x: 5.5d
+			title: "Aether Altar, Freezer \\& Sky Metals"
+			subtitle: "Process Zanite and Enchanted Gravitite"
+			x: 4.8d
 			y: 0.0d
 			shape: "rsquare"
-			icon: "aether:enchanted_gravitite"
+			icon: "aether:altar"
 			dependencies: ["055AE144814B57BD"]
 			description: [
-				"Play-by-Play Aether Stations \\& Tier 2 Metals:",
-				"1. Craft an Aether Altar (Holystone + Zanite) and fuel it with Ambrosium Shards—use it to smelt Gravitite Ore into Enchanted Gravitite (Gravitite tools float blocks upward \\& swords launch enemies!) and repair tools!",
-				"2. Craft a Freezer (Holystone + Icestone) to chill accessories \\& craft Blue Aercloud gear.",
-				"3. Back in the Overworld, Diamond, Emerald \\& Nickel veins are now revealed underground!"
+				"Aether stations repair gear and refine floating Gravitite ore into top Tier 2 metal.",
+				"",
+				"1. Craft an Aether Altar (Holystone + Zanite Gemstone) and fuel it with Ambrosium Shards. Drop Gravitite Ore into the Altar to turn it into Enchanted Gravitite.",
+				"",
+				"2. Craft a Freezer (Holystone + Icestone) to chill accessories and dungeon drops.",
+				"",
+				"3. Mine Zanite and Enchanted Gravitite to strengthen your gear before tackling Aether dungeons."
 			]
 			tasks: [
 				{
-					id: "72BC8597C800DB29"
+					id: "02253F718D9ACEE4"
 					type: "item"
 					item: "aether:altar"
 				}
 				{
-					id: "4C83BD5E8CC2DB5F"
+					id: "47940502DAC7DF20"
 					type: "item"
 					item: "aether:freezer"
 				}
 				{
-					id: "59369B2E2C6B27A4"
+					id: "45473BF349B895D5"
+					type: "item"
+					item: "aether:zanite_gemstone"
+					count: 4L
+				}
+				{
+					id: "5A63D12F26FF038D"
 					type: "item"
 					item: "aether:enchanted_gravitite"
-					count: 4L
-				}
-				{
-					id: "45CC73DD560C760C"
-					type: "item"
-					item: "minecraft:diamond"
-					count: 8L
-				}
-			]
-			rewards: [
-				{
-					id: "4FDD052D298E9D3D"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 35
-				}
-				{
-					id: "5F166CF02EE5CF69"
-					type: "xp"
-					xp: 250
-				}
-			]
-		}
-		{
-			id: "49E00C7CC2F4C383"
-			title: "Aether Delight \\& Moa Incubator (Optional)"
-			subtitle: "Cook sky delicacies \\& hatch rideable Moas"
-			x: 5.5d
-			y: -1.5d
-			shape: "rsquare"
-			optional: true
-			icon: "aetherdelight:ambrosia_glazed_apple"
-			dependencies: ["055AE144814B57BD"]
-			description: [
-				"Play-by-Play Aether Culinary \\& Mounts:",
-				"1. Cook Aether Delight dishes (Ambrosia Glazed Apple, Quail Stew, Goldenleaf Salad, Cooked Aerfillet)—all count toward Spice of Life health/armor bonuses \\& sell well in the Shipping Bin!",
-				"2. Place an Aether Incubator fueled with Ambrosium Torches to hatch Blue, White, or Black Moa Eggs (fast multi-jump sky mounts!)."
-			]
-			tasks: [
-				{
-					id: "79F3B20DE46BC609"
-					type: "item"
-					item: "aether:incubator"
-				}
-				{
-					id: "7E311A40CCC719C5"
-					type: "item"
-					item: "aetherdelight:ambrosia_glazed_apple"
-				}
-			]
-			rewards: [
-				{
-					id: "22AD03BFE29A2F8E"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 25
-				}
-				{
-					id: "1F0E12217F960FB2"
-					type: "xp"
-					xp: 150
-				}
-			]
-		}
-		{
-			id: "2533EB92BE56715B"
-			title: "Terramity: Gnome King \\& Alloys (Optional)"
-			subtitle: "Mine Sapphire/Dimlite, hunt Gob \\& craft early firearms"
-			x: 2.5d
-			y: -1.6d
-			shape: "rsquare"
-			optional: true
-			icon: "terramity:dimlite_ingot"
-			dependencies: ["055AE144814B57BD"]
-			description: [
-				"Play-by-Play Terramity Tier 2 Entry:",
-				"1. Sapphire, Topaz, Dimlite \\& Gaianite ores are now revealed underground! Craft the Terramity Guidebook (check JEI!) to browse alloy sets \\& firearms.",
-				"2. Challenge Gob the Gnome King (Court of Gnomes) and the Super Sniffer to earn Dimlite, Virentium \\& Cosmilite Upgrade Templates (plus 50-65 Silver \\& Combat Manuals!).",
-				"3. Remember: High-tier rifles, Warp Whistle, Ocarina \\& Void/Black Matter gear unlock progressively across Tiers 3-5!"
-			]
-			tasks: [
-				{
-					id: "414F26DEA4B68D5C"
-					type: "item"
-					item: "terramity:sapphire"
-					count: 4L
-				}
-				{
-					id: "2A91ADAC810CA880"
-					type: "item"
-					item: "terramity:dimlite_ingot"
 					count: 2L
 				}
 			]
 			rewards: [
 				{
-					id: "7855089134963128"
+					id: "3D8F33A681A6E93A"
 					type: "item"
 					item: "lightmanscurrency:coin_iron"
-					count: 30
+					count: 35
 				}
 				{
-					id: "4A7D3A69016613E3"
+					id: "68AADAD1483AD5EA"
 					type: "xp"
-					xp: 175
-				}
-			]
-		}
-		{
-			id: "1C5E28AF0FCC0536"
-			title: "Skarrier Mobs: Resisteel \\& Constructs (Optional)"
-			subtitle: "Forge Resisteel gear \\& battle the Grave Construct"
-			x: 2.5d
-			y: 1.6d
-			shape: "rsquare"
-			optional: true
-			icon: "skarrier_mobs:resisteel_ingot"
-			dependencies: ["055AE144814B57BD"]
-			description: [
-				"Play-by-Play Skarrier Mobs Tier 2:",
-				"1. Watch for Stone Golem Circles, Tunnel Gore Lairs \\& deep Wrong Deepslate veins underground.",
-				"2. Forge Resisteel tools/armor \\& Semi-Living Flesh armor (boots dash is bound to Numpad 5!), and challenge the Grave Construct for 60 Silver + Bonebreaker Manual!"
-			]
-			tasks: [
-				{
-					id: "7E7FA237D7140BF0"
-					type: "item"
-					item: "skarrier_mobs:resisteel_ingot"
-					count: 4L
-				}
-			]
-			rewards: [
-				{
-					id: "451F8798DB5CB0C9"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 30
-				}
-				{
-					id: "35B624E43E5B6001"
-					type: "xp"
-					xp: 175
-				}
-			]
-		}
-		{
-			id: "5CB31150BEDD1719"
-			title: "Side Hunt: The Night Lich (Optional)"
-			subtitle: "Track the Night Lich Tower with a Soul Star in cold biomes"
-			x: 5.5d
-			y: 1.5d
-			shape: "rsquare"
-			optional: true
-			icon: "bosses_of_mass_destruction:soul_star"
-			dependencies: ["055AE144814B57BD"]
-			description: [
-				"Optional Tier 2 Overworld Side Boss:",
-				"1. Craft or buy a Soul Star (50 Silver in Market Tier 2) and throw it in cold/snowy Overworld biomes to locate the Night Lich's Tower.",
-				"2. Dodge his frost volleys \\& shatter his barrier—he drops 60 Silver + the Berserker Combat Manual!"
-			]
-			tasks: [
-				{
-					id: "7B8CB241DF82D883"
-					type: "kill"
-					entity: "bosses_of_mass_destruction:lich"
-					value: 1L
-					title: "Slay the Night Lich"
-					icon: "bosses_of_mass_destruction:soul_star"
-				}
-			]
-			rewards: [
-				{
-					id: "59C812FD1139E3FD"
-					type: "item"
-					item: "synota:skill_tome_minor"
-				}
-				{
-					id: "108402F6108377DE"
-					type: "item"
-					item: "lightmanscurrency:coin_gold"
+					xp: 160
 				}
 			]
 		}
 		{
 			id: "02D75D8826B1500A"
 			title: "Bronze Dungeon: The Slider (Optional)"
-			subtitle: "Shatter the Aether Bronze Dungeon Guardian"
-			x: 8.2d
-			y: -1.5d
+			subtitle: "Clear a Bronze Dungeon with a pickaxe"
+			x: 7.4d
+			y: -1.4d
 			shape: "rsquare"
 			optional: true
 			icon: "aether:bronze_dungeon_key"
 			dependencies: ["4ACB243794E70469"]
 			description: [
-				"Optional Tier 2 Aether Side Boss:",
-				"1. Look for carved stone tunnels on the sides of Aether islands to find a Bronze Dungeon.",
-				"2. Combat Tip: Swords \\& arrows bounce right off the Slider—hit it with your best Pickaxe, dodge its sudden sliding slams, and loot the Bronze Key chest! (Drops 60 Silver + Impact Guard Manual!)"
+				"Locate a Carved Stone tunnel beneath an Aether island to find the Bronze Dungeon.",
+				"",
+				"Swords bounce off the Slider. Wake it and deal damage using a Pickaxe while dodging its linear wall-to-wall charges."
 			]
 			tasks: [
 				{
@@ -1087,7 +846,7 @@
 					type: "kill"
 					entity: "aether:slider"
 					value: 1L
-					title: "Slay the Slider"
+					title: "Defeat The Slider"
 					icon: "aether:bronze_dungeon_key"
 				}
 			]
@@ -1095,29 +854,30 @@
 				{
 					id: "2B1C935988CE6A8F"
 					type: "item"
-					item: "synota:skill_tome_minor"
+					item: "lightmanscurrency:coin_iron"
+					count: 40
 				}
 				{
 					id: "2F18D808961C45B9"
-					type: "item"
-					item: "lightmanscurrency:coin_gold"
+					type: "xp"
+					xp: 180
 				}
 			]
 		}
 		{
 			id: "49705EA9DED43F18"
 			title: "Silver Dungeon: Valkyrie Queen (Optional)"
-			subtitle: "Collect 10 Victory Medals \\& duel the Valkyrie Queen"
-			x: 8.2d
-			y: 1.5d
+			subtitle: "Collect 10 Victory Medals and challenge the Queen"
+			x: 7.4d
+			y: 1.4d
 			shape: "rsquare"
 			optional: true
 			icon: "aether:silver_dungeon_key"
 			dependencies: ["4ACB243794E70469"]
 			description: [
-				"Optional Tier 2 Aether Side Boss:",
-				"1. Explore a floating marble Parthenon (Silver Dungeon) and defeat patrolling Valkyries to collect 10 Victory Medals.",
-				"2. Speak to the Valkyrie Queen in the throne room with 10 Medals to trigger her duel! Watch out for lightning orbs \\& teleports! (Drops 60 Silver + Hypervitality Manual + Valkyrie gear!)"
+				"Explore a floating marble temple (Silver Dungeon) and defeat patrolling Valkyries until you hold 10 Victory Medals.",
+				"",
+				"Speak to the Valkyrie Queen in the throne room with 10 Medals to start her duel, watching for lightning orbs and sudden teleports."
 			]
 			tasks: [
 				{
@@ -1125,7 +885,7 @@
 					type: "kill"
 					entity: "aether:valkyrie_queen"
 					value: 1L
-					title: "Slay the Valkyrie Queen"
+					title: "Defeat the Valkyrie Queen"
 					icon: "aether:silver_dungeon_key"
 				}
 			]
@@ -1133,33 +893,32 @@
 				{
 					id: "51A7F96C38B5D96C"
 					type: "item"
-					item: "synota:skill_tome_minor"
+					item: "lightmanscurrency:coin_iron"
+					count: 50
 				}
 				{
 					id: "1DA7B11EAC1B9259"
-					type: "item"
-					item: "lightmanscurrency:coin_gold"
+					type: "xp"
+					xp: 200
 				}
 			]
 		}
 		{
 			id: "194029B2A0F19A16"
 			title: "Tier 2 Boss Gate: Aether Sun Spirit"
-			subtitle: "Conquer the Gold Dungeon -> Unseal The Nether \\& +1 Curios!"
-			x: 11.0d
+			subtitle: "Conquer the Gold Dungeon to unseal The Nether \\& +1 Curios"
+			x: 10.2d
 			y: 0.0d
 			shape: "octagon"
 			size: 1.60d
 			icon: "synota:sun_spirit_trophy"
 			dependencies: ["4ACB243794E70469"]
 			description: [
-				"Seek out a spherical island topped with Golden Oak trees (the Gold Dungeon) and speak to the Sun Spirit!",
+				"Find a spherical island topped with Golden Oak trees (the Gold Dungeon) and speak to the Sun Spirit to begin the fight.",
 				"",
-				"Combat Tip (Don't Miss This!):",
-				"• Direct melee \\& fire attacks won't hurt the Sun Spirit! Watch for glowing white Ice Balls—punch or strike them BACK into the Sun Spirit to freeze \\& damage him, while dodging fireballs \\& Fire Minions!",
+				"Direct melee and fire attacks do not harm the Sun Spirit. Wait for glowing white Ice Balls and strike them back into the Sun Spirit to freeze and damage him while dodging fireballs and Fire Minions.",
 				"",
-				"Claiming this quest (or right-clicking the Soulbound Trophy) unlocks Tier 3: Scorched Depths (unsealing the Incendium Nether Portal!), +1 permanent Curios Charm Slot, 2 Mastery Tomes \\& 5 Gold!",
-				"Co-op Tip: The Trophy is NOT consumed—share it with teammates who fought alongside you so everyone claims their personal Curios Slot \\& rewards!"
+				"Claiming this quest unlocks Tier 3: Scorched Depths (unsealing the Nether Portal) for your entire FTB Team, grants +1 permanent Curios Charm Slot, 2 Mastery Tomes, and 5 Gold. The Trophy is not consumed — share it with teammates so everyone claims their personal slot."
 			]
 			tasks: [
 				{

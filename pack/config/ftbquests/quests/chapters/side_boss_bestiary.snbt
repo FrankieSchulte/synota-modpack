@@ -1,0 +1,590 @@
+{
+	id: "7A05D1F42B69E837"
+	group: "3B8D4F129C60A7E5"
+	order_index: 4
+	filename: "side_boss_bestiary"
+	title: "Boss Bestiary \\& Trophy Hall"
+	icon: "synota:apex_guild_trophy"
+	default_quest_shape: "rsquare"
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "4602414DFC7DF868"
+			title: "Tier 1: Ferrous Wroughtnaut"
+			subtitle: "Mowzie's Mobs · Underground Wrought Chamber"
+			x: 0.0d
+			y: 0.0d
+			shape: "rsquare"
+			icon: "mowziesmobs:wrought_helmet"
+			description: [
+				"Found deep underground inside circular stone Wrought Chambers.",
+				"",
+				"Tactics: Front attacks deflect off its heavy armor. Bait its vertical axe slam until the axe wedges into the floor, then circle behind and strike the glowing plate on its back."
+			]
+			tasks: [
+				{
+					id: "58D976A0AAF20F10"
+					type: "kill"
+					entity: "mowziesmobs:ferrous_wroughtnaut"
+					value: 1L
+					title: "Defeat Ferrous Wroughtnaut"
+					icon: "mowziesmobs:wrought_helmet"
+				}
+			]
+			rewards: [
+				{
+					id: "5BE75DC022FD2B21"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 10
+				}
+				{
+					id: "5727C6F1F9FF7AEA"
+					type: "xp"
+					xp: 100
+				}
+			]
+		}
+		{
+			id: "703C32C7D51EF65F"
+			title: "Tier 1: Umvuthi, the Sunbird"
+			subtitle: "Mowzie's Mobs · Savanna Sunbird Grove"
+			x: 2.4d
+			y: 0.0d
+			shape: "rsquare"
+			icon: "minecraft:sunflower"
+			description: [
+				"Found inside tribal Savanna groves surrounded by Barakoa guards.",
+				"",
+				"Tactics: Clear supporting Barakoa first, break line of sight behind pillars during the sweeping solar beam, and punish between casts."
+			]
+			tasks: [
+				{
+					id: "702A721CC07BD97D"
+					type: "kill"
+					entity: "mowziesmobs:umvuthi"
+					value: 1L
+					title: "Defeat Umvuthi, the Sunbird"
+					icon: "minecraft:sunflower"
+				}
+			]
+			rewards: [
+				{
+					id: "359881AE844ACB3F"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 10
+				}
+				{
+					id: "3DC7298F486FA83A"
+					type: "xp"
+					xp: 100
+				}
+			]
+		}
+		{
+			id: "63CB2D4872CB931E"
+			title: "Tier 1: Frostmaw"
+			subtitle: "Mowzie's Mobs · Snowy Peaks \\& Frozen Biomes"
+			x: 4.8d
+			y: 0.0d
+			shape: "rsquare"
+			icon: "minecraft:blue_ice"
+			description: [
+				"Sleeps in snowy mountains and ice plains guarding a glowing Ice Crystal.",
+				"",
+				"Tactics: Strafe wide around its sweeping frost breath and leap slams, and attack while it recovers between lunges."
+			]
+			tasks: [
+				{
+					id: "6A3538FABD9CE7D8"
+					type: "kill"
+					entity: "mowziesmobs:frostmaw"
+					value: 1L
+					title: "Defeat Frostmaw"
+					icon: "minecraft:blue_ice"
+				}
+			]
+			rewards: [
+				{
+					id: "1A465A0DFB5838EE"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 10
+				}
+				{
+					id: "4EEA7BDC02821484"
+					type: "xp"
+					xp: 100
+				}
+			]
+		}
+		{
+			id: "2BF2A80EDF6DB2B7"
+			title: "Tier 1: Void Blossom"
+			subtitle: "Bosses of Mass Destruction · Deep Cavern Arena"
+			x: 7.2d
+			y: 0.0d
+			shape: "rsquare"
+			icon: "bosses_of_mass_destruction:void_lily"
+			description: [
+				"Located deep underground. Throw a Void Lily (craftable or available in Market: Materials \\& Trackers) to follow its floating spores directly to the chamber.",
+				"",
+				"Tactics: Keep moving when dark floor spikes telegraph beneath you, clear healing flowers if they bloom, and burn down the central bud."
+			]
+			tasks: [
+				{
+					id: "3BB5F3B5CF85AFCE"
+					type: "kill"
+					entity: "bosses_of_mass_destruction:void_blossom"
+					value: 1L
+					title: "Defeat the Void Blossom"
+					icon: "bosses_of_mass_destruction:void_lily"
+				}
+			]
+			rewards: [
+				{
+					id: "381A5662DB42C248"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 12
+				}
+				{
+					id: "2CCF7151A0AF889B"
+					type: "xp"
+					xp: 120
+				}
+			]
+		}
+		{
+			id: "7F616B213B6C2643"
+			title: "Tier 2: The Night Lich"
+			subtitle: "Bosses of Mass Destruction · Cold-Biome Lich Tower"
+			x: 0.0d
+			y: 2.2d
+			shape: "rsquare"
+			icon: "bosses_of_mass_destruction:soul_star"
+			description: [
+				"Throw Soul Stars (available in Market: Materials \\& Trackers) in cold Overworld biomes to locate the Night Lich's Tower, then place 4 Soul Stars on the top altars.",
+				"",
+				"Tactics: Bring ranged weapons or flight/mobility to dodge homing comets and shatter the Lich's orbiting shields."
+			]
+			tasks: [
+				{
+					id: "1E85C115FA7A8683"
+					type: "kill"
+					entity: "bosses_of_mass_destruction:lich"
+					value: 1L
+					title: "Defeat the Night Lich"
+					icon: "bosses_of_mass_destruction:soul_star"
+				}
+			]
+			rewards: [
+				{
+					id: "0B0F0E202ECED9BD"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 30
+				}
+				{
+					id: "09759BCCFDE88C5D"
+					type: "xp"
+					xp: 180
+				}
+			]
+		}
+		{
+			id: "720350120ADE2EFC"
+			title: "Tier 2: The Slider"
+			subtitle: "The Aether · Bronze Dungeon"
+			x: 2.4d
+			y: 2.2d
+			shape: "rsquare"
+			icon: "aether:bronze_dungeon_key"
+			description: [
+				"Found inside Carved Stone tunnels embedded in Aether islands.",
+				"",
+				"Tactics: Swords cannot scratch the Slider. Strike it with a Pickaxe, sidestep its straight-line wall slams, and watch for its enraged red phase."
+			]
+			tasks: [
+				{
+					id: "7221263421C108C5"
+					type: "kill"
+					entity: "aether:slider"
+					value: 1L
+					title: "Defeat The Slider"
+					icon: "aether:bronze_dungeon_key"
+				}
+			]
+			rewards: [
+				{
+					id: "2A83A8946AFFFC16"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 30
+				}
+				{
+					id: "7ABF4366E2A7980D"
+					type: "xp"
+					xp: 180
+				}
+			]
+		}
+		{
+			id: "29A560CACA3B0BAD"
+			title: "Tier 2: Valkyrie Queen"
+			subtitle: "The Aether · Silver Dungeon Temple"
+			x: 4.8d
+			y: 2.2d
+			shape: "rsquare"
+			icon: "aether:silver_dungeon_key"
+			description: [
+				"Resides inside floating marble Parthenon temples. Defeat patrolling Valkyries for 10 Victory Medals, then speak to the Queen.",
+				"",
+				"Tactics: Guard or dodge her lance thrusts and step clear of drifting lightning orbs."
+			]
+			tasks: [
+				{
+					id: "75B500154913FD10"
+					type: "kill"
+					entity: "aether:valkyrie_queen"
+					value: 1L
+					title: "Defeat the Valkyrie Queen"
+					icon: "aether:silver_dungeon_key"
+				}
+			]
+			rewards: [
+				{
+					id: "21EE4EECACADF4D0"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 35
+				}
+				{
+					id: "3DACDA47EDE67F6E"
+					type: "xp"
+					xp: 200
+				}
+			]
+		}
+		{
+			id: "625B7B971CFC97BE"
+			title: "Tier 2: Aether Sun Spirit"
+			subtitle: "The Aether · Gold Dungeon"
+			x: 7.2d
+			y: 2.2d
+			shape: "rsquare"
+			icon: "synota:sun_spirit_trophy"
+			description: [
+				"Found inside spherical islands crowned with Golden Oak trees. Speak to the Sun Spirit to start the encounter.",
+				"",
+				"Tactics: Direct weapons do no damage. Strike white Ice Balls back into the Sun Spirit to freeze and damage it while avoiding fire projectiles and minions."
+			]
+			tasks: [
+				{
+					id: "5939066907CE1B77"
+					type: "kill"
+					entity: "aether:sun_spirit"
+					value: 1L
+					title: "Defeat the Aether Sun Spirit"
+					icon: "synota:sun_spirit_trophy"
+				}
+			]
+			rewards: [
+				{
+					id: "319AEAE7DFFCED21"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+				}
+				{
+					id: "7B56345E02CE8BFC"
+					type: "xp"
+					xp: 220
+				}
+			]
+		}
+		{
+			id: "7CE3C617E5DDA617"
+			title: "Tier 3: Netherite Monstrosity"
+			subtitle: "Cataclysm · Soul Blacksmith (Eye of Monstrous)"
+			x: 0.0d
+			y: 4.4d
+			shape: "rsquare"
+			icon: "cataclysm:monstrous_eye"
+			description: [
+				"Track the Soul Blacksmith in the Nether with an Eye of Monstrous.",
+				"",
+				"Tactics: Stay mobile to avoid magma fissures and hammer shockwaves. When it pauses to inhale lava, reposition and punish after its follow-up slam."
+			]
+			tasks: [
+				{
+					id: "4AFDEBDEBF49B0AD"
+					type: "kill"
+					entity: "cataclysm:netherite_monstrosity"
+					value: 1L
+					title: "Defeat Netherite Monstrosity"
+					icon: "cataclysm:monstrous_eye"
+				}
+			]
+			rewards: [
+				{
+					id: "424CB8ECA2642D72"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "0CF644D3B8B88235"
+					type: "xp"
+					xp: 260
+				}
+			]
+		}
+		{
+			id: "26622714C438E73D"
+			title: "Tier 3: Ignis"
+			subtitle: "Cataclysm · Burning Arena (Eye of Flame + Burning Ashes)"
+			x: 2.4d
+			y: 4.4d
+			shape: "rsquare"
+			icon: "cataclysm:flame_eye"
+			description: [
+				"Locate the Burning Arena in the Nether with an Eye of Flame, then use Burning Ashes (dropped by Ignited Revenants) on the Altar of Fire.",
+				"",
+				"Tactics: Dodge or parry blazing sword arcs, avoid getting cornered by blue-flame strikes in phase two, and shatter its shield when raised."
+			]
+			tasks: [
+				{
+					id: "287B8F276356B596"
+					type: "kill"
+					entity: "cataclysm:ignis"
+					value: 1L
+					title: "Defeat Ignis"
+					icon: "cataclysm:flame_eye"
+				}
+			]
+			rewards: [
+				{
+					id: "55C769DC41E967CE"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "2B378A4BE21940DC"
+					type: "xp"
+					xp: 260
+				}
+			]
+		}
+		{
+			id: "7C26529975576B5F"
+			title: "Tier 3: Nether Gauntlet"
+			subtitle: "Bosses of Mass Destruction · Nether Arena"
+			x: 4.8d
+			y: 4.4d
+			shape: "rsquare"
+			icon: "minecraft:magma_cream"
+			description: [
+				"Found inside dark brick arenas scattered across the Nether.",
+				"",
+				"Tactics: Target the glowing eye on the palm when it opens, sidestep laser beams, and keep fire resistance active."
+			]
+			tasks: [
+				{
+					id: "0C8BF35858A31915"
+					type: "kill"
+					entity: "bosses_of_mass_destruction:gauntlet"
+					value: 1L
+					title: "Defeat the Nether Gauntlet"
+					icon: "minecraft:magma_cream"
+				}
+			]
+			rewards: [
+				{
+					id: "2E8BB5B292BC946D"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2
+				}
+				{
+					id: "77B9C4C6ED0819B8"
+					type: "xp"
+					xp: 240
+				}
+			]
+		}
+		{
+			id: "69063038B30CF844"
+			title: "Tier 4: Guardian of Gaia"
+			subtitle: "Botania · Powered Beacon + 4 Gaia Pylons"
+			x: 0.0d
+			y: 6.6d
+			shape: "rsquare"
+			icon: "botania:gaia_pylon"
+			description: [
+				"Build a powered Beacon ringed by 4 diagonal Gaia Pylons and shift-use a Terrasteel Ingot (Gaia I) or Gaia Spirit Ingot (Gaia II) on the Beacon.",
+				"",
+				"Tactics: Clear purple miasma zones, bring Wither protection, and stay inside the arena perimeter during the mob wave phase."
+			]
+			tasks: [
+				{
+					id: "00F195C8F5A6F938"
+					type: "kill"
+					entity: "botania:doppleganger"
+					value: 1L
+					title: "Defeat the Guardian of Gaia"
+					icon: "botania:life_essence"
+				}
+			]
+			rewards: [
+				{
+					id: "14665C0F53D6DDDC"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 6
+				}
+				{
+					id: "1D361CCA84E6E775"
+					type: "xp"
+					xp: 360
+				}
+			]
+		}
+		{
+			id: "0AF9B3D863323DBD"
+			title: "Tier 4: Ender Guardian \\& Harbinger"
+			subtitle: "Cataclysm · Ruined Citadel \\& Ancient Factory"
+			x: 2.4d
+			y: 6.6d
+			shape: "rsquare"
+			icon: "cataclysm:void_eye"
+			description: [
+				"Ender Guardian (Eye of Void in the outer End): Dodge shockwave slams and burst windows after its gravity pulls.",
+				"",
+				"The Harbinger (Eye of Mech underground, awaken with a Nether Star): Take cover behind factory pillars during laser barrages and watch for homing missiles."
+			]
+			tasks: [
+				{
+					id: "133A2BDC53B32579"
+					type: "kill"
+					entity: "cataclysm:ender_guardian"
+					value: 1L
+					title: "Defeat Ender Guardian"
+					icon: "cataclysm:void_eye"
+				}
+				{
+					id: "62690F9F6ECD084E"
+					type: "kill"
+					entity: "cataclysm:the_harbinger"
+					value: 1L
+					title: "Defeat The Harbinger"
+					icon: "cataclysm:mech_eye"
+				}
+			]
+			rewards: [
+				{
+					id: "7F0C29A5935043D4"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 10
+				}
+				{
+					id: "5D2B2B15F1717A9A"
+					type: "xp"
+					xp: 420
+				}
+			]
+		}
+		{
+			id: "550F494B48AF1E18"
+			title: "Tier 4: Leviathan \\& Ancient Remnant"
+			subtitle: "Cataclysm · Sunken City \\& Cursed Pyramid"
+			x: 4.8d
+			y: 6.6d
+			shape: "rsquare"
+			icon: "cataclysm:abyss_eye"
+			description: [
+				"The Leviathan (Eye of Abyss in deep oceans, summon at Altar of Abyss): Bring Water Breathing and Depth Strider; watch for dimensional rifts and abyssal beams.",
+				"",
+				"Ancient Remnant (Eye of Desert, awaken with Necklace of the Desert): Evade sandstorm lunges and jaw grabs during its enraged phase."
+			]
+			tasks: [
+				{
+					id: "18226916FA6E295C"
+					type: "kill"
+					entity: "cataclysm:the_leviathan"
+					value: 1L
+					title: "Defeat The Leviathan"
+					icon: "cataclysm:abyss_eye"
+				}
+				{
+					id: "5B98DEDB03F43F4C"
+					type: "kill"
+					entity: "cataclysm:ancient_remnant"
+					value: 1L
+					title: "Defeat Ancient Remnant"
+					icon: "cataclysm:desert_eye"
+				}
+			]
+			rewards: [
+				{
+					id: "18716E675D593D0E"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 10
+				}
+				{
+					id: "61C393260EE5ABF3"
+					type: "xp"
+					xp: 420
+				}
+			]
+		}
+		{
+			id: "2110E2EBC5B4CC27"
+			title: "Tier 4: Maledictus \\& Scylla"
+			subtitle: "Cataclysm · Frosted Prison \\& Ocean Acropolis"
+			x: 7.2d
+			y: 6.6d
+			shape: "rsquare"
+			icon: "cataclysm:storm_eye"
+			description: [
+				"Maledictus (Eye of Curse in snowy biomes): Time parries or dodges against its sweeping halberd combos and leap slams.",
+				"",
+				"Scylla (Eye of Storm over oceans): Watch for lightning pillars, sweeping anchors, and tempest surges around the Acropolis arena."
+			]
+			tasks: [
+				{
+					id: "7846887FEC5532DF"
+					type: "kill"
+					entity: "cataclysm:maledictus"
+					value: 1L
+					title: "Defeat Maledictus"
+					icon: "cataclysm:cursed_eye"
+				}
+				{
+					id: "20E78E2B581BC587"
+					type: "kill"
+					entity: "cataclysm:scylla"
+					value: 1L
+					title: "Defeat Scylla"
+					icon: "cataclysm:storm_eye"
+				}
+			]
+			rewards: [
+				{
+					id: "6140E6420C4CE711"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 12
+				}
+				{
+					id: "423D31F9DEF12DEC"
+					type: "xp"
+					xp: 450
+				}
+			]
+		}
+	]
+}
