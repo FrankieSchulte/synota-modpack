@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/DistantHorizons.toml"
-hash = "b0648a666ce84b6e207dc453f492e861fd52a9bf93b11f7555d9b9ea88f8fd30"
+hash = "d803757a88e56b8a8bf971107221ed7ebd2fc288427d64c4a6e1372e1a904b08"
 
 [[files]]
 file = "config/aether-client.toml"
@@ -30,7 +30,7 @@ hash = "5815206e04d4f3ea12f261580f6ccebbf2b3b7046604c4b769293db56adb2b90"
 
 [[files]]
 file = "config/embeddium-options.json"
-hash = "34e8b1eb60d37220b8cc2cfa11bf44a6b3f2ab48f3a8dfb730cae09bd522287b"
+hash = "494bc5424a31473c2ed4a6c4d4f8a140b15db5583d146678884334bb36807c7a"
 
 [[files]]
 file = "config/enigmaticlegacy-common.omniconf"
@@ -82,7 +82,7 @@ hash = "46671fd920812f178c3776041f17a87b03194b14f4cfe0d6bb7603e91d983f08"
 
 [[files]]
 file = "config/oculus.properties"
-hash = "f1dbd54d86c88c3db285228e66806fec24ac5015b4167d9daefcae1842f59377"
+hash = "64f9a3a7dd506054efa00cf88cf45423abd927fe7e4a47b6d2760b20820602de"
 
 [[files]]
 file = "config/puffish_skills/categories/combat/category.json"
