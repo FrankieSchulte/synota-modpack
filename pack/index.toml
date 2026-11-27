@@ -34,7 +34,7 @@ hash = "22389f877ddca42eb96c2df440cde498e2bb2de09d73256654d9b3f54aada13a"
 
 [[files]]
 file = "config/entityculling.json"
-hash = "af9e425bc300fb75098e80b6f20793bc52d0d919212dbfa92c830a2a90b6b837"
+hash = "9ad6eb981ad5309e7f96cdf9f8b4991a9ec1c4c9b0e509189f07923723a98c7e"
 
 [[files]]
 file = "config/forbidden_arcanus-common.toml"
@@ -201,24 +201,8 @@ file = "kubejs/assets/lightmanscurrency/lang/en_us.json"
 hash = "765c5000bfefc0ed5f319e1066227952c419b8452c70bdd5901cfd75e1f61626"
 
 [[files]]
-file = "kubejs/assets/lightmanscurrency/textures/item/coin_copper.png"
-hash = "6ebb6e104933340b6f282ac283abf273f932a72908bee4f37b2818049cc57ce1"
-
-[[files]]
-file = "kubejs/assets/lightmanscurrency/textures/item/coin_emerald.png"
-hash = "9aa1adb3752bf398985374b8bb44180f678f74fcc8209f90d38d48aef55ea8f8"
-
-[[files]]
-file = "kubejs/assets/lightmanscurrency/textures/item/coin_gold.png"
-hash = "100855a06d9d33a95a7d6b691e05729d4c1bee0963edf08fb6f8d3823ac54f65"
-
-[[files]]
-file = "kubejs/assets/lightmanscurrency/textures/item/coin_iron.png"
-hash = "e29784499ce4544bc2c984e919582c481465d04e958849fc8a53bf4f34fd50ae"
-
-[[files]]
 file = "kubejs/assets/synota/lang/en_us.json"
-hash = "7dd9898403c30a78b7590716ee6a9d6b09a5f5d24edfcefd13c02207b4f40400"
+hash = "3bee5a7f2aab2f6f6402b6bba0f2ae472b78067ce2fd004e38a3139c590f5f2d"
 
 [[files]]
 file = "kubejs/assets/synota/textures/item/convergence_catalyst.png"
@@ -231,6 +215,14 @@ hash = "fa95cd20e71ec45ce64ffa4558bfaa462a51ad4cd6abddabfd756771a2634d3b"
 [[files]]
 file = "kubejs/assets/synota/textures/item/guild_catchup_t1.png"
 hash = "b37e02dbf1c7346c5bebf98ca4761df7093c32c803b0a8fe7596f649f109c2c3"
+
+[[files]]
+file = "kubejs/assets/synota/textures/item/guild_catchup_t2.png"
+hash = "abfb771ba534aa91862d89439ab044ce09d19a2d9dc967b18b9343fffb15601e"
+
+[[files]]
+file = "kubejs/assets/synota/textures/item/guild_catchup_t3.png"
+hash = "a19683088d90015c81b1bd911ca36b8dce2fb85708078106c7e206cc94b10fb7"
 
 [[files]]
 file = "kubejs/assets/synota/textures/item/guild_charter.png"
@@ -249,12 +241,40 @@ file = "kubejs/assets/synota/textures/item/magic_proof_t1.png"
 hash = "1efdf71b4a7f4de03ecd1b80a4aa7493e6382d7c0d45a4effd0eaccb8499dd1c"
 
 [[files]]
+file = "kubejs/assets/synota/textures/item/magic_proof_t2.png"
+hash = "c89f05036fa0404355e7951a56ddf60e8e829081e2cc562e3d64b1ac7b15281b"
+
+[[files]]
+file = "kubejs/assets/synota/textures/item/magic_proof_t3.png"
+hash = "b94b82ed65815a5425733a0c6be0baf8cea7920ff121d4bc23483ac3570422ab"
+
+[[files]]
+file = "kubejs/assets/synota/textures/item/nether_lord_trophy.png"
+hash = "031d9bc92cc9ed665d18c5e8395d07eb4aebbaaaba9ce46022291819b882605c"
+
+[[files]]
+file = "kubejs/assets/synota/textures/item/skill_tome_major.png"
+hash = "1c4aa4f6221308464776dd9658f27a7c947104077ec0981a30450db945f427d1"
+
+[[files]]
 file = "kubejs/assets/synota/textures/item/skill_tome_minor.png"
 hash = "bb0ae2fa5d2a064843168becf08d0c4e7a974d368e2206c7fc23d7cae3a43d0f"
 
 [[files]]
+file = "kubejs/assets/synota/textures/item/sun_spirit_trophy.png"
+hash = "4fb1da1a20a50dcc1e93f002a954342b4ae5fa4ece03ab7eaf22e3947e3776fe"
+
+[[files]]
 file = "kubejs/assets/synota/textures/item/tech_proof_t1.png"
 hash = "03774bd970806b878fe89fecbb6a3e10a6522d6c63209dc4aa0e189fbb9714f2"
+
+[[files]]
+file = "kubejs/assets/synota/textures/item/tech_proof_t2.png"
+hash = "c56bcc15f917bb796acca0444fa9daa82cda54f2a91fabf5f0bc5af73f5427fa"
+
+[[files]]
+file = "kubejs/assets/synota/textures/item/tech_proof_t3.png"
+hash = "298d8609f3ba1d5ba0b71150ce7ccc28df7cb4f5d0b71431109f5f70dd41b429"
 
 [[files]]
 file = "kubejs/client_scripts/00_synota_tooltips.js"
@@ -577,6 +597,11 @@ file = "kubejs/startup_scripts/00_synota_items.js"
 hash = "df650285dbe47d7348659ecb8ac4fd9b042333bcd51e63d882537cfabd12d2f7"
 
 [[files]]
+file = "mods/absolute-afk-cinema.pw.toml"
+hash = "151a791acbef582cbf33aaa30cea11fc330a81f3d379e203ad189bf90f90a825"
+metafile = true
+
+[[files]]
 file = "mods/aether-delight.pw.toml"
 hash = "c1e73cda7be31eaa0cb6afbd430eae9ad811e6cbb1091abf09c6bc86f527dc0e"
 metafile = true
@@ -647,6 +672,11 @@ hash = "cc17fd6e85be435f0141ff78ce81233e0645414f6ec5bc1db112a26a79204822"
 metafile = true
 
 [[files]]
+file = "mods/better-clouds-reforged.pw.toml"
+hash = "2e0053481d00d88919b2d67496741cc8b9677183429dfcd30c43a5ea2522670a"
+metafile = true
+
+[[files]]
 file = "mods/biome-particle-weather.pw.toml"
 hash = "2c8665cdf5e8fd5d5a38864f2b24ecf8d14b8e757a333a18a0fd4e3021dd2e69"
 metafile = true
@@ -682,6 +712,16 @@ hash = "da9026c48b5c6bc9eab17bca48f4b1fd8540fcae23365d63c9d7c4e5c7eb0a30"
 metafile = true
 
 [[files]]
+file = "mods/chat-heads.pw.toml"
+hash = "ebcc4d25891c6fcf456064ca2591b02c0cb4c4f03aee96290f94dfea97d5275c"
+metafile = true
+
+[[files]]
+file = "mods/chunk-sending-forge-fabric.pw.toml"
+hash = "ef08de66a0bd700968800253c3d35293721ce05d4a221bed7450073e26816fda"
+metafile = true
+
+[[files]]
 file = "mods/cinematic-zoom.pw.toml"
 hash = "29ce297ce0713a2fcb13903dd21a0624d49f77a25a86818aa9650654e8f3d74b"
 metafile = true
@@ -699,6 +739,11 @@ metafile = true
 [[files]]
 file = "mods/cofh-core.pw.toml"
 hash = "20fcd633516ef654e4a1546ab7e1cd4e22bc96a087544ae583f85df9b7a65468"
+metafile = true
+
+[[files]]
+file = "mods/combat-punchy-epic-fight-x-punchy-x-punchy-moves.pw.toml"
+hash = "3b01bcae187da98810847468ab3608cf69a60ccb17481d37ef8a7c4c1d8cdf09"
 metafile = true
 
 [[files]]
@@ -729,6 +774,11 @@ metafile = true
 [[files]]
 file = "mods/culllessleaves-reforged.pw.toml"
 hash = "b66926151f932f950641ea876a24887366b21aa9d75fb450367a77e74e17e889"
+metafile = true
+
+[[files]]
+file = "mods/cupboard.pw.toml"
+hash = "77f479f765b307ff09a3d0b90719bb3b929d59af193d1ed746dab513fe14f2c5"
 metafile = true
 
 [[files]]
@@ -812,8 +862,18 @@ hash = "349c06c50fa315e9eb618d115f7d1391062706021c645e14f86afae3109d4662"
 metafile = true
 
 [[files]]
+file = "mods/fastfurnace.pw.toml"
+hash = "932ddad36de5cc064fd285cff392872050de95e262029d336e99f44e0ce01d97"
+metafile = true
+
+[[files]]
 file = "mods/fastsuite.pw.toml"
 hash = "75dc68e45d7c68af849412a7813d2c87da6b35c5f6205da71fafb6bb249c9f3e"
+metafile = true
+
+[[files]]
+file = "mods/fastworkbench.pw.toml"
+hash = "77095e78d0432b58d1243f271e953c8c6b318bf8dbd0563358b07e15baf30a9c"
 metafile = true
 
 [[files]]
@@ -859,6 +919,11 @@ metafile = true
 [[files]]
 file = "mods/hostile-neural-networks.pw.toml"
 hash = "d8f52c6109108160c9ca80ae2d1fd03f3b27f4a3196c62ba805928b66482be5b"
+metafile = true
+
+[[files]]
+file = "mods/iceberg.pw.toml"
+hash = "11ddfeec18e041ef8a810bc0aad8c984a5d2737430af9b8291f4c224b7baede8"
 metafile = true
 
 [[files]]
@@ -914,6 +979,11 @@ metafile = true
 [[files]]
 file = "mods/laserio.pw.toml"
 hash = "9d85a210e77661032cfbcd930059096be6cfb6afd9abedde21bcdfa4e5b25e54"
+metafile = true
+
+[[files]]
+file = "mods/legendary-tooltips.pw.toml"
+hash = "bbbef26097069430126ba44de152dda9c72c8b2ec2ff3c5036d526f069de8c09"
 metafile = true
 
 [[files]]
@@ -977,6 +1047,11 @@ hash = "22ffca942573f1c39cc6c495122a31706a12eeb655c013c6c017aa1306ccaf7b"
 metafile = true
 
 [[files]]
+file = "mods/model-gap-fix.pw.toml"
+hash = "0bb674b857580f12bd2c422af10506d98948b65838992fa7fc53c2e597cdbc56"
+metafile = true
+
+[[files]]
 file = "mods/modernfix.pw.toml"
 hash = "1607be72ca0c7047b2f6cdf10a7bf11fc9827edc4eb9243463e2115c03201edc"
 metafile = true
@@ -1017,6 +1092,16 @@ hash = "200f79b635a087841698c85ac7028f0a1fac2cc4ffae1d59ff3f07a94abfe70e"
 metafile = true
 
 [[files]]
+file = "mods/packet-fixer.pw.toml"
+hash = "c1629f045dd324a286871a1d2503bb0cf22cdb8a354da2d07dc7cef3e9afcada"
+metafile = true
+
+[[files]]
+file = "mods/particular-reforged.pw.toml"
+hash = "79ebe250e98bb6b765cd127550d942c572e40b6e0bf5de9260eb70bd337cfd17"
+metafile = true
+
+[[files]]
 file = "mods/patchouli.pw.toml"
 hash = "b2cb681aaf3e6085148392a06d40899239dc299aaf5ce0adf168fc225d922c97"
 metafile = true
@@ -1047,6 +1132,16 @@ hash = "d9986c3798db028db0e1ab30851f7fab87ce12094448685ef7c4ba64374cbfa0"
 metafile = true
 
 [[files]]
+file = "mods/presence-footsteps-forge.pw.toml"
+hash = "7cc7116fee8b525e93630dc9a4d79b5a6f0ae07434cad71280fad75224442502"
+metafile = true
+
+[[files]]
+file = "mods/prism-lib.pw.toml"
+hash = "cf3310f35a829068bd07ec3c603b6bfdc5dbae8f08a0a7928ec5a4828670d8df"
+metafile = true
+
+[[files]]
 file = "mods/productivebees.pw.toml"
 hash = "08d286c82ca28323437d5dc8c6cc3d38ca6fcf8a66f56cb7e0005b639c90bad7"
 metafile = true
@@ -1059,6 +1154,16 @@ metafile = true
 [[files]]
 file = "mods/puffish-skills.pw.toml"
 hash = "5e18a539a20b74fa567a66e22f4fd1b0e9a0b924125ea720b3db26bfe33e9436"
+metafile = true
+
+[[files]]
+file = "mods/punchy-moves.pw.toml"
+hash = "31a233c8c8b2d6c84abc047171bdaa31437cac3b4adf0a40d502476ba196fd32"
+metafile = true
+
+[[files]]
+file = "mods/punchy.pw.toml"
+hash = "cee9ffb45aa910449c3f2feaf82111110eacb411569d06d4dcc3d02be975828d"
 metafile = true
 
 [[files]]
@@ -1102,6 +1207,11 @@ hash = "a84f8e46ba2d693bfbdec682ca66213e2e0783395c9af34f8b22d460d3952a4c"
 metafile = true
 
 [[files]]
+file = "mods/servercore.pw.toml"
+hash = "4c1d37d3aecc6d67ce6c6a97d859345cdaefcf619a057069b0a8635f2ad551ac"
+metafile = true
+
+[[files]]
 file = "mods/shatterbyte-lib.pw.toml"
 hash = "faa9f1ca876873f4b68a9ce423013e68fb51328ba4b7068cca6fe93794f67569"
 metafile = true
@@ -1114,6 +1224,11 @@ metafile = true
 [[files]]
 file = "mods/smartbrainlib.pw.toml"
 hash = "8d3e9ef52ac3b65fb976629b55652ca30f9ad8b7ff37925c3111ae78386e1a97"
+metafile = true
+
+[[files]]
+file = "mods/smooth-boot-reloaded.pw.toml"
+hash = "b250d533925348a91b04bf23a31fcbadfd559e8818f883e791fd7b8423ed9a3c"
 metafile = true
 
 [[files]]
@@ -1134,6 +1249,11 @@ metafile = true
 [[files]]
 file = "mods/sophisticated-storage.pw.toml"
 hash = "12ccc6e5d2cb10b93c2c7c603279879df2869040a2b7e6b499dfd77bee14c166"
+metafile = true
+
+[[files]]
+file = "mods/sound-physics-remastered.pw.toml"
+hash = "01d628d71fd20a235492879b37853c2301066aee4234df0acd62c6990b319d26"
 metafile = true
 
 [[files]]
@@ -1273,6 +1393,11 @@ metafile = true
 [[files]]
 file = "resourcepacks/crops-3d-reforged.pw.toml"
 hash = "cb9ff97845aeb809262f6a5e5a2fa32624da93e387b705bda37770d8b8b3a0c6"
+metafile = true
+
+[[files]]
+file = "resourcepacks/fluid-foolish.pw.toml"
+hash = "96a9af8e638e52c109c21122bf89bc2483f6719dc75e4c6782a7bd82b4799883"
 metafile = true
 
 [[files]]

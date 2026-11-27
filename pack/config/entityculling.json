@@ -7,7 +7,13 @@
     "waystones:mossy_waystone",
     "waystones:sandy_waystone",
     "tconstruct:smeltery_controller",
-    "tconstruct:foundry_controller"
+    "tconstruct:foundry_controller",
+    "aether:sun_altar",
+    "botania:alfheim_portal",
+    "botania:mana_pool",
+    "malum:spirit_altar",
+    "occultism:golden_sacrificial_bowl",
+    "forbidden_arcanus:hephaestus_forge"
   ],
   "entityWhitelist": [
     "minecraft:ender_dragon",
@@ -21,7 +27,19 @@
     "bosses_of_mass_destruction:void_blossom",
     "bosses_of_mass_destruction:lich",
     "bosses_of_mass_destruction:gauntlet",
-    "bosses_of_mass_destruction:obsidilith"
+    "bosses_of_mass_destruction:obsidilith",
+    "aether:sun_spirit",
+    "aether:slider",
+    "aether:valkyrie_queen",
+    "cataclysm:netherite_monstrosity",
+    "cataclysm:ignis",
+    "cataclysm:ender_guardian",
+    "cataclysm:the_harbinger",
+    "cataclysm:the_leviathan",
+    "cataclysm:ancient_remnant",
+    "cataclysm:maledictus",
+    "cataclysm:scylla",
+    "botania:doppleganger"
   ],
   "tickCullingWhitelist": [
     "minecraft:boat",
@@ -32,7 +50,19 @@
     "bosses_of_mass_destruction:void_blossom",
     "bosses_of_mass_destruction:lich",
     "bosses_of_mass_destruction:gauntlet",
-    "bosses_of_mass_destruction:obsidilith"
+    "bosses_of_mass_destruction:obsidilith",
+    "aether:sun_spirit",
+    "aether:slider",
+    "aether:valkyrie_queen",
+    "cataclysm:netherite_monstrosity",
+    "cataclysm:ignis",
+    "cataclysm:ender_guardian",
+    "cataclysm:the_harbinger",
+    "cataclysm:the_leviathan",
+    "cataclysm:ancient_remnant",
+    "cataclysm:maledictus",
+    "cataclysm:scylla",
+    "botania:doppleganger"
   ],
   "tracingDistance": 128,
   "debugMode": false,

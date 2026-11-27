@@ -1,0 +1,13 @@
+name = "Absolute Afk Cinema"
+filename = "absolute-afk-cinema-1.8.6-1.20.1-forge.jar"
+side = "client"
+
+[download]
+hash-format = "sha1"
+hash = "3e153b44df89eab7dbc4dcbf94a03e53ddecb587"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9810685
+project-id = 1701395

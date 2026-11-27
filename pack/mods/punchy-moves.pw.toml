@@ -1,0 +1,13 @@
+name = "Punchy! Moves"
+filename = "punchy-moves-1.0.9b-forge-1.20.1.jar"
+side = "client"
+
+[download]
+hash-format = "sha1"
+hash = "309686059a0df0f5d3308c43321d5f7202379679"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9740061
+project-id = 1748527
