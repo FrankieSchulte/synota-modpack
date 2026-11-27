@@ -1,0 +1,6 @@
+{
+  "synota_oracle.prefix": "✦ [Oracle]",
+  "synota_oracle.thinking": "Consulting the Frontier Oracle...",
+  "synota_oracle.disabled": "The Frontier Oracle is currently disabled by server config.",
+  "synota_oracle.memory_cleared": "Cleared your Oracle conversation memory."
+}
