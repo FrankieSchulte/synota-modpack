@@ -365,16 +365,16 @@
 		{
 			id: "5BA649967C6FB604"
 			title: "Tier 3: My Nether's Delight"
-			subtitle: "Build a Nether Stove and harvest Bullet Peppers"
+			subtitle: "Build a Nether Bricks Stove and harvest Bullet Peppers"
 			x: 6.6d
 			y: 2.4d
 			shape: "rsquare"
-			icon: "mynethersdelight:nether_stove"
+			icon: "mynethersdelight:nether_bricks_stove"
 			dependencies: ["6FBE80817CEFD3B6"]
 			description: [
 				"Once Tier 3 opens The Nether, My Nether's Delight lets you turn Nether wildlife into fiery gourmet meals.",
 				"",
-				"1. Craft a Nether Stove from Nether Bricks and Soul Fire to heat your Nether kitchen.",
+				"1. Craft a Nether Bricks Stove from Nether Bricks and Soul Fire to heat your Nether kitchen.",
 				"",
 				"2. Harvest Bullet Peppers and butcher Hoglins or Striders on your Cutting Board for Fried Hoglin Chops and spicy dishes."
 			]
@@ -389,7 +389,7 @@
 				{
 					id: "7A427EC12D853A4F"
 					type: "item"
-					item: "mynethersdelight:nether_stove"
+					item: "mynethersdelight:nether_bricks_stove"
 				}
 				{
 					id: "28178451241C014E"
@@ -420,18 +420,18 @@
 		{
 			id: "5FD6C827E51105CE"
 			title: "Tier 3: Nether Feasts \\& Strider Cuts"
-			subtitle: "Prepare Crimson Stroganoff, Striderloaf, and Stuffed Hoglin"
+			subtitle: "Prepare Crimson Stroganoff, Striderloaf, and Roast Stuffed Hoglin"
 			x: 8.8d
 			y: 2.4d
 			shape: "rsquare"
-			icon: "mynethersdelight:stuffed_hoglin"
+			icon: "mynethersdelight:roast_stuffed_hoglin"
 			dependencies: ["5BA649967C6FB604"]
 			description: [
 				"Master Nether gastronomy for endgame Food Diversity and lucrative Shipping Bin payouts.",
 				"",
 				"1. Cook Crimson Stroganoff and Cold Striderloaf for potent meal buffs.",
 				"",
-				"2. Assemble a Stuffed Hoglin feast block for your dining hall before heading into Tier 4 Cataclysm Citadels."
+				"2. Assemble a Roast Stuffed Hoglin feast block for your dining hall before heading into Tier 4 Cataclysm Citadels."
 			]
 			tasks: [
 				{
@@ -447,7 +447,7 @@
 				{
 					id: "6991086B66B81356"
 					type: "item"
-					item: "mynethersdelight:stuffed_hoglin"
+					item: "mynethersdelight:roast_stuffed_hoglin"
 				}
 			]
 			rewards: [
@@ -461,6 +461,65 @@
 					id: "5749CD2BEF11F5A0"
 					type: "xp"
 					xp: 260
+				}
+			]
+		}
+		{
+			id: "0CBA8D8FE46D7D53"
+			title: "Tier 4: End's Delight Kitchen"
+			subtitle: "Build an End Stove and cook Dragon, Shulker, and Chorus dishes"
+			x: 11.0d
+			y: 2.4d
+			shape: "rsquare"
+			icon: "ends_delight:end_stove"
+			dependencies: ["5FD6C827E51105CE"]
+			description: [
+				"Once Tier 4 opens the Nullscape End, End's Delight turns Chorus, Shulkers, and Ender Dragon cuts into endgame cuisine.",
+				"",
+				"1. Craft an End Stove (natively integrated with Hands-On Delight) and harvest Chorus Fruit, Shulker Meat, and Dragon cuts.",
+				"",
+				"2. Simmer Dragon Meat Stew, prepare Grilled Shulker, and brew Chorus Flower Tea or Dragon Breath Soda. All End's Delight entrees count toward Food Diversity and sell well in the Shipping Bin."
+			]
+			tasks: [
+				{
+					id: "3A639B0F88FC627C"
+					type: "gamestage"
+					stage: "tier_4_void_mastery"
+					title: "Requires Tier 4: Void \\& Mastery"
+					icon: "synota:nether_lord_trophy"
+				}
+				{
+					id: "2052D13E06BFE6E7"
+					type: "item"
+					item: "ends_delight:end_stove"
+				}
+				{
+					id: "364368DA2E85503D"
+					type: "item"
+					item: "ends_delight:dragon_meat_stew"
+				}
+				{
+					id: "360E0A4BB86665C8"
+					type: "item"
+					item: "ends_delight:grilled_shulker"
+				}
+				{
+					id: "514B7D9EB6FAFAD9"
+					type: "item"
+					item: "ends_delight:chorus_flower_tea"
+				}
+			]
+			rewards: [
+				{
+					id: "637899629F41965E"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 10
+				}
+				{
+					id: "575C8F55F39E990B"
+					type: "xp"
+					xp: 360
 				}
 			]
 		}

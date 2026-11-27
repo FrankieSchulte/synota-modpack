@@ -280,9 +280,8 @@ PlayerEvents.loggedIn(function (event) {
   if (!player.persistentData.getBoolean('synota_initialized')) {
     player.persistentData.putBoolean('synota_initialized', true)
     synotaGrantStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T0, true, true)
-    player.give('synota:guild_charter')
-    player.give('lightmanscurrency:wallet_leather')
-    player.give(Item.of('lightmanscurrency:coin_copper', 25))
+    // Wave 5 P0: Players spawn empty-handed (zero login advancement spam);
+    // Wallet & 50 starter Copper Coins are awarded upon claiming Tier 0 Quest 1.
     player.tell(Text.translate('synota.welcome.title').gold().bold())
     player.tell(Text.translate('synota.welcome.subtitle').gray())
     server.runCommandSilent('synota toast ' + player.username + ' info Frontier Guild Induction | Press N for Quests · K for Skill Tree')

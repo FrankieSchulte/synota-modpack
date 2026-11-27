@@ -18,7 +18,11 @@
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (4 Silver · Dodge Skill)"
+				"Slot: Dodge · Tier 1 Epic Fight skill.",
+				"",
+				"Roll in your movement direction to evade incoming swings and reposition out of danger.",
+				"",
+				"Best for: Any early melee or caster loadout that wants reliable, low-cost movement evasion."
 			]
 			tasks: [
 				{
@@ -54,7 +58,11 @@
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (8 Silver · Quick Sidestep)"
+				"Slot: Dodge · Tier 1 Epic Fight skill.",
+				"",
+				"Execute a fast, short-distance sidestep in your movement direction with snappier recovery than Roll.",
+				"",
+				"Best for: Aggressive duelists using daggers, swords, or katanas who want to stay right in strike range."
 			]
 			tasks: [
 				{
@@ -90,7 +98,11 @@
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (5 Silver · Active Blocking)"
+				"Slot: Guard · Tier 1 Epic Fight skill.",
+				"",
+				"Hold right-click in Combat Mode to block frontal melee attacks at the cost of stamina.",
+				"",
+				"Best for: Sword-and-board or greatsword fighters learning boss timings before upgrading to Parrying or Impact Guard."
 			]
 			tasks: [
 				{
@@ -126,7 +138,11 @@
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (15 Silver · Timed Deflection)"
+				"Slot: Guard · Tier 1 Epic Fight skill (upgrades Guard).",
+				"",
+				"Blocking right before impact negates stamina drain and deflects incoming ranged projectiles.",
+				"",
+				"Best for: Precision duelists using longswords, tachis, or katanas who want clean counter openings."
 			]
 			tasks: [
 				{
@@ -162,7 +178,11 @@
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (15 Silver · Dodge Stamina Refund)"
+				"Slot: Passive · Tier 1 Epic Fight skill.",
+				"",
+				"Refunds the stamina spent on a dodge when timed right before an enemy strike lands.",
+				"",
+				"Best for: Light-footwork builds pairing Roll, Step, Shadow Step, or Ender Step with high attack frequency."
 			]
 			tasks: [
 				{
@@ -198,7 +218,11 @@
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (30 Silver · Blade Mastery Passive)"
+				"Slot: Passive · Tier 1 Epic Fight skill.",
+				"",
+				"Grants bonus attack speed when wielding bladed weapons.",
+				"",
+				"Best for: Dedicated sword, longsword, tachi, uchigatana, and greatsword specialists."
 			]
 			tasks: [
 				{
@@ -234,7 +258,11 @@
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (45 Silver · Recover Stamina on Kill)"
+				"Slot: Passive · Tier 2 Epic Fight skill.",
+				"",
+				"Restores a percentage of your missing stamina immediately whenever you slay an enemy.",
+				"",
+				"Best for: Dungeon clearing and crowd control where chaining dodges and weapon arts drains stamina quickly."
 			]
 			tasks: [
 				{
@@ -270,7 +298,11 @@
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (50 Silver · Stun-Resist Defense)"
+				"Slot: Passive · Tier 2 Epic Fight skill.",
+				"",
+				"Consumes stamina to grant temporary stun resistance when struck mid-attack windup.",
+				"",
+				"Best for: Heavy two-handed weapons (greatswords, greataxes, hammers) so big swings finish uninterrupted."
 			]
 			tasks: [
 				{
@@ -306,7 +338,11 @@
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (75 Silver · High-Risk Melee Passive)"
+				"Slot: Passive · Tier 2 Epic Fight skill.",
+				"",
+				"Grants scaling bonus attack damage and attack speed for every 1% of your missing health.",
+				"",
+				"Best for: High-risk bruisers and lifesteal builds that fight comfortably below full health."
 			]
 			tasks: [
 				{
@@ -342,7 +378,11 @@
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (80 Silver · Heavy Bulwark Blocking)"
+				"Slot: Guard · Tier 2 Epic Fight skill (upgrades Guard).",
+				"",
+				"Heavy bulwark guard that reduces stamina drain and guard break while blocking explosions, fire, magic, and projectiles.",
+				"",
+				"Best for: Tank and frontline builds facing casters, Aether bosses, and explosive dungeon enemies."
 			]
 			tasks: [
 				{
@@ -378,7 +418,11 @@
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (1 Gold · Air Double-Jump)"
+				"Slot: Mover · Tier 2 Epic Fight skill.",
+				"",
+				"Grants extra mid-air jump charges for aerial mobility, gap closing, and dodging ground shockwaves.",
+				"",
+				"Best for: Aether island traversal, airborne boss fights, and Meteor Slam setups."
 			]
 			tasks: [
 				{
@@ -413,7 +457,11 @@
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (1 Gold · Stamina-to-Weapon Art Bridge)"
+				"Slot: Passive · Tier 2 Epic Fight skill (in-game name: Hyper Vitality).",
+				"",
+				"Allows you to spend stamina to trigger your weapon's innate skill even when its charge gauge is not full.",
+				"",
+				"Best for: Builds built around spamming powerful weapon arts with high stamina regeneration."
 			]
 			tasks: [
 				{
@@ -448,7 +496,11 @@
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (3 Gold · HP-for-Stamina Passive)"
+				"Slot: Passive · Tier 3 Epic Fight skill.",
+				"",
+				"Burns your health instead of stamina whenever your stamina bar runs dry so you can keep dodging or attacking.",
+				"",
+				"Best for: Sustain-heavy or lifesteal fighters who never want to be locked out of an emergency dodge."
 			]
 			tasks: [
 				{
@@ -484,7 +536,11 @@
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (3 Gold · Recovery Dodge Passive)"
+				"Slot: Passive · Tier 3 Epic Fight skill.",
+				"",
+				"Lets you animation-cancel attacks directly into a dodge, and dodge even while staggered or out of stamina.",
+				"",
+				"Best for: Heavy weapon users who need a reliable safety net against fast Nether and Cataclysm bosses."
 			]
 			tasks: [
 				{
@@ -520,7 +576,11 @@
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (4 Gold · Mobility Slam Mover)"
+				"Slot: Mover · Tier 3 Epic Fight skill.",
+				"",
+				"Charge energy to launch forward and upward toward your aim, cutting the next fall damage in half.",
+				"",
+				"Best for: Rapid battlefield repositioning, closing distance on ranged bosses, and vertical exploration."
 			]
 			tasks: [
 				{
@@ -556,7 +616,11 @@
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (5 Gold · On-Kill Weapon Charge)"
+				"Slot: Passive · Tier 3 Epic Fight skill.",
+				"",
+				"Refills your weapon skill charge whenever you finish off an enemy using an innate weapon skill.",
+				"",
+				"Best for: High-burst weapons with sweeping finishers that cleave through dungeon waves."
 			]
 			tasks: [
 				{
@@ -592,7 +656,11 @@
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (5 Gold · Guard Counter Skill)"
+				"Slot: Guard · Tier 3 Weapons of Miracles skill (upgrades Guard).",
+				"",
+				"Executing a well-timed Perfect Guard immediately triggers a fast, weapon-specific counter-slash.",
+				"",
+				"Best for: Aggressive counter-fighters who prefer turning boss combos into immediate punish windows."
 			]
 			tasks: [
 				{
@@ -628,7 +696,11 @@
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (6 Gold · Advanced Riposte Parry)"
+				"Slot: Guard · Tier 3 Weapons of Miracles skill.",
+				"",
+				"Enter a 2-second zero-stamina fortress stance that absorbs incoming hits, then retaliate with stored vengeance.",
+				"",
+				"Best for: Heavy duelists trading blows with multi-hit Cataclysm bosses like Ignis or Maledictus."
 			]
 			tasks: [
 				{
@@ -664,7 +736,11 @@
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (6 Gold · Advanced Phase Dodge)"
+				"Slot: Dodge · Tier 3 Weapons of Miracles skill.",
+				"",
+				"Phase through shadows at high speed with brief invulnerability frames during execution.",
+				"",
+				"Best for: Agile melee assassins and spellblades weaving through large area-of-effect attacks."
 			]
 			tasks: [
 				{
@@ -700,7 +776,11 @@
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (8 Gold · Master Combat Passive)"
+				"Slot: Passive · Tier 3 Weapons of Miracles skill.",
+				"",
+				"While above 80% health, gain +30% bonus damage dealt and 20% damage reduction.",
+				"",
+				"Best for: Disciplined dodgers, parriers, and ranged or absorption-shield builds that stay healthy."
 			]
 			tasks: [
 				{
@@ -736,7 +816,11 @@
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (20 Gold · Counter-Window Mastery)"
+				"Slot: Identity · Tier 4 Epic Fight skill.",
+				"",
+				"Blocking, parrying, and dodging builds Revelation stacks; at maximum stacks, unleash a heavy counter-strike.",
+				"",
+				"Best for: Defensive duelists who pair Parrying or Technician with deliberate, reactive boss fights."
 			]
 			tasks: [
 				{
@@ -772,7 +856,11 @@
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (20 Gold · Aerial Smash Art)"
+				"Slot: Identity / Mover · Tier 4 Epic Fight skill.",
+				"",
+				"Dive-slam from mid-air straight into the ground; greater fall height increases both impact damage and stamina cost.",
+				"",
+				"Best for: Aerial builds combining Phantom Ascent or Demolition Leap with heavy smash weapons."
 			]
 			tasks: [
 				{
@@ -808,7 +896,11 @@
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (25 Gold · Endgame Guard Art)"
+				"Slot: Guard · Tier 4 Weapons of Miracles skill.",
+				"",
+				"Provides a 360-degree omnidirectional guard with low progressive stamina drain; releasing after 5 blocked hits unleashes a shockwave.",
+				"",
+				"Best for: Frontline tanks anchoring co-op fights against Cataclysm Guardians and mob swarms."
 			]
 			tasks: [
 				{
@@ -844,7 +936,11 @@
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (25 Gold · Endgame Evasion Passive)"
+				"Slot: Dodge · Tier 4 Weapons of Miracles skill.",
+				"",
+				"Activates a reflexive 0.30-second window that automatically evades incoming strikes and chains continuous evasions.",
+				"",
+				"Best for: Reflex-driven fighters facing rapid multi-hit combos from Tier 4-5 bosses."
 			]
 			tasks: [
 				{
@@ -880,7 +976,11 @@
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (25 Gold · Void-Blink Dodge)"
+				"Slot: Dodge · Tier 4 Weapons of Miracles skill.",
+				"",
+				"Instant void-blink teleport away from danger with physical-attack immunity while phasing.",
+				"",
+				"Best for: Nullscape End and Cataclysm fights where clearing huge telegraphed slam zones fast matters most."
 			]
 			tasks: [
 				{
@@ -916,7 +1016,11 @@
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (30 Gold · High-Stakes Melee Art)"
+				"Slot: Passive (Torment) · Tier 4 Weapons of Miracles skill (in-game name: True Wrath).",
+				"",
+				"Overcharges Torment's wrath mode for relentless endgame melee output while hiding the normal skill gauge.",
+				"",
+				"Best for: Dedicated Torment greatsword and all-in berserker builds."
 			]
 			tasks: [
 				{
@@ -952,7 +1056,11 @@
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (30 Gold · Endgame Sustain Passive)"
+				"Slot: Passive · Tier 4 Weapons of Miracles skill (in-game name: Essence Extortion).",
+				"",
+				"Grants direct lifesteal, healing you for 20% of the melee damage you deal.",
+				"",
+				"Best for: Bruisers, Berserker/Forbidden Strength builds, and solo sustain during long Tier 4-5 boss marathons."
 			]
 			tasks: [
 				{
@@ -988,7 +1096,11 @@
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (30 Gold · Death-Ward Defensive Art)"
+				"Slot: Guard Replacement · Tier 4 Weapons of Miracles skill.",
+				"",
+				"Replaces active Guard with a passive barrier that summons protective souls every second (+1% damage reduction each on top of 20% base reduction) until struck.",
+				"",
+				"Best for: Casters, dual-wielders, and dodge-only players who never manually block and want passive mitigation."
 			]
 			tasks: [
 				{
@@ -1024,7 +1136,11 @@
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (1 Platinum · Archmage Combat Art)"
+				"Slot: Identity · Tier 5 Weapons of Miracles skill.",
+				"",
+				"Cleaves foes ahead and marks them Glowing for 7 seconds, empowering follow-up combos against marked targets.",
+				"",
+				"Best for: Fast combo-oriented melee builds focusing down high-health Tier 5 titans."
 			]
 			tasks: [
 				{
@@ -1059,7 +1175,11 @@
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (1 Platinum · Solar Combat Art)"
+				"Slot: Identity · Tier 5 Weapons of Miracles skill.",
+				"",
+				"Basic attacks open timed combo prompts; triggering your skill on cue unleashes explosive solar burst finishers.",
+				"",
+				"Best for: Rhythm-focused melee fighters who enjoy timed combo chains and burst damage."
 			]
 			tasks: [
 				{
@@ -1094,7 +1214,11 @@
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (2 Platinum · Apex Ascension Art)"
+				"Slot: Identity · Tier 5 Weapons of Miracles skill.",
+				"",
+				"Channel demonic possession in an area, inflicting Wither on nearby foes and empowering scythe and melee devastation.",
+				"",
+				"Best for: Endgame scythe, dark-magic hybrid, and aggressive area-damage builds."
 			]
 			tasks: [
 				{
@@ -1130,7 +1254,11 @@
 			icon: "epicfight:skillbook"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (2 Platinum · Apex Temporal Art)"
+				"Slot: Identity / Dodge · Tier 5 Weapons of Miracles skill.",
+				"",
+				"Anchor your current position and health; 5 seconds later, rewind back to that spot and recover half of all damage taken during the window.",
+				"",
+				"Best for: High-stakes Tier 5 boss phases, letting you commit aggressively and safely reset."
 			]
 			tasks: [
 				{

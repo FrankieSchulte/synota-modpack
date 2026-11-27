@@ -214,3 +214,108 @@ var t2MekToolsArmor = global.synotaCollectModItemIds('mekanismtools', function (
   return path.indexOf('steel_') === 0 && global.synotaIsArmorPath(path)
 })
 global.synotaRestrictArmorSoftLoot('synota/t2_mekanism_tools_armor', T2_STAGE, T2_DESC, t2MekToolsArmor)
+
+// 11. WAVE 5 — HEXEREI BROOMS, ARS ELEMENTAL, DEEP AETHER & AETHER REDUX (TIER 2)
+global.synotaRestrictItemsSoftLoot('synota/t2_hexerei_brooms', T2_STAGE, T2_DESC, [
+  'hexerei:mahogany_broom',
+  'hexerei:willow_broom',
+  'hexerei:witch_hazel_broom',
+])
+
+global.synotaRestrictItemsSoftLoot('synota/t2_ars_elemental_gear', T2_STAGE, T2_DESC, [
+  'ars_elemental:fire_focus',
+  'ars_elemental:water_focus',
+  'ars_elemental:air_focus',
+  'ars_elemental:earth_focus',
+  'ars_elemental:necrotic_focus',
+  'ars_elemental:fire_bangle',
+  'ars_elemental:water_bangle',
+  'ars_elemental:air_bangle',
+  'ars_elemental:earth_bangle',
+  'ars_elemental:anima_bangle',
+  'ars_elemental:summon_bangle',
+  'ars_elemental:caster_bag',
+  'ars_elemental:siren_charm',
+  'ars_elemental:firenando_charm',
+])
+
+global.synotaRestrictArmorSoftLoot('synota/t2_ars_elemental_armor', T2_STAGE, T2_DESC, [
+  'ars_elemental:fire_hat',
+  'ars_elemental:fire_robes',
+  'ars_elemental:fire_leggings',
+  'ars_elemental:fire_boots',
+  'ars_elemental:aqua_hat',
+  'ars_elemental:aqua_robes',
+  'ars_elemental:aqua_leggings',
+  'ars_elemental:aqua_boots',
+  'ars_elemental:air_hat',
+  'ars_elemental:air_robes',
+  'ars_elemental:air_leggings',
+  'ars_elemental:air_boots',
+  'ars_elemental:earth_hat',
+  'ars_elemental:earth_robes',
+  'ars_elemental:earth_leggings',
+  'ars_elemental:earth_boots',
+])
+
+global.synotaRestrictOre('synota/ore_deep_aether_skyjade', T2_STAGE, 'deep_aether:skyjade_ore', 'aether:holystone')
+global.synotaRestrictOre('synota/ore_aether_redux_veridium', T2_STAGE, 'aether_redux:veridium_ore', 'aether:holystone')
+
+global.synotaRestrictItemsSoftLoot('synota/t2_deep_aether_gear', T2_STAGE, T2_DESC, [
+  'deep_aether:combiner',
+  'deep_aether:aerwhale_saddle',
+  'deep_aether:slider_eye',
+  'deep_aether:sun_core',
+  'deep_aether:storm_sword',
+  'deep_aether:skyjade_sword',
+  'deep_aether:skyjade_pickaxe',
+  'deep_aether:skyjade_axe',
+  'deep_aether:skyjade_shovel',
+  'deep_aether:skyjade_hoe',
+  'deep_aether:skyjade_shield',
+  'deep_aether:skyjade_gloves',
+  'deep_aether:skyjade_ring',
+  'deep_aether:stratus_sword',
+  'deep_aether:stratus_pickaxe',
+  'deep_aether:stratus_axe',
+  'deep_aether:stratus_shovel',
+  'deep_aether:stratus_hoe',
+  'deep_aether:stratus_shield',
+  'deep_aether:stratus_gloves',
+  'deep_aether:stratus_ring',
+  'deep_aether:stormforged_gloves',
+])
+
+global.synotaRestrictArmorSoftLoot('synota/t2_deep_aether_armor', T2_STAGE, T2_DESC, [
+  'deep_aether:skyjade_helmet',
+  'deep_aether:skyjade_chestplate',
+  'deep_aether:skyjade_leggings',
+  'deep_aether:skyjade_boots',
+  'deep_aether:stratus_helmet',
+  'deep_aether:stratus_chestplate',
+  'deep_aether:stratus_leggings',
+  'deep_aether:stratus_boots',
+  'deep_aether:stormforged_helmet',
+  'deep_aether:stormforged_chestplate',
+  'deep_aether:stormforged_leggings',
+  'deep_aether:stormforged_boots',
+])
+
+global.synotaRestrictItemsSoftLoot('synota/t2_aether_redux_gear', T2_STAGE, T2_DESC, [
+  'aether_redux:veridium_sword',
+  'aether_redux:veridium_pickaxe',
+  'aether_redux:veridium_axe',
+  'aether_redux:veridium_shovel',
+  'aether_redux:veridium_hoe',
+  'aether_redux:veridium_dart_shooter',
+  'aether_redux:infused_veridium_sword',
+  'aether_redux:infused_veridium_pickaxe',
+  'aether_redux:infused_veridium_axe',
+  'aether_redux:infused_veridium_shovel',
+  'aether_redux:infused_veridium_hoe',
+  'aether_redux:infused_veridium_dart_shooter',
+  'aether_redux:subzero_crossbow',
+  'aether_redux:solar_emblem',
+  'aether_redux:vampire_amulet',
+  'aether_redux:sentry_ring',
+])

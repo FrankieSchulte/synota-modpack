@@ -242,6 +242,20 @@ synotaRestrictItemsSoftLoot('synota/t1_stations', T1, T1_LABEL, [
   'waystones:mossy_waystone',
   'waystones:sandy_waystone',
   'waystones:warp_stone',
+  'explorerscompass:explorerscompass',
+  'hexerei:mixing_cauldron',
+  'hexerei:book_of_shadows_altar',
+  'hexerei:pestle_and_mortar',
+  'hexerei:candle_dipper',
+  'hexerei:crystal_ball',
+  'hexerei:crow_flute',
+])
+
+synotaRestrictArmorSoftLoot('synota/t1_hexerei_armor', T1, T1_LABEL, [
+  'hexerei:witch_helmet',
+  'hexerei:witch_chestplate',
+  'hexerei:witch_boots',
+  'hexerei:mushroom_witch_hat',
 ])
 
 // 3. TIER 1 -> TIER 2 HARD GATES (tier_2_sky_and_steel)
