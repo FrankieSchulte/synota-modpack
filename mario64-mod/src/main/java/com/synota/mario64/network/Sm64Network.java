@@ -66,6 +66,21 @@ public final class Sm64Network {
                 PaintingSplashPacket::handle,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT)
         );
+        CHANNEL.registerMessage(
+                nextId++,
+                Sm64HealthPacket.class,
+                Sm64HealthPacket::encode,
+                Sm64HealthPacket::decode,
+                Sm64HealthPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT)
+        );
+        CHANNEL.registerMessage(
+                nextId++,
+                Sm64ActSelectPacket.class,
+                Sm64ActSelectPacket::encode,
+                Sm64ActSelectPacket::decode,
+                Sm64ActSelectPacket::handle
+        );
     }
 
     public static void sendToServer(Object packet) {

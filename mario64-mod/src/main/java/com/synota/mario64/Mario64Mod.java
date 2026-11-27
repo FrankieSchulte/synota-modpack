@@ -4,6 +4,7 @@ import com.synota.mario64.config.Mario64Config;
 import com.synota.mario64.network.Sm64Network;
 import com.synota.mario64.registry.ModBlocks;
 import com.synota.mario64.registry.ModEntities;
+import com.synota.mario64.registry.ModFluids;
 import com.synota.mario64.registry.ModItems;
 import com.synota.mario64.registry.ModSounds;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -22,6 +23,7 @@ public final class Mario64Mod {
     public Mario64Mod(FMLJavaModLoadingContext context) {
         IEventBus modBus = context.getModEventBus();
         ModSounds.register(modBus);
+        ModFluids.register(modBus);
         ModBlocks.register(modBus);
         ModItems.register(modBus);
         ModEntities.register(modBus);

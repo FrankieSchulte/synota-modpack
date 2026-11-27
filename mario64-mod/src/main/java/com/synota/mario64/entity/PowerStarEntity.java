@@ -134,23 +134,27 @@ public class PowerStarEntity extends Entity {
                 26, 0.6, 0.6, 0.6, 0.12
         );
 
-        // Trigger the classic N64 "COURSE CLEAR! YOU GOT A STAR!" HUD Banner + sync!
+        // Trigger authentic Star Dance + Banner for collector AND broadcast server-wide shared Star count!
         Sm64Network.sendToPlayer(player, new StarCollectedPacket(title, isNew, stars));
-        Sm64Warper.syncHudToPlayer(player, level);
+        Sm64Warper.syncHudToAll(level);
 
         if (isNew) {
-            player.sendSystemMessage(
-                    Component.literal("★ COURSE CLEAR! You got a Power Star: ")
-                            .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
-                            .append(Component.literal(title).withStyle(ChatFormatting.YELLOW))
-                            .append(Component.literal(" (" + stars.size() + "/" + Sm64Stars.TOTAL_STARS + ")")
-                                    .withStyle(ChatFormatting.WHITE))
-            );
-            if (stars.size() == Sm64Stars.TOTAL_STARS) {
-                player.sendSystemMessage(
-                        Component.literal("★ CONGRATULATIONS! You collected ALL 6 Power Stars of the Mushroom Kingdom! ★")
-                                .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
-                );
+            Component announcement = Component.literal("★ " + player.getGameProfile().getName() + " got a Power Star: ")
+                    .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
+                    .append(Component.literal(title).withStyle(ChatFormatting.YELLOW))
+                    .append(Component.literal(" (Server Stars: ★ × " + stars.size() + "/" + Sm64Stars.TOTAL_STARS + ")")
+                            .withStyle(ChatFormatting.WHITE));
+            if (level.getServer() != null) {
+                for (ServerPlayer sp : level.getServer().getPlayerList().getPlayers()) {
+                    sp.sendSystemMessage(announcement);
+                }
+            }
+            if (stars.size() == Sm64Stars.TOTAL_STARS && level.getServer() != null) {
+                Component allMsg = Component.literal("★ CONGRATULATIONS! The server collected ALL " + Sm64Stars.TOTAL_STARS + " Power Stars! ★")
+                        .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD);
+                for (ServerPlayer sp : level.getServer().getPlayerList().getPlayers()) {
+                    sp.sendSystemMessage(allMsg);
+                }
             }
         }
     }

@@ -1,38 +1,141 @@
 package com.synota.mario64.client;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.synota.mario64.Mario64Mod;
+import com.synota.mario64.client.sm64.Sm64CutsceneController;
+import com.synota.mario64.client.sm64.Sm64RomTextureLoader;
+import com.synota.mario64.compat.Retro64Bridge;
 import com.synota.mario64.config.Mario64Config;
 import com.synota.mario64.dimension.Sm64Dimension;
-import com.synota.mario64.dimension.Sm64Stars;
+import com.synota.mario64.entity.LaunchCannonEntity;
 import com.synota.mario64.network.Sm64TransitionPacket;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
+import net.minecraftforge.client.event.RenderGuiOverlayEvent;
 import net.minecraftforge.client.gui.overlay.ForgeGui;
 import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
+import java.util.List;
+
 /**
- * Minimal N64 HUD rendered cleanly in the TOP-RIGHT (zero overlap with synota_core's top-left Tier Crest!),
- * ONLY while inside mario64_dimension:mushroom_kingdom, plus the "COURSE CLEAR! YOU GOT A STAR!" banner
- * and SM64 Liquid Painting / Pipe Screen-Wipe transition overlay.
+ * Authentic 1996 Super Mario 64 HUD, Fixed 4-Heart/8-Wedge Health Bar + Power Meter,
+ * Signpost Dialog Box, Peach's Letter Opening Intro, Cannon Reticle & Iris Wipe Transitions!
+ *
+ * Also cancels Mantle's / vanilla's 10-heart PLAYER_HEALTH overlay & Retro64's raw heart overlay
+ * inside mario64_dimension:mushroom_kingdom so the trailing 6 phantom red hearts NEVER appear!
  */
-@Mod.EventBusSubscriber(modid = Mario64Mod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class Sm64HudOverlay {
+    private static final ResourceLocation VANILLA_ICONS =
+            ResourceLocation.fromNamespaceAndPath("minecraft", "textures/gui/icons.png");
+    private static final ResourceLocation RETRO64_HEART_OVERLAY_ID =
+            ResourceLocation.fromNamespaceAndPath("retro64", "sm64_heart_overlay");
+
     private Sm64HudOverlay() {}
 
-    @SubscribeEvent
-    public static void onRegisterOverlays(RegisterGuiOverlaysEvent event) {
-        event.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "sm64_hud", Sm64HudOverlay::renderHud);
-        event.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "sm64_course_clear", Sm64HudOverlay::renderCourseClearBanner);
-        event.registerAbove(VanillaGuiOverlay.CROSSHAIR.id(), "sm64_transition", Sm64HudOverlay::renderTransition);
+    @Mod.EventBusSubscriber(modid = Mario64Mod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+    public static final class ModBusRegistration {
+        @SubscribeEvent
+        public static void onRegisterOverlays(RegisterGuiOverlaysEvent event) {
+            event.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "sm64_health", Sm64HudOverlay::renderSm64HealthBar);
+            event.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "sm64_hud", Sm64HudOverlay::renderAuthenticSm64Hud);
+            event.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "sm64_dialog", Sm64HudOverlay::renderDialogAndIntro);
+            event.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "sm64_course_clear", Sm64HudOverlay::renderCourseClearBanner);
+            event.registerAbove(VanillaGuiOverlay.CROSSHAIR.id(), "sm64_transition", Sm64HudOverlay::renderTransition);
+        }
     }
 
-    private static void renderHud(ForgeGui gui, GuiGraphics gg, float partialTick, int screenW, int screenH) {
+    @Mod.EventBusSubscriber(modid = Mario64Mod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
+    public static final class OverlaySuppression {
+        /**
+         * Runs at HIGHEST priority BEFORE Mantle's ExtraHeartRenderHandler & Retro64's SMC64HeartOverlay!
+         * Eliminates the broken 6 trailing red hearts bug cleanly inside mario64_dimension:mushroom_kingdom.
+         */
+        @SubscribeEvent(priority = EventPriority.HIGHEST)
+        public static void onRenderGuiOverlayPre(RenderGuiOverlayEvent.Pre event) {
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.level == null || mc.player == null || !Sm64Dimension.isMushroomKingdom(mc.level)) {
+                return;
+            }
+            ResourceLocation id = event.getOverlay().id();
+            if (id.equals(VanillaGuiOverlay.PLAYER_HEALTH.id())
+                    || id.equals(RETRO64_HEART_OVERLAY_ID)
+                    || id.equals(VanillaGuiOverlay.ARMOR_LEVEL.id())) {
+                event.setCanceled(true);
+            }
+            // Also hide vanilla crosshair while aiming inside a Launch Cannon (we draw the authentic N64 cannon circle!)
+            if (id.equals(VanillaGuiOverlay.CROSSHAIR.id())
+                    && (mc.player.getVehicle() instanceof LaunchCannonEntity || Sm64CutsceneController.isIntroActive())) {
+                event.setCanceled(true);
+            }
+        }
+    }
+
+    /**
+     * Renders an exact 4-heart (= 8 half-hearts = SM64's 8 health wedges from 2176 max / <256 fatal)
+     * Minecraft heart bar directly above the hotbar — ZERO trailing phantom red hearts! — PLUS the
+     * iconic 1996 SM64 8-wedge Power Meter sliding down at top-center whenever damaged or swimming!
+     */
+    private static void renderSm64HealthBar(ForgeGui gui, GuiGraphics gg, float partialTick, int screenW, int screenH) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.options.hideGui || mc.player == null || mc.level == null || !Sm64Dimension.isMushroomKingdom(mc.level)) {
+            return;
+        }
+        if (mc.player.isCreative() || mc.player.isSpectator()) {
+            return;
+        }
+
+        int wedges = Retro64Bridge.getMarioHealthWedges(); // 0..8 directly from SM64's 2176 (0x0880) HP!
+        int barX = screenW / 2 - 91;
+        int barY = screenH - 39;
+
+        // Draw EXACTLY 4 crisp Minecraft hearts (= 8 half-hearts = 8 SM64 hits, zero extra hearts!)
+        RenderSystem.enableBlend();
+        for (int h = 0; h < 4; h++) {
+            int hx = barX + h * 8;
+            // Empty heart container
+            gg.blit(VANILLA_ICONS, hx, barY, 16, 0, 9, 9);
+            int rem = wedges - h * 2;
+            if (rem >= 2) {
+                gg.blit(VANILLA_ICONS, hx, barY, 52, 0, 9, 9); // Full red heart
+            } else if (rem == 1) {
+                gg.blit(VANILLA_ICONS, hx, barY, 61, 0, 9, 9); // Half red heart
+            }
+        }
+
+        // Authentic 1996 SM64 Circular Power Meter (slides into top-center whenever damaged or swimming!)
+        boolean showMeter = (wedges < 8) || mc.player.isInWater();
+        if (showMeter) {
+            ResourceLocation pmLeft = Sm64RomTextureLoader.getPowerMeterLeft();
+            ResourceLocation pmRight = Sm64RomTextureLoader.getPowerMeterRight();
+            if (pmLeft != null && pmRight != null) {
+                int pmX = screenW / 2 - 24;
+                int pmY = 8;
+                gg.blit(pmLeft, pmX, pmY, 0, 0, 24, 48, 24, 48);
+                gg.blit(pmRight, pmX + 24, pmY, 0, 0, 24, 48, 24, 48);
+                ResourceLocation segTex = Sm64RomTextureLoader.getPowerMeterSegment(wedges);
+                if (segTex != null) {
+                    gg.blit(segTex, pmX + 12, pmY + 12, 0, 0, 24, 24, 24, 24);
+                }
+            }
+        }
+    }
+
+    /**
+     * Authentic 1996 Super Mario 64 Top HUD!
+     * Uses the real 16x16 RGBA16 segment2 sprites extracted from baserom.us.z64:
+     *  - Top-center-left: [Coin] × NN  (and ♦ X/8 when collecting Red Coins in Course 1)
+     *  - Top-right:       [Star] × NN  (server-wide shared Star total, matching actual SM64!)
+     *  - Launch Cannon:   Classic 1996 N64 circular Cannon Aiming Crosshair!
+     */
+    private static void renderAuthenticSm64Hud(ForgeGui gui, GuiGraphics gg, float partialTick, int screenW, int screenH) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.options.hideGui || mc.player == null || mc.level == null) {
             return;
@@ -40,59 +143,153 @@ public final class Sm64HudOverlay {
         if (!Sm64Dimension.isMushroomKingdom(mc.level) || !Mario64Config.COMMON.showN64HudInDimension.get()) {
             return;
         }
-
-        Font font = mc.font;
-        long now = System.currentTimeMillis();
-
-        // Compact N64 top-right counter pill (never overlaps synota_core's top-left HUD!)
-        String starsText = "★ " + ClientSm64State.getStarCount() + "/" + Sm64Stars.TOTAL_STARS;
-        String coinsText = "● " + ClientSm64State.getCourseCoins();
-        String redText = ClientSm64State.isInCourseOne() ? ("♦ " + ClientSm64State.getRedCoins() + "/8") : "";
-        String zoneText = ClientSm64State.getZoneName();
-
-        int rowW = font.width(starsText) + 12 + font.width(coinsText) + (redText.isEmpty() ? 0 : 12 + font.width(redText));
-        int panelW = Math.max(rowW + 18, font.width(zoneText) + 18);
-        int panelH = 34;
-        int x = screenW - panelW - 10;
-        int y = 10;
-
-        // Crisp N64 retro dark royal-navy translucent card with gold border
-        gg.fill(x, y, x + panelW, y + panelH, 0xB810182E);
-        gg.fill(x, y, x + panelW, y + 1, 0xFFF2C94C);
-        gg.fill(x, y + panelH - 1, x + panelW, y + panelH, 0xFF9C721A);
-        gg.fill(x, y, x + 1, y + panelH, 0xFFD4A024);
-        gg.fill(x + panelW - 1, y, x + panelW, y + panelH, 0xFFD4A024);
-
-        // Top row: Stars, Coins, (Red Coins in Course 1)
-        int tx = x + 9;
-        int ty = y + 6;
-        gg.drawString(font, starsText, tx, ty, 0xFFFFD84D, true);
-        tx += font.width(starsText) + 12;
-        gg.drawString(font, coinsText, tx, ty, 0xFFFFE066, true);
-        if (!redText.isEmpty()) {
-            tx += font.width(coinsText) + 12;
-            gg.drawString(font, redText, tx, ty, 0xFFFF5A5F, true);
+        if (Sm64CutsceneController.isIntroActive()) {
+            return;
         }
 
-        // Bottom subtle zone label
-        gg.drawString(font, zoneText, x + 9, y + 20, 0xFFBDD4F5, true);
+        Font font = mc.font;
+        int topY = 12;
 
-        // Active SM64 Move Combo indicator pill directly below the top-right card!
-        String moveLabel = ClientSm64State.getActiveMoveLabel(now);
-        if (!moveLabel.isEmpty()) {
-            float prog = ClientSm64State.getActiveMoveProgress(now);
-            float alpha = prog < 0.72f ? 1.0f : Mth.clamp(1.0f - (prog - 0.72f) / 0.28f, 0.0f, 1.0f);
-            int a = (int) (alpha * 255.0f) << 24;
-            int bgA = (int) (alpha * 195.0f) << 24;
+        // 1. Classic SM64 Coin Counter (top-center-right, cleanly clear of top-left Tier Crest!)
+        int coinVal = ClientSm64State.getCourseCoins();
+        int starVal = ClientSm64State.getStarCount();
 
-            int mw = font.width(moveLabel) + 16;
-            int mx = screenW - mw - 10;
-            int my = y + panelH + 6 - Math.round((1.0f - Math.min(1.0f, prog * 6.0f)) * 4.0f);
-            int accent = ClientSm64State.getActiveMoveColor() & 0x00FFFFFF;
+        int starBlockX = screenW - 76;
+        int coinBlockX = screenW - 156;
+        drawSm64Counter(gg, font, "coin", coinVal, coinBlockX, topY, 0xFFFFE066);
+        drawSm64Counter(gg, font, "star", starVal, starBlockX, topY, 0xFFFFD84D);
 
-            gg.fill(mx, my, mx + mw, my + 16, bgA | 0x00131C32);
-            gg.fill(mx, my, mx + 3, my + 16, a | accent);
-            gg.drawString(font, moveLabel, mx + 9, my + 4, a | accent, true);
+        // Red coin progress pill cleanly below coins only when at least 1 Red Coin collected in Course 1
+        if (ClientSm64State.isInCourseOne() && ClientSm64State.getRedCoins() > 0) {
+            String redLabel = "♦ " + ClientSm64State.getRedCoins() + " / 8";
+            gg.drawString(font, redLabel, coinBlockX + 4, topY + 20, 0xFFFF4D4F, true);
+        }
+
+        // Subtle wooden signpost interact hint when standing right beside a 1996 signpost
+        if (!Sm64CutsceneController.isDialogOpen() && Retro64Bridge.isNearSignpost()) {
+            String hint = "[Right-Click] Read Signpost";
+            int hw = font.width(hint) + 14;
+            int hx = screenW / 2 - hw / 2;
+            int hy = screenH - 66;
+            gg.fill(hx, hy, hx + hw, hy + 15, 0xA8000000);
+            gg.drawCenteredString(font, hint, screenW / 2, hy + 3, 0xFFFFFFFF);
+        }
+
+        // Tree-top balance hint when climbing a bubbly tree!
+        if (Retro64Bridge.isClimbingTree()) {
+            String hint = Retro64Bridge.isAtTreeTop()
+                    ? "Tree Top! Press [Space] to Backflip off!"
+                    : "Climbing Tree • [W/S] Climb • [A/D] Spin • [Space] Jump Off";
+            int hw = font.width(hint) + 14;
+            int hx = screenW / 2 - hw / 2;
+            int hy = screenH - 66;
+            gg.fill(hx, hy, hx + hw, hy + 15, 0xA8000000);
+            gg.drawCenteredString(font, hint, screenW / 2, hy + 3, 0xFFFFE14D);
+        }
+
+        // Authentic 1996 SM64 Cannon Aiming Reticle when riding a Launch Cannon!
+        if (mc.player.getVehicle() instanceof LaunchCannonEntity) {
+            int cx = screenW / 2;
+            int cy = screenH / 2;
+            int col = 0xE8FFFFFF;
+            // Crosshair lines + outer octagon/ring approximation
+            gg.fill(cx - 26, cy - 1, cx - 8, cy + 1, col);
+            gg.fill(cx + 8, cy - 1, cx + 26, cy + 1, col);
+            gg.fill(cx - 1, cy - 26, cx + 1, cy - 8, col);
+            gg.fill(cx - 1, cy + 8, cx + 1, cy + 26, col);
+            // Circle ring (24px radius)
+            for (int a = 0; a < 36; a++) {
+                double rad = (Math.PI * 2.0 * a) / 36.0;
+                int px = cx + (int) Math.round(Math.cos(rad) * 20.0);
+                int py = cy + (int) Math.round(Math.sin(rad) * 20.0);
+                gg.fill(px - 1, py - 1, px + 1, py + 1, col);
+            }
+            gg.drawCenteredString(font, "Press [SPACE] to FIRE!", cx, cy + 36, 0xFFFFE14D);
+        }
+    }
+
+    /** Draws an authentic 1996 SM64 counter (`[icon] × 00`) using real ROM segment2 16x16 sprites! */
+    private static void drawSm64Counter(GuiGraphics gg, Font font, String iconKey, int value, int x, int y, int fallbackColor) {
+        ResourceLocation iconTex = Sm64RomTextureLoader.getHudSprite(iconKey);
+        ResourceLocation mulTex = Sm64RomTextureLoader.getHudSprite("multiply");
+        if (iconTex != null && mulTex != null) {
+            RenderSystem.enableBlend();
+            gg.blit(iconTex, x, y, 0, 0, 16, 16, 16, 16);
+            gg.blit(mulTex, x + 16, y + 1, 0, 0, 14, 14, 14, 14);
+            String numStr = String.valueOf(Math.max(0, value));
+            int dx = x + 31;
+            for (int i = 0; i < numStr.length(); i++) {
+                ResourceLocation digitTex = Sm64RomTextureLoader.getHudSprite(String.valueOf(numStr.charAt(i)));
+                if (digitTex != null) {
+                    gg.blit(digitTex, dx, y, 0, 0, 15, 16, 15, 16);
+                } else {
+                    gg.drawString(font, String.valueOf(numStr.charAt(i)), dx + 2, y + 4, fallbackColor, true);
+                }
+                dx += 13;
+            }
+        } else {
+            String sym = "star".equals(iconKey) ? "★" : "●";
+            gg.drawString(font, sym + " × " + value, x, y + 4, fallbackColor, true);
+        }
+    }
+
+    /** Renders the authentic 1996 SM64 Wooden Signpost Dialog Box AND Opening Peach's Letter Cutscene! */
+    private static void renderDialogAndIntro(ForgeGui gui, GuiGraphics gg, float partialTick, int screenW, int screenH) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.options.hideGui || mc.player == null || !Sm64Dimension.isMushroomKingdom(mc.level)) {
+            return;
+        }
+        Font font = mc.font;
+
+        // 1. Opening Peach's Letter + Lakitu Intro Cutscene
+        if (Sm64CutsceneController.isIntroActive()) {
+            long elapsed = Sm64CutsceneController.getIntroElapsedMs();
+            if (Sm64CutsceneController.isShowingPeachLetter()) {
+                // Classic cream/pink bordered Princess Peach letter card!
+                int cw = Math.min(300, screenW - 40);
+                int ch = 132;
+                int cx = screenW / 2;
+                int bx = cx - cw / 2;
+                int by = screenH / 2 - ch / 2;
+
+                gg.fill(0, 0, screenW, screenH, 0xCC060914);
+                gg.fill(bx - 4, by - 4, bx + cw + 4, by + ch + 4, 0xFFF472B6);
+                gg.fill(bx, by, bx + cw, by + ch, 0xFFFFF8E7);
+
+                gg.drawCenteredString(font, "Dear Mario:", cx, by + 16, 0xFF9D174D);
+                gg.drawCenteredString(font, "Please come to the castle.", cx, by + 36, 0xFF374151);
+                gg.drawCenteredString(font, "I've baked a cake for you.", cx, by + 50, 0xFF374151);
+                gg.drawCenteredString(font, "Yours truly--", cx, by + 72, 0xFF6B7280);
+                gg.drawCenteredString(font, "Princess Toadstool, Peach", cx, by + 88, 0xFFDB2777);
+                gg.drawCenteredString(font, "[Space / Esc] Skip Intro", cx, by + ch + 12, 0xFFE5E7EB);
+            } else {
+                // Lakitu cinematic letterbox bars as Lakitu swoops over Peach's Castle Courtyard!
+                int barH = Math.max(24, screenH / 10);
+                gg.fill(0, 0, screenW, barH, 0xFF000000);
+                gg.fill(0, screenH - barH, screenW, screenH, 0xFF000000);
+                if (elapsed < 6800L) {
+                    gg.drawCenteredString(font, "Lakitu Bros. Camera • Peach's Castle Grounds", screenW / 2, screenH - barH + 8, 0xFFFFE14D);
+                }
+            }
+            return;
+        }
+
+        // 2. Authentic 1996 SM64 Translucent Black Signpost Dialog Box!
+        if (Sm64CutsceneController.isDialogOpen()) {
+            List<String> lines = Sm64CutsceneController.getCurrentDialogPageLines();
+            int bw = 248;
+            int bh = 74;
+            int bx = screenW / 2 - bw / 2;
+            int by = 34;
+
+            gg.fill(bx, by, bx + bw, by + bh, 0xC4000000);
+            int ly = by + 11;
+            for (String line : lines) {
+                gg.drawString(font, line, bx + 14, ly, 0xFFFFFFFF, true);
+                ly += 12;
+            }
+            String prompt = Sm64CutsceneController.hasMoreDialogPages() ? "▼ [Space / Click] More" : "■ [Space / Click] Close";
+            gg.drawString(font, prompt, bx + bw - font.width(prompt) - 10, by + bh - 12, 0xFFFFE14D, true);
         }
     }
 
@@ -107,38 +304,34 @@ public final class Sm64HudOverlay {
         }
 
         float p = ClientSm64State.getStarBannerProgress(now);
-        float fadeIn = Mth.clamp(p / 0.12f, 0.0f, 1.0f);
-        float fadeOut = Mth.clamp((1.0f - p) / 0.18f, 0.0f, 1.0f);
+        float fadeIn = Mth.clamp(p / 0.10f, 0.0f, 1.0f);
+        float fadeOut = Mth.clamp((1.0f - p) / 0.16f, 0.0f, 1.0f);
         float alpha = Math.min(fadeIn, fadeOut);
         if (alpha <= 0.02f) {
             return;
         }
 
         Font font = mc.font;
-        String header = ClientSm64State.isStarBannerNew()
-                ? "★ COURSE CLEAR! YOU GOT A STAR! ★"
-                : "★ POWER STAR REVISITED! (+5 COINS) ★";
-        String sub = ClientSm64State.getStarBannerTitle();
+        String header = "YOU GOT A STAR!";
+        String sub = ClientSm64State.getStarBannerTitle().toUpperCase();
+        String total = "SERVER STARS: ★ × " + ClientSm64State.getStarCount();
 
-        int bw = Math.max(font.width(header), font.width(sub)) + 36;
-        int bh = 42;
+        int bw = Math.max(Math.max(font.width(header), font.width(sub)), font.width(total)) + 40;
+        int bh = 54;
         int cx = screenW / 2;
         int bx = cx - bw / 2;
-        int by = 48 - Math.round((1.0f - fadeIn) * 14.0f);
+        int by = screenH / 2 - 78;
 
-        int bgAlpha = (int) (alpha * 215.0f) << 24;
+        int bgAlpha = (int) (alpha * 205.0f) << 24;
         int fgAlpha = (int) (alpha * 255.0f) << 24;
 
-        gg.fill(bx, by, bx + bw, by + bh, bgAlpha | 0x00121933);
-        gg.fill(bx, by, bx + bw, by + 2, fgAlpha | 0x00FFD93D);
-        gg.fill(bx, by + bh - 2, bx + bw, by + bh, fgAlpha | 0x00F2A900);
-        gg.fill(bx, by, bx + 2, by + bh, fgAlpha | 0x00FFD93D);
-        gg.fill(bx + bw - 2, by, bx + bw, by + bh, fgAlpha | 0x00FFD93D);
-
+        gg.fill(bx, by, bx + bw, by + bh, bgAlpha | 0x00000000);
         gg.drawCenteredString(font, header, cx, by + 9, fgAlpha | 0x00FFE14D);
-        gg.drawCenteredString(font, sub, cx, by + 24, fgAlpha | 0x00FFFFFF);
+        gg.drawCenteredString(font, sub, cx, by + 23, fgAlpha | 0x00FFFFFF);
+        gg.drawCenteredString(font, total, cx, by + 38, fgAlpha | 0x00FFD84D);
     }
 
+    /** Authentic 1996 SM64 Transitions: White Painting Fade & Classic Circular/Star Iris Wipe! */
     private static void renderTransition(ForgeGui gui, GuiGraphics gg, float partialTick, int screenW, int screenH) {
         long now = System.currentTimeMillis();
         if (!ClientSm64State.isTransitionActive(now)) {
@@ -146,47 +339,41 @@ public final class Sm64HudOverlay {
         }
 
         float p = ClientSm64State.getTransitionProgress(now);
-        // Quick bright peak in the first 35%, then crisp open reveal!
-        float intensity = p < 0.32f
-                ? Mth.sin((p / 0.32f) * (Mth.PI * 0.5f))
-                : Mth.clamp(1.0f - ((p - 0.32f) / 0.68f), 0.0f, 1.0f);
+        float intensity = p < 0.34f
+                ? Mth.sin((p / 0.34f) * (Mth.PI * 0.5f))
+                : Mth.clamp(1.0f - ((p - 0.34f) / 0.66f), 0.0f, 1.0f);
 
         byte type = ClientSm64State.getTransitionType();
         if (type == Sm64TransitionPacket.PAINTING_SPLASH) {
-            // Iconic aquatic blue-white rippling SM64 Painting Splash screen wipe!
-            int veilAlpha = (int) (intensity * 225.0f) << 24;
-            gg.fill(0, 0, screenW, screenH, veilAlpha | 0x004DA6FF);
-
-            // Animated horizontal liquid shimmer bands
-            int waveAlpha = (int) (intensity * 130.0f) << 24;
-            for (int row = 0; row < screenH; row += 10) {
-                int shift = (int) (Math.sin(row * 0.08 + p * 18.0) * 18.0);
-                int y2 = Math.min(screenH, row + 4);
-                gg.fill(Math.max(0, shift), row, Math.min(screenW, screenW + shift), y2, waveAlpha | 0x00D8F3FF);
-            }
-        } else if (type == Sm64TransitionPacket.PIPE_CIRCLE) {
-            // Classic N64 circular iris wipe (4 crisp closing shutters around center!)
-            float radiusFrac = 1.0f - intensity * 0.96f;
-            int holeW = Math.round(screenW * radiusFrac * 0.5f);
-            int holeH = Math.round(screenH * radiusFrac * 0.5f);
+            // Real 1996 SM64 Painting entry fades purely to bright white!
+            int whiteAlpha = (int) (intensity * 250.0f) << 24;
+            gg.fill(0, 0, screenW, screenH, whiteAlpha | 0x00FFFFFF);
+        } else if (type == Sm64TransitionPacket.PIPE_CIRCLE || type == Sm64TransitionPacket.DOOR_FADE) {
+            // Classic N64 circular iris wipe closing cleanly to center!
+            float maxR = (float) Math.hypot(screenW * 0.5f, screenH * 0.5f);
+            float holeR = maxR * (1.0f - intensity * 0.99f);
             int cx = screenW / 2;
             int cy = screenH / 2;
-            int black = 0xF2050812;
-            gg.fill(0, 0, screenW, Math.max(0, cy - holeH), black);
-            gg.fill(0, Math.min(screenH, cy + holeH), screenW, screenH, black);
-            gg.fill(0, Math.max(0, cy - holeH), Math.max(0, cx - holeW), Math.min(screenH, cy + holeH), black);
-            gg.fill(Math.min(screenW, cx + holeW), Math.max(0, cy - holeH), screenW, Math.min(screenH, cy + holeH), black);
-        } else {
-            // Warm golden-black castle door transition
-            int fadeAlpha = (int) (intensity * 235.0f) << 24;
-            gg.fill(0, 0, screenW, screenH, fadeAlpha | 0x000A0D18);
-        }
-
-        String sub = ClientSm64State.getTransitionSubtitle();
-        if (!sub.isEmpty() && intensity > 0.2f) {
-            Minecraft mc = Minecraft.getInstance();
-            int textAlpha = (int) (Math.min(1.0f, intensity * 1.4f) * 255.0f) << 24;
-            gg.drawCenteredString(mc.font, "★ " + sub + " ★", screenW / 2, screenH / 2 - 4, textAlpha | 0x00FFE14D);
+            int black = 0xFF000000;
+            // Scanline iris circle mask (crisp circular aperture!)
+            int step = 2;
+            for (int y = 0; y < screenH; y += step) {
+                float dy = (y + 1) - cy;
+                float rem = holeR * holeR - dy * dy;
+                if (rem <= 0.0f) {
+                    gg.fill(0, y, screenW, Math.min(screenH, y + step), black);
+                } else {
+                    int dx = (int) Math.sqrt(rem);
+                    int left = Math.max(0, cx - dx);
+                    int right = Math.min(screenW, cx + dx);
+                    if (left > 0) {
+                        gg.fill(0, y, left, Math.min(screenH, y + step), black);
+                    }
+                    if (right < screenW) {
+                        gg.fill(right, y, screenW, Math.min(screenH, y + step), black);
+                    }
+                }
+            }
         }
     }
 }

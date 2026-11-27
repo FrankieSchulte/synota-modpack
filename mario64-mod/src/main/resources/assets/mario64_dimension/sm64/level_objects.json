@@ -1,0 +1,605 @@
+{
+  "castle_grounds": {
+    "trees": [
+      [
+        -12.118,
+        6.464,
+        17.1
+      ],
+      [
+        -56.545,
+        4.255,
+        31.436
+      ],
+      [
+        -46.082,
+        3.182,
+        29.282
+      ],
+      [
+        -23.327,
+        3.982,
+        23.873
+      ],
+      [
+        -17.273,
+        3.645,
+        26.073
+      ],
+      [
+        58.173,
+        4.491,
+        -15.273
+      ],
+      [
+        6.973,
+        4.527,
+        23.618
+      ],
+      [
+        13.418,
+        1.718,
+        29.818
+      ],
+      [
+        28.664,
+        1.873,
+        4.264
+      ],
+      [
+        56.164,
+        1.991,
+        1.518
+      ],
+      [
+        -59.182,
+        2.364,
+        12.827
+      ],
+      [
+        49.609,
+        4.8,
+        -29.627
+      ],
+      [
+        53.345,
+        6.345,
+        -40.482
+      ],
+      [
+        58.255,
+        7.9,
+        -48.309
+      ],
+      [
+        -42.827,
+        3.109,
+        3.936
+      ],
+      [
+        10.291,
+        3.318,
+        17.973
+      ],
+      [
+        -50.055,
+        3.309,
+        -6.009
+      ],
+      [
+        -56.991,
+        3.655,
+        -19.5
+      ],
+      [
+        -50.909,
+        4.0,
+        -23.882
+      ],
+      [
+        17.445,
+        2.436,
+        10.518
+      ],
+      [
+        -54.155,
+        4.7,
+        -31.336
+      ],
+      [
+        -18.373,
+        5.755,
+        13.345
+      ],
+      [
+        -0.991,
+        5.573,
+        27.345
+      ],
+      [
+        52.491,
+        3.755,
+        -10.127
+      ],
+      [
+        54.127,
+        4.782,
+        -25.873
+      ],
+      [
+        -47.309,
+        2.691,
+        7.373
+      ]
+    ],
+    "signposts": [
+      {
+        "x": 48.073,
+        "y": 6.564,
+        "z": -7.273,
+        "yaw": 262.0,
+        "dialogId": "DIALOG_050",
+        "lines": [
+          "Hold [Z] to crouch and",
+          "slide down a slope.",
+          "Or press [Z] while in the",
+          "air to Pound the Ground!",
+          "If you stop, crouch, then",
+          "jump, you'll do a",
+          "Backward Somersault!",
+          "Got that?",
+          "There's more. Crouch and",
+          "then jump to do a",
+          "Long Jump! Or crouch and",
+          "walk to...never mind."
+        ]
+      },
+      {
+        "x": 15.818,
+        "y": 0.318,
+        "z": 22.727,
+        "yaw": 90.0,
+        "dialogId": "DIALOG_065",
+        "lines": [
+          "Swimming Lessons!",
+          "Tap [A] to do the breast",
+          "stroke. If you time the",
+          "taps right, you'll swim",
+          "fast.",
+          "",
+          "Press and hold [A] to do a",
+          "slow, steady flutter kick.",
+          "Press Up on the Control",
+          "Stick to dive, and pull",
+          "back on the stick to head",
+          "for the surface.",
+          "To jump out of the water,",
+          "hold Down on the Control",
+          "Stick, then press [A].",
+          "Easy as pie, right?",
+          "",
+          "",
+          "But remember:",
+          "Mario can't breathe under",
+          "the water! Return to the",
+          "surface for air when the",
+          "Power Meter runs low.",
+          "",
+          "And one last thing: You",
+          "can't open doors that",
+          "are underwater."
+        ]
+      },
+      {
+        "x": -14.236,
+        "y": 2.364,
+        "z": 31.845,
+        "yaw": 0.0,
+        "dialogId": "DIALOG_167",
+        "lines": [
+          "Princess Toadstool's",
+          "castle is just ahead.",
+          "",
+          "",
+          "Press [A] to jump, [Z] to",
+          "crouch, and [B] to punch,",
+          "read a sign, or grab",
+          "something.",
+          "Press [B] again to throw",
+          "something you're holding."
+        ]
+      },
+      {
+        "x": -42.418,
+        "y": 2.364,
+        "z": 8.382,
+        "yaw": 82.0,
+        "dialogId": "DIALOG_051",
+        "lines": [
+          "Climbing's easy! When you",
+          "jump at trees, poles or",
+          "pillars, you'll grab them",
+          "automatically. Press [A] to",
+          "jump off backward.",
+          "",
+          "To rotate around the",
+          "object, press Right or",
+          "Left on the Control Stick.",
+          "When you reach the top,",
+          "press Up to do a",
+          "handstand!",
+          "Jump off from the",
+          "handstand for a high,",
+          "stylin' dismount."
+        ]
+      }
+    ]
+  },
+  "castle_inside": {
+    "trees": [],
+    "signposts": []
+  },
+  "bob": {
+    "trees": [
+      [
+        -52.655,
+        9.309,
+        -42.309
+      ],
+      [
+        -13.718,
+        1.309,
+        46.309
+      ],
+      [
+        -37.227,
+        6.982,
+        27.927
+      ],
+      [
+        -46.536,
+        6.982,
+        18.618
+      ],
+      [
+        49.491,
+        7.845,
+        54.691
+      ],
+      [
+        -60.5,
+        6.982,
+        32.582
+      ],
+      [
+        -55.727,
+        8.182,
+        -59.155
+      ],
+      [
+        -61.855,
+        9.309,
+        -44.236
+      ],
+      [
+        54.845,
+        19.945,
+        -69.636
+      ],
+      [
+        -37.227,
+        6.982,
+        13.964
+      ],
+      [
+        -38.8,
+        0.0,
+        43.345
+      ],
+      [
+        -32.573,
+        6.982,
+        23.273
+      ],
+      [
+        -56.109,
+        9.309,
+        -3.909
+      ],
+      [
+        37.236,
+        27.927,
+        14.891
+      ],
+      [
+        61.809,
+        18.255,
+        -50.791
+      ],
+      [
+        26.464,
+        6.982,
+        53.791
+      ],
+      [
+        38.255,
+        8.427,
+        34.291
+      ]
+    ],
+    "signposts": [
+      {
+        "x": -36.364,
+        "y": 0.0,
+        "z": 55.0,
+        "yaw": 270.0,
+        "dialogId": "DIALOG_015",
+        "lines": [
+          "You can punch enemies to",
+          "knock them down. Press [A]",
+          "to jump, [B] to punch.",
+          "Press [A] then [B] to Kick.",
+          "To pick something up,",
+          "press [B], too. To throw",
+          "something you're holding,",
+          "press [B] again."
+        ]
+      },
+      {
+        "x": 11.182,
+        "y": 6.982,
+        "z": 29.618,
+        "yaw": 0.0,
+        "dialogId": "DIALOG_008",
+        "lines": [
+          "BEWARE OF CHAIN CHOMP",
+          "Extreme Danger!",
+          "Get close and press [C]\u25b2",
+          "for a better look.",
+          "Scary, huh?",
+          "See the Red Coin on top",
+          "of the stake?",
+          "",
+          "When you collect eight of",
+          "them, a Power Star will",
+          "appear in the meadow",
+          "across the bridge."
+        ]
+      },
+      {
+        "x": -36.364,
+        "y": 0.0,
+        "z": 57.273,
+        "yaw": 270.0,
+        "dialogId": "DIALOG_095",
+        "lines": [
+          "To read a sign, stand in",
+          "front of it and press [B],",
+          "like you did just now.",
+          "",
+          "When you want to talk to",
+          "a Koopa Troopa or other",
+          "animal, stand right in",
+          "front of it.",
+          "Please recover the Stars",
+          "that were stolen by",
+          "Bowser in this course."
+        ]
+      },
+      {
+        "x": 0.6,
+        "y": 0.0,
+        "z": 63.427,
+        "yaw": 270.0,
+        "dialogId": "DIALOG_113",
+        "lines": [
+          "There are special Caps in",
+          "the red, green and blue",
+          "blocks. Step on the",
+          "switches in the hidden",
+          "courses to activate the",
+          "Cap Blocks."
+        ]
+      },
+      {
+        "x": 30.855,
+        "y": 27.927,
+        "z": 16.782,
+        "yaw": 0.0,
+        "dialogId": "DIALOG_064",
+        "lines": [
+          "When you put on the Wing",
+          "Cap that comes from a",
+          "red block, do the Triple",
+          "Jump to soar high into",
+          "the sky.",
+          "Use the Control Stick to",
+          "guide Mario. Pull back to",
+          "to fly up, press forward",
+          "to nose down, and press [Z]",
+          "to land."
+        ]
+      },
+      {
+        "x": -28.273,
+        "y": 0.945,
+        "z": 46.036,
+        "yaw": 270.0,
+        "dialogId": "DIALOG_035",
+        "lines": [
+          "There are four camera, or",
+          "\u300e[C],\u300f Buttons. Press [C]\u25b2",
+          "to look around using the",
+          "Control Stick.",
+          "",
+          "You'll usually see Mario",
+          "through Lakitu's camera.",
+          "It is the camera",
+          "recommended for normal",
+          "play.",
+          "You can change angles by",
+          "pressing [C]\u25b6. If you press",
+          "[R], the view switches to",
+          "Mario's camera, which",
+          "is directly behind him.",
+          "Press [R] again to return",
+          "to Lakitu's camera. Press",
+          "[C]\u25bc to see Mario from",
+          "afar, using either",
+          "Lakitu's or Mario's view."
+        ]
+      },
+      {
+        "x": 62.364,
+        "y": 18.555,
+        "z": -60.364,
+        "yaw": 0.0,
+        "dialogId": "DIALOG_074",
+        "lines": [
+          "You can grab on to the",
+          "edge of a cliff or ledge",
+          "with your fingertips and",
+          "hang down from it.",
+          "",
+          "To drop from the edge,",
+          "either press the Control",
+          "Stick in the direction of",
+          "Mario's back or press the",
+          "[Z] Button.",
+          "To get up onto the ledge,",
+          "either press Up on the",
+          "Control Stick or press [A]",
+          "as soon as you grab the",
+          "ledge to climb up quickly."
+        ]
+      },
+      {
+        "x": -54.727,
+        "y": 6.982,
+        "z": 26.882,
+        "yaw": 0.0,
+        "dialogId": "DIALOG_104",
+        "lines": [
+          "The shadowy star in front",
+          "of you is a \u300eStar",
+          "Marker.\u300f When you collect",
+          "all 8 Red Coins, the Star",
+          "will appear here."
+        ]
+      },
+      {
+        "x": -32.091,
+        "y": 12.864,
+        "z": 3.909,
+        "yaw": 45.0,
+        "dialogId": "DIALOG_050",
+        "lines": [
+          "Hold [Z] to crouch and",
+          "slide down a slope.",
+          "Or press [Z] while in the",
+          "air to Pound the Ground!",
+          "If you stop, crouch, then",
+          "jump, you'll do a",
+          "Backward Somersault!",
+          "Got that?",
+          "There's more. Crouch and",
+          "then jump to do a",
+          "Long Jump! Or crouch and",
+          "walk to...never mind."
+        ]
+      },
+      {
+        "x": 45.936,
+        "y": 27.936,
+        "z": 19.818,
+        "yaw": 0.0,
+        "dialogId": "DIALOG_053",
+        "lines": [
+          "Sometimes, if you pass",
+          "through a coin ring or",
+          "find a secret point in a",
+          "course, a red number will",
+          "appear.",
+          "If you trigger five red",
+          "numbers, a secret Star",
+          "will show up."
+        ]
+      },
+      {
+        "x": -20.218,
+        "y": 9.0,
+        "z": -39.627,
+        "yaw": 270.0,
+        "dialogId": "DIALOG_039",
+        "lines": [
+          "No visitors allowed,",
+          "by decree of",
+          "the Big Bob-omb",
+          "",
+          "I shall never surrender my",
+          "Stars, for they hold the",
+          "power of the castle in",
+          "their glow.",
+          "They were a gift from",
+          "Bowser, the Koopa King",
+          "himself, and they lie well",
+          "hidden within my realm.",
+          "Not a whisper of their",
+          "whereabouts shall leave",
+          "my lips. Oh, all right,",
+          "perhaps one hint:",
+          "Heed the Star names at",
+          "the beginning of the",
+          "course.",
+          "//--The Big Bob-omb"
+        ]
+      },
+      {
+        "x": 35.555,
+        "y": 32.082,
+        "z": -64.373,
+        "yaw": 60.0,
+        "dialogId": "DIALOG_112",
+        "lines": [
+          "Collect as many coins as",
+          "possible! They'll refill",
+          "your Power Meter.",
+          "",
+          "You can check to see how",
+          "many coins you've",
+          "collected in each of the",
+          "15 enemy worlds.",
+          "You can also recover",
+          "power by touching the",
+          "Spinning Heart.",
+          "",
+          "The faster you run",
+          "through the heart, the",
+          "more power you'll recover."
+        ]
+      },
+      {
+        "x": -63.636,
+        "y": 9.309,
+        "z": -19.082,
+        "yaw": 0.0,
+        "dialogId": "DIALOG_032",
+        "lines": [
+          "If you get the Wing Cap,",
+          "you can fly! Put the cap",
+          "on, then do a Triple",
+          "Jump--jump three times",
+          "in a row--to take off.",
+          "You can fly even higher",
+          "if you blast out of a",
+          "cannon wearing the",
+          "Wing Cap!",
+          "",
+          "Use the [C] Buttons to look",
+          "around while flying, and",
+          "press [Z] to land."
+        ]
+      }
+    ]
+  }
+}

@@ -21,7 +21,7 @@ import java.util.UUID;
 public final class Sm64SavedData extends SavedData {
     private static final String DATA_NAME = "mario64_dimension_state";
 
-    public static final int CURRENT_SCHEMA_VERSION = 2;
+    public static final int CURRENT_SCHEMA_VERSION = 3;
 
     private boolean structuresPlaced = false;
     private int schemaVersion = 0;
@@ -30,7 +30,8 @@ public final class Sm64SavedData extends SavedData {
     private boolean chainChompFreed = false;
     private int courseResetVersion = 0;
 
-    private final Map<UUID, Set<String>> playerStars = new HashMap<>();
+    // Server-wide shared Star progression: collecting any Star marks it collected for ALL players!
+    private final Set<String> serverStars = new HashSet<>();
     private final Map<UUID, Integer> playerCoins = new HashMap<>();
     private final Map<UUID, Set<Integer>> playerRedCoins = new HashMap<>();
 
@@ -95,17 +96,20 @@ public final class Sm64SavedData extends SavedData {
         setDirty();
     }
 
+    public Set<String> getServerStars() {
+        return Collections.unmodifiableSet(serverStars);
+    }
+
     public Set<String> getPlayerStars(UUID uuid) {
-        return Collections.unmodifiableSet(playerStars.getOrDefault(uuid, Collections.emptySet()));
+        return getServerStars();
     }
 
     public boolean hasStar(UUID uuid, String starId) {
-        return playerStars.getOrDefault(uuid, Collections.emptySet()).contains(starId);
+        return serverStars.contains(starId);
     }
 
     public boolean grantStar(UUID uuid, String starId) {
-        Set<String> set = playerStars.computeIfAbsent(uuid, k -> new HashSet<>());
-        boolean added = set.add(starId);
+        boolean added = serverStars.add(starId);
         if (added) {
             setDirty();
         }
@@ -145,15 +149,11 @@ public final class Sm64SavedData extends SavedData {
         tag.putBoolean("chainChompFreed", chainChompFreed);
         tag.putInt("courseResetVersion", courseResetVersion);
 
-        CompoundTag starsTag = new CompoundTag();
-        for (Map.Entry<UUID, Set<String>> entry : playerStars.entrySet()) {
-            ListTag list = new ListTag();
-            for (String s : entry.getValue()) {
-                list.add(StringTag.valueOf(s));
-            }
-            starsTag.put(entry.getKey().toString(), list);
+        ListTag serverStarList = new ListTag();
+        for (String s : serverStars) {
+            serverStarList.add(StringTag.valueOf(s));
         }
-        tag.put("playerStars", starsTag);
+        tag.put("serverStars", serverStarList);
 
         CompoundTag coinsTag = new CompoundTag();
         for (Map.Entry<UUID, Integer> entry : playerCoins.entrySet()) {
@@ -179,17 +179,18 @@ public final class Sm64SavedData extends SavedData {
         data.chainChompFreed = tag.getBoolean("chainChompFreed");
         data.courseResetVersion = tag.getInt("courseResetVersion");
 
+        if (tag.contains("serverStars")) {
+            ListTag list = tag.getList("serverStars", Tag.TAG_STRING);
+            for (int i = 0; i < list.size(); i++) {
+                data.serverStars.add(list.getString(i));
+            }
+        }
+        // Migrate any legacy per-player stars into the server-wide shared Star pool
         CompoundTag starsTag = tag.getCompound("playerStars");
         for (String key : starsTag.getAllKeys()) {
-            try {
-                UUID uuid = UUID.fromString(key);
-                ListTag list = starsTag.getList(key, Tag.TAG_STRING);
-                Set<String> set = new HashSet<>();
-                for (int i = 0; i < list.size(); i++) {
-                    set.add(list.getString(i));
-                }
-                data.playerStars.put(uuid, set);
-            } catch (IllegalArgumentException ignored) {
+            ListTag list = starsTag.getList(key, Tag.TAG_STRING);
+            for (int i = 0; i < list.size(); i++) {
+                data.serverStars.add(list.getString(i));
             }
         }
 

@@ -3,25 +3,31 @@ package com.synota.mario64.compat;
 import com.synota.mario64.Mario64Mod;
 import com.synota.mario64.client.ClientSm64State;
 import com.synota.mario64.client.sm64.Sm64BinaryMesh;
+import com.synota.mario64.client.sm64.Sm64CutsceneController;
+import com.synota.mario64.client.sm64.Sm64LevelObjects;
 import com.synota.mario64.dimension.Sm64Dimension;
 import com.synota.mario64.entity.KingBobOmbEntity;
 import com.synota.mario64.entity.LaunchCannonEntity;
+import com.synota.mario64.network.Sm64ActSelectPacket;
 import com.synota.mario64.network.Sm64MovePacket;
 import com.synota.mario64.network.Sm64Network;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
+import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 import org.joml.Vector3f;
+import org.lwjgl.glfw.GLFW;
 
 import java.lang.reflect.Array;
 import java.lang.reflect.Constructor;
@@ -31,10 +37,13 @@ import java.util.List;
 
 /**
  * Pure-reflection client integration bridge for Retro64 (1.2.4 Forge 1.20.1) + libsm64!
- * Zero hard compile dependency: if Retro64 is installed, Mario is automatically enabled ONLY
- * inside mario64_dimension:mushroom_kingdom, strictly disabled & toggle-blocked outside, fed
- * exact 1:1 1996 N64 sloped collision triangles + castle moat water levels, and backed by
- * authentic N64 ROM music & SFX. If Retro64 is not installed, falls back cleanly to pure Java!
+ * Handles:
+ *  - Strict dimension-locking of Mario mode to mario64_dimension:mushroom_kingdom
+ *  - Exact 1:1 N64 sloped collision injection via LibSM64.MovingSurfacesLoad
+ *  - Exact 1996 SM64 health system (2176 = 0x0880 max, <256 fatal, +/-64 HP/frame)
+ *  - Interactive Bubbly Tree climbing + Tree-Top Balance & Backflip off Top
+ *  - Interactive 1996 Wooden Signpost reading & Opening Intro controls
+ *  - Authentic 1996 N64 ROM BGM, SFX, Star Dance animations & mod compat bridges!
  */
 @Mod.EventBusSubscriber(modid = Mario64Mod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public final class Retro64Bridge {
@@ -46,8 +55,11 @@ public final class Retro64Bridge {
     private static final int ACT_JUMP_KICK = 0x018008AC;
     private static final int ACT_DIVE = 0x0188088A;
     private static final int ACT_DIVE_SLIDE = 0x00880456;
+    private static final int ACT_BACKFLIP = 0x01000883;
+    private static final int ACT_STAR_DANCE_EXIT = 0x00001302;
+    private static final int ACT_STAR_DANCE_NO_EXIT = 0x00001307;
 
-    // SM64 surface type sanitization (keep authentic slope physics, strip death/camera/warp flags)
+    // SM64 surface type sanitization
     private static final short SURFACE_DEFAULT = 0x0000;
     private static final short SURFACE_HANGABLE = 0x0005;
     private static final short SURFACE_DEATH_PLANE = 0x000A;
@@ -82,7 +94,7 @@ public final class Retro64Bridge {
     private static Constructor<?> objectTransformCtor;
     private static Method movingSurfacesLoadMethod;
     private static Method surfaceObjectDeleteMethod;
-    private static Method mCharSetWaterLevelMethod;
+    private static Method mCharChangeActionIntMethod;
     private static Method playMusicMethod;
     private static Method playSoundGlobalMethod;
 
@@ -90,8 +102,10 @@ public final class Retro64Bridge {
     private static Field mCharStateField;
     private static Method mCharTeleportVec3Method;
     private static Method mCharSetVelocityMethod;
+    private static Method mCharDamageMethod;
+    private static Method mCharHealMethod;
     private static Field stateActionField;
-    private static Field statePositionField;
+    private static Field stateHealthField;
 
     private static Object libsm64Instance;
     private static Method stopBgMusicMethod;
@@ -104,16 +118,30 @@ public final class Retro64Bridge {
     // Active N64 collision object state (strong refs prevent JNA native memory GC!)
     private static Sm64Dimension.Zone loadedZone = null;
     private static int loadedSurfaceObjectId = -1;
+    @SuppressWarnings("unused")
     private static Object activeSurfaceArrayRef = null;
+    @SuppressWarnings("unused")
     private static Object activeSurfaceObjectRef = null;
 
-    // Active ROM music & action edge-trigger tracking
+    // Audio & action tracking
     private static int currentMusicSeqId = -1;
     private static int musicHoldTicks = 0;
     private static int outdoorAmbientCooldown = 0;
     private static int prevMarioAction = 0;
     private static int groundPoundPacketCooldown = 0;
     private static int autoEnableCooldown = 0;
+    private static int deathRespawnCooldown = 0;
+
+    // Interactive Bubbly Tree Climbing + Tree-Top Balance & Backflip state!
+    private static Vec3 climbingTreeWorldPos = null;
+    private static float climbHeight = 0.0f;
+    private static float climbAngle = 0.0f;
+    private static int climbSoundCooldown = 0;
+    private static int treeRegrabCooldown = 0;
+    private static final float TREE_TOP_HEIGHT = 4.35f;
+
+    // Nearby Wooden Signpost state!
+    private static Sm64LevelObjects.Signpost nearestSignpost = null;
 
     private Retro64Bridge() {}
 
@@ -122,7 +150,6 @@ public final class Retro64Bridge {
         return available;
     }
 
-    /** True while Retro64 is actively driving Mario physics for the local player. */
     public static boolean isRetro64MarioActive() {
         ensureInit();
         if (!available) {
@@ -139,6 +166,49 @@ public final class Retro64Bridge {
         } catch (Throwable ignored) {
             return false;
         }
+    }
+
+    /** Returns Mario's exact raw 1996 SM64 health (0..2176 = 0x0880, <256 fatal). */
+    public static int getMarioRawHealth() {
+        ensureInit();
+        if (!available || !isLibInitialized()) {
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.player == null) return 0x0880;
+            float frac = mc.player.getHealth() / Math.max(1.0f, mc.player.getMaxHealth());
+            return Math.round(frac * 0x0880);
+        }
+        try {
+            Object selfMChar = envSelfMCharField.get(null);
+            if (selfMChar != null) {
+                Object state = mCharStateField.get(selfMChar);
+                if (state != null) {
+                    return stateHealthField.getShort(state) & 0xFFFF;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return 0x0880;
+    }
+
+    /** Returns Mario's 0..8 SM64 health wedges (2176 -> 8, <256 -> 0). */
+    public static int getMarioHealthWedges() {
+        int raw = getMarioRawHealth();
+        if (raw < 0x0100) {
+            return 0;
+        }
+        return Mth.clamp((raw & 0xFF00) >> 8, 0, 8);
+    }
+
+    public static boolean isNearSignpost() {
+        return nearestSignpost != null;
+    }
+
+    public static boolean isClimbingTree() {
+        return climbingTreeWorldPos != null;
+    }
+
+    public static boolean isAtTreeTop() {
+        return climbingTreeWorldPos != null && climbHeight >= TREE_TOP_HEIGHT - 0.15f;
     }
 
     private static void ensureInit() {
@@ -181,7 +251,7 @@ public final class Retro64Bridge {
             Class<?> libSm64Cls = Class.forName("com.dylanpdx.retro64.sm64.libsm64.LibSM64");
             movingSurfacesLoadMethod = libSm64Cls.getMethod("MovingSurfacesLoad", surfObjCls);
             surfaceObjectDeleteMethod = libSm64Cls.getMethod("SurfaceObjectDelete", int.class);
-            mCharSetWaterLevelMethod = libSm64Cls.getMethod("MCharSetWaterLevel", int.class, int.class);
+            mCharChangeActionIntMethod = libSm64Cls.getMethod("MCharChangeAction", int.class, int.class);
             playMusicMethod = libSm64Cls.getMethod("playMusic", int.class);
 
             sm64SoundsEnumClass = Class.forName("com.dylanpdx.retro64.sm64.libsm64.SM64Sounds");
@@ -195,10 +265,12 @@ public final class Retro64Bridge {
             mCharStateField = mCharCls.getField("state");
             mCharTeleportVec3Method = mCharCls.getMethod("teleport", Vec3.class);
             mCharSetVelocityMethod = mCharCls.getMethod("setVelocity", Vector3f.class);
+            mCharDamageMethod = mCharCls.getMethod("damage", int.class, Vec3.class);
+            mCharHealMethod = mCharCls.getMethod("heal", byte.class);
 
             Class<?> stateCls = Class.forName("com.dylanpdx.retro64.sm64.libsm64.SM64MCharState");
             stateActionField = stateCls.getField("action");
-            statePositionField = stateCls.getField("position");
+            stateHealthField = stateCls.getField("health");
 
             Class<?> libIfaceCls = Class.forName("com.dylanpdx.retro64.sm64.libsm64.Libsm64Library");
             libsm64Instance = libIfaceCls.getField("INSTANCE").get(null);
@@ -206,9 +278,9 @@ public final class Retro64Bridge {
             getCurrentBgMusicMethod = libIfaceCls.getMethod("sm64_get_current_background_music");
 
             available = true;
-            Mario64Mod.LOGGER.info("[mario64_dimension] Retro64 1.2.4 detected — Hybrid A 1:1 SM64 collision, physics, & ROM audio bridge ACTIVE!");
+            Mario64Mod.LOGGER.info("[mario64_dimension] Retro64 1.2.4 Hybrid A 1:1 bridge ACTIVE!");
         } catch (Throwable t) {
-            Mario64Mod.LOGGER.error("[mario64_dimension] Retro64 detected, but bridge binding failed: {}", t.getMessage());
+            Mario64Mod.LOGGER.error("[mario64_dimension] Retro64 bridge binding failed: {}", t.getMessage());
         }
     }
 
@@ -220,10 +292,51 @@ public final class Retro64Bridge {
         }
     }
 
-    /**
-     * Runs BEFORE Retro64's clientEvents.gameTick so we strictly lock Mario mode to
-     * mario64_dimension:mushroom_kingdom and suppress Epic Fight inside the dimension!
-     */
+    /** Handles Space/Esc/Mouse input for Signpost Dialog Box & Opening Intro Cutscene! */
+    @SubscribeEvent
+    public static void onKeyInput(InputEvent.Key event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null || mc.player == null || mc.screen != null || !Sm64Dimension.isMushroomKingdom(mc.level)) {
+            return;
+        }
+        if (event.getAction() != GLFW.GLFW_PRESS) {
+            return;
+        }
+        int key = event.getKey();
+        if (Sm64CutsceneController.isIntroActive() && (key == GLFW.GLFW_KEY_SPACE || key == GLFW.GLFW_KEY_ESCAPE || key == GLFW.GLFW_KEY_ENTER)) {
+            Sm64CutsceneController.skipIntro();
+            return;
+        }
+        if (Sm64CutsceneController.isDialogOpen() && (key == GLFW.GLFW_KEY_SPACE || key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_ESCAPE)) {
+            if (key == GLFW.GLFW_KEY_ESCAPE) {
+                Sm64CutsceneController.closeDialog();
+            } else {
+                Sm64CutsceneController.advanceOrCloseDialog();
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onMouseButton(InputEvent.MouseButton.Pre event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null || mc.player == null || mc.screen != null || !Sm64Dimension.isMushroomKingdom(mc.level)) {
+            return;
+        }
+        if (event.getAction() != GLFW.GLFW_PRESS) {
+            return;
+        }
+        if (Sm64CutsceneController.isDialogOpen()) {
+            Sm64CutsceneController.advanceOrCloseDialog();
+            event.setCanceled(true);
+            return;
+        }
+        // Right-clicking near a 1996 wooden signpost opens its authentic SM64 Dialog Box!
+        if (event.getButton() == GLFW.GLFW_MOUSE_BUTTON_RIGHT && nearestSignpost != null) {
+            Sm64CutsceneController.openDialog(nearestSignpost.lines());
+            event.setCanceled(true);
+        }
+    }
+
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onClientTickPre(TickEvent.ClientTickEvent event) {
         Minecraft mc = Minecraft.getInstance();
@@ -235,6 +348,11 @@ public final class Retro64Bridge {
         boolean inMk = Sm64Dimension.isMushroomKingdom(mc.level);
         if (inMk) {
             EpicFightBridge.enforceVanillaModeInMushroomKingdom();
+        } else {
+            ModCompatBridges.tickOutsideMushroomKingdom();
+            climbingTreeWorldPos = null;
+            nearestSignpost = null;
+            Sm64CutsceneController.resetAll();
         }
 
         ensureInit();
@@ -244,7 +362,6 @@ public final class Retro64Bridge {
 
         try {
             if (!inMk) {
-                // STRICT DIMENSION LOCK: outside Mushroom Kingdom, block Retro64 toggles & force Mario OFF!
                 suppressKey((KeyMapping) getMToggleMethod.invoke(null));
                 suppressKey((KeyMapping) getMMenuMethod.invoke(null));
                 if (Boolean.TRUE.equals(getIsMCharMethod.invoke(null, player))) {
@@ -257,11 +374,7 @@ public final class Retro64Bridge {
                     stopBackgroundMusic();
                 }
             } else {
-                // Inside Mushroom Kingdom: suppress manual Mario toggle key so players stay Mario
-                // (unless flying in Creative or riding a Launch Cannon, where Retro64 naturally pauses).
                 suppressKey((KeyMapping) getMToggleMethod.invoke(null));
-
-                // Ensure the active zone's 1:1 N64 collision mesh is ALREADY loaded before Retro64 ticks Mario!
                 if (isLibInitialized()) {
                     Sm64Dimension.Zone zone = Sm64Dimension.detectZone(player.getZ());
                     ensureZoneCollisionLoaded(zone);
@@ -271,11 +384,6 @@ public final class Retro64Bridge {
         }
     }
 
-    /**
-     * Runs AFTER Retro64's clientEvents.gameTick to auto-enable Mario inside Mushroom Kingdom,
-     * apply exact moat water levels, sync Mario Ground Pound / punch attacks to the server,
-     * and drive authentic 1996 N64 ROM background music!
-     */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onClientTickPost(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) {
@@ -290,8 +398,11 @@ public final class Retro64Bridge {
             return;
         }
 
+        Sm64CutsceneController.tick();
+
         ensureInit();
         if (!available || !isLibInitialized()) {
+            ModCompatBridges.tickInsideMushroomKingdom(false, 0);
             return;
         }
 
@@ -310,7 +421,6 @@ public final class Retro64Bridge {
                 } else {
                     mCharOnMethod.invoke(null, player);
                     autoEnableCooldown = 10;
-                    // Immediately snap Mario cleanly to player position once enabled
                     Object selfMChar = envSelfMCharField.get(null);
                     if (selfMChar != null) {
                         mCharTeleportVec3Method.invoke(selfMChar, player.position());
@@ -318,16 +428,173 @@ public final class Retro64Bridge {
                 }
             } else if (!canBeMario && isMario) {
                 mCharOffMethod.invoke(null, player);
+                climbingTreeWorldPos = null;
             }
 
             Object selfMChar = envSelfMCharField.get(null);
+            int curAction = 0;
             if (isMario && selfMChar != null) {
-                updateWaterLevel(zone, selfMChar);
-                pollMarioActionInteractions(selfMChar);
+                Object state = mCharStateField.get(selfMChar);
+                if (state != null) {
+                    curAction = stateActionField.getInt(state);
+                    checkSm64FatalHealth(state, selfMChar);
+                }
+                pollMarioActionInteractions(curAction);
+                updateTreeClimbing(mc, player, zone, selfMChar);
+                updateNearestSignpost(player, zone);
+            } else {
+                climbingTreeWorldPos = null;
+                nearestSignpost = null;
             }
 
+            ModCompatBridges.tickInsideMushroomKingdom(isMario && selfMChar != null, curAction);
             updateZoneMusic(mc, player, zone);
         } catch (Throwable ignored) {
+        }
+    }
+
+    /** Enforces exact SM64 fatal health (< 256 = 0x0100 -> clean exit back to Castle with full 2176 HP!). */
+    private static void checkSm64FatalHealth(Object state, Object selfMChar) {
+        try {
+            if (deathRespawnCooldown > 0) {
+                deathRespawnCooldown--;
+                return;
+            }
+            int rawHealth = stateHealthField.getShort(state) & 0xFFFF;
+            if (rawHealth < 0x0100) {
+                deathRespawnCooldown = 50;
+                climbingTreeWorldPos = null;
+                mCharHealMethod.invoke(selfMChar, (byte) 8);
+                playRomSound("SOUND_MCHAR_WAAAOOOW");
+                Sm64Network.sendToServer(new Sm64ActSelectPacket(Sm64ActSelectPacket.C2S_MARIO_DIED_EXIT, 0));
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /**
+     * Interactive 1996 SM64 Bubbly Tree Climbing + Tree-Top Balance & Backflip off Top!
+     * Jumping into any bubbly tree trunk latches Mario onto it; W/S climbs up/down with real N64
+     * tree climb SFX, A/D spins around the trunk, climbing to the top holds balance, and Space
+     * launches Mario in an authentic spinning Backflip off the top!
+     */
+    private static void updateTreeClimbing(Minecraft mc, LocalPlayer player, Sm64Dimension.Zone zone, Object selfMChar) {
+        if (treeRegrabCooldown > 0) {
+            treeRegrabCooldown--;
+        }
+        if (climbSoundCooldown > 0) {
+            climbSoundCooldown--;
+        }
+        if (Sm64CutsceneController.isDialogOpen() || Sm64CutsceneController.isIntroActive() || mc.screen != null) {
+            return;
+        }
+
+        try {
+            if (climbingTreeWorldPos == null) {
+                if (treeRegrabCooldown > 0 || player.onGround()) {
+                    return;
+                }
+                Sm64LevelObjects.ZoneObjects objs = Sm64LevelObjects.getForZone(zone);
+                for (Sm64LevelObjects.TreeSpot tree : objs.trees()) {
+                    Vec3 tw = tree.worldPos(zone);
+                    double dx = player.getX() - tw.x;
+                    double dz = player.getZ() - tw.z;
+                    double hDist = Math.hypot(dx, dz);
+                    double relY = player.getY() - tw.y;
+                    if (hDist < 0.78 && relY >= 0.35 && relY <= TREE_TOP_HEIGHT) {
+                        climbingTreeWorldPos = tw;
+                        climbHeight = Mth.clamp((float) relY, 0.5f, TREE_TOP_HEIGHT);
+                        climbAngle = (float) Math.atan2(dz, dx);
+                        playRomSound("SOUND_ACTION_CLIMB_UP_TREE");
+                        break;
+                    }
+                }
+                return;
+            }
+
+            // Currently latched onto a bubbly tree trunk!
+            boolean up = mc.options.keyUp.isDown();
+            boolean down = mc.options.keyDown.isDown();
+            boolean left = mc.options.keyLeft.isDown();
+            boolean right = mc.options.keyRight.isDown();
+            boolean jump = mc.options.keyJump.isDown();
+            boolean sneak = mc.options.keyShift.isDown();
+
+            if (jump) {
+                boolean atTop = climbHeight >= TREE_TOP_HEIGHT - 0.15f;
+                float outX = Mth.cos(climbAngle);
+                float outZ = Mth.sin(climbAngle);
+                climbingTreeWorldPos = null;
+                treeRegrabCooldown = 16;
+
+                int id = mCharIdField.getInt(selfMChar);
+                mCharChangeActionIntMethod.invoke(null, id, ACT_BACKFLIP);
+                if (atTop) {
+                    // Authentic high spinning handstand flip off the top of the tree!
+                    mCharSetVelocityMethod.invoke(selfMChar, new Vector3f(outX * 0.28f, 0.72f, outZ * 0.28f));
+                    playRomSound("SOUND_MCHAR_YAHOO_WAHA_YIPPEE");
+                } else {
+                    mCharSetVelocityMethod.invoke(selfMChar, new Vector3f(outX * 0.36f, 0.48f, outZ * 0.36f));
+                    playRomSound("SOUND_MCHAR_HOO");
+                }
+                return;
+            }
+
+            if (sneak) {
+                climbingTreeWorldPos = null;
+                treeRegrabCooldown = 12;
+                return;
+            }
+
+            if (up) {
+                climbHeight = Math.min(TREE_TOP_HEIGHT, climbHeight + 0.14f);
+                if (climbHeight < TREE_TOP_HEIGHT - 0.05f && climbSoundCooldown == 0) {
+                    playRomSound("SOUND_ACTION_CLIMB_UP_TREE");
+                    climbSoundCooldown = 8;
+                }
+            } else if (down) {
+                climbHeight -= 0.17f;
+                if (climbSoundCooldown == 0) {
+                    playRomSound("SOUND_ACTION_CLIMB_DOWN_TREE");
+                    climbSoundCooldown = 7;
+                }
+                if (climbHeight < 0.25f) {
+                    climbingTreeWorldPos = null;
+                    treeRegrabCooldown = 10;
+                    return;
+                }
+            }
+            if (left) {
+                climbAngle -= 0.11f;
+            } else if (right) {
+                climbAngle += 0.11f;
+            }
+
+            // Lock Mario smoothly on the trunk cylinder (or perched atop the crown when at top!)
+            float trunkRad = (climbHeight >= TREE_TOP_HEIGHT - 0.15f) ? 0.0f : 0.42f;
+            double tx = climbingTreeWorldPos.x + Mth.cos(climbAngle) * trunkRad;
+            double ty = climbingTreeWorldPos.y + climbHeight;
+            double tz = climbingTreeWorldPos.z + Mth.sin(climbAngle) * trunkRad;
+            mCharTeleportVec3Method.invoke(selfMChar, new Vec3(tx, ty, tz));
+            mCharSetVelocityMethod.invoke(selfMChar, new Vector3f(0.0f, 0.0f, 0.0f));
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void updateNearestSignpost(LocalPlayer player, Sm64Dimension.Zone zone) {
+        Sm64LevelObjects.ZoneObjects objs = Sm64LevelObjects.getForZone(zone);
+        Sm64LevelObjects.Signpost best = null;
+        double bestDistSq = 2.35 * 2.35;
+        for (Sm64LevelObjects.Signpost s : objs.signposts()) {
+            double dSq = player.position().distanceToSqr(s.worldPos(zone));
+            if (dSq < bestDistSq) {
+                bestDistSq = dSq;
+                best = s;
+            }
+        }
+        nearestSignpost = best;
+        if (best == null && Sm64CutsceneController.isDialogOpen()) {
+            Sm64CutsceneController.closeDialog();
         }
     }
 
@@ -335,14 +602,14 @@ public final class Retro64Bridge {
     public static void onClientDisconnect(ClientPlayerNetworkEvent.LoggingOut event) {
         unloadActiveCollisionMesh();
         stopBackgroundMusic();
+        ModCompatBridges.tickOutsideMushroomKingdom();
+        Sm64CutsceneController.resetAll();
+        climbingTreeWorldPos = null;
+        nearestSignpost = null;
         prevMarioAction = 0;
         autoEnableCooldown = 0;
     }
 
-    /**
-     * Loads the exact 1:1 N64 sloped collision triangles for the given zone into libsm64 via
-     * LibSM64.MovingSurfacesLoad(SM64SurfaceObject), replacing any previous zone's mesh cleanly.
-     */
     public static void ensureZoneCollisionLoaded(Sm64Dimension.Zone zone) {
         if (zone == loadedZone && loadedSurfaceObjectId >= 0) {
             return;
@@ -353,14 +620,12 @@ public final class Retro64Bridge {
         }
 
         unloadActiveCollisionMesh();
-
         Sm64BinaryMesh mesh = Sm64BinaryMesh.getLevelMesh(zone.meshId);
         if (mesh == null || mesh.colTris.length == 0) {
             return;
         }
 
         try {
-            // Filter out SURFACE_DEATH_PLANE so Mario falls cleanly to Lakitu Void Rescue
             int validCount = 0;
             for (Sm64BinaryMesh.ColTri ct : mesh.colTris) {
                 if (ct.type() != SURFACE_DEATH_PLANE) {
@@ -405,7 +670,6 @@ public final class Retro64Bridge {
             loadedZone = zone;
             activeSurfaceArrayRef = arr;
             activeSurfaceObjectRef = surfObj;
-
             Mario64Mod.LOGGER.info("[mario64_dimension] Loaded {} exact 1:1 N64 collision triangles for {} (handle={})",
                     validCount, zone.displayName, handle);
         } catch (Throwable t) {
@@ -437,82 +701,37 @@ public final class Retro64Bridge {
         };
     }
 
-    /** Updates libsm64's exact water level for Peach's Castle Moat water boxes! */
-    private static void updateWaterLevel(Sm64Dimension.Zone zone, Object selfMChar) {
-        try {
-            Sm64BinaryMesh mesh = Sm64BinaryMesh.getLevelMesh(zone.meshId);
-            int id = mCharIdField.getInt(selfMChar);
-            if (mesh == null || mesh.waterBoxes.length == 0) {
-                mCharSetWaterLevelMethod.invoke(null, id, -100000);
-                return;
-            }
-            Object state = mCharStateField.get(selfMChar);
-            if (state == null) {
-                return;
-            }
-            float[] pos = (float[]) statePositionField.get(state);
-            float relX = pos[0] - (float) (zone.origin.x * Sm64Dimension.SM64_SCALE);
-            float relZ = pos[2] - (float) (zone.origin.z * Sm64Dimension.SM64_SCALE);
-            int waterLevel = -100000;
-            for (Sm64BinaryMesh.WaterBox wb : mesh.waterBoxes) {
-                int minX = Math.min(wb.x1(), wb.x2());
-                int maxX = Math.max(wb.x1(), wb.x2());
-                int minZ = Math.min(wb.z1(), wb.z2());
-                int maxZ = Math.max(wb.z1(), wb.z2());
-                if (relX >= minX && relX <= maxX && relZ >= minZ && relZ <= maxZ) {
-                    int worldYSm64 = (int) Math.round(zone.origin.y * Sm64Dimension.SM64_SCALE + wb.y());
-                    if (worldYSm64 > waterLevel) {
-                        waterLevel = worldYSm64;
-                    }
-                }
-            }
-            mCharSetWaterLevelMethod.invoke(null, id, waterLevel);
-        } catch (Throwable ignored) {
+    private static void pollMarioActionInteractions(int action) {
+        if (groundPoundPacketCooldown > 0) {
+            groundPoundPacketCooldown--;
         }
+        boolean landedGroundPound = (action == ACT_GROUND_POUND_LAND && prevMarioAction != ACT_GROUND_POUND_LAND)
+                || (prevMarioAction == ACT_GROUND_POUND && action != ACT_GROUND_POUND && action != ACT_GROUND_POUND_LAND);
+
+        if (landedGroundPound && groundPoundPacketCooldown == 0) {
+            Sm64Network.sendToServer(new Sm64MovePacket(Sm64MovePacket.ACTION_GROUND_POUND_LAND, 0, -1, 0));
+            ClientSm64State.triggerMoveBadge("GROUND POUND!", 0xFF6B35);
+            groundPoundPacketCooldown = 8;
+        } else if ((action == ACT_PUNCHING || action == ACT_MOVE_PUNCHING || action == ACT_JUMP_KICK
+                || action == ACT_DIVE || action == ACT_DIVE_SLIDE) && prevMarioAction != action) {
+            if (nearestSignpost != null && !Sm64CutsceneController.isDialogOpen()) {
+                // Classic SM64: punching next to a wooden signpost reads it!
+                Sm64CutsceneController.openDialog(nearestSignpost.lines());
+            } else if (groundPoundPacketCooldown == 0) {
+                Sm64Network.sendToServer(new Sm64MovePacket(Sm64MovePacket.ACTION_PUNCH_HIT, 0, 0, 0));
+                groundPoundPacketCooldown = 6;
+            }
+        }
+        prevMarioAction = action;
     }
 
-    /**
-     * Bridges Retro64 Mario's real N64 Ground Pound landing & melee attacks straight to our server
-     * gameplay logic (driving Chain Chomp's stake, smashing '!' blocks, stomping Goombas, stunning King Bob-omb!).
-     */
-    private static void pollMarioActionInteractions(Object selfMChar) {
-        try {
-            if (groundPoundPacketCooldown > 0) {
-                groundPoundPacketCooldown--;
-            }
-            Object state = mCharStateField.get(selfMChar);
-            if (state == null) {
-                return;
-            }
-            int action = stateActionField.getInt(state);
-            boolean landedGroundPound = (action == ACT_GROUND_POUND_LAND && prevMarioAction != ACT_GROUND_POUND_LAND)
-                    || (prevMarioAction == ACT_GROUND_POUND && action != ACT_GROUND_POUND && action != ACT_GROUND_POUND_LAND);
-
-            if (landedGroundPound && groundPoundPacketCooldown == 0) {
-                Sm64Network.sendToServer(new Sm64MovePacket(Sm64MovePacket.ACTION_GROUND_POUND_LAND, 0, -1, 0));
-                ClientSm64State.triggerMoveBadge("GROUND POUND!", 0xFF6B35);
-                groundPoundPacketCooldown = 8;
-            } else if ((action == ACT_PUNCHING || action == ACT_MOVE_PUNCHING || action == ACT_JUMP_KICK
-                    || action == ACT_DIVE || action == ACT_DIVE_SLIDE) && prevMarioAction != action) {
-                // Also let classic SM64 Punch / Kick / Dive trigger nearby '!' Exclamation Blocks cleanly!
-                if (groundPoundPacketCooldown == 0) {
-                    Sm64Network.sendToServer(new Sm64MovePacket(Sm64MovePacket.ACTION_PUNCH_HIT, 0, 0, 0));
-                    groundPoundPacketCooldown = 6;
-                }
-            }
-            prevMarioAction = action;
-        } catch (Throwable ignored) {
-        }
-    }
-
-    /** Plays authentic 1996 SM64 ROM background music per zone (Castle Lobby, Bob-omb Battlefield, King Bob-omb Boss!). */
     private static void updateZoneMusic(Minecraft mc, LocalPlayer player, Sm64Dimension.Zone zone) {
         if (musicHoldTicks > 0) {
             musicHoldTicks--;
             return;
         }
 
-        String desiredSeq = null;
+        String desiredSeq;
         if (zone == Sm64Dimension.Zone.LOBBY) {
             desiredSeq = "SEQ_LEVEL_INSIDE_CASTLE";
         } else if (zone == Sm64Dimension.Zone.BOBOMB) {
@@ -525,7 +744,6 @@ public final class Retro64Bridge {
             }
             desiredSeq = nearBoss ? "SEQ_EVENT_BOSS" : "SEQ_LEVEL_GRASS";
         } else {
-            // Peach's Castle Courtyard: authentic 1996 silent courtyard with gentle chirping birds!
             if (currentMusicSeqId >= 0) {
                 stopBackgroundMusic();
             }
@@ -551,8 +769,44 @@ public final class Retro64Bridge {
         }
     }
 
-    /** Teleports Retro64's native Mario seamlessly and preloads destination zone's collision mesh first! */
+    /** Applies exact 1996 SM64 wedge damage or coin healing (+/- 64 HP/frame inside libsm64!). */
+    public static void applySm64HealthDelta(int wedgesDelta, Vec3 srcPos) {
+        ensureInit();
+        if (!available || !isLibInitialized()) {
+            return;
+        }
+        try {
+            Object selfMChar = envSelfMCharField.get(null);
+            if (selfMChar == null) {
+                return;
+            }
+            if (wedgesDelta > 0) {
+                mCharHealMethod.invoke(selfMChar, (byte) Math.min(8, wedgesDelta));
+            } else if (wedgesDelta < 0) {
+                mCharDamageMethod.invoke(selfMChar, Math.min(8, -wedgesDelta), srcPos);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** Triggers Mario's authentic 1996 Star Victory Dance animation! */
+    public static void triggerStarDanceAnimation(boolean exitCourse) {
+        ensureInit();
+        if (!available || !isLibInitialized()) {
+            return;
+        }
+        try {
+            Object selfMChar = envSelfMCharField.get(null);
+            if (selfMChar != null) {
+                int id = mCharIdField.getInt(selfMChar);
+                mCharChangeActionIntMethod.invoke(null, id, exitCourse ? ACT_STAR_DANCE_EXIT : ACT_STAR_DANCE_NO_EXIT);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
     public static void teleportMario(Vec3 dest) {
+        climbingTreeWorldPos = null;
         ensureInit();
         if (!available || !isLibInitialized()) {
             return;
@@ -569,8 +823,8 @@ public final class Retro64Bridge {
         }
     }
 
-    /** Applies a velocity launch to Retro64 Mario (e.g. when blasting out of a Launch Cannon!). */
     public static void launchMarioVelocity(Vec3 vel) {
+        climbingTreeWorldPos = null;
         ensureInit();
         if (!available || !isLibInitialized()) {
             return;
@@ -584,7 +838,6 @@ public final class Retro64Bridge {
         }
     }
 
-    /** Plays any real 1996 SM64 ROM sound effect by its Retro64 SM64Sounds enum name! */
     public static boolean playRomSound(String enumName) {
         ensureInit();
         if (!available || !isLibInitialized()) {
@@ -600,7 +853,6 @@ public final class Retro64Bridge {
         }
     }
 
-    /** Plays a short SM64 musical fanfare (like Star Collect / Star Spawn / Puzzle Solved) from the ROM! */
     public static boolean playRomFanfare(String seqEnumName, int holdTicks) {
         ensureInit();
         if (!available || !isLibInitialized()) {

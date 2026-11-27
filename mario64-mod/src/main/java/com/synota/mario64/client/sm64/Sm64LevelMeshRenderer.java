@@ -1,7 +1,9 @@
 package com.synota.mario64.client.sm64;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
 import com.synota.mario64.Mario64Mod;
 import com.synota.mario64.dimension.Sm64Dimension;
 import net.minecraft.client.Minecraft;
@@ -10,6 +12,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
@@ -19,10 +22,12 @@ import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
 /**
- * Zero-mixin 1:1 1996 Super Mario 64 level & actor 3D triangle renderer!
- * Renders authentic smooth-sloped N64 geometry (Peach's Castle Grounds, Grand Lobby, Bob-omb Battlefield)
- * using standard RenderType.entityCutoutNoCull / entityTranslucent with degenerate quads (v0, v1, v2, v2)
- * inside RenderLevelStageEvent so it works cleanly with Vanilla, Embeddium, AND Oculus shaders!
+ * Zero-mixin 1:1 1996 Super Mario 64 level, skybox, billboard-tree, signpost & actor 3D renderer!
+ *  - Renders the authentic 1996 SM64 water_skybox panorama in AFTER_SKY (never night/sunset!)
+ *  - Renders smooth-sloped 1:1 N64 level meshes in AFTER_SOLID_BLOCKS & AFTER_TRANSLUCENT_BLOCKS
+ *  - Renders every bubbly tree as a true camera-facing 1996 SM64 billboard (GEO_BILLBOARD!)
+ *  - Renders all 1996 wooden signposts & 3D warp pipes cleanly!
+ * 100% compatible with Vanilla, Embeddium, and Oculus shaders!
  */
 @Mod.EventBusSubscriber(modid = Mario64Mod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public final class Sm64LevelMeshRenderer {
@@ -30,20 +35,26 @@ public final class Sm64LevelMeshRenderer {
 
     @SubscribeEvent
     public static void onRenderLevelStage(RenderLevelStageEvent event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null || mc.player == null || !Sm64Dimension.isMushroomKingdom(mc.level)) {
+            return;
+        }
+
         RenderLevelStageEvent.Stage stage = event.getStage();
+        Vec3 camPos = event.getCamera().getPosition();
+        Sm64Dimension.Zone zone = Sm64Dimension.detectZone(camPos.z);
+
+        if (stage == RenderLevelStageEvent.Stage.AFTER_SKY) {
+            renderSm64Skybox(event.getPoseStack(), mc.renderBuffers().bufferSource(), zone);
+            return;
+        }
+
         boolean solidPass = stage == RenderLevelStageEvent.Stage.AFTER_SOLID_BLOCKS;
         boolean translucentPass = stage == RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS;
         if (!solidPass && !translucentPass) {
             return;
         }
 
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null || mc.player == null || !Sm64Dimension.isMushroomKingdom(mc.level)) {
-            return;
-        }
-
-        Vec3 camPos = event.getCamera().getPosition();
-        Sm64Dimension.Zone zone = Sm64Dimension.detectZone(camPos.z);
         Sm64BinaryMesh mesh = Sm64BinaryMesh.getLevelMesh(zone.meshId);
         if (mesh == null) {
             return;
@@ -52,7 +63,6 @@ public final class Sm64LevelMeshRenderer {
         PoseStack poseStack = event.getPoseStack();
         MultiBufferSource.BufferSource bufferSource = mc.renderBuffers().bufferSource();
 
-        // Gentle UV scroll on Peach's Castle moat water & waterfall!
         float scrollU = 0.0f;
         float scrollV = 0.0f;
         if (translucentPass && zone == Sm64Dimension.Zone.COURTYARD) {
@@ -63,14 +73,141 @@ public final class Sm64LevelMeshRenderer {
 
         poseStack.pushPose();
         poseStack.translate(zone.origin.x - camPos.x, zone.origin.y - camPos.y, zone.origin.z - camPos.z);
-        renderMeshBatches(mesh, poseStack, bufferSource, translucentPass, LightTexture.FULL_BRIGHT, 1.0f, 1.0f, 1.0f, 1.0f, scrollU, scrollV);
+
+        renderMeshBatches(mesh, poseStack, bufferSource, translucentPass, LightTexture.FULL_BRIGHT, 1.0f, 1.0f, 1.0f, 1.0f, scrollU, scrollV, false);
+
+        if (solidPass) {
+            renderZoneDynamicObjects(zone, camPos, poseStack, bufferSource);
+        }
+
         bufferSource.endBatch();
         poseStack.popPose();
     }
 
     /**
+     * Renders the iconic 1996 SM64 sunny blue cloud & mountain skybox cylinder + zenith/nadir caps
+     * centered on the camera so Mushroom Kingdom ALWAYS has authentic SM64 daylight sky!
+     */
+    private static void renderSm64Skybox(PoseStack poseStack, MultiBufferSource.BufferSource bufferSource, Sm64Dimension.Zone zone) {
+        ResourceLocation skyTex = Sm64RomTextureLoader.getWaterSkyboxTexture();
+        if (skyTex == null) {
+            skyTex = Sm64RomTextureLoader.getWhiteTexture();
+        }
+        boolean isIndoor = (zone == Sm64Dimension.Zone.LOBBY);
+        int skyR = isIndoor ? 120 : 255;
+        int skyG = isIndoor ? 185 : 255;
+        int skyB = isIndoor ? 255 : 255;
+
+        RenderSystem.depthMask(false);
+        poseStack.pushPose();
+        VertexConsumer vc = bufferSource.getBuffer(RenderType.entityCutoutNoCull(skyTex));
+        Matrix4f pose = poseStack.last().pose();
+        Matrix3f norm = poseStack.last().normal();
+
+        final int slices = 24;
+        final float radius = 190.0f;
+        final float yBot = -95.0f;
+        final float yTop = 145.0f;
+        // SM64 skybox repeats 2 full panoramic wraps around 360 degrees (matching real SM64 8-tile skybox FOV)
+        final float uRepeats = 2.0f;
+
+        for (int i = 0; i < slices; i++) {
+            float a0 = (float) (2.0 * Math.PI * i / slices);
+            float a1 = (float) (2.0 * Math.PI * (i + 1) / slices);
+            float x0 = Mth.cos(a0) * radius;
+            float z0 = Mth.sin(a0) * radius;
+            float x1 = Mth.cos(a1) * radius;
+            float z1 = Mth.sin(a1) * radius;
+            float u0 = (i / (float) slices) * uRepeats;
+            float u1 = ((i + 1) / (float) slices) * uRepeats;
+
+            // Inner wall facing camera
+            emitSkyVert(vc, pose, norm, x0, yBot, z0, u0, 0.99f, skyR, skyG, skyB);
+            emitSkyVert(vc, pose, norm, x1, yBot, z1, u1, 0.99f, skyR, skyG, skyB);
+            emitSkyVert(vc, pose, norm, x1, yTop, z1, u1, 0.01f, skyR, skyG, skyB);
+            emitSkyVert(vc, pose, norm, x0, yTop, z0, u0, 0.01f, skyR, skyG, skyB);
+
+            // Zenith sky cap (samples bright top-row zenith sky blue)
+            emitSkyVert(vc, pose, norm, x0, yTop, z0, u0, 0.01f, skyR, skyG, skyB);
+            emitSkyVert(vc, pose, norm, x1, yTop, z1, u1, 0.01f, skyR, skyG, skyB);
+            emitSkyVert(vc, pose, norm, 0.0f, yTop + 45.0f, 0.0f, u0, 0.01f, skyR, skyG, skyB);
+            emitSkyVert(vc, pose, norm, 0.0f, yTop + 45.0f, 0.0f, u0, 0.01f, skyR, skyG, skyB);
+
+            // Nadir cap (samples horizon haze below void)
+            emitSkyVert(vc, pose, norm, 0.0f, yBot - 35.0f, 0.0f, u0, 0.99f, skyR, skyG, skyB);
+            emitSkyVert(vc, pose, norm, 0.0f, yBot - 35.0f, 0.0f, u0, 0.99f, skyR, skyG, skyB);
+            emitSkyVert(vc, pose, norm, x1, yBot, z1, u1, 0.99f, skyR, skyG, skyB);
+            emitSkyVert(vc, pose, norm, x0, yBot, z0, u0, 0.99f, skyR, skyG, skyB);
+        }
+
+        bufferSource.endBatch();
+        poseStack.popPose();
+        RenderSystem.depthMask(true);
+    }
+
+    private static void emitSkyVert(VertexConsumer vc, Matrix4f pose, Matrix3f norm,
+                                    float x, float y, float z, float u, float v, int r, int g, int b) {
+        vc.vertex(pose, x, y, z)
+                .color(r, g, b, 255)
+                .uv(u, v)
+                .overlayCoords(OverlayTexture.NO_OVERLAY)
+                .uv2(LightTexture.FULL_BRIGHT)
+                .normal(norm, 0.0f, 1.0f, 0.0f)
+                .endVertex();
+    }
+
+    /**
+     * Renders true 1996 SM64 camera-facing billboard bubbly trees (GEO_BILLBOARD!) and all exact
+     * 1996 wooden signposts & 3D arrival warp pipes in the active zone!
+     */
+    private static void renderZoneDynamicObjects(
+            Sm64Dimension.Zone zone,
+            Vec3 camPos,
+            PoseStack poseStack,
+            MultiBufferSource bufferSource
+    ) {
+        Sm64LevelObjects.ZoneObjects objs = Sm64LevelObjects.getForZone(zone);
+        Sm64BinaryMesh treeMesh = Sm64BinaryMesh.getActorMesh("bubbly_tree");
+        if (treeMesh != null && !objs.trees().isEmpty()) {
+            for (Sm64LevelObjects.TreeSpot tree : objs.trees()) {
+                double wx = zone.origin.x + tree.relX();
+                double wz = zone.origin.z + tree.relZ();
+                // Authentic 1996 SM64 Y-axis billboard facing camera!
+                float billboardYaw = (float) Math.toDegrees(Math.atan2(camPos.x - wx, camPos.z - wz));
+                poseStack.pushPose();
+                poseStack.translate(tree.relX(), tree.relY(), tree.relZ());
+                poseStack.mulPose(Axis.YP.rotationDegrees(billboardYaw));
+                renderMeshBatches(treeMesh, poseStack, bufferSource, false, LightTexture.FULL_BRIGHT, 1f, 1f, 1f, 1f, 0f, 0f, false);
+                poseStack.popPose();
+            }
+        }
+
+        Sm64BinaryMesh signMesh = Sm64BinaryMesh.getActorMesh("wooden_signpost");
+        if (signMesh != null && !objs.signposts().isEmpty()) {
+            for (Sm64LevelObjects.Signpost sign : objs.signposts()) {
+                poseStack.pushPose();
+                poseStack.translate(sign.relX(), sign.relY(), sign.relZ());
+                poseStack.mulPose(Axis.YP.rotationDegrees(sign.yaw()));
+                renderMeshBatches(signMesh, poseStack, bufferSource, false, LightTexture.FULL_BRIGHT, 1f, 1f, 1f, 1f, 0f, 0f, false);
+                poseStack.popPose();
+            }
+        }
+
+        // Authentic 1996 3D N64 Green Arrival Warp Pipe at Mario's Courtyard spawn (-1328, 260, 4664)!
+        if (zone == Sm64Dimension.Zone.COURTYARD) {
+            Sm64BinaryMesh pipeMesh = Sm64BinaryMesh.getActorMesh("warp_pipe");
+            if (pipeMesh != null) {
+                poseStack.pushPose();
+                poseStack.translate(-1328.0 / Sm64Dimension.SM64_SCALE, 260.0 / Sm64Dimension.SM64_SCALE - 0.15, 4664.0 / Sm64Dimension.SM64_SCALE);
+                poseStack.scale(0.65f, 0.55f, 0.65f);
+                renderMeshBatches(pipeMesh, poseStack, bufferSource, false, LightTexture.FULL_BRIGHT, 1f, 1f, 1f, 1f, 0f, 0f, false);
+                poseStack.popPose();
+            }
+        }
+    }
+
+    /**
      * Renders a compiled 1996 3D N64 actor mesh (.sm64actor) cleanly inside an EntityRenderer.
-     * Returns true if the actor mesh existed and was rendered, false if caller should fall back.
      */
     public static boolean renderActorMesh(
             String actorId,
@@ -87,18 +224,6 @@ public final class Sm64LevelMeshRenderer {
         renderMeshBatches(mesh, poseStack, buffer, false, packedLight, tintR, tintG, tintB, tintA, 0.0f, 0.0f, forceTranslucent);
         renderMeshBatches(mesh, poseStack, buffer, true, packedLight, tintR, tintG, tintB, tintA, 0.0f, 0.0f, forceTranslucent);
         return true;
-    }
-
-    private static void renderMeshBatches(
-            Sm64BinaryMesh mesh,
-            PoseStack poseStack,
-            MultiBufferSource buffer,
-            boolean translucentPass,
-            int packedLight,
-            float tintR, float tintG, float tintB, float tintA,
-            float scrollU, float scrollV
-    ) {
-        renderMeshBatches(mesh, poseStack, buffer, translucentPass, packedLight, tintR, tintG, tintB, tintA, scrollU, scrollV, false);
     }
 
     private static void renderMeshBatches(
@@ -138,8 +263,6 @@ public final class Sm64LevelMeshRenderer {
 
             for (int t = 0; t < batch.triCount; t++) {
                 int vBase = t * 3;
-                // Emit triangle as degenerate quad (v0, v1, v2, v2) so RenderType QUADS mode works
-                // identically across Vanilla, Embeddium, and Oculus shaders!
                 emitVert(vc, pose, normal, xyz, uv, nrm, rgba, vBase, tintR, tintG, tintB, tintA, packedLight, uAdd, vAdd);
                 emitVert(vc, pose, normal, xyz, uv, nrm, rgba, vBase + 1, tintR, tintG, tintB, tintA, packedLight, uAdd, vAdd);
                 emitVert(vc, pose, normal, xyz, uv, nrm, rgba, vBase + 2, tintR, tintG, tintB, tintA, packedLight, uAdd, vAdd);

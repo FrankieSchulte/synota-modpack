@@ -43,5 +43,66 @@
       210,
       255
     ]
-  }
+  },
+  "skybox_water": {
+    "mio0_off": 2803376,
+    "tile_w": 32,
+    "tile_h": 32,
+    "cols": 8,
+    "rows": 8
+  },
+  "hud_segment2": {
+    "mio0_off": 1083968,
+    "digits_start": 0,
+    "letters_start": 5120,
+    "multiply": 22016,
+    "coin": 22528,
+    "mario_head": 23040,
+    "star": 23552
+  },
+  "power_meter": {
+    "mio0_off": 2102288,
+    "left": 144352,
+    "right": 148448,
+    "segments": [
+      166880,
+      164832,
+      162784,
+      160736,
+      158688,
+      156640,
+      154592,
+      152544
+    ]
+  },
+  "coin_frames": [
+    {
+      "mio0_off": 2102288,
+      "inner_off": 22400,
+      "w": 32,
+      "h": 32,
+      "fmt_id": 1
+    },
+    {
+      "mio0_off": 2102288,
+      "inner_off": 24448,
+      "w": 32,
+      "h": 32,
+      "fmt_id": 1
+    },
+    {
+      "mio0_off": 2102288,
+      "inner_off": 26496,
+      "w": 32,
+      "h": 32,
+      "fmt_id": 1
+    },
+    {
+      "mio0_off": 2102288,
+      "inner_off": 28544,
+      "w": 32,
+      "h": 32,
+      "fmt_id": 1
+    }
+  ]
 }

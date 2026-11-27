@@ -4,6 +4,8 @@ import com.synota.mario64.dimension.Sm64Dimension;
 import com.synota.mario64.dimension.Sm64SavedData;
 import com.synota.mario64.dimension.Sm64Stars;
 import com.synota.mario64.dimension.Sm64Warper;
+import com.synota.mario64.network.Sm64HealthPacket;
+import com.synota.mario64.network.Sm64Network;
 import com.synota.mario64.registry.ModEntities;
 import com.synota.mario64.registry.ModSounds;
 import net.minecraft.ChatFormatting;
@@ -122,6 +124,7 @@ public class CoinEntity extends Entity {
             level.sendParticles(ParticleTypes.FLAME, getX(), getY() + 0.4, getZ(), 10, 0.25, 0.25, 0.25, 0.04);
 
             player.heal(2.0f);
+            Sm64Network.sendToPlayer(player, new Sm64HealthPacket(2, getX(), getY(), getZ()));
             player.displayClientMessage(
                     Component.literal("♦ RED COIN " + redCount + " / 8!").withStyle(ChatFormatting.RED, ChatFormatting.BOLD),
                     true
@@ -139,7 +142,8 @@ public class CoinEntity extends Entity {
             data.addCoins(player.getUUID(), 1);
             level.playSound(null, this.blockPosition(), ModSounds.COIN_YELLOW.get(), SoundSource.PLAYERS, 0.75f, 1.0f);
             level.sendParticles(ParticleTypes.WAX_ON, getX(), getY() + 0.4, getZ(), 6, 0.2, 0.2, 0.2, 0.03);
-            player.heal(2.0f); // Classic SM64 coin restores 1 wedge of health!
+            player.heal(2.0f); // Classic SM64 coin restores 1 wedge (+256 HP at +64/frame!)
+            Sm64Network.sendToPlayer(player, new Sm64HealthPacket(1, getX(), getY(), getZ()));
         }
 
         Sm64Warper.syncHudToPlayer(player, level);

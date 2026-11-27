@@ -7,6 +7,7 @@ import com.synota.mario64.entity.ChainChompEntity;
 import com.synota.mario64.entity.GoombaEntity;
 import com.synota.mario64.entity.KingBobOmbEntity;
 import com.synota.mario64.movement.Sm64MovementPhysics;
+import com.synota.mario64.network.Sm64HealthPacket;
 import com.synota.mario64.network.Sm64Network;
 import com.synota.mario64.network.Sm64TransitionPacket;
 import com.synota.mario64.registry.ModBlocks;
@@ -27,6 +28,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingFallEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.living.MobSpawnEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.level.BlockEvent;
@@ -109,6 +111,31 @@ public final class Sm64DimensionEvents {
             event.setDamageMultiplier(0.0f);
             event.setCanceled(true);
         }
+    }
+
+    /**
+     * Routes all enemy/hazard hits inside Mushroom Kingdom through exact 1996 SM64 8-wedge health
+     * (2176 max HP, <256 fatal, -64 HP/frame in libsm64!) so Mario takes authentic SM64 hit counts
+     * without vanilla Minecraft hearts desyncing or dropping player gear!
+     */
+    @SubscribeEvent
+    public static void onLivingHurt(LivingHurtEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) {
+            return;
+        }
+        if (!Sm64Dimension.isMushroomKingdom(player.level()) || player.isCreative() || player.isSpectator()) {
+            return;
+        }
+        Entity src = event.getSource().getEntity();
+        int wedges = 1;
+        if (src instanceof ChainChompEntity || src instanceof KingBobOmbEntity || src instanceof BobOmbEntity) {
+            wedges = 2; // Heavy SM64 enemies deal 2 wedges (= 512 HP at -64/frame)!
+        } else if (event.getAmount() >= 4.0f) {
+            wedges = 2;
+        }
+        Vec3 srcPos = (src != null) ? src.position() : player.position().add(player.getLookAngle());
+        Sm64Network.sendToPlayer(player, new Sm64HealthPacket(-wedges, srcPos.x, srcPos.y, srcPos.z));
+        event.setCanceled(true);
     }
 
     @SubscribeEvent

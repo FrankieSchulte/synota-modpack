@@ -1,5 +1,6 @@
 package com.synota.mario64.client.sm64;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.mojang.blaze3d.platform.NativeImage;
@@ -30,9 +31,9 @@ import java.util.Optional;
 /**
  * Pure-Java runtime Super Mario 64 US ROM (baserom.us.z64) MIO0 decompressor & N64 texture decoder!
  * Zero copyrighted texture bytes are bundled inside mario64_dimension.jar — every authentic 1996 N64
- * texture (Peach's Castle, Grand Lobby marble, Bob-omb Battlefield, actors, and the 64x64 Bob-omb Painting)
- * is decoded directly at runtime from the player's local mods/baserom.us.z64 (or Retro64's ROM path).
- * Falls back gracefully to clean average-color textures if no local ROM is present.
+ * level/actor texture, the 64x64 Bob-omb Painting, the 248x248 sunny SM64 water_skybox panorama,
+ * the segment2 HUD glyphs & icons, the 8-wedge Power Meter, and the 4-frame spinning Coins are all
+ * extracted directly at runtime from each player's local mods/baserom.us.z64!
  */
 public final class Sm64RomTextureLoader {
     private static final String US_ROM_SHA1 = "9bef1128717f958171a4afac3ed78ee2bb4e86ce";
@@ -41,12 +42,25 @@ public final class Sm64RomTextureLoader {
 
     private static boolean romSearchAttempted = false;
     private static byte[] romBytes = null;
+    private static JsonObject manifestJson = null;
+    private static boolean manifestLoaded = false;
+
     private static final Map<Integer, byte[]> MIO0_CACHE = new HashMap<>();
     private static final Map<String, ResourceLocation> TEXTURE_CACHE = new HashMap<>();
+    private static final Map<String, ResourceLocation> HUD_CACHE = new HashMap<>();
 
     private static ResourceLocation whiteTexture = null;
     private static ResourceLocation bobombPaintingTexture = null;
     private static boolean bobombPaintingAttempted = false;
+    private static ResourceLocation waterSkyboxTexture = null;
+    private static boolean waterSkyboxAttempted = false;
+    private static final ResourceLocation[] COIN_FRAMES = new ResourceLocation[4];
+    private static boolean coinFramesAttempted = false;
+    private static ResourceLocation powerMeterLeft = null;
+    private static ResourceLocation powerMeterRight = null;
+    private static final ResourceLocation[] POWER_METER_SEGS = new ResourceLocation[8];
+    private static boolean powerMeterAttempted = false;
+
     private static int nextTexId = 1;
 
     private Sm64RomTextureLoader() {}
@@ -79,8 +93,24 @@ public final class Sm64RomTextureLoader {
         }
     }
 
+    private static JsonObject getManifest() {
+        if (manifestLoaded) {
+            return manifestJson;
+        }
+        manifestLoaded = true;
+        try (InputStream stream = openModResource(ROM_MANIFEST_ID, "/assets/mario64_dimension/sm64/rom_manifest.json")) {
+            if (stream != null) {
+                try (InputStreamReader reader = new InputStreamReader(stream, StandardCharsets.UTF_8)) {
+                    manifestJson = JsonParser.parseReader(reader).getAsJsonObject();
+                }
+            }
+        } catch (Exception ex) {
+            Mario64Mod.LOGGER.warn("[mario64_dimension] Could not read rom_manifest.json: {}", ex.getMessage());
+        }
+        return manifestJson;
+    }
+
     private static Path locateRomFile() {
-        // 1. Ask Retro64's SM64EnvManager.getROMFile() if Retro64 is installed!
         try {
             Class<?> envCls = Class.forName("com.dylanpdx.retro64.SM64EnvManager");
             Method getRom = envCls.getMethod("getROMFile");
@@ -91,7 +121,6 @@ public final class Sm64RomTextureLoader {
         } catch (Throwable ignored) {
         }
 
-        // 2. Standard paths inside game dir & mods/
         Path gameDir = FMLPaths.GAMEDIR.get();
         Path modsDir = gameDir.resolve("mods");
         Path[] candidates = new Path[]{
@@ -106,7 +135,6 @@ public final class Sm64RomTextureLoader {
             }
         }
 
-        // 3. Scan mods/ for any 8 MiB .z64 matching the official US ROM SHA-1
         if (Files.isDirectory(modsDir)) {
             try (DirectoryStream<Path> ds = Files.newDirectoryStream(modsDir, "*.z64")) {
                 for (Path p : ds) {
@@ -134,7 +162,6 @@ public final class Sm64RomTextureLoader {
         }
     }
 
-    /** Returns a shared 1x1 pure-white texture for untextured vertex-colored N64 meshes. */
     public static ResourceLocation getWhiteTexture() {
         if (whiteTexture == null) {
             NativeImage img = new NativeImage(NativeImage.Format.RGBA, 1, 1, false);
@@ -146,7 +173,6 @@ public final class Sm64RomTextureLoader {
         return whiteTexture;
     }
 
-    /** Decodes (or retrieves from cache) an N64 texture descriptor straight from local baserom.us.z64. */
     public static ResourceLocation getTexture(Sm64BinaryMesh.TexDesc desc) {
         String key = desc.mio0Off() + ":" + desc.innerOff() + ":" + desc.width() + "x" + desc.height()
                 + ":" + desc.fmt() + ":" + desc.wrapS() + ":" + desc.wrapT();
@@ -178,45 +204,30 @@ public final class Sm64RomTextureLoader {
             }
         }
 
-        int glWrapS = toGlWrap(desc.wrapS());
-        int glWrapT = toGlWrap(desc.wrapT());
-        DynamicTexture dyn = new WrappedDynamicTexture(image, glWrapS, glWrapT, true);
+        DynamicTexture dyn = new WrappedDynamicTexture(image, toGlWrap(desc.wrapS()), toGlWrap(desc.wrapT()), true);
         ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Mario64Mod.MOD_ID, "sm64_rom_tex_" + (nextTexId++));
         Minecraft.getInstance().getTextureManager().register(id, dyn);
         TEXTURE_CACHE.put(key, id);
         return id;
     }
 
-    /**
-     * Decodes & stitches the authentic 1996 64x64 Bob-omb Battlefield painting from rom_manifest.json
-     * (top 64x32 + bottom 64x32). Returns null if no local ROM is present so PaintingPortalRenderer
-     * cleanly falls back to its bundled stylized texture.
-     */
+    /** Decodes & stitches the authentic 1996 64x64 Bob-omb Battlefield painting from local ROM. */
     public static ResourceLocation getBobombPaintingTexture() {
         if (bobombPaintingAttempted) {
             return bobombPaintingTexture;
         }
         bobombPaintingAttempted = true;
         ensureRomLoaded();
-        if (romBytes == null) {
+        JsonObject root = getManifest();
+        if (romBytes == null || root == null) {
             return null;
         }
-
         try {
-            InputStream stream = openModResource(ROM_MANIFEST_ID, "/assets/mario64_dimension/sm64/rom_manifest.json");
-            if (stream == null) {
-                return null;
-            }
-            JsonObject root;
-            try (InputStreamReader reader = new InputStreamReader(stream, StandardCharsets.UTF_8)) {
-                root = JsonParser.parseReader(reader).getAsJsonObject();
-            }
             JsonObject topObj = root.getAsJsonObject("bob_painting_top");
             JsonObject botObj = root.getAsJsonObject("bob_painting_bottom");
             if (topObj == null || botObj == null) {
                 return null;
             }
-
             NativeImage topImg = decodeFromManifestEntry(topObj);
             NativeImage botImg = decodeFromManifestEntry(botObj);
             if (topImg == null || botImg == null) {
@@ -224,7 +235,6 @@ public final class Sm64RomTextureLoader {
                 if (botImg != null) botImg.close();
                 return null;
             }
-
             int w = topImg.getWidth();
             int h = topImg.getHeight() + botImg.getHeight();
             NativeImage stitched = new NativeImage(NativeImage.Format.RGBA, w, h, false);
@@ -244,12 +254,188 @@ public final class Sm64RomTextureLoader {
             DynamicTexture dyn = new WrappedDynamicTexture(stitched, GL12.GL_CLAMP_TO_EDGE, GL12.GL_CLAMP_TO_EDGE, true);
             bobombPaintingTexture = ResourceLocation.fromNamespaceAndPath(Mario64Mod.MOD_ID, "sm64_rom_bob_painting");
             Minecraft.getInstance().getTextureManager().register(bobombPaintingTexture, dyn);
-            Mario64Mod.LOGGER.info("[mario64_dimension] Decoded authentic 1996 64x64 Bob-omb Battlefield painting from local ROM!");
             return bobombPaintingTexture;
         } catch (Exception ex) {
             Mario64Mod.LOGGER.warn("[mario64_dimension] Could not decode ROM Bob-omb painting: {}", ex.getMessage());
             return null;
         }
+    }
+
+    /**
+     * Extracts & stitches the authentic 1996 248x248 SM64 water_skybox (bright blue skies, painted
+     * N64 clouds, distant mountain horizon) straight from baserom.us.z64 MIO0 block 2803376!
+     */
+    public static ResourceLocation getWaterSkyboxTexture() {
+        if (waterSkyboxAttempted) {
+            return waterSkyboxTexture;
+        }
+        waterSkyboxAttempted = true;
+        ensureRomLoaded();
+        JsonObject root = getManifest();
+        if (romBytes == null || root == null || !root.has("skybox_water")) {
+            return null;
+        }
+        try {
+            JsonObject sky = root.getAsJsonObject("skybox_water");
+            int mio0Off = sky.get("mio0_off").getAsInt();
+            byte[] dec = decompressMio0(mio0Off);
+            if (dec == null || dec.length < 64 * 2048) {
+                return null;
+            }
+
+            // Stitch 8x8 tiles taking inner 31x31 pixels of each 32x32 RGBA16 tile -> seamless 248x248 panorama!
+            final int cols = 8;
+            final int rows = 8;
+            final int step = 31;
+            NativeImage pano = new NativeImage(NativeImage.Format.RGBA, cols * step, rows * step, false);
+            for (int r = 0; r < rows; r++) {
+                for (int c = 0; c < cols; c++) {
+                    int tileOff = (r * cols + c) * (32 * 32 * 2);
+                    for (int ty = 0; ty < step; ty++) {
+                        for (int tx = 0; tx < step; tx++) {
+                            int idx = tileOff + (ty * 32 + tx) * 2;
+                            int p = ((dec[idx] & 0xFF) << 8) | (dec[idx + 1] & 0xFF);
+                            int cr = expand5((p >> 11) & 0x1F);
+                            int cg = expand5((p >> 6) & 0x1F);
+                            int cb = expand5((p >> 1) & 0x1F);
+                            pano.setPixelRGBA(c * step + tx, r * step + ty, FastColor.ABGR32.color(255, cb, cg, cr));
+                        }
+                    }
+                }
+            }
+            DynamicTexture dyn = new WrappedDynamicTexture(pano, GL11.GL_REPEAT, GL12.GL_CLAMP_TO_EDGE, true);
+            waterSkyboxTexture = ResourceLocation.fromNamespaceAndPath(Mario64Mod.MOD_ID, "sm64_rom_skybox_water");
+            Minecraft.getInstance().getTextureManager().register(waterSkyboxTexture, dyn);
+            Mario64Mod.LOGGER.info("[mario64_dimension] Decoded authentic 1996 248x248 SM64 water_skybox from local ROM!");
+            return waterSkyboxTexture;
+        } catch (Exception ex) {
+            Mario64Mod.LOGGER.warn("[mario64_dimension] Could not decode SM64 skybox: {}", ex.getMessage());
+            return null;
+        }
+    }
+
+    /** Returns one of the 4 authentic 1996 32x32 IA16 spinning Coin animation frames from baserom.us.z64. */
+    public static ResourceLocation getCoinFrameTexture(int frameIndex) {
+        if (!coinFramesAttempted) {
+            coinFramesAttempted = true;
+            ensureRomLoaded();
+            JsonObject root = getManifest();
+            if (romBytes != null && root != null && root.has("coin_frames")) {
+                JsonArray arr = root.getAsJsonArray("coin_frames");
+                for (int i = 0; i < Math.min(4, arr.size()); i++) {
+                    NativeImage img = decodeFromManifestEntry(arr.get(i).getAsJsonObject());
+                    if (img != null) {
+                        DynamicTexture dyn = new WrappedDynamicTexture(img, GL12.GL_CLAMP_TO_EDGE, GL12.GL_CLAMP_TO_EDGE, true);
+                        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Mario64Mod.MOD_ID, "sm64_rom_coin_" + i);
+                        Minecraft.getInstance().getTextureManager().register(id, dyn);
+                        COIN_FRAMES[i] = id;
+                    }
+                }
+            }
+        }
+        return COIN_FRAMES[Math.floorMod(frameIndex, 4)];
+    }
+
+    /** Returns an authentic 1996 16x16 RGBA16 HUD glyph ('0'..'9', 'A'..'Z', or icon key: "mario_head", "coin", "star", "multiply"). */
+    public static ResourceLocation getHudSprite(String key) {
+        ResourceLocation cached = HUD_CACHE.get(key);
+        if (cached != null) {
+            return cached;
+        }
+        ensureRomLoaded();
+        JsonObject root = getManifest();
+        if (romBytes == null || root == null || !root.has("hud_segment2")) {
+            return null;
+        }
+        JsonObject hud = root.getAsJsonObject("hud_segment2");
+        int mio0Off = hud.get("mio0_off").getAsInt();
+        int innerOff = -1;
+        if (key.length() == 1) {
+            char ch = Character.toUpperCase(key.charAt(0));
+            if (ch >= '0' && ch <= '9') {
+                innerOff = hud.get("digits_start").getAsInt() + (ch - '0') * 0x200;
+            } else if (ch >= 'A' && ch <= 'Z') {
+                innerOff = hud.get("letters_start").getAsInt() + (ch - 'A') * 0x200;
+            }
+        } else if (hud.has(key)) {
+            innerOff = hud.get(key).getAsInt();
+        }
+        if (innerOff < 0) {
+            return null;
+        }
+
+        byte[] dec = decompressMio0(mio0Off);
+        if (dec == null) {
+            return null;
+        }
+        NativeImage img = decodeN64Pixels(dec, innerOff, 16, 16, 0);
+        if (img == null) {
+            return null;
+        }
+        DynamicTexture dyn = new WrappedDynamicTexture(img, GL12.GL_CLAMP_TO_EDGE, GL12.GL_CLAMP_TO_EDGE, false);
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Mario64Mod.MOD_ID, "sm64_rom_hud_" + (nextTexId++));
+        Minecraft.getInstance().getTextureManager().register(id, dyn);
+        HUD_CACHE.put(key, id);
+        return id;
+    }
+
+    private static void ensurePowerMeterLoaded() {
+        if (powerMeterAttempted) {
+            return;
+        }
+        powerMeterAttempted = true;
+        ensureRomLoaded();
+        JsonObject root = getManifest();
+        if (romBytes == null || root == null || !root.has("power_meter")) {
+            return;
+        }
+        JsonObject pm = root.getAsJsonObject("power_meter");
+        int mio0Off = pm.get("mio0_off").getAsInt();
+        byte[] dec = decompressMio0(mio0Off);
+        if (dec == null) {
+            return;
+        }
+        NativeImage leftImg = decodeN64Pixels(dec, pm.get("left").getAsInt(), 32, 64, 0);
+        if (leftImg != null) {
+            powerMeterLeft = ResourceLocation.fromNamespaceAndPath(Mario64Mod.MOD_ID, "sm64_rom_pm_left");
+            Minecraft.getInstance().getTextureManager().register(powerMeterLeft,
+                    new WrappedDynamicTexture(leftImg, GL12.GL_CLAMP_TO_EDGE, GL12.GL_CLAMP_TO_EDGE, true));
+        }
+        NativeImage rightImg = decodeN64Pixels(dec, pm.get("right").getAsInt(), 32, 64, 0);
+        if (rightImg != null) {
+            powerMeterRight = ResourceLocation.fromNamespaceAndPath(Mario64Mod.MOD_ID, "sm64_rom_pm_right");
+            Minecraft.getInstance().getTextureManager().register(powerMeterRight,
+                    new WrappedDynamicTexture(rightImg, GL12.GL_CLAMP_TO_EDGE, GL12.GL_CLAMP_TO_EDGE, true));
+        }
+        JsonArray segs = pm.getAsJsonArray("segments");
+        for (int i = 0; i < Math.min(8, segs.size()); i++) {
+            NativeImage sImg = decodeN64Pixels(dec, segs.get(i).getAsInt(), 32, 32, 0);
+            if (sImg != null) {
+                ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Mario64Mod.MOD_ID, "sm64_rom_pm_seg_" + (i + 1));
+                Minecraft.getInstance().getTextureManager().register(id,
+                        new WrappedDynamicTexture(sImg, GL12.GL_CLAMP_TO_EDGE, GL12.GL_CLAMP_TO_EDGE, true));
+                POWER_METER_SEGS[i] = id;
+            }
+        }
+    }
+
+    public static ResourceLocation getPowerMeterLeft() {
+        ensurePowerMeterLoaded();
+        return powerMeterLeft;
+    }
+
+    public static ResourceLocation getPowerMeterRight() {
+        ensurePowerMeterLoaded();
+        return powerMeterRight;
+    }
+
+    /** Returns the 32x32 Power Meter wedge pie slice texture for wedges 1..8 (or null for 0). */
+    public static ResourceLocation getPowerMeterSegment(int wedges) {
+        ensurePowerMeterLoaded();
+        if (wedges < 1 || wedges > 8) {
+            return null;
+        }
+        return POWER_METER_SEGS[wedges - 1];
     }
 
     private static NativeImage decodeFromManifestEntry(JsonObject obj) {
@@ -276,10 +462,6 @@ public final class Sm64RomTextureLoader {
         return Sm64RomTextureLoader.class.getResourceAsStream(classpathFallback);
     }
 
-    /**
-     * Pure-Java N64 MIO0 LZSS decompressor (standard SM64 segment format).
-     * Results are cached per MIO0 ROM offset so each segment decompresses only once.
-     */
     private static byte[] decompressMio0(int offset) {
         byte[] cached = MIO0_CACHE.get(offset);
         if (cached != null) {
@@ -341,9 +523,6 @@ public final class Sm64RomTextureLoader {
                 | (data[off + 3] & 0xFF);
     }
 
-    /**
-     * Decodes raw N64 texture bytes (RGBA16, IA16, IA8, I8, RGBA32, IA4, I4) into a Minecraft NativeImage.
-     */
     private static NativeImage decodeN64Pixels(byte[] src, int off, int w, int h, int fmt) {
         if (w <= 0 || h <= 0 || off < 0) {
             return null;
@@ -352,7 +531,7 @@ public final class Sm64RomTextureLoader {
         NativeImage img = new NativeImage(NativeImage.Format.RGBA, w, h, false);
 
         switch (fmt) {
-            case 0 -> { // RGBA16 (5-5-5-1, big-endian)
+            case 0 -> { // RGBA16
                 if (off + count * 2 > src.length) { img.close(); return null; }
                 for (int i = 0; i < count; i++) {
                     int p = ((src[off + i * 2] & 0xFF) << 8) | (src[off + i * 2 + 1] & 0xFF);
@@ -363,7 +542,7 @@ public final class Sm64RomTextureLoader {
                     img.setPixelRGBA(i % w, i / w, FastColor.ABGR32.color(a, b, g, r));
                 }
             }
-            case 1 -> { // IA16 (8-bit intensity, 8-bit alpha)
+            case 1 -> { // IA16
                 if (off + count * 2 > src.length) { img.close(); return null; }
                 for (int i = 0; i < count; i++) {
                     int inten = src[off + i * 2] & 0xFF;
@@ -371,7 +550,7 @@ public final class Sm64RomTextureLoader {
                     img.setPixelRGBA(i % w, i / w, FastColor.ABGR32.color(a, inten, inten, inten));
                 }
             }
-            case 2 -> { // IA8 (4-bit intensity, 4-bit alpha)
+            case 2 -> { // IA8
                 if (off + count > src.length) { img.close(); return null; }
                 for (int i = 0; i < count; i++) {
                     int b = src[off + i] & 0xFF;
@@ -380,7 +559,7 @@ public final class Sm64RomTextureLoader {
                     img.setPixelRGBA(i % w, i / w, FastColor.ABGR32.color(a, inten, inten, inten));
                 }
             }
-            case 3 -> { // I8 (8-bit grayscale, opaque)
+            case 3 -> { // I8
                 if (off + count > src.length) { img.close(); return null; }
                 for (int i = 0; i < count; i++) {
                     int inten = src[off + i] & 0xFF;
@@ -397,7 +576,7 @@ public final class Sm64RomTextureLoader {
                     img.setPixelRGBA(i % w, i / w, FastColor.ABGR32.color(a, b, g, r));
                 }
             }
-            case 5 -> { // IA4 (3-bit intensity, 1-bit alpha, 2 pixels per byte)
+            case 5 -> { // IA4
                 if (off + (count + 1) / 2 > src.length) { img.close(); return null; }
                 for (int i = 0; i < count; i++) {
                     int byt = src[off + (i >> 1)] & 0xFF;
@@ -407,7 +586,7 @@ public final class Sm64RomTextureLoader {
                     img.setPixelRGBA(i % w, i / w, FastColor.ABGR32.color(a, inten, inten, inten));
                 }
             }
-            case 6 -> { // I4 (4-bit grayscale, 2 pixels per byte)
+            case 6 -> { // I4
                 if (off + (count + 1) / 2 > src.length) { img.close(); return null; }
                 for (int i = 0; i < count; i++) {
                     int byt = src[off + (i >> 1)] & 0xFF;
@@ -436,10 +615,6 @@ public final class Sm64RomTextureLoader {
         };
     }
 
-    /**
-     * DynamicTexture subclass that applies authentic N64 texture wrap modes (REPEAT / MIRROR / CLAMP)
-     * and crisp N64 bilinear filtering upon OpenGL upload!
-     */
     private static final class WrappedDynamicTexture extends DynamicTexture {
         private final int glWrapS;
         private final int glWrapT;

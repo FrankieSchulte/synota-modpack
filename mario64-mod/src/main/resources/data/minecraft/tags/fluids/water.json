@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "mario64_dimension:sm64_water",
+    "mario64_dimension:sm64_water_flowing"
+  ]
+}

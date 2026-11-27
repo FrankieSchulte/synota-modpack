@@ -3,6 +3,7 @@ package com.synota.mario64.block;
 import com.synota.mario64.dimension.Sm64Dimension;
 import com.synota.mario64.dimension.Sm64Warper;
 import com.synota.mario64.network.PaintingSplashPacket;
+import com.synota.mario64.network.Sm64ActSelectPacket;
 import com.synota.mario64.network.Sm64Network;
 import com.synota.mario64.network.Sm64TransitionPacket;
 import com.synota.mario64.registry.ModBlocks;
@@ -148,10 +149,14 @@ public class PaintingPortalBlockEntity extends BlockEntity {
 
             serverLevel.playSound(null, pos, ModSounds.PAINTING_SPLASH.get(), SoundSource.BLOCKS, 1.0f, 1.0f);
 
-            Sm64Dimension.Zone targetZone = portalBlock.isBobombCourse()
-                    ? Sm64Dimension.Zone.BOBOMB
-                    : Sm64Dimension.Zone.COURTYARD;
-            Sm64Warper.warpToZone(player, targetZone, Sm64TransitionPacket.PAINTING_SPLASH);
+            if (portalBlock.isBobombCourse()) {
+                // Authentic 1996 SM64: jumping into the Bob-omb Painting opens the Course 1 Star Select Screen!
+                Sm64Warper.markWarpCooldown(player);
+                Sm64Warper.syncHudToPlayer(player, serverLevel);
+                Sm64Network.sendToPlayer(player, new Sm64ActSelectPacket(Sm64ActSelectPacket.S2C_OPEN_STAR_SELECT, 0));
+            } else {
+                Sm64Warper.warpToZone(player, Sm64Dimension.Zone.COURTYARD, Sm64TransitionPacket.PAINTING_SPLASH);
+            }
         }
     }
 

@@ -67,6 +67,8 @@ FMT_NAME_TO_ID = {
 LAYER_OPAQUE = 0
 LAYER_CUTOUT = 1
 LAYER_TRANSLUCENT = 2
+LAYER_OPAQUE_DECAL = 3       # Stored as LAYER_OPAQUE after applying anti-Z-fight normal offset
+LAYER_TRANSPARENT_DECAL = 4  # Stored as LAYER_TRANSLUCENT after applying anti-Z-fight normal offset
 
 # Wrap flags
 WRAP_REPEAT = 0
@@ -127,7 +129,8 @@ def build_texture_symbol_map(assets_json: Dict[str, Any]) -> Dict[str, Dict[str,
                 scan_files.append(p)
         scan_files.extend((SM64_ROOT / "levels" / lvl).rglob("model.inc.c"))
     for actor in ("star", "coin", "goomba", "bobomb", "chain_chomp", "king_bobomb",
-                  "cannon_barrel", "cannon_base", "exclamation_box", "warp_pipe", "tree", "door"):
+                  "cannon_barrel", "cannon_base", "exclamation_box", "warp_pipe", "tree", "door",
+                  "wooden_signpost", "blue_coin_switch", "power_meter"):
         p = SM64_ROOT / "actors" / actor / "model.inc.c"
         if p.is_file():
             scan_files.append(p)
@@ -324,24 +327,58 @@ class F3DContext:
             tw = max(1, tw)
             th = max(1, th)
 
-            # Determine effective layer (IA16/IA8 textures need translucent/cutout)
-            layer = state["layer"]
+            # Determine effective layer & anti-Z-fight decal normal lift!
+            raw_layer = state["layer"]
+            is_opaque_decal = (raw_layer == LAYER_OPAQUE_DECAL)
+            is_trans_decal = (raw_layer == LAYER_TRANSPARENT_DECAL)
+            if is_opaque_decal:
+                layer = LAYER_OPAQUE
+            elif is_trans_decal:
+                layer = LAYER_TRANSLUCENT
+            else:
+                layer = raw_layer
+
             if tex_sym and self.tex_map[tex_sym]["fmt_id"] in (FMT_IA16, FMT_IA8, FMT_IA4):
                 if layer == LAYER_OPAQUE:
                     layer = LAYER_TRANSLUCENT
 
+            # Compute geometric face normal for decal Z-fighting prevention!
+            p0 = transform_pt(v0[0], v0[1], v0[2])
+            p1 = transform_pt(v1[0], v1[1], v1[2])
+            p2 = transform_pt(v2[0], v2[1], v2[2])
+            decal_dx = decal_dy = decal_dz = 0.0
+            if is_opaque_decal or is_trans_decal:
+                ux, uy, uz = p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]
+                wx, wy, wz = p2[0] - p0[0], p2[1] - p0[1], p2[2] - p0[2]
+                fnx = uy * wz - uz * wy
+                fny = uz * wx - ux * wz
+                fnz = ux * wy - uy * wx
+                flen = math.sqrt(fnx * fnx + fny * fny + fnz * fnz)
+                lift = 0.026 if is_trans_decal else 0.020
+                if flen > 1e-6:
+                    fnx, fny, fnz = fnx / flen, fny / flen, fnz / flen
+                    # Ensure horizontal floor decals always lift upward (+Y), never down into floor!
+                    if abs(fny) > 0.45 and fny < 0.0:
+                        fnx, fny, fnz = -fnx, -fny, -fnz
+                    decal_dx, decal_dy, decal_dz = fnx * lift, fny * lift, fnz * lift
+                else:
+                    decal_dy = lift
+
+            is_shadow_decal = is_trans_decal and (tex_sym in ("outside_0900BC00", "outside_0900B400"))
+
             verts_out = []
-            for vx, vy, vz, s_raw, t_raw, c0, c1, c2, c3 in (v0, v1, v2):
-                px, py, pz = transform_pt(vx, vy, vz)
+            for idx_v, (vx, vy, vz, s_raw, t_raw, c0, c1, c2, c3) in enumerate((v0, v1, v2)):
+                px, py, pz = (p0, p1, p2)[idx_v]
+                px += decal_dx
+                py += decal_dy
+                pz += decal_dz
                 u = (s_raw / 32.0) / float(tw)
                 v = (t_raw / 32.0) / float(th)
 
                 if state["lighting"]:
-                    # Signed 8-bit normals
                     nx = (c0 - 256 if c0 > 127 else c0) / 127.0
                     ny = (c1 - 256 if c1 > 127 else c1) / 127.0
                     nz = (c2 - 256 if c2 > 127 else c2) / 127.0
-                    # Rotate normal with yaw
                     rnx = nx * cos_y + nz * sin_y
                     rnz = -nx * sin_y + nz * cos_y
                     nlen = math.sqrt(rnx * rnx + ny * ny + rnz * rnz) or 1.0
@@ -350,13 +387,11 @@ class F3DContext:
                     dot = max(0.0, rnx * ld[0] + ny * ld[1] + rnz * ld[2])
                     amb = state["ambient"]
                     dif = state["diffuse"]
-                    # Warm bright sunny N64 shading
                     cr = min(255, int(amb[0] + dif[0] * dot * 0.85))
                     cg = min(255, int(amb[1] + dif[1] * dot * 0.85))
                     cb = min(255, int(amb[2] + dif[2] * dot * 0.85))
                     ca = c3
                 else:
-                    # True N64 baked vertex colors!
                     cr, cg, cb, ca = c0, c1, c2, c3
                     rnx, ny, rnz = 0.0, 1.0, 0.0
 
@@ -372,6 +407,10 @@ class F3DContext:
                     cg = (cg * eg) // 255
                     cb = (cb * eb) // 255
                     ca = (ca * ea) // 255
+
+                if is_shadow_decal:
+                    # Soft dark translucent shadow alpha (matches real N64 RDP IA shadow blending)
+                    ca = min(ca, 135)
 
                 verts_out.append((px, py, pz, u, v, cr, cg, cb, ca, rnx, ny, rnz))
 
@@ -506,11 +545,11 @@ def parse_geo_display_lists(geo_path: Path) -> List[Tuple[int, str, Tuple[float,
     txt = strip_c_comments(geo_path.read_text(encoding="utf-8", errors="replace"))
     layer_map = {
         "LAYER_OPAQUE": LAYER_OPAQUE,
-        "LAYER_OPAQUE_DECAL": LAYER_OPAQUE,
+        "LAYER_OPAQUE_DECAL": LAYER_OPAQUE_DECAL,
         "LAYER_OPAQUE_INTER": LAYER_OPAQUE,
         "LAYER_ALPHA": LAYER_CUTOUT,
         "LAYER_TRANSPARENT": LAYER_TRANSLUCENT,
-        "LAYER_TRANSPARENT_DECAL": LAYER_TRANSLUCENT,
+        "LAYER_TRANSPARENT_DECAL": LAYER_TRANSPARENT_DECAL,
         "LAYER_TRANSPARENT_INTER": LAYER_TRANSLUCENT,
     }
     # Detect actor-wide GEO_SCALE if present (e.g., 16384 -> 0.25)
@@ -821,25 +860,123 @@ def add_castle_secondary_paintings(
             batches[k].append((v0, v2, v3))
 
 
+def sample_floor_y_sm64(
+    col_tris: List[Tuple[int, int, int, int, int, int, int, int, int, int, int]],
+    sx: float,
+    sz: float,
+    ref_y: float,
+) -> Optional[float]:
+    """Find the closest walkable floor triangle Y in SM64 units near (sx, ref_y, sz)."""
+    best_y: Optional[float] = None
+    best_diff = 1e9
+    for _, _, x0, y0, z0, x1, y1, z1, x2, y2, z2 in col_tris:
+        if sx < min(x0, x1, x2) - 4 or sx > max(x0, x1, x2) + 4:
+            continue
+        if sz < min(z0, z1, z2) - 4 or sz > max(z0, z1, z2) + 4:
+            continue
+        d = (z1 - z2) * (x0 - x2) + (x2 - x1) * (z0 - z2)
+        if abs(d) < 1e-4:
+            continue
+        a = ((z1 - z2) * (sx - x2) + (x2 - x1) * (sz - z2)) / d
+        b = ((z2 - z0) * (sx - x2) + (x0 - x2) * (sz - z2)) / d
+        c = 1.0 - a - b
+        if a >= -0.02 and b >= -0.02 and c >= -0.02:
+            ux, uy, uz = x1 - x0, y1 - y0, z1 - z0
+            wx, wy, wz = x2 - x0, y2 - y0, z2 - z0
+            ny = uz * wx - ux * wz
+            nx = uy * wz - uz * wy
+            nz = ux * wy - uy * wx
+            nlen = math.sqrt(nx * nx + ny * ny + nz * nz)
+            if nlen > 0 and (ny / nlen) > 0.25:
+                y = a * y0 + b * y1 + c * y2
+                diff = abs(y - ref_y)
+                if diff < best_diff and diff < 450.0:
+                    best_diff = diff
+                    best_y = y
+    return best_y
+
+
+def drape_shadows_to_terrain(
+    batches: Dict[Tuple[Optional[str], int, int, int, bool], List[tuple]],
+    col_tris: List[Tuple[int, int, int, int, int, int, int, int, int, int, int]],
+) -> None:
+    """
+    Subdivide tree shadow decals (outside_0900BC00 / outside_0900B400) and drape every vertex
+    cleanly onto the exact col_tris slope (+0.042 blocks) so tree shadows hug curved hills and
+    ridges without floating edges or Z-fighting!
+    """
+    shadow_keys = [k for k in list(batches.keys()) if k[0] in ("outside_0900BC00", "outside_0900B400")]
+    if not shadow_keys:
+        return
+
+    def mid(va: tuple, vb: tuple) -> tuple:
+        return (
+            (va[0] + vb[0]) * 0.5, (va[1] + vb[1]) * 0.5, (va[2] + vb[2]) * 0.5,
+            (va[3] + vb[3]) * 0.5, (va[4] + vb[4]) * 0.5,
+            (va[5] + vb[5]) // 2, (va[6] + vb[6]) // 2, (va[7] + vb[7]) // 2, (va[8] + vb[8]) // 2,
+            (va[9] + vb[9]) * 0.5, (va[10] + vb[10]) * 0.5, (va[11] + vb[11]) * 0.5,
+        )
+
+    def snap(v: tuple) -> tuple:
+        sx, sy, sz = v[0] * SCALE_FACTOR, v[1] * SCALE_FACTOR, v[2] * SCALE_FACTOR
+        fy = sample_floor_y_sm64(col_tris, sx, sz, sy)
+        new_y = (fy / SCALE_FACTOR + 0.045) if fy is not None else (v[1] + 0.03)
+        return (v[0], new_y, v[2], v[3], v[4], v[5], v[6], v[7], v[8], 0.0, 1.0, 0.0)
+
+    for k in shadow_keys:
+        new_tris: List[tuple] = []
+        for v0, v1, v2 in batches[k]:
+            # 1 level of midpoint subdivision (4 sub-triangles) lets shadows bend smoothly over hill ridges!
+            m01 = mid(v0, v1)
+            m12 = mid(v1, v2)
+            m20 = mid(v2, v0)
+            for ta, tb, tc in ((v0, m01, m20), (m01, v1, m12), (m20, m12, v2), (m01, m12, m20)):
+                new_tris.append((snap(ta), snap(tb), snap(tc)))
+        batches[k] = new_tris
+
+
+def parse_us_dialogs() -> Dict[str, List[str]]:
+    """Parse real 1996 signpost dialog text from sm64-master/text/us/dialogs.h."""
+    dpath = SM64_ROOT / "text" / "us" / "dialogs.h"
+    if not dpath.is_file():
+        return {}
+    txt = dpath.read_text(encoding="utf-8", errors="replace")
+    dialogs: Dict[str, List[str]] = {}
+    for m in re.finditer(r'DEFINE_DIALOG\(\s*(DIALOG_\w+)\s*,[^,]+,[^,]+,[^,]+,[^,]+,\s*_\(\s*"(.*?)"\s*\)\s*\)', txt, re.S):
+        did = m.group(1)
+        raw = m.group(2)
+        # Join C line continuations \\\n and clean control markers
+        raw = raw.replace("\\\n", "")
+        raw = raw.replace("\\n", "\n")
+        raw = raw.replace("\\t", " ")
+        raw = re.sub(r"\\x[0-9a-fA-F]{2}", "", raw)
+        lines = [ln.strip() for ln in raw.split("\n")]
+        # Trim trailing empty lines
+        while lines and not lines[-1]:
+            lines.pop()
+        dialogs[did] = lines
+    return dialogs
+
+
 def rasterize_proxy_terrain(
     col_tris: List[Tuple[int, int, int, int, int, int, int, int, int, int, int]],
     origin: Tuple[int, int, int],
+    water_boxes: List[Tuple[int, int, int, int, int]],
 ) -> StructureBuilder:
     """
     Generate an invisible walkable Minecraft terrain proxy (mario64_dimension:sm64_terrain_proxy)
-    positioned cleanly underneath walkable floor triangles (ny > 0.35).
-    Tagged #retro64:collision/intangible so Retro64 ignores it completely while Minecraft mobs,
-    server anti-fly, and fallback players have rock-solid ground matching the 1:1 N64 heights!
+    positioned cleanly underneath walkable floor triangles (ny > 0.35), PLUS invisible water-fluid
+    proxy blocks (mario64_dimension:sm64_water_proxy) inside Castle Moat water boxes so Retro64's
+    Utils.findWaterLevel natively activates 100% authentic 1996 SM64 swimming!
     """
     sb = StructureBuilder()
     ox, oy, oz = origin
 
-    # Sample every walkable floor triangle onto an integer (x, z) -> highest_floor_y heightmap per layer!
     height_cells: Dict[Tuple[int, int, int], bool] = {}
+    lowest_floor_xz: Dict[Tuple[int, int], int] = {}
 
     for t in col_tris:
         _, _, x0, y0, z0, x1, y1, z1, x2, y2, z2 = t
-        # Compute normal to keep only walkable floor triangles (ny > 0.35)
         ux, uy, uz = x1 - x0, y1 - y0, z1 - z0
         wx, wy, wz = x2 - x0, y2 - y0, z2 - z0
         nx = uy * wz - uz * wy
@@ -867,6 +1004,25 @@ def rasterize_proxy_terrain(
                 by = int(math.floor(p0[1] * fc + p1[1] * fa + p2[1] * fb - 0.95))
                 bz = int(math.floor(p0[2] * fc + p1[2] * fa + p2[2] * fb))
                 height_cells[(bx, by, bz)] = True
+                prev = lowest_floor_xz.get((bx, bz))
+                if prev is None or by < prev:
+                    lowest_floor_xz[(bx, bz)] = by
+
+    # Fill Peach's Castle Moat water volume with invisible water-tagged proxy blocks so Retro64 swims!
+    for x1, z1, x2, z2, wy in water_boxes:
+        bx_min = int(math.floor(ox + min(x1, x2) / SCALE_FACTOR))
+        bx_max = int(math.ceil(ox + max(x1, x2) / SCALE_FACTOR))
+        bz_min = int(math.floor(oz + min(z1, z2) / SCALE_FACTOR))
+        bz_max = int(math.ceil(oz + max(z1, z2) / SCALE_FACTOR))
+        # Retro64 computes water_level = blockY * 110 + 90 -> blockY=78 gives 8670 vs moat surface 8719 (~79.26)
+        water_top_y = int(math.floor(oy + wy / SCALE_FACTOR - 0.5))
+        for bx in range(bx_min, bx_max + 1):
+            for bz in range(bz_min, bz_max + 1):
+                floor_y = lowest_floor_xz.get((bx, bz))
+                if floor_y is not None and floor_y < water_top_y:
+                    for wy_blk in range(floor_y + 1, water_top_y + 1):
+                        if (bx, wy_blk, bz) not in height_cells:
+                            sb.set_block(bx, wy_blk, bz, "mario64_dimension:sm64_water_proxy")
 
     for (bx, by, bz) in height_cells:
         sb.set_block(bx, by, bz, "mario64_dimension:sm64_terrain_proxy")
@@ -879,9 +1035,8 @@ def compile_level(
     tex_map: Dict[str, Dict[str, Any]],
     surf_consts: Dict[str, int],
     default_terrain: int,
-    tree_ctx: F3DContext,
-    tree_dls: List[Tuple[int, str, Tuple[float, float, float], float]],
-) -> Tuple[Dict[str, Any], StructureBuilder]:
+    dialogs: Dict[str, List[str]],
+) -> Tuple[Dict[str, Any], StructureBuilder, Dict[str, Any]]:
     ctx = F3DContext(tex_map)
     lvl_dir = SM64_ROOT / "levels" / level_name
 
@@ -902,37 +1057,54 @@ def compile_level(
         seen_level_dls.add((dl, off))
         ctx.execute_dl(dl, default_layer=layer, offset_sm64=off, out_batches=batches)
 
-    # Parse exact 1:1 N64 collision triangles & water boxes
+    # Parse exact 1:1 N64 collision triangles, water boxes & special objects
     col_tris, water_boxes, specials = parse_collision_file(
         lvl_dir / "areas" / "1" / "collision.inc.c",
         surf_consts,
         default_terrain=default_terrain,
     )
 
-    # Bake real N64 bubbly trees at their exact 1996 coordinates (crossed 0 + 90 deg planes so full in 3D!)
-    tree_positions: List[Tuple[int, int, int]] = []
+    # Collect exact 1996 dynamic billboard bubbly trees & readable wooden signposts!
+    tree_positions: List[List[float]] = []
+    signposts: List[Dict[str, Any]] = []
     for preset, tx, ty, tz in specials:
         if "tree" in preset:
-            tree_positions.append((tx, ty, tz))
+            tree_positions.append([round(tx / SCALE_FACTOR, 3), round(ty / SCALE_FACTOR, 3), round(tz / SCALE_FACTOR, 3)])
     mac_path = lvl_dir / "areas" / "1" / "macro.inc.c"
     if mac_path.is_file():
         mtxt = strip_c_comments(mac_path.read_text(encoding="utf-8", errors="replace"))
         for m in re.finditer(r"MACRO_OBJECT\w*\s*\(\s*(\w*tree\w*)\s*,\s*[^,]+,\s*([^,]+),\s*([^,]+),\s*([^,)]+)", mtxt):
-            tree_positions.append((eval_int_expr(m.group(2)), eval_int_expr(m.group(3)), eval_int_expr(m.group(4))))
+            tx, ty, tz = eval_int_expr(m.group(2)), eval_int_expr(m.group(3)), eval_int_expr(m.group(4))
+            tree_positions.append([round(tx / SCALE_FACTOR, 3), round(ty / SCALE_FACTOR, 3), round(tz / SCALE_FACTOR, 3)])
+        for m in re.finditer(
+            r"MACRO_OBJECT_WITH_BHV_PARAM\s*\(\s*macro_wooden_signpost\s*,\s*([^,]+),\s*([^,]+),\s*([^,]+),\s*([^,]+),\s*(DIALOG_\w+)\s*\)",
+            mtxt,
+        ):
+            syaw = eval_int_expr(m.group(1))
+            sx, sy, sz = eval_int_expr(m.group(2)), eval_int_expr(m.group(3)), eval_int_expr(m.group(4))
+            did = m.group(5).strip()
+            signposts.append({
+                "x": round(sx / SCALE_FACTOR, 3),
+                "y": round(sy / SCALE_FACTOR, 3),
+                "z": round(sz / SCALE_FACTOR, 3),
+                "yaw": float(syaw),
+                "dialogId": did,
+                "lines": dialogs.get(did, ["Welcome to the Mushroom Kingdom!"]),
+            })
 
-    for tx, ty, tz in tree_positions:
-        for layer, dl, off, _sc in tree_dls:
-            for yaw in (0.0, 90.0):
-                tree_ctx.execute_dl(
-                    dl,
-                    default_layer=LAYER_CUTOUT,
-                    offset_sm64=(tx + off[0], ty + off[1], tz + off[2]),
-                    yaw_deg=yaw,
-                    out_batches=batches,
-                )
-
-    # Level-specific authentic extras
+    # Level-specific authentic 1996 architecture & extras!
     if level_name == "castle_grounds":
+        # 1. CRITICAL FIX: Upper Peach's Castle Tower + Red Spire Roof (special_level_geo_03 -> 3/model.inc.c)!
+        for preset, sx, sy, sz in specials:
+            if preset == "special_level_geo_03":
+                ctx.execute_dl("castle_grounds_seg7_dl_0700A290", default_layer=LAYER_OPAQUE, offset_sm64=(sx, sy, sz), out_batches=batches)
+        # 2. Moat grill (7/model.inc.c) & Cannon grill (8/model.inc.c)
+        ctx.execute_dl("castle_grounds_seg7_dl_0700BB80", default_layer=LAYER_CUTOUT, offset_sm64=(0.0, 0.0, 0.0), out_batches=batches)
+        ctx.execute_dl("castle_grounds_seg7_dl_0700BC68", default_layer=LAYER_CUTOUT, offset_sm64=(0.0, 0.0, 0.0), out_batches=batches)
+        # 3. 4 iconic castle tower flags from script.c!
+        for fx, fy, fz in ((-3213, 3348, -3011), (3213, 3348, -3011), (-3835, 3348, -6647), (3835, 3348, -6647)):
+            ctx.execute_dl("castle_grounds_seg7_dl_0700C768", default_layer=LAYER_OPAQUE, offset_sm64=(fx, fy, fz), out_batches=batches)
+        # 4. Moat water & waterfall + moat grill collision
         add_water_quads_and_waterfall(ctx, batches, water_boxes)
         c7 = lvl_dir / "areas" / "1" / "7" / "collision.inc.c"
         if c7.is_file():
@@ -950,13 +1122,15 @@ def compile_level(
             scol, _, _ = parse_collision_file(lvl_dir / "seesaw_platform" / "collision.inc.c", surf_consts, default_terrain=4, offset_sm64=(sx, sy, sz), yaw_deg=float(syaw))
             col_tris.extend(scol)
 
+    # Drape tree shadows smoothly onto curved hill slopes so zero corners poke out or Z-fight!
+    drape_shadows_to_terrain(batches, col_tris)
+
     out_mesh = MOD_ROOT / "src" / "main" / "resources" / "assets" / "mario64_dimension" / "sm64" / f"{level_name}.sm64mesh"
     stats = write_sm64_binary(out_mesh, batches, tex_map, col_tris, water_boxes)
 
-    # Generate invisible proxy terrain .nbt + place interactive blocks at exact 1996 landmarks!
+    # Generate invisible proxy terrain + moat water proxy .nbt + place interactive blocks!
     origin = ZONE_ORIGINS[level_name]
-    sb = rasterize_proxy_terrain(col_tris, origin)
-    ox, oy, oz = origin
+    sb = rasterize_proxy_terrain(col_tris, origin, water_boxes)
     if level_name == "castle_grounds":
         # Return Warp Pipe right next to Mario's arrival spot (-1328, 260, 4664 -> MC -12, 82, 42)
         sb.set_block(-16, 82, 42, "mario64_dimension:return_warp_pipe")
@@ -968,15 +1142,15 @@ def compile_level(
         # Return Warp Pipe back to Lobby next to starting warp pad (-6558, 0, 6464 -> MC -60, 80, 709)
         sb.set_block(-63, 80, 710, "mario64_dimension:return_warp_pipe")
         sb.set_block(-63, 79, 710, "mario64_dimension:sm64_terrain_proxy")
-        # Classic SM64 Exclamation Blocks (! Blocks) at their exact 1996 macro.inc.c locations!
-        # Red Wing Cap ! Box on Floating Sky Island (3789, 3340, 1818 -> MC 34, 110, 667)
         sb.set_block(34, 112, 667, "mario64_dimension:exclamation_block[red=true,active=true]")
-        # Yellow ! Box in starting meadow (400, 350, 6500 -> MC 4, 83, 709)
         sb.set_block(4, 83, 709, "mario64_dimension:exclamation_block[red=false,active=true]")
-        # Yellow ! Box on upper ridge (-6710, 1300, -2170 -> MC -61, 92, 630)
         sb.set_block(-61, 92, 630, "mario64_dimension:exclamation_block[red=false,active=true]")
 
-    return stats, sb
+    level_objs = {
+        "trees": tree_positions,
+        "signposts": signposts,
+    }
+    return stats, sb, level_objs
 
 
 def compile_actors(tex_map: Dict[str, Dict[str, Any]]) -> Dict[str, Dict[str, int]]:
@@ -991,6 +1165,9 @@ def compile_actors(tex_map: Dict[str, Dict[str, Any]]) -> Dict[str, Dict[str, in
         ("cannon_base", "cannon_base", 1.0),
         ("warp_pipe", "warp_pipe", 1.0),
         ("exclamation_box", "exclamation_box", 1.0),
+        ("bubbly_tree", "tree", 1.0),
+        ("wooden_signpost", "wooden_signpost", 1.0),
+        ("blue_coin_switch", "blue_coin_switch", 1.0),
     ]
     out_dir = MOD_ROOT / "src" / "main" / "resources" / "assets" / "mario64_dimension" / "sm64" / "actors"
     summary: Dict[str, Dict[str, int]] = {}
@@ -1006,10 +1183,13 @@ def compile_actors(tex_map: Dict[str, Dict[str, Any]]) -> Dict[str, Dict[str, in
                 continue
             if out_name == "bobomb" and "buddy" in dl:
                 continue
+            if out_name == "bubbly_tree" and ("0302FE" not in dl and "0302FF" not in dl):
+                continue
             if out_name == "exclamation_box" and len(seen_dl) >= 1:
                 continue
             seen_dl.add(dl)
-            ctx.execute_dl(dl, default_layer=layer, offset_sm64=off, scale=scale * geo_scale, out_batches=batches)
+            eff_layer = LAYER_CUTOUT if out_name == "bubbly_tree" else layer
+            ctx.execute_dl(dl, default_layer=eff_layer, offset_sm64=off, scale=scale * geo_scale, out_batches=batches)
         stats = write_sm64_binary(out_dir / f"{out_name}.sm64actor", batches, tex_map, [], [])
         summary[out_name] = stats
     return summary
@@ -1050,12 +1230,14 @@ def verify_mio0_against_rom(tex_map: Dict[str, Dict[str, Any]]) -> None:
             bits_left -= 1
         return bytes(out)
 
-    # Verify real Bob-omb Painting texture & Castle Grounds texture decode cleanly!
     for sym in ("inside_castle_seg7_texture_0700A800", "inside_castle_seg7_texture_0700B800", "bob_seg7_texture_07000000"):
         t = tex_map[sym]
         dec = decompress_mio0(t["mio0_off"])
         raw_px = dec[t["inner_off"] : t["inner_off"] + t["w"] * t["h"] * 2]
         assert len(raw_px) == t["w"] * t["h"] * 2, f"Truncated ROM texture for {sym}"
+    # Verify skybox & HUD segment2 MIO0 blocks decode cleanly!
+    assert len(decompress_mio0(2803376)) == 131392, "water_skybox size mismatch"
+    assert len(decompress_mio0(1083968)) > 0x6000, "segment2 HUD size mismatch"
     print("[SM64 Compiler] MIO0 ROM extraction self-test PASSED 100% against baserom.us.z64!")
 
 
@@ -1066,19 +1248,14 @@ def main() -> None:
     surf_consts = parse_surface_constants()
     assets_json = load_assets_json()
     tex_map = build_texture_symbol_map(assets_json)
-    print(f"[SM64 Compiler] Indexed {len(tex_map)} ROM texture symbols from sm64-master + assets.json")
+    dialogs = parse_us_dialogs()
+    print(f"[SM64 Compiler] Indexed {len(tex_map)} ROM textures & {len(dialogs)} US dialogs from sm64-master")
     verify_mio0_against_rom(tex_map)
-
-    # Pre-parse authentic N64 bubbly tree actor for baking into Courtyard & Bob-omb Battlefield!
-    tree_ctx = F3DContext(tex_map)
-    tree_ctx.parse_c_file(SM64_ROOT / "actors" / "tree" / "model.inc.c")
-    tree_dls = parse_geo_display_lists(SM64_ROOT / "actors" / "tree" / "geo.inc.c")
-    # Keep only the first tree variant (bubbly_tree_geo -> tree_seg3_dl_0302FEE8 / 0302FF60)
-    tree_dls = [x for x in tree_dls if "0302FE" in x[1] or "0302FF" in x[1]]
 
     structures_dir = MOD_ROOT / "src" / "main" / "resources" / "data" / "mario64_dimension" / "structures"
     structures_dir.mkdir(parents=True, exist_ok=True)
     layout: Dict[str, Any] = {}
+    all_level_objects: Dict[str, Any] = {}
 
     zone_configs = [
         ("castle_grounds", "courtyard", 0),       # TERRAIN_GRASS = 0
@@ -1087,7 +1264,7 @@ def main() -> None:
     ]
 
     for lvl_name, nbt_name, terrain_id in zone_configs:
-        stats, sb = compile_level(lvl_name, tex_map, surf_consts, terrain_id, tree_ctx, tree_dls)
+        stats, sb, objs = compile_level(lvl_name, tex_map, surf_consts, terrain_id, dialogs)
         nbt_info = sb.write(str(structures_dir / f"{nbt_name}.nbt"))
         layout[nbt_name] = {
             "template": f"mario64_dimension:{nbt_name}",
@@ -1095,24 +1272,56 @@ def main() -> None:
             "size": nbt_info["size"],
             "block_count": nbt_info["block_count"],
         }
+        all_level_objects[lvl_name] = objs
         print(
             f"[SM64 Compiler] {lvl_name:14s} -> vis_tris={stats['vis_tris']:5d} col_tris={stats['col_tris']:4d} "
-            f"textures={stats['textures']:2d} water={stats['water_boxes']} mesh={stats['bytes']/1024:.1f}KB "
-            f"proxy_blocks={nbt_info['block_count']:,}"
+            f"textures={stats['textures']:2d} trees={len(objs['trees']):2d} signs={len(objs['signposts']):2d} "
+            f"mesh={stats['bytes']/1024:.1f}KB proxy_blocks={nbt_info['block_count']:,}"
         )
 
     (structures_dir / "layout.json").write_text(json.dumps(layout, indent=2) + "\n", encoding="utf-8")
 
-    # Compile real 3D N64 actor meshes!
+    objs_path = MOD_ROOT / "src" / "main" / "resources" / "assets" / "mario64_dimension" / "sm64" / "level_objects.json"
+    objs_path.write_text(json.dumps(all_level_objects, indent=2) + "\n", encoding="utf-8")
+    print(f"[SM64 Compiler] Wrote {objs_path}")
+
     actor_stats = compile_actors(tex_map)
     for name, st in actor_stats.items():
-        print(f"[SM64 Compiler] actor {name:15s} -> vis_tris={st['vis_tris']:4d} textures={st['textures']:2d} size={st['bytes']/1024:.1f}KB")
+        print(f"[SM64 Compiler] actor {name:17s} -> vis_tris={st['vis_tris']:4d} textures={st['textures']:2d} size={st['bytes']/1024:.1f}KB")
 
-    # Write rom_manifest.json with exact ROM offsets for the 2-part Bob-omb Painting & Peach Stained Glass!
+    # Write expanded rom_manifest.json with Bob-omb Painting, Skybox, HUD glyphs, Power Meter, & 4-frame Coins!
     manifest = {
         "bob_painting_top": tex_map["inside_castle_seg7_texture_0700A800"],
         "bob_painting_bottom": tex_map["inside_castle_seg7_texture_0700B800"],
         "castle_stained_glass": tex_map.get("castle_grounds_seg7_texture_07001000"),
+        "skybox_water": {
+            "mio0_off": 2803376,
+            "tile_w": 32,
+            "tile_h": 32,
+            "cols": 8,
+            "rows": 8,
+        },
+        "hud_segment2": {
+            "mio0_off": 1083968,
+            "digits_start": 0x00000,
+            "letters_start": 0x01400,
+            "multiply": 0x05600,
+            "coin": 0x05800,
+            "mario_head": 0x05A00,
+            "star": 0x05C00,
+        },
+        "power_meter": {
+            "mio0_off": 2102288,
+            "left": 144352,
+            "right": 148448,
+            "segments": [166880, 164832, 162784, 160736, 158688, 156640, 154592, 152544],
+        },
+        "coin_frames": [
+            {"mio0_off": 2102288, "inner_off": 22400, "w": 32, "h": 32, "fmt_id": FMT_IA16},
+            {"mio0_off": 2102288, "inner_off": 24448, "w": 32, "h": 32, "fmt_id": FMT_IA16},
+            {"mio0_off": 2102288, "inner_off": 26496, "w": 32, "h": 32, "fmt_id": FMT_IA16},
+            {"mio0_off": 2102288, "inner_off": 28544, "w": 32, "h": 32, "fmt_id": FMT_IA16},
+        ],
     }
     manifest_path = MOD_ROOT / "src" / "main" / "resources" / "assets" / "mario64_dimension" / "sm64" / "rom_manifest.json"
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")

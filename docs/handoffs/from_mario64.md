@@ -1,10 +1,10 @@
 # Handoff from Agent 7 (`mario64_dimension` · `feat/mario64-dimension`)
 
-> **Mod Version:** `1.0.0` — **Hybrid A Authentic 1:1 SM64 Edition** (`pack/mods/mario64_dimension-1.0.0.jar`, 558 KB)
+> **Mod Version:** `1.0.0` — **Hybrid A Authentic 1:1 SM64 Edition (v3 Polish Pass)** (`pack/mods/mario64_dimension-1.0.0.jar`, 629 KB)
 > **Mod ID / Package:** `mario64_dimension` / `com.synota.mario64`
 > **Dimension ID:** `mario64_dimension:mushroom_kingdom`
 > **Build Setup:** Standalone Forge 1.20.1 (`47.4.0`) + Java 17 Gradle 8.8 (`mario64-mod/`), compiled with **0 errors and 0 warnings** under `-Xlint:deprecation -Xlint:unchecked`.
-> **Compatibility:** Zero hard mod dependencies and **zero mixins** (no hooks on `LevelRenderer` or Epic Fight's player renderer). Verified 100% compatible with **Retro64 1.2.4**, **Embeddium**, **Oculus shaders**, **Epic Fight 20.15.2**, **Weapons of Miracles**, **player-animation-lib**, **Apple Silicon macOS (ARM64)**, and **Windows/Linux multiplayer**.
+> **Compatibility:** Zero hard mod dependencies and **zero mixins** (no hooks on `LevelRenderer` or Epic Fight's player renderer). Verified 100% compatible with **Retro64 1.2.4**, **Embeddium**, **Oculus shaders**, **Epic Fight 20.15.2**, **Mantle**, **Dynamic FPS**, **Diorama**, **Absolute AFK Cinema**, **Weapons of Miracles**, **player-animation-lib**, **Apple Silicon macOS (ARM64)**, and **Windows/Linux multiplayer**.
 
 ---
 
@@ -13,15 +13,21 @@
 `mario64_dimension` runs standalone out of the box (with pure-Java fallback physics & colors) AND automatically unlocks the **full authentic 1:1 1996 Super Mario 64 experience** when paired with **Retro64 1.2.4** (`retro64-1.2.4-forge-1.20.1.jar`) and each player's legally owned local **`mods/baserom.us.z64`**:
 
 1. **Zero Copyrighted Assets in JAR or Git:**
-   - Every 1996 N64 level/actor texture (`RGBA16`, `IA16`, `IA8`, `I8`, `RGBA32`, `IA4`, `I4`) and the 64×64 Bob-omb Battlefield painting are extracted **at runtime** directly from each player's local `mods/baserom.us.z64` via `Sm64RomTextureLoader` (pure-Java N64 MIO0 decompressor + OpenGL `GL_LINEAR` & `GL_REPEAT`/`GL_MIRRORED_REPEAT`/`GL_CLAMP_TO_EDGE` texture uploader).
+   - Every 1996 N64 level/actor texture (`RGBA16`, `IA16`, `IA8`, `I8`, `RGBA32`, `IA4`, `I4`), the 64×64 Bob-omb Battlefield painting, the 360° **`water` sunny skybox**, `segment2` 16×16 HUD glyphs/icons, 8-wedge **Power Meter**, and 4-frame spinning **Coins** are extracted **at runtime** directly from each player's local `mods/baserom.us.z64` via `Sm64RomTextureLoader` (pure-Java N64 MIO0 decompressor + OpenGL uploader).
    - Zero Nintendo texture, audio, or ROM bytes are ever committed to git or bundled in the JAR.
-2. **True Smooth-Sloped 1:1 1996 N64 Maps & Exact Collision (`compile_sm64_decomp.py` + `Sm64LevelMeshRenderer` + `Retro64Bridge`):**
-   - `Sm64LevelMeshRenderer` renders the compiled 1:1 N64 triangle meshes (`castle_grounds.sm64mesh`, `castle_inside.sm64mesh`, `bob.sm64mesh`) inside `RenderLevelStageEvent` (`AFTER_SOLID_BLOCKS` & `AFTER_TRANSLUCENT_BLOCKS`) using degenerate quads into standard `RenderType.entityCutoutNoCull` / `entityTranslucent` — 100% Embeddium & Oculus shader safe!
-   - `Retro64Bridge` feeds the exact 1996 `collision.inc.c` sloped triangles directly into Retro64's `libsm64` (`LibSM64.MovingSurfacesLoad`) plus Peach's Castle moat `waterBoxes` (`LibSM64.MCharSetWaterLevel`), while invisible walkable proxy blocks (`mario64_dimension:sm64_terrain_proxy`, tagged `#retro64:collision/intangible`) keep Minecraft mobs, server anti-fly, and fallback players grounded without interfering with Retro64!
-   - **Auto-Migration:** Existing v1.0.0 blocky worlds automatically clear old v1 regions and upgrade to v2 1:1 terrain on first entry (`Sm64SavedData.CURRENT_SCHEMA_VERSION = 2`).
-3. **Strict Dimension-Locking & Epic Fight Safety (`Retro64Bridge` + `EpicFightBridge`):**
-   - **Inside `mario64_dimension:mushroom_kingdom`:** Automatically switches **Epic Fight** into **Vanilla Mode** (and suppresses Epic Fight's Battle Mode switch key), auto-enables **Retro64 Mario** (full 1996 moveset, animations, voice, and slope physics — automatically pausing during Creative flight or Launch Cannon riding), bridges Mario's Ground Pounds & Punches/Dives to server gameplay (`!` Blocks, Chain Chomp stake, Goombas, King Bob-omb), and plays **real 1996 N64 ROM Music & SFX** (`SEQ_LEVEL_INSIDE_CASTLE`, `SEQ_LEVEL_GRASS`, `SEQ_EVENT_BOSS`, `SEQ_EVENT_CUTSCENE_COLLECT_STAR`, Courtyard outdoor bird ambience, warp pipes, painting splash, doors)!
-   - **Outside `mario64_dimension:mushroom_kingdom`:** Strictly forces Retro64 Mario **OFF**, suppresses Retro64's toggle/menu keybinds (`getMToggle()` / `getMMenu()`), unloads N64 collision surfaces, stops SM64 BGM, and leaves **Epic Fight** 100% untouched!
+2. **True Smooth-Sloped 1:1 1996 N64 Maps, Full Castle Tower, Skybox, Billboard Trees & Z-Fighting Fixes:**
+   - `Sm64LevelMeshRenderer` renders the compiled 1:1 N64 meshes (`castle_grounds.sm64mesh` including the complete `SPECIAL_OBJECT` upper castle tower + moat/cannon grills + 4 waving flags, `castle_inside.sm64mesh`, `bob.sm64mesh`), the 360° 1996 sunny skybox (`AFTER_SKY`), camera-facing billboard bubbly trees (`GEO_BILLBOARD`), 3D readable wooden signposts, and 3D Courtyard arrival warp pipe using degenerate quads — 100% Embeddium & Oculus shader safe!
+   - Coplanar N64 decals (`LAYER_OPAQUE_DECAL` / `LAYER_TRANSPARENT_DECAL` such as the castle entrance carpet and Lobby Sun Carpet) are lifted along face normals (`+0.020` / `+0.026` blocks), and hillside tree shadows (`outside_0900BC00` / `outside_0900B400`) are subdivided and draped onto exact `collision.inc.c` terrain triangles (`+0.045` blocks) to eliminate Z-fighting and floating slope shadows.
+   - `Sm64MarioRendererFix` cleanly fixes Retro64's corrupted Mario face/cap/buttons under Embeddium/Oculus (caused by Retro64's `RenType` using `sortOnUpload = true` on `VertexFormat.Mode.TRIANGLES` with no `TextureStateShard`) by rendering live `MChar` geometry buffers as degenerate quads into standard `RenderType.entityCutoutNoCull` / `entityTranslucent` while preserving Retro64's `mCharTick()` / `RemoteMCharHandler.tickAll()`.
+   - `Retro64Bridge` feeds exact `collision.inc.c` sloped triangles into `libsm64` (`LibSM64.MovingSurfacesLoad`), while invisible `#minecraft:water`-tagged `mario64_dimension:sm64_water_proxy` (`ModFluids.SM64_WATER`) enables native `libsm64` swimming in Peach's Castle Moat without rendering blocky vanilla water!
+   - **Auto-Migration:** Existing v1/v2 worlds automatically upgrade to v3 (including invisible moat water proxies) on first entry (`Sm64SavedData.CURRENT_SCHEMA_VERSION = 3`).
+3. **Authentic 1996 HUD, 2176 HP Health System, Cutscenes & Server-Wide Shared Stars:**
+   - **Health & Power Meter (`Sm64HudOverlay` + `Sm64HealthPacket`):** Cancels Mantle/vanilla 10-heart overlays and Retro64's half-overlapping overlay inside `mushroom_kingdom`; mirrors SM64's exact `0x0880 (2176)` max / `< 256` fatal / `±64 HP/frame` pie-wedge model as both a clean 4-heart (= 8 half-heart) bar and the sliding 1996 circular SM64 Power Meter. Enemy hits (`-1`/`-2` wedges) and coin pickups (`+1`/`+2` wedges) route cleanly through `MChar.damage`/`heal` with zero vanilla HP desync.
+   - **1996 Gameplay & Cutscenes:** Interactive climbable bubbly trees (`W/S` climb, `A/D` spin, top balance, `Space` -> `ACT_BACKFLIP`), readable wooden signposts with authentic US dialogs (`Right-Click` or punch), Course 1 **Star Select** screen on painting entry (`Sm64StarSelectScreen`), **Peach's Letter + Lakitu opening cutscene** (`/sm64 intro` or first Courtyard arrival), Cannon crosshair reticle, 4-frame spinning ROM coins, and **Star Victory Dance -> automatic Course exit** (`Sm64CutsceneController`).
+   - **Server-Wide Shared Stars:** `Sm64SavedData` (schema v3) tracks collected Power Stars globally on the server so when any player grabs a Star, it marks collected and updates the HUD Star total for everyone in the dimension.
+4. **Strict Dimension-Locking & Modpack Compat Bridges (`Retro64Bridge`, `EpicFightBridge`, `ModCompatBridges`):**
+   - **Inside `mario64_dimension:mushroom_kingdom`:** Switches **Epic Fight** to Vanilla Mode, auto-enables **Retro64 Mario**, temporarily disables **Dynamic FPS** unfocused throttling (prevents Mario jittering when alt-tabbed; restores exact user toggle on exit), hides **Diorama** minimap (`mapOffDimensions`), and syncs **Absolute AFK Cinema** (`IdleTracker`) so cinema mode triggers the moment Mario curls up into `ACT_START_SLEEPING` / `ACT_SLEEPING`!
+   - **Outside `mario64_dimension:mushroom_kingdom`:** Strictly forces Retro64 Mario **OFF**, suppresses Retro64's toggle/menu keybinds, unloads N64 collision surfaces, stops SM64 BGM, restores Dynamic FPS, and leaves **Epic Fight** 100% untouched!
 
 ### Player & Server Setup (For Full Authentic Hybrid A Mode)
 1. Place **`mario64_dimension-1.0.0.jar`** in `mods/` (server + all clients).
@@ -58,6 +64,7 @@ Hide either of the two secret entrance blocks anywhere in the Overworld:
 | `/sm64 stars [target]` | All players | Displays `★ X/6` Power Stars, Course Coins, Red Coins (`X/8`), and full Star checklist. |
 | `/sm64 reset_course` | OP (`level 2`) | Cleanly resets **Bob-omb Battlefield**: restores Chain Chomp's 3-block wooden stake, reactivates all 3 `!` Blocks, and respawns King Bob-omb, Chain Chomp, all 3 Launch Cannons, Sky Island Star, all 8 Red Coins, Yellow Coins, Goombas, and Bob-ombs! |
 | `/sm64 rebuild` | OP (`level 2`) | Clears legacy regions, re-places all 1:1 proxy templates & landmarks, and respawns all Courtyard & Course 1 entities. |
+| `/sm64 intro` | All players | Replays the opening **Peach's Letter + Lakitu** Courtyard arrival cutscene on the client. |
 
 ---
 

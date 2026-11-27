@@ -40,8 +40,12 @@ public final class Sm64Warper {
         return (now - last) >= 1500L;
     }
 
-    private static void markWarped(ServerPlayer player) {
+    public static void markWarpCooldown(ServerPlayer player) {
         WARP_COOLDOWNS.put(player.getUUID(), System.currentTimeMillis());
+    }
+
+    private static void markWarped(ServerPlayer player) {
+        markWarpCooldown(player);
     }
 
     public static void saveReturnLocationIfOutside(ServerPlayer player) {
@@ -182,5 +186,11 @@ public final class Sm64Warper {
                 zone.displayName,
                 zone == Sm64Dimension.Zone.BOBOMB
         ));
+    }
+
+    public static void syncHudToAll(ServerLevel mkLevel) {
+        for (ServerPlayer sp : mkLevel.players()) {
+            syncHudToPlayer(sp, mkLevel);
+        }
     }
 }

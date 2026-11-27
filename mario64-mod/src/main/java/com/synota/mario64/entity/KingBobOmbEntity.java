@@ -130,9 +130,9 @@ public class KingBobOmbEntity extends Monster {
         double dx = this.getX() - arenaCenter.x;
         double dz = this.getZ() - arenaCenter.z;
         double distSq = dx * dx + dz * dz;
-        if (distSq > 84.0 || this.getY() < 93.0) {
+        if (distSq > 84.0 || this.getY() < arenaCenter.y - 4.0) {
             Vec3 pull = arenaCenter.subtract(this.position()).normalize().scale(0.35);
-            if (this.getY() < 93.0) {
+            if (this.getY() < arenaCenter.y - 4.0) {
                 this.teleportTo(arenaCenter.x, arenaCenter.y + 0.5, arenaCenter.z);
             } else {
                 this.setDeltaMovement(pull.x, 0.25, pull.z);

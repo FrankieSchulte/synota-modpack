@@ -18,10 +18,14 @@ import com.synota.mario64.client.render.PaintingPortalRenderer;
 import com.synota.mario64.client.render.PowerStarRenderer;
 import com.synota.mario64.registry.ModBlocks;
 import com.synota.mario64.registry.ModEntities;
+import com.synota.mario64.registry.ModFluids;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
 /**
  * Pure Forge client renderer registration (ZERO mixins — 100% Embeddium, Oculus & Epic Fight safe!).
@@ -53,5 +57,13 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.LAUNCH_CANNON.get(), LaunchCannonRenderer::new);
 
         event.registerBlockEntityRenderer(ModBlocks.PAINTING_PORTAL_BE.get(), PaintingPortalRenderer::new);
+    }
+
+    @SubscribeEvent
+    public static void onClientSetup(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> {
+            ItemBlockRenderTypes.setRenderLayer(ModFluids.SM64_WATER.get(), RenderType.translucent());
+            ItemBlockRenderTypes.setRenderLayer(ModFluids.SM64_WATER_FLOWING.get(), RenderType.translucent());
+        });
     }
 }

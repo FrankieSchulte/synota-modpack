@@ -8,6 +8,8 @@ import com.synota.mario64.dimension.Sm64SavedData;
 import com.synota.mario64.dimension.Sm64Stars;
 import com.synota.mario64.dimension.Sm64StructurePlacer;
 import com.synota.mario64.dimension.Sm64Warper;
+import com.synota.mario64.network.Sm64ActSelectPacket;
+import com.synota.mario64.network.Sm64Network;
 import com.synota.mario64.network.Sm64TransitionPacket;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
@@ -66,7 +68,20 @@ public final class Sm64Commands {
                         .then(Commands.literal("rebuild")
                                 .requires(src -> src.hasPermission(2))
                                 .executes(ctx -> executeRebuild(ctx.getSource())))
+                        .then(Commands.literal("intro")
+                                .executes(ctx -> executeIntro(ctx.getSource())))
         );
+    }
+
+    private static int executeIntro(CommandSourceStack source) {
+        try {
+            ServerPlayer player = source.getPlayerOrException();
+            Sm64Network.sendToPlayer(player, new Sm64ActSelectPacket(Sm64ActSelectPacket.S2C_PLAY_INTRO_CUTSCENE, 0));
+            return 1;
+        } catch (Exception ex) {
+            source.sendFailure(Component.literal("Must be run by a player."));
+            return 0;
+        }
     }
 
     private static int executeWarp(CommandSourceStack source, Collection<ServerPlayer> targets, String dest) {

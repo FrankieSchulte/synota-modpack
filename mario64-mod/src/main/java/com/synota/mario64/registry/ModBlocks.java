@@ -5,6 +5,7 @@ import com.synota.mario64.block.ExclamationBlock;
 import com.synota.mario64.block.PaintingPortalBlock;
 import com.synota.mario64.block.PaintingPortalBlockEntity;
 import com.synota.mario64.block.Sm64TerrainProxyBlock;
+import com.synota.mario64.block.Sm64WaterProxyBlock;
 import com.synota.mario64.block.StarDoorBlock;
 import com.synota.mario64.block.SunCarpetBlock;
 import com.synota.mario64.block.WarpPipeBlock;
@@ -64,6 +65,8 @@ public final class ModBlocks {
 
     public static final RegistryObject<Block> SM64_TERRAIN_PROXY =
             BLOCKS.register("sm64_terrain_proxy", Sm64TerrainProxyBlock::new);
+    public static final RegistryObject<Block> SM64_WATER_PROXY =
+            BLOCKS.register("sm64_water_proxy", Sm64WaterProxyBlock::new);
 
     @SuppressWarnings("ConstantConditions")
     public static final RegistryObject<BlockEntityType<PaintingPortalBlockEntity>> PAINTING_PORTAL_BE =

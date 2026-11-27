@@ -65,8 +65,8 @@ public final class Sm64StructurePlacer {
         if (data.isStructuresPlaced() && data.getSchemaVersion() >= Sm64SavedData.CURRENT_SCHEMA_VERSION) {
             return;
         }
-        if (data.isStructuresPlaced() && data.getSchemaVersion() < Sm64SavedData.CURRENT_SCHEMA_VERSION) {
-            Mario64Mod.LOGGER.info("[mario64_dimension] Auto-migrating v1 blocky Mushroom Kingdom world -> v2 1:1 1996 SM64!");
+        if (data.isStructuresPlaced() && data.getSchemaVersion() < 2) {
+            Mario64Mod.LOGGER.info("[mario64_dimension] Auto-migrating v1 blocky Mushroom Kingdom world -> 1:1 1996 SM64!");
             clearLegacyV1Regions(level);
         }
         placeAllStructures(level);
