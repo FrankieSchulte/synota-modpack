@@ -6,6 +6,8 @@ import com.mojang.math.Axis;
 import com.synota.mario64.Mario64Mod;
 import com.synota.mario64.block.PaintingPortalBlock;
 import com.synota.mario64.block.PaintingPortalBlockEntity;
+import com.synota.mario64.client.sm64.Sm64RomTextureLoader;
+import com.synota.mario64.dimension.Sm64Dimension;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -56,7 +58,12 @@ public class PaintingPortalRenderer implements BlockEntityRenderer<PaintingPorta
         List<PaintingPortalBlockEntity.Ripple> ripples = be.getActiveRipples(nowMs);
 
         poseStack.pushPose();
-        poseStack.translate(0.5, 0.5, 0.5);
+        if (isBobomb && be.getLevel() != null && Sm64Dimension.isMushroomKingdom(be.getLevel())) {
+            // Exact sub-block alignment with 1996 castle_inside bob_painting frame (-47.48, 86.51, 295.81)!
+            poseStack.translate(0.54, 0.51, 0.81);
+        } else {
+            poseStack.translate(0.5, 0.5, 0.5);
+        }
 
         // Rotate so local +Z points outward along the painting's FACING direction!
         float rotY = switch (facing) {
@@ -119,7 +126,11 @@ public class PaintingPortalRenderer implements BlockEntityRenderer<PaintingPorta
             }
         }
 
-        ResourceLocation tex = isBobomb ? TEX_BOBOMB : TEX_CASTLE;
+        ResourceLocation tex = TEX_CASTLE;
+        if (isBobomb) {
+            ResourceLocation romTex = Sm64RomTextureLoader.getBobombPaintingTexture();
+            tex = (romTex != null) ? romTex : TEX_BOBOMB;
+        }
         VertexConsumer vc = bufferSource.getBuffer(RenderType.entityTranslucent(tex));
         Matrix4f mat = poseStack.last().pose();
         Matrix3f norm = poseStack.last().normal();

@@ -1,0 +1,47 @@
+{
+  "bob_painting_top": {
+    "symbol": "inside_castle_seg7_texture_0700A800",
+    "png": "levels/castle_inside/17.rgba16.png",
+    "mio0_off": 3760960,
+    "inner_off": 43008,
+    "w": 64,
+    "h": 32,
+    "fmt_id": 0,
+    "fallback": [
+      210,
+      210,
+      210,
+      255
+    ]
+  },
+  "bob_painting_bottom": {
+    "symbol": "inside_castle_seg7_texture_0700B800",
+    "png": "levels/castle_inside/18.rgba16.png",
+    "mio0_off": 3760960,
+    "inner_off": 47104,
+    "w": 64,
+    "h": 32,
+    "fmt_id": 0,
+    "fallback": [
+      210,
+      210,
+      210,
+      255
+    ]
+  },
+  "castle_stained_glass": {
+    "symbol": "castle_grounds_seg7_texture_07001000",
+    "png": "levels/castle_grounds/1.rgba16.png",
+    "mio0_off": 4500416,
+    "inner_off": 4096,
+    "w": 64,
+    "h": 32,
+    "fmt_id": 0,
+    "fallback": [
+      210,
+      210,
+      210,
+      255
+    ]
+  }
+}

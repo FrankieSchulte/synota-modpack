@@ -133,23 +133,16 @@ public class ChainChompEntity extends PathfinderMob {
             return true;
         }
 
-        // 3rd Ground Pound: BREAK FREE! Smash the iron-barred star gate and spawn Star #2!
+        // 3rd Ground Pound: BREAK FREE! Smash Chain Chomp's gate & spawn Star #2!
         this.entityData.set(DATA_FREED, true);
         Sm64SavedData.get(level).setChainChompFreed(true);
 
-        // Open the iron bars gate at X=-26, Y=66..69, Z=593..597
-        for (int y = 66; y <= 69; y++) {
-            for (int z = 593; z <= 597; z++) {
-                level.setBlockAndUpdate(new BlockPos(-26, y, z), Blocks.AIR.defaultBlockState());
-            }
-        }
-
+        Vec3 starPos = Sm64Dimension.CHAIN_CHOMP_STAR_POS;
         level.playSound(null, this.blockPosition(), ModSounds.STAR_SPAWN.get(), SoundSource.MASTER, 1.2f, 1.0f);
         level.playSound(null, this.blockPosition(), ModSounds.CHOMP_BARK.get(), SoundSource.HOSTILE, 1.2f, 1.25f);
-        level.sendParticles(ParticleTypes.EXPLOSION, -26.0, 67.5, 595.0, 6, 0.8, 0.8, 1.2, 0.05);
+        level.sendParticles(ParticleTypes.EXPLOSION, starPos.x, starPos.y, starPos.z, 8, 1.0, 0.8, 1.0, 0.05);
 
         // Spawn Star #2 cleanly in the freed yard!
-        Vec3 starPos = Sm64Dimension.CHAIN_CHOMP_STAR_POS;
         PowerStarEntity star = ModEntities.POWER_STAR.get().create(level);
         if (star != null) {
             star.configure(Sm64Stars.CHAIN_CHOMP_FREED);

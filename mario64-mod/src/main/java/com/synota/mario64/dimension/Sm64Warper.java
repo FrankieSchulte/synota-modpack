@@ -106,8 +106,8 @@ public final class Sm64Warper {
         Sm64StructurePlacer.ensurePlaced(mkLevel);
         markWarped(player);
 
-        // Send screen wipe before warp so the transition covers chunk rendering seamlessly!
-        Sm64Network.sendToPlayer(player, new Sm64TransitionPacket(transitionType, subtitle));
+        // Send screen wipe + exact destination coords so Retro64 preloads collision & teleports cleanly!
+        Sm64Network.sendToPlayer(player, new Sm64TransitionPacket(transitionType, subtitle, true, dest.x, dest.y, dest.z));
 
         player.stopRiding();
         player.setDeltaMovement(Vec3.ZERO);

@@ -2,43 +2,43 @@
   "courtyard": {
     "template": "mario64_dimension:courtyard",
     "origin": [
-      -36,
-      57,
-      -40
+      -75,
+      62,
+      -74
     ],
     "size": [
-      73,
-      57,
-      71
+      150,
+      87,
+      136
     ],
-    "block_count": 51363
+    "block_count": 27787
   },
   "lobby": {
     "template": "mario64_dimension:lobby",
     "origin": [
-      -20,
-      63,
-      216
+      -68,
+      69,
+      243
     ],
     "size": [
-      38,
-      29,
-      46
+      112,
+      23,
+      86
     ],
-    "block_count": 10385
+    "block_count": 5130
   },
   "bobomb_battlefield": {
     "template": "mario64_dimension:bobomb_battlefield",
     "origin": [
-      -40,
-      59,
-      556
+      -75,
+      75,
+      575
     ],
     "size": [
-      81,
+      150,
       44,
-      89
+      150
     ],
-    "block_count": 68298
+    "block_count": 31153
   }
 }

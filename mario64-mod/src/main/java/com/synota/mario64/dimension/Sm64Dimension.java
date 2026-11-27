@@ -9,7 +9,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Coordinates, zone definitions, and ResourceKeys for mario64_dimension:mushroom_kingdom.
+ * Exact 1:1 1996 Super Mario 64 world coordinates mapped into mario64_dimension:mushroom_kingdom
+ * using Retro64's exact scale factor (110 SM64 units = 1.0 Minecraft block).
  */
 public final class Sm64Dimension {
     public static final ResourceLocation DIMENSION_ID =
@@ -17,42 +18,74 @@ public final class Sm64Dimension {
     public static final ResourceKey<Level> MUSHROOM_KINGDOM =
             ResourceKey.create(Registries.DIMENSION, DIMENSION_ID);
 
-    // Exact spawn/warp positions matching generate_sm64_structures.py
-    public static final Vec3 COURTYARD_SPAWN = new Vec3(0.5, 65.2, -33.5);
-    public static final float COURTYARD_SPAWN_YAW = 0.0f; // Faces South (+Z) straight at Peach's Castle!
+    public static final double SM64_SCALE = 110.0;
 
-    public static final Vec3 COURTYARD_FRONT_STEPS = new Vec3(0.5, 66.2, -6.5);
-    public static final float COURTYARD_FRONT_STEPS_YAW = 180.0f; // Faces North (-Z) back across the bridge
+    // 3 non-overlapping 1:1 SM64 level origins inside mario64_dimension:mushroom_kingdom
+    public static final Vec3 ORIGIN_COURTYARD = new Vec3(0.0, 80.0, 0.0);     // castle_grounds
+    public static final Vec3 ORIGIN_LOBBY = new Vec3(0.0, 80.0, 300.0);       // castle_inside
+    public static final Vec3 ORIGIN_BOBOMB = new Vec3(0.0, 80.0, 650.0);      // bob
 
-    public static final Vec3 LOBBY_SPAWN = new Vec3(0.5, 65.2, 221.5);
-    public static final float LOBBY_SPAWN_YAW = 0.0f; // Faces South (+Z) into the Grand Lobby!
+    public static Vec3 fromSm64(Vec3 origin, double sx, double sy, double sz) {
+        return new Vec3(origin.x + sx / SM64_SCALE, origin.y + sy / SM64_SCALE, origin.z + sz / SM64_SCALE);
+    }
 
-    public static final Vec3 LOBBY_NEAR_PAINTING = new Vec3(-10.5, 65.2, 240.5);
-    public static final float LOBBY_NEAR_PAINTING_YAW = -90.0f; // Faces East (+X) back toward hall
+    // Exact 1996 MARIO_POS spawns!
+    // castle_grounds MARIO_POS(-1328, 260, 4664), yaw 180 (facing -Z straight toward Peach's Castle!)
+    public static final Vec3 COURTYARD_SPAWN = fromSm64(ORIGIN_COURTYARD, -1328, 290, 4664);
+    public static final float COURTYARD_SPAWN_YAW = 180.0f;
 
-    public static final Vec3 BOBOMB_SPAWN = new Vec3(0.5, 65.2, 560.5);
-    public static final float BOBOMB_SPAWN_YAW = 0.0f; // Faces South (+Z) toward Bob-omb Mountain!
+    // Front steps just outside Peach's Castle main doors (0, 803, -3155) -> step forward to Z = -2600 facing +Z
+    public static final Vec3 COURTYARD_FRONT_STEPS = fromSm64(ORIGIN_COURTYARD, 0, 830, -2550);
+    public static final float COURTYARD_FRONT_STEPS_YAW = 0.0f;
 
-    // Landmark anchors
-    public static final BlockPos CHAIN_CHOMP_STAKE_BASE = new BlockPos(-20, 65, 595);
-    public static final Vec3 CHAIN_CHOMP_STAR_POS = new Vec3(-20.0, 67.2, 591.0);
-    public static final Vec3 RED_COIN_STAR_POS = new Vec3(0.5, 68.0, 594.5);
-    public static final Vec3 SKY_ISLAND_STAR_POS = new Vec3(31.5, 92.2, 605.5);
-    public static final Vec3 SUMMIT_ARENA_CENTER = new Vec3(0.5, 97.2, 622.5);
-    public static final Vec3 LAUNCH_CANNON_POS = new Vec3(22.5, 65.0, 578.5);
-    public static final Vec3 MOAT_SECRET_STAR_POS = new Vec3(23.5, 62.5, -13.0);
-    public static final Vec3 SUN_CARPET_STAR_POS = new Vec3(0.5, 66.8, 240.5);
+    // castle_inside MARIO_POS(-1023, 0, 1152), yaw 180 (facing -Z toward Sun Carpet & Twin Grand Staircases!)
+    public static final Vec3 LOBBY_SPAWN = fromSm64(ORIGIN_LOBBY, -1023, 30, 1152);
+    public static final float LOBBY_SPAWN_YAW = 180.0f;
 
-    // 8 Red Coins in Course 1: Bob-omb Battlefield (matching generate_sm64_structures.py landmarks!)
+    // Outside Bob-omb Battlefield painting room in Grand Lobby (floor = 307 SM64 -> MC Y = 82.79)
+    public static final Vec3 LOBBY_NEAR_PAINTING = fromSm64(ORIGIN_LOBBY, -4350, 345, -460);
+    public static final float LOBBY_NEAR_PAINTING_YAW = 90.0f;
+
+    // bob MARIO_POS(-6558, 0, 6464), yaw 135 (facing Bob-omb Mountain!)
+    public static final Vec3 BOBOMB_SPAWN = fromSm64(ORIGIN_BOBOMB, -6558, 40, 6464);
+    public static final float BOBOMB_SPAWN_YAW = -135.0f;
+
+    // Exact 1996 Doorway & Sun Carpet landmark positions
+    public static final Vec3 COURTYARD_FRONT_DOOR = fromSm64(ORIGIN_COURTYARD, 0, 803, -3155);
+    public static final Vec3 LOBBY_EXIT_DOOR = fromSm64(ORIGIN_LOBBY, -1023, 0, 2202);
+    public static final Vec3 LOBBY_SUN_CARPET = fromSm64(ORIGIN_LOBBY, -1024, 0, 717);
+
+    // Exact 1996 Bob-omb Battlefield Painting center in Grand Lobby
+    // bob_painting bottom-left (-5222.4, 409.6, -153.6), yaw 90 (+X normal, extends -Z by 614, +Y by 614)
+    public static final Vec3 LOBBY_BOB_PAINTING_CENTER = fromSm64(ORIGIN_LOBBY, -5222.4, 409.6 + 307.0, -153.6 - 307.0);
+
+    // Exact 1996 Course 1 & Castle Star landmarks!
+    public static final Vec3 CHAIN_CHOMP_STAKE_VEC = fromSm64(ORIGIN_BOBOMB, 260, 770, 1920);
+    public static final BlockPos CHAIN_CHOMP_STAKE_BASE = BlockPos.containing(CHAIN_CHOMP_STAKE_VEC);
+    public static final Vec3 CHAIN_CHOMP_STAR_POS = fromSm64(ORIGIN_BOBOMB, 1550, 960, 300);
+    public static final Vec3 RED_COIN_STAR_POS = fromSm64(ORIGIN_BOBOMB, -6000, 1000, 2400);
+    public static final Vec3 SKY_ISLAND_STAR_POS = fromSm64(ORIGIN_BOBOMB, 5540, 3250, 1200);
+    public static final Vec3 SUMMIT_ARENA_CENTER = fromSm64(ORIGIN_BOBOMB, 1636, 4345, -5567);
+
+    // Real open Launch Cannons from bob/script.c & bob/areas/1/macro.inc.c!
+    public static final Vec3 LAUNCH_CANNON_POS = fromSm64(ORIGIN_BOBOMB, 5376, 1340, 4610);        // Meadow hill cannon -> aims right at Floating Sky Island!
+    public static final Vec3 LAUNCH_CANNON_START_POS = fromSm64(ORIGIN_BOBOMB, -5694, 30, 5600);   // Starting meadow cannon!
+    public static final Vec3 LAUNCH_CANNON_ISLAND_POS = fromSm64(ORIGIN_BOBOMB, 4352, 2900, 1229); // Floating Island cannon!
+
+    // Castle Courtyard Moat Secret Star (#6) & Sun Carpet Secret Star (#5)
+    public static final Vec3 MOAT_SECRET_STAR_POS = fromSm64(ORIGIN_COURTYARD, -3379, -290, -2025);
+    public static final Vec3 SUN_CARPET_STAR_POS = fromSm64(ORIGIN_LOBBY, -1024, 180, 717);
+
+    // All 8 EXACT 1996 Red Coins from sm64-master/levels/bob/areas/1/macro.inc.c!
     public static final Vec3[] BOBOMB_RED_COINS = new Vec3[]{
-            new Vec3(-9.5, 71.2, 573.5),  // #1 Twin stone ruin pillars
-            new Vec3(0.5, 68.2, 587.5),   // #2 Overhead wooden bridge gate
-            new Vec3(-19.5, 69.5, 595.5), // #3 Atop Chain Chomp's wooden stake
-            new Vec3(34.5, 92.2, 605.5),  // #4 Floating Sky Island
-            new Vec3(14.5, 71.2, 606.5),  // #5 Seesaw wooden plank bridge
-            new Vec3(23.5, 74.5, 616.5),  // #6 Grassy hillside bluff
-            new Vec3(0.5, 67.2, 610.5),   // #7 Inside Bob-omb Mountain shortcut tunnel
-            new Vec3(14.5, 81.8, 631.5)   // #8 Mid-mountain spiral path overlook ledge
+            fromSm64(ORIGIN_BOBOMB, -5500, 810, 2400),  // #1 Twin pillars / elevator platform
+            fromSm64(ORIGIN_BOBOMB, -6500, 810, 2400),  // #2 Rolling rock ridge
+            fromSm64(ORIGIN_BOBOMB, 1135, 1960, -7161), // #3 Behind Bob-omb Mountain slope
+            fromSm64(ORIGIN_BOBOMB, 250, 1020, 1920),   // #4 Atop Chain Chomp's wooden stake!
+            fromSm64(ORIGIN_BOBOMB, 1600, 1020, 4440),  // #5 Seesaw platform!
+            fromSm64(ORIGIN_BOBOMB, -2755, 100, -4083), // #6 Field behind mountain
+            fromSm64(ORIGIN_BOBOMB, 4934, 1400, 861),   // #7 Hilltop ramp
+            fromSm64(ORIGIN_BOBOMB, 4100, 3690, 1629)   // #8 Floating Sky Island tree!
     };
 
     private Sm64Dimension() {}
@@ -62,28 +95,32 @@ public final class Sm64Dimension {
     }
 
     public static Zone detectZone(double z) {
-        if (z < 120.0) {
+        if (z < 160.0) {
             return Zone.COURTYARD;
         }
-        if (z < 420.0) {
+        if (z < 480.0) {
             return Zone.LOBBY;
         }
         return Zone.BOBOMB;
     }
 
     public enum Zone {
-        COURTYARD("courtyard", "Peach's Castle Courtyard", COURTYARD_SPAWN, COURTYARD_SPAWN_YAW),
-        LOBBY("lobby", "Peach's Castle Grand Lobby", LOBBY_SPAWN, LOBBY_SPAWN_YAW),
-        BOBOMB("bobomb", "Course 1: Bob-omb Battlefield", BOBOMB_SPAWN, BOBOMB_SPAWN_YAW);
+        COURTYARD("courtyard", "castle_grounds", "Peach's Castle Courtyard", ORIGIN_COURTYARD, COURTYARD_SPAWN, COURTYARD_SPAWN_YAW),
+        LOBBY("lobby", "castle_inside", "Peach's Castle Grand Lobby", ORIGIN_LOBBY, LOBBY_SPAWN, LOBBY_SPAWN_YAW),
+        BOBOMB("bobomb", "bob", "Course 1: Bob-omb Battlefield", ORIGIN_BOBOMB, BOBOMB_SPAWN, BOBOMB_SPAWN_YAW);
 
         public final String key;
+        public final String meshId;
         public final String displayName;
+        public final Vec3 origin;
         public final Vec3 spawnPos;
         public final float spawnYaw;
 
-        Zone(String key, String displayName, Vec3 spawnPos, float spawnYaw) {
+        Zone(String key, String meshId, String displayName, Vec3 origin, Vec3 spawnPos, float spawnYaw) {
             this.key = key;
+            this.meshId = meshId;
             this.displayName = displayName;
+            this.origin = origin;
             this.spawnPos = spawnPos;
             this.spawnYaw = spawnYaw;
         }
