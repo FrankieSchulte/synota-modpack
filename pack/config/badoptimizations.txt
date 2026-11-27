@@ -6,8 +6,9 @@
 enable_lightmap_caching: true
 lightmap_time_change_needed_for_update: 80
 
-# Whether the sky's color should be cached unless you're on a biome border.
-enable_sky_color_caching: true
+# DISABLED: Prevents `FakeLevel.refLevel is null, so Epic Fight can't override
+# getBiomeManager()` warning / BadOptimizations issue #108 alongside Epic Fight 20.15.2.
+enable_sky_color_caching: false
 skycolor_time_change_needed_for_update: 3
 
 # Whether we should avoid calling debug renderers if there are no debug entries.

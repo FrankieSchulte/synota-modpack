@@ -22,7 +22,7 @@ hash = "442ad165eb510f59b75a2b2a4e628c9e955e8174d06a44462b117bad65744632"
 
 [[files]]
 file = "config/badoptimizations.txt"
-hash = "dfcf582a5e1ad4f039950aded7455fea58243287f309fa433032f2e359fa6a84"
+hash = "6429c86e9fee77ca749237663b6adc1cf1dadf899b673b1f017f69b3f1d33b92"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
@@ -34,7 +34,7 @@ hash = "aa2ba88767ea67100d3fac1afe7017d50001f351d36729a4a052622c22230095"
 
 [[files]]
 file = "config/dynamic_fps.json"
-hash = "5815206e04d4f3ea12f261580f6ccebbf2b3b7046604c4b769293db56adb2b90"
+hash = "edca6902f09e904ac3062cdaa46fdf7ea57d8012955f4fedd24e3082648e181b"
 
 [[files]]
 file = "config/embeddium-options.json"
@@ -46,7 +46,7 @@ hash = "22389f877ddca42eb96c2df440cde498e2bb2de09d73256654d9b3f54aada13a"
 
 [[files]]
 file = "config/entityculling.json"
-hash = "9ad6eb981ad5309e7f96cdf9f8b4991a9ec1c4c9b0e509189f07923723a98c7e"
+hash = "0594e919217679a4c4e270cc72d158b3070e75e2f29828fb749fabab4012352b"
 
 [[files]]
 file = "config/fml.toml"
@@ -203,6 +203,10 @@ hash = "b7806e4cfa3d3b24406d09e4fe0f0d3a53bf59334512a76135a82d081def40ae"
 [[files]]
 file = "config/sereneseasons/seasons.toml"
 hash = "e38c10258ae0f881d04eee8562289b2e51e93c438c51129a4efcb3793402817a"
+
+[[files]]
+file = "config/weatherglass.properties"
+hash = "cba973b2d565c23ca86c65a371bea0a030e97b6b098cd2a0865eeb536d966fe6"
 
 [[files]]
 file = "defaultconfigs/aether-server.toml"
@@ -905,6 +909,10 @@ file = "kubejs/data/shippingbin/trades/wheat.json"
 hash = "b6f86d72bb7f74326928de2dddd98bf2b3cbae5817e9ea90040a1574f2cad551"
 
 [[files]]
+file = "kubejs/data/terralith/functions/toast.mcfunction"
+hash = "a7bc4778d05953f811ee25e767013580ab48224f29ddffe2d1874d53648c519f"
+
+[[files]]
 file = "kubejs/server_scripts/00_stage_constants.js"
 hash = "a70a413841d0ee43319add966ed56b78df680585f9bca0431c4cc64345546126"
 
@@ -1341,6 +1349,11 @@ metafile = true
 [[files]]
 file = "mods/industrial-foregoing.pw.toml"
 hash = "8b640fcb549626ad10a00390eed4cda0eea2565b47ea82a62175b284579cde74"
+metafile = true
+
+[[files]]
+file = "mods/inventory-tabs-forge.pw.toml"
+hash = "9e947125ac30cbcc741239ddb776cb7d04c2c67be76241cbca109396e446db1f"
 metafile = true
 
 [[files]]

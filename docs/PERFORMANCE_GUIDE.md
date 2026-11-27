@@ -11,23 +11,22 @@ Every heavy visual/audio feature is **client-side (`side = "client"`)** and ship
 | Feature / Mod | Default Setting | Low-End PC (iGPU / 6 GB RAM) | Mid-Range PC (GTX 1660 / RTX 2060 / 8 GB) | High-End PC (RTX 3070+ / 8–10 GB) | Where to Toggle In-Game |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Oculus Shaders** | **OFF** (`MakeUp` pre-selected) | Keep **OFF** | Press **F8** for *MakeUp - Ultra Fast* | Press **F10** → *Complementary Unbound* | `F8` (Quick Toggle) / `F10` (Shader Menu) |
-| **Distant Horizons** | **OFF** (`128` chunks when enabled) | Keep **OFF** | **ON** (`128` chunks, Distant Gen OFF or Minimal) | **ON** (`256` chunks, Balanced CPU preset) | Options → **DH Button** (next to FOV) |
+| **Distant Horizons** | **OFF** (`rendererMode = "DISABLED"`, `generatorPlan = "DISABLED"`) | Keep **OFF** | Enable in DH Options (`128` chunks, Minimal CPU) | Enable in DH Options (`256` chunks, Balanced CPU) | Options → **DH Button** (next to FOV) |
 | **Sodium/Embeddium Dynamic Lights** | **Fast / Fancy** | Set to **OFF** or **Fast** | **Fast** (or OFF when shaders handle lighting) | **Fancy** (or OFF with Complementary) | Video Settings → **Dynamic Lights** |
 | **Sound Physics Remastered** | **ON** | Disable or lower ray count if CPU-bound | **ON** | **ON** | Mod Config (`Configured`) → `Sound Physics` |
 | **Better Clouds Reforged** | **ON** | Switch Clouds to **Fast / Off** | **ON** | Auto-yields to Shaders (or **ON** with shaders OFF) | Video Settings → **Clouds** / Better Clouds config |
-| **Particular Reforged** | **ON** *(replaces standalone Falling Leaves)* | Disable heavier effects (cascades/leaves/fireflies) individually | **ON** | **ON** | Mod Config (`Configured`) → `Particular` |
+| **Particular Reforged** | **ON** | Disable heavier effects (cascades/leaves/fireflies) individually | **ON** | **ON** | Mod Config (`Configured`) → `Particular` |
 | **Biome Particle Weather** | **ON** (moderate) | Lower density or toggle **OFF** | Default | Default / Higher density | Mod Config (`Configured`) → `Biome Particle Weather` |
-| **Weather Glass** | **ON** | Toggle **OFF** if GPU-bound in rain | **ON** | **ON** *(disable if shader translucency conflicts)* | Mod Config (`Configured`) → `Weather Glass` |
-| **Punchy! + Punchy! Moves + Combat Punchy!** | **ON** *(enable **Fluid & Foolish** in Resource Packs!)* | Keep **ON** (minimal GPU cost) or toggle shoulder camera off | **ON** | **ON** | Mod Config (`Configured`) → `Punchy!` / `Combat Punchy!` |
-| **Absolute Afk Cinema** | **ON** | Keep **ON** (only triggers while AFK) | **ON** | **ON** | Mod Config (`Configured`) → `Absolute Afk Cinema` |
-| **Diorama (3D Minimap)** | **ON** | Lower map resolution or hide minimap | **ON** | **ON** | Diorama settings / hotkey |
-| **Spatial GUI (3D Screens)** | **ON** | Keep **ON** or disable per-screen if desired | **ON** | **ON** | Spatial GUI editor / `config/spatial-gui/` |
-| **Resource Packs** (*Fluid & Foolish*, *Crops 3D Reforged*, *Better Leaves*) | Bundled (toggleable in Resource Packs) | Enable **Fluid & Foolish** (needed for Punchy! Moves); keep 3D packs optional | Enable all 3 | Enable all 3 | Options → **Resource Packs** |
+| **Weather Glass** | **ON** *(all 11 modded glass packs pre-enabled in `weatherglass.properties`)* | Toggle **OFF** if GPU-bound in rain | **ON** | **ON** *(disable if shader translucency conflicts)* | Mod Config (`Configured`) → `Weather Glass` |
+| **Absolute Afk Cinema** | **ON** *(Dynamic FPS idle throttling disabled so AFK pans stay 60 FPS)* | Keep **ON** (only triggers while AFK) | **ON** | **ON** | Mod Config (`Configured`) → `Absolute Afk Cinema` |
+| **Diorama (3D Minimap)** | **ON** *(sole minimap; FTB Chunks corner minimap disabled)* | Lower map resolution or hide minimap | **ON** | **ON** | Diorama settings / hotkey (`M` world map) |
+| **Inventory Tabs (Forge)** | **ON** | Keep **ON** (0 FPS cost) | **ON** | **ON** | Click nearby container tabs / `Tab` in GUIs |
+| **3D Resource Packs** (*Crops 3D Reforged*, *Better Leaves*) | Bundled (toggleable in Resource Packs) | Keep optional or use *Crops 3D* only | Enable both | Enable both | Options → **Resource Packs** |
 | **Render / Simulation Distance** | Vanilla default | Render `8–10` · Sim `6–8` · Graphics `Fast` | Render `12` · Sim `8` · Graphics `Fancy` | Render `12–16` (+ DH) · Sim `10` | Options → **Video Settings** |
 
 ### Extra Low-End Boosts (Via Embeddium Extra)
 Open **Options → Video Settings** and use the **Embeddium Extra** tabs to trim lag without changing the pack's identity:
-- **Particles:** Disable `Rain Splash`, `Portal`, or `Explosion` particles if boss fights or Ars Nouveau / Iron's Spells / Malum rituals cause frame dips.
+- **Particles:** Disable `Rain Splash`, `Portal`, or `Explosion` particles if boss fights or Ars Nouveau / Iron's Spells / Malum / Terramity effects cause frame dips.
 - **Animations:** Keep `Animate Only Visible Textures` **ON** (already enabled in `config/embeddium-options.json`); toggle off heavy fluid/fire animations if needed.
 - **Details:** Set `Clouds` to **Fast** or **Off**, and `Weather` to **Fast**.
 - **CullLessLeaves Reforged:** Lower visible leaf depth (`1–2` layers) for a large FPS jump inside dense **Terralith** forests.
@@ -37,21 +36,22 @@ Open **Options → Video Settings** and use the **Embeddium Extra** tabs to trim
 ## 2. Installed Performance & Visual Stack
 
 ### Client Rendering & FPS (`side = "client"` — Never Installed on Dedicated Servers)
-- **Embeddium** (`0.3.31`) + **Embeddium (Rubidium) Extra** (`0.5.4.4`): Core chunk renderer + granular particle/animation/fog/detail toggles.
+- **Embeddium** (`0.3.31`) + **Embeddium (Rubidium) Extra** (`0.5.4.4`): Core chunk renderer + granular particle/animation/fog/detail toggles. `use_advanced_staging_buffers: false` is pinned in `embeddium-options.json` for macOS/Apple Silicon & iGPU stability.
 - **Oculus** (`1.8.0`): Shader pipeline compatible with Embeddium and Distant Horizons 2.2+/3.x (`enableShaders=false` by default).
-- **ImmediatelyFast** (`1.5.5`): Batches HUD, text, and map rendering (`experimental_screen_batching=false` and `experimental_sign_text_buffering=false` for Epic Fight + Spatial GUI + Oculus stability).
-- **EntityCulling** (`1.12.2`): Async raytraced culling for hidden mobs & tile entities, with **Mowzie's Mobs, BoMD, The Aether, L_Ender's Cataclysm, Botania Gaia, and Vanilla bosses** plus key ritual/smeltery tile entities whitelisted so nothing pops out behind pillars.
-- **BadOptimizations** (`3.0.0`): Lightweight non-rendering client CPU optimizations (lightmap/sky/telemetry caching).
-- **Dynamic FPS** (`3.11.4`): Caps FPS to `30` hovered, `15` unfocused, and `1` minimized—big thermal/CPU relief when alt-tabbing to Discord or wikis.
+- **ImmediatelyFast** (`1.5.5`): Batches HUD, text, and map rendering (`experimental_screen_batching=false` and `experimental_sign_text_buffering=false` for Epic Fight + Oculus stability).
+- **EntityCulling** (`1.12.2`): Async raytraced culling for hidden mobs & tile entities, with **Mowzie's Mobs, BoMD, The Aether, L_Ender's Cataclysm, Botania Gaia, Terramity (10 bosses), Skarrier Mobs (9 bosses/elites), and Vanilla bosses** plus key ritual/smeltery tile entities whitelisted so nothing pops out behind pillars.
+- **BadOptimizations** (`3.0.0`): Lightweight non-rendering client CPU optimizations. **`enable_entity_flag_caching: false`** (prevents Epic Fight `Invalid hand null` crashes) and **`enable_sky_color_caching: false`** (prevents Epic Fight `FakeLevel.refLevel is null` biome manager warnings / issue #108) are pinned in `badoptimizations.txt`.
+- **Dynamic FPS** (`3.11.4`): Caps FPS to `30` hovered, `15` unfocused, and `1` minimized, with `idle.timeout = 0` and `abandoned = 60` so focused **Absolute Afk Cinema** camera pans never drop to a slideshow.
 - **Smooth Boot (Reloaded)** (`0.0.4`): Throttles bootstrap thread priority during startup so weaker laptops don't lock up at 100% CPU while loading.
 - **CullLessLeaves Reforged** (`1.0.5`): Culls interior leaf faces in dense Terralith forests without turning leaves into ugly solid blocks.
 - **Sodium/Embeddium Dynamic Lights** (`1.0.10` + `Sodium/Embeddium Options API`): Shader-free handheld/entity lighting for great visuals with shaders OFF.
 - **Model Gap Fix** (`1.15`): Eliminates translucent pixel seams on 3D held items (keeps `synota:` seals/trophies, Terraria coins, Relics, and Tinkers tools crisp).
+- **Forge Early Window Disabled (`config/fml.toml`):** `earlyWindowControl = false` prevents macOS / iGPU OpenGL font-init popups and `SimpleBufferBuilder: Already building` startup crashes.
 
 ### Worldgen, RAM & Co-op TPS (`side = "both"` — Active on Client & Dedicated Server)
 - **ModernFix** (`5.28.8`): Memory, load-time, item-rendering, search-tree, and worldgen-allocation optimizations.
 - **FerriteCore** (`6.0.1`): Cuts BlockState/model RAM usage dramatically.
-- **Noisiumed** (`3.0.6`): Speeds up terrain noise & chunk generation for **Terralith + Tectonic + Incendium + Nullscape + The Aether**.
+- **Noisiumed** (`3.0.6`): Speeds up terrain noise & chunk generation for **Terralith + Tectonic + Streams Reflowing + Incendium + Nullscape + The Aether**.
 - **Radium Re-Reforged** (`0.15.0`): Forge Lithium port optimizing mob AI, chunk ticking, and block/physics lookups.
 - **ServerCore** (`1.5.2`): Dynamic view/simulation distance scaling and entity activation range tuning for 4–6 player co-op servers.
 - **FastSuite** (`5.1.2`) + **FastWorkbench** (`8.0.4`) + **FastFurnace** (`8.0.2`) *(sharing `Placebo`)*: Indexed JSON recipe matching plus cached crafting-grid and furnace recipe lookups.
@@ -63,11 +63,11 @@ Open **Options → Video Settings** and use the **Embeddium Extra** tabs to trim
 - **Clumps** (`12.0.0.4`): Merges XP orbs near mob farms and bosses.
 - **spark** (`1.10.53`): Live TPS/FPS profiler (`/spark profiler --timeout 30`, `/sparkc profiler --timeout 30`).
 
-### Client Visual, Audio & Optional Packs (`side = "client"`)
+### Client Visual, Audio, UI & Optional Packs (`side = "client"`)
 - **Audio:** **AmbientSounds 6** (reuses `CreativeCore`), **Cool Rain Reforged**, **Sound Physics Remastered** (cave reverb & wall occlusion), and **Presence Footsteps** (material-aware footsteps).
-- **Atmosphere & Sky:** **Better Clouds Reforged** (`1.1`), **Particular Reforged** (`1.6.1`, handles falling leaves, leaf water ripples, waterfall cascades, splashes, fireflies & cave dust — standalone `Falling Leaves` was removed to avoid duplicate leaves), **Weather Glass**, **Biome Particle Weather**, and **Distant Horizons** *(OFF by default)*.
-- **Animations, Camera & UI:** **Punchy!** (`3.2b`) + **Punchy! Moves** (`1.0.9b`) + **Combat Punchy!** (`1.3.6`, auto-bridges Punchy ↔ Epic Fight 20.15.2 ↔ Spatial GUI), **Spatial GUI (Forge)**, **Cinematic Zoom**, **Absolute Afk Cinema** (`1.8.6`), **Diorama** (3D tabletop minimap + FTB Chunks claim overlay), **Legendary Tooltips** *(+ `Iceberg` & `Prism`)*, and **Chat Heads**.
-- **Resource Packs:** **Fluid & Foolish** *(recommended ON so `Punchy! Moves` has full fluid body animations!)*, **Crops 3D Reforged**, **Motschen's Better Leaves** *(toggle freely in Options → Resource Packs)*.
+- **Atmosphere & Sky:** **Better Clouds Reforged** (`1.1`), **Particular Reforged** (`1.6.1`), **Weather Glass** (`0.6.2`, pre-configured in `weatherglass.properties`), **Biome Particle Weather** (`4.1.0`), and **Distant Horizons** *(OFF by default)*.
+- **Camera & UI:** **Inventory Tabs (Forge)** (`0.10.1`), **Diorama** (`0.11.0`, 3D tabletop minimap + FTB Chunks claim overlay), **Cinematic Zoom** (`1.3.8`), **Absolute Afk Cinema** (`1.8.6`), **Legendary Tooltips** *(+ `Iceberg` & `Prism`)*, and **Chat Heads** (`0.15.7`).
+- **Resource Packs:** **Crops 3D Reforged**, **Motschen's Better Leaves** *(toggle freely in Options → Resource Packs)*.
 - **Shader Packs:** **MakeUp - Ultra Fast** *(budget/mid GPUs)*, **Complementary Shaders - Unbound** *(mid/high GPUs, DH-compatible)*.
 
 ---
@@ -97,20 +97,22 @@ In `config/modernfix-mixins.properties`, `mixin.perf.dynamic_resources` is shipp
 
 ## 4. Known Compatibility Notes & Quick Fixes
 
-1. **Punchy! + Punchy! Moves + Combat Punchy! + Epic Fight 20.15.2 + Spatial GUI:**
-   - Enable the bundled **Fluid & Foolish** resource pack in **Options → Resource Packs** so *Punchy! Moves* has full smooth locomotion animations instead of a stiff pose.
-   - **Combat Punchy!** automatically hands control from *Punchy! / Punchy! Moves* to *Epic Fight* during attacks, dodges, and parries, and coordinates camera transitions with *Spatial GUI*.
-   - If any modded container screen (Curios / Sophisticated Backpacks / Lightman's terminals) feels jittery inside Spatial GUI, add it to Spatial GUI's per-screen exclusion list via its in-game editor (or disable Spatial GUI in config for flat screens).
+1. **Preserved Stability Hotfixes (Do Not Revert):**
+   - `config/badoptimizations.txt`: Keep `enable_entity_flag_caching: false` and `enable_sky_color_caching: false` for **Epic Fight 20.15.2** stability.
+   - `config/embeddium-options.json`: Keep `use_advanced_staging_buffers: false` (prevents Apple Silicon / iGPU buffer corruption).
+   - `config/DistantHorizons.toml`: Keep `_version = 5`, `rendererMode = "DISABLED"`, `generatorPlan = "DISABLED"` so low-end PCs and macOS clients boot safely with zero LOD overhead.
+   - `config/fml.toml`: Keep `earlyWindowControl = false` (prevents macOS OpenGL early-window crashes).
 2. **Distant Horizons + Shaders (Oculus 1.8.0):**
    - Both bundled shaders (**MakeUp - Ultra Fast** and **Complementary Unbound**) support Distant Horizons. If distant terrain looks washed out or foggy when shaders are ON, open **Shader Pack Settings → Distant Horizons** inside Oculus and verify DH compatibility is enabled.
    - Keep **Distant Generation = OFF** on multiplayer co-op servers (or low-end single-player PCs) so DH only caches chunks you actually explore rather than maxing out your CPU.
-3. **Phase 3 Visual Watchpoints (Aether, Malum/Lodestone, Weather Glass):**
+3. **Phase 3–Wave 2 Visual Watchpoints (Aether, Malum/Lodestone, Diegesis, Weather Glass):**
    - **The Aether Skybox + Shaders:** If a shader pack clashes with The Aether's custom skybox, toggle `"Disables Aether custom skybox"` in `config/aether-client.toml`.
    - **Malum + Lodestone + Shaders:** Lodestone uses custom translucent particle/lighting passes around Spirit Altars & Totems; runs cleanly with shaders OFF, and check Complementary's translucent/particle shader settings if anything looks dim with shaders ON.
-   - **Weather Glass + Shaders:** Certain shader translucency pipelines can draw glass rain/frost dimly; toggle Weather Glass off in config if artifacts appear with shaders active.
+   - **Hands-On Delight (`Diegesis`) + Shaders:** `Diegesis` renders in-world 3D cooking overlays on Farmer's Delight stations; verify lighting/depth alongside Oculus shaders during Wave 2/3 playtesting.
+   - **Weather Glass + Shaders:** All 11 modded glass packs are pre-enabled in `config/weatherglass.properties` (`glass_mods_off=` empty so no chat prompt appears on join). Certain shader translucency pipelines can draw glass rain/frost dimly; toggle Weather Glass off in config if artifacts appear with shaders active.
 4. **Audio Layer Balance (AmbientSounds 6 + Cool Rain Reforged + Sound Physics Remastered + Presence Footsteps):**
    - If rain sounds too loud indoors/outdoors, dial down AmbientSounds' weather layer or Cool Rain's volume slider in-game.
    - On older dual/quad-core CPUs, lowering Sound Physics' ray count (or toggling acoustic reverb off) recovers CPU headroom in huge caves.
 5. **FastWorkbench + Polymorph & ServerCore + Radium:**
    - `Polymorph 0.49.11` natively supports `FastWorkbench 8.0.4`; if a recipe-conflict switch button ever fails to appear on a crafting table, report the recipe ID so we can test `fastworkbench.cfg` settings.
-   - `ServerCore` and `Radium Re-Reforged` complement each other; check `logs/latest.log` for any forced mixin disable notice and run `/spark tps` if Phase 3–4 tech factories spike tick times.
+   - `ServerCore` and `Radium Re-Reforged` complement each other; check `logs/latest.log` for any forced mixin disable notice and run `/spark tps` if late-game factories spike tick times.
