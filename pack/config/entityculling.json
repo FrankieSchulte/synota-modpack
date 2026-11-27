@@ -18,7 +18,9 @@
     "mekanism:sps_casing",
     "mekanismgenerators:fission_reactor_casing",
     "mekanismgenerators:fusion_reactor_controller",
-    "mekanismgenerators:turbine_casing"
+    "mekanismgenerators:turbine_casing",
+    "bloodmagic:altar",
+    "hexerei:mixing_cauldron"
   ],
   "entityWhitelist": [
     "minecraft:ender_dragon",
@@ -63,7 +65,12 @@
     "skarrier_mobs:grave_construct_phase_ranged",
     "skarrier_mobs:slither_matriarch",
     "skarrier_mobs:colossadon",
-    "skarrier_mobs:tunnel_gore"
+    "skarrier_mobs:tunnel_gore",
+    "deep_aether:eots_controller",
+    "deep_aether:eots_segment",
+    "deeperdarker:stalker",
+    "deeperdarker:shriek_worm",
+    "deeperdarker:shattered"
   ],
   "tickCullingWhitelist": [
     "minecraft:boat",
@@ -105,7 +112,12 @@
     "skarrier_mobs:grave_construct_phase_ranged",
     "skarrier_mobs:slither_matriarch",
     "skarrier_mobs:colossadon",
-    "skarrier_mobs:tunnel_gore"
+    "skarrier_mobs:tunnel_gore",
+    "deep_aether:eots_controller",
+    "deep_aether:eots_segment",
+    "deeperdarker:stalker",
+    "deeperdarker:shriek_worm",
+    "deeperdarker:shattered"
   ],
   "tracingDistance": 128,
   "debugMode": false,

@@ -1,0 +1,13 @@
+{
+  "attribute": "shippingbin:gem_sell_multiplier",
+  "input": {
+    "count": 16,
+    "ingredient": {
+      "item": "hexerei:selenite_shard"
+    }
+  },
+  "output": {
+    "item": "lightmanscurrency:coin_iron",
+    "count": 2
+  }
+}

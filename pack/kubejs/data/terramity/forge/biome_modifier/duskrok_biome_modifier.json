@@ -1,0 +1,39 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": {
+    "type": "forge:or",
+    "values": [
+      {
+        "type": "forge:and",
+        "values": [
+          {
+            "type": "forge:or",
+            "values": [
+              "#forge:is_desert",
+              "#minecraft:is_badlands"
+            ]
+          },
+          {
+            "type": "forge:or",
+            "values": [
+              "#synota:biome_tier_1",
+              "#synota:biome_tier_2",
+              "#synota:biome_tier_3"
+            ]
+          }
+        ]
+      },
+      [
+        "minecraft:soul_sand_valley",
+        "incendium:weeping_valley",
+        "incendium:ash_barrens"
+      ]
+    ]
+  },
+  "spawners": {
+    "type": "terramity:duskrok",
+    "weight": 1,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

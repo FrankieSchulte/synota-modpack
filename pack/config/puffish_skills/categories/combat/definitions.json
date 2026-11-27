@@ -29,7 +29,7 @@
   },
   "melee_entry": {
     "title": "Path of Steel: Melee",
-    "description": "+6% Melee Damage and +1 Epic Fight Max Stamina.",
+    "description": "+4% Melee Damage and +1 Epic Fight Max Stamina.",
     "icon": {
       "type": "item",
       "data": {
@@ -49,7 +49,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:melee_damage",
-          "value": 0.06,
+          "value": 0.04,
           "operation": "multiply_base"
         }
       },
@@ -65,7 +65,7 @@
   },
   "melee_sword_1": {
     "title": "Swordsmanship",
-    "description": "+8% Sword Damage and +5% Attack Speed.",
+    "description": "+4% Sword Damage and +3% Attack Speed.",
     "icon": {
       "type": "item",
       "data": {
@@ -85,7 +85,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:sword_damage",
-          "value": 0.08,
+          "value": 0.04,
           "operation": "multiply_base"
         }
       },
@@ -93,7 +93,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.attack_speed",
-          "value": 0.05,
+          "value": 0.03,
           "operation": "multiply_base"
         }
       }
@@ -101,7 +101,7 @@
   },
   "melee_footwork": {
     "title": "Conditioned Footwork",
-    "description": "+2 Epic Fight Max Stamina and +12% Stamina Regen.",
+    "description": "+1.5 Epic Fight Max Stamina and +8% Stamina Regen.",
     "icon": {
       "type": "item",
       "data": {
@@ -121,7 +121,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "epicfight:staminar",
-          "value": 2.0,
+          "value": 1.5,
           "operation": "addition"
         }
       },
@@ -129,7 +129,115 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "epicfight:stamina_regen",
-          "value": 0.12,
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "melee_feint": {
+    "title": "Razor Feint",
+    "description": "+5% Sword Damage and +4 Armor Negation.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_ingot"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:sword_damage",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "epicfight:armor_negation",
+          "value": 4.0,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "melee_tempo": {
+    "title": "Dancer's Tempo",
+    "description": "+4% Attack Speed and +8% Stamina Regen.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:feather"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.attack_speed",
+          "value": 0.04,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "epicfight:stamina_regen",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "melee_crimson_edge": {
+    "title": "Crimson Edge",
+    "description": "+5% Melee Damage and +3% Life Steal.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:redstone"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:melee_damage",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:life_steal",
+          "value": 0.03,
           "operation": "multiply_base"
         }
       }
@@ -137,7 +245,7 @@
   },
   "melee_whirlwind": {
     "title": "Whirlwind Edge",
-    "description": "+7% Attack Speed, +8 Armor Negation & +6% Sword Damage.",
+    "description": "+5% Attack Speed, +6 Armor Negation & +5% Sword Damage.",
     "icon": {
       "type": "item",
       "data": {
@@ -151,13 +259,13 @@
       }
     },
     "size": 1.15,
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.attack_speed",
-          "value": 0.07,
+          "value": 0.05,
           "operation": "multiply_base"
         }
       },
@@ -165,7 +273,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "epicfight:armor_negation",
-          "value": 8.0,
+          "value": 6.0,
           "operation": "addition"
         }
       },
@@ -173,7 +281,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:sword_damage",
-          "value": 0.06,
+          "value": 0.05,
           "operation": "multiply_base"
         }
       }
@@ -181,7 +289,7 @@
   },
   "melee_apex_blade": {
     "title": "Apex: Sovereign Blade",
-    "description": "Mutually exclusive with Titan Breaker. +12% Melee Damage, +10% Sword Damage, +10% Attack Speed, +10 Armor Negation, +5% Life Steal & +2 Max Stamina.",
+    "description": "Mutually exclusive with Titan Breaker. +10% Melee Damage, +10% Sword Damage, +8% Attack Speed, +10 Armor Negation, +4% Life Steal & +2 Max Stamina.",
     "icon": {
       "type": "item",
       "data": {
@@ -195,13 +303,13 @@
       }
     },
     "size": 1.45,
-    "cost": 3,
+    "cost": 2,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:melee_damage",
-          "value": 0.12,
+          "value": 0.1,
           "operation": "multiply_base"
         }
       },
@@ -217,7 +325,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.attack_speed",
-          "value": 0.1,
+          "value": 0.08,
           "operation": "multiply_base"
         }
       },
@@ -233,7 +341,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:life_steal",
-          "value": 0.05,
+          "value": 0.04,
           "operation": "multiply_base"
         }
       },
@@ -249,7 +357,7 @@
   },
   "melee_axe_1": {
     "title": "Sundering Cleave",
-    "description": "+8% Axe Damage and +0.5 Epic Fight Impact.",
+    "description": "+4% Axe Damage and +0.35 Epic Fight Impact.",
     "icon": {
       "type": "item",
       "data": {
@@ -269,7 +377,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:axe_damage",
-          "value": 0.08,
+          "value": 0.04,
           "operation": "multiply_base"
         }
       },
@@ -277,7 +385,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "epicfight:impact",
-          "value": 0.5,
+          "value": 0.35,
           "operation": "addition"
         }
       }
@@ -285,7 +393,7 @@
   },
   "melee_crusher": {
     "title": "Armor Crusher",
-    "description": "+10% Armor Shred and +8% Melee Damage.",
+    "description": "+6% Armor Shred and +4% Melee Damage.",
     "icon": {
       "type": "item",
       "data": {
@@ -305,7 +413,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:armor_shred",
-          "value": 0.1,
+          "value": 0.06,
           "operation": "multiply_base"
         }
       },
@@ -313,15 +421,123 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:melee_damage",
+          "value": 0.04,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "melee_heavy_grip": {
+    "title": "Heavy Grip",
+    "description": "+5% Axe Damage and +8% Knockback.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:anvil"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:axe_damage",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:knockback",
           "value": 0.08,
           "operation": "multiply_base"
         }
       }
     ]
   },
+  "melee_shatter": {
+    "title": "Plate Shatter",
+    "description": "+8% Armor Shred and +8% Toughness Shred.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "thermal:bronze_ingot"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:armor_shred",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:toughness_shred",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "melee_brutal_momentum": {
+    "title": "Brutal Momentum",
+    "description": "+5% Melee Damage and +0.45 Epic Fight Impact.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:obsidian"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:melee_damage",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "epicfight:impact",
+          "value": 0.45,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
   "melee_seismic": {
     "title": "Seismic Blow",
-    "description": "+0.8 Epic Fight Impact, +12% Toughness Shred & +10% Knockback.",
+    "description": "+0.6 Epic Fight Impact, +10% Toughness Shred & +8% Knockback.",
     "icon": {
       "type": "item",
       "data": {
@@ -335,13 +551,13 @@
       }
     },
     "size": 1.15,
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "epicfight:impact",
-          "value": 0.8,
+          "value": 0.6,
           "operation": "addition"
         }
       },
@@ -349,7 +565,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:toughness_shred",
-          "value": 0.12,
+          "value": 0.1,
           "operation": "multiply_base"
         }
       },
@@ -357,7 +573,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:knockback",
-          "value": 0.1,
+          "value": 0.08,
           "operation": "multiply_base"
         }
       }
@@ -365,7 +581,7 @@
   },
   "melee_apex_breaker": {
     "title": "Apex: Titan Breaker",
-    "description": "Mutually exclusive with Sovereign Blade. +14% Melee Damage, +12% Axe Damage, +1.2 Epic Fight Impact, +15% Armor Shred & +15% Toughness Shred.",
+    "description": "Mutually exclusive with Sovereign Blade. +12% Melee Damage, +12% Axe Damage, +1.0 Epic Fight Impact, +12% Armor Shred & +12% Toughness Shred.",
     "icon": {
       "type": "item",
       "data": {
@@ -379,13 +595,13 @@
       }
     },
     "size": 1.45,
-    "cost": 3,
+    "cost": 2,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:melee_damage",
-          "value": 0.14,
+          "value": 0.12,
           "operation": "multiply_base"
         }
       },
@@ -401,7 +617,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "epicfight:impact",
-          "value": 1.2,
+          "value": 1.0,
           "operation": "addition"
         }
       },
@@ -409,7 +625,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:armor_shred",
-          "value": 0.15,
+          "value": 0.12,
           "operation": "multiply_base"
         }
       },
@@ -417,7 +633,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:toughness_shred",
-          "value": 0.15,
+          "value": 0.12,
           "operation": "multiply_base"
         }
       }
@@ -425,7 +641,7 @@
   },
   "melee_keystone": {
     "title": "Keystone: Souls-Like Duelist",
-    "description": "+2 Max Stamina, +12% Stamina Regen, +8% Melee Damage & +6 Armor Negation.",
+    "description": "Dead-end reward unlocked deep down either Melee path. +2 Max Stamina, +10% Stamina Regen, +6% Melee Damage & +6 Armor Negation.",
     "icon": {
       "type": "item",
       "data": {
@@ -439,7 +655,7 @@
       }
     },
     "size": 1.3,
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
@@ -453,7 +669,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "epicfight:stamina_regen",
-          "value": 0.12,
+          "value": 0.1,
           "operation": "multiply_base"
         }
       },
@@ -461,7 +677,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:melee_damage",
-          "value": 0.08,
+          "value": 0.06,
           "operation": "multiply_base"
         }
       },
@@ -477,7 +693,7 @@
   },
   "arcane_entry": {
     "title": "Path of Arcana: Spellcraft",
-    "description": "+25 Iron's Max Mana, +25 Ars Max Mana & +5% Iron's Spell Power.",
+    "description": "+20 Iron's Max Mana, +20 Ars Max Mana & +4% Iron's Spell Power.",
     "icon": {
       "type": "item",
       "data": {
@@ -497,7 +713,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "irons_spellbooks:max_mana",
-          "value": 25.0,
+          "value": 20.0,
           "operation": "addition"
         }
       },
@@ -505,7 +721,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "ars_nouveau:ars_nouveau.perk.max_mana",
-          "value": 25.0,
+          "value": 20.0,
           "operation": "addition"
         }
       },
@@ -513,7 +729,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "irons_spellbooks:spell_power",
-          "value": 0.05,
+          "value": 0.04,
           "operation": "multiply_base"
         }
       }
@@ -521,7 +737,7 @@
   },
   "arcane_amp": {
     "title": "Arcane Amplification",
-    "description": "+7% Iron's Spell Power, +1.0 Ars Spell Damage & +5% Magic Damage.",
+    "description": "+4% Iron's Spell Power and +0.6 Ars Spell Damage.",
     "icon": {
       "type": "item",
       "data": {
@@ -535,6 +751,194 @@
       }
     },
     "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.04,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "ars_nouveau:ars_nouveau.perk.spell_damage",
+          "value": 0.6,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "arcane_weaving": {
+    "title": "Accelerated Weaving",
+    "description": "+6% Cast Time Reduction and +4% Cooldown Reduction.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cast_time_reduction",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cooldown_reduction",
+          "value": 0.04,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "arcane_spark": {
+    "title": "Leyline Spark",
+    "description": "+5% Magic Damage and +25 Iron's & Ars Max Mana.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:lapis_lazuli"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:magic_damage",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:max_mana",
+          "value": 25.0,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "ars_nouveau:ars_nouveau.perk.max_mana",
+          "value": 25.0,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "arcane_cadence": {
+    "title": "Spellcraft Cadence",
+    "description": "+6% Cast Time Reduction and +5% Iron's Spell Power.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:uncommon_ink"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:cast_time_reduction",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_power",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "arcane_pierce": {
+    "title": "Ward Piercing",
+    "description": "+10% Magic Resistance Shred and +0.8 Ars Spell Damage.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:ender_eye"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:magic_resistance_shred",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "ars_nouveau:ars_nouveau.perk.spell_damage",
+          "value": 0.8,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "arcane_focus": {
+    "title": "Spellbreaker Focus",
+    "description": "+7% Iron's Spell Power, +1.0 Ars Spell Damage & +8% Magic Resistance Shred.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:iron_spell_book"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "size": 1.15,
     "cost": 1,
     "rewards": [
       {
@@ -556,88 +960,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "puffish_attributes:magic_damage",
-          "value": 0.05,
-          "operation": "multiply_base"
-        }
-      }
-    ]
-  },
-  "arcane_weaving": {
-    "title": "Accelerated Weaving",
-    "description": "+10% Cast Time Reduction and +6% Cooldown Reduction.",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:amethyst_shard"
-      }
-    },
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "task"
-      }
-    },
-    "size": 1.0,
-    "cost": 1,
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "irons_spellbooks:cast_time_reduction",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "irons_spellbooks:cooldown_reduction",
-          "value": 0.06,
-          "operation": "multiply_base"
-        }
-      }
-    ]
-  },
-  "arcane_focus": {
-    "title": "Spellbreaker Focus",
-    "description": "+10% Iron's Spell Power, +1.5 Ars Spell Damage & +12% Magic Resistance Shred.",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "irons_spellbooks:iron_spell_book"
-      }
-    },
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "goal"
-      }
-    },
-    "size": 1.15,
-    "cost": 2,
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "irons_spellbooks:spell_power",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "ars_nouveau:ars_nouveau.perk.spell_damage",
-          "value": 1.5,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
           "attribute": "puffish_attributes:magic_resistance_shred",
-          "value": 0.12,
+          "value": 0.08,
           "operation": "multiply_base"
         }
       }
@@ -645,7 +969,7 @@
   },
   "arcane_apex_evoker": {
     "title": "Apex: Astral Archmage",
-    "description": "Mutually exclusive with Sovereign Summoner. +100 Iron's & Ars Max Mana, +15% Spell Power, +12% Cast Time Reduction, +2.0 Ars Spell Damage & +10% Magic Damage.",
+    "description": "Mutually exclusive with Sovereign Summoner. +85 Iron's & Ars Max Mana, +12% Spell Power, +10% Cast Time Reduction, +1.6 Ars Spell Damage & +8% Magic Damage.",
     "icon": {
       "type": "item",
       "data": {
@@ -659,13 +983,13 @@
       }
     },
     "size": 1.45,
-    "cost": 3,
+    "cost": 2,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "irons_spellbooks:max_mana",
-          "value": 100.0,
+          "value": 85.0,
           "operation": "addition"
         }
       },
@@ -673,7 +997,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "ars_nouveau:ars_nouveau.perk.max_mana",
-          "value": 100.0,
+          "value": 85.0,
           "operation": "addition"
         }
       },
@@ -681,14 +1005,6 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "irons_spellbooks:spell_power",
-          "value": 0.15,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "irons_spellbooks:cast_time_reduction",
           "value": 0.12,
           "operation": "multiply_base"
         }
@@ -696,8 +1012,16 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
+          "attribute": "irons_spellbooks:cast_time_reduction",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
           "attribute": "ars_nouveau:ars_nouveau.perk.spell_damage",
-          "value": 2.0,
+          "value": 1.6,
           "operation": "addition"
         }
       },
@@ -705,7 +1029,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:magic_damage",
-          "value": 0.1,
+          "value": 0.08,
           "operation": "multiply_base"
         }
       }
@@ -713,7 +1037,7 @@
   },
   "arcane_reservoir": {
     "title": "Deep Reservoir",
-    "description": "+45 Iron's Max Mana and +45 Ars Max Mana.",
+    "description": "+30 Iron's Max Mana and +30 Ars Max Mana.",
     "icon": {
       "type": "item",
       "data": {
@@ -733,7 +1057,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "irons_spellbooks:max_mana",
-          "value": 45.0,
+          "value": 30.0,
           "operation": "addition"
         }
       },
@@ -741,7 +1065,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "ars_nouveau:ars_nouveau.perk.max_mana",
-          "value": 45.0,
+          "value": 30.0,
           "operation": "addition"
         }
       }
@@ -749,7 +1073,7 @@
   },
   "arcane_binding": {
     "title": "Spirit Binding",
-    "description": "+12% Summon Damage, +12% Tamed Damage, +12% Iron's Mana Regen & +1.5 Ars Mana Regen.",
+    "description": "+8% Summon Damage and +8% Tamed Damage.",
     "icon": {
       "type": "item",
       "data": {
@@ -769,7 +1093,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "irons_spellbooks:summon_damage",
-          "value": 0.12,
+          "value": 0.08,
           "operation": "multiply_base"
         }
       },
@@ -777,15 +1101,35 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:tamed_damage",
-          "value": 0.12,
+          "value": 0.08,
           "operation": "multiply_base"
         }
-      },
+      }
+    ]
+  },
+  "arcane_wellspring": {
+    "title": "Source Wellspring",
+    "description": "+10% Iron's Mana Regen and +1.2 Ars Mana Regen.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:experience_bottle"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "irons_spellbooks:mana_regen",
-          "value": 0.12,
+          "value": 0.1,
           "operation": "multiply_base"
         }
       },
@@ -793,15 +1137,87 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "ars_nouveau:ars_nouveau.perk.mana_regen",
-          "value": 1.5,
+          "value": 1.2,
           "operation": "addition"
+        }
+      }
+    ]
+  },
+  "arcane_pack_ward": {
+    "title": "Familiar's Ward",
+    "description": "+10% Tamed Resistance and +8% Summon Damage.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:bone"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:tamed_resistance",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:summon_damage",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "arcane_mantle": {
+    "title": "Runic Mantle",
+    "description": "+8% Spell Resist and +8% Magic Resistance.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "irons_spellbooks:rare_ink"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "irons_spellbooks:spell_resist",
+          "value": 0.08,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:magic_resistance",
+          "value": 0.08,
+          "operation": "multiply_base"
         }
       }
     ]
   },
   "arcane_aegis": {
     "title": "Aegis of Runes",
-    "description": "+12% Spell Resist, +10% Magic Resistance, +10% Cooldown Reduction & +2.0 Ars Mana Regen.",
+    "description": "+8% Spell Resist, +8% Cooldown Reduction & +1.6 Ars Mana Regen.",
     "icon": {
       "type": "item",
       "data": {
@@ -815,21 +1231,13 @@
       }
     },
     "size": 1.15,
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "irons_spellbooks:spell_resist",
-          "value": 0.12,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:magic_resistance",
-          "value": 0.1,
+          "value": 0.08,
           "operation": "multiply_base"
         }
       },
@@ -837,7 +1245,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "irons_spellbooks:cooldown_reduction",
-          "value": 0.1,
+          "value": 0.08,
           "operation": "multiply_base"
         }
       },
@@ -845,7 +1253,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "ars_nouveau:ars_nouveau.perk.mana_regen",
-          "value": 2.0,
+          "value": 1.6,
           "operation": "addition"
         }
       }
@@ -853,7 +1261,7 @@
   },
   "arcane_apex_summoner": {
     "title": "Apex: Sovereign Summoner",
-    "description": "Mutually exclusive with Astral Archmage. +22% Summon Damage, +18% Tamed Damage & Resistance, +18% Iron's & +3.0 Ars Mana Regen & +12% Cooldown Reduction.",
+    "description": "Mutually exclusive with Astral Archmage. +18% Summon Damage, +15% Tamed Damage & Resistance, +15% Iron's & +2.4 Ars Mana Regen & +10% Cooldown Reduction.",
     "icon": {
       "type": "item",
       "data": {
@@ -867,13 +1275,13 @@
       }
     },
     "size": 1.45,
-    "cost": 3,
+    "cost": 2,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "irons_spellbooks:summon_damage",
-          "value": 0.22,
+          "value": 0.18,
           "operation": "multiply_base"
         }
       },
@@ -881,7 +1289,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:tamed_damage",
-          "value": 0.18,
+          "value": 0.15,
           "operation": "multiply_base"
         }
       },
@@ -889,7 +1297,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:tamed_resistance",
-          "value": 0.18,
+          "value": 0.15,
           "operation": "multiply_base"
         }
       },
@@ -897,7 +1305,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "irons_spellbooks:mana_regen",
-          "value": 0.18,
+          "value": 0.15,
           "operation": "multiply_base"
         }
       },
@@ -905,7 +1313,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "ars_nouveau:ars_nouveau.perk.mana_regen",
-          "value": 3.0,
+          "value": 2.4,
           "operation": "addition"
         }
       },
@@ -913,7 +1321,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "irons_spellbooks:cooldown_reduction",
-          "value": 0.12,
+          "value": 0.1,
           "operation": "multiply_base"
         }
       }
@@ -921,7 +1329,7 @@
   },
   "arcane_keystone": {
     "title": "Keystone: Archmage's Conduit",
-    "description": "+50 Iron's & Ars Max Mana, +8% Spell Power, +10% Iron's & +1.5 Ars Mana Regen & +8% Cooldown Reduction.",
+    "description": "Dead-end reward unlocked deep down either Arcane path. +40 Iron's & Ars Max Mana, +6% Spell Power, +8% Iron's & +1.2 Ars Mana Regen & +6% Cooldown Reduction.",
     "icon": {
       "type": "item",
       "data": {
@@ -935,13 +1343,13 @@
       }
     },
     "size": 1.3,
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "irons_spellbooks:max_mana",
-          "value": 50.0,
+          "value": 40.0,
           "operation": "addition"
         }
       },
@@ -949,7 +1357,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "ars_nouveau:ars_nouveau.perk.max_mana",
-          "value": 50.0,
+          "value": 40.0,
           "operation": "addition"
         }
       },
@@ -957,7 +1365,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "irons_spellbooks:spell_power",
-          "value": 0.08,
+          "value": 0.06,
           "operation": "multiply_base"
         }
       },
@@ -965,7 +1373,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "irons_spellbooks:mana_regen",
-          "value": 0.1,
+          "value": 0.08,
           "operation": "multiply_base"
         }
       },
@@ -973,7 +1381,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "ars_nouveau:ars_nouveau.perk.mana_regen",
-          "value": 1.5,
+          "value": 1.2,
           "operation": "addition"
         }
       },
@@ -981,7 +1389,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "irons_spellbooks:cooldown_reduction",
-          "value": 0.08,
+          "value": 0.06,
           "operation": "multiply_base"
         }
       }
@@ -989,7 +1397,7 @@
   },
   "ranged_entry": {
     "title": "Path of the Wind: Ranged",
-    "description": "+6% Ranged Damage and +8% Bow Projectile Speed.",
+    "description": "+4% Ranged Damage and +6% Bow Projectile Speed.",
     "icon": {
       "type": "item",
       "data": {
@@ -1009,7 +1417,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:ranged_damage",
-          "value": 0.06,
+          "value": 0.04,
           "operation": "multiply_base"
         }
       },
@@ -1017,7 +1425,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:bow_projectile_speed",
-          "value": 0.08,
+          "value": 0.06,
           "operation": "multiply_base"
         }
       }
@@ -1025,7 +1433,7 @@
   },
   "ranged_bow_1": {
     "title": "Drawstring Tension",
-    "description": "+8% Ranged Damage and +12% Bow Projectile Speed.",
+    "description": "+5% Ranged Damage and +8% Bow Projectile Speed.",
     "icon": {
       "type": "item",
       "data": {
@@ -1045,7 +1453,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:ranged_damage",
-          "value": 0.08,
+          "value": 0.05,
           "operation": "multiply_base"
         }
       },
@@ -1053,7 +1461,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:bow_projectile_speed",
-          "value": 0.12,
+          "value": 0.08,
           "operation": "multiply_base"
         }
       }
@@ -1061,7 +1469,7 @@
   },
   "ranged_bodkin": {
     "title": "Bodkin Points",
-    "description": "+12% Ranged Resistance Shred and +6% Armor Shred.",
+    "description": "+8% Ranged Resistance Shred and +4% Armor Shred.",
     "icon": {
       "type": "item",
       "data": {
@@ -1081,7 +1489,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:ranged_resistance_shred",
-          "value": 0.12,
+          "value": 0.08,
           "operation": "multiply_base"
         }
       },
@@ -1089,7 +1497,115 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:armor_shred",
+          "value": 0.04,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "ranged_fletching": {
+    "title": "Gale Fletching",
+    "description": "+10% Bow Projectile Speed and +4% Sprinting Speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:fletching_table"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:bow_projectile_speed",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:sprinting_speed",
+          "value": 0.04,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "ranged_keen_eye": {
+    "title": "Keen Marksmanship",
+    "description": "+6% Ranged Damage and +6% Ranged Resistance Shred.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:flint"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:ranged_damage",
           "value": 0.06,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:ranged_resistance_shred",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "ranged_windstep": {
+    "title": "Skirmisher's Gale",
+    "description": "+6% Sprinting Speed and +8% Bow Projectile Speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:rabbit_foot"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:sprinting_speed",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:bow_projectile_speed",
+          "value": 0.08,
           "operation": "multiply_base"
         }
       }
@@ -1097,7 +1613,7 @@
   },
   "ranged_hawkeye": {
     "title": "Hawkeye Precision",
-    "description": "+10% Ranged Damage, +15% Bow Projectile Speed & +10% Ranged Resistance Shred.",
+    "description": "+7% Ranged Damage, +10% Bow Projectile Speed & +8% Ranged Resistance Shred.",
     "icon": {
       "type": "item",
       "data": {
@@ -1111,13 +1627,13 @@
       }
     },
     "size": 1.15,
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:ranged_damage",
-          "value": 0.1,
+          "value": 0.07,
           "operation": "multiply_base"
         }
       },
@@ -1125,7 +1641,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:bow_projectile_speed",
-          "value": 0.15,
+          "value": 0.1,
           "operation": "multiply_base"
         }
       },
@@ -1133,7 +1649,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:ranged_resistance_shred",
-          "value": 0.1,
+          "value": 0.08,
           "operation": "multiply_base"
         }
       }
@@ -1141,7 +1657,7 @@
   },
   "ranged_apex_deadeye": {
     "title": "Apex: Gale Deadeye",
-    "description": "Mutually exclusive with Nightfall Arbalest. +18% Ranged Damage, +25% Bow Projectile Speed, +18% Ranged Resistance Shred & +10% Sprinting Speed.",
+    "description": "Mutually exclusive with Nightfall Arbalest. +14% Ranged Damage, +20% Bow Projectile Speed, +14% Ranged Resistance Shred & +8% Sprinting Speed.",
     "icon": {
       "type": "item",
       "data": {
@@ -1155,13 +1671,13 @@
       }
     },
     "size": 1.45,
-    "cost": 3,
+    "cost": 2,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:ranged_damage",
-          "value": 0.18,
+          "value": 0.14,
           "operation": "multiply_base"
         }
       },
@@ -1169,7 +1685,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:bow_projectile_speed",
-          "value": 0.25,
+          "value": 0.2,
           "operation": "multiply_base"
         }
       },
@@ -1177,7 +1693,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:ranged_resistance_shred",
-          "value": 0.18,
+          "value": 0.14,
           "operation": "multiply_base"
         }
       },
@@ -1185,7 +1701,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:sprinting_speed",
-          "value": 0.1,
+          "value": 0.08,
           "operation": "multiply_base"
         }
       }
@@ -1193,7 +1709,7 @@
   },
   "ranged_xbow_1": {
     "title": "Heavy Windlass",
-    "description": "+8% Ranged Damage and +15% Crossbow Projectile Speed.",
+    "description": "+5% Ranged Damage and +10% Crossbow Projectile Speed.",
     "icon": {
       "type": "item",
       "data": {
@@ -1213,7 +1729,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:ranged_damage",
-          "value": 0.08,
+          "value": 0.05,
           "operation": "multiply_base"
         }
       },
@@ -1221,7 +1737,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:crossbow_projectile_speed",
-          "value": 0.15,
+          "value": 0.1,
           "operation": "multiply_base"
         }
       }
@@ -1229,7 +1745,7 @@
   },
   "ranged_ambush": {
     "title": "Phantom Ambush",
-    "description": "+15% Stealth and +8% Sprinting Speed.",
+    "description": "+10% Stealth and +5% Sprinting Speed.",
     "icon": {
       "type": "item",
       "data": {
@@ -1249,7 +1765,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:stealth",
-          "value": 0.15,
+          "value": 0.1,
           "operation": "multiply_base"
         }
       },
@@ -1257,7 +1773,115 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:sprinting_speed",
-          "value": 0.08,
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "ranged_bolt_tempering": {
+    "title": "Tempered Bolts",
+    "description": "+6% Armor Shred and +10% Crossbow Projectile Speed.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_nugget"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:armor_shred",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:crossbow_projectile_speed",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "ranged_stalker": {
+    "title": "Shadow Stalker",
+    "description": "+10% Stealth and +5% Ranged Damage.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:tinted_glass"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:stealth",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:ranged_damage",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "ranged_heavy_quarrel": {
+    "title": "Armor-Piercing Quarrel",
+    "description": "+6% Armor Shred and +6% Ranged Damage.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:gunpowder"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:armor_shred",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:ranged_damage",
+          "value": 0.06,
           "operation": "multiply_base"
         }
       }
@@ -1265,7 +1889,7 @@
   },
   "ranged_repeater": {
     "title": "Repeater Discipline",
-    "description": "+20% Crossbow Projectile Speed, +10% Ranged Damage & +10% Stealth.",
+    "description": "+14% Crossbow Projectile Speed, +7% Ranged Damage & +8% Stealth.",
     "icon": {
       "type": "item",
       "data": {
@@ -1279,13 +1903,13 @@
       }
     },
     "size": 1.15,
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:crossbow_projectile_speed",
-          "value": 0.2,
+          "value": 0.14,
           "operation": "multiply_base"
         }
       },
@@ -1293,7 +1917,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:ranged_damage",
-          "value": 0.1,
+          "value": 0.07,
           "operation": "multiply_base"
         }
       },
@@ -1301,7 +1925,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:stealth",
-          "value": 0.1,
+          "value": 0.08,
           "operation": "multiply_base"
         }
       }
@@ -1309,7 +1933,7 @@
   },
   "ranged_apex_arbalest": {
     "title": "Apex: Nightfall Arbalest",
-    "description": "Mutually exclusive with Gale Deadeye. +16% Ranged Damage, +25% Crossbow Projectile Speed, +20% Stealth, +12% Sprinting Speed & +12% Armor Shred.",
+    "description": "Mutually exclusive with Gale Deadeye. +14% Ranged Damage, +20% Crossbow Projectile Speed, +16% Stealth, +10% Sprinting Speed & +10% Armor Shred.",
     "icon": {
       "type": "item",
       "data": {
@@ -1323,13 +1947,13 @@
       }
     },
     "size": 1.45,
-    "cost": 3,
+    "cost": 2,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:ranged_damage",
-          "value": 0.16,
+          "value": 0.14,
           "operation": "multiply_base"
         }
       },
@@ -1337,14 +1961,6 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:crossbow_projectile_speed",
-          "value": 0.25,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:stealth",
           "value": 0.2,
           "operation": "multiply_base"
         }
@@ -1352,8 +1968,16 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
+          "attribute": "puffish_attributes:stealth",
+          "value": 0.16,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
           "attribute": "puffish_attributes:sprinting_speed",
-          "value": 0.12,
+          "value": 0.1,
           "operation": "multiply_base"
         }
       },
@@ -1361,7 +1985,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:armor_shred",
-          "value": 0.12,
+          "value": 0.1,
           "operation": "multiply_base"
         }
       }
@@ -1369,7 +1993,7 @@
   },
   "ranged_keystone": {
     "title": "Keystone: Frontier Sharpshooter",
-    "description": "+10% Ranged Damage, +10% Bow & Crossbow Speed & +10% Ranged Resistance Shred.",
+    "description": "Dead-end reward unlocked deep down either Ranged path. +8% Ranged Damage, +8% Bow & Crossbow Speed & +8% Ranged Resistance Shred.",
     "icon": {
       "type": "item",
       "data": {
@@ -1383,13 +2007,13 @@
       }
     },
     "size": 1.3,
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:ranged_damage",
-          "value": 0.1,
+          "value": 0.08,
           "operation": "multiply_base"
         }
       },
@@ -1397,7 +2021,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:bow_projectile_speed",
-          "value": 0.1,
+          "value": 0.08,
           "operation": "multiply_base"
         }
       },
@@ -1405,7 +2029,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:crossbow_projectile_speed",
-          "value": 0.1,
+          "value": 0.08,
           "operation": "multiply_base"
         }
       },
@@ -1413,7 +2037,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:ranged_resistance_shred",
-          "value": 0.1,
+          "value": 0.08,
           "operation": "multiply_base"
         }
       }
@@ -1421,7 +2045,7 @@
   },
   "bulwark_entry": {
     "title": "Path of Iron: Bulwark",
-    "description": "+2 Armor and +2 Max Health.",
+    "description": "+1.5 Armor and +2 Max Health.",
     "icon": {
       "type": "item",
       "data": {
@@ -1441,7 +2065,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.armor",
-          "value": 2.0,
+          "value": 1.5,
           "operation": "addition"
         }
       },
@@ -1457,7 +2081,7 @@
   },
   "bulwark_plate": {
     "title": "Tempered Plate",
-    "description": "+2 Armor and +2 Armor Toughness.",
+    "description": "+1.5 Armor and +1 Armor Toughness.",
     "icon": {
       "type": "item",
       "data": {
@@ -1477,7 +2101,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.armor",
-          "value": 2.0,
+          "value": 1.5,
           "operation": "addition"
         }
       },
@@ -1485,7 +2109,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.armor_toughness",
-          "value": 2.0,
+          "value": 1.0,
           "operation": "addition"
         }
       }
@@ -1493,7 +2117,7 @@
   },
   "bulwark_unmovable": {
     "title": "Unmovable Guard",
-    "description": "+20% Knockback Resistance and +8% Melee Resistance.",
+    "description": "+12% Knockback Resistance and +5% Melee Resistance.",
     "icon": {
       "type": "item",
       "data": {
@@ -1513,7 +2137,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.2,
+          "value": 0.12,
           "operation": "addition"
         }
       },
@@ -1521,7 +2145,115 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:melee_resistance",
-          "value": 0.08,
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "bulwark_rivets": {
+    "title": "Riveted Bulwark",
+    "description": "+1.5 Armor and +5% Ranged Resistance.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:chain"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 1.5,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:ranged_resistance",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "bulwark_fortitude": {
+    "title": "Iron Fortitude",
+    "description": "+1.5 Armor Toughness and +12% Knockback Resistance.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:deepslate_bricks"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor_toughness",
+          "value": 1.5,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.knockback_resistance",
+          "value": 0.12,
+          "operation": "addition"
+        }
+      }
+    ]
+  },
+  "bulwark_deflection": {
+    "title": "Steel Deflection",
+    "description": "+5% Melee Resistance and +5% All Damage Resistance.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:iron_block"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:melee_resistance",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:resistance",
+          "value": 0.05,
           "operation": "multiply_base"
         }
       }
@@ -1529,7 +2261,7 @@
   },
   "bulwark_aegis": {
     "title": "Aegis Plating",
-    "description": "+3 Armor Toughness, +8% All Damage Resistance & +8% Ranged Resistance.",
+    "description": "+2 Armor Toughness, +5% All Damage Resistance & +6% Ranged Resistance.",
     "icon": {
       "type": "item",
       "data": {
@@ -1543,8 +2275,60 @@
       }
     },
     "size": 1.15,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor_toughness",
+          "value": 2.0,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:resistance",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:ranged_resistance",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "bulwark_apex_juggernaut": {
+    "title": "Apex: Unyielding Juggernaut",
+    "description": "Mutually exclusive with Immortal Vanguard. +4 Armor, +3 Armor Toughness, +8% All Damage Resistance, +8% Melee Resistance & +20% Knockback Resistance.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:netherite_chestplate"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "challenge"
+      }
+    },
+    "size": 1.45,
     "cost": 2,
     "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.armor",
+          "value": 4.0,
+          "operation": "addition"
+        }
+      },
       {
         "type": "puffish_skills:attribute",
         "data": {
@@ -1564,60 +2348,8 @@
       {
         "type": "puffish_skills:attribute",
         "data": {
-          "attribute": "puffish_attributes:ranged_resistance",
-          "value": 0.08,
-          "operation": "multiply_base"
-        }
-      }
-    ]
-  },
-  "bulwark_apex_juggernaut": {
-    "title": "Apex: Unyielding Juggernaut",
-    "description": "Mutually exclusive with Immortal Vanguard. +5 Armor, +4 Armor Toughness, +10% All Damage Resistance, +10% Melee Resistance & +25% Knockback Resistance.",
-    "icon": {
-      "type": "item",
-      "data": {
-        "item": "minecraft:netherite_chestplate"
-      }
-    },
-    "frame": {
-      "type": "advancement",
-      "data": {
-        "frame": "challenge"
-      }
-    },
-    "size": 1.45,
-    "cost": 3,
-    "rewards": [
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.armor",
-          "value": 5.0,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "minecraft:generic.armor_toughness",
-          "value": 4.0,
-          "operation": "addition"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
-          "attribute": "puffish_attributes:resistance",
-          "value": 0.1,
-          "operation": "multiply_base"
-        }
-      },
-      {
-        "type": "puffish_skills:attribute",
-        "data": {
           "attribute": "puffish_attributes:melee_resistance",
-          "value": 0.1,
+          "value": 0.08,
           "operation": "multiply_base"
         }
       },
@@ -1625,7 +2357,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.25,
+          "value": 0.2,
           "operation": "addition"
         }
       }
@@ -1633,7 +2365,7 @@
   },
   "bulwark_conditioning": {
     "title": "Battle Conditioning",
-    "description": "+4 Max Health and +2 Epic Fight Max Stamina.",
+    "description": "+2 Max Health and +1.5 Epic Fight Max Stamina.",
     "icon": {
       "type": "item",
       "data": {
@@ -1653,7 +2385,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": 4.0,
+          "value": 2.0,
           "operation": "addition"
         }
       },
@@ -1661,7 +2393,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "epicfight:staminar",
-          "value": 2.0,
+          "value": 1.5,
           "operation": "addition"
         }
       }
@@ -1669,7 +2401,7 @@
   },
   "bulwark_second_wind": {
     "title": "Second Wind",
-    "description": "+15% Epic Fight Stamina Regen and +12% Healing Received.",
+    "description": "+10% Epic Fight Stamina Regen and +8% Healing Received.",
     "icon": {
       "type": "item",
       "data": {
@@ -1689,7 +2421,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "epicfight:stamina_regen",
-          "value": 0.15,
+          "value": 0.1,
           "operation": "multiply_base"
         }
       },
@@ -1697,15 +2429,123 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:healing",
-          "value": 0.12,
+          "value": 0.08,
           "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "bulwark_grit": {
+    "title": "Frontier Grit",
+    "description": "+2 Max Health and +6% Magic Resistance.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:honey_bottle"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "minecraft:generic.max_health",
+          "value": 2.0,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:magic_resistance",
+          "value": 0.06,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "bulwark_stalwart": {
+    "title": "Stalwart Breath",
+    "description": "+1.5 Epic Fight Max Stamina and +10% Natural Regeneration.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:cooked_beef"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "epicfight:staminar",
+          "value": 1.5,
+          "operation": "addition"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:natural_regeneration",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      }
+    ]
+  },
+  "bulwark_resolve": {
+    "title": "Unbroken Resolve",
+    "description": "+10% Healing Received and +0.4 Epic Fight Impact.",
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "minecraft:nautilus_shell"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "size": 1.0,
+    "cost": 1,
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:healing",
+          "value": 0.1,
+          "operation": "multiply_base"
+        }
+      },
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "epicfight:impact",
+          "value": 0.4,
+          "operation": "addition"
         }
       }
     ]
   },
   "bulwark_endurance": {
     "title": "Warborn Endurance",
-    "description": "+4 Max Health, +10% Magic Resistance, +15% Healing Received & +0.6 Epic Fight Impact.",
+    "description": "+3 Max Health, +8% Magic Resistance, +10% Healing Received & +0.5 Epic Fight Impact.",
     "icon": {
       "type": "item",
       "data": {
@@ -1719,13 +2559,13 @@
       }
     },
     "size": 1.15,
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": 4.0,
+          "value": 3.0,
           "operation": "addition"
         }
       },
@@ -1733,7 +2573,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:magic_resistance",
-          "value": 0.1,
+          "value": 0.08,
           "operation": "multiply_base"
         }
       },
@@ -1741,7 +2581,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:healing",
-          "value": 0.15,
+          "value": 0.1,
           "operation": "multiply_base"
         }
       },
@@ -1749,7 +2589,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "epicfight:impact",
-          "value": 0.6,
+          "value": 0.5,
           "operation": "addition"
         }
       }
@@ -1757,7 +2597,7 @@
   },
   "bulwark_apex_vanguard": {
     "title": "Apex: Immortal Vanguard",
-    "description": "Mutually exclusive with Unyielding Juggernaut. +8 Max Health, +4 Max Stamina, +20% Stamina Regen, +20% Healing Received & +6% All Damage Resistance.",
+    "description": "Mutually exclusive with Unyielding Juggernaut. +6 Max Health, +3 Max Stamina, +16% Stamina Regen, +16% Healing Received & +5% All Damage Resistance.",
     "icon": {
       "type": "item",
       "data": {
@@ -1771,13 +2611,13 @@
       }
     },
     "size": 1.45,
-    "cost": 3,
+    "cost": 2,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": 8.0,
+          "value": 6.0,
           "operation": "addition"
         }
       },
@@ -1785,7 +2625,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "epicfight:staminar",
-          "value": 4.0,
+          "value": 3.0,
           "operation": "addition"
         }
       },
@@ -1793,7 +2633,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "epicfight:stamina_regen",
-          "value": 0.2,
+          "value": 0.16,
           "operation": "multiply_base"
         }
       },
@@ -1801,7 +2641,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:healing",
-          "value": 0.2,
+          "value": 0.16,
           "operation": "multiply_base"
         }
       },
@@ -1809,7 +2649,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:resistance",
-          "value": 0.06,
+          "value": 0.05,
           "operation": "multiply_base"
         }
       }
@@ -1817,7 +2657,7 @@
   },
   "bulwark_keystone": {
     "title": "Keystone: Frontier Bastion",
-    "description": "+3 Armor, +2 Armor Toughness, +4 Max Health & +6% All Damage Resistance.",
+    "description": "Dead-end reward unlocked deep down either Bulwark path. +2 Armor, +2 Armor Toughness, +3 Max Health & +5% All Damage Resistance.",
     "icon": {
       "type": "item",
       "data": {
@@ -1831,13 +2671,13 @@
       }
     },
     "size": 1.3,
-    "cost": 2,
+    "cost": 1,
     "rewards": [
       {
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.armor",
-          "value": 3.0,
+          "value": 2.0,
           "operation": "addition"
         }
       },
@@ -1853,7 +2693,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": 4.0,
+          "value": 3.0,
           "operation": "addition"
         }
       },
@@ -1861,7 +2701,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:resistance",
-          "value": 0.06,
+          "value": 0.05,
           "operation": "multiply_base"
         }
       }

@@ -11,7 +11,7 @@
 		{
 			id: "1D8327667A7F38DA"
 			title: "Welcome to the Frontier Guild"
-			subtitle: "Claim your Guild Charter and begin Tier 0"
+			subtitle: "Claim your starter Wallet and Copper Coins to begin Tier 0"
 			x: 0.0d
 			y: 0.0d
 			shape: "hexagon"
@@ -20,9 +20,9 @@
 			description: [
 				"Welcome to Tier 0: Primitive Homestead.",
 				"",
-				"Iron and higher metals start sealed until you complete your Guild Initiation. Gather flint, wood, copper, and hearty meals to establish your first camp.",
+				"You start empty-handed on the frontier. Claim this quest to receive your starter Leather Wallet and 50 Copper Coins.",
 				"",
-				"For controls, co-op teams, banking safety, and optional mods, check the Frontier Guild Handbook and Side Guides in the sidebar anytime."
+				"Iron and higher metals begin sealed until you complete your Guild Initiation. Gather flint, wood, copper, and hearty meals to establish your first camp, and check the Frontier Guild Handbook and Side Guides in the sidebar anytime."
 			]
 			tasks: [
 				{
@@ -35,15 +35,15 @@
 			]
 			rewards: [
 				{
+					id: "59F556342D957931"
+					type: "item"
+					item: "lightmanscurrency:wallet_leather"
+				}
+				{
 					id: "4CE98D87EEB0B9A2"
 					type: "item"
 					item: "lightmanscurrency:coin_copper"
-					count: 25
-				}
-				{
-					id: "229B7B0AA50F75E6"
-					type: "item"
-					item: "farmersdelight:flint_knife"
+					count: 50
 				}
 			]
 		}
@@ -102,7 +102,7 @@
 			description: [
 				"Build a compact starter kitchen for hearty meals.",
 				"",
-				"1. Craft a Cutting Board (planks and sticks). Place raw meat, vegetables, or logs on it and use your Flint Knife or an axe to prep ingredients.",
+				"1. Craft a Flint Knife (Flint and a Stick) and a Cutting Board (Planks and Sticks). Place raw meat, vegetables, or logs on the board and use your knife or an axe to prep ingredients.",
 				"",
 				"2. Craft the Tier 0 Copper Cooking Pot (Bricks, Wooden Shovel, Copper Ingots, and a Bowl) and place it directly over a Campfire.",
 				"",

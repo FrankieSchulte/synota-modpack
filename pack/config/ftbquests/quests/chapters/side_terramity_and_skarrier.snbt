@@ -4,7 +4,7 @@
 	order_index: 3
 	filename: "side_terramity_and_skarrier"
 	title: "Terramity \\& Skarrier Expeditions"
-	icon: "terramity:terramity_guidebook"
+	icon: { id: "patchouli:guide_book", Count: 1b, tag: { "patchouli:book": "terramity:terramity_guidebook" } }
 	default_quest_shape: "rsquare"
 	default_hide_dependency_lines: false
 	quests: [
@@ -16,7 +16,7 @@
 			y: 0.0d
 			shape: "hexagon"
 			size: 1.20d
-			icon: "terramity:terramity_guidebook"
+			icon: { id: "patchouli:guide_book", Count: 1b, tag: { "patchouli:book": "terramity:terramity_guidebook" } }
 			description: [
 				"Terramity is a sprawling adventure mod spanning Tiers 2 through 5 with 18 custom ores, firearms, curios, dungeons, and bosses.",
 				"",
@@ -35,7 +35,8 @@
 				{
 					id: "76C1D72FD283878F"
 					type: "item"
-					item: "terramity:terramity_guidebook"
+					title: "Terramity Guidebook"
+					item: { id: "patchouli:guide_book", Count: 1b, tag: { "patchouli:book": "terramity:terramity_guidebook" } }
 				}
 				{
 					id: "09449AA569A2FDC2"
@@ -123,7 +124,7 @@
 					entity: "terramity:gob"
 					value: 1L
 					title: "Defeat Gob, King of Gnomes"
-					icon: "terramity:terramity_guidebook"
+					icon: { id: "patchouli:guide_book", Count: 1b, tag: { "patchouli:book": "terramity:terramity_guidebook" } }
 				}
 			]
 			rewards: [

@@ -6,6 +6,13 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 
+DEFAULT_UPSTREAM_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai"
+# Google retired gemini-2.5-flash for new Gemini API keys (HTTP 404).
+# gemini-3.5-flash-lite (15 RPM free tier) is ideal for 4-6 co-op players;
+# alternatives: gemini-3.8-flash (5 RPM, higher reasoning), gemini-3.1-flash-lite (15 RPM).
+DEFAULT_UPSTREAM_MODEL = "gemini-3.5-flash-lite"
+
+
 def _env_str(name: str, default: str = "") -> str:
     val = os.getenv(name)
     return default if val is None else val.strip()
@@ -38,6 +45,39 @@ def _env_bool(name: str, default: bool) -> bool:
     return raw in {"1", "true", "yes", "on"}
 
 
+def _normalize_tts_provider(raw: str) -> str:
+    s = raw.strip().lower()
+    if s in {"gemini", "google"}:
+        return "gemini"
+    if s in {"fish", "fishaudio", "fish_audio"}:
+        return "fish"
+    if s == "cartesia":
+        return "cartesia"
+    if s in {"openai", "kokoro", "piper", "local"}:
+        return "openai"
+    if s in {"", "none", "off", "disabled"}:
+        return "none"
+    return s
+
+
+def _is_local_host(url: str) -> bool:
+    try:
+        host = (urlparse(url).hostname or "").lower()
+    except Exception:
+        return False
+    if host in {"localhost", "127.0.0.1", "::1", "host.docker.internal", "kokoro-tts", "piper-tts"}:
+        return True
+    if host.endswith(".local") or host.endswith(".internal"):
+        return True
+    if host.startswith("10.") or host.startswith("192.168."):
+        return True
+    if host.startswith("172."):
+        parts = host.split(".")
+        if len(parts) >= 2 and parts[1].isdigit() and 16 <= int(parts[1]) <= 31:
+            return True
+    return False
+
+
 @dataclass(frozen=True)
 class Settings:
     pack_root: Path
@@ -53,6 +93,14 @@ class Settings:
     pack_name: str
     extra_system_instructions: str
     enable_web_ui: bool
+    # Verity Voice / TTS settings
+    tts_provider: str
+    tts_base_url: str
+    tts_api_key: str
+    tts_model: str
+    tts_voice: str
+    tts_max_chars: int
+    tts_timeout_seconds: float
 
     @property
     def upstream_host(self) -> str:
@@ -74,39 +122,84 @@ class Settings:
 
     @property
     def upstream_is_local(self) -> bool:
-        try:
-            host = (urlparse(self.upstream_base_url).hostname or "").lower()
-        except Exception:
+        return _is_local_host(self.upstream_base_url)
+
+    @property
+    def tts_is_local(self) -> bool:
+        return _is_local_host(self.tts_base_url)
+
+    @property
+    def tts_ready(self) -> bool:
+        if self.tts_provider in {"", "none"}:
             return False
-        if host in {"localhost", "127.0.0.1", "::1", "host.docker.internal"}:
-            return True
-        if host.endswith(".local") or host.endswith(".internal"):
-            return True
-        if host.startswith("10.") or host.startswith("192.168."):
-            return True
-        if host.startswith("172."):
-            parts = host.split(".")
-            if len(parts) >= 2 and parts[1].isdigit() and 16 <= int(parts[1]) <= 31:
-                return True
-        return False
+        if not self.tts_base_url:
+            return False
+        if not self.tts_is_local and not self.tts_api_key:
+            return False
+        return True
 
 
 def load_settings() -> Settings:
     default_pack_root = Path(__file__).resolve().parents[2]
     pack_root = Path(_env_str("PACK_ROOT", str(default_pack_root))).resolve()
 
-    # Accept both UPSTREAM_* (sidecar-native) and SYNOTA_ORACLE_* (shared naming convenience)
     base_url = (
         _env_str("UPSTREAM_BASE_URL")
         or _env_str("SYNOTA_ORACLE_BASE_URL")
-        or "https://generativelanguage.googleapis.com/v1beta/openai"
+        or DEFAULT_UPSTREAM_BASE_URL
     )
     api_key = _env_str("UPSTREAM_API_KEY") or _env_str("SYNOTA_ORACLE_API_KEY")
     model = (
         _env_str("UPSTREAM_MODEL")
         or _env_str("SYNOTA_ORACLE_MODEL")
-        or "gemini-2.5-flash"
+        or DEFAULT_UPSTREAM_MODEL
     )
+
+    tts_provider = _normalize_tts_provider(
+        _env_str("TTS_PROVIDER") or _env_str("SYNOTA_ORACLE_TTS_PROVIDER") or "gemini"
+    )
+    default_tts_urls = {
+        "gemini": "https://generativelanguage.googleapis.com/v1beta",
+        "fish": "https://api.fish.audio/v1/tts",
+        "cartesia": "https://api.cartesia.ai/tts/bytes",
+        "openai": "http://host.docker.internal:8880/v1",
+        "none": "",
+    }
+    default_tts_models = {
+        "gemini": "gemini-2.5-flash-preview-tts",
+        "fish": "s1",
+        "cartesia": "sonic-2",
+        "openai": "kokoro",
+        "none": "",
+    }
+    default_tts_voices = {
+        "gemini": "Leda",
+        "openai": "af_heart",
+        "fish": "",
+        "cartesia": "",
+        "none": "",
+    }
+
+    tts_base_url = (
+        _env_str("TTS_BASE_URL")
+        or _env_str("SYNOTA_ORACLE_TTS_BASE_URL")
+        or default_tts_urls.get(tts_provider, "")
+    ).rstrip("/")
+    tts_model = (
+        _env_str("TTS_MODEL")
+        or _env_str("SYNOTA_ORACLE_TTS_MODEL")
+        or default_tts_models.get(tts_provider, "")
+    )
+    tts_voice = (
+        _env_str("TTS_VOICE")
+        or _env_str("SYNOTA_ORACLE_TTS_VOICE")
+        or default_tts_voices.get(tts_provider, "")
+    )
+    tts_api_key = _env_str("TTS_API_KEY") or _env_str("SYNOTA_ORACLE_TTS_API_KEY")
+    if not tts_api_key and tts_provider == "gemini" and "generativelanguage.googleapis.com" in base_url:
+        tts_api_key = api_key
+    elif not tts_api_key and tts_provider == "openai" and "api.openai.com" in tts_base_url and "api.openai.com" in base_url:
+        tts_api_key = api_key
 
     return Settings(
         pack_root=pack_root,
@@ -116,7 +209,7 @@ def load_settings() -> Settings:
         sidecar_auth_token=_env_str("SIDECAR_AUTH_TOKEN"),
         request_timeout_seconds=max(5.0, _env_float("REQUEST_TIMEOUT_SECONDS", 30.0)),
         default_max_tokens=max(64, _env_int("DEFAULT_MAX_TOKENS", 1024)),
-        default_temperature=max(0.0, min(1.5, _env_float("DEFAULT_TEMPERATURE", 0.25))),
+        default_temperature=max(0.0, min(1.5, _env_float("DEFAULT_TEMPERATURE", 0.3))),
         rag_top_k=max(1, min(12, _env_int("RAG_TOP_K", 6))),
         rag_max_context_chars=max(1000, min(24000, _env_int("RAG_MAX_CONTEXT_CHARS", 8500))),
         pack_name=_env_str(
@@ -125,4 +218,11 @@ def load_settings() -> Settings:
         ),
         extra_system_instructions=_env_str("EXTRA_SYSTEM_INSTRUCTIONS", ""),
         enable_web_ui=_env_bool("ENABLE_WEB_UI", True),
+        tts_provider=tts_provider,
+        tts_base_url=tts_base_url,
+        tts_api_key=tts_api_key,
+        tts_model=tts_model,
+        tts_voice=tts_voice,
+        tts_max_chars=max(120, min(1200, _env_int("TTS_MAX_CHARS", 480))),
+        tts_timeout_seconds=max(5.0, _env_float("TTS_TIMEOUT_SECONDS", 25.0)),
     )

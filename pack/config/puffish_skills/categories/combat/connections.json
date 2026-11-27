@@ -10,47 +10,55 @@
         "melee_2a"
       ],
       [
-        "melee_1",
-        "melee_2b"
-      ],
-      [
         "melee_2a",
         "melee_3a"
-      ],
-      [
-        "melee_2b",
-        "melee_3b"
-      ],
-      [
-        "melee_2a",
-        "melee_key"
-      ],
-      [
-        "melee_2b",
-        "melee_key"
       ],
       [
         "melee_3a",
         "melee_4a"
       ],
       [
+        "melee_4a",
+        "melee_5a"
+      ],
+      [
+        "melee_5a",
+        "melee_6a"
+      ],
+      [
+        "melee_6a",
+        "melee_7a"
+      ],
+      [
+        "melee_7a",
+        "melee_apex_a"
+      ],
+      [
+        "melee_1",
+        "melee_2b"
+      ],
+      [
+        "melee_2b",
+        "melee_3b"
+      ],
+      [
         "melee_3b",
         "melee_4b"
       ],
       [
-        "melee_key",
-        "melee_4a"
-      ],
-      [
-        "melee_key",
-        "melee_4b"
-      ],
-      [
-        "melee_4a",
-        "melee_apex_a"
-      ],
-      [
         "melee_4b",
+        "melee_5b"
+      ],
+      [
+        "melee_5b",
+        "melee_6b"
+      ],
+      [
+        "melee_6b",
+        "melee_7b"
+      ],
+      [
+        "melee_7b",
         "melee_apex_b"
       ],
       [
@@ -62,47 +70,55 @@
         "arcane_2a"
       ],
       [
-        "arcane_1",
-        "arcane_2b"
-      ],
-      [
         "arcane_2a",
         "arcane_3a"
-      ],
-      [
-        "arcane_2b",
-        "arcane_3b"
-      ],
-      [
-        "arcane_2a",
-        "arcane_key"
-      ],
-      [
-        "arcane_2b",
-        "arcane_key"
       ],
       [
         "arcane_3a",
         "arcane_4a"
       ],
       [
+        "arcane_4a",
+        "arcane_5a"
+      ],
+      [
+        "arcane_5a",
+        "arcane_6a"
+      ],
+      [
+        "arcane_6a",
+        "arcane_7a"
+      ],
+      [
+        "arcane_7a",
+        "arcane_apex_a"
+      ],
+      [
+        "arcane_1",
+        "arcane_2b"
+      ],
+      [
+        "arcane_2b",
+        "arcane_3b"
+      ],
+      [
         "arcane_3b",
         "arcane_4b"
       ],
       [
-        "arcane_key",
-        "arcane_4a"
-      ],
-      [
-        "arcane_key",
-        "arcane_4b"
-      ],
-      [
-        "arcane_4a",
-        "arcane_apex_a"
-      ],
-      [
         "arcane_4b",
+        "arcane_5b"
+      ],
+      [
+        "arcane_5b",
+        "arcane_6b"
+      ],
+      [
+        "arcane_6b",
+        "arcane_7b"
+      ],
+      [
+        "arcane_7b",
         "arcane_apex_b"
       ],
       [
@@ -114,47 +130,55 @@
         "ranged_2a"
       ],
       [
-        "ranged_1",
-        "ranged_2b"
-      ],
-      [
         "ranged_2a",
         "ranged_3a"
-      ],
-      [
-        "ranged_2b",
-        "ranged_3b"
-      ],
-      [
-        "ranged_2a",
-        "ranged_key"
-      ],
-      [
-        "ranged_2b",
-        "ranged_key"
       ],
       [
         "ranged_3a",
         "ranged_4a"
       ],
       [
+        "ranged_4a",
+        "ranged_5a"
+      ],
+      [
+        "ranged_5a",
+        "ranged_6a"
+      ],
+      [
+        "ranged_6a",
+        "ranged_7a"
+      ],
+      [
+        "ranged_7a",
+        "ranged_apex_a"
+      ],
+      [
+        "ranged_1",
+        "ranged_2b"
+      ],
+      [
+        "ranged_2b",
+        "ranged_3b"
+      ],
+      [
         "ranged_3b",
         "ranged_4b"
       ],
       [
-        "ranged_key",
-        "ranged_4a"
-      ],
-      [
-        "ranged_key",
-        "ranged_4b"
-      ],
-      [
-        "ranged_4a",
-        "ranged_apex_a"
-      ],
-      [
         "ranged_4b",
+        "ranged_5b"
+      ],
+      [
+        "ranged_5b",
+        "ranged_6b"
+      ],
+      [
+        "ranged_6b",
+        "ranged_7b"
+      ],
+      [
+        "ranged_7b",
         "ranged_apex_b"
       ],
       [
@@ -166,51 +190,92 @@
         "bulwark_2a"
       ],
       [
-        "bulwark_1",
-        "bulwark_2b"
-      ],
-      [
         "bulwark_2a",
         "bulwark_3a"
-      ],
-      [
-        "bulwark_2b",
-        "bulwark_3b"
-      ],
-      [
-        "bulwark_2a",
-        "bulwark_key"
-      ],
-      [
-        "bulwark_2b",
-        "bulwark_key"
       ],
       [
         "bulwark_3a",
         "bulwark_4a"
       ],
       [
+        "bulwark_4a",
+        "bulwark_5a"
+      ],
+      [
+        "bulwark_5a",
+        "bulwark_6a"
+      ],
+      [
+        "bulwark_6a",
+        "bulwark_7a"
+      ],
+      [
+        "bulwark_7a",
+        "bulwark_apex_a"
+      ],
+      [
+        "bulwark_1",
+        "bulwark_2b"
+      ],
+      [
+        "bulwark_2b",
+        "bulwark_3b"
+      ],
+      [
         "bulwark_3b",
         "bulwark_4b"
       ],
       [
-        "bulwark_key",
-        "bulwark_4a"
-      ],
-      [
-        "bulwark_key",
-        "bulwark_4b"
-      ],
-      [
-        "bulwark_4a",
-        "bulwark_apex_a"
-      ],
-      [
         "bulwark_4b",
+        "bulwark_5b"
+      ],
+      [
+        "bulwark_5b",
+        "bulwark_6b"
+      ],
+      [
+        "bulwark_6b",
+        "bulwark_7b"
+      ],
+      [
+        "bulwark_7b",
         "bulwark_apex_b"
       ]
     ],
-    "unidirectional": []
+    "unidirectional": [
+      [
+        "melee_4a",
+        "melee_key"
+      ],
+      [
+        "melee_4b",
+        "melee_key"
+      ],
+      [
+        "arcane_4a",
+        "arcane_key"
+      ],
+      [
+        "arcane_4b",
+        "arcane_key"
+      ],
+      [
+        "ranged_4a",
+        "ranged_key"
+      ],
+      [
+        "ranged_4b",
+        "ranged_key"
+      ],
+      [
+        "bulwark_4a",
+        "bulwark_key"
+      ],
+      [
+        "bulwark_4b",
+        "bulwark_key"
+      ]
+    ]
   },
   "exclusive": {
     "bidirectional": [

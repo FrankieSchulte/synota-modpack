@@ -3,7 +3,7 @@
   "starting_points": 0,
   "erase_on_death": false,
   "title": "Exploration & Pathfinding",
-  "description": "Level by traversing the Frontier on foot, swimming, climbing, riding mounts, or gliding. Specialize in Gale Trailblazer (speed, fall reduction, mounts, stealth) or Mythic Wayfarer (loot luck, vitality, hazard wards).",
+  "description": "Level by traversing the Frontier on foot, swimming, climbing, riding mounts, or gliding. Specialize in Gale Trailblazer (speed, fall reduction, mounts, stealth) or Mythic Wayfarer (loot luck, vitality, hazard wards). Frontier Trailblazer unlocks one-way deep down either path; Apex Ultimates are mutually exclusive.",
   "icon": {
     "type": "item",
     "data": {

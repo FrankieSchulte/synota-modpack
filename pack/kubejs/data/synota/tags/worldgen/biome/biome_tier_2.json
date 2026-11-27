@@ -140,6 +140,110 @@
     {
       "id": "aether:skyroot_woodland",
       "required": false
+    },
+    {
+      "id": "deep_aether:aerglow_forest",
+      "required": false
+    },
+    {
+      "id": "deep_aether:aerlavender_fields",
+      "required": false
+    },
+    {
+      "id": "deep_aether:blue_aerglow_forest",
+      "required": false
+    },
+    {
+      "id": "deep_aether:cloud",
+      "required": false
+    },
+    {
+      "id": "deep_aether:golden_grove",
+      "required": false
+    },
+    {
+      "id": "deep_aether:golden_heights",
+      "required": false
+    },
+    {
+      "id": "deep_aether:luminescent_forest",
+      "required": false
+    },
+    {
+      "id": "deep_aether:mystic_aerglow_forest",
+      "required": false
+    },
+    {
+      "id": "deep_aether:yagroot_swamp",
+      "required": false
+    },
+    {
+      "id": "aether_redux:cloudcaps",
+      "required": false
+    },
+    {
+      "id": "aether_redux:frosted_forests",
+      "required": false
+    },
+    {
+      "id": "aether_redux:gilded_grasslands",
+      "required": false
+    },
+    {
+      "id": "aether_redux:gilded_groves",
+      "required": false
+    },
+    {
+      "id": "aether_redux:glacial_tundra",
+      "required": false
+    },
+    {
+      "id": "aether_redux:skyfields",
+      "required": false
+    },
+    {
+      "id": "aether_redux:skyroot_shrublands",
+      "required": false
+    },
+    {
+      "id": "aether_redux:the_blight",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:basalt_barrera",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:crag_gardens",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:crimson_tundra",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:dead_sea",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:eroded_borealis",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:howling_peaks",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:red_rock_peaks",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:shattered_glacier",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:skyris_vale",
+      "required": false
     }
   ]
 }

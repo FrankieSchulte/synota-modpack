@@ -25,6 +25,9 @@ RECIPE_INTENT_WORDS: frozenset[str] = frozenset(
 ECONOMY_INTENT_WORDS: frozenset[str] = frozenset(
     {"sell", "selling", "shipping", "bin", "payout", "market", "buy", "buying", "cost", "price", "coin", "coins", "copper", "silver", "gold", "platinum"}
 )
+COMBAT_INTENT_WORDS: frozenset[str] = frozenset(
+    {"boss", "bosses", "armor", "weapon", "weapons", "sword", "manual", "skill", "parry", "dodge", "guard", "combat", "trophy"}
+)
 
 # Matches `namespace:item_path` as a single exact token AND also standard words/numbers
 ID_TOKEN_RE = re.compile(r"[a-z0-9_]+:[a-z0-9_/]+")
@@ -135,6 +138,7 @@ class HybridRagRetriever:
         raw_q_words = set(WORD_TOKEN_RE.findall(question.lower()))
         has_recipe_intent = bool(raw_q_words & RECIPE_INTENT_WORDS)
         has_economy_intent = bool(raw_q_words & ECONOMY_INTENT_WORDS)
+        has_combat_intent = bool(raw_q_words & COMBAT_INTENT_WORDS)
 
         for idx, chunk in enumerate(self.chunks):
             tf = self._doc_tf[idx]
@@ -177,8 +181,14 @@ class HybridRagRetriever:
                 score *= 1.22
                 if "recipes" in chunk.source or "compat" in chunk.source:
                     score *= 1.12
-            elif has_economy_intent and (chunk.category == "shippingbin" or "frontier_guild_market" in chunk.source):
+            elif has_economy_intent and (chunk.category == "shippingbin" or "market" in chunk.source):
                 score *= 1.22
+            elif has_combat_intent and (
+                "side_weapons_and_armors" in chunk.source
+                or "market_combat_manuals" in chunk.source
+                or "side_boss_bestiary" in chunk.source
+            ):
+                score *= 1.15
             elif chunk.category == "docs":
                 score *= 1.05
             elif chunk.category == "quests":

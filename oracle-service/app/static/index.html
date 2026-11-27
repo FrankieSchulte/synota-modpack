@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Synota Frontier Oracle — RAG Sidecar</title>
+  <title>Verity — Synota Companion &amp; RAG Sidecar</title>
   <style>
     :root {
       --bg: #0f131a;
       --panel: #171d27;
       --border: #2a3547;
-      --gold: #eab308;
-      --aqua: #38bdf8;
+      --gold: #facc15;
+      --gold-dim: #ca8a04;
       --text: #e2e8f0;
       --muted: #94a3b8;
       --danger: #f87171;
@@ -46,19 +46,42 @@
       flex-wrap: wrap;
       gap: 12px;
     }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .verity-orb {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff48c, #facc15 62%, #d99b08 100%);
+      border: 2px solid #452e06;
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .verity-orb.speaking {
+      animation: pulse 0.5s ease-in-out infinite alternate;
+    }
+    @keyframes pulse {
+      from { transform: scale(1); box-shadow: 0 0 14px rgba(250, 204, 21, 0.45); }
+      to { transform: scale(1.08); box-shadow: 0 0 24px rgba(250, 204, 21, 0.85); }
+    }
     h1 {
       margin: 0;
       font-size: 1.25rem;
-      color: var(--aqua);
+      color: var(--gold);
     }
-    h1 span { color: var(--gold); }
     .meta {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
     }
     .badge {
       display: inline-block;
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       font-size: 0.78rem;
       border: 1px solid var(--border);
@@ -97,8 +120,8 @@
       max-width: 85%;
     }
     .msg.bot {
-      background: #111827;
-      border: 1px solid #263449;
+      background: #121721;
+      border: 1px solid #3b3520;
       align-self: flex-start;
       max-width: 95%;
     }
@@ -117,6 +140,7 @@
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
+      align-items: center;
     }
     input[type="text"], input[type="password"] {
       flex: 1;
@@ -128,10 +152,18 @@
       border-radius: 8px;
       font-size: 0.95rem;
     }
+    label.toggle {
+      font-size: 0.85rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
     button {
-      background: var(--aqua);
-      color: #0b1120;
-      font-weight: 600;
+      background: var(--gold);
+      color: #1c1404;
+      font-weight: 700;
       border: none;
       border-radius: 8px;
       padding: 10px 16px;
@@ -161,9 +193,18 @@
 <body>
   <div class="wrap">
     <header>
-      <div>
-        <h1><span>✦</span> Synota Frontier Oracle</h1>
-        <div class="meta" id="statusLine">Loading sidecar index status...</div>
+      <div class="brand">
+        <div class="verity-orb" id="verityOrb" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="38" height="38">
+            <ellipse cx="23" cy="25" rx="3.8" ry="6.2" fill="#14110f"/>
+            <ellipse cx="41" cy="25" rx="3.8" ry="6.2" fill="#14110f"/>
+            <path d="M 18 37 Q 32 51 46 37" fill="none" stroke="#14110f" stroke-width="4.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Verity · Synota Companion</h1>
+          <div class="meta" id="statusLine">Loading sidecar index &amp; voice status...</div>
+        </div>
       </div>
       <div class="badge" id="healthBadge">Checking...</div>
     </header>
@@ -171,14 +212,15 @@
     <div class="panel">
       <div class="row">
         <input type="password" id="tokenInput" placeholder="Optional Bearer Token (only if SIDECAR_AUTH_TOKEN is set)" />
+        <label class="toggle"><input type="checkbox" id="voiceToggle" checked /> Speak Reply (TTS)</label>
         <button class="secondary" id="clearBtn" type="button">Clear Chat</button>
       </div>
       <div class="chat-log" id="chatLog">
-        <div class="msg bot">Ask anything about ScrubNub Synota's Suite — recipes, Tier 0–5 boss gates, Shipping Bin payouts, Market prices, or multiblock troubleshooting.</div>
+        <div class="msg bot">Hi! I'm Verity — ask me anything about ScrubNub Synota's Suite: recipes, Tier 0–5 boss gates, Shipping Bin payouts, Market prices, or multiblock troubleshooting!</div>
       </div>
       <form class="row" id="askForm">
         <input type="text" id="questionInput" placeholder="e.g. How do I craft the Tier 2 Magic Proof or unlock the Nether?" required />
-        <button type="submit" id="askBtn">Ask Oracle</button>
+        <button type="submit" id="askBtn">Ask Verity</button>
         <button type="button" class="secondary" id="searchBtn">Search Index Only</button>
       </form>
       <div class="hits" id="hitsBox"></div>
@@ -189,10 +231,13 @@
     const chatLog = document.getElementById("chatLog");
     const questionInput = document.getElementById("questionInput");
     const tokenInput = document.getElementById("tokenInput");
+    const voiceToggle = document.getElementById("voiceToggle");
+    const verityOrb = document.getElementById("verityOrb");
     const askBtn = document.getElementById("askBtn");
     const searchBtn = document.getElementById("searchBtn");
     const hitsBox = document.getElementById("hitsBox");
     const history = [];
+    let currentAudio = null;
 
     function authHeaders() {
       const h = { "Content-Type": "application/json" };
@@ -215,23 +260,38 @@
       chatLog.scrollTop = chatLog.scrollHeight;
     }
 
+    function playBase64Wav(b64) {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio = null;
+      }
+      const audio = new Audio("data:audio/wav;base64," + b64);
+      currentAudio = audio;
+      verityOrb.classList.add("speaking");
+      audio.onended = () => verityOrb.classList.remove("speaking");
+      audio.onerror = () => verityOrb.classList.remove("speaking");
+      audio.play().catch(() => verityOrb.classList.remove("speaking"));
+    }
+
     async function loadHealth() {
       try {
         const res = await fetch("/health");
         const data = await res.json();
-        document.getElementById("healthBadge").textContent = `${data.indexed_chunks} chunks indexed`;
+        document.getElementById("healthBadge").textContent = `${data.indexed_chunks} chunks · voice: ${data.tts_provider}`;
         document.getElementById("statusLine").textContent =
-          `Model: ${data.upstream_model} · Host: ${data.upstream_host} · Files: ${data.indexed_files}`;
+          `Brain: ${data.upstream_model} · Voice: ${data.tts_provider}/${data.tts_voice || "-"} · Files: ${data.indexed_files}`;
       } catch (e) {
         document.getElementById("healthBadge").textContent = "Offline";
       }
     }
 
     document.getElementById("clearBtn").addEventListener("click", () => {
+      if (currentAudio) currentAudio.pause();
+      verityOrb.classList.remove("speaking");
       history.length = 0;
       chatLog.innerHTML = "";
       hitsBox.innerHTML = "";
-      appendMsg("bot", "Conversation cleared.");
+      appendMsg("bot", "Fresh start! What are we building next?");
     });
 
     searchBtn.addEventListener("click", async () => {
@@ -275,7 +335,13 @@
         const res = await fetch("/v1/ask", {
           method: "POST",
           headers: authHeaders(),
-          body: JSON.stringify({ player: "WebUI", question: q, history }),
+          body: JSON.stringify({
+            player: "WebUI",
+            question: q,
+            history,
+            include_audio: voiceToggle.checked,
+            audio_container: "wav",
+          }),
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.detail || `HTTP ${res.status}`);
@@ -284,6 +350,9 @@
         while (history.length > 12) history.shift();
         const meta = `${data.model} · ${data.latency_ms}ms · Sources: ${(data.sources || []).join(", ") || "none"}`;
         appendMsg("bot", data.answer, meta);
+        if (data.audio_b64 && data.audio_encoding === "wav") {
+          playBase64Wav(data.audio_b64);
+        }
       } catch (err) {
         appendMsg("bot err", "Error: " + err.message);
       } finally {

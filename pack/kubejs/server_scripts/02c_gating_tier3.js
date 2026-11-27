@@ -299,4 +299,69 @@ var t3MekToolsItems = global.synotaCollectModItemIds('mekanismtools', function (
 })
 global.synotaRestrictItemsSoftLoot('synota/t3_mekanism_tools', T3_STAGE, T3_DESC, t3MekToolsItems)
 
+// 13. WAVE 5 — BLOOD MAGIC TIER 3 CORE & LIVING ARMOR
+global.synotaRestrictItemsSoftLoot('synota/t3_bloodmagic_stations', T3_STAGE, T3_DESC, [
+  'bloodmagic:altar',
+  'bloodmagic:sacrificialdagger',
+  'bloodmagic:daggerofsacrifice',
+  'bloodmagic:soulforge',
+  'bloodmagic:alchemytable',
+  'bloodmagic:alchemicalreactionchamber',
+  'bloodmagic:incensealtar',
+  'bloodmagic:masterritualstone',
+  'bloodmagic:ritualstone',
+  'bloodmagic:ritualdiviner',
+  'bloodmagic:ritualdivinerdusk',
+  'bloodmagic:weakbloodorb',
+  'bloodmagic:apprenticebloodorb',
+  'bloodmagic:magicianbloodorb',
+  'bloodmagic:masterbloodorb',
+  'bloodmagic:soulsword',
+  'bloodmagic:soulaxe',
+  'bloodmagic:soulpickaxe',
+  'bloodmagic:sentient_bow',
+  'bloodmagic:teleposer',
+  'bloodmagic:divinationsigil',
+  'bloodmagic:sigilofholding',
+])
+
+global.synotaRestrictArmorSoftLoot('synota/t3_bloodmagic_armor', T3_STAGE, T3_DESC, [
+  'bloodmagic:livinghelmet',
+  'bloodmagic:livingplate',
+  'bloodmagic:livingleggings',
+  'bloodmagic:livingboots',
+])
+
+// 14. WAVE 5 — DEEPER AND DARKER TIER 3 (THE OTHERSIDE DIMENSION, ORES & RESONARIUM)
+global.synotaSafe('synota/dim_otherside', function () {
+  AStages.addRestrictionForDimension('synota/dim_otherside', T3_STAGE, 'deeperdarker:otherside')
+    .enterMessage(function () {
+      return Text.darkAqua('✖ The Otherside Portal is sealed! Defeat the Aether Sun Spirit (Tier 3: Scorched Depths) to enter.')
+    })
+})
+
+var t3OthersideMinerals = ['coal', 'copper', 'iron', 'gold', 'diamond', 'emerald', 'lapis', 'redstone']
+for (var oi = 0; oi < t3OthersideMinerals.length; oi++) {
+  var oreMat = t3OthersideMinerals[oi]
+  global.synotaRestrictOre('synota/ore_dd_sculk_' + oreMat, T3_STAGE, 'deeperdarker:sculk_stone_' + oreMat + '_ore', 'deeperdarker:sculk_stone')
+  global.synotaRestrictOre('synota/ore_dd_gloom_' + oreMat, T3_STAGE, 'deeperdarker:gloomslate_' + oreMat + '_ore', 'deeperdarker:gloomslate')
+}
+
+global.synotaRestrictItemsSoftLoot('synota/t3_deeperdarker_gear', T3_STAGE, T3_DESC, [
+  'deeperdarker:resonarium_sword',
+  'deeperdarker:resonarium_pickaxe',
+  'deeperdarker:resonarium_axe',
+  'deeperdarker:resonarium_shovel',
+  'deeperdarker:resonarium_hoe',
+  'deeperdarker:sonorous_staff',
+  'deeperdarker:sculk_transmitter',
+])
+
+global.synotaRestrictArmorSoftLoot('synota/t3_deeperdarker_armor', T3_STAGE, T3_DESC, [
+  'deeperdarker:resonarium_helmet',
+  'deeperdarker:resonarium_chestplate',
+  'deeperdarker:resonarium_leggings',
+  'deeperdarker:resonarium_boots',
+])
+
 // (Tier 4 & Tier 5 locks live in modular 02d_gating_tier4_5.js!)

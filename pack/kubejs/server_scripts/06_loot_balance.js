@@ -463,6 +463,16 @@ LootJS.modifiers(function (event) {
       ])
   })
 
+  // Wave 4b Otherside Elite (Deeper & Darker): 6-12 Silver Coins on player kill
+  // (Excluded from generic spawn-tier mob bonus below to prevent double-dropping)
+  event
+    .addEntityLootModifier('deeperdarker:shattered')
+    .killedByPlayer()
+    .randomChance(0.8)
+    .addWeightedLoot([1, 2], [
+      Item.of('lightmanscurrency:coin_iron', 6).weight(1),
+    ])
+
   // Restore vanilla Sculk Catalyst on Warden (wiped out by skarrier_mobs' warden.json override!)
   // + award 80 Silver for conquering the Deep Dark's apex threat
   event
@@ -491,7 +501,10 @@ LootJS.modifiers(function (event) {
     // Tier 1-2 Overworld Martial / Crypt Bosses
     { entity: 'mowziesmobs:sculptor', coin: 'lightmanscurrency:coin_iron', count: 30 },
     { entity: 'irons_spellbooks:dead_king', coin: 'lightmanscurrency:coin_iron', count: 60 },
-    // Tier 2-3 Wave 2 Non-Overlapping Side Encounters
+    // Tier 2-3 Wave 2 & Wave 4b Non-Overlapping Side Encounters
+    { entity: 'deep_aether:eots_controller', coin: 'lightmanscurrency:coin_iron', count: 75 },
+    { entity: 'deeperdarker:shriek_worm', coin: 'lightmanscurrency:coin_iron', count: 45 },
+    { entity: 'deeperdarker:stalker', coin: 'lightmanscurrency:coin_gold', count: 2 },
     { entity: 'skarrier_mobs:slither_matriarch', coin: 'lightmanscurrency:coin_iron', count: 40 },
     { entity: 'skarrier_mobs:colossadon', coin: 'lightmanscurrency:coin_iron', count: 45 },
     { entity: 'skarrier_mobs:tunnel_gore', coin: 'lightmanscurrency:coin_iron', count: 50 },
@@ -538,6 +551,10 @@ var SYNOTA_CURATED_BOSS_EXCLUSIONS = [
   'aether:slider',
   'aether:valkyrie_queen',
   'aether:sun_spirit',
+  'deep_aether:eots_controller',
+  'deeperdarker:shattered',
+  'deeperdarker:shriek_worm',
+  'deeperdarker:stalker',
   'cataclysm:netherite_monstrosity',
   'cataclysm:ignis',
   'cataclysm:ender_guardian',

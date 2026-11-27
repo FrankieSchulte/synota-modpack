@@ -35,7 +35,10 @@ import java.util.Set;
  * Flags concrete issues across Tinkers' Construct, Synota stage locks, Botania (Terra Plate,
  * Runic Altar, Alfheim Portal), Occultism (Pentacle/Chalk/Bowls), Malum (Spirit Altar/Pedestals),
  * Forbidden & Arcanus (Hephaestus Forge), Refined Storage (Controller FE/Disk Drive/Cables),
- * Ender IO (Capacitor/Soul), Ars Nouveau, and generic FE/fluid machines.
+ * Ender IO (Capacitor/Soul), Mekanism (Infuser/Reactor/Turbine/SPS/Miner/Cardboard Box),
+ * Blood Magic (Blood Altar tier/runes/LP), Hexerei (Mixing Cauldron heat/fluid),
+ * Deeper & Darker (Otherside portal Sculk Veins & Heart of the Deep), Ars Nouveau,
+ * and generic FE/fluid machines.
  */
 public final class DiagnosticEngine {
     public static final TagKey<Item> TIER_1_LOCKED_ITEMS = ItemTags.create(ResourceLocation.fromNamespaceAndPath("synota", "tier_1_locked"));
@@ -122,7 +125,11 @@ public final class DiagnosticEngine {
             Map.entry("mekanism:uranium_ore", 4),
             Map.entry("mekanism:deepslate_uranium_ore", 4),
             Map.entry("mekanism:fluorite_ore", 4),
-            Map.entry("mekanism:deepslate_fluorite_ore", 4)
+            Map.entry("mekanism:deepslate_fluorite_ore", 4),
+            // Wave 4b — Deep Aether, Aether Redux & Blood Magic Dungeon Ores
+            Map.entry("deep_aether:skyjade_ore", 2),
+            Map.entry("aether_redux:veridium_ore", 2),
+            Map.entry("bloodmagic:dungeon_ore", 4)
     );
 
     private static final Set<String> ENDERIO_CAPACITOR_MACHINES = Set.of(
@@ -148,6 +155,8 @@ public final class DiagnosticEngine {
     private static final Set<String> MEKANISM_CARDBOARD_BLACKLIST_BLOCKS = Set.of(
             "minecraft:spawner",
             "aether:sun_altar",
+            "bloodmagic:altar",
+            "hexerei:mixing_cauldron",
             "forbidden_arcanus:hephaestus_forge",
             "malum:spirit_altar",
             "occultism:golden_sacrificial_bowl",
@@ -211,9 +220,13 @@ public final class DiagnosticEngine {
             checkRefinedStorageDiagnostics(level, targetPos, targetBlockId, targetBe, findings);
             checkEnderIoDiagnostics(level, targetPos, targetBlockId, targetBe, findings);
             checkMekanismDiagnostics(level, targetPos, targetState, targetBlockId, targetBe, mainhand, offhand, findings);
+            checkBloodMagicDiagnostics(level, targetPos, targetBlockId, targetBe, findings);
+            checkHexereiDiagnostics(level, targetPos, targetBlockId, targetBe, findings);
+            checkDeeperDarkerDiagnostics(level, stages, targetPos, targetBlockId, mainhand, offhand, hotbarAndKeyItems, findings);
             checkGenericMachineDiagnostics(targetState, targetBlockId, targetBe, findings);
         } else {
             checkCardboardBoxHeldOnly(mainhand, offhand, findings);
+            checkDeeperDarkerHeldOnly(stages, mainhand, offhand, findings);
         }
 
         return List.copyOf(findings);
@@ -1873,6 +1886,442 @@ public final class DiagnosticEngine {
     }
 
     // -------------------------------------------------------------------------
+    // Wave 4b — Blood Magic: Blood Altar Tier, Runes & Life Essence (LP)
+    // -------------------------------------------------------------------------
+    private static void checkBloodMagicDiagnostics(
+            ServerLevel level,
+            BlockPos targetPos,
+            String targetBlockId,
+            NbtSanitizer.BlockEntityInspection targetBe,
+            List<DiagnosticFinding> out
+    ) {
+        if (!targetBlockId.startsWith("bloodmagic:")) {
+            return;
+        }
+        boolean isAltar = targetBlockId.equals("bloodmagic:altar");
+        boolean isRune = targetBlockId.contains("rune");
+        if (!isAltar && !isRune) {
+            return;
+        }
+
+        BlockPos altarPos = isAltar
+                ? targetPos
+                : findNearestBlock(level, targetPos, 6, 4, "bloodmagic:altar");
+        if (altarPos == null) {
+            out.add(new DiagnosticFinding(
+                    Severity.WARN,
+                    "bloodmagic_altar",
+                    "No Blood Altar (bloodmagic:altar) detected within 6 blocks of this Blood Rune.",
+                    "Place a Blood Altar in the center and arrange Blood Runes in rings below it (Tier 2: 8 runes at y-1; Tier 3: +20 runes at y-2 and 4 Glowstone/Sea Lantern pillar caps at ±3, y+1, ±3)."
+            ));
+            return;
+        }
+
+        BlockEntity altarBe = level.getBlockEntity(altarPos);
+        CompoundTag rootTag = safeSaveNbt(altarBe);
+        CompoundTag altarTag = rootTag.contains("bloodAltar", Tag.TAG_COMPOUND)
+                ? rootTag.getCompound("bloodAltar")
+                : rootTag;
+
+        int currentBlood = -1;
+        int capacity = -1;
+        int reportedTier = 0;
+        if (altarTag.contains("currentBlood")) {
+            currentBlood = altarTag.getInt("currentBlood");
+        }
+        if (altarTag.contains("capacity")) {
+            capacity = altarTag.getInt("capacity");
+        }
+        if (altarTag.contains("upgradeLevel")) {
+            reportedTier = altarTag.getInt("upgradeLevel");
+        } else if (altarTag.contains("tier")) {
+            reportedTier = altarTag.getInt("tier");
+        }
+
+        // Fallback to FluidHandler capability if NBT keys weren't populated
+        if (currentBlood < 0) {
+            if (isAltar && targetBe != null && !targetBe.fluidTanks().isEmpty()) {
+                currentBlood = targetBe.fluidTanks().get(0).amountMb();
+                capacity = targetBe.fluidTanks().get(0).capacityMb();
+            } else if (altarBe != null) {
+                final int[] bloodCap = new int[]{-1, -1};
+                try {
+                    altarBe.getCapability(ForgeCapabilities.FLUID_HANDLER).ifPresent(handler -> {
+                        if (handler.getTanks() > 0) {
+                            bloodCap[0] = handler.getFluidInTank(0).getAmount();
+                            bloodCap[1] = handler.getTankCapacity(0);
+                        }
+                    });
+                } catch (Throwable ignored) {
+                }
+                currentBlood = bloodCap[0];
+                capacity = bloodCap[1];
+            }
+        }
+
+        // Tier 2 ring: 8 runes at dy=-1 around the altar
+        int t2Runes = 0;
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                if (dx == 0 && dz == 0) {
+                    continue;
+                }
+                if (isBloodMagicRune(blockIdOf(level.getBlockState(altarPos.offset(dx, -1, dz))))) {
+                    t2Runes++;
+                }
+            }
+        }
+
+        // Tier 3 ring: 20 runes at dy=-2 (5 per side) + 4 corner pillars topped with Glowstone/Sea Lantern at (±3, +1, ±3)
+        int t3Runes = 0;
+        for (int d = -2; d <= 2; d++) {
+            if (isBloodMagicRune(blockIdOf(level.getBlockState(altarPos.offset(-3, -2, d))))) t3Runes++;
+            if (isBloodMagicRune(blockIdOf(level.getBlockState(altarPos.offset(3, -2, d))))) t3Runes++;
+            if (isBloodMagicRune(blockIdOf(level.getBlockState(altarPos.offset(d, -2, -3))))) t3Runes++;
+            if (isBloodMagicRune(blockIdOf(level.getBlockState(altarPos.offset(d, -2, 3))))) t3Runes++;
+        }
+        int t3Caps = 0;
+        int t3PillarBlocks = 0;
+        int[] signs = new int[]{-1, 1};
+        for (int sx : signs) {
+            for (int sz : signs) {
+                String capId = blockIdOf(level.getBlockState(altarPos.offset(sx * 3, 1, sz * 3)));
+                if (capId.equals("minecraft:glowstone") || capId.equals("minecraft:sea_lantern")) {
+                    t3Caps++;
+                }
+                BlockState mid1 = level.getBlockState(altarPos.offset(sx * 3, -1, sz * 3));
+                BlockState mid2 = level.getBlockState(altarPos.offset(sx * 3, 0, sz * 3));
+                if (!mid1.isAir()) t3PillarBlocks++;
+                if (!mid2.isAir()) t3PillarBlocks++;
+            }
+        }
+
+        // Tier 4 ring (only validate if player has begun placing runes at dy=-3): 28 runes + 4 Bloodstone Brick caps at (±5, +2, ±5)
+        int t4Runes = 0;
+        for (int d = -3; d <= 3; d++) {
+            if (isBloodMagicRune(blockIdOf(level.getBlockState(altarPos.offset(-5, -3, d))))) t4Runes++;
+            if (isBloodMagicRune(blockIdOf(level.getBlockState(altarPos.offset(5, -3, d))))) t4Runes++;
+            if (isBloodMagicRune(blockIdOf(level.getBlockState(altarPos.offset(d, -3, -5))))) t4Runes++;
+            if (isBloodMagicRune(blockIdOf(level.getBlockState(altarPos.offset(d, -3, 5))))) t4Runes++;
+        }
+        int t4Caps = 0;
+        if (t4Runes > 0) {
+            for (int sx : signs) {
+                for (int sz : signs) {
+                    String capId = blockIdOf(level.getBlockState(altarPos.offset(sx * 5, 2, sz * 5)));
+                    if (capId.startsWith("bloodmagic:") && capId.contains("bloodstonebrick")) {
+                        t4Caps++;
+                    }
+                }
+            }
+        }
+
+        int inferredTier = 1;
+        if (t2Runes == 8) {
+            inferredTier = 2;
+            if (t3Runes == 20 && t3Caps == 4 && t3PillarBlocks == 8) {
+                inferredTier = 3;
+                if (t4Runes == 28 && t4Caps == 4) {
+                    inferredTier = 4;
+                }
+            }
+        }
+        int displayTier = reportedTier > 0 ? reportedTier : inferredTier;
+
+        if (currentBlood == 0) {
+            out.add(new DiagnosticFinding(
+                    Severity.WARN,
+                    "bloodmagic_altar",
+                    "Blood Altar (Tier " + displayTier + ") currently has 0 LP"
+                            + (capacity > 0 ? " / " + capacity + " LP" : "") + ".",
+                    "Right-click a Sacrificial Knife near the altar (self-sacrifice) or kill mobs next to the altar with a Dagger of Sacrifice to fill it with Life Essence (LP)."
+            ));
+        } else if (currentBlood > 0) {
+            out.add(new DiagnosticFinding(
+                    Severity.INFO,
+                    "bloodmagic_altar",
+                    "Blood Altar is Tier " + displayTier + " with " + currentBlood
+                            + (capacity > 0 ? " / " + capacity : "") + " LP (T2 runes: " + t2Runes + "/8, T3 runes: " + t3Runes + "/20, T3 caps: " + t3Caps + "/4).",
+                    ""
+            ));
+        }
+
+        if (t2Runes > 0 && t2Runes < 8) {
+            out.add(new DiagnosticFinding(
+                    Severity.ERROR,
+                    "bloodmagic_altar",
+                    "Blood Altar Tier 2 ring is incomplete (" + t2Runes + "/8 Blood Runes detected 1 block below the altar).",
+                    "Place 8 Blood Runes in a 3x3 ring directly beneath the altar (leaving the center block under the altar empty or any block)."
+            ));
+        } else if (t2Runes == 8 && (t3Runes > 0 || t3Caps > 0) && (t3Runes < 20 || t3Caps < 4 || t3PillarBlocks < 8)) {
+            out.add(new DiagnosticFinding(
+                    Severity.ERROR,
+                    "bloodmagic_altar",
+                    "Blood Altar Tier 3 structure is incomplete (" + t3Runes + "/20 runes at y-2, " + t3PillarBlocks + "/8 corner pillar blocks, " + t3Caps + "/4 Glowstone/Sea Lantern caps at ±3, y+1, ±3).",
+                    "Complete all 20 Blood Runes along the 4 sides 2 blocks below the altar and cap all 4 corner pillars (2 blocks high at ±3, y-1..0, ±3) with Glowstone or Sea Lanterns at y+1."
+            ));
+        } else if (t3Runes == 20 && t3Caps == 4 && t4Runes > 0 && (t4Runes < 28 || t4Caps < 4)) {
+            out.add(new DiagnosticFinding(
+                    Severity.ERROR,
+                    "bloodmagic_altar",
+                    "Blood Altar Tier 4 structure is incomplete (" + t4Runes + "/28 runes at y-3, " + t4Caps + "/4 Large Bloodstone Brick caps at ±5, y+2, ±5).",
+                    "Complete all 28 Blood Runes 3 blocks below the altar and cap the 4 outer pillars at (±5, y+2, ±5) with Large Bloodstone Bricks."
+            ));
+        }
+    }
+
+    private static boolean isBloodMagicRune(String blockId) {
+        return blockId.startsWith("bloodmagic:") && blockId.contains("rune");
+    }
+
+    // -------------------------------------------------------------------------
+    // Wave 4b — Hexerei: Mixing Cauldron Heat Source & Fluid
+    // -------------------------------------------------------------------------
+    private static void checkHexereiDiagnostics(
+            ServerLevel level,
+            BlockPos targetPos,
+            String targetBlockId,
+            NbtSanitizer.BlockEntityInspection targetBe,
+            List<DiagnosticFinding> out
+    ) {
+        if (!targetBlockId.equals("hexerei:mixing_cauldron")) {
+            return;
+        }
+
+        BlockPos belowPos = targetPos.below();
+        BlockState belowState = level.getBlockState(belowPos);
+        String belowId = blockIdOf(belowState);
+
+        boolean heatSourceOk = false;
+        if (!isHexereiHeatBlock(belowId)) {
+            out.add(new DiagnosticFinding(
+                    Severity.ERROR,
+                    "hexerei_cauldron",
+                    "Hexerei Mixing Cauldron has " + belowId + " underneath instead of a heat source.",
+                    "Place a lit Campfire, Soul Campfire, Fire, Lava, Magma Block, or lit Stove directly beneath the Mixing Cauldron."
+            ));
+        } else {
+            String litProp = getPropertyValue(belowState, "lit");
+            if ("false".equalsIgnoreCase(litProp)) {
+                out.add(new DiagnosticFinding(
+                        Severity.ERROR,
+                        "hexerei_cauldron",
+                        "Heat source underneath Mixing Cauldron (" + belowId + ") is UNLIT (lit=false)!",
+                        "Light the " + belowId + " with Flint and Steel so the cauldron heats up and brews."
+                ));
+            } else {
+                heatSourceOk = true;
+            }
+        }
+
+        int fluidAmount = 0;
+        String fluidName = "";
+        if (targetBe != null && !targetBe.fluidTanks().isEmpty()) {
+            for (NbtSanitizer.FluidTankSummary tank : targetBe.fluidTanks()) {
+                if (tank.amountMb() > 0) {
+                    fluidAmount = tank.amountMb();
+                    fluidName = tank.fluidId();
+                    break;
+                }
+            }
+        }
+        if (fluidAmount <= 0) {
+            CompoundTag tag = safeSaveNbt(level.getBlockEntity(targetPos));
+            CompoundTag fluidTag = null;
+            if (tag.contains("fluid", Tag.TAG_COMPOUND)) {
+                fluidTag = tag.getCompound("fluid");
+            } else if (tag.contains("Fluid", Tag.TAG_COMPOUND)) {
+                fluidTag = tag.getCompound("Fluid");
+            } else if (tag.contains("FluidTank", Tag.TAG_COMPOUND)) {
+                fluidTag = tag.getCompound("FluidTank");
+            }
+            if (fluidTag != null) {
+                fluidAmount = fluidTag.getInt("Amount");
+                fluidName = fluidTag.getString("FluidName");
+            } else if (tag.contains("Amount")) {
+                fluidAmount = tag.getInt("Amount");
+                fluidName = tag.getString("FluidName");
+            }
+        }
+
+        if (fluidAmount <= 0) {
+            out.add(new DiagnosticFinding(
+                    Severity.WARN,
+                    "hexerei_cauldron",
+                    "Hexerei Mixing Cauldron is currently EMPTY (0 mB fluid).",
+                    "Right-click the cauldron with a Water Bucket (or Tallow, Blood, or Lava depending on the Book of Shadows recipe) before adding ingredients."
+            ));
+        } else if (heatSourceOk) {
+            out.add(new DiagnosticFinding(
+                    Severity.INFO,
+                    "hexerei_cauldron",
+                    "Hexerei Mixing Cauldron is heated by " + belowId + " and contains " + fluidAmount + " mB of "
+                            + (fluidName.isBlank() ? "fluid" : fluidName) + ".",
+                    ""
+            ));
+        }
+    }
+
+    private static boolean isHexereiHeatBlock(String id) {
+        return id.equals("minecraft:fire")
+                || id.equals("minecraft:soul_fire")
+                || id.equals("minecraft:lava")
+                || id.equals("minecraft:magma_block")
+                || id.equals("minecraft:campfire")
+                || id.equals("minecraft:soul_campfire")
+                || id.contains("campfire")
+                || id.contains("stove")
+                || id.contains("brazier")
+                || id.contains("magma");
+    }
+
+    // -------------------------------------------------------------------------
+    // Wave 4b — Deeper and Darker: The Otherside Portal & Heart of the Deep
+    // -------------------------------------------------------------------------
+    private static void checkDeeperDarkerDiagnostics(
+            ServerLevel level,
+            StageInspector.StageProfile stages,
+            BlockPos targetPos,
+            String targetBlockId,
+            ItemStack mainhand,
+            ItemStack offhand,
+            List<String> hotbarAndKeyItems,
+            List<DiagnosticFinding> out
+    ) {
+        boolean lookingAtPortal = targetBlockId.equals("deeperdarker:otherside_portal");
+        boolean lookingAtFrame = targetBlockId.equals("minecraft:reinforced_deepslate");
+        boolean holdingHeart = isHoldingItem(mainhand, offhand, "deeperdarker:heart_of_the_deep");
+
+        if (!lookingAtPortal && !lookingAtFrame) {
+            if (holdingHeart) {
+                checkDeeperDarkerHeldOnly(stages, mainhand, offhand, out);
+            }
+            return;
+        }
+
+        if (lookingAtPortal) {
+            out.add(new DiagnosticFinding(
+                    Severity.INFO,
+                    "deeperdarker_otherside",
+                    "This Otherside Portal (deeperdarker:otherside_portal) is active and leads to The Otherside dimension.",
+                    "Watch out for Stalkers, Shriek Worms, and Shattered elites inside — bring Resonarium/Tier 3+ combat gear and clear Sculk Jaw traps."
+            ));
+            if (stages.partyTier() < 3) {
+                out.add(new DiagnosticFinding(
+                        Severity.WARN,
+                        "deeperdarker_otherside",
+                        "Player is at Party Tier " + stages.partyTier() + ", while Deeper & Darker (The Otherside) is balanced for Tier 3-4+ progression.",
+                        "Gear up to at least Tier 3 (Scorched Depths) before pushing deep into The Otherside or Ancient Temples."
+                ));
+            }
+            return;
+        }
+
+        // Looking at minecraft:reinforced_deepslate (Ancient City Otherside Portal frame)
+        boolean portalActiveNearby = false;
+        int frameSculkVeins = 0;
+        for (int dx = -8; dx <= 8; dx++) {
+            for (int dy = -5; dy <= 5; dy++) {
+                for (int dz = -8; dz <= 8; dz++) {
+                    BlockPos p = targetPos.offset(dx, dy, dz);
+                    String id = blockIdOf(level.getBlockState(p));
+                    if (id.equals("deeperdarker:otherside_portal")) {
+                        portalActiveNearby = true;
+                    } else if (id.equals("minecraft:sculk_vein") && isAdjacentToBlock(level, p, "minecraft:reinforced_deepslate")) {
+                        frameSculkVeins++;
+                    }
+                }
+            }
+        }
+
+        boolean hasHeart = holdingHeart;
+        if (!hasHeart && hotbarAndKeyItems != null) {
+            for (String entry : hotbarAndKeyItems) {
+                if (entry.contains("deeperdarker:heart_of_the_deep")) {
+                    hasHeart = true;
+                    break;
+                }
+            }
+        }
+
+        if (portalActiveNearby) {
+            out.add(new DiagnosticFinding(
+                    Severity.INFO,
+                    "deeperdarker_otherside",
+                    "This Reinforced Deepslate frame already has an active Otherside Portal nearby!",
+                    ""
+            ));
+        } else {
+            if (frameSculkVeins > 0) {
+                out.add(new DiagnosticFinding(
+                        Severity.ERROR,
+                        "deeperdarker_otherside",
+                        "Found " + frameSculkVeins + " Sculk Vein block(s) still clinging to the Reinforced Deepslate portal frame!",
+                        "Clear EVERY single Sculk Vein off the inner edges of the Ancient City Reinforced Deepslate frame — even one leftover Sculk Vein prevents lighting the Otherside Portal."
+                ));
+            }
+            if (!hasHeart) {
+                out.add(new DiagnosticFinding(
+                        Severity.WARN,
+                        "deeperdarker_otherside",
+                        "No Heart of the Deep (deeperdarker:heart_of_the_deep) detected in your hands or inventory.",
+                        "Defeat a Warden to obtain a Heart of the Deep, remove all Sculk Veins from the Reinforced Deepslate frame, and right-click the inner frame with the Heart of the Deep."
+                ));
+            } else if (frameSculkVeins == 0) {
+                out.add(new DiagnosticFinding(
+                        Severity.INFO,
+                        "deeperdarker_otherside",
+                        "Reinforced Deepslate frame has 0 nearby Sculk Veins and you have a Heart of the Deep ready!",
+                        "Right-click the inner Reinforced Deepslate frame with your Heart of the Deep to ignite the Otherside Portal (make sure the whole inner rectangle is open air)."
+                ));
+            }
+        }
+
+        if (stages.partyTier() < 3) {
+            out.add(new DiagnosticFinding(
+                    Severity.WARN,
+                    "deeperdarker_otherside",
+                    "Player is at Party Tier " + stages.partyTier() + "; The Otherside is recommended for Party Tier 3-4+.",
+                    "You can scout Ancient Cities earlier, but bringing Tier 3+ gear (Netherite/Resonarium/Tier 3 magic) is strongly recommended before entering The Otherside."
+            ));
+        }
+    }
+
+    private static void checkDeeperDarkerHeldOnly(
+            StageInspector.StageProfile stages,
+            ItemStack mainhand,
+            ItemStack offhand,
+            List<DiagnosticFinding> out
+    ) {
+        if (!isHoldingItem(mainhand, offhand, "deeperdarker:heart_of_the_deep")) {
+            return;
+        }
+        out.add(new DiagnosticFinding(
+                Severity.INFO,
+                "deeperdarker_otherside",
+                "Player is holding a Heart of the Deep (used to open Deeper & Darker's Otherside Portal).",
+                "Find the large Reinforced Deepslate portal frame in the center of an Ancient City, break ALL Sculk Veins touching the inner frame, and right-click the frame with the Heart of the Deep."
+        ));
+        if (stages.partyTier() < 3) {
+            out.add(new DiagnosticFinding(
+                    Severity.WARN,
+                    "deeperdarker_otherside",
+                    "Party Tier is currently " + stages.partyTier() + "; The Otherside is balanced for Tier 3-4+ combat.",
+                    "Stock up on hearty meals and Tier 3+ gear before stepping through."
+            ));
+        }
+    }
+
+    private static boolean isAdjacentToBlock(ServerLevel level, BlockPos pos, String expectedId) {
+        for (Direction dir : Direction.values()) {
+            if (expectedId.equals(blockIdOf(level.getBlockState(pos.relative(dir))))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // -------------------------------------------------------------------------
     // Generic Modded Machines: FE Energy & Fluid Tanks
     // -------------------------------------------------------------------------
     private static void checkGenericMachineDiagnostics(
@@ -1907,7 +2356,10 @@ public final class DiagnosticEngine {
                     break;
                 }
             }
-            if (allEmpty && totalCap > 0 && !blockId.startsWith("tconstruct:")) {
+            if (allEmpty && totalCap > 0
+                    && !blockId.startsWith("tconstruct:")
+                    && !blockId.equals("bloodmagic:altar")
+                    && !blockId.equals("hexerei:mixing_cauldron")) {
                 out.add(new DiagnosticFinding(
                         Severity.INFO,
                         "machine_fluid",

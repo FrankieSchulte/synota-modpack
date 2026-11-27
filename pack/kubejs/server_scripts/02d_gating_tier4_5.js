@@ -45,6 +45,41 @@ global.synotaRestrictItemsSoftLoot('synota/t4_endgame_stations_and_relics', T4_S
   'enigmaticlegacy:eye_of_nebula',
   'enigmaticlegacy:void_pearl',
   'enigmaticlegacy:angel_blessing',
+  'ars_elemental:mark_of_mastery',
+  'bloodmagic:archmagebloodorb',
+  'bloodmagic:etherealslate',
+  'bloodmagic:ingot_hellforged',
+  'bloodmagic:hellforgedparts',
+  'ends_delight:end_stove',
+  'ends_delight:dragon_egg_shell_knife',
+  'ends_delight:dragon_tooth_knife',
+])
+
+// Wave 5 — Blood Magic Endless Realm & Demonite Ore (Tier 4)
+global.synotaSafe('synota/dim_bloodmagic_dungeon', function () {
+  AStages.addRestrictionForDimension('synota/dim_bloodmagic_dungeon', T4_STAGE, 'bloodmagic:dungeon')
+    .enterMessage(function () {
+      return Text.darkRed('✖ The Endless Realm Portal is sealed! Conquer a Tier 3 Nether Lord (Tier 4: Void & Mastery) to enter.')
+    })
+})
+global.synotaRestrictOre('synota/ore_bloodmagic_dungeon', T4_STAGE, 'bloodmagic:dungeon_ore', 'minecraft:deepslate')
+
+// Wave 5 — Deeper and Darker Warden Gear & Soul Elytra (Tier 4)
+global.synotaRestrictItemsSoftLoot('synota/t4_deeperdarker_warden_gear', T4_STAGE, T4_DESC, [
+  'deeperdarker:warden_sword',
+  'deeperdarker:warden_pickaxe',
+  'deeperdarker:warden_axe',
+  'deeperdarker:warden_shovel',
+  'deeperdarker:warden_hoe',
+  'deeperdarker:warden_upgrade_smithing_template',
+])
+
+global.synotaRestrictArmorSoftLoot('synota/t4_deeperdarker_warden_armor', T4_STAGE, T4_DESC, [
+  'deeperdarker:warden_helmet',
+  'deeperdarker:warden_chestplate',
+  'deeperdarker:warden_leggings',
+  'deeperdarker:warden_boots',
+  'deeperdarker:soul_elytra',
 ])
 
 global.synotaRestrictArmorSoftLoot('synota/t4_fa_tyr_armor', T4_STAGE, T4_DESC, [
