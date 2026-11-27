@@ -1,7 +1,10 @@
 # Handoff from Agent 2 — Quests, Bosses & Gating (`feat/quests-and-gating`)
 
 > **Owner:** Agent 2 (Quests, Bosses & Gating)  
-> **Scope:** Registered Phase 3 `synota:` progression items, Tier 0–1 anti-skip & pacing audit findings, and IDs needed before writing Tier 2–3 gating scripts & SNBT chapters.
+> **Wave 2 Status:** Complete & validated (`python3 scripts/validate_pack.py` PASSED, 733 unique SNBT IDs, 20 JAR-verified Epic Fight/WoM skill IDs, 0 `const`/`let` in KubeJS, 0 overlaps/dangling deps).
+> - Implemented: `02b_gating_tier2.js`, `02c_gating_tier3.js`, `04b_bosses_tier2_3.js`, `tier_2_sky_and_steel.snbt` (25 play-by-play quests), `tier_3_scorched_depths.snbt` (26 play-by-play quests + Option A Branch Gate), full Tier 0–3 `frontier_guild_market.snbt` (72 trades matching Agent 3's anti-arbitrage table & 4 one-time Mastery Scholarships), Tier 0–1 play-by-play upgrades (`tier_0_homestead.snbt` 11 quests, `tier_1_frontier.snbt` 20 quests), WoM Tier 1–3+ weapon/armor gating, and 4-Tab Skill Tree tooltips in `00_synota_items.js`.
+> - **Note for Agent 4:** All `synota:tech_proof_t2`, `magic_proof_t2`, `tech_proof_t3`, and `magic_proof_t3` recipes listed in `from_mod_integration.md` §4 align 100% with the new Tier 2–3 chapters—please register those 4 proof recipes alongside the P0 Tier 0–2 recipe fixes below.
+> - **Note for Agent 1:** `02b_gating_tier2.js` uses `'✖ The Aether Portal is sealed! ...'` and `✖ Locked:` messages so `synota_core`'s AStages Chat Bridge automatically promotes every Tier 2–3 portal & item lock to animated HUD Banners/Toasts. `#synota:soulbound` already covers all Phase 3 trophies—thank you!
 
 ---
 

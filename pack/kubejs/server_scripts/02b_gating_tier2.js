@@ -1,0 +1,148 @@
+// priority: 790
+// Phase 3 — Tier 2: Sky & Steel (tier_2_sky_and_steel) AStages Anti-Skip Gating
+// Covers: The Aether dimension/ores/gear, Thermal Expansion/Dynamics/Cultivation,
+//         Mob Grinding Utils, Pipez T2, Botania T2, and Weapons of Miracles T2.
+// NOTE: Strictly uses `var` (KubeJS 2001.6.5 / Rhino rule — never `const`/`let`).
+
+var T2_STAGE = global.SYNOTA_STAGES.TEAM_TIERS.T2
+var T2_DESC = 'Tier 2: Sky & Steel (Defeat a Frontier Guardian Boss)'
+
+// 1. SEALED AETHER DIMENSION GATE
+// Message includes "Portal is sealed" so synota_core promotes it to the Danger Portal Banner!
+global.synotaSafe('synota/dim_aether', function () {
+  AStages.addRestrictionForDimension('synota/dim_aether', T2_STAGE, 'aether:the_aether')
+    .enterMessage(function () {
+      return Text.aqua('✖ The Aether Portal is sealed! Defeat a Tier 1 Frontier Guardian (Tier 2: Sky & Steel) to enter.')
+    })
+})
+
+// 2. AETHER DISGUISED ORES (defense-in-depth; drop holystone/cobble if mined before Tier 2)
+global.synotaRestrictOre('synota/ore_aether_ambrosium', T2_STAGE, 'aether:ambrosium_ore', 'aether:holystone')
+global.synotaRestrictOre('synota/ore_aether_zanite', T2_STAGE, 'aether:zanite_ore', 'aether:holystone')
+global.synotaRestrictOre('synota/ore_aether_gravitite', T2_STAGE, 'aether:gravitite_ore', 'aether:holystone')
+
+// 3. AETHER STATIONS, TOOLS, WEAPONS & ACCESSORIES (Soft-Loot)
+global.synotaRestrictItemsSoftLoot('synota/t2_aether_gear', T2_STAGE, T2_DESC, [
+  'aether:altar',
+  'aether:freezer',
+  'aether:incubator',
+  'aether:sun_altar',
+  'aether:zanite_pickaxe',
+  'aether:zanite_axe',
+  'aether:zanite_shovel',
+  'aether:zanite_hoe',
+  'aether:zanite_sword',
+  'aether:zanite_gloves',
+  'aether:gravitite_pickaxe',
+  'aether:gravitite_axe',
+  'aether:gravitite_shovel',
+  'aether:gravitite_hoe',
+  'aether:gravitite_sword',
+  'aether:gravitite_gloves',
+  'aether:valkyrie_pickaxe',
+  'aether:valkyrie_axe',
+  'aether:valkyrie_shovel',
+  'aether:valkyrie_hoe',
+  'aether:valkyrie_lance',
+  'aether:valkyrie_gloves',
+  'aether:valkyrie_cape',
+])
+
+global.synotaRestrictArmorSoftLoot('synota/t2_aether_armor', T2_STAGE, T2_DESC, [
+  'aether:zanite_helmet',
+  'aether:zanite_chestplate',
+  'aether:zanite_leggings',
+  'aether:zanite_boots',
+  'aether:gravitite_helmet',
+  'aether:gravitite_chestplate',
+  'aether:gravitite_leggings',
+  'aether:gravitite_boots',
+  'aether:valkyrie_helmet',
+  'aether:valkyrie_chestplate',
+  'aether:valkyrie_leggings',
+  'aether:valkyrie_boots',
+])
+
+// 4. WEAPONS OF MIRACLES TIER 2 (Diamond & Emerald Gear)
+global.synotaRestrictItemsSoftLoot('synota/t2_wom_weapons', T2_STAGE, T2_DESC, [
+  'wom:diamond_greataxe',
+  'wom:diamond_staff',
+])
+
+global.synotaRestrictArmorSoftLoot('synota/t2_wom_armor', T2_STAGE, T2_DESC, [
+  'wom:diamond_armbracelet',
+  'wom:diamond_crown',
+  'wom:diamond_legbottomseal',
+  'wom:diamond_legtopseal',
+  'wom:emerald_anklebracelet',
+  'wom:emerald_chakra',
+  'wom:emerald_earrings',
+  'wom:emerald_tasset',
+])
+
+// 5. THERMAL SERIES (Expansion, Dynamics, Cultivation)
+global.synotaRestrictItemsSoftLoot('synota/t2_thermal_machines', T2_STAGE, T2_DESC, [
+  'thermal:machine_frame',
+  'thermal:dynamo_stirling',
+  'thermal:dynamo_magmatic',
+  'thermal:dynamo_compression',
+  'thermal:dynamo_gourmand',
+  'thermal:dynamo_lapidary',
+  'thermal:dynamo_numismatic',
+  'thermal:machine_pulverizer',
+  'thermal:machine_furnace',
+  'thermal:machine_smelter',
+  'thermal:machine_press',
+  'thermal:machine_centrifuge',
+  'thermal:machine_crucible',
+  'thermal:machine_chiller',
+  'thermal:machine_insolator',
+  'thermal:machine_sawmill',
+  'thermal:machine_crafter',
+  'thermal:machine_pyrolyzer',
+  'thermal:machine_refinery',
+  'thermal:energy_duct',
+  'thermal:fluid_duct',
+  'thermal:fluid_duct_windowed',
+])
+
+// 6. MOB GRINDING UTILS & PIPEZ (Tier 2 Automation)
+global.synotaRestrictItemsSoftLoot('synota/t2_mgu_and_pipez', T2_STAGE, T2_DESC, [
+  'mob_grinding_utils:saw',
+  'mob_grinding_utils:fan',
+  'mob_grinding_utils:absorption_hopper',
+  'mob_grinding_utils:dreadful_dirt',
+  'mob_grinding_utils:delightful_dirt',
+  'mob_grinding_utils:entity_spawner',
+  'pipez:basic_upgrade',
+  'pipez:improved_upgrade',
+])
+
+// 7. BOTANIA TIER 2 CORE STATIONS & GEAR
+global.synotaRestrictItemsSoftLoot('synota/t2_botania_core', T2_STAGE, T2_DESC, [
+  'botania:apothecary_default',
+  'botania:mana_pool',
+  'botania:diluted_pool',
+  'botania:mana_spreader',
+  'botania:runic_altar',
+  'botania:terra_plate',
+  'botania:manasteel_pick',
+  'botania:manasteel_axe',
+  'botania:manasteel_shovel',
+  'botania:manasteel_sword',
+  'botania:manasteel_shears',
+  'botania:terra_pick',
+  'botania:terra_axe',
+  'botania:terra_sword',
+])
+
+global.synotaRestrictArmorSoftLoot('synota/t2_botania_armor', T2_STAGE, T2_DESC, [
+  'botania:manasteel_helmet',
+  'botania:manasteel_chestplate',
+  'botania:manasteel_leggings',
+  'botania:manasteel_boots',
+  'botania:terrasteel_helmet',
+  'botania:terrasteel_chestplate',
+  'botania:terrasteel_leggings',
+  'botania:terrasteel_boots',
+])

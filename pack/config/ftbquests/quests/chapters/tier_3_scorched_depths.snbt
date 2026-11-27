@@ -1,0 +1,1239 @@
+{
+	id: "4E71B9D26C85A0F3"
+	group: "55F94CFF4AAC95E3"
+	order_index: 3
+	filename: "tier_3_scorched_depths"
+	title: "Tier 3: Scorched Depths"
+	icon: "cataclysm:monstrous_eye"
+	default_quest_shape: "rsquare"
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "22EA2ED65F9DF1F5"
+			title: "Enter Tier 3: Scorched Depths"
+			subtitle: "The Sealed Incendium Nether Portal Opens!"
+			x: 0.0d
+			y: 0.0d
+			shape: "hexagon"
+			size: 1.30d
+			icon: "synota:sun_spirit_trophy"
+			description: [
+				"The Sun Spirit has fallen! The Sealed Nether Portal (overhauled by Incendium) is open, and Netherite, Cobalt, Iesnium, Soulstone \\& Arcane Crystal veins are now revealed!",
+				"",
+				"Choose your play-by-play lanes:",
+				"• Top Lane — Tech III: Refined Storage digital networks, Ender IO conduits \\& alloys, Industrial Foregoing plastic/pink slime, plus optional LaserIO, HNN \\& Productive Bees!",
+				"• Bottom Lane — Magic III: Occultism Third Eye \\& Dimensional Storage, Malum Spirits, Botania Alfheim \\& Forbidden Arcanus!",
+				"• Center Spine — Incendium Nether, Tinkers' Scorched Foundry, My Nether's Delight, Enigmatic Legacy \\& the Cataclysm Nether Lord Gate (requires Boss Trophy + Tech III OR Magic III Proof!)"
+			]
+			tasks: [
+				{
+					id: "301960A3E9AAFD0E"
+					type: "gamestage"
+					stage: "tier_3_scorched_depths"
+					title: "Unlock Tier 3: Scorched Depths"
+					icon: "synota:sun_spirit_trophy"
+				}
+			]
+			rewards: [
+				{
+					id: "39DC105AF492525F"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+				}
+				{
+					id: "2D8D253E4302FB19"
+					type: "item"
+					item: "mynethersdelight:fried_hoglin_chop"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "3771460B758D6122"
+			title: "Tech III Step 1: Refined Storage Core"
+			subtitle: "Build your digital storage brain (Controller + Disk Drive)"
+			x: 2.0d
+			y: -3.4d
+			shape: "rsquare"
+			icon: "refinedstorage:controller"
+			dependencies: ["22EA2ED65F9DF1F5"]
+			description: [
+				"Play-by-Play Refined Storage Startup (Requires Personal Tech II Mastery):",
+				"1. Craft Quartz Enriched Iron (3 Iron + 1 Nether Quartz) and smelt Nether Quartz into Silicon.",
+				"2. Craft Processor Bindings + Iron/Gold/Diamond + Silicon, then smelt them into Basic, Improved \\& Advanced Processors.",
+				"3. Craft a Controller \\& Disk Drive, place them touching, and wire RF power (Thermal Dynamo / Fluxducts / Ender IO Conduits) into the Controller until it lights up!"
+			]
+			tasks: [
+				{
+					id: "321CB8866669D7F1"
+					type: "gamestage"
+					stage: "tech_t2_industrial"
+					title: "Requires Personal Tech II: Thermal"
+					icon: "synota:tech_proof_t2"
+				}
+				{
+					id: "2D72D8C5C151469D"
+					type: "item"
+					item: "refinedstorage:quartz_enriched_iron"
+					count: 8L
+				}
+				{
+					id: "5490CC59B8F82367"
+					type: "item"
+					item: "refinedstorage:controller"
+				}
+				{
+					id: "3415728FF422DED2"
+					type: "item"
+					item: "refinedstorage:disk_drive"
+				}
+			]
+			rewards: [
+				{
+					id: "1DDC5EC4D2FB9E2C"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2
+				}
+				{
+					id: "308350C311645DD9"
+					type: "xp"
+					xp: 250
+				}
+			]
+		}
+		{
+			id: "2D474617EE6C8F4E"
+			title: "Tech III Step 2: Storage Disks \\& Crafting Grid"
+			subtitle: "Search, craft \\& unify your entire base storage!"
+			x: 4.5d
+			y: -3.4d
+			shape: "rsquare"
+			icon: "refinedstorage:crafting_grid"
+			dependencies: ["3771460B758D6122"]
+			description: [
+				"Play-by-Play Using Your Digital Network:",
+				"1. Craft a 4k Storage Disk (upgradeable to 16k/64k or ExtraStorage 256k-16M disks!) and drop it into your Disk Drive.",
+				"2. Attach a Crafting Grid directly to the Controller (or via RS Cables) to search every item \\& shift-click JEI recipes straight out of storage!",
+				"3. Pro Tip: Point an External Storage cable at your Tier 1 Sophisticated Storage Controller to fold your entire chest wall into Refined Storage instantly! Later, craft a Wireless Crafting Grid + Infinity Card!"
+			]
+			tasks: [
+				{
+					id: "53553EF5A56AE003"
+					type: "item"
+					item: "refinedstorage:4k_storage_disk"
+				}
+				{
+					id: "0E308FC98EB789D8"
+					type: "item"
+					item: "refinedstorage:crafting_grid"
+				}
+				{
+					id: "5D0CCA384CD0FACB"
+					type: "item"
+					item: "refinedstorage:external_storage"
+				}
+			]
+			rewards: [
+				{
+					id: "77E7508512FB8AC7"
+					type: "item"
+					item: "refinedstorage:cable"
+					count: 8
+				}
+				{
+					id: "304090F9980E7DC3"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2
+				}
+				{
+					id: "608A27B06C5B5798"
+					type: "xp"
+					xp: 250
+				}
+			]
+		}
+		{
+			id: "09BFBF21908F56A2"
+			title: "Tech III Step 3: Ender IO Alloys \\& Conduits"
+			subtitle: "Forge Dark Steel \\& stack Item/Fluid/RF/RS Conduits in 1 block!"
+			x: 7.0d
+			y: -3.4d
+			shape: "rsquare"
+			icon: "enderio:alloy_smelter"
+			dependencies: ["2D474617EE6C8F4E"]
+			description: [
+				"Play-by-Play Ender IO Setup:",
+				"1. Light Bedrock on fire with Flint \\& Steel to collect Grains of Infinity, then craft Void Chassis, Basic Capacitors, a SAG Mill \\& an Alloy Smelter!",
+				"2. Slot a Capacitor into every Ender IO machine (without a Capacitor, machines won't run!). Upgrade to Double-Layer \\& Octadic Capacitors for blazing speed!",
+				"3. Smelt Dark Steel (Iron + Coal + Obsidian) \\& Vibrant Alloy, and craft Item, Energy, Fluid \\& Refined Storage Conduits—multiple conduit types share the EXACT SAME block space!"
+			]
+			tasks: [
+				{
+					id: "038A0D93BC565081"
+					type: "item"
+					item: "enderio:alloy_smelter"
+				}
+				{
+					id: "7291755DFA2AB228"
+					type: "item"
+					item: "enderio:sag_mill"
+				}
+				{
+					id: "6ED5570A0FBEF934"
+					type: "item"
+					item: "enderio:dark_steel_ingot"
+					count: 4L
+				}
+				{
+					id: "5A493F020A38287F"
+					type: "item"
+					item: "enderio:item_conduit"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "4562383308C55CC4"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "704BA26682235077"
+					type: "xp"
+					xp: 300
+				}
+			]
+		}
+		{
+			id: "784F637C093F90DE"
+			title: "Tech III Step 4: Industrial Foregoing Plastic"
+			subtitle: "Extract Latex from logs -> Plastic -> Dissolution Chamber \\& Pink Slime"
+			x: 9.5d
+			y: -3.4d
+			shape: "rsquare"
+			icon: "industrialforegoing:dissolution_chamber"
+			dependencies: ["09BFBF21908F56A2"]
+			description: [
+				"Play-by-Play Industrial Foregoing Plastic Chain:",
+				"1. Place a Fluid Extractor directly facing an Acacia (highest yield!) or Oak Log—no power required! It slowly harvests Latex into its tank.",
+				"2. Pipe Latex + Water + RF power into a Latex Processing Unit to form Tiny/Dry Rubber, then smelt Dry Rubber into Plastic! (Thermal Rubber also smelts into Plastic!)",
+				"3. Craft a Dissolution Chamber (combines fluids + items for Simple/Advanced Machine Frames) and run a Mob Slaughter Factory on livestock/mobs to collect Pink Slime!"
+			]
+			tasks: [
+				{
+					id: "53899809E75F7C0A"
+					type: "item"
+					item: "industrialforegoing:fluid_extractor"
+				}
+				{
+					id: "2A57354483FB2EEC"
+					type: "item"
+					item: "industrialforegoing:latex_processing_unit"
+				}
+				{
+					id: "4574001533DFC067"
+					type: "item"
+					item: "industrialforegoing:plastic"
+					count: 8L
+				}
+				{
+					id: "53EF94B3C9A5B7E9"
+					type: "item"
+					item: "industrialforegoing:dissolution_chamber"
+				}
+			]
+			rewards: [
+				{
+					id: "16AFDF34E6E56C45"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 4
+				}
+				{
+					id: "2E2671A334505E14"
+					type: "xp"
+					xp: 350
+				}
+			]
+		}
+		{
+			id: "12CB05D0F6AF59AD"
+			title: "Tech III Mastery: Logistics Core Seal"
+			subtitle: "Assemble the Logistics Core Seal -> Unlock Tech III!"
+			x: 12.0d
+			y: -3.4d
+			shape: "diamond"
+			size: 1.25d
+			icon: "synota:tech_proof_t3"
+			dependencies: ["784F637C093F90DE"]
+			description: [
+				"Unite Refined Storage Advanced Processors, Ender IO Dark Steel \\& Vibrant Alloy, and Industrial Foregoing Plastic \\& Pink Slime into your Tech III Mastery Proof!",
+				"",
+				"Claiming this unlocks personal stage Tech III: Conduits \\& Digital Storage—qualifying you to unseal The End (with a Nether Lord Trophy) and opening Tier 4 Mekanism!"
+			]
+			tasks: [
+				{
+					id: "0E5E13DA0E01567E"
+					type: "item"
+					item: "synota:tech_proof_t3"
+				}
+			]
+			rewards: [
+				{
+					id: "21C8D618B8747187"
+					type: "gamestage"
+					stage: "tech_t3_logistics"
+				}
+				{
+					id: "6E514B0011C5ED5B"
+					type: "command"
+					title: "Personal Stage: Tech III Logistics"
+					icon: "synota:tech_proof_t3"
+					command: "/astages add @p tech_t3_logistics"
+					elevate_perms: true
+					silent: true
+				}
+				{
+					id: "22FF1D361C8A57DA"
+					type: "item"
+					item: "synota:skill_tome_major"
+				}
+				{
+					id: "6B6AD090527D65D9"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 5
+				}
+			]
+		}
+		{
+			id: "14FA45ADD6E7D386"
+			title: "LaserIO Wireless Routing (Optional)"
+			subtitle: "Move items, fluids \\& RF wirelessly across up to 8 blocks"
+			x: 2.0d
+			y: -5.4d
+			shape: "rsquare"
+			optional: true
+			icon: "laserio:laser_node"
+			dependencies: ["3771460B758D6122"]
+			description: [
+				"Play-by-Play LaserIO:",
+				"1. Place Laser Nodes next to machines or chests, then connect them wirelessly (up to 8 blocks!) by right-clicking one Node then another with your Laser Wrench.",
+				"2. Open any Node face and insert Item, Fluid, Energy, or Redstone Cards—set Extract/Insert modes, color channels \\& Overclockers for ultra-clean, zero-clutter automation!"
+			]
+			tasks: [
+				{
+					id: "05DC550D92EA0112"
+					type: "item"
+					item: "laserio:laser_wrench"
+				}
+				{
+					id: "26AADBA10D71504F"
+					type: "item"
+					item: "laserio:laser_node"
+					count: 2L
+				}
+				{
+					id: "4FDA36EDCFD1D45E"
+					type: "item"
+					item: "laserio:card_item"
+				}
+			]
+			rewards: [
+				{
+					id: "2686E5F80221D2B9"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2
+				}
+				{
+					id: "52B351F28C08624F"
+					type: "xp"
+					xp: 200
+				}
+			]
+		}
+		{
+			id: "04F5DC22B0BB420A"
+			title: "Ender IO Powered Spawners (Optional)"
+			subtitle: "Trap any non-boss mob in a Soul Vial \\& automate spawning"
+			x: 4.5d
+			y: -5.4d
+			shape: "rsquare"
+			optional: true
+			icon: "enderio:powered_spawner"
+			dependencies: ["09BFBF21908F56A2"]
+			description: [
+				"Play-by-Play Ender IO Spawners:",
+				"1. Right-click any standard mob (Blaze, Enderman, Wither Skeleton, etc.—bosses are protected!) with an Empty Soul Vial to capture its soul.",
+				"2. Combine your filled Soul Vial + a Broken Spawner (from dungeons) inside a Soul Binder.",
+				"3. Combine the bound Broken Spawner with a Powered Spawner in an Anvil, supply RF + a Capacitor, and farm drops on demand!"
+			]
+			tasks: [
+				{
+					id: "035ED71BA9592FE6"
+					type: "item"
+					item: "enderio:empty_soul_vial"
+				}
+				{
+					id: "15BB76EB2EAAF861"
+					type: "item"
+					item: "enderio:soul_binder"
+				}
+				{
+					id: "68443F8388784601"
+					type: "item"
+					item: "enderio:powered_spawner"
+				}
+			]
+			rewards: [
+				{
+					id: "169BBC36A915E3CC"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "1B5463C7556B4C51"
+					type: "xp"
+					xp: 250
+				}
+			]
+		}
+		{
+			id: "58B43386F654C005"
+			title: "Hostile Neural Networks (Optional)"
+			subtitle: "Lag-free simulated mob loot (Blaze Rods, Pearls \\& Nether Stars!)"
+			x: 7.0d
+			y: -5.4d
+			shape: "rsquare"
+			optional: true
+			icon: "hostilenetworks:sim_chamber"
+			dependencies: ["09BFBF21908F56A2"]
+			description: [
+				"Play-by-Play Hostile Neural Networks:",
+				"1. Craft a Blank Data Model, right-click a mob to attune it, and place the Data Model inside your Deep Learner.",
+				"2. Kill 6 of that mob while carrying the Deep Learner to raise the model to Basic tier.",
+				"3. Insert the Basic Data Model + Prediction Matrices into a powered Simulation Chamber -> pipe Mob Predictions into a Loot Fabricator to print Ender Pearls, Blaze Rods, Ghast Tears \\& more with zero entity lag!"
+			]
+			tasks: [
+				{
+					id: "2789B15A986C4D99"
+					type: "item"
+					item: "hostilenetworks:deep_learner"
+				}
+				{
+					id: "055A268F64D4DFC3"
+					type: "item"
+					item: "hostilenetworks:sim_chamber"
+				}
+				{
+					id: "35AE12C9A726FD98"
+					type: "item"
+					item: "hostilenetworks:loot_fabricator"
+				}
+			]
+			rewards: [
+				{
+					id: "58351AAFE0AF20CE"
+					type: "item"
+					item: "hostilenetworks:prediction_matrix"
+					count: 16
+				}
+				{
+					id: "1F8050D12899730F"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+			]
+		}
+		{
+			id: "0EC0E4B75DB474F4"
+			title: "Productive Bees: Simulated Hives (Optional)"
+			subtitle: "Farm metals \\& honey with zero-lag Simulator Upgrades!"
+			x: 9.5d
+			y: -5.4d
+			shape: "rsquare"
+			optional: true
+			icon: "productivebees:advanced_oak_beehive"
+			dependencies: ["784F637C093F90DE"]
+			description: [
+				"Play-by-Play Lag-Free Productive Bees:",
+				"1. Place an Advanced Beehive (with an Expansion Box on top for 5 bee slots!) and place each bee's feeding block directly in front of the hive entrance.",
+				"2. IMPORTANT Co-op QoL: Craft a Simulator Upgrade (custom easy recipe!) \\& slot it into the hive—bees stay safely inside while producing Combs with ZERO lag!",
+				"3. Pipe Honeycomb Blocks into a Centrifuge (or Powered Centrifuge) to spin out Honey \\& raw metals!"
+			]
+			tasks: [
+				{
+					id: "79AE1A6678D30A8A"
+					type: "item"
+					item: "productivebees:advanced_oak_beehive"
+				}
+				{
+					id: "1C6B1689A86B090A"
+					type: "item"
+					item: "productivebees:centrifuge"
+				}
+				{
+					id: "246B39554583CDE4"
+					type: "item"
+					item: "productivebees:upgrade_simulator"
+				}
+			]
+			rewards: [
+				{
+					id: "30D72B073217054F"
+					type: "item"
+					item: "productivebees:honey_treat"
+					count: 4
+				}
+				{
+					id: "45D5829C5E1D644A"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+			]
+		}
+		{
+			id: "09A64C3CFF5FDD28"
+			title: "IF Mob Crusher \\& Ore Laser (Optional)"
+			subtitle: "Instant AoE farming \\& void-mined ores via Colored Lenses"
+			x: 12.0d
+			y: -5.4d
+			shape: "rsquare"
+			optional: true
+			icon: "industrialforegoing:ore_laser_base"
+			dependencies: ["784F637C093F90DE"]
+			description: [
+				"Play-by-Play Late Tier 3 Industrial Foregoing:",
+				"1. Mob Crusher: Power it to instantly slay mobs in front of it, collecting items \\& Essence (for Enchantment Factory/Applicator!).",
+				"2. Ore Laser Base + Laser Drills: Place up to 4 powered Laser Drills facing an Ore Laser Base (within 2 blocks), insert Colored Laser Lenses (check JEI!), and mine infinite ores from thin air!"
+			]
+			tasks: [
+				{
+					id: "029457EAD616FB00"
+					type: "item"
+					item: "industrialforegoing:mob_crusher"
+				}
+				{
+					id: "05F997F9D1F7BF79"
+					type: "item"
+					item: "industrialforegoing:ore_laser_base"
+				}
+				{
+					id: "245783F4205A14B0"
+					type: "item"
+					item: "industrialforegoing:laser_drill"
+				}
+			]
+			rewards: [
+				{
+					id: "4A3A7226B78845F6"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 4
+				}
+				{
+					id: "7F576DEBC9C400AA"
+					type: "xp"
+					xp: 300
+				}
+			]
+		}
+		{
+			id: "3464C13E8F446999"
+			title: "Magic III Step 1: Occultism \\& Spiritfire"
+			subtitle: "Awaken your Third Eye \\& draw your first Pentacle"
+			x: 2.0d
+			y: 3.4d
+			shape: "rsquare"
+			icon: "occultism:dictionary_of_spirits"
+			dependencies: ["22EA2ED65F9DF1F5"]
+			description: [
+				"Play-by-Play Occultism Startup (Requires Personal Magic II Mastery):",
+				"1. Break tall grass for Demon's Dream Seeds, grow them, and eat Demon's Dream Fruit to gain Third Eye vision (reveals hidden Otherstone \\& Otherworld Trees!).",
+				"2. Toss 1 Demon's Dream Fruit on the ground \\& light it with Flint \\& Steel to ignite purple Spiritfire—throw Andesite in for Otherstone, Oak Saplings for Otherworld Saplings, and bake White Chalk!",
+				"3. Open your Dictionary of Spirits \\& click the Eye icon on any Pentacle to project a step-by-step chalk hologram right onto the floor!"
+			]
+			tasks: [
+				{
+					id: "6F1AB0EEBF456FF0"
+					type: "gamestage"
+					stage: "magic_t2_botanical"
+					title: "Requires Personal Magic II: Botanical"
+					icon: "synota:magic_proof_t2"
+				}
+				{
+					id: "55024555A9ED98D7"
+					type: "item"
+					item: "occultism:dictionary_of_spirits"
+				}
+				{
+					id: "32C69D0C04B44FA5"
+					type: "item"
+					item: "occultism:chalk_white"
+				}
+				{
+					id: "39ECB09FD4599516"
+					type: "item"
+					item: "occultism:golden_sacrificial_bowl"
+				}
+			]
+			rewards: [
+				{
+					id: "4362E80D9F9A6662"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2
+				}
+				{
+					id: "73D8F61F65B06F10"
+					type: "xp"
+					xp: 250
+				}
+			]
+		}
+		{
+			id: "26142F4F2FE2DE29"
+			title: "Magic III Step 2: Dimensional Storage \\& Iesnium"
+			subtitle: "Bind a magical storage matrix \\& mine Nether Iesnium"
+			x: 4.5d
+			y: 3.4d
+			shape: "rsquare"
+			icon: "occultism:storage_controller"
+			dependencies: ["3464C13E8F446999"]
+			description: [
+				"Play-by-Play Occultism Storage \\& Iesnium:",
+				"1. Draw Aviar's Circle (from Dictionary of Spirits) with Sacrificial Bowls around a Golden Sacrificial Bowl to bind a Dimensional Storage Actuator—your huge, zero-RF magical storage \\& crafting grid!",
+				"2. Summon a Foliot Crusher (magical 2x ore doubling!) and craft Otherworld Goggles (permanent Third Eye without eating fruit!).",
+				"3. Wear Otherworld Goggles + use a Divination Rod in the Nether to reveal \\& mine Iesnium Ore!"
+			]
+			tasks: [
+				{
+					id: "65277FF470A895B0"
+					type: "item"
+					item: "occultism:storage_controller"
+				}
+				{
+					id: "2229E90BA634E565"
+					type: "item"
+					item: "occultism:otherworld_goggles"
+				}
+				{
+					id: "1C849A969881C4F5"
+					type: "item"
+					item: "occultism:iesnium_ingot"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "0C70E427FABE5A51"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "74B0A922D42A1D7C"
+					type: "xp"
+					xp: 300
+				}
+			]
+		}
+		{
+			id: "138C35E8BE2BB566"
+			title: "Magic III Step 3: Malum Spirits \\& Soul Steel"
+			subtitle: "Reap Spirits with a Scythe \\& master Spirit Infusion"
+			x: 7.0d
+			y: 3.4d
+			shape: "rsquare"
+			icon: "malum:spirit_altar"
+			dependencies: ["26142F4F2FE2DE29"]
+			description: [
+				"Play-by-Play Malum Spirit Infusion:",
+				"1. Mine newly revealed Soulstone underground \\& craft an Encyclopedia Arcana (your full Malum guidebook!) and a Crude Scythe.",
+				"2. Slay mobs using your Scythe to reap floating elemental Spirits (Sacred from animals, Wicked from hostiles, Arcane from all mobs, Infernal from Nether mobs, etc.)!",
+				"3. Place a Spirit Altar surrounded by Item Pedestals—place a base item on the Altar, ingredients on Pedestals, and Spirits in the Altar's side slots to forge Soul Stained Steel!"
+			]
+			tasks: [
+				{
+					id: "44FC78CF79D195B7"
+					type: "item"
+					item: "malum:encyclopedia_arcana"
+				}
+				{
+					id: "6283366BB63D5763"
+					type: "item"
+					item: "malum:crude_scythe"
+				}
+				{
+					id: "783E2244A709F2AD"
+					type: "item"
+					item: "malum:spirit_altar"
+				}
+				{
+					id: "06820BFF0F776043"
+					type: "item"
+					item: "malum:soul_stained_steel_ingot"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "2DC402311335A8D3"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "2B11C6578F8D543C"
+					type: "xp"
+					xp: 300
+				}
+			]
+		}
+		{
+			id: "187CE41E3607B771"
+			title: "Magic III Step 4: Alfheim \\& Forbidden Arcana"
+			subtitle: "Open the Elven Gateway \\& gather Arcane Crystals"
+			x: 9.5d
+			y: 3.4d
+			shape: "rsquare"
+			icon: "botania:alfheim_portal"
+			dependencies: ["138C35E8BE2BB566"]
+			description: [
+				"Play-by-Play Elven Trade \\& Forbidden Arcana:",
+				"1. Build the Botania Elven Gateway (preview the 3D schematic in Lexica Botania: Elven Gateway Core + Livingwood + Glimmering Livingwood + 2 Natura Pylons over Mana Pools) \\& click with your Wand!",
+				"2. Toss your Lexica Botania through first to unlock Elven Knowledge, then toss Manasteel/Pearls/Diamonds through to trade for Elementium, Pixie Dust \\& Dragonstone!",
+				"3. Mine newly revealed Arcane Crystal Ore underground \\& craft Mundabitur Dust + Deorum Ingots to prepare your Hephaestus Forge!"
+			]
+			tasks: [
+				{
+					id: "7B09F5301225E3B9"
+					type: "item"
+					item: "botania:alfheim_portal"
+				}
+				{
+					id: "146CF44D33A1C54A"
+					type: "item"
+					item: "botania:elementium_ingot"
+					count: 4L
+				}
+				{
+					id: "71A24A5847ED261A"
+					type: "item"
+					item: "forbidden_arcanus:arcane_crystal"
+					count: 4L
+				}
+				{
+					id: "2EC560CF39E6ACC9"
+					type: "item"
+					item: "forbidden_arcanus:mundabitur_dust"
+				}
+			]
+			rewards: [
+				{
+					id: "15E37AB818582074"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 4
+				}
+				{
+					id: "410A1D48A25AEDB1"
+					type: "xp"
+					xp: 350
+				}
+			]
+		}
+		{
+			id: "53DCD418AC585422"
+			title: "Magic III Mastery: Spirit Conduit Seal"
+			subtitle: "Bind the Spirit Conduit Seal -> Unlock Magic III!"
+			x: 12.0d
+			y: 3.4d
+			shape: "diamond"
+			size: 1.25d
+			icon: "synota:magic_proof_t3"
+			dependencies: ["187CE41E3607B771"]
+			description: [
+				"Unite Occultism Iesnium, Malum Soul Stained Steel, Botania Elementium \\& Forbidden Arcanus Deorum into your personal Magic III Mastery Proof!",
+				"",
+				"Claiming this unlocks personal stage Magic III: Spirits \\& Soul Alchemy—qualifying you to unseal The End (with a Nether Lord Trophy) and opening Tier 4 Archmage Mastery!"
+			]
+			tasks: [
+				{
+					id: "7B6BE4EE95B0337B"
+					type: "item"
+					item: "synota:magic_proof_t3"
+				}
+			]
+			rewards: [
+				{
+					id: "581BFD6CA949827D"
+					type: "gamestage"
+					stage: "magic_t3_occult"
+				}
+				{
+					id: "54CCFEDA86468A28"
+					type: "command"
+					title: "Personal Stage: Magic III Occult"
+					icon: "synota:magic_proof_t3"
+					command: "/astages add @p magic_t3_occult"
+					elevate_perms: true
+					silent: true
+				}
+				{
+					id: "02B68B29270709BA"
+					type: "item"
+					item: "synota:skill_tome_major"
+				}
+				{
+					id: "47C04770AB23DEC7"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 5
+				}
+			]
+		}
+		{
+			id: "6D9A15B8B0EBA6B0"
+			title: "Occultism Mineshaft \\& Remote (Optional)"
+			subtitle: "Passively mine infinite ores \\& open storage anywhere"
+			x: 4.5d
+			y: 5.4d
+			shape: "rsquare"
+			optional: true
+			icon: "occultism:dimensional_mineshaft"
+			dependencies: ["26142F4F2FE2DE29"]
+			description: [
+				"Play-by-Play Occultism Endgame Utility:",
+				"1. Bind a Storage Accessor Remote to your Dimensional Storage Actuator to access your entire base inventory across dimensions!",
+				"2. Build a Dimensional Mineshaft \\& insert a Djinni Ore Miner Lamp (enchant it with Unbreaking/Mending!) to passively pull rare ores straight from the spirit realm!"
+			]
+			tasks: [
+				{
+					id: "49CACA34FDAAE7FC"
+					type: "item"
+					item: "occultism:dimensional_mineshaft"
+				}
+				{
+					id: "03A092BA2AE8A269"
+					type: "item"
+					item: "occultism:storage_remote"
+				}
+			]
+			rewards: [
+				{
+					id: "411399DEE88AD250"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "72ECE0A8CA4A34B3"
+					type: "xp"
+					xp: 250
+				}
+			]
+		}
+		{
+			id: "3C74F43479B84BDB"
+			title: "Malum Spirit Crucible \\& Runes (Optional)"
+			subtitle: "Transmute ores via Spirit Alchemy \\& carve Runic trinkets"
+			x: 7.0d
+			y: 5.4d
+			shape: "rsquare"
+			optional: true
+			icon: "malum:spirit_crucible"
+			dependencies: ["138C35E8BE2BB566"]
+			description: [
+				"Expand your Malum sanctuary with a Spirit Crucible (transmutes raw ores \\& materials using stored Spirits!) and a Runic Workbench (crafts protective \\& combat-enhancing Runic Curios!)."
+			]
+			tasks: [
+				{
+					id: "4D349F78470CD54D"
+					type: "item"
+					item: "malum:spirit_crucible"
+				}
+				{
+					id: "101CBDAD5FF4018B"
+					type: "item"
+					item: "malum:runic_workbench"
+				}
+			]
+			rewards: [
+				{
+					id: "31FC4072E815CDAE"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "0BFDF032E218F342"
+					type: "xp"
+					xp: 250
+				}
+			]
+		}
+		{
+			id: "4AB2A2EEB8774246"
+			title: "Hephaestus Forge \\& Flight Orb (Optional)"
+			subtitle: "Assemble the Hephaestus ritual circle \\& earn temporary flight"
+			x: 9.5d
+			y: 5.4d
+			shape: "rsquare"
+			optional: true
+			icon: "forbidden_arcanus:hephaestus_forge"
+			dependencies: ["187CE41E3607B771"]
+			description: [
+				"Play-by-Play Forbidden \\& Arcanus Rituals:",
+				"1. Build the 9x9 Polished Darkstone + Chiseled Arcane Darkstone multiblock floor, place a Smithing Table in the center, and right-click it with Mundabitur Dust to transform it into a Hephaestus Forge!",
+				"2. Surround it with Darkstone Pedestals \\& feed Aureal, Souls, Blood \\& XP to forge magical relics (including an Orb of Temporary Flight—and Tier 4 Eternal Stella later!)."
+			]
+			tasks: [
+				{
+					id: "004EFF7EF22CC7BB"
+					type: "item"
+					item: "forbidden_arcanus:hephaestus_forge"
+				}
+				{
+					id: "0CCA29DF608A2836"
+					type: "item"
+					item: "forbidden_arcanus:orb_of_temporary_flight"
+				}
+			]
+			rewards: [
+				{
+					id: "358933F341C9A581"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 4
+				}
+				{
+					id: "13EB7A31B61D420D"
+					type: "xp"
+					xp: 300
+				}
+			]
+		}
+		{
+			id: "29A3491DA848A472"
+			title: "Breach the Scorched Depths"
+			subtitle: "Enter the Incendium Nether \\& harvest Netherite + Cobalt"
+			x: 2.5d
+			y: 0.0d
+			shape: "rsquare"
+			icon: "minecraft:netherite_scrap"
+			dependencies: ["22EA2ED65F9DF1F5"]
+			description: [
+				"Step through your unsealed Nether Portal into the overhauled Incendium Nether!",
+				"",
+				"First Priorities:",
+				"1. Mine Ancient Debris (smelt into Netherite Scrap) and Tinkers' Cobalt Ore!",
+				"2. Explore Incendium's dramatic biomes \\& fortresses—and remember your Netherite weapons, armor \\& Epic Fight arsenal are now unlocked!"
+			]
+			tasks: [
+				{
+					id: "66ADD5FD8952AB73"
+					type: "dimension"
+					dimension: "minecraft:the_nether"
+					title: "Enter The Nether (Incendium)"
+					icon: "minecraft:netherrack"
+				}
+				{
+					id: "06D3358EB1AB7107"
+					type: "item"
+					item: "minecraft:netherite_scrap"
+					count: 4L
+				}
+				{
+					id: "311A571FC7DC4E47"
+					type: "item"
+					item: "tconstruct:cobalt_ingot"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "14CB059E9B60FD7E"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2
+				}
+				{
+					id: "28F737103673A5AD"
+					type: "xp"
+					xp: 300
+				}
+			]
+		}
+		{
+			id: "33CFBBFA788E31D3"
+			title: "Scorched Foundry \\& Boss Trackers"
+			subtitle: "Forge Manyullyn \\& prepare Cataclysm Eyes for the Nether Lords"
+			x: 5.5d
+			y: 0.0d
+			shape: "rsquare"
+			icon: "tconstruct:foundry_controller"
+			dependencies: ["29A3491DA848A472"]
+			description: [
+				"Play-by-Play Tinkers' Scorched Foundry \\& Cataclysm Hunting:",
+				"1. Craft a Scorched Foundry (using Nether Grout / Scorched Bricks—remember Foundries require corners \\& give bonus metal byproducts, but NEVER alloy!).",
+				"2. Pair it with a Scorched Alloyer (flanked by molten metal tanks) to alloy Molten Cobalt + Molten Debris into legendary Manyullyn!",
+				"3. Craft or buy an Eye of Monstrous (6G in Market) to track the Netherite Monstrosity AND/OR an Eye of Flame (6G) to track Ignis!"
+			]
+			tasks: [
+				{
+					id: "494E2438B9470FB8"
+					type: "item"
+					item: "tconstruct:foundry_controller"
+				}
+				{
+					id: "1FA8C1B6B082B2C1"
+					type: "item"
+					item: "tconstruct:scorched_alloyer"
+				}
+			]
+			rewards: [
+				{
+					id: "1256196537550662"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "164F77464FAF3157"
+					type: "xp"
+					xp: 350
+				}
+			]
+		}
+		{
+			id: "6DBBC79DD8A5F0E6"
+			title: "My Nether's Delight Kitchen (Optional)"
+			subtitle: "Sizzle spicy Nether feasts on a Nether Stove"
+			x: 5.5d
+			y: -1.6d
+			shape: "rsquare"
+			optional: true
+			icon: "mynethersdelight:crimson_stroganoff"
+			dependencies: ["29A3491DA848A472"]
+			description: [
+				"Craft a Nether Stove and cook hearty Nether feasts like Crimson Stroganoff, Fried Hoglin Chop, Chilidog \\& Cold Striderloaf—all boost Spice of Life buffs \\& sell for top Silver/Gold in the Shipping Bin!"
+			]
+			tasks: [
+				{
+					id: "63093C9F38FDAB54"
+					type: "item"
+					item: "mynethersdelight:nether_stove"
+				}
+				{
+					id: "052AAAFBBAA7E8CD"
+					type: "item"
+					item: "mynethersdelight:crimson_stroganoff"
+				}
+			]
+			rewards: [
+				{
+					id: "010BFEF94E61E8EB"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2
+				}
+				{
+					id: "1A95ED5CDACC0B18"
+					type: "xp"
+					xp: 200
+				}
+			]
+		}
+		{
+			id: "561517EF8574B844"
+			title: "Enigmatic Legacy Curios (Optional)"
+			subtitle: "Read The Acknowledgment \\& explore opt-in Curios"
+			x: 5.5d
+			y: 1.6d
+			shape: "rsquare"
+			optional: true
+			icon: "enigmaticlegacy:the_acknowledgment"
+			dependencies: ["29A3491DA848A472"]
+			description: [
+				"Play-by-Play Curated Enigmatic Legacy:",
+				"1. Craft The Acknowledgment (Book + Gold Nugget + Ender Pearl) to browse every curated Tier 3 accessory: Magnet/Ender Rings, Mining/Monster/Berserk Charms, XP Scroll \\& Elemental Relics!",
+				"2. Hardcore Opt-In: Ready for brutal stakes? You can craft the Ring of the Seven Curses (never forced on Day 1!) to accept 7 permanent curses in exchange for exclusive cursed loot \\& powers!"
+			]
+			tasks: [
+				{
+					id: "15541809D769ACCC"
+					type: "item"
+					item: "enigmaticlegacy:the_acknowledgment"
+				}
+			]
+			rewards: [
+				{
+					id: "2AF736CC73F19631"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2
+				}
+				{
+					id: "0616F9394B1EE15E"
+					type: "xp"
+					xp: 200
+				}
+			]
+		}
+		{
+			id: "2C7D788484603E54"
+			title: "Bonus: Slay BOTH Nether Lords (Optional)"
+			subtitle: "Defeat BOTH Netherite Monstrosity \\& Ignis for Grand Mastery!"
+			x: 8.5d
+			y: 1.6d
+			shape: "rsquare"
+			optional: true
+			icon: "cataclysm:flame_eye"
+			dependencies: ["33CFBBFA788E31D3"]
+			description: [
+				"Only ONE Nether Lord is needed to unlock Tier 4—but parties bold enough to conquer BOTH the Netherite Monstrosity AND Ignis earn a huge Guild Mastery payout!"
+			]
+			tasks: [
+				{
+					id: "33E86EA76FEE8D2D"
+					type: "kill"
+					entity: "cataclysm:netherite_monstrosity"
+					value: 1L
+					title: "Slay Netherite Monstrosity"
+					icon: "cataclysm:monstrous_eye"
+				}
+				{
+					id: "4415828E9D94C10C"
+					type: "kill"
+					entity: "cataclysm:ignis"
+					value: 1L
+					title: "Slay Ignis"
+					icon: "cataclysm:flame_eye"
+				}
+			]
+			rewards: [
+				{
+					id: "4EADD005849BEE55"
+					type: "item"
+					item: "synota:skill_tome_major"
+				}
+				{
+					id: "0ED35017C007F7B3"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 10
+				}
+			]
+		}
+		{
+			id: "032A7C8DDEABA649"
+			title: "Tier 3 Branch Mastery Verified"
+			subtitle: "Complete Tech III Mastery OR Magic III Mastery"
+			x: 10.2d
+			y: 0.0d
+			shape: "diamond"
+			size: 1.00d
+			icon: "synota:convergence_catalyst"
+			dependencies: ["12CB05D0F6AF59AD", "53DCD418AC585422"]
+			min_required_dependencies: 1
+			description: [
+				"Option A Dual-Lane Gate: Complete EITHER Tech III Mastery (Logistics Core Seal) OR Magic III Mastery (Spirit Conduit Seal) to unlock the Tier 3 Boss Gate!",
+				"",
+				"In co-op, whichever specialist unlocks this and submits the Nether Lord Trophy unseals Tier 4: Void \\& Mastery (The End!) for the entire FTB Team!"
+			]
+			tasks: [
+				{
+					id: "480B8D65226AB32C"
+					type: "checkmark"
+					title: "Confirm Tech III OR Magic III Mastery Unlocked"
+				}
+			]
+			rewards: [
+				{
+					id: "20E9EF23C450409B"
+					type: "xp"
+					xp: 50
+				}
+			]
+		}
+		{
+			id: "58D416B15F1DA3AF"
+			title: "Tier 3 Boss Gate: Nether Lord"
+			subtitle: "Submit Nether Lord Trophy + T3 Proof -> Unseal The End!"
+			x: 13.0d
+			y: 0.0d
+			shape: "octagon"
+			size: 1.60d
+			icon: "synota:nether_lord_trophy"
+			dependencies: ["33CFBBFA788E31D3", "032A7C8DDEABA649"]
+			description: [
+				"Track \\& defeat EITHER Tier 3 Cataclysm Nether Lord:",
+				"• Netherite Monstrosity (Soul Blacksmith — follow Eye of Monstrous): Watch for massive lava shockwaves \\& magma slams; dodge wide \\& punish recovery!",
+				"• Ignis (Burning Arena — follow Eye of Flame, then right-click the Altar of Fire with Burning Ashes!): Parry/dodge his flame sweeps \\& break through his shield phase!",
+				"",
+				"Each Nether Lord drops a Soulbound Nether Lord Trophy, 5 Gold \\& a signature Tier 3 Combat Manual.",
+				"Submitting the Trophy here (with Tech III or Magic III mastery) unlocks Tier 4: Void \\& Mastery (unsealing the Nullscape End Portal!), 1 Grand Mastery Tome \\& 20 Gold!"
+			]
+			tasks: [
+				{
+					id: "188B409F23C57C5D"
+					type: "item"
+					item: "synota:nether_lord_trophy"
+				}
+			]
+			rewards: [
+				{
+					id: "6AD750D55F8B609C"
+					type: "gamestage"
+					stage: "boss_t3_nether_lord_slain"
+					team_reward: true
+				}
+				{
+					id: "257811A9E50B2B3C"
+					type: "gamestage"
+					stage: "tier_4_void_mastery"
+					team_reward: true
+				}
+				{
+					id: "7C69B2B3FC8576F8"
+					type: "command"
+					title: "Record Tier 3 Boss Kill"
+					icon: "synota:nether_lord_trophy"
+					command: "/astages add @p boss_t3_nether_lord_slain"
+					elevate_perms: true
+					silent: true
+					team_reward: true
+				}
+				{
+					id: "140458BA3FBE6097"
+					type: "command"
+					title: "Unlock Tier 4: Void \\& Mastery"
+					icon: "minecraft:ender_eye"
+					command: "/astages add @p tier_4_void_mastery"
+					elevate_perms: true
+					silent: true
+					team_reward: true
+				}
+				{
+					id: "258C0D11036B3024"
+					type: "item"
+					item: "synota:skill_tome_major"
+				}
+				{
+					id: "3123656C455DDE96"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 20
+				}
+			]
+		}
+	]
+}

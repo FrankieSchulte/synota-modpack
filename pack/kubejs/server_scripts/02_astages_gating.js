@@ -118,6 +118,10 @@ synotaRestrictItemsSoftLoot('synota/t1_iron_tools', T1, T1_LABEL, [
   'epicfight:iron_tachi',
   'epicfight:iron_longsword',
   'epicfight:iron_dagger',
+  'wom:iron_greataxe',
+  'wom:iron_staff',
+  'wom:golden_greataxe',
+  'wom:golden_staff',
 ])
 
 synotaRestrictArmorSoftLoot('synota/t1_iron_armor', T1, T1_LABEL, [
@@ -125,6 +129,10 @@ synotaRestrictArmorSoftLoot('synota/t1_iron_armor', T1, T1_LABEL, [
   'minecraft:iron_chestplate',
   'minecraft:iron_leggings',
   'minecraft:iron_boots',
+  'wom:golden_chrono',
+  'wom:golden_kit',
+  'wom:golden_mokassin',
+  'wom:golden_monocle',
 ])
 
 synotaRestrictItemsSoftLoot('synota/t1_stations', T1, T1_LABEL, [
