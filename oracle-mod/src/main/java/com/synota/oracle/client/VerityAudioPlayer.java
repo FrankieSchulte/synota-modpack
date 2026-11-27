@@ -14,15 +14,20 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * Pure Java 17 client-side voice playback engine powered by {@link javax.sound.sampled.SourceDataLine}.
+ * Pure Java 17 client-side spatial voice playback engine powered by {@link javax.sound.sampled.SourceDataLine}.
  *
- * <p>Decodes compact 16 kHz µ-law packets to standard 16-bit signed LE mono PCM (universally supported
- * across macOS CoreAudio, Windows WASAPI/DirectSound, and Linux PulseAudio/PipeWire), streams in 20ms
- * slices for instant cancellation, and publishes real-time RMS speech amplitude (0..1) so Verity's
- * yellow smiley face lip-syncs naturally to every syllable.
+ * <p>Decodes compact 16 kHz µ-law packets to 16-bit signed LE stereo PCM (with automatic mono fallback),
+ * streams in 20ms (50 Hz) slices for instant cancellation, publishes real-time speech RMS amplitude (0..1)
+ * for Verity's 3D sphere squash-and-stretch &amp; lip-sync, and dynamically applies:
+ * <ul>
+ *   <li><b>3D Spatial Attenuation + Equal-Power Stereo Panning</b> when Verity floats in-world</li>
+ *   <li><b>Warm 2-Pole Low-Pass Muffling (~650 Hz)</b> when {@code verity_orb} is tucked inside your bag</li>
+ * </ul>
  */
 public final class VerityAudioPlayer {
     private static final int FRAME_MS = 20;
+    // 2-pole cascaded one-pole low-pass coefficient at 16 kHz -> warm muffled ~650 Hz bag cutoff
+    private static final float BAG_LOWPASS_ALPHA = 0.20f;
 
     private static final AtomicInteger PLAYBACK_GENERATION = new AtomicInteger(0);
     private static final AtomicBoolean PLAYING = new AtomicBoolean(false);
@@ -74,7 +79,16 @@ public final class VerityAudioPlayer {
         SourceDataLine line = null;
         try {
             short[] pcm = PcmAudioCodec.decodeUlaw(ulawBytes);
-            AudioFormat format = new AudioFormat(
+            AudioFormat stereoFmt = new AudioFormat(
+                    AudioFormat.Encoding.PCM_SIGNED,
+                    (float) sampleRate,
+                    16,
+                    2,
+                    4,
+                    (float) sampleRate,
+                    false
+            );
+            AudioFormat monoFmt = new AudioFormat(
                     AudioFormat.Encoding.PCM_SIGNED,
                     (float) sampleRate,
                     16,
@@ -83,44 +97,96 @@ public final class VerityAudioPlayer {
                     (float) sampleRate,
                     false
             );
-            DataLine.Info info = new DataLine.Info(SourceDataLine.class, format);
+
+            boolean stereo = true;
+            DataLine.Info info = new DataLine.Info(SourceDataLine.class, stereoFmt);
+            AudioFormat chosenFmt = stereoFmt;
             if (!AudioSystem.isLineSupported(info)) {
-                SynotaOracle.LOGGER.warn("[Verity Audio] No supported audio output line for {} Hz 16-bit mono PCM.", sampleRate);
-                return;
+                stereo = false;
+                chosenFmt = monoFmt;
+                info = new DataLine.Info(SourceDataLine.class, monoFmt);
+                if (!AudioSystem.isLineSupported(info)) {
+                    SynotaOracle.LOGGER.warn("[Verity Audio] No supported audio output line for {} Hz 16-bit PCM.", sampleRate);
+                    return;
+                }
             }
 
             line = (SourceDataLine) AudioSystem.getLine(info);
+            int channels = stereo ? 2 : 1;
+            int bytesPerFrame = channels * 2;
             int samplesPerFrame = Math.max(160, (sampleRate * FRAME_MS) / 1000);
-            int bufferBytes = samplesPerFrame * 2 * 4;
-            line.open(format, bufferBytes);
+            int bufferBytes = samplesPerFrame * bytesPerFrame * 4;
+            line.open(chosenFmt, bufferBytes);
             line.start();
             PLAYING.set(true);
 
-            byte[] frameBytes = new byte[samplesPerFrame * 2];
+            byte[] frameBytes = new byte[samplesPerFrame * bytesPerFrame];
             int pos = 0;
+            float lp1 = 0.0f;
+            float lp2 = 0.0f;
+            float smoothLeftGain = 1.0f;
+            float smoothRightGain = 1.0f;
+
             while (pos < pcm.length && PLAYBACK_GENERATION.get() == gen && !Thread.currentThread().isInterrupted()) {
                 int count = Math.min(samplesPerFrame, pcm.length - pos);
-                float gain = computeEffectiveGain();
+                float baseGain = computeEffectiveGain();
+                VerityClientState.SpatialAudioState sp = VerityClientState.getSpatialAudioState();
+
+                float atten = sp.distanceAtten();
+                float pan = sp.stereoPan(); // -1 (left) .. +1 (right)
+                boolean muffled = sp.muffledInBag();
+
+                // Equal-power stereo pan law (cos/sin) normalized so center pan = 1.0 on both channels
+                double angle = (pan + 1.0) * (Math.PI * 0.25);
+                float targetLeft = baseGain * atten * (float) (Math.cos(angle) * 1.41421356);
+                float targetRight = baseGain * atten * (float) (Math.sin(angle) * 1.41421356);
 
                 double sumSq = 0.0;
                 for (int i = 0; i < count; i++) {
-                    short raw = pcm[pos + i];
+                    float raw = pcm[pos + i];
                     double norm = raw / 32768.0;
                     sumSq += norm * norm;
 
-                    int scaled = Math.round(raw * gain);
-                    if (scaled > 32767) scaled = 32767;
-                    else if (scaled < -32768) scaled = -32768;
-                    frameBytes[i * 2] = (byte) (scaled & 0xFF);
-                    frameBytes[i * 2 + 1] = (byte) ((scaled >>> 8) & 0xFF);
+                    // Apply smooth 2-pole warm low-pass filter when Verity Orb is inside the player's bag
+                    float sample;
+                    if (muffled) {
+                        lp1 += BAG_LOWPASS_ALPHA * (raw - lp1);
+                        lp2 += BAG_LOWPASS_ALPHA * (lp1 - lp2);
+                        sample = lp2;
+                    } else {
+                        // Keep filter state synced so transitioning in/out of bag never pops
+                        lp1 = raw;
+                        lp2 = raw;
+                        sample = raw;
+                    }
+
+                    // Per-sample gain smoothing eliminates zipper noise while turning camera
+                    smoothLeftGain += (targetLeft - smoothLeftGain) * 0.04f;
+                    smoothRightGain += (targetRight - smoothRightGain) * 0.04f;
+
+                    if (stereo) {
+                        int leftOut = clampSample(Math.round(sample * smoothLeftGain));
+                        int rightOut = clampSample(Math.round(sample * smoothRightGain));
+                        int off = i * 4;
+                        frameBytes[off] = (byte) (leftOut & 0xFF);
+                        frameBytes[off + 1] = (byte) ((leftOut >>> 8) & 0xFF);
+                        frameBytes[off + 2] = (byte) (rightOut & 0xFF);
+                        frameBytes[off + 3] = (byte) ((rightOut >>> 8) & 0xFF);
+                    } else {
+                        float monoGain = 0.5f * (smoothLeftGain + smoothRightGain);
+                        int out = clampSample(Math.round(sample * monoGain));
+                        int off = i * 2;
+                        frameBytes[off] = (byte) (out & 0xFF);
+                        frameBytes[off + 1] = (byte) ((out >>> 8) & 0xFF);
+                    }
                 }
 
-                // Compute smooth speech envelope (boosted so normal speech hits 0.25..0.95)
+                // Publish pre-attenuation speech envelope (0..1) so Verity's 3D mouth & squash-stretch animate crisply
                 float rms = (float) Math.sqrt(sumSq / count);
                 float targetAmp = Math.min(1.0f, rms * 4.2f);
                 liveAmplitude = liveAmplitude * 0.45f + targetAmp * 0.55f;
 
-                line.write(frameBytes, 0, count * 2);
+                line.write(frameBytes, 0, count * bytesPerFrame);
                 pos += count;
             }
 
@@ -149,6 +215,12 @@ public final class VerityAudioPlayer {
                 }
             }
         }
+    }
+
+    private static int clampSample(int val) {
+        if (val > 32767) return 32767;
+        if (val < -32768) return -32768;
+        return val;
     }
 
     private static float computeEffectiveGain() {

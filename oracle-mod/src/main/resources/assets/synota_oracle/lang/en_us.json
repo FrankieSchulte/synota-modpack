@@ -1,5 +1,7 @@
 {
-  "synota_oracle.prefix": "☺ [Verity]",
+  "entity.synota_oracle.verity": "Verity",
+  "item.synota_oracle.verity_orb": "Verity Orb",
+  "synota_oracle.prefix": "[Verity]",
   "synota_oracle.thinking": "Thinking...",
   "synota_oracle.disabled": "Verity is currently disabled by server config.",
   "synota_oracle.memory_cleared": "Cleared your conversation memory with Verity."

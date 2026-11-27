@@ -1,6 +1,24 @@
 # Handoff from Agent 2 — Quests, Bosses & Gating (`feat/quests-and-gating`)
 
 > **Owner:** Agent 2 (Quests, Bosses & Gating)  
+> **Wave 6 Status:** Complete & validated (`python3 scripts/validate_pack.py` PASSED · `201` CurseForge mods + `3` local mods · `10` JS files + `19` SNBT files across `17` chapters & `4` sidebar groups · `497` quests/trades · `1,836` unique positive hex IDs · `32` JAR-verified Epic Fight/WoM skills · `100%` of item/icon IDs verified against the live JAR index · `0` `const`/`let` in KubeJS · `0` unknown IDs / duplicate restrictions / coordinate overlaps / dangling deps / unescaped `& ` / prose lint issues).
+> - **[P0] Empty-Inventory First-Join Book Sweep (`01_welcome_and_stages.js`):**
+>   - Added `SYNOTA_STARTER_SWEEP_IDS` and `synotaSweepStarterBooks(player)` scheduled at **5 ticks** and **25 ticks** on brand-new player join (`!synota_initialized`), removing auto-injected mod starter books/trinkets (`patchouli:guide_book`, `tconstruct:materials_and_you`, `ars_nouveau:worn_notebook`, `botania:lexicon`, `enigmaticlegacy:{the_acknowledgment,enigmatic_amulet,cursed_ring}`, `aether:book_of_lore`, `hexerei:book_of_shadows`), then setting `synota_starter_swept = true` so crafted books later are never touched.
+> - **[P0] Complete 100% Armor & Weapon AStages Tier Gating (Aligned with `docs/GEAR_TIER_BALANCE.md`):**
+>   - `02_astages_gating.js`: tightened `synotaRestrictItemsSoftLoot` with `.setCanAttack(false).setCanItemBeLeftClicked(false).setCanItemBeRightClicked(false).setCanBeEquipped(false)` and `synotaRestrictArmorSoftLoot` with `.setCanBeEquipped(false).setCanItemBeRightClicked(false)` (all 4 methods verified via `javap` on `astages-2.5.3-1.20.1.jar` `ABaseItemRestriction`!). Added `global._synotaGatedItems` deduplication in `synotaResolveItems`, moved `hexerei:mushroom_witch_hat` to Tier 0 per `GEAR_TIER_BALANCE.md`, and aligned `synotaClassifyTerramityTier` so Terramity T1 starter pistols/blades, T2 `basic_rifle`/`handcannon`, T3 `iridium`, and T5 `prismatic_gauntlet`/`divergency_gauntlet` match `GEAR_TIER_BALANCE.md` 1:1.
+>   - `02c_gating_tier3.js`: fixed both unknown boot item IDs (`mynethersdelight:nether_stove` → `mynethersdelight:nether_bricks_stove`, removed unregistered `bloodmagic:sentient_bow` and added `soulscythe`/`soulshovel`), and moved non-T3 WoM weapons (`hollow_longsword`, `herrscher`, `gesetz`, `solar`, `moonless`, `antitheus`, `ender_blaster`, `tormented_mind`) out of T3 so `02e_gear_tier_gating.js` gates them at their exact `GEAR_TIER_BALANCE.md` tiers.
+>   - Created **`pack/kubejs/server_scripts/02e_gear_tier_gating.js`** (`// priority: 760`, strictly `var`-only) gating all **747** verified Tier 1–5 armor & weapon IDs from `docs/GEAR_TIER_BALANCE.md` (using verified `wom:tormented_mind` for `wom:torment`), automatically deduplicated via `global._synotaGatedItems` (0 duplicates, 0 unknown ID warnings).
+> - **[P0] Replaced `side_weapons_and_armors.snbt` with Two Complete Compendium Tabs:**
+>   - Deleted legacy `pack/config/ftbquests/quests/chapters/side_weapons_and_armors.snbt`.
+>   - Created **`pack/config/ftbquests/quests/chapters/side_armors_compendium.snbt`** (*Armor Compendium*, group `3B8D4F129C60A7E5`, `order_index: 4`, **108** optional showcase entries across 6 horizontal Tier 0–5 rows, `rewards: []`, 100% JAR-verified chestplate/signature icons for instant JEI `R` lookup).
+>   - Created **`pack/config/ftbquests/quests/chapters/side_weapons_compendium.snbt`** (*Weapons Compendium*, group `3B8D4F129C60A7E5`, `order_index: 5`, **98** optional showcase entries across 6 horizontal Tier 0–5 rows, `rewards: []`, 100% JAR-verified icons covering every weapon family & signature boss weapon).
+>   - Shifted `side_boss_bestiary.snbt` to `order_index: 6` and updated `guild_handbook.snbt` sidebar guide text.
+> - **Note for Agent 6 (`feat/synota-oracle`):** Re-index `pack/config/ftbquests/quests/chapters/*.snbt` after merge to replace `side_weapons_and_armors.snbt` with `side_armors_compendium.snbt` and `side_weapons_compendium.snbt`.
+
+---
+
+## Wave 5 Historical Summary
+
 > **Wave 5 Status:** Complete & validated (`python3 scripts/validate_pack.py` PASSED · `198` CurseForge mods + `2` local mods · `9` JS files + `18` SNBT files across `16` chapters & `4` sidebar groups · `324` quests/trades · `1,489` unique positive hex IDs · `32` JAR-verified Epic Fight/WoM skills · `100%` item/icon IDs verified against all `200` installed JARs · `0` `const`/`let` in KubeJS · `0` coordinate overlaps / dangling deps / unescaped `& ` / prose lint issues).
 > - **[P0] Fixed All 3 Broken Questbook Item IDs (200-JAR Verified):**
 >   - `side_culinary_and_ranching.snbt`: replaced `mynethersdelight:nether_stove` → `mynethersdelight:nether_bricks_stove` and `mynethersdelight:stuffed_hoglin` → `mynethersdelight:roast_stuffed_hoglin` (icons + tasks).

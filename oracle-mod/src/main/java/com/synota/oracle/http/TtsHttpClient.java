@@ -17,20 +17,26 @@ import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.Base64;
+import java.util.Locale;
+import java.util.Set;
 
 /**
  * Pure Java 17 pluggable Text-to-Speech client supporting:
  * <ul>
- *   <li>{@code gemini} — Gemini native TTS ({@code gemini-2.5-flash-preview-tts}, reuses your Gemini key!)</li>
+ *   <li>{@code gemini} — Gemini native TTS ({@code gemini-2.5-flash-preview-tts}, default calm male voice {@code Charon})</li>
+ *   <li>{@code groq} — Groq Orpheus TTS ({@code https://api.groq.com/openai/v1/audio/speech}, model {@code canopylabs/orpheus-v1-english}, default voice {@code daniel})</li>
  *   <li>{@code fish} — Fish Audio ({@code https://api.fish.audio/v1/tts}, custom {@code reference_id})</li>
- *   <li>{@code cartesia} — Cartesia Sonic ({@code https://api.cartesia.ai/tts/bytes}, custom voice UUID)</li>
- *   <li>{@code openai} — OpenAI-compatible {@code /audio/speech} (OpenAI TTS, self-hosted Kokoro-FastAPI, Piper)</li>
+ *   <li>{@code cartesia} — Cartesia Sonic ({@code https://api.cartesia.ai/tts/bytes}, default model {@code sonic-3.5})</li>
+ *   <li>{@code openai} — OpenAI-compatible {@code /audio/speech} (Kokoro-FastAPI default voice {@code am_fenrir}, Piper, OpenAI TTS)</li>
  * </ul>
  *
  * <p>All outputs are normalized to compact 16 kHz mono µ-law bytes (16 KB/sec) for fast Forge S2C streaming.
  */
 public final class TtsHttpClient {
     private static final Gson GSON = new GsonBuilder().disableHtmlEscaping().create();
+    public static final Set<String> GROQ_ORPHEUS_VOICES = Set.of(
+            "daniel", "austin", "troy", "autumn", "diana", "hannah"
+    );
 
     private final HttpClient httpClient;
 
@@ -69,6 +75,7 @@ public final class TtsHttpClient {
         try {
             return switch (tts.provider()) {
                 case "gemini" -> callGeminiTts(tts, spokenText, timeoutSec);
+                case "groq" -> callGroqOrpheusTts(tts, spokenText, timeoutSec);
                 case "fish" -> callFishAudioTts(tts, spokenText, timeoutSec);
                 case "cartesia" -> callCartesiaTts(tts, spokenText, timeoutSec);
                 case "openai" -> callOpenAiCompatTts(tts, spokenText, timeoutSec);
@@ -90,8 +97,11 @@ public final class TtsHttpClient {
                 : (tts.baseUrl() + "/models");
         String endpoint = base + "/" + tts.model() + ":generateContent";
 
+        String styleCue = "friendly".equals(OracleConfig.resolvePersonalityMode())
+                ? "Speak calmly, warmly, and clearly: "
+                : "Speak in a calm, measured, dryly articulate male voice: ";
         JsonObject part = new JsonObject();
-        part.addProperty("text", "Speak cheerfully, warmly, and naturally like a helpful friendly AI companion: " + spokenText);
+        part.addProperty("text", styleCue + spokenText);
         JsonArray parts = new JsonArray();
         parts.add(part);
 
@@ -101,7 +111,7 @@ public final class TtsHttpClient {
         contents.add(content);
 
         JsonObject prebuilt = new JsonObject();
-        prebuilt.addProperty("voiceName", tts.voice().isBlank() ? OracleConfig.DEFAULT_TTS_VOICE : tts.voice());
+        prebuilt.addProperty("voiceName", tts.voice().isBlank() ? OracleConfig.DEFAULT_GEMINI_TTS_VOICE : tts.voice());
 
         JsonObject voiceCfg = new JsonObject();
         voiceCfg.add("prebuiltVoiceConfig", prebuilt);
@@ -155,6 +165,41 @@ public final class TtsHttpClient {
         return TtsAudioResult.ok(ulaw, spokenText);
     }
 
+    private TtsAudioResult callGroqOrpheusTts(OracleConfig.ResolvedTts tts, String spokenText, int timeoutSec) throws Exception {
+        String endpoint = tts.baseUrl().endsWith("/audio/speech")
+                ? tts.baseUrl()
+                : (tts.baseUrl() + "/audio/speech");
+        String chosenVoice = tts.voice().isBlank() ? "daniel" : tts.voice().trim().toLowerCase(Locale.ROOT);
+        if (!GROQ_ORPHEUS_VOICES.contains(chosenVoice)) {
+            chosenVoice = "daniel";
+        }
+
+        JsonObject payload = new JsonObject();
+        payload.addProperty("model", tts.model().isBlank() ? "canopylabs/orpheus-v1-english" : tts.model());
+        payload.addProperty("input", spokenText);
+        payload.addProperty("voice", chosenVoice);
+        payload.addProperty("response_format", "wav");
+
+        HttpRequest.Builder req = HttpRequest.newBuilder(URI.create(endpoint))
+                .timeout(Duration.ofSeconds(timeoutSec))
+                .header("Content-Type", "application/json")
+                .header("Accept", "audio/wav, application/octet-stream")
+                .POST(HttpRequest.BodyPublishers.ofString(GSON.toJson(payload), StandardCharsets.UTF_8));
+        if (tts.hasApiKey()) {
+            req.header("Authorization", "Bearer " + tts.apiKey());
+        }
+
+        HttpResponse<byte[]> resp = httpClient.send(req.build(), HttpResponse.BodyHandlers.ofByteArray());
+        if (resp.statusCode() < 200 || resp.statusCode() >= 300) {
+            String err = sanitize(snippet(new String(resp.body(), StandardCharsets.UTF_8)), tts.apiKey());
+            SynotaOracle.LOGGER.warn("[Verity TTS] Groq Orpheus HTTP {}: {}", resp.statusCode(), err);
+            return TtsAudioResult.empty("Groq Orpheus HTTP " + resp.statusCode());
+        }
+
+        byte[] ulaw = PcmAudioCodec.wavToUlaw16k(resp.body());
+        return TtsAudioResult.ok(ulaw, spokenText);
+    }
+
     private TtsAudioResult callFishAudioTts(OracleConfig.ResolvedTts tts, String spokenText, int timeoutSec) throws Exception {
         String endpoint = tts.baseUrl().endsWith("/tts") ? tts.baseUrl() : (tts.baseUrl() + "/tts");
 
@@ -201,7 +246,7 @@ public final class TtsHttpClient {
         outFmt.addProperty("sample_rate", PcmAudioCodec.TARGET_SAMPLE_RATE);
 
         JsonObject payload = new JsonObject();
-        payload.addProperty("model_id", tts.model().isBlank() ? "sonic-2" : tts.model());
+        payload.addProperty("model_id", tts.model().isBlank() ? "sonic-3.5" : tts.model());
         payload.addProperty("transcript", spokenText);
         payload.add("voice", voiceObj);
         payload.add("output_format", outFmt);
@@ -234,7 +279,7 @@ public final class TtsHttpClient {
         JsonObject payload = new JsonObject();
         payload.addProperty("model", tts.model().isBlank() ? "kokoro" : tts.model());
         payload.addProperty("input", spokenText);
-        payload.addProperty("voice", tts.voice().isBlank() ? "af_heart" : tts.voice());
+        payload.addProperty("voice", tts.voice().isBlank() ? "am_fenrir" : tts.voice());
         payload.addProperty("response_format", "wav");
 
         HttpRequest.Builder req = HttpRequest.newBuilder(URI.create(endpoint))

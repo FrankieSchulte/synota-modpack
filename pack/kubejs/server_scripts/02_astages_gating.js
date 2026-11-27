@@ -25,11 +25,15 @@ function synotaRestrictOre(id, stage, oreBlockId, disguiseBlockId) {
   })
 }
 
+global._synotaGatedItems = {}
+
 function synotaResolveItems(itemIds) {
   var resolved = []
   itemIds.forEach(function (itemId) {
+    if (global._synotaGatedItems[itemId]) return
     var stack = Item.of(itemId)
     if (stack && !stack.isEmpty()) {
+      global._synotaGatedItems[itemId] = true
       resolved.push(stack.item)
     } else {
       console.warn('[Synota AStages] Skipping unknown item ID: ' + itemId)
@@ -52,6 +56,10 @@ function synotaRestrictItemsSoftLoot(id, stage, tierLabel, itemIds) {
       .showInRecipeViewer()
       .showName()
       .showTooltip()
+      .setCanAttack(false)
+      .setCanItemBeLeftClicked(false)
+      .setCanItemBeRightClicked(false)
+      .setCanBeEquipped(false)
       .useMessage(function () { return Text.red('✖ Locked: Requires ' + tierLabel + ' to use!') })
       .attackMessage(function () { return Text.red('✖ Locked: Requires ' + tierLabel + ' to wield!') })
       .placeMessage(function () { return Text.red('✖ Locked: Requires ' + tierLabel + ' to place!') })
@@ -73,6 +81,8 @@ function synotaRestrictArmorSoftLoot(id, stage, tierLabel, armorIds) {
       .showInRecipeViewer()
       .showName()
       .showTooltip()
+      .setCanBeEquipped(false)
+      .setCanItemBeRightClicked(false)
       .useMessage(function () { return Text.red('✖ Locked: Requires ' + tierLabel + ' to equip!') })
   })
 }
@@ -136,19 +146,21 @@ function synotaIsGearPath(path) {
   return synotaHasAnySuffix(path, SYNOTA_GEAR_SUFFIXES)
 }
 
-// Mutually exclusive Terramity Tier classifier (zero duplicate restrictions across T2-T5)
+// Mutually exclusive Terramity Tier classifier aligned with docs/GEAR_TIER_BALANCE.md (zero duplicates across T1-T5)
 function synotaClassifyTerramityTier(path) {
-  if (path == 'black_hole_bomb') return 't5'
+  if (path == 'black_hole_bomb' || path == 'divergency_gauntlet' || path == 'prismatic_gauntlet') return 't5'
   if (path == 'ocarina_of_power' || path == 'antimatter_bomb' || path == 'antimatter_rifle') return 't4'
-  if (path == 'warp_whistle' || path == 'advanced_pistol' || path == 'anti_material_rifle') return 't3'
-  if (path == 'slot_machine') return 't2'
+  if (path == 'warp_whistle' || path == 'advanced_pistol' || path == 'suppressed_advanced_pistol' || path == 'anti_material_rifle') return 't3'
+  if (path == 'slot_machine' || path == 'basic_rifle' || path == 'handcannon') return 't2'
+  // Tier 1 Terramity starter firearms/blades handled by 02e_gear_tier_gating.js
+  if (path == 'basic_pistol' || path == 'flintlock_pistol' || path == 'blunderbuss' || path == 'flare_gun' || path == 'hero_sword' || path == 'embedded_sword') return null
 
   if (!synotaIsArmorPath(path) && !synotaIsGearPath(path)) return null
 
   if (synotaHasAnySubstr(path, ['profan', 'black_matter', 'black_hole', 'antiprism', 'prismatic'])) return 't5'
   if (synotaHasAnySubstr(path, ['void', 'nyxium', 'reverium', 'exodium', 'onyx', 'cosmic', 'antimatter'])) return 't4'
-  if (synotaHasAnySubstr(path, ['hellspec', 'conductite', 'daemonium', 'ruby', 'iridescent', 'anti_material', 'rifle', 'sniper', 'railgun', 'launcher', 'minigun', 'cannon', 'smg', 'carbine'])) return 't3'
-  if (synotaHasAnySubstr(path, ['dimlite', 'virentium', 'cosmilite', 'sapphire', 'topaz', 'iridium', 'gaianite', 'pistol', 'shotgun', 'revolver', 'blunderbuss', 'flintlock', 'gun', 'bomb', 'grenade'])) return 't2'
+  if (synotaHasAnySubstr(path, ['hellspec', 'conductite', 'daemonium', 'ruby', 'iridium', 'iridescent', 'anti_material', 'rifle', 'sniper', 'railgun', 'launcher', 'minigun', 'cannon', 'smg', 'carbine'])) return 't3'
+  if (synotaHasAnySubstr(path, ['dimlite', 'virentium', 'cosmilite', 'sapphire', 'topaz', 'gaianite', 'pistol', 'shotgun', 'revolver', 'blunderbuss', 'flintlock', 'gun', 'bomb', 'grenade'])) return 't2'
   return null
 }
 
@@ -255,7 +267,6 @@ synotaRestrictArmorSoftLoot('synota/t1_hexerei_armor', T1, T1_LABEL, [
   'hexerei:witch_helmet',
   'hexerei:witch_chestplate',
   'hexerei:witch_boots',
-  'hexerei:mushroom_witch_hat',
 ])
 
 // 3. TIER 1 -> TIER 2 HARD GATES (tier_2_sky_and_steel)

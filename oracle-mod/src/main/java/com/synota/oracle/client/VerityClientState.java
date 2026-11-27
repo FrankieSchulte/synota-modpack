@@ -1,14 +1,18 @@
 package com.synota.oracle.client;
 
 import com.synota.oracle.config.OracleClientConfig;
+import com.synota.oracle.entity.VerityEntity;
 import net.minecraft.Util;
+import net.minecraft.client.Minecraft;
 
 import java.io.ByteArrayOutputStream;
 import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Client-side animation state machine, mute flag, subtitle text, and audio chunk reassembly for Verity.
+ * Client-side animation state machine, mute flag, active expression, subtitle text, audio chunk
+ * reassembly, and thread-safe 3D spatial / muffled-bag audio snapshot for Verity.
  */
 public final class VerityClientState {
     public enum Mood {
@@ -19,14 +23,29 @@ public final class VerityClientState {
         LINGER
     }
 
+    /**
+     * Thread-safe snapshot updated on {@code ClientTickEvent} and read by {@link VerityAudioPlayer}
+     * at 50 Hz without touching Minecraft's non-thread-safe entity list from the audio thread.
+     */
+    public record SpatialAudioState(
+            boolean entityNearby,
+            boolean muffledInBag,
+            float distanceAtten,
+            float stereoPan
+    ) {
+        public static final SpatialAudioState CENTER_CLEAR = new SpatialAudioState(false, false, 1.0f, 0.0f);
+    }
+
     private static final long LINGER_DURATION_MS = 4_200L;
     private static final long THINKING_TIMEOUT_MS = 45_000L;
 
     private static volatile Mood mood = Mood.HIDDEN;
+    private static volatile String activeExpression = "neutral";
     private static volatile long stateChangedAtMs = 0L;
     private static volatile long simulatedTalkUntilMs = 0L;
     private static volatile String activeSubtitle = "";
     private static volatile boolean sessionMuted = false;
+    private static volatile SpatialAudioState spatialState = SpatialAudioState.CENTER_CLEAR;
 
     private static final Object CHUNK_LOCK = new Object();
     private static int assemblingStreamId = -1;
@@ -35,6 +54,26 @@ public final class VerityClientState {
     private static final Map<Integer, byte[]> pendingChunks = new ConcurrentHashMap<>();
 
     private VerityClientState() {}
+
+    public static void updateSpatialAudioState(SpatialAudioState next) {
+        spatialState = next != null ? next : SpatialAudioState.CENTER_CLEAR;
+    }
+
+    public static SpatialAudioState getSpatialAudioState() {
+        return spatialState;
+    }
+
+    public static boolean is3dVerityNearby() {
+        return spatialState.entityNearby();
+    }
+
+    public static boolean isMuffledInBag() {
+        return spatialState.muffledInBag();
+    }
+
+    public static String getActiveExpression() {
+        return activeExpression;
+    }
 
     public static boolean isMuted() {
         return sessionMuted || !OracleClientConfig.CLIENT.enableVoice.get();
@@ -52,22 +91,22 @@ public final class VerityClientState {
         VerityAudioPlayer.stop();
         clearChunks();
         mood = Mood.THINKING;
+        activeExpression = "curious";
         stateChangedAtMs = Util.getMillis();
         simulatedTalkUntilMs = 0L;
         activeSubtitle = (subtitle == null || subtitle.isBlank()) ? "Thinking..." : subtitle;
     }
 
-    public static void onSpeakingText(int streamId, String subtitle, boolean expectsAudio) {
+    public static void onSpeakingText(int streamId, String subtitle, boolean expectsAudio, String expression) {
         long now = Util.getMillis();
         mood = Mood.SPEAKING;
+        activeExpression = VerityEntity.normalizeExpression(expression);
         stateChangedAtMs = now;
         activeSubtitle = subtitle == null ? "" : subtitle;
         if (!expectsAudio || isMuted()) {
-            // Friendly simulated lip-sync window scaled to reply length (3.5s..8.5s) when silent/muted
-            long simMs = Math.max(3_500L, Math.min(8_500L, 1_800L + (activeSubtitle.length() * 28L)));
+            long simMs = Math.max(3_200L, Math.min(8_500L, 1_600L + (activeSubtitle.length() * 28L)));
             simulatedTalkUntilMs = now + simMs;
         } else {
-            // Wait briefly for incoming audio chunks; fallback if audio doesn't arrive
             simulatedTalkUntilMs = now + 5_000L;
         }
     }
@@ -135,9 +174,11 @@ public final class VerityClientState {
         VerityAudioPlayer.stop();
         clearChunks();
         mood = Mood.HIDDEN;
+        activeExpression = "neutral";
         activeSubtitle = "";
         simulatedTalkUntilMs = 0L;
         stateChangedAtMs = 0L;
+        spatialState = SpatialAudioState.CENTER_CLEAR;
     }
 
     public static Mood getEffectiveMood(long nowMs) {
@@ -178,12 +219,58 @@ public final class VerityClientState {
             return VerityAudioPlayer.getLiveAmplitude();
         }
         if (mood == Mood.SPEAKING && simulatedTalkUntilMs > 0 && nowMs < simulatedTalkUntilMs) {
-            // Natural syllable-like wave when audio is muted/disabled
-            double t = nowMs / 1000.0;
-            double wave = 0.5 + 0.5 * Math.sin(t * 16.5) * Math.cos(t * 6.3);
-            return (float) Math.max(0.0, Math.min(1.0, wave));
+            return syntheticCadence(nowMs);
         }
         return 0.0f;
+    }
+
+    /**
+     * Live speech amplitude for a specific 3D {@link VerityEntity}: uses real 50 Hz RMS for the local
+     * owner's Verity, and falls back to server-synced {@code isTalking()} cadence for other players' Verities.
+     */
+    public static float getSpeechAmplitudeForEntity(VerityEntity entity, long nowMs) {
+        if (isOwnedByLocalPlayer(entity)) {
+            float localAmp = getMouthOpenness(nowMs);
+            if (localAmp > 0.01f) {
+                return localAmp;
+            }
+        }
+        if (entity.isTalking()) {
+            return syntheticCadence(nowMs);
+        }
+        return 0.0f;
+    }
+
+    public static boolean isThinkingForEntity(VerityEntity entity, long nowMs) {
+        if (isOwnedByLocalPlayer(entity) && getEffectiveMood(nowMs) == Mood.THINKING) {
+            return true;
+        }
+        return "curious".equals(entity.getExpression());
+    }
+
+    public static String resolveExpressionForEntity(VerityEntity entity) {
+        if (isOwnedByLocalPlayer(entity)) {
+            Mood m = getEffectiveMood(Util.getMillis());
+            if (m == Mood.SPEAKING || m == Mood.LINGER) {
+                return activeExpression;
+            }
+        }
+        return entity.getExpression();
+    }
+
+    private static boolean isOwnedByLocalPlayer(VerityEntity entity) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null) {
+            return false;
+        }
+        UUID localId = mc.player.getUUID();
+        return entity.getOwnerUuid().map(localId::equals).orElse(false);
+    }
+
+    private static float syntheticCadence(long nowMs) {
+        double t = nowMs / 1000.0;
+        double wave = 0.5 + 0.5 * Math.sin(t * 16.5) * Math.cos(t * 6.3);
+        return (float) Math.max(0.0, Math.min(1.0, wave));
     }
 
     public static long getStateChangedAtMs() {

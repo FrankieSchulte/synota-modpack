@@ -185,6 +185,7 @@ class HybridRagRetriever:
                 score *= 1.22
             elif has_combat_intent and (
                 "side_weapons_and_armors" in chunk.source
+                or "compendium" in chunk.source
                 or "market_combat_manuals" in chunk.source
                 or "side_boss_bestiary" in chunk.source
             ):

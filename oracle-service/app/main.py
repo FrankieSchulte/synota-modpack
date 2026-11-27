@@ -38,11 +38,14 @@ class AskRequest(BaseModel):
     temperature: float | None = Field(default=None, ge=0.0, le=1.5)
     include_audio: bool = Field(default=False)
     audio_container: str = Field(default="ulaw")  # "ulaw" (Minecraft packets) or "wav" (Web UI)
+    personality_mode: str | None = Field(default=None, max_length=24)
 
 
 class AskResponse(BaseModel):
     answer: str
     spoken_text: str
+    expression: str = Field(default="neutral")
+    actions: list[str] = Field(default_factory=list)
     model: str
     sources: list[str]
     retrieved_chunks: int
@@ -144,6 +147,7 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
             "pack_root": str(state.settings.pack_root),
             "upstream_host": state.settings.upstream_host,
             "upstream_model": state.settings.upstream_model,
+            "personality_mode": state.settings.personality_mode,
             "tts_provider": state.settings.tts_provider if state.settings.tts_ready else "off",
             "tts_voice": state.settings.tts_voice,
             "auth_required": bool(state.settings.sidecar_auth_token),
@@ -216,6 +220,7 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
                 model_override=req.model,
                 max_tokens_override=req.max_tokens,
                 temperature_override=req.temperature,
+                personality_mode_override=req.personality_mode,
             )
         except httpx.HTTPStatusError as exc:
             status = exc.response.status_code if exc.response is not None else 502
@@ -244,6 +249,8 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
         return AskResponse(
             answer=result.answer,
             spoken_text=spoken,
+            expression=result.expression,
+            actions=result.actions,
             model=result.model_used,
             sources=sources[:4],
             retrieved_chunks=len(hits),

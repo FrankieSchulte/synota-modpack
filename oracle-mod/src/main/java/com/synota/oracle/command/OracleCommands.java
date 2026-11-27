@@ -7,22 +7,32 @@ import com.synota.oracle.chat.OracleChatFormatter;
 import com.synota.oracle.config.OracleConfig;
 import com.synota.oracle.context.WorldContextCollector;
 import com.synota.oracle.context.WorldContextSnapshot;
+import com.synota.oracle.entity.VerityCompanionManager;
+import com.synota.oracle.entity.VerityEntity;
 import com.synota.oracle.http.OracleHttpClient;
 import com.synota.oracle.memory.ConversationMemory;
+import com.synota.oracle.memory.VerityPlayerData;
 import com.synota.oracle.network.OracleNetwork;
 import com.synota.oracle.network.VerityStatePacket;
+import com.synota.oracle.prompt.VerityReplyParser;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * Registers server-side {@code /verity ...}, {@code /ask <question>}, and {@code /oracle ...} commands,
- * coordinating Verity's animated yellow smiley HUD &amp; chunked voice playback via {@link OracleNetwork}.
+ * coordinating Verity's 3D floating sphere entity, pocketable {@code verity_orb}, Karma/memory,
+ * expression/action tags, and chunked spatial voice playback via {@link OracleNetwork}.
  */
 public final class OracleCommands {
     private static final int OP_PERMISSION_LEVEL = 2;
@@ -53,10 +63,32 @@ public final class OracleCommands {
                         })
         );
 
-        // Friendly Verity command namespace: /verity <question|stop|mute|inspect|more|clear|status|help>
+        // Primary Verity companion command namespace
         dispatcher.register(
                 Commands.literal("verity")
                         .requires(OracleCommands::hasOraclePermission)
+                        .then(Commands.literal("summon")
+                                .executes(ctx -> handleSummon(ctx.getSource())))
+                        .then(Commands.literal("follow")
+                                .executes(ctx -> handleFollow(ctx.getSource())))
+                        .then(Commands.literal("stay")
+                                .executes(ctx -> handleStay(ctx.getSource())))
+                        .then(Commands.literal("pocket")
+                                .executes(ctx -> handlePocket(ctx.getSource())))
+                        .then(Commands.literal("remember")
+                                .then(Commands.argument("fact", StringArgumentType.greedyString())
+                                        .executes(ctx -> handleRemember(
+                                                ctx.getSource(),
+                                                StringArgumentType.getString(ctx, "fact")
+                                        ))))
+                        .then(Commands.literal("forget")
+                                .then(Commands.argument("key", StringArgumentType.greedyString())
+                                        .executes(ctx -> handleForget(
+                                                ctx.getSource(),
+                                                StringArgumentType.getString(ctx, "key")
+                                        ))))
+                        .then(Commands.literal("memory")
+                                .executes(ctx -> handleMemoryList(ctx.getSource())))
                         .then(Commands.literal("stop")
                                 .executes(ctx -> handleStopVoice(ctx.getSource())))
                         .then(Commands.literal("mute")
@@ -101,6 +133,28 @@ public final class OracleCommands {
                                                 memory,
                                                 httpClient
                                         ))))
+                        .then(Commands.literal("summon")
+                                .executes(ctx -> handleSummon(ctx.getSource())))
+                        .then(Commands.literal("follow")
+                                .executes(ctx -> handleFollow(ctx.getSource())))
+                        .then(Commands.literal("stay")
+                                .executes(ctx -> handleStay(ctx.getSource())))
+                        .then(Commands.literal("pocket")
+                                .executes(ctx -> handlePocket(ctx.getSource())))
+                        .then(Commands.literal("remember")
+                                .then(Commands.argument("fact", StringArgumentType.greedyString())
+                                        .executes(ctx -> handleRemember(
+                                                ctx.getSource(),
+                                                StringArgumentType.getString(ctx, "fact")
+                                        ))))
+                        .then(Commands.literal("forget")
+                                .then(Commands.argument("key", StringArgumentType.greedyString())
+                                        .executes(ctx -> handleForget(
+                                                ctx.getSource(),
+                                                StringArgumentType.getString(ctx, "key")
+                                        ))))
+                        .then(Commands.literal("memory")
+                                .executes(ctx -> handleMemoryList(ctx.getSource())))
                         .then(Commands.literal("stop")
                                 .executes(ctx -> handleStopVoice(ctx.getSource())))
                         .then(Commands.literal("mute")
@@ -139,6 +193,13 @@ public final class OracleCommands {
                                         .executes(ctx -> handleSetUrl(
                                                 ctx.getSource(),
                                                 StringArgumentType.getString(ctx, "baseUrl")
+                                        ))))
+                        .then(Commands.literal("personality")
+                                .requires(src -> src.hasPermission(OP_PERMISSION_LEVEL))
+                                .then(Commands.argument("mode", StringArgumentType.word())
+                                        .executes(ctx -> handleSetPersonality(
+                                                ctx.getSource(),
+                                                StringArgumentType.getString(ctx, "mode")
                                         ))))
                         .then(Commands.literal("voice")
                                 .requires(src -> src.hasPermission(OP_PERMISSION_LEVEL))
@@ -193,8 +254,125 @@ public final class OracleCommands {
         return source.hasPermission(required);
     }
 
+    // -------------------------------------------------------------------------
+    // Companion Physical Sphere & Memory Commands
+    // -------------------------------------------------------------------------
+    private static int handleSummon(CommandSourceStack source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        VerityEntity verity = VerityCompanionManager.summonBesideOwner(player);
+        if (verity == null) {
+            OracleChatFormatter.sendError(player, "Could not summon Verity here.");
+            return 0;
+        }
+        player.level().playSound(null, verity.getX(), verity.getY(), verity.getZ(),
+                SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.55f, 1.15f);
+        OracleChatFormatter.sendInfo(player, "Verity is floating right beside you. Shift+Right-Click to pocket as a Verity Orb.");
+        return 1;
+    }
+
+    private static int handleFollow(CommandSourceStack source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        VerityEntity verity = VerityCompanionManager.setFollowOrStay(player, false);
+        if (verity != null) {
+            player.level().playSound(null, verity.getX(), verity.getY(), verity.getZ(),
+                    SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.4f, 1.2f);
+        }
+        OracleChatFormatter.sendInfo(player, "Verity is following beside you.");
+        return 1;
+    }
+
+    private static int handleStay(CommandSourceStack source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        VerityEntity verity = VerityCompanionManager.setFollowOrStay(player, true);
+        if (verity == null) {
+            OracleChatFormatter.sendInfo(player, "Verity isn't summoned right now — run /verity summon first.");
+            return 0;
+        }
+        player.level().playSound(null, verity.getX(), verity.getY(), verity.getZ(),
+                SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.4f, 0.95f);
+        OracleChatFormatter.sendInfo(player, "Verity will stay hovering right there.");
+        return 1;
+    }
+
+    private static int handlePocket(CommandSourceStack source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        boolean pocketed = VerityCompanionManager.pocketVerity(player);
+        if (pocketed) {
+            player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
+                    SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.5f, 1.35f);
+            OracleChatFormatter.sendInfo(player, "Tucked Verity into your inventory as a Verity Orb. Right-click to release.");
+        } else {
+            OracleChatFormatter.sendInfo(player, "You already have Verity tucked in your inventory as a Verity Orb.");
+        }
+        return 1;
+    }
+
+    private static int handleRemember(CommandSourceStack source, String rawFact) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        String trimmed = rawFact == null ? "" : rawFact.trim();
+        if (trimmed.isEmpty()) {
+            OracleChatFormatter.sendError(player, "Usage: /verity remember key=value (or /verity remember <fact>).");
+            return 0;
+        }
+
+        String key;
+        String value;
+        int eq = trimmed.indexOf('=');
+        if (eq > 0 && eq + 1 < trimmed.length()) {
+            key = trimmed.substring(0, eq).trim();
+            value = trimmed.substring(eq + 1).trim();
+        } else {
+            // Auto-derive concise key from first 2 words
+            String[] words = trimmed.split("\\s+");
+            key = words.length >= 2 ? (words[0] + "_" + words[1]) : words[0];
+            value = trimmed;
+        }
+
+        String savedKey = VerityPlayerData.rememberFact(player, key, value);
+        if (savedKey.isEmpty()) {
+            OracleChatFormatter.sendError(player, "Could not save that memory — try /verity remember base=120, 68, -340.");
+            return 0;
+        }
+        OracleChatFormatter.sendInfo(player, "Remembered [" + savedKey + "] = " + value);
+        return 1;
+    }
+
+    private static int handleForget(CommandSourceStack source, String rawKey) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        boolean removed = VerityPlayerData.forgetFact(player, rawKey);
+        if (removed) {
+            OracleChatFormatter.sendInfo(player, "Forgot memory '" + rawKey.trim() + "'.");
+            return 1;
+        }
+        Map<String, String> existing = VerityPlayerData.getFacts(player);
+        if (existing.isEmpty()) {
+            OracleChatFormatter.sendInfo(player, "Verity has no stored persistent facts for you yet.");
+        } else {
+            OracleChatFormatter.sendInfo(player, "No memory matched '" + rawKey.trim() + "'. Stored keys: " + String.join(", ", existing.keySet()));
+        }
+        return 0;
+    }
+
+    private static int handleMemoryList(CommandSourceStack source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        VerityPlayerData.ProfileSnapshot prof = VerityPlayerData.snapshot(player);
+        OracleChatFormatter.sendInfo(player, "Affinity: " + prof.karma() + "/20 (" + prof.affinityBand() + ") · Stored facts: " + prof.facts().size());
+        if (prof.facts().isEmpty()) {
+            OracleChatFormatter.sendInfo(player, "Use /verity remember base=120, 68, -340 to store persistent facts.");
+        } else {
+            for (Map.Entry<String, String> entry : prof.facts().entrySet()) {
+                OracleChatFormatter.sendInfo(player, "  " + entry.getKey() + " = " + entry.getValue());
+            }
+        }
+        return 1;
+    }
+
     private static int handleStopVoice(CommandSourceStack source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
+        VerityEntity active = VerityCompanionManager.findActiveVerity(player);
+        if (active != null) {
+            active.stopTalking();
+        }
         OracleNetwork.sendToPlayerIfPresent(player, new VerityStatePacket(VerityStatePacket.Action.STOP_AUDIO, 0, "", false));
         OracleChatFormatter.sendInfo(player, "Stopped Verity's current voice playback.");
         return 1;
@@ -235,8 +413,8 @@ public final class OracleCommands {
         OracleChatFormatter.sendInfo(
                 player,
                 cleared
-                        ? "Cleared your conversation memory with Verity!"
-                        : "Your conversation memory with Verity is already fresh."
+                        ? "Cleared your short-term conversation history with Verity (persistent /verity memory facts kept)."
+                        : "Your short-term conversation history with Verity is already fresh."
         );
         return 1;
     }
@@ -252,6 +430,9 @@ public final class OracleCommands {
         return 1;
     }
 
+    // -------------------------------------------------------------------------
+    // OP Configuration Commands (Private Only)
+    // -------------------------------------------------------------------------
     private static int handleSetKey(CommandSourceStack source, String rawKey) {
         String trimmed = rawKey == null ? "" : rawKey.trim();
         if (trimmed.isEmpty()) {
@@ -265,9 +446,16 @@ public final class OracleCommands {
         OracleChatFormatter.sendPrivateSuccess(
                 source,
                 "API key saved (" + result.maskedValue() + ") · Brain: " + backend.model()
-                        + " · Voice: " + (tts.isReadyForDirectSynthesis() ? tts.provider() + "/" + tts.voice() : "off")
-                        + " — try /verity hi!"
+                        + " · Voice: " + (tts.isReadyForDirectSynthesis() ? tts.provider() + "/" + tts.voice() : tts.provider() + " (needs TTS key)")
+                        + " — try /verity summon and /verity hello."
         );
+        if (tts.enabled() && tts.apiKeyRequired() && !tts.hasApiKey()) {
+            OracleChatFormatter.sendPrivateNote(
+                    source,
+                    "Voice tip: Default voice is " + tts.provider() + "/" + tts.voice()
+                            + " — run /oracle setttskey <groq-key> to enable voice, or /oracle setvoice gemini Charon to reuse your Gemini key."
+            );
+        }
         if (backend.isRetiredGemini25Model()) {
             OracleChatFormatter.sendPrivateNote(
                     source,
@@ -410,6 +598,20 @@ public final class OracleCommands {
         return 1;
     }
 
+    private static int handleSetPersonality(CommandSourceStack source, String rawMode) {
+        String low = rawMode == null ? "" : rawMode.trim().toLowerCase(Locale.ROOT);
+        if (!low.equals("verity") && !low.equals("friendly")) {
+            OracleChatFormatter.sendPrivateError(source, "Usage: /oracle personality <verity|friendly>");
+            return 0;
+        }
+        OracleConfig.ConfigUpdateResult res = OracleConfig.updatePersonalityMode(low);
+        OracleChatFormatter.sendPrivateSuccess(
+                source,
+                "Verity personalityMode set to '" + res.maskedValue() + "'."
+        );
+        return 1;
+    }
+
     private static int handleVoiceToggle(CommandSourceStack source, boolean enabled) {
         OracleConfig.updateTtsEnabled(enabled);
         OracleChatFormatter.sendPrivateSuccess(
@@ -421,18 +623,25 @@ public final class OracleCommands {
 
     private static int handleSetVoice(CommandSourceStack source, String rawProvider, String rawVoice) {
         String norm = OracleConfig.normalizeTtsProvider(rawProvider);
-        if (!norm.equals("gemini") && !norm.equals("fish") && !norm.equals("cartesia") && !norm.equals("openai") && !norm.equals("none")) {
-            OracleChatFormatter.sendPrivateError(source, "Unknown TTS provider '" + rawProvider + "'. Use: gemini, fish, cartesia, openai, or none.");
+        if (!norm.equals("gemini") && !norm.equals("groq") && !norm.equals("fish")
+                && !norm.equals("cartesia") && !norm.equals("openai") && !norm.equals("none")) {
+            OracleChatFormatter.sendPrivateError(
+                    source,
+                    "Unknown TTS provider '" + rawProvider + "'. Use: gemini, groq, kokoro/openai, cartesia, fish, or none."
+            );
             return 0;
         }
         OracleConfig.ConfigUpdateResult res = OracleConfig.updateTtsProviderAndVoice(norm, rawVoice);
         OracleConfig.ResolvedTts tts = OracleConfig.resolveTts(OracleConfig.resolveBackend());
         OracleChatFormatter.sendPrivateSuccess(
                 source,
-                "Verity voice set to " + res.maskedValue() + " (host=" + tts.endpointHost() + ", key=" + tts.apiKeySource() + ")."
+                "Verity voice set to " + res.maskedValue() + " (model=" + tts.model() + ", host=" + tts.endpointHost() + ", key=" + tts.apiKeySource() + ")."
         );
         if (tts.apiKeyRequired() && !tts.hasApiKey()) {
-            OracleChatFormatter.sendPrivateNote(source, "Reminder: Set a TTS key via /oracle setttskey <apiKey> (or SYNOTA_ORACLE_TTS_API_KEY) for " + tts.provider() + ".");
+            OracleChatFormatter.sendPrivateNote(
+                    source,
+                    "Reminder: Set a TTS key via /oracle setttskey <apiKey> (or SYNOTA_ORACLE_TTS_API_KEY) for " + tts.provider() + "."
+            );
         }
         return 1;
     }
@@ -451,7 +660,10 @@ public final class OracleCommands {
     private static int handleSetTtsUrl(CommandSourceStack source, String rawUrl) {
         String expanded = OracleConfig.expandTtsUrlPreset(rawUrl);
         if (!OracleConfig.isValidHttpUrl(expanded)) {
-            OracleChatFormatter.sendPrivateError(source, "Invalid URL. Provide http(s)://... or preset: gemini, fish, cartesia, openai, kokoro, piper.");
+            OracleChatFormatter.sendPrivateError(
+                    source,
+                    "Invalid URL. Provide http(s)://... or preset: gemini, groq, fish, cartesia, openai, kokoro, piper."
+            );
             return 0;
         }
         OracleConfig.ConfigUpdateResult res = OracleConfig.updateTtsBaseUrl(expanded);
@@ -459,6 +671,9 @@ public final class OracleCommands {
         return 1;
     }
 
+    // -------------------------------------------------------------------------
+    // Main Question Execution Pipeline
+    // -------------------------------------------------------------------------
     private static int handleAsk(
             CommandSourceStack source,
             String rawQuestion,
@@ -474,7 +689,7 @@ public final class OracleCommands {
 
         String question = rawQuestion == null ? "" : rawQuestion.trim();
         if (question.isEmpty()) {
-            OracleChatFormatter.sendError(player, "Ask me anything! Try: /verity why isn't my smeltery forming?");
+            OracleChatFormatter.sendError(player, "Ask me anything. Try: /verity why isn't my smeltery forming?");
             return 0;
         }
 
@@ -487,7 +702,7 @@ public final class OracleCommands {
         OracleConfig.ResolvedBackend backend = OracleConfig.resolveBackend();
         if (!backend.isReady()) {
             String setupHint = player.hasPermissions(OP_PERMISSION_LEVEL)
-                    ? "Run /oracle setkey <your-api-key> (or set " + OracleConfig.ENV_API_KEY + ") to wake Verity up!"
+                    ? "Run /oracle setkey <your-api-key> (or set " + OracleConfig.ENV_API_KEY + ") to wake Verity up."
                     : "Ask a server admin to set " + OracleConfig.ENV_API_KEY + " (or edit config/" + OracleConfig.CONFIG_FILENAME + ").";
             OracleChatFormatter.sendError(
                     player,
@@ -505,6 +720,9 @@ public final class OracleCommands {
             return 0;
         }
 
+        // Gently evaluate message tone for per-player Karma before capturing snapshot
+        VerityPlayerData.evaluateMessageKarma(player, question);
+
         WorldContextSnapshot snapshot;
         try {
             snapshot = WorldContextCollector.capture(player);
@@ -520,13 +738,19 @@ public final class OracleCommands {
         OracleConfig.ResolvedTts tts = OracleConfig.resolveTts(backend);
         List<ConversationMemory.Turn> history = memory.snapshotHistory(playerId, nowMs);
 
+        // Set 3D Verity face to "curious" while thinking
+        VerityEntity activeVerity = VerityCompanionManager.findActiveVerity(player);
+        if (activeVerity != null) {
+            activeVerity.setExpression("curious");
+        }
+
         OracleChatFormatter.sendThinking(player, snapshot);
         String thinkingCaption = snapshot.primaryFocusLabel() != null
                 ? "Checking " + snapshot.primaryFocusLabel() + "..."
                 : "Thinking...";
         OracleNetwork.sendToPlayerIfPresent(
                 player,
-                new VerityStatePacket(VerityStatePacket.Action.THINKING, streamId, thinkingCaption, false)
+                new VerityStatePacket(VerityStatePacket.Action.THINKING, streamId, thinkingCaption, false, "curious")
         );
 
         MinecraftServer server = player.getServer();
@@ -543,8 +767,12 @@ public final class OracleCommands {
                 server.execute(() -> {
                     ServerPlayer online = server.getPlayerList().getPlayer(playerId);
                     if (online != null && !online.hasDisconnected()) {
-                        OracleNetwork.sendToPlayerIfPresent(online, new VerityStatePacket(VerityStatePacket.Action.IDLE, streamId, "", false));
-                        OracleChatFormatter.sendError(online, "Oops! Something went wrong — check server logs.");
+                        VerityEntity ve = VerityCompanionManager.findActiveVerity(online);
+                        if (ve != null) {
+                            ve.setExpression("neutral");
+                        }
+                        OracleNetwork.sendToPlayerIfPresent(online, new VerityStatePacket(VerityStatePacket.Action.IDLE, streamId, "", false, "neutral"));
+                        OracleChatFormatter.sendError(online, "Something went wrong — check server logs.");
                     }
                 });
                 return;
@@ -556,11 +784,25 @@ public final class OracleCommands {
                 server.execute(() -> {
                     ServerPlayer online = server.getPlayerList().getPlayer(playerId);
                     if (online != null && !online.hasDisconnected()) {
+                        List<String> actionNotes = applyCompanionActions(online, response.actions());
+
+                        VerityEntity ve = VerityCompanionManager.findActiveVerity(online);
+                        if (ve != null) {
+                            ve.setExpression(response.expression());
+                            int talkTicks = response.hasAudio()
+                                    ? Math.max(25, (int) Math.ceil((response.audioUlaw16k().length / (double) Math.max(8000, response.audioSampleRate())) * 20.0))
+                                    : Math.max(40, Math.min(160, 25 + response.answer().length() / 2));
+                            ve.startTalking(talkTicks);
+                        }
+
                         OracleChatFormatter.sendAnswer(online, snapshot, response, memory);
+                        for (String note : actionNotes) {
+                            OracleChatFormatter.sendInfo(online, note);
+                        }
                         String subtitle = response.spokenText().isBlank() ? response.answer() : response.spokenText();
                         OracleNetwork.sendToPlayerIfPresent(
                                 online,
-                                new VerityStatePacket(VerityStatePacket.Action.SPEAKING_TEXT, streamId, subtitle, response.hasAudio())
+                                new VerityStatePacket(VerityStatePacket.Action.SPEAKING_TEXT, streamId, subtitle, response.hasAudio(), response.expression())
                         );
                         if (response.hasAudio()) {
                             OracleNetwork.sendAudioToPlayer(online, streamId, response.audioUlaw16k(), response.audioSampleRate());
@@ -572,7 +814,11 @@ public final class OracleCommands {
                 server.execute(() -> {
                     ServerPlayer online = server.getPlayerList().getPlayer(playerId);
                     if (online != null && !online.hasDisconnected()) {
-                        OracleNetwork.sendToPlayerIfPresent(online, new VerityStatePacket(VerityStatePacket.Action.IDLE, streamId, "", false));
+                        VerityEntity ve = VerityCompanionManager.findActiveVerity(online);
+                        if (ve != null) {
+                            ve.setExpression("neutral");
+                        }
+                        OracleNetwork.sendToPlayerIfPresent(online, new VerityStatePacket(VerityStatePacket.Action.IDLE, streamId, "", false, "neutral"));
                         OracleChatFormatter.sendError(online, response.errorMessage());
                     }
                 });
@@ -580,5 +826,38 @@ public final class OracleCommands {
         });
 
         return 1;
+    }
+
+    private static List<String> applyCompanionActions(ServerPlayer player, List<VerityReplyParser.CompanionAction> actions) {
+        if (actions == null || actions.isEmpty()) {
+            return List.of();
+        }
+        List<String> notes = new ArrayList<>();
+        for (VerityReplyParser.CompanionAction act : actions) {
+            switch (act.type()) {
+                case FOLLOW -> {
+                    VerityCompanionManager.setFollowOrStay(player, false);
+                    notes.add("(Verity is now following you)");
+                }
+                case STAY -> {
+                    VerityEntity ve = VerityCompanionManager.setFollowOrStay(player, true);
+                    if (ve != null) {
+                        notes.add("(Verity is staying put)");
+                    }
+                }
+                case REMEMBER -> {
+                    String saved = VerityPlayerData.rememberFact(player, act.key(), act.value());
+                    if (!saved.isEmpty()) {
+                        notes.add("(Remembered " + saved + " = " + act.value() + ")");
+                    }
+                }
+                case FORGET -> {
+                    if (VerityPlayerData.forgetFact(player, act.key())) {
+                        notes.add("(Forgot " + act.key() + ")");
+                    }
+                }
+            }
+        }
+        return notes;
     }
 }

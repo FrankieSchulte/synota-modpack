@@ -14,6 +14,7 @@ import java.util.Map;
  */
 public record WorldContextSnapshot(
         PlayerContext player,
+        CompanionContext companion,
         TargetEntityContext targetEntity,
         TargetBlockContext targetBlock,
         List<NearbyEntitySummary> nearbyEntities,
@@ -21,6 +22,17 @@ public record WorldContextSnapshot(
         List<RecipeLookupHelper.LiveRecipeSummary> liveRecipes,
         List<DiagnosticFinding> diagnostics
 ) {
+    public record CompanionContext(
+            String location,
+            String mode,
+            double distanceBlocks,
+            boolean muffledInBag,
+            boolean recentlyPunched,
+            int karma,
+            String affinityBand,
+            String personalityMode,
+            Map<String, String> rememberedFacts
+    ) {}
     public enum Severity {
         ERROR,
         WARN,
@@ -135,6 +147,9 @@ public record WorldContextSnapshot(
     public JsonObject toJson() {
         JsonObject root = new JsonObject();
         root.add("player", serializePlayer(player));
+        if (companion != null) {
+            root.add("companion", serializeCompanion(companion));
+        }
         if (targetEntity != null) {
             root.add("target_entity", serializeTargetEntity(targetEntity));
         }
@@ -190,6 +205,33 @@ public record WorldContextSnapshot(
             root.add("diagnostics", diagArr);
         }
         return root;
+    }
+
+    private static JsonObject serializeCompanion(CompanionContext c) {
+        JsonObject obj = new JsonObject();
+        obj.addProperty("location", c.location());
+        obj.addProperty("mode", c.mode());
+        if (c.distanceBlocks() >= 0.0) {
+            obj.addProperty("distance_blocks", Math.round(c.distanceBlocks() * 10.0) / 10.0);
+        }
+        obj.addProperty("muffled_in_bag", c.muffledInBag());
+        if (c.muffledInBag()) {
+            obj.addProperty("note", "You are inside the player's bag; it is dark and your voice sounds muffled.");
+        }
+        if (c.recentlyPunched()) {
+            obj.addProperty("recently_punched", true);
+        }
+        obj.addProperty("karma", c.karma());
+        obj.addProperty("affinity_band", c.affinityBand());
+        obj.addProperty("personality_mode", c.personalityMode());
+        if (c.rememberedFacts() != null && !c.rememberedFacts().isEmpty()) {
+            JsonObject factsObj = new JsonObject();
+            for (Map.Entry<String, String> entry : c.rememberedFacts().entrySet()) {
+                factsObj.addProperty(entry.getKey(), entry.getValue());
+            }
+            obj.add("remembered_facts", factsObj);
+        }
+        return obj;
     }
 
     private static JsonObject serializePlayer(PlayerContext p) {

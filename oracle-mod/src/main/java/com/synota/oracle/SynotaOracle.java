@@ -4,9 +4,13 @@ import com.mojang.logging.LogUtils;
 import com.synota.oracle.command.OracleCommands;
 import com.synota.oracle.config.OracleClientConfig;
 import com.synota.oracle.config.OracleConfig;
+import com.synota.oracle.entity.VerityCompanionManager;
 import com.synota.oracle.http.OracleHttpClient;
 import com.synota.oracle.memory.ConversationMemory;
+import com.synota.oracle.memory.VerityPlayerData;
 import com.synota.oracle.network.OracleNetwork;
+import com.synota.oracle.registry.VerityRegistry;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -20,9 +24,10 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
 
 /**
- * Verity (Synota Frontier Oracle) — Standalone Forge 1.20.1 AI companion mod with live server-side
- * world, entity, Curios, multiblock, NBT, recipe, and progression diagnostics, animated yellow
- * smiley HUD, and pluggable spoken voice replies.
+ * Verity (Synota Frontier Oracle) — Standalone Forge 1.20.1 AI companion mod featuring a physical
+ * 3D floating yellow sphere companion ({@code synota_oracle:verity}), pocketable {@code verity_orb},
+ * spatial/muffled spoken voice replies, persistent Karma &amp; memory, and live server-side world,
+ * entity, Curios, multiblock, NBT, recipe, and progression diagnostics.
  */
 @Mod(SynotaOracle.MOD_ID)
 public final class SynotaOracle {
@@ -35,6 +40,9 @@ public final class SynotaOracle {
     public SynotaOracle(FMLJavaModLoadingContext context) {
         IEventBus modBus = context.getModEventBus();
 
+        // Register 3D Verity companion entity & pocketable Verity Orb item
+        VerityRegistry.register(modBus);
+
         // Registered as COMMON with explicit filename synota_oracle-server.toml so Forge ConfigSync
         // NEVER transmits apiKey or endpoint settings to connecting clients.
         context.registerConfig(ModConfig.Type.COMMON, OracleConfig.SERVER_SPEC, OracleConfig.CONFIG_FILENAME);
@@ -46,8 +54,10 @@ public final class SynotaOracle {
         MinecraftForge.EVENT_BUS.addListener(this::onServerStarted);
         MinecraftForge.EVENT_BUS.addListener(this::onServerStopping);
         MinecraftForge.EVENT_BUS.addListener(this::onPlayerLoggedOut);
+        MinecraftForge.EVENT_BUS.addListener(this::onPlayerClone);
+        MinecraftForge.EVENT_BUS.addListener(this::onPlayerChangedDimension);
 
-        LOGGER.info("Initialized {} — Verity AI Companion (/verity, /ask, /oracle) ready.", MOD_ID);
+        LOGGER.info("Initialized {} — Verity 3D AI Companion (/verity, /ask, /oracle) ready.", MOD_ID);
     }
 
     private void onCommonSetup(final FMLCommonSetupEvent event) {
@@ -62,10 +72,11 @@ public final class SynotaOracle {
         OracleConfig.ResolvedBackend backend = OracleConfig.resolveBackend();
         OracleConfig.ResolvedTts tts = OracleConfig.resolveTts(backend);
         LOGGER.info(
-                "[Verity] Ready (mode={}, host={}, model={}, apiKey={}, voice={}/{})",
+                "[Verity] Ready (mode={}, host={}, model={}, personality={}, apiKey={}, voice={}/{})",
                 backend.mode().name().toLowerCase(),
                 backend.endpointHost(),
                 backend.model(),
+                OracleConfig.resolvePersonalityMode(),
                 backend.apiKeySource(),
                 tts.enabled() ? tts.provider() : "off",
                 tts.voice()
@@ -82,10 +93,23 @@ public final class SynotaOracle {
 
     private void onServerStopping(final ServerStoppingEvent event) {
         memory.clearAll();
+        VerityCompanionManager.clearCache();
         httpClient.shutdown();
     }
 
     private void onPlayerLoggedOut(final PlayerEvent.PlayerLoggedOutEvent event) {
         memory.onPlayerLogout(event.getEntity().getUUID());
+    }
+
+    private void onPlayerClone(final PlayerEvent.Clone event) {
+        if (event.getOriginal() instanceof ServerPlayer orig && event.getEntity() instanceof ServerPlayer next) {
+            VerityPlayerData.copyOnClone(orig, next);
+        }
+    }
+
+    private void onPlayerChangedDimension(final PlayerEvent.PlayerChangedDimensionEvent event) {
+        if (event.getEntity() instanceof ServerPlayer sp) {
+            VerityCompanionManager.handlePlayerChangedDimension(sp);
+        }
     }
 }

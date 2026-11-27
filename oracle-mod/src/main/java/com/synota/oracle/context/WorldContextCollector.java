@@ -1,6 +1,7 @@
 package com.synota.oracle.context;
 
 import com.synota.oracle.config.OracleConfig;
+import com.synota.oracle.context.WorldContextSnapshot.CompanionContext;
 import com.synota.oracle.context.WorldContextSnapshot.DiagnosticFinding;
 import com.synota.oracle.context.WorldContextSnapshot.NearbyEntitySummary;
 import com.synota.oracle.context.WorldContextSnapshot.NearbyScanContext;
@@ -9,6 +10,9 @@ import com.synota.oracle.context.WorldContextSnapshot.PlayerContext;
 import com.synota.oracle.context.WorldContextSnapshot.StatusEffectSummary;
 import com.synota.oracle.context.WorldContextSnapshot.TargetBlockContext;
 import com.synota.oracle.context.WorldContextSnapshot.TargetEntityContext;
+import com.synota.oracle.entity.VerityCompanionManager;
+import com.synota.oracle.entity.VerityEntity;
+import com.synota.oracle.memory.VerityPlayerData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
@@ -311,7 +315,22 @@ public final class WorldContextCollector {
             liveRecipes = RecipeLookupHelper.lookupRelevantRecipes(level, mainhandStack, targetBlockItem);
         }
 
-        // 7. Deterministic pre-checks
+        // 7. Companion presence, Karma/Affinity & persistent memory
+        VerityCompanionManager.CompanionPresence presence = VerityCompanionManager.inspectPresence(player);
+        VerityPlayerData.ProfileSnapshot profile = VerityPlayerData.snapshot(player);
+        CompanionContext companionCtx = new CompanionContext(
+                presence.location(),
+                presence.mode(),
+                presence.distanceBlocks(),
+                presence.muffledInBag(),
+                profile.recentlyPunched(),
+                profile.karma(),
+                profile.affinityBand(),
+                OracleConfig.resolvePersonalityMode(),
+                profile.facts()
+        );
+
+        // 8. Deterministic pre-checks
         List<DiagnosticFinding> diagnostics = DiagnosticEngine.runDiagnostics(
                 level,
                 stages,
@@ -328,6 +347,7 @@ public final class WorldContextCollector {
 
         return new WorldContextSnapshot(
                 playerCtx,
+                companionCtx,
                 targetEntityCtx,
                 targetCtx,
                 nearbyEntities,
@@ -470,7 +490,7 @@ public final class WorldContextCollector {
         List<LivingEntity> candidates = level.getEntitiesOfClass(
                 LivingEntity.class,
                 box,
-                e -> e != player && e.isAlive() && !e.isSpectator()
+                e -> e != player && !(e instanceof VerityEntity) && e.isAlive() && !e.isSpectator()
         );
         if (candidates.isEmpty()) {
             return List.of();

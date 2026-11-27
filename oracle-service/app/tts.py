@@ -9,7 +9,14 @@ import wave
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
-from .config import Settings
+from .config import (
+    DEFAULT_CARTESIA_TTS_MODEL,
+    DEFAULT_GEMINI_TTS_VOICE,
+    DEFAULT_GROQ_TTS_MODEL,
+    DEFAULT_GROQ_TTS_VOICE,
+    DEFAULT_KOKORO_TTS_VOICE,
+    Settings,
+)
 
 if TYPE_CHECKING:
     import httpx
@@ -19,8 +26,10 @@ LOGGER = logging.getLogger("synota_oracle_sidecar.tts")
 TARGET_SAMPLE_RATE = 16000
 MAX_AUDIO_SECONDS = 35
 MAX_SAMPLES = TARGET_SAMPLE_RATE * MAX_AUDIO_SECONDS
+GROQ_ORPHEUS_VOICES = frozenset({"daniel", "austin", "troy", "autumn", "diana", "hannah"})
 
 CODE_FENCE_RE = re.compile(r"```[\s\S]*?```")
+VERITY_TAG_RE = re.compile(r"\[(?:happy|neutral|serious|action:[^\]]+)\]", re.IGNORECASE)
 NAMESPACED_ID_RE = re.compile(r"\b([a-z0-9_]+):([a-z0-9_/]+)\b")
 URL_RE = re.compile(r"https?://\S+")
 MULTI_SPACE_RE = re.compile(r"\s+")
@@ -40,6 +49,7 @@ def prepare_for_speech(raw_answer: str, max_chars: int = 480) -> str:
         return ""
 
     text = CODE_FENCE_RE.sub(" ", raw_answer)
+    text = VERITY_TAG_RE.sub(" ", text)
     text = URL_RE.sub("", text)
     for token, repl in (
         ("**", ""),
@@ -202,6 +212,8 @@ async def synthesize_voice(
     try:
         if settings.tts_provider == "gemini":
             samples, src_rate = await _call_gemini_tts(client, settings, spoken_text)
+        elif settings.tts_provider == "groq":
+            samples, src_rate = await _call_groq_orpheus_tts(client, settings, spoken_text)
         elif settings.tts_provider == "fish":
             samples, src_rate = await _call_fish_tts(client, settings, spoken_text)
         elif settings.tts_provider == "cartesia":
@@ -237,12 +249,17 @@ async def _call_gemini_tts(
 ) -> tuple[list[int], int]:
     base = settings.tts_base_url if settings.tts_base_url.endswith("/models") else f"{settings.tts_base_url}/models"
     url = f"{base}/{settings.tts_model}:generateContent"
+    style_cue = (
+        "Speak calmly, warmly, and clearly: "
+        if settings.personality_mode == "friendly"
+        else "Speak in a calm, measured, dryly articulate male voice: "
+    )
     payload = {
         "contents": [
             {
                 "parts": [
                     {
-                        "text": f"Speak cheerfully, warmly, and naturally like a helpful friendly AI companion: {spoken_text}"
+                        "text": f"{style_cue}{spoken_text}"
                     }
                 ]
             }
@@ -251,7 +268,7 @@ async def _call_gemini_tts(
             "responseModalities": ["AUDIO"],
             "speechConfig": {
                 "voiceConfig": {
-                    "prebuiltVoiceConfig": {"voiceName": settings.tts_voice or "Leda"}
+                    "prebuiltVoiceConfig": {"voiceName": settings.tts_voice or DEFAULT_GEMINI_TTS_VOICE}
                 }
             },
         },
@@ -277,6 +294,31 @@ async def _call_gemini_tts(
     return [], TARGET_SAMPLE_RATE
 
 
+async def _call_groq_orpheus_tts(
+    client: httpx.AsyncClient, settings: Settings, spoken_text: str
+) -> tuple[list[int], int]:
+    url = (
+        settings.tts_base_url
+        if settings.tts_base_url.endswith("/audio/speech")
+        else f"{settings.tts_base_url}/audio/speech"
+    )
+    chosen_voice = (settings.tts_voice or DEFAULT_GROQ_TTS_VOICE).strip().lower()
+    if chosen_voice not in GROQ_ORPHEUS_VOICES:
+        chosen_voice = DEFAULT_GROQ_TTS_VOICE
+    payload = {
+        "model": settings.tts_model or DEFAULT_GROQ_TTS_MODEL,
+        "input": spoken_text,
+        "voice": chosen_voice,
+        "response_format": "wav",
+    }
+    headers = {"Content-Type": "application/json", "Accept": "audio/wav"}
+    if settings.tts_api_key:
+        headers["Authorization"] = f"Bearer {settings.tts_api_key}"
+    resp = await client.post(url, headers=headers, json=payload, timeout=settings.tts_timeout_seconds)
+    resp.raise_for_status()
+    return parse_wav_to_mono_pcm16(resp.content)
+
+
 async def _call_fish_tts(
     client: httpx.AsyncClient, settings: Settings, spoken_text: str
 ) -> tuple[list[int], int]:
@@ -299,7 +341,7 @@ async def _call_cartesia_tts(
 ) -> tuple[list[int], int]:
     url = settings.tts_base_url if settings.tts_base_url.endswith("/bytes") else f"{settings.tts_base_url}/tts/bytes"
     payload = {
-        "model_id": settings.tts_model or "sonic-2",
+        "model_id": settings.tts_model or DEFAULT_CARTESIA_TTS_MODEL,
         "transcript": spoken_text,
         "voice": {"mode": "id", "id": settings.tts_voice},
         "output_format": {
@@ -330,7 +372,7 @@ async def _call_openai_compat_tts(
     payload = {
         "model": settings.tts_model or "kokoro",
         "input": spoken_text,
-        "voice": settings.tts_voice or "af_heart",
+        "voice": settings.tts_voice or DEFAULT_KOKORO_TTS_VOICE,
         "response_format": "wav",
     }
     headers = {"Content-Type": "application/json"}

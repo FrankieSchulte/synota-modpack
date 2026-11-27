@@ -21,12 +21,12 @@ import net.minecraftforge.fml.common.Mod;
 import java.util.List;
 
 /**
- * Renders Verity's animated lemon-yellow smiley face circle HUD overlay:
+ * Verity HUD overlay:
  * <ul>
- *   <li>Real-time lip-sync mouth frames driven by live audio RMS amplitude</li>
- *   <li>Natural blinking, friendly gentle hover bob, and pulsing lemon-gold speaking halo</li>
- *   <li>Compact status badge &amp; optional 2-line speech subtitle bubble</li>
- *   <li>Automatically hides on pause/inventory screens to prevent UI collisions</li>
+ *   <li><b>When 3D Verity is present nearby:</b> Automatically hides the 2D bottom-right face and shows
+ *       ONLY the optional subtle subtitle caption pill while thinking/speaking.</li>
+ *   <li><b>Fallback when Verity isn't summoned (or is tucked in your bag):</b> Displays the 2D animated
+ *       yellow orb with live RMS lip-sync and status label.</li>
  * </ul>
  */
 @Mod.EventBusSubscriber(modid = SynotaOracle.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
@@ -55,7 +55,6 @@ public final class VerityHudOverlay {
         if (mc.options.hideGui || mc.player == null) {
             return;
         }
-        // Stay cleanly clear of Pause/Inventory/Quest/Skill screens (allow live ChatScreen so players see Verity while chatting!)
         if (mc.screen != null && !(mc.screen instanceof ChatScreen)) {
             return;
         }
@@ -78,6 +77,24 @@ public final class VerityHudOverlay {
             return;
         }
 
+        Font font = mc.font;
+
+        // Auto-hide 2D bottom-right face whenever the physical 3D Verity sphere is present nearby!
+        if (VerityClientState.is3dVerityNearby()) {
+            if (OracleClientConfig.CLIENT.showSubtitleBubble.get()
+                    && (mood == VerityClientState.Mood.SPEAKING || mood == VerityClientState.Mood.THINKING)) {
+                String sub = VerityClientState.getActiveSubtitle();
+                if (sub != null && !sub.isBlank()) {
+                    RenderSystem.enableBlend();
+                    RenderSystem.defaultBlendFunc();
+                    renderBottomCaptionPill(gg, font, sub, screenW, screenH, smoothedVisibility);
+                    RenderSystem.disableBlend();
+                }
+            }
+            return;
+        }
+
+        // Fallback 2D corner smiley orb when Verity is not summoned or is tucked inside the player's bag
         int size = OracleClientConfig.CLIENT.faceSizePx.get();
         OracleClientConfig.HudCorner corner = OracleClientConfig.CLIENT.hudCorner.get();
         int pad = 12;
@@ -89,7 +106,6 @@ public final class VerityHudOverlay {
         baseX += OracleClientConfig.CLIENT.hudXOffset.get();
         baseY += OracleClientConfig.CLIENT.hudYOffset.get();
 
-        // Friendly floating hover bob & smooth entrance glide
         float tSec = now / 1000.0f;
         float amplitude = (mood == VerityClientState.Mood.SPEAKING) ? VerityClientState.getMouthOpenness(now) : 0.0f;
         float bobPx = (float) Math.sin(tSec * (mood == VerityClientState.Mood.THINKING ? 5.0 : 2.6)) * 2.2f;
@@ -104,7 +120,6 @@ public final class VerityHudOverlay {
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
 
-        // Soft pulsing speaking/thinking aura behind the yellow smiley orb
         if (mood == VerityClientState.Mood.SPEAKING || mood == VerityClientState.Mood.THINKING) {
             float pulse = mood == VerityClientState.Mood.SPEAKING
                     ? (0.28f + amplitude * 0.45f)
@@ -114,7 +129,6 @@ public final class VerityHudOverlay {
             drawSoftAuraRing(gg, Math.round(cx), Math.round(cy), auraRadius, (auraAlpha << 24) | 0xFFE548);
         }
 
-        // Draw crisp 128x128 antialiased Verity smiley sprite frame
         gg.pose().pushPose();
         gg.pose().translate(cx, cy, 0.0f);
         gg.pose().scale(popScale, popScale, 1.0f);
@@ -131,8 +145,6 @@ public final class VerityHudOverlay {
         RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
         gg.pose().popPose();
 
-        // Compact golden status pill below Verity's face ("Verity · Speaking" / "Thinking..." / "Muted")
-        Font font = mc.font;
         String label = buildStatusLabel(mood, now);
         int labelW = font.width(label);
         int pillW = labelW + 10;
@@ -148,7 +160,6 @@ public final class VerityHudOverlay {
         gg.fill(pillX, pillY + pillH - 1, pillX + pillW, pillY + pillH, (borderAlpha << 24) | 0xA16207);
         gg.drawString(font, label, pillX + 5, pillY + 2, (textAlpha << 24) | 0xFEF08A, true);
 
-        // Optional compact 2-line speech subtitle bubble beside Verity while thinking or speaking
         if (OracleClientConfig.CLIENT.showSubtitleBubble.get()
                 && (mood == VerityClientState.Mood.SPEAKING || mood == VerityClientState.Mood.THINKING)) {
             String sub = VerityClientState.getActiveSubtitle();
@@ -160,21 +171,54 @@ public final class VerityHudOverlay {
         RenderSystem.disableBlend();
     }
 
+    private static void renderBottomCaptionPill(
+            GuiGraphics gg,
+            Font font,
+            String subtitle,
+            int screenW,
+            int screenH,
+            float alpha
+    ) {
+        int maxW = Math.min(280, Math.max(150, screenW / 2));
+        List<FormattedCharSequence> lines = font.split(Component.literal("Verity: " + subtitle), maxW - 14);
+        if (lines.isEmpty()) {
+            return;
+        }
+        int showLines = Math.min(lines.size(), 2);
+        int textW = 0;
+        for (int i = 0; i < showLines; i++) {
+            textW = Math.max(textW, font.width(lines.get(i)));
+        }
+        int boxW = textW + 14;
+        int boxH = showLines * 10 + 8;
+        int boxX = (screenW - boxW) / 2;
+        int boxY = screenH - 58 - boxH;
+
+        int bgA = clampByte((int) (165 * alpha));
+        int borderA = clampByte((int) (195 * alpha));
+        int txtA = clampByte((int) (240 * alpha));
+
+        gg.fill(boxX, boxY, boxX + boxW, boxY + boxH, (bgA << 24) | 0x11151E);
+        gg.fill(boxX, boxY, boxX + boxW, boxY + 1, (borderA << 24) | 0xFACC15);
+        gg.fill(boxX, boxY + boxH - 1, boxX + boxW, boxY + boxH, (borderA << 24) | 0x854D0E);
+        for (int i = 0; i < showLines; i++) {
+            gg.drawString(font, lines.get(i), boxX + 7, boxY + 5 + i * 10, (txtA << 24) | 0xF8FAFC, true);
+        }
+    }
+
     private static int pickFrameIndex(VerityClientState.Mood mood, float amplitude, long nowMs) {
         if (mood == VerityClientState.Mood.THINKING) {
-            return 4; // Curious upward-glancing thinking smile
+            return 4;
         }
         if (mood == VerityClientState.Mood.SPEAKING) {
             if (amplitude > 0.34f) {
-                return 3; // Wide cheerful talking mouth
+                return 3;
             }
             if (amplitude > 0.11f) {
-                return 2; // Mid talking mouth
+                return 2;
             }
-            // Brief natural pause between words -> warm smile (or occasional blink)
             return shouldBlink(nowMs) ? 1 : 0;
         }
-        // IDLE / LINGER -> warm classic Verity smile with natural blink every ~3.8s
         return shouldBlink(nowMs) ? 1 : 0;
     }
 
@@ -188,8 +232,11 @@ public final class VerityHudOverlay {
             int dots = (int) ((nowMs / 350L) % 4L);
             return "Verity" + ".".repeat(dots);
         }
-        if (mood == VerityClientState.Mood.SPEAKING) {
-            return VerityClientState.isMuted() ? "Verity (Muted)" : "Verity";
+        if (VerityClientState.isMuffledInBag()) {
+            return "Verity (in bag)";
+        }
+        if (mood == VerityClientState.Mood.SPEAKING && VerityClientState.isMuted()) {
+            return "Verity (Muted)";
         }
         return "Verity";
     }
@@ -221,7 +268,6 @@ public final class VerityHudOverlay {
         int boxX = onRight ? (orbCx - gap - boxW) : (orbCx + gap);
         int boxY = orbCy - boxH / 2;
 
-        // Clamp inside viewport cleanly
         boxX = Math.max(6, Math.min(screenW - boxW - 6, boxX));
 
         int bgA = clampByte((int) (185 * alpha));
@@ -240,7 +286,6 @@ public final class VerityHudOverlay {
     }
 
     private static void drawSoftAuraRing(GuiGraphics gg, int cx, int cy, int r, int argb) {
-        // Lightweight octant horizontal-span circle aura (zero GL shader overhead)
         int step = 2;
         for (int dy = -r; dy <= r; dy += step) {
             int dx = (int) Math.sqrt(Math.max(0, r * r - dy * dy));

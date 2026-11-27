@@ -9,7 +9,7 @@ import net.minecraftforge.network.NetworkEvent;
 import java.util.function.Supplier;
 
 /**
- * Lightweight S2C state packet controlling Verity's animated yellow smiley HUD & voice playback state.
+ * Lightweight S2C state packet controlling Verity's 3D sphere expression, HUD fallback &amp; voice playback state.
  */
 public final class VerityStatePacket {
     public enum Action {
@@ -24,12 +24,18 @@ public final class VerityStatePacket {
     private final int streamId;
     private final String subtitle;
     private final boolean expectsAudio;
+    private final String expression;
 
     public VerityStatePacket(Action action, int streamId, String subtitle, boolean expectsAudio) {
+        this(action, streamId, subtitle, expectsAudio, "neutral");
+    }
+
+    public VerityStatePacket(Action action, int streamId, String subtitle, boolean expectsAudio, String expression) {
         this.action = action;
         this.streamId = streamId;
         this.subtitle = subtitle == null ? "" : (subtitle.length() > 320 ? subtitle.substring(0, 320) + "..." : subtitle);
         this.expectsAudio = expectsAudio;
+        this.expression = (expression == null || expression.isBlank()) ? "neutral" : expression;
     }
 
     public Action action() {
@@ -48,11 +54,16 @@ public final class VerityStatePacket {
         return expectsAudio;
     }
 
+    public String expression() {
+        return expression;
+    }
+
     public static void encode(VerityStatePacket pkt, FriendlyByteBuf buf) {
         buf.writeEnum(pkt.action);
         buf.writeVarInt(pkt.streamId);
         buf.writeUtf(pkt.subtitle, 340);
         buf.writeBoolean(pkt.expectsAudio);
+        buf.writeUtf(pkt.expression, 32);
     }
 
     public static VerityStatePacket decode(FriendlyByteBuf buf) {
@@ -60,7 +71,8 @@ public final class VerityStatePacket {
         int streamId = buf.readVarInt();
         String subtitle = buf.readUtf(340);
         boolean expectsAudio = buf.readBoolean();
-        return new VerityStatePacket(action, streamId, subtitle, expectsAudio);
+        String expression = buf.isReadable() ? buf.readUtf(32) : "neutral";
+        return new VerityStatePacket(action, streamId, subtitle, expectsAudio, expression);
     }
 
     public static void handle(VerityStatePacket pkt, Supplier<NetworkEvent.Context> ctxSupplier) {
