@@ -269,6 +269,15 @@ public final class WorldContextCollector {
                 || id.contains("plate")
                 || id.contains("pedestal")
                 || id.contains("pylon")
+                || id.contains("spreader")
+                || id.contains("pool")
+                || id.contains("bowl")
+                || id.contains("chalk_glyph")
+                || id.contains("obelisk")
+                || id.contains("forge")
+                || id.contains("disk_drive")
+                || id.contains("alloy_smelter")
+                || id.contains("sag_mill")
                 || id.contains("conduit")
                 || id.contains("pipe")
                 || id.contains("cable");
@@ -305,10 +314,22 @@ public final class WorldContextCollector {
         if (requiredTier <= 0 || playerPartyTier >= requiredTier) {
             return rawId;
         }
-        if (rawId.contains("deepslate")) {
+        if (rawId.startsWith("aether:")) {
+            return "aether:holystone";
+        }
+        if (rawId.contains("deepslate") || rawId.contains("black_matter_ore") || rawId.equals("terramity:gaianite_cluster_ore") || rawId.equals("malum:cthonic_gold_ore")) {
             return "minecraft:deepslate";
         }
-        if (rawId.equals("minecraft:ancient_debris") || rawId.equals("tconstruct:cobalt_ore") || rawId.contains("nether")) {
+        if (rawId.contains("end_") || rawId.equals("terramity:cosmic_ore") || rawId.equals("terramity:profaned_ore")) {
+            return "minecraft:end_stone";
+        }
+        if (rawId.equals("minecraft:ancient_debris")
+                || rawId.equals("tconstruct:cobalt_ore")
+                || rawId.equals("occultism:iesnium_ore")
+                || rawId.equals("malum:blazing_quartz_ore")
+                || rawId.equals("terramity:igneo_ruby_ore")
+                || rawId.equals("terramity:daemonium_ore")
+                || rawId.contains("nether")) {
             return "minecraft:netherrack";
         }
         return "minecraft:stone";
@@ -316,8 +337,10 @@ public final class WorldContextCollector {
 
     private static String friendlyDisguiseName(String maskedId) {
         return switch (maskedId) {
+            case "aether:holystone" -> "Holystone";
             case "minecraft:deepslate" -> "Deepslate";
             case "minecraft:netherrack" -> "Netherrack";
+            case "minecraft:end_stone" -> "End Stone";
             default -> "Stone";
         };
     }

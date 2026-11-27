@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Synota Frontier Oracle — RAG Sidecar</title>
+  <style>
+    :root {
+      --bg: #0f131a;
+      --panel: #171d27;
+      --border: #2a3547;
+      --gold: #eab308;
+      --aqua: #38bdf8;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --danger: #f87171;
+      --ok: #4ade80;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 860px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    header {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: var(--aqua);
+    }
+    h1 span { color: var(--gold); }
+    .meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      border: 1px solid var(--border);
+      background: #10151e;
+      color: var(--ok);
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .chat-log {
+      min-height: 260px;
+      max-height: 460px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-right: 4px;
+    }
+    .msg {
+      padding: 12px 14px;
+      border-radius: 10px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      font-size: 0.94rem;
+    }
+    .msg.user {
+      background: #1e293b;
+      border: 1px solid #334155;
+      align-self: flex-end;
+      max-width: 85%;
+    }
+    .msg.bot {
+      background: #111827;
+      border: 1px solid #263449;
+      align-self: flex-start;
+      max-width: 95%;
+    }
+    .msg.err {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+    .sources {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid #1f2937;
+      padding-top: 6px;
+    }
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    input[type="text"], input[type="password"] {
+      flex: 1;
+      min-width: 200px;
+      background: #0d1118;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    button {
+      background: var(--aqua);
+      color: #0b1120;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: #243043;
+      color: var(--text);
+    }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .hits {
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .hit-card {
+      background: #0d1118;
+      border: 1px solid #222d3f;
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .hit-card strong { color: var(--gold); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1><span>✦</span> Synota Frontier Oracle</h1>
+        <div class="meta" id="statusLine">Loading sidecar index status...</div>
+      </div>
+      <div class="badge" id="healthBadge">Checking...</div>
+    </header>
+
+    <div class="panel">
+      <div class="row">
+        <input type="password" id="tokenInput" placeholder="Optional Bearer Token (only if SIDECAR_AUTH_TOKEN is set)" />
+        <button class="secondary" id="clearBtn" type="button">Clear Chat</button>
+      </div>
+      <div class="chat-log" id="chatLog">
+        <div class="msg bot">Ask anything about ScrubNub Synota's Suite — recipes, Tier 0–5 boss gates, Shipping Bin payouts, Market prices, or multiblock troubleshooting.</div>
+      </div>
+      <form class="row" id="askForm">
+        <input type="text" id="questionInput" placeholder="e.g. How do I craft the Tier 2 Magic Proof or unlock the Nether?" required />
+        <button type="submit" id="askBtn">Ask Oracle</button>
+        <button type="button" class="secondary" id="searchBtn">Search Index Only</button>
+      </form>
+      <div class="hits" id="hitsBox"></div>
+    </div>
+  </div>
+
+  <script>
+    const chatLog = document.getElementById("chatLog");
+    const questionInput = document.getElementById("questionInput");
+    const tokenInput = document.getElementById("tokenInput");
+    const askBtn = document.getElementById("askBtn");
+    const searchBtn = document.getElementById("searchBtn");
+    const hitsBox = document.getElementById("hitsBox");
+    const history = [];
+
+    function authHeaders() {
+      const h = { "Content-Type": "application/json" };
+      const tok = tokenInput.value.trim();
+      if (tok) h["Authorization"] = "Bearer " + tok;
+      return h;
+    }
+
+    function appendMsg(cls, text, meta) {
+      const div = document.createElement("div");
+      div.className = "msg " + cls;
+      div.textContent = text;
+      if (meta) {
+        const s = document.createElement("div");
+        s.className = "sources";
+        s.textContent = meta;
+        div.appendChild(s);
+      }
+      chatLog.appendChild(div);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    async function loadHealth() {
+      try {
+        const res = await fetch("/health");
+        const data = await res.json();
+        document.getElementById("healthBadge").textContent = `${data.indexed_chunks} chunks indexed`;
+        document.getElementById("statusLine").textContent =
+          `Model: ${data.upstream_model} · Host: ${data.upstream_host} · Files: ${data.indexed_files}`;
+      } catch (e) {
+        document.getElementById("healthBadge").textContent = "Offline";
+      }
+    }
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      history.length = 0;
+      chatLog.innerHTML = "";
+      hitsBox.innerHTML = "";
+      appendMsg("bot", "Conversation cleared.");
+    });
+
+    searchBtn.addEventListener("click", async () => {
+      const q = questionInput.value.trim();
+      if (!q) return;
+      hitsBox.innerHTML = "Searching pack index...";
+      try {
+        const res = await fetch("/v1/search", {
+          method: "POST",
+          headers: authHeaders(),
+          body: JSON.stringify({ question: q, top_k: 5 }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Search failed");
+        hitsBox.innerHTML = "";
+        for (const h of data.hits) {
+          const card = document.createElement("div");
+          card.className = "hit-card";
+          card.innerHTML = `<strong>${h.source}</strong> (score ${h.score})<br/>`;
+          const preview = document.createElement("span");
+          preview.textContent = h.preview;
+          card.appendChild(preview);
+          hitsBox.appendChild(card);
+        }
+        if (!data.hits.length) hitsBox.textContent = "No matching chunks found.";
+      } catch (err) {
+        hitsBox.textContent = "Error: " + err.message;
+      }
+    });
+
+    document.getElementById("askForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const q = questionInput.value.trim();
+      if (!q) return;
+      questionInput.value = "";
+      appendMsg("user", q);
+      askBtn.disabled = true;
+      hitsBox.innerHTML = "";
+
+      try {
+        const res = await fetch("/v1/ask", {
+          method: "POST",
+          headers: authHeaders(),
+          body: JSON.stringify({ player: "WebUI", question: q, history }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || `HTTP ${res.status}`);
+        history.push({ role: "user", content: q });
+        history.push({ role: "assistant", content: data.answer });
+        while (history.length > 12) history.shift();
+        const meta = `${data.model} · ${data.latency_ms}ms · Sources: ${(data.sources || []).join(", ") || "none"}`;
+        appendMsg("bot", data.answer, meta);
+      } catch (err) {
+        appendMsg("bot err", "Error: " + err.message);
+      } finally {
+        askBtn.disabled = false;
+      }
+    });
+
+    loadHealth();
+  </script>
+</body>
+</html>
