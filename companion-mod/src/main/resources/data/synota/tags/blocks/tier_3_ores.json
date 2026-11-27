@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "minecraft:ancient_debris", "required": false },
+    { "id": "tconstruct:cobalt_ore", "required": false },
+    { "id": "occultism:iesnium_ore", "required": false },
+    { "id": "forbidden_arcanus:arcane_crystal_ore", "required": false },
+    { "id": "forbidden_arcanus:deepslate_arcane_crystal_ore", "required": false },
+    { "id": "malum:soulstone_ore", "required": false },
+    { "id": "malum:deepslate_soulstone_ore", "required": false }
+  ]
+}

@@ -5,9 +5,9 @@ public enum FrontierTier {
             0, "0",
             "Primitive Homestead",
             "Complete Guild Initiation",
-            0xE6C77A, // Warm parchment gold
-            0x6BD482, // Moss emerald
-            0xFFF3D1
+            0xDEC078, // Warm antique parchment gold
+            0x9BE0A8, // Soft homestead sage-emerald
+            0xFFF5DC
     ),
     TIER_1(
             1, "I",

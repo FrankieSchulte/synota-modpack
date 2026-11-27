@@ -4,6 +4,7 @@ import com.synota.core.config.SynotaConfig;
 import com.synota.core.network.SyncPlayerProgressPacket;
 import com.synota.core.network.SynotaNetwork;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -60,6 +61,14 @@ public final class ProgressionSyncHandler {
         return getOrCreateTag(player).getInt(KEY_MAGIC);
     }
 
+    public static boolean hasEarlySynergy(int techTier, int magicTier) {
+        return techTier >= 2 && magicTier >= 2;
+    }
+
+    public static boolean hasApexSynergy(int techTier, int magicTier) {
+        return techTier >= 4 && magicTier >= 4;
+    }
+
     public static void syncToClient(ServerPlayer player) {
         CompoundTag root = getOrCreateTag(player);
         SynotaNetwork.sendToPlayer(player, new SyncPlayerProgressPacket(
@@ -68,6 +77,20 @@ public final class ProgressionSyncHandler {
                 root.getInt(KEY_MAGIC),
                 parseOverrides()
         ));
+    }
+
+    public static void syncAllOnlinePlayers(MinecraftServer server) {
+        if (server == null) return;
+        Map<String, Integer> overrides = parseOverrides();
+        for (ServerPlayer sp : server.getPlayerList().getPlayers()) {
+            CompoundTag root = getOrCreateTag(sp);
+            SynotaNetwork.sendToPlayer(sp, new SyncPlayerProgressPacket(
+                    root.getInt(KEY_PARTY),
+                    root.getInt(KEY_TECH),
+                    root.getInt(KEY_MAGIC),
+                    overrides
+            ));
+        }
     }
 
     @SubscribeEvent
@@ -107,7 +130,7 @@ public final class ProgressionSyncHandler {
         return persistent.getCompound(NBT_ROOT);
     }
 
-    private static Map<String, Integer> parseOverrides() {
+    public static Map<String, Integer> parseOverrides() {
         Map<String, Integer> map = new HashMap<>();
         for (String entry : SynotaConfig.SERVER.customBiomeTierOverrides.get()) {
             int eq = entry.indexOf('=');

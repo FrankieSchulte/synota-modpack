@@ -3,25 +3,45 @@ package com.synota.core.command;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.suggestion.SuggestionProvider;
+import com.synota.core.death.DeathStakesHandler;
+import com.synota.core.economy.LightmansWalletBridge;
+import com.synota.core.economy.TerrariaCoinHelper;
 import com.synota.core.network.ShowBannerPacket;
 import com.synota.core.network.ShowToastPacket;
 import com.synota.core.network.SynotaNetwork;
+import com.synota.core.progression.BiomeTierResolver;
 import com.synota.core.progression.FrontierTier;
 import com.synota.core.progression.ProgressionSyncHandler;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.biome.Biome;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Locale;
 
 /**
  * Clean command bridge allowing KubeJS scripts, FTB Quests, and pack developers to trigger
- * Frontier Guild banners, toasts, tier HUD syncs, and live UI previews.
+ * Frontier Guild banners, toasts, tier HUD syncs, live UI previews, and progression diagnostics.
  */
 public final class SynotaCommands {
+    private static final SuggestionProvider<CommandSourceStack> BRANCH_SUGGESTIONS =
+            (ctx, builder) -> SharedSuggestionProvider.suggest(List.of("tech", "magic"), builder);
+    private static final SuggestionProvider<CommandSourceStack> BANNER_STYLE_SUGGESTIONS =
+            (ctx, builder) -> SharedSuggestionProvider.suggest(List.of("milestone", "boss", "warning", "biome"), builder);
+    private static final SuggestionProvider<CommandSourceStack> TOAST_KIND_SUGGESTIONS =
+            (ctx, builder) -> SharedSuggestionProvider.suggest(List.of("info", "unlock", "locked", "death"), builder);
+    private static final SuggestionProvider<CommandSourceStack> PREVIEW_MODE_SUGGESTIONS =
+            (ctx, builder) -> SharedSuggestionProvider.suggest(List.of("all", "biome", "milestone", "boss", "danger", "toast", "locked", "death"), builder);
+
     private SynotaCommands() {}
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
@@ -61,6 +81,7 @@ public final class SynotaCommands {
                         .then(Commands.literal("branch")
                                 .then(Commands.argument("players", EntityArgument.players())
                                         .then(Commands.argument("branch", StringArgumentType.word())
+                                                .suggests(BRANCH_SUGGESTIONS)
                                                 .then(Commands.argument("tier", IntegerArgumentType.integer(0, 4))
                                                         .executes(ctx -> {
                                                             Collection<ServerPlayer> players = EntityArgument.getPlayers(ctx, "players");
@@ -83,6 +104,7 @@ public final class SynotaCommands {
                         .then(Commands.literal("banner")
                                 .then(Commands.argument("players", EntityArgument.players())
                                         .then(Commands.argument("style", StringArgumentType.word())
+                                                .suggests(BANNER_STYLE_SUGGESTIONS)
                                                 .then(Commands.argument("tier", IntegerArgumentType.integer(0, 5))
                                                         .then(Commands.argument("message", StringArgumentType.greedyString())
                                                                 .executes(ctx -> {
@@ -104,6 +126,7 @@ public final class SynotaCommands {
                         .then(Commands.literal("toast")
                                 .then(Commands.argument("players", EntityArgument.players())
                                         .then(Commands.argument("kind", StringArgumentType.word())
+                                                .suggests(TOAST_KIND_SUGGESTIONS)
                                                 .then(Commands.argument("message", StringArgumentType.greedyString())
                                                         .executes(ctx -> {
                                                             Collection<ServerPlayer> players = EntityArgument.getPlayers(ctx, "players");
@@ -118,27 +141,139 @@ public final class SynotaCommands {
                                         )
                                 )
                         )
-                        // /synota preview — instantly preview Frontier HUD animations!
+                        // /synota preview [all|biome|milestone|boss|danger|toast|locked|death]
                         .then(Commands.literal("preview")
+                                .executes(ctx -> executePreview(ctx.getSource(), "all"))
+                                .then(Commands.argument("mode", StringArgumentType.word())
+                                        .suggests(PREVIEW_MODE_SUGGESTIONS)
+                                        .executes(ctx -> executePreview(ctx.getSource(), StringArgumentType.getString(ctx, "mode")))
+                                )
+                        )
+                        // /synota status [player] — diagnostic inspector for tiers, biome classification & unbanked coins
+                        .then(Commands.literal("status")
+                                .executes(ctx -> executeStatus(ctx.getSource(), ctx.getSource().getPlayerOrException()))
+                                .then(Commands.argument("player", EntityArgument.player())
+                                        .executes(ctx -> executeStatus(ctx.getSource(), EntityArgument.getPlayer(ctx, "player")))
+                                )
+                        )
+                        // /synota resync [players] — push fresh server progression & biome overrides to clients
+                        .then(Commands.literal("resync")
                                 .executes(ctx -> {
-                                    ServerPlayer player = ctx.getSource().getPlayerOrException();
-                                    FrontierTier tier = FrontierTier.byLevel(Math.max(1, ProgressionSyncHandler.getPartyTier(player)));
-                                    SynotaNetwork.sendToPlayer(player, new ShowBannerPacket(
-                                            ShowBannerPacket.Style.MILESTONE,
-                                            tier.level,
-                                            "TIER " + tier.roman + " UNLOCKED",
-                                            tier.displayName + " · Frontier Guild Milestone"
-                                    ));
-                                    SynotaNetwork.sendToPlayer(player, new ShowToastPacket(
-                                            ShowToastPacket.Kind.UNLOCK,
-                                            "Frontier HUD Active",
-                                            "Biome Banners, Tier Crest & Selective Death Stakes online"
-                                    ));
-                                    ctx.getSource().sendSuccess(() -> Component.literal("Triggered Synota Frontier HUD preview!"), false);
+                                    ProgressionSyncHandler.syncAllOnlinePlayers(ctx.getSource().getServer());
+                                    ctx.getSource().sendSuccess(() -> Component.literal("Resynced Synota Core progression & biome overrides to all online players."), false);
                                     return 1;
                                 })
+                                .then(Commands.argument("players", EntityArgument.players())
+                                        .executes(ctx -> {
+                                            Collection<ServerPlayer> players = EntityArgument.getPlayers(ctx, "players");
+                                            for (ServerPlayer sp : players) {
+                                                ProgressionSyncHandler.syncToClient(sp);
+                                            }
+                                            ctx.getSource().sendSuccess(() -> Component.literal("Resynced Synota Core state to " + players.size() + " player(s)."), false);
+                                            return players.size();
+                                        })
+                                )
                         )
         );
+    }
+
+    private static int executePreview(CommandSourceStack source, String rawMode) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        FrontierTier tier = FrontierTier.byLevel(Math.max(1, ProgressionSyncHandler.getPartyTier(player)));
+        String mode = rawMode.toLowerCase(Locale.ROOT);
+
+        switch (mode) {
+            case "biome" -> SynotaNetwork.sendToPlayer(player, new ShowBannerPacket(
+                    ShowBannerPacket.Style.BIOME_PREVIEW,
+                    Math.min(4, Math.max(2, tier.level)),
+                    "Skyroot Meadow",
+                    "The Aether"
+            ));
+            case "milestone" -> SynotaNetwork.sendToPlayer(player, new ShowBannerPacket(
+                    ShowBannerPacket.Style.MILESTONE,
+                    tier.level,
+                    "TIER " + tier.roman + " UNLOCKED",
+                    tier.displayName + " · Frontier Guild Milestone"
+            ));
+            case "boss" -> SynotaNetwork.sendToPlayer(player, new ShowBannerPacket(
+                    ShowBannerPacket.Style.BOSS_TRIUMPH,
+                    Math.min(5, tier.level + 1),
+                    "GUARDIAN FELLED",
+                    "Ferrous Wroughtnaut slain · Submit Trophy for next Tier!"
+            ));
+            case "danger", "warning" -> SynotaNetwork.sendToPlayer(player, new ShowBannerPacket(
+                    ShowBannerPacket.Style.DANGER_WARNING,
+                    3,
+                    "NETHER PORTAL SEALED",
+                    "Defeat the Aether Sun Spirit (Tier III: Scorched Depths) to enter"
+            ));
+            case "locked" -> SynotaNetwork.sendToPlayer(player, new ShowToastPacket(
+                    ShowToastPacket.Kind.LOCKED,
+                    "Tier-Locked Equipment",
+                    "Requires Tier II: Sky & Steel (Defeat a Frontier Guardian)"
+            ));
+            case "death" -> SynotaNetwork.sendToPlayer(player, new ShowToastPacket(
+                    ShowToastPacket.Kind.DEATH_STAKES,
+                    "Frontier Death Stakes",
+                    "29s 75c scattered · 5s 25c Guild toll · 2 soulbound kept"
+            ));
+            case "toast" -> SynotaNetwork.sendToPlayer(player, new ShowToastPacket(
+                    ShowToastPacket.Kind.UNLOCK,
+                    "Frontier HUD Active",
+                    "Biome Banners, Tier Crest, Wallet Condenser & Selective Death Stakes online"
+            ));
+            default -> {
+                SynotaNetwork.sendToPlayer(player, new ShowBannerPacket(
+                        ShowBannerPacket.Style.MILESTONE,
+                        tier.level,
+                        "TIER " + tier.roman + " UNLOCKED",
+                        tier.displayName + " · Frontier Guild Milestone"
+                ));
+                SynotaNetwork.sendToPlayer(player, new ShowToastPacket(
+                        ShowToastPacket.Kind.UNLOCK,
+                        "Frontier HUD Active",
+                        "Biome Banners, Tier Crest, Wallet Condenser & Selective Death Stakes online"
+                ));
+            }
+        }
+        source.sendSuccess(() -> Component.literal("Triggered Synota Frontier HUD preview (" + mode + ")!"), false);
+        return 1;
+    }
+
+    private static int executeStatus(CommandSourceStack source, ServerPlayer target) {
+        int party = ProgressionSyncHandler.getPartyTier(target);
+        int tech = ProgressionSyncHandler.getTechTier(target);
+        int magic = ProgressionSyncHandler.getMagicTier(target);
+        FrontierTier tier = FrontierTier.byLevel(party);
+
+        String synergy = ProgressionSyncHandler.hasApexSynergy(tech, magic) ? "Apex Convergence"
+                : (ProgressionSyncHandler.hasEarlySynergy(tech, magic) ? "Early Synergy" : "None");
+
+        ResourceLocation dimId = target.serverLevel().dimension().location();
+        Holder<Biome> biomeHolder = target.serverLevel().getBiome(target.blockPosition());
+        ResourceLocation biomeId = biomeHolder.unwrapKey().map(k -> k.location()).orElse(null);
+        BiomeTierResolver.BiomePresentation pres = BiomeTierResolver.resolvePresentation(
+                dimId, biomeId, ProgressionSyncHandler.parseOverrides()
+        );
+        boolean danger = pres.tier().level > party;
+
+        long totalCopper = DeathStakesHandler.computeTotalCarriedCopper(target);
+        ItemStack equippedWallet = LightmansWalletBridge.getEquippedWallet(target);
+        String walletInfo = TerrariaCoinHelper.isLightmansWallet(equippedWallet)
+                ? ("Equipped (" + TerrariaCoinHelper.formatTerrariaCoins(LightmansWalletBridge.getWalletCopperValue(equippedWallet)) + ")")
+                : "None equipped";
+
+        source.sendSuccess(() -> Component.literal(
+                "§6[Synota Core Status — " + target.getScoreboardName() + "]\n"
+                        + "§eParty: §fTier " + tier.roman + " (" + tier.displayName + ") §8| §6Tech: §f" + tech
+                        + " §8| §dMagic: §f" + magic + " §8| §bSynergy: §f" + synergy + "\n"
+                        + "§eBiome: §f" + pres.biomeName() + " (" + (biomeId != null ? biomeId : "unknown") + ") -> Tier "
+                        + pres.tier().roman + " [" + pres.regionLabel() + " · " + pres.flavorTag() + "]"
+                        + (danger ? " §c[DANGER]" : " §a[SAFE]") + "\n"
+                        + "§eCarried Unbanked Wealth: §f" + TerrariaCoinHelper.formatTerrariaCoins(totalCopper)
+                        + " §8| §eWallet Slot: §f" + walletInfo
+        ), false);
+        return 1;
     }
 
     private static ShowBannerPacket.Style parseStyle(String raw) {
