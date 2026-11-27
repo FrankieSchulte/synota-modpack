@@ -1,0 +1,158 @@
+{
+  "replace": true,
+  "content": {
+    "t4_obj_netherite": {
+      "type": "item",
+      "content": "minecraft:netherite_ingot",
+      "amount": {
+        "min": 2,
+        "max": 6
+      },
+      "unitWorth": 260000
+    },
+    "t4_obj_end_steel": {
+      "type": "item",
+      "content": "enderio:end_steel_ingot",
+      "amount": {
+        "min": 6,
+        "max": 18
+      },
+      "unitWorth": 70000
+    },
+    "t4_obj_life_essence": {
+      "type": "item",
+      "content": "botania:life_essence",
+      "amount": {
+        "min": 4,
+        "max": 14
+      },
+      "unitWorth": 100000
+    },
+    "t4_obj_gaia_ingot": {
+      "type": "item",
+      "content": "botania:gaia_ingot",
+      "amount": {
+        "min": 1,
+        "max": 4
+      },
+      "unitWorth": 520000
+    },
+    "t4_obj_stellarite": {
+      "type": "item",
+      "content": "forbidden_arcanus:stellarite_piece",
+      "amount": {
+        "min": 3,
+        "max": 10
+      },
+      "unitWorth": 200000
+    },
+    "t4_obj_dark_matter": {
+      "type": "item",
+      "content": "forbidden_arcanus:dark_matter",
+      "amount": {
+        "min": 2,
+        "max": 6
+      },
+      "unitWorth": 340000
+    },
+    "t4_obj_onyx": {
+      "type": "item",
+      "content": "terramity:onyx",
+      "amount": {
+        "min": 6,
+        "max": 18
+      },
+      "unitWorth": 70000
+    },
+    "t4_obj_void_alloy": {
+      "type": "item",
+      "content": "terramity:void_alloy",
+      "amount": {
+        "min": 2,
+        "max": 6
+      },
+      "unitWorth": 260000
+    },
+    "t4_obj_exodium": {
+      "type": "item",
+      "content": "terramity:exodium_superalloy",
+      "amount": {
+        "min": 1,
+        "max": 4
+      },
+      "unitWorth": 520000
+    },
+    "t4_obj_tyrant_scale": {
+      "type": "item",
+      "content": "skarrier_mobs:tyrant_scale",
+      "amount": {
+        "min": 2,
+        "max": 6
+      },
+      "unitWorth": 260000
+    },
+    "t4_obj_ascendant": {
+      "type": "item",
+      "content": "skarrier_mobs:ascendant_ingot",
+      "amount": {
+        "min": 1,
+        "max": 4
+      },
+      "unitWorth": 520000
+    },
+    "t4_obj_ignitium": {
+      "type": "item",
+      "content": "cataclysm:ignitium_ingot",
+      "amount": {
+        "min": 1,
+        "max": 3
+      },
+      "unitWorth": 650000
+    },
+    "t4_obj_witherite": {
+      "type": "item",
+      "content": "cataclysm:witherite_ingot",
+      "amount": {
+        "min": 1,
+        "max": 3
+      },
+      "unitWorth": 780000
+    },
+    "t4_obj_cursium": {
+      "type": "item",
+      "content": "cataclysm:cursium_ingot",
+      "amount": {
+        "min": 1,
+        "max": 3
+      },
+      "unitWorth": 780000
+    },
+    "t4_obj_legendary_ink": {
+      "type": "item",
+      "content": "irons_spellbooks:legendary_ink",
+      "amount": {
+        "min": 2,
+        "max": 6
+      },
+      "unitWorth": 260000
+    },
+    "t4_obj_hunt_shulker": {
+      "type": "entity",
+      "content": "minecraft:shulker",
+      "amount": {
+        "min": 8,
+        "max": 20
+      },
+      "unitWorth": 65000
+    },
+    "t4_obj_hunt_enderman": {
+      "type": "entity",
+      "content": "minecraft:enderman",
+      "amount": {
+        "min": 16,
+        "max": 36
+      },
+      "unitWorth": 35000
+    }
+  }
+}

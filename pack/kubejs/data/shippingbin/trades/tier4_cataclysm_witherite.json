@@ -1,0 +1,13 @@
+{
+  "attribute": "shippingbin:gem_sell_multiplier",
+  "input": {
+    "count": 1,
+    "ingredient": {
+      "item": "cataclysm:witherite_ingot"
+    }
+  },
+  "output": {
+    "item": "lightmanscurrency:coin_gold",
+    "count": 6
+  }
+}

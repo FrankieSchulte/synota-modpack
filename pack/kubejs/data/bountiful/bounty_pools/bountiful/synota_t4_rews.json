@@ -1,0 +1,37 @@
+{
+  "replace": true,
+  "content": {
+    "t4_rew_gold_pouch": {
+      "type": "item",
+      "content": "lightmanscurrency:coin_gold",
+      "amount": {
+        "min": 5,
+        "max": 25
+      },
+      "unitWorth": 100000,
+      "weightMult": 2.2
+    },
+    "t4_rew_skill_tome_major": {
+      "type": "item",
+      "rarity": "EPIC",
+      "content": "synota:skill_tome_major",
+      "amount": {
+        "min": 1,
+        "max": 1
+      },
+      "unitWorth": 800000,
+      "weightMult": 0.16
+    },
+    "t4_rew_nether_feast": {
+      "type": "item",
+      "rarity": "UNCOMMON",
+      "content": "mynethersdelight:crimson_stroganoff",
+      "amount": {
+        "min": 8,
+        "max": 16
+      },
+      "unitWorth": 6500,
+      "weightMult": 0.3
+    }
+  }
+}
