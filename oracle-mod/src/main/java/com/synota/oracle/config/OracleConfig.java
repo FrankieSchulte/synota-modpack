@@ -20,6 +20,10 @@ import java.util.Locale;
  *   <li>{@code SYNOTA_ORACLE_MODEL}</li>
  *   <li>{@code SYNOTA_ORACLE_SIDECAR_URL}</li>
  * </ul>
+ *
+ * <p>OPs (permission level >= 2) can also update {@code apiKey}, {@code model}, and {@code baseUrl}
+ * live in-game via {@code /oracle setkey}, {@code /oracle clearkey}, {@code /oracle setmodel},
+ * and {@code /oracle seturl} without restarting Minecraft.
  */
 public final class OracleConfig {
     public static final String CONFIG_FILENAME = "synota_oracle-server.toml";
@@ -34,10 +38,19 @@ public final class OracleConfig {
 
     public static final ForgeConfigSpec SERVER_SPEC;
     public static final Server SERVER;
+    /** Alias for {@link #SERVER}, clarifying that this spec is registered as {@code ModConfig.Type.COMMON}. */
+    public static final Server COMMON;
+
+    // Optional live in-memory overrides set via OP commands (/oracle setkey|setmodel|seturl)
+    // so live testing works immediately even when a process-level env var is also present.
+    private static volatile String runtimeApiKeyOverride = null;
+    private static volatile String runtimeBaseUrlOverride = null;
+    private static volatile String runtimeModelOverride = null;
 
     static {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
         SERVER = new Server(builder);
+        COMMON = SERVER;
         SERVER_SPEC = builder.build();
     }
 
@@ -73,21 +86,147 @@ public final class OracleConfig {
         }
     }
 
+    public record ConfigUpdateResult(
+            boolean savedToDisk,
+            boolean envVarPresent,
+            String maskedValue
+    ) {}
+
+    public static boolean hasEnvApiKey() {
+        return !readEnv(ENV_API_KEY).isEmpty();
+    }
+
+    public static boolean hasEnvBaseUrl() {
+        return !readEnv(ENV_BASE_URL).isEmpty();
+    }
+
+    public static boolean hasEnvModel() {
+        return !readEnv(ENV_MODEL).isEmpty();
+    }
+
+    /**
+     * Persists a new API key into runtime {@code config/synota_oracle-server.toml} and activates it immediately.
+     * NEVER logs the key.
+     */
+    public static ConfigUpdateResult updateApiKey(String rawKey) {
+        String cleaned = stripSurroundingQuotes(trimToEmpty(rawKey));
+        boolean saved = persistValue(() -> {
+            SERVER.apiKey.set(cleaned);
+            SERVER.apiKey.save();
+        });
+        boolean envSet = hasEnvApiKey();
+        runtimeApiKeyOverride = envSet ? cleaned : null;
+        return new ConfigUpdateResult(saved, envSet, maskSecret(cleaned));
+    }
+
+    /**
+     * Clears the saved API key from runtime {@code config/synota_oracle-server.toml} and clears any runtime override.
+     */
+    public static ConfigUpdateResult clearApiKey() {
+        boolean saved = persistValue(() -> {
+            SERVER.apiKey.set("");
+            SERVER.apiKey.save();
+        });
+        runtimeApiKeyOverride = null;
+        return new ConfigUpdateResult(saved, hasEnvApiKey(), "");
+    }
+
+    /**
+     * Persists a new model ID into runtime {@code config/synota_oracle-server.toml} and activates it immediately.
+     */
+    public static ConfigUpdateResult updateModel(String rawModel) {
+        String cleaned = stripSurroundingQuotes(trimToEmpty(rawModel));
+        boolean saved = persistValue(() -> {
+            SERVER.model.set(cleaned);
+            SERVER.model.save();
+        });
+        boolean envSet = hasEnvModel();
+        runtimeModelOverride = envSet ? cleaned : null;
+        return new ConfigUpdateResult(saved, envSet, cleaned);
+    }
+
+    /**
+     * Persists a new OpenAI-compatible base URL into runtime {@code config/synota_oracle-server.toml}
+     * and activates it immediately. Supports shorthand presets: {@code gemini}, {@code ollama}, {@code groq},
+     * {@code openai}, {@code openrouter}.
+     */
+    public static String expandBaseUrlPreset(String rawUrl) {
+        String cleaned = stripSurroundingQuotes(trimToEmpty(rawUrl));
+        return switch (cleaned.toLowerCase(Locale.ROOT)) {
+            case "gemini" -> "https://generativelanguage.googleapis.com/v1beta/openai";
+            case "ollama" -> "http://127.0.0.1:11434/v1";
+            case "groq" -> "https://api.groq.com/openai/v1";
+            case "openai" -> "https://api.openai.com/v1";
+            case "openrouter" -> "https://openrouter.ai/api/v1";
+            default -> stripTrailingSlashes(cleaned);
+        };
+    }
+
+    public static boolean isValidHttpUrl(String candidate) {
+        if (candidate == null || candidate.isBlank()) {
+            return false;
+        }
+        try {
+            URI uri = URI.create(candidate.trim());
+            String scheme = uri.getScheme();
+            String host = uri.getHost();
+            return scheme != null
+                    && (scheme.equalsIgnoreCase("http") || scheme.equalsIgnoreCase("https"))
+                    && host != null
+                    && !host.isBlank();
+        } catch (IllegalArgumentException ex) {
+            return false;
+        }
+    }
+
+    public static ConfigUpdateResult updateBaseUrl(String resolvedUrl) {
+        String cleaned = stripTrailingSlashes(resolvedUrl);
+        boolean saved = persistValue(() -> {
+            SERVER.baseUrl.set(cleaned);
+            SERVER.baseUrl.save();
+        });
+        boolean envSet = hasEnvBaseUrl();
+        runtimeBaseUrlOverride = envSet ? cleaned : null;
+        return new ConfigUpdateResult(saved, envSet, cleaned);
+    }
+
+    /**
+     * Masks an API key safely for private confirmation messages (e.g., {@code AIza...7x9Q}).
+     */
+    public static String maskSecret(String secret) {
+        if (secret == null || secret.isBlank()) {
+            return "(empty)";
+        }
+        String trimmed = secret.trim();
+        int len = trimmed.length();
+        if (len >= 10) {
+            return trimmed.substring(0, 4) + "..." + trimmed.substring(len - 4);
+        }
+        if (len >= 6) {
+            return trimmed.substring(0, 2) + "..." + trimmed.substring(len - 2);
+        }
+        return "***";
+    }
+
     public static ResolvedBackend resolveBackend() {
         String sidecar = firstNonBlank(readEnv(ENV_SIDECAR_URL), SERVER.sidecarUrl.get());
-        String baseUrl = firstNonBlank(readEnv(ENV_BASE_URL), SERVER.baseUrl.get(), DEFAULT_BASE_URL);
-        String model = firstNonBlank(readEnv(ENV_MODEL), SERVER.model.get(), DEFAULT_MODEL);
+        String baseUrl = firstNonBlank(runtimeBaseUrlOverride, readEnv(ENV_BASE_URL), SERVER.baseUrl.get(), DEFAULT_BASE_URL);
+        String model = firstNonBlank(runtimeModelOverride, readEnv(ENV_MODEL), SERVER.model.get(), DEFAULT_MODEL);
 
+        String liveOverride = trimToEmpty(runtimeApiKeyOverride);
         String envKey = readEnv(ENV_API_KEY);
         String cfgKey = trimToEmpty(SERVER.apiKey.get());
         String apiKey;
         String apiKeySource;
-        if (!envKey.isEmpty()) {
+        if (!liveOverride.isEmpty()) {
+            apiKey = liveOverride;
+            apiKeySource = "runtime-override (" + maskSecret(liveOverride) + ")";
+        } else if (!envKey.isEmpty()) {
             apiKey = envKey;
             apiKeySource = "env:" + ENV_API_KEY;
         } else if (!cfgKey.isEmpty()) {
             apiKey = cfgKey;
-            apiKeySource = "config:" + CONFIG_FILENAME;
+            apiKeySource = "config:" + CONFIG_FILENAME + " (" + maskSecret(cfgKey) + ")";
         } else {
             apiKey = "";
             apiKeySource = "not set";
@@ -154,6 +293,26 @@ public final class OracleConfig {
         }
     }
 
+    private static boolean persistValue(Runnable saveAction) {
+        try {
+            saveAction.run();
+            return true;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    private static String stripSurroundingQuotes(String val) {
+        if (val.length() >= 2) {
+            char first = val.charAt(0);
+            char last = val.charAt(val.length() - 1);
+            if ((first == '"' && last == '"') || (first == '\'' && last == '\'')) {
+                return val.substring(1, val.length() - 1).trim();
+            }
+        }
+        return val;
+    }
+
     private static boolean isPrivate172(String host) {
         if (!host.startsWith("172.")) {
             return false;
@@ -214,11 +373,14 @@ public final class OracleConfig {
         public final ForgeConfigSpec.IntValue permissionLevel;
 
         public final ForgeConfigSpec.DoubleValue raycastDistance;
+        public final ForgeConfigSpec.DoubleValue entityRaycastDistance;
         public final ForgeConfigSpec.IntValue scanHorizontalRadius;
         public final ForgeConfigSpec.IntValue scanVerticalRadius;
         public final ForgeConfigSpec.IntValue maxNbtChars;
         public final ForgeConfigSpec.BooleanValue includeNearbyScan;
         public final ForgeConfigSpec.BooleanValue includeBlockEntityNbt;
+        public final ForgeConfigSpec.BooleanValue includeNearbyEntities;
+        public final ForgeConfigSpec.BooleanValue includeLiveRecipes;
 
         public final ForgeConfigSpec.ConfigValue<String> packName;
         public final ForgeConfigSpec.ConfigValue<String> extraSystemInstructions;
@@ -226,8 +388,10 @@ public final class OracleConfig {
         Server(ForgeConfigSpec.Builder builder) {
             builder.comment(
                     "Synota Frontier Oracle server configuration.",
-                    "SECURITY: This file is NEVER synced to connecting clients and must NEVER be committed/exported with real API keys.",
-                    "On Proxmox/Pelican servers, prefer environment variables: SYNOTA_ORACLE_API_KEY, SYNOTA_ORACLE_BASE_URL, SYNOTA_ORACLE_MODEL, SYNOTA_ORACLE_SIDECAR_URL."
+                    "SECURITY: Registered as ModConfig.Type.COMMON so Forge ConfigSync NEVER transmits secrets to connecting clients.",
+                    "NEVER commit or export this file inside pack/config/ with real API keys.",
+                    "On Proxmox/Pelican servers, prefer environment variables: SYNOTA_ORACLE_API_KEY, SYNOTA_ORACLE_BASE_URL, SYNOTA_ORACLE_MODEL, SYNOTA_ORACLE_SIDECAR_URL.",
+                    "For quick singleplayer/admin testing, OPs can also run /oracle setkey <apiKey>, /oracle setmodel <model>, /oracle seturl <url>, and /oracle clearkey in chat."
             );
 
             builder.push("backend");
@@ -249,7 +413,7 @@ public final class OracleConfig {
                     )
                     .define("baseUrl", DEFAULT_BASE_URL);
             apiKey = builder
-                    .comment("Bearer API key for external endpoints. Leave blank here and set SYNOTA_ORACLE_API_KEY in Pelican/Proxmox env vars whenever possible. Optional for local Ollama/LAN endpoints.")
+                    .comment("Bearer API key for external endpoints. Leave blank here and set SYNOTA_ORACLE_API_KEY in Pelican/Proxmox env vars whenever possible, or use /oracle setkey <key> for local testing. Optional for local Ollama/LAN endpoints.")
                     .define("apiKey", "");
             model = builder
                     .comment("Model name for the configured backend (e.g. gemini-2.5-flash, qwen2.5:7b, llama-3.3-70b-versatile, gpt-4o-mini). Overridden by SYNOTA_ORACLE_MODEL.")
@@ -290,6 +454,9 @@ public final class OracleConfig {
             raycastDistance = builder
                     .comment("Maximum block distance for the looked-at block inspection raycast.")
                     .defineInRange("raycastDistance", 10.0, 3.0, 24.0);
+            entityRaycastDistance = builder
+                    .comment("Maximum distance for looked-at entity/boss raycast and nearby living entity awareness.")
+                    .defineInRange("entityRaycastDistance", 16.0, 4.0, 32.0);
             scanHorizontalRadius = builder
                     .comment("Horizontal radius (X/Z) around the target block for the compact 3D multiblock/machine scan (3 => 7x5x7 box).")
                     .defineInRange("scanHorizontalRadius", 3, 1, 5);
@@ -303,8 +470,14 @@ public final class OracleConfig {
                     .comment("Include a compact 3D neighborhood block summary around looked-at machines/multiblocks.")
                     .define("includeNearbyScan", true);
             includeBlockEntityNbt = builder
-                    .comment("Include sanitized BlockEntity capabilities (FE/fluids/inventory) and capped NBT for the looked-at block.")
+                    .comment("Include sanitized BlockEntity capabilities (FE/fluids/inventory with sided fallback) and capped NBT for the looked-at block.")
                     .define("includeBlockEntityNbt", true);
+            includeNearbyEntities = builder
+                    .comment("Include looked-at entity/boss details and nearby notable living entities (bosses/mobs) in the world snapshot.")
+                    .define("includeNearbyEntities", true);
+            includeLiveRecipes = builder
+                    .comment("Include compact live RecipeManager entries (crafting/smelting/smithing) for held items and looked-at blocks.")
+                    .define("includeLiveRecipes", true);
             builder.pop();
 
             builder.push("prompt");

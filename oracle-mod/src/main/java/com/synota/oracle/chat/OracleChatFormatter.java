@@ -1,10 +1,13 @@
 package com.synota.oracle.chat;
 
 import com.synota.oracle.config.OracleConfig;
+import com.synota.oracle.context.CuriosInspector;
 import com.synota.oracle.context.NbtSanitizer;
 import com.synota.oracle.context.WorldContextSnapshot;
 import com.synota.oracle.http.OracleHttpClient;
+import com.synota.oracle.memory.ConversationMemory;
 import net.minecraft.ChatFormatting;
+import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
@@ -12,24 +15,28 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.server.level.ServerPlayer;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
 /**
- * Frontier Guild styled chat formatting for /ask replies, /oracle inspect snapshots,
- * /oracle status, and clickable utility actions (server-only safe, no custom client mod needed).
+ * Frontier Guild styled chat formatting for /ask replies (with /oracle more overflow pagination),
+ * /oracle inspect snapshots, /oracle status, OP configuration commands, and clickable utility actions
+ * (server-only safe, no custom client mod needed).
  */
 public final class OracleChatFormatter {
     private static final int MAX_RENDERED_LINES = 18;
+    public static final int OVERFLOW_PAGE_SIZE = 16;
 
     private OracleChatFormatter() {}
 
     public static void sendThinking(ServerPlayer player, WorldContextSnapshot snapshot) {
         MutableComponent msg = prefix()
                 .append(Component.literal(" Consulting the Frontier Oracle...").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
-        if (snapshot.targetBlock() != null) {
-            msg.append(Component.literal(" [Looking at: " + snapshot.targetBlock().displayName() + "]")
-                    .withStyle(ChatFormatting.DARK_AQUA));
+        String focus = snapshot.primaryFocusLabel();
+        if (focus != null && !focus.isBlank()) {
+            String badge = snapshot.targetEntity() != null ? " [Target: " + focus + "]" : " [Looking at: " + focus + "]";
+            msg.append(Component.literal(badge).withStyle(ChatFormatting.DARK_AQUA));
         }
         player.sendSystemMessage(msg);
     }
@@ -40,55 +47,58 @@ public final class OracleChatFormatter {
         );
     }
 
+    public static void sendPrivateError(CommandSourceStack source, String errorMessage) {
+        source.sendSystemMessage(
+                prefix().append(Component.literal(" " + errorMessage).withStyle(ChatFormatting.RED))
+        );
+    }
+
     public static void sendInfo(ServerPlayer player, String infoMessage) {
         player.sendSystemMessage(
                 prefix().append(Component.literal(" " + infoMessage).withStyle(ChatFormatting.GRAY))
         );
     }
 
+    public static void sendPrivateSuccess(CommandSourceStack source, String message) {
+        source.sendSystemMessage(
+                prefix().append(Component.literal(" " + message).withStyle(ChatFormatting.GREEN))
+        );
+    }
+
+    public static void sendPrivateNote(CommandSourceStack source, String message) {
+        source.sendSystemMessage(
+                Component.literal("  ").append(Component.literal(message).withStyle(ChatFormatting.YELLOW))
+        );
+    }
+
     public static void sendAnswer(
             ServerPlayer player,
             WorldContextSnapshot snapshot,
-            OracleHttpClient.OracleResponse response
+            OracleHttpClient.OracleResponse response,
+            ConversationMemory memory
     ) {
         // Header line
         MutableComponent header = Component.literal("✦ ")
                 .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
                 .append(Component.literal("Frontier Oracle").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD));
-        if (snapshot.targetBlock() != null) {
-            header.append(Component.literal(" · " + snapshot.targetBlock().displayName())
-                    .withStyle(ChatFormatting.DARK_GRAY));
+        String focus = snapshot.primaryFocusLabel();
+        if (focus != null && !focus.isBlank()) {
+            header.append(Component.literal(" · " + focus).withStyle(ChatFormatting.DARK_GRAY));
         }
         player.sendSystemMessage(header);
 
-        // Render answer lines cleanly with basic inline formatting (**bold**, `code`, bullet normalization)
-        String normalized = response.answer().replace("\r\n", "\n").replace('\r', '\n');
-        String[] rawLines = normalized.split("\n");
-        int emitted = 0;
-        for (String rawLine : rawLines) {
-            String trimmed = rawLine.trim();
-            if (trimmed.isEmpty() || trimmed.startsWith("```")) {
-                continue;
-            }
-            if (emitted >= MAX_RENDERED_LINES) {
-                player.sendSystemMessage(Component.literal("  ... (reply trimmed for chat readability)").withStyle(ChatFormatting.DARK_GRAY));
-                break;
-            }
+        // Normalize into non-empty cleaned lines so we can cleanly paginate anything > MAX_RENDERED_LINES
+        List<String> cleanedLines = cleanAnswerLines(response.answer());
+        int toShow = Math.min(cleanedLines.size(), MAX_RENDERED_LINES);
+        for (int i = 0; i < toShow; i++) {
+            player.sendSystemMessage(formatAnswerLine(cleanedLines.get(i)));
+        }
 
-            // Strip markdown headings like "### Title"
-            while (trimmed.startsWith("#")) {
-                trimmed = trimmed.substring(1).trim();
-            }
-
-            MutableComponent lineComp;
-            if (trimmed.startsWith("- ") || trimmed.startsWith("* ")) {
-                lineComp = Component.literal(" • ").withStyle(ChatFormatting.GOLD)
-                        .append(parseInlineFormatting(trimmed.substring(2).trim(), ChatFormatting.WHITE));
-            } else {
-                lineComp = Component.literal(" ").append(parseInlineFormatting(trimmed, ChatFormatting.WHITE));
-            }
-            player.sendSystemMessage(lineComp);
-            emitted++;
+        int overflowCount = Math.max(0, cleanedLines.size() - toShow);
+        if (overflowCount > 0) {
+            memory.setOverflowLines(player.getUUID(), cleanedLines.subList(toShow, cleanedLines.size()));
+        } else {
+            memory.setOverflowLines(player.getUUID(), List.of());
         }
 
         // Optional RAG sources line (used when sidecar returns indexed doc paths)
@@ -100,15 +110,44 @@ public final class OracleChatFormatter {
             );
         }
 
-        // Compact footer with clickable utility pills
+        // Compact footer with clickable utility pills (+ [Show More] if overflow exists!)
         MutableComponent footer = Component.literal("  ")
                 .append(Component.literal(response.modelUsed() + " · " + response.latencyMs() + "ms")
                         .withStyle(ChatFormatting.DARK_GRAY))
-                .append(Component.literal("  "))
-                .append(clickableButton("[Inspect]", "/oracle inspect", "Preview the live world snapshot & diagnostics without using AI tokens", ChatFormatting.DARK_AQUA))
+                .append(Component.literal("  "));
+        if (overflowCount > 0) {
+            footer.append(clickableButton(
+                    "[Show More (+" + overflowCount + ")]",
+                    "/oracle more",
+                    "Display the remaining " + overflowCount + " lines of this Oracle answer",
+                    ChatFormatting.GREEN
+            )).append(Component.literal(" "));
+        }
+        footer.append(clickableButton("[Inspect]", "/oracle inspect", "Preview the live world snapshot & diagnostics without using AI tokens", ChatFormatting.DARK_AQUA))
                 .append(Component.literal(" "))
                 .append(clickableButton("[Clear Memory]", "/oracle clear", "Reset your Oracle conversation history", ChatFormatting.YELLOW));
         player.sendSystemMessage(footer);
+    }
+
+    public static void sendOverflowPage(ServerPlayer player, List<String> pageLines, int remainingAfter) {
+        player.sendSystemMessage(
+                Component.literal("✦ ").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
+                        .append(Component.literal("Frontier Oracle (Continued)").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD))
+        );
+        for (String line : pageLines) {
+            player.sendSystemMessage(formatAnswerLine(line));
+        }
+        if (remainingAfter > 0) {
+            player.sendSystemMessage(
+                    Component.literal("  ")
+                            .append(clickableButton(
+                                    "[Show More (+" + remainingAfter + ")]",
+                                    "/oracle more",
+                                    "Display the remaining " + remainingAfter + " lines",
+                                    ChatFormatting.GREEN
+                            ))
+            );
+        }
     }
 
     public static void sendInspectReport(ServerPlayer player, WorldContextSnapshot snapshot) {
@@ -141,7 +180,53 @@ public final class OracleChatFormatter {
             );
         }
 
-        if (snapshot.targetBlock() != null) {
+        // Gear, Curios & Status Effects compact summary
+        StringBuilder gearLine = new StringBuilder();
+        if (p.armor() != null && !p.armor().isEmpty()) {
+            gearLine.append("Armor=").append(p.armor().size()).append("/4");
+        }
+        if (p.curios() != null && !p.curios().isEmpty()) {
+            if (!gearLine.isEmpty()) gearLine.append(" | ");
+            List<String> preview = new ArrayList<>();
+            for (int i = 0; i < Math.min(3, p.curios().size()); i++) {
+                CuriosInspector.EquippedCurio c = p.curios().get(i);
+                preview.add(c.itemId());
+            }
+            gearLine.append("Curios(").append(p.curios().size()).append("): ").append(String.join(", ", preview));
+            if (p.curios().size() > 3) gearLine.append(", ...");
+        }
+        if (p.activeEffects() != null && !p.activeEffects().isEmpty()) {
+            if (!gearLine.isEmpty()) gearLine.append(" | ");
+            List<String> effPreview = new ArrayList<>();
+            for (int i = 0; i < Math.min(3, p.activeEffects().size()); i++) {
+                effPreview.add(p.activeEffects().get(i).compactLabel());
+            }
+            gearLine.append("Effects: ").append(String.join(", ", effPreview));
+        }
+        if (!gearLine.isEmpty()) {
+            player.sendSystemMessage(
+                    Component.literal("  Gear/Effects: ").withStyle(ChatFormatting.GRAY)
+                            .append(Component.literal(gearLine.toString()).withStyle(ChatFormatting.WHITE))
+            );
+        }
+
+        if (snapshot.targetEntity() != null) {
+            WorldContextSnapshot.TargetEntityContext e = snapshot.targetEntity();
+            StringBuilder entDesc = new StringBuilder(e.entityId());
+            if (e.living()) {
+                entDesc.append(" [HP ").append(Math.round(e.health())).append('/').append(Math.round(e.maxHealth())).append(']');
+                if (e.bossLike()) {
+                    entDesc.append(" [BOSS]");
+                }
+            } else if (e.droppedItemSummary() != null && !e.droppedItemSummary().isBlank()) {
+                entDesc.append(" [").append(e.droppedItemSummary()).append(']');
+            }
+            entDesc.append(" @ ").append(Math.round(e.distance() * 10.0) / 10.0).append("m");
+            player.sendSystemMessage(
+                    Component.literal("  Target Entity: ").withStyle(ChatFormatting.GRAY)
+                            .append(Component.literal(entDesc.toString()).withStyle(e.bossLike() ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.AQUA))
+            );
+        } else if (snapshot.targetBlock() != null) {
             WorldContextSnapshot.TargetBlockContext t = snapshot.targetBlock();
             StringBuilder stateStr = new StringBuilder();
             if (!t.blockStateProperties().isEmpty()) {
@@ -157,9 +242,10 @@ public final class OracleChatFormatter {
                 }
                 stateStr.append(']');
             }
+            String faceSuffix = (t.hitFace() != null && !t.hitFace().isBlank()) ? " face=" + t.hitFace() : "";
             player.sendSystemMessage(
                     Component.literal("  Target: ").withStyle(ChatFormatting.GRAY)
-                            .append(Component.literal(t.blockId() + stateStr + " @ (" + t.x() + ", " + t.y() + ", " + t.z() + ")")
+                            .append(Component.literal(t.blockId() + stateStr + faceSuffix + " @ (" + t.x() + ", " + t.y() + ", " + t.z() + ")")
                                     .withStyle(ChatFormatting.AQUA))
             );
 
@@ -168,6 +254,9 @@ public final class OracleChatFormatter {
                 StringBuilder capSummary = new StringBuilder();
                 if (be.energy() != null) {
                     capSummary.append("FE ").append(be.energy().stored()).append('/').append(be.energy().capacity());
+                    if (be.energy().probedSide() != null && !"any".equals(be.energy().probedSide())) {
+                        capSummary.append('(').append(be.energy().probedSide()).append(')');
+                    }
                 }
                 if (!be.fluidTanks().isEmpty()) {
                     if (!capSummary.isEmpty()) capSummary.append(" | ");
@@ -194,6 +283,21 @@ public final class OracleChatFormatter {
             );
         }
 
+        if (snapshot.nearbyEntities() != null && !snapshot.nearbyEntities().isEmpty()) {
+            StringBuilder nearEnt = new StringBuilder();
+            int shown = 0;
+            for (WorldContextSnapshot.NearbyEntitySummary ne : snapshot.nearbyEntities()) {
+                if (shown++ >= 4) break;
+                if (shown > 1) nearEnt.append(", ");
+                nearEnt.append(ne.displayName()).append(ne.bossLike() ? "[BOSS]" : "")
+                        .append('(').append(Math.round(ne.distance())).append("m)");
+            }
+            player.sendSystemMessage(
+                    Component.literal("  Nearby Entities (" + snapshot.nearbyEntities().size() + "): ").withStyle(ChatFormatting.GRAY)
+                            .append(Component.literal(nearEnt.toString()).withStyle(ChatFormatting.WHITE))
+            );
+        }
+
         if (snapshot.nearbyScan() != null && !snapshot.nearbyScan().blockCounts().isEmpty()) {
             StringBuilder top = new StringBuilder();
             int shown = 0;
@@ -203,8 +307,16 @@ public final class OracleChatFormatter {
                 top.append(entry.getKey()).append(" x").append(entry.getValue());
             }
             player.sendSystemMessage(
-                    Component.literal("  Nearby (" + snapshot.nearbyScan().blockCounts().size() + " types): ").withStyle(ChatFormatting.GRAY)
+                    Component.literal("  Nearby Blocks (" + snapshot.nearbyScan().blockCounts().size() + " types): ").withStyle(ChatFormatting.GRAY)
                             .append(Component.literal(top.toString()).withStyle(ChatFormatting.WHITE))
+            );
+        }
+
+        if (snapshot.liveRecipes() != null && !snapshot.liveRecipes().isEmpty()) {
+            player.sendSystemMessage(
+                    Component.literal("  Live Recipes Attached: ").withStyle(ChatFormatting.GRAY)
+                            .append(Component.literal(snapshot.liveRecipes().size() + " recipe(s) from server RecipeManager")
+                                    .withStyle(ChatFormatting.WHITE))
             );
         }
 
@@ -237,37 +349,72 @@ public final class OracleChatFormatter {
         }
     }
 
-    public static void sendStatusReport(ServerPlayer player, OracleConfig.ResolvedBackend backend, int turnCount) {
+    public static void sendStatusReport(CommandSourceStack source, OracleConfig.ResolvedBackend backend, int turnCount) {
         boolean enabled = OracleConfig.SERVER.enabled.get();
-        player.sendSystemMessage(
+        source.sendSystemMessage(
                 Component.literal("✦ ").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
                         .append(Component.literal("Synota Oracle Status").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD))
         );
-        player.sendSystemMessage(kvLine("Enabled", enabled ? "yes" : "no", enabled ? ChatFormatting.GREEN : ChatFormatting.RED));
-        player.sendSystemMessage(kvLine("Mode", backend.mode().name().toLowerCase(), ChatFormatting.YELLOW));
-        player.sendSystemMessage(kvLine("Endpoint", backend.endpointHost(), ChatFormatting.WHITE));
-        player.sendSystemMessage(kvLine("Model", backend.model(), ChatFormatting.WHITE));
-        player.sendSystemMessage(kvLine(
+        source.sendSystemMessage(kvLine("Enabled", enabled ? "yes" : "no", enabled ? ChatFormatting.GREEN : ChatFormatting.RED));
+        source.sendSystemMessage(kvLine("Mode", backend.mode().name().toLowerCase(), ChatFormatting.YELLOW));
+        source.sendSystemMessage(kvLine("Endpoint", backend.endpointHost(), ChatFormatting.WHITE));
+        source.sendSystemMessage(kvLine("Model", backend.model(), ChatFormatting.WHITE));
+        source.sendSystemMessage(kvLine(
                 "API Key",
                 backend.apiKeySource() + (backend.apiKeyRequired() && !backend.hasApiKey() ? " (REQUIRED!)" : ""),
                 backend.hasApiKey() || !backend.apiKeyRequired() ? ChatFormatting.GREEN : ChatFormatting.RED
         ));
-        player.sendSystemMessage(kvLine(
+        source.sendSystemMessage(kvLine(
                 "Limits",
                 "cooldown=" + OracleConfig.SERVER.cooldownSeconds.get() + "s, memory=" + turnCount + "/" + OracleConfig.SERVER.memoryTurns.get() + " turns",
                 ChatFormatting.GRAY
         ));
     }
 
-    public static void sendHelp(ServerPlayer player) {
-        player.sendSystemMessage(
+    public static void sendHelp(CommandSourceStack source, boolean showOpCommands) {
+        source.sendSystemMessage(
                 Component.literal("✦ ").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
                         .append(Component.literal("Frontier Oracle Commands").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD))
         );
-        player.sendSystemMessage(helpRow("/ask <question>", "Ask about the block you're looking at, held item, or pack progression."));
-        player.sendSystemMessage(helpRow("/oracle inspect", "Show your live world snapshot & deterministic diagnostics (no AI call)."));
-        player.sendSystemMessage(helpRow("/oracle clear", "Clear your conversation memory with the Oracle."));
-        player.sendSystemMessage(helpRow("/oracle status", "Show active backend mode, model, and cooldown status."));
+        source.sendSystemMessage(helpRow("/ask <question>", "Ask about the block/boss you're looking at, held item, or pack progression."));
+        source.sendSystemMessage(helpRow("/oracle inspect", "Show your live world/entity/gear snapshot & diagnostics (no AI call)."));
+        source.sendSystemMessage(helpRow("/oracle more", "Show the next page of a longer Oracle reply if it was paginated."));
+        source.sendSystemMessage(helpRow("/oracle clear", "Clear your conversation memory with the Oracle."));
+        source.sendSystemMessage(helpRow("/oracle status", "Show active backend mode, model, and cooldown status."));
+        if (showOpCommands) {
+            source.sendSystemMessage(Component.literal("  OP Live Testing Commands (private, never broadcast):").withStyle(ChatFormatting.GOLD));
+            source.sendSystemMessage(helpRow("/oracle setkey <apiKey>", "Save API key to local config/synota_oracle-server.toml immediately."));
+            source.sendSystemMessage(helpRow("/oracle clearkey", "Clear the saved API key."));
+            source.sendSystemMessage(helpRow("/oracle setmodel <model>", "Switch model live (e.g. gemini-2.5-flash, qwen2.5:7b)."));
+            source.sendSystemMessage(helpRow("/oracle seturl <url|preset>", "Switch endpoint live (gemini, ollama, groq, openai, openrouter, or full URL)."));
+        }
+    }
+
+    private static List<String> cleanAnswerLines(String rawAnswer) {
+        String normalized = rawAnswer.replace("\r\n", "\n").replace('\r', '\n');
+        String[] rawLines = normalized.split("\n");
+        List<String> cleaned = new ArrayList<>();
+        for (String rawLine : rawLines) {
+            String trimmed = rawLine.trim();
+            if (trimmed.isEmpty() || trimmed.startsWith("```")) {
+                continue;
+            }
+            while (trimmed.startsWith("#")) {
+                trimmed = trimmed.substring(1).trim();
+            }
+            if (!trimmed.isEmpty()) {
+                cleaned.add(trimmed);
+            }
+        }
+        return cleaned;
+    }
+
+    private static MutableComponent formatAnswerLine(String trimmed) {
+        if (trimmed.startsWith("- ") || trimmed.startsWith("* ")) {
+            return Component.literal(" • ").withStyle(ChatFormatting.GOLD)
+                    .append(parseInlineFormatting(trimmed.substring(2).trim(), ChatFormatting.WHITE));
+        }
+        return Component.literal(" ").append(parseInlineFormatting(trimmed, ChatFormatting.WHITE));
     }
 
     private static MutableComponent prefix() {

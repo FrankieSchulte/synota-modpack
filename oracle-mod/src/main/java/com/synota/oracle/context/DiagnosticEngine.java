@@ -105,8 +105,8 @@ public final class DiagnosticEngine {
             Map.entry("terramity:end_iridium_ore", 4),
             Map.entry("terramity:cosmic_ore", 4),
             Map.entry("terramity:profaned_ore", 4),
-            Map.entry("terramity:bedrock_black_matter_ore", 4),
-            Map.entry("terramity:decayed_black_matter_ore", 4),
+            Map.entry("terramity:bedrock_black_matter_ore", 5),
+            Map.entry("terramity:decayed_black_matter_ore", 5),
             // Wave 2 — Skarrier Mobs (all 8 JAR-verified wrong_deepslate_ore_* blocks)
             Map.entry("skarrier_mobs:wrong_deepslate_ore_gold", 2),
             Map.entry("skarrier_mobs:tangled_wrong_deepslate_ore_gold", 2),
@@ -137,6 +137,28 @@ public final class DiagnosticEngine {
             "enderio:painting_machine"
     );
 
+    private static final Set<String> MEKANISM_CARDBOARD_BLACKLIST_MODS = Set.of(
+            "waystones",
+            "shippingbin",
+            "bountiful",
+            "lightmanscurrency",
+            "lootr"
+    );
+
+    private static final Set<String> MEKANISM_CARDBOARD_BLACKLIST_BLOCKS = Set.of(
+            "minecraft:spawner",
+            "aether:sun_altar",
+            "forbidden_arcanus:hephaestus_forge",
+            "malum:spirit_altar",
+            "occultism:golden_sacrificial_bowl",
+            "cataclysm:altar_of_abyss",
+            "cataclysm:altar_of_amethyst",
+            "cataclysm:altar_of_fire",
+            "cataclysm:altar_of_void",
+            "cataclysm:boss_respawner",
+            "cataclysm:cursed_tombstone"
+    );
+
     private DiagnosticEngine() {}
 
     public static int getRequiredTierForOre(BlockState state, String blockId) {
@@ -164,6 +186,9 @@ public final class DiagnosticEngine {
             StageInspector.StageProfile stages,
             ItemStack mainhand,
             ItemStack offhand,
+            List<CuriosInspector.EquippedCurio> curios,
+            List<WorldContextSnapshot.StatusEffectSummary> activeEffects,
+            List<String> hotbarAndKeyItems,
             BlockPos targetPos,
             BlockState targetState,
             String targetBlockId,
@@ -171,9 +196,10 @@ public final class DiagnosticEngine {
     ) {
         List<DiagnosticFinding> findings = new ArrayList<>();
 
-        // 1. Stage-lock checks on held items & target block
+        // 1. Stage-lock checks on held items, player Curios/effects/trophies & target block
         checkHeldItemGate(stages, mainhand, "mainhand", findings);
         checkHeldItemGate(stages, offhand, "offhand", findings);
+        checkPlayerGearAndStatusDiagnostics(stages, curios, activeEffects, hotbarAndKeyItems, findings);
         if (targetPos != null && targetState != null && targetBlockId != null) {
             checkTargetBlockGate(stages, targetBlockId, findings);
             checkTinkersDiagnostics(level, targetPos, targetState, targetBlockId, findings);
@@ -184,10 +210,85 @@ public final class DiagnosticEngine {
             checkForbiddenArcanusDiagnostics(level, targetPos, targetBlockId, mainhand, offhand, findings);
             checkRefinedStorageDiagnostics(level, targetPos, targetBlockId, targetBe, findings);
             checkEnderIoDiagnostics(level, targetPos, targetBlockId, targetBe, findings);
+            checkMekanismDiagnostics(level, targetPos, targetState, targetBlockId, targetBe, mainhand, offhand, findings);
             checkGenericMachineDiagnostics(targetState, targetBlockId, targetBe, findings);
+        } else {
+            checkCardboardBoxHeldOnly(mainhand, offhand, findings);
         }
 
         return List.copyOf(findings);
+    }
+
+    private static void checkPlayerGearAndStatusDiagnostics(
+            StageInspector.StageProfile stages,
+            List<CuriosInspector.EquippedCurio> curios,
+            List<WorldContextSnapshot.StatusEffectSummary> activeEffects,
+            List<String> hotbarAndKeyItems,
+            List<DiagnosticFinding> out
+    ) {
+        // Curios checks (e.g., Enigmatic Legacy Ring of the Seven Curses!)
+        if (curios != null) {
+            for (CuriosInspector.EquippedCurio curio : curios) {
+                if ("enigmaticlegacy:cursed_ring".equals(curio.itemId())) {
+                    out.add(new DiagnosticFinding(
+                            Severity.INFO,
+                            "curios_cursed_ring",
+                            "Player has Enigmatic Legacy's Ring of the Seven Curses equipped (doubles incoming damage, makes neutral mobs hostile, fire burns endlessly, etc.).",
+                            "Keep in mind the Ring of the Seven Curses is permanent unless removed with a Curse-cleansing method or admin command."
+                    ));
+                    break;
+                }
+            }
+        }
+
+        // Active harmful status effects (e.g., Mekanism Radiation!)
+        if (activeEffects != null) {
+            for (WorldContextSnapshot.StatusEffectSummary eff : activeEffects) {
+                String idLower = eff.effectId().toLowerCase(Locale.ROOT);
+                if (idLower.contains("radiation")) {
+                    out.add(new DiagnosticFinding(
+                            Severity.ERROR,
+                            "mekanism_radiation",
+                            "Player is suffering from active Radiation (" + eff.compactLabel() + ")!",
+                            "Move away from any broken radioactive pipe/barrel/reactor, wear a Hazmat Suit or MekaSuit with Radiation Shielding Units, and wait for radiation to decay."
+                    ));
+                }
+            }
+        }
+
+        // Unclaimed progression seal / boss trophy reminder sitting in hotbar or inventory
+        if (hotbarAndKeyItems != null) {
+            String joined = String.join(" ", hotbarAndKeyItems);
+            if (stages.partyTier() == 0 && joined.contains("synota:guild_initiation_seal")) {
+                out.add(new DiagnosticFinding(
+                        Severity.INFO,
+                        "progression_unclaimed",
+                        "Player is carrying synota:guild_initiation_seal while still at Party Tier 0!",
+                        "Right-click the Guild Initiation Seal to unlock Tier 1: The Frontier & Forges for your party (it stays soulbound so you can also claim the Questbook capstone)."
+                ));
+            } else if (stages.partyTier() == 1 && joined.contains("synota:frontier_boss_trophy")) {
+                out.add(new DiagnosticFinding(
+                        Severity.INFO,
+                        "progression_unclaimed",
+                        "Player is carrying synota:frontier_boss_trophy while still at Party Tier 1!",
+                        "Right-click the Frontier Boss Trophy (or turn it in via Questbook N) to unlock Tier 2: Sky & Steel, The Aether, and +1 Curios slot."
+                ));
+            } else if (stages.partyTier() == 2 && joined.contains("synota:sun_spirit_trophy")) {
+                out.add(new DiagnosticFinding(
+                        Severity.INFO,
+                        "progression_unclaimed",
+                        "Player is carrying synota:sun_spirit_trophy while still at Party Tier 2!",
+                        "Right-click the Sun Spirit Trophy to unlock Tier 3: Scorched Depths, unseal the Nether, and gain +1 Curios slot."
+                ));
+            } else if (stages.partyTier() == 3 && joined.contains("synota:nether_lord_trophy")) {
+                out.add(new DiagnosticFinding(
+                        Severity.INFO,
+                        "progression_unclaimed",
+                        "Player is carrying synota:nether_lord_trophy while still at Party Tier 3!",
+                        "Right-click the Nether Lord Trophy (requires Tech III or Magic III Proof) to unlock Tier 4: Void & Mastery and unseal The End."
+                ));
+            }
+        }
     }
 
     private static void checkHeldItemGate(
@@ -1323,6 +1424,455 @@ public final class DiagnosticEngine {
     }
 
     // -------------------------------------------------------------------------
+    // Mekanism: Metallurgic Infuser, Fission Reactor, Turbine, SPS, Digital Miner & Cardboard Box
+    // -------------------------------------------------------------------------
+    private static void checkCardboardBoxHeldOnly(ItemStack mainhand, ItemStack offhand, List<DiagnosticFinding> out) {
+        if (isHoldingItem(mainhand, offhand, "mekanism:cardboard_box")) {
+            out.add(new DiagnosticFinding(
+                    Severity.INFO,
+                    "mekanism_cardboard_box",
+                    "Holding Mekanism Cardboard Box (note pack blacklist).",
+                    "In this modpack, Cardboard Boxes cannot relocate Waystones, Shipping Bins, Bountiful Boards, Lightman's Currency blocks, Lootr chests, Spawners, Boss Altars (Cataclysm/Aether), or Ritual Centerpieces (Hephaestus Forge, Spirit Altar, Golden Sacrificial Bowl)."
+            ));
+        }
+    }
+
+    private static void checkMekanismDiagnostics(
+            ServerLevel level,
+            BlockPos targetPos,
+            BlockState targetState,
+            String blockId,
+            NbtSanitizer.BlockEntityInspection targetBe,
+            ItemStack mainhand,
+            ItemStack offhand,
+            List<DiagnosticFinding> out
+    ) {
+        // 1. Cardboard Box blacklist check (triggers when holding Cardboard Box OR looking at one)
+        boolean holdingBox = isHoldingItem(mainhand, offhand, "mekanism:cardboard_box");
+        if (holdingBox || blockId.equals("mekanism:cardboard_box")) {
+            if (holdingBox && isCardboardBlacklisted(blockId)) {
+                out.add(new DiagnosticFinding(
+                        Severity.ERROR,
+                        "mekanism_cardboard_box",
+                        "Target block (" + blockId + ") is BLACKLISTED from Mekanism Cardboard Box relocation in this modpack!",
+                        "Waystones, Shipping Bins, Bountiful, Lightman's Currency, Lootr, Spawners, Boss Altars, and Ritual Centerpieces (Hephaestus Forge, Spirit Altar, Golden Sacrificial Bowl) cannot be boxed."
+                ));
+            } else {
+                out.add(new DiagnosticFinding(
+                        Severity.INFO,
+                        "mekanism_cardboard_box",
+                        "Cardboard Box pack rule: relocating Waystones, Lootr, Shipping Bins, Bountiful, Lightman's Currency, Spawners, Boss Altars, and major Ritual Centerpieces is intentionally disabled.",
+                        ""
+                ));
+            }
+        }
+
+        if (!blockId.startsWith("mekanism:") && !blockId.startsWith("mekanismgenerators:")) {
+            return;
+        }
+
+        // 2. Metallurgic Infuser & Infusing Factories
+        if (blockId.equals("mekanism:metallurgic_infuser") || blockId.contains("infusing_factory")) {
+            BlockEntity be = level.getBlockEntity(targetPos);
+            CompoundTag tag = safeSaveNbt(be);
+            boolean hasPower = hasMekanismEnergy(targetBe, tag);
+            if (!hasPower) {
+                out.add(new DiagnosticFinding(
+                        Severity.ERROR,
+                        "mekanism_infuser",
+                        blockId + " has 0 FE/J energy stored.",
+                        "Connect Universal Cables, Thermal Fluxducts, Pipez Energy Pipes, or Ender IO Energy Conduits (or insert Redstone in the green power slot for emergency startup)."
+                ));
+            }
+
+            String infusionInfo = inspectMekanismInfusionTank(tag);
+            if (infusionInfo == null) {
+                out.add(new DiagnosticFinding(
+                        Severity.ERROR,
+                        "mekanism_infuser",
+                        blockId + " has NO infusion chemical loaded (Infusion Tank is empty / 0 mB)!",
+                        "Place Redstone, Coal/Carbon, Diamond, Refined Obsidian, or Tin in the yellow leftmost extra slot (run them through an Enrichment Chamber first for 8x yield!)."
+                ));
+            } else {
+                out.add(new DiagnosticFinding(
+                        Severity.INFO,
+                        "mekanism_infuser",
+                        blockId + " currently holds infusion chemical: " + infusionInfo + ".",
+                        "Click the red 'Dump' button in the GUI if you need to switch infusion types (e.g., Carbon -> Redstone -> Diamond -> Obsidian)."
+                ));
+            }
+            if (targetBe != null && targetBe.totalSlots() > 0 && targetBe.occupiedSlots() == 0) {
+                out.add(new DiagnosticFinding(
+                        Severity.INFO,
+                        "mekanism_infuser",
+                        "No base input item is currently loaded in " + blockId + ".",
+                        "Insert the base material (e.g., Iron/Osmium/Infused Alloy/Reinforced Alloy) into the red input slot."
+                ));
+            }
+            return;
+        }
+
+        // 3. Digital Miner
+        if (blockId.equals("mekanism:digital_miner")) {
+            BlockEntity be = level.getBlockEntity(targetPos);
+            CompoundTag tag = safeSaveNbt(be);
+            if (!hasMekanismEnergy(targetBe, tag)) {
+                out.add(new DiagnosticFinding(
+                        Severity.ERROR,
+                        "mekanism_digital_miner",
+                        "Digital Miner has 0 FE/J energy stored!",
+                        "Supply continuous FE power (and install 8x Energy Upgrades to drastically cut its power draw and expand internal buffer)."
+                ));
+            }
+            boolean hasFilters = tag.contains("filters", Tag.TAG_LIST) && !tag.getList("filters", Tag.TAG_COMPOUND).isEmpty();
+            if (!hasFilters) {
+                out.add(new DiagnosticFinding(
+                        Severity.ERROR,
+                        "mekanism_digital_miner",
+                        "Digital Miner has NO mining filters configured!",
+                        "Open Config -> New Filter -> Tag filter (e.g., 'forge:ores') or ItemStack/ModID filter, then click Start."
+                ));
+            }
+            int radius = tag.contains("radius") ? tag.getInt("radius") : -1;
+            String radiusNote = (radius >= 0) ? " Current radius=" + radius + " (pack cap: maxRadius=24)." : " Pack cap: maxRadius=24.";
+            out.add(new DiagnosticFinding(
+                    Severity.INFO,
+                    "mekanism_digital_miner",
+                    "Digital Miner pack settings:" + radiusNote + " Anchor chunkloading is disabled (use FTB Chunks).",
+                    "Note: Spawners, Cataclysm boss altars, and Terramity Bedrock/Decayed Black Matter ores are intentionally blacklisted in mekanism:miner_blacklist."
+            ));
+            return;
+        }
+
+        // 4. Fission Reactor
+        if (blockId.startsWith("mekanismgenerators:fission_reactor_")
+                || blockId.equals("mekanismgenerators:fission_fuel_assembly")
+                || blockId.equals("mekanismgenerators:control_rod_assembly")
+                || (blockId.equals("mekanismgenerators:reactor_glass")
+                && findNearestBlock(level, targetPos, 5, 5, "mekanismgenerators:fission_reactor_casing") != null)) {
+            checkMekanismFissionReactor(level, targetPos, blockId, out);
+            return;
+        }
+
+        // 5. Industrial Turbine
+        if (blockId.startsWith("mekanismgenerators:turbine_")
+                || blockId.equals("mekanismgenerators:rotational_complex")
+                || blockId.equals("mekanismgenerators:electromagnetic_coil")
+                || blockId.equals("mekanismgenerators:saturating_condenser")
+                || blockId.equals("mekanism:pressure_disperser")) {
+            checkMekanismTurbine(level, targetPos, blockId, out);
+            return;
+        }
+
+        // 6. Supercritical Phase Shifter (SPS)
+        if (blockId.equals("mekanism:sps_casing")
+                || blockId.equals("mekanism:sps_port")
+                || blockId.equals("mekanism:supercharged_coil")) {
+            checkMekanismSps(level, targetPos, blockId, targetBe, out);
+        }
+    }
+
+    private static void checkMekanismFissionReactor(
+            ServerLevel level,
+            BlockPos center,
+            String targetBlockId,
+            List<DiagnosticFinding> out
+    ) {
+        BlockEntity be = level.getBlockEntity(center);
+        CompoundTag tag = safeSaveNbt(be);
+        boolean formed = hasMekanismMultiblockFormed(tag);
+
+        int casings = 0;
+        int ports = 0;
+        int fuelAssemblies = 0;
+        int controlRods = 0;
+        int uncoveredFuelColumns = 0;
+
+        for (int dx = -8; dx <= 8; dx++) {
+            for (int dy = -5; dy <= 7; dy++) {
+                for (int dz = -8; dz <= 8; dz++) {
+                    BlockPos p = center.offset(dx, dy, dz);
+                    String id = blockIdOf(level.getBlockState(p));
+                    if (id.equals("mekanismgenerators:fission_reactor_casing")) {
+                        casings++;
+                    } else if (id.equals("mekanismgenerators:fission_reactor_port")) {
+                        ports++;
+                    } else if (id.equals("mekanismgenerators:fission_fuel_assembly")) {
+                        fuelAssemblies++;
+                        String aboveId = blockIdOf(level.getBlockState(p.above()));
+                        if (!aboveId.equals("mekanismgenerators:fission_fuel_assembly")
+                                && !aboveId.equals("mekanismgenerators:control_rod_assembly")) {
+                            uncoveredFuelColumns++;
+                        }
+                    } else if (id.equals("mekanismgenerators:control_rod_assembly")) {
+                        controlRods++;
+                    }
+                }
+            }
+        }
+
+        if (!formed && (targetBlockId.equals("mekanismgenerators:fission_reactor_casing")
+                || targetBlockId.equals("mekanismgenerators:fission_reactor_port")
+                || targetBlockId.equals("mekanismgenerators:fission_reactor_logic_adapter"))) {
+            out.add(new DiagnosticFinding(
+                    Severity.WARN,
+                    "mekanism_fission",
+                    "Fission Reactor does not show an active formed multiblock state on this block (" + casings + " casings, "
+                            + ports + " ports, " + fuelAssemblies + " fuel assemblies, " + controlRods + " control rods seen nearby).",
+                    "Ensure a hollow cuboid (3x4x3 up to 18x18x18) with Fission Reactor Casing on ALL 12 outer frame edges/corners (Reactor Glass & Ports go ONLY on flat faces, never edges!)."
+            ));
+        }
+        if (ports == 0) {
+            out.add(new DiagnosticFinding(
+                    Severity.ERROR,
+                    "mekanism_fission",
+                    "No Fission Reactor Ports detected nearby!",
+                    "Place 4 Fission Reactor Ports on the flat faces (Input Coolant, Output Heated Coolant/Steam, Input Fissile Fuel, Output Nuclear Waste) and shift-right-click them with a Configurator to set modes."
+            ));
+        } else if (ports < 4) {
+            out.add(new DiagnosticFinding(
+                    Severity.WARN,
+                    "mekanism_fission",
+                    "Only " + ports + "/4 Fission Reactor Ports seen within scan range.",
+                    "A closed-loop Fission Reactor needs 4 ports (Coolant In, Steam/Heated Coolant Out, Fissile Fuel In, Nuclear Waste Out) configured via Shift+Right-Click with a Mekanism Configurator."
+            ));
+        }
+        if (fuelAssemblies == 0) {
+            out.add(new DiagnosticFinding(
+                    Severity.ERROR,
+                    "mekanism_fission",
+                    "No Fission Fuel Assemblies detected inside the Fission Reactor.",
+                    "Place vertical columns of Fission Fuel Assemblies inside the reactor (checkerboard pattern maximizes cooling) topped with Control Rod Assemblies."
+            ));
+        } else if (controlRods == 0 || uncoveredFuelColumns > 0) {
+            out.add(new DiagnosticFinding(
+                    Severity.ERROR,
+                    "mekanism_fission",
+                    uncoveredFuelColumns > 0
+                            ? uncoveredFuelColumns + " Fission Fuel Assembly column(s) are missing a Control Rod Assembly directly on top!"
+                            : "No Control Rod Assemblies detected above the Fission Fuel Assemblies!",
+                    "Place a Control Rod Assembly directly on top of EVERY vertical column of Fission Fuel Assemblies (with at least 1 block below the reactor roof)."
+            ));
+        }
+    }
+
+    private static void checkMekanismTurbine(
+            ServerLevel level,
+            BlockPos center,
+            String targetBlockId,
+            List<DiagnosticFinding> out
+    ) {
+        BlockEntity be = level.getBlockEntity(center);
+        boolean formed = hasMekanismMultiblockFormed(safeSaveNbt(be));
+
+        int rotors = 0;
+        int complexes = 0;
+        int dispersers = 0;
+        int coils = 0;
+        int valves = 0;
+        int vents = 0;
+
+        for (int dx = -8; dx <= 8; dx++) {
+            for (int dy = -6; dy <= 7; dy++) {
+                for (int dz = -8; dz <= 8; dz++) {
+                    String id = blockIdOf(level.getBlockState(center.offset(dx, dy, dz)));
+                    switch (id) {
+                        case "mekanismgenerators:turbine_rotor" -> rotors++;
+                        case "mekanismgenerators:rotational_complex" -> complexes++;
+                        case "mekanism:pressure_disperser" -> dispersers++;
+                        case "mekanismgenerators:electromagnetic_coil" -> coils++;
+                        case "mekanismgenerators:turbine_valve" -> valves++;
+                        case "mekanismgenerators:turbine_vent" -> vents++;
+                        default -> {
+                        }
+                    }
+                }
+            }
+        }
+
+        if (!formed && (targetBlockId.equals("mekanismgenerators:turbine_casing")
+                || targetBlockId.equals("mekanismgenerators:turbine_valve"))) {
+            out.add(new DiagnosticFinding(
+                    Severity.WARN,
+                    "mekanism_turbine",
+                    "Industrial Turbine does not show a formed multiblock state (" + rotors + " rotors, "
+                            + complexes + " rotational complex, " + dispersers + " pressure dispersers, "
+                            + coils + " coils, " + valves + " valves, " + vents + " vents seen nearby).",
+                    "Turbine must have odd X/Z base dimensions (min 5x5x5), Turbine Casing on all 12 frame edges, and Rotor + Rotational Complex centered."
+            ));
+        }
+        if (rotors == 0) {
+            out.add(new DiagnosticFinding(
+                    Severity.ERROR,
+                    "mekanism_turbine",
+                    "No Turbine Rotor shaft detected inside the Industrial Turbine.",
+                    "Build a centered vertical column of Turbine Rotors starting 1 block above the floor and right-click it with Turbine Blades."
+            ));
+        }
+        if (complexes == 0) {
+            out.add(new DiagnosticFinding(
+                    Severity.ERROR,
+                    "mekanism_turbine",
+                    "No Rotational Complex detected inside the Industrial Turbine.",
+                    "Place 1 Rotational Complex directly on top of the Turbine Rotor column and surround its entire horizontal layer with Pressure Dispersers."
+            ));
+        }
+        if (dispersers == 0) {
+            out.add(new DiagnosticFinding(
+                    Severity.WARN,
+                    "mekanism_turbine",
+                    "No Pressure Dispersers detected around the Rotational Complex layer.",
+                    "Fill the entire interior horizontal plane level with the Rotational Complex using Pressure Dispersers."
+            ));
+        }
+        if (coils == 0) {
+            out.add(new DiagnosticFinding(
+                    Severity.ERROR,
+                    "mekanism_turbine",
+                    "No Electromagnetic Coils detected above the Rotational Complex.",
+                    "Place Electromagnetic Coils touching the top of the Rotational Complex (and each other) to generate FE power."
+            ));
+        }
+        if (valves < 2) {
+            out.add(new DiagnosticFinding(
+                    Severity.WARN,
+                    "mekanism_turbine",
+                    "Only " + valves + "/2 Turbine Valve(s) detected nearby.",
+                    "Place at least 2 Turbine Valves (1 for Steam input, 1 for FE power output) plus Turbine Vents on the upper faces/roof."
+            ));
+        }
+    }
+
+    private static void checkMekanismSps(
+            ServerLevel level,
+            BlockPos center,
+            String targetBlockId,
+            NbtSanitizer.BlockEntityInspection targetBe,
+            List<DiagnosticFinding> out
+    ) {
+        BlockEntity be = level.getBlockEntity(center);
+        boolean formed = hasMekanismMultiblockFormed(safeSaveNbt(be));
+
+        int casings = 0;
+        int ports = 0;
+        int coils = 0;
+        for (int dx = -4; dx <= 4; dx++) {
+            for (int dy = -4; dy <= 4; dy++) {
+                for (int dz = -4; dz <= 4; dz++) {
+                    String id = blockIdOf(level.getBlockState(center.offset(dx, dy, dz)));
+                    if (id.equals("mekanism:sps_casing")) {
+                        casings++;
+                    } else if (id.equals("mekanism:sps_port")) {
+                        ports++;
+                    } else if (id.equals("mekanism:supercharged_coil")) {
+                        coils++;
+                    }
+                }
+            }
+        }
+
+        if (!formed && (targetBlockId.equals("mekanism:sps_casing") || targetBlockId.equals("mekanism:sps_port"))) {
+            out.add(new DiagnosticFinding(
+                    Severity.WARN,
+                    "mekanism_sps",
+                    "Supercritical Phase Shifter (SPS) does not appear formed yet (" + casings + " casings, " + ports + " ports, " + coils + " coils seen nearby).",
+                    "SPS is a 7x7x7 chamfered sphere/cube (60 SPS Casings on edges, Structural/Reactor Glass or SPS Ports on the 6 flat 3x3 center faces)."
+            ));
+        }
+        if (ports < 3) {
+            out.add(new DiagnosticFinding(
+                    Severity.ERROR,
+                    "mekanism_sps",
+                    "Only " + ports + " SPS Port(s) detected nearby (typical SPS needs 3+: Polonium input, Antimatter output, and 1+ Power input port).",
+                    "Place SPS Ports on the flat faces — configure the Antimatter output port by Shift+Right-Clicking with a Mekanism Configurator."
+            ));
+        }
+        if (coils == 0) {
+            out.add(new DiagnosticFinding(
+                    Severity.ERROR,
+                    "mekanism_sps",
+                    "No Supercharged Coil (mekanism:supercharged_coil) detected inside the SPS!",
+                    "Attach at least 1 Supercharged Coil directly onto the INSIDE face of an SPS Port and feed high FE power into that port."
+            ));
+        }
+        if (targetBlockId.equals("mekanism:sps_port") && targetBe != null && targetBe.energy() != null && targetBe.energy().stored() == 0) {
+            out.add(new DiagnosticFinding(
+                    Severity.WARN,
+                    "mekanism_sps",
+                    "This SPS Port has 0 FE stored.",
+                    "Power SPS Ports connected to Supercharged Coils with high-tier FE generation (1,000 mB Polonium + massive FE -> 1 mB Antimatter)."
+            ));
+        }
+    }
+
+    private static boolean hasMekanismEnergy(NbtSanitizer.BlockEntityInspection be, CompoundTag tag) {
+        if (be != null && be.energy() != null && be.energy().stored() > 0) {
+            return true;
+        }
+        if (tag != null && tag.contains("EnergyContainers", Tag.TAG_LIST)) {
+            var list = tag.getList("EnergyContainers", Tag.TAG_COMPOUND);
+            for (int i = 0; i < list.size(); i++) {
+                String stored = list.getCompound(i).getString("stored");
+                if (!stored.isBlank() && !stored.equals("0") && !stored.equals("0.0")) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private static String inspectMekanismInfusionTank(CompoundTag tag) {
+        if (tag == null || !tag.contains("InfusionTanks", Tag.TAG_LIST)) {
+            return null;
+        }
+        var list = tag.getList("InfusionTanks", Tag.TAG_COMPOUND);
+        for (int i = 0; i < list.size(); i++) {
+            CompoundTag tank = list.getCompound(i);
+            if (tank.contains("stored", Tag.TAG_COMPOUND)) {
+                CompoundTag stored = tank.getCompound("stored");
+                long amount = stored.getLong("amount");
+                String type = stored.getString("infuseTypeName");
+                if (amount > 0 && !type.isBlank()) {
+                    return type + " (" + amount + " mB)";
+                }
+            }
+        }
+        return null;
+    }
+
+    private static boolean hasMekanismMultiblockFormed(CompoundTag tag) {
+        if (tag == null || tag.isEmpty()) {
+            return false;
+        }
+        if (tag.getBoolean("formed") || tag.getBoolean("hasStructure")) {
+            return true;
+        }
+        if (tag.contains("inventoryID", Tag.TAG_STRING) && !tag.getString("inventoryID").isBlank()) {
+            return true;
+        }
+        if (tag.contains("multiblock", Tag.TAG_COMPOUND) && !tag.getCompound("multiblock").isEmpty()) {
+            return true;
+        }
+        return tag.contains("burnRate") || tag.contains("coolantTank") || tag.contains("steamTank");
+    }
+
+    private static boolean isHoldingItem(ItemStack mainhand, ItemStack offhand, String expectedId) {
+        return expectedId.equals(itemIdOf(mainhand)) || expectedId.equals(itemIdOf(offhand));
+    }
+
+    private static boolean isCardboardBlacklisted(String blockId) {
+        if (MEKANISM_CARDBOARD_BLACKLIST_BLOCKS.contains(blockId)) {
+            return true;
+        }
+        int colon = blockId.indexOf(':');
+        if (colon > 0) {
+            String ns = blockId.substring(0, colon);
+            return MEKANISM_CARDBOARD_BLACKLIST_MODS.contains(ns);
+        }
+        return false;
+    }
+
+    // -------------------------------------------------------------------------
     // Generic Modded Machines: FE Energy & Fluid Tanks
     // -------------------------------------------------------------------------
     private static void checkGenericMachineDiagnostics(
@@ -1335,7 +1885,11 @@ public final class DiagnosticEngine {
             return;
         }
         if (be.energy() != null && be.energy().capacity() > 0 && be.energy().stored() == 0 && be.energy().canReceive()
-                && !blockId.equals("refinedstorage:controller")) {
+                && !blockId.equals("refinedstorage:controller")
+                && !blockId.equals("mekanism:metallurgic_infuser")
+                && !blockId.contains("infusing_factory")
+                && !blockId.equals("mekanism:digital_miner")
+                && !blockId.equals("mekanism:sps_port")) {
             out.add(new DiagnosticFinding(
                     Severity.WARN,
                     "machine_power",
@@ -1631,7 +2185,8 @@ public final class DiagnosticEngine {
                 || id.equals("ars_nouveau:archmage_spell_book")
                 || id.equals("rsinfinitybooster:dimension_card")
                 || id.startsWith("mekanism:")
-                || id.startsWith("mekanismgenerators:")) {
+                || id.startsWith("mekanismgenerators:")
+                || id.startsWith("mekanismtools:")) {
             return 4;
         }
         return 0;

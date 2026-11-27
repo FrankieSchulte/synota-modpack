@@ -2,20 +2,34 @@ package com.synota.oracle.context;
 
 import com.synota.oracle.config.OracleConfig;
 import com.synota.oracle.context.WorldContextSnapshot.DiagnosticFinding;
+import com.synota.oracle.context.WorldContextSnapshot.NearbyEntitySummary;
 import com.synota.oracle.context.WorldContextSnapshot.NearbyScanContext;
 import com.synota.oracle.context.WorldContextSnapshot.NotableBlockPos;
 import com.synota.oracle.context.WorldContextSnapshot.PlayerContext;
+import com.synota.oracle.context.WorldContextSnapshot.StatusEffectSummary;
 import com.synota.oracle.context.WorldContextSnapshot.TargetBlockContext;
+import com.synota.oracle.context.WorldContextSnapshot.TargetEntityContext;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.projectile.ProjectileUtil;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -24,18 +38,23 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
 /**
- * Captures a complete, immutable {@link WorldContextSnapshot} strictly on the server thread.
+ * Captures a complete, immutable {@link WorldContextSnapshot} strictly on the server thread:
+ * player state (progression, armor, Curios, status effects, hotbar/key items), looked-at entity/boss
+ * or block/BlockEntity (with sided capability probing), nearby living entities, compact 3D neighborhood
+ * scan, live RecipeManager lookups, and deterministic diagnostics.
  *
  * <p>Enforces non-X-ray protection: disguised locked ores above the player's Party Tier are
- * reported as their disguise stone/deepslate/netherrack block rather than leaking hidden veins.
+ * reported as their disguise stone/deepslate/netherrack/holystone/end_stone block rather than leaking hidden veins.
  */
 public final class WorldContextCollector {
     private static final int MAX_COUNT_ENTRIES = 18;
     private static final int MAX_NOTABLE_BLOCKS = 24;
+    private static final int MAX_NEARBY_ENTITIES = 10;
 
     private static final Set<String> BACKGROUND_TERRAIN_IDS = Set.of(
             "minecraft:air",
@@ -70,6 +89,51 @@ public final class WorldContextCollector {
             "minecraft:acacia_leaves"
     );
 
+    private static final Set<String> KNOWN_BOSS_ENTITY_IDS = Set.of(
+            "minecraft:ender_dragon",
+            "minecraft:wither",
+            "minecraft:elder_guardian",
+            "minecraft:warden",
+            "mowziesmobs:ferrous_wroughtnaut",
+            "mowziesmobs:frostmaw",
+            "mowziesmobs:umvuthi",
+            "bosses_of_mass_destruction:void_blossom",
+            "bosses_of_mass_destruction:lich",
+            "bosses_of_mass_destruction:gauntlet",
+            "bosses_of_mass_destruction:obsidilith",
+            "aether:sun_spirit",
+            "aether:slider",
+            "aether:valkyrie_queen",
+            "cataclysm:netherite_monstrosity",
+            "cataclysm:ignis",
+            "cataclysm:ender_guardian",
+            "cataclysm:the_harbinger",
+            "cataclysm:the_leviathan",
+            "cataclysm:ancient_remnant",
+            "cataclysm:maledictus",
+            "cataclysm:scylla",
+            "botania:doppleganger",
+            "terramity:gob",
+            "terramity:super_sniffer",
+            "terramity:ultra_sniffer",
+            "terramity:trial_guardian",
+            "terramity:virtue",
+            "terramity:enchanter_merlin",
+            "terramity:sorceress_circe",
+            "terramity:gundalf",
+            "terramity:duskrok",
+            "terramity:hellrok",
+            "skarrier_mobs:endorah_body",
+            "skarrier_mobs:endorah_head_main",
+            "skarrier_mobs:endorah_head_main_flying",
+            "skarrier_mobs:grave_construct",
+            "skarrier_mobs:grave_construct_phase_melee",
+            "skarrier_mobs:grave_construct_phase_ranged",
+            "skarrier_mobs:slither_matriarch",
+            "skarrier_mobs:colossadon",
+            "skarrier_mobs:tunnel_gore"
+    );
+
     private WorldContextCollector() {}
 
     public static WorldContextSnapshot capture(ServerPlayer player) {
@@ -89,6 +153,11 @@ public final class WorldContextCollector {
         NbtSanitizer.ItemInspection mainhand = NbtSanitizer.inspectItem(mainhandStack, maxNbtChars);
         NbtSanitizer.ItemInspection offhand = NbtSanitizer.inspectItem(offhandStack, maxNbtChars);
 
+        Map<String, NbtSanitizer.ItemInspection> armor = collectEquippedArmor(player, maxNbtChars);
+        List<CuriosInspector.EquippedCurio> curios = CuriosInspector.inspect(player);
+        List<StatusEffectSummary> activeEffects = collectStatusEffects(player);
+        List<String> hotbarAndKeyItems = collectHotbarAndKeyItems(player);
+
         PlayerContext playerCtx = new PlayerContext(
                 player.getGameProfile().getName(),
                 player.gameMode.getGameModeForPlayer().getName(),
@@ -102,41 +171,77 @@ public final class WorldContextCollector {
                 player.getFoodData().getFoodLevel(),
                 stages,
                 mainhand,
-                offhand
+                offhand,
+                armor,
+                curios,
+                activeEffects,
+                hotbarAndKeyItems
         );
 
-        // Raycast looked-at block
-        double reach = OracleConfig.SERVER.raycastDistance.get();
+        // 1. Block raycast
+        double blockReach = OracleConfig.SERVER.raycastDistance.get();
+        double entityReach = OracleConfig.SERVER.entityRaycastDistance.get();
         Vec3 eyePos = player.getEyePosition();
         Vec3 lookVec = player.getLookAngle();
-        Vec3 endPos = eyePos.add(lookVec.scale(reach));
+        Vec3 blockEndPos = eyePos.add(lookVec.scale(blockReach));
 
-        BlockHitResult hit = level.clip(new ClipContext(
+        BlockHitResult blockHit = level.clip(new ClipContext(
                 eyePos,
-                endPos,
+                blockEndPos,
                 ClipContext.Block.OUTLINE,
                 ClipContext.Fluid.NONE,
                 player
         ));
-        if (hit.getType() != HitResult.Type.BLOCK) {
-            hit = level.clip(new ClipContext(
+        if (blockHit.getType() != HitResult.Type.BLOCK) {
+            blockHit = level.clip(new ClipContext(
                     eyePos,
-                    endPos,
+                    blockEndPos,
                     ClipContext.Block.OUTLINE,
                     ClipContext.Fluid.SOURCE_ONLY,
                     player
             ));
         }
 
+        double blockDistSq = (blockHit.getType() == HitResult.Type.BLOCK)
+                ? eyePos.distanceToSqr(blockHit.getLocation())
+                : Double.MAX_VALUE;
+
+        // 2. Entity raycast (wins primary focus when closer than hit block, or looking past block reach at a boss/mob)
+        TargetEntityContext targetEntityCtx = null;
+        if (OracleConfig.SERVER.includeNearbyEntities.get()) {
+            double maxEntityDist = Math.min(entityReach, blockHit.getType() == HitResult.Type.BLOCK
+                    ? Math.sqrt(blockDistSq) + 0.5
+                    : entityReach);
+            Vec3 entityEndPos = eyePos.add(lookVec.scale(maxEntityDist));
+            AABB searchBox = player.getBoundingBox().expandTowards(lookVec.scale(maxEntityDist)).inflate(1.0);
+            EntityHitResult entityHit = ProjectileUtil.getEntityHitResult(
+                    player,
+                    eyePos,
+                    entityEndPos,
+                    searchBox,
+                    e -> e != player && !e.isSpectator() && e.isAlive(),
+                    maxEntityDist * maxEntityDist
+            );
+            if (entityHit != null && entityHit.getEntity() != null) {
+                double entityDistSq = eyePos.distanceToSqr(entityHit.getLocation());
+                if (entityDistSq <= blockDistSq) {
+                    targetEntityCtx = inspectTargetEntity(entityHit.getEntity(), Math.sqrt(entityDistSq));
+                }
+            }
+        }
+
+        // 3. Looked-at block inspection (skip occluding distant wall if aiming directly at an entity in front of it)
         TargetBlockContext targetCtx = null;
         BlockPos targetPos = null;
         BlockState targetState = null;
         String targetBlockId = null;
         NbtSanitizer.BlockEntityInspection targetBe = null;
+        Item targetBlockItem = null;
 
-        if (hit.getType() == HitResult.Type.BLOCK) {
-            targetPos = hit.getBlockPos();
+        if (targetEntityCtx == null && blockHit.getType() == HitResult.Type.BLOCK) {
+            targetPos = blockHit.getBlockPos();
             targetState = level.getBlockState(targetPos);
+            Direction hitFace = blockHit.getDirection();
             String rawId = blockIdOf(targetState);
 
             // Non-X-ray masking for disguised locked ores above the player's current Party Tier
@@ -150,10 +255,16 @@ public final class WorldContextCollector {
                     ? friendlyDisguiseName(maskedId)
                     : targetState.getBlock().getName().getString();
 
-            if (!isMaskedOre && OracleConfig.SERVER.includeBlockEntityNbt.get()) {
-                BlockEntity be = level.getBlockEntity(targetPos);
-                if (be != null) {
-                    targetBe = NbtSanitizer.inspectBlockEntity(be, maxNbtChars);
+            if (!isMaskedOre) {
+                Item asItem = targetState.getBlock().asItem();
+                if (asItem != Items.AIR) {
+                    targetBlockItem = asItem;
+                }
+                if (OracleConfig.SERVER.includeBlockEntityNbt.get()) {
+                    BlockEntity be = level.getBlockEntity(targetPos);
+                    if (be != null) {
+                        targetBe = NbtSanitizer.inspectBlockEntity(be, hitFace, maxNbtChars);
+                    }
                 }
             }
 
@@ -164,12 +275,19 @@ public final class WorldContextCollector {
                     targetPos.getY(),
                     targetPos.getZ(),
                     distance,
+                    hitFace != null ? hitFace.getName() : "",
                     props,
                     targetBe
             );
         }
 
-        // Compact 3D scan around target block (or player feet if looking at air)
+        // 4. Nearby notable living entities (bosses & close mobs within entityRaycastDistance)
+        List<NearbyEntitySummary> nearbyEntities = List.of();
+        if (OracleConfig.SERVER.includeNearbyEntities.get()) {
+            nearbyEntities = scanNearbyEntities(level, player, entityReach);
+        }
+
+        // 5. Compact 3D scan around target block (or player feet if looking at entity/air)
         NearbyScanContext nearbyScan = null;
         if (OracleConfig.SERVER.includeNearbyScan.get()) {
             BlockPos scanCenter = targetPos != null ? targetPos : playerPos;
@@ -182,19 +300,209 @@ public final class WorldContextCollector {
             );
         }
 
-        // Deterministic pre-checks
+        // 6. Live RecipeManager lookup for held item / looked-at block
+        List<RecipeLookupHelper.LiveRecipeSummary> liveRecipes = List.of();
+        if (OracleConfig.SERVER.includeLiveRecipes.get()) {
+            liveRecipes = RecipeLookupHelper.lookupRelevantRecipes(level, mainhandStack, targetBlockItem);
+        }
+
+        // 7. Deterministic pre-checks
         List<DiagnosticFinding> diagnostics = DiagnosticEngine.runDiagnostics(
                 level,
                 stages,
                 mainhandStack,
                 offhandStack,
+                curios,
+                activeEffects,
+                hotbarAndKeyItems,
                 targetPos,
                 targetState,
                 targetBlockId,
                 targetBe
         );
 
-        return new WorldContextSnapshot(playerCtx, targetCtx, nearbyScan, diagnostics);
+        return new WorldContextSnapshot(
+                playerCtx,
+                targetEntityCtx,
+                targetCtx,
+                nearbyEntities,
+                nearbyScan,
+                liveRecipes,
+                diagnostics
+        );
+    }
+
+    private static Map<String, NbtSanitizer.ItemInspection> collectEquippedArmor(ServerPlayer player, int maxNbtChars) {
+        Map<String, NbtSanitizer.ItemInspection> armor = new LinkedHashMap<>();
+        addArmorSlot(armor, "head", player.getItemBySlot(EquipmentSlot.HEAD), maxNbtChars);
+        addArmorSlot(armor, "chest", player.getItemBySlot(EquipmentSlot.CHEST), maxNbtChars);
+        addArmorSlot(armor, "legs", player.getItemBySlot(EquipmentSlot.LEGS), maxNbtChars);
+        addArmorSlot(armor, "feet", player.getItemBySlot(EquipmentSlot.FEET), maxNbtChars);
+        return armor;
+    }
+
+    private static void addArmorSlot(
+            Map<String, NbtSanitizer.ItemInspection> out,
+            String slotKey,
+            ItemStack stack,
+            int maxNbtChars
+    ) {
+        if (stack != null && !stack.isEmpty()) {
+            NbtSanitizer.ItemInspection inspected = NbtSanitizer.inspectItem(stack, Math.min(maxNbtChars, 320));
+            if (inspected != null) {
+                out.put(slotKey, inspected);
+            }
+        }
+    }
+
+    private static List<StatusEffectSummary> collectStatusEffects(LivingEntity entity) {
+        List<StatusEffectSummary> out = new ArrayList<>();
+        for (MobEffectInstance inst : entity.getActiveEffects()) {
+            if (out.size() >= 12) {
+                break;
+            }
+            ResourceLocation key = ForgeRegistries.MOB_EFFECTS.getKey(inst.getEffect());
+            String id = key != null ? key.toString() : "unknown";
+            out.add(new StatusEffectSummary(
+                    id,
+                    inst.getAmplifier() + 1,
+                    inst.isInfiniteDuration() ? -1 : Math.max(0, inst.getDuration() / 20),
+                    inst.isInfiniteDuration(),
+                    inst.getEffect().isBeneficial()
+            ));
+        }
+        return List.copyOf(out);
+    }
+
+    private static List<String> collectHotbarAndKeyItems(ServerPlayer player) {
+        List<String> out = new ArrayList<>();
+        var inv = player.getInventory();
+        int totalSlots = inv.getContainerSize();
+
+        // Compact hotbar (slots 0..8)
+        for (int i = 0; i < Math.min(9, totalSlots); i++) {
+            ItemStack st = inv.getItem(i);
+            if (st.isEmpty()) {
+                continue;
+            }
+            ResourceLocation key = ForgeRegistries.ITEMS.getKey(st.getItem());
+            String id = key != null ? key.toString() : "unknown";
+            out.add("hotbar[" + i + "]:" + id + (st.getCount() > 1 ? " x" + st.getCount() : ""));
+        }
+
+        // Highlight key Synota progression items sitting anywhere in main inventory (slots 9..35)
+        for (int i = 9; i < Math.min(36, totalSlots); i++) {
+            ItemStack st = inv.getItem(i);
+            if (st.isEmpty()) {
+                continue;
+            }
+            ResourceLocation key = ForgeRegistries.ITEMS.getKey(st.getItem());
+            String id = key != null ? key.toString() : "";
+            if (id.startsWith("synota:") || id.contains("trophy") || id.contains("spell_book") || id.contains("wallet")) {
+                out.add("inv:" + id + (st.getCount() > 1 ? " x" + st.getCount() : ""));
+                if (out.size() >= 16) {
+                    break;
+                }
+            }
+        }
+        return List.copyOf(out);
+    }
+
+    private static TargetEntityContext inspectTargetEntity(Entity entity, double distance) {
+        ResourceLocation key = ForgeRegistries.ENTITY_TYPES.getKey(entity.getType());
+        String entityId = key != null ? key.toString() : "unknown";
+        String displayName = entity.getDisplayName().getString();
+        BlockPos pos = entity.blockPosition();
+
+        boolean living = false;
+        float health = 0f;
+        float maxHealth = 0f;
+        int armorVal = 0;
+        boolean bossLike = false;
+        List<StatusEffectSummary> effects = List.of();
+        String droppedItem = "";
+
+        if (entity instanceof LivingEntity le) {
+            living = true;
+            health = le.getHealth();
+            maxHealth = le.getMaxHealth();
+            armorVal = le.getArmorValue();
+            bossLike = isBossLike(entityId, le);
+            effects = collectStatusEffects(le);
+        } else if (entity instanceof ItemEntity ie) {
+            ItemStack st = ie.getItem();
+            if (!st.isEmpty()) {
+                ResourceLocation itemKey = ForgeRegistries.ITEMS.getKey(st.getItem());
+                String itemId = itemKey != null ? itemKey.toString() : "unknown";
+                droppedItem = itemId + " x" + st.getCount() + " (" + st.getHoverName().getString() + ")";
+            }
+        }
+
+        return new TargetEntityContext(
+                entityId,
+                displayName,
+                pos.getX(),
+                pos.getY(),
+                pos.getZ(),
+                distance,
+                living,
+                health,
+                maxHealth,
+                armorVal,
+                bossLike,
+                effects,
+                droppedItem
+        );
+    }
+
+    private static List<NearbyEntitySummary> scanNearbyEntities(ServerLevel level, ServerPlayer player, double radius) {
+        AABB box = player.getBoundingBox().inflate(radius);
+        List<LivingEntity> candidates = level.getEntitiesOfClass(
+                LivingEntity.class,
+                box,
+                e -> e != player && e.isAlive() && !e.isSpectator()
+        );
+        if (candidates.isEmpty()) {
+            return List.of();
+        }
+
+        Vec3 playerPos = player.position();
+        List<NearbyEntitySummary> summaries = new ArrayList<>(candidates.size());
+        for (LivingEntity le : candidates) {
+            ResourceLocation key = ForgeRegistries.ENTITY_TYPES.getKey(le.getType());
+            String id = key != null ? key.toString() : "unknown";
+            boolean boss = isBossLike(id, le);
+            double dist = playerPos.distanceTo(le.position());
+            summaries.add(new NearbyEntitySummary(
+                    id,
+                    le.getDisplayName().getString(),
+                    le.getHealth(),
+                    le.getMaxHealth(),
+                    dist,
+                    boss
+            ));
+        }
+
+        // Prioritize bosses first, then closest living entities
+        summaries.sort(Comparator
+                .comparing(NearbyEntitySummary::bossLike).reversed()
+                .thenComparingDouble(NearbyEntitySummary::distance));
+
+        if (summaries.size() > MAX_NEARBY_ENTITIES) {
+            return List.copyOf(summaries.subList(0, MAX_NEARBY_ENTITIES));
+        }
+        return List.copyOf(summaries);
+    }
+
+    private static boolean isBossLike(String entityId, LivingEntity entity) {
+        if (KNOWN_BOSS_ENTITY_IDS.contains(entityId)) {
+            return true;
+        }
+        String lower = entityId.toLowerCase(Locale.ROOT);
+        if (lower.contains("boss") || lower.contains("guardian") || lower.contains("monstrosity")) {
+            return true;
+        }
+        return entity.getMaxHealth() >= 100.0f && !entity.canChangeDimensions();
     }
 
     private static NearbyScanContext scanNeighborhood(
@@ -231,7 +539,6 @@ public final class WorldContextCollector {
             }
         }
 
-        // Sort counts descending and cap at MAX_COUNT_ENTRIES
         List<Map.Entry<String, Integer>> sorted = new ArrayList<>(rawCounts.entrySet());
         sorted.sort(Comparator.comparingInt((Map.Entry<String, Integer> e) -> e.getValue()).reversed());
         Map<String, Integer> topCounts = new LinkedHashMap<>();
@@ -278,6 +585,18 @@ public final class WorldContextCollector {
                 || id.contains("disk_drive")
                 || id.contains("alloy_smelter")
                 || id.contains("sag_mill")
+                || id.contains("metallurgic_infuser")
+                || id.contains("digital_miner")
+                || id.contains("fission_reactor")
+                || id.contains("fission_fuel")
+                || id.contains("control_rod")
+                || id.contains("turbine_")
+                || id.contains("rotational_complex")
+                || id.contains("electromagnetic_coil")
+                || id.contains("pressure_disperser")
+                || id.contains("sps_")
+                || id.contains("supercharged_coil")
+                || id.contains("fusion_reactor")
                 || id.contains("conduit")
                 || id.contains("pipe")
                 || id.contains("cable");
