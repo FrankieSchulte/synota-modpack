@@ -18,7 +18,7 @@ import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
 /**
- * Renders authentic 1996 SM64 4-frame spinning IA16 ROM Coin billboards (Yellow & Red Coins!)
+ * Renders authentic 1996 SM64 4-frame spinning IA16 ROM Coin billboards (Yellow, Red, and Timed Blue Coins!)
  * extracted directly from baserom.us.z64 at runtime (falls back cleanly to CoinModel if no ROM).
  */
 public class CoinRenderer extends EntityRenderer<CoinEntity> {
@@ -37,15 +37,22 @@ public class CoinRenderer extends EntityRenderer<CoinEntity> {
 
     @Override
     public void render(CoinEntity entity, float yaw, float partialTick, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
+        // Classic 1996 SM64 rapid blink in final 2.5 seconds of a timed Blue Coin!
+        int despawn = entity.getDespawnTicks();
+        if (despawn > 0 && despawn < 50 && (entity.tickCount / 2) % 2 == 0) {
+            return;
+        }
+
         int frame = ((entity.tickCount / 2) + (entity.getId() & 3)) & 3;
         ResourceLocation romCoin = Sm64RomTextureLoader.getCoinFrameTexture(frame);
 
         if (romCoin != null) {
             boolean red = entity.isRedCoin();
-            float half = red ? 0.36f : 0.30f;
-            int r = 255;
-            int g = red ? 24 : 238;
-            int b = red ? 24 : 0;
+            boolean blue = entity.isBlueCoin();
+            float half = blue ? 0.42f : (red ? 0.36f : 0.30f);
+            int r = blue ? 40 : 255;
+            int g = blue ? 140 : (red ? 24 : 238);
+            int b = blue ? 255 : (red ? 24 : 0);
 
             poseStack.pushPose();
             poseStack.translate(0.0, half + 0.08, 0.0);
@@ -68,7 +75,10 @@ public class CoinRenderer extends EntityRenderer<CoinEntity> {
             poseStack.scale(-0.75f, -0.75f, 0.75f);
             poseStack.translate(0.0, -0.75, 0.0);
             VertexConsumer vc = buffer.getBuffer(RenderType.entityCutoutNoCull(getTextureLocation(entity)));
-            fallbackModel.renderToBuffer(poseStack, vc, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 1, 1, 1, 1);
+            float r = entity.isBlueCoin() ? 0.25f : 1.0f;
+            float g = entity.isBlueCoin() ? 0.55f : 1.0f;
+            float b = 1.0f;
+            fallbackModel.renderToBuffer(poseStack, vc, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, r, g, b, 1.0f);
             poseStack.popPose();
         }
 

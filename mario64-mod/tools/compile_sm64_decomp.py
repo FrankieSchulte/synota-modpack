@@ -129,6 +129,7 @@ def build_texture_symbol_map(assets_json: Dict[str, Any]) -> Dict[str, Dict[str,
                 scan_files.append(p)
         scan_files.extend((SM64_ROOT / "levels" / lvl).rglob("model.inc.c"))
     for actor in ("star", "coin", "goomba", "bobomb", "chain_chomp", "king_bobomb",
+                  "koopa", "koopa_flag",
                   "cannon_barrel", "cannon_base", "exclamation_box", "warp_pipe", "tree", "door",
                   "wooden_signpost", "blue_coin_switch", "power_meter"):
         p = SM64_ROOT / "actors" / actor / "model.inc.c"
@@ -1154,7 +1155,7 @@ def compile_level(
 
 
 def compile_actors(tex_map: Dict[str, Dict[str, Any]]) -> Dict[str, Dict[str, int]]:
-    """Compile authentic 1996 N64 3D actor meshes from sm64-master/actors/ into .sm64actor files."""
+    """Compile authentic 1996 N64 3D static actor meshes from sm64-master/actors/ into .sm64actor files."""
     actor_specs = [
         ("star", "star", 1.0),
         ("goomba", "goomba", 1.0),
@@ -1191,6 +1192,335 @@ def compile_actors(tex_map: Dict[str, Dict[str, Any]]) -> Dict[str, Dict[str, in
             eff_layer = LAYER_CUTOUT if out_name == "bubbly_tree" else layer
             ctx.execute_dl(dl, default_layer=eff_layer, offset_sm64=off, scale=scale * geo_scale, out_batches=batches)
         stats = write_sm64_binary(out_dir / f"{out_name}.sm64actor", batches, tex_map, [], [])
+        summary[out_name] = stats
+    return summary
+
+
+def _extract_geo_block(geo_path: Path, geo_symbol: str) -> str:
+    txt = strip_c_comments(geo_path.read_text(encoding="utf-8", errors="replace"))
+    m = re.search(rf"const\s+GeoLayout\s+{re.escape(geo_symbol)}\s*\[\s*\]\s*=\s*\{{(.*?)\}};", txt, re.S)
+    if not m:
+        raise ValueError(f"GeoLayout {geo_symbol} not found in {geo_path}")
+    return m.group(1)
+
+
+def parse_skeletal_geo_tree(geo_path: Path, geo_symbol: str) -> Tuple[float, List[Dict[str, Any]]]:
+    """
+    Parse an exact SM64 GeoLayout hierarchy into an ordered DFS list of bone/billboard nodes!
+    Handles GEO_SCALE, GEO_OPEN_NODE/GEO_CLOSE_NODE, GEO_SWITCH_CASE (keeps branch 0 only so
+    animated bone indices match SM64's runtime DFS 1:1), GEO_ANIMATED_PART, GEO_BILLBOARD,
+    and GEO_DISPLAY_LIST.
+    """
+    block = _extract_geo_block(geo_path, geo_symbol)
+    layer_map = {
+        "LAYER_OPAQUE": LAYER_OPAQUE,
+        "LAYER_OPAQUE_DECAL": LAYER_OPAQUE_DECAL,
+        "LAYER_OPAQUE_INTER": LAYER_OPAQUE,
+        "LAYER_ALPHA": LAYER_CUTOUT,
+        "LAYER_TRANSPARENT": LAYER_TRANSLUCENT,
+        "LAYER_TRANSPARENT_DECAL": LAYER_TRANSPARENT_DECAL,
+        "LAYER_TRANSPARENT_INTER": LAYER_TRANSLUCENT,
+    }
+
+    geo_scale = 1.0
+    sm = re.search(r"GEO_SCALE\s*\(\s*[^,]+,\s*([^)]+)\)", block)
+    if sm:
+        raw_s = eval_int_expr(sm.group(1))
+        if raw_s > 0:
+            geo_scale = raw_s / 65536.0
+
+    nodes: List[Dict[str, Any]] = []
+    # Stack frames: {"bone_idx": int, "is_switch": bool, "switch_children": int, "skip": bool, "billboard": bool}
+    stack: List[Dict[str, Any]] = [{
+        "bone_idx": -1,
+        "is_switch": False,
+        "switch_children": 0,
+        "skip": False,
+        "billboard": False,
+    }]
+    last_pushed: Dict[str, Any] = stack[0]
+
+    for m in re.finditer(r"(GEO_\w+)\s*\(([^)]*)\)", block):
+        cmd = m.group(1)
+        raw_args = m.group(2).strip()
+        args = [a.strip() for a in raw_args.split(",") if a.strip()] if raw_args else []
+
+        if cmd == "GEO_OPEN_NODE":
+            stack.append(dict(last_pushed))
+            continue
+        if cmd == "GEO_CLOSE_NODE":
+            if len(stack) > 1:
+                last_pushed = stack.pop()
+            else:
+                last_pushed = stack[-1]
+            continue
+        if cmd == "GEO_END":
+            break
+
+        parent = stack[-1]
+        skip_this = parent["skip"]
+        if not skip_this and parent["is_switch"]:
+            if parent["switch_children"] > 0:
+                skip_this = True
+            parent["switch_children"] += 1
+
+        if skip_this:
+            last_pushed = {
+                "bone_idx": parent["bone_idx"],
+                "is_switch": False,
+                "switch_children": 0,
+                "skip": True,
+                "billboard": False,
+            }
+            continue
+
+        if cmd == "GEO_SWITCH_CASE":
+            last_pushed = {
+                "bone_idx": parent["bone_idx"],
+                "is_switch": True,
+                "switch_children": 0,
+                "skip": False,
+                "billboard": parent["billboard"],
+            }
+        elif cmd == "GEO_BILLBOARD":
+            b_idx = len(nodes)
+            nodes.append({
+                "parent": parent["bone_idx"],
+                "offset": (0.0, 0.0, 0.0),
+                "animated": False,
+                "billboard": True,
+                "dls": [],
+            })
+            last_pushed = {
+                "bone_idx": b_idx,
+                "is_switch": False,
+                "switch_children": 0,
+                "skip": False,
+                "billboard": True,
+            }
+        elif cmd == "GEO_ANIMATED_PART" and len(args) >= 5:
+            layer = layer_map.get(args[0], LAYER_OPAQUE)
+            ox = float(eval_int_expr(args[1])) * geo_scale / SCALE_FACTOR
+            oy = float(eval_int_expr(args[2])) * geo_scale / SCALE_FACTOR
+            oz = float(eval_int_expr(args[3])) * geo_scale / SCALE_FACTOR
+            dl = args[4]
+            b_idx = len(nodes)
+            nodes.append({
+                "parent": parent["bone_idx"],
+                "offset": (ox, oy, oz),
+                "animated": True,
+                "billboard": False,
+                "dls": [(layer, dl)] if dl != "NULL" else [],
+            })
+            last_pushed = {
+                "bone_idx": b_idx,
+                "is_switch": False,
+                "switch_children": 0,
+                "skip": False,
+                "billboard": False,
+            }
+        elif cmd == "GEO_DISPLAY_LIST" and len(args) >= 2:
+            layer = layer_map.get(args[0], LAYER_OPAQUE)
+            dl = args[1]
+            if dl != "NULL" and parent["bone_idx"] >= 0:
+                nodes[parent["bone_idx"]]["dls"].append((layer, dl))
+            last_pushed = {
+                "bone_idx": parent["bone_idx"],
+                "is_switch": False,
+                "switch_children": 0,
+                "skip": False,
+                "billboard": parent["billboard"],
+            }
+        else:
+            last_pushed = {
+                "bone_idx": parent["bone_idx"],
+                "is_switch": False,
+                "switch_children": 0,
+                "skip": False,
+                "billboard": parent["billboard"],
+            }
+
+    return geo_scale, nodes
+
+
+def parse_actor_animations(actor_dir: Path) -> List[Dict[str, Any]]:
+    """Parse anims/table.inc.c + all referenced anim_*.inc.c keyframe tables in exact SM64 order."""
+    anims_dir = actor_dir / "anims"
+    table_txt = strip_c_comments((anims_dir / "table.inc.c").read_text(encoding="utf-8", errors="replace"))
+    tm = re.search(r"const\s+struct\s+Animation\s*\*\s*const\s+\w+\s*\[\s*\]\s*=\s*\{([^}]+)\}", table_txt, re.S)
+    if not tm:
+        return []
+    anim_order: List[str] = []
+    for entry in tm.group(1).split(","):
+        e = entry.strip().lstrip("&")
+        if e and e != "NULL":
+            anim_order.append(e)
+
+    # Parse all anim_*.inc.c files in anims_dir
+    values_map: Dict[str, List[int]] = {}
+    indices_map: Dict[str, List[int]] = {}
+    structs_map: Dict[str, Dict[str, Any]] = {}
+
+    for p in sorted(anims_dir.glob("anim_*.inc.c")):
+        txt = strip_c_comments(p.read_text(encoding="utf-8", errors="replace"))
+        for vm in re.finditer(r"static\s+const\s+s16\s+(\w+)\s*\[\s*\]\s*=\s*\{([^}]+)\};", txt, re.S):
+            vals = []
+            for tok in vm.group(2).split(","):
+                tok = tok.strip()
+                if tok:
+                    v = int(tok, 0) & 0xFFFF
+                    if v >= 0x8000:
+                        v -= 0x10000
+                    vals.append(v)
+            values_map[vm.group(1)] = vals
+        for im in re.finditer(r"static\s+const\s+u16\s+(\w+)\s*\[\s*\]\s*=\s*\{([^}]+)\};", txt, re.S):
+            idxs = [int(tok.strip(), 0) & 0xFFFF for tok in im.group(2).split(",") if tok.strip()]
+            indices_map[im.group(1)] = idxs
+        for sm in re.finditer(r"static\s+const\s+struct\s+Animation\s+(\w+)\s*=\s*\{([^}]+)\};", txt, re.S):
+            fields = [f.strip() for f in sm.group(2).split(",") if f.strip()]
+            if len(fields) >= 8:
+                structs_map[sm.group(1)] = {
+                    "flags": eval_int_expr(fields[0]),
+                    "y_div": eval_int_expr(fields[1]),
+                    "start": eval_int_expr(fields[2]),
+                    "loop_start": eval_int_expr(fields[3]),
+                    "loop_end": eval_int_expr(fields[4]),
+                    "values_sym": fields[6],
+                    "index_sym": fields[7],
+                }
+
+    out: List[Dict[str, Any]] = []
+    for sym in anim_order:
+        st = structs_map.get(sym)
+        if not st:
+            continue
+        vals = values_map.get(st["values_sym"], [])
+        idxs = indices_map.get(st["index_sym"], [])
+        out.append({
+            "name": sym,
+            "flags": st["flags"],
+            "y_div": st["y_div"],
+            "start": st["start"],
+            "loop_start": st["loop_start"],
+            "loop_end": st["loop_end"],
+            "values": vals,
+            "indices": idxs,
+        })
+    return out
+
+
+def write_sm64_skeletal_binary(
+    out_path: Path,
+    geo_scale: float,
+    nodes: List[Dict[str, Any]],
+    anims: List[Dict[str, Any]],
+    tex_map: Dict[str, Dict[str, Any]],
+) -> Dict[str, int]:
+    """
+    Write compact big-endian gzipped binary .sm64skel:
+      Header: magic b"SM6S" + version uint16 (1) + float geo_scale
+      Texture Table: count uint16, identical TexDesc entries
+      Node Table: count uint16, each:
+        int16 parent, float ox, oy, oz, uint8 flags (bit0=animated, bit1=billboard)
+        uint16 batch_count, each identical Batch entry
+      Animation Table: count uint16, each:
+        int16 flags, int16 y_div, int16 start, int16 loop_start, int16 loop_end
+        uint32 val_count + int16[val_count]
+        uint32 idx_count + uint16[idx_count]
+    """
+    tex_keys: List[Tuple[str, int, int]] = []
+    tex_key_to_idx: Dict[Tuple[str, int, int], int] = {}
+    for node in nodes:
+        for (tex_sym, layer, ws, wt, cull) in node["batches"].keys():
+            if tex_sym is not None and tex_sym in tex_map:
+                tk = (tex_sym, ws, wt)
+                if tk not in tex_key_to_idx:
+                    tex_key_to_idx[tk] = len(tex_keys)
+                    tex_keys.append(tk)
+
+    buf = io.BytesIO()
+    buf.write(b"SM6S")
+    buf.write(struct.pack(">Hf", 1, geo_scale))
+
+    buf.write(struct.pack(">H", len(tex_keys)))
+    for tex_sym, ws, wt in tex_keys:
+        t = tex_map[tex_sym]
+        r, g, b, a = t["fallback"]
+        buf.write(struct.pack(">iiHHBBBBBBB", t["mio0_off"], t["inner_off"], t["w"], t["h"], t["fmt_id"], ws, wt, r, g, b, a))
+
+    buf.write(struct.pack(">H", len(nodes)))
+    total_tris = 0
+    for node in nodes:
+        ox, oy, oz = node["offset"]
+        nflags = (1 if node["animated"] else 0) | (2 if node["billboard"] else 0)
+        buf.write(struct.pack(">hfffB", node["parent"], ox, oy, oz, nflags))
+        non_empty = [(k, v) for k, v in node["batches"].items() if v]
+        buf.write(struct.pack(">H", len(non_empty)))
+        for (tex_sym, layer, ws, wt, cull), tris in non_empty:
+            tex_idx = tex_key_to_idx.get((tex_sym, ws, wt), -1) if tex_sym is not None else -1
+            buf.write(struct.pack(">hBBI", tex_idx, layer, 1 if cull else 0, len(tris)))
+            total_tris += len(tris)
+            for v0, v1, v2 in tris:
+                for px, py, pz, u, v, cr, cg, cb, ca, nx, ny, nz in (v0, v1, v2):
+                    buf.write(struct.pack(">ffffffffBBBB", px, py, pz, u, v, nx, ny, nz, cr, cg, cb, ca))
+
+    buf.write(struct.pack(">H", len(anims)))
+    for anim in anims:
+        buf.write(struct.pack(">hhhhh", anim["flags"], anim["y_div"], anim["start"], anim["loop_start"], anim["loop_end"]))
+        vals = anim["values"]
+        idxs = anim["indices"]
+        buf.write(struct.pack(">I", len(vals)))
+        if vals:
+            buf.write(struct.pack(f">{len(vals)}h", *vals))
+        buf.write(struct.pack(">I", len(idxs)))
+        if idxs:
+            buf.write(struct.pack(f">{len(idxs)}H", *idxs))
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with gzip.open(out_path, "wb", compresslevel=6) as f:
+        f.write(buf.getvalue())
+
+    return {
+        "nodes": len(nodes),
+        "anim_bones": sum(1 for n in nodes if n["animated"]),
+        "anims": len(anims),
+        "vis_tris": total_tris,
+        "textures": len(tex_keys),
+        "bytes": out_path.stat().st_size,
+    }
+
+
+def compile_skeletal_actors(tex_map: Dict[str, Dict[str, Any]]) -> Dict[str, Dict[str, int]]:
+    """Compile authentic 1996 SM64 hierarchical bone rigs + keyframe animations into .sm64skel files."""
+    skel_specs = [
+        ("goomba", "goomba", "goomba_geo"),
+        ("bobomb", "bobomb", "black_bobomb_geo"),
+        ("chain_chomp", "chain_chomp", "chain_chomp_geo"),
+        ("king_bobomb", "king_bobomb", "king_bobomb_geo"),
+        ("koopa", "koopa", "koopa_with_shell_geo"),
+        ("koopa_flag", "koopa_flag", "koopa_flag_geo"),
+    ]
+    out_dir = MOD_ROOT / "src" / "main" / "resources" / "assets" / "mario64_dimension" / "sm64" / "actors"
+    summary: Dict[str, Dict[str, int]] = {}
+    for out_name, actor_dir, geo_sym in skel_specs:
+        adir = SM64_ROOT / "actors" / actor_dir
+        ctx = F3DContext(tex_map)
+        ctx.parse_c_file(adir / "model.inc.c")
+        geo_scale, nodes = parse_skeletal_geo_tree(adir / "geo.inc.c", geo_sym)
+        for node in nodes:
+            batches: Dict[Tuple[Optional[str], int, int, int, bool], List[tuple]] = defaultdict(list)
+            for layer, dl in node["dls"]:
+                ctx.execute_dl(dl, default_layer=layer, offset_sm64=(0.0, 0.0, 0.0), scale=geo_scale, out_batches=batches)
+            node["batches"] = batches
+        anims = parse_actor_animations(adir)
+        anim_bones = sum(1 for n in nodes if n["animated"])
+        for a in anims:
+            expected_bones = (len(a["indices"]) // 6) - 1
+            if expected_bones != anim_bones:
+                print(
+                    f"[SM64 Compiler] WARN {out_name}/{a['name']}: geo anim_bones={anim_bones} vs animindex bones={expected_bones}"
+                )
+        stats = write_sm64_skeletal_binary(out_dir / f"{out_name}.sm64skel", geo_scale, nodes, anims, tex_map)
         summary[out_name] = stats
     return summary
 
@@ -1288,6 +1618,13 @@ def main() -> None:
     actor_stats = compile_actors(tex_map)
     for name, st in actor_stats.items():
         print(f"[SM64 Compiler] actor {name:17s} -> vis_tris={st['vis_tris']:4d} textures={st['textures']:2d} size={st['bytes']/1024:.1f}KB")
+
+    skel_stats = compile_skeletal_actors(tex_map)
+    for name, st in skel_stats.items():
+        print(
+            f"[SM64 Compiler] skel  {name:17s} -> nodes={st['nodes']:2d} anim_bones={st['anim_bones']:2d} "
+            f"anims={st['anims']:2d} vis_tris={st['vis_tris']:4d} textures={st['textures']:2d} size={st['bytes']/1024:.1f}KB"
+        )
 
     # Write expanded rom_manifest.json with Bob-omb Painting, Skybox, HUD glyphs, Power Meter, & 4-frame Coins!
     manifest = {

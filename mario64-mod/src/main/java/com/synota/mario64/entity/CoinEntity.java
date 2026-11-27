@@ -28,33 +28,61 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.NetworkHooks;
 
 /**
- * Spinning 3D collectible Yellow Coin & Red Coin!
- * Collecting all 8 Red Coins in Bob-omb Battlefield spawns the Red Coin Power Star with classic ascending chimes!
+ * Spinning 1996 SM64 Collectible Coins: Yellow (+1), Red (+2, 8 = Red Coin Star), and Timed Blue (+5)!
+ * Reaching 100 coins in Bob-omb Battlefield immediately spawns the 100-Coin Power Star (which does NOT kick Mario out)!
  */
 public class CoinEntity extends Entity {
-    private static final EntityDataAccessor<Boolean> DATA_IS_RED =
-            SynchedEntityData.defineId(CoinEntity.class, EntityDataSerializers.BOOLEAN);
+    public static final int TYPE_YELLOW = 0;
+    public static final int TYPE_RED = 1;
+    public static final int TYPE_BLUE = 2;
+
+    private static final EntityDataAccessor<Integer> DATA_COIN_TYPE =
+            SynchedEntityData.defineId(CoinEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> DATA_RED_INDEX =
+            SynchedEntityData.defineId(CoinEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> DATA_DESPAWN_TICKS =
             SynchedEntityData.defineId(CoinEntity.class, EntityDataSerializers.INT);
 
     private boolean poppedWithPhysics = false;
 
     public CoinEntity(EntityType<? extends CoinEntity> type, Level level) {
         super(type, level);
-        this.entityData.set(DATA_IS_RED, type == ModEntities.RED_COIN.get());
+        if (type == ModEntities.RED_COIN.get()) {
+            this.entityData.set(DATA_COIN_TYPE, TYPE_RED);
+        } else if (type == ModEntities.BLUE_COIN.get()) {
+            this.entityData.set(DATA_COIN_TYPE, TYPE_BLUE);
+        } else {
+            this.entityData.set(DATA_COIN_TYPE, TYPE_YELLOW);
+        }
+    }
+
+    public int getCoinType() {
+        return this.entityData.get(DATA_COIN_TYPE);
     }
 
     public boolean isRedCoin() {
-        return this.entityData.get(DATA_IS_RED);
+        return getCoinType() == TYPE_RED;
+    }
+
+    public boolean isBlueCoin() {
+        return getCoinType() == TYPE_BLUE;
     }
 
     public void setRedCoinIndex(int idx) {
-        this.entityData.set(DATA_IS_RED, true);
+        this.entityData.set(DATA_COIN_TYPE, TYPE_RED);
         this.entityData.set(DATA_RED_INDEX, idx);
     }
 
     public int getRedCoinIndex() {
         return this.entityData.get(DATA_RED_INDEX);
+    }
+
+    public void setTimedDespawn(int ticks) {
+        this.entityData.set(DATA_DESPAWN_TICKS, ticks);
+    }
+
+    public int getDespawnTicks() {
+        return this.entityData.get(DATA_DESPAWN_TICKS);
     }
 
     public void enableDropPhysics() {
@@ -63,8 +91,9 @@ public class CoinEntity extends Entity {
 
     @Override
     protected void defineSynchedData() {
-        this.entityData.define(DATA_IS_RED, false);
+        this.entityData.define(DATA_COIN_TYPE, TYPE_YELLOW);
         this.entityData.define(DATA_RED_INDEX, -1);
+        this.entityData.define(DATA_DESPAWN_TICKS, -1);
     }
 
     @Override
@@ -85,6 +114,18 @@ public class CoinEntity extends Entity {
             this.move(MoverType.SELF, this.getDeltaMovement());
         }
 
+        int despawn = getDespawnTicks();
+        if (despawn > 0) {
+            if (!this.level().isClientSide) {
+                despawn--;
+                this.entityData.set(DATA_DESPAWN_TICKS, despawn);
+                if (despawn <= 0) {
+                    this.discard();
+                    return;
+                }
+            }
+        }
+
         if (this.level().isClientSide) {
             if (isRedCoin() && this.tickCount % 8 == 0) {
                 this.level().addParticle(
@@ -94,6 +135,14 @@ public class CoinEntity extends Entity {
                         this.getZ() + (random.nextDouble() - 0.5) * 0.5,
                         0, 0.02, 0
                 );
+            } else if (isBlueCoin() && this.tickCount % 6 == 0) {
+                this.level().addParticle(
+                        ParticleTypes.SOUL_FIRE_FLAME,
+                        this.getX() + (random.nextDouble() - 0.5) * 0.45,
+                        this.getY() + 0.45,
+                        this.getZ() + (random.nextDouble() - 0.5) * 0.45,
+                        0, 0.025, 0
+                );
             }
             return;
         }
@@ -102,7 +151,7 @@ public class CoinEntity extends Entity {
             return;
         }
 
-        for (ServerPlayer player : serverLevel.getEntitiesOfClass(ServerPlayer.class, this.getBoundingBox().inflate(0.75))) {
+        for (ServerPlayer player : serverLevel.getEntitiesOfClass(ServerPlayer.class, this.getBoundingBox().inflate(0.85))) {
             collect(serverLevel, player);
             break;
         }
@@ -110,20 +159,20 @@ public class CoinEntity extends Entity {
 
     private void collect(ServerLevel level, ServerPlayer player) {
         Sm64SavedData data = Sm64SavedData.get(level);
+        int newCoins;
         if (isRedCoin()) {
-            data.addCoins(player.getUUID(), 2); // Red coins count as 2 coins in SM64!
+            newCoins = data.addCoins(player.getUUID(), 2);
             int idx = getRedCoinIndex();
             if (idx < 0) {
                 idx = this.blockPosition().hashCode() & 0xFF;
             }
             data.collectRedCoin(player.getUUID(), idx);
             int redCount = data.getRedCoinCount(player.getUUID());
-            // Classic ascending 1..8 musical pitch scale!
             float pitch = 0.76f + (Math.min(8, redCount) - 1) * 0.095f;
             level.playSound(null, this.blockPosition(), ModSounds.COIN_RED.get(), SoundSource.PLAYERS, 0.95f, pitch);
             level.sendParticles(ParticleTypes.FLAME, getX(), getY() + 0.4, getZ(), 10, 0.25, 0.25, 0.25, 0.04);
 
-            player.heal(2.0f);
+            player.heal(4.0f);
             Sm64Network.sendToPlayer(player, new Sm64HealthPacket(2, getX(), getY(), getZ()));
             player.displayClientMessage(
                     Component.literal("♦ RED COIN " + redCount + " / 8!").withStyle(ChatFormatting.RED, ChatFormatting.BOLD),
@@ -138,12 +187,41 @@ public class CoinEntity extends Entity {
                                 .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
                 );
             }
+        } else if (isBlueCoin()) {
+            newCoins = data.addCoins(player.getUUID(), 5); // Blue Coins = 5 coins + 2 health wedges!
+            level.playSound(null, this.blockPosition(), ModSounds.COIN_RED.get(), SoundSource.PLAYERS, 1.0f, 1.42f);
+            level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, getX(), getY() + 0.45, getZ(), 14, 0.3, 0.3, 0.3, 0.05);
+            player.heal(4.0f);
+            Sm64Network.sendToPlayer(player, new Sm64HealthPacket(2, getX(), getY(), getZ()));
+            player.displayClientMessage(
+                    Component.literal("◆ BLUE COIN! (+5 Coins)").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD),
+                    true
+            );
         } else {
-            data.addCoins(player.getUUID(), 1);
+            newCoins = data.addCoins(player.getUUID(), 1);
             level.playSound(null, this.blockPosition(), ModSounds.COIN_YELLOW.get(), SoundSource.PLAYERS, 0.75f, 1.0f);
             level.sendParticles(ParticleTypes.WAX_ON, getX(), getY() + 0.4, getZ(), 6, 0.2, 0.2, 0.2, 0.03);
-            player.heal(2.0f); // Classic SM64 coin restores 1 wedge (+256 HP at +64/frame!)
+            player.heal(2.0f);
             Sm64Network.sendToPlayer(player, new Sm64HealthPacket(1, getX(), getY(), getZ()));
+        }
+
+        // Authentic 1996 SM64 100-Coin Power Star (spawns above Mario and does NOT exit the course!)
+        if (newCoins >= 100
+                && Sm64Dimension.detectZone(player.getZ()) == Sm64Dimension.Zone.BOBOMB
+                && !data.isHundredCoinStarSpawned()) {
+            data.setHundredCoinStarSpawned(true);
+            PowerStarEntity star = ModEntities.POWER_STAR.get().create(level);
+            if (star != null) {
+                star.configure(Sm64Stars.ONE_HUNDRED_COINS);
+                star.moveTo(player.getX(), player.getY() + 1.9, player.getZ(), 0.0f, 0.0f);
+                level.addFreshEntity(star);
+                level.playSound(null, star.blockPosition(), ModSounds.STAR_SPAWN.get(), SoundSource.MASTER, 1.25f, 1.0f);
+                level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, star.getX(), star.getY(), star.getZ(), 36, 0.5, 0.5, 0.5, 0.16);
+                player.sendSystemMessage(
+                        Component.literal("★ 100 COINS! A 100-Coin Power Star appeared above you! (Grabbing it won't kick you out of the course!)")
+                                .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
+                );
+            }
         }
 
         Sm64Warper.syncHudToPlayer(player, level);
@@ -164,15 +242,21 @@ public class CoinEntity extends Entity {
 
     @Override
     protected void readAdditionalSaveData(CompoundTag tag) {
-        this.entityData.set(DATA_IS_RED, tag.getBoolean("IsRed"));
+        if (tag.contains("CoinType")) {
+            this.entityData.set(DATA_COIN_TYPE, tag.getInt("CoinType"));
+        } else {
+            this.entityData.set(DATA_COIN_TYPE, tag.getBoolean("IsRed") ? TYPE_RED : TYPE_YELLOW);
+        }
         this.entityData.set(DATA_RED_INDEX, tag.contains("RedIndex") ? tag.getInt("RedIndex") : -1);
+        this.entityData.set(DATA_DESPAWN_TICKS, tag.contains("Despawn") ? tag.getInt("Despawn") : -1);
         this.poppedWithPhysics = tag.getBoolean("Popped");
     }
 
     @Override
     protected void addAdditionalSaveData(CompoundTag tag) {
-        tag.putBoolean("IsRed", isRedCoin());
+        tag.putInt("CoinType", getCoinType());
         tag.putInt("RedIndex", getRedCoinIndex());
+        tag.putInt("Despawn", getDespawnTicks());
         tag.putBoolean("Popped", poppedWithPhysics);
     }
 

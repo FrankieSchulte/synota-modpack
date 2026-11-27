@@ -6,11 +6,14 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.synota.mario64.Mario64Mod;
 import com.synota.mario64.block.ExclamationBlock;
+import com.synota.mario64.entity.BlueCoinSwitchEntity;
 import com.synota.mario64.entity.BobOmbEntity;
 import com.synota.mario64.entity.ChainChompEntity;
 import com.synota.mario64.entity.CoinEntity;
 import com.synota.mario64.entity.GoombaEntity;
 import com.synota.mario64.entity.KingBobOmbEntity;
+import com.synota.mario64.entity.KoopaFlagEntity;
+import com.synota.mario64.entity.KoopaQuickEntity;
 import com.synota.mario64.entity.LaunchCannonEntity;
 import com.synota.mario64.entity.PowerStarEntity;
 import com.synota.mario64.registry.ModBlocks;
@@ -255,6 +258,26 @@ public final class Sm64StructurePlacer {
         spawnCannon(level, Sm64Dimension.LAUNCH_CANNON_START_POS, -145.0f, -32.0f); // Starting meadow cannon!
         spawnCannon(level, Sm64Dimension.LAUNCH_CANNON_ISLAND_POS, 155.0f, -24.0f); // Floating Sky Island cannon!
 
+        // 3b. Koopa the Quick at exact 1996 (-4004, 0, 5221), Summit Finish Flag (3304, 4242, -4603), & Blue Coin Switch!
+        KoopaQuickEntity koopa = ModEntities.KOOPA_QUICK.get().create(level);
+        if (koopa != null) {
+            Vec3 ks = Sm64Dimension.KOOPA_START_POS;
+            koopa.moveTo(ks.x, ks.y, ks.z, -135.0f, 0.0f);
+            level.addFreshEntity(koopa);
+        }
+        KoopaFlagEntity flag = ModEntities.KOOPA_FLAG.get().create(level);
+        if (flag != null) {
+            Vec3 kf = Sm64Dimension.KOOPA_FLAG_POS;
+            flag.moveTo(kf.x, kf.y, kf.z, 0.0f, 0.0f);
+            level.addFreshEntity(flag);
+        }
+        BlueCoinSwitchEntity bcs = ModEntities.BLUE_COIN_SWITCH.get().create(level);
+        if (bcs != null) {
+            Vec3 bp = Sm64Dimension.BLUE_COIN_SWITCH_POS;
+            bcs.moveTo(bp.x, bp.y, bp.z, 0.0f, 0.0f);
+            level.addFreshEntity(bcs);
+        }
+
         // 4. Floating Sky Island Power Star (#4)!
         spawnPowerStar(level, Sm64Stars.FLOATING_SKY_ISLAND, Sm64Dimension.SKY_ISLAND_STAR_POS);
 
@@ -364,6 +387,9 @@ public final class Sm64StructurePlacer {
                         || e instanceof BobOmbEntity
                         || e instanceof ChainChompEntity
                         || e instanceof KingBobOmbEntity
+                        || e instanceof KoopaQuickEntity
+                        || e instanceof KoopaFlagEntity
+                        || e instanceof BlueCoinSwitchEntity
                         || e instanceof LaunchCannonEntity);
         for (Entity e : existing) {
             e.discard();

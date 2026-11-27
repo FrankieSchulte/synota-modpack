@@ -1,11 +1,14 @@
 package com.synota.mario64.registry;
 
 import com.synota.mario64.Mario64Mod;
+import com.synota.mario64.entity.BlueCoinSwitchEntity;
 import com.synota.mario64.entity.BobOmbEntity;
 import com.synota.mario64.entity.ChainChompEntity;
 import com.synota.mario64.entity.CoinEntity;
 import com.synota.mario64.entity.GoombaEntity;
 import com.synota.mario64.entity.KingBobOmbEntity;
+import com.synota.mario64.entity.KoopaFlagEntity;
+import com.synota.mario64.entity.KoopaQuickEntity;
 import com.synota.mario64.entity.LaunchCannonEntity;
 import com.synota.mario64.entity.PowerStarEntity;
 import net.minecraft.world.entity.EntityType;
@@ -43,6 +46,34 @@ public final class ModEntities {
                     .clientTrackingRange(10)
                     .updateInterval(3)
                     .build("red_coin"));
+
+    public static final RegistryObject<EntityType<CoinEntity>> BLUE_COIN = ENTITIES.register("blue_coin", () ->
+            EntityType.Builder.of(CoinEntity::new, MobCategory.MISC)
+                    .sized(0.75f, 0.85f)
+                    .clientTrackingRange(10)
+                    .updateInterval(2)
+                    .build("blue_coin"));
+
+    public static final RegistryObject<EntityType<BlueCoinSwitchEntity>> BLUE_COIN_SWITCH = ENTITIES.register("blue_coin_switch", () ->
+            EntityType.Builder.of(BlueCoinSwitchEntity::new, MobCategory.MISC)
+                    .sized(1.1f, 0.75f)
+                    .clientTrackingRange(10)
+                    .updateInterval(3)
+                    .build("blue_coin_switch"));
+
+    public static final RegistryObject<EntityType<KoopaQuickEntity>> KOOPA_QUICK = ENTITIES.register("koopa_quick", () ->
+            EntityType.Builder.of(KoopaQuickEntity::new, MobCategory.CREATURE)
+                    .sized(1.45f, 2.25f)
+                    .clientTrackingRange(14)
+                    .updateInterval(2)
+                    .build("koopa_quick"));
+
+    public static final RegistryObject<EntityType<KoopaFlagEntity>> KOOPA_FLAG = ENTITIES.register("koopa_flag", () ->
+            EntityType.Builder.of(KoopaFlagEntity::new, MobCategory.MISC)
+                    .sized(0.8f, 3.6f)
+                    .clientTrackingRange(16)
+                    .updateInterval(10)
+                    .build("koopa_flag"));
 
     public static final RegistryObject<EntityType<GoombaEntity>> GOOMBA = ENTITIES.register("goomba", () ->
             EntityType.Builder.of(GoombaEntity::new, MobCategory.MONSTER)
@@ -87,5 +118,6 @@ public final class ModEntities {
         event.put(BOB_OMB.get(), BobOmbEntity.createAttributes().build());
         event.put(CHAIN_CHOMP.get(), ChainChompEntity.createAttributes().build());
         event.put(KING_BOB_OMB.get(), KingBobOmbEntity.createAttributes().build());
+        event.put(KOOPA_QUICK.get(), KoopaQuickEntity.createAttributes().build());
     }
 }

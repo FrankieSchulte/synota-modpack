@@ -6,6 +6,7 @@ import com.synota.mario64.entity.BobOmbEntity;
 import com.synota.mario64.entity.ChainChompEntity;
 import com.synota.mario64.entity.GoombaEntity;
 import com.synota.mario64.entity.KingBobOmbEntity;
+import com.synota.mario64.entity.KoopaQuickEntity;
 import com.synota.mario64.movement.Sm64MovementPhysics;
 import com.synota.mario64.network.Sm64HealthPacket;
 import com.synota.mario64.network.Sm64Network;
@@ -27,6 +28,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingFallEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.living.MobSpawnEvent;
@@ -136,6 +138,16 @@ public final class Sm64DimensionEvents {
         Vec3 srcPos = (src != null) ? src.position() : player.position().add(player.getLookAngle());
         Sm64Network.sendToPlayer(player, new Sm64HealthPacket(-wedges, srcPos.x, srcPos.y, srcPos.z));
         event.setCanceled(true);
+    }
+
+    /** Safety net: prevents any bypass-damage mod from triggering vanilla/Undertale/PlayerRevive death inside Mushroom Kingdom! */
+    @SubscribeEvent
+    public static void onLivingDeath(LivingDeathEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player && Sm64Dimension.isMushroomKingdom(player.level())) {
+            event.setCanceled(true);
+            player.setHealth(player.getMaxHealth());
+            Sm64Warper.warpToZone(player, Sm64Dimension.Zone.LOBBY, Sm64TransitionPacket.PIPE_CIRCLE);
+        }
     }
 
     @SubscribeEvent
@@ -331,7 +343,8 @@ public final class Sm64DimensionEvents {
             boolean isSm64Mob = e instanceof GoombaEntity
                     || e instanceof BobOmbEntity
                     || e instanceof ChainChompEntity
-                    || e instanceof KingBobOmbEntity;
+                    || e instanceof KingBobOmbEntity
+                    || e instanceof KoopaQuickEntity;
             if (!isSm64Mob) {
                 event.setSpawnCancelled(true);
             }

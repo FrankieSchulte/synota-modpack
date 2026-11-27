@@ -59,7 +59,7 @@ public final class ClientPacketBridge {
         ClientSm64State.triggerStarBanner(msg.starTitle(), msg.isNewStar(), msg.allStars());
         Retro64Bridge.playRomFanfare("SEQ_EVENT_CUTSCENE_COLLECT_STAR", 92);
         Retro64Bridge.playRomSound("SOUND_MCHAR_HERE_WE_GO");
-        Sm64CutsceneController.startStarGetSequence();
+        Sm64CutsceneController.startStarGetSequence(msg.exitsCourse());
     }
 
     public static void handlePaintingSplash(PaintingSplashPacket msg) {

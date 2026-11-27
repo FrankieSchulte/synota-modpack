@@ -72,6 +72,19 @@ public final class Sm64Dimension {
     public static final Vec3 LAUNCH_CANNON_START_POS = fromSm64(ORIGIN_BOBOMB, -5694, 30, 5600);   // Starting meadow cannon!
     public static final Vec3 LAUNCH_CANNON_ISLAND_POS = fromSm64(ORIGIN_BOBOMB, 4352, 2900, 1229); // Floating Island cannon!
 
+    // Exact 1996 Koopa the Quick Start (-4004, 0, 5221), Summit Flag (3304, 4242, -4603), & Blue Coin Switch!
+    public static final Vec3 KOOPA_START_POS = fromSm64(ORIGIN_BOBOMB, -4004, 30, 5221);
+    public static final Vec3 KOOPA_FLAG_POS = fromSm64(ORIGIN_BOBOMB, 3304, 4242, -4603);
+    public static final Vec3 KOOPA_STAR_POS = fromSm64(ORIGIN_BOBOMB, 3030, 4420, -4600);
+    public static final Vec3 BLUE_COIN_SWITCH_POS = fromSm64(ORIGIN_BOBOMB, -4650, 20, 4700);
+    public static final Vec3[] BLUE_COIN_SPOTS = new Vec3[]{
+            fromSm64(ORIGIN_BOBOMB, -4200, 55, 4880),
+            fromSm64(ORIGIN_BOBOMB, -3720, 55, 5060),
+            fromSm64(ORIGIN_BOBOMB, -3240, 75, 5240),
+            fromSm64(ORIGIN_BOBOMB, -2760, 145, 5420),
+            fromSm64(ORIGIN_BOBOMB, -2280, 255, 5580)
+    };
+
     // Castle Courtyard Moat Secret Star (#6) & Sun Carpet Secret Star (#5)
     public static final Vec3 MOAT_SECRET_STAR_POS = fromSm64(ORIGIN_COURTYARD, -3379, -290, -2025);
     public static final Vec3 SUN_CARPET_STAR_POS = fromSm64(ORIGIN_LOBBY, -1024, 180, 717);

@@ -128,15 +128,16 @@ public final class Sm64CutsceneController {
     }
 
     // =========================================================================
-    // Star Get Victory Dance -> Automatic Course 1 Exit Cutscene!
+    // Star Get Victory Dance -> Automatic Course Exit (unless No-Exit Star like 100-Coin Star!)
     // =========================================================================
-    public static void startStarGetSequence() {
+    public static void startStarGetSequence(boolean exitsCourse) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player != null && Sm64Dimension.isMushroomKingdom(mc.level)) {
             Sm64Dimension.Zone zone = Sm64Dimension.detectZone(mc.player.getZ());
-            // Play Mario's authentic 1996 Star Dance animation!
-            Retro64Bridge.triggerStarDanceAnimation(zone == Sm64Dimension.Zone.BOBOMB);
-            if (zone == Sm64Dimension.Zone.BOBOMB) {
+            boolean shouldExit = exitsCourse && (zone == Sm64Dimension.Zone.BOBOMB);
+            // Play Mario's authentic 1996 Star Dance animation (ACT_STAR_DANCE_EXIT vs ACT_STAR_DANCE_NO_EXIT)!
+            Retro64Bridge.triggerStarDanceAnimation(shouldExit);
+            if (shouldExit) {
                 starExitCountdownTicks = 76; // 3.8s star fanfare + victory dance, then cleanly exit to Lobby!
             }
         }

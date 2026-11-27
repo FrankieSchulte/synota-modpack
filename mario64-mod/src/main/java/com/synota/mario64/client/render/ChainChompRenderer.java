@@ -5,8 +5,9 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import com.synota.mario64.Mario64Mod;
 import com.synota.mario64.client.model.ChainChompModel;
-import com.synota.mario64.client.sm64.Sm64LevelMeshRenderer;
+import com.synota.mario64.client.sm64.Sm64SkeletalActor;
 import com.synota.mario64.entity.ChainChompEntity;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -20,8 +21,8 @@ import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
 /**
- * Renders Chain Chomp using the authentic 1996 3D N64 Chain Chomp mesh (with fallback to ChainChompModel)
- * AND its iconic heavy 3D metallic chain links curving smoothly from its wooden stake!
+ * Renders Chain Chomp using our authentic 1996 SM64 7-bone hinged-jaw skeletal animation rig
+ * (chain_chomp.sm64skel) plus its heavy 3D metallic chain links curving smoothly from its stake!
  */
 public class ChainChompRenderer extends MobRenderer<ChainChompEntity, ChainChompModel> {
     private static final ResourceLocation TEXTURE =
@@ -40,14 +41,15 @@ public class ChainChompRenderer extends MobRenderer<ChainChompEntity, ChainChomp
     public void render(ChainChompEntity entity, float yaw, float partialTick, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
         poseStack.pushPose();
         float bodyYaw = Mth.rotLerp(partialTick, entity.yBodyRotO, entity.yBodyRot);
-        float chompBounce = entity.getJawOpen() * 0.12f;
-        poseStack.translate(0.0, 1.15 + chompBounce, 0.0);
-        poseStack.mulPose(Axis.YP.rotationDegrees(180.0f - bodyYaw));
-        poseStack.mulPose(Axis.XP.rotationDegrees(-entity.getJawOpen() * 14.0f));
-        poseStack.scale(0.88f, 0.88f, 0.88f);
+        poseStack.translate(0.0, 1.18, 0.0);
+        poseStack.mulPose(Axis.YP.rotationDegrees(-bodyYaw));
+        poseStack.scale(0.92f, 0.92f, 0.92f);
 
-        boolean drewN64 = Sm64LevelMeshRenderer.renderActorMesh(
-                "chain_chomp", poseStack, buffer, packedLight, 1.0f, 1.0f, 1.0f, 1.0f
+        float frame30 = (entity.tickCount + partialTick) * 1.5f;
+        boolean drewN64 = Sm64SkeletalActor.render(
+                "chain_chomp", 0, frame30,
+                poseStack, buffer, this.entityRenderDispatcher.cameraOrientation(),
+                LightTexture.FULL_BRIGHT, 1.0f, 1.0f, 1.0f, 1.0f
         );
         poseStack.popPose();
 

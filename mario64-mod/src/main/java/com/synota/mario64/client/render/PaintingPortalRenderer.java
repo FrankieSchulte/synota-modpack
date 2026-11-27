@@ -85,6 +85,10 @@ public class PaintingPortalRenderer implements BlockEntityRenderer<PaintingPorta
         float[][] uShift = new float[GRID + 1][GRID + 1];
         float[][] vShift = new float[GRID + 1][GRID + 1];
 
+        float proxStr = be.getProximityStrength(partialTick);
+        float proxU = be.getProximityU();
+        float proxV = be.getProximityV();
+
         for (int iy = 0; iy <= GRID; iy++) {
             float v = iy / (float) GRID;
             for (int ix = 0; ix <= GRID; ix++) {
@@ -92,35 +96,57 @@ public class PaintingPortalRenderer implements BlockEntityRenderer<PaintingPorta
                 // Pin outer edges gently to the gilded picture frame so it stays framed while center ripples!
                 float edgePin = Mth.sin(u * Mth.PI) * Mth.sin(v * Mth.PI);
 
-                // 1. Ambient liquid standing wave (classic subtle SM64 painting wobble!)
+                // 1. Subtle idle surface shimmer
                 float wave = (float) (
-                        Math.sin(u * 9.5 + timeSec * 2.5) * Math.cos(v * 8.5 - timeSec * 1.9) * 0.055
-                                + Math.sin((u + v) * 12.0 - timeSec * 3.1) * 0.025
+                        Math.sin(u * 8.5 + timeSec * 2.2) * Math.cos(v * 7.5 - timeSec * 1.7) * 0.032
+                                + Math.sin((u + v) * 10.0 - timeSec * 2.6) * 0.014
                 );
-                float du = (float) (Math.cos(v * 10.0 + timeSec * 2.3) * 0.0045);
-                float dv = (float) (Math.sin(u * 10.0 - timeSec * 2.1) * 0.0045);
+                float du = (float) (Math.cos(v * 9.0 + timeSec * 2.1) * 0.003);
+                float dv = (float) (Math.sin(u * 9.0 - timeSec * 1.9) * 0.003);
 
-                // 2. Interactive radial splash ripples when players jump in or brush past!
+                // 2. Authentic 1996 SM64 multiplayer-safe proximity wobble (single closest player -> NEVER stacks!)
+                if (proxStr > 0.005f) {
+                    float pdx = u - proxU;
+                    float pdy = v - proxV;
+                    float pDist = Mth.sqrt(pdx * pdx + pdy * pdy);
+                    float gauss = (float) Math.exp(-pDist * pDist * 6.5);
+                    float proxWave = (float) Math.sin(pDist * 14.5 - timeSec * 6.2) * 0.16f + 0.09f;
+                    float proxAmp = proxStr * gauss * proxWave;
+                    wave += proxAmp;
+                    if (pDist > 0.001f) {
+                        float refract = proxAmp * 0.055f;
+                        du += (pdx / pDist) * refract;
+                        dv += (pdy / pDist) * refract;
+                    }
+                }
+
+                // 3. Dive-in radial splash ripples (soft-clamped so simultaneous multiplayer dives NEVER explode!)
+                float splashSum = 0.0f;
+                float splashDu = 0.0f;
+                float splashDv = 0.0f;
                 for (PaintingPortalBlockEntity.Ripple r : ripples) {
                     float dt = (nowMs - r.startTimeMs) / 1000.0f;
-                    if (dt < 0.0f || dt > 2.5f) {
+                    if (dt < 0.0f || dt > 2.3f) {
                         continue;
                     }
                     float dx = u - r.u;
                     float dy = v - r.v;
                     float dist = Mth.sqrt(dx * dx + dy * dy);
-                    float env = (float) (Math.exp(-dt * 1.85) * Math.exp(-dist * 3.2));
-                    float ring = (float) Math.sin(dist * 26.0 - dt * 16.5);
-                    float amp = r.strength * 0.34f * env * ring;
-                    wave += amp;
+                    float env = (float) (Math.exp(-dt * 1.95) * Math.exp(-dist * 3.3));
+                    float ring = (float) Math.sin(dist * 25.0 - dt * 16.0);
+                    float amp = r.strength * 0.30f * env * ring;
+                    splashSum += amp;
                     if (dist > 0.001f) {
-                        float refract = amp * 0.06f;
-                        du += (dx / dist) * refract;
-                        dv += (dy / dist) * refract;
+                        float refract = amp * 0.05f;
+                        splashDu += (dx / dist) * refract;
+                        splashDv += (dy / dist) * refract;
                     }
                 }
+                wave += Mth.clamp(splashSum, -0.42f, 0.42f);
+                du += Mth.clamp(splashDu, -0.045f, 0.045f);
+                dv += Mth.clamp(splashDv, -0.045f, 0.045f);
 
-                zDisp[iy][ix] = wave * edgePin;
+                zDisp[iy][ix] = Mth.clamp(wave, -0.52f, 0.52f) * edgePin;
                 uShift[iy][ix] = du * edgePin;
                 vShift[iy][ix] = dv * edgePin;
             }
