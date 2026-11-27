@@ -1,13 +1,28 @@
-# Integration Wave 1 Report & Verified JAR Data (`main` · `0.4.0-wave1`)
+# Integration Wave 2 Report & Verified JAR Data (`main` · `0.5.0-wave2`)
+
+> **Pack Version:** `0.5.0-wave2` (`167` CurseForge mods + `2` local mods `synota_core` & `synota_oracle` = `169` JARs, `182` provided modIds)
+> **Audit Status:** `scripts/validate_pack.py` PASSED · `scripts/audit_jars.py` PASSED (`0` missing mandatory dependencies & `0` exact version pin mismatches!)
+> **Wave 3 Bug Triage & Assignments:** **READ [`docs/handoffs/wave3_bug_triage.md`](./wave3_bug_triage.md) FIRST!** It contains every Wave 1 playtest bug, exact `latest.log` errors, JAR-verified schemas/keybinds, and per-agent Wave 3 assignments.
+>
+> **Wave 2 Integration Actions Applied on `main`:**
+> 1. Merged all **6 parallel feature branches** cleanly (`feat/mod-integration`, `feat/visuals-and-perf`, `feat/synota-core`, `feat/synota-oracle`, `feat/quests-and-gating`, `feat/skills-and-economy`) with **zero code conflicts**.
+> 2. **Removed `spatial-gui-forge.pw.toml`** (and cleaned its lines from `keybindings.txt`) per user decision after Wave 1 playtest showed unfixable Curios/Backpack mouse offset, JEI 2D/3D tooltip slicing, tooltip shadow occlusion, and floating FTB Library buttons. Agent 5 is now cleared to add **`Inventory Tabs`** in Wave 3!
+> 3. **Quarantined incompatible `Combat Punchy!` trilogy (`combat-punchy`, `punchy-moves`, `punchy`, `fluid-foolish.pw.toml`):** `audit_jars.py` caught that `combat-punchy-1.3.6-forge-1.20.1.jar` declares `mandatory=true, versionRange="[20.14.17]"` for `epicfight` while our pack runs `epicfight 20.15.2`, which blocks Forge from booting. Upgraded `scripts/audit_jars.py` to automatically catch exact-pin mismatches too. See `wave3_bug_triage.md` (Agent 5) for Wave 3 follow-up.
+> 4. Verified all **4 Wave 1 stability hotfixes** remain intact (`badoptimizations.txt`, `DistantHorizons.toml` `_version = 5`, `embeddium-options.json`, `fml.toml`).
+> 5. Synced all 169 JARs (`synota_core-1.0.0.jar` Wave 2 + `synota_oracle-1.0.0.jar` Milestone 1 + 29 net-new Wave 2 CurseForge mods) into CurseForge and exported `dist/scrubnub-synota-suite.zip`.
+
+---
+
+## Wave 1 Historical Reference (`0.4.0-wave1`)
 
 > **Pack Version:** `0.4.0-wave1` (`138` CurseForge mods + `1` local mod `synota_core` = `139` JARs, `151` provided modIds)
-> **Audit Status:** `scripts/validate_pack.py` PASSED · `scripts/audit_jars.py` PASSED (`0` missing mandatory dependencies!)
 > **Integration Fixes Applied on `main`:**
 > 1. Added missing mandatory dependency `pack/mods/dungeonconfig.pw.toml` (`DungeonConfig-1.20.1-forge-1.26.11.1.jar`, required by `almanac` & `letmedespawn` `1.26.11.1`).
 > 2. Upgraded `scripts/sync_curseforge.py` to download `*.pw.toml` resourcepacks & shaderpacks directly into CurseForge (instead of symlinking `.pw.toml` manifests).
 > 3. Patched `pack/kubejs/server_scripts/01_welcome_and_stages.js` lines 449–489 (`skill_tome_minor`, `skill_tome_major`, `guild_respec_scroll`) from deleted `puffish_skills:synota_frontier` to Agent 3's 4-tab Skill Tree (`combat`, `mining`, `farming`, `exploration`) so Wave 1 is immediately playtestable.
 > 4. **Wave 1 Playtest Hotfix (for Agent 5):** Added `pack/config/badoptimizations.txt` with `enable_entity_flag_caching: false`. BadOptimizations 3.0.0's `entitydata.MixinLivingEntity` caches `LivingEntity.getUsedItemHand()` (`bo$activeHand`), which stayed `null` on newly spawned client skeletons and crashed Epic Fight (`MobPatch.commonAggressiveRangedMobUpdateMotion` -> `IllegalArgumentException: Invalid hand null`). It is also redundant alongside Radium Re-Reforged (Lithium). Always keep `enable_entity_flag_caching: false`!
 > 5. **Wave 1 macOS Metal Hotfix (for Agent 5):** Updated `pack/config/DistantHorizons.toml` to the actual DH 3.3.3 (`_version = 5`) schema with `rendererMode = "DISABLED"`, `generatorPlan = "DISABLED"`, `overrideVanillaGraphicsSettings = false`, `enableGenericRendering = false`, `enableCloudRendering = false`, `showGarbageCollectorWarning = false`, `enableAutoUpdater = false` (the prior DH 2.x keys `enableRendering`/`enableDistantGeneration` were ignored by DH 3.3.3, causing DH to boot 20+ OpenGL 4.1 fallback shaders + 6 worldgen threads and crash macOS Apple Metal inside `IOGPUMetalCommandBufferStorageDealloc`!). Also updated `pack/config/embeddium-options.json` to Embeddium 0.3.31's real schema with `use_advanced_staging_buffers: false` for macOS Metal safety.
+> 6. **Wave 1 macOS Forge Early Display Hotfix (for Agent 5):** Added `pack/config/fml.toml` with `earlyWindowControl = false` to eliminate Forge 1.20.1 `fmlearlydisplay` macOS font-init popups and `SimpleBufferBuilder: Already building` crashes.
 
 ---
 

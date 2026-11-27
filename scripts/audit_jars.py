@@ -109,12 +109,17 @@ def main() -> int:
     print(f"Scanned {len(jars)} JARs -> {len(all_provided)} provided modIds.")
 
     missing: list[tuple[str, str, str]] = []
+    exact_mismatches: list[tuple[str, str, str, str]] = []
     interesting_ranges: list[tuple[str, str, str, str]] = []
     for owner, dep_id, vrange, _side in all_required:
         if dep_id not in all_provided:
             missing.append((owner, dep_id, vrange))
         elif dep_id not in ("minecraft", "forge", "javafml"):
-            interesting_ranges.append((owner, dep_id, vrange, all_provided[dep_id][0]))
+            actual = all_provided[dep_id][0]
+            interesting_ranges.append((owner, dep_id, vrange, actual))
+            m_exact = re.fullmatch(r"\[([^,\[\]\(\)]+)\]", vrange.strip())
+            if m_exact and m_exact.group(1).strip() != actual.strip():
+                exact_mismatches.append((owner, dep_id, vrange, actual))
 
     if missing:
         print("\nMISSING MANDATORY DEPENDENCIES:")
@@ -123,11 +128,16 @@ def main() -> int:
     else:
         print("\nZero missing mandatory dependencies!")
 
+    if exact_mismatches:
+        print("\nEXACT VERSION PIN MISMATCHES (WILL FAIL FORGE BOOT):")
+        for owner, dep_id, vrange, actual in exact_mismatches:
+            print(f"  - {owner} requires '{dep_id}' {vrange} (installed: {actual})")
+
     print("\nCross-mod mandatory dependency versions:")
     for owner, dep_id, vrange, actual in sorted(set(interesting_ranges)):
         print(f"  - {owner} -> {dep_id} needs {vrange} (installed: {actual})")
 
-    return 1 if missing else 0
+    return 1 if (missing or exact_mismatches) else 0
 
 
 if __name__ == "__main__":

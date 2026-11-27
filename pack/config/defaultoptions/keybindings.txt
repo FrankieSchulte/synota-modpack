@@ -12,12 +12,10 @@ key_key.epicfight.dodge:key.keyboard.left.alt
 key_key.epicfight.lock_on:key.keyboard.g
 key_key.epicfight.skill_gui:key.keyboard.j
 
-# Visual UI & Camera (Oculus, Spatial GUI, Cinematic Zoom, Diorama & FTB Chunks)
+# Visual UI & Camera (Oculus, Cinematic Zoom, Diorama & FTB Chunks)
 key_iris.keybind.toggleShaders:key.keyboard.f8
 key_iris.keybind.reload:key.keyboard.f9
 key_iris.keybind.shaderPackSelection:key.keyboard.f10
-key_key.spatialgui.config:key.keyboard.f6
-key_key.spatialgui.toggle:key.keyboard.unknown
 key_key.cinematiczoom.zoom:key.keyboard.right.control
 
 # Diorama 3D Map (Owns 'M'; FTB Chunks corner minimap disabled, Claims accessed via sidebar button)
