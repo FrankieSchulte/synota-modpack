@@ -40,16 +40,25 @@
 		{
 			id: "597619832F2DDC8B"
 			title: "Buy: Tier I Catch-Up Charter"
-			subtitle: "4 Silver · For late-joining friends"
+			subtitle: "4 Silver · Tier 1+ · Gift to late-joining friends"
 			x: 1.5d
 			y: 0.0d
 			shape: "circle"
 			icon: "synota:guild_catchup_t1"
 			can_repeat: true
 			description: [
-				"Repeatable Frontier Guild Market trade. (4 Silver · For late-joining friends)"
+				"Purchase a Tier I Catch-Up Charter to hand to a friend joining mid-season so they can sync Tier 1: The Frontier \\& Forges.",
+				"",
+				"Requires Tier 1: The Frontier \\& Forges to purchase (prevents skipping Tier 0)."
 			]
 			tasks: [
+				{
+					id: "4C7E19A2B3F051D4"
+					type: "gamestage"
+					stage: "tier_1_frontier"
+					title: "Requires Tier 1: Frontier"
+					icon: "synota:guild_initiation_seal"
+				}
 				{
 					id: "62A6601EE5CBF0C1"
 					type: "item"
@@ -151,6 +160,64 @@
 					id: "63FBBBDA5D828358"
 					type: "item"
 					item: "lightmanscurrency:atm"
+				}
+			]
+		}
+		{
+			id: "5D2A81F4C09B3E17"
+			title: "Buy: Frontier Cooking Pot"
+			subtitle: "1 Silver · Tier 0 Starter Hearth"
+			x: 7.5d
+			y: 0.0d
+			shape: "circle"
+			icon: "farmersdelight:cooking_pot"
+			can_repeat: true
+			description: [
+				"Guild-issued Farmer's Delight Cooking Pot for homesteaders whose Iron veins are still sealed in Tier 0. Place over a Campfire or Stove to cook hearty meals!"
+			]
+			tasks: [
+				{
+					id: "2E9B47C1A6D083F5"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 1L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "61A4F8D2E3B907C4"
+					type: "item"
+					item: "farmersdelight:cooking_pot"
+				}
+			]
+		}
+		{
+			id: "3A7C90E5B21F4D68"
+			title: "Buy: Guild Bounty Board"
+			subtitle: "2 Silver · Tier 0 Contract Board"
+			x: 9.0d
+			y: 0.0d
+			shape: "circle"
+			icon: "bountiful:bountyboard"
+			can_repeat: true
+			description: [
+				"Guild-issued Bountiful Bounty Board for your homestead! Place it at base with a Decree to accept repeatable Guild contracts."
+			]
+			tasks: [
+				{
+					id: "1F8D34A9C7E250B6"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 2L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "7B4E21C8D9A063F1"
+					type: "item"
+					item: "bountiful:bountyboard"
 				}
 			]
 		}

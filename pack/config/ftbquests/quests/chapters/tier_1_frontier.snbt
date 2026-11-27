@@ -20,12 +20,12 @@
 			description: [
 				"Your party has graduated from Tier 0! Iron, Tin, Silver, and Lead veins are now revealed across the Overworld.",
 				"",
-				"From here, advance through:",
-				"• Top Lane: Tech I (Tinkers' Construct + Thermal Metallurgy)",
-				"• Bottom Lane: Magic I (Ars Nouveau + Iron's Spells)",
-				"• Center Spine: Epic Fight Souls-Like Combat \\& the Tier 1 Boss Gate!",
+				"From here, advance through three clear paths:",
+				"• Top Lane — Tech I: Build a Tinkers' Foundry \\& forge the Foundry Mastery Seal to unlock personal Tech I Mastery (prereq for Tier 2 Tech!).",
+				"• Bottom Lane — Magic I: Master Ars Nouveau \\& Iron's Spells to forge the Arcane Initiate Seal for personal Magic I Mastery (prereq for Tier 2 Magic!).",
+				"• Center Spine — Combat \\& Boss Gate: Learn Epic Fight skills \\& defeat any Frontier Guardian to unlock Tier 2: Sky \\& Steel + The Aether for your party!",
 				"",
-				"Specialize in Tech, Magic, or Both—every path moves your team forward."
+				"Specialize in Tech, Magic, Combat, or Both—every playstyle moves your team forward."
 			]
 			tasks: [
 				{
@@ -97,7 +97,8 @@
 			description: [
 				"Terralith + Tectonic worlds are vast! Place Waystones at your base and remote biome outposts to rally your friends quickly.",
 				"",
-				"Tip: Lootr gives every friend their own instanced chest loot in dungeons—explore together!"
+				"Obsidian Tip (before Tier 2 Diamond Pickaxes): Alloy Molten Water + Lava into Obsidian inside a Tinkers' Smeltery, loot Ruined Portals, or buy a Waystone Permit in the Frontier Guild Market (20 Silver)!",
+				"Co-op Tip: Lootr gives every friend their own instanced chest loot in dungeons—explore together!"
 			]
 			tasks: [
 				{
@@ -137,8 +138,9 @@
 				"• Umvuthi, the Sunbird (Savanna Groves)",
 				"• Void Blossom (Deep Cavern — track with a Void Lily from the Market!)",
 				"",
-				"Each Guardian drops a Frontier Guardian Trophy, Silver Coins, and a signature Epic Fight Skill Book.",
-				"Submitting the Trophy here unlocks Tier 2: Sky \\& Steel (Diamond/Nickel harvesting \\& Tier 2 gear), +1 permanent Curios Charm Slot, 2 Mastery Tomes \\& 1 Gold Coin!"
+				"Each Guardian drops a Soulbound Frontier Guardian Trophy, Silver Coins, and a signature Epic Fight Skill Book.",
+				"Claiming this quest (or right-clicking the Trophy) unlocks Tier 2: Sky \\& Steel (The Aether portal, Diamond/Emerald/Nickel harvesting \\& Tier 2 gear), +1 permanent Curios Charm Slot, 2 Mastery Tomes \\& 1 Gold Coin!",
+				"Co-op Tip: The Trophy is NOT consumed—pass it to teammates who fought alongside you so everyone can claim their personal Curios Slot \\& Mastery Tomes!"
 			]
 			tasks: [
 				{
@@ -211,7 +213,9 @@
 			shape: "rsquare"
 			dependencies: ["73B304EF31724121"]
 			description: [
-				"Welcome to the Tech Lane! Craft Grout (Clay + Sand + Gravel) and smelt Tin to begin alloying Bronze and building your Tinkers' Foundry."
+				"Welcome to the Tech Lane! Craft Grout (Clay + Sand + Gravel) and smelt Tin to begin alloying Bronze and building your Tinkers' Foundry.",
+				"",
+				"Complete this lane through the Foundry Mastery Seal to unlock personal Tech I Mastery (required for Tier 2 Thermal Automation!)."
 			]
 			tasks: [
 				{
@@ -229,24 +233,15 @@
 			]
 			rewards: [
 				{
-					id: "743949858B2F09D1"
-					type: "gamestage"
-					stage: "tech_t1_foundry"
-				}
-				{
-					id: "35E267372FEEA977"
-					type: "command"
-					title: "Personal Stage: Tech I Foundry"
-					icon: "tconstruct:seared_bricks"
-					command: "/astages add @p tech_t1_foundry"
-					elevate_perms: true
-					silent: true
-				}
-				{
 					id: "65D9B89432ABFFFA"
 					type: "item"
 					item: "lightmanscurrency:coin_iron"
 					count: 3
+				}
+				{
+					id: "2A4E81C90B7D3F12"
+					type: "xp"
+					xp: 50
 				}
 			]
 		}
@@ -259,7 +254,9 @@
 			shape: "rsquare"
 			dependencies: ["25144C231AD9F128"]
 			description: [
-				"Melt down ores, cast modular weapon parts, and alloy Molten Copper + Molten Tin into Molten Bronze inside your Tinkers' Smeltery!"
+				"Start with a Seared Melter over a Seared Heater to melt Copper \\& cast your first Smeltery Controller (pour 4 ingots of Molten Copper onto a Seared Heater in a Casting Basin!).",
+				"",
+				"Once your multi-block Smeltery is lit, cast modular Tinkers' weapons \\& alloy Bronze (or craft primitive Bronze directly from 3 Copper + 1 Tin + Coal)!"
 			]
 			tasks: [
 				{
@@ -291,14 +288,16 @@
 		{
 			id: "78709627C35A7044"
 			title: "Tech I Mastery: Foundry Seal"
-			subtitle: "Forge the Foundry Mastery Seal (Tier I)"
+			subtitle: "Forge the Foundry Mastery Seal -> Unlock Tech I!"
 			x: 7.0d
 			y: -2.5d
 			shape: "diamond"
 			size: 1.2d
 			dependencies: ["2001E38B9C16C7B0"]
 			description: [
-				"Combine Tinkers' Seared Bricks, Thermal Bronze Ingots, Copper Gears, Copper Block, and Iron into your personal Tech I Mastery Proof!"
+				"Combine Tinkers' Seared Bricks, Thermal Bronze Ingots, Copper Gears, Copper Block, and Iron into your personal Tech I Mastery Proof!",
+				"",
+				"Claiming this unlocks personal stage Tech I: Foundry \\& Flux on your Frontier HUD and opens the Tier 2 Tech Lane (Thermal Automation) once your party reaches Tier 2!"
 			]
 			tasks: [
 				{
@@ -308,6 +307,20 @@
 				}
 			]
 			rewards: [
+				{
+					id: "743949858B2F09D1"
+					type: "gamestage"
+					stage: "tech_t1_foundry"
+				}
+				{
+					id: "35E267372FEEA977"
+					type: "command"
+					title: "Personal Stage: Tech I Foundry"
+					icon: "synota:tech_proof_t1"
+					command: "/astages add @p tech_t1_foundry"
+					elevate_perms: true
+					silent: true
+				}
 				{
 					id: "5A3724D17B939445"
 					type: "item"
@@ -330,7 +343,9 @@
 			shape: "rsquare"
 			dependencies: ["73B304EF31724121"]
 			description: [
-				"Welcome to the Magic Lane! Craft a Novice Spell Book (press C to open) and Imbuement Chamber to begin distilling Lapis or Amethyst into glowing Source Gems."
+				"Welcome to the Magic Lane! Craft a Novice Spell Book (press C to open) and Imbuement Chamber (Archwood Planks + Gold Ingots) to distill Lapis or Amethyst into glowing Source Gems.",
+				"",
+				"Complete this lane through the Arcane Initiate Seal to unlock personal Magic I Mastery (required for Tier 2 Source \\& Mana Automation!)."
 			]
 			tasks: [
 				{
@@ -346,31 +361,22 @@
 			]
 			rewards: [
 				{
-					id: "500D9BE2B4C5F2E1"
-					type: "gamestage"
-					stage: "magic_t1_initiate"
-				}
-				{
-					id: "65C06A8E17DF6DC9"
-					type: "command"
-					title: "Personal Stage: Magic I Initiate"
-					icon: "ars_nouveau:source_gem"
-					command: "/astages add @p magic_t1_initiate"
-					elevate_perms: true
-					silent: true
-				}
-				{
 					id: "1F1A24B407CCAFB6"
 					type: "item"
 					item: "lightmanscurrency:coin_iron"
 					count: 3
 				}
+				{
+					id: "3B5F92DA1C8E4023"
+					type: "xp"
+					xp: 50
+				}
 			]
 		}
 		{
 			id: "6808BC23843F0E70"
-			title: "Iron's Spells: Scroll Forge"
-			subtitle: "Craft a Scroll Forge \\& Inscription Table"
+			title: "Iron's Spells: Inscription \\& Essence"
+			subtitle: "Craft an Inscription Table \\& gather Arcane Essence"
 			x: 4.5d
 			y: 2.5d
 			shape: "rsquare"
@@ -378,18 +384,19 @@
 			description: [
 				"Combine Iron's Spells active combat casting (V to cast, X for Spell Wheel) with Ars Nouveau utility!",
 				"",
-				"Forge scrolls with Arcane Essence \\& Ink at your Scroll Forge, then slot them into your Spell Book at the Inscription Table."
+				"Craft an Inscription Table (Wooden Slabs, Fences \\& a Book) to slot scrolls into your Copper Spell Book, and gather Arcane Essence from Witches, Necromancers, Wizard Towers, or the Frontier Guild Market!"
 			]
 			tasks: [
-				{
-					id: "733DCE3FBDF835FE"
-					type: "item"
-					item: "irons_spellbooks:scroll_forge"
-				}
 				{
 					id: "19E02644D82F2E4A"
 					type: "item"
 					item: "irons_spellbooks:inscription_table"
+				}
+				{
+					id: "733DCE3FBDF835FE"
+					type: "item"
+					item: "irons_spellbooks:arcane_essence"
+					count: 8L
 				}
 			]
 			rewards: [
@@ -414,14 +421,16 @@
 		{
 			id: "36481F669FB4D43D"
 			title: "Magic I Mastery: Arcane Seal"
-			subtitle: "Imbue the Arcane Initiate Seal (Tier I)"
+			subtitle: "Imbue the Arcane Initiate Seal -> Unlock Magic I!"
 			x: 7.0d
 			y: 2.5d
 			shape: "diamond"
 			size: 1.2d
 			dependencies: ["6808BC23843F0E70"]
 			description: [
-				"Unite Ars Nouveau Source Gems with Iron's Spells Arcane Essence \\& Common Ink to forge your personal Magic I Mastery Proof!"
+				"Unite Ars Nouveau Source Gems with Iron's Spells Arcane Essence, Common Ink (found in Wizard Towers/dungeons), Gold, and Amethyst to forge your personal Magic I Mastery Proof!",
+				"",
+				"Claiming this unlocks personal stage Magic I: Apprentice Arcana on your Frontier HUD and opens the Tier 2 Magic Lane (Source \\& Mana Automation) once your party reaches Tier 2!"
 			]
 			tasks: [
 				{
@@ -431,6 +440,20 @@
 				}
 			]
 			rewards: [
+				{
+					id: "500D9BE2B4C5F2E1"
+					type: "gamestage"
+					stage: "magic_t1_initiate"
+				}
+				{
+					id: "65C06A8E17DF6DC9"
+					type: "command"
+					title: "Personal Stage: Magic I Initiate"
+					icon: "synota:magic_proof_t1"
+					command: "/astages add @p magic_t1_initiate"
+					elevate_perms: true
+					silent: true
+				}
 				{
 					id: "7487789E816E5311"
 					type: "item"

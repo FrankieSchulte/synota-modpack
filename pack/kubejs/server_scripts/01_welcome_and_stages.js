@@ -6,6 +6,31 @@
 
 var $FTBTeamsAPI = Java.loadClass('dev.ftb.mods.ftbteams.api.FTBTeamsAPI')
 var _synotaCoinLock = {}
+var _synotaSilentSync = {}
+
+// Populate full display labels for Tiers 2–5, Curios & Hybrid stages without editing 00_stage_constants.js
+var SYNOTA_EXTRA_STAGE_LABELS = {
+  tech_t2_industrial: 'Tech II: Thermal Automation',
+  tech_t3_logistics: 'Tech III: Conduits & Digital Storage',
+  tech_t4_quantum: 'Tech IV: Mekanism & Autocrafting',
+  magic_t2_botanical: 'Magic II: Source & Mana Automation',
+  magic_t3_occult: 'Magic III: Spirits & Soul Alchemy',
+  magic_t4_archmage: 'Magic IV: Gaia & Hephaestus Mastery',
+  magitech_synergy_early: 'Early Magitech Synergy',
+  magitech_synergy_apex: 'Apex Magitech Convergence',
+  boss_t2_sun_spirit_slain: 'Aether Sun Spirit Conquered',
+  boss_t3_nether_lord_slain: 'Nether Lord Conquered',
+  boss_t4_guardians_slain: 'Void Guardians Conquered',
+  boss_t5_apex_conquered: 'Apex Convergence Conquered',
+  curios_slot_t2: '+1 Curios Accessory Slot (Tier II)',
+  curios_slot_t4: '+1 Curios Accessory Slot (Tier IV)',
+}
+
+function synotaGetStageLabel(stage) {
+  return (global.SYNOTA_STAGE_LABELS && global.SYNOTA_STAGE_LABELS[stage])
+    || SYNOTA_EXTRA_STAGE_LABELS[stage]
+    || stage
+}
 
 function synotaGetTeam(player) {
   try {
@@ -53,7 +78,7 @@ function synotaFireMilestoneHud(player, stage) {
   if (stage == global.SYNOTA_STAGES.TEAM_TIERS.T1) {
     srv.runCommandSilent('synota banner ' + name + ' milestone 1 TIER I UNLOCKED | The Frontier & Forges · Ores, Smelteries & Apprentice Magic Open')
   } else if (stage == global.SYNOTA_STAGES.TEAM_TIERS.T2) {
-    srv.runCommandSilent('synota banner ' + name + ' milestone 2 TIER II UNLOCKED | Sky & Steel · Diamond Veins, Harsh Peaks & Tier II Gear Open')
+    srv.runCommandSilent('synota banner ' + name + ' milestone 2 TIER II UNLOCKED | Sky & Steel · The Aether, Diamond/Emerald Veins & Tier II Gear Open')
   } else if (stage == global.SYNOTA_STAGES.TEAM_TIERS.T3) {
     srv.runCommandSilent('synota banner ' + name + ' milestone 3 TIER III UNLOCKED | Scorched Depths · The Sealed Nether Portal Opens')
   } else if (stage == global.SYNOTA_STAGES.TEAM_TIERS.T4) {
@@ -61,9 +86,25 @@ function synotaFireMilestoneHud(player, stage) {
   } else if (stage == global.SYNOTA_STAGES.TEAM_TIERS.T5) {
     srv.runCommandSilent('synota banner ' + name + ' milestone 5 TIER V UNLOCKED | Magitech Convergence · Unite Tech & Magic')
   } else if (stage == global.SYNOTA_STAGES.PLAYER_TECH.T1) {
-    srv.runCommandSilent('synota toast ' + name + ' unlock Tech I Unlocked | Foundry & Flux specialization active')
+    srv.runCommandSilent('synota toast ' + name + ' unlock Tech I Unlocked | Foundry & Flux mastery active')
+  } else if (stage == global.SYNOTA_STAGES.PLAYER_TECH.T2) {
+    srv.runCommandSilent('synota toast ' + name + ' unlock Tech II Unlocked | Thermal Automation mastery active')
+  } else if (stage == global.SYNOTA_STAGES.PLAYER_TECH.T3) {
+    srv.runCommandSilent('synota toast ' + name + ' unlock Tech III Unlocked | Conduits & Digital Storage mastery active')
+  } else if (stage == global.SYNOTA_STAGES.PLAYER_TECH.T4) {
+    srv.runCommandSilent('synota toast ' + name + ' unlock Tech IV Unlocked | Mekanism & Autocrafting mastery active')
   } else if (stage == global.SYNOTA_STAGES.PLAYER_MAGIC.T1) {
-    srv.runCommandSilent('synota toast ' + name + ' unlock Magic I Unlocked | Apprentice Arcana specialization active')
+    srv.runCommandSilent('synota toast ' + name + ' unlock Magic I Unlocked | Apprentice Arcana mastery active')
+  } else if (stage == global.SYNOTA_STAGES.PLAYER_MAGIC.T2) {
+    srv.runCommandSilent('synota toast ' + name + ' unlock Magic II Unlocked | Source & Mana Automation mastery active')
+  } else if (stage == global.SYNOTA_STAGES.PLAYER_MAGIC.T3) {
+    srv.runCommandSilent('synota toast ' + name + ' unlock Magic III Unlocked | Spirits & Soul Alchemy mastery active')
+  } else if (stage == global.SYNOTA_STAGES.PLAYER_MAGIC.T4) {
+    srv.runCommandSilent('synota toast ' + name + ' unlock Magic IV Unlocked | Gaia & Hephaestus Mastery active')
+  } else if (stage == global.SYNOTA_STAGES.HYBRID.EARLY) {
+    srv.runCommandSilent('synota toast ' + name + ' unlock Early Magitech Synergy | Dual Tech II & Magic II mastery achieved')
+  } else if (stage == global.SYNOTA_STAGES.HYBRID.APEX) {
+    srv.runCommandSilent('synota toast ' + name + ' unlock Apex Magitech Convergence | Dual Tech IV & Magic IV mastery achieved')
   }
 }
 
@@ -101,7 +142,7 @@ function synotaRecordTeamStage(server, teamId, stage) {
 
 function synotaGrantStage(player, stage, isPartyStage, silent) {
   var server = player.server
-  var label = global.SYNOTA_STAGE_LABELS[stage] || stage
+  var label = synotaGetStageLabel(stage)
 
   if (isPartyStage) {
     var team = synotaGetTeam(player)
@@ -110,9 +151,10 @@ function synotaGrantStage(player, stage, isPartyStage, silent) {
       synotaRecordTeamStage(server, teamId, stage)
       var onlineMembers = team.getOnlineMembers()
       onlineMembers.forEach(function (member) {
-        var added = synotaGrantSinglePlayer(member, stage)
+        var hadBefore = AStages.playerHasStage(member, stage)
+        synotaGrantSinglePlayer(member, stage)
         synotaComputeAndSyncHud(member)
-        if (added && !silent) {
+        if (!hadBefore && !silent) {
           member.tell(Text.gold('★ ').append(Text.translate('synota.stage.unlocked_party', label).gold().bold()))
         }
       })
@@ -142,7 +184,25 @@ function synotaGrantCuriosSlotOnce(player, curiosStage, flagKey, slotType) {
   return true
 }
 
-// Keep KubeJS stages, FTB Teams, synota_core HUD, and idempotent Curios unlocks synced
+function synotaCheckHybridSynergies(player) {
+  var techT2 = global.SYNOTA_STAGES.PLAYER_TECH.T2
+  var magicT2 = global.SYNOTA_STAGES.PLAYER_MAGIC.T2
+  var earlyHybrid = global.SYNOTA_STAGES.HYBRID.EARLY
+  if (AStages.playerHasStage(player, techT2) && AStages.playerHasStage(player, magicT2) && !AStages.playerHasStage(player, earlyHybrid)) {
+    synotaGrantSinglePlayer(player, earlyHybrid)
+    player.tell(Text.lightPurple('✦ Dual Mastery Achieved! Early Magitech Synergy is now unlocked!'))
+  }
+
+  var techT4 = global.SYNOTA_STAGES.PLAYER_TECH.T4
+  var magicT4 = global.SYNOTA_STAGES.PLAYER_MAGIC.T4
+  var apexHybrid = global.SYNOTA_STAGES.HYBRID.APEX
+  if (AStages.playerHasStage(player, techT4) && AStages.playerHasStage(player, magicT4) && !AStages.playerHasStage(player, apexHybrid)) {
+    synotaGrantSinglePlayer(player, apexHybrid)
+    player.tell(Text.gold('★ Dual Apex Mastery Achieved! Apex Magitech Convergence is now unlocked!'))
+  }
+}
+
+// Keep KubeJS stages, FTB Teams, synota_core HUD, Hybrid synergies, and idempotent Curios unlocks synced
 AStageEvents.added(function (event) {
   var player = event.player
   var stage = event.stage
@@ -152,11 +212,29 @@ AStageEvents.added(function (event) {
     player.stages.add(stage)
   }
 
+  var uid = player.uuid.toString()
+  if (_synotaSilentSync[uid]) {
+    return
+  }
+
   synotaComputeAndSyncHud(player)
   synotaFireMilestoneHud(player, stage)
 
   if (stage == global.SYNOTA_STAGES.CURIOS.T1) {
     synotaGrantCuriosSlotOnce(player, global.SYNOTA_STAGES.CURIOS.T1, 'synota_curios_t1_granted', 'charm')
+  } else if (stage == global.SYNOTA_STAGES.CURIOS.T2) {
+    synotaGrantCuriosSlotOnce(player, global.SYNOTA_STAGES.CURIOS.T2, 'synota_curios_t2_granted', 'charm')
+  } else if (stage == global.SYNOTA_STAGES.CURIOS.T4) {
+    synotaGrantCuriosSlotOnce(player, global.SYNOTA_STAGES.CURIOS.T4, 'synota_curios_t4_granted', 'charm')
+  }
+
+  if (
+    stage == global.SYNOTA_STAGES.PLAYER_TECH.T2 ||
+    stage == global.SYNOTA_STAGES.PLAYER_MAGIC.T2 ||
+    stage == global.SYNOTA_STAGES.PLAYER_TECH.T4 ||
+    stage == global.SYNOTA_STAGES.PLAYER_MAGIC.T4
+  ) {
+    synotaCheckHybridSynergies(player)
   }
 
   if (global.SYNOTA_PARTY_STAGES.indexOf(stage) !== -1) {
@@ -164,10 +242,14 @@ AStageEvents.added(function (event) {
     if (team) {
       var teamId = team.getId().toString()
       synotaRecordTeamStage(player.server, teamId, stage)
+      var label = synotaGetStageLabel(stage)
       team.getOnlineMembers().forEach(function (member) {
-        if (member.uuid.toString() !== player.uuid.toString()) {
-          synotaGrantSinglePlayer(member, stage)
+        if (member.uuid.toString() !== uid) {
+          var memberAdded = synotaGrantSinglePlayer(member, stage)
           synotaComputeAndSyncHud(member)
+          if (memberAdded && stage != global.SYNOTA_STAGES.TEAM_TIERS.T0) {
+            member.tell(Text.gold('★ ').append(Text.translate('synota.stage.unlocked_party', label).gold().bold()))
+          }
         }
       })
     }
@@ -178,6 +260,7 @@ AStageEvents.added(function (event) {
 PlayerEvents.loggedIn(function (event) {
   var player = event.player
   var server = event.server
+  var uid = player.uuid.toString()
 
   if (!player.persistentData.getBoolean('synota_initialized')) {
     player.persistentData.putBoolean('synota_initialized', true)
@@ -189,7 +272,12 @@ PlayerEvents.loggedIn(function (event) {
     player.tell(Text.translate('synota.welcome.subtitle').gray())
     server.runCommandSilent('synota toast ' + player.username + ' info Frontier Guild Induction | Press N for Quests · K for Skill Tree')
   } else {
-    synotaGrantSinglePlayer(player, global.SYNOTA_STAGES.TEAM_TIERS.T0)
+    _synotaSilentSync[uid] = true
+    try {
+      synotaGrantSinglePlayer(player, global.SYNOTA_STAGES.TEAM_TIERS.T0)
+    } finally {
+      delete _synotaSilentSync[uid]
+    }
   }
 
   var team = synotaGetTeam(player)
@@ -198,15 +286,20 @@ PlayerEvents.loggedIn(function (event) {
     var teamMap = server.persistentData.getCompound('synota_team_stages')
     if (teamMap.contains(teamId)) {
       var stagesObj = teamMap.getCompound(teamId)
-      global.SYNOTA_PARTY_STAGES.forEach(function (stage) {
-        if (stagesObj.getBoolean(stage)) {
-          var added = synotaGrantSinglePlayer(player, stage)
-          if (added) {
-            var label = global.SYNOTA_STAGE_LABELS[stage] || stage
-            player.tell(Text.translate('synota.stage.synced_login', label).yellow())
+      _synotaSilentSync[uid] = true
+      try {
+        global.SYNOTA_PARTY_STAGES.forEach(function (stage) {
+          if (stagesObj.getBoolean(stage)) {
+            var added = synotaGrantSinglePlayer(player, stage)
+            if (added) {
+              var label = synotaGetStageLabel(stage)
+              player.tell(Text.translate('synota.stage.synced_login', label).yellow())
+            }
           }
-        }
-      })
+        })
+      } finally {
+        delete _synotaSilentSync[uid]
+      }
     }
   }
 
@@ -274,30 +367,83 @@ PlayerEvents.inventoryChanged('lightmanscurrency:coin_gold', function (event) {
 // Right-click custom Synota progression items
 ItemEvents.rightClicked('synota:guild_initiation_seal', function (event) {
   var player = event.player
-  var item = event.item
-  var server = event.server
   if (player.level.isClientSide()) return
 
   if (AStages.playerHasStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T1)) {
-    player.tell(Text.yellow('Your party has already unlocked Tier 1: The Frontier & Forges!'))
+    player.tell(Text.yellow('Your party has already unlocked Tier 1: The Frontier & Forges! Claim the Tier 0 Capstone in your Questbook (N) for bonus rewards.'))
+    return
+  }
+
+  // Keep the Soulbound Seal so players can still claim the Questbook Capstone reward cleanly
+  synotaGrantStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T1, true, false)
+  player.tell(Text.green('Iron, Tin, Silver & Lead ores, Tinkers Smelteries, Apprentice Magic & Market Tier 1 are now unlocked!'))
+  player.tell(Text.gray('Tip: Keep your Guild Initiation Seal to claim the Capstone Mastery Tome & 5 Silver in your Questbook (N)!'))
+})
+
+function synotaApplyCatchUp(player, item, targetStage, prereqStages, label) {
+  if (AStages.playerHasStage(player, targetStage)) {
+    player.tell(Text.yellow('You have already unlocked ' + label + '! Charter was not consumed.'))
     return
   }
 
   item.count--
-  synotaGrantStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T1, true, false)
-  player.tell(Text.green('Iron, Tin, Silver & Lead ores, Tinkers Smelteries, Apprentice Magic & Market Tier 1 are now unlocked!'))
-})
+  var uid = player.uuid.toString()
+  _synotaSilentSync[uid] = true
+  try {
+    prereqStages.forEach(function (st) {
+      synotaGrantSinglePlayer(player, st)
+    })
+  } finally {
+    delete _synotaSilentSync[uid]
+  }
+  synotaGrantStage(player, targetStage, false, false)
+  player.server.runCommandSilent('playsound minecraft:entity.player.levelup player ' + player.username + ' ~ ~ ~ 0.8 1.2')
+}
 
 ItemEvents.rightClicked('synota:guild_catchup_t1', function (event) {
   var player = event.player
-  var item = event.item
-  var server = event.server
   if (player.level.isClientSide()) return
+  synotaApplyCatchUp(
+    player,
+    event.item,
+    global.SYNOTA_STAGES.TEAM_TIERS.T1,
+    [global.SYNOTA_STAGES.TEAM_TIERS.T0],
+    'Tier 1: The Frontier & Forges'
+  )
+})
 
-  item.count--
-  synotaGrantStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T0, false, true)
-  synotaGrantStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T1, false, false)
-  server.runCommandSilent('playsound minecraft:entity.player.levelup player ' + player.username + ' ~ ~ ~ 0.8 1.2')
+ItemEvents.rightClicked('synota:guild_catchup_t2', function (event) {
+  var player = event.player
+  if (player.level.isClientSide()) return
+  synotaApplyCatchUp(
+    player,
+    event.item,
+    global.SYNOTA_STAGES.TEAM_TIERS.T2,
+    [
+      global.SYNOTA_STAGES.TEAM_TIERS.T0,
+      global.SYNOTA_STAGES.TEAM_TIERS.T1,
+      global.SYNOTA_STAGES.BOSSES.T1,
+    ],
+    'Tier 2: Sky & Steel'
+  )
+})
+
+ItemEvents.rightClicked('synota:guild_catchup_t3', function (event) {
+  var player = event.player
+  if (player.level.isClientSide()) return
+  synotaApplyCatchUp(
+    player,
+    event.item,
+    global.SYNOTA_STAGES.TEAM_TIERS.T3,
+    [
+      global.SYNOTA_STAGES.TEAM_TIERS.T0,
+      global.SYNOTA_STAGES.TEAM_TIERS.T1,
+      global.SYNOTA_STAGES.BOSSES.T1,
+      global.SYNOTA_STAGES.TEAM_TIERS.T2,
+      global.SYNOTA_STAGES.BOSSES.T2,
+    ],
+    'Tier 3: Scorched Depths'
+  )
 })
 
 ItemEvents.rightClicked('synota:skill_tome_minor', function (event) {
@@ -310,6 +456,18 @@ ItemEvents.rightClicked('synota:skill_tome_minor', function (event) {
   server.runCommandSilent('puffish_skills points add ' + player.username + ' puffish_skills:synota_frontier 1')
   server.runCommandSilent('synota toast ' + player.username + ' unlock +1 Skill Point | Press K to spend it in Frontier Guild Mastery')
   player.tell(Text.aqua('✦ Absorbed Frontier Mastery Tome: +1 Skill Point! Press K to open your Skill Tree.'))
+})
+
+ItemEvents.rightClicked('synota:skill_tome_major', function (event) {
+  var player = event.player
+  var item = event.item
+  var server = event.server
+  if (player.level.isClientSide()) return
+
+  item.count--
+  server.runCommandSilent('puffish_skills points add ' + player.username + ' puffish_skills:synota_frontier 2')
+  server.runCommandSilent('synota toast ' + player.username + ' unlock +2 Skill Points | Press K to spend them in Frontier Guild Mastery')
+  player.tell(Text.lightPurple('✦ Absorbed Grand Frontier Mastery Tome: +2 Skill Points! Press K to open your Skill Tree.'))
 })
 
 ItemEvents.rightClicked('synota:guild_respec_scroll', function (event) {
@@ -326,19 +484,86 @@ ItemEvents.rightClicked('synota:guild_respec_scroll', function (event) {
 
 ItemEvents.rightClicked('synota:frontier_boss_trophy', function (event) {
   var player = event.player
-  var item = event.item
   if (player.level.isClientSide()) return
 
-  if (AStages.playerHasStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T2)) {
-    player.tell(Text.yellow('Tier 2: Sky & Steel is already unlocked! You can sell extra Trophies in the Shipping Bin for Gold.'))
+  // Anti-skip: must have unlocked Tier 1 before claiming Tier 2
+  if (!AStages.playerHasStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T1)) {
+    player.tell(Text.red('✖ You must unlock Tier 1: The Frontier & Forges before claiming Tier 2!'))
     return
   }
 
-  item.count--
-  synotaGrantStage(player, global.SYNOTA_STAGES.BOSSES.T1, true, false)
-  synotaGrantStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T2, true, false)
-  synotaGrantCuriosSlotOnce(player, global.SYNOTA_STAGES.CURIOS.T1, 'synota_curios_t1_granted', 'charm')
-  player.tell(Text.gold('★ Tier 2: Sky & Steel unlocked! Diamond/Nickel harvesting and Tier 2 gear are now open!'))
+  var unlockedTier = false
+  if (!AStages.playerHasStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T2)) {
+    synotaGrantStage(player, global.SYNOTA_STAGES.BOSSES.T1, true, false)
+    synotaGrantStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T2, true, false)
+    unlockedTier = true
+  }
+
+  // Personal Curios slot works even if a co-op teammate already unlocked Tier 2 for the party!
+  var unlockedCurios = synotaGrantCuriosSlotOnce(player, global.SYNOTA_STAGES.CURIOS.T1, 'synota_curios_t1_granted', 'charm')
+
+  if (unlockedTier) {
+    player.tell(Text.gold('★ Tier 2: Sky & Steel unlocked! The Aether portal, Diamond/Emerald/Nickel harvesting & Tier 2 gear are now open!'))
+    player.tell(Text.gray('Tip: Keep/share this Trophy so every teammate can claim the Tier 1 Boss Gate Questbook rewards (or sell extra Trophies in the Shipping Bin!).'))
+  } else if (!unlockedCurios) {
+    player.tell(Text.yellow('Tier 2 & your Tier 1 Curios Slot are already claimed! Share this Trophy with teammates or sell extra Trophies in the Shipping Bin for Gold.'))
+  }
+})
+
+ItemEvents.rightClicked('synota:sun_spirit_trophy', function (event) {
+  var player = event.player
+  if (player.level.isClientSide()) return
+
+  // Anti-skip: must have unlocked Tier 2 before claiming Tier 3
+  if (!AStages.playerHasStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T2)) {
+    player.tell(Text.red('✖ You must unlock Tier 2: Sky & Steel before claiming Tier 3!'))
+    return
+  }
+
+  var unlockedTier = false
+  if (!AStages.playerHasStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T3)) {
+    synotaGrantStage(player, global.SYNOTA_STAGES.BOSSES.T2, true, false)
+    synotaGrantStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T3, true, false)
+    unlockedTier = true
+  }
+
+  var unlockedCurios = synotaGrantCuriosSlotOnce(player, global.SYNOTA_STAGES.CURIOS.T2, 'synota_curios_t2_granted', 'charm')
+
+  if (unlockedTier) {
+    player.tell(Text.gold('★ Tier 3: Scorched Depths unlocked! The Sealed Nether Portal (Incendium), Netherite & Tier 3 Tech/Magic are now open!'))
+    player.tell(Text.gray('Tip: Keep/share this Trophy so every teammate can claim the Tier 2 Boss Gate Questbook rewards (or sell extra Trophies in the Shipping Bin!).'))
+  } else if (!unlockedCurios) {
+    player.tell(Text.yellow('Tier 3 & your Tier 2 Curios Slot are already claimed! Share this Trophy with teammates or sell extra Trophies in the Shipping Bin.'))
+  }
+})
+
+ItemEvents.rightClicked('synota:nether_lord_trophy', function (event) {
+  var player = event.player
+  if (player.level.isClientSide()) return
+
+  // Anti-skip: requires Tier 3 AND either Tech III or Magic III mastery (per PROGRESSION_CONTRACT)
+  if (!AStages.playerHasStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T3)) {
+    player.tell(Text.red('✖ You must unlock Tier 3: Scorched Depths before claiming Tier 4!'))
+    return
+  }
+
+  var hasT3Branch =
+    AStages.playerHasStage(player, global.SYNOTA_STAGES.PLAYER_TECH.T3) ||
+    AStages.playerHasStage(player, global.SYNOTA_STAGES.PLAYER_MAGIC.T3)
+  if (!hasT3Branch) {
+    player.tell(Text.red('✖ Unlock Tech III (Logistics Core Seal) or Magic III (Spirit Conduit Seal) before unsealing The End!'))
+    return
+  }
+
+  if (AStages.playerHasStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T4)) {
+    player.tell(Text.yellow('Tier 4: Void & Mastery is already unlocked! Share this Trophy with teammates or sell extra Trophies in the Shipping Bin.'))
+    return
+  }
+
+  synotaGrantStage(player, global.SYNOTA_STAGES.BOSSES.T3, true, false)
+  synotaGrantStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T4, true, false)
+  player.tell(Text.darkPurple('★ Tier 4: Void & Mastery unlocked! The Sealed End Portal (Nullscape) & Tier 4 Mastery are now open!'))
+  player.tell(Text.gray('Tip: Keep/share this Trophy so teammates can claim the Tier 3 Boss Gate Questbook rewards!'))
 })
 
 // Tier 1 Frontier Boss victory broadcast + cinematic Boss Triumph Banner!
@@ -349,23 +574,35 @@ var TIER1_FRONTIER_BOSSES = [
   'bosses_of_mass_destruction:void_blossom',
 ]
 
+function synotaResolveBossKillerName(entity, source) {
+  if (source) {
+    if (source.player) return source.player.username
+    if (source.actual && source.actual.isPlayer()) return source.actual.username
+  }
+  try {
+    var nearest = entity.level.getNearestPlayer(entity, 48)
+    if (nearest) return nearest.username
+  } catch (err) {
+    // Fallback below
+  }
+  return 'a Frontier Party'
+}
+
 EntityEvents.death(function (event) {
   var entity = event.entity
   var source = event.source
   var server = event.server
-  if (!entity || !source || !server) return
+  if (!entity || !server) return
 
   var entityType = entity.type
   if (TIER1_FRONTIER_BOSSES.indexOf(entityType) === -1) return
 
-  var killer = source.player
-  if (!killer) return
-
+  var killerName = synotaResolveBossKillerName(entity, source)
   var bossName = entity.displayName.string
-  server.runCommandSilent('synota banner @a boss 2 GUARDIAN FELLED | ' + bossName + ' slain by ' + killer.username + ' · Submit Trophy for Tier II!')
+  server.runCommandSilent('synota banner @a boss 2 GUARDIAN FELLED | ' + bossName + ' slain by ' + killerName + ' · Claim Trophy for Tier II!')
   server.tell(
     Text.gold('⚔ ')
-      .append(Text.yellow(killer.username).bold())
-      .append(Text.gold(' defeated Frontier Guardian ' + bossName + '! Submit the Trophy in your Questbook (or right-click it) to unlock Tier 2!'))
+      .append(Text.yellow(killerName).bold())
+      .append(Text.gold(' defeated Frontier Guardian ' + bossName + '! Claim the Trophy in your Questbook (or right-click it) to unlock Tier 2!'))
   )
 })

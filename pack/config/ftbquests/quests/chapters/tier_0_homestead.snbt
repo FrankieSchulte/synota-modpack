@@ -21,8 +21,9 @@
 				"Welcome to ScrubNub Synota's Super Slimy Scientifically Sanctimonious Suite of Mods!",
 				"",
 				"• Explore a gorgeous Terralith + Tectonic world, where higher-tier ores, stations \\& dimensions unlock through Tier \\& Boss gates.",
-				"• Major Tier \\& Boss unlocks are shared across your FTB Team, while Tech/Magic mastery \\& Skill Trees are personal.",
-				"• Press K to open your 5-Wing Skill Tree (you start with 1 free Skill Point!), and press N anytime to open this Questbook."
+				"• Major Tier \\& Boss unlocks are shared across your FTB Team (click the top-left Party icon in your inventory to join your friends!), while Tech/Magic mastery \\& Skill Trees are personal.",
+				"• Press K to open your 5-Wing Skill Tree (you start with 1 free Skill Point!), and press N anytime to open this Questbook.",
+				"• Death Stakes: Core Charters \\& Boss Trophies are Soulbound, while unbanked coins are at risk—store savings at an ATM!"
 			]
 			tasks: [
 				{
@@ -97,7 +98,8 @@
 			description: [
 				"Food variety directly empowers your survival! Eating diverse hearty meals increases your Max Health, Armor, and Speed via Spice of Life: Apple Pie Edition.",
 				"",
-				"Place your Cooking Pot over a Campfire or Stove to cook rich stews and soups."
+				"Place your Cooking Pot over a Campfire or Stove to cook rich stews and soups.",
+				"Tip: While Iron veins are still sealed in Tier 0, you can craft a Cooking Pot or buy a Guild Starter Cooking Pot for 1 Silver in the Frontier Guild Market!"
 			]
 			tasks: [
 				{
@@ -203,7 +205,7 @@
 			shape: "rsquare"
 			dependencies: ["7251E179077BC8D1"]
 			description: [
-				"Craft a Bountiful Bounty Board to take on Frontier Guild contracts for Silver Coins and rare Mastery Tomes.",
+				"Obtain a Bountiful Bounty Board (craft one, harvest one from a village with an axe, or buy a Guild Bounty Board for 2 Silver in the Frontier Guild Market!) to take on Frontier contracts for Silver Coins \\& rare Mastery Tomes.",
 				"",
 				"Equip your Wallet in the Curios Wallet slot (press I for Curios, or apostrophe ' to open your Wallet) and bank savings at an ATM!"
 			]
@@ -274,11 +276,12 @@
 			description: [
 				"Combine Copper, Flint, Paper, Leather, and a Hearty Meal to forge the Guild Initiation Seal.",
 				"",
-				"Claiming this quest (or right-clicking the Seal) unlocks Tier 1: The Frontier \\& Forges for your entire FTB Team:",
+				"Claiming this quest (or right-clicking your Soulbound Seal) unlocks Tier 1: The Frontier \\& Forges for your entire FTB Team:",
 				"• Reveals Iron, Tin, Silver \\& Lead ores underground",
-				"• Unlocks Tinkers' Construct Smelteries \\& Thermal Metallurgy",
-				"• Unlocks Ars Nouveau \\& Iron's Spells apprentice gear",
-				"• Unlocks Market Tier 1 (Epic Fight Skill Books \\& Cross-Branch goods)!"
+				"• Unlocks Tech I (Tinkers' Smeltery \\& Thermal Metallurgy) and Magic I (Ars Nouveau \\& Iron's Spells)",
+				"• Unlocks Tier 1 Frontier Boss hunts \\& Market Tier 1 (Epic Fight Skill Books \\& Cross-Branch goods)!",
+				"",
+				"Note: Right-clicking the Seal does NOT consume it—claim this quest too for your bonus Mastery Tome \\& 5 Silver!"
 			]
 			tasks: [
 				{
