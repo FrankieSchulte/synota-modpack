@@ -81,6 +81,10 @@ file = "config/ambientfog/presets/Synota Frontier.json"
 hash = "3b4ea14a935dc0960a869ca3f19d5ad4aa6ee995263d17b2f45e6d454c4acd7c"
 
 [[files]]
+file = "config/ars_nouveau-common.toml"
+hash = "53a8a8a04cb8c620eaee559ef82d333350a8233427e7fb8a24f88e6947f157fe"
+
+[[files]]
 file = "config/artifacts/common.json5"
 hash = "110a502ec69c98e6e4af88d6cc84a555a2d379aa1e6d1ee6f373790dfe24825e"
 
@@ -91,6 +95,10 @@ hash = "f99cbc677c171875edacd9cc310af8bc34dbb4a1750ebb1598e2f13090111f06"
 [[files]]
 file = "config/blur-client.toml"
 hash = "59923d19804fcdcefad06f86dd1848efcc99901f743fce3b4b9f22b47811f094"
+
+[[files]]
+file = "config/botania-common.toml"
+hash = "bec857d804e9046d93d07d54dc3d4a64e0e88824f880c9903ccbb2e059c7c0d5"
 
 [[files]]
 file = "config/cumulus_menus-client.toml"
@@ -146,7 +154,7 @@ hash = "b569458599dabfe4e1be622a0a7d67ecaa7771a9f17ec5536dd463acfd151cce"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/guild_handbook.snbt"
-hash = "c9663613dc58dbbe368fdd9aaadd3a63d54039b19679c36682b0a6005cf19e2c"
+hash = "6bdcc651f0246c286abc8ada24530877ca06996a2c90af4e981580c666d9031b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/market_combat_manuals.snbt"
@@ -157,8 +165,12 @@ file = "config/ftbquests/quests/chapters/market_materials_and_trackers.snbt"
 hash = "09802ec4f69824cf720daf54528dc19c50ee2674ee59814baabfb99b643f276b"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/side_armors_compendium.snbt"
+hash = "9363451ab0ffa14ae770727b7744c7d4cd7cc13b45e4ae74ae88618f263d9d01"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/side_boss_bestiary.snbt"
-hash = "14febb6da72be016986e868acd15fcf69851e6ef9ab548be442ed02257b46c14"
+hash = "9cdb3a8b42efebe080763e672aee38d33f0a830e73157ac4442ec9f061bb7882"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/side_combat_and_relics.snbt"
@@ -177,8 +189,8 @@ file = "config/ftbquests/quests/chapters/side_terramity_and_skarrier.snbt"
 hash = "2fa4ca163156587670f8cf6291c56e03dada2a6bb9fc7205c619c974e4cb56c5"
 
 [[files]]
-file = "config/ftbquests/quests/chapters/side_weapons_and_armors.snbt"
-hash = "ee5fbdb492d2a920ec6e64d679d3ae835ab36256c0c62ab84d1568039226342f"
+file = "config/ftbquests/quests/chapters/side_weapons_compendium.snbt"
+hash = "e0b6b9709efec2ef4b24d6b4588b6f246e12169bb552c518a563e1f9d2eba94f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tier_0_homestead.snbt"
@@ -347,6 +359,10 @@ hash = "94c8f2ddd1290196a759194e6e4be58d284bc8470da7f751d234b25324c128d2"
 [[files]]
 file = "config/supplementaries-client.toml"
 hash = "b9d19b31c4d1a616e68e6118194d219bef6a1a34faf739ff48050c9914c05989"
+
+[[files]]
+file = "config/tconstruct-common.toml"
+hash = "5df0b1ba18d1c0fa60d6fd8ea12a392f00824d4f4673d647d72e870b8ed6804d"
 
 [[files]]
 file = "config/weatherglass.properties"
@@ -1885,6 +1901,10 @@ file = "kubejs/data/terralith/functions/toast.mcfunction"
 hash = "a7bc4778d05953f811ee25e767013580ab48224f29ddffe2d1874d53648c519f"
 
 [[files]]
+file = "kubejs/data/terramity/advancements/terramity_parent_advancement.json"
+hash = "48d3453e2a09f6ade9d75169959fcd2e40a53e24a07ddb64f1c5aacb78907fba"
+
+[[files]]
 file = "kubejs/data/terramity/forge/biome_modifier/duskrok_biome_modifier.json"
 hash = "13cbb77575b207487fb048ea66db1a4e9dbcfd05c62b89458f211922fe29163d"
 
@@ -1926,11 +1946,11 @@ hash = "a70a413841d0ee43319add966ed56b78df680585f9bca0431c4cc64345546126"
 
 [[files]]
 file = "kubejs/server_scripts/01_welcome_and_stages.js"
-hash = "41d94792ae45f3bfa3916da4e47f8de39399b2e5a9826b234ca96e692602dc1d"
+hash = "1da35b0ce2056c125b86d47615e7b29d927c6814c74b8eb60520b9b79f544815"
 
 [[files]]
 file = "kubejs/server_scripts/02_astages_gating.js"
-hash = "b81187b77fc7a83c38ff3094414d1b7cfd1ba73fd626b382b681b352baa5a128"
+hash = "e719b7723f5725b48f2be50dfbd88052d0edd526a284715edf8fce0e6f2e913b"
 
 [[files]]
 file = "kubejs/server_scripts/02b_gating_tier2.js"
@@ -1938,11 +1958,15 @@ hash = "d85a016466a829d9d38bc1f8adb6f4f26ba94adbe3512cdf70aeeb3f6f9baa7e"
 
 [[files]]
 file = "kubejs/server_scripts/02c_gating_tier3.js"
-hash = "973d118e2ed0c688c3c3fbdb34f2a2a4f2b692ed54704d878519e252a4065d38"
+hash = "94187d9785fff348287ac5674b593b47999ca73e45f9137d1d47e02b1d1a413f"
 
 [[files]]
 file = "kubejs/server_scripts/02d_gating_tier4_5.js"
 hash = "a432c75224355ebffc6329e98c6f48fa761a8909228619d5bac14f62666ebf90"
+
+[[files]]
+file = "kubejs/server_scripts/02e_gear_tier_gating.js"
+hash = "fbab976e7629574f4203218ba00fce58ea37c1132f544a95ed9ab718d666401a"
 
 [[files]]
 file = "kubejs/server_scripts/03_recipes_and_unification.js"
@@ -2866,11 +2890,11 @@ metafile = true
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "5b95c1eadee86a4beae3b48be0161a48786e12e1a3de699b9df176a8db8c1e2b"
+hash = "e258b436a0e501e5ec8e7ec69ac35c6e553bb59cc934399135c2663057b8e933"
 
 [[files]]
 file = "mods/synota_oracle-1.0.0.jar"
-hash = "455837539fdb67566ad6c5c41bd0fd78b9fa49a5b2cedadb7ca2a7417cdc9bfe"
+hash = "1877ba624041ac13f5f4d103320e835ee4dfc802b661898ef54291906ef54899"
 
 [[files]]
 file = "mods/tectonic.pw.toml"
