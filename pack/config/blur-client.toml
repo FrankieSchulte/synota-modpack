@@ -1,0 +1,26 @@
+[screens]
+	# Exclude chat, Oculus/Iris shader selection, and ATMOSPHERICS live-preview screens from GUI blur
+	blurExclusions = [
+		"net.minecraft.client.gui.screens.ChatScreen",
+		"com.replaymod.lib.de.johni0702.minecraft.gui.container.AbstractGuiOverlay$UserInputGuiScreen",
+		"ai.arcblroth.projectInception.client.InceptionInterfaceScreen",
+		"net.optifine.gui.GuiChatOF",
+		"baritone.",
+		"io.github.darkkronicle.advancedchatcore.chat.AdvancedChatScreen",
+		"net.coderbot.iris.gui.screen.ShaderPackScreen",
+		"net.irisshaders.iris.gui.screen.ShaderPackScreen",
+		"eu.midnightdust.midnightcontrols.client.gui.TouchscreenOverlay",
+		"com.beash.atmospherics.screen."
+	]
+	showScreenTitle = false
+	strangeEffect = false
+
+[style]
+	fadeTimeMillis = 180
+	fadeOutTimeMillis = 180
+	ease = true
+	radius = 7
+	gradientStart = "#000000"
+	gradientStartAlpha = 70
+	gradientEnd = "#000000"
+	gradientEndAlpha = 70

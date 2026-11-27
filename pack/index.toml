@@ -73,8 +73,20 @@ file = "config/almostunified/unify.json"
 hash = "bdb5f876fe5cf89f03ac6a6d4b6339a5a221f81c30add0ed0f916c44e319ed8e"
 
 [[files]]
+file = "config/ambientfog/biome_fog.json"
+hash = "3b4ea14a935dc0960a869ca3f19d5ad4aa6ee995263d17b2f45e6d454c4acd7c"
+
+[[files]]
+file = "config/ambientfog/presets/Synota Frontier.json"
+hash = "3b4ea14a935dc0960a869ca3f19d5ad4aa6ee995263d17b2f45e6d454c4acd7c"
+
+[[files]]
 file = "config/badoptimizations.txt"
 hash = "f99cbc677c171875edacd9cc310af8bc34dbb4a1750ebb1598e2f13090111f06"
+
+[[files]]
+file = "config/blur-client.toml"
+hash = "59923d19804fcdcefad06f86dd1848efcc99901f743fce3b4b9f22b47811f094"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
@@ -89,6 +101,10 @@ file = "config/dynamic_fps.json"
 hash = "edca6902f09e904ac3062cdaa46fdf7ea57d8012955f4fedd24e3082648e181b"
 
 [[files]]
+file = "config/embeddium-mixins.properties"
+hash = "97c36e42c33a241cbfb87fa51a7b2f55e05939456937ff837bc6cff041fecda2"
+
+[[files]]
 file = "config/embeddium-options.json"
 hash = "494bc5424a31473c2ed4a6c4d4f8a140b15db5583d146678884334bb36807c7a"
 
@@ -98,7 +114,7 @@ hash = "755253a43d966b49323ed536a09f1519d244da91a97424532f2af4a7a4cbb009"
 
 [[files]]
 file = "config/entityculling.json"
-hash = "0594e919217679a4c4e270cc72d158b3070e75e2f29828fb749fabab4012352b"
+hash = "367d0d5aa4797054a4c3ac3fc019309fc9a3ab1ebac49571173cfabbe2736240"
 
 [[files]]
 file = "config/fml.toml"
@@ -155,6 +171,10 @@ hash = "1447c18eb104669d0a65ea65271f89c29252f2889cf232e7820494426a806244"
 [[files]]
 file = "config/immediatelyfast.json"
 hash = "f2b7f219198f0a911d04b09f545f2c1256e8d114951443924878dc10963e16aa"
+
+[[files]]
+file = "config/lightmanscurrency-client.txt"
+hash = "76c293736ad80efd039d15de9db31c678c35092ccc6df949ce8fd9698a7f1a5b"
 
 [[files]]
 file = "config/lightmanscurrency/MasterCoinList.json"
@@ -266,7 +286,7 @@ hash = "f4489f4324d37f18aad502b1c7d23e01217d95cdf43c4f121e74ebaa8032625b"
 
 [[files]]
 file = "config/weatherglass.properties"
-hash = "4b027b6ec98ab9b04c3a8862c2a07e74f8d3c90b04fcdd567a10ac65545e944c"
+hash = "1a6645c28490aeb7063e8903f247ab6dfdb9bc8c808fa08aa594043ca05693ec"
 
 [[files]]
 file = "defaultconfigs/aether-server.toml"
@@ -306,7 +326,11 @@ hash = "765c5000bfefc0ed5f319e1066227952c419b8452c70bdd5901cfd75e1f61626"
 
 [[files]]
 file = "kubejs/assets/synota/lang/en_us.json"
-hash = "3bee5a7f2aab2f6f6402b6bba0f2ae472b78067ce2fd004e38a3139c590f5f2d"
+hash = "07061c4abc1782719cf9607228596b4b912fa61c5c2478b9eaf538ecea7275e8"
+
+[[files]]
+file = "kubejs/assets/synota/textures/item/apex_guild_trophy.png"
+hash = "6734153503bcaa46f6897aac2d669cf3034ad6e143b26caf44a80f721f2ee77a"
 
 [[files]]
 file = "kubejs/assets/synota/textures/item/convergence_catalyst.png"
@@ -327,6 +351,10 @@ hash = "abfb771ba534aa91862d89439ab044ce09d19a2d9dc967b18b9343fffb15601e"
 [[files]]
 file = "kubejs/assets/synota/textures/item/guild_catchup_t3.png"
 hash = "a19683088d90015c81b1bd911ca36b8dce2fb85708078106c7e206cc94b10fb7"
+
+[[files]]
+file = "kubejs/assets/synota/textures/item/guild_catchup_t4.png"
+hash = "a61cc29376d231e7c6730a7d99c9dd81289083dbc7d798cb04aaef4c242d940d"
 
 [[files]]
 file = "kubejs/assets/synota/textures/item/guild_charter.png"
@@ -351,6 +379,10 @@ hash = "c89f05036fa0404355e7951a56ddf60e8e829081e2cc562e3d64b1ac7b15281b"
 [[files]]
 file = "kubejs/assets/synota/textures/item/magic_proof_t3.png"
 hash = "b94b82ed65815a5425733a0c6be0baf8cea7920ff121d4bc23483ac3570422ab"
+
+[[files]]
+file = "kubejs/assets/synota/textures/item/magic_proof_t4.png"
+hash = "740a9758e177952e4d29c0c8b786fc2ba5157c0e39558479a22d7a8aed66e3e8"
 
 [[files]]
 file = "kubejs/assets/synota/textures/item/nether_lord_trophy.png"
@@ -379,6 +411,14 @@ hash = "c56bcc15f917bb796acca0444fa9daa82cda54f2a91fabf5f0bc5af73f5427fa"
 [[files]]
 file = "kubejs/assets/synota/textures/item/tech_proof_t3.png"
 hash = "298d8609f3ba1d5ba0b71150ce7ccc28df7cb4f5d0b71431109f5f70dd41b429"
+
+[[files]]
+file = "kubejs/assets/synota/textures/item/tech_proof_t4.png"
+hash = "d9ba7b680930c0455117c3c7e19cbbde7eea410dc4bf4872cd4df39c43954d0b"
+
+[[files]]
+file = "kubejs/assets/synota/textures/item/void_guardian_trophy.png"
+hash = "6d9fba1433edd014d8911a5913a48b922667200564ba625bd8330d9fd41299af"
 
 [[files]]
 file = "kubejs/client_scripts/00_synota_tooltips.js"
@@ -1307,6 +1347,11 @@ hash = "7b8edb4a1325ec5050fe8b656e871cc1851b1d794fc4a7a0d7c80fd15e0c6811"
 metafile = true
 
 [[files]]
+file = "mods/atmospherics.pw.toml"
+hash = "accca91718f2ad7d5cdc43175ccdd7cc83b4a5f25d2a33345ac309f4800b3273"
+metafile = true
+
+[[files]]
 file = "mods/badoptimizations.pw.toml"
 hash = "be77be9d48b9211eda54c133e098cd889056d9dfd8ecf3c10a2bedc52255c53d"
 metafile = true
@@ -1317,13 +1362,13 @@ hash = "cc17fd6e85be435f0141ff78ce81233e0645414f6ec5bc1db112a26a79204822"
 metafile = true
 
 [[files]]
-file = "mods/better-clouds-reforged.pw.toml"
-hash = "2e0053481d00d88919b2d67496741cc8b9677183429dfcd30c43a5ea2522670a"
+file = "mods/biome-particle-weather.pw.toml"
+hash = "2c8665cdf5e8fd5d5a38864f2b24ecf8d14b8e757a333a18a0fd4e3021dd2e69"
 metafile = true
 
 [[files]]
-file = "mods/biome-particle-weather.pw.toml"
-hash = "2c8665cdf5e8fd5d5a38864f2b24ecf8d14b8e757a333a18a0fd4e3021dd2e69"
+file = "mods/blur-forge.pw.toml"
+hash = "6d120e37e9bce55fdd8b209265863dfcc6b64ac9cdf4e3afaa7dc9be08db2978"
 metafile = true
 
 [[files]]
@@ -1497,6 +1542,16 @@ hash = "76700218b9a2e6ca8854512ca7c90511c756ae7f76a93fa81518d9d0e81ef084"
 metafile = true
 
 [[files]]
+file = "mods/entity-model-features.pw.toml"
+hash = "3334a3773c09b3b971b2f47122a6bf589eceeef496436a14370a5454ae7dd580"
+metafile = true
+
+[[files]]
+file = "mods/entity-texture-features-fabric.pw.toml"
+hash = "eaef645e17a23938710b192d7f33c326da260117e6984377ab8c4e9a363201c3"
+metafile = true
+
+[[files]]
 file = "mods/entityculling.pw.toml"
 hash = "b244849c0635a722f067940381bd5d515bed8b003ee10d28122d784160764b78"
 metafile = true
@@ -1509,6 +1564,11 @@ metafile = true
 [[files]]
 file = "mods/expandability.pw.toml"
 hash = "a9c35b5265445218f14be7bce6c01bcaf7f6c3e456e8ef675ae41b3d0298e3a5"
+metafile = true
+
+[[files]]
+file = "mods/explosive-enhancement-reforged.pw.toml"
+hash = "fc3a91cc43b2233affad54320cfc63cc8d10bf98ad36f8b952e29dd5c203056c"
 metafile = true
 
 [[files]]
@@ -1599,6 +1659,11 @@ metafile = true
 [[files]]
 file = "mods/immediatelyfast.pw.toml"
 hash = "e339ce21a2fcda8c6bdd7183edc37bb1c6e85a1c5a59eca26cbfb7a1b37dd548"
+metafile = true
+
+[[files]]
+file = "mods/improved-inventory-tabs.pw.toml"
+hash = "5739c6fd5aae1e497b721197682d7797e02463e12d04f2fa5c1a7f43d64de58f"
 metafile = true
 
 [[files]]
@@ -2020,8 +2085,23 @@ hash = "b17092dd7614b036e48c461a6876eefe816146d0ac6ada05673ef3476baf15d8"
 metafile = true
 
 [[files]]
+file = "mods/undertale-death-screen.pw.toml"
+hash = "4177d4a0c6cb6579fa35e7928da121af591bdc09e4c30a97c600a5be998641d2"
+metafile = true
+
+[[files]]
 file = "mods/valhelsia-core.pw.toml"
 hash = "d8d6daa50fdac46d3176520da691a94c6905465c164dd07458ac02338ae2f62f"
+metafile = true
+
+[[files]]
+file = "mods/visuality-reforged.pw.toml"
+hash = "92ec52e6b531a10ff6f6726c4fe6b0d4d2876aa266fcfce06c0d9a9b2300d7a0"
+metafile = true
+
+[[files]]
+file = "mods/wakes-reforged.pw.toml"
+hash = "6635aed79231b28b5ad148641d82c4eaf2d810bb2bc9243d42496b838811178d"
 metafile = true
 
 [[files]]
@@ -2097,6 +2177,11 @@ metafile = true
 [[files]]
 file = "resourcepacks/crops-3d-reforged.pw.toml"
 hash = "cb9ff97845aeb809262f6a5e5a2fa32624da93e387b705bda37770d8b8b3a0c6"
+metafile = true
+
+[[files]]
+file = "resourcepacks/fresh-animations.pw.toml"
+hash = "6616ccb2cfa65c753a6791ec74c30bf7ce84c80b7a535e5c1a04b7c43f8ccc38"
 metafile = true
 
 [[files]]
