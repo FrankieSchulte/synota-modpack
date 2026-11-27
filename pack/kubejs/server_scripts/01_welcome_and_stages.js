@@ -453,9 +453,9 @@ ItemEvents.rightClicked('synota:skill_tome_minor', function (event) {
   if (player.level.isClientSide()) return
 
   item.count--
-  server.runCommandSilent('puffish_skills points add ' + player.username + ' puffish_skills:synota_frontier 1')
-  server.runCommandSilent('synota toast ' + player.username + ' unlock +1 Skill Point | Press K to spend it in Frontier Guild Mastery')
-  player.tell(Text.aqua('✦ Absorbed Frontier Mastery Tome: +1 Skill Point! Press K to open your Skill Tree.'))
+  server.runCommandSilent('puffish_skills points add ' + player.username + ' puffish_skills:combat 1')
+  server.runCommandSilent('synota toast ' + player.username + ' unlock +1 Combat Mastery Point | Press K to spend it in your Skill Tree')
+  player.tell(Text.aqua('✦ Absorbed Frontier Mastery Tome: +1 Combat Mastery Point! Press K to open your Skill Tree.'))
 })
 
 ItemEvents.rightClicked('synota:skill_tome_major', function (event) {
@@ -465,9 +465,12 @@ ItemEvents.rightClicked('synota:skill_tome_major', function (event) {
   if (player.level.isClientSide()) return
 
   item.count--
-  server.runCommandSilent('puffish_skills points add ' + player.username + ' puffish_skills:synota_frontier 2')
-  server.runCommandSilent('synota toast ' + player.username + ' unlock +2 Skill Points | Press K to spend them in Frontier Guild Mastery')
-  player.tell(Text.lightPurple('✦ Absorbed Grand Frontier Mastery Tome: +2 Skill Points! Press K to open your Skill Tree.'))
+  server.runCommandSilent('puffish_skills points add ' + player.username + ' puffish_skills:combat 2')
+  server.runCommandSilent('puffish_skills points add ' + player.username + ' puffish_skills:mining 1')
+  server.runCommandSilent('puffish_skills points add ' + player.username + ' puffish_skills:farming 1')
+  server.runCommandSilent('puffish_skills points add ' + player.username + ' puffish_skills:exploration 1')
+  server.runCommandSilent('synota toast ' + player.username + ' unlock Grand Mastery Absorbed | +2 Combat & +1 Mining/Farming/Exploration Points')
+  player.tell(Text.lightPurple('✦ Absorbed Grand Frontier Mastery Tome: +2 Combat & +1 Mining/Farming/Exploration Points! Press K to open your Skill Tree.'))
 })
 
 ItemEvents.rightClicked('synota:guild_respec_scroll', function (event) {
@@ -477,9 +480,12 @@ ItemEvents.rightClicked('synota:guild_respec_scroll', function (event) {
   if (player.level.isClientSide()) return
 
   item.count--
-  server.runCommandSilent('puffish_skills skills reset ' + player.username + ' puffish_skills:synota_frontier')
-  server.runCommandSilent('synota toast ' + player.username + ' info Skill Tree Reset | All spent Mastery points refunded')
-  player.tell(Text.gold('✦ Guild Respec Scroll activated: All spent Skill Tree points have been refunded!'))
+  server.runCommandSilent('puffish_skills skills reset ' + player.username + ' puffish_skills:combat')
+  server.runCommandSilent('puffish_skills skills reset ' + player.username + ' puffish_skills:mining')
+  server.runCommandSilent('puffish_skills skills reset ' + player.username + ' puffish_skills:farming')
+  server.runCommandSilent('puffish_skills skills reset ' + player.username + ' puffish_skills:exploration')
+  server.runCommandSilent('synota toast ' + player.username + ' info Skill Trees Reset | All spent points across all 4 tabs refunded')
+  player.tell(Text.gold('✦ Guild Respec Scroll activated: All spent points across Combat, Mining, Farming & Exploration have been refunded!'))
 })
 
 ItemEvents.rightClicked('synota:frontier_boss_trophy', function (event) {

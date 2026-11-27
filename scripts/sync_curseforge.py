@@ -164,13 +164,14 @@ def sync_live_links(instance_dir: Path) -> None:
             already_ok += 1
             print(f"  [OK]     config/{entry.name} (already live-linked)")
 
-    # 3. Granular links for pack/resourcepacks/* or shaderpacks/* if any are committed
+    # 3. Granular links for non-manifest entries in pack/resourcepacks/* or shaderpacks/*
+    #    (*.pw.toml manifests are downloaded as actual archives in Step 2b!)
     for extra_dir in ("resourcepacks", "shaderpacks"):
         repo_extra = PACK_DIR / extra_dir
         if not repo_extra.exists():
             continue
         for entry in sorted(repo_extra.iterdir()):
-            if entry.name.startswith("."):
+            if entry.name.startswith(".") or entry.name.endswith(".pw.toml"):
                 continue
             dst = instance_dir / extra_dir / entry.name
             status = ensure_symlink(entry, dst, backup_root)
@@ -341,6 +342,85 @@ def sync_mods(instance_dir: Path, strict_mods: bool) -> int:
     return 0
 
 
+def sync_pw_packs(instance_dir: Path) -> int:
+    """Download CurseForge .pw.toml manifests under pack/resourcepacks/ and pack/shaderpacks/."""
+    state_file = instance_dir / ".synota-managed-packs.json"
+    prev_state: dict[str, list[str]] = {}
+    if state_file.exists():
+        try:
+            prev_state = json.loads(state_file.read_text(encoding="utf-8"))
+        except Exception:
+            prev_state = {}
+
+    new_state: dict[str, list[str]] = {}
+    any_manifests = False
+    failed: list[tuple[str, str]] = []
+
+    for subdir in ("resourcepacks", "shaderpacks"):
+        manifest_dir = PACK_DIR / subdir
+        if not manifest_dir.exists():
+            continue
+        pw_files = sorted(manifest_dir.glob("*.pw.toml"))
+        if not pw_files:
+            continue
+        if not any_manifests:
+            print("\n=== Step 2b: Syncing Resourcepacks & Shaderpacks (.pw.toml) ===")
+            any_manifests = True
+
+        target_dir = instance_dir / subdir
+        target_dir.mkdir(parents=True, exist_ok=True)
+
+        # Clean up any legacy symlinked .pw.toml files if an older sync created them
+        for stale_pw in target_dir.glob("*.pw.toml"):
+            if stale_pw.is_symlink():
+                stale_pw.unlink()
+
+        desired: list[dict[str, str]] = []
+        for pw_file in pw_files:
+            meta = parse_pw_toml(pw_file)
+            if meta.get("side", "both").lower() == "server":
+                continue
+            if "filename" in meta:
+                desired.append(meta)
+
+        desired_names = {m["filename"] for m in desired}
+        cached = 0
+        downloaded = 0
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+            futures = [pool.submit(download_mod, meta, target_dir) for meta in desired]
+            for fut in concurrent.futures.as_completed(futures):
+                fname, status, info = fut.result()
+                if status == "cached":
+                    cached += 1
+                elif status == "downloaded":
+                    downloaded += 1
+                    print(f"  [GET]    {subdir}/{fname}")
+                else:
+                    failed.append((f"{subdir}/{fname}", info))
+                    print(f"  [FAILED] {subdir}/{fname}: {info}", file=sys.stderr)
+
+        prev_names = set(prev_state.get(subdir, []))
+        removed = 0
+        for old_name in sorted(prev_names - desired_names):
+            old_path = target_dir / old_name
+            if old_path.exists() and not old_path.is_symlink():
+                old_path.unlink()
+                removed += 1
+                print(f"  [DEL]    {subdir}/{old_name}")
+
+        new_state[subdir] = sorted(desired_names)
+        print(f"  {subdir}: {downloaded} downloaded, {cached} unchanged, {removed} removed.")
+
+    if any_manifests:
+        state_file.write_text(
+            json.dumps(new_state, indent=2) + "\n",
+            encoding="utf-8",
+        )
+
+    return 1 if failed else 0
+
+
 def apply_default_keybinds(instance_dir: Path) -> None:
     """Patch curated zero-conflict keybinds from pack/config/defaultoptions/keybindings.txt into options.txt."""
     kb_file = PACK_DIR / "config" / "defaultoptions" / "keybindings.txt"
@@ -411,6 +491,9 @@ def main() -> int:
     rc = 0
     if not args.links_only:
         rc = sync_mods(instance_dir, strict_mods=args.strict_mods)
+        rc_packs = sync_pw_packs(instance_dir)
+        if rc == 0:
+            rc = rc_packs
 
     if args.apply_keybinds:
         apply_default_keybinds(instance_dir)
