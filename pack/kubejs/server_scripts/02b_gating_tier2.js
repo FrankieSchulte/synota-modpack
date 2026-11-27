@@ -46,6 +46,9 @@ global.synotaRestrictItemsSoftLoot('synota/t2_aether_gear', T2_STAGE, T2_DESC, [
   'aether:valkyrie_lance',
   'aether:valkyrie_gloves',
   'aether:valkyrie_cape',
+  'aether:neptune_gloves',
+  'aether:phoenix_gloves',
+  'aether:phoenix_bow',
 ])
 
 global.synotaRestrictArmorSoftLoot('synota/t2_aether_armor', T2_STAGE, T2_DESC, [
@@ -61,6 +64,14 @@ global.synotaRestrictArmorSoftLoot('synota/t2_aether_armor', T2_STAGE, T2_DESC, 
   'aether:valkyrie_chestplate',
   'aether:valkyrie_leggings',
   'aether:valkyrie_boots',
+  'aether:neptune_helmet',
+  'aether:neptune_chestplate',
+  'aether:neptune_leggings',
+  'aether:neptune_boots',
+  'aether:phoenix_helmet',
+  'aether:phoenix_chestplate',
+  'aether:phoenix_leggings',
+  'aether:phoenix_boots',
 ])
 
 // 4. WEAPONS OF MIRACLES TIER 2 (Diamond & Emerald Gear)
@@ -145,4 +156,49 @@ global.synotaRestrictArmorSoftLoot('synota/t2_botania_armor', T2_STAGE, T2_DESC,
   'botania:terrasteel_chestplate',
   'botania:terrasteel_leggings',
   'botania:terrasteel_boots',
+])
+
+// 8. WAVE 2 — TERRAMITY TIER 2 ORES, GADGETS, EARLY FIREARMS & ALLOY GEAR
+global.synotaRestrictOre('synota/ore_terramity_sapphire', T2_STAGE, 'terramity:sapphire_ore', 'minecraft:stone')
+global.synotaRestrictOre('synota/ore_terramity_deepslate_sapphire', T2_STAGE, 'terramity:deepslate_sapphire_ore', 'minecraft:deepslate')
+global.synotaRestrictOre('synota/ore_terramity_topaz', T2_STAGE, 'terramity:topaz_ore', 'minecraft:stone')
+global.synotaRestrictOre('synota/ore_terramity_deepslate_topaz', T2_STAGE, 'terramity:deepslate_topaz_ore', 'minecraft:deepslate')
+global.synotaRestrictOre('synota/ore_terramity_deepslate_dimlite', T2_STAGE, 'terramity:deepslate_dimlite_ore', 'minecraft:deepslate')
+global.synotaRestrictOre('synota/ore_terramity_gaianite', T2_STAGE, 'terramity:gaianite_cluster_ore', 'minecraft:deepslate')
+
+var t2TerramityItems = global.synotaCollectModItemIds('terramity', function (path) {
+  return global.synotaClassifyTerramityTier(path) == 't2' && !global.synotaIsArmorPath(path)
+})
+global.synotaRestrictItemsSoftLoot('synota/t2_terramity_gear', T2_STAGE, T2_DESC, t2TerramityItems)
+
+var t2TerramityArmor = global.synotaCollectModItemIds('terramity', function (path) {
+  return global.synotaClassifyTerramityTier(path) == 't2' && global.synotaIsArmorPath(path)
+})
+global.synotaRestrictArmorSoftLoot('synota/t2_terramity_armor', T2_STAGE, T2_DESC, t2TerramityArmor)
+
+// 9. WAVE 2 — SKARRIER MOBS TIER 2 ORES, RESISTEEL & SEMI-LIVING FLESH GEAR
+global.synotaRestrictOre('synota/ore_skarrier_diamond', T2_STAGE, 'skarrier_mobs:wrong_deepslate_ore_diamond', 'minecraft:deepslate')
+global.synotaRestrictOre('synota/ore_skarrier_tangled_diamond', T2_STAGE, 'skarrier_mobs:tangled_wrong_deepslate_ore_diamond', 'minecraft:deepslate')
+global.synotaRestrictOre('synota/ore_skarrier_emerald', T2_STAGE, 'skarrier_mobs:wrong_deepslate_ore_emerald', 'minecraft:deepslate')
+global.synotaRestrictOre('synota/ore_skarrier_tangled_emerald', T2_STAGE, 'skarrier_mobs:tangled_wrong_deepslate_ore_emerald', 'minecraft:deepslate')
+global.synotaRestrictOre('synota/ore_skarrier_gold', T2_STAGE, 'skarrier_mobs:wrong_deepslate_ore_gold', 'minecraft:deepslate')
+global.synotaRestrictOre('synota/ore_skarrier_tangled_gold', T2_STAGE, 'skarrier_mobs:tangled_wrong_deepslate_ore_gold', 'minecraft:deepslate')
+
+global.synotaRestrictItemsSoftLoot('synota/t2_skarrier_tools', T2_STAGE, T2_DESC, [
+  'skarrier_mobs:resisteel_sword',
+  'skarrier_mobs:resisteel_pickaxe',
+  'skarrier_mobs:resisteel_axe',
+  'skarrier_mobs:resisteel_shovel',
+  'skarrier_mobs:resisteel_hoe',
+])
+
+global.synotaRestrictArmorSoftLoot('synota/t2_skarrier_armor', T2_STAGE, T2_DESC, [
+  'skarrier_mobs:resisteel_helmet',
+  'skarrier_mobs:resisteel_chestplate',
+  'skarrier_mobs:resisteel_leggings',
+  'skarrier_mobs:resisteel_boots',
+  'skarrier_mobs:semi_living_flesh_armor_helmet',
+  'skarrier_mobs:semi_living_flesh_armor_chestplate',
+  'skarrier_mobs:semi_living_flesh_armor_leggings',
+  'skarrier_mobs:semi_living_flesh_armor_boots',
 ])

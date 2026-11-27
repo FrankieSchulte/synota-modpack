@@ -33,6 +33,21 @@ LootJS.modifiers(function (event) {
       skill: 'epicfight:berserker',
       silverCoins: 60,
     },
+    {
+      entity: 'terramity:gob',
+      skill: 'epicfight:rushing_tempo',
+      silverCoins: 50,
+    },
+    {
+      entity: 'terramity:super_sniffer',
+      skill: 'epicfight:adaptive_skin',
+      silverCoins: 65,
+    },
+    {
+      entity: 'skarrier_mobs:grave_construct',
+      skill: 'epicfight:bonebreaker',
+      silverCoins: 60,
+    },
   ]
 
   tier2SideBosses.forEach(function (entry) {
@@ -43,6 +58,14 @@ LootJS.modifiers(function (event) {
         LootEntry.of(Item.of('epicfight:skillbook', '{skill:"' + entry.skill + '"}'))
       )
   })
+
+  // Tier 3 Optional Spire Boss (Terramity Trial Guardian)
+  event
+    .addEntityLootModifier('terramity:trial_guardian')
+    .addLoot(
+      LootEntry.of('lightmanscurrency:coin_gold', 4),
+      LootEntry.of(Item.of('epicfight:skillbook', '{skill:"wom:perfect_bulwark"}'))
+    )
 
   // Tier 3 Primary Gate Bosses: Cataclysm Netherite Monstrosity & Ignis
   var tier3NetherLords = [
@@ -73,6 +96,10 @@ var TIER2_SIDE_BOSS_IDS = [
   'aether:slider',
   'aether:valkyrie_queen',
   'bosses_of_mass_destruction:lich',
+  'terramity:gob',
+  'terramity:super_sniffer',
+  'skarrier_mobs:grave_construct',
+  'terramity:trial_guardian',
 ]
 
 var TIER3_NETHER_LORD_IDS = [

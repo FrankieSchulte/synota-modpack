@@ -47,26 +47,39 @@ function synotaGetTeam(player) {
   return null
 }
 
+function synotaHasStage(player, stage) {
+  if (!player || !stage) return false
+  if (player.stages.has(stage)) return true
+  if (stage == global.SYNOTA_STAGES.TEAM_TIERS.T0) return false
+  try {
+    return AStages.playerHasStage(player, stage)
+  } catch (err) {
+    return false
+  }
+}
+
+global.synotaHasStage = synotaHasStage
+
 function synotaComputeAndSyncHud(player) {
   if (!player || !player.server) return
   var partyTier = 0
-  if (AStages.playerHasStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T5)) partyTier = 5
-  else if (AStages.playerHasStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T4)) partyTier = 4
-  else if (AStages.playerHasStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T3)) partyTier = 3
-  else if (AStages.playerHasStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T2)) partyTier = 2
-  else if (AStages.playerHasStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T1)) partyTier = 1
+  if (synotaHasStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T5)) partyTier = 5
+  else if (synotaHasStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T4)) partyTier = 4
+  else if (synotaHasStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T3)) partyTier = 3
+  else if (synotaHasStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T2)) partyTier = 2
+  else if (synotaHasStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T1)) partyTier = 1
 
   var techTier = 0
-  if (AStages.playerHasStage(player, global.SYNOTA_STAGES.PLAYER_TECH.T4)) techTier = 4
-  else if (AStages.playerHasStage(player, global.SYNOTA_STAGES.PLAYER_TECH.T3)) techTier = 3
-  else if (AStages.playerHasStage(player, global.SYNOTA_STAGES.PLAYER_TECH.T2)) techTier = 2
-  else if (AStages.playerHasStage(player, global.SYNOTA_STAGES.PLAYER_TECH.T1)) techTier = 1
+  if (synotaHasStage(player, global.SYNOTA_STAGES.PLAYER_TECH.T4)) techTier = 4
+  else if (synotaHasStage(player, global.SYNOTA_STAGES.PLAYER_TECH.T3)) techTier = 3
+  else if (synotaHasStage(player, global.SYNOTA_STAGES.PLAYER_TECH.T2)) techTier = 2
+  else if (synotaHasStage(player, global.SYNOTA_STAGES.PLAYER_TECH.T1)) techTier = 1
 
   var magicTier = 0
-  if (AStages.playerHasStage(player, global.SYNOTA_STAGES.PLAYER_MAGIC.T4)) magicTier = 4
-  else if (AStages.playerHasStage(player, global.SYNOTA_STAGES.PLAYER_MAGIC.T3)) magicTier = 3
-  else if (AStages.playerHasStage(player, global.SYNOTA_STAGES.PLAYER_MAGIC.T2)) magicTier = 2
-  else if (AStages.playerHasStage(player, global.SYNOTA_STAGES.PLAYER_MAGIC.T1)) magicTier = 1
+  if (synotaHasStage(player, global.SYNOTA_STAGES.PLAYER_MAGIC.T4)) magicTier = 4
+  else if (synotaHasStage(player, global.SYNOTA_STAGES.PLAYER_MAGIC.T3)) magicTier = 3
+  else if (synotaHasStage(player, global.SYNOTA_STAGES.PLAYER_MAGIC.T2)) magicTier = 2
+  else if (synotaHasStage(player, global.SYNOTA_STAGES.PLAYER_MAGIC.T1)) magicTier = 1
 
   player.server.runCommandSilent('synota sync ' + player.username + ' ' + partyTier + ' ' + techTier + ' ' + magicTier)
 }
@@ -110,13 +123,17 @@ function synotaFireMilestoneHud(player, stage) {
 
 function synotaGrantSinglePlayer(player, stage) {
   var newlyAdded = false
-  try {
-    if (!AStages.playerHasStage(player, stage)) {
-      AStages.addStageToPlayer(player, stage)
-      newlyAdded = true
+  // Base starting stage tier_0_homestead has no AStages locks; keep it on KubeJS player.stages only
+  // so AStages never logs "Warning: stage tier_0_homestead not recognized!" on first join.
+  if (stage != global.SYNOTA_STAGES.TEAM_TIERS.T0) {
+    try {
+      if (!AStages.playerHasStage(player, stage)) {
+        AStages.addStageToPlayer(player, stage)
+        newlyAdded = true
+      }
+    } catch (err) {
+      console.error('[Synota] Failed AStages.addStageToPlayer for ' + stage + ': ' + err)
     }
-  } catch (err) {
-    console.error('[Synota] Failed AStages.addStageToPlayer for ' + stage + ': ' + err)
   }
   if (!player.stages.has(stage)) {
     player.stages.add(stage)
@@ -151,7 +168,7 @@ function synotaGrantStage(player, stage, isPartyStage, silent) {
       synotaRecordTeamStage(server, teamId, stage)
       var onlineMembers = team.getOnlineMembers()
       onlineMembers.forEach(function (member) {
-        var hadBefore = AStages.playerHasStage(member, stage)
+        var hadBefore = synotaHasStage(member, stage)
         synotaGrantSinglePlayer(member, stage)
         synotaComputeAndSyncHud(member)
         if (!hadBefore && !silent) {
@@ -446,6 +463,26 @@ ItemEvents.rightClicked('synota:guild_catchup_t3', function (event) {
   )
 })
 
+ItemEvents.rightClicked('synota:guild_catchup_t4', function (event) {
+  var player = event.player
+  if (player.level.isClientSide()) return
+  synotaApplyCatchUp(
+    player,
+    event.item,
+    global.SYNOTA_STAGES.TEAM_TIERS.T4,
+    [
+      global.SYNOTA_STAGES.TEAM_TIERS.T0,
+      global.SYNOTA_STAGES.TEAM_TIERS.T1,
+      global.SYNOTA_STAGES.BOSSES.T1,
+      global.SYNOTA_STAGES.TEAM_TIERS.T2,
+      global.SYNOTA_STAGES.BOSSES.T2,
+      global.SYNOTA_STAGES.TEAM_TIERS.T3,
+      global.SYNOTA_STAGES.BOSSES.T3,
+    ],
+    'Tier 4: Void & Mastery'
+  )
+})
+
 ItemEvents.rightClicked('synota:skill_tome_minor', function (event) {
   var player = event.player
   var item = event.item
@@ -570,6 +607,65 @@ ItemEvents.rightClicked('synota:nether_lord_trophy', function (event) {
   synotaGrantStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T4, true, false)
   player.tell(Text.darkPurple('★ Tier 4: Void & Mastery unlocked! The Sealed End Portal (Nullscape) & Tier 4 Mastery are now open!'))
   player.tell(Text.gray('Tip: Keep/share this Trophy so teammates can claim the Tier 3 Boss Gate Questbook rewards!'))
+})
+
+ItemEvents.rightClicked('synota:void_guardian_trophy', function (event) {
+  var player = event.player
+  var item = event.item
+  if (player.level.isClientSide()) return
+
+  if (!synotaHasStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T4)) {
+    player.tell(Text.red('✖ You must unlock Tier 4: Void & Mastery before claiming Tier 5!'))
+    return
+  }
+
+  var unlockedTier = false
+  if (!synotaHasStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T5)) {
+    var hasT4Branch =
+      synotaHasStage(player, global.SYNOTA_STAGES.PLAYER_TECH.T4) ||
+      synotaHasStage(player, global.SYNOTA_STAGES.PLAYER_MAGIC.T4)
+    if (!hasT4Branch) {
+      player.tell(Text.red('✖ Unlock Tech IV (Quantum Singularity Seal) or Magic IV (Archmage Astral Seal) before unlocking Tier 5!'))
+      return
+    }
+    if (item.count < 2) {
+      player.tell(Text.red('✖ Hold at least 2 Void Guardian Trophies (from defeating 2+ Tier 4 Guardians) to unlock Tier 5!'))
+      return
+    }
+    synotaGrantStage(player, global.SYNOTA_STAGES.BOSSES.T4, true, false)
+    synotaGrantStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T5, true, false)
+    unlockedTier = true
+  }
+
+  // Personal Curios slot works even if a co-op teammate already unlocked Tier 5 for the party!
+  var unlockedCurios = synotaGrantCuriosSlotOnce(player, global.SYNOTA_STAGES.CURIOS.T4, 'synota_curios_t4_granted', 'charm')
+
+  if (unlockedTier) {
+    player.tell(Text.gold('★ Tier 5: Magitech Convergence unlocked! Unite Science & Arcana to forge the Convergence Catalyst!'))
+    player.tell(Text.gray('Tip: Keep/share your Void Guardian Trophies so teammates can claim their Tier 4 Boss Gate Questbook rewards & +1 Curios Slot!'))
+  } else if (!unlockedCurios) {
+    player.tell(Text.yellow('Tier 5 & your Tier 4 Curios Slot are already claimed! Share extra Trophies with teammates or sell them in the Shipping Bin.'))
+  }
+})
+
+ItemEvents.rightClicked('synota:apex_guild_trophy', function (event) {
+  var player = event.player
+  var server = event.server
+  if (player.level.isClientSide()) return
+
+  if (!synotaHasStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T5)) {
+    player.tell(Text.red('✖ You must unlock Tier 5: Magitech Convergence before claiming Hall of Fame honors!'))
+    return
+  }
+
+  if (synotaHasStage(player, global.SYNOTA_STAGES.BOSSES.T5)) {
+    player.tell(Text.gold('★ Your party is already enshrined in the Frontier Guild Hall of Fame! Claim the Tier 5 Apex Finale in your Questbook (N).'))
+    return
+  }
+
+  synotaGrantStage(player, global.SYNOTA_STAGES.BOSSES.T5, true, false)
+  server.runCommandSilent('synota banner @a milestone 5 HALL OF FAME | ' + player.username + ' conquered Magitech Convergence — Frontier Guild Legend!')
+  player.tell(Text.gold('★ Frontier Guild Hall of Fame achieved! Claim your 5 Platinum & Mastery Tomes in Chapter 5!'))
 })
 
 // Tier 1 Frontier Boss victory broadcast + cinematic Boss Triumph Banner!
