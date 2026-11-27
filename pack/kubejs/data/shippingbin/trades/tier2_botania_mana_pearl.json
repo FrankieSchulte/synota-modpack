@@ -1,0 +1,13 @@
+{
+  "attribute": "shippingbin:sell_multiplier",
+  "input": {
+    "count": 4,
+    "ingredient": {
+      "item": "botania:mana_pearl"
+    }
+  },
+  "output": {
+    "item": "lightmanscurrency:coin_iron",
+    "count": 14
+  }
+}

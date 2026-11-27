@@ -1,0 +1,13 @@
+{
+  "attribute": "shippingbin:gem_sell_multiplier",
+  "input": {
+    "count": 2,
+    "ingredient": {
+      "item": "aether:enchanted_gravitite"
+    }
+  },
+  "output": {
+    "item": "lightmanscurrency:coin_iron",
+    "count": 15
+  }
+}
