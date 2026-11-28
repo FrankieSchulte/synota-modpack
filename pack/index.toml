@@ -250,7 +250,7 @@ hash = "aabd2b3b6e80cdc4d0cd1a67ee658b2e51c1bb5260de4025978c14cef2bd3f01"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
-hash = "4f20caa35087e1f0b6b85c51ba0475080a53bd9994f9a0b5e9ddcbee5b81a9bc"
+hash = "9ebc214edb4478d4f1b27ca92aa3c8260fc2971f6adb9ea2e77c95ac55ba21bb"
 
 [[files]]
 file = "config/nyfsspiders-common.toml"
@@ -353,8 +353,20 @@ file = "config/sereneseasons/seasons.toml"
 hash = "f4489f4324d37f18aad502b1c7d23e01217d95cdf43c4f121e74ebaa8032625b"
 
 [[files]]
+file = "config/servercore/config.yml"
+hash = "3819562b63bc7740de21f89e9a5dcd817f2e8900bf706f3fbf29a4c3a8b4f2f5"
+
+[[files]]
+file = "config/servercore/optimizations.yml"
+hash = "a30cd9e19a0898f36469b573d68d388b57abbca8cab6b7bb10c630de326ffd57"
+
+[[files]]
+file = "config/sound_physics_remastered/soundphysics.properties"
+hash = "6019d3906f3ca46f5d05b258761bdd36955154ef58a4c9358e275b0d6cf5f4a5"
+
+[[files]]
 file = "config/streamsreflowing.properties"
-hash = "94c8f2ddd1290196a759194e6e4be58d284bc8470da7f751d234b25324c128d2"
+hash = "d4f7867e5fe6b761f6b59912ea2a31827b0da7962cf7616305c1e5151aae3990"
 
 [[files]]
 file = "config/supplementaries-client.toml"
@@ -2125,11 +2137,6 @@ hash = "cc17fd6e85be435f0141ff78ce81233e0645414f6ec5bc1db112a26a79204822"
 metafile = true
 
 [[files]]
-file = "mods/biome-particle-weather.pw.toml"
-hash = "2c8665cdf5e8fd5d5a38864f2b24ecf8d14b8e757a333a18a0fd4e3021dd2e69"
-metafile = true
-
-[[files]]
 file = "mods/blood-magic.pw.toml"
 hash = "b9db465dc932e15bc8b652bb6b675f4b53abc12367eac2a451fc380008474663"
 metafile = true
@@ -2834,11 +2841,6 @@ hash = "8d3e9ef52ac3b65fb976629b55652ca30f9ad8b7ff37925c3111ae78386e1a97"
 metafile = true
 
 [[files]]
-file = "mods/smooth-boot-reloaded.pw.toml"
-hash = "b250d533925348a91b04bf23a31fcbadfd559e8818f883e791fd7b8423ed9a3c"
-metafile = true
-
-[[files]]
 file = "mods/sodium-options-api.pw.toml"
 hash = "bec4fd7f9b90e9040786e31d14bf4af7fb42fce842b9f5acfdd0821c973ecb82"
 metafile = true
@@ -2959,11 +2961,6 @@ metafile = true
 [[files]]
 file = "mods/visuality-reforged.pw.toml"
 hash = "92ec52e6b531a10ff6f6726c4fe6b0d4d2876aa266fcfce06c0d9a9b2300d7a0"
-metafile = true
-
-[[files]]
-file = "mods/wakes-reforged.pw.toml"
-hash = "6635aed79231b28b5ad148641d82c4eaf2d810bb2bc9243d42496b838811178d"
 metafile = true
 
 [[files]]
