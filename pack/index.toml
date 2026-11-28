@@ -2591,7 +2591,7 @@ metafile = true
 
 [[files]]
 file = "mods/mario64_dimension-1.0.0.jar"
-hash = "e021849d677bb857a3993cd42ee45144268aeb445d4fdd5af650099173519404"
+hash = "7c8cabc56931519697103bf5823d01e19292fe150430170f2117934c0d51c931"
 
 [[files]]
 file = "mods/mekanism-generators.pw.toml"
