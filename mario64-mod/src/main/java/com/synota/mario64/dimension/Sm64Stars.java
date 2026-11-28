@@ -48,14 +48,20 @@ public enum Sm64Stars {
     ),
     CASTLE_SUN_CARPET(
             "castle_sun_carpet",
-            "Tower of the Sun Carpet",
-            "Stand on Peach's Castle Sun Carpet and look straight up into the light",
-            false
+            "Tower of the Wing Cap",
+            "Look straight up on the Lobby Sun Carpet to enter the Tower of the Wing Cap and collect all 8 Red Coins!",
+            true
     ),
     COURTYARD_MOAT_SECRET(
             "courtyard_moat_secret",
             "Secret of the Castle Moat",
             "Dive into Peach's Castle Courtyard moat to claim the hidden Star",
+            false
+    ),
+    TOAD_LOBBY_SECRET(
+            "toad_lobby_secret",
+            "Toad's Castle Secret Star",
+            "Speak to the Toad in Peach's Castle Grand Lobby once you have collected 3 Power Stars!",
             false
     );
 

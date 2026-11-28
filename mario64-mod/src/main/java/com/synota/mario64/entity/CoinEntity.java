@@ -159,34 +159,46 @@ public class CoinEntity extends Entity {
 
     private void collect(ServerLevel level, ServerPlayer player) {
         Sm64SavedData data = Sm64SavedData.get(level);
+        com.synota.mario64.dimension.Sm64StageRegistry.StageDef stage =
+                com.synota.mario64.dimension.Sm64StageRegistry.detectStage(player.position());
+        String courseId = stage.id();
         int newCoins;
         if (isRedCoin()) {
-            newCoins = data.addCoins(player.getUUID(), 2);
+            newCoins = data.addCoins(player.getUUID(), 2, courseId);
             int idx = getRedCoinIndex();
             if (idx < 0) {
                 idx = this.blockPosition().hashCode() & 0xFF;
             }
-            data.collectRedCoin(player.getUUID(), idx);
-            int redCount = data.getRedCoinCount(player.getUUID());
+            // Course-shared Red Coins (fixes co-op multiplayer split softlock!)
+            data.collectCourseRedCoin(courseId, idx);
+            int redCount = data.getCourseRedCoinCount(courseId);
             level.sendParticles(ParticleTypes.FLAME, getX(), getY() + 0.4, getZ(), 10, 0.25, 0.25, 0.25, 0.04);
 
             player.heal(4.0f);
             Sm64Network.sendToPlayer(player, new Sm64HealthPacket(2, getX(), getY(), getZ(), Sm64HealthPacket.SOUND_COIN_RED));
-            player.displayClientMessage(
-                    Component.literal("♦ RED COIN " + redCount + " / 8!").withStyle(ChatFormatting.RED, ChatFormatting.BOLD),
-                    true
-            );
+            for (ServerPlayer sp : level.players()) {
+                if (com.synota.mario64.dimension.Sm64StageRegistry.detectStage(sp.position()).id().equals(courseId)) {
+                    sp.displayClientMessage(
+                            Component.literal("♦ RED COIN " + redCount + " / 8!").withStyle(ChatFormatting.RED, ChatFormatting.BOLD),
+                            true
+                    );
+                }
+            }
 
-            if (redCount >= 8 && !data.isRedCoinStarSpawned()) {
-                data.setRedCoinStarSpawned(true);
-                spawnRedCoinPowerStar(level);
-                player.sendSystemMessage(
-                        Component.literal("★ All 8 Red Coins collected! A Power Star appeared at the Central Pedestal!")
-                                .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
-                );
+            if (redCount >= 8 && !data.isRedCoinStarSpawned(courseId)) {
+                data.setRedCoinStarSpawned(courseId, true);
+                spawnRedCoinPowerStar(level, courseId);
+                for (ServerPlayer sp : level.players()) {
+                    if (com.synota.mario64.dimension.Sm64StageRegistry.detectStage(sp.position()).id().equals(courseId)) {
+                        sp.sendSystemMessage(
+                                Component.literal("★ All 8 Red Coins collected! A Power Star appeared!")
+                                        .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
+                        );
+                    }
+                }
             }
         } else if (isBlueCoin()) {
-            newCoins = data.addCoins(player.getUUID(), 5); // Blue Coins = 5 coins + 2 health wedges!
+            newCoins = data.addCoins(player.getUUID(), 5, courseId); // Blue Coins = 5 coins + 2 health wedges!
             level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, getX(), getY() + 0.45, getZ(), 14, 0.3, 0.3, 0.3, 0.05);
             player.heal(4.0f);
             Sm64Network.sendToPlayer(player, new Sm64HealthPacket(2, getX(), getY(), getZ(), Sm64HealthPacket.SOUND_COIN_BLUE));
@@ -195,7 +207,7 @@ public class CoinEntity extends Entity {
                     true
             );
         } else {
-            newCoins = data.addCoins(player.getUUID(), 1);
+            newCoins = data.addCoins(player.getUUID(), 1, courseId);
             level.sendParticles(ParticleTypes.WAX_ON, getX(), getY() + 0.4, getZ(), 6, 0.2, 0.2, 0.2, 0.03);
             player.heal(2.0f);
             Sm64Network.sendToPlayer(player, new Sm64HealthPacket(1, getX(), getY(), getZ(), Sm64HealthPacket.SOUND_COIN_YELLOW));
@@ -203,12 +215,12 @@ public class CoinEntity extends Entity {
 
         // Authentic 1996 SM64 100-Coin Power Star (spawns above Mario and does NOT exit the course!)
         if (newCoins >= 100
-                && Sm64Dimension.detectZone(player.getZ()) == Sm64Dimension.Zone.BOBOMB
-                && !data.isHundredCoinStarSpawned()) {
-            data.setHundredCoinStarSpawned(true);
+                && stage.hundredCoinStar() != null
+                && !data.isHundredCoinStarSpawned(courseId)) {
+            data.setHundredCoinStarSpawned(courseId, true);
             PowerStarEntity star = ModEntities.POWER_STAR.get().create(level);
             if (star != null) {
-                star.configure(Sm64Stars.ONE_HUNDRED_COINS);
+                star.configure(stage.hundredCoinStar());
                 star.moveTo(player.getX(), player.getY() + 1.9, player.getZ(), 0.0f, 0.0f);
                 level.addFreshEntity(star);
                 level.playSound(null, star.blockPosition(), ModSounds.STAR_SPAWN.get(), SoundSource.MASTER, 1.25f, 1.0f);
@@ -220,15 +232,16 @@ public class CoinEntity extends Entity {
             }
         }
 
-        Sm64Warper.syncHudToPlayer(player, level);
+        Sm64Warper.syncHudToAll(level);
         this.discard();
     }
 
-    private static void spawnRedCoinPowerStar(ServerLevel level) {
-        Vec3 pos = Sm64Dimension.RED_COIN_STAR_POS;
+    private static void spawnRedCoinPowerStar(ServerLevel level, String courseId) {
+        Vec3 pos = "totwc".equals(courseId) ? Sm64Dimension.TOTWC_RED_COIN_STAR_POS : Sm64Dimension.RED_COIN_STAR_POS;
+        Sm64Stars starType = "totwc".equals(courseId) ? Sm64Stars.CASTLE_SUN_CARPET : Sm64Stars.EIGHT_RED_COINS;
         PowerStarEntity star = ModEntities.POWER_STAR.get().create(level);
         if (star != null) {
-            star.configure(Sm64Stars.EIGHT_RED_COINS);
+            star.configure(starType);
             star.moveTo(pos.x, pos.y, pos.z, 0.0f, 0.0f);
             level.addFreshEntity(star);
             level.playSound(null, star.blockPosition(), ModSounds.STAR_SPAWN.get(), SoundSource.MASTER, 1.2f, 1.0f);

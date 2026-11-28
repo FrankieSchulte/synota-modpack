@@ -5,11 +5,13 @@ import com.synota.mario64.config.Mario64Config;
 import com.synota.mario64.dimension.Sm64Dimension;
 import com.synota.mario64.entity.BlueCoinSwitchEntity;
 import com.synota.mario64.entity.BobOmbEntity;
+import com.synota.mario64.entity.CapSwitchEntity;
 import com.synota.mario64.entity.ChainChompEntity;
 import com.synota.mario64.entity.GoombaEntity;
 import com.synota.mario64.entity.KingBobOmbEntity;
 import com.synota.mario64.entity.KoopaQuickEntity;
 import com.synota.mario64.entity.LaunchCannonEntity;
+import com.synota.mario64.entity.WoodenPostEntity;
 import com.synota.mario64.network.Sm64MovePacket;
 import com.synota.mario64.registry.ModItems;
 import com.synota.mario64.registry.ModSounds;
@@ -176,10 +178,16 @@ public final class Sm64MovementPhysics {
             }
         }
 
-        // 2b. Activate any 1996 Blue Coin Switch beneath or beside the Ground Pound!
+        // 2b. Activate any 1996 Blue Coin Switch, Cap Switch, or Wooden Post beneath/beside the Ground Pound!
         AABB switchBox = player.getBoundingBox().inflate(2.2, 1.8, 2.2);
         for (BlueCoinSwitchEntity sw : level.getEntitiesOfClass(BlueCoinSwitchEntity.class, switchBox)) {
             sw.activate(level, player);
+        }
+        for (CapSwitchEntity capSw : level.getEntitiesOfClass(CapSwitchEntity.class, switchBox.inflate(0.5))) {
+            capSw.pressSwitch(level, player);
+        }
+        for (WoodenPostEntity post : level.getEntitiesOfClass(WoodenPostEntity.class, switchBox)) {
+            post.onGroundPoundHit(level);
         }
 
         // 3. Stomp Goombas, launch Bob-ombs, and deal 2.5x bonus damage + stun to King Bob-omb!

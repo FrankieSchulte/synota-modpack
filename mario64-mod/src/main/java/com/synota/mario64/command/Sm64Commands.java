@@ -5,6 +5,7 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.synota.mario64.Mario64Mod;
 import com.synota.mario64.dimension.Sm64Dimension;
 import com.synota.mario64.dimension.Sm64SavedData;
+import com.synota.mario64.dimension.Sm64StageRegistry;
 import com.synota.mario64.dimension.Sm64Stars;
 import com.synota.mario64.dimension.Sm64StructurePlacer;
 import com.synota.mario64.dimension.Sm64Warper;
@@ -36,7 +37,7 @@ import java.util.Set;
  */
 @Mod.EventBusSubscriber(modid = Mario64Mod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class Sm64Commands {
-    private static final List<String> DESTINATIONS = List.of("courtyard", "lobby", "bobomb", "return");
+    private static final List<String> DESTINATIONS = List.of("courtyard", "lobby", "bobomb", "totwc", "return");
 
     private Sm64Commands() {}
 
@@ -89,12 +90,13 @@ public final class Sm64Commands {
         int count = 0;
         for (ServerPlayer player : targets) {
             boolean ok = switch (key) {
-                case "courtyard" -> Sm64Warper.warpToZone(player, Sm64Dimension.Zone.COURTYARD, Sm64TransitionPacket.PIPE_CIRCLE);
-                case "lobby" -> Sm64Warper.warpToZone(player, Sm64Dimension.Zone.LOBBY, Sm64TransitionPacket.DOOR_FADE);
-                case "bobomb" -> Sm64Warper.warpToZone(player, Sm64Dimension.Zone.BOBOMB, Sm64TransitionPacket.PAINTING_SPLASH);
+                case "courtyard" -> Sm64Warper.warpToStage(player, Sm64StageRegistry.COURTYARD, Sm64TransitionPacket.PIPE_CIRCLE);
+                case "lobby" -> Sm64Warper.warpToStage(player, Sm64StageRegistry.LOBBY, Sm64TransitionPacket.DOOR_FADE);
+                case "bobomb", "bob" -> Sm64Warper.warpToStage(player, Sm64StageRegistry.BOB, Sm64TransitionPacket.PAINTING_SPLASH);
+                case "totwc" -> Sm64Warper.warpToStage(player, Sm64StageRegistry.TOTWC, Sm64TransitionPacket.PIPE_CIRCLE);
                 case "return" -> Sm64Warper.warpBackToOverworld(player);
                 default -> {
-                    source.sendFailure(Component.literal("Unknown destination '" + dest + "'. Use: courtyard, lobby, bobomb, or return."));
+                    source.sendFailure(Component.literal("Unknown destination '" + dest + "'. Use: courtyard, lobby, bobomb, totwc, or return."));
                     yield false;
                 }
             };

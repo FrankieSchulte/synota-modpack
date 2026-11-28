@@ -83,7 +83,23 @@ public final class Sm64MarioRendererFix {
     private static final Map<Integer, ResourceLocation> REGISTERED_ATLASES = new HashMap<>();
     private static int nextAtlasId = 1;
 
+    // Multiplayer synced native MChar.animUpdate() override table for remote players!
+    private record RemoteAnimOverride(short animId, short animFrame, short animYaw, long lastUpdateMs) {}
+    private static final Map<Integer, RemoteAnimOverride> REMOTE_ANIM_OVERRIDES = new HashMap<>();
+
     private Sm64MarioRendererFix() {}
+
+    public static void setRemoteAnimOverride(int playerEntityId, short animId, short animFrame, short animYaw) {
+        if (animId < 0) {
+            REMOTE_ANIM_OVERRIDES.remove(playerEntityId);
+        } else {
+            REMOTE_ANIM_OVERRIDES.put(playerEntityId, new RemoteAnimOverride(animId, animFrame, animYaw, System.currentTimeMillis()));
+        }
+    }
+
+    public static void clearRemoteAnimOverrides() {
+        REMOTE_ANIM_OVERRIDES.clear();
+    }
 
     private static void ensureInit() {
         if (initAttempted) {
@@ -180,17 +196,18 @@ public final class Sm64MarioRendererFix {
             }
 
             // Authentic 1996 SM64 skeletal animation override via native libsm64 MChar.animUpdate()!
-            // Renders pole/tree-climbing, handstand, heavy King Bob-omb carry/throw & Bob-omb carry/throw natively!
+            // Renders pole/tree-climbing, handstand, heavy King Bob-omb carry/throw & Bob-omb carry/throw
+            // natively for BOTH the local player AND remote friends in multiplayer!
             if (player.isLocalPlayer() && !isInventoryPreview && Retro64Bridge.hasMarioAnimOverride()) {
-                Object animInfo = mCharAnimInfoField.get(mChar);
-                if (animInfo != null) {
-                    animInfoIdField.setShort(animInfo, Retro64Bridge.getOverrideAnimId());
-                    animInfoFrameField.setShort(animInfo, Retro64Bridge.getOverrideAnimFrame());
-                    animInfoYTransField.setShort(animInfo, (short) 189);
-                    mCharAnimXRotField.setShort(mChar, (short) 0);
-                    mCharAnimYRotField.setShort(mChar, Retro64Bridge.getOverrideAnimYawShort());
-                    mCharAnimZRotField.setShort(mChar, (short) 0);
-                    mCharAnimUpdateMethod.invoke(mChar);
+                applyNativeAnimOverride(mChar, Retro64Bridge.getOverrideAnimId(), Retro64Bridge.getOverrideAnimFrame(), Retro64Bridge.getOverrideAnimYawShort());
+            } else if (!player.isLocalPlayer()) {
+                RemoteAnimOverride rem = REMOTE_ANIM_OVERRIDES.get(player.getId());
+                if (rem != null) {
+                    if (System.currentTimeMillis() - rem.lastUpdateMs() > 900L) {
+                        REMOTE_ANIM_OVERRIDES.remove(player.getId());
+                    } else {
+                        applyNativeAnimOverride(mChar, rem.animId(), rem.animFrame(), rem.animYaw());
+                    }
                 }
             }
             float[] verts = (float[]) mCharGetVertices.invoke(mChar);
@@ -283,6 +300,22 @@ public final class Sm64MarioRendererFix {
             poseStack.popPose();
             // Cancel RenderPlayerEvent.Pre so neither vanilla Steve nor Retro64's buggy unbound-texture renderer runs!
             event.setCanceled(true);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void applyNativeAnimOverride(Object mChar, short animId, short animFrame, short animYaw) {
+        try {
+            Object animInfo = mCharAnimInfoField.get(mChar);
+            if (animInfo != null) {
+                animInfoIdField.setShort(animInfo, animId);
+                animInfoFrameField.setShort(animInfo, animFrame);
+                animInfoYTransField.setShort(animInfo, (short) 189);
+                mCharAnimXRotField.setShort(mChar, (short) 0);
+                mCharAnimYRotField.setShort(mChar, animYaw);
+                mCharAnimZRotField.setShort(mChar, (short) 0);
+                mCharAnimUpdateMethod.invoke(mChar);
+            }
         } catch (Throwable ignored) {
         }
     }

@@ -267,7 +267,7 @@ public class KoopaQuickEntity extends PathfinderMob {
     private void broadcastCourseMsg(Component msg) {
         if (!(this.level() instanceof ServerLevel sl)) return;
         for (ServerPlayer sp : sl.players()) {
-            if (Sm64Dimension.detectZone(sp.getZ()) == Sm64Dimension.Zone.BOBOMB) {
+            if (Sm64Dimension.detectZone(sp.getX(), sp.getZ()) == Sm64Dimension.Zone.BOBOMB) {
                 sp.sendSystemMessage(msg);
             }
         }
@@ -276,7 +276,7 @@ public class KoopaQuickEntity extends PathfinderMob {
     private void broadcastActionBar(Component msg) {
         if (!(this.level() instanceof ServerLevel sl)) return;
         for (ServerPlayer sp : sl.players()) {
-            if (Sm64Dimension.detectZone(sp.getZ()) == Sm64Dimension.Zone.BOBOMB) {
+            if (Sm64Dimension.detectZone(sp.getX(), sp.getZ()) == Sm64Dimension.Zone.BOBOMB) {
                 sp.displayClientMessage(msg, true);
             }
         }

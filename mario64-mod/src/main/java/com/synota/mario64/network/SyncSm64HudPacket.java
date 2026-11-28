@@ -14,8 +14,12 @@ public record SyncSm64HudPacket(
         Set<String> stars,
         int coins,
         int redCoins,
+        int bestCourseCoins,
+        String stageId,
         String zoneName,
-        boolean inCourseOne
+        boolean inCourse,
+        boolean wingCapUnlocked,
+        boolean cannonsUnlocked
 ) {
     public static void encode(SyncSm64HudPacket msg, FriendlyByteBuf buf) {
         buf.writeVarInt(msg.stars.size());
@@ -24,8 +28,12 @@ public record SyncSm64HudPacket(
         }
         buf.writeVarInt(msg.coins);
         buf.writeVarInt(msg.redCoins);
+        buf.writeVarInt(msg.bestCourseCoins);
+        buf.writeUtf(msg.stageId, 32);
         buf.writeUtf(msg.zoneName, 64);
-        buf.writeBoolean(msg.inCourseOne);
+        buf.writeBoolean(msg.inCourse);
+        buf.writeBoolean(msg.wingCapUnlocked);
+        buf.writeBoolean(msg.cannonsUnlocked);
     }
 
     public static SyncSm64HudPacket decode(FriendlyByteBuf buf) {
@@ -36,9 +44,13 @@ public record SyncSm64HudPacket(
         }
         int coins = buf.readVarInt();
         int redCoins = buf.readVarInt();
+        int bestCourseCoins = buf.readVarInt();
+        String stageId = buf.readUtf(32);
         String zoneName = buf.readUtf(64);
-        boolean inCourseOne = buf.readBoolean();
-        return new SyncSm64HudPacket(stars, coins, redCoins, zoneName, inCourseOne);
+        boolean inCourse = buf.readBoolean();
+        boolean wingCapUnlocked = buf.readBoolean();
+        boolean cannonsUnlocked = buf.readBoolean();
+        return new SyncSm64HudPacket(stars, coins, redCoins, bestCourseCoins, stageId, zoneName, inCourse, wingCapUnlocked, cannonsUnlocked);
     }
 
     public static void handle(SyncSm64HudPacket msg, Supplier<NetworkEvent.Context> ctxSupplier) {

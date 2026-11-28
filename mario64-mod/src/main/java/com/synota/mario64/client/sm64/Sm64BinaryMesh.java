@@ -8,6 +8,7 @@ import java.io.DataInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.zip.GZIPInputStream;
 
@@ -57,7 +58,13 @@ public final class Sm64BinaryMesh {
 
     public record WaterBox(int x1, int z1, int x2, int z2, int y) {}
 
-    private static final Map<String, Sm64BinaryMesh> LEVEL_CACHE = new HashMap<>();
+    private static final int MAX_CACHED_LEVEL_MESHES = 4;
+    private static final Map<String, Sm64BinaryMesh> LEVEL_CACHE = new LinkedHashMap<>(8, 0.75f, true) {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<String, Sm64BinaryMesh> eldest) {
+            return size() > MAX_CACHED_LEVEL_MESHES;
+        }
+    };
     private static final Map<String, Sm64BinaryMesh> ACTOR_CACHE = new HashMap<>();
 
     public final TexDesc[] textures;

@@ -29,6 +29,426 @@
       255
     ]
   },
+  "paintings": {
+    "bob": {
+      "bottom": {
+        "symbol": "inside_castle_seg7_texture_0700B800",
+        "png": "levels/castle_inside/18.rgba16.png",
+        "mio0_off": 3760960,
+        "inner_off": 47104,
+        "w": 64,
+        "h": 32,
+        "fmt_id": 0,
+        "fallback": [
+          210,
+          210,
+          210,
+          255
+        ]
+      },
+      "top": {
+        "symbol": "inside_castle_seg7_texture_0700A800",
+        "png": "levels/castle_inside/17.rgba16.png",
+        "mio0_off": 3760960,
+        "inner_off": 43008,
+        "w": 64,
+        "h": 32,
+        "fmt_id": 0,
+        "fallback": [
+          210,
+          210,
+          210,
+          255
+        ]
+      }
+    },
+    "ccm": {
+      "bottom": {
+        "symbol": "inside_castle_seg7_texture_0700D800",
+        "png": "levels/castle_inside/20.rgba16.png",
+        "mio0_off": 3760960,
+        "inner_off": 55296,
+        "w": 64,
+        "h": 32,
+        "fmt_id": 0,
+        "fallback": [
+          210,
+          210,
+          210,
+          255
+        ]
+      },
+      "top": {
+        "symbol": "inside_castle_seg7_texture_0700C800",
+        "png": "levels/castle_inside/19.rgba16.png",
+        "mio0_off": 3760960,
+        "inner_off": 51200,
+        "w": 64,
+        "h": 32,
+        "fmt_id": 0,
+        "fallback": [
+          210,
+          210,
+          210,
+          255
+        ]
+      }
+    },
+    "wf": {
+      "bottom": {
+        "symbol": "inside_castle_seg7_texture_0700F800",
+        "png": "levels/castle_inside/22.rgba16.png",
+        "mio0_off": 3760960,
+        "inner_off": 63488,
+        "w": 64,
+        "h": 32,
+        "fmt_id": 0,
+        "fallback": [
+          210,
+          210,
+          210,
+          255
+        ]
+      },
+      "top": {
+        "symbol": "inside_castle_seg7_texture_0700E800",
+        "png": "levels/castle_inside/21.rgba16.png",
+        "mio0_off": 3760960,
+        "inner_off": 59392,
+        "w": 64,
+        "h": 32,
+        "fmt_id": 0,
+        "fallback": [
+          210,
+          210,
+          210,
+          255
+        ]
+      }
+    },
+    "jrb": {
+      "bottom": {
+        "symbol": "inside_castle_seg7_texture_07011800",
+        "png": "levels/castle_inside/24_us.rgba16.png",
+        "mio0_off": 3760960,
+        "inner_off": 71680,
+        "w": 64,
+        "h": 32,
+        "fmt_id": 0,
+        "fallback": [
+          210,
+          210,
+          210,
+          255
+        ]
+      },
+      "top": {
+        "symbol": "inside_castle_seg7_texture_07010800",
+        "png": "levels/castle_inside/23_us.rgba16.png",
+        "mio0_off": 3760960,
+        "inner_off": 67584,
+        "w": 64,
+        "h": 32,
+        "fmt_id": 0,
+        "fallback": [
+          210,
+          210,
+          210,
+          255
+        ]
+      }
+    },
+    "lll": {
+      "bottom": {
+        "symbol": "inside_castle_seg7_texture_07012800",
+        "png": "levels/castle_inside/25.rgba16.png",
+        "mio0_off": 3760960,
+        "inner_off": 75776,
+        "w": 64,
+        "h": 32,
+        "fmt_id": 0,
+        "fallback": [
+          210,
+          210,
+          210,
+          255
+        ]
+      },
+      "top": {
+        "symbol": "inside_castle_seg7_texture_07013800",
+        "png": "levels/castle_inside/26.rgba16.png",
+        "mio0_off": 3760960,
+        "inner_off": 79872,
+        "w": 64,
+        "h": 32,
+        "fmt_id": 0,
+        "fallback": [
+          210,
+          210,
+          210,
+          255
+        ]
+      }
+    },
+    "ssl": {
+      "bottom": {
+        "symbol": "inside_castle_seg7_texture_07015800",
+        "png": "levels/castle_inside/28.rgba16.png",
+        "mio0_off": 3760960,
+        "inner_off": 88064,
+        "w": 64,
+        "h": 32,
+        "fmt_id": 0,
+        "fallback": [
+          210,
+          210,
+          210,
+          255
+        ]
+      },
+      "top": {
+        "symbol": "inside_castle_seg7_texture_07014800",
+        "png": "levels/castle_inside/27.rgba16.png",
+        "mio0_off": 3760960,
+        "inner_off": 83968,
+        "w": 64,
+        "h": 32,
+        "fmt_id": 0,
+        "fallback": [
+          210,
+          210,
+          210,
+          255
+        ]
+      }
+    },
+    "hmc": {
+      "single": {
+        "symbol": "inside_castle_seg7_texture_07016800",
+        "png": "levels/castle_inside/29.rgba16.png",
+        "mio0_off": 3760960,
+        "inner_off": 92160,
+        "w": 32,
+        "h": 32,
+        "fmt_id": 0,
+        "fallback": [
+          210,
+          210,
+          210,
+          255
+        ]
+      }
+    },
+    "ddd": {
+      "single": {
+        "symbol": "inside_castle_seg7_texture_07017000",
+        "png": "levels/castle_inside/30.rgba16.png",
+        "mio0_off": 3760960,
+        "inner_off": 94208,
+        "w": 32,
+        "h": 32,
+        "fmt_id": 0,
+        "fallback": [
+          210,
+          210,
+          210,
+          255
+        ]
+      }
+    },
+    "wdw": {
+      "bottom": {
+        "symbol": "inside_castle_seg7_texture_07018800",
+        "png": "levels/castle_inside/32.rgba16.png",
+        "mio0_off": 3760960,
+        "inner_off": 100352,
+        "w": 64,
+        "h": 32,
+        "fmt_id": 0,
+        "fallback": [
+          210,
+          210,
+          210,
+          255
+        ]
+      },
+      "top": {
+        "symbol": "inside_castle_seg7_texture_07017800",
+        "png": "levels/castle_inside/31.rgba16.png",
+        "mio0_off": 3760960,
+        "inner_off": 96256,
+        "w": 64,
+        "h": 32,
+        "fmt_id": 0,
+        "fallback": [
+          210,
+          210,
+          210,
+          255
+        ]
+      }
+    },
+    "thi_tiny": {
+      "bottom": {
+        "symbol": "inside_castle_seg7_texture_0701A800",
+        "png": "levels/castle_inside/34.rgba16.png",
+        "mio0_off": 3760960,
+        "inner_off": 108544,
+        "w": 64,
+        "h": 32,
+        "fmt_id": 0,
+        "fallback": [
+          210,
+          210,
+          210,
+          255
+        ]
+      },
+      "top": {
+        "symbol": "inside_castle_seg7_texture_07019800",
+        "png": "levels/castle_inside/33.rgba16.png",
+        "mio0_off": 3760960,
+        "inner_off": 104448,
+        "w": 64,
+        "h": 32,
+        "fmt_id": 0,
+        "fallback": [
+          210,
+          210,
+          210,
+          255
+        ]
+      }
+    },
+    "ttm": {
+      "bottom": {
+        "symbol": "inside_castle_seg7_texture_0701C800",
+        "png": "levels/castle_inside/36.rgba16.png",
+        "mio0_off": 3760960,
+        "inner_off": 116736,
+        "w": 64,
+        "h": 32,
+        "fmt_id": 0,
+        "fallback": [
+          210,
+          210,
+          210,
+          255
+        ]
+      },
+      "top": {
+        "symbol": "inside_castle_seg7_texture_0701B800",
+        "png": "levels/castle_inside/35.rgba16.png",
+        "mio0_off": 3760960,
+        "inner_off": 112640,
+        "w": 64,
+        "h": 32,
+        "fmt_id": 0,
+        "fallback": [
+          210,
+          210,
+          210,
+          255
+        ]
+      }
+    },
+    "ttc": {
+      "bottom": {
+        "symbol": "inside_castle_seg7_texture_0701E800",
+        "png": "levels/castle_inside/38.rgba16.png",
+        "mio0_off": 3760960,
+        "inner_off": 124928,
+        "w": 64,
+        "h": 32,
+        "fmt_id": 0,
+        "fallback": [
+          210,
+          210,
+          210,
+          255
+        ]
+      },
+      "top": {
+        "symbol": "inside_castle_seg7_texture_0701D800",
+        "png": "levels/castle_inside/37.rgba16.png",
+        "mio0_off": 3760960,
+        "inner_off": 120832,
+        "w": 64,
+        "h": 32,
+        "fmt_id": 0,
+        "fallback": [
+          210,
+          210,
+          210,
+          255
+        ]
+      }
+    },
+    "sl": {
+      "bottom": {
+        "symbol": "inside_castle_seg7_texture_07020800",
+        "png": "levels/castle_inside/40.rgba16.png",
+        "mio0_off": 3760960,
+        "inner_off": 133120,
+        "w": 64,
+        "h": 32,
+        "fmt_id": 0,
+        "fallback": [
+          210,
+          210,
+          210,
+          255
+        ]
+      },
+      "top": {
+        "symbol": "inside_castle_seg7_texture_0701F800",
+        "png": "levels/castle_inside/39.rgba16.png",
+        "mio0_off": 3760960,
+        "inner_off": 129024,
+        "w": 64,
+        "h": 32,
+        "fmt_id": 0,
+        "fallback": [
+          210,
+          210,
+          210,
+          255
+        ]
+      }
+    },
+    "thi_huge": {
+      "bottom": {
+        "symbol": "inside_castle_seg7_texture_0701A800",
+        "png": "levels/castle_inside/34.rgba16.png",
+        "mio0_off": 3760960,
+        "inner_off": 108544,
+        "w": 64,
+        "h": 32,
+        "fmt_id": 0,
+        "fallback": [
+          210,
+          210,
+          210,
+          255
+        ]
+      },
+      "top": {
+        "symbol": "inside_castle_seg7_texture_07019800",
+        "png": "levels/castle_inside/33.rgba16.png",
+        "mio0_off": 3760960,
+        "inner_off": 104448,
+        "w": 64,
+        "h": 32,
+        "fmt_id": 0,
+        "fallback": [
+          210,
+          210,
+          210,
+          255
+        ]
+      }
+    }
+  },
   "castle_stained_glass": {
     "symbol": "castle_grounds_seg7_texture_07001000",
     "png": "levels/castle_grounds/1.rgba16.png",
@@ -97,6 +517,78 @@
     "tile_h": 32,
     "cols": 8,
     "rows": 8
+  },
+  "skyboxes": {
+    "bbh": {
+      "mio0_off": 3125680,
+      "tile_w": 32,
+      "tile_h": 32,
+      "cols": 8,
+      "rows": 8
+    },
+    "bidw": {
+      "mio0_off": 3153104,
+      "tile_w": 32,
+      "tile_h": 32,
+      "cols": 8,
+      "rows": 8
+    },
+    "bitfs": {
+      "mio0_off": 2949184,
+      "tile_w": 32,
+      "tile_h": 32,
+      "cols": 8,
+      "rows": 8
+    },
+    "bits": {
+      "mio0_off": 3198656,
+      "tile_w": 32,
+      "tile_h": 32,
+      "cols": 8,
+      "rows": 8
+    },
+    "ccm": {
+      "mio0_off": 2854672,
+      "tile_w": 32,
+      "tile_h": 32,
+      "cols": 8,
+      "rows": 8
+    },
+    "cloud_floor": {
+      "mio0_off": 3045504,
+      "tile_w": 32,
+      "tile_h": 32,
+      "cols": 8,
+      "rows": 8
+    },
+    "clouds": {
+      "mio0_off": 2913232,
+      "tile_w": 32,
+      "tile_h": 32,
+      "cols": 8,
+      "rows": 8
+    },
+    "ssl": {
+      "mio0_off": 3085536,
+      "tile_w": 32,
+      "tile_h": 32,
+      "cols": 8,
+      "rows": 8
+    },
+    "water": {
+      "mio0_off": 2803376,
+      "tile_w": 32,
+      "tile_h": 32,
+      "cols": 8,
+      "rows": 8
+    },
+    "wdw": {
+      "mio0_off": 2974960,
+      "tile_w": 32,
+      "tile_h": 32,
+      "cols": 8,
+      "rows": 8
+    }
   },
   "hud_segment2": {
     "mio0_off": 1083968,

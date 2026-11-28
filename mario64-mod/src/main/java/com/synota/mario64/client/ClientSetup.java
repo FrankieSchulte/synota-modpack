@@ -13,6 +13,7 @@ import com.synota.mario64.client.render.BlueFishRenderer;
 import com.synota.mario64.client.render.BobOmbBuddyRenderer;
 import com.synota.mario64.client.render.BobOmbRenderer;
 import com.synota.mario64.client.render.BowlingBallRenderer;
+import com.synota.mario64.client.render.CapSwitchRenderer;
 import com.synota.mario64.client.render.ChainChompGateRenderer;
 import com.synota.mario64.client.render.ChainChompRenderer;
 import com.synota.mario64.client.render.CheckerboardPlatformRenderer;
@@ -27,6 +28,9 @@ import com.synota.mario64.client.render.PowerStarRenderer;
 import com.synota.mario64.client.render.SeesawPlatformRenderer;
 import com.synota.mario64.client.render.SkyCoinRingRenderer;
 import com.synota.mario64.client.render.Sm64DoorRenderer;
+import com.synota.mario64.client.render.ToadRenderer;
+import com.synota.mario64.client.render.WaterBombRenderer;
+import com.synota.mario64.client.render.WoodenPostRenderer;
 import com.synota.mario64.registry.ModBlocks;
 import com.synota.mario64.registry.ModEntities;
 import com.synota.mario64.registry.ModFluids;
@@ -78,6 +82,10 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.BOWLING_BALL.get(), BowlingBallRenderer::new);
         event.registerEntityRenderer(ModEntities.BOBOMB_BUDDY.get(), BobOmbBuddyRenderer::new);
         event.registerEntityRenderer(ModEntities.SKY_COIN_RING.get(), SkyCoinRingRenderer::new);
+        event.registerEntityRenderer(ModEntities.TOAD.get(), ToadRenderer::new);
+        event.registerEntityRenderer(ModEntities.CAP_SWITCH.get(), CapSwitchRenderer::new);
+        event.registerEntityRenderer(ModEntities.WOODEN_POST.get(), WoodenPostRenderer::new);
+        event.registerEntityRenderer(ModEntities.WATER_BOMB.get(), WaterBombRenderer::new);
 
         event.registerBlockEntityRenderer(ModBlocks.PAINTING_PORTAL_BE.get(), PaintingPortalRenderer::new);
     }

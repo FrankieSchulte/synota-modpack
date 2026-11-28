@@ -66,7 +66,64 @@ public final class Sm64Warper {
     }
 
     public static boolean warpToZone(ServerPlayer player, Sm64Dimension.Zone zone, byte transitionType) {
-        return warpToCoords(player, zone.spawnPos, zone.spawnYaw, 0.0f, transitionType, zone.displayName);
+        Sm64StageRegistry.StageDef stage = Sm64StageRegistry.byMeshId(zone.meshId);
+        return warpToStage(player, stage, transitionType);
+    }
+
+    public static boolean warpToStage(ServerPlayer player, Sm64StageRegistry.StageDef stage, byte transitionType) {
+        boolean ok = warpToCoords(player, stage.spawnPos(), stage.spawnYaw(), 0.0f, transitionType, stage.displayName(), stage);
+        if (ok && "totwc".equals(stage.id())) {
+            // Tower of the Wing Cap spawns Mario mid-air soaring with Wing Cap!
+            Sm64Network.sendToPlayer(player, new Sm64ActSelectPacket(Sm64ActSelectPacket.S2C_ACTIVATE_WING_CAP, 0, "totwc"));
+        }
+        return ok;
+    }
+
+    /** Enters a main course for a specific Act (1..6): resets live run coins to 0, applies Act spawns & warps! */
+    public static boolean enterCourseAct(ServerPlayer player, String courseId, int actIndex) {
+        MinecraftServer server = player.getServer();
+        if (server == null) {
+            return false;
+        }
+        ServerLevel mkLevel = server.getLevel(Sm64Dimension.MUSHROOM_KINGDOM);
+        if (mkLevel == null) {
+            return false;
+        }
+        Sm64StageRegistry.StageDef stage = Sm64StageRegistry.byId(courseId);
+        Sm64SavedData data = Sm64SavedData.get(mkLevel);
+        data.resetRunCoins(player.getUUID());
+        int prevAct = data.getActiveCourseAct(stage.id());
+        data.setActiveCourseAct(stage.id(), actIndex);
+        Sm64StructurePlacer.ensureStagePlaced(mkLevel, stage);
+        // If nobody is currently inside this course (or Act changed while course is empty), refresh course entities for the selected Act!
+        boolean othersInStage = false;
+        for (ServerPlayer other : mkLevel.players()) {
+            if (other.getId() != player.getId() && Sm64StageRegistry.detectStage(other.position()).id().equals(stage.id())) {
+                othersInStage = true;
+                break;
+            }
+        }
+        if (!othersInStage || prevAct != actIndex) {
+            Sm64StructurePlacer.resetStage(mkLevel, stage);
+        }
+        return warpToStage(player, stage, Sm64TransitionPacket.PAINTING_SPLASH);
+    }
+
+    /** Exits any main or secret course cleanly back to its exact Grand Lobby return spot (resets live run coins!). */
+    public static boolean exitCurrentCourse(ServerPlayer player, boolean victoryStar) {
+        if (!(player.level() instanceof ServerLevel sl)) {
+            return false;
+        }
+        Sm64StageRegistry.StageDef cur = Sm64StageRegistry.detectStage(player.position());
+        Sm64SavedData.get(sl).resetRunCoins(player.getUUID());
+        if (cur.isMainCourse()) {
+            return warpToLobbyPaintingExit(player, victoryStar);
+        }
+        // Secret courses (e.g., Tower of the Wing Cap) return cleanly onto Peach's Castle Lobby Sun Carpet!
+        return warpToCoords(
+                player, cur.exitReturnPos(), cur.exitReturnYaw(), 0.0f,
+                Sm64TransitionPacket.PIPE_CIRCLE, Sm64StageRegistry.LOBBY.displayName(), Sm64StageRegistry.LOBBY
+        );
     }
 
     public static boolean warpToCourtyardFrontSteps(ServerPlayer player) {
@@ -174,6 +231,18 @@ public final class Sm64Warper {
             byte transitionType,
             String subtitle
     ) {
+        return warpToCoords(player, dest, yaw, pitch, transitionType, subtitle, Sm64StageRegistry.detectStage(dest));
+    }
+
+    private static boolean warpToCoords(
+            ServerPlayer player,
+            Vec3 dest,
+            float yaw,
+            float pitch,
+            byte transitionType,
+            String subtitle,
+            Sm64StageRegistry.StageDef targetStage
+    ) {
         MinecraftServer server = player.getServer();
         if (server == null) {
             return false;
@@ -185,7 +254,7 @@ public final class Sm64Warper {
         }
 
         saveReturnLocationIfOutside(player);
-        Sm64StructurePlacer.ensurePlaced(mkLevel);
+        Sm64StructurePlacer.ensureStagePlaced(mkLevel, targetStage);
         markWarped(player);
 
         // Send screen wipe + exact destination coords so Retro64 preloads collision & teleports cleanly!
@@ -255,14 +324,20 @@ public final class Sm64Warper {
         Sm64SavedData data = Sm64SavedData.get(mkLevel);
         Set<String> stars = data.getPlayerStars(player.getUUID());
         int coins = data.getCoins(player.getUUID());
-        int red = data.getRedCoinCount(player.getUUID());
-        Sm64Dimension.Zone zone = Sm64Dimension.detectZone(player.getZ());
+        Sm64StageRegistry.StageDef stage = Sm64StageRegistry.detectStage(player.position());
+        String courseKey = stage.isCourse() ? stage.id() : "bob";
+        int red = data.getCourseRedCoinCount(courseKey);
+        int bestCoins = data.getCourseBestCoins(courseKey);
         Sm64Network.sendToPlayer(player, new SyncSm64HudPacket(
                 stars,
                 coins,
                 red,
-                zone.displayName,
-                zone == Sm64Dimension.Zone.BOBOMB
+                bestCoins,
+                stage.id(),
+                stage.displayName(),
+                stage.isCourse(),
+                data.isWingCapUnlocked(),
+                data.areCourseCannonsUnlocked(courseKey)
         ));
     }
 

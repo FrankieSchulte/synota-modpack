@@ -154,8 +154,9 @@ public class PaintingPortalRenderer implements BlockEntityRenderer<PaintingPorta
         }
 
         ResourceLocation tex = TEX_CASTLE;
-        if (isBobomb) {
-            ResourceLocation romTex = Sm64RomTextureLoader.getBobombPaintingTexture();
+        String pKey = be.getPaintingKey();
+        if (!pKey.isEmpty()) {
+            ResourceLocation romTex = Sm64RomTextureLoader.getPaintingTexture(pKey);
             tex = (romTex != null) ? romTex : TEX_BOBOMB;
         }
         VertexConsumer vc = bufferSource.getBuffer(RenderType.entityTranslucent(tex));

@@ -1,5 +1,6 @@
 package com.synota.mario64.entity;
 
+import com.synota.mario64.dimension.Sm64ServerCollision;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -108,6 +109,12 @@ public class BobOmbBuddyEntity extends Entity {
     @Override
     public void tick() {
         super.tick();
+        if (!this.level().isClientSide && this.tickCount == 1) {
+            double fy = Sm64ServerCollision.sampleFloorY(this.getX(), this.getY(), this.getZ());
+            if (!Double.isNaN(fy)) {
+                this.setPos(this.getX(), fy, this.getZ());
+            }
+        }
         Player nearest = this.level().getNearestPlayer(this, 10.0);
         if (nearest != null) {
             double dx = nearest.getX() - this.getX();

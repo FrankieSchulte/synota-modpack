@@ -2,6 +2,7 @@ package com.synota.mario64.client.sm64;
 
 import com.synota.mario64.Mario64Mod;
 import com.synota.mario64.dimension.Sm64Dimension;
+import com.synota.mario64.dimension.Sm64StageRegistry;
 import com.synota.mario64.entity.BlueCoinSwitchEntity;
 import com.synota.mario64.entity.ChainChompEntity;
 import com.synota.mario64.entity.KingBobOmbEntity;
@@ -219,11 +220,28 @@ public final class Sm64CameraController {
             return;
         }
 
+        // Authentic 1996 SM64 First-Person Cannon Aiming Camera when sitting inside a Launch Cannon!
+        if (mc.player.getVehicle() instanceof LaunchCannonEntity cannon) {
+            double cx = Mth.lerp(partialTick, cannon.xo, cannon.getX());
+            double cy = Mth.lerp(partialTick, cannon.yo, cannon.getY()) + 1.25;
+            double cz = Mth.lerp(partialTick, cannon.zo, cannon.getZ());
+            float aimYaw = mc.player.getViewYRot(partialTick);
+            float aimPitch = Mth.clamp(mc.player.getViewXRot(partialTick), -78.0f, -6.0f);
+            event.setYaw(aimYaw);
+            event.setPitch(aimPitch);
+            event.setRoll(0.0f);
+            try {
+                setPositionMethod.invoke(camera, cx, cy, cz);
+            } catch (Throwable ignored) {
+            }
+            return;
+        }
+
         if (!camera.isDetached()) {
             return;
         }
         Entity entity = camera.getEntity();
-        if (entity == null || entity.getVehicle() instanceof LaunchCannonEntity || entity.isSpectator()) {
+        if (entity == null || entity.isSpectator()) {
             return;
         }
 
@@ -249,8 +267,8 @@ public final class Sm64CameraController {
         double dirZ = -look.z();
 
         double maxDist = currentZoomDist;
-        Sm64Dimension.Zone zone = Sm64Dimension.detectZone(pivotZ);
-        Sm64BinaryMesh levelMesh = Sm64BinaryMesh.getLevelMesh(zone.meshId);
+        Sm64StageRegistry.StageDef stage = Sm64StageRegistry.detectStage(pivotX, pivotZ);
+        Sm64BinaryMesh levelMesh = Sm64BinaryMesh.getLevelMesh(stage.meshId());
 
         // Large solid SM64 entities along camera boom so Lakitu never clips inside bosses/cannons/switches!
         Vec3 fullEnd = new Vec3(pivotX + dirX * maxDist, pivotY + dirY * maxDist, pivotZ + dirZ * maxDist);
@@ -287,7 +305,7 @@ public final class Sm64CameraController {
 
             // 2. Exact 1:1 1996 SM64 collision.inc.c triangles!
             if (levelMesh != null && levelMesh.colTris.length > 0) {
-                double meshHit = raycastSm64Mesh(levelMesh, zone.origin, start.x, start.y, start.z, dirX, dirY, dirZ, maxDist);
+                double meshHit = raycastSm64Mesh(levelMesh, stage.origin(), start.x, start.y, start.z, dirX, dirY, dirZ, maxDist);
                 if (meshHit < maxDist) {
                     maxDist = meshHit;
                 }

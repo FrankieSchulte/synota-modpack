@@ -37,11 +37,12 @@ from nbt_util import StructureBuilder
 
 SCALE_FACTOR = 110.0  # Exact Retro64 LibSM64.SCALE_FACTOR (110 SM64 units = 1 Minecraft block)
 
-# World origins in mario64_dimension:mushroom_kingdom for the 3 authentic SM64 levels
+# World origins in mario64_dimension:mushroom_kingdom (2D 512x512 stage grid + legacy 3-zone coordinates!)
 ZONE_ORIGINS: Dict[str, Tuple[int, int, int]] = {
     "castle_grounds": (0, 80, 0),
     "castle_inside": (0, 80, 300),
     "bob": (0, 80, 650),
+    "totwc": (512, 80, 0),
 }
 
 # Pixel format IDs matching Java Sm64RomTextureLoader
@@ -122,7 +123,7 @@ def build_texture_symbol_map(assets_json: Dict[str, Any]) -> Dict[str, Dict[str,
     sym_to_png: Dict[str, str] = {}
     scan_files: List[Path] = []
     scan_files.extend((SM64_ROOT / "bin").glob("*.c"))
-    for lvl in ("castle_grounds", "castle_inside", "bob"):
+    for lvl in ("castle_grounds", "castle_inside", "bob", "totwc"):
         for fname in ("texture.inc.c", "painting.inc.c"):
             p = SM64_ROOT / "levels" / lvl / fname
             if p.is_file():
@@ -130,7 +131,7 @@ def build_texture_symbol_map(assets_json: Dict[str, Any]) -> Dict[str, Dict[str,
         scan_files.extend((SM64_ROOT / "levels" / lvl).rglob("model.inc.c"))
     for actor in ("star", "coin", "goomba", "bobomb", "chain_chomp", "king_bobomb",
                   "koopa", "koopa_flag", "checkerboard_platform", "poundable_pole", "blue_fish",
-                  "peach", "lakitu_cameraman",
+                  "peach", "lakitu_cameraman", "toad", "capswitch", "cannon_lid", "water_bubble",
                   "cannon_barrel", "cannon_base", "exclamation_box", "warp_pipe", "tree", "door",
                   "wooden_signpost", "blue_coin_switch", "power_meter"):
         p = SM64_ROOT / "actors" / actor / "model.inc.c"
@@ -1121,9 +1122,14 @@ def compile_level(
         default_terrain=default_terrain,
     )
 
-    # Collect exact 1996 dynamic billboard bubbly trees & readable wooden signposts!
+    # Collect exact 1996 dynamic billboard bubbly trees, signposts, macro coins, wooden posts & water bomb spawners!
     tree_positions: List[List[float]] = []
     signposts: List[Dict[str, Any]] = []
+    macro_coins: List[List[float]] = []
+    macro_red_coins: List[List[float]] = []
+    wooden_posts: List[List[float]] = []
+    water_bomb_spawners: List[List[float]] = []
+
     for preset, tx, ty, tz in specials:
         if "tree" in preset:
             tree_positions.append([round(tx / SCALE_FACTOR, 3), round(ty / SCALE_FACTOR, 3), round(tz / SCALE_FACTOR, 3)])
@@ -1141,10 +1147,7 @@ def compile_level(
             sx, sy, sz = eval_int_expr(m.group(2)), eval_int_expr(m.group(3)), eval_int_expr(m.group(4))
             # Snap every signpost down onto exact N64 floor geometry (just like bhvMessagePanel / obj_move_to_floor!)
             floor_y = sample_floor_y_sm64(col_tris, float(sx), float(sz), float(sy), max_diff=1800.0)
-            if floor_y is not None:
-                sy_ground = floor_y
-            else:
-                sy_ground = float(sy)
+            sy_ground = floor_y if floor_y is not None else float(sy)
             did = m.group(5).strip()
             signposts.append({
                 "x": round(sx / SCALE_FACTOR, 3),
@@ -1154,6 +1157,48 @@ def compile_level(
                 "dialogId": did,
                 "lines": dialogs.get(did, ["Welcome to the Mushroom Kingdom!"]),
             })
+
+        # Parse ALL exact 1996 macro coin formations (single, horizontal lines of 5, horizontal rings of 8, red coins)
+        # + spin-around 5-coin wooden posts + falling water bomb spawners!
+        for m in re.finditer(r"MACRO_OBJECT(?:_WITH_BHV_PARAM)?\s*\(\s*(\w+)\s*,\s*([^,]+),\s*([^,]+),\s*([^,]+),\s*([^,)]+)", mtxt):
+            preset = m.group(1).strip()
+            myaw = eval_int_expr(m.group(2))
+            mx, my, mz = float(eval_int_expr(m.group(3))), float(eval_int_expr(m.group(4))), float(eval_int_expr(m.group(5)))
+            if preset in ("macro_yellow_coin_1", "macro_yellow_coin_2"):
+                macro_coins.append([round(mx / SCALE_FACTOR, 3), round((my + 55.0) / SCALE_FACTOR, 3), round(mz / SCALE_FACTOR, 3)])
+            elif preset == "macro_coin_line_horizontal":
+                rad = math.radians(myaw)
+                for k in range(5):
+                    off = (k - 2) * 160.0
+                    cx = mx + math.sin(rad) * off
+                    cz = mz + math.cos(rad) * off
+                    fy = sample_floor_y_sm64(col_tris, cx, cz, my, max_diff=600.0)
+                    cy = (fy if fy is not None else my) + 60.0
+                    macro_coins.append([round(cx / SCALE_FACTOR, 3), round(cy / SCALE_FACTOR, 3), round(cz / SCALE_FACTOR, 3)])
+            elif preset == "macro_coin_ring_horizontal":
+                for k in range(8):
+                    ang = (math.pi * 2.0 * k) / 8.0
+                    cx = mx + math.cos(ang) * 300.0
+                    cz = mz + math.sin(ang) * 300.0
+                    fy = sample_floor_y_sm64(col_tris, cx, cz, my, max_diff=600.0)
+                    cy = (fy if fy is not None else my) + 60.0
+                    macro_coins.append([round(cx / SCALE_FACTOR, 3), round(cy / SCALE_FACTOR, 3), round(cz / SCALE_FACTOR, 3)])
+            elif preset == "macro_coin_ring_vertical_flying" and level_name == "totwc":
+                rad = math.radians(myaw)
+                for k in range(8):
+                    ang = (math.pi * 2.0 * k) / 8.0
+                    cx = mx + math.cos(rad) * math.cos(ang) * 300.0
+                    cy = my + math.sin(ang) * 300.0
+                    cz = mz - math.sin(rad) * math.cos(ang) * 300.0
+                    macro_coins.append([round(cx / SCALE_FACTOR, 3), round(cy / SCALE_FACTOR, 3), round(cz / SCALE_FACTOR, 3)])
+            elif preset == "macro_red_coin":
+                macro_red_coins.append([round(mx / SCALE_FACTOR, 3), round((my + 60.0) / SCALE_FACTOR, 3), round(mz / SCALE_FACTOR, 3)])
+            elif preset in ("macro_wooden_post_1", "macro_wooden_post_2", "macro_wooden_post_3", "macro_wooden_post_4", "macro_wooden_post_5"):
+                fy = sample_floor_y_sm64(col_tris, mx, mz, my, max_diff=800.0)
+                wy = fy if fy is not None else my
+                wooden_posts.append([round(mx / SCALE_FACTOR, 3), round(wy / SCALE_FACTOR, 3), round(mz / SCALE_FACTOR, 3)])
+            elif preset == "macro_water_bomb_spawner":
+                water_bomb_spawners.append([round(mx / SCALE_FACTOR, 3), round(my / SCALE_FACTOR, 3), round(mz / SCALE_FACTOR, 3)])
 
     # Collect exact 1996 SM64 doors (Courtyard front double doors + Lobby exit, 0/1/3/8-star & wooden doors)!
     doors: List[Dict[str, Any]] = []
@@ -1215,12 +1260,19 @@ def compile_level(
         sb.set_block(34, 112, 667, "mario64_dimension:exclamation_block[red=true,active=true]")
         sb.set_block(4, 83, 709, "mario64_dimension:exclamation_block[red=false,active=true]")
         sb.set_block(-61, 92, 630, "mario64_dimension:exclamation_block[red=false,active=true]")
+    elif level_name == "totwc":
+        # Exact 1996 Wing Cap ! Box on top of Tower of the Wing Cap (0, -1760, -600) -> MC (512, 64, -5)
+        sb.set_block(512, 64, -5, "mario64_dimension:exclamation_block[red=true,active=true]")
 
     level_objs = {
         "trees": tree_positions,
         "signposts": signposts,
         "doors": doors,
         "flags": flags,
+        "coins": macro_coins,
+        "red_coins": macro_red_coins,
+        "wooden_posts": wooden_posts,
+        "water_bomb_spawners": water_bomb_spawners,
     }
     return stats, sb, level_objs
 
@@ -1297,6 +1349,38 @@ def compile_actors(tex_map: Dict[str, Dict[str, Any]], surf_consts: Dict[str, in
     bb_batches: Dict[Tuple[Optional[str], int, int, int, bool], List[tuple]] = defaultdict(list)
     bb_ctx.execute_dl("bobomb_seg8_dl_08022D08", default_layer=LAYER_CUTOUT, offset_sm64=(0.0, 0.0, 0.0), scale=2.60, out_batches=bb_batches)
     summary["bowling_ball"] = write_sm64_binary(out_dir / "bowling_ball.sm64actor", bb_batches, tex_map, [], [])
+
+    # Compile authentic 1996 SM64 Cap Switches (Base + Red/Green/Blue switches with '!' decal & collision!)
+    cs_ctx = F3DContext(tex_map)
+    cs_ctx.parse_c_file(SM64_ROOT / "actors" / "capswitch" / "model.inc.c")
+    cs_col, _, _ = parse_collision_file(SM64_ROOT / "actors" / "capswitch" / "collision.inc.c", surf_consts, default_terrain=1)
+    cs_base_batches: Dict[Tuple[Optional[str], int, int, int, bool], List[tuple]] = defaultdict(list)
+    cs_ctx.execute_dl("cap_switch_base_seg5_dl_05003120", default_layer=LAYER_OPAQUE, offset_sm64=(0.0, 0.0, 0.0), scale=1.0, out_batches=cs_base_batches)
+    summary["cap_switch_base"] = write_sm64_binary(out_dir / "cap_switch_base.sm64actor", cs_base_batches, tex_map, cs_col, [])
+    for cname, cdl in (
+        ("cap_switch_red", "capswitch_seg5_dl_05003350"),
+        ("cap_switch_green", "capswitch_seg5_dl_05003370"),
+        ("cap_switch_blue", "capswitch_seg5_dl_05003390"),
+    ):
+        cb: Dict[Tuple[Optional[str], int, int, int, bool], List[tuple]] = defaultdict(list)
+        cs_ctx.execute_dl(cdl, default_layer=LAYER_OPAQUE, offset_sm64=(0.0, 0.0, 0.0), scale=1.0, out_batches=cb)
+        cs_ctx.execute_dl("cap_switch_exclamation_seg5_dl_05002E00", default_layer=LAYER_TRANSPARENT_DECAL, offset_sm64=(0.0, 0.0, 0.0), scale=1.0, out_batches=cb)
+        summary[cname] = write_sm64_binary(out_dir / f"{cname}.sm64actor", cb, tex_map, cs_col, [])
+
+    # Compile authentic 1996 SM64 Cannon Hatch Lid (cannon_lid_seg8_dl_080048E0 + collision!)
+    cl_ctx = F3DContext(tex_map)
+    cl_ctx.parse_c_file(SM64_ROOT / "actors" / "cannon_lid" / "model.inc.c")
+    cl_col, _, _ = parse_collision_file(SM64_ROOT / "actors" / "cannon_lid" / "collision.inc.c", surf_consts, default_terrain=1)
+    cl_batches: Dict[Tuple[Optional[str], int, int, int, bool], List[tuple]] = defaultdict(list)
+    cl_ctx.execute_dl("cannon_lid_seg8_dl_080048E0", default_layer=LAYER_OPAQUE, offset_sm64=(0.0, 0.0, 0.0), scale=1.0, out_batches=cl_batches)
+    summary["cannon_lid"] = write_sm64_binary(out_dir / "cannon_lid.sm64actor", cl_batches, tex_map, cl_col, [])
+
+    # Compile authentic 1996 SM64 Falling Water Bomb (water_bubble_seg5_dl_05011000!)
+    wb_ctx = F3DContext(tex_map)
+    wb_ctx.parse_c_file(SM64_ROOT / "actors" / "water_bubble" / "model.inc.c")
+    wb_batches: Dict[Tuple[Optional[str], int, int, int, bool], List[tuple]] = defaultdict(list)
+    wb_ctx.execute_dl("water_bubble_seg5_dl_05011000", default_layer=LAYER_TRANSLUCENT, offset_sm64=(0.0, 0.0, 0.0), scale=1.0, out_batches=wb_batches)
+    summary["water_bomb"] = write_sm64_binary(out_dir / "water_bomb.sm64actor", wb_batches, tex_map, [], [])
 
     return summary
 
@@ -1620,6 +1704,7 @@ def compile_skeletal_actors(tex_map: Dict[str, Dict[str, Any]]) -> Dict[str, Dic
         ("castle_flag", SM64_ROOT / "levels" / "castle_grounds" / "areas" / "1" / "11", "castle_grounds_geo_000660"),
         ("peach", SM64_ROOT / "actors" / "peach", "peach_geo_000098"),
         ("lakitu_cameraman", SM64_ROOT / "actors" / "lakitu_cameraman", "lakitu_geo"),
+        ("toad", SM64_ROOT / "actors" / "toad", "toad_geo_000114"),
     ]
     out_dir = MOD_ROOT / "src" / "main" / "resources" / "assets" / "mario64_dimension" / "sm64" / "actors"
     summary: Dict[str, Dict[str, int]] = {}
@@ -1627,8 +1712,8 @@ def compile_skeletal_actors(tex_map: Dict[str, Dict[str, Any]]) -> Dict[str, Dic
         ctx = F3DContext(tex_map)
         ctx.parse_c_file(adir / "model.inc.c")
         geo_scale, nodes = parse_skeletal_geo_tree(adir / "geo.inc.c", geo_sym)
-        if out_name == "peach":
-            geo_scale = 0.25  # peach_geo outer GEO_SCALE(16384) = 0.25!
+        if out_name in ("peach", "toad"):
+            geo_scale = 0.25  # outer GEO_SCALE(16384) = 0.25!
         for node in nodes:
             batches: Dict[Tuple[Optional[str], int, int, int, bool], List[tuple]] = defaultdict(list)
             for layer, dl in node["dls"]:
@@ -1713,6 +1798,7 @@ def main() -> None:
         ("castle_grounds", "courtyard", 0),       # TERRAIN_GRASS = 0
         ("castle_inside", "lobby", 1),            # TERRAIN_STONE = 1
         ("bob", "bobomb_battlefield", 0),         # TERRAIN_GRASS = 0
+        ("totwc", "totwc", 1),                    # Tower of the Wing Cap!
     ]
 
     for lvl_name, nbt_name, terrain_id in zone_configs:
@@ -1813,23 +1899,56 @@ def main() -> None:
         if sym in tex_map:
             menu_font[key_ch] = tex_map[sym]
 
+    # Export ALL 10 authentic 1996 US N64 Skyboxes (exact MIO0 offsets verified against assets.json!)
+    skyboxes: Dict[str, Any] = {}
+    for sk_key, sk_val in sorted(assets_json.items()):
+        if sk_key.startswith("textures/skyboxes/") and sk_key.endswith(".png") and isinstance(sk_val, list) and len(sk_val) >= 2:
+            sk_name = sk_key.split("/")[-1][:-4]
+            us_off = sk_val[1].get("us")
+            if isinstance(us_off, list) and us_off:
+                skyboxes[sk_name] = {
+                    "mio0_off": int(us_off[0]),
+                    "tile_w": 32,
+                    "tile_h": 32,
+                    "cols": 8,
+                    "rows": 8,
+                }
+
+    # Export ALL 14 authentic 1996 Castle Painting texture descriptors (bottom/top halves) for generalized PaintingPortals!
+    paintings: Dict[str, Any] = {}
+    p_txt = strip_c_comments((SM64_ROOT / "levels" / "castle_inside" / "painting.inc.c").read_text(encoding="utf-8", errors="replace"))
+    p_tex_arrays: Dict[str, List[str]] = {}
+    for m in re.finditer(r"const\s+Texture\s*\*\s*const\s+(\w+)\s*\[\s*\]\s*=\s*\{([^}]+)\}", p_txt):
+        p_tex_arrays[m.group(1)] = [x.strip() for x in m.group(2).split(",") if x.strip()]
+    for pm in re.finditer(r"struct\s+Painting\s+(\w+)\s*=\s*\{(.*?)\};", p_txt, re.S):
+        pname = pm.group(1).replace("_painting", "")
+        fields = [f.strip() for f in pm.group(2).split(",") if f.strip()]
+        tarr = next((f for f in fields if f in p_tex_arrays), "")
+        tlist = p_tex_arrays.get(tarr, [])
+        if len(tlist) >= 2 and tlist[0] in tex_map and tlist[1] in tex_map:
+            paintings[pname] = {"bottom": tex_map[tlist[0]], "top": tex_map[tlist[1]]}
+        elif len(tlist) == 1 and tlist[0] in tex_map:
+            paintings[pname] = {"single": tex_map[tlist[0]]}
+
     # Write expanded rom_manifest.json with EXACT US ROM offsets (verified against assets.json!)
     manifest = {
         "bob_painting_top": tex_map["inside_castle_seg7_texture_0700A800"],
         "bob_painting_bottom": tex_map["inside_castle_seg7_texture_0700B800"],
+        "paintings": paintings,
         "castle_stained_glass": tex_map.get("castle_grounds_seg7_texture_07001000"),
         "peach_letter": {
             "left": tex_map.get("castle_grounds_seg7_texture_0700C9E8"),
             "right": tex_map.get("castle_grounds_seg7_texture_0700D9E8"),
             "signature": tex_map.get("castle_grounds_seg7_us_texture_0700EAE8"),
         },
-        "skybox_water": {
+        "skybox_water": skyboxes.get("water", {
             "mio0_off": 2803376,
             "tile_w": 32,
             "tile_h": 32,
             "cols": 8,
             "rows": 8,
-        },
+        }),
+        "skyboxes": skyboxes,
         "hud_segment2": {
             "mio0_off": 1083968,
             "digits_start": 0x00000,

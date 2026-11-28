@@ -7,6 +7,7 @@ import com.google.gson.JsonParser;
 import com.synota.mario64.Mario64Mod;
 import com.synota.mario64.compat.Retro64Bridge;
 import com.synota.mario64.dimension.Sm64Dimension;
+import com.synota.mario64.dimension.Sm64StageRegistry;
 import com.synota.mario64.entity.ChainChompEntity;
 import com.synota.mario64.network.Sm64ActSelectPacket;
 import com.synota.mario64.network.Sm64Network;
@@ -442,8 +443,7 @@ public final class Sm64CutsceneController {
         if (player == null || !Sm64Dimension.isMushroomKingdom(mc.level)) {
             return;
         }
-        Sm64Dimension.Zone zone = Sm64Dimension.detectZone(player.getZ());
-        boolean shouldExit = exitsCourse && (zone == Sm64Dimension.Zone.BOBOMB);
+        boolean shouldExit = exitsCourse && Sm64StageRegistry.detectStage(player.position()).isCourse();
 
         // Position locked camera cleanly in front of Mario looking right at him, and turn Mario to face camera!
         float curYawRad = Retro64Bridge.getMarioFaceAngle();

@@ -334,31 +334,42 @@ public final class Sm64HudOverlay {
             gg.fill(0, screenH - barH, screenW, screenH, 0xFF000000);
         }
 
-        // 2. Authentic 1996 SM64 Translucent Black Signpost / Door Dialog Box (with dynamic keybind substitution!)
+        // 2. Authentic 1996 SM64 Translucent Black Signpost / Buddy / Toad / Door Dialog Box
+        //    Rendered with real 8x16 IA4 ROM dialog bitmap font (Sm64FontRenderer)!
         if (Sm64CutsceneController.isDialogOpen()) {
             List<String> rawLines = Sm64CutsceneController.getCurrentDialogPageLines();
             String attackKey = getFriendlyKeyName(mc.options.keyAttack);
-            int maxLineW = 228;
+            int maxLineW = 224;
             String[] formatted = new String[rawLines.size()];
             for (int i = 0; i < rawLines.size(); i++) {
                 formatted[i] = formatDialogKeybinds(mc, rawLines.get(i));
-                maxLineW = Math.max(maxLineW, font.width(formatted[i]));
+                maxLineW = Math.max(maxLineW, formatted[i].length() * 8 + 12);
             }
             int bw = Math.min(screenW - 24, maxLineW + 28);
-            int bh = 74;
+            int bh = 86;
             int bx = screenW / 2 - bw / 2;
-            int by = 34;
+            int by = 32;
 
-            gg.fill(bx, by, bx + bw, by + bh, 0xC8000000);
-            int ly = by + 11;
+            gg.fill(bx, by, bx + bw, by + bh, 0xCC000000);
+            int ly = by + 10;
             for (String line : formatted) {
-                gg.drawString(font, line, bx + 14, ly, 0xFFFFFFFF, true);
-                ly += 12;
+                com.synota.mario64.client.sm64.Sm64FontRenderer.drawMenuString(
+                        gg, font, line, bx + 14, ly, 0.92f, 1.0f, 1.0f, 1.0f, 1.0f
+                );
+                ly += 15;
             }
-            String prompt = Sm64CutsceneController.hasMoreDialogPages()
-                    ? "▼ [" + attackKey + "] More"
-                    : "■ [" + attackKey + "] Close";
-            gg.drawString(font, prompt, bx + bw - font.width(prompt) - 10, by + bh - 12, 0xFFFFE14D, true);
+            if (Sm64CutsceneController.hasMoreDialogPages()) {
+                int bob = (int) (Math.sin(System.currentTimeMillis() * 0.012) * 2.0);
+                int tx = bx + bw - 20;
+                int ty = by + bh - 12 + bob;
+                // Authentic bouncing white downward N64 dialog continuation triangle!
+                for (int r = 0; r < 5; r++) {
+                    gg.fill(tx - (4 - r), ty + r, tx + (4 - r) + 1, ty + r + 1, 0xFFFFFFFF);
+                }
+            }
+            com.synota.mario64.client.sm64.Sm64FontRenderer.drawMenuString(
+                    gg, font, "[" + attackKey + "]", bx + bw - 82, by + bh - 15, 0.72f, 1.0f, 0.92f, 0.35f, 0.95f
+            );
         }
     }
 

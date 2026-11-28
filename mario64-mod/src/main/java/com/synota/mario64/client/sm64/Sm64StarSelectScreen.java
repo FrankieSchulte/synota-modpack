@@ -6,6 +6,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.synota.mario64.client.ClientSm64State;
 import com.synota.mario64.compat.Retro64Bridge;
+import com.synota.mario64.dimension.Sm64StageRegistry;
 import com.synota.mario64.dimension.Sm64Stars;
 import com.synota.mario64.network.Sm64ActSelectPacket;
 import com.synota.mario64.network.Sm64Network;
@@ -18,43 +19,43 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import org.lwjgl.glfw.GLFW;
 
+import java.util.List;
+
 /**
- * Direct 1:1 port of Super Mario 64's 1996 Star Select Menu (src/menu/star_select.c)!
- *  - Authentic warm off-white full-screen canvas matching star_select.c
- *  - Exact 1996 COURSE 1 (colorful 16x16 ROM HUD font) + BOB-OMB BATTLEFIELD (8x16 IA4 ROM font)
- *  - 6 live rotating 3D N64 Power Stars (star.sm64actor) floating across the center:
- *      * Collected stars shine golden; uncollected stars glow translucent icy-blue
- *      * Selected star smoothly grows to 1.32x and spins faster (bhv_act_selector_star_type_loop!)
- *  - Floating 1..6 ROM numerals above each 3D Star, bouncing cursor triangle below, exact Act title,
- *    MY SCORE + coin icon + 100-Coin Star badge, SEQ_MENU_STAR_SELECT music, and "Let's-a go!" launch!
+ * Direct 1:1 parameterized port of Super Mario 64's 1996 Star Select Menu (src/menu/star_select.c)!
+ * Works automatically for ALL 15 Main Courses via Sm64StageRegistry (COURSE N, title, 6 spinning 3D Stars,
+ * 1..6 numerals, bouncing cursor, real MY SCORE Coin High Score, 100-Coin Star badge, SEQ_MENU_STAR_SELECT)!
  */
 public final class Sm64StarSelectScreen extends Screen {
-    private static final Sm64Stars[] COURSE_ACTS = new Sm64Stars[]{
-            Sm64Stars.KING_BOBOMB_SUMMIT,
-            Sm64Stars.FOOTRACE_WITH_KOOPA,
-            Sm64Stars.FLOATING_SKY_ISLAND,
-            Sm64Stars.EIGHT_RED_COINS,
-            Sm64Stars.MARIO_WINGS_TO_SKY,
-            Sm64Stars.CHAIN_CHOMP_FREED
-    };
-
+    private final Sm64StageRegistry.StageDef stage;
+    private final List<Sm64Stars> courseActs;
     private int selectedIdx = 0;
-    private final float[] starScales = new float[]{1f, 1f, 1f, 1f, 1f, 1f};
-    private final float[] starAngles = new float[6];
+    private final float[] starScales;
+    private final float[] starAngles;
     private boolean launched = false;
     private long lastFrameNs = 0L;
     private final long openMs = System.currentTimeMillis();
 
     public Sm64StarSelectScreen() {
-        super(Component.literal("COURSE 1 - BOB-OMB BATTLEFIELD"));
+        this("bob");
+    }
+
+    public Sm64StarSelectScreen(String courseId) {
+        super(Component.literal("STAR SELECT"));
+        Sm64StageRegistry.StageDef def = Sm64StageRegistry.byId((courseId == null || courseId.isEmpty()) ? "bob" : courseId);
+        this.stage = def.actStars().isEmpty() ? Sm64StageRegistry.BOB : def;
+        this.courseActs = this.stage.actStars();
+        this.starScales = new float[courseActs.size()];
+        this.starAngles = new float[courseActs.size()];
+        java.util.Arrays.fill(this.starScales, 1.0f);
     }
 
     @Override
     protected void init() {
         super.init();
         // Default selection to first uncollected Act Star (just like star_select.c!)
-        for (int i = 0; i < COURSE_ACTS.length; i++) {
-            if (!ClientSm64State.hasCollectedStar(COURSE_ACTS[i].id)) {
+        for (int i = 0; i < courseActs.size(); i++) {
+            if (!ClientSm64State.hasCollectedStar(courseActs.get(i).id)) {
                 selectedIdx = i;
                 break;
             }
@@ -80,32 +81,34 @@ public final class Sm64StarSelectScreen extends Screen {
         // Authentic 1996 SM64 warm ivory Act Select backdrop (no cheesy boxes!)
         gg.fill(0, 0, w, h, 0xFFFBF9EE);
 
-        // 1. "COURSE 1" in authentic colorful 1996 SM64 chunky HUD font!
-        Sm64FontRenderer.drawHudStringCentered(gg, this.font, "COURSE 1", cx, Math.max(18, h / 11), 1.15f);
+        // 1. "COURSE N" in authentic colorful 1996 SM64 chunky HUD font!
+        String courseLabel = "COURSE " + Math.max(1, stage.courseNum());
+        Sm64FontRenderer.drawHudStringCentered(gg, this.font, courseLabel, cx, Math.max(18, h / 11), 1.15f);
 
-        // 2. "BOB-OMB BATTLEFIELD" in authentic 1996 SM64 menu font!
+        // 2. Course Name in authentic 1996 SM64 menu font!
         Sm64FontRenderer.drawMenuStringCentered(
-                gg, this.font, "BOB-OMB BATTLEFIELD",
+                gg, this.font, stage.displayName().toUpperCase(),
                 cx, Math.max(44, h / 11 + 26), 1.25f,
                 0.08f, 0.08f, 0.12f, 1.0f
         );
 
         // 3. Optional 100-Coin Star floating badge (render_100_coin_star in star_select.c!)
-        if (ClientSm64State.hasCollectedStar(Sm64Stars.ONE_HUNDRED_COINS.id)) {
+        if (stage.hundredCoinStar() != null && ClientSm64State.hasCollectedStar(stage.hundredCoinStar().id)) {
             int badgeX = cx + Math.min(138, w / 3);
             int badgeY = Math.max(36, h / 11 + 12);
             render3DStarInGui(gg, badgeX, badgeY, 14.0f, (System.currentTimeMillis() % 10000L) * 0.16f, true);
         }
 
         // 4. Row of 6 rotating 3D N64 Power Stars (bhv_act_selector_star_type_loop)!
-        int spacing = Math.min(54, Math.max(34, (w - 80) / COURSE_ACTS.length));
-        int startX = cx - (spacing * (COURSE_ACTS.length - 1)) / 2;
+        int count = Math.max(1, courseActs.size());
+        int spacing = Math.min(54, Math.max(34, (w - 80) / count));
+        int startX = cx - (spacing * (count - 1)) / 2;
         int starRowY = h / 2 + 4;
 
-        for (int i = 0; i < COURSE_ACTS.length; i++) {
+        for (int i = 0; i < count; i++) {
             int sx = startX + i * spacing;
             boolean sel = (i == selectedIdx);
-            boolean collected = ClientSm64State.hasCollectedStar(COURSE_ACTS[i].id);
+            boolean collected = ClientSm64State.hasCollectedStar(courseActs.get(i).id);
 
             // Smooth scale & spin speed matching exact 1996 bhv_act_selector_star_type_loop!
             float targetScale = sel ? 1.32f : 0.88f;
@@ -124,11 +127,10 @@ public final class Sm64StarSelectScreen extends Screen {
             // Render actual 3D star.sm64actor mesh!
             render3DStarInGui(gg, sx, starRowY, 18.0f * starScales[i], starAngles[i], collected);
 
-            // Bouncing authentic SM64 red/gold selection arrow beneath the active Star!
+            // Bouncing authentic SM64 red selection arrow beneath the active Star!
             if (sel) {
                 float bob = Mth.sin((System.currentTimeMillis() - openMs) * 0.012f) * 2.5f;
                 int ay = (int) (starRowY + 25 + bob);
-                // Crisp upward triangle pointer
                 for (int row = 0; row < 6; row++) {
                     gg.fill(sx - row, ay + row, sx + row + 1, ay + row + 1, 0xFFDC2626);
                 }
@@ -136,17 +138,17 @@ public final class Sm64StarSelectScreen extends Screen {
         }
 
         // 5. Selected Act Title centered cleanly below the 6 3D Stars!
-        Sm64Stars active = COURSE_ACTS[selectedIdx];
+        Sm64Stars active = courseActs.get(Mth.clamp(selectedIdx, 0, count - 1));
         Sm64FontRenderer.drawMenuStringCentered(
                 gg, this.font, active.title.toUpperCase(),
                 cx, starRowY + 42, 1.15f,
                 0.08f, 0.08f, 0.12f, 1.0f
         );
 
-        // 6. Authentic "MY SCORE" + Coin counter at bottom center (print_hud_my_score_coins in star_select.c!)
+        // 6. Authentic "MY SCORE" + All-Time Course Coin High Score (print_hud_my_score_coins in star_select.c!)
         int scoreY = Math.min(h - 36, starRowY + 72);
-        int coins = ClientSm64State.getCourseCoins();
-        String scoreLine = "MY SCORE  " + "× " + coins;
+        int bestCoins = ClientSm64State.getBestCourseCoins();
+        String scoreLine = "MY SCORE  " + "× " + bestCoins;
         Sm64FontRenderer.drawMenuStringCentered(
                 gg, this.font, scoreLine,
                 cx, scoreY, 1.0f,
@@ -205,13 +207,14 @@ public final class Sm64StarSelectScreen extends Screen {
 
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        int count = Math.max(1, courseActs.size());
         if (keyCode == GLFW.GLFW_KEY_LEFT || keyCode == GLFW.GLFW_KEY_A) {
-            selectedIdx = (selectedIdx + COURSE_ACTS.length - 1) % COURSE_ACTS.length;
+            selectedIdx = (selectedIdx + count - 1) % count;
             Retro64Bridge.playRomSound("SOUND_MENU_CHANGE_SELECT");
             return true;
         }
         if (keyCode == GLFW.GLFW_KEY_RIGHT || keyCode == GLFW.GLFW_KEY_D) {
-            selectedIdx = (selectedIdx + 1) % COURSE_ACTS.length;
+            selectedIdx = (selectedIdx + 1) % count;
             Retro64Bridge.playRomSound("SOUND_MENU_CHANGE_SELECT");
             return true;
         }
@@ -228,13 +231,14 @@ public final class Sm64StarSelectScreen extends Screen {
     }
 
     private int hitTestStar(double mouseX, double mouseY) {
-        int spacing = Math.min(54, Math.max(34, (this.width - 80) / COURSE_ACTS.length));
-        int startX = this.width / 2 - (spacing * (COURSE_ACTS.length - 1)) / 2;
+        int count = Math.max(1, courseActs.size());
+        int spacing = Math.min(54, Math.max(34, (this.width - 80) / count));
+        int startX = this.width / 2 - (spacing * (count - 1)) / 2;
         int starRowY = this.height / 2 + 4;
         if (Math.abs(mouseY - starRowY) > 36) {
             return -1;
         }
-        for (int i = 0; i < COURSE_ACTS.length; i++) {
+        for (int i = 0; i < count; i++) {
             int sx = startX + i * spacing;
             if (Math.abs(mouseX - sx) <= spacing * 0.48) {
                 return i;
@@ -250,7 +254,7 @@ public final class Sm64StarSelectScreen extends Screen {
         launched = true;
         Retro64Bridge.stopBackgroundMusic();
         Retro64Bridge.playRomSound("SOUND_MENU_STAR_SOUND_LETS_A_GO");
-        Sm64Network.sendToServer(new Sm64ActSelectPacket(Sm64ActSelectPacket.C2S_ENTER_COURSE_ACT, selectedIdx + 1));
+        Sm64Network.sendToServer(new Sm64ActSelectPacket(Sm64ActSelectPacket.C2S_ENTER_COURSE_ACT, selectedIdx + 1, stage.id()));
         onClose();
     }
 }

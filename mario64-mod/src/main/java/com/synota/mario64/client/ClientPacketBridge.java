@@ -2,11 +2,13 @@ package com.synota.mario64.client;
 
 import com.synota.mario64.block.PaintingPortalBlockEntity;
 import com.synota.mario64.client.sm64.Sm64CutsceneController;
+import com.synota.mario64.client.sm64.Sm64MarioRendererFix;
 import com.synota.mario64.client.sm64.Sm64StarSelectScreen;
 import com.synota.mario64.compat.Retro64Bridge;
 import com.synota.mario64.dimension.Sm64Dimension;
 import com.synota.mario64.network.PaintingSplashPacket;
 import com.synota.mario64.network.Sm64ActSelectPacket;
+import com.synota.mario64.network.Sm64AnimSyncPacket;
 import com.synota.mario64.network.Sm64DoorPacket;
 import com.synota.mario64.network.Sm64HealthPacket;
 import com.synota.mario64.network.Sm64TransitionPacket;
@@ -24,13 +26,21 @@ public final class ClientPacketBridge {
     private ClientPacketBridge() {}
 
     public static void handleSyncHud(SyncSm64HudPacket msg) {
-        ClientSm64State.syncHud(msg.stars(), msg.coins(), msg.redCoins(), msg.zoneName(), msg.inCourseOne());
+        ClientSm64State.syncHud(
+                msg.stars(), msg.coins(), msg.redCoins(), msg.bestCourseCoins(),
+                msg.stageId(), msg.zoneName(), msg.inCourse(),
+                msg.wingCapUnlocked(), msg.cannonsUnlocked()
+        );
+    }
+
+    public static void handleRemoteAnimSync(Sm64AnimSyncPacket msg) {
+        Sm64MarioRendererFix.setRemoteAnimOverride(msg.playerEntityId(), msg.animId(), msg.animFrame(), msg.animYaw());
     }
 
     public static void handleTransition(Sm64TransitionPacket msg) {
         if (msg.type() == Sm64TransitionPacket.CANNON_LAUNCH) {
             if (msg.hasDest()) {
-                Retro64Bridge.launchMarioVelocity(new Vec3(msg.destX(), msg.destY(), msg.destZ()));
+                Retro64Bridge.fireFromCannon(new Vec3(msg.destX(), msg.destY(), msg.destZ()));
             }
             Retro64Bridge.playRomSound("SOUND_GENERAL2_BOBOMB_EXPLOSION");
             return;
@@ -41,7 +51,7 @@ public final class ClientPacketBridge {
         if (msg.hasDest()) {
             Vec3 dest = new Vec3(msg.destX(), msg.destY(), msg.destZ());
             Retro64Bridge.teleportMario(dest);
-            if (Sm64Dimension.detectZone(dest.z) == Sm64Dimension.Zone.COURTYARD
+            if (Sm64Dimension.detectZone(dest.x, dest.z) == Sm64Dimension.Zone.COURTYARD
                     && msg.type() == Sm64TransitionPacket.PIPE_CIRCLE) {
                 Sm64CutsceneController.triggerOpeningIntroIfFirstTime();
             }
@@ -97,7 +107,7 @@ public final class ClientPacketBridge {
         if (msg.action() == Sm64ActSelectPacket.S2C_OPEN_STAR_SELECT) {
             ClientSm64State.triggerTransition(Sm64TransitionPacket.PAINTING_SPLASH, "");
             Retro64Bridge.playRomSound("SOUND_MENU_ENTER_HOLE");
-            mc.setScreen(new Sm64StarSelectScreen());
+            mc.setScreen(new Sm64StarSelectScreen(msg.courseId()));
         } else if (msg.action() == Sm64ActSelectPacket.S2C_PLAY_INTRO_CUTSCENE) {
             Sm64CutsceneController.startOpeningIntro(false);
         } else if (msg.action() == Sm64ActSelectPacket.S2C_PLAY_PAINTING_EXIT) {
@@ -105,7 +115,7 @@ public final class ClientPacketBridge {
         } else if (msg.action() == Sm64ActSelectPacket.S2C_PLAY_CHAIN_CHOMP_CUTSCENE) {
             Sm64CutsceneController.startChainChompFreedCutscene();
         } else if (msg.action() == Sm64ActSelectPacket.S2C_ACTIVATE_WING_CAP) {
-            Retro64Bridge.activateWingCap();
+            Retro64Bridge.activateWingCap("totwc".equals(msg.courseId()));
         } else if (msg.action() == Sm64ActSelectPacket.S2C_PLAY_TELEPORT_SFX) {
             Retro64Bridge.playRomSound("SOUND_ACTION_TELEPORT");
         }

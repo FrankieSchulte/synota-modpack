@@ -32,6 +32,16 @@ public class LaunchCannonRenderer extends EntityRenderer<LaunchCannonEntity> {
 
     @Override
     public void render(LaunchCannonEntity entity, float yaw, float partialTick, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
+        if (!entity.isOpen()) {
+            // Authentic 1996 SM64 sealed Cannon Hatch Lid until Bob-omb Buddy opens the cannons!
+            poseStack.pushPose();
+            poseStack.translate(0.0, 0.22, 0.0);
+            Sm64LevelMeshRenderer.renderActorMesh("cannon_lid", poseStack, buffer, packedLight, 1.0f, 1.0f, 1.0f, 1.0f);
+            poseStack.popPose();
+            super.render(entity, yaw, partialTick, poseStack, buffer, packedLight);
+            return;
+        }
+
         poseStack.pushPose();
         poseStack.translate(0.0, 0.72, 0.0);
         poseStack.mulPose(Axis.YP.rotationDegrees(-entity.getAimYaw()));

@@ -8,6 +8,7 @@ import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.math.Axis;
 import com.synota.mario64.Mario64Mod;
 import com.synota.mario64.dimension.Sm64Dimension;
+import com.synota.mario64.dimension.Sm64StageRegistry;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
@@ -99,10 +100,11 @@ public final class Sm64LevelMeshRenderer {
 
         RenderLevelStageEvent.Stage stage = event.getStage();
         Vec3 camPos = event.getCamera().getPosition();
-        Sm64Dimension.Zone zone = Sm64Dimension.detectZone(camPos.z);
+        Sm64StageRegistry.StageDef stageDef = Sm64StageRegistry.detectStage(camPos.x, camPos.z);
+        Sm64Dimension.Zone zone = Sm64Dimension.detectZone(camPos.x, camPos.z);
 
         if (stage == RenderLevelStageEvent.Stage.AFTER_SKY) {
-            renderSm64Skybox(event.getPoseStack(), mc.renderBuffers().bufferSource(), zone);
+            renderSm64Skybox(event.getPoseStack(), mc.renderBuffers().bufferSource(), stageDef);
             return;
         }
 
@@ -112,7 +114,7 @@ public final class Sm64LevelMeshRenderer {
             return;
         }
 
-        Sm64BinaryMesh mesh = Sm64BinaryMesh.getLevelMesh(zone.meshId);
+        Sm64BinaryMesh mesh = Sm64BinaryMesh.getLevelMesh(stageDef.meshId());
         if (mesh == null) {
             return;
         }
@@ -129,7 +131,7 @@ public final class Sm64LevelMeshRenderer {
         }
 
         poseStack.pushPose();
-        poseStack.translate(zone.origin.x - camPos.x, zone.origin.y - camPos.y, zone.origin.z - camPos.z);
+        poseStack.translate(stageDef.origin().x - camPos.x, stageDef.origin().y - camPos.y, stageDef.origin().z - camPos.z);
 
         // Pass 1: Non-decal geometry (solid/cutout in solidPass, water/glass in translucentPass)
         renderMeshBatches(mesh, poseStack, bufferSource, translucentPass, false, LightTexture.FULL_BRIGHT, 1.0f, 1.0f, 1.0f, 1.0f, scrollU, scrollV, false);
@@ -152,14 +154,14 @@ public final class Sm64LevelMeshRenderer {
     }
 
     /**
-     * Renders the iconic 1996 SM64 sunny blue cloud & mountain skybox cylinder + seamless solid
-     * zenith sky-blue dome cap (eliminating stretched cloud streaks when looking straight up!).
-     * Inside Peach's Castle Lobby, renders a solid dark castle-interior stone backdrop (#1A1E28).
+     * Renders ANY of the 10 authentic 1996 SM64 skyboxes (water, cloud_floor, ccm, clouds, bbh, ssl,
+     * bidw, bitfs, bits, wdw) + matched zenith/nadir solid dome caps (zero radial streaks overhead!).
      */
-    private static void renderSm64Skybox(PoseStack poseStack, MultiBufferSource.BufferSource bufferSource, Sm64Dimension.Zone zone) {
-        boolean isIndoor = (zone == Sm64Dimension.Zone.LOBBY);
+    private static void renderSm64Skybox(PoseStack poseStack, MultiBufferSource.BufferSource bufferSource, Sm64StageRegistry.StageDef stageDef) {
+        String skyId = stageDef.skyboxId();
+        boolean isIndoor = (skyId == null || skyId.isEmpty());
         ResourceLocation whiteTex = Sm64RomTextureLoader.getWhiteTexture();
-        ResourceLocation skyTex = isIndoor ? whiteTex : Sm64RomTextureLoader.getWaterSkyboxTexture();
+        ResourceLocation skyTex = isIndoor ? whiteTex : Sm64RomTextureLoader.getSkyboxTexture(skyId);
         if (skyTex == null) {
             skyTex = whiteTex;
         }
@@ -167,13 +169,22 @@ public final class Sm64LevelMeshRenderer {
         int skyG = isIndoor ? 30 : 255;
         int skyB = isIndoor ? 40 : 255;
 
-        // Exact pure N64 zenith blue matching the top sky row of water_skybox (#5086FF) & horizon haze (#4C98FF)
-        int zenR = isIndoor ? 26 : 80;
-        int zenG = isIndoor ? 30 : 134;
-        int zenB = isIndoor ? 40 : 255;
-        int nadR = isIndoor ? 26 : 64;
-        int nadG = isIndoor ? 30 : 148;
-        int nadB = isIndoor ? 40 : 238;
+        // Matched zenith & nadir dome colors per N64 skybox so top/bottom seams blend smoothly!
+        int[] zenNad = switch (isIndoor ? "" : skyId) {
+            case "cloud_floor" -> new int[]{110, 175, 255, 232, 238, 250};
+            case "ccm" -> new int[]{155, 195, 240, 210, 225, 240};
+            case "ssl" -> new int[]{245, 210, 150, 215, 165, 95};
+            case "bbh" -> new int[]{16, 18, 36, 12, 14, 28};
+            case "bidw" -> new int[]{36, 18, 48, 20, 12, 30};
+            case "bitfs" -> new int[]{95, 22, 10, 130, 35, 12};
+            case "bits" -> new int[]{42, 28, 72, 24, 18, 48};
+            case "wdw" -> new int[]{140, 180, 225, 95, 125, 160};
+            case "clouds" -> new int[]{96, 156, 255, 195, 218, 250};
+            case "water" -> new int[]{80, 134, 255, 64, 148, 238};
+            default -> new int[]{26, 30, 40, 26, 30, 40};
+        };
+        int zenR = zenNad[0], zenG = zenNad[1], zenB = zenNad[2];
+        int nadR = zenNad[3], nadG = zenNad[4], nadB = zenNad[5];
 
         RenderSystem.depthMask(false);
         poseStack.pushPose();

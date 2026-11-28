@@ -20,10 +20,25 @@ public final class Sm64Dimension {
 
     public static final double SM64_SCALE = 110.0;
 
-    // 3 non-overlapping 1:1 SM64 level origins inside mario64_dimension:mushroom_kingdom
+    // Non-overlapping 1:1 SM64 level origins inside mario64_dimension:mushroom_kingdom
     public static final Vec3 ORIGIN_COURTYARD = new Vec3(0.0, 80.0, 0.0);     // castle_grounds
     public static final Vec3 ORIGIN_LOBBY = new Vec3(0.0, 80.0, 300.0);       // castle_inside
     public static final Vec3 ORIGIN_BOBOMB = new Vec3(0.0, 80.0, 650.0);      // bob
+    public static final Vec3 ORIGIN_TOTWC = new Vec3(512.0, 80.0, 0.0);       // totwc (Tower of the Wing Cap!)
+
+    // Exact 1996 Tower of the Wing Cap (levels/totwc/script.c) coordinates!
+    public static final Vec3 TOTWC_SPAWN = fromSm64(ORIGIN_TOTWC, -4095, 2935, 0);
+    public static final float TOTWC_SPAWN_YAW = -90.0f;
+    public static final Vec3 TOTWC_CAP_SWITCH_POS = fromSm64(ORIGIN_TOTWC, 0, -2047, 10);
+    public static final Vec3 TOTWC_RED_COIN_STAR_POS = fromSm64(ORIGIN_TOTWC, 800, -1700, 0);
+
+    // All 3 exact 1996 Grand Lobby (Area 1) Toads from levels/castle_inside/script.c!
+    public static final Vec3[] LOBBY_TOAD_SPOTS = new Vec3[]{
+            fromSm64(ORIGIN_LOBBY, -1671, 0, 1313),  // DIALOG_133 (near main entrance)
+            fromSm64(ORIGIN_LOBBY, 1524, 307, 458),  // DIALOG_134 / Secret Star Toad (near Whomp/JRB alcove)
+            fromSm64(ORIGIN_LOBBY, 596, -306, -2637) // DIALOG_135 (near basement door)
+    };
+    public static final float[] LOBBY_TOAD_YAWS = new float[]{83.0f, 110.0f, 152.0f};
 
     public static Vec3 fromSm64(Vec3 origin, double sx, double sy, double sz) {
         return new Vec3(origin.x + sx / SM64_SCALE, origin.y + sy / SM64_SCALE, origin.z + sz / SM64_SCALE);
@@ -182,6 +197,20 @@ public final class Sm64Dimension {
         return level != null && MUSHROOM_KINGDOM.equals(level.dimension());
     }
 
+    public static Zone detectZone(double x, double z) {
+        Sm64StageRegistry.StageDef stage = Sm64StageRegistry.detectStage(x, z);
+        return switch (stage.id()) {
+            case "lobby" -> Zone.LOBBY;
+            case "bob" -> Zone.BOBOMB;
+            case "totwc" -> Zone.TOTWC;
+            default -> Zone.COURTYARD;
+        };
+    }
+
+    public static Zone detectZone(Vec3 pos) {
+        return detectZone(pos.x, pos.z);
+    }
+
     public static Zone detectZone(double z) {
         if (z < 160.0) {
             return Zone.COURTYARD;
@@ -195,7 +224,8 @@ public final class Sm64Dimension {
     public enum Zone {
         COURTYARD("courtyard", "castle_grounds", "Peach's Castle Courtyard", ORIGIN_COURTYARD, COURTYARD_SPAWN, COURTYARD_SPAWN_YAW),
         LOBBY("lobby", "castle_inside", "Peach's Castle Grand Lobby", ORIGIN_LOBBY, LOBBY_SPAWN, LOBBY_SPAWN_YAW),
-        BOBOMB("bobomb", "bob", "Course 1: Bob-omb Battlefield", ORIGIN_BOBOMB, BOBOMB_SPAWN, BOBOMB_SPAWN_YAW);
+        BOBOMB("bobomb", "bob", "Course 1: Bob-omb Battlefield", ORIGIN_BOBOMB, BOBOMB_SPAWN, BOBOMB_SPAWN_YAW),
+        TOTWC("totwc", "totwc", "Tower of the Wing Cap", ORIGIN_TOTWC, TOTWC_SPAWN, TOTWC_SPAWN_YAW);
 
         public final String key;
         public final String meshId;

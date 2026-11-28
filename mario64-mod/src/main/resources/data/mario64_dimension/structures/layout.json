@@ -40,5 +40,19 @@
       150
     ],
     "block_count": 31009
+  },
+  "totwc": {
+    "template": "mario64_dimension:totwc",
+    "origin": [
+      437,
+      4,
+      -75
+    ],
+    "size": [
+      150,
+      97,
+      150
+    ],
+    "block_count": 5249
   }
 }

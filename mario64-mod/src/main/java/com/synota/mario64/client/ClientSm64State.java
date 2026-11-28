@@ -6,14 +6,18 @@ import java.util.Set;
 
 /**
  * Client-side state for the minimal N64 HUD, Course Clear banner, move combo indicator,
- * and SM64 screen-wipe transitions.
+ * Cap Switch / Cannon unlock flags, per-course Coin High Score, and SM64 screen-wipe transitions.
  */
 public final class ClientSm64State {
     private static final Set<String> COLLECTED_STARS = new HashSet<>();
     private static int courseCoins = 0;
     private static int redCoins = 0;
+    private static int bestCourseCoins = 0;
+    private static String stageId = "courtyard";
     private static String zoneName = "Peach's Castle Courtyard";
-    private static boolean inCourseOne = false;
+    private static boolean inCourse = false;
+    private static boolean wingCapUnlocked = false;
+    private static boolean cannonsUnlocked = false;
 
     // Move combo indicator badge
     private static String activeMoveLabel = "";
@@ -35,13 +39,21 @@ public final class ClientSm64State {
 
     private ClientSm64State() {}
 
-    public static void syncHud(Set<String> stars, int coins, int red, String zone, boolean courseOne) {
+    public static void syncHud(
+            Set<String> stars, int coins, int red, int bestCoins,
+            String stId, String zone, boolean insideCourse,
+            boolean wingUnlocked, boolean cannonUnlocked
+    ) {
         COLLECTED_STARS.clear();
         COLLECTED_STARS.addAll(stars);
         courseCoins = coins;
         redCoins = red;
+        bestCourseCoins = bestCoins;
+        stageId = (stId == null || stId.isEmpty()) ? "courtyard" : stId;
         zoneName = zone;
-        inCourseOne = courseOne;
+        inCourse = insideCourse;
+        wingCapUnlocked = wingUnlocked;
+        cannonsUnlocked = cannonUnlocked;
     }
 
     public static Set<String> getCollectedStars() {
@@ -64,12 +76,32 @@ public final class ClientSm64State {
         return redCoins;
     }
 
+    public static int getBestCourseCoins() {
+        return bestCourseCoins;
+    }
+
+    public static String getStageId() {
+        return stageId;
+    }
+
     public static String getZoneName() {
         return zoneName;
     }
 
+    public static boolean isInCourse() {
+        return inCourse;
+    }
+
     public static boolean isInCourseOne() {
-        return inCourseOne;
+        return inCourse;
+    }
+
+    public static boolean isWingCapUnlocked() {
+        return wingCapUnlocked;
+    }
+
+    public static boolean areCannonsUnlocked() {
+        return cannonsUnlocked;
     }
 
     public static void triggerMoveBadge(String label, int colorRgb) {

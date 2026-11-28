@@ -49,12 +49,10 @@ public final class Sm64RomTextureLoader {
     private static final Map<String, ResourceLocation> TEXTURE_CACHE = new HashMap<>();
     private static final Map<String, ResourceLocation> HUD_CACHE = new HashMap<>();
     private static final Map<String, ResourceLocation> MENU_FONT_CACHE = new HashMap<>();
+    private static final Map<String, ResourceLocation> SKYBOX_CACHE = new HashMap<>();
+    private static final Map<String, ResourceLocation> PAINTING_CACHE = new HashMap<>();
 
     private static ResourceLocation whiteTexture = null;
-    private static ResourceLocation bobombPaintingTexture = null;
-    private static boolean bobombPaintingAttempted = false;
-    private static ResourceLocation waterSkyboxTexture = null;
-    private static boolean waterSkyboxAttempted = false;
     private static ResourceLocation peachLetterLeft = null;
     private static ResourceLocation peachLetterRight = null;
     private static ResourceLocation peachSignature = null;
@@ -216,86 +214,130 @@ public final class Sm64RomTextureLoader {
         return id;
     }
 
-    /** Decodes & stitches the authentic 1996 64x64 Bob-omb Battlefield painting from local ROM. */
-    public static ResourceLocation getBobombPaintingTexture() {
-        if (bobombPaintingAttempted) {
-            return bobombPaintingTexture;
+    /** Decodes & stitches ANY of the 14 authentic 1996 Castle Paintings from local ROM (e.g. "bob", "wf", "jrb", "ccm", ...). */
+    public static ResourceLocation getPaintingTexture(String paintingKey) {
+        if (paintingKey == null || paintingKey.isEmpty()) {
+            return null;
         }
-        bobombPaintingAttempted = true;
+        if (PAINTING_CACHE.containsKey(paintingKey)) {
+            return PAINTING_CACHE.get(paintingKey);
+        }
         ensureRomLoaded();
         JsonObject root = getManifest();
         if (romBytes == null || root == null) {
             return null;
         }
         try {
-            JsonObject topObj = root.getAsJsonObject("bob_painting_top");
-            JsonObject botObj = root.getAsJsonObject("bob_painting_bottom");
-            if (topObj == null || botObj == null) {
-                return null;
+            JsonObject topObj = null;
+            JsonObject botObj = null;
+            JsonObject singleObj = null;
+            if (root.has("paintings") && root.getAsJsonObject("paintings").has(paintingKey)) {
+                JsonObject p = root.getAsJsonObject("paintings").getAsJsonObject(paintingKey);
+                if (p.has("top") && p.has("bottom")) {
+                    topObj = p.getAsJsonObject("top");
+                    botObj = p.getAsJsonObject("bottom");
+                } else if (p.has("single")) {
+                    singleObj = p.getAsJsonObject("single");
+                }
+            } else if ("bob".equals(paintingKey)) {
+                topObj = root.getAsJsonObject("bob_painting_top");
+                botObj = root.getAsJsonObject("bob_painting_bottom");
             }
-            NativeImage topImg = decodeFromManifestEntry(topObj);
-            NativeImage botImg = decodeFromManifestEntry(botObj);
-            if (topImg == null || botImg == null) {
+
+            NativeImage finalImg = null;
+            if (topObj != null && botObj != null) {
+                NativeImage topImg = decodeFromManifestEntry(topObj);
+                NativeImage botImg = decodeFromManifestEntry(botObj);
+                if (topImg != null && botImg != null) {
+                    int w = topImg.getWidth();
+                    int h = topImg.getHeight() + botImg.getHeight();
+                    finalImg = new NativeImage(NativeImage.Format.RGBA, w, h, false);
+                    for (int y = 0; y < topImg.getHeight(); y++) {
+                        for (int x = 0; x < w; x++) {
+                            finalImg.setPixelRGBA(x, y, topImg.getPixelRGBA(x, y));
+                        }
+                    }
+                    for (int y = 0; y < botImg.getHeight(); y++) {
+                        for (int x = 0; x < w; x++) {
+                            finalImg.setPixelRGBA(x, topImg.getHeight() + y, botImg.getPixelRGBA(x, y));
+                        }
+                    }
+                }
                 if (topImg != null) topImg.close();
                 if (botImg != null) botImg.close();
+            } else if (singleObj != null) {
+                finalImg = decodeFromManifestEntry(singleObj);
+            }
+
+            if (finalImg == null) {
+                PAINTING_CACHE.put(paintingKey, null);
                 return null;
             }
-            int w = topImg.getWidth();
-            int h = topImg.getHeight() + botImg.getHeight();
-            NativeImage stitched = new NativeImage(NativeImage.Format.RGBA, w, h, false);
-            for (int y = 0; y < topImg.getHeight(); y++) {
-                for (int x = 0; x < w; x++) {
-                    stitched.setPixelRGBA(x, y, topImg.getPixelRGBA(x, y));
-                }
-            }
-            for (int y = 0; y < botImg.getHeight(); y++) {
-                for (int x = 0; x < w; x++) {
-                    stitched.setPixelRGBA(x, topImg.getHeight() + y, botImg.getPixelRGBA(x, y));
-                }
-            }
-            topImg.close();
-            botImg.close();
-
-            DynamicTexture dyn = new WrappedDynamicTexture(stitched, GL12.GL_CLAMP_TO_EDGE, GL12.GL_CLAMP_TO_EDGE, true);
-            bobombPaintingTexture = ResourceLocation.fromNamespaceAndPath(Mario64Mod.MOD_ID, "sm64_rom_bob_painting");
-            Minecraft.getInstance().getTextureManager().register(bobombPaintingTexture, dyn);
-            return bobombPaintingTexture;
+            DynamicTexture dyn = new WrappedDynamicTexture(finalImg, GL12.GL_CLAMP_TO_EDGE, GL12.GL_CLAMP_TO_EDGE, true);
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Mario64Mod.MOD_ID, "sm64_rom_painting_" + paintingKey);
+            Minecraft.getInstance().getTextureManager().register(id, dyn);
+            PAINTING_CACHE.put(paintingKey, id);
+            return id;
         } catch (Exception ex) {
-            Mario64Mod.LOGGER.warn("[mario64_dimension] Could not decode ROM Bob-omb painting: {}", ex.getMessage());
+            Mario64Mod.LOGGER.warn("[mario64_dimension] Could not decode ROM painting '{}': {}", paintingKey, ex.getMessage());
+            PAINTING_CACHE.put(paintingKey, null);
             return null;
         }
     }
 
+    /** Backwards-compatible alias for the Course 1 Bob-omb Battlefield painting. */
+    public static ResourceLocation getBobombPaintingTexture() {
+        return getPaintingTexture("bob");
+    }
+
     /**
-     * Extracts & stitches the authentic 1996 248x248 SM64 water_skybox (bright blue skies, painted
-     * N64 clouds, distant mountain horizon) straight from baserom.us.z64 MIO0 block 2803376!
+     * Extracts & stitches ANY of the 10 authentic 1996 248x248 N64 skyboxes straight from baserom.us.z64
+     * using each MIO0 block's exact 80-entry (8x10) segment-0x0A tile pointer table (handles both standard
+     * 64-tile skyboxes AND deduplicated skyboxes like bbh, clouds & bitfs cleanly!).
      */
-    public static ResourceLocation getWaterSkyboxTexture() {
-        if (waterSkyboxAttempted) {
-            return waterSkyboxTexture;
+    public static ResourceLocation getSkyboxTexture(String skyboxId) {
+        if (skyboxId == null || skyboxId.isEmpty()) {
+            return null;
         }
-        waterSkyboxAttempted = true;
+        if (SKYBOX_CACHE.containsKey(skyboxId)) {
+            return SKYBOX_CACHE.get(skyboxId);
+        }
         ensureRomLoaded();
         JsonObject root = getManifest();
-        if (romBytes == null || root == null || !root.has("skybox_water")) {
+        if (romBytes == null || root == null) {
             return null;
         }
         try {
-            JsonObject sky = root.getAsJsonObject("skybox_water");
+            JsonObject sky = null;
+            if (root.has("skyboxes") && root.getAsJsonObject("skyboxes").has(skyboxId)) {
+                sky = root.getAsJsonObject("skyboxes").getAsJsonObject(skyboxId);
+            } else if ("water".equals(skyboxId) && root.has("skybox_water")) {
+                sky = root.getAsJsonObject("skybox_water");
+            }
+            if (sky == null) {
+                SKYBOX_CACHE.put(skyboxId, null);
+                return null;
+            }
             int mio0Off = sky.get("mio0_off").getAsInt();
             byte[] dec = decompressMio0(mio0Off);
-            if (dec == null || dec.length < 64 * 2048) {
+            if (dec == null || dec.length < 320 + 2048) {
+                SKYBOX_CACHE.put(skyboxId, null);
                 return null;
             }
 
-            // Stitch 8x8 tiles taking inner 31x31 pixels of each 32x32 RGBA16 tile -> seamless 248x248 panorama!
+            // Read exact 80-entry (8 rows x 10 cols) segment-0x0A pointer table at the last 320 bytes of the MIO0 block!
+            int ptrTableBase = dec.length - 320;
             final int cols = 8;
             final int rows = 8;
             final int step = 31;
             NativeImage pano = new NativeImage(NativeImage.Format.RGBA, cols * step, rows * step, false);
             for (int r = 0; r < rows; r++) {
                 for (int c = 0; c < cols; c++) {
-                    int tileOff = (r * cols + c) * (32 * 32 * 2);
+                    int ptr = readBE32(dec, ptrTableBase + (r * 10 + c) * 4);
+                    int tileOff = ptr & 0x00FFFFFF;
+                    if (tileOff < 0 || tileOff + 32 * 32 * 2 > dec.length) {
+                        continue;
+                    }
                     for (int ty = 0; ty < step; ty++) {
                         for (int tx = 0; tx < step; tx++) {
                             int idx = tileOff + (ty * 32 + tx) * 2;
@@ -309,14 +351,20 @@ public final class Sm64RomTextureLoader {
                 }
             }
             DynamicTexture dyn = new WrappedDynamicTexture(pano, GL11.GL_REPEAT, GL12.GL_CLAMP_TO_EDGE, true);
-            waterSkyboxTexture = ResourceLocation.fromNamespaceAndPath(Mario64Mod.MOD_ID, "sm64_rom_skybox_water");
-            Minecraft.getInstance().getTextureManager().register(waterSkyboxTexture, dyn);
-            Mario64Mod.LOGGER.info("[mario64_dimension] Decoded authentic 1996 248x248 SM64 water_skybox from local ROM!");
-            return waterSkyboxTexture;
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Mario64Mod.MOD_ID, "sm64_rom_skybox_" + skyboxId);
+            Minecraft.getInstance().getTextureManager().register(id, dyn);
+            SKYBOX_CACHE.put(skyboxId, id);
+            Mario64Mod.LOGGER.info("[mario64_dimension] Decoded authentic 1996 248x248 SM64 {}_skybox from local ROM!", skyboxId);
+            return id;
         } catch (Exception ex) {
-            Mario64Mod.LOGGER.warn("[mario64_dimension] Could not decode SM64 skybox: {}", ex.getMessage());
+            Mario64Mod.LOGGER.warn("[mario64_dimension] Could not decode SM64 skybox '{}': {}", skyboxId, ex.getMessage());
+            SKYBOX_CACHE.put(skyboxId, null);
             return null;
         }
+    }
+
+    public static ResourceLocation getWaterSkyboxTexture() {
+        return getSkyboxTexture("water");
     }
 
     /** Returns one of the 4 authentic 1996 32x32 IA16 spinning Coin animation frames from baserom.us.z64. */

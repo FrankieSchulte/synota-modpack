@@ -6,11 +6,15 @@ import com.synota.mario64.entity.BlueFishEntity;
 import com.synota.mario64.entity.BobOmbBuddyEntity;
 import com.synota.mario64.entity.BobOmbEntity;
 import com.synota.mario64.entity.BowlingBallEntity;
+import com.synota.mario64.entity.CapSwitchEntity;
 import com.synota.mario64.entity.ChainChompEntity;
 import com.synota.mario64.entity.GoombaEntity;
 import com.synota.mario64.entity.KingBobOmbEntity;
 import com.synota.mario64.entity.KoopaQuickEntity;
 import com.synota.mario64.entity.SkyCoinRingEntity;
+import com.synota.mario64.entity.ToadEntity;
+import com.synota.mario64.entity.WaterBombEntity;
+import com.synota.mario64.entity.WoodenPostEntity;
 import com.synota.mario64.movement.Sm64MovementPhysics;
 import com.synota.mario64.network.Sm64ActSelectPacket;
 import com.synota.mario64.network.Sm64HealthPacket;
@@ -60,7 +64,7 @@ import java.util.UUID;
 @Mod.EventBusSubscriber(modid = Mario64Mod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class Sm64DimensionEvents {
     private static final Map<UUID, Integer> SUN_GAZE_TICKS = new HashMap<>();
-    private static final Map<UUID, Sm64Dimension.Zone> LAST_ZONE = new HashMap<>();
+    private static final Map<UUID, String> LAST_STAGE = new HashMap<>();
     private static final Map<UUID, Integer> TELEPORT_CHARGE_TICKS = new HashMap<>();
     private static final Map<UUID, Long> TELEPORT_COOLDOWN_UNTIL = new HashMap<>();
     private static final ThreadLocal<Boolean> ALLOW_SM64_ATTACK = ThreadLocal.withInitial(() -> Boolean.FALSE);
@@ -88,7 +92,7 @@ public final class Sm64DimensionEvents {
     public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer sp && sp.level() instanceof ServerLevel sl) {
             if (Sm64Dimension.isMushroomKingdom(sl)) {
-                Sm64StructurePlacer.ensurePlaced(sl);
+                Sm64StructurePlacer.ensureStagePlaced(sl, Sm64StageRegistry.detectStage(sp.position()));
                 Sm64Warper.syncHudToPlayer(sp, sl);
             }
         }
@@ -98,7 +102,7 @@ public final class Sm64DimensionEvents {
     public static void onPlayerChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
         if (event.getEntity() instanceof ServerPlayer sp && sp.level() instanceof ServerLevel sl) {
             if (Sm64Dimension.isMushroomKingdom(sl)) {
-                Sm64StructurePlacer.ensurePlaced(sl);
+                Sm64StructurePlacer.ensureStagePlaced(sl, Sm64StageRegistry.detectStage(sp.position()));
                 Sm64Warper.syncHudToPlayer(sp, sl);
             }
         }
@@ -179,17 +183,28 @@ public final class Sm64DimensionEvents {
             }
         }
 
-        // 1. Lakitu Void Rescue! Falling below Y = 42 safely fishes you back to the current area's warp pad!
-        if (player.getY() < 42.0) {
-            Sm64Dimension.Zone zone = Sm64Dimension.detectZone(player.getZ());
+        // 1. 2D Stage Death Plane / Lakitu Void Rescue!
+        //    In Tower of the Wing Cap (totwc), falling below Y=48 warps Mario cleanly back onto Peach's Castle Lobby Sun Carpet!
+        Sm64StageRegistry.StageDef currentStage = Sm64StageRegistry.detectStage(player.getX(), player.getZ());
+        if (player.getY() < currentStage.deathPlaneY()) {
+            if ("totwc".equals(currentStage.id())) {
+                Sm64Warper.exitCurrentCourse(player, false);
+                player.displayClientMessage(
+                        Component.literal("☀ You drifted down from the clouds back to Peach's Castle Grand Lobby!")
+                                .withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD),
+                        true
+                );
+                return;
+            }
             player.stopRiding();
             player.setDeltaMovement(Vec3.ZERO);
             player.resetFallDistance();
-            double tx = zone.spawnPos.x;
-            double ty = zone.spawnPos.y + 0.5;
-            double tz = zone.spawnPos.z;
-            Sm64Network.sendToPlayer(player, new Sm64TransitionPacket(Sm64TransitionPacket.PIPE_CIRCLE, zone.displayName, true, tx, ty, tz));
-            player.teleportTo(level, tx, ty, tz, zone.spawnYaw, 0.0f);
+            double tx = currentStage.spawnPos().x;
+            double ty = currentStage.spawnPos().y + 0.5;
+            double tz = currentStage.spawnPos().z;
+            Sm64Network.sendToPlayer(player, new Sm64TransitionPacket(
+                    Sm64TransitionPacket.PIPE_CIRCLE, currentStage.displayName(), true, tx, ty, tz));
+            player.teleportTo(level, tx, ty, tz, currentStage.spawnYaw(), 0.0f);
             player.hurtMarked = true;
             level.playSound(null, player.blockPosition(), ModSounds.LAKITU_RESCUE.get(), SoundSource.PLAYERS, 1.0f, 1.0f);
             level.sendParticles(ParticleTypes.CLOUD, tx, ty, tz, 18, 0.5, 0.3, 0.5, 0.05);
@@ -205,14 +220,15 @@ public final class Sm64DimensionEvents {
         double py = player.getY();
         double pz = player.getZ();
 
-        // 2. Iconic Castle Sun Carpet Secret Star (#5)!
-        // (Peach's Castle Front Double Doors <-> Grand Lobby transitions are now handled authentically by Sm64DoorEntity!)
-        // Stand on the glowing Sun Carpet at exact 1996 Lobby coordinates (-1024, 0, 717) & look up!
+        // 2. Authentic 1996 SM64 Lobby Sun Carpet Gaze-Up -> Warps straight into Tower of the Wing Cap (totwc)!
         Vec3 sun = Sm64Dimension.LOBBY_SUN_CARPET;
-        boolean nearLobbySun = Math.hypot(px - sun.x, pz - sun.z) <= 4.0 && Math.abs(py - sun.y) <= 3.5;
+        boolean nearLobbySun = "lobby".equals(currentStage.id())
+                && Math.hypot(px - sun.x, pz - sun.z) <= 4.0
+                && Math.abs(py - sun.y) <= 3.5;
         BlockPos under = player.blockPosition().below();
-        boolean onSunCarpetBlock = level.getBlockState(under).getBlock() == ModBlocks.SUN_CARPET.get()
-                || level.getBlockState(player.blockPosition()).getBlock() == ModBlocks.SUN_CARPET.get();
+        boolean onSunCarpetBlock = "lobby".equals(currentStage.id())
+                && (level.getBlockState(under).getBlock() == ModBlocks.SUN_CARPET.get()
+                || level.getBlockState(player.blockPosition()).getBlock() == ModBlocks.SUN_CARPET.get());
 
         if ((nearLobbySun || onSunCarpetBlock) && player.getXRot() <= -60.0f) {
             int ticks = SUN_GAZE_TICKS.getOrDefault(player.getUUID(), 0) + 1;
@@ -223,33 +239,28 @@ public final class Sm64DimensionEvents {
             if (ticks == 10) {
                 level.playSound(null, player.blockPosition(), ModSounds.STAR_DOOR_CHIME.get(), SoundSource.PLAYERS, 0.7f, 1.35f);
                 player.displayClientMessage(
-                        Component.literal("☀ A warm beam of sunlight shines down from the tower ceiling...")
+                        Component.literal("☀ A warm beam of sunlight pulls you upward toward the Tower of the Wing Cap...")
                                 .withStyle(ChatFormatting.YELLOW),
                         true
                 );
             }
-            if (ticks >= 28) {
+            if (ticks >= 28 && Sm64Warper.canWarpNow(player)) {
                 SUN_GAZE_TICKS.put(player.getUUID(), 0);
-                Sm64SavedData data = Sm64SavedData.get(level);
-                if (!data.isSunCarpetStarSpawned()) {
-                    data.setSunCarpetStarSpawned(true);
-                    Vec3 starPos = Sm64Dimension.SUN_CARPET_STAR_POS;
-                    Sm64StructurePlacer.spawnPowerStar(level, Sm64Stars.CASTLE_SUN_CARPET, starPos);
-                    level.playSound(null, player.blockPosition(), ModSounds.STAR_SPAWN.get(), SoundSource.MASTER, 1.2f, 1.0f);
-                    level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, starPos.x, starPos.y + 0.5, starPos.z, 45, 0.7, 0.9, 0.7, 0.22);
-                    player.sendSystemMessage(
-                            Component.literal("★ Secret Discovered! A Power Star descended onto Peach's Castle Sun Carpet!")
-                                    .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
-                    );
-                }
+                Sm64SavedData.get(level).resetRunCoins(player.getUUID());
+                Sm64Warper.warpToStage(player, Sm64StageRegistry.TOTWC, Sm64TransitionPacket.PIPE_CIRCLE);
+                player.displayClientMessage(
+                        Component.literal("★ Tower of the Wing Cap! Step on the Red '!' Switch to unlock Wing Cap Boxes!")
+                                .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD),
+                        true
+                );
+                return;
             }
         } else {
             SUN_GAZE_TICKS.remove(player.getUUID());
         }
 
         // 3. Authentic 1996 Bob-omb Mountain Bidirectional Secret Teleporters (WARP_NODE_0B<->0C & 0D<->0E)!
-        Sm64Dimension.Zone currentZone = Sm64Dimension.detectZone(pz);
-        if (currentZone == Sm64Dimension.Zone.BOBOMB && !player.isSpectator()) {
+        if ("bob".equals(currentStage.id()) && !player.isSpectator()) {
             long nowMs = System.currentTimeMillis();
             long cdUntil = TELEPORT_COOLDOWN_UNTIL.getOrDefault(player.getUUID(), 0L);
             if (nowMs >= cdUntil) {
@@ -296,9 +307,10 @@ public final class Sm64DimensionEvents {
             TELEPORT_CHARGE_TICKS.remove(player.getUUID());
         }
 
-        // 4. Sync HUD whenever player switches zone or periodically
-        if (LAST_ZONE.get(player.getUUID()) != currentZone || player.tickCount % 60 == 0) {
-            LAST_ZONE.put(player.getUUID(), currentZone);
+        // 4. Lazy on-demand stage placement & HUD sync whenever player switches stage or periodically!
+        if (!currentStage.id().equals(LAST_STAGE.get(player.getUUID())) || player.tickCount % 60 == 0) {
+            LAST_STAGE.put(player.getUUID(), currentStage.id());
+            Sm64StructurePlacer.ensureStagePlaced(level, currentStage);
             Sm64Warper.syncHudToPlayer(player, level);
         }
     }
@@ -393,6 +405,10 @@ public final class Sm64DimensionEvents {
             boolean isSm64Mob = e instanceof GoombaEntity
                     || e instanceof BobOmbEntity
                     || e instanceof BobOmbBuddyEntity
+                    || e instanceof ToadEntity
+                    || e instanceof CapSwitchEntity
+                    || e instanceof WoodenPostEntity
+                    || e instanceof WaterBombEntity
                     || e instanceof BowlingBallEntity
                     || e instanceof SkyCoinRingEntity
                     || e instanceof ChainChompEntity

@@ -1,6 +1,7 @@
 package com.synota.mario64.entity;
 
 import com.synota.mario64.dimension.Sm64Dimension;
+import com.synota.mario64.dimension.Sm64ServerCollision;
 import com.synota.mario64.dimension.Sm64Stars;
 import com.synota.mario64.registry.ModEntities;
 import com.synota.mario64.registry.ModItems;
@@ -253,7 +254,14 @@ public class KingBobOmbEntity extends Monster {
             return;
         }
 
-        // 3. Keep King Bob-omb proudly inside his circular summit arena!
+        // 3. Keep King Bob-omb proudly inside his circular summit arena & glued smoothly to N64 summit terrain!
+        if (this.getDeltaMovement().y <= 0.08) {
+            double fy = Sm64ServerCollision.sampleFloorY(this.getX(), this.getY(), this.getZ());
+            if (!Double.isNaN(fy) && Math.abs(this.getY() - fy) <= 1.05) {
+                this.setPos(this.getX(), fy, this.getZ());
+                this.setOnGround(true);
+            }
+        }
         Vec3 arenaCenter = Sm64Dimension.SUMMIT_ARENA_CENTER;
         double dx = this.getX() - arenaCenter.x;
         double dz = this.getZ() - arenaCenter.z;

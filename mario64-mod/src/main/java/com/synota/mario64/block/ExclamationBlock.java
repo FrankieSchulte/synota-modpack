@@ -76,6 +76,22 @@ public class ExclamationBlock extends Block {
         }
 
         boolean isRed = state.getValue(RED);
+        if (isRed) {
+            com.synota.mario64.dimension.Sm64StageRegistry.StageDef stage =
+                    com.synota.mario64.dimension.Sm64StageRegistry.detectStage(pos.getX(), pos.getZ());
+            com.synota.mario64.dimension.Sm64SavedData data =
+                    com.synota.mario64.dimension.Sm64SavedData.get(serverLevel);
+            if (!"totwc".equals(stage.id()) && !data.isWingCapUnlocked()) {
+                if (player != null) {
+                    player.displayClientMessage(
+                            Component.literal("This Red '!' Block is locked! Look up on the Lobby Sun Carpet to press the Red Wing Cap Switch first!")
+                                    .withStyle(ChatFormatting.RED),
+                            true
+                    );
+                }
+                return false;
+            }
+        }
         serverLevel.setBlock(pos, state.setValue(ACTIVE, false), Block.UPDATE_ALL);
         serverLevel.scheduleTick(pos, state.getBlock(), 600); // Regenerates in 30 seconds
 

@@ -6,6 +6,7 @@ import com.synota.mario64.entity.BlueFishEntity;
 import com.synota.mario64.entity.BobOmbBuddyEntity;
 import com.synota.mario64.entity.BobOmbEntity;
 import com.synota.mario64.entity.BowlingBallEntity;
+import com.synota.mario64.entity.CapSwitchEntity;
 import com.synota.mario64.entity.ChainChompEntity;
 import com.synota.mario64.entity.ChainChompGateEntity;
 import com.synota.mario64.entity.CheckerboardPlatformEntity;
@@ -19,6 +20,9 @@ import com.synota.mario64.entity.PowerStarEntity;
 import com.synota.mario64.entity.SeesawPlatformEntity;
 import com.synota.mario64.entity.SkyCoinRingEntity;
 import com.synota.mario64.entity.Sm64DoorEntity;
+import com.synota.mario64.entity.ToadEntity;
+import com.synota.mario64.entity.WaterBombEntity;
+import com.synota.mario64.entity.WoodenPostEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
@@ -169,6 +173,34 @@ public final class ModEntities {
                     .clientTrackingRange(20)
                     .updateInterval(4)
                     .build("sky_coin_ring"));
+
+    public static final RegistryObject<EntityType<ToadEntity>> TOAD = ENTITIES.register("toad", () ->
+            EntityType.Builder.of(ToadEntity::new, MobCategory.CREATURE)
+                    .sized(0.75f, 1.05f)
+                    .clientTrackingRange(12)
+                    .updateInterval(3)
+                    .build("toad"));
+
+    public static final RegistryObject<EntityType<CapSwitchEntity>> CAP_SWITCH = ENTITIES.register("cap_switch", () ->
+            EntityType.Builder.of(CapSwitchEntity::new, MobCategory.MISC)
+                    .sized(2.4f, 1.2f)
+                    .clientTrackingRange(16)
+                    .updateInterval(2)
+                    .build("cap_switch"));
+
+    public static final RegistryObject<EntityType<WoodenPostEntity>> WOODEN_POST = ENTITIES.register("wooden_post", () ->
+            EntityType.Builder.of(WoodenPostEntity::new, MobCategory.MISC)
+                    .sized(0.85f, 2.2f)
+                    .clientTrackingRange(12)
+                    .updateInterval(2)
+                    .build("wooden_post"));
+
+    public static final RegistryObject<EntityType<WaterBombEntity>> WATER_BOMB = ENTITIES.register("water_bomb", () ->
+            EntityType.Builder.of(WaterBombEntity::new, MobCategory.MISC)
+                    .sized(1.4f, 1.4f)
+                    .clientTrackingRange(18)
+                    .updateInterval(1)
+                    .build("water_bomb"));
 
     private ModEntities() {}
 

@@ -84,8 +84,8 @@ public class SkyCoinRingEntity extends Entity {
         this.entityData.set(DATA_COLLECTED, true);
 
         Sm64SavedData data = Sm64SavedData.get(sl);
-        data.addCoins(collector.getUUID(), 5);
-        int ringCount = data.collectSkyRing(getRingIndex());
+        data.addCoins(collector.getUUID(), 8, "bob");
+        int ringCount = data.collectSkyRing("bob", getRingIndex());
         Sm64Network.sendToPlayer(collector, new Sm64HealthPacket(
                 2, this.getX(), this.getY(), this.getZ(), Sm64HealthPacket.SOUND_COIN_RED));
         sl.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, this.getX(), this.getY(), this.getZ(), 24, 1.4, 1.4, 1.4, 0.16);

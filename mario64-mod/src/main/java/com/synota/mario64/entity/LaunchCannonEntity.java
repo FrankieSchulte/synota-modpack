@@ -1,5 +1,8 @@
 package com.synota.mario64.entity;
 
+import com.synota.mario64.client.sm64.Sm64DynamicCollision;
+import com.synota.mario64.dimension.Sm64SavedData;
+import com.synota.mario64.dimension.Sm64StageRegistry;
 import com.synota.mario64.network.Sm64Network;
 import com.synota.mario64.network.Sm64TransitionPacket;
 import com.synota.mario64.registry.ModSounds;
@@ -23,18 +26,23 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.network.NetworkHooks;
 
 /**
  * Interactive SM64 Launch Cannon!
- * Right-click to hop inside, aim with your camera toward the Floating Sky Island,
- * and press JUMP (Space) or Right-Click again to BLAST OFF!
+ * Starts sealed with a 3D Cannon Hatch Lid (cannon_lid.sm64actor) until a player talks to the Pink
+ * Cannon Bob-omb Buddy (DIALOG_004), then opens up so Mario can hop inside, aim in 1st-person barrel
+ * view, and BLAST OFF with authentic ACT_SHOT_FROM_CANNON!
  */
 public class LaunchCannonEntity extends Entity {
     private static final EntityDataAccessor<Float> DATA_AIM_YAW =
             SynchedEntityData.defineId(LaunchCannonEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Float> DATA_AIM_PITCH =
             SynchedEntityData.defineId(LaunchCannonEntity.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Boolean> DATA_OPEN =
+            SynchedEntityData.defineId(LaunchCannonEntity.class, EntityDataSerializers.BOOLEAN);
 
     public LaunchCannonEntity(EntityType<? extends LaunchCannonEntity> type, Level level) {
         super(type, level);
@@ -43,9 +51,17 @@ public class LaunchCannonEntity extends Entity {
 
     @Override
     protected void defineSynchedData() {
-        // Default barrel aims invitingly up toward the 1:1 Floating Sky Island!
         this.entityData.define(DATA_AIM_YAW, 178.0f);
         this.entityData.define(DATA_AIM_PITCH, -38.0f);
+        this.entityData.define(DATA_OPEN, false);
+    }
+
+    public boolean isOpen() {
+        return this.entityData.get(DATA_OPEN);
+    }
+
+    public void setOpen(boolean open) {
+        this.entityData.set(DATA_OPEN, open);
     }
 
     public void setDefaultAim(float yaw, float pitch) {
@@ -65,6 +81,16 @@ public class LaunchCannonEntity extends Entity {
     public InteractionResult interact(Player player, InteractionHand hand) {
         if (this.level().isClientSide) {
             return InteractionResult.SUCCESS;
+        }
+        if (!isOpen()) {
+            if (player instanceof ServerPlayer sp) {
+                sp.displayClientMessage(
+                        Component.literal("This cannon is sealed! Talk to the Pink Bob-omb Buddy near the meadow to open the cannons!")
+                                .withStyle(ChatFormatting.YELLOW),
+                        true
+                );
+            }
+            return InteractionResult.CONSUME;
         }
         if (this.hasPassenger(player) && player instanceof ServerPlayer sp) {
             fireRider(sp);
@@ -113,6 +139,28 @@ public class LaunchCannonEntity extends Entity {
     @Override
     public void tick() {
         super.tick();
+        if (!this.level().isClientSide && this.level() instanceof ServerLevel sl) {
+            if (this.tickCount == 1 || this.tickCount % 10 == 0) {
+                String courseId = Sm64StageRegistry.detectStage(this.position()).id();
+                boolean unlocked = Sm64SavedData.get(sl).areCourseCannonsUnlocked(courseId);
+                if (unlocked != isOpen()) {
+                    setOpen(unlocked);
+                }
+            }
+        } else if (this.level().isClientSide) {
+            final String lidKey = "cannonlid_" + this.getId();
+            if (!isOpen()) {
+                final Vec3 lidPos = this.position().add(0.0, 0.32, 0.0);
+                DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () ->
+                        Sm64DynamicCollision.updateActorCollision(
+                                lidKey, "cannon_lid", lidPos,
+                                0.0f, 0.0f, 0.0f,
+                                1.0f, 1.0f, 1.0f
+                        ));
+            } else {
+                DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> Sm64DynamicCollision.removeCollision(lidKey));
+            }
+        }
         if (!this.getPassengers().isEmpty() && this.getFirstPassenger() instanceof Player rider) {
             float yaw = rider.getYRot();
             float pitch = Mth.clamp(rider.getXRot(), -78.0f, -8.0f);
@@ -126,6 +174,13 @@ public class LaunchCannonEntity extends Entity {
                 );
             }
         }
+    }
+
+    @Override
+    public void onClientRemoval() {
+        super.onClientRemoval();
+        final String lidKey = "cannonlid_" + this.getId();
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> Sm64DynamicCollision.removeCollision(lidKey));
     }
 
     @Override
@@ -151,12 +206,16 @@ public class LaunchCannonEntity extends Entity {
         if (tag.contains("AimPitch")) {
             this.entityData.set(DATA_AIM_PITCH, tag.getFloat("AimPitch"));
         }
+        if (tag.contains("Open")) {
+            setOpen(tag.getBoolean("Open"));
+        }
     }
 
     @Override
     protected void addAdditionalSaveData(CompoundTag tag) {
         tag.putFloat("AimYaw", getAimYaw());
         tag.putFloat("AimPitch", getAimPitch());
+        tag.putBoolean("Open", isOpen());
     }
 
     @Override

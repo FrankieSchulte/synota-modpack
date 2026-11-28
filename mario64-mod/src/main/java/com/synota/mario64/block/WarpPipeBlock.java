@@ -41,7 +41,7 @@ public class WarpPipeBlock extends Block {
         if (player.isShiftKeyDown()) {
             if (isReturnPipe) {
                 if (Sm64Dimension.isMushroomKingdom(level)) {
-                    Sm64Dimension.Zone zone = Sm64Dimension.detectZone(player.getZ());
+                    Sm64Dimension.Zone zone = Sm64Dimension.detectZone(player.getX(), player.getZ());
                     if (zone == Sm64Dimension.Zone.BOBOMB) {
                         Sm64Warper.warpToLobbyNearPainting(player, Sm64TransitionPacket.PIPE_CIRCLE);
                     } else {
@@ -67,7 +67,7 @@ public class WarpPipeBlock extends Block {
             }
         } else if (player.tickCount % 45 == 0) {
             String hint = isReturnPipe
-                    ? (Sm64Dimension.isMushroomKingdom(level) && Sm64Dimension.detectZone(player.getZ()) == Sm64Dimension.Zone.BOBOMB
+                    ? (Sm64Dimension.isMushroomKingdom(level) && Sm64Dimension.detectZone(player.getX(), player.getZ()) == Sm64Dimension.Zone.BOBOMB
                         ? "Hold SNEAK on pipe to return to Peach's Castle Lobby!"
                         : "Hold SNEAK on pipe to return safely to the Overworld!")
                     : (!Sm64Dimension.isMushroomKingdom(level)

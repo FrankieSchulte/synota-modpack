@@ -1,5 +1,6 @@
 package com.synota.mario64.entity;
 
+import com.synota.mario64.dimension.Sm64ServerCollision;
 import com.synota.mario64.registry.ModEntities;
 import com.synota.mario64.registry.ModSounds;
 import net.minecraft.core.particles.ParticleTypes;
@@ -77,6 +78,15 @@ public class GoombaEntity extends Monster {
                 }
             }
             return;
+        }
+
+        // Smoothly glue Goomba onto curved 1:1 N64 slopes (dedicated-server-safe floor sampler!)
+        if (!this.level().isClientSide && this.getDeltaMovement().y <= 0.08) {
+            double fy = Sm64ServerCollision.sampleFloorY(this.getX(), this.getY(), this.getZ());
+            if (!Double.isNaN(fy) && Math.abs(this.getY() - fy) <= 0.95) {
+                this.setPos(this.getX(), fy, this.getZ());
+                this.setOnGround(true);
+            }
         }
 
         // Check for classic Mario head-stomp!

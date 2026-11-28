@@ -57,6 +57,11 @@ public class PaintingPortalBlockEntity extends BlockEntity {
     private float proximityU = 0.5f;
     private float proximityV = 0.5f;
 
+    // Optional generalized multi-course painting metadata (defaults cleanly to "bob" for bobomb portal, "courtyard" for Overworld)
+    private String courseId = "";
+    private String paintingKey = "";
+    private float customHalfSize = -1.0f;
+
     public PaintingPortalBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlocks.PAINTING_PORTAL_BE.get(), pos, state);
     }
@@ -65,9 +70,56 @@ public class PaintingPortalBlockEntity extends BlockEntity {
         return getBlockState().getBlock() instanceof PaintingPortalBlock p && p.isBobombCourse();
     }
 
-    /** Half-width/height in blocks of the rendered liquid canvas (2.79 -> exact 1:1 614-unit SM64 Bob-omb Painting, 1.5 -> 3x3 in Overworld). */
+    public String getCourseId() {
+        if (!courseId.isEmpty()) {
+            return courseId;
+        }
+        return isBobombCourse() ? "bob" : "courtyard";
+    }
+
+    public String getPaintingKey() {
+        if (!paintingKey.isEmpty()) {
+            return paintingKey;
+        }
+        return isBobombCourse() ? "bob" : "";
+    }
+
+    public void configureCourse(String courseId, String paintingKey, float halfSize) {
+        this.courseId = (courseId == null) ? "" : courseId;
+        this.paintingKey = (paintingKey == null) ? "" : paintingKey;
+        this.customHalfSize = halfSize;
+        setChanged();
+    }
+
+    /** Half-width/height in blocks of the rendered liquid canvas (2.79 -> exact 1:1 614-unit SM64 painting, 1.5 -> 3x3 in Overworld). */
     public float getCanvasHalfSize() {
+        if (customHalfSize > 0.1f) {
+            return customHalfSize;
+        }
         return isBobombCourse() ? 2.79f : 1.5f;
+    }
+
+    @Override
+    protected void saveAdditional(net.minecraft.nbt.CompoundTag tag) {
+        super.saveAdditional(tag);
+        if (!courseId.isEmpty()) tag.putString("CourseId", courseId);
+        if (!paintingKey.isEmpty()) tag.putString("PaintingKey", paintingKey);
+        if (customHalfSize > 0.1f) tag.putFloat("HalfSize", customHalfSize);
+    }
+
+    @Override
+    public void load(net.minecraft.nbt.CompoundTag tag) {
+        super.load(tag);
+        courseId = tag.getString("CourseId");
+        paintingKey = tag.getString("PaintingKey");
+        customHalfSize = tag.contains("HalfSize") ? tag.getFloat("HalfSize") : -1.0f;
+    }
+
+    @Override
+    public net.minecraft.nbt.CompoundTag getUpdateTag() {
+        net.minecraft.nbt.CompoundTag tag = super.getUpdateTag();
+        saveAdditional(tag);
+        return tag;
     }
 
     public float getProximityStrength(float partialTick) {
@@ -204,11 +256,12 @@ public class PaintingPortalBlockEntity extends BlockEntity {
                 serverLevel.playSound(null, pos, ModSounds.PAINTING_SPLASH.get(), SoundSource.BLOCKS, 1.0f, 1.0f);
             }
 
-            if (portalBlock.isBobombCourse()) {
-                // Authentic 1996 SM64: jumping into the Bob-omb Painting opens the Course 1 Star Select Screen!
+            String targetCourse = be.getCourseId();
+            if (!"courtyard".equals(targetCourse)) {
+                // Authentic 1996 SM64: jumping into any Course Painting opens that Course's Star Select Screen!
                 Sm64Warper.markWarpCooldown(player);
                 Sm64Warper.syncHudToPlayer(player, serverLevel);
-                Sm64Network.sendToPlayer(player, new Sm64ActSelectPacket(Sm64ActSelectPacket.S2C_OPEN_STAR_SELECT, 0));
+                Sm64Network.sendToPlayer(player, new Sm64ActSelectPacket(Sm64ActSelectPacket.S2C_OPEN_STAR_SELECT, 0, targetCourse));
             } else {
                 Sm64Warper.warpToZone(player, Sm64Dimension.Zone.COURTYARD, Sm64TransitionPacket.PAINTING_SPLASH);
             }
