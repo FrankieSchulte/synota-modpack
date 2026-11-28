@@ -86,8 +86,7 @@ public final class Sm64Network {
                 Sm64DoorPacket.class,
                 Sm64DoorPacket::encode,
                 Sm64DoorPacket::decode,
-                Sm64DoorPacket::handle,
-                Optional.of(NetworkDirection.PLAY_TO_CLIENT)
+                Sm64DoorPacket::handle
         );
     }
 

@@ -191,7 +191,9 @@ public class KingBobOmbEntity extends Monster {
         if (!this.isAlive() || isHeld()) {
             return;
         }
-        this.hurt(this.damageSources().playerAttack(attacker), 18.0f);
+        com.synota.mario64.dimension.Sm64DimensionEvents.runSm64Attack(
+                () -> this.hurt(this.damageSources().playerAttack(attacker), 18.0f)
+        );
         this.entityData.set(DATA_STUN_TICKS, 55);
         this.entityData.set(DATA_ANIM_ID, 2);
         this.level().playSound(null, this.blockPosition(), ModSounds.GROUND_POUND_THUD.get(), SoundSource.HOSTILE, 1.2f, 0.75f);
@@ -331,7 +333,7 @@ public class KingBobOmbEntity extends Monster {
                 ? this.damageSources().playerAttack(lastThrower)
                 : this.damageSources().generic();
         // 3 authentic throws = defeat (42 * 3 = 126 > 120 max HP)!
-        this.hurt(dmg, 42.0f);
+        com.synota.mario64.dimension.Sm64DimensionEvents.runSm64Attack(() -> this.hurt(dmg, 42.0f));
         if (lastThrower != null && this.isAlive()) {
             lastThrower.displayClientMessage(
                     Component.literal("★ BOOM! King Bob-omb slammed! (" + throwsTaken + " / 3 throws!)")

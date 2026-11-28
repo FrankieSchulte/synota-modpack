@@ -2,10 +2,13 @@ package com.synota.mario64.compat;
 
 import com.synota.mario64.Mario64Mod;
 import com.synota.mario64.dimension.Sm64Dimension;
+import net.minecraft.client.KeyMapping;
 import net.minecraftforge.fml.ModList;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
 
 /**
@@ -16,6 +19,10 @@ import java.util.Set;
  *     so the minimap hides cleanly inside Mushroom Kingdom without conflicting with the SM64 HUD.
  *  3. Absolute AFK Cinema: syncs AFK Cinema's idle timer with Mario's exact SM64 sleep animation
  *     (ACT_START_SLEEPING / ACT_SLEEPING) so the cinematic camera kicks in right as Mario curls up to nap!
+ *  4. Jade HUD: hides block/entity tooltips in-memory inside Mushroom Kingdom and restores cleanly on exit!
+ *  5. Distant Horizons: pauses LOD chunk rendering in-memory inside Mushroom Kingdom (never saves to config)
+ *     and restores cleanly on exit!
+ *  6. CinematicZoom & Epic Fight: suppresses zoom / combat / dodge / guard / lock-on keybinds inside MK!
  */
 public final class ModCompatBridges {
     // SM64 sleep actions from sm64-master/include/sm64.h
@@ -45,12 +52,51 @@ public final class ModCompatBridges {
     private static Method cinemaIsActiveMethod;
     private static boolean marioWasSleeping = false;
 
+    // 4. Jade HUD tooltip handles
+    private static boolean jadeInit = false;
+    private static boolean jadeAvail = false;
+    private static Object jadeConfigObj;
+    private static Method jadeConfigGetMethod;
+    private static Method jadeGetGeneralMethod;
+    private static Method jadeShouldDisplayMethod;
+    private static Method jadeSetDisplayMethod;
+    private static boolean weDisabledJade = false;
+
+    // 5. Distant Horizons LOD rendering handles (in-memory only, zero config file writes!)
+    private static boolean dhInit = false;
+    private static boolean dhAvail = false;
+    private static Object dhQuickEnableEntry;
+    private static Method dhEntryGetMethod;
+    private static Method dhEntrySetMethod;
+    private static boolean weDisabledDh = false;
+
+    // 6. Conflicting keybinds (CinematicZoom + Epic Fight) suppressed inside Mushroom Kingdom
+    private static boolean keysInit = false;
+    private static final List<KeyMapping> SUPPRESSED_KEYS = new ArrayList<>();
+
     private ModCompatBridges() {}
+
+    /** Called at HIGHEST priority in ClientTickEvent (PRE) inside Mushroom Kingdom to eat conflicting keys first! */
+    public static void suppressConflictingModKeys() {
+        initConflictingKeys();
+        for (KeyMapping km : SUPPRESSED_KEYS) {
+            if (km == null) {
+                continue;
+            }
+            km.setDown(false);
+            while (km.consumeClick()) {
+                // Drain queued presses so CinematicZoom & Epic Fight stay completely quiet in SM64!
+            }
+        }
+    }
 
     /** Called every client tick inside mario64_dimension:mushroom_kingdom. */
     public static void tickInsideMushroomKingdom(boolean marioActive, int marioAction) {
         ensureDioramaHiddenInMushroomKingdom();
         updateDynamicFps(true);
+        updateJade(true);
+        updateDistantHorizons(true);
+        suppressConflictingModKeys();
         if (marioActive) {
             syncAfkCinemaWithMarioSleep(marioAction);
         }
@@ -59,6 +105,8 @@ public final class ModCompatBridges {
     /** Called when outside Mushroom Kingdom or disconnecting from a server/world. */
     public static void tickOutsideMushroomKingdom() {
         updateDynamicFps(false);
+        updateJade(false);
+        updateDistantHorizons(false);
         marioWasSleeping = false;
     }
 
@@ -194,6 +242,156 @@ public final class ModCompatBridges {
                 if (!cinemaActive) {
                     long pastMs = System.currentTimeMillis() - 600_000L;
                     idleLastInputMsField.setLong(null, pastMs);
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    // =========================================================================
+    // 4. Jade HUD — silently hide block/entity tooltips inside Mushroom Kingdom
+    // =========================================================================
+    private static void initJade() {
+        if (jadeInit) {
+            return;
+        }
+        jadeInit = true;
+        if (!ModList.get().isLoaded("jade")) {
+            return;
+        }
+        try {
+            Class<?> jadeCls = Class.forName("snownee.jade.Jade");
+            jadeConfigObj = jadeCls.getField("CONFIG").get(null);
+            if (jadeConfigObj == null) {
+                return;
+            }
+            jadeConfigGetMethod = jadeConfigObj.getClass().getMethod("get");
+            Object wailaCfg = jadeConfigGetMethod.invoke(jadeConfigObj);
+            if (wailaCfg == null) {
+                return;
+            }
+            jadeGetGeneralMethod = wailaCfg.getClass().getMethod("getGeneral");
+            Object general = jadeGetGeneralMethod.invoke(wailaCfg);
+            if (general == null) {
+                return;
+            }
+            jadeShouldDisplayMethod = general.getClass().getMethod("shouldDisplayTooltip");
+            jadeSetDisplayMethod = general.getClass().getMethod("setDisplayTooltip", boolean.class);
+            jadeAvail = true;
+            Mario64Mod.LOGGER.info("[mario64_dimension] Jade HUD bridge ready (hides tooltips inside Mushroom Kingdom).");
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void updateJade(boolean inMushroomKingdom) {
+        initJade();
+        if (!jadeAvail) {
+            return;
+        }
+        try {
+            Object wailaCfg = jadeConfigGetMethod.invoke(jadeConfigObj);
+            if (wailaCfg == null) {
+                return;
+            }
+            Object general = jadeGetGeneralMethod.invoke(wailaCfg);
+            if (general == null) {
+                return;
+            }
+            boolean showing = Boolean.TRUE.equals(jadeShouldDisplayMethod.invoke(general));
+            if (inMushroomKingdom) {
+                if (showing) {
+                    jadeSetDisplayMethod.invoke(general, false);
+                    weDisabledJade = true;
+                }
+            } else if (weDisabledJade) {
+                if (!showing) {
+                    jadeSetDisplayMethod.invoke(general, true);
+                }
+                weDisabledJade = false;
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    // =========================================================================
+    // 5. Distant Horizons — pause LOD rendering in-memory inside Mushroom Kingdom
+    //    (NEVER calls save(), so pack/config/** stays 100% untouched!)
+    // =========================================================================
+    private static void initDistantHorizons() {
+        if (dhInit) {
+            return;
+        }
+        dhInit = true;
+        if (!ModList.get().isLoaded("distanthorizons")) {
+            return;
+        }
+        try {
+            Class<?> clientCfgCls = Class.forName("com.seibel.distanthorizons.core.config.Config$Client");
+            dhQuickEnableEntry = clientCfgCls.getField("quickEnableRendering").get(null);
+            if (dhQuickEnableEntry == null) {
+                return;
+            }
+            dhEntryGetMethod = dhQuickEnableEntry.getClass().getMethod("get");
+            dhEntrySetMethod = dhQuickEnableEntry.getClass().getMethod("set", Object.class);
+            dhAvail = true;
+            Mario64Mod.LOGGER.info("[mario64_dimension] Distant Horizons bridge ready (in-memory LOD pause inside Mushroom Kingdom).");
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void updateDistantHorizons(boolean inMushroomKingdom) {
+        initDistantHorizons();
+        if (!dhAvail) {
+            return;
+        }
+        try {
+            boolean enabled = Boolean.TRUE.equals(dhEntryGetMethod.invoke(dhQuickEnableEntry));
+            if (inMushroomKingdom) {
+                if (enabled) {
+                    dhEntrySetMethod.invoke(dhQuickEnableEntry, Boolean.FALSE);
+                    weDisabledDh = true;
+                }
+            } else if (weDisabledDh) {
+                if (!enabled) {
+                    dhEntrySetMethod.invoke(dhQuickEnableEntry, Boolean.TRUE);
+                }
+                weDisabledDh = false;
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    // =========================================================================
+    // 6. CinematicZoom & Epic Fight — suppress conflicting keybinds inside MK
+    // =========================================================================
+    private static void initConflictingKeys() {
+        if (keysInit) {
+            return;
+        }
+        keysInit = true;
+        // CinematicZoom ZOOM_KEY
+        try {
+            Class<?> czCls = Class.forName("com.kubepixel.cinematiczoom.CinematicZoomNEO1211Client");
+            Object obj = czCls.getField("ZOOM_KEY").get(null);
+            if (obj instanceof KeyMapping km) {
+                SUPPRESSED_KEYS.add(km);
+            }
+        } catch (Throwable ignored) {
+        }
+        // Epic Fight combat/dodge/guard/lock-on keys
+        try {
+            Class<?> efCls = Class.forName("yesman.epicfight.client.input.EpicFightKeyMappings");
+            String[] fields = new String[]{
+                    "DODGE", "GUARD", "SWITCH_MODE",
+                    "WEAPON_INNATE_SKILL", "MOVER_SKILL", "LOCK_ON"
+            };
+            for (String f : fields) {
+                try {
+                    Object obj = efCls.getField(f).get(null);
+                    if (obj instanceof KeyMapping km) {
+                        SUPPRESSED_KEYS.add(km);
+                    }
+                } catch (Throwable ignored) {
                 }
             }
         } catch (Throwable ignored) {

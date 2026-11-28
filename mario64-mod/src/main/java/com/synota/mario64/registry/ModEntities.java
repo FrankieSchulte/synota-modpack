@@ -3,7 +3,9 @@ package com.synota.mario64.registry;
 import com.synota.mario64.Mario64Mod;
 import com.synota.mario64.entity.BlueCoinSwitchEntity;
 import com.synota.mario64.entity.BlueFishEntity;
+import com.synota.mario64.entity.BobOmbBuddyEntity;
 import com.synota.mario64.entity.BobOmbEntity;
+import com.synota.mario64.entity.BowlingBallEntity;
 import com.synota.mario64.entity.ChainChompEntity;
 import com.synota.mario64.entity.ChainChompGateEntity;
 import com.synota.mario64.entity.CheckerboardPlatformEntity;
@@ -15,6 +17,7 @@ import com.synota.mario64.entity.KoopaQuickEntity;
 import com.synota.mario64.entity.LaunchCannonEntity;
 import com.synota.mario64.entity.PowerStarEntity;
 import com.synota.mario64.entity.SeesawPlatformEntity;
+import com.synota.mario64.entity.SkyCoinRingEntity;
 import com.synota.mario64.entity.Sm64DoorEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -145,6 +148,27 @@ public final class ModEntities {
                     .clientTrackingRange(14)
                     .updateInterval(1)
                     .build("sm64_door"));
+
+    public static final RegistryObject<EntityType<BowlingBallEntity>> BOWLING_BALL = ENTITIES.register("bowling_ball", () ->
+            EntityType.Builder.of(BowlingBallEntity::new, MobCategory.MISC)
+                    .sized(1.85f, 1.85f)
+                    .clientTrackingRange(16)
+                    .updateInterval(1)
+                    .build("bowling_ball"));
+
+    public static final RegistryObject<EntityType<BobOmbBuddyEntity>> BOBOMB_BUDDY = ENTITIES.register("bobomb_buddy", () ->
+            EntityType.Builder.of(BobOmbBuddyEntity::new, MobCategory.CREATURE)
+                    .sized(0.75f, 0.85f)
+                    .clientTrackingRange(12)
+                    .updateInterval(3)
+                    .build("bobomb_buddy"));
+
+    public static final RegistryObject<EntityType<SkyCoinRingEntity>> SKY_COIN_RING = ENTITIES.register("sky_coin_ring", () ->
+            EntityType.Builder.of(SkyCoinRingEntity::new, MobCategory.MISC)
+                    .sized(3.8f, 3.8f)
+                    .clientTrackingRange(20)
+                    .updateInterval(4)
+                    .build("sky_coin_ring"));
 
     private ModEntities() {}
 

@@ -1,6 +1,8 @@
 package com.synota.mario64.block;
 
 import com.synota.mario64.entity.CoinEntity;
+import com.synota.mario64.network.Sm64ActSelectPacket;
+import com.synota.mario64.network.Sm64Network;
 import com.synota.mario64.registry.ModEntities;
 import com.synota.mario64.registry.ModSounds;
 import net.minecraft.ChatFormatting;
@@ -8,6 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -101,12 +104,15 @@ public class ExclamationBlock extends Block {
         }
 
         if (isRed && player != null) {
-            // Classic Red ! Block Wing-Cap featherlight glide + speed burst!
-            player.addEffect(new MobEffectInstance(MobEffects.JUMP, 300, 1, false, true));
-            player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 300, 0, false, true));
-            player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 300, 1, false, true));
+            // Authentic 1996 SM64 Red ! Block -> real libsm64 Wing Cap flight + fallback glide!
+            if (player instanceof ServerPlayer sp) {
+                Sm64Network.sendToPlayer(sp, new Sm64ActSelectPacket(Sm64ActSelectPacket.S2C_ACTIVATE_WING_CAP, 0));
+            }
+            player.addEffect(new MobEffectInstance(MobEffects.JUMP, 360, 1, false, true));
+            player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 360, 0, false, true));
             player.displayClientMessage(
-                    Component.literal("★ Wing Cap Boost! Soar across Bob-omb Battlefield!").withStyle(ChatFormatting.RED, ChatFormatting.BOLD),
+                    Component.literal("★ Wing Cap Activated! Triple Jump or launch from a Cannon to fly through the 5 Sky Rings!")
+                            .withStyle(ChatFormatting.RED, ChatFormatting.BOLD),
                     true
             );
         }

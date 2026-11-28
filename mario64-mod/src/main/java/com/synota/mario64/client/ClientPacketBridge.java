@@ -104,6 +104,10 @@ public final class ClientPacketBridge {
             Sm64CutsceneController.startPaintingExitCutscene(msg.actIndex() != 0);
         } else if (msg.action() == Sm64ActSelectPacket.S2C_PLAY_CHAIN_CHOMP_CUTSCENE) {
             Sm64CutsceneController.startChainChompFreedCutscene();
+        } else if (msg.action() == Sm64ActSelectPacket.S2C_ACTIVATE_WING_CAP) {
+            Retro64Bridge.activateWingCap();
+        } else if (msg.action() == Sm64ActSelectPacket.S2C_PLAY_TELEPORT_SFX) {
+            Retro64Bridge.playRomSound("SOUND_ACTION_TELEPORT");
         }
     }
 
@@ -122,6 +126,13 @@ public final class ClientPacketBridge {
             Sm64CutsceneController.startDoorCutscene(
                     msg.starSlidingDoor(),
                     msg.unlockingStarDoor(),
+                    new Vec3(msg.doorX(), msg.doorY(), msg.doorZ()),
+                    msg.walkYawDeg(),
+                    new Vec3(msg.exitX(), msg.exitY(), msg.exitZ())
+            );
+        } else if (msg.action() == Sm64DoorPacket.S2C_DOOR_EXIT_CUTSCENE) {
+            Sm64CutsceneController.startDoorArrivalCloseCutscene(
+                    msg.starSlidingDoor(),
                     new Vec3(msg.doorX(), msg.doorY(), msg.doorZ()),
                     msg.walkYawDeg(),
                     new Vec3(msg.exitX(), msg.exitY(), msg.exitZ())

@@ -130,6 +130,7 @@ def build_texture_symbol_map(assets_json: Dict[str, Any]) -> Dict[str, Dict[str,
         scan_files.extend((SM64_ROOT / "levels" / lvl).rglob("model.inc.c"))
     for actor in ("star", "coin", "goomba", "bobomb", "chain_chomp", "king_bobomb",
                   "koopa", "koopa_flag", "checkerboard_platform", "poundable_pole", "blue_fish",
+                  "peach", "lakitu_cameraman",
                   "cannon_barrel", "cannon_base", "exclamation_box", "warp_pipe", "tree", "door",
                   "wooden_signpost", "blue_coin_switch", "power_meter"):
         p = SM64_ROOT / "actors" / actor / "model.inc.c"
@@ -377,15 +378,10 @@ class F3DContext:
                 px += decal_dx
                 py += decal_dy
                 pz += decal_dz
-                # N64 RDP texel center alignment (+0.5 texel) + clean edge clamp on CLAMP textures!
+                # N64 RDP texel center alignment (+0.5 texel); leave CLAMP to GPU fragment sampling
+                # so triangles with intentional outside-[0,1] UVs (e.g. 2-tri bubbly_tree) stay round!
                 u = (s_raw / 32.0 + 0.5) / float(tw)
                 v = (t_raw / 32.0 + 0.5) / float(th)
-                if state["wrap_s"] == WRAP_CLAMP:
-                    half_u = 0.5 / float(tw)
-                    u = max(half_u, min(1.0 - half_u, u))
-                if state["wrap_t"] == WRAP_CLAMP:
-                    half_v = 0.5 / float(th)
-                    v = max(half_v, min(1.0 - half_v, v))
 
                 if state["lighting"]:
                     nx = (c0 - 256 if c0 > 127 else c0) / 127.0
@@ -917,12 +913,51 @@ def drape_shadows_to_terrain(
 ) -> None:
     """
     Subdivide tree & bridge shadow decals (outside_0900BC00 / outside_0900B400) cleanly onto
-    exact col_tris slopes (+0.055 blocks, never dipping below the original mesh surface) so
-    shadows conform smoothly to curved hills and arched bridges with ZERO Z-fighting!
+    BOTH visual opaque surfaces AND col_tris (+0.085 blocks) so shadows conform smoothly to
+    curved hills and the arched wooden Courtyard bridge with ZERO Z-fighting!
     """
     shadow_keys = [k for k in list(batches.keys()) if k[0] in ("outside_0900BC00", "outside_0900B400")]
     if not shadow_keys:
         return
+
+    # Collect visual opaque floor triangles (in MC block space) so arched visual bridge planks are sampled directly!
+    vis_floors: List[Tuple[float, float, float, float, float, float, float, float, float, float, float, float, float]] = []
+    for bk, tris in batches.items():
+        if bk[1] != LAYER_OPAQUE:
+            continue
+        for v0, v1, v2 in tris:
+            x0, y0, z0 = v0[0], v0[1], v0[2]
+            x1, y1, z1 = v1[0], v1[1], v1[2]
+            x2, y2, z2 = v2[0], v2[1], v2[2]
+            ux, uy, uz = x1 - x0, y1 - y0, z1 - z0
+            vx, vy, vz = x2 - x0, y2 - y0, z2 - z0
+            ny = uz * vx - ux * vz
+            nx = uy * vz - uz * vy
+            nz = ux * vy - uy * vx
+            nlen = math.sqrt(nx * nx + ny * ny + nz * nz)
+            if nlen > 1e-5 and abs(ny) / nlen > 0.35:
+                vis_floors.append((
+                    x0, y0, z0, x1, y1, z1, x2, y2, z2,
+                    min(x0, x1, x2), max(x0, x1, x2), min(z0, z1, z2), max(z0, z1, z2),
+                ))
+
+    def sample_vis_y(px: float, pz: float, ref_y: float) -> Optional[float]:
+        best: Optional[float] = None
+        for x0, y0, z0, x1, y1, z1, x2, y2, z2, mnx, mxx, mnz, mxz in vis_floors:
+            if px < mnx - 0.05 or px > mxx + 0.05 or pz < mnz - 0.05 or pz > mxz + 0.05:
+                continue
+            denom = (z1 - z2) * (x0 - x2) + (x2 - x1) * (z0 - z2)
+            if abs(denom) < 1e-6:
+                continue
+            w0 = ((z1 - z2) * (px - x2) + (x2 - x1) * (pz - z2)) / denom
+            w1 = ((z2 - z0) * (px - x2) + (x0 - x2) * (pz - z2)) / denom
+            w2 = 1.0 - w0 - w1
+            if w0 >= -0.02 and w1 >= -0.02 and w2 >= -0.02:
+                y = w0 * y0 + w1 * y1 + w2 * y2
+                if abs(y - ref_y) <= 2.5:
+                    if best is None or y > best:
+                        best = y
+        return best
 
     def mid(va: tuple, vb: tuple) -> tuple:
         return (
@@ -935,11 +970,13 @@ def drape_shadows_to_terrain(
     def snap(v: tuple) -> tuple:
         sx, sy, sz = v[0] * SCALE_FACTOR, v[1] * SCALE_FACTOR, v[2] * SCALE_FACTOR
         fy = sample_floor_y_sm64(col_tris, sx, sz, sy, max_diff=350.0)
+        vy = sample_vis_y(v[0], v[2], v[1])
+        top = v[1] + 0.055
         if fy is not None:
-            new_y = max(v[1] + 0.035, fy / SCALE_FACTOR + 0.058)
-        else:
-            new_y = v[1] + 0.055
-        return (v[0], new_y, v[2], v[3], v[4], v[5], v[6], v[7], v[8], 0.0, 1.0, 0.0)
+            top = max(top, fy / SCALE_FACTOR + 0.085)
+        if vy is not None:
+            top = max(top, vy + 0.085)
+        return (v[0], top, v[2], v[3], v[4], v[5], v[6], v[7], v[8], 0.0, 1.0, 0.0)
 
     def sub1(v0: tuple, v1: tuple, v2: tuple) -> List[tuple]:
         m01, m12, m20 = mid(v0, v1), mid(v1, v2), mid(v2, v0)
@@ -1141,6 +1178,7 @@ def compile_level(
         ])
 
     # Level-specific authentic 1996 architecture & extras!
+    flags: List[List[float]] = []
     if level_name == "castle_grounds":
         # 1. Upper Peach's Castle Tower + Red Spire Roof (special_level_geo_03 -> 3/model.inc.c)!
         for preset, sx, sy, sz in specials:
@@ -1149,9 +1187,9 @@ def compile_level(
         # 2. Moat grill (7/model.inc.c) & Cannon grill (8/model.inc.c)
         ctx.execute_dl("castle_grounds_seg7_dl_0700BB80", default_layer=LAYER_CUTOUT, offset_sm64=(0.0, 0.0, 0.0), out_batches=batches)
         ctx.execute_dl("castle_grounds_seg7_dl_0700BC68", default_layer=LAYER_CUTOUT, offset_sm64=(0.0, 0.0, 0.0), out_batches=batches)
-        # 3. 4 iconic castle tower flags from script.c!
+        # 3. Export all 4 iconic Peach's Castle waving flags as animated 4-bone skeletal actors (castle_flag.sm64skel)!
         for fx, fy, fz in ((-3213, 3348, -3011), (3213, 3348, -3011), (-3835, 3348, -6647), (3835, 3348, -6647)):
-            ctx.execute_dl("castle_grounds_seg7_dl_0700C768", default_layer=LAYER_OPAQUE, offset_sm64=(fx, fy, fz), out_batches=batches)
+            flags.append([round(fx / SCALE_FACTOR, 3), round(fy / SCALE_FACTOR, 3), round(fz / SCALE_FACTOR, 3)])
         # 4. Moat water & waterfall + moat grill collision
         add_water_quads_and_waterfall(ctx, batches, water_boxes)
         c7 = lvl_dir / "areas" / "1" / "7" / "collision.inc.c"
@@ -1182,6 +1220,7 @@ def compile_level(
         "trees": tree_positions,
         "signposts": signposts,
         "doors": doors,
+        "flags": flags,
     }
     return stats, sb, level_objs
 
@@ -1252,11 +1291,21 @@ def compile_actors(tex_map: Dict[str, Dict[str, Any]], surf_consts: Dict[str, in
             door_ctx.execute_dl(dl, default_layer=LAYER_OPAQUE, offset_sm64=(3.0, 0.0, 0.0), scale=0.25, out_batches=batches)
         summary[dname] = write_sm64_binary(out_dir / f"{dname}.sm64actor", batches, tex_map, [], [])
 
+    # Compile authentic 1996 SM64 Rolling Iron Bowling Ball (bowling_ball_geo = 2.6x bobomb_seg8_dl_08022D08!)
+    bb_ctx = F3DContext(tex_map)
+    bb_ctx.parse_c_file(SM64_ROOT / "actors" / "bobomb" / "model.inc.c")
+    bb_batches: Dict[Tuple[Optional[str], int, int, int, bool], List[tuple]] = defaultdict(list)
+    bb_ctx.execute_dl("bobomb_seg8_dl_08022D08", default_layer=LAYER_CUTOUT, offset_sm64=(0.0, 0.0, 0.0), scale=2.60, out_batches=bb_batches)
+    summary["bowling_ball"] = write_sm64_binary(out_dir / "bowling_ball.sm64actor", bb_batches, tex_map, [], [])
+
     return summary
 
 
 def _extract_geo_block(geo_path: Path, geo_symbol: str) -> str:
     txt = strip_c_comments(geo_path.read_text(encoding="utf-8", errors="replace"))
+    # Strip #ifdef VERSION_JP ... #else branches cleanly so US actors (e.g. peach) have exact 1:1 bone counts!
+    txt = re.sub(r"#ifdef\s+VERSION_JP\b.*?#else\b", "", txt, flags=re.S)
+    txt = re.sub(r"#endif\b", "", txt)
     m = re.search(rf"const\s+GeoLayout\s+{re.escape(geo_symbol)}\s*\[\s*\]\s*=\s*\{{(.*?)\}};", txt, re.S)
     if not m:
         raise ValueError(f"GeoLayout {geo_symbol} not found in {geo_path}")
@@ -1403,9 +1452,17 @@ def parse_skeletal_geo_tree(geo_path: Path, geo_symbol: str) -> Tuple[float, Lis
 
 
 def parse_actor_animations(actor_dir: Path) -> List[Dict[str, Any]]:
-    """Parse anims/table.inc.c + all referenced anim_*.inc.c keyframe tables in exact SM64 order."""
+    """Parse anims/table.inc.c + anim_*.inc.c (or standalone anim.inc.c for castle_flag) in exact SM64 order."""
     anims_dir = actor_dir / "anims"
-    table_txt = strip_c_comments((anims_dir / "table.inc.c").read_text(encoding="utf-8", errors="replace"))
+    standalone_anim = actor_dir / "anim.inc.c"
+    if anims_dir.is_dir() and (anims_dir / "table.inc.c").is_file():
+        table_txt = strip_c_comments((anims_dir / "table.inc.c").read_text(encoding="utf-8", errors="replace"))
+        anim_files = sorted(anims_dir.glob("anim_*.inc.c"))
+    elif standalone_anim.is_file():
+        table_txt = strip_c_comments(standalone_anim.read_text(encoding="utf-8", errors="replace"))
+        anim_files = [standalone_anim]
+    else:
+        return []
     tm = re.search(r"const\s+struct\s+Animation\s*\*\s*const\s+\w+\s*\[\s*\]\s*=\s*\{([^}]+)\}", table_txt, re.S)
     if not tm:
         return []
@@ -1415,12 +1472,12 @@ def parse_actor_animations(actor_dir: Path) -> List[Dict[str, Any]]:
         if e and e != "NULL":
             anim_order.append(e)
 
-    # Parse all anim_*.inc.c files in anims_dir
+    # Parse all anim files
     values_map: Dict[str, List[int]] = {}
     indices_map: Dict[str, List[int]] = {}
     structs_map: Dict[str, Dict[str, Any]] = {}
 
-    for p in sorted(anims_dir.glob("anim_*.inc.c")):
+    for p in anim_files:
         txt = strip_c_comments(p.read_text(encoding="utf-8", errors="replace"))
         for vm in re.finditer(r"static\s+const\s+s16\s+(\w+)\s*\[\s*\]\s*=\s*\{([^}]+)\};", txt, re.S):
             vals = []
@@ -1552,21 +1609,26 @@ def write_sm64_skeletal_binary(
 def compile_skeletal_actors(tex_map: Dict[str, Dict[str, Any]]) -> Dict[str, Dict[str, int]]:
     """Compile authentic 1996 SM64 hierarchical bone rigs + keyframe animations into .sm64skel files."""
     skel_specs = [
-        ("goomba", "goomba", "goomba_geo"),
-        ("bobomb", "bobomb", "black_bobomb_geo"),
-        ("chain_chomp", "chain_chomp", "chain_chomp_geo"),
-        ("king_bobomb", "king_bobomb", "king_bobomb_geo"),
-        ("koopa", "koopa", "koopa_with_shell_geo"),
-        ("koopa_flag", "koopa_flag", "koopa_flag_geo"),
-        ("blue_fish", "blue_fish", "fish_geo"),
+        ("goomba", SM64_ROOT / "actors" / "goomba", "goomba_geo"),
+        ("bobomb", SM64_ROOT / "actors" / "bobomb", "black_bobomb_geo"),
+        ("bobomb_buddy", SM64_ROOT / "actors" / "bobomb", "bobomb_buddy_geo"),
+        ("chain_chomp", SM64_ROOT / "actors" / "chain_chomp", "chain_chomp_geo"),
+        ("king_bobomb", SM64_ROOT / "actors" / "king_bobomb", "king_bobomb_geo"),
+        ("koopa", SM64_ROOT / "actors" / "koopa", "koopa_with_shell_geo"),
+        ("koopa_flag", SM64_ROOT / "actors" / "koopa_flag", "koopa_flag_geo"),
+        ("blue_fish", SM64_ROOT / "actors" / "blue_fish", "fish_geo"),
+        ("castle_flag", SM64_ROOT / "levels" / "castle_grounds" / "areas" / "1" / "11", "castle_grounds_geo_000660"),
+        ("peach", SM64_ROOT / "actors" / "peach", "peach_geo_000098"),
+        ("lakitu_cameraman", SM64_ROOT / "actors" / "lakitu_cameraman", "lakitu_geo"),
     ]
     out_dir = MOD_ROOT / "src" / "main" / "resources" / "assets" / "mario64_dimension" / "sm64" / "actors"
     summary: Dict[str, Dict[str, int]] = {}
-    for out_name, actor_dir, geo_sym in skel_specs:
-        adir = SM64_ROOT / "actors" / actor_dir
+    for out_name, adir, geo_sym in skel_specs:
         ctx = F3DContext(tex_map)
         ctx.parse_c_file(adir / "model.inc.c")
         geo_scale, nodes = parse_skeletal_geo_tree(adir / "geo.inc.c", geo_sym)
+        if out_name == "peach":
+            geo_scale = 0.25  # peach_geo outer GEO_SCALE(16384) = 0.25!
         for node in nodes:
             batches: Dict[Tuple[Optional[str], int, int, int, bool], List[tuple]] = defaultdict(list)
             for layer, dl in node["dls"]:
@@ -1702,11 +1764,65 @@ def main() -> None:
     splines_path.write_text(json.dumps(intro_splines, indent=2) + "\n", encoding="utf-8")
     print(f"[SM64 Compiler] Wrote {splines_path}")
 
+    # Build exact 1996 US colorful HUD character map (16x16 RGBA16) + crisp menu/dialog font map (8x16 IA4)!
+    hud_chars: Dict[str, Any] = {}
+    hud_char_symbols = {
+        **{str(d): f"texture_hud_char_{d}" for d in range(10)},
+        **{chr(ord("A") + i): f"texture_hud_char_{chr(ord('A') + i)}" for i in range(26)},
+        "'": "texture_hud_char_apostrophe",
+        "\"": "texture_hud_char_double_quote",
+        "!": "texture_hud_char_exclamation",
+        "?": "texture_hud_char_question",
+        "&": "texture_hud_char_ampersand",
+        "%": "texture_hud_char_percent",
+        "multiply": "texture_hud_char_multiply",
+        "coin": "texture_hud_char_coin",
+        "mario_head": "texture_hud_char_mario_head",
+        "star": "texture_hud_char_star",
+    }
+    for key_ch, sym in hud_char_symbols.items():
+        if sym in tex_map:
+            hud_chars[key_ch] = tex_map[sym]
+
+    menu_font: Dict[str, Any] = {}
+    menu_font_symbols = {
+        **{str(d): f"texture_font_char_us_{d}" for d in range(10)},
+        **{chr(ord("A") + i): f"texture_font_char_us_{chr(ord('A') + i)}" for i in range(26)},
+        **{chr(ord("a") + i): f"texture_font_char_us_{chr(ord('a') + i)}" for i in range(26)},
+        "'": "texture_font_char_us_apostrophe",
+        ".": "texture_font_char_us_period",
+        ",": "texture_font_char_us_comma",
+        ":": "texture_font_char_us_colon",
+        "!": "texture_font_char_us_exclamation",
+        "?": "texture_font_char_us_question",
+        "&": "texture_font_char_us_ampersand",
+        "%": "texture_font_char_us_percent",
+        "-": "texture_font_char_us_tilde",
+        "~": "texture_font_char_us_tilde",
+        "(": "texture_font_char_us_open_parentheses",
+        ")": "texture_font_char_us_close_parentheses",
+        "/": "texture_font_char_us_slash",
+        "\"": "texture_font_char_us_double_quote_open",
+        "star_filled": "texture_font_char_us_star_filled",
+        "star_hollow": "texture_font_char_us_star_hollow",
+        "coin": "texture_font_char_us_coin",
+        "multiply": "texture_font_char_us_multiply",
+        "arrow": "texture_font_char_us_left_right_arrow",
+    }
+    for key_ch, sym in menu_font_symbols.items():
+        if sym in tex_map:
+            menu_font[key_ch] = tex_map[sym]
+
     # Write expanded rom_manifest.json with EXACT US ROM offsets (verified against assets.json!)
     manifest = {
         "bob_painting_top": tex_map["inside_castle_seg7_texture_0700A800"],
         "bob_painting_bottom": tex_map["inside_castle_seg7_texture_0700B800"],
         "castle_stained_glass": tex_map.get("castle_grounds_seg7_texture_07001000"),
+        "peach_letter": {
+            "left": tex_map.get("castle_grounds_seg7_texture_0700C9E8"),
+            "right": tex_map.get("castle_grounds_seg7_texture_0700D9E8"),
+            "signature": tex_map.get("castle_grounds_seg7_us_texture_0700EAE8"),
+        },
         "skybox_water": {
             "mio0_off": 2803376,
             "tile_w": 32,
@@ -1723,6 +1839,8 @@ def main() -> None:
             "mario_head": 17920,
             "star": 18432,
         },
+        "hud_chars": hud_chars,
+        "menu_font": menu_font,
         "power_meter": {
             "mio0_off": 2102288,
             "left": 144352,

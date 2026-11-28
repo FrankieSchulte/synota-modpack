@@ -48,12 +48,17 @@ public final class Sm64RomTextureLoader {
     private static final Map<Integer, byte[]> MIO0_CACHE = new HashMap<>();
     private static final Map<String, ResourceLocation> TEXTURE_CACHE = new HashMap<>();
     private static final Map<String, ResourceLocation> HUD_CACHE = new HashMap<>();
+    private static final Map<String, ResourceLocation> MENU_FONT_CACHE = new HashMap<>();
 
     private static ResourceLocation whiteTexture = null;
     private static ResourceLocation bobombPaintingTexture = null;
     private static boolean bobombPaintingAttempted = false;
     private static ResourceLocation waterSkyboxTexture = null;
     private static boolean waterSkyboxAttempted = false;
+    private static ResourceLocation peachLetterLeft = null;
+    private static ResourceLocation peachLetterRight = null;
+    private static ResourceLocation peachSignature = null;
+    private static boolean peachLetterAttempted = false;
     private static final ResourceLocation[] COIN_FRAMES = new ResourceLocation[4];
     private static boolean coinFramesAttempted = false;
     private static ResourceLocation powerMeterLeft = null;
@@ -336,40 +341,46 @@ public final class Sm64RomTextureLoader {
         return COIN_FRAMES[Math.floorMod(frameIndex, 4)];
     }
 
-    /** Returns an authentic 1996 16x16 RGBA16 HUD glyph ('0'..'9', 'A'..'Z', or icon key: "mario_head", "coin", "star", "multiply"). */
+    /** Returns an authentic 1996 16x16 RGBA16 colorful SM64 HUD glyph (exact US offsets from hud_chars!). */
     public static ResourceLocation getHudSprite(String key) {
-        ResourceLocation cached = HUD_CACHE.get(key);
-        if (cached != null) {
-            return cached;
+        if (HUD_CACHE.containsKey(key)) {
+            return HUD_CACHE.get(key);
         }
         ensureRomLoaded();
         JsonObject root = getManifest();
-        if (romBytes == null || root == null || !root.has("hud_segment2")) {
-            return null;
-        }
-        JsonObject hud = root.getAsJsonObject("hud_segment2");
-        int mio0Off = hud.get("mio0_off").getAsInt();
-        int innerOff = -1;
-        if (key.length() == 1) {
-            char ch = Character.toUpperCase(key.charAt(0));
-            if (ch >= '0' && ch <= '9') {
-                innerOff = hud.get("digits_start").getAsInt() + (ch - '0') * 0x200;
-            } else if (ch >= 'A' && ch <= 'Z') {
-                innerOff = hud.get("letters_start").getAsInt() + (ch - 'A') * 0x200;
-            }
-        } else if (hud.has(key)) {
-            innerOff = hud.get(key).getAsInt();
-        }
-        if (innerOff < 0) {
+        if (romBytes == null || root == null) {
             return null;
         }
 
-        byte[] dec = decompressMio0(mio0Off);
-        if (dec == null) {
-            return null;
+        NativeImage img = null;
+        if (root.has("hud_chars")) {
+            JsonObject hc = root.getAsJsonObject("hud_chars");
+            String lookup = (key.length() == 1) ? key.toUpperCase() : key;
+            if (hc.has(lookup)) {
+                img = decodeFromManifestEntry(hc.getAsJsonObject(lookup));
+            }
         }
-        NativeImage img = decodeN64Pixels(dec, innerOff, 16, 16, 0);
+        if (img == null && root.has("hud_segment2")) {
+            JsonObject hud = root.getAsJsonObject("hud_segment2");
+            int mio0Off = hud.get("mio0_off").getAsInt();
+            int innerOff = -1;
+            if (key.length() == 1) {
+                char ch = Character.toUpperCase(key.charAt(0));
+                if (ch >= '0' && ch <= '9') {
+                    innerOff = hud.get("digits_start").getAsInt() + (ch - '0') * 0x200;
+                }
+            } else if (hud.has(key)) {
+                innerOff = hud.get(key).getAsInt();
+            }
+            if (innerOff >= 0) {
+                byte[] dec = decompressMio0(mio0Off);
+                if (dec != null) {
+                    img = decodeN64Pixels(dec, innerOff, 16, 16, 0);
+                }
+            }
+        }
         if (img == null) {
+            HUD_CACHE.put(key, null);
             return null;
         }
         DynamicTexture dyn = new WrappedDynamicTexture(img, GL12.GL_CLAMP_TO_EDGE, GL12.GL_CLAMP_TO_EDGE, false);
@@ -377,6 +388,85 @@ public final class Sm64RomTextureLoader {
         Minecraft.getInstance().getTextureManager().register(id, dyn);
         HUD_CACHE.put(key, id);
         return id;
+    }
+
+    /** Returns an authentic 1996 8x16 IA4 US dialog/menu font glyph (0-9, A-Z, a-z, punctuation, star_filled, star_hollow). */
+    public static ResourceLocation getMenuFontGlyph(String key) {
+        if (MENU_FONT_CACHE.containsKey(key)) {
+            return MENU_FONT_CACHE.get(key);
+        }
+        ensureRomLoaded();
+        JsonObject root = getManifest();
+        if (romBytes == null || root == null || !root.has("menu_font")) {
+            return null;
+        }
+        JsonObject mf = root.getAsJsonObject("menu_font");
+        if (!mf.has(key)) {
+            MENU_FONT_CACHE.put(key, null);
+            return null;
+        }
+        NativeImage img = decodeFromManifestEntry(mf.getAsJsonObject(key));
+        if (img == null) {
+            MENU_FONT_CACHE.put(key, null);
+            return null;
+        }
+        DynamicTexture dyn = new WrappedDynamicTexture(img, GL12.GL_CLAMP_TO_EDGE, GL12.GL_CLAMP_TO_EDGE, false);
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Mario64Mod.MOD_ID, "sm64_rom_font_" + (nextTexId++));
+        Minecraft.getInstance().getTextureManager().register(id, dyn);
+        MENU_FONT_CACHE.put(key, id);
+        return id;
+    }
+
+    private static void ensurePeachLetterLoaded() {
+        if (peachLetterAttempted) {
+            return;
+        }
+        peachLetterAttempted = true;
+        ensureRomLoaded();
+        JsonObject root = getManifest();
+        if (romBytes == null || root == null || !root.has("peach_letter")) {
+            return;
+        }
+        JsonObject pl = root.getAsJsonObject("peach_letter");
+        if (pl.has("left") && pl.get("left").isJsonObject()) {
+            NativeImage img = decodeFromManifestEntry(pl.getAsJsonObject("left"));
+            if (img != null) {
+                peachLetterLeft = ResourceLocation.fromNamespaceAndPath(Mario64Mod.MOD_ID, "sm64_rom_peach_letter_l");
+                Minecraft.getInstance().getTextureManager().register(peachLetterLeft,
+                        new WrappedDynamicTexture(img, GL12.GL_CLAMP_TO_EDGE, GL12.GL_CLAMP_TO_EDGE, true));
+            }
+        }
+        if (pl.has("right") && pl.get("right").isJsonObject()) {
+            NativeImage img = decodeFromManifestEntry(pl.getAsJsonObject("right"));
+            if (img != null) {
+                peachLetterRight = ResourceLocation.fromNamespaceAndPath(Mario64Mod.MOD_ID, "sm64_rom_peach_letter_r");
+                Minecraft.getInstance().getTextureManager().register(peachLetterRight,
+                        new WrappedDynamicTexture(img, GL12.GL_CLAMP_TO_EDGE, GL12.GL_CLAMP_TO_EDGE, true));
+            }
+        }
+        if (pl.has("signature") && pl.get("signature").isJsonObject()) {
+            NativeImage img = decodeFromManifestEntry(pl.getAsJsonObject("signature"));
+            if (img != null) {
+                peachSignature = ResourceLocation.fromNamespaceAndPath(Mario64Mod.MOD_ID, "sm64_rom_peach_sig");
+                Minecraft.getInstance().getTextureManager().register(peachSignature,
+                        new WrappedDynamicTexture(img, GL12.GL_CLAMP_TO_EDGE, GL12.GL_CLAMP_TO_EDGE, false));
+            }
+        }
+    }
+
+    public static ResourceLocation getPeachLetterLeft() {
+        ensurePeachLetterLoaded();
+        return peachLetterLeft;
+    }
+
+    public static ResourceLocation getPeachLetterRight() {
+        ensurePeachLetterLoaded();
+        return peachLetterRight;
+    }
+
+    public static ResourceLocation getPeachSignature() {
+        ensurePeachLetterLoaded();
+        return peachSignature;
     }
 
     private static void ensurePowerMeterLoaded() {

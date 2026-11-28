@@ -3,6 +3,7 @@ package com.synota.mario64.client.sm64;
 import com.synota.mario64.Mario64Mod;
 import com.synota.mario64.compat.Retro64Bridge;
 import com.synota.mario64.dimension.Sm64Dimension;
+import net.minecraft.client.Minecraft;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
@@ -67,7 +68,9 @@ public final class Sm64DynamicCollision {
             float rotXDeg, float rotYDeg, float rotZDeg,
             float scaleX, float scaleY, float scaleZ
     ) {
-        if (!Retro64Bridge.isDynamicCollisionReady()) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.player.isSpectator() || mc.player.getAbilities().flying
+                || !Retro64Bridge.isRetro64MarioActive() || !Retro64Bridge.isDynamicCollisionReady()) {
             return;
         }
         Entry entry = ACTIVE.get(key);
@@ -110,7 +113,9 @@ public final class Sm64DynamicCollision {
             float minX, float minY, float minZ,
             float maxX, float maxY, float maxZ
     ) {
-        if (!Retro64Bridge.isDynamicCollisionReady()) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.player.isSpectator() || mc.player.getAbilities().flying
+                || !Retro64Bridge.isRetro64MarioActive() || !Retro64Bridge.isDynamicCollisionReady()) {
             return;
         }
         Entry entry = ACTIVE.get(key);
@@ -205,6 +210,13 @@ public final class Sm64DynamicCollision {
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) {
+            return;
+        }
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.player.isSpectator() || mc.player.getAbilities().flying || !Retro64Bridge.isRetro64MarioActive()) {
+            if (!ACTIVE.isEmpty()) {
+                clearAll();
+            }
             return;
         }
         tickCounter++;

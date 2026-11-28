@@ -7,16 +7,23 @@ import com.synota.mario64.client.sm64.Sm64CutsceneController;
 import com.synota.mario64.client.sm64.Sm64DynamicCollision;
 import com.synota.mario64.client.sm64.Sm64LevelObjects;
 import com.synota.mario64.dimension.Sm64Dimension;
+import com.synota.mario64.entity.BobOmbBuddyEntity;
+import com.synota.mario64.entity.BobOmbEntity;
 import com.synota.mario64.entity.KingBobOmbEntity;
 import com.synota.mario64.entity.LaunchCannonEntity;
+import com.synota.mario64.entity.Sm64DoorEntity;
 import com.synota.mario64.network.Sm64ActSelectPacket;
+import com.synota.mario64.network.Sm64DoorPacket;
 import com.synota.mario64.network.Sm64MovePacket;
 import com.synota.mario64.network.Sm64Network;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -24,6 +31,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.client.event.MovementInputUpdateEvent;
+import net.minecraftforge.client.event.sound.PlaySoundEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -36,7 +44,9 @@ import java.lang.reflect.Array;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Pure-reflection client integration bridge for Retro64 (1.2.4 Forge 1.20.1) + libsm64!
@@ -71,6 +81,23 @@ public final class Retro64Bridge {
     public static final int ACT_ENTERING_STAR_DOOR = 0x00001331;
     public static final int ACT_GROUP_MASK = 0x000001C0;
     public static final int ACT_GROUP_SUBMERGED = 0x000000C0;
+
+    // Exact 1996 SM64 Cap State Flags (from sm64-master/include/sm64.h)
+    public static final int MCHAR_NORMAL_CAP = 0x00000001;
+    public static final int MCHAR_WING_CAP = 0x00000008;
+    public static final int MCHAR_CAP_ON_HEAD = 0x00000010;
+
+    // Exact 1996 SM64 Mario Skeletal Animation IDs (from sm64-master/include/mario_animation_ids.h)
+    public static final short ANIM_CLIMB_UP_POLE = 0x05;         // loopEnd 0x5A (90)
+    public static final short ANIM_HANDSTAND_IDLE = 0x09;        // loopEnd 0x34 (52)
+    public static final short ANIM_HANDSTAND_JUMP = 0x0A;        // loopEnd 0x24 (36)
+    public static final short ANIM_IDLE_ON_POLE = 0x0D;          // loopEnd 0x70 (112)
+    public static final short ANIM_WALK_WITH_LIGHT_OBJ = 0x16;   // loopEnd 0x64 (100)
+    public static final short ANIM_IDLE_WITH_LIGHT_OBJ = 0x3F;   // loopEnd 0x3D (61)
+    public static final short ANIM_THROW_LIGHT_OBJECT = 0x52;    // loopEnd 0x0B (11)
+    public static final short ANIM_IDLE_HEAVY_OBJ = 0x7D;        // loopEnd 0x28 (40)
+    public static final short ANIM_HEAVY_THROW = 0xB9;           // loopEnd 0x19 (25)
+    public static final short ANIM_WALK_WITH_HEAVY_OBJ = 0xBB;   // loopEnd 0x61 (97)
 
     public record DynamicSurfaceHandle(int handle, Object surfArrRef, Object surfObjRef) {}
 
@@ -110,7 +137,9 @@ public final class Retro64Bridge {
     private static Constructor<?> objectTransformCtor;
     private static Method movingSurfacesLoadMethod;
     private static Method surfaceObjectDeleteMethod;
+    private static Field libSurfaceObjectsField;
     private static Method mCharChangeActionIntMethod;
+    private static Method mCharChangeStateMethod;
     private static Method playMusicMethod;
     private static Method playSoundGlobalMethod;
 
@@ -162,10 +191,37 @@ public final class Retro64Bridge {
     private static int treeRegrabCooldown = 0;
     private static final float TREE_TOP_HEIGHT = 4.35f;
 
+    // Authentic 1996 Native MChar.animUpdate() Skeletal Animation Override (cross-platform macOS/Win/Linux!)
+    // Powers pole/tree-hugging, tree-top handstand, carrying & throwing King Bob-omb / Bob-ombs!
+    private static short overrideAnimId = -1;
+    private static float overrideAnimFrame = 0.0f;
+    private static short overrideAnimYaw = 0;
+    private static boolean wasCarryingHeavy = false;
+    private static boolean wasCarryingLight = false;
+    private static int throwBurstTicks = 0;
+    private static short throwBurstAnimId = -1;
+    private static int throwBurstLoopEnd = 12;
+
     // Nearby Wooden Signpost state!
     private static Sm64LevelObjects.Signpost nearestSignpost = null;
 
     private Retro64Bridge() {}
+
+    public static boolean hasMarioAnimOverride() {
+        return overrideAnimId >= 0;
+    }
+
+    public static short getOverrideAnimId() {
+        return overrideAnimId;
+    }
+
+    public static short getOverrideAnimFrame() {
+        return (short) Math.max(0, Math.floor(overrideAnimFrame));
+    }
+
+    public static short getOverrideAnimYawShort() {
+        return overrideAnimYaw;
+    }
 
     public static boolean isRetro64Loaded() {
         ensureInit();
@@ -274,7 +330,9 @@ public final class Retro64Bridge {
             Class<?> libSm64Cls = Class.forName("com.dylanpdx.retro64.sm64.libsm64.LibSM64");
             movingSurfacesLoadMethod = libSm64Cls.getMethod("MovingSurfacesLoad", surfObjCls);
             surfaceObjectDeleteMethod = libSm64Cls.getMethod("SurfaceObjectDelete", int.class);
+            libSurfaceObjectsField = libSm64Cls.getField("surfaceObjects");
             mCharChangeActionIntMethod = libSm64Cls.getMethod("MCharChangeAction", int.class, int.class);
+            mCharChangeStateMethod = libSm64Cls.getMethod("MCharChangeState", int.class, int.class);
             playMusicMethod = libSm64Cls.getMethod("playMusic", int.class);
 
             sm64SoundsEnumClass = Class.forName("com.dylanpdx.retro64.sm64.libsm64.SM64Sounds");
@@ -391,7 +449,46 @@ public final class Retro64Bridge {
         }
     }
 
-    /** Returns true if Attack/Destroy press was consumed by an intro prompt, Peach's letter, dialog, or signpost. */
+    /**
+     * Mutes vanilla Minecraft footsteps, water splashes, ambient loops, weather, vanilla music,
+     * and the AmbientSounds mod inside Mushroom Kingdom so ONLY authentic 1996 SM64 ROM audio plays!
+     */
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onPlaySound(PlaySoundEvent event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null || !Sm64Dimension.isMushroomKingdom(mc.level) || event.getSound() == null) {
+            return;
+        }
+        ResourceLocation id = event.getSound().getLocation();
+        if (id == null) {
+            return;
+        }
+        String ns = id.getNamespace();
+        String path = id.getPath();
+        if ("ambientsounds".equals(ns)) {
+            event.setSound(null);
+            return;
+        }
+        if ("minecraft".equals(ns)) {
+            SoundSource src = event.getSound().getSource();
+            if (src == SoundSource.AMBIENT || src == SoundSource.WEATHER || src == SoundSource.MUSIC) {
+                event.setSound(null);
+                return;
+            }
+            if ((path.startsWith("block.") && path.endsWith(".step"))
+                    || path.equals("entity.player.swim")
+                    || path.equals("entity.player.splash")
+                    || path.equals("entity.player.splash.high_speed")
+                    || path.equals("entity.generic.splash")
+                    || path.startsWith("ambient.")
+                    || path.startsWith("music.")
+                    || path.startsWith("weather.")) {
+                event.setSound(null);
+            }
+        }
+    }
+
+    /** Returns true if Attack/Destroy press was consumed by an intro prompt, Peach's letter, dialog, signpost, or door. */
     private static boolean handleAttackButtonPress() {
         if (Sm64CutsceneController.isWaitingForIntroStart()) {
             Sm64CutsceneController.confirmIntroStart();
@@ -412,6 +509,33 @@ public final class Retro64Bridge {
             Sm64CutsceneController.openSignDialog(nearestSignpost.lines());
             return true;
         }
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level != null && mc.player != null && !mc.player.isSpectator()) {
+            // Allow Left-Clicking / [B] talking directly to any friendly Pink Bob-omb Buddy!
+            AABB buddyBox = mc.player.getBoundingBox().inflate(2.35, 1.4, 2.35);
+            List<BobOmbBuddyEntity> buddies = mc.level.getEntitiesOfClass(BobOmbBuddyEntity.class, buddyBox,
+                    b -> b.isAlive() && !b.isRemoved());
+            if (!buddies.isEmpty()) {
+                buddies.sort(Comparator.comparingDouble(b -> b.distanceToSqr(mc.player)));
+                BobOmbBuddyEntity buddy = buddies.get(0);
+                if (buddy.distanceToSqr(mc.player) <= 2.55 * 2.55) {
+                    Sm64CutsceneController.openDialog(buddy.getDialogLines());
+                    return true;
+                }
+            }
+            // Allow Left-Clicking / [B] interacting directly with any nearby Castle or Star Door!
+            AABB doorBox = mc.player.getBoundingBox().inflate(2.35, 1.4, 2.35);
+            List<Sm64DoorEntity> doors = mc.level.getEntitiesOfClass(Sm64DoorEntity.class, doorBox,
+                    d -> d.isAlive() && !d.isRemoved());
+            if (!doors.isEmpty()) {
+                doors.sort(Comparator.comparingDouble(d -> d.distanceToSqr(mc.player)));
+                Sm64DoorEntity nearest = doors.get(0);
+                if (nearest.distanceToSqr(mc.player) <= 2.65 * 2.65) {
+                    Sm64Network.sendToServer(Sm64DoorPacket.interactRequest(nearest.getId()));
+                    return true;
+                }
+            }
+        }
         return false;
     }
 
@@ -426,9 +550,11 @@ public final class Retro64Bridge {
         boolean inMk = Sm64Dimension.isMushroomKingdom(mc.level);
         if (inMk) {
             EpicFightBridge.enforceVanillaModeInMushroomKingdom();
+            ModCompatBridges.suppressConflictingModKeys();
         } else {
             ModCompatBridges.tickOutsideMushroomKingdom();
             climbingTreeWorldPos = null;
+            overrideAnimId = -1;
             nearestSignpost = null;
             Sm64CutsceneController.resetAll();
         }
@@ -449,18 +575,34 @@ public final class Retro64Bridge {
                     }
                     attackMirroredToAct = false;
                 }
-                if (Boolean.TRUE.equals(getIsMCharMethod.invoke(null, player))) {
-                    mCharOffMethod.invoke(null, player);
-                }
+                // ALWAYS clear dynamic & static libsm64 surface objects BEFORE calling mCharOff!
+                Sm64DynamicCollision.clearAll();
                 if (loadedSurfaceObjectId >= 0) {
                     unloadActiveCollisionMesh();
                 }
-                Sm64DynamicCollision.clearAll();
+                if (Boolean.TRUE.equals(getIsMCharMethod.invoke(null, player))) {
+                    mCharOffMethod.invoke(null, player);
+                }
                 if (currentMusicSeqId >= 0) {
                     stopBackgroundMusic();
                 }
             } else {
                 suppressKey((KeyMapping) getMToggleMethod.invoke(null));
+                boolean spectatorOrFlying = player.isSpectator() || player.getAbilities().flying;
+                if (spectatorOrFlying) {
+                    // Spectator crash guard: NEVER load or hold libsm64 collision handles while in Spectator / Flying!
+                    Sm64DynamicCollision.clearAll();
+                    if (loadedSurfaceObjectId >= 0) {
+                        unloadActiveCollisionMesh();
+                    }
+                    overrideAnimId = -1;
+                    climbingTreeWorldPos = null;
+                    if (Boolean.TRUE.equals(getIsMCharMethod.invoke(null, player))) {
+                        mCharOffMethod.invoke(null, player);
+                    }
+                    return;
+                }
+
                 KeyMapping actKey = (KeyMapping) getActKeyMethod.invoke(null);
                 boolean locked = Sm64CutsceneController.isInputLocked() || Sm64CutsceneController.isDialogOpen();
                 if (locked) {
@@ -510,12 +652,20 @@ public final class Retro64Bridge {
 
         try {
             Sm64Dimension.Zone zone = Sm64Dimension.detectZone(player.getZ());
-            ensureZoneCollisionLoaded(zone);
-
             boolean canBeMario = !player.getAbilities().flying
                     && !player.isSpectator()
                     && !(player.getVehicle() instanceof LaunchCannonEntity);
             boolean isMario = Boolean.TRUE.equals(getIsMCharMethod.invoke(null, player));
+
+            if (canBeMario) {
+                ensureZoneCollisionLoaded(zone);
+            } else {
+                // Spectator / Flying / Cannon safety: release all libsm64 surfaces BEFORE mCharOff!
+                Sm64DynamicCollision.clearAll();
+                if (loadedSurfaceObjectId >= 0) {
+                    unloadActiveCollisionMesh();
+                }
+            }
 
             if (canBeMario && !isMario) {
                 if (autoEnableCooldown > 0) {
@@ -531,11 +681,12 @@ public final class Retro64Bridge {
             } else if (!canBeMario && isMario) {
                 mCharOffMethod.invoke(null, player);
                 climbingTreeWorldPos = null;
+                overrideAnimId = -1;
             }
 
             Object selfMChar = envSelfMCharField.get(null);
             int curAction = 0;
-            if (isMario && selfMChar != null) {
+            if (canBeMario && isMario && selfMChar != null) {
                 Object state = mCharStateField.get(selfMChar);
                 if (state != null) {
                     curAction = stateActionField.getInt(state);
@@ -545,10 +696,12 @@ public final class Retro64Bridge {
                 spawnSwimmingBubbles(mc, player, curAction);
                 pollMarioActionInteractions(curAction);
                 updateTreeClimbing(mc, player, zone, selfMChar);
+                updateNativeAnimOverrides(mc, player);
                 updateNearestSignpost(player, zone);
             } else {
                 cachedMarioAction = 0;
                 climbingTreeWorldPos = null;
+                overrideAnimId = -1;
                 nearestSignpost = null;
             }
 
@@ -657,6 +810,10 @@ public final class Retro64Bridge {
                 if (atTop) {
                     // Authentic high spinning handstand flip off the top of the tree!
                     mCharSetVelocityMethod.invoke(selfMChar, new Vector3f(outX * 0.28f, 0.72f, outZ * 0.28f));
+                    throwBurstAnimId = ANIM_HANDSTAND_JUMP;
+                    throwBurstLoopEnd = 36;
+                    throwBurstTicks = 12;
+                    overrideAnimFrame = 0.0f;
                     playRomSound("SOUND_MCHAR_YAHOO_WAHA_YIPPEE");
                 } else {
                     mCharSetVelocityMethod.invoke(selfMChar, new Vector3f(outX * 0.36f, 0.48f, outZ * 0.36f));
@@ -700,10 +857,108 @@ public final class Retro64Bridge {
             double tx = climbingTreeWorldPos.x + Mth.cos(climbAngle) * trunkRad;
             double ty = climbingTreeWorldPos.y + climbHeight;
             double tz = climbingTreeWorldPos.z + Mth.sin(climbAngle) * trunkRad;
+            float faceIntoTrunk = (float) Math.atan2(-Mth.cos(climbAngle), -Mth.sin(climbAngle));
+            setMarioFaceAngle(faceIntoTrunk);
             mCharTeleportVec3Method.invoke(selfMChar, new Vec3(tx, ty, tz));
             mCharSetVelocityMethod.invoke(selfMChar, new Vector3f(0.0f, 0.0f, 0.0f));
         } catch (Throwable ignored) {
         }
+    }
+
+    /**
+     * Drives authentic 1996 SM64 skeletal animations natively through stock Retro64's MChar.animUpdate()
+     * (cross-platform macOS ARM64/x64, Windows & Linux — ZERO custom C fork required!):
+     *  - Tree/pole hugging (`0x05` CLIMB_UP_POLE / `0x0D` IDLE_ON_POLE)
+     *  - Tree-top handstand & handstand flip (`0x09` HANDSTAND_IDLE / `0x0A` HANDSTAND_JUMP)
+     *  - Carrying & throwing King Bob-omb (`0x7D` IDLE_HEAVY / `0xBB` WALK_HEAVY / `0xB9` HEAVY_THROW)
+     *  - Carrying & throwing Bob-ombs (`0x3F` IDLE_LIGHT / `0x16` WALK_LIGHT / `0x52` THROW_LIGHT)
+     */
+    private static void updateNativeAnimOverrides(Minecraft mc, LocalPlayer player) {
+        boolean carryingHeavy = false;
+        boolean carryingLight = false;
+        if (mc.level != null) {
+            AABB carryBox = player.getBoundingBox().inflate(3.5, 4.5, 3.5);
+            int pid = player.getId();
+            if (!mc.level.getEntitiesOfClass(KingBobOmbEntity.class, carryBox, k -> k.getHolderId() == pid).isEmpty()) {
+                carryingHeavy = true;
+            }
+            if (!mc.level.getEntitiesOfClass(BobOmbEntity.class, carryBox, b -> b.getHolderId() == pid).isEmpty()) {
+                carryingLight = true;
+            }
+        }
+
+        // Detect just-thrown transition -> fire exact 1996 SM64 throw skeletal burst!
+        if (wasCarryingHeavy && !carryingHeavy) {
+            throwBurstAnimId = ANIM_HEAVY_THROW;
+            throwBurstLoopEnd = 25;
+            throwBurstTicks = 16;
+            overrideAnimFrame = 0.0f;
+            playRomSound("SOUND_MCHAR_SO_LONGA_BOWSER");
+        } else if (wasCarryingLight && !carryingLight) {
+            throwBurstAnimId = ANIM_THROW_LIGHT_OBJECT;
+            throwBurstLoopEnd = 11;
+            throwBurstTicks = 9;
+            overrideAnimFrame = 0.0f;
+            playRomSound("SOUND_MCHAR_WAH2");
+        }
+        wasCarryingHeavy = carryingHeavy;
+        wasCarryingLight = carryingLight;
+
+        float faceRad = getMarioFaceAngle();
+
+        if (climbingTreeWorldPos != null) {
+            throwBurstTicks = 0;
+            boolean atTop = climbHeight >= TREE_TOP_HEIGHT - 0.15f;
+            boolean climbingVert = mc.options.keyUp.isDown() || mc.options.keyDown.isDown();
+            short desired = atTop ? ANIM_HANDSTAND_IDLE : (climbingVert ? ANIM_CLIMB_UP_POLE : ANIM_IDLE_ON_POLE);
+            int loopEnd = atTop ? 52 : (climbingVert ? 90 : 112);
+            if (overrideAnimId != desired) {
+                overrideAnimId = desired;
+                overrideAnimFrame = 0.0f;
+            } else {
+                float step = climbingVert ? (mc.options.keyDown.isDown() ? 1.8f : 2.2f) : 1.35f;
+                overrideAnimFrame = (overrideAnimFrame + step) % loopEnd;
+            }
+            float trunkYaw = (float) Math.atan2(-Mth.cos(climbAngle), -Mth.sin(climbAngle));
+            overrideAnimYaw = (short) Math.round(trunkYaw * (32768.0 / Math.PI));
+            return;
+        }
+
+        if (throwBurstTicks > 0 && throwBurstAnimId >= 0) {
+            throwBurstTicks--;
+            overrideAnimId = throwBurstAnimId;
+            overrideAnimFrame = Math.min(throwBurstLoopEnd - 1, overrideAnimFrame + 1.5f);
+            overrideAnimYaw = (short) Math.round(faceRad * (32768.0 / Math.PI));
+            if (throwBurstTicks == 0) {
+                throwBurstAnimId = -1;
+            }
+            return;
+        }
+
+        if (carryingHeavy || carryingLight) {
+            boolean moving = Math.hypot(player.getX() - player.xo, player.getZ() - player.zo) > 0.025
+                    || mc.options.keyUp.isDown() || mc.options.keyDown.isDown()
+                    || mc.options.keyLeft.isDown() || mc.options.keyRight.isDown();
+            short desired;
+            int loopEnd;
+            if (carryingHeavy) {
+                desired = moving ? ANIM_WALK_WITH_HEAVY_OBJ : ANIM_IDLE_HEAVY_OBJ;
+                loopEnd = moving ? 97 : 40;
+            } else {
+                desired = moving ? ANIM_WALK_WITH_LIGHT_OBJ : ANIM_IDLE_WITH_LIGHT_OBJ;
+                loopEnd = moving ? 100 : 61;
+            }
+            if (overrideAnimId != desired) {
+                overrideAnimId = desired;
+                overrideAnimFrame = 0.0f;
+            } else {
+                overrideAnimFrame = (overrideAnimFrame + (moving ? 2.4f : 1.3f)) % loopEnd;
+            }
+            overrideAnimYaw = (short) Math.round(faceRad * (32768.0 / Math.PI));
+            return;
+        }
+
+        overrideAnimId = -1;
     }
 
     private static void updateNearestSignpost(LocalPlayer player, Sm64Dimension.Zone zone) {
@@ -725,12 +980,16 @@ public final class Retro64Bridge {
 
     @SubscribeEvent
     public static void onClientDisconnect(ClientPlayerNetworkEvent.LoggingOut event) {
-        unloadActiveCollisionMesh();
         Sm64DynamicCollision.clearAll();
+        unloadActiveCollisionMesh();
         stopBackgroundMusic();
         ModCompatBridges.tickOutsideMushroomKingdom();
         Sm64CutsceneController.resetAll();
         climbingTreeWorldPos = null;
+        overrideAnimId = -1;
+        wasCarryingHeavy = false;
+        wasCarryingLight = false;
+        throwBurstTicks = 0;
         nearestSignpost = null;
         prevMarioAction = 0;
         cachedMarioAction = 0;
@@ -806,8 +1065,25 @@ public final class Retro64Bridge {
         }
     }
 
+    private static boolean isSurfaceHandleAlive(int handle) {
+        if (handle < 0 || !available || !isLibInitialized()) {
+            return false;
+        }
+        if (libSurfaceObjectsField != null) {
+            try {
+                Object mapObj = libSurfaceObjectsField.get(null);
+                if (mapObj instanceof Map<?, ?> map) {
+                    return map.containsKey(handle);
+                }
+            } catch (Throwable ignored) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     private static void unloadActiveCollisionMesh() {
-        if (loadedSurfaceObjectId >= 0 && available && isLibInitialized()) {
+        if (isSurfaceHandleAlive(loadedSurfaceObjectId)) {
             try {
                 surfaceObjectDeleteMethod.invoke(null, loadedSurfaceObjectId);
             } catch (Throwable ignored) {
@@ -1014,8 +1290,26 @@ public final class Retro64Bridge {
         }
     }
 
+    /** Grants Mario the authentic 1996 SM64 Wing Cap natively inside libsm64! */
+    public static void activateWingCap() {
+        ensureInit();
+        if (!available || !isLibInitialized() || mCharChangeStateMethod == null) {
+            return;
+        }
+        try {
+            Object selfMChar = envSelfMCharField.get(null);
+            if (selfMChar != null) {
+                int id = mCharIdField.getInt(selfMChar);
+                mCharChangeStateMethod.invoke(null, id, MCHAR_NORMAL_CAP | MCHAR_WING_CAP | MCHAR_CAP_ON_HEAD);
+                playRomSound("SOUND_MCHAR_HERE_WE_GO");
+                playRomFanfare("SEQ_EVENT_POWERUP", 420);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
     public static void moveDynamicSurfaceObject(int handle, Vec3 worldPos, float rxDeg, float ryDeg, float rzDeg) {
-        if (handle < 0 || !isDynamicCollisionReady()) {
+        if (!isDynamicCollisionReady() || !isSurfaceHandleAlive(handle)) {
             return;
         }
         try {
@@ -1032,7 +1326,7 @@ public final class Retro64Bridge {
     }
 
     public static void deleteDynamicSurfaceObject(int handle) {
-        if (handle < 0 || !available || !isLibInitialized()) {
+        if (!isSurfaceHandleAlive(handle)) {
             return;
         }
         try {

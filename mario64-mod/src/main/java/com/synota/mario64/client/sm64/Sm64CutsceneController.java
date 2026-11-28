@@ -114,6 +114,7 @@ public final class Sm64CutsceneController {
     private static boolean doorCutsceneActive = false;
     private static boolean doorIsStarSliding = false;
     private static boolean doorUnlockingStar = false;
+    private static boolean doorIsArrivalClose = false;
     private static int doorTicks = 0;
     private static int doorTotalTicks = 46;
     private static Vec3 doorCenter = Vec3.ZERO;
@@ -270,6 +271,77 @@ public final class Sm64CutsceneController {
 
     public static boolean isShowingPeachLetter() {
         return introStage == IntroStage.PEACH_LETTER;
+    }
+
+    /** Matches print_peach_letter_message() gCutsceneMsgFade fade-in (0.0 -> 1.0 over ~18 ticks). */
+    public static float getPeachLetterAlpha() {
+        if (introStage != IntroStage.PEACH_LETTER) {
+            return 0.0f;
+        }
+        return Mth.clamp(introStageTicks / 18.0f, 0.0f, 1.0f);
+    }
+
+    /**
+     * Exact 1996 intro_peach.inc.c translucent Princess Peach fade-in over Peach's Castle stained-glass
+     * window while her letter is read, then smooth fade-out as Lakitu starts the Courtyard flyover!
+     */
+    public static float getIntroPeachAlpha() {
+        if (introStage == IntroStage.PEACH_LETTER) {
+            if (introStageTicks < 10) {
+                return 0.0f;
+            }
+            return Mth.clamp((introStageTicks - 10) / 28.0f, 0.0f, 0.86f);
+        }
+        if (introStage == IntroStage.LAKITU_FLYOVER && introStageTicks < 20) {
+            return 0.86f * (1.0f - (introStageTicks / 20.0f));
+        }
+        return 0.0f;
+    }
+
+    /** Places 3D Princess Peach cleanly in front of the intro camera over Peach's Castle stained glass. */
+    public static Vec3 getIntroPeachWorldPos(float partialTick) {
+        if (getIntroPeachAlpha() <= 0.01f) {
+            return null;
+        }
+        ensureSplinesLoaded();
+        Vec3 cam = evalBSpline(splineStartPos, 0.0f);
+        Vec3 foc = evalBSpline(splineStartFocus, 0.0f);
+        Vec3 dir = foc.subtract(cam);
+        if (dir.lengthSqr() < 1e-4) {
+            dir = new Vec3(0.0, 0.0, -1.0);
+        } else {
+            dir = dir.normalize();
+        }
+        Vec3 right = new Vec3(-dir.z, 0.0, dir.x).normalize();
+        double bob = Math.sin((introStageTicks + partialTick) * 0.09) * 0.12;
+        return cam.add(dir.scale(5.0)).add(right.scale(1.55)).add(0.0, -0.95 + bob, 0.0);
+    }
+
+    /** Places 3D Lakitu Cameraman swooping down to greet Mario as he pops out of the Green Warp Pipe! */
+    public static Vec3 getIntroLakituWorldPos(float partialTick) {
+        if (introStage == IntroStage.NONE || introStage == IntroStage.WAIT_FOR_CLICK || introStage == IntroStage.PEACH_LETTER) {
+            return null;
+        }
+        Vec3 pipeWorld = Sm64Dimension.fromSm64(Sm64Dimension.ORIGIN_COURTYARD, -1328, 260, 4664);
+        double t = introStageTicks + partialTick;
+        if (introStage == IntroStage.LAKITU_FLYOVER) {
+            if (introStageTicks < 115) {
+                return null;
+            }
+            float p = Mth.clamp((float) ((t - 115.0) / 60.0), 0.0f, 1.0f);
+            float ease = p * p * (3.0f - 2.0f * p);
+            Vec3 highStart = pipeWorld.add(6.5, 9.5, -10.0);
+            Vec3 hoverEnd = pipeWorld.add(2.4, 3.1, -3.2);
+            return highStart.lerp(hoverEnd, ease);
+        }
+        if (introStage == IntroStage.PIPE_EMERGE) {
+            double bob = Math.sin(t * 0.18) * 0.18;
+            return pipeWorld.add(2.2, 2.9 + bob, -3.0);
+        }
+        // PIPE_RETRACT: Lakitu glides gracefully back up and behind Mario to assume normal gameplay camera!
+        float p = Mth.clamp((float) (t / 28.0), 0.0f, 1.0f);
+        float ease = p * p;
+        return pipeWorld.add(2.2 - ease * 2.2, 2.9 + ease * 3.8, -3.0 + ease * 7.5);
     }
 
     public static List<String> getPeachLetterLines() {
@@ -442,6 +514,7 @@ public final class Sm64CutsceneController {
         doorCutsceneActive = true;
         doorIsStarSliding = starSlidingDoor;
         doorUnlockingStar = unlockingStarDoor;
+        doorIsArrivalClose = false;
         doorTicks = 0;
         doorTotalTicks = unlockingStarDoor ? 58 : 44;
         doorCenter = center;
@@ -474,8 +547,52 @@ public final class Sm64CutsceneController {
         }
     }
 
+    /**
+     * Exact 1996 SM64 destination-room Door Closing Cutscene!
+     * Spawns Mario right in the open destination doorway, steps him cleanly forward into the room
+     * while the double doors swing shut behind him, then hands control back with Lakitu behind him!
+     */
+    public static void startDoorArrivalCloseCutscene(
+            boolean starSlidingDoor,
+            Vec3 center,
+            float walkYawDeg,
+            Vec3 stepOutPos
+    ) {
+        Minecraft mc = Minecraft.getInstance();
+        LocalPlayer player = mc.player;
+        if (player == null) {
+            return;
+        }
+        doorCutsceneActive = true;
+        doorIsStarSliding = starSlidingDoor;
+        doorUnlockingStar = false;
+        doorIsArrivalClose = true;
+        doorTicks = 0;
+        doorTotalTicks = 28;
+        doorCenter = center;
+        doorStartPos = new Vec3(center.x, stepOutPos.y, center.z);
+        doorExitPos = stepOutPos;
+        doorWalkYawDeg = walkYawDeg;
+
+        Vec3 walkDir = new Vec3(stepOutPos.x - center.x, 0.0, stepOutPos.z - center.z);
+        if (walkDir.lengthSqr() < 1e-4) {
+            double rad = Math.toRadians(walkYawDeg);
+            walkDir = new Vec3(-Math.sin(rad), 0.0, Math.cos(rad));
+        } else {
+            walkDir = walkDir.normalize();
+        }
+        Vec3 side = new Vec3(-walkDir.z, 0.0, walkDir.x);
+        // Classic 1996 SM64 arrival shot: camera ahead & slightly off-axis watching Mario step out as doors swing shut!
+        doorCamPos = stepOutPos.add(walkDir.scale(4.1)).add(side.scale(1.65)).add(0.0, 2.05, 0.0);
+
+        float faceRad = (float) Math.atan2(walkDir.x, walkDir.z);
+        Retro64Bridge.teleportMario(doorStartPos);
+        Retro64Bridge.setMarioFaceAngle(faceRad);
+        Retro64Bridge.setMarioAction(starSlidingDoor ? Retro64Bridge.ACT_ENTERING_STAR_DOOR : Retro64Bridge.ACT_PUSHING_DOOR);
+    }
+
     public static void cancelDoorCutsceneOnWarp() {
-        if (doorCutsceneActive) {
+        if (doorCutsceneActive && !doorIsArrivalClose) {
             doorCutsceneActive = false;
             Retro64Bridge.setMarioAction(Retro64Bridge.ACT_IDLE);
         }
@@ -698,12 +815,12 @@ public final class Sm64CutsceneController {
             return;
         }
 
-        // 5. Real 1996 Castle Door / Star Door Cutscene
+        // 5. Real 1996 Castle Door / Star Door Cutscene (both exit walk-through & destination arrival close!)
         if (doorCutsceneActive && player != null) {
             doorTicks++;
-            int walkStart = doorUnlockingStar ? 16 : 6;
+            int walkStart = doorIsArrivalClose ? 1 : (doorUnlockingStar ? 16 : 6);
             int walkEnd = doorTotalTicks - 10;
-            if (doorUnlockingStar && doorTicks == 16) {
+            if (!doorIsArrivalClose && doorUnlockingStar && doorTicks == 16) {
                 Retro64Bridge.setMarioAction(doorIsStarSliding ? Retro64Bridge.ACT_ENTERING_STAR_DOOR : Retro64Bridge.ACT_PUSHING_DOOR);
             }
             if (doorTicks >= walkStart && doorTicks <= walkEnd) {
@@ -720,6 +837,7 @@ public final class Sm64CutsceneController {
             }
             if (doorTicks >= doorTotalTicks) {
                 doorCutsceneActive = false;
+                doorIsArrivalClose = false;
                 Retro64Bridge.setMarioAction(Retro64Bridge.ACT_IDLE);
             }
         }
@@ -734,5 +852,6 @@ public final class Sm64CutsceneController {
         paintingExitActive = false;
         chompCutsceneActive = false;
         doorCutsceneActive = false;
+        doorIsArrivalClose = false;
     }
 }

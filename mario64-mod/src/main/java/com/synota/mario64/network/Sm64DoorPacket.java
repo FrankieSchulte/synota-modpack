@@ -1,7 +1,10 @@
 package com.synota.mario64.network;
 
 import com.synota.mario64.client.ClientPacketBridge;
+import com.synota.mario64.entity.Sm64DoorEntity;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.network.NetworkEvent;
@@ -9,8 +12,8 @@ import net.minecraftforge.network.NetworkEvent;
 import java.util.function.Supplier;
 
 /**
- * S2C packet driving authentic 1996 SM64 Door opening, Star Door unlock bursts,
- * locked Star Door rejection dialog, and locked-camera walk-through animations!
+ * Bidirectional packet driving authentic 1996 SM64 Door interactions, Star Door unlocks,
+ * locked Star Door rejection dialog, walk-through animations, AND destination room Door Closing cutscenes!
  */
 public record Sm64DoorPacket(
         byte action,
@@ -23,8 +26,17 @@ public record Sm64DoorPacket(
         float walkYawDeg,
         double exitX, double exitY, double exitZ
 ) {
+    // S2C actions
     public static final byte S2C_DOOR_OPEN_CUTSCENE = 1;
     public static final byte S2C_DOOR_LOCKED = 2;
+    public static final byte S2C_DOOR_EXIT_CUTSCENE = 3; // Destination room door-closing arrival cutscene!
+
+    // C2S actions
+    public static final byte C2S_INTERACT_DOOR = 10;
+
+    public static Sm64DoorPacket interactRequest(int doorEntityId) {
+        return new Sm64DoorPacket(C2S_INTERACT_DOOR, doorEntityId, 0, 0, false, false, 0, 0, 0, 0, 0, 0, 0);
+    }
 
     public static void encode(Sm64DoorPacket msg, FriendlyByteBuf buf) {
         buf.writeByte(msg.action);
@@ -62,7 +74,20 @@ public record Sm64DoorPacket(
 
     public static void handle(Sm64DoorPacket msg, Supplier<NetworkEvent.Context> ctxSupplier) {
         NetworkEvent.Context ctx = ctxSupplier.get();
-        ctx.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientPacketBridge.handleDoorPacket(msg)));
+        if (msg.action < 10) {
+            ctx.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientPacketBridge.handleDoorPacket(msg)));
+        } else {
+            ctx.enqueueWork(() -> {
+                ServerPlayer player = ctx.getSender();
+                if (player == null) {
+                    return;
+                }
+                Entity e = player.level().getEntity(msg.doorEntityId);
+                if (e instanceof Sm64DoorEntity door && player.distanceToSqr(door.getDoorCenter()) < 12.0) {
+                    door.tryOpenForPlayer(player, true);
+                }
+            });
+        }
         ctx.setPacketHandled(true);
     }
 }

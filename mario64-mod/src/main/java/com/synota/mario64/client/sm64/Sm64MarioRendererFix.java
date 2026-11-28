@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import com.synota.mario64.Mario64Mod;
+import com.synota.mario64.compat.Retro64Bridge;
 import com.synota.mario64.dimension.Sm64Dimension;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -54,6 +55,11 @@ public final class Sm64MarioRendererFix {
 
     private static Field mCharIdField;
     private static Field mCharStateField;
+    private static Field mCharAnimInfoField;
+    private static Field mCharAnimXRotField;
+    private static Field mCharAnimYRotField;
+    private static Field mCharAnimZRotField;
+    private static Method mCharAnimUpdateMethod;
     private static Method mCharX;
     private static Method mCharY;
     private static Method mCharZ;
@@ -61,6 +67,10 @@ public final class Sm64MarioRendererFix {
     private static Method mCharGetColors;
     private static Method mCharGetUVs;
     private static Method mCharGetNormals;
+
+    private static Field animInfoIdField;
+    private static Field animInfoFrameField;
+    private static Field animInfoYTransField;
 
     private static Field stateCurrentModelField;
     private static Field stateFlagsField;
@@ -100,6 +110,11 @@ public final class Sm64MarioRendererFix {
             Class<?> mCharCls = Class.forName("com.dylanpdx.retro64.sm64.libsm64.MChar");
             mCharIdField = mCharCls.getField("id");
             mCharStateField = mCharCls.getField("state");
+            mCharAnimInfoField = mCharCls.getField("animInfo");
+            mCharAnimXRotField = mCharCls.getField("animXRot");
+            mCharAnimYRotField = mCharCls.getField("animYRot");
+            mCharAnimZRotField = mCharCls.getField("animZRot");
+            mCharAnimUpdateMethod = mCharCls.getMethod("animUpdate");
             mCharX = mCharCls.getMethod("x");
             mCharY = mCharCls.getMethod("y");
             mCharZ = mCharCls.getMethod("z");
@@ -107,6 +122,11 @@ public final class Sm64MarioRendererFix {
             mCharGetColors = mCharCls.getMethod("getColors");
             mCharGetUVs = mCharCls.getMethod("getUVs");
             mCharGetNormals = mCharCls.getMethod("getNormals");
+
+            Class<?> animInfoCls = Class.forName("com.dylanpdx.retro64.sm64.libsm64.AnimInfo");
+            animInfoIdField = animInfoCls.getField("animID");
+            animInfoFrameField = animInfoCls.getField("animFrame");
+            animInfoYTransField = animInfoCls.getField("animYTrans");
 
             Class<?> stateCls = Class.forName("com.dylanpdx.retro64.sm64.libsm64.SM64MCharState");
             stateCurrentModelField = stateCls.getField("currentModel");
@@ -127,7 +147,7 @@ public final class Sm64MarioRendererFix {
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onRenderPlayerPre(RenderPlayerEvent.Pre event) {
         Player player = event.getEntity();
-        if (player == null || !Sm64Dimension.isMushroomKingdom(player.level())) {
+        if (player == null || player.isSpectator() || !Sm64Dimension.isMushroomKingdom(player.level())) {
             return;
         }
         ensureInit();
@@ -157,6 +177,21 @@ public final class Sm64MarioRendererFix {
             Object mChar = resolveMChar(player);
             if (mChar == null || mCharIdField.getInt(mChar) == -1) {
                 return;
+            }
+
+            // Authentic 1996 SM64 skeletal animation override via native libsm64 MChar.animUpdate()!
+            // Renders pole/tree-climbing, handstand, heavy King Bob-omb carry/throw & Bob-omb carry/throw natively!
+            if (player.isLocalPlayer() && !isInventoryPreview && Retro64Bridge.hasMarioAnimOverride()) {
+                Object animInfo = mCharAnimInfoField.get(mChar);
+                if (animInfo != null) {
+                    animInfoIdField.setShort(animInfo, Retro64Bridge.getOverrideAnimId());
+                    animInfoFrameField.setShort(animInfo, Retro64Bridge.getOverrideAnimFrame());
+                    animInfoYTransField.setShort(animInfo, (short) 189);
+                    mCharAnimXRotField.setShort(mChar, (short) 0);
+                    mCharAnimYRotField.setShort(mChar, Retro64Bridge.getOverrideAnimYawShort());
+                    mCharAnimZRotField.setShort(mChar, (short) 0);
+                    mCharAnimUpdateMethod.invoke(mChar);
+                }
             }
             float[] verts = (float[]) mCharGetVertices.invoke(mChar);
             float[] colors = (float[]) mCharGetColors.invoke(mChar);

@@ -9,7 +9,9 @@ import com.synota.mario64.block.ExclamationBlock;
 import com.synota.mario64.block.WarpPipeBlock;
 import com.synota.mario64.entity.BlueCoinSwitchEntity;
 import com.synota.mario64.entity.BlueFishEntity;
+import com.synota.mario64.entity.BobOmbBuddyEntity;
 import com.synota.mario64.entity.BobOmbEntity;
+import com.synota.mario64.entity.BowlingBallEntity;
 import com.synota.mario64.entity.ChainChompEntity;
 import com.synota.mario64.entity.ChainChompGateEntity;
 import com.synota.mario64.entity.CheckerboardPlatformEntity;
@@ -21,6 +23,7 @@ import com.synota.mario64.entity.KoopaQuickEntity;
 import com.synota.mario64.entity.LaunchCannonEntity;
 import com.synota.mario64.entity.PowerStarEntity;
 import com.synota.mario64.entity.SeesawPlatformEntity;
+import com.synota.mario64.entity.SkyCoinRingEntity;
 import com.synota.mario64.entity.Sm64DoorEntity;
 import com.synota.mario64.registry.ModBlocks;
 import com.synota.mario64.registry.ModEntities;
@@ -470,6 +473,50 @@ public final class Sm64StructurePlacer {
                 level.addFreshEntity(b);
             }
         }
+
+        // 9. Exact 1996 3D Rolling Iron Bowling Balls (2 staggered along bob_seg7_metal_ball_path0 + 3 pit balls)!
+        int[] mountainPhases = new int[]{0, 9};
+        for (int phase : mountainPhases) {
+            BowlingBallEntity ball = ModEntities.BOWLING_BALL.get().create(level);
+            if (ball != null) {
+                ball.configureMountainPath(phase);
+                level.addFreshEntity(ball);
+            }
+        }
+        for (int i = 0; i < Sm64Dimension.PIT_BOWLING_BALLS.length; i++) {
+            BowlingBallEntity pitBall = ModEntities.BOWLING_BALL.get().create(level);
+            if (pitBall != null) {
+                pitBall.configurePitPatrol(Sm64Dimension.PIT_BOWLING_BALLS[i], i);
+                level.addFreshEntity(pitBall);
+            }
+        }
+
+        // 10. Friendly Pink Bob-omb Buddies (DIALOG_001 start meadow, DIALOG_004 cannon helper, DIALOG_002 island)!
+        int[] buddyDialogs = new int[]{
+                BobOmbBuddyEntity.DIALOG_START_MEADOW,
+                BobOmbBuddyEntity.DIALOG_CANNON,
+                BobOmbBuddyEntity.DIALOG_ISLAND
+        };
+        for (int i = 0; i < Sm64Dimension.BOBOMB_BUDDY_SPOTS.length; i++) {
+            BobOmbBuddyEntity buddy = ModEntities.BOBOMB_BUDDY.get().create(level);
+            if (buddy != null) {
+                Vec3 pos = Sm64Dimension.BOBOMB_BUDDY_SPOTS[i];
+                buddy.setDialogId(buddyDialogs[i % buddyDialogs.length]);
+                buddy.moveTo(pos.x, pos.y, pos.z, 0.0f, 0.0f);
+                level.addFreshEntity(buddy);
+            }
+        }
+
+        // 11. Exact 1996 5 Floating Sky Coin Rings for Star #5 ("Mario Wings to the Sky")!
+        for (int i = 0; i < Sm64Dimension.SKY_COIN_RINGS.length; i++) {
+            SkyCoinRingEntity ring = ModEntities.SKY_COIN_RING.get().create(level);
+            if (ring != null) {
+                Vec3 rp = Sm64Dimension.SKY_COIN_RINGS[i];
+                ring.setRingIndex(i);
+                ring.moveTo(rp.x, rp.y, rp.z, 0.0f, 0.0f);
+                level.addFreshEntity(ring);
+            }
+        }
     }
 
     private static void spawnCannon(ServerLevel level, Vec3 pos, float defaultYaw, float defaultPitch) {
@@ -513,7 +560,10 @@ public final class Sm64StructurePlacer {
                         || e instanceof KoopaQuickEntity
                         || e instanceof KoopaFlagEntity
                         || e instanceof BlueCoinSwitchEntity
-                        || e instanceof LaunchCannonEntity);
+                        || e instanceof LaunchCannonEntity
+                        || e instanceof BowlingBallEntity
+                        || e instanceof BobOmbBuddyEntity
+                        || e instanceof SkyCoinRingEntity);
         for (Entity e : existing) {
             e.discard();
         }

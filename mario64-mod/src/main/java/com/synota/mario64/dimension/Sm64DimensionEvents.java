@@ -3,12 +3,16 @@ package com.synota.mario64.dimension;
 import com.synota.mario64.Mario64Mod;
 import com.synota.mario64.config.Mario64Config;
 import com.synota.mario64.entity.BlueFishEntity;
+import com.synota.mario64.entity.BobOmbBuddyEntity;
 import com.synota.mario64.entity.BobOmbEntity;
+import com.synota.mario64.entity.BowlingBallEntity;
 import com.synota.mario64.entity.ChainChompEntity;
 import com.synota.mario64.entity.GoombaEntity;
 import com.synota.mario64.entity.KingBobOmbEntity;
 import com.synota.mario64.entity.KoopaQuickEntity;
+import com.synota.mario64.entity.SkyCoinRingEntity;
 import com.synota.mario64.movement.Sm64MovementPhysics;
+import com.synota.mario64.network.Sm64ActSelectPacket;
 import com.synota.mario64.network.Sm64HealthPacket;
 import com.synota.mario64.network.Sm64Network;
 import com.synota.mario64.network.Sm64TransitionPacket;
@@ -16,27 +20,28 @@ import com.synota.mario64.registry.ModBlocks;
 import com.synota.mario64.registry.ModSounds;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.EntityTeleportEvent;
+import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingFallEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.living.MobSpawnEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.event.level.ExplosionEvent;
 import net.minecraftforge.event.level.LevelEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -46,29 +51,31 @@ import java.util.UUID;
 
 /**
  * Core server gameplay events for mario64_dimension:mushroom_kingdom:
- * - Seamless 1:1 Peach's Castle Front Door <-> Grand Lobby transitions
- * - Sun Carpet gaze-up secret Star (#5) at exact 1996 Lobby Sun Carpet coordinates
+ * - Authentic 1996 SM64 Sun Carpet gaze-up secret Star (#5) & Bob-omb Mountain Secret Teleporters (0B<->0C, 0D<->0E)
  * - Lakitu Void Rescue (Y < 42 -> safe return to area warp pad with zero lost gear!)
- * - Rolling boulder hazards cascading down the 1:1 Bob-omb Mountain slope
+ * - Anti-cheese protection: cancels modded item right-click, non-Mario melee/ranged attacks,
+ *   Ender Pearls, and Elytra/Caelus/Mekanism flight (while preserving Waystone block exit & Creative OP)
  * - Zero fall damage + grief protection + zero vanilla natural mob spawns
  */
 @Mod.EventBusSubscriber(modid = Mario64Mod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class Sm64DimensionEvents {
     private static final Map<UUID, Integer> SUN_GAZE_TICKS = new HashMap<>();
     private static final Map<UUID, Sm64Dimension.Zone> LAST_ZONE = new HashMap<>();
-
-    // Rolling boulder hazard waypoints descending the real 1:1 1996 Bob-omb Mountain slope!
-    private static final Vec3[] BOULDER_PATH = new Vec3[]{
-            Sm64Dimension.fromSm64(Sm64Dimension.ORIGIN_BOBOMB, 3603, 3700, -7070),
-            Sm64Dimension.fromSm64(Sm64Dimension.ORIGIN_BOBOMB, 5150, 3050, -6920),
-            Sm64Dimension.fromSm64(Sm64Dimension.ORIGIN_BOBOMB, 6349, 2140, -7066),
-            Sm64Dimension.fromSm64(Sm64Dimension.ORIGIN_BOBOMB, 6888, 2060, -5608),
-            Sm64Dimension.fromSm64(Sm64Dimension.ORIGIN_BOBOMB, 5950, 1780, -4550),
-            Sm64Dimension.fromSm64(Sm64Dimension.ORIGIN_BOBOMB, 4700, 1420, -3400)
-    };
-    private static int boulderTick = 0;
+    private static final Map<UUID, Integer> TELEPORT_CHARGE_TICKS = new HashMap<>();
+    private static final Map<UUID, Long> TELEPORT_COOLDOWN_UNTIL = new HashMap<>();
+    private static final ThreadLocal<Boolean> ALLOW_SM64_ATTACK = ThreadLocal.withInitial(() -> Boolean.FALSE);
 
     private Sm64DimensionEvents() {}
+
+    /** Runs an authentic SM64 Mario attack (ground pound / throw slam) exempt from vanilla weapon anti-cheese. */
+    public static void runSm64Attack(Runnable action) {
+        ALLOW_SM64_ATTACK.set(Boolean.TRUE);
+        try {
+            action.run();
+        } finally {
+            ALLOW_SM64_ATTACK.set(Boolean.FALSE);
+        }
+    }
 
     @SubscribeEvent
     public static void onLevelLoad(LevelEvent.Load event) {
@@ -160,6 +167,18 @@ public final class Sm64DimensionEvents {
             return;
         }
 
+        if (!player.isCreative() && !player.isSpectator()) {
+            // Anti-cheese flight suppression (Elytra, Caelus, Mekanism jetpack/creative flight)
+            if (player.isFallFlying()) {
+                player.stopFallFlying();
+            }
+            if (player.getAbilities().flying || player.getAbilities().mayfly) {
+                player.getAbilities().flying = false;
+                player.getAbilities().mayfly = false;
+                player.onUpdateAbilities();
+            }
+        }
+
         // 1. Lakitu Void Rescue! Falling below Y = 42 safely fishes you back to the current area's warp pad!
         if (player.getY() < 42.0) {
             Sm64Dimension.Zone zone = Sm64Dimension.detectZone(player.getZ());
@@ -228,62 +247,107 @@ public final class Sm64DimensionEvents {
             SUN_GAZE_TICKS.remove(player.getUUID());
         }
 
-        // 4. Sync HUD whenever player switches zone or periodically
+        // 3. Authentic 1996 Bob-omb Mountain Bidirectional Secret Teleporters (WARP_NODE_0B<->0C & 0D<->0E)!
         Sm64Dimension.Zone currentZone = Sm64Dimension.detectZone(pz);
+        if (currentZone == Sm64Dimension.Zone.BOBOMB && !player.isSpectator()) {
+            long nowMs = System.currentTimeMillis();
+            long cdUntil = TELEPORT_COOLDOWN_UNTIL.getOrDefault(player.getUUID(), 0L);
+            if (nowMs >= cdUntil) {
+                Vec3 destPad = null;
+                Vec3 curPad = null;
+                for (Vec3[] pair : Sm64Dimension.BOB_TELEPORTER_PAIRS) {
+                    if (player.position().distanceToSqr(pair[0]) <= 1.65 * 1.65) {
+                        curPad = pair[0];
+                        destPad = pair[1];
+                        break;
+                    }
+                    if (player.position().distanceToSqr(pair[1]) <= 1.65 * 1.65) {
+                        curPad = pair[1];
+                        destPad = pair[0];
+                        break;
+                    }
+                }
+                if (destPad != null && curPad != null) {
+                    int charge = TELEPORT_CHARGE_TICKS.getOrDefault(player.getUUID(), 0) + 1;
+                    TELEPORT_CHARGE_TICKS.put(player.getUUID(), charge);
+                    if (charge % 2 == 0) {
+                        level.sendParticles(ParticleTypes.END_ROD, curPad.x, curPad.y + 0.6, curPad.z, 5, 0.4, 0.5, 0.4, 0.04);
+                        level.sendParticles(ParticleTypes.PORTAL, curPad.x, curPad.y + 0.8, curPad.z, 8, 0.4, 0.5, 0.4, 0.08);
+                    }
+                    if (charge >= 16) {
+                        TELEPORT_CHARGE_TICKS.remove(player.getUUID());
+                        TELEPORT_COOLDOWN_UNTIL.put(player.getUUID(), nowMs + 5000L);
+                        double tx = destPad.x;
+                        double ty = destPad.y + 0.35;
+                        double tz = destPad.z;
+                        Sm64Network.sendToPlayer(player, new Sm64ActSelectPacket(Sm64ActSelectPacket.S2C_PLAY_TELEPORT_SFX, 0));
+                        Sm64Network.sendToPlayer(player, new Sm64TransitionPacket(Sm64TransitionPacket.PIPE_CIRCLE, "", true, tx, ty, tz));
+                        player.setDeltaMovement(Vec3.ZERO);
+                        player.resetFallDistance();
+                        player.teleportTo(level, tx, ty, tz, player.getYRot(), 0.0f);
+                        player.hurtMarked = true;
+                        level.sendParticles(ParticleTypes.END_ROD, tx, ty + 0.8, tz, 24, 0.5, 0.6, 0.5, 0.12);
+                    }
+                } else {
+                    TELEPORT_CHARGE_TICKS.remove(player.getUUID());
+                }
+            }
+        } else {
+            TELEPORT_CHARGE_TICKS.remove(player.getUUID());
+        }
+
+        // 4. Sync HUD whenever player switches zone or periodically
         if (LAST_ZONE.get(player.getUUID()) != currentZone || player.tickCount % 60 == 0) {
             LAST_ZONE.put(player.getUUID(), currentZone);
             Sm64Warper.syncHudToPlayer(player, level);
         }
     }
 
-    @SubscribeEvent
-    public static void onLevelTick(TickEvent.LevelTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level)) {
+    // =========================================================================
+    // Anti-Cheese Protection (blocks modded weapons, items, flight & Ender Pearls;
+    // preserves OP Creative testing & Waystone block exit out of Mushroom Kingdom!)
+    // =========================================================================
+    private static boolean isCreativeOp(Player player) {
+        return player != null && player.isCreative() && player.hasPermissions(2);
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onRightClickItem(PlayerInteractEvent.RightClickItem event) {
+        Player player = event.getEntity();
+        if (player == null || !Sm64Dimension.isMushroomKingdom(player.level()) || isCreativeOp(player)) {
             return;
         }
-        if (!Sm64Dimension.isMushroomKingdom(level) || level.players().isEmpty()) {
+        // Allow Waystone warp stones / scrolls ONLY if item registry path mentions "waystone" or "warp_stone"
+        // so players can always leave Mushroom Kingdom cleanly if they used a Waystone item!
+        var itemId = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(event.getItemStack().getItem());
+        if (itemId != null && "waystones".equals(itemId.getNamespace())) {
             return;
         }
+        event.setCanceled(true);
+    }
 
-        // Rolling Boulder Hazard cascading down Bob-omb Mountain's upper slope!
-        boulderTick = (boulderTick + 1) % 110;
-        if (boulderTick < 72 && boulderTick % 2 == 0) {
-            float progress = boulderTick / 72.0f;
-            float scaled = progress * (BOULDER_PATH.length - 1);
-            int seg = Math.min(BOULDER_PATH.length - 2, (int) scaled);
-            float frac = scaled - seg;
-            Vec3 pos = BOULDER_PATH[seg].lerp(BOULDER_PATH[seg + 1], frac);
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onLivingAttack(LivingAttackEvent event) {
+        if (Boolean.TRUE.equals(ALLOW_SM64_ATTACK.get())) {
+            return;
+        }
+        if (!Sm64Dimension.isMushroomKingdom(event.getEntity().level())) {
+            return;
+        }
+        Entity attacker = event.getSource().getEntity();
+        if (attacker instanceof Player player && !isCreativeOp(player)) {
+            // Cancel ALL vanilla/modded melee, ranged, bow, sword, gun & Epic Fight player attacks inside MK!
+            // Authentic Mario punches, kicks, stomps & ground pounds run cleanly through Sm64MovementPhysics!
+            event.setCanceled(true);
+        }
+    }
 
-            boolean playerNear = false;
-            for (ServerPlayer sp : level.players()) {
-                if (sp.distanceToSqr(pos) < 4200.0) {
-                    playerNear = true;
-                    break;
-                }
-            }
-            if (playerNear) {
-                level.sendParticles(
-                        new BlockParticleOption(ParticleTypes.BLOCK, Blocks.COBBLESTONE.defaultBlockState()),
-                        pos.x, pos.y + 0.7, pos.z,
-                        16, 0.55, 0.55, 0.55, 0.08
-                );
-                level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, pos.x, pos.y + 0.25, pos.z, 2, 0.25, 0.1, 0.25, 0.01);
-                if (boulderTick % 12 == 0) {
-                    level.playSound(null, BlockPos.containing(pos), SoundEvents.STONE_BREAK, SoundSource.AMBIENT, 0.65f, 0.6f);
-                }
-
-                for (ServerPlayer sp : level.players()) {
-                    if (sp.isCreative() || sp.isSpectator()) {
-                        continue;
-                    }
-                    if (sp.position().distanceToSqr(pos) < 2.6) {
-                        Vec3 knock = sp.position().subtract(pos).normalize();
-                        sp.hurt(level.damageSources().fallingBlock(sp), 2.0f);
-                        sp.setDeltaMovement(knock.x * 0.65, 0.45, knock.z * 0.65);
-                        sp.hurtMarked = true;
-                        sp.displayClientMessage(Component.literal("Watch out for rolling boulders!").withStyle(ChatFormatting.YELLOW), true);
-                    }
-                }
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onEnderPearlTeleport(EntityTeleportEvent.EnderPearl event) {
+        Entity entity = event.getEntity();
+        if (entity != null && Sm64Dimension.isMushroomKingdom(entity.level())) {
+            if (!(entity instanceof Player p) || !isCreativeOp(p)) {
+                event.setCanceled(true);
             }
         }
     }
@@ -293,7 +357,7 @@ public final class Sm64DimensionEvents {
     // =========================================================================
     private static boolean canEditDimension(Player player) {
         return !Mario64Config.COMMON.protectDimensionFromGriefing.get()
-                || (player != null && player.isCreative() && player.hasPermissions(2));
+                || isCreativeOp(player);
     }
 
     @SubscribeEvent
@@ -328,6 +392,9 @@ public final class Sm64DimensionEvents {
             Entity e = event.getEntity();
             boolean isSm64Mob = e instanceof GoombaEntity
                     || e instanceof BobOmbEntity
+                    || e instanceof BobOmbBuddyEntity
+                    || e instanceof BowlingBallEntity
+                    || e instanceof SkyCoinRingEntity
                     || e instanceof ChainChompEntity
                     || e instanceof KingBobOmbEntity
                     || e instanceof KoopaQuickEntity

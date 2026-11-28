@@ -28,6 +28,12 @@ public enum Sm64Stars {
             "Collect all 8 Red Coins across Bob-omb Battlefield",
             true
     ),
+    MARIO_WINGS_TO_SKY(
+            "mario_wings_to_sky",
+            "Mario Wings to the Sky",
+            "Grab the Wing Cap on the Sky Island and fly through all 5 Coin Rings",
+            true
+    ),
     CHAIN_CHOMP_FREED(
             "chain_chomp_freed",
             "Behind Chain Chomp's Gate",

@@ -21,7 +21,7 @@ import java.util.UUID;
 public final class Sm64SavedData extends SavedData {
     private static final String DATA_NAME = "mario64_dimension_state";
 
-    public static final int CURRENT_SCHEMA_VERSION = 5;
+    public static final int CURRENT_SCHEMA_VERSION = 6;
 
     private boolean structuresPlaced = false;
     private int schemaVersion = 0;
@@ -29,12 +29,14 @@ public final class Sm64SavedData extends SavedData {
     private boolean redCoinStarSpawned = false;
     private boolean hundredCoinStarSpawned = false;
     private boolean koopaStarSpawned = false;
+    private boolean wingsStarSpawned = false;
     private boolean chainChompFreed = false;
     private int courseResetVersion = 0;
 
     // Server-wide shared Star progression: collecting any Star marks it collected for ALL players!
     private final Set<String> serverStars = new HashSet<>();
     private final Set<String> unlockedDoors = new HashSet<>();
+    private final Set<Integer> skyRingsCollected = new HashSet<>();
     private final Map<UUID, Integer> playerCoins = new HashMap<>();
     private final Map<UUID, Set<Integer>> playerRedCoins = new HashMap<>();
 
@@ -96,6 +98,22 @@ public final class Sm64SavedData extends SavedData {
         setDirty();
     }
 
+    public boolean isWingsStarSpawned() {
+        return wingsStarSpawned;
+    }
+
+    public void setWingsStarSpawned(boolean spawned) {
+        this.wingsStarSpawned = spawned;
+        setDirty();
+    }
+
+    public int collectSkyRing(int ringIndex) {
+        if (skyRingsCollected.add(ringIndex)) {
+            setDirty();
+        }
+        return skyRingsCollected.size();
+    }
+
     public boolean isChainChompFreed() {
         return chainChompFreed;
     }
@@ -113,7 +131,9 @@ public final class Sm64SavedData extends SavedData {
         this.redCoinStarSpawned = false;
         this.hundredCoinStarSpawned = false;
         this.koopaStarSpawned = false;
+        this.wingsStarSpawned = false;
         this.chainChompFreed = false;
+        this.skyRingsCollected.clear();
         this.playerRedCoins.clear();
         this.courseResetVersion++;
         setDirty();
@@ -181,8 +201,10 @@ public final class Sm64SavedData extends SavedData {
         tag.putBoolean("redCoinStarSpawned", redCoinStarSpawned);
         tag.putBoolean("hundredCoinStarSpawned", hundredCoinStarSpawned);
         tag.putBoolean("koopaStarSpawned", koopaStarSpawned);
+        tag.putBoolean("wingsStarSpawned", wingsStarSpawned);
         tag.putBoolean("chainChompFreed", chainChompFreed);
         tag.putInt("courseResetVersion", courseResetVersion);
+        tag.putIntArray("skyRingsCollected", skyRingsCollected.stream().mapToInt(Integer::intValue).toArray());
 
         ListTag serverStarList = new ListTag();
         for (String s : serverStars) {
@@ -219,8 +241,12 @@ public final class Sm64SavedData extends SavedData {
         data.redCoinStarSpawned = tag.getBoolean("redCoinStarSpawned");
         data.hundredCoinStarSpawned = tag.getBoolean("hundredCoinStarSpawned");
         data.koopaStarSpawned = tag.getBoolean("koopaStarSpawned");
+        data.wingsStarSpawned = tag.getBoolean("wingsStarSpawned");
         data.chainChompFreed = tag.getBoolean("chainChompFreed");
         data.courseResetVersion = tag.getInt("courseResetVersion");
+        for (int r : tag.getIntArray("skyRingsCollected")) {
+            data.skyRingsCollected.add(r);
+        }
 
         if (tag.contains("serverStars")) {
             ListTag list = tag.getList("serverStars", Tag.TAG_STRING);

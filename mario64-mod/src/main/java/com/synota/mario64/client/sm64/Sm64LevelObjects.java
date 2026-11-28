@@ -51,11 +51,12 @@ public final class Sm64LevelObjects {
         }
     }
 
-    public record ZoneObjects(List<TreeSpot> trees, List<Signpost> signposts, List<DoorSpot> doors) {}
+    public record ZoneObjects(List<TreeSpot> trees, List<Signpost> signposts, List<DoorSpot> doors, List<Vec3> flags) {}
 
     private static boolean loaded = false;
     private static final Map<String, ZoneObjects> ZONES = new HashMap<>();
-    private static final ZoneObjects EMPTY = new ZoneObjects(Collections.emptyList(), Collections.emptyList(), Collections.emptyList());
+    private static final ZoneObjects EMPTY = new ZoneObjects(
+            Collections.emptyList(), Collections.emptyList(), Collections.emptyList(), Collections.emptyList());
 
     private Sm64LevelObjects() {}
 
@@ -123,10 +124,20 @@ public final class Sm64LevelObjects {
                             ));
                         }
                     }
+                    List<Vec3> flags = new ArrayList<>();
+                    if (obj.has("flags")) {
+                        for (JsonElement fe : obj.getAsJsonArray("flags")) {
+                            JsonArray arr = fe.getAsJsonArray();
+                            if (arr.size() >= 3) {
+                                flags.add(new Vec3(arr.get(0).getAsDouble(), arr.get(1).getAsDouble(), arr.get(2).getAsDouble()));
+                            }
+                        }
+                    }
                     ZONES.put(entry.getKey(), new ZoneObjects(
                             Collections.unmodifiableList(trees),
                             Collections.unmodifiableList(signs),
-                            Collections.unmodifiableList(doors)
+                            Collections.unmodifiableList(doors),
+                            Collections.unmodifiableList(flags)
                     ));
                 }
             }

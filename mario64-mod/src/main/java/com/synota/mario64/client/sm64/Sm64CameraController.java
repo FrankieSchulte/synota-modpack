@@ -223,7 +223,7 @@ public final class Sm64CameraController {
             return;
         }
         Entity entity = camera.getEntity();
-        if (entity == null || entity.getVehicle() instanceof LaunchCannonEntity) {
+        if (entity == null || entity.getVehicle() instanceof LaunchCannonEntity || entity.isSpectator()) {
             return;
         }
 

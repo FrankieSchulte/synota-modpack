@@ -1,5 +1,6 @@
 package com.synota.mario64.dimension;
 
+import com.synota.mario64.entity.Sm64DoorEntity;
 import com.synota.mario64.network.PaintingSplashPacket;
 import com.synota.mario64.network.Sm64ActSelectPacket;
 import com.synota.mario64.network.Sm64Network;
@@ -77,6 +78,53 @@ public final class Sm64Warper {
                 Sm64TransitionPacket.DOOR_FADE,
                 Sm64Dimension.Zone.COURTYARD.displayName
         );
+    }
+
+    /**
+     * Authentic 1:1 1996 SM64 Courtyard -> Grand Lobby door transition!
+     * Spawns Mario RIGHT inside the Grand Lobby south double doorway (-1023, 0, 2110) with both
+     * double doors wide open behind him, walking forward smoothly as they swing shut!
+     */
+    public static boolean warpToLobbyViaDoor(ServerPlayer player) {
+        Vec3 doorSpawn = Sm64Dimension.fromSm64(Sm64Dimension.ORIGIN_LOBBY, -1023, 15, 2135);
+        Vec3 stepOut = Sm64Dimension.fromSm64(Sm64Dimension.ORIGIN_LOBBY, -1023, 15, 1850);
+        boolean ok = warpToCoords(
+                player, doorSpawn, 180.0f, 0.0f,
+                Sm64TransitionPacket.DOOR_FADE, Sm64Dimension.Zone.LOBBY.displayName
+        );
+        if (ok && player.level() instanceof ServerLevel sl) {
+            triggerNearestDoorArrivalClose(sl, player, Sm64Dimension.LOBBY_EXIT_DOOR, stepOut, 180.0f);
+        }
+        return ok;
+    }
+
+    /**
+     * Authentic 1:1 1996 SM64 Grand Lobby -> Castle Courtyard door transition!
+     * Spawns Mario RIGHT inside Peach's Castle front double doorway (0, 803, -3085) facing +Z
+     * down the red carpet steps, walking smoothly out as both double doors swing shut behind him!
+     */
+    public static boolean warpToCourtyardViaDoor(ServerPlayer player) {
+        Vec3 doorSpawn = Sm64Dimension.fromSm64(Sm64Dimension.ORIGIN_COURTYARD, 0, 818, -3085);
+        Vec3 stepOut = Sm64Dimension.fromSm64(Sm64Dimension.ORIGIN_COURTYARD, 0, 818, -2810);
+        boolean ok = warpToCoords(
+                player, doorSpawn, 0.0f, 0.0f,
+                Sm64TransitionPacket.DOOR_FADE, Sm64Dimension.Zone.COURTYARD.displayName
+        );
+        if (ok && player.level() instanceof ServerLevel sl) {
+            triggerNearestDoorArrivalClose(sl, player, Sm64Dimension.COURTYARD_FRONT_DOOR, stepOut, 0.0f);
+        }
+        return ok;
+    }
+
+    private static void triggerNearestDoorArrivalClose(ServerLevel sl, ServerPlayer player, Vec3 doorHint, Vec3 stepOut, float walkYawDeg) {
+        net.minecraft.world.phys.AABB search = new net.minecraft.world.phys.AABB(
+                doorHint.x - 4.0, doorHint.y - 3.0, doorHint.z - 4.0,
+                doorHint.x + 4.0, doorHint.y + 4.0, doorHint.z + 4.0
+        );
+        java.util.List<Sm64DoorEntity> doors = sl.getEntitiesOfClass(Sm64DoorEntity.class, search);
+        if (!doors.isEmpty()) {
+            doors.get(0).triggerArrivalDoorClose(sl, player, stepOut, walkYawDeg);
+        }
     }
 
     public static boolean warpToLobbyNearPainting(ServerPlayer player, byte transitionType) {

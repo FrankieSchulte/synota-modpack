@@ -318,7 +318,7 @@ public final class Sm64SkeletalActor {
                 .uv(uv[i2], uv[i2 + 1])
                 .overlayCoords(OverlayTexture.NO_OVERLAY)
                 .uv2(light)
-                .normal(normal, nrm[i3], nrm[i3 + 1], nrm[i3 + 2])
+                .normal(normal, 0.0f, 1.0f, 0.0f)
                 .endVertex();
     }
 

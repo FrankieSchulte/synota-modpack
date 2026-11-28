@@ -61,6 +61,8 @@ public class Sm64DoorEntity extends Entity {
     private int pendingWarpTick = -1;
     private UUID activeUserUuid = null;
     private int cooldownTicks = 0;
+    private boolean closingOnlyMode = false; // True during destination room Door Closing arrival cutscene!
+    private final java.util.Map<UUID, Vec3> lastPlayerPos = new java.util.HashMap<>();
 
     public float prevOpenProgress = 0.0f;
 
@@ -246,6 +248,51 @@ public class Sm64DoorEntity extends Entity {
         return nearby.isEmpty() ? null : nearby.get(0);
     }
 
+    /**
+     * Triggers the authentic 1996 SM64 destination-room Door Closing arrival cutscene!
+     * Immediately opens this door (and its paired twin) wide behind the newly arrived player so the
+     * player walks smoothly forward into the room while the doors swing shut behind them!
+     */
+    public void triggerArrivalDoorClose(ServerLevel sl, ServerPlayer player, Vec3 stepOutPos, float walkYawDeg) {
+        Vec3 center = getDoorCenter();
+        double rad = Math.toRadians(getBaseYawDeg());
+        double nx = Math.sin(rad);
+        double nz = Math.cos(rad);
+        double dot = (stepOutPos.x - center.x) * nx + (stepOutPos.z - center.z) * nz;
+        int walkDir = (dot >= 0.0) ? 1 : -1;
+
+        this.closingOnlyMode = true;
+        this.entityData.set(DATA_SWING_SIGN, -walkDir);
+        this.entityData.set(DATA_OPEN_PROGRESS, 1.0f);
+        this.openTimer = 1;
+        this.totalAnimTicks = 32;
+        this.pendingWarpTick = -1;
+        this.cooldownTicks = 40;
+
+        Sm64DoorEntity twin = findPairedTwin(sl);
+        if (twin != null) {
+            twin.closingOnlyMode = true;
+            twin.entityData.set(DATA_SWING_SIGN, walkDir);
+            twin.entityData.set(DATA_OPEN_PROGRESS, 1.0f);
+            twin.openTimer = 1;
+            twin.totalAnimTicks = 32;
+            twin.pendingWarpTick = -1;
+            twin.cooldownTicks = 40;
+        }
+
+        Vec3 doorMid = (twin != null) ? center.add(twin.getDoorCenter()).scale(0.5) : center;
+        Sm64Network.sendToPlayer(player, new Sm64DoorPacket(
+                Sm64DoorPacket.S2C_DOOR_EXIT_CUTSCENE,
+                this.getId(),
+                0, 0,
+                isStarSlidingDoor(),
+                false,
+                doorMid.x, this.getY(), doorMid.z,
+                walkYawDeg,
+                stepOutPos.x, this.getY(), stepOutPos.z
+        ));
+    }
+
     @Override
     public void tick() {
         super.tick();
@@ -258,50 +305,69 @@ public class Sm64DoorEntity extends Entity {
 
             if (openTimer > 0) {
                 openTimer++;
-                // Smooth SM64 door curve: open (0..14), hold open (14..38), close (38..52)
                 float prog;
-                int closeStart = totalAnimTicks - 14;
-                if (openTimer <= 14) {
-                    prog = Mth.sin((openTimer / 14.0f) * Mth.HALF_PI);
-                } else if (openTimer <= closeStart) {
-                    prog = 1.0f;
-                } else if (openTimer <= totalAnimTicks) {
-                    float f = (openTimer - closeStart) / 14.0f;
-                    prog = Mth.cos(f * Mth.HALF_PI);
+                if (closingOnlyMode) {
+                    // Already wide open on room arrival -> hold 14 ticks while Mario steps forward -> smoothly swing shut!
+                    if (openTimer <= 14) {
+                        prog = 1.0f;
+                    } else if (openTimer <= totalAnimTicks) {
+                        float f = (openTimer - 14) / (float) Math.max(1, totalAnimTicks - 14);
+                        prog = Mth.cos(f * Mth.HALF_PI);
+                    } else {
+                        prog = 0.0f;
+                        openTimer = 0;
+                        closingOnlyMode = false;
+                        cooldownTicks = 32;
+                    }
                 } else {
-                    prog = 0.0f;
-                    openTimer = 0;
-                    cooldownTicks = 24;
-                    activeUserUuid = null;
-                    pendingWarpTick = -1;
+                    // Normal SM64 door curve: open (0..14), hold open (14..closeStart), close (closeStart..total)
+                    int closeStart = totalAnimTicks - 14;
+                    if (openTimer <= 14) {
+                        prog = Mth.sin((openTimer / 14.0f) * Mth.HALF_PI);
+                    } else if (openTimer <= closeStart) {
+                        prog = 1.0f;
+                    } else if (openTimer <= totalAnimTicks) {
+                        float f = (openTimer - closeStart) / 14.0f;
+                        prog = Mth.cos(f * Mth.HALF_PI);
+                    } else {
+                        prog = 0.0f;
+                        openTimer = 0;
+                        cooldownTicks = 28;
+                        activeUserUuid = null;
+                        pendingWarpTick = -1;
+                    }
                 }
                 this.entityData.set(DATA_OPEN_PROGRESS, Mth.clamp(prog, 0.0f, 1.0f));
 
                 // Execute room warp transition smoothly while door is wide open!
-                if (pendingWarpTick > 0 && openTimer == pendingWarpTick && activeUserUuid != null) {
+                if (!closingOnlyMode && pendingWarpTick > 0 && openTimer == pendingWarpTick && activeUserUuid != null) {
                     ServerPlayer sp = sl.getServer().getPlayerList().getPlayer(activeUserUuid);
                     if (sp != null && Sm64Dimension.isMushroomKingdom(sp.level())) {
                         String dest = getWarpTo();
                         if ("lobby".equals(dest)) {
-                            Sm64Warper.warpToZone(sp, Sm64Dimension.Zone.LOBBY, Sm64TransitionPacket.DOOR_FADE);
+                            Sm64Warper.warpToLobbyViaDoor(sp);
                         } else if ("courtyard_steps".equals(dest)) {
-                            Sm64Warper.warpToCourtyardFrontSteps(sp);
+                            Sm64Warper.warpToCourtyardViaDoor(sp);
                         }
                     }
                     pendingWarpTick = -1;
                 }
-            } else if (cooldownTicks == 0 && this.tickCount % 3 == 0) {
-                // Authentic 1996 SM64: walking right up against a door automatically opens it!
+            } else if (cooldownTicks == 0 && this.tickCount % 2 == 0) {
+                // Authentic 1996 SM64: walking right up against ANY door (0-star, wooden, star, or front double door) opens it!
+                // Uses real player position delta (NOT deltaMovement, which is 0 under Retro64!) so interior doors ALWAYS work!
                 Vec3 center = getDoorCenter();
                 for (ServerPlayer sp : sl.players()) {
                     if (sp.isSpectator() || sp.isPassenger()) continue;
-                    double dx = sp.getX() - center.x;
-                    double dz = sp.getZ() - center.z;
-                    double dy = Math.abs(sp.getY() - this.getY());
-                    if (dy < 1.8 && (dx * dx + dz * dz) < 1.32 * 1.32) {
-                        // Only trigger when moving toward the door (prevents re-triggering right after spawning!)
-                        Vec3 vel = sp.getDeltaMovement();
-                        if (vel.horizontalDistanceSqr() > 0.0025 || !getWarpTo().isEmpty()) {
+                    Vec3 curPos = sp.position();
+                    Vec3 prevPos = lastPlayerPos.put(sp.getUUID(), curPos);
+                    double dx = curPos.x - center.x;
+                    double dz = curPos.z - center.z;
+                    double dy = Math.abs(curPos.y - this.getY());
+                    if (dy < 1.9 && (dx * dx + dz * dz) < 1.62 * 1.62) {
+                        boolean movedIntoDoor = (prevPos == null)
+                                || (curPos.distanceToSqr(prevPos) > 0.0004)
+                                || ((dx * dx + dz * dz) < 1.25 * 1.25);
+                        if (movedIntoDoor) {
                             tryOpenForPlayer(sp, false);
                             break;
                         }

@@ -35,12 +35,13 @@ public class Sm64DoorRenderer extends EntityRenderer<Sm64DoorEntity> {
             poseStack.mulPose(Axis.YP.rotationDegrees(baseYaw));
             poseStack.translate(-open * 1.16, 0.0, 0.0);
         } else {
-            // Entity origin is the exact 1996 leaf center; hinge sits at local X = -0.70 (outer doorframe jamb!)
-            // and the compiled door mesh extends 0.00..+1.40 from the hinge!
+            // Entity origin is the exact 1996 leaf center; hinge sits at local X = -0.71 (outer doorframe jamb!)
+            // Slightly scale width 1.035x to seal the 1-pixel doorframe seam cleanly on 90-deg interior doorways!
             float swingDeg = entity.getSwingSign() * open * 92.0f;
             poseStack.mulPose(Axis.YP.rotationDegrees(baseYaw));
-            poseStack.translate(-0.70, 0.0, 0.0);
+            poseStack.translate(-0.715, 0.0, 0.0);
             poseStack.mulPose(Axis.YP.rotationDegrees(swingDeg));
+            poseStack.scale(1.035f, 1.015f, 1.0f);
         }
         Sm64LevelMeshRenderer.renderActorMesh(model, poseStack, buffer, LightTexture.FULL_BRIGHT, 1f, 1f, 1f, 1f);
         poseStack.popPose();

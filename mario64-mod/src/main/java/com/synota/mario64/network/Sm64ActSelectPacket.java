@@ -20,6 +20,8 @@ public record Sm64ActSelectPacket(byte action, int actIndex) {
     public static final byte S2C_PLAY_INTRO_CUTSCENE = 2;
     public static final byte S2C_PLAY_PAINTING_EXIT = 3;
     public static final byte S2C_PLAY_CHAIN_CHOMP_CUTSCENE = 4;
+    public static final byte S2C_ACTIVATE_WING_CAP = 5;
+    public static final byte S2C_PLAY_TELEPORT_SFX = 6;
 
     // C2S actions
     public static final byte C2S_ENTER_COURSE_ACT = 10;

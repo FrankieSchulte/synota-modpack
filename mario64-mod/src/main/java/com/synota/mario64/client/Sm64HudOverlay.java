@@ -67,12 +67,18 @@ public final class Sm64HudOverlay {
                 return;
             }
             ResourceLocation id = event.getOverlay().id();
-            // Hide vanilla/Mantle/Retro64 health hearts, armor bar, ALL boss bars, and Synota's Tier 0 Homestead HUD!
+            String ns = id.getNamespace();
+            // Hide vanilla/Mantle/Retro64 health hearts, armor bar, hunger/saturation (AppleSkin/SoL),
+            // Jade HUD, ALL boss bars, and Synota's Tier 0 Homestead HUD inside Mushroom Kingdom!
             if (id.equals(VanillaGuiOverlay.PLAYER_HEALTH.id())
                     || id.equals(RETRO64_HEART_OVERLAY_ID)
                     || id.equals(VanillaGuiOverlay.ARMOR_LEVEL.id())
+                    || id.equals(VanillaGuiOverlay.FOOD_LEVEL.id())
                     || id.equals(VanillaGuiOverlay.BOSS_EVENT_PROGRESS.id())
-                    || "synota_core".equals(id.getNamespace())) {
+                    || "synota_core".equals(ns)
+                    || "jade".equals(ns)
+                    || "appleskin".equals(ns)
+                    || "solapplepie".equals(ns)) {
                 event.setCanceled(true);
                 return;
             }
@@ -269,26 +275,49 @@ public final class Sm64HudOverlay {
                 gg.drawCenteredString(font, "★ SUPER MARIO 64 — PEACH'S CASTLE ★", cx, cy - 22, 0xFFFFE14D);
                 gg.drawCenteredString(font, "Press [" + attackKey + "] to begin", cx, cy + 2, 0xFFFFFFFF);
             } else if (Sm64CutsceneController.isShowingPeachLetter()) {
-                // Classic cream/pink bordered Princess Peach letter card (DIALOG_020)!
-                List<String> letterLines = Sm64CutsceneController.getPeachLetterLines();
-                int cw = Math.min(312, screenW - 36);
-                int ch = Math.max(122, 42 + letterLines.size() * 14);
+                // Exact 1:1 port of print_peach_letter_message() from sm64-master/src/game/ingame_menu.c!
+                // Draws the REAL 1996 parchment (3.rgba16 + 4.rgba16), real 8x16 IA4 ROM dialog font,
+                // and real cursive pink "Peach" signature (5.ia8 tinted 200,80,120) directly over Peach's Castle!
+                float alpha = Sm64CutsceneController.getPeachLetterAlpha();
                 int cx = screenW / 2;
-                int bx = cx - cw / 2;
-                int by = screenH / 2 - ch / 2;
+                int cy = screenH / 2;
+                int halfW = 86;
+                int fullH = 156;
+                int lx = cx - halfW;
+                int ly = cy - fullH / 2;
 
-                gg.fill(0, 0, screenW, screenH, 0xCC060914);
-                gg.fill(bx - 4, by - 4, bx + cw + 4, by + ch + 4, 0xFFF472B6);
-                gg.fill(bx, by, bx + cw, by + ch, 0xFFFFF8E7);
+                ResourceLocation plLeft = Sm64RomTextureLoader.getPeachLetterLeft();
+                ResourceLocation plRight = Sm64RomTextureLoader.getPeachLetterRight();
+                ResourceLocation plSig = Sm64RomTextureLoader.getPeachSignature();
 
-                int ly = by + 18;
-                for (int i = 0; i < letterLines.size(); i++) {
-                    String line = letterLines.get(i);
-                    int col = (i == 0) ? 0xFF9D174D : (i == letterLines.size() - 1 ? 0xFFDB2777 : 0xFF374151);
-                    gg.drawCenteredString(font, line, cx, ly, col);
-                    ly += 14;
+                RenderSystem.enableBlend();
+                if (plLeft != null && plRight != null) {
+                    RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, alpha);
+                    gg.blit(plLeft, lx, ly, 0, 0, halfW, fullH, halfW, fullH);
+                    gg.blit(plRight, lx + halfW, ly, 0, 0, halfW, fullH, halfW, fullH);
+                } else {
+                    int bgA = (int) (alpha * 235) << 24;
+                    gg.fill(lx, ly, lx + halfW * 2, ly + fullH, bgA | 0x00F5E6C8);
                 }
-                gg.drawCenteredString(font, "▼ Press [" + attackKey + "] to continue", cx, by + ch + 12, 0xFFFFE14D);
+
+                List<String> letterLines = Sm64CutsceneController.getPeachLetterLines();
+                int textY = ly + 22;
+                for (String line : letterLines) {
+                    com.synota.mario64.client.sm64.Sm64FontRenderer.drawMenuString(
+                            gg, font, line,
+                            lx + 18, textY, 0.90f,
+                            0.08f, 0.08f, 0.08f, alpha
+                    );
+                    textY += 16;
+                }
+
+                // Real 1996 pink cursive "Peach" signature (castle_grounds_seg7_us_texture_0700EAE8, 64x32 IA8)!
+                if (plSig != null) {
+                    RenderSystem.enableBlend();
+                    RenderSystem.setShaderColor(200f / 255f, 80f / 255f, 120f / 255f, alpha);
+                    gg.blit(plSig, lx + halfW * 2 - 78, ly + fullH - 36, 0, 0, 64, 32, 64, 32);
+                }
+                RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
             } else {
                 // Authentic 1996 SM64 cinematic letterbox bars during Lakitu flyover & Green Warp Pipe exit!
                 int barH = Math.max(24, screenH / 10);

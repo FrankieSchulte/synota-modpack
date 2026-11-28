@@ -129,12 +129,9 @@ public final class Sm64MovementPhysics {
         for (GoombaEntity goomba : level.getEntitiesOfClass(GoombaEntity.class, strikeBox)) {
             goomba.squashBy(player, false);
         }
-        for (BobOmbEntity bob : level.getEntitiesOfClass(BobOmbEntity.class, strikeBox)) {
-            bob.ignite();
-            Vec3 away = bob.position().subtract(p);
-            if (away.lengthSqr() > 1e-4) {
-                away = away.normalize();
-                bob.setDeltaMovement(away.x * 0.75, 0.42, away.z * 0.75);
+        for (BobOmbEntity bob : level.getEntitiesOfClass(BobOmbEntity.class, strikeBox.inflate(0.7))) {
+            if (bob.tryGrabOrThrow(player)) {
+                break;
             }
         }
     }

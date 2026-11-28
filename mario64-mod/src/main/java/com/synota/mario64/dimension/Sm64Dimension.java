@@ -118,6 +118,64 @@ public final class Sm64Dimension {
             fromSm64(ORIGIN_BOBOMB, 4100, 3690, 1629)   // #8 Floating Sky Island tree!
     };
 
+    // Exact 1996 Rolling Iron Ball trajectory (bob_seg7_metal_ball_path0 — 18 waypoints!)
+    public static final Vec3[] BOWLING_BALL_PATH0 = new Vec3[]{
+            fromSm64(ORIGIN_BOBOMB, 1535, 3839, -5561),
+            fromSm64(ORIGIN_BOBOMB, 1514, 3804, -5886),
+            fromSm64(ORIGIN_BOBOMB, 1927, 3827, -6232),
+            fromSm64(ORIGIN_BOBOMB, 2717, 3715, -6740),
+            fromSm64(ORIGIN_BOBOMB, 3113, 3668, -6918),
+            fromSm64(ORIGIN_BOBOMB, 3503, 3638, -6783),
+            fromSm64(ORIGIN_BOBOMB, 4863, 3354, -5954),
+            fromSm64(ORIGIN_BOBOMB, 5081, 3221, -5754),
+            fromSm64(ORIGIN_BOBOMB, 5118, 3209, -5481),
+            fromSm64(ORIGIN_BOBOMB, 5147, 3185, -3712),
+            fromSm64(ORIGIN_BOBOMB, 5016, 3149, -3370),
+            fromSm64(ORIGIN_BOBOMB, 4609, 3137, -3118),
+            fromSm64(ORIGIN_BOBOMB, 3075, 2909, -2345),
+            fromSm64(ORIGIN_BOBOMB, 2784, 1634, -2237),
+            fromSm64(ORIGIN_BOBOMB, 1926, 1505, -1139),
+            fromSm64(ORIGIN_BOBOMB, 517, 773, -438),
+            fromSm64(ORIGIN_BOBOMB, -1275, 179, -83),
+            fromSm64(ORIGIN_BOBOMB, -2089, 5, -24)
+    };
+
+    // Exact 1996 pit-wandering Bowling Balls in Bob-omb Battlefield!
+    public static final Vec3[] PIT_BOWLING_BALLS = new Vec3[]{
+            fromSm64(ORIGIN_BOBOMB, -993, 886, -3565),
+            fromSm64(ORIGIN_BOBOMB, -785, 886, -4301),
+            fromSm64(ORIGIN_BOBOMB, -93, 886, -3414)
+    };
+
+    // Exact 1996 Bob-omb Mountain bidirectional Secret Teleporters (WARP_NODE_0B<->0C & 0D<->0E!)
+    public static final Vec3[][] BOB_TELEPORTER_PAIRS = new Vec3[][]{
+            {
+                    fromSm64(ORIGIN_BOBOMB, 583, 2683, -5387),   // 0B: Inside mountain flower-alcove tunnel!
+                    fromSm64(ORIGIN_BOBOMB, 1680, 3835, -5523)   // 0C: Just below King Bob-omb's summit!
+            },
+            {
+                    fromSm64(ORIGIN_BOBOMB, -6612, 1024, -3351), // 0D: Far northwest ridge flower patch!
+                    fromSm64(ORIGIN_BOBOMB, 1980, 768, 6618)     // 0E: Southeast hill flower patch!
+            }
+    };
+
+    // Exact 1996 5 Floating Sky Coin Rings for Star #5 ("Mario Wings to the Sky")!
+    public static final Vec3[] SKY_COIN_RINGS = new Vec3[]{
+            fromSm64(ORIGIN_BOBOMB, 3000, 3600, 1250),
+            fromSm64(ORIGIN_BOBOMB, 2000, 3600, 1250),
+            fromSm64(ORIGIN_BOBOMB, 1000, 3600, 1250),
+            fromSm64(ORIGIN_BOBOMB, -300, 4200, 1250),
+            fromSm64(ORIGIN_BOBOMB, -1506, 5517, 1250)
+    };
+    public static final Vec3 WINGS_SKY_STAR_POS = fromSm64(ORIGIN_BOBOMB, -6600, 1000, 1250);
+
+    // Exact 1996 Friendly Pink Bob-omb Buddies (bob/script.c & macro.inc.c)!
+    public static final Vec3[] BOBOMB_BUDDY_SPOTS = new Vec3[]{
+            fromSm64(ORIGIN_BOBOMB, -6250, 20, 6680),  // Start buddy (DIALOG_001)
+            fromSm64(ORIGIN_BOBOMB, -5723, 140, 6017), // Cannon buddy (DIALOG_004)
+            fromSm64(ORIGIN_BOBOMB, 4000, 3072, 1650)  // Floating Sky Island buddy (DIALOG_002)
+    };
+
     private Sm64Dimension() {}
 
     public static boolean isMushroomKingdom(Level level) {

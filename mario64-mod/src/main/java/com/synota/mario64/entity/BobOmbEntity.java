@@ -1,14 +1,19 @@
 package com.synota.mario64.entity;
 
 import com.synota.mario64.registry.ModEntities;
+import com.synota.mario64.registry.ModSounds;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -20,18 +25,24 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * Wind-up walking Bob-omb with spinning golden back key!
- * Lights its fuse when spotting a player, chases rapidly while flashing, and explodes WITHOUT breaking any blocks!
+ * Lights its fuse when spotting a player, chases rapidly while flashing, can be grabbed & thrown
+ * with Left-Click ([B]) just like 1996 SM64, and explodes WITHOUT breaking any blocks!
  */
 public class BobOmbEntity extends Monster {
     private static final EntityDataAccessor<Boolean> DATA_LIT =
             SynchedEntityData.defineId(BobOmbEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> DATA_FUSE =
             SynchedEntityData.defineId(BobOmbEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> DATA_HOLDER_ID =
+            SynchedEntityData.defineId(BobOmbEntity.class, EntityDataSerializers.INT);
 
     private static final int MAX_FUSE_TICKS = 70;
+    private boolean airborneThrown = false;
+    private int thrownTicks = 0;
 
     public BobOmbEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level);
@@ -51,6 +62,7 @@ public class BobOmbEntity extends Monster {
         super.defineSynchedData();
         this.entityData.define(DATA_LIT, false);
         this.entityData.define(DATA_FUSE, MAX_FUSE_TICKS);
+        this.entityData.define(DATA_HOLDER_ID, -1);
     }
 
     public boolean isLit() {
@@ -61,12 +73,67 @@ public class BobOmbEntity extends Monster {
         return this.entityData.get(DATA_FUSE);
     }
 
+    public int getHolderId() {
+        return this.entityData.get(DATA_HOLDER_ID);
+    }
+
+    public boolean isHeld() {
+        return getHolderId() >= 0;
+    }
+
     public void ignite() {
         if (!isLit()) {
             this.entityData.set(DATA_LIT, true);
             this.entityData.set(DATA_FUSE, MAX_FUSE_TICKS);
             this.level().playSound(null, this.blockPosition(), SoundEvents.TNT_PRIMED, SoundSource.HOSTILE, 0.85f, 1.25f);
         }
+    }
+
+    @Override
+    public InteractionResult mobInteract(Player player, InteractionHand hand) {
+        if (!this.level().isClientSide && player instanceof ServerPlayer sp && hand == InteractionHand.MAIN_HAND) {
+            tryGrabOrThrow(sp);
+            return InteractionResult.SUCCESS;
+        }
+        return InteractionResult.sidedSuccess(this.level().isClientSide);
+    }
+
+    /** Authentic 1996 SM64 Bob-omb Pick-Up & Throw ([B] Punch / Attack)! */
+    public boolean tryGrabOrThrow(ServerPlayer player) {
+        if (!this.isAlive() || airborneThrown) {
+            return false;
+        }
+        int holderId = getHolderId();
+        if (holderId == player.getId()) {
+            // Throw Bob-omb forward!
+            this.entityData.set(DATA_HOLDER_ID, -1);
+            this.noPhysics = false;
+            this.airborneThrown = true;
+            this.thrownTicks = 0;
+            ignite();
+            Vec3 look = player.getLookAngle();
+            Vec3 horiz = new Vec3(look.x, 0.0, look.z);
+            if (horiz.lengthSqr() < 1e-4) {
+                horiz = new Vec3(0.0, 0.0, 1.0);
+            } else {
+                horiz = horiz.normalize();
+            }
+            this.setPos(player.getX() + horiz.x * 0.9, player.getY() + 0.95, player.getZ() + horiz.z * 0.9);
+            this.setDeltaMovement(horiz.x * 0.92, 0.44, horiz.z * 0.92);
+            this.hurtMarked = true;
+            this.level().playSound(null, this.blockPosition(), ModSounds.JUMP_1.get(), SoundSource.PLAYERS, 0.9f, 1.15f);
+            return true;
+        }
+        if (holderId >= 0) {
+            return false;
+        }
+        // Pick up Bob-omb in Mario's hands!
+        this.entityData.set(DATA_HOLDER_ID, player.getId());
+        this.noPhysics = true;
+        this.getNavigation().stop();
+        this.setTarget(null);
+        this.level().playSound(null, this.blockPosition(), ModSounds.JUMP_1.get(), SoundSource.PLAYERS, 0.85f, 1.3f);
+        return true;
     }
 
     @Override
@@ -80,6 +147,43 @@ public class BobOmbEntity extends Monster {
 
     @Override
     public void tick() {
+        if (isHeld()) {
+            Entity holder = this.level().getEntity(getHolderId());
+            if (holder instanceof Player p && p.isAlive() && !p.isSpectator()) {
+                Vec3 look = p.getLookAngle();
+                Vec3 horiz = new Vec3(look.x, 0.0, look.z);
+                if (horiz.lengthSqr() > 1e-4) {
+                    horiz = horiz.normalize();
+                } else {
+                    horiz = new Vec3(0.0, 0.0, 1.0);
+                }
+                double hx = p.getX() + horiz.x * 0.65;
+                double hy = p.getY() + 0.68;
+                double hz = p.getZ() + horiz.z * 0.65;
+                this.setPos(hx, hy, hz);
+                this.setDeltaMovement(Vec3.ZERO);
+                this.yBodyRot = p.getYRot();
+                this.setYRot(p.getYRot());
+                this.yBodyRotO = this.yBodyRot;
+                this.xo = hx;
+                this.yo = hy;
+                this.zo = hz;
+                if (!this.level().isClientSide && isLit()) {
+                    int fuse = getFuseTicks() - 1;
+                    this.entityData.set(DATA_FUSE, fuse);
+                    if (fuse <= 0) {
+                        this.entityData.set(DATA_HOLDER_ID, -1);
+                        this.noPhysics = false;
+                        explodeHarmlessly();
+                    }
+                }
+                return;
+            } else if (!this.level().isClientSide) {
+                this.entityData.set(DATA_HOLDER_ID, -1);
+                this.noPhysics = false;
+            }
+        }
+
         super.tick();
         if (this.level().isClientSide) {
             if (isLit() || this.tickCount % 6 == 0) {
@@ -92,6 +196,14 @@ public class BobOmbEntity extends Monster {
             return;
         }
 
+        if (airborneThrown) {
+            thrownTicks++;
+            if (thrownTicks > 4 && (this.onGround() || this.horizontalCollision || thrownTicks > 45)) {
+                explodeHarmlessly();
+                return;
+            }
+        }
+
         if (!isLit() && this.getTarget() != null && this.distanceToSqr(this.getTarget()) < 49.0) {
             ignite();
         }
@@ -99,7 +211,7 @@ public class BobOmbEntity extends Monster {
         if (isLit()) {
             int fuse = getFuseTicks() - 1;
             this.entityData.set(DATA_FUSE, fuse);
-            if (fuse <= 0 || (this.getTarget() != null && this.distanceToSqr(this.getTarget()) < 2.2)) {
+            if (fuse <= 0 || (!airborneThrown && this.getTarget() != null && this.distanceToSqr(this.getTarget()) < 2.2)) {
                 explodeHarmlessly();
             }
         }
