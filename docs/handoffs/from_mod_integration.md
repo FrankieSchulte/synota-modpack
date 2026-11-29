@@ -630,3 +630,33 @@ Created minimal, Forge-safe override configs (Forge auto-populates all remaining
 ### B. Terramity Auto-Join Advancement & Guidebook Reward Silenced
 - Inspected `terramity-0.9.8-forge-1.20.1.jar` (`data/terramity/advancements/`): confirmed `terramity_parent_advancement.json` (`"title": "advancements.terramity_parent_advancement.title"` → `"Terramity"`) is the **only** auto-trigger advancement (`"trigger": "minecraft:tick"`) and also granted `"loot": ["minecraft:gameplay/terramity_guidebook_loot"]` on login.
 - Overrode **`pack/kubejs/data/terramity/advancements/terramity_parent_advancement.json`** keeping exact `"criteria"` (`minecraft:tick`) intact so child advancements stay cleanly parented, setting `"show_toast": false`, `"announce_to_chat": false`, `"hidden": true`, and removing the login guidebook loot table (`"rewards": { "experience": 0 }`).
+
+---
+
+## 23. QoL, Leisure & 1-in-100 Hector Salamanca Creeper Addition (`+7` New Mods → `206` CF Mods + `3` Local)
+
+### A. Installed Mods & Dependencies (All Forge 1.20.1 Verified, 0 Missing Deps)
+| Manifest (`pack/mods/`) | Mod Name | Mod ID | PID | FID | JAR Filename | Side | Notes |
+| :--- | :--- | :--- | :---: | :---: | :--- | :---: | :--- |
+| `pick-up-notifier.pw.toml` | Pick Up Notifier | `pickupnotifier` | `351441` | `4613538` | `PickUpNotifier-v8.0.0-1.20.1-Forge.jar` | `both` | Real-time item/XP/arrow pickup feed (`BOTTOM_RIGHT` default); requires `puzzleslib` |
+| `puzzles-lib.pw.toml` | Puzzles Lib | `puzzleslib` | `495476` | `9130247` | `PuzzlesLib-v8.1.36-1.20.1-Forge.jar` | `both` | Library (bundles `puzzlesaccessapi 20.1.1` + `mixinextras 0.5.0` JiJ) |
+| `stack-refill.pw.toml` | Stack Refill | `stackrefill` | `411813` | `9278138` | `stackrefill-1.20.1-6.2.jar` | `both` | Auto-refills depleted hotbar stacks from inventory; requires `collective` |
+| `collective.pw.toml` | Collective | `collective` | `342584` | `9754850` | `collective-1.20.1-8.88.jar` | `both` | Library for Serilum mods |
+| `clientsort.pw.toml` | Client Sort | `clientsort` | `1049891` | `8978776` | `clientsort-forge-3.82.2+1.20.1.jar` | `both` | Inventory/container sorting (uses existing `cloth-config`; server-assisted in co-op) |
+| `pool-table.pw.toml` | Pool Table | `pooltable` | `1752268` | `9751982` | `pooltable-forge-1.20.1-1.8.0.jar` | `both` | Playable 3×5 8-ball pool tables, cue racks & pub lamps (zero login adv spam) |
+| `real-bicycles.pw.toml` | Real Bicycles | `bicycle` | `1755974` | `9400422` | `real-bicycles-1.0.0.jar` | `both` | Physics bicycles (`bicycle:bicycle`), dyeable accessories & storage (Tier 1 iron recipe) |
+
+- **Already Installed & Reused:** `[EMF] Entity Model Features` (`3.3.12`, `client`) + `[ETF] Entity Texture Features` (`7.2.7`, `client`) were already present in `pack/mods/` — left untouched!
+- **Skipped (Incompatible Loader/Version):** **Bloon Invasion** (`bloon-invasion.com`) is **Fabric 1.21.1 only** — no Forge 1.20.1 build exists (CurseForge `Bloons!` is an unrelated helium-balloon tech mod, not Bloons TD).
+
+### B. Rare 1-in-100 Hector Salamanca Creeper Integration (MIT-Licensed Assets)
+- Adapted MIT-licensed assets from Squatting_Slav's *Hector Salamanca Creeper* pack into isolated KubeJS asset paths (zero overwrite of vanilla Creeper textures or vanilla Creeper/TNT `random/fuse.ogg` sounds!):
+  - `pack/kubejs/assets/minecraft/optifine/cem/creeper2.jem` + `creeper.properties` (`models.1=2`, `name.1=Hector Salamanca`) + `textures/entity/creeper/hector_creeper.png`
+  - `pack/kubejs/assets/synota/sounds.json` + `sounds/entity/hector_creeper/{fuse,say1..4}.ogg` (`synota:entity.hector_creeper.fuse` & `synota:entity.hector_creeper.hurt`)
+  - `pack/kubejs/assets/synota/LICENSE_hector_creeper_MIT.txt` (MIT attribution)
+- Added `pack/kubejs/data/minecraft/epicfight_mobpatch/creeper.json` (`{"disabled": true}`) so Epic Fight delegates Creeper rendering to vanilla `CreeperRenderer` + EMF (allowing Hector's animated wheelchair model to render cleanly while 99% of Creepers remain normal!).
+- Added `pack/kubejs/server_scripts/05_compat_hector_creeper.js` (strict Rhino ES5 `var`-only): rolls a **1-in-100 (`1%`)** chance on `EntityEvents.spawned('minecraft:creeper')` to name the creeper `"Hector Salamanca"` (`CustomNameVisible: false`), plays `synota:entity.hector_creeper.fuse` (*ding ding ding*) when priming and `synota:entity.hector_creeper.hurt` when damaged, and also supports Name-Tagging any creeper `"Hector Salamanca"` as an easter egg.
+
+### C. Keybind & Visual Watchpoints (For Agent 5)
+- **Keybinds (`pack/config/defaultoptions/keybindings.txt`):** Pinned `key.bicycle.lights` → `unknown` (freed `'H'` for Ars Nouveau; `brake`/`bell`/`jump` use riding-only `IKeyConflictContext`), and pinned `key.clientsort.op.sort` → `key.mouse.middle` (GUI-only) + 5 secondary `clientsort` bindings → `unknown` (**0 conflicts**).
+- **Agent 5 Notes:** Verify **Pick Up Notifier** (`BOTTOM_RIGHT` default) doesn't overlap `synota_oracle` 2D fallback HUD when Verity isn't summoned, and verify **EMF/ETF** + **Pool Table** rendering with Embeddium + Oculus shaders ON/OFF.

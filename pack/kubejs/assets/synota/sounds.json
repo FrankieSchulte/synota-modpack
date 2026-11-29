@@ -1,0 +1,17 @@
+{
+  "entity.hector_creeper.fuse": {
+    "subtitle": "subtitles.entity.creeper.primed",
+    "sounds": [
+      "synota:entity/hector_creeper/fuse"
+    ]
+  },
+  "entity.hector_creeper.hurt": {
+    "subtitle": "subtitles.entity.creeper.hurt",
+    "sounds": [
+      "synota:entity/hector_creeper/say1",
+      "synota:entity/hector_creeper/say2",
+      "synota:entity/hector_creeper/say3",
+      "synota:entity/hector_creeper/say4"
+    ]
+  }
+}

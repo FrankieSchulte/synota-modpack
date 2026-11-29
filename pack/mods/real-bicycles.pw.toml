@@ -1,0 +1,13 @@
+name = "Real Bicycles"
+filename = "real-bicycles-1.0.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "f4711a9e0aecf5a09066d9c474a444248f6e606d"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9400422
+project-id = 1755974

@@ -1,0 +1,9 @@
+Hector Salamanca Creeper assets (creeper2.jem, hector_creeper.png, and
+synota/sounds/entity/hector_creeper/*.ogg) are adapted from the
+"Hector Salamanca Creeper" resource pack by Squatting_Slav on Modrinth
+(https://modrinth.com/resourcepack/hector-salamanca-creeper), licensed under
+the MIT License.
+
+Adapted for ScrubNub Synota's Suite so the custom model, texture, and sounds
+apply exclusively to the rare 1-in-100 Hector Salamanca Creeper variant via
+Entity Model Features (EMF) without overwriting normal Creepers or TNT sounds.

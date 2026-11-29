@@ -171,6 +171,16 @@ key_key.hexerei.book_hovering_recipe:key.keyboard.unknown
 key_key.hexerei.book_hovering_uses:key.keyboard.unknown
 key_key.hexerei.glasses_zoom:key.keyboard.unknown
 
+# QoL & Leisure — Client Sort & Real Bicycles
+# Note: Real Bicycles' brake, bell & jump use a riding-only IKeyConflictContext on mouse/Space; lights freed from 'H' (Ars Nouveau).
+key_key.clientsort.op.sort:key.mouse.middle
+key_key.clientsort.edit:key.keyboard.unknown
+key_key.clientsort.cancelAuto:key.keyboard.unknown
+key_key.clientsort.op.stackFill:key.keyboard.unknown
+key_key.clientsort.op.matchTransfer:key.keyboard.unknown
+key_key.clientsort.op.transfer:key.keyboard.unknown
+key_key.bicycle.lights:key.keyboard.unknown
+
 # Unbind Creative-only Vanilla Hotbar Savers to free C and X cleanly
 key_key.saveToolbarActivator:key.keyboard.unknown
 key_key.loadToolbarActivator:key.keyboard.unknown

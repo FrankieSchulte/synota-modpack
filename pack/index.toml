@@ -106,7 +106,7 @@ hash = "675ac82d89be709331639efcc0d4f5f99d5714a35491a9b22919f70c111a5de0"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "7e3e9fa049c9560c8dae199102bc93a3742946f1751cf18375301fee0220ee1a"
+hash = "8e32239c7df41a034d65b5004f80bffbc6b6695c5b7ce5089de4030fa6a0f0a1"
 
 [[files]]
 file = "config/domestication-innovation.toml"
@@ -421,8 +421,48 @@ file = "kubejs/assets/lightmanscurrency/lang/en_us.json"
 hash = "765c5000bfefc0ed5f319e1066227952c419b8452c70bdd5901cfd75e1f61626"
 
 [[files]]
+file = "kubejs/assets/minecraft/optifine/cem/creeper.properties"
+hash = "dd11f5b1e240155c016368f52004942dbc96e5f558b9c0971115856dad027d02"
+
+[[files]]
+file = "kubejs/assets/minecraft/optifine/cem/creeper2.jem"
+hash = "d2b88c7a3f70a0209949e300cbf8634e3b66a9b7763d30afd7e44b3f2cc03409"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/entity/creeper/hector_creeper.png"
+hash = "d372db3d4296741dbde8dc02dc9df5ddccc0a35d4bed0bc9561655f40dff69e0"
+
+[[files]]
+file = "kubejs/assets/synota/LICENSE_hector_creeper_MIT.txt"
+hash = "f8e5957eb2f196511bbe412fa68c4409679fd569c0b3ae3f503f9e8b4a463838"
+
+[[files]]
 file = "kubejs/assets/synota/lang/en_us.json"
 hash = "07061c4abc1782719cf9607228596b4b912fa61c5c2478b9eaf538ecea7275e8"
+
+[[files]]
+file = "kubejs/assets/synota/sounds.json"
+hash = "549c7d4b2ab6d5769bb992d9ca46a984882bcd34c7235f870e664f7bdf00c217"
+
+[[files]]
+file = "kubejs/assets/synota/sounds/entity/hector_creeper/fuse.ogg"
+hash = "cad7c670f14328b77000abad2e97484e02f90d968e476ddcf6d5a34a537f10ad"
+
+[[files]]
+file = "kubejs/assets/synota/sounds/entity/hector_creeper/say1.ogg"
+hash = "8142967d26ba2d3de700874308b348bb6874fc547edf99866671c7cc0cd0940b"
+
+[[files]]
+file = "kubejs/assets/synota/sounds/entity/hector_creeper/say2.ogg"
+hash = "8142967d26ba2d3de700874308b348bb6874fc547edf99866671c7cc0cd0940b"
+
+[[files]]
+file = "kubejs/assets/synota/sounds/entity/hector_creeper/say3.ogg"
+hash = "8142967d26ba2d3de700874308b348bb6874fc547edf99866671c7cc0cd0940b"
+
+[[files]]
+file = "kubejs/assets/synota/sounds/entity/hector_creeper/say4.ogg"
+hash = "8142967d26ba2d3de700874308b348bb6874fc547edf99866671c7cc0cd0940b"
 
 [[files]]
 file = "kubejs/assets/synota/textures/item/apex_guild_trophy.png"
@@ -719,6 +759,10 @@ hash = "a75d5d611e58e3c80bbf0244f82a8a8351c4e8c4aa0f3a1c56da5343aa6d5ae5"
 [[files]]
 file = "kubejs/data/mekanism/forge/biome_modifier/tin.json"
 hash = "a75d5d611e58e3c80bbf0244f82a8a8351c4e8c4aa0f3a1c56da5343aa6d5ae5"
+
+[[files]]
+file = "kubejs/data/minecraft/epicfight_mobpatch/creeper.json"
+hash = "d2753cb830c8b5a8bd4e8651c07c1153ab864ca28e4c13675e176ace12a71af5"
 
 [[files]]
 file = "kubejs/data/naturalist/tags/worldgen/biome/has_desert_scorpion.json"
@@ -2009,6 +2053,10 @@ file = "kubejs/server_scripts/05_compat_expansion.js"
 hash = "2052a06e29ea93601fd14fbe07efa640538364ba9c8b4ec78f9134b330afe2be"
 
 [[files]]
+file = "kubejs/server_scripts/05_compat_hector_creeper.js"
+hash = "0f66124c5693ee3ae05d8fdfc5ffb2a957b0b8a46048f2719ed2709611a754c3"
+
+[[files]]
 file = "kubejs/server_scripts/05_compat_magic_tier2_3.js"
 hash = "2d9af163592d79de389a44ec5bd3995a059b923b04ea07cfcf27c8d80c43ee00"
 
@@ -2212,6 +2260,11 @@ hash = "5a4b03567f23fe0aac7806bd7cc9734138bf5fc098e98c1bb552d5b288bef258"
 metafile = true
 
 [[files]]
+file = "mods/clientsort.pw.toml"
+hash = "78cd689d20e9b3498697836beefaf13f8f0137cce6c733cb020ae26bcb875f26"
+metafile = true
+
+[[files]]
 file = "mods/cloth-config.pw.toml"
 hash = "96204145e12506e0625d8b9bfa05aad54e9a62fd511bae39f0d57fcb5e39f4cc"
 metafile = true
@@ -2224,6 +2277,11 @@ metafile = true
 [[files]]
 file = "mods/cofh-core.pw.toml"
 hash = "20fcd633516ef654e4a1546ab7e1cd4e22bc96a087544ae583f85df9b7a65468"
+metafile = true
+
+[[files]]
+file = "mods/collective.pw.toml"
+hash = "9b8e612105802801c05bb029a54d7727482fc3a331afc5eb9aafc916c28d4d5e"
 metafile = true
 
 [[files]]
@@ -2716,6 +2774,11 @@ hash = "b2cb681aaf3e6085148392a06d40899239dc299aaf5ce0adf168fc225d922c97"
 metafile = true
 
 [[files]]
+file = "mods/pick-up-notifier.pw.toml"
+hash = "0fd5b27087ffe34d22dbdbdec6cae53f0a58b839ab8e4c423a5255f2b406e27b"
+metafile = true
+
+[[files]]
 file = "mods/pipez.pw.toml"
 hash = "4b0bda60db3fc2f47e876e6e2e4a15c5d4f0d0e8a98fc8ce10a1b6694549b466"
 metafile = true
@@ -2738,6 +2801,11 @@ metafile = true
 [[files]]
 file = "mods/polymorph.pw.toml"
 hash = "d9986c3798db028db0e1ab30851f7fab87ce12094448685ef7c4ba64374cbfa0"
+metafile = true
+
+[[files]]
+file = "mods/pool-table.pw.toml"
+hash = "75ce99e70ebfb7d3dbc2b76026340272a0c3c60bd7cce0de05a23a2031e0a5dd"
 metafile = true
 
 [[files]]
@@ -2766,8 +2834,18 @@ hash = "5e18a539a20b74fa567a66e22f4fd1b0e9a0b924125ea720b3db26bfe33e9436"
 metafile = true
 
 [[files]]
+file = "mods/puzzles-lib.pw.toml"
+hash = "940024d6bd348d64bccb44b4af0aca29d375f4842728e8394982754edd0b68d7"
+metafile = true
+
+[[files]]
 file = "mods/radium-re-reforged.pw.toml"
 hash = "9b519ce552db5190b798b67750b122d72d99d41390f9d84ae027b9931577b4a9"
+metafile = true
+
+[[files]]
+file = "mods/real-bicycles.pw.toml"
+hash = "4c22277e64acbe7bb0667316ded76e3cc2f6df3e3d2e98f5fed3a889467b1d1e"
 metafile = true
 
 [[files]]
@@ -2878,6 +2956,11 @@ metafile = true
 [[files]]
 file = "mods/spice-of-life-apple-pie-edition.pw.toml"
 hash = "2e57bb84178b5af2717a1d43b593c1efa4201587b19dc0108ddac9498ed97426"
+metafile = true
+
+[[files]]
+file = "mods/stack-refill.pw.toml"
+hash = "88255889df201db0eccdad7013c2dc7383798c37cad374eefcce0a35bf1e6a95"
 metafile = true
 
 [[files]]
