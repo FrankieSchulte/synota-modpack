@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#synota:tier_5_locked",
+    { "id": "synota:convergence_catalyst", "required": false },
+    { "id": "synota:apex_guild_trophy", "required": false }
+  ]
+}

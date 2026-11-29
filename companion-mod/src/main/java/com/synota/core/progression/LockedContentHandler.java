@@ -59,6 +59,13 @@ import java.util.concurrent.ConcurrentHashMap;
  * and non-X-ray server feedback when an under-tiered player breaks a disguised locked ore vein.
  */
 public final class LockedContentHandler {
+    public static final TagKey<Item> TIER_0_ITEMS = ItemTags.create(ResourceLocation.fromNamespaceAndPath("synota", "tier_0"));
+    public static final TagKey<Item> TIER_1_ITEMS = ItemTags.create(ResourceLocation.fromNamespaceAndPath("synota", "tier_1"));
+    public static final TagKey<Item> TIER_2_ITEMS = ItemTags.create(ResourceLocation.fromNamespaceAndPath("synota", "tier_2"));
+    public static final TagKey<Item> TIER_3_ITEMS = ItemTags.create(ResourceLocation.fromNamespaceAndPath("synota", "tier_3"));
+    public static final TagKey<Item> TIER_4_ITEMS = ItemTags.create(ResourceLocation.fromNamespaceAndPath("synota", "tier_4"));
+    public static final TagKey<Item> TIER_5_ITEMS = ItemTags.create(ResourceLocation.fromNamespaceAndPath("synota", "tier_5"));
+
     public static final TagKey<Item> TIER_1_LOCKED_ITEMS = ItemTags.create(ResourceLocation.fromNamespaceAndPath("synota", "tier_1_locked"));
     public static final TagKey<Item> TIER_2_LOCKED_ITEMS = ItemTags.create(ResourceLocation.fromNamespaceAndPath("synota", "tier_2_locked"));
     public static final TagKey<Item> TIER_3_LOCKED_ITEMS = ItemTags.create(ResourceLocation.fromNamespaceAndPath("synota", "tier_3_locked"));
@@ -90,6 +97,24 @@ public final class LockedContentHandler {
         if (stack.is(TIER_2_LOCKED_ITEMS)) return 2;
         if (stack.is(TIER_1_LOCKED_ITEMS)) return 1;
         return 0;
+    }
+
+    /**
+     * Resolves the progression display tier (0..5) for JEI-searchable tooltip badges,
+     * covering #synota:tier_0..5, #synota:tier_1..5_locked, and dynamic Terramity Tier 5 pinnacle gear.
+     * Returns -1 if the item is not assigned to any Synota tier tag.
+     */
+    public static int getDisplayTierForItem(ItemStack stack) {
+        if (stack == null || stack.isEmpty()) return -1;
+        int lockedTier = getRequiredTierForItem(stack);
+        if (lockedTier > 0) return lockedTier;
+        if (stack.is(TIER_5_ITEMS)) return 5;
+        if (stack.is(TIER_4_ITEMS)) return 4;
+        if (stack.is(TIER_3_ITEMS)) return 3;
+        if (stack.is(TIER_2_ITEMS)) return 2;
+        if (stack.is(TIER_1_ITEMS)) return 1;
+        if (stack.is(TIER_0_ITEMS)) return 0;
+        return -1;
     }
 
     public static int getRequiredTierForOre(BlockState state) {

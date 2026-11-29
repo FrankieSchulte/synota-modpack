@@ -4,12 +4,14 @@ import com.synota.core.SynotaCore;
 import com.synota.core.config.SynotaConfig;
 import com.synota.core.network.ShowBannerPacket;
 import com.synota.core.network.ShowToastPacket;
-import com.synota.core.progression.FrontierTier;
 import com.synota.core.progression.LockedContentHandler;
 import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientChatReceivedEvent;
 import net.minecraftforge.event.entity.player.AttackEntityEvent;
@@ -27,7 +29,9 @@ import java.util.regex.Pattern;
  * Client-side locked-item / locked-portal HUD bridge:
  * 1. Promotes AStages / Synota lock system messages ("✖ Locked: ...", "✖ The ... Portal is sealed!")
  *    into animated Frontier HUD Toasts & Danger Banners (optionally suppressing duplicate chat spam).
- * 2. Adds crisp Frontier Guild tier-lock tooltip lines for #synota:tier_1..5_locked items while under-tiered.
+ * 2. Stamps color-coded JEI-searchable Tier badges ("Tier 0 · Homestead" .. "Tier 5 · Convergence")
+ *    onto every item in #synota:tier_0..5 (plus dynamic Terramity Tier 5 pinnacle gear), appending
+ *    "(Locked)" when hovered by an under-tiered survival player and avoiding duplicates with KubeJS.
  * 3. Pulses the hotbar Lock Pill whenever an under-tiered player attempts to swing or use a locked item.
  */
 @Mod.EventBusSubscriber(modid = SynotaCore.MOD_ID, value = Dist.CLIENT)
@@ -88,30 +92,58 @@ public final class LockedFeedbackClientHandler {
         }
     }
 
-    @SubscribeEvent
+    /**
+     * Stamps a clean, color-coded Tier badge on every #synota:tier_0..5 item (including dynamic
+     * Terramity Tier 5 pinnacle gear). Runs at LOW priority after KubeJS 00_synota_tooltips.js
+     * and works even when {@code event.getEntity() == null} so JEI's tooltip search index picks
+     * up plain "tier 0" .. "tier 5" searches across the entire pack.
+     */
+    @SubscribeEvent(priority = EventPriority.LOW)
     public static void onItemTooltip(ItemTooltipEvent event) {
-        if (!SynotaConfig.CLIENT.enableLockedItemHud.get()) return;
-        if (event.getEntity() == null) return;
-        if (event.getEntity().isCreative() || event.getEntity().isSpectator()) return;
+        ItemStack stack = event.getItemStack();
+        int displayTier = LockedContentHandler.getDisplayTierForItem(stack);
+        if (displayTier < 0) return;
 
-        int reqTier = LockedContentHandler.getRequiredTierForItem(event.getItemStack());
-        if (reqTier <= 0 || ClientProgressState.getPartyTier() >= reqTier) return;
-
-        // Avoid adding a duplicate lock line if AStages or KubeJS already appended one
-        for (Component line : event.getToolTip()) {
-            String s = line.getString().toLowerCase(Locale.ROOT);
-            if (s.contains("locked") && s.contains("tier")) {
+        // Avoid duplicate Tier lines with KubeJS 00_synota_tooltips.js or other tier badges
+        for (Component existing : event.getToolTip()) {
+            if (existing.getString().contains("Tier ")) {
                 return;
             }
         }
 
-        FrontierTier tier = FrontierTier.byLevel(reqTier);
-        event.getToolTip().add(
-                Component.literal("✖ ")
-                        .withStyle(ChatFormatting.RED)
-                        .append(Component.translatable("synota_core.hud.locked_item_tooltip", tier.roman, tier.displayName)
-                                .withStyle(ChatFormatting.GOLD))
-        );
+        String badgeText = switch (displayTier) {
+            case 0 -> "Tier 0 · Homestead";
+            case 1 -> "Tier 1 · Frontier";
+            case 2 -> "Tier 2 · Sky & Steel";
+            case 3 -> "Tier 3 · Scorched Depths";
+            case 4 -> "Tier 4 · Void & Mastery";
+            case 5 -> "Tier 5 · Convergence";
+            default -> "";
+        };
+        if (badgeText.isEmpty()) return;
+
+        ChatFormatting color = switch (displayTier) {
+            case 0 -> ChatFormatting.GREEN;
+            case 1 -> ChatFormatting.AQUA;
+            case 2 -> ChatFormatting.GOLD;
+            case 3 -> ChatFormatting.RED;
+            case 4 -> ChatFormatting.LIGHT_PURPLE;
+            case 5 -> ChatFormatting.GOLD;
+            default -> ChatFormatting.GRAY;
+        };
+
+        MutableComponent line = Component.literal(badgeText).withStyle(color);
+
+        // Append (Locked) live when hovered by an under-tiered survival player (keep JEI null-entity index clean)
+        Player player = event.getEntity();
+        if (player != null && !player.isCreative() && !player.isSpectator()) {
+            int reqTier = LockedContentHandler.getRequiredTierForItem(stack);
+            if (reqTier > 0 && ClientProgressState.getPartyTier() < reqTier) {
+                line.append(Component.literal(" (Locked)").withStyle(ChatFormatting.GRAY));
+            }
+        }
+
+        event.getToolTip().add(line);
     }
 
     @SubscribeEvent
@@ -133,7 +165,7 @@ public final class LockedFeedbackClientHandler {
         pulseIfLocked(main.isEmpty() ? event.getEntity().getOffhandItem() : main);
     }
 
-    private static void pulseIfLocked(net.minecraft.world.item.ItemStack stack) {
+    private static void pulseIfLocked(ItemStack stack) {
         if (!SynotaConfig.CLIENT.enableLockedItemHud.get()) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.player.isCreative() || mc.player.isSpectator()) return;

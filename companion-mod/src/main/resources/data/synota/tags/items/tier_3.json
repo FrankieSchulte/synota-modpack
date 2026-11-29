@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#synota:tier_3_locked",
+    { "id": "synota:tech_proof_t3", "required": false },
+    { "id": "synota:magic_proof_t3", "required": false },
+    { "id": "synota:nether_lord_trophy", "required": false },
+    { "id": "synota:guild_catchup_t3", "required": false }
+  ]
+}

@@ -249,6 +249,22 @@
     { "id": "terramity:axe_of_unholy_divinity", "required": false },
     { "id": "skarrier_mobs:wretched_claymore", "required": false },
     { "id": "skarrier_mobs:ban_sword", "required": false },
-    { "id": "wom:tormented_mind", "required": false }
+    { "id": "wom:tormented_mind", "required": false },
+    { "id": "ars_nouveau:archmage_spell_book", "required": false },
+    { "id": "occultism:miner_marid_master", "required": false },
+    { "id": "enigmaticlegacy:eye_of_nebula", "required": false },
+    { "id": "enigmaticlegacy:void_pearl", "required": false },
+    { "id": "enigmaticlegacy:angel_blessing", "required": false },
+    { "id": "ars_elemental:mark_of_mastery", "required": false },
+    { "id": "bloodmagic:archmagebloodorb", "required": false },
+    { "id": "bloodmagic:etherealslate", "required": false },
+    { "id": "bloodmagic:ingot_hellforged", "required": false },
+    { "id": "bloodmagic:hellforgedparts", "required": false },
+    { "id": "ends_delight:end_stove", "required": false },
+    { "id": "ends_delight:dragon_egg_shell_knife", "required": false },
+    { "id": "deeperdarker:warden_pickaxe", "required": false },
+    { "id": "deeperdarker:warden_shovel", "required": false },
+    { "id": "deeperdarker:warden_hoe", "required": false },
+    { "id": "deeperdarker:warden_upgrade_smithing_template", "required": false }
   ]
 }

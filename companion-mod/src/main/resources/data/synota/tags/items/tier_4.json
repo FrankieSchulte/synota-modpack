@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#synota:tier_4_locked",
+    { "id": "synota:tech_proof_t4", "required": false },
+    { "id": "synota:magic_proof_t4", "required": false },
+    { "id": "synota:void_guardian_trophy", "required": false },
+    { "id": "synota:guild_catchup_t4", "required": false }
+  ]
+}

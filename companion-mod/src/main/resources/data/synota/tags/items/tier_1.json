@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#synota:tier_1_locked",
+    { "id": "synota:tech_proof_t1", "required": false },
+    { "id": "synota:magic_proof_t1", "required": false },
+    { "id": "synota:frontier_boss_trophy", "required": false },
+    { "id": "synota:guild_catchup_t1", "required": false }
+  ]
+}

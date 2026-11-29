@@ -136,6 +136,16 @@
     { "id": "terramity:hero_sword", "required": false },
     { "id": "terramity:embedded_sword", "required": false },
     { "id": "cataclysm:chitin_claw", "required": false },
-    { "id": "cataclysm:athame", "required": false }
+    { "id": "cataclysm:athame", "required": false },
+    { "id": "irons_spellbooks:alchemist_cauldron", "required": false },
+    { "id": "irons_spellbooks:rotten_spell_book", "required": false },
+    { "id": "waystones:warp_stone", "required": false },
+    { "id": "explorerscompass:explorerscompass", "required": false },
+    { "id": "hexerei:mixing_cauldron", "required": false },
+    { "id": "hexerei:book_of_shadows_altar", "required": false },
+    { "id": "hexerei:pestle_and_mortar", "required": false },
+    { "id": "hexerei:candle_dipper", "required": false },
+    { "id": "hexerei:crystal_ball", "required": false },
+    { "id": "hexerei:crow_flute", "required": false }
   ]
 }
