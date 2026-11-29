@@ -140,7 +140,7 @@ public final class ModEntities {
                     .build("chain_chomp_gate"));
 
     public static final RegistryObject<EntityType<BlueFishEntity>> BLUE_FISH = ENTITIES.register("blue_fish", () ->
-            EntityType.Builder.of(BlueFishEntity::new, MobCategory.WATER_AMBIENT)
+            EntityType.Builder.of(BlueFishEntity::new, MobCategory.MISC)
                     .sized(0.75f, 0.55f)
                     .clientTrackingRange(10)
                     .updateInterval(2)
@@ -161,7 +161,7 @@ public final class ModEntities {
                     .build("bowling_ball"));
 
     public static final RegistryObject<EntityType<BobOmbBuddyEntity>> BOBOMB_BUDDY = ENTITIES.register("bobomb_buddy", () ->
-            EntityType.Builder.of(BobOmbBuddyEntity::new, MobCategory.CREATURE)
+            EntityType.Builder.of(BobOmbBuddyEntity::new, MobCategory.MISC)
                     .sized(0.75f, 0.85f)
                     .clientTrackingRange(12)
                     .updateInterval(3)
@@ -175,7 +175,7 @@ public final class ModEntities {
                     .build("sky_coin_ring"));
 
     public static final RegistryObject<EntityType<ToadEntity>> TOAD = ENTITIES.register("toad", () ->
-            EntityType.Builder.of(ToadEntity::new, MobCategory.CREATURE)
+            EntityType.Builder.of(ToadEntity::new, MobCategory.MISC)
                     .sized(0.75f, 1.05f)
                     .clientTrackingRange(12)
                     .updateInterval(3)
