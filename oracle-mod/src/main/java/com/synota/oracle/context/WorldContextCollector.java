@@ -91,7 +91,8 @@ public final class WorldContextCollector {
             "minecraft:dark_oak_leaves",
             "minecraft:jungle_leaves",
             "minecraft:acacia_leaves",
-            Sm64ReflectionBridge.TERRAIN_PROXY_BLOCK
+            Sm64ReflectionBridge.TERRAIN_PROXY_BLOCK,
+            Sm64ReflectionBridge.WATER_PROXY_BLOCK
     );
 
     private static final Set<String> KNOWN_BOSS_ENTITY_IDS = Set.of(
@@ -247,7 +248,7 @@ public final class WorldContextCollector {
         }
 
         // 3. Looked-at block inspection (skip occluding distant wall if aiming directly at an entity in front of it;
-        //    inside Mushroom Kingdom, strip sm64_terrain_proxy and only surface genuine SM64 landmarks!)
+        //    inside Mushroom Kingdom, strip sm64_terrain_proxy & sm64_water_proxy and only surface genuine SM64 landmarks!)
         TargetBlockContext targetCtx = null;
         BlockPos targetPos = null;
         BlockState targetState = null;
@@ -262,7 +263,7 @@ public final class WorldContextCollector {
             String rawId = blockIdOf(hitState);
 
             if (inMushroomKingdom) {
-                String landmarkName = Sm64ReflectionBridge.friendlyLandmarkName(rawId);
+                String landmarkName = Sm64ReflectionBridge.friendlyLandmarkName(rawId, hitState);
                 if (landmarkName != null) {
                     targetPos = hitPos;
                     targetState = hitState;
@@ -567,8 +568,9 @@ public final class WorldContextCollector {
     }
 
     /**
-     * Scans ALL nearby Mushroom Kingdom entities (including non-living Power Stars, Red/Yellow Coins,
-     * and Launch Cannons alongside King Bob-omb, Chain Chomp, Bob-ombs, and Goombas) with clean human names.
+     * Scans ALL nearby Mushroom Kingdom entities (including non-living Power Stars, Toads, Pink Bob-omb Buddies,
+     * Cap/Blue Coin Switches, Red/Blue/Yellow Coins, Launch Cannons, and Sky Coin Rings alongside King Bob-omb,
+     * Chain Chomp, Koopa the Quick, Bob-ombs, and Goombas) with clean human names.
      */
     private static List<NearbyEntitySummary> scanNearbySm64Entities(ServerLevel level, ServerPlayer player, double radius) {
         AABB box = player.getBoundingBox().inflate(radius);
@@ -585,6 +587,8 @@ public final class WorldContextCollector {
         List<NearbyEntitySummary> notable = new ArrayList<>();
         int yellowCoinCount = 0;
         double closestYellowDist = Double.MAX_VALUE;
+        int blueCoinCount = 0;
+        double closestBlueDist = Double.MAX_VALUE;
 
         for (Entity e : candidates) {
             ResourceLocation key = ForgeRegistries.ENTITY_TYPES.getKey(e.getType());
@@ -597,6 +601,13 @@ public final class WorldContextCollector {
                 yellowCoinCount++;
                 if (dist < closestYellowDist) {
                     closestYellowDist = dist;
+                }
+                continue;
+            }
+            if (id.equals("mario64_dimension:blue_coin")) {
+                blueCoinCount++;
+                if (dist < closestBlueDist) {
+                    closestBlueDist = dist;
                 }
                 continue;
             }
@@ -618,9 +629,14 @@ public final class WorldContextCollector {
                 .thenComparingDouble(NearbyEntitySummary::distance));
 
         List<NearbyEntitySummary> out = new ArrayList<>();
-        int maxSlots = yellowCoinCount > 0 ? (MAX_NEARBY_ENTITIES - 1) : MAX_NEARBY_ENTITIES;
+        int reservedCoinSlots = (yellowCoinCount > 0 ? 1 : 0) + (blueCoinCount > 0 ? 1 : 0);
+        int maxSlots = MAX_NEARBY_ENTITIES - reservedCoinSlots;
         for (int i = 0; i < Math.min(notable.size(), maxSlots); i++) {
             out.add(notable.get(i));
+        }
+        if (blueCoinCount > 0) {
+            String blueLabel = blueCoinCount == 1 ? "Blue Coin" : (blueCoinCount + " Blue Coins");
+            out.add(new NearbyEntitySummary("mario64_dimension:blue_coin", blueLabel, 0f, 0f, closestBlueDist, false));
         }
         if (yellowCoinCount > 0) {
             String coinLabel = yellowCoinCount == 1 ? "Yellow Coin" : (yellowCoinCount + " Yellow Coins");
@@ -632,12 +648,24 @@ public final class WorldContextCollector {
     private static int sm64EntityPriority(String id) {
         return switch (id) {
             case "mario64_dimension:king_bob_omb" -> 0;
-            case "mario64_dimension:chain_chomp" -> 1;
-            case "mario64_dimension:power_star" -> 2;
-            case "mario64_dimension:launch_cannon" -> 3;
-            case "mario64_dimension:red_coin" -> 4;
-            case "mario64_dimension:bob_omb" -> 5;
-            case "mario64_dimension:goomba" -> 6;
+            case "mario64_dimension:chain_chomp", "mario64_dimension:koopa_quick" -> 1;
+            case "mario64_dimension:power_star", "mario64_dimension:cap_switch" -> 2;
+            case "mario64_dimension:toad",
+                    "mario64_dimension:bobomb_buddy",
+                    "mario64_dimension:blue_coin_switch",
+                    "mario64_dimension:launch_cannon" -> 3;
+            case "mario64_dimension:red_coin",
+                    "mario64_dimension:koopa_flag",
+                    "mario64_dimension:wooden_post",
+                    "mario64_dimension:sky_coin_ring" -> 4;
+            case "mario64_dimension:bob_omb",
+                    "mario64_dimension:goomba",
+                    "mario64_dimension:bowling_ball",
+                    "mario64_dimension:water_bomb" -> 5;
+            case "mario64_dimension:chain_chomp_gate",
+                    "mario64_dimension:checkerboard_platform",
+                    "mario64_dimension:seesaw_platform" -> 6;
+            case "mario64_dimension:sm64_door", "mario64_dimension:blue_fish" -> 7;
             default -> 8;
         };
     }
@@ -652,7 +680,7 @@ public final class WorldContextCollector {
                     BlockState st = level.getBlockState(p);
                     if (st.isAir()) continue;
                     String id = blockIdOf(st);
-                    String friendly = Sm64ReflectionBridge.friendlyLandmarkName(id);
+                    String friendly = Sm64ReflectionBridge.friendlyLandmarkName(id, st);
                     if (friendly != null && !seen.containsKey(friendly)) {
                         seen.put(friendly, Boolean.TRUE);
                         landmarks.add(new NotableBlockPos(friendly, dx, dy, dz, ""));

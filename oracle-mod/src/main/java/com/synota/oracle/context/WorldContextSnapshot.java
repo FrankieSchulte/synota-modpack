@@ -37,7 +37,10 @@ public record WorldContextSnapshot(
             int redCoins,
             boolean chainChompFreed,
             boolean sunCarpetStarSpawned,
-            boolean redCoinStarSpawned
+            boolean redCoinStarSpawned,
+            boolean wingCapUnlocked,
+            boolean cannonsUnlocked,
+            int activeCourseAct
     ) {}
 
     public record CompanionContext(
@@ -248,6 +251,11 @@ public record WorldContextSnapshot(
         obj.addProperty("power_stars", mk.starsCollected() + "/" + mk.totalStars());
         obj.addProperty("coins", mk.coins());
         obj.addProperty("red_coins", mk.redCoins() + "/8");
+        obj.addProperty("wing_cap_unlocked", mk.wingCapUnlocked());
+        obj.addProperty("cannons_unlocked", mk.cannonsUnlocked());
+        if (mk.activeCourseAct() > 0) {
+            obj.addProperty("active_act", mk.activeCourseAct());
+        }
         obj.addProperty("chain_chomp_freed", mk.chainChompFreed());
         obj.addProperty("sun_carpet_star_spawned", mk.sunCarpetStarSpawned());
         obj.addProperty("red_coin_star_spawned", mk.redCoinStarSpawned());

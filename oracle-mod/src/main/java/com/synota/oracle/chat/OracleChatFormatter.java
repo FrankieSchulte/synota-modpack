@@ -175,12 +175,22 @@ public final class OracleChatFormatter {
                             .append(Component.literal(mk.area() + " (" + p.x() + ", " + p.y() + ", " + p.z() + ")")
                                     .withStyle(ChatFormatting.GOLD))
             );
+            StringBuilder sm64Line = new StringBuilder();
+            sm64Line.append("Stars ").append(mk.starsCollected()).append('/').append(mk.totalStars())
+                    .append(" · Coins ").append(mk.coins())
+                    .append(" · Red Coins ").append(mk.redCoins()).append("/8");
+            if (mk.activeCourseAct() > 0) {
+                sm64Line.append(" · Act ").append(mk.activeCourseAct());
+            }
+            if (mk.wingCapUnlocked()) {
+                sm64Line.append(" · Wing Cap");
+            }
+            if (mk.cannonsUnlocked()) {
+                sm64Line.append(" · Cannons Open");
+            }
             player.sendSystemMessage(
                     Component.literal("  Progress: ").withStyle(ChatFormatting.GRAY)
-                            .append(Component.literal("Stars " + mk.starsCollected() + "/" + mk.totalStars()
-                                    + " · Coins " + mk.coins()
-                                    + " · Red Coins " + mk.redCoins() + "/8")
-                                    .withStyle(ChatFormatting.YELLOW))
+                            .append(Component.literal(sm64Line.toString()).withStyle(ChatFormatting.YELLOW))
             );
         } else {
             player.sendSystemMessage(

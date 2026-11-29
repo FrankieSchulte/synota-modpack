@@ -363,10 +363,12 @@ class TestVerityVoiceCodec(unittest.TestCase):
         sm64_ctx = {
             "world_mode": "mushroom_kingdom",
             "mushroom_kingdom": {
-                "area": "Course 1: Bob-omb Battlefield",
-                "power_stars": "2/6",
+                "area": "Tower of the Wing Cap",
+                "power_stars": "4/10",
                 "coins": 42,
                 "red_coins": "5/8",
+                "wing_cap_unlocked": True,
+                "cannons_unlocked": True,
             },
         }
         self.assertTrue(is_mushroom_kingdom_context(sm64_ctx))
@@ -376,11 +378,33 @@ class TestVerityVoiceCodec(unittest.TestCase):
         self.assertIn("Mushroom Kingdom", prompt)
         self.assertIn("Peach's Castle Grand Lobby", prompt)
         self.assertIn("Sun Carpet", prompt)
+        self.assertIn("Tower of the Wing Cap", prompt)
+        self.assertIn("Red Wing Cap Switch", prompt)
+        self.assertIn("Toad's Castle Secret Star", prompt)
+        self.assertIn("Koopa the Quick", prompt)
+        self.assertIn("Pink Bob-omb Buddies", prompt)
+        self.assertIn("Blue Coin Switch", prompt)
+        self.assertIn("100-Coin Power Star", prompt)
         self.assertIn("King Bob-omb", prompt)
         self.assertIn("Chain Chomp", prompt)
         self.assertIn("8 Red Coins", prompt)
+        self.assertIn("out of 10", prompt)
         self.assertNotIn("HARD MODPACK LAWS", prompt)
         self.assertNotIn("VERIFIED MODPACK KNOWLEDGE EXCERPTS", prompt)
+
+    def test_wave8_overworld_prompt_includes_jei_tier_search_tip(self) -> None:
+        clean_env = {k: v for k, v in os.environ.items() if k not in {"PERSONALITY_MODE", "SYNOTA_ORACLE_PERSONALITY_MODE"}}
+        with mock.patch.dict(os.environ, clean_env, clear=True):
+            settings = load_settings()
+
+        overworld_prompt = build_rag_system_prompt(
+            settings,
+            [],
+            world_context={"player": {"dimension": "minecraft:overworld"}},
+        )
+        self.assertIn("JEI TIER SEARCH", overworld_prompt)
+        self.assertIn("tier 1 through tier 5", overworld_prompt)
+        self.assertIn("$tier_1 through $tier_5", overworld_prompt)
 
 
 if __name__ == "__main__":
