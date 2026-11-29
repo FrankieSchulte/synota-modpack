@@ -147,7 +147,7 @@ LootJS.modifiers(function (event) {
     .replaceLoot('terramity:black_matter', 'terramity:daemonium_chunk')
     .replaceLoot('terramity:prismatic_jewel', 'terramity:ruby')
 
-  // Ender IO Tier 3 Alloys & Ungated Dark Steel Sword: strip from Tier 0-1 Overworld chests only
+  // Ender IO Tier 3 Alloys, Ungated Dark Steel Sword & stray Netherite: strip/downgrade in Tier 0-1 Overworld chests only
   // (Players braving Tier 2-3 Overworld hotspots or the Nether/End can still find them!)
   var earlyBiomeTags = ['#synota:biome_tier_0', '#synota:biome_tier_1']
   earlyBiomeTags.forEach(function (bTag) {
@@ -160,6 +160,8 @@ LootJS.modifiers(function (event) {
       .removeLoot('enderio:pulsating_alloy_ingot')
       .removeLoot('enderio:vibrant_gear')
       .removeLoot('enderio:energized_gear')
+      .replaceLoot('minecraft:ancient_debris', 'minecraft:gold_ingot')
+      .replaceLoot('minecraft:netherite_ingot', 'minecraft:diamond')
   })
 
   // Terralith Day-1 Fortified/Desert Villages: prevent Day-1 Emerald Blocks, Diamond Ore & Notch Apples
@@ -183,9 +185,9 @@ LootJS.modifiers(function (event) {
     .anyBiome('#synota:biome_tier_0')
     .randomChance(0.45)
     .addWeightedLoot([1, 2], [
-      Item.of('lightmanscurrency:coin_copper', 6).weight(5),
-      Item.of('lightmanscurrency:coin_copper', 12).weight(3),
-      Item.of('lightmanscurrency:coin_copper', 18).weight(1),
+      LootEntry.of('lightmanscurrency:coin_copper', 6).withWeight(5),
+      LootEntry.of('lightmanscurrency:coin_copper', 12).withWeight(3),
+      LootEntry.of('lightmanscurrency:coin_copper', 18).withWeight(1),
     ])
 
   // Modest 1-2 Silver bonus specifically on classic Overworld Treasure chests (Buried Treasure,
@@ -202,8 +204,8 @@ LootJS.modifiers(function (event) {
     event
       .addLootTableModifier(tableId)
       .addWeightedLoot([1, 2], [
-        Item.of('lightmanscurrency:coin_iron', 1).weight(3),
-        Item.of('lightmanscurrency:coin_iron', 2).weight(2),
+        LootEntry.of('lightmanscurrency:coin_iron', 1).withWeight(3),
+        LootEntry.of('lightmanscurrency:coin_iron', 2).withWeight(2),
       ])
   })
 
@@ -213,9 +215,9 @@ LootJS.modifiers(function (event) {
     .anyBiome('#synota:biome_tier_1')
     .randomChance(0.65)
     .addWeightedLoot([1, 2], [
-      Item.of('lightmanscurrency:coin_iron', 2).weight(4),
-      Item.of('lightmanscurrency:coin_iron', 3).weight(3),
-      Item.of('lightmanscurrency:coin_iron', 4).weight(1),
+      LootEntry.of('lightmanscurrency:coin_iron', 2).withWeight(4),
+      LootEntry.of('lightmanscurrency:coin_iron', 3).withWeight(3),
+      LootEntry.of('lightmanscurrency:coin_iron', 4).withWeight(1),
     ])
 
   event
@@ -223,12 +225,12 @@ LootJS.modifiers(function (event) {
     .anyBiome('#synota:biome_tier_1')
     .randomChance(0.4)
     .addWeightedLoot([1, 1], [
-      Item.of('minecraft:raw_iron', 3).weight(4),
-      Item.of('thermal:raw_tin', 3).weight(3),
-      Item.of('thermal:raw_silver', 2).weight(3),
-      Item.of('thermal:raw_lead', 2).weight(3),
-      Item.of('minecraft:raw_gold', 2).weight(2),
-      Item.of('irons_spellbooks:arcane_essence', 3).weight(2),
+      LootEntry.of('minecraft:raw_iron', 3).withWeight(4),
+      LootEntry.of('thermal:raw_tin', 3).withWeight(3),
+      LootEntry.of('thermal:raw_silver', 2).withWeight(3),
+      LootEntry.of('thermal:raw_lead', 2).withWeight(3),
+      LootEntry.of('minecraft:raw_gold', 2).withWeight(2),
+      LootEntry.of('irons_spellbooks:arcane_essence', 3).withWeight(2),
     ])
 
   // Tier 2 (Harsh Overworld Peaks/Caves + The Aether): 8-20 Silver + Tier 2 ores & alloys
@@ -237,9 +239,9 @@ LootJS.modifiers(function (event) {
     .anyBiome('#synota:biome_tier_2')
     .randomChance(0.8)
     .addWeightedLoot([1, 2], [
-      Item.of('lightmanscurrency:coin_iron', 6).weight(4),
-      Item.of('lightmanscurrency:coin_iron', 10).weight(3),
-      Item.of('lightmanscurrency:coin_iron', 14).weight(1),
+      LootEntry.of('lightmanscurrency:coin_iron', 6).withWeight(4),
+      LootEntry.of('lightmanscurrency:coin_iron', 10).withWeight(3),
+      LootEntry.of('lightmanscurrency:coin_iron', 14).withWeight(1),
     ])
 
   event
@@ -247,14 +249,14 @@ LootJS.modifiers(function (event) {
     .anyBiome('#synota:biome_tier_2')
     .randomChance(0.5)
     .addWeightedLoot([1, 1], [
-      Item.of('minecraft:diamond', 2).weight(3),
-      Item.of('thermal:raw_nickel', 3).weight(3),
-      Item.of('terramity:sapphire', 2).weight(3),
-      Item.of('terramity:topaz', 2).weight(3),
-      Item.of('aether:zanite_gemstone', 2).weight(2),
-      Item.of('tconstruct:steel_ingot', 2).weight(2),
-      Item.of('botania:manasteel_ingot', 2).weight(2),
-      Item.of('irons_spellbooks:uncommon_ink', 1).weight(2),
+      LootEntry.of('minecraft:diamond', 2).withWeight(3),
+      LootEntry.of('thermal:raw_nickel', 3).withWeight(3),
+      LootEntry.of('terramity:sapphire', 2).withWeight(3),
+      LootEntry.of('terramity:topaz', 2).withWeight(3),
+      LootEntry.of('aether:zanite_gemstone', 2).withWeight(2),
+      LootEntry.of('tconstruct:steel_ingot', 2).withWeight(2),
+      LootEntry.of('botania:manasteel_ingot', 2).withWeight(2),
+      LootEntry.of('irons_spellbooks:uncommon_ink', 1).withWeight(2),
     ])
 
   // Tier 3 (Rare Overworld Volcanic/Deep Dark/Scorched + The Nether): 35-75 Silver / 1-2 Gold + T3 ores
@@ -263,10 +265,10 @@ LootJS.modifiers(function (event) {
     .anyBiome('#synota:biome_tier_3')
     .randomChance(0.85)
     .addWeightedLoot([1, 1], [
-      Item.of('lightmanscurrency:coin_iron', 45).weight(4),
-      Item.of('lightmanscurrency:coin_iron', 75).weight(3),
-      Item.of('lightmanscurrency:coin_gold', 1).weight(3),
-      Item.of('lightmanscurrency:coin_gold', 2).weight(1),
+      LootEntry.of('lightmanscurrency:coin_iron', 45).withWeight(4),
+      LootEntry.of('lightmanscurrency:coin_iron', 75).withWeight(3),
+      LootEntry.of('lightmanscurrency:coin_gold', 1).withWeight(3),
+      LootEntry.of('lightmanscurrency:coin_gold', 2).withWeight(1),
     ])
 
   event
@@ -274,14 +276,14 @@ LootJS.modifiers(function (event) {
     .anyBiome('#synota:biome_tier_3')
     .randomChance(0.55)
     .addWeightedLoot([1, 1], [
-      Item.of('minecraft:netherite_scrap', 1).weight(2),
-      Item.of('tconstruct:raw_cobalt', 3).weight(3),
-      Item.of('forbidden_arcanus:arcane_crystal', 2).weight(3),
-      Item.of('malum:raw_soulstone', 3).weight(3),
-      Item.of('terramity:ruby', 2).weight(3),
-      Item.of('terramity:iridium_chunk', 2).weight(2),
-      Item.of('enderio:dark_steel_ingot', 2).weight(2),
-      Item.of('irons_spellbooks:rare_ink', 1).weight(2),
+      LootEntry.of('minecraft:netherite_scrap', 1).withWeight(2),
+      LootEntry.of('tconstruct:raw_cobalt', 3).withWeight(3),
+      LootEntry.of('forbidden_arcanus:arcane_crystal', 2).withWeight(3),
+      LootEntry.of('malum:raw_soulstone', 3).withWeight(3),
+      LootEntry.of('terramity:ruby', 2).withWeight(3),
+      LootEntry.of('terramity:iridium_chunk', 2).withWeight(2),
+      LootEntry.of('enderio:dark_steel_ingot', 2).withWeight(2),
+      LootEntry.of('irons_spellbooks:rare_ink', 1).withWeight(2),
     ])
 
   // Tier 4 (The End / Nullscape): 2-5 Gold + Tier 4 Void Mastery materials (zero Platinum in chests!)
@@ -290,9 +292,9 @@ LootJS.modifiers(function (event) {
     .anyBiome('#synota:biome_tier_4')
     .randomChance(0.9)
     .addWeightedLoot([1, 1], [
-      Item.of('lightmanscurrency:coin_gold', 2).weight(4),
-      Item.of('lightmanscurrency:coin_gold', 3).weight(3),
-      Item.of('lightmanscurrency:coin_gold', 5).weight(2),
+      LootEntry.of('lightmanscurrency:coin_gold', 2).withWeight(4),
+      LootEntry.of('lightmanscurrency:coin_gold', 3).withWeight(3),
+      LootEntry.of('lightmanscurrency:coin_gold', 5).withWeight(2),
     ])
 
   event
@@ -300,12 +302,12 @@ LootJS.modifiers(function (event) {
     .anyBiome('#synota:biome_tier_4')
     .randomChance(0.6)
     .addWeightedLoot([1, 1], [
-      Item.of('mekanism:raw_osmium', 3).weight(3),
-      Item.of('mekanism:raw_uranium', 2).weight(3),
-      Item.of('mekanism:fluorite_gem', 4).weight(3),
-      Item.of('terramity:onyx', 2).weight(2),
-      Item.of('botania:mana_diamond', 2).weight(2),
-      Item.of('irons_spellbooks:epic_ink', 1).weight(2),
+      LootEntry.of('mekanism:raw_osmium', 3).withWeight(3),
+      LootEntry.of('mekanism:raw_uranium', 2).withWeight(3),
+      LootEntry.of('mekanism:fluorite_gem', 4).withWeight(3),
+      LootEntry.of('terramity:onyx', 2).withWeight(2),
+      LootEntry.of('botania:mana_diamond', 2).withWeight(2),
+      LootEntry.of('irons_spellbooks:epic_ink', 1).withWeight(2),
     ])
 
   // =========================================================================
@@ -316,20 +318,20 @@ LootJS.modifiers(function (event) {
     .addLootTableModifier('aether:chests/dungeon/bronze/bronze_dungeon_loot')
     .randomChance(0.65)
     .addWeightedLoot([1, 2], [
-      Item.of('aetherdelight:ambrosia_dew', 1).weight(3),
-      Item.of('aetherdelight:swet_syrup', 1).weight(3),
-      Item.of('tconstruct:steel_ingot', 2).weight(2),
-      Item.of('botania:manasteel_ingot', 2).weight(2),
+      LootEntry.of('aetherdelight:ambrosia_dew', 1).withWeight(3),
+      LootEntry.of('aetherdelight:swet_syrup', 1).withWeight(3),
+      LootEntry.of('tconstruct:steel_ingot', 2).withWeight(2),
+      LootEntry.of('botania:manasteel_ingot', 2).withWeight(2),
     ])
 
   event
     .addLootTableModifier('aether:chests/dungeon/silver/silver_dungeon_loot')
     .randomChance(0.75)
     .addWeightedLoot([1, 2], [
-      Item.of('aetherdelight:ambrosia_dew', 2).weight(3),
-      Item.of('tconstruct:steel_ingot', 3).weight(3),
-      Item.of('botania:manasteel_ingot', 3).weight(3),
-      Item.of('irons_spellbooks:rare_ink', 1).weight(2),
+      LootEntry.of('aetherdelight:ambrosia_dew', 2).withWeight(3),
+      LootEntry.of('tconstruct:steel_ingot', 3).withWeight(3),
+      LootEntry.of('botania:manasteel_ingot', 3).withWeight(3),
+      LootEntry.of('irons_spellbooks:rare_ink', 1).withWeight(2),
     ])
 
   event
@@ -362,9 +364,9 @@ LootJS.modifiers(function (event) {
       LootEntry.of('minecraft:diamond', 2)
     )
     .addWeightedLoot([1, 1], [
-      Item.of('minecraft:trident', 1).weight(1),
-      Item.of('irons_spellbooks:rare_ink', 1).weight(2),
-      Item.of('minecraft:heart_of_the_sea', 1).weight(1),
+      LootEntry.of('minecraft:trident', 1).withWeight(1),
+      LootEntry.of('irons_spellbooks:rare_ink', 1).withWeight(2),
+      LootEntry.of('minecraft:heart_of_the_sea', 1).withWeight(1),
     ])
 
   // YUNG's Better Witch Hut (modest early alchemical/coin boost)
@@ -417,7 +419,7 @@ LootJS.modifiers(function (event) {
       .killedByPlayer()
       .randomChance(0.25)
       .addWeightedLoot([1, 4], [
-        Item.of('lightmanscurrency:coin_copper').weight(1),
+        LootEntry.of('lightmanscurrency:coin_copper', 1).withWeight(1),
       ])
   })
 
@@ -442,8 +444,8 @@ LootJS.modifiers(function (event) {
       .killedByPlayer()
       .randomChance(0.45)
       .addWeightedLoot([1, 3], [
-        Item.of('lightmanscurrency:coin_copper', 3).weight(3),
-        Item.of('lightmanscurrency:coin_copper', 5).weight(2),
+        LootEntry.of('lightmanscurrency:coin_copper', 3).withWeight(3),
+        LootEntry.of('lightmanscurrency:coin_copper', 5).withWeight(2),
       ])
   })
 
@@ -459,7 +461,7 @@ LootJS.modifiers(function (event) {
       .killedByPlayer()
       .randomChance(0.85)
       .addWeightedLoot([1, 2], [
-        Item.of('lightmanscurrency:coin_iron', 2).weight(1),
+        LootEntry.of('lightmanscurrency:coin_iron', 2).withWeight(1),
       ])
   })
 
@@ -470,7 +472,7 @@ LootJS.modifiers(function (event) {
     .killedByPlayer()
     .randomChance(0.8)
     .addWeightedLoot([1, 2], [
-      Item.of('lightmanscurrency:coin_iron', 6).weight(1),
+      LootEntry.of('lightmanscurrency:coin_iron', 6).withWeight(1),
     ])
 
   // Restore vanilla Sculk Catalyst on Warden (wiped out by skarrier_mobs' warden.json override!)

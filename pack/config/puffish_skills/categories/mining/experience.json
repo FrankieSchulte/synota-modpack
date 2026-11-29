@@ -20,7 +20,7 @@
               {
                 "type": "puffish_skills:test",
                 "data": {
-                  "block": "#forge:ores"
+                  "block": "#synota:mining_xp_ores"
                 }
               }
             ]
@@ -38,7 +38,7 @@
       "type": "puffish_skills:smelt_item",
       "data": {
         "variables": {
-          "is_ingot": {
+          "is_smeltable": {
             "operations": [
               {
                 "type": "get_smelted_item_stack"
@@ -46,7 +46,7 @@
               {
                 "type": "puffish_skills:test",
                 "data": {
-                  "item": "#forge:ingots"
+                  "item": "#synota:mining_xp_smeltables"
                 }
               }
             ]
@@ -54,7 +54,7 @@
         },
         "experience": [
           {
-            "condition": "is_ingot",
+            "condition": "is_smeltable",
             "expression": "5"
           }
         ]

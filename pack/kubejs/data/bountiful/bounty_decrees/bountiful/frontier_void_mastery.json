@@ -1,6 +1,4 @@
 {
-  "canSpawn": false,
-  "canReveal": true,
   "objectives": [
     "synota_t4_objs"
   ],
