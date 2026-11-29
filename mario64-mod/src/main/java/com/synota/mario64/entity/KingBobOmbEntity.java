@@ -3,11 +3,11 @@ package com.synota.mario64.entity;
 import com.synota.mario64.dimension.Sm64Dimension;
 import com.synota.mario64.dimension.Sm64ServerCollision;
 import com.synota.mario64.dimension.Sm64Stars;
+import com.synota.mario64.network.Sm64ParticlePacket;
 import com.synota.mario64.registry.ModEntities;
 import com.synota.mario64.registry.ModItems;
 import com.synota.mario64.registry.ModSounds;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -199,8 +199,8 @@ public class KingBobOmbEntity extends Monster {
         this.entityData.set(DATA_ANIM_ID, 2);
         this.level().playSound(null, this.blockPosition(), ModSounds.GROUND_POUND_THUD.get(), SoundSource.HOSTILE, 1.2f, 0.75f);
         if (this.level() instanceof ServerLevel sl) {
-            sl.sendParticles(ParticleTypes.CRIT, getX(), getY() + 2.3, getZ(), 24, 0.8, 0.5, 0.8, 0.15);
-            sl.sendParticles(ParticleTypes.END_ROD, getX(), getY() + 2.5, getZ(), 12, 0.7, 0.3, 0.7, 0.05);
+            Sm64ParticlePacket.send(sl, Sm64ParticlePacket.STOMP_SMOKE, getX(), getY() + 0.4, getZ(), 8, 1.1f, 1.15f);
+            Sm64ParticlePacket.send(sl, Sm64ParticlePacket.SPARKLE, getX(), getY() + 2.4, getZ(), 8, 0.75f, 0.95f, 0xFFE866);
         }
         attacker.displayClientMessage(
                 Component.literal("★ GROUND POUND! King Bob-omb is dizzy — grab him from behind!")
@@ -213,14 +213,15 @@ public class KingBobOmbEntity extends Monster {
     public void tick() {
         super.tick();
         if (this.level().isClientSide) {
-            if (isStunned() && this.tickCount % 3 == 0) {
+            if (isStunned() && this.tickCount % 4 == 0) {
                 double ang = this.tickCount * 0.45;
-                this.level().addParticle(
-                        ParticleTypes.END_ROD,
-                        getX() + Math.cos(ang) * 0.9,
-                        getY() + 2.45,
-                        getZ() + Math.sin(ang) * 0.9,
-                        0, 0.01, 0
+                final double sx = getX() + Math.cos(ang) * 0.9;
+                final double sy = getY() + 2.45;
+                final double sz = getZ() + Math.sin(ang) * 0.9;
+                net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(
+                        net.minecraftforge.api.distmarker.Dist.CLIENT,
+                        () -> () -> com.synota.mario64.client.sm64.Sm64ParticleManager.spawnBurst(
+                                Sm64ParticlePacket.SPARKLE, sx, sy, sz, 1, 0.15f, 0.8f, 0xFFE866)
                 );
             }
             return;
@@ -333,8 +334,8 @@ public class KingBobOmbEntity extends Monster {
         this.entityData.set(DATA_ANIM_ID, 2);
         this.level().playSound(null, this.blockPosition(), ModSounds.GROUND_POUND_THUD.get(), SoundSource.HOSTILE, 1.3f, 0.65f);
         if (this.level() instanceof ServerLevel sl) {
-            sl.sendParticles(ParticleTypes.EXPLOSION, getX(), getY() + 0.8, getZ(), 3, 0.5, 0.3, 0.5, 0.05);
-            sl.sendParticles(ParticleTypes.CRIT, getX(), getY() + 1.2, getZ(), 28, 0.9, 0.5, 0.9, 0.16);
+            Sm64ParticlePacket.send(sl, Sm64ParticlePacket.EXPLOSION, getX(), getY() + 0.6, getZ(), 8, 1.0f, 1.3f);
+            Sm64ParticlePacket.send(sl, Sm64ParticlePacket.STOMP_SMOKE, getX(), getY() + 0.15, getZ(), 10, 1.4f, 1.25f);
         }
 
         DamageSource dmg = (lastThrower != null)
@@ -356,9 +357,8 @@ public class KingBobOmbEntity extends Monster {
         this.entityData.set(DATA_HOLDER_ID, -1);
         this.noPhysics = false;
         if (!this.level().isClientSide && this.level() instanceof ServerLevel serverLevel) {
-            serverLevel.explode(this, getX(), getY() + 1.0, getZ(), 0.0f, Level.ExplosionInteraction.NONE);
-            serverLevel.sendParticles(ParticleTypes.EXPLOSION_EMITTER, getX(), getY() + 1.2, getZ(), 2, 0.4, 0.4, 0.4, 0);
-            serverLevel.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, getX(), getY() + 1.5, getZ(), 60, 1.0, 1.0, 1.0, 0.25);
+            Sm64ParticlePacket.send(serverLevel, Sm64ParticlePacket.EXPLOSION, getX(), getY() + 1.0, getZ(), 12, 1.35f, 1.85f);
+            Sm64ParticlePacket.send(serverLevel, Sm64ParticlePacket.SPARKLE, getX(), getY() + 1.5, getZ(), 20, 1.25f, 1.2f, 0xFFE866);
             serverLevel.playSound(null, this.blockPosition(), ModSounds.STAR_SPAWN.get(), SoundSource.MASTER, 1.3f, 1.0f);
 
             Vec3 center = Sm64Dimension.SUMMIT_ARENA_CENTER;

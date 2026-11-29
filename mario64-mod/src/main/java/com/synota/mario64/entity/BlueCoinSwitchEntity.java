@@ -1,10 +1,11 @@
 package com.synota.mario64.entity;
 
+import com.synota.mario64.client.sm64.Sm64DynamicCollision;
 import com.synota.mario64.dimension.Sm64Dimension;
+import com.synota.mario64.network.Sm64ParticlePacket;
 import com.synota.mario64.registry.ModEntities;
 import com.synota.mario64.registry.ModSounds;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
@@ -23,6 +24,8 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.network.NetworkHooks;
 
 /**
@@ -35,6 +38,7 @@ public class BlueCoinSwitchEntity extends Entity {
             SynchedEntityData.defineId(BlueCoinSwitchEntity.class, EntityDataSerializers.INT);
 
     private static final int DURATION_TICKS = 220; // 11 seconds
+    private boolean lastClientPressed = false;
 
     public BlueCoinSwitchEntity(EntityType<? extends BlueCoinSwitchEntity> type, Level level) {
         super(type, level);
@@ -72,7 +76,8 @@ public class BlueCoinSwitchEntity extends Entity {
         }
         this.entityData.set(DATA_ACTIVE_TICKS, DURATION_TICKS);
         level.playSound(null, this.blockPosition(), ModSounds.GROUND_POUND_THUD.get(), SoundSource.BLOCKS, 1.0f, 1.4f);
-        level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, getX(), getY() + 0.4, getZ(), 24, 0.55, 0.35, 0.55, 0.08);
+        Sm64ParticlePacket.send(level, Sm64ParticlePacket.STOMP_SMOKE, getX(), getY() + 0.15, getZ(), 8, 1.0f, 1.0f, 0xAADDFF);
+        Sm64ParticlePacket.send(level, Sm64ParticlePacket.SPARKLE, getX(), getY() + 0.55, getZ(), 10, 0.75f, 1.0f, 0x44CCFF);
 
         for (Vec3 spot : Sm64Dimension.BLUE_COIN_SPOTS) {
             CoinEntity blue = ModEntities.BLUE_COIN.get().create(level);
@@ -80,7 +85,7 @@ public class BlueCoinSwitchEntity extends Entity {
                 blue.setTimedDespawn(DURATION_TICKS);
                 blue.moveTo(spot.x, spot.y, spot.z, 0.0f, 0.0f);
                 level.addFreshEntity(blue);
-                level.sendParticles(ParticleTypes.END_ROD, spot.x, spot.y + 0.5, spot.z, 8, 0.25, 0.25, 0.25, 0.04);
+                Sm64ParticlePacket.send(level, Sm64ParticlePacket.SPARKLE, spot.x, spot.y + 0.5, spot.z, 5, 0.35f, 0.85f, 0x44CCFF);
             }
         }
 
@@ -95,6 +100,17 @@ public class BlueCoinSwitchEntity extends Entity {
     public void tick() {
         super.tick();
         if (this.level().isClientSide) {
+            // Exact 1996 blue_coin.inc.c: cur_obj_scale(3.0f) + live top & side 3D N64 collision!
+            boolean pressed = isPressed();
+            final String key = "blue_switch_" + this.getId();
+            final float yScale = pressed ? 0.22f : 1.0f;
+            final Vec3 colPos = this.position();
+            if (pressed != lastClientPressed) {
+                lastClientPressed = pressed;
+                DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> Sm64DynamicCollision.removeCollision(key));
+            }
+            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () ->
+                    Sm64DynamicCollision.updateActorCollision(key, "blue_coin_switch", colPos, 0.0f, 0.0f, 0.0f, 3.0f, 3.0f * yScale, 3.0f));
             return;
         }
         int rem = getActiveTicks();
@@ -108,6 +124,13 @@ public class BlueCoinSwitchEntity extends Entity {
                 this.level().playSound(null, this.blockPosition(), SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.BLOCKS, 0.75f, pitch);
             }
         }
+    }
+
+    @Override
+    public void onClientRemoval() {
+        super.onClientRemoval();
+        final String key = "blue_switch_" + this.getId();
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> Sm64DynamicCollision.removeCollision(key));
     }
 
     @Override

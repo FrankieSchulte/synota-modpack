@@ -95,8 +95,14 @@ public final class Sm64CutsceneController {
     private static float starMarioFaceRad = 0.0f;
 
     // =========================================================================
-    // 4. Painting Exit Cutscene state (Course 1 -> Grand Lobby)
+    // 4. Painting Enter & Exit Cutscenes (Grand Lobby <-> Course Paintings)
     // =========================================================================
+    private static boolean paintingEnterActive = false;
+    private static int paintingEnterTicks = 0;
+    private static String paintingEnterCourseId = "bob";
+    private static Vec3 paintingEnterStartPos = Vec3.ZERO;
+    private static Vec3 paintingEnterDir = new Vec3(-1.0, 0.0, 0.0);
+
     private static boolean paintingExitActive = false;
     private static boolean paintingExitVictory = true;
     private static int paintingExitTicks = 0;
@@ -122,6 +128,7 @@ public final class Sm64CutsceneController {
     private static Vec3 doorStartPos = Vec3.ZERO;
     private static Vec3 doorExitPos = Vec3.ZERO;
     private static float doorWalkYawDeg = 0.0f;
+    private static float doorFaceRad = 0.0f;
     private static Vec3 doorCamPos = Vec3.ZERO;
 
     private Sm64CutsceneController() {}
@@ -150,33 +157,62 @@ public final class Sm64CutsceneController {
                         peachLetterLines = Collections.unmodifiableList(lines);
                     }
                 }
-                splineStartPos = parseSpline(root, "sIntroStartToPipePosition");
-                splineStartFocus = parseSpline(root, "sIntroStartToPipeFocus");
-                splinePipePos = parseSpline(root, "sIntroPipeToDialogPosition");
-                splinePipeFocus = parseSpline(root, "sIntroPipeToDialogFocus");
+                // Exact 1996 camera.c intro_peach_move_camera_start_to_pipe():
+                // sIntroStartToPipe* are rotated 180 deg in XZ (-x, y, -z) + offset by Green Warp Pipe (-1328, 260, 4664)!
+                // sIntroPipeToDialog* are already in Castle Grounds world coordinates!
+                splineStartPos = parseSpline(root, "sIntroStartToPipePosition", true);
+                splineStartFocus = parseSpline(root, "sIntroStartToPipeFocus", true);
+                splinePipePos = parseSpline(root, "sIntroPipeToDialogPosition", false);
+                splinePipeFocus = parseSpline(root, "sIntroPipeToDialogFocus", false);
             }
         } catch (Exception ex) {
             Mario64Mod.LOGGER.warn("[mario64_dimension] Could not load intro_splines.json: {}", ex.getMessage());
         }
     }
 
-    private static List<SplinePoint> parseSpline(JsonObject root, String key) {
+    private static List<SplinePoint> parseSpline(JsonObject root, String key, boolean reflectAndPipeOffset) {
         if (!root.has(key)) {
             return Collections.emptyList();
         }
         List<SplinePoint> out = new ArrayList<>();
         Vec3 o = Sm64Dimension.ORIGIN_COURTYARD;
+        double pipeOx = -1328.0 / Sm64Dimension.SM64_SCALE;
+        double pipeOy = 260.0 / Sm64Dimension.SM64_SCALE;
+        double pipeOz = 4664.0 / Sm64Dimension.SM64_SCALE;
         for (JsonElement el : root.getAsJsonArray(key)) {
             JsonArray arr = el.getAsJsonArray();
             if (arr.size() >= 5) {
+                double rx = arr.get(2).getAsDouble();
+                double ry = arr.get(3).getAsDouble();
+                double rz = arr.get(4).getAsDouble();
+                double wx = reflectAndPipeOffset ? (o.x - rx + pipeOx) : (o.x + rx);
+                double wy = reflectAndPipeOffset ? (o.y + ry + pipeOy) : (o.y + ry);
+                double wz = reflectAndPipeOffset ? (o.z - rz + pipeOz) : (o.z + rz);
                 out.add(new SplinePoint(
                         arr.get(0).getAsInt(),
                         arr.get(1).getAsFloat(),
-                        new Vec3(o.x + arr.get(2).getAsDouble(), o.y + arr.get(3).getAsDouble(), o.z + arr.get(4).getAsDouble())
+                        new Vec3(wx, wy, wz)
                 ));
             }
         }
         return Collections.unmodifiableList(out);
+    }
+
+    /** Exact 1996 camera.c move_point_along_spline() speed step (converted from 30Hz N64 frames to 20Hz MC ticks). */
+    private static float computeSplineTickDelta(List<SplinePoint> speedSpline, float curSeg) {
+        int n = speedSpline.size();
+        if (n < 4) {
+            return 0.05f;
+        }
+        int seg = Mth.clamp((int) Math.floor(curSeg), 0, n - 4);
+        float u = Mth.clamp(curSeg - seg, 0.0f, 1.0f);
+        float sp1 = speedSpline.get(seg + 1).speed();
+        float sp2 = speedSpline.get(seg + 2).speed();
+        float firstSpeed = (sp1 > 0.5f) ? (1.0f / sp1) : 0.025f;
+        float secondSpeed = (sp2 > 0.5f) ? (1.0f / sp2) : firstSpeed;
+        float perFrame30Hz = (secondSpeed - firstSpeed) * u + firstSpeed;
+        // 1 MC tick (50ms) = 1.5 N64 frames (33.3ms); clamp cleanly so no segment ever stalls!
+        return Mth.clamp(perFrame30Hz * 1.5f, 0.012f, 0.25f);
     }
 
     /** Evaluates an authentic 1996 N64 uniform cubic B-spline at continuous segment parameter `t`. */
@@ -259,7 +295,7 @@ public final class Sm64CutsceneController {
         introSplineSeg = 0.0f;
         introStageTicks = 0;
         Retro64Bridge.playRomSound("SOUND_MENU_MESSAGE_DISAPPEAR");
-        Retro64Bridge.playRomFanfare("SEQ_EVENT_CUTSCENE_INTRO", 320);
+        Retro64Bridge.playRomFanfare("SEQ_EVENT_CUTSCENE_INTRO", 640);
     }
 
     public static boolean isIntroActive() {
@@ -299,23 +335,30 @@ public final class Sm64CutsceneController {
         return 0.0f;
     }
 
-    /** Places 3D Princess Peach cleanly in front of the intro camera over Peach's Castle stained glass. */
+    /**
+     * Exact 1996 SM64 Peach's Letter shot: looks gracefully across Peach's Castle stained-glass tower
+     * against the bright N64 blue sky so 3D Princess Peach hovers upright directly over the stained glass!
+     */
+    private static CameraOverride getPeachLetterCamera() {
+        Vec3 o = Sm64Dimension.ORIGIN_COURTYARD;
+        // Peach's Castle stained-glass window sits around (0, 2100, -1850) -> MC (0, 99.1, -16.8)!
+        Vec3 camPos = new Vec3(o.x - 1.5, o.y + 23.0, o.z + 11.0);
+        Vec3 focus = new Vec3(o.x, o.y + 23.6, o.z - 16.5);
+        return new CameraOverride(camPos, focus);
+    }
+
+    /** Places 3D Princess Peach cleanly upright in front of Peach's Castle stained-glass tower beside her letter! */
     public static Vec3 getIntroPeachWorldPos(float partialTick) {
         if (getIntroPeachAlpha() <= 0.01f) {
             return null;
         }
-        ensureSplinesLoaded();
-        Vec3 cam = evalBSpline(splineStartPos, 0.0f);
-        Vec3 foc = evalBSpline(splineStartFocus, 0.0f);
-        Vec3 dir = foc.subtract(cam);
-        if (dir.lengthSqr() < 1e-4) {
-            dir = new Vec3(0.0, 0.0, -1.0);
-        } else {
-            dir = dir.normalize();
-        }
+        CameraOverride co = getPeachLetterCamera();
+        Vec3 cam = co.pos();
+        Vec3 dir = co.focus().subtract(cam).normalize();
         Vec3 right = new Vec3(-dir.z, 0.0, dir.x).normalize();
-        double bob = Math.sin((introStageTicks + partialTick) * 0.09) * 0.12;
-        return cam.add(dir.scale(5.0)).add(right.scale(1.55)).add(0.0, -0.95 + bob, 0.0);
+        double bob = Math.sin((introStageTicks + partialTick) * 0.08) * 0.09;
+        // Hover gracefully upright just right-of-center in front of the stained glass, clearly framed next to the letter!
+        return cam.add(dir.scale(4.6)).add(right.scale(1.65)).add(0.0, -0.82 + bob, 0.0);
     }
 
     /** Places 3D Lakitu Cameraman swooping down to greet Mario as he pops out of the Green Warp Pipe! */
@@ -326,10 +369,11 @@ public final class Sm64CutsceneController {
         Vec3 pipeWorld = Sm64Dimension.fromSm64(Sm64Dimension.ORIGIN_COURTYARD, -1328, 260, 4664);
         double t = introStageTicks + partialTick;
         if (introStage == IntroStage.LAKITU_FLYOVER) {
-            if (introStageTicks < 115) {
+            int maxSeg = Math.max(1, splineStartPos.size() - 4);
+            if (introSplineSeg < maxSeg - 2.5f) {
                 return null;
             }
-            float p = Mth.clamp((float) ((t - 115.0) / 60.0), 0.0f, 1.0f);
+            float p = Mth.clamp((introSplineSeg - (maxSeg - 2.5f)) / 2.5f, 0.0f, 1.0f);
             float ease = p * p * (3.0f - 2.0f * p);
             Vec3 highStart = pipeWorld.add(6.5, 9.5, -10.0);
             Vec3 hoverEnd = pipeWorld.add(2.4, 3.1, -3.2);
@@ -464,12 +508,55 @@ public final class Sm64CutsceneController {
     }
 
     // =========================================================================
-    // 4. Painting Exit Cutscene (Course 1 -> Grand Lobby)
+    // 4. Painting Enter Dive-In Splash & Exit Cutscenes (Grand Lobby <-> Courses)
     // =========================================================================
+    /**
+     * Exact 1996 SM64 Painting Dive-In Splash Animation!
+     * Plays the 24-tick (1.2s) ripple + dive into the liquid canvas + smooth white fade BEFORE
+     * opening the Course Star Select Screen (instead of snapping straight to the menu!).
+     */
+    public static void startPaintingEnterCutscene(String courseId) {
+        Minecraft mc = Minecraft.getInstance();
+        LocalPlayer player = mc.player;
+        if (paintingEnterActive) {
+            return;
+        }
+        paintingEnterActive = true;
+        paintingEnterTicks = 0;
+        paintingEnterCourseId = (courseId == null || courseId.isEmpty()) ? "bob" : courseId;
+        if (player != null) {
+            paintingEnterStartPos = player.position();
+            // Dive straight into the painting canvas (Bob-omb painting faces +X so canvas is along -X)
+            Vec3 toPainting = Sm64Dimension.LOBBY_BOB_PAINTING_CENTER.subtract(paintingEnterStartPos);
+            Vec3 flat = new Vec3(toPainting.x, 0.0, toPainting.z);
+            paintingEnterDir = (flat.lengthSqr() > 1e-4) ? flat.normalize() : new Vec3(-1.0, 0.0, 0.0);
+            float faceRad = (float) Math.atan2(paintingEnterDir.x, paintingEnterDir.z);
+            Retro64Bridge.setMarioFaceAngle(faceRad);
+            Sm64ParticleManager.spawnBurst(
+                    com.synota.mario64.network.Sm64ParticlePacket.WATER_SPLASH,
+                    paintingEnterStartPos.x, paintingEnterStartPos.y + 0.6, paintingEnterStartPos.z,
+                    8, 0.9f, 1.15f, 0xFFFFFF
+            );
+        }
+        Retro64Bridge.playRomSound("SOUND_MENU_ENTER_HOLE");
+    }
+
+    /** Smooth 0.0 -> 1.0 bright ivory-white screen fade during the 24-tick painting jump-in splash! */
+    public static float getPaintingEnterFadeAlpha() {
+        if (!paintingEnterActive) {
+            return 0.0f;
+        }
+        if (paintingEnterTicks < 6) {
+            return 0.0f;
+        }
+        return Mth.clamp((paintingEnterTicks - 6) / 16.0f, 0.0f, 1.0f);
+    }
+
     public static void startPaintingExitCutscene(boolean victoryStar) {
         // Cancel Star Get cutscene immediately so Mario NEVER stays stuck in ACT_STAR_DANCE_EXIT!
         starCutsceneActive = false;
         doorCutsceneActive = false;
+        paintingEnterActive = false;
 
         paintingExitActive = true;
         paintingExitVictory = victoryStar;
@@ -518,22 +605,25 @@ public final class Sm64CutsceneController {
         doorTicks = 0;
         doorTotalTicks = unlockingStarDoor ? 58 : 44;
         doorCenter = center;
-        doorStartPos = player.position();
         doorExitPos = exitPos;
         doorWalkYawDeg = walkYawDeg;
 
-        // Place cinematic camera slightly behind & to the side of the doorway looking through!
-        Vec3 walkDir = new Vec3(exitPos.x - doorStartPos.x, 0.0, exitPos.z - doorStartPos.z);
+        // Compute exact straight-through doorway walk direction directly from door center -> exitPos!
+        Vec3 walkDir = new Vec3(exitPos.x - center.x, 0.0, exitPos.z - center.z);
         if (walkDir.lengthSqr() < 1e-4) {
-            walkDir = new Vec3(0.0, 0.0, -1.0);
+            double rad = Math.toRadians(walkYawDeg);
+            walkDir = new Vec3(-Math.sin(rad), 0.0, Math.cos(rad));
         } else {
             walkDir = walkDir.normalize();
         }
+        // Align Mario cleanly onto the doorway centerline so he walks straight through without drifting sideways!
+        doorStartPos = new Vec3(center.x - walkDir.x * 1.35, center.y, center.z - walkDir.z * 1.35);
         Vec3 side = new Vec3(-walkDir.z, 0.0, walkDir.x);
         doorCamPos = center.subtract(walkDir.scale(4.2)).add(side.scale(1.6)).add(0.0, 2.05, 0.0);
 
-        float faceRad = (float) Math.atan2(walkDir.x, walkDir.z);
-        Retro64Bridge.setMarioFaceAngle(faceRad);
+        doorFaceRad = (float) Math.atan2(walkDir.x, walkDir.z);
+        Retro64Bridge.teleportMario(doorStartPos);
+        Retro64Bridge.setMarioFaceAngle(doorFaceRad);
         if (unlockingStarDoor) {
             Retro64Bridge.setMarioAction(Retro64Bridge.ACT_UNLOCKING_STAR_DOOR);
             Retro64Bridge.playRomSound("SOUND_GENERAL_STAR_DOOR_OPEN");
@@ -585,10 +675,19 @@ public final class Sm64CutsceneController {
         // Classic 1996 SM64 arrival shot: camera ahead & slightly off-axis watching Mario step out as doors swing shut!
         doorCamPos = stepOutPos.add(walkDir.scale(4.1)).add(side.scale(1.65)).add(0.0, 2.05, 0.0);
 
-        float faceRad = (float) Math.atan2(walkDir.x, walkDir.z);
+        doorFaceRad = (float) Math.atan2(walkDir.x, walkDir.z);
         Retro64Bridge.teleportMario(doorStartPos);
-        Retro64Bridge.setMarioFaceAngle(faceRad);
+        Retro64Bridge.setMarioFaceAngle(doorFaceRad);
         Retro64Bridge.setMarioAction(starSlidingDoor ? Retro64Bridge.ACT_ENTERING_STAR_DOOR : Retro64Bridge.ACT_PUSHING_DOOR);
+    }
+
+    public static boolean isDoorCutsceneActive() {
+        return doorCutsceneActive;
+    }
+
+    /** Re-applied every render frame right after libsm64's fixedUpdate so Mario NEVER turns sideways in doors! */
+    public static float getActiveDoorFaceRad() {
+        return doorFaceRad;
     }
 
     public static void cancelDoorCutsceneOnWarp() {
@@ -604,6 +703,7 @@ public final class Sm64CutsceneController {
     public static boolean isAnyCutsceneActive() {
         return introStage != IntroStage.NONE
                 || starCutsceneActive
+                || paintingEnterActive
                 || paintingExitActive
                 || chompCutsceneActive
                 || doorCutsceneActive;
@@ -633,20 +733,39 @@ public final class Sm64CutsceneController {
         if (introStage != IntroStage.NONE) {
             ensureSplinesLoaded();
             if (introStage == IntroStage.WAIT_FOR_CLICK || introStage == IntroStage.PEACH_LETTER) {
-                return new CameraOverride(evalBSpline(splineStartPos, 0.0f), evalBSpline(splineStartFocus, 0.0f));
+                return getPeachLetterCamera();
             }
             if (introStage == IntroStage.LAKITU_FLYOVER) {
-                float t = introSplineSeg + partialTick * 0.115f;
-                return new CameraOverride(evalBSpline(splineStartPos, t), evalBSpline(splineStartFocus, t));
+                float step = computeSplineTickDelta(splineStartFocus, introSplineSeg);
+                float t = introSplineSeg + partialTick * step;
+                Vec3 spPos = evalBSpline(splineStartPos, t);
+                Vec3 spFoc = evalBSpline(splineStartFocus, t);
+                // Smoothly blend out of Peach's stained-glass frame into the exact N64 flyover spline over first 28 ticks!
+                if (introStageTicks < 28) {
+                    CameraOverride letterCam = getPeachLetterCamera();
+                    float b = Mth.clamp((introStageTicks + partialTick) / 28.0f, 0.0f, 1.0f);
+                    float smooth = b * b * (3.0f - 2.0f * b);
+                    spPos = letterCam.pos().lerp(spPos, smooth);
+                    spFoc = letterCam.focus().lerp(spFoc, smooth);
+                }
+                return new CameraOverride(spPos, spFoc);
             }
             // PIPE_EMERGE / PIPE_RETRACT: second exact N64 spline focusing cleanly on Mario popping out of pipe!
-            float t = introSplineSeg + partialTick * 0.14f;
+            float step = computeSplineTickDelta(splinePipeFocus, introSplineSeg);
+            float t = introSplineSeg + partialTick * step;
             Vec3 pos = evalBSpline(splinePipePos, t);
             Vec3 foc = evalBSpline(splinePipeFocus, t);
             if (player != null && introStage == IntroStage.PIPE_RETRACT) {
                 foc = foc.lerp(player.position().add(0, 0.9, 0), 0.55);
             }
             return new CameraOverride(pos, foc);
+        }
+
+        // 1b. Painting Enter Dive-In Splash (watches Mario dive into the rippling liquid canvas!)
+        if (paintingEnterActive) {
+            Vec3 camPos = Sm64Dimension.LOBBY_NEAR_PAINTING.add(2.8, 1.9, 2.2);
+            Vec3 focus = Sm64Dimension.LOBBY_BOB_PAINTING_CENTER;
+            return new CameraOverride(camPos, focus);
         }
 
         // 2. Star Get Cutscene (locked in front of Mario!)
@@ -715,11 +834,9 @@ public final class Sm64CutsceneController {
                 }
             } else if (introStage == IntroStage.LAKITU_FLYOVER) {
                 int maxSeg = Math.max(1, splineStartPos.size() - 4);
-                int curIdx = Mth.clamp((int) introSplineSeg, 0, Math.max(0, splineStartPos.size() - 1));
-                float sp = splineStartPos.isEmpty() ? 20.0f : Math.max(12.0f, splineStartPos.get(curIdx).speed());
-                // Match authentic ~8.5s castle flyover duration
-                introSplineSeg += (sp / 185.0f);
-                if (introSplineSeg >= maxSeg || introStageTicks >= 175) {
+                // Exact 1996 camera.c move_point_along_spline() stepping along sIntroStartToPipeFocus!
+                introSplineSeg += computeSplineTickDelta(splineStartFocus, introSplineSeg);
+                if (introSplineSeg >= maxSeg || introStageTicks >= 640) {
                     introStage = IntroStage.PIPE_EMERGE;
                     introSplineSeg = 0.0f;
                     introStageTicks = 0;
@@ -733,22 +850,51 @@ public final class Sm64CutsceneController {
                 }
             } else if (introStage == IntroStage.PIPE_EMERGE) {
                 int maxSeg = Math.max(1, splinePipePos.size() - 4);
-                introSplineSeg = Math.min(maxSeg, introSplineSeg + 0.14f);
-                if (introStageTicks >= 28) {
+                introSplineSeg = Math.min(maxSeg, introSplineSeg + computeSplineTickDelta(splinePipeFocus, introSplineSeg));
+                if (introStageTicks >= 32) {
                     introStage = IntroStage.PIPE_RETRACT;
                     introStageTicks = 0;
                     Retro64Bridge.playRomSound("SOUND_GENERAL_QUIET_POUND1");
                 }
             } else if (introStage == IntroStage.PIPE_RETRACT) {
                 int maxSeg = Math.max(1, splinePipePos.size() - 4);
-                introSplineSeg = Math.min(maxSeg, introSplineSeg + 0.12f);
+                introSplineSeg = Math.min(maxSeg, introSplineSeg + computeSplineTickDelta(splinePipeFocus, introSplineSeg));
                 // Smoothly retract the Green Warp Pipe completely underground over 24 ticks!
                 introPipeSinkBlocks = Math.min(1.85f, (introStageTicks / 24.0f) * 1.85f);
-                if (introStageTicks >= 28) {
+                if (introStageTicks >= 30) {
                     introStage = IntroStage.NONE;
                     introPipeSinkBlocks = 1.85f;
                     Retro64Bridge.setMarioAction(Retro64Bridge.ACT_IDLE);
                 }
+            }
+            return;
+        }
+
+        // 1b. Painting Enter Dive-In Splash -> opens Star Select right as screen finishes fading to white!
+        if (paintingEnterActive) {
+            paintingEnterTicks++;
+            if (player != null && paintingEnterTicks <= 18) {
+                float p = paintingEnterTicks / 18.0f;
+                Vec3 pos = paintingEnterStartPos.add(
+                        paintingEnterDir.x * (p * 1.15),
+                        Math.sin(p * Math.PI) * 0.45,
+                        paintingEnterDir.z * (p * 1.15)
+                );
+                Retro64Bridge.teleportMario(pos);
+            }
+            if (paintingEnterTicks == 8) {
+                Sm64ParticleManager.spawnBurst(
+                        com.synota.mario64.network.Sm64ParticlePacket.SPARKLE,
+                        Sm64Dimension.LOBBY_BOB_PAINTING_CENTER.x + 0.5,
+                        Sm64Dimension.LOBBY_BOB_PAINTING_CENTER.y,
+                        Sm64Dimension.LOBBY_BOB_PAINTING_CENTER.z,
+                        8, 1.1f, 1.0f, 0xFFF3B0
+                );
+            }
+            if (paintingEnterTicks >= 24) {
+                paintingEnterActive = false;
+                String cid = paintingEnterCourseId;
+                mc.setScreen(new Sm64StarSelectScreen(cid));
             }
             return;
         }
@@ -818,16 +964,20 @@ public final class Sm64CutsceneController {
         // 5. Real 1996 Castle Door / Star Door Cutscene (both exit walk-through & destination arrival close!)
         if (doorCutsceneActive && player != null) {
             doorTicks++;
+            // Re-apply doorway face angle every tick so libsm64 ACT_PUSHING_DOOR NEVER rotates Mario sideways!
+            Retro64Bridge.setMarioFaceAngle(doorFaceRad);
             int walkStart = doorIsArrivalClose ? 1 : (doorUnlockingStar ? 16 : 6);
             int walkEnd = doorTotalTicks - 10;
             if (!doorIsArrivalClose && doorUnlockingStar && doorTicks == 16) {
                 Retro64Bridge.setMarioAction(doorIsStarSliding ? Retro64Bridge.ACT_ENTERING_STAR_DOOR : Retro64Bridge.ACT_PUSHING_DOOR);
+                Retro64Bridge.setMarioFaceAngle(doorFaceRad);
             }
             if (doorTicks >= walkStart && doorTicks <= walkEnd) {
                 float f = (doorTicks - walkStart) / (float) Math.max(1, walkEnd - walkStart);
                 float smooth = f * f * (3.0f - 2.0f * f);
                 Vec3 pos = doorStartPos.lerp(doorExitPos, smooth);
                 Retro64Bridge.teleportMario(pos);
+                Retro64Bridge.setMarioFaceAngle(doorFaceRad);
                 if (!Retro64Bridge.isRetro64MarioActive()) {
                     player.setPos(pos.x, pos.y, pos.z);
                 }
@@ -839,6 +989,7 @@ public final class Sm64CutsceneController {
                 doorCutsceneActive = false;
                 doorIsArrivalClose = false;
                 Retro64Bridge.setMarioAction(Retro64Bridge.ACT_IDLE);
+                Retro64Bridge.setMarioFaceAngle(doorFaceRad);
             }
         }
     }
@@ -849,6 +1000,7 @@ public final class Sm64CutsceneController {
         dialogLines = Collections.emptyList();
         dialogPage = 0;
         starCutsceneActive = false;
+        paintingEnterActive = false;
         paintingExitActive = false;
         chompCutsceneActive = false;
         doorCutsceneActive = false;

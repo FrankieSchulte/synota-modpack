@@ -32,7 +32,9 @@ public class SeesawPlatformEntity extends Entity {
     private static final EntityDataAccessor<Float> DATA_YAW_DEG =
             SynchedEntityData.defineId(SeesawPlatformEntity.class, EntityDataSerializers.FLOAT);
 
-    private static final float MAX_TILT_DEG = 24.0f;
+    // Exact 1996 seesaw_platform.inc.c constants: max angular speed = 50 s16/30Hz = 0.412 deg/20Hz tick!
+    private static final float MAX_TILT_DEG = 20.0f;
+    private static final float MAX_PITCH_VEL_DEG = 0.41f;
 
     private float pitchVelDeg = 0.0f;
     public float prevPitchDeg = 0.0f;
@@ -50,6 +52,10 @@ public class SeesawPlatformEntity extends Entity {
 
     public float getPitchDeg() {
         return this.entityData.get(DATA_PITCH_DEG);
+    }
+
+    public float getSmoothedPitchDeg(float partialTick) {
+        return Mth.lerp(partialTick, this.prevPitchDeg, getPitchDeg());
     }
 
     public float getPlatformYawDeg() {
@@ -97,15 +103,17 @@ public class SeesawPlatformEntity extends Entity {
             }
 
             if (occupied) {
-                // Exact SM64 bhv_seesaw_platform_update: decelerates 2x faster than it accelerates!
-                float accel = (pitchVelDeg * torqueSum < 0.0f) ? 0.12f : 0.06f;
+                // Exact 1996 seesaw_platform.inc.c gentle torque:
+                // 0.02 * 110 * (360/65536) * 1.5 = 0.018 deg/tick accel; 2x faster (0.036) when reversing!
+                float accel = (pitchVelDeg * torqueSum < 0.0f) ? 0.036f : 0.018f;
                 pitchVelDeg += torqueSum * accel;
-                pitchVelDeg = Mth.clamp(pitchVelDeg, -2.2f, 2.2f);
+                pitchVelDeg = Mth.clamp(pitchVelDeg, -MAX_PITCH_VEL_DEG, MAX_PITCH_VEL_DEG);
             } else {
-                // Gently oscillate back toward level (0 deg) when unoccupied!
-                float restore = -pitch * 0.018f;
-                pitchVelDeg = (pitchVelDeg + restore) * 0.90f;
-                if (Math.abs(pitch) < 0.15f && Math.abs(pitchVelDeg) < 0.04f) {
+                // Gently oscillate back toward level (0 deg) matching oscillate_toward(..., 3.0, 3.0)!
+                float restore = -pitch * 0.008f;
+                pitchVelDeg = (pitchVelDeg + restore) * 0.93f;
+                pitchVelDeg = Mth.clamp(pitchVelDeg, -MAX_PITCH_VEL_DEG, MAX_PITCH_VEL_DEG);
+                if (Math.abs(pitch) < 0.12f && Math.abs(pitchVelDeg) < 0.02f) {
                     pitch = 0.0f;
                     pitchVelDeg = 0.0f;
                 }
@@ -114,10 +122,10 @@ public class SeesawPlatformEntity extends Entity {
             pitch += pitchVelDeg;
             if (pitch > MAX_TILT_DEG) {
                 pitch = MAX_TILT_DEG;
-                if (pitchVelDeg > 0.0f) pitchVelDeg *= -0.25f;
+                if (pitchVelDeg > 0.0f) pitchVelDeg = 0.0f;
             } else if (pitch < -MAX_TILT_DEG) {
                 pitch = -MAX_TILT_DEG;
-                if (pitchVelDeg < 0.0f) pitchVelDeg *= -0.25f;
+                if (pitchVelDeg < 0.0f) pitchVelDeg = 0.0f;
             }
 
             this.entityData.set(DATA_PITCH_DEG, pitch);
@@ -126,8 +134,8 @@ public class SeesawPlatformEntity extends Entity {
             float yaw = getPlatformYawDeg();
             if (creakSoundCooldown > 0) {
                 creakSoundCooldown--;
-            } else if (Math.abs(pitch - prevPitchDeg) > 0.45f) {
-                creakSoundCooldown = 14;
+            } else if (Math.abs(pitch - prevPitchDeg) > 0.10f) {
+                creakSoundCooldown = 16;
                 DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> Retro64Bridge.playRomSound("SOUND_ENV_BOAT_ROCKING1"));
             }
             final Vec3 colPos = this.position();

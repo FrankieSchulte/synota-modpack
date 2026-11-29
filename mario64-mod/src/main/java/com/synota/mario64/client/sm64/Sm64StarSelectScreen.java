@@ -224,6 +224,7 @@ public final class Sm64StarSelectScreen extends Screen {
         }
         if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
             Retro64Bridge.stopBackgroundMusic();
+            Sm64Network.sendToServer(new Sm64ActSelectPacket(Sm64ActSelectPacket.C2S_CANCEL_STAR_SELECT, 0, stage.id()));
             onClose();
             return true;
         }

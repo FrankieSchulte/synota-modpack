@@ -3,11 +3,11 @@ package com.synota.mario64.block;
 import com.synota.mario64.entity.CoinEntity;
 import com.synota.mario64.network.Sm64ActSelectPacket;
 import com.synota.mario64.network.Sm64Network;
+import com.synota.mario64.network.Sm64ParticlePacket;
 import com.synota.mario64.registry.ModEntities;
 import com.synota.mario64.registry.ModSounds;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -96,11 +96,10 @@ public class ExclamationBlock extends Block {
         serverLevel.scheduleTick(pos, state.getBlock(), 600); // Regenerates in 30 seconds
 
         serverLevel.playSound(null, pos, ModSounds.GROUND_POUND_THUD.get(), SoundSource.BLOCKS, 0.85f, 1.3f);
-        serverLevel.sendParticles(
-                ParticleTypes.TOTEM_OF_UNDYING,
-                pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
-                22, 0.45, 0.45, 0.45, 0.14
-        );
+        Sm64ParticlePacket.send(serverLevel, Sm64ParticlePacket.WALK_SMOKE,
+                pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 6, 0.55f, 0.95f);
+        Sm64ParticlePacket.send(serverLevel, Sm64ParticlePacket.SPARKLE,
+                pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 10, 0.65f, 1.0f, isRed ? 0xFF6666 : 0xFFE866);
 
         // Pop 3 collectible Yellow Coins out in a playful fountain!
         int coins = isRed ? 5 : 3;
@@ -140,7 +139,8 @@ public class ExclamationBlock extends Block {
     public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (!state.getValue(ACTIVE)) {
             level.setBlock(pos, state.setValue(ACTIVE, true), Block.UPDATE_ALL);
-            level.sendParticles(ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 8, 0.4, 0.4, 0.4, 0.04);
+            Sm64ParticlePacket.send(level, Sm64ParticlePacket.SPARKLE,
+                    pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 6, 0.5f, 0.85f, 0xFFE866);
         }
     }
 }

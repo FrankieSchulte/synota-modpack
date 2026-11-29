@@ -3,8 +3,8 @@ package com.synota.mario64.entity;
 import com.synota.mario64.dimension.Sm64Dimension;
 import com.synota.mario64.network.Sm64HealthPacket;
 import com.synota.mario64.network.Sm64Network;
+import com.synota.mario64.network.Sm64ParticlePacket;
 import com.synota.mario64.registry.ModSounds;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -128,9 +128,8 @@ public class BowlingBallEntity extends Entity {
 
         Vec3[] path = Sm64Dimension.BOWLING_BALL_PATH0;
         if (waypointIdx >= path.length - 1) {
-            // Burst dramatically into smoke at the bottom of Bob-omb Mountain and respawn at the top chute!
-            sl.sendParticles(ParticleTypes.EXPLOSION, this.getX(), this.getY() + 0.4, this.getZ(), 2, 0.3, 0.3, 0.3, 0.02);
-            sl.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, this.getX(), this.getY() + 0.3, this.getZ(), 10, 0.4, 0.3, 0.4, 0.04);
+            // Burst dramatically into 1996 SM64 explosion & smoke at the bottom of Bob-omb Mountain!
+            Sm64ParticlePacket.send(sl, Sm64ParticlePacket.EXPLOSION, this.getX(), this.getY() + 0.3, this.getZ(), 6, 0.8f, 1.1f);
             sl.playSound(null, this.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 0.55f, 0.7f);
             respawnDelay = 28;
             return;
@@ -154,8 +153,8 @@ public class BowlingBallEntity extends Entity {
             Vec3 pos = a.lerp(b, Mth.clamp(segProgress, 0.0f, 1.0f));
             double bounce = Math.abs(Math.sin(this.tickCount * 0.45)) * 0.16;
             this.setPos(pos.x, pos.y + 0.92 + bounce, pos.z);
-            if (this.tickCount % 3 == 0) {
-                sl.sendParticles(ParticleTypes.SMOKE, pos.x, pos.y + 0.15, pos.z, 1, 0.15, 0.05, 0.15, 0.01);
+            if (this.tickCount % 4 == 0) {
+                Sm64ParticlePacket.send(sl, Sm64ParticlePacket.WALK_SMOKE, pos.x, pos.y + 0.15, pos.z, 1, 0.25f, 0.85f);
             }
         }
     }

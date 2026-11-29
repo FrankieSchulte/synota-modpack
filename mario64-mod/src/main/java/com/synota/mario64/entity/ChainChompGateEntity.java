@@ -2,7 +2,7 @@ package com.synota.mario64.entity;
 
 import com.synota.mario64.client.sm64.Sm64DynamicCollision;
 import com.synota.mario64.dimension.Sm64Dimension;
-import net.minecraft.core.particles.ParticleTypes;
+import com.synota.mario64.network.Sm64ParticlePacket;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -59,8 +59,8 @@ public class ChainChompGateEntity extends Entity {
             return;
         }
         this.entityData.set(DATA_BROKEN, true);
-        level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, getX(), getY() + 2.5, getZ(), 1, 0.5, 0.5, 0.5, 0.0);
-        level.sendParticles(ParticleTypes.CLOUD, getX(), getY() + 2.2, getZ(), 30, 2.2, 1.5, 2.2, 0.12);
+        Sm64ParticlePacket.send(level, Sm64ParticlePacket.EXPLOSION, getX(), getY() + 2.2, getZ(), 10, 1.6f, 1.65f);
+        Sm64ParticlePacket.send(level, Sm64ParticlePacket.WALK_SMOKE, getX(), getY() + 2.0, getZ(), 12, 2.0f, 1.4f);
     }
 
     @Override

@@ -95,6 +95,14 @@ public final class Sm64Network {
                 Sm64AnimSyncPacket::decode,
                 Sm64AnimSyncPacket::handle
         );
+        CHANNEL.registerMessage(
+                nextId++,
+                Sm64ParticlePacket.class,
+                Sm64ParticlePacket::encode,
+                Sm64ParticlePacket::decode,
+                Sm64ParticlePacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT)
+        );
     }
 
     public static void sendToServer(Object packet) {

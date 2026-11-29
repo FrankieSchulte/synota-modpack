@@ -3,7 +3,12 @@ package com.synota.mario64.client.sm64;
 import com.synota.mario64.Mario64Mod;
 import com.synota.mario64.compat.Retro64Bridge;
 import com.synota.mario64.dimension.Sm64Dimension;
+import com.synota.mario64.entity.CheckerboardPlatformEntity;
+import com.synota.mario64.entity.SeesawPlatformEntity;
 import net.minecraft.client.Minecraft;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
@@ -80,12 +85,18 @@ public final class Sm64DynamicCollision {
                 return;
             }
             List<Sm64BinaryMesh.ColTri> scaled = new ArrayList<>(mesh.colTris.length);
+            boolean thickenSeesaw = "seesaw_platform".equals(actorId);
             for (Sm64BinaryMesh.ColTri ct : mesh.colTris) {
                 int[] v = ct.verts();
                 int[] sv = new int[9];
                 for (int i = 0; i < 9; i += 3) {
+                    int vy = v[i + 1];
+                    // Thicken seesaw underside downward so Mario NEVER tunnels through the thin 51-unit deck!
+                    if (thickenSeesaw && vy <= 2) {
+                        vy = -120;
+                    }
                     sv[i] = Math.round(v[i] * scaleX);
-                    sv[i + 1] = Math.round(v[i + 1] * scaleY);
+                    sv[i + 1] = Math.round(vy * scaleY);
                     sv[i + 2] = Math.round(v[i + 2] * scaleZ);
                 }
                 scaled.add(new Sm64BinaryMesh.ColTri(ct.type(), ct.terrain(), sv));
@@ -136,6 +147,28 @@ public final class Sm64DynamicCollision {
         }
         if (entry != null) {
             entry.lastTouchTick = tickCounter;
+        }
+    }
+
+    /**
+     * Updates every nearby moving platform & seesaw inside libsm64 at exact sub-frame partialTick
+     * immediately BEFORE Retro64 runs mCharTick() — eliminating all standing jitter & deck fall-through!
+     */
+    public static void syncMovingPlatformsForFrame(Level level, Player player, float partialTick) {
+        if (level == null || player == null || player.isSpectator() || player.getAbilities().flying
+                || !Retro64Bridge.isRetro64MarioActive() || !Retro64Bridge.isDynamicCollisionReady()) {
+            return;
+        }
+        AABB box = player.getBoundingBox().inflate(28.0, 20.0, 28.0);
+        for (CheckerboardPlatformEntity plat : level.getEntitiesOfClass(CheckerboardPlatformEntity.class, box)) {
+            Vec3 pos = plat.computeWorldPos(partialTick);
+            float pitch = plat.computePitchDeg(partialTick);
+            updateActorCollision("checker_" + plat.getId(), "checkerboard_platform", pos, pitch, 0.0f, 0.0f, 0.7f, 1.5f, 0.7f);
+        }
+        for (SeesawPlatformEntity seesaw : level.getEntitiesOfClass(SeesawPlatformEntity.class, box)) {
+            float pitch = seesaw.getSmoothedPitchDeg(partialTick);
+            float yaw = seesaw.getPlatformYawDeg();
+            updateActorCollision("seesaw_" + seesaw.getId(), "seesaw_platform", seesaw.position(), pitch, yaw, 0.0f, 1.0f, 1.0f, 1.0f);
         }
     }
 

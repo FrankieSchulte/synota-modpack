@@ -1,9 +1,11 @@
 package com.synota.mario64.entity;
 
 import com.synota.mario64.dimension.Sm64ServerCollision;
+import com.synota.mario64.network.Sm64HealthPacket;
+import com.synota.mario64.network.Sm64Network;
+import com.synota.mario64.network.Sm64ParticlePacket;
 import com.synota.mario64.registry.ModEntities;
 import com.synota.mario64.registry.ModSounds;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -187,11 +189,15 @@ public class BobOmbEntity extends Monster {
 
         super.tick();
         if (this.level().isClientSide) {
-            if (isLit() || this.tickCount % 6 == 0) {
-                this.level().addParticle(
-                        isLit() ? ParticleTypes.FLAME : ParticleTypes.SMOKE,
-                        this.getX(), this.getY() + 0.95, this.getZ(),
-                        0.0, 0.04, 0.0
+            if (isLit() ? (this.tickCount % 2 == 0) : (this.tickCount % 7 == 0)) {
+                final int pt = isLit() ? Sm64ParticlePacket.FLAME : Sm64ParticlePacket.WALK_SMOKE;
+                final double fx = this.getX();
+                final double fy = this.getY() + 0.95;
+                final double fz = this.getZ();
+                net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(
+                        net.minecraftforge.api.distmarker.Dist.CLIENT,
+                        () -> () -> com.synota.mario64.client.sm64.Sm64ParticleManager.spawnBurst(
+                                pt, fx, fy, fz, 1, 0.14f, isLit() ? 0.85f : 0.55f, 0xFFFFFF)
                 );
             }
             return;
@@ -235,9 +241,13 @@ public class BobOmbEntity extends Monster {
 
     private void explodeHarmlessly() {
         if (this.level() instanceof ServerLevel serverLevel) {
-            // NEVER breaks blocks!
-            serverLevel.explode(this, this.getX(), this.getY() + 0.4, this.getZ(), 2.2f, Level.ExplosionInteraction.NONE);
-            serverLevel.sendParticles(ParticleTypes.EXPLOSION_EMITTER, getX(), getY() + 0.5, getZ(), 1, 0, 0, 0, 0);
+            // Authentic 1996 SM64 Bob-omb explosion (ZERO block destruction, ZERO vanilla MC explosion puffs!)
+            Sm64ParticlePacket.send(serverLevel, Sm64ParticlePacket.EXPLOSION, getX(), getY() + 0.45, getZ(), 10, 1.0f, 1.35f);
+            serverLevel.playSound(null, this.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE, 0.85f, 1.0f);
+            net.minecraft.world.phys.AABB blast = this.getBoundingBox().inflate(2.4);
+            for (ServerPlayer sp : serverLevel.getEntitiesOfClass(ServerPlayer.class, blast, p -> p.isAlive() && !p.isCreative() && !p.isSpectator())) {
+                Sm64Network.sendToPlayer(sp, new Sm64HealthPacket(-2, getX(), getY() + 0.4, getZ()));
+            }
             // Pop a Yellow Coin on blast!
             CoinEntity coin = ModEntities.YELLOW_COIN.get().create(serverLevel);
             if (coin != null) {

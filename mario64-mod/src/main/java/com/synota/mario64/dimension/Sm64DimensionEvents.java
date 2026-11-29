@@ -19,12 +19,12 @@ import com.synota.mario64.movement.Sm64MovementPhysics;
 import com.synota.mario64.network.Sm64ActSelectPacket;
 import com.synota.mario64.network.Sm64HealthPacket;
 import com.synota.mario64.network.Sm64Network;
+import com.synota.mario64.network.Sm64ParticlePacket;
 import com.synota.mario64.network.Sm64TransitionPacket;
 import com.synota.mario64.registry.ModBlocks;
 import com.synota.mario64.registry.ModSounds;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -207,7 +207,7 @@ public final class Sm64DimensionEvents {
             player.teleportTo(level, tx, ty, tz, currentStage.spawnYaw(), 0.0f);
             player.hurtMarked = true;
             level.playSound(null, player.blockPosition(), ModSounds.LAKITU_RESCUE.get(), SoundSource.PLAYERS, 1.0f, 1.0f);
-            level.sendParticles(ParticleTypes.CLOUD, tx, ty, tz, 18, 0.5, 0.3, 0.5, 0.05);
+            Sm64ParticlePacket.send(level, Sm64ParticlePacket.WALK_SMOKE, tx, ty + 0.3, tz, 8, 0.7f, 1.05f);
             player.displayClientMessage(
                     Component.literal("☁ Lakitu fished you out of the void! Zero lost gear — try a Triple Jump next time!")
                             .withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD),
@@ -234,7 +234,7 @@ public final class Sm64DimensionEvents {
             int ticks = SUN_GAZE_TICKS.getOrDefault(player.getUUID(), 0) + 1;
             SUN_GAZE_TICKS.put(player.getUUID(), ticks);
             if (ticks % 4 == 0) {
-                level.sendParticles(ParticleTypes.END_ROD, px, py + 2.2, pz, 4, 0.4, 0.6, 0.4, 0.05);
+                Sm64ParticlePacket.send(level, Sm64ParticlePacket.SPARKLE, px, py + 2.0, pz, 4, 0.55f, 0.95f, 0xFFF288);
             }
             if (ticks == 10) {
                 level.playSound(null, player.blockPosition(), ModSounds.STAR_DOOR_CHIME.get(), SoundSource.PLAYERS, 0.7f, 1.35f);
@@ -282,8 +282,7 @@ public final class Sm64DimensionEvents {
                     int charge = TELEPORT_CHARGE_TICKS.getOrDefault(player.getUUID(), 0) + 1;
                     TELEPORT_CHARGE_TICKS.put(player.getUUID(), charge);
                     if (charge % 2 == 0) {
-                        level.sendParticles(ParticleTypes.END_ROD, curPad.x, curPad.y + 0.6, curPad.z, 5, 0.4, 0.5, 0.4, 0.04);
-                        level.sendParticles(ParticleTypes.PORTAL, curPad.x, curPad.y + 0.8, curPad.z, 8, 0.4, 0.5, 0.4, 0.08);
+                        Sm64ParticlePacket.send(level, Sm64ParticlePacket.SPARKLE, curPad.x, curPad.y + 0.7, curPad.z, 4, 0.55f, 0.9f, 0xFFE866);
                     }
                     if (charge >= 16) {
                         TELEPORT_CHARGE_TICKS.remove(player.getUUID());
@@ -297,7 +296,7 @@ public final class Sm64DimensionEvents {
                         player.resetFallDistance();
                         player.teleportTo(level, tx, ty, tz, player.getYRot(), 0.0f);
                         player.hurtMarked = true;
-                        level.sendParticles(ParticleTypes.END_ROD, tx, ty + 0.8, tz, 24, 0.5, 0.6, 0.5, 0.12);
+                        Sm64ParticlePacket.send(level, Sm64ParticlePacket.SPARKLE, tx, ty + 0.8, tz, 14, 0.75f, 1.15f, 0xFFE866);
                     }
                 } else {
                     TELEPORT_CHARGE_TICKS.remove(player.getUUID());

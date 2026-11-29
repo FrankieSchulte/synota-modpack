@@ -183,7 +183,6 @@ public final class Sm64LevelMeshRenderer {
             case "water" -> new int[]{80, 134, 255, 64, 148, 238};
             default -> new int[]{26, 30, 40, 26, 30, 40};
         };
-        int zenR = zenNad[0], zenG = zenNad[1], zenB = zenNad[2];
         int nadR = zenNad[3], nadG = zenNad[4], nadB = zenNad[5];
 
         RenderSystem.depthMask(false);
@@ -191,52 +190,73 @@ public final class Sm64LevelMeshRenderer {
         Matrix4f pose = poseStack.last().pose();
         Matrix3f norm = poseStack.last().normal();
 
-        final int slices = 24;
-        final float radius = 190.0f;
-        final float yBot = -95.0f;
-        final float yTop = 148.0f;
+        final int slices = 32;
+        final float radius = 210.0f;
         final float uRepeats = 2.0f;
 
-        // 1. Panoramic skybox cylinder wall (sample v=0.06..0.98 so top edge blends smoothly into pure sky blue!)
+        // Smooth curved multi-ring hemisphere dome extending cleanly ALL the way from -58 deg to +89 deg zenith!
+        // Sampling clamped top-edge sky texels (v=0.015) across the upper dome eliminates ANY horizon/zenith cutoff seam!
+        final float[] ringPitchDeg = { -58.0f, -34.0f, -14.0f, 6.0f, 26.0f, 44.0f, 60.0f, 75.0f, 89.0f };
+        final float[] ringV        = {  0.985f, 0.90f,  0.74f, 0.54f, 0.34f, 0.16f, 0.045f, 0.015f, 0.010f };
+
         VertexConsumer vc = bufferSource.getBuffer(RenderType.entityCutoutNoCull(skyTex));
+        for (int r = 0; r < ringPitchDeg.length - 1; r++) {
+            float p0 = ringPitchDeg[r] * Mth.DEG_TO_RAD;
+            float p1 = ringPitchDeg[r + 1] * Mth.DEG_TO_RAD;
+            float r0 = Mth.cos(p0) * radius;
+            float y0 = Mth.sin(p0) * radius;
+            float r1 = Mth.cos(p1) * radius;
+            float y1 = Mth.sin(p1) * radius;
+            float v0 = ringV[r];
+            float v1 = ringV[r + 1];
+
+            for (int i = 0; i < slices; i++) {
+                float a0 = (float) (2.0 * Math.PI * i / slices);
+                float a1 = (float) (2.0 * Math.PI * (i + 1) / slices);
+                float c0 = Mth.cos(a0), s0 = Mth.sin(a0);
+                float c1 = Mth.cos(a1), s1 = Mth.sin(a1);
+                float u0 = (i / (float) slices) * uRepeats;
+                float u1 = ((i + 1) / (float) slices) * uRepeats;
+
+                emitSkyVert(vc, pose, norm, c0 * r0, y0, s0 * r0, u0, v0, skyR, skyG, skyB);
+                emitSkyVert(vc, pose, norm, c1 * r0, y0, s1 * r0, u1, v0, skyR, skyG, skyB);
+                emitSkyVert(vc, pose, norm, c1 * r1, y1, s1 * r1, u1, v1, skyR, skyG, skyB);
+                emitSkyVert(vc, pose, norm, c0 * r1, y1, s0 * r1, u0, v1, skyR, skyG, skyB);
+            }
+        }
+
+        // Tiny zenith & nadir pole closure caps right on the same continuous skybox texture (zero seam!)
+        float topRad = Mth.cos(89.0f * Mth.DEG_TO_RAD) * radius;
+        float topY = Mth.sin(89.0f * Mth.DEG_TO_RAD) * radius;
+        float botRad = Mth.cos(-58.0f * Mth.DEG_TO_RAD) * radius;
+        float botY = Mth.sin(-58.0f * Mth.DEG_TO_RAD) * radius;
         for (int i = 0; i < slices; i++) {
             float a0 = (float) (2.0 * Math.PI * i / slices);
             float a1 = (float) (2.0 * Math.PI * (i + 1) / slices);
-            float x0 = Mth.cos(a0) * radius;
-            float z0 = Mth.sin(a0) * radius;
-            float x1 = Mth.cos(a1) * radius;
-            float z1 = Mth.sin(a1) * radius;
+            float c0 = Mth.cos(a0), s0 = Mth.sin(a0);
+            float c1 = Mth.cos(a1), s1 = Mth.sin(a1);
             float u0 = (i / (float) slices) * uRepeats;
             float u1 = ((i + 1) / (float) slices) * uRepeats;
 
-            emitSkyVert(vc, pose, norm, x0, yBot, z0, u0, 0.98f, skyR, skyG, skyB);
-            emitSkyVert(vc, pose, norm, x1, yBot, z1, u1, 0.98f, skyR, skyG, skyB);
-            emitSkyVert(vc, pose, norm, x1, yTop, z1, u1, 0.04f, skyR, skyG, skyB);
-            emitSkyVert(vc, pose, norm, x0, yTop, z0, u0, 0.04f, skyR, skyG, skyB);
+            emitSkyVert(vc, pose, norm, c0 * topRad, topY, s0 * topRad, u0, 0.010f, skyR, skyG, skyB);
+            emitSkyVert(vc, pose, norm, c1 * topRad, topY, s1 * topRad, u1, 0.010f, skyR, skyG, skyB);
+            emitSkyVert(vc, pose, norm, 0.0f, radius, 0.0f, 0.5f, 0.010f, skyR, skyG, skyB);
+            emitSkyVert(vc, pose, norm, 0.0f, radius, 0.0f, 0.5f, 0.010f, skyR, skyG, skyB);
         }
         bufferSource.endBatch();
 
-        // 2. Seamless solid-color zenith & nadir dome caps (ZERO radial cloud streaks when looking straight up!)
+        // Nadir ocean/void closure well below horizon (-58 deg to -90 deg)
         VertexConsumer capVc = bufferSource.getBuffer(RenderType.entityCutoutNoCull(whiteTex));
         for (int i = 0; i < slices; i++) {
             float a0 = (float) (2.0 * Math.PI * i / slices);
             float a1 = (float) (2.0 * Math.PI * (i + 1) / slices);
-            float x0 = Mth.cos(a0) * radius;
-            float z0 = Mth.sin(a0) * radius;
-            float x1 = Mth.cos(a1) * radius;
-            float z1 = Mth.sin(a1) * radius;
+            float c0 = Mth.cos(a0), s0 = Mth.sin(a0);
+            float c1 = Mth.cos(a1), s1 = Mth.sin(a1);
 
-            // Zenith cap (smooth solid N64 sky blue!)
-            emitSkyVert(capVc, pose, norm, x0, yTop - 0.5f, z0, 0.5f, 0.5f, zenR, zenG, zenB);
-            emitSkyVert(capVc, pose, norm, x1, yTop - 0.5f, z1, 0.5f, 0.5f, zenR, zenG, zenB);
-            emitSkyVert(capVc, pose, norm, 0.0f, yTop + 55.0f, 0.0f, 0.5f, 0.5f, zenR, zenG, zenB);
-            emitSkyVert(capVc, pose, norm, 0.0f, yTop + 55.0f, 0.0f, 0.5f, 0.5f, zenR, zenG, zenB);
-
-            // Nadir cap
-            emitSkyVert(capVc, pose, norm, 0.0f, yBot - 40.0f, 0.0f, 0.5f, 0.5f, nadR, nadG, nadB);
-            emitSkyVert(capVc, pose, norm, 0.0f, yBot - 40.0f, 0.0f, 0.5f, 0.5f, nadR, nadG, nadB);
-            emitSkyVert(capVc, pose, norm, x1, yBot + 0.5f, z1, 0.5f, 0.5f, nadR, nadG, nadB);
-            emitSkyVert(capVc, pose, norm, x0, yBot + 0.5f, z0, 0.5f, 0.5f, nadR, nadG, nadB);
+            emitSkyVert(capVc, pose, norm, 0.0f, -radius, 0.0f, 0.5f, 0.5f, nadR, nadG, nadB);
+            emitSkyVert(capVc, pose, norm, 0.0f, -radius, 0.0f, 0.5f, 0.5f, nadR, nadG, nadB);
+            emitSkyVert(capVc, pose, norm, c1 * botRad, botY, s1 * botRad, 0.5f, 0.5f, nadR, nadG, nadB);
+            emitSkyVert(capVc, pose, norm, c0 * botRad, botY, s0 * botRad, 0.5f, 0.5f, nadR, nadG, nadB);
         }
 
         bufferSource.endBatch();
@@ -251,7 +271,7 @@ public final class Sm64LevelMeshRenderer {
                 .uv(u, v)
                 .overlayCoords(OverlayTexture.NO_OVERLAY)
                 .uv2(LightTexture.FULL_BRIGHT)
-                .normal(norm, 0.0f, 1.0f, 0.0f)
+                .normal(0.0f, 1.0f, 0.0f)
                 .endVertex();
     }
 
@@ -348,7 +368,7 @@ public final class Sm64LevelMeshRenderer {
         }
         float time30 = ((System.currentTimeMillis() % 100000L) / 1000.0f) * 30.0f;
 
-        // 1. 3D Princess Peach (intro_peach.inc.c) fading softly in front of the camera over Peach's Castle!
+        // 1. 3D Princess Peach (intro_peach.inc.c) floating upright & facing camera gracefully over Peach's Castle!
         float peachAlpha = Sm64CutsceneController.getIntroPeachAlpha();
         if (peachAlpha > 0.02f) {
             Vec3 peachWorld = Sm64CutsceneController.getIntroPeachWorldPos(partialTick);
@@ -356,8 +376,8 @@ public final class Sm64LevelMeshRenderer {
                 float faceYaw = (float) Math.toDegrees(Math.atan2(camPos.x - peachWorld.x, camPos.z - peachWorld.z));
                 poseStack.pushPose();
                 poseStack.translate(peachWorld.x - zone.origin.x, peachWorld.y - zone.origin.y, peachWorld.z - zone.origin.z);
-                poseStack.mulPose(Axis.YP.rotationDegrees(faceYaw));
-                poseStack.scale(1.15f, 1.15f, 1.15f);
+                poseStack.mulPose(Axis.YP.rotationDegrees(faceYaw - 15.0f));
+                poseStack.scale(1.18f, 1.18f, 1.18f);
                 Sm64SkeletalActor.render(
                         "peach", 10, 100.0f + time30 * 0.4f,
                         poseStack, bufferSource, camRot,
@@ -482,14 +502,14 @@ public final class Sm64LevelMeshRenderer {
         int b = clampByte((int) ((rgba[i4 + 2] & 0xFF) * tintB));
         int a = clampByte((int) ((rgba[i4 + 3] & 0xFF) * tintA));
 
-        // Uniform upward normal (0, 1, 0): authentic N64 lighting is already baked into vertex RGB, so
-        // Minecraft's directional entity lighting NEVER darkens 180-deg rotated double doors or flipped actors!
+        // Unrotated world-up normal (0, 1, 0): authentic N64 lighting is already baked into vertex RGB, so
+        // Minecraft's directional entity lighting NEVER darkens 180-deg rotated double doors or flipped platforms!
         vc.vertex(pose, xyz[i3], xyz[i3 + 1], xyz[i3 + 2])
                 .color(r, g, b, a)
                 .uv(uv[i2] + uAdd, uv[i2 + 1] + vAdd)
                 .overlayCoords(OverlayTexture.NO_OVERLAY)
                 .uv2(packedLight)
-                .normal(normal, 0.0f, 1.0f, 0.0f)
+                .normal(0.0f, 1.0f, 0.0f)
                 .endVertex();
     }
 

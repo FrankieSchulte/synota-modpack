@@ -1,9 +1,9 @@
 package com.synota.mario64.entity;
 
 import com.synota.mario64.client.sm64.Sm64DynamicCollision;
+import com.synota.mario64.network.Sm64ParticlePacket;
 import com.synota.mario64.registry.ModEntities;
 import com.synota.mario64.registry.ModSounds;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -114,7 +114,7 @@ public class WoodenPostEntity extends Entity {
     private void dispenseFiveCoins(ServerLevel sl) {
         this.entityData.set(DATA_COINS_DISPENSED, true);
         sl.playSound(null, this.blockPosition(), ModSounds.STAR_DOOR_CHIME.get(), SoundSource.BLOCKS, 1.0f, 1.35f);
-        sl.sendParticles(ParticleTypes.HAPPY_VILLAGER, getX(), getY() + 1.5, getZ(), 18, 0.6, 0.5, 0.6, 0.06);
+        Sm64ParticlePacket.send(sl, Sm64ParticlePacket.SPARKLE, getX(), getY() + 1.5, getZ(), 10, 0.7f, 1.0f, 0xFFE866);
         for (int i = 0; i < 5; i++) {
             double a = (Math.PI * 2.0 * i) / 5.0;
             CoinEntity coin = ModEntities.YELLOW_COIN.get().create(sl);

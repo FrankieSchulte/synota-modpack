@@ -3,9 +3,9 @@ package com.synota.mario64.entity;
 import com.synota.mario64.client.sm64.Sm64DynamicCollision;
 import com.synota.mario64.dimension.Sm64SavedData;
 import com.synota.mario64.dimension.Sm64Warper;
+import com.synota.mario64.network.Sm64ParticlePacket;
 import com.synota.mario64.registry.ModSounds;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
@@ -136,7 +136,8 @@ public class CapSwitchEntity extends Entity {
             }
         }
         sl.playSound(null, this.blockPosition(), ModSounds.STAR_SPAWN.get(), SoundSource.MASTER, 1.25f, 1.0f);
-        sl.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, getX(), getY() + 0.8, getZ(), 48, 1.2, 0.8, 1.2, 0.18);
+        Sm64ParticlePacket.send(sl, Sm64ParticlePacket.STOMP_SMOKE, getX(), getY() + 0.25, getZ(), 10, 1.25f, 1.2f);
+        Sm64ParticlePacket.send(sl, Sm64ParticlePacket.SPARKLE, getX(), getY() + 0.9, getZ(), 18, 1.2f, 1.15f, 0xFFE866);
         for (ServerPlayer sp : sl.players()) {
             sp.sendSystemMessage(
                     Component.literal("★ " + name + " activated! All matching '!' Cap Blocks are now solid across every course!")

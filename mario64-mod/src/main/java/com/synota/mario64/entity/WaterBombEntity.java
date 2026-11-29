@@ -3,7 +3,7 @@ package com.synota.mario64.entity;
 import com.synota.mario64.dimension.Sm64ServerCollision;
 import com.synota.mario64.network.Sm64HealthPacket;
 import com.synota.mario64.network.Sm64Network;
-import net.minecraft.core.particles.ParticleTypes;
+import com.synota.mario64.network.Sm64ParticlePacket;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -114,9 +114,8 @@ public class WaterBombEntity extends Entity {
         double ny = this.getY() + dropVy;
         float floorY = getTargetFloorY();
         if (ny <= floorY + 0.55) {
-            // Splash / burst cleanly on impact!
-            sl.sendParticles(ParticleTypes.SPLASH, getX(), floorY + 0.4, getZ(), 24, 0.9, 0.5, 0.9, 0.18);
-            sl.sendParticles(ParticleTypes.BUBBLE_POP, getX(), floorY + 0.6, getZ(), 10, 0.6, 0.4, 0.6, 0.08);
+            // Authentic 1996 SM64 water splash & bubble droplets on impact!
+            Sm64ParticlePacket.send(sl, Sm64ParticlePacket.WATER_SPLASH, getX(), floorY + 0.15, getZ(), 8, 1.0f, 1.1f);
             sl.playSound(null, this.blockPosition(), SoundEvents.GENERIC_SPLASH, SoundSource.HOSTILE, 0.75f, 0.85f);
 
             AABB blast = new AABB(getX() - 1.8, floorY - 0.5, getZ() - 1.8, getX() + 1.8, floorY + 2.2, getZ() + 1.8);

@@ -458,14 +458,13 @@ public final class Sm64StructurePlacer {
         spawnPowerStar(level, Sm64Stars.CHAIN_CHOMP_FREED, Sm64Dimension.CHAIN_CHOMP_STAR_POS);
 
         // 2b. Course 1 Moving Platforms: Alternating Checkerboard Elevators (1612, 300, 4611) & Tilting Seesaw (-2303, 717, 1024)!
-        double cbZOff = 145.0 / Sm64Dimension.SM64_SCALE;
+        // Both elevator slots anchor at CHECKERBOARD_GROUP_POS and traverse the continuous 360-deg conveyor loop!
         Vec3 cbBase = Sm64Dimension.CHECKERBOARD_GROUP_POS;
         for (int slot = 0; slot <= 1; slot++) {
             CheckerboardPlatformEntity plat = ModEntities.CHECKERBOARD_PLATFORM.get().create(level);
             if (plat != null) {
-                double pz = cbBase.z + (slot == 0 ? -cbZOff : cbZOff);
                 plat.configure(cbBase.y, slot);
-                plat.moveTo(cbBase.x, cbBase.y, pz, 0.0f, 0.0f);
+                plat.moveTo(cbBase.x, cbBase.y, cbBase.z, 0.0f, 0.0f);
                 level.addFreshEntity(plat);
             }
         }

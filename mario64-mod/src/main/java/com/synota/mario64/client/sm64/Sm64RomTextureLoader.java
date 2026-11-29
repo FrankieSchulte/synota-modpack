@@ -59,6 +59,11 @@ public final class Sm64RomTextureLoader {
     private static boolean peachLetterAttempted = false;
     private static final ResourceLocation[] COIN_FRAMES = new ResourceLocation[4];
     private static boolean coinFramesAttempted = false;
+    private static final String[] PARTICLE_NAMES = {
+            "sparkle", "walk_smoke", "stomp_smoke", "explosion", "flame", "water_splash", "water_bubble"
+    };
+    private static final ResourceLocation[][] PARTICLE_FRAMES = new ResourceLocation[PARTICLE_NAMES.length][];
+    private static boolean particlesAttempted = false;
     private static ResourceLocation powerMeterLeft = null;
     private static ResourceLocation powerMeterRight = null;
     private static final ResourceLocation[] POWER_METER_SEGS = new ResourceLocation[8];
@@ -438,6 +443,57 @@ public final class Sm64RomTextureLoader {
         return id;
     }
 
+    private static void ensureParticlesLoaded() {
+        if (particlesAttempted) {
+            return;
+        }
+        particlesAttempted = true;
+        ensureRomLoaded();
+        JsonObject root = getManifest();
+        if (romBytes == null || root == null || !root.has("particles")) {
+            return;
+        }
+        JsonObject parts = root.getAsJsonObject("particles");
+        for (int t = 0; t < PARTICLE_NAMES.length; t++) {
+            String key = PARTICLE_NAMES[t];
+            if (!parts.has(key) || !parts.get(key).isJsonArray()) {
+                continue;
+            }
+            JsonArray arr = parts.getAsJsonArray(key);
+            ResourceLocation[] frames = new ResourceLocation[arr.size()];
+            for (int f = 0; f < arr.size(); f++) {
+                NativeImage img = decodeFromManifestEntry(arr.get(f).getAsJsonObject());
+                if (img != null) {
+                    DynamicTexture dyn = new WrappedDynamicTexture(img, GL12.GL_CLAMP_TO_EDGE, GL12.GL_CLAMP_TO_EDGE, true);
+                    ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Mario64Mod.MOD_ID, "sm64_rom_ptcl_" + key + "_" + f);
+                    Minecraft.getInstance().getTextureManager().register(id, dyn);
+                    frames[f] = id;
+                }
+            }
+            PARTICLE_FRAMES[t] = frames;
+        }
+    }
+
+    public static int getParticleFrameCount(int particleType) {
+        ensureParticlesLoaded();
+        if (particleType < 0 || particleType >= PARTICLE_FRAMES.length || PARTICLE_FRAMES[particleType] == null) {
+            return 1;
+        }
+        return Math.max(1, PARTICLE_FRAMES[particleType].length);
+    }
+
+    public static ResourceLocation getParticleFrame(int particleType, int frameIndex) {
+        ensureParticlesLoaded();
+        if (particleType < 0 || particleType >= PARTICLE_FRAMES.length) {
+            return null;
+        }
+        ResourceLocation[] frames = PARTICLE_FRAMES[particleType];
+        if (frames == null || frames.length == 0) {
+            return null;
+        }
+        return frames[Math.floorMod(frameIndex, frames.length)];
+    }
+
     /** Returns an authentic 1996 8x16 IA4 US dialog/menu font glyph (0-9, A-Z, a-z, punctuation, star_filled, star_hollow). */
     public static ResourceLocation getMenuFontGlyph(String key) {
         if (MENU_FONT_CACHE.containsKey(key)) {
@@ -453,7 +509,10 @@ public final class Sm64RomTextureLoader {
             MENU_FONT_CACHE.put(key, null);
             return null;
         }
-        NativeImage img = decodeFromManifestEntry(mf.getAsJsonObject(key));
+        // Always enforce exact N64 8x16 IA4 glyph dimensions (64 bytes)!
+        JsonObject entry = mf.getAsJsonObject(key);
+        byte[] src = (entry.get("mio0_off").getAsInt() >= 0) ? decompressMio0(entry.get("mio0_off").getAsInt()) : romBytes;
+        NativeImage img = (src != null) ? decodeN64Pixels(src, entry.get("inner_off").getAsInt(), 8, 16, entry.get("fmt_id").getAsInt()) : null;
         if (img == null) {
             MENU_FONT_CACHE.put(key, null);
             return null;

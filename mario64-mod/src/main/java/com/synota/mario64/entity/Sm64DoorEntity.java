@@ -6,8 +6,8 @@ import com.synota.mario64.dimension.Sm64SavedData;
 import com.synota.mario64.dimension.Sm64Warper;
 import com.synota.mario64.network.Sm64DoorPacket;
 import com.synota.mario64.network.Sm64Network;
+import com.synota.mario64.network.Sm64ParticlePacket;
 import com.synota.mario64.network.Sm64TransitionPacket;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -63,6 +63,8 @@ public class Sm64DoorEntity extends Entity {
     private int cooldownTicks = 0;
     private boolean closingOnlyMode = false; // True during destination room Door Closing arrival cutscene!
     private final java.util.Map<UUID, Vec3> lastPlayerPos = new java.util.HashMap<>();
+    private final java.util.Map<UUID, Long> ignorePlayerUntilMs = new java.util.HashMap<>();
+    private final java.util.Set<UUID> mustLeaveDoorRadius = new java.util.HashSet<>();
 
     public float prevOpenProgress = 0.0f;
 
@@ -182,7 +184,7 @@ public class Sm64DoorEntity extends Entity {
             if (twin != null) {
                 data.unlockDoor(twin.getUnlockKey());
             }
-            sl.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, getDoorCenter().x, getY() + 1.4, getDoorCenter().z, 36, 0.7, 0.9, 0.7, 0.16);
+            Sm64ParticlePacket.send(sl, Sm64ParticlePacket.SPARKLE, getDoorCenter().x, getY() + 1.4, getDoorCenter().z, 18, 0.9f, 1.0f, 0xFFE866);
             beginDoorSequence(sl, player, true);
             return;
         }
@@ -261,13 +263,17 @@ public class Sm64DoorEntity extends Entity {
         double dot = (stepOutPos.x - center.x) * nx + (stepOutPos.z - center.z) * nz;
         int walkDir = (dot >= 0.0) ? 1 : -1;
 
+        long ignoreUntil = System.currentTimeMillis() + 3800L;
         this.closingOnlyMode = true;
         this.entityData.set(DATA_SWING_SIGN, -walkDir);
         this.entityData.set(DATA_OPEN_PROGRESS, 1.0f);
         this.openTimer = 1;
         this.totalAnimTicks = 32;
         this.pendingWarpTick = -1;
-        this.cooldownTicks = 40;
+        this.cooldownTicks = 45;
+        this.ignorePlayerUntilMs.put(player.getUUID(), ignoreUntil);
+        this.mustLeaveDoorRadius.add(player.getUUID());
+        this.lastPlayerPos.put(player.getUUID(), stepOutPos);
 
         Sm64DoorEntity twin = findPairedTwin(sl);
         if (twin != null) {
@@ -277,7 +283,10 @@ public class Sm64DoorEntity extends Entity {
             twin.openTimer = 1;
             twin.totalAnimTicks = 32;
             twin.pendingWarpTick = -1;
-            twin.cooldownTicks = 40;
+            twin.cooldownTicks = 45;
+            twin.ignorePlayerUntilMs.put(player.getUUID(), ignoreUntil);
+            twin.mustLeaveDoorRadius.add(player.getUUID());
+            twin.lastPlayerPos.put(player.getUUID(), stepOutPos);
         }
 
         Vec3 doorMid = (twin != null) ? center.add(twin.getDoorCenter()).scale(0.5) : center;
@@ -353,23 +362,42 @@ public class Sm64DoorEntity extends Entity {
                     pendingWarpTick = -1;
                 }
             } else if (cooldownTicks == 0 && this.tickCount % 2 == 0) {
-                // Authentic 1996 SM64: walking right up against ANY door (0-star, wooden, star, or front double door) opens it!
-                // Uses real player position delta (NOT deltaMovement, which is 0 under Retro64!) so interior doors ALWAYS work!
+                // Authentic 1996 SM64: ONLY open when actively walking TOWARD the door (never while standing still or walking away!),
+                // AND respect arrival immunity so Courtyard <-> Lobby doors NEVER trap players in a bounce-back loop!
                 Vec3 center = getDoorCenter();
+                long nowMs = System.currentTimeMillis();
                 for (ServerPlayer sp : sl.players()) {
                     if (sp.isSpectator() || sp.isPassenger()) continue;
+                    UUID uid = sp.getUUID();
                     Vec3 curPos = sp.position();
-                    Vec3 prevPos = lastPlayerPos.put(sp.getUUID(), curPos);
+                    Vec3 prevPos = lastPlayerPos.put(uid, curPos);
                     double dx = curPos.x - center.x;
                     double dz = curPos.z - center.z;
+                    double distSq = dx * dx + dz * dz;
+
+                    if (mustLeaveDoorRadius.contains(uid)) {
+                        if (distSq > 2.35 * 2.35) {
+                            mustLeaveDoorRadius.remove(uid);
+                        } else {
+                            continue;
+                        }
+                    }
+                    if (nowMs < ignorePlayerUntilMs.getOrDefault(uid, 0L)) {
+                        continue;
+                    }
+
                     double dy = Math.abs(curPos.y - this.getY());
-                    if (dy < 1.9 && (dx * dx + dz * dz) < 1.62 * 1.62) {
-                        boolean movedIntoDoor = (prevPos == null)
-                                || (curPos.distanceToSqr(prevPos) > 0.0004)
-                                || ((dx * dx + dz * dz) < 1.25 * 1.25);
-                        if (movedIntoDoor) {
-                            tryOpenForPlayer(sp, false);
-                            break;
+                    if (dy < 1.9 && distSq < 1.55 * 1.55 && prevPos != null) {
+                        double mx = curPos.x - prevPos.x;
+                        double mz = curPos.z - prevPos.z;
+                        double moveSq = mx * mx + mz * mz;
+                        if (moveSq > 0.0009 && distSq > 1e-4) {
+                            // Require motion vector pointing meaningfully TOWARD the door leaf!
+                            double towardDot = mx * (-dx) + mz * (-dz);
+                            if (towardDot > 0.30 * Math.sqrt(moveSq * distSq)) {
+                                tryOpenForPlayer(sp, false);
+                                break;
+                            }
                         }
                     }
                 }

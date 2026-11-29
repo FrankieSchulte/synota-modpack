@@ -40,6 +40,7 @@ public record Sm64ActSelectPacket(byte action, int actIndex, String courseId) {
     public static final byte C2S_EXIT_COURSE_PAUSE = 13;
     public static final byte C2S_UNLOCK_COURSE_CANNONS = 14;
     public static final byte C2S_TOAD_TALK = 15;
+    public static final byte C2S_CANCEL_STAR_SELECT = 16;
 
     public Sm64ActSelectPacket(byte action, int actIndex) {
         this(action, actIndex, "bob");
@@ -114,6 +115,10 @@ public record Sm64ActSelectPacket(byte action, int actIndex, String courseId) {
                                             .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
                             );
                         }
+                    }
+                } else if (msg.action == C2S_CANCEL_STAR_SELECT) {
+                    if (Sm64Dimension.isMushroomKingdom(sl)) {
+                        Sm64Warper.stepAwayFromPainting(player, msg.courseId());
                     }
                 }
             });

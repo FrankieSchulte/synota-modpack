@@ -187,7 +187,17 @@ public final class Sm64MarioRendererFix {
             if (!player.isLocalPlayer()) {
                 remoteTickAllMethod.invoke(null);
             } else if (!isInventoryPreview) {
-                clientMCharTickMethod.invoke(null);
+                // Sync moving platforms & seesaws at exact sub-frame partialTick BEFORE libsm64 ticks Mario!
+                Sm64DynamicCollision.syncMovingPlatformsForFrame(player.level(), player, event.getPartialTick());
+                if (Retro64Bridge.isClimbingTree()) {
+                    Object mCharClimb = resolveMChar(player);
+                    Retro64Bridge.lockTreeClimbFrame(mCharClimb, player);
+                } else {
+                    clientMCharTickMethod.invoke(null);
+                    if (Sm64CutsceneController.isDoorCutsceneActive()) {
+                        Retro64Bridge.setMarioFaceAngle(Sm64CutsceneController.getActiveDoorFaceRad());
+                    }
+                }
             }
 
             Object mChar = resolveMChar(player);

@@ -5,11 +5,11 @@ import com.synota.mario64.dimension.Sm64SavedData;
 import com.synota.mario64.dimension.Sm64Stars;
 import com.synota.mario64.dimension.Sm64Warper;
 import com.synota.mario64.network.Sm64Network;
+import com.synota.mario64.network.Sm64ParticlePacket;
 import com.synota.mario64.network.StarCollectedPacket;
 import com.synota.mario64.registry.ModItems;
 import com.synota.mario64.registry.ModSounds;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
@@ -74,13 +74,14 @@ public class PowerStarEntity extends Entity {
     public void tick() {
         super.tick();
         if (this.level().isClientSide) {
-            if (this.tickCount % 5 == 0) {
-                this.level().addParticle(
-                        ParticleTypes.END_ROD,
-                        this.getX() + (this.random.nextDouble() - 0.5) * 0.9,
-                        this.getY() + 0.55 + (this.random.nextDouble() - 0.5) * 0.7,
-                        this.getZ() + (this.random.nextDouble() - 0.5) * 0.9,
-                        0.0, 0.03, 0.0
+            if (this.tickCount % 6 == 0) {
+                final double sx = this.getX();
+                final double sy = this.getY() + 0.55;
+                final double sz = this.getZ();
+                net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(
+                        net.minecraftforge.api.distmarker.Dist.CLIENT,
+                        () -> () -> com.synota.mario64.client.sm64.Sm64ParticleManager.spawnBurst(
+                                Sm64ParticlePacket.SPARKLE, sx, sy, sz, 1, 0.45f, 0.85f, 0xFFE866)
                 );
             }
             return;
@@ -121,18 +122,9 @@ public class PowerStarEntity extends Entity {
             data.addCoins(player.getUUID(), 5);
         }
 
-        // Play celebratory fanfare & golden sparkle eruption
+        // Play celebratory fanfare & authentic 1996 SM64 golden sparkle eruption
         level.playSound(null, this.blockPosition(), ModSounds.STAR_FANFARE.get(), SoundSource.PLAYERS, 1.0f, 1.0f);
-        level.sendParticles(
-                ParticleTypes.TOTEM_OF_UNDYING,
-                this.getX(), this.getY() + 0.6, this.getZ(),
-                48, 0.7, 0.7, 0.7, 0.22
-        );
-        level.sendParticles(
-                ParticleTypes.END_ROD,
-                this.getX(), this.getY() + 0.6, this.getZ(),
-                26, 0.6, 0.6, 0.6, 0.12
-        );
+        Sm64ParticlePacket.send(level, Sm64ParticlePacket.SPARKLE, this.getX(), this.getY() + 0.6, this.getZ(), 18, 0.95f, 1.2f, 0xFFE866);
 
         // Trigger authentic Star Dance + Banner for collector AND broadcast server-wide shared Star count!
         boolean exitsCourse = Sm64Stars.byId(starId).map(s -> s.exitsCourse).orElse(true);

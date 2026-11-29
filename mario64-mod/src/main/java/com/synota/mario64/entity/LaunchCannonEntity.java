@@ -4,10 +4,10 @@ import com.synota.mario64.client.sm64.Sm64DynamicCollision;
 import com.synota.mario64.dimension.Sm64SavedData;
 import com.synota.mario64.dimension.Sm64StageRegistry;
 import com.synota.mario64.network.Sm64Network;
+import com.synota.mario64.network.Sm64ParticlePacket;
 import com.synota.mario64.network.Sm64TransitionPacket;
 import com.synota.mario64.registry.ModSounds;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
@@ -129,9 +129,11 @@ public class LaunchCannonEntity extends Entity {
 
         if (this.level() instanceof ServerLevel sl) {
             sl.playSound(null, this.blockPosition(), ModSounds.CANNON_FIRE.get(), SoundSource.BLOCKS, 1.3f, 1.0f);
-            sl.sendParticles(ParticleTypes.EXPLOSION, getX() + look.x, getY() + 1.5, getZ() + look.z, 3, 0.3, 0.3, 0.3, 0.02);
-            sl.sendParticles(ParticleTypes.LARGE_SMOKE, getX() + look.x, getY() + 1.5, getZ() + look.z, 24, 0.45, 0.45, 0.45, 0.14);
-            sl.sendParticles(ParticleTypes.FLAME, getX() + look.x, getY() + 1.5, getZ() + look.z, 14, 0.3, 0.3, 0.3, 0.10);
+            double mx = getX() + look.x;
+            double my = getY() + 1.4;
+            double mz = getZ() + look.z;
+            Sm64ParticlePacket.send(sl, Sm64ParticlePacket.EXPLOSION, mx, my, mz, 10, 0.9f, 1.35f);
+            Sm64ParticlePacket.send(sl, Sm64ParticlePacket.FLAME, mx, my, mz, 6, 0.55f, 1.05f);
         }
         player.displayClientMessage(Component.literal("★ BLAST OFF! ★").withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD), true);
     }

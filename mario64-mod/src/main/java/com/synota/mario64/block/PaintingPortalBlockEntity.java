@@ -5,12 +5,12 @@ import com.synota.mario64.dimension.Sm64Warper;
 import com.synota.mario64.network.PaintingSplashPacket;
 import com.synota.mario64.network.Sm64ActSelectPacket;
 import com.synota.mario64.network.Sm64Network;
+import com.synota.mario64.network.Sm64ParticlePacket;
 import com.synota.mario64.network.Sm64TransitionPacket;
 import com.synota.mario64.registry.ModBlocks;
 import com.synota.mario64.registry.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -180,7 +180,8 @@ public class PaintingPortalBlockEntity extends BlockEntity {
         }
         Direction facing = state.getValue(PaintingPortalBlock.FACING);
         float half = be.getCanvasHalfSize();
-        AABB canvasBox = computePortalAABB(pos, facing, half, be.isBobombCourse() ? 1.15 : 0.72);
+        // Tight canvas entry depth (0.85 blocks) so walking near the wall ONLY wobbles without triggering entry!
+        AABB canvasBox = computePortalAABB(pos, facing, half, be.isBobombCourse() ? 0.85 : 0.72);
         double senseRadius = be.isBobombCourse() ? 5.2 : 3.8;
         AABB senseBox = computePortalAABB(pos, facing, half + 1.4f, senseRadius);
 
@@ -226,8 +227,17 @@ public class PaintingPortalBlockEntity extends BlockEntity {
         List<ServerPlayer> jumpers = serverLevel.getEntitiesOfClass(ServerPlayer.class, canvasBox);
         long nowTick = serverLevel.getGameTime();
         for (ServerPlayer player : jumpers) {
-            if (!Sm64Warper.canWarpNow(player)) {
+            if (player.isSpectator() || !Sm64Warper.canWarpNow(player)) {
                 continue;
+            }
+            String targetCourse = be.getCourseId();
+            if (!"courtyard".equals(targetCourse)) {
+                // Authentic 1996 SM64: Mario MUST jump into a course painting (walking near the wall only ripples it!)
+                double minJumpY = (pos.getY() + 0.5) - half + 0.20;
+                boolean jumpedIn = !player.onGround() || player.getY() >= minJumpY;
+                if (!jumpedIn) {
+                    continue;
+                }
             }
             Vec3 center = player.position().add(0, player.getBbHeight() * 0.5, 0);
             float[] uv = projectToCanvasUV(pos, facing, half, center);
@@ -238,28 +248,16 @@ public class PaintingPortalBlockEntity extends BlockEntity {
                 Sm64Network.sendAround(serverLevel, pos, 48.0, new PaintingSplashPacket(pos, uv[0], uv[1], 1.35f));
 
                 Vec3 out = Vec3.atLowerCornerOf(facing.getNormal()).scale(0.35);
-                serverLevel.sendParticles(
-                        ParticleTypes.SPLASH,
-                        center.x + out.x, center.y, center.z + out.z,
-                        42, 0.85, 0.85, 0.85, 0.25
-                );
-                serverLevel.sendParticles(
-                        ParticleTypes.BUBBLE_POP,
-                        center.x + out.x, center.y, center.z + out.z,
-                        20, 0.7, 0.7, 0.7, 0.12
-                );
-                serverLevel.sendParticles(
-                        ParticleTypes.END_ROD,
-                        center.x + out.x, center.y, center.z + out.z,
-                        18, 0.65, 0.65, 0.65, 0.08
-                );
+                Sm64ParticlePacket.send(serverLevel, Sm64ParticlePacket.WATER_SPLASH,
+                        center.x + out.x, center.y, center.z + out.z, 8, 0.9f, 1.15f);
+                Sm64ParticlePacket.send(serverLevel, Sm64ParticlePacket.SPARKLE,
+                        center.x + out.x, center.y, center.z + out.z, 8, 0.95f, 0.95f, 0xFFF2A6);
                 serverLevel.playSound(null, pos, ModSounds.PAINTING_SPLASH.get(), SoundSource.BLOCKS, 1.0f, 1.0f);
             }
 
-            String targetCourse = be.getCourseId();
             if (!"courtyard".equals(targetCourse)) {
-                // Authentic 1996 SM64: jumping into any Course Painting opens that Course's Star Select Screen!
-                Sm64Warper.markWarpCooldown(player);
+                // Authentic 1996 SM64: jumping into any Course Painting plays splash dive-in -> Star Select Screen!
+                Sm64Warper.markExtendedWarpCooldown(player, 2200L);
                 Sm64Warper.syncHudToPlayer(player, serverLevel);
                 Sm64Network.sendToPlayer(player, new Sm64ActSelectPacket(Sm64ActSelectPacket.S2C_OPEN_STAR_SELECT, 0, targetCourse));
             } else {

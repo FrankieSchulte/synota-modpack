@@ -7,11 +7,11 @@ import com.synota.mario64.dimension.Sm64SavedData;
 import com.synota.mario64.dimension.Sm64Stars;
 import com.synota.mario64.network.Sm64ActSelectPacket;
 import com.synota.mario64.network.Sm64Network;
+import com.synota.mario64.network.Sm64ParticlePacket;
 import com.synota.mario64.registry.ModEntities;
 import com.synota.mario64.registry.ModSounds;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -126,7 +126,7 @@ public class ChainChompEntity extends PathfinderMob {
         Vec3 postPos = getWoodenPostPos();
         BlockPos base = BlockPos.containing(postPos);
         level.playSound(null, base, ModSounds.GROUND_POUND_THUD.get(), SoundSource.BLOCKS, 1.1f, 0.85f + hits * 0.12f);
-        level.sendParticles(ParticleTypes.CRIT, postPos.x, postPos.y + 1.0, postPos.z, 22, 0.45, 0.35, 0.45, 0.14);
+        Sm64ParticlePacket.send(level, Sm64ParticlePacket.STOMP_SMOKE, postPos.x, postPos.y + 0.4, postPos.z, 8, 1.0f, 1.0f);
 
         if (hits < 3) {
             player.displayClientMessage(
@@ -226,7 +226,7 @@ public class ChainChompEntity extends PathfinderMob {
                 }
                 if (freedTicks > 84) {
                     if (this.level() instanceof ServerLevel sl) {
-                        sl.sendParticles(ParticleTypes.CLOUD, getX(), getY() + 1.0, getZ(), 24, 0.8, 0.8, 0.8, 0.08);
+                        Sm64ParticlePacket.send(sl, Sm64ParticlePacket.WALK_SMOKE, getX(), getY() + 1.0, getZ(), 10, 1.1f, 1.4f);
                     }
                     this.discard();
                 }

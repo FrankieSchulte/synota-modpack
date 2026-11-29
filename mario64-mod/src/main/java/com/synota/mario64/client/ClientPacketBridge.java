@@ -3,7 +3,7 @@ package com.synota.mario64.client;
 import com.synota.mario64.block.PaintingPortalBlockEntity;
 import com.synota.mario64.client.sm64.Sm64CutsceneController;
 import com.synota.mario64.client.sm64.Sm64MarioRendererFix;
-import com.synota.mario64.client.sm64.Sm64StarSelectScreen;
+import com.synota.mario64.client.sm64.Sm64ParticleManager;
 import com.synota.mario64.compat.Retro64Bridge;
 import com.synota.mario64.dimension.Sm64Dimension;
 import com.synota.mario64.network.PaintingSplashPacket;
@@ -11,6 +11,7 @@ import com.synota.mario64.network.Sm64ActSelectPacket;
 import com.synota.mario64.network.Sm64AnimSyncPacket;
 import com.synota.mario64.network.Sm64DoorPacket;
 import com.synota.mario64.network.Sm64HealthPacket;
+import com.synota.mario64.network.Sm64ParticlePacket;
 import com.synota.mario64.network.Sm64TransitionPacket;
 import com.synota.mario64.network.StarCollectedPacket;
 import com.synota.mario64.network.SyncSm64HudPacket;
@@ -35,6 +36,13 @@ public final class ClientPacketBridge {
 
     public static void handleRemoteAnimSync(Sm64AnimSyncPacket msg) {
         Sm64MarioRendererFix.setRemoteAnimOverride(msg.playerEntityId(), msg.animId(), msg.animFrame(), msg.animYaw());
+    }
+
+    public static void handleParticle(Sm64ParticlePacket msg) {
+        Sm64ParticleManager.spawnBurst(
+                msg.type(), msg.x(), msg.y(), msg.z(),
+                msg.count(), msg.spread(), msg.scale(), msg.tintRgb()
+        );
     }
 
     public static void handleTransition(Sm64TransitionPacket msg) {
@@ -105,9 +113,8 @@ public final class ClientPacketBridge {
     public static void handleActSelect(Sm64ActSelectPacket msg) {
         Minecraft mc = Minecraft.getInstance();
         if (msg.action() == Sm64ActSelectPacket.S2C_OPEN_STAR_SELECT) {
-            ClientSm64State.triggerTransition(Sm64TransitionPacket.PAINTING_SPLASH, "");
-            Retro64Bridge.playRomSound("SOUND_MENU_ENTER_HOLE");
-            mc.setScreen(new Sm64StarSelectScreen(msg.courseId()));
+            // Play the authentic 1996 SM64 24-tick painting dive-in splash & white fade BEFORE opening Star Select!
+            Sm64CutsceneController.startPaintingEnterCutscene(msg.courseId());
         } else if (msg.action() == Sm64ActSelectPacket.S2C_PLAY_INTRO_CUTSCENE) {
             Sm64CutsceneController.startOpeningIntro(false);
         } else if (msg.action() == Sm64ActSelectPacket.S2C_PLAY_PAINTING_EXIT) {

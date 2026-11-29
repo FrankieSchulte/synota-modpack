@@ -1,5 +1,7 @@
 package com.synota.mario64.item;
 
+import com.synota.mario64.dimension.Sm64Dimension;
+import com.synota.mario64.network.Sm64ParticlePacket;
 import com.synota.mario64.registry.ModSounds;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
@@ -36,11 +38,16 @@ public class PowerStarTrophyItem extends Item {
         ItemStack stack = player.getItemInHand(hand);
         if (!level.isClientSide && level instanceof ServerLevel serverLevel) {
             level.playSound(null, player.blockPosition(), ModSounds.STAR_SPAWN.get(), SoundSource.PLAYERS, 0.7f, 1.15f);
-            serverLevel.sendParticles(
-                    ParticleTypes.END_ROD,
-                    player.getX(), player.getY() + 1.4, player.getZ(),
-                    16, 0.45, 0.45, 0.45, 0.08
-            );
+            if (Sm64Dimension.isMushroomKingdom(serverLevel)) {
+                Sm64ParticlePacket.send(serverLevel, Sm64ParticlePacket.SPARKLE,
+                        player.getX(), player.getY() + 1.4, player.getZ(), 10, 0.55f, 1.0f, 0xFFE866);
+            } else {
+                serverLevel.sendParticles(
+                        ParticleTypes.END_ROD,
+                        player.getX(), player.getY() + 1.4, player.getZ(),
+                        16, 0.45, 0.45, 0.45, 0.08
+                );
+            }
             player.getCooldowns().addCooldown(this, 30);
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);

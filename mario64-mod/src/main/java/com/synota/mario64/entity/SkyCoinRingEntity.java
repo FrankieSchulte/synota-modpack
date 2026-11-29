@@ -7,9 +7,9 @@ import com.synota.mario64.dimension.Sm64StructurePlacer;
 import com.synota.mario64.dimension.Sm64Warper;
 import com.synota.mario64.network.Sm64HealthPacket;
 import com.synota.mario64.network.Sm64Network;
+import com.synota.mario64.network.Sm64ParticlePacket;
 import com.synota.mario64.registry.ModSounds;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
@@ -88,7 +88,7 @@ public class SkyCoinRingEntity extends Entity {
         int ringCount = data.collectSkyRing("bob", getRingIndex());
         Sm64Network.sendToPlayer(collector, new Sm64HealthPacket(
                 2, this.getX(), this.getY(), this.getZ(), Sm64HealthPacket.SOUND_COIN_RED));
-        sl.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, this.getX(), this.getY(), this.getZ(), 24, 1.4, 1.4, 1.4, 0.16);
+        Sm64ParticlePacket.send(sl, Sm64ParticlePacket.SPARKLE, this.getX(), this.getY(), this.getZ(), 14, 1.5f, 1.15f, 0xFFE866);
         Sm64Warper.syncHudToPlayer(collector, sl);
 
         collector.displayClientMessage(

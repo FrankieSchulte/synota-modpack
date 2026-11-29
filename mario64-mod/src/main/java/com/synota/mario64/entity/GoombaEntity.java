@@ -1,15 +1,17 @@
 package com.synota.mario64.entity;
 
 import com.synota.mario64.dimension.Sm64ServerCollision;
+import com.synota.mario64.movement.Sm64MovementPhysics;
+import com.synota.mario64.network.Sm64ParticlePacket;
 import com.synota.mario64.registry.ModEntities;
 import com.synota.mario64.registry.ModSounds;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -89,19 +91,36 @@ public class GoombaEntity extends Monster {
             }
         }
 
-        // Check for classic Mario head-stomp!
+        // Check for classic Mario head-stomp or descending Ground Pound (NEVER damages Mario!)
         if (!this.level().isClientSide) {
-            for (Player player : this.level().getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(0.28, 0.35, 0.28))) {
+            for (Player player : this.level().getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(0.42, 0.50, 0.42))) {
                 if (player.isSpectator() || !player.isAlive()) {
                     continue;
                 }
-                boolean fallingOntoHead = player.getDeltaMovement().y < -0.06 && player.getY() >= this.getY() + 0.32;
-                if (fallingOntoHead) {
-                    squashBy(player, true);
+                boolean groundPounding = Sm64MovementPhysics.isPlayerGroundPounding(player);
+                boolean fallingOntoHead = player.getDeltaMovement().y < -0.05 && player.getY() >= this.getY() + 0.22;
+                if (groundPounding || fallingOntoHead) {
+                    squashBy(player, !groundPounding);
                     break;
                 }
             }
         }
+    }
+
+    @Override
+    public boolean doHurtTarget(Entity target) {
+        if (isSquashed()) {
+            return false;
+        }
+        // Protect ground-pounding or descending Mario from EVER taking contact damage when crushing a Goomba!
+        if (target instanceof Player p) {
+            boolean gp = Sm64MovementPhysics.isPlayerGroundPounding(p);
+            if (gp || p.getDeltaMovement().y < -0.04 || p.getY() >= this.getY() + 0.18) {
+                squashBy(p, !gp);
+                return false;
+            }
+        }
+        return super.doHurtTarget(target);
     }
 
     public void squashBy(Player player, boolean bouncePlayer) {
@@ -113,7 +132,7 @@ public class GoombaEntity extends Monster {
         this.setTarget(null);
         this.level().playSound(null, this.blockPosition(), ModSounds.GOOMBA_STOMP.get(), SoundSource.HOSTILE, 0.9f, 1.05f);
         if (this.level() instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(ParticleTypes.CLOUD, getX(), getY() + 0.3, getZ(), 8, 0.3, 0.1, 0.3, 0.04);
+            Sm64ParticlePacket.send(serverLevel, Sm64ParticlePacket.WALK_SMOKE, getX(), getY() + 0.25, getZ(), 6, 0.45f, 0.9f);
         }
         if (bouncePlayer && player != null) {
             Vec3 m = player.getDeltaMovement();

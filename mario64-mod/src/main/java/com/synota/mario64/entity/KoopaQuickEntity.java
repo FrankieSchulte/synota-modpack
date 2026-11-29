@@ -3,10 +3,10 @@ package com.synota.mario64.entity;
 import com.synota.mario64.dimension.Sm64Dimension;
 import com.synota.mario64.dimension.Sm64SavedData;
 import com.synota.mario64.dimension.Sm64Stars;
+import com.synota.mario64.network.Sm64ParticlePacket;
 import com.synota.mario64.registry.ModEntities;
 import com.synota.mario64.registry.ModSounds;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -211,7 +211,7 @@ public class KoopaQuickEntity extends PathfinderMob {
                         faceToward(target);
                     }
                     if (this.tickCount % 6 == 0) {
-                        sl.sendParticles(ParticleTypes.CLOUD, getX(), getY() + 0.1, getZ(), 2, 0.2, 0.05, 0.2, 0.01);
+                        Sm64ParticlePacket.send(sl, Sm64ParticlePacket.WALK_SMOKE, getX(), getY() + 0.1, getZ(), 2, 0.35f, 0.7f);
                     }
                 } else {
                     // Reached Summit Flag!
@@ -232,7 +232,7 @@ public class KoopaQuickEntity extends PathfinderMob {
                                 star.moveTo(spPos.x, spPos.y, spPos.z, 0.0f, 0.0f);
                                 sl.addFreshEntity(star);
                                 sl.playSound(null, star.blockPosition(), ModSounds.STAR_SPAWN.get(), SoundSource.MASTER, 1.25f, 1.0f);
-                                sl.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, spPos.x, spPos.y + 0.5, spPos.z, 40, 0.6, 0.6, 0.6, 0.16);
+                                Sm64ParticlePacket.send(sl, Sm64ParticlePacket.SPARKLE, spPos.x, spPos.y + 0.5, spPos.z, 14, 0.85f, 1.15f, 0xFFE866);
                             }
                         }
                     } else {

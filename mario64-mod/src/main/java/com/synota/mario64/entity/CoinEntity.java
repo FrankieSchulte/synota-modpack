@@ -6,10 +6,10 @@ import com.synota.mario64.dimension.Sm64Stars;
 import com.synota.mario64.dimension.Sm64Warper;
 import com.synota.mario64.network.Sm64HealthPacket;
 import com.synota.mario64.network.Sm64Network;
+import com.synota.mario64.network.Sm64ParticlePacket;
 import com.synota.mario64.registry.ModEntities;
 import com.synota.mario64.registry.ModSounds;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
@@ -127,21 +127,15 @@ public class CoinEntity extends Entity {
         }
 
         if (this.level().isClientSide) {
-            if (isRedCoin() && this.tickCount % 8 == 0) {
-                this.level().addParticle(
-                        ParticleTypes.CRIMSON_SPORE,
-                        this.getX() + (random.nextDouble() - 0.5) * 0.5,
-                        this.getY() + 0.4,
-                        this.getZ() + (random.nextDouble() - 0.5) * 0.5,
-                        0, 0.02, 0
-                );
-            } else if (isBlueCoin() && this.tickCount % 6 == 0) {
-                this.level().addParticle(
-                        ParticleTypes.SOUL_FIRE_FLAME,
-                        this.getX() + (random.nextDouble() - 0.5) * 0.45,
-                        this.getY() + 0.45,
-                        this.getZ() + (random.nextDouble() - 0.5) * 0.45,
-                        0, 0.025, 0
+            if ((isRedCoin() && this.tickCount % 10 == 0) || (isBlueCoin() && this.tickCount % 8 == 0)) {
+                final int tint = isRedCoin() ? 0xFF5555 : 0x44CCFF;
+                final double sx = this.getX();
+                final double sy = this.getY() + 0.42;
+                final double sz = this.getZ();
+                net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(
+                        net.minecraftforge.api.distmarker.Dist.CLIENT,
+                        () -> () -> com.synota.mario64.client.sm64.Sm64ParticleManager.spawnBurst(
+                                Sm64ParticlePacket.SPARKLE, sx, sy, sz, 1, 0.25f, 0.7f, tint)
                 );
             }
             return;
@@ -172,7 +166,7 @@ public class CoinEntity extends Entity {
             // Course-shared Red Coins (fixes co-op multiplayer split softlock!)
             data.collectCourseRedCoin(courseId, idx);
             int redCount = data.getCourseRedCoinCount(courseId);
-            level.sendParticles(ParticleTypes.FLAME, getX(), getY() + 0.4, getZ(), 10, 0.25, 0.25, 0.25, 0.04);
+            Sm64ParticlePacket.send(level, Sm64ParticlePacket.SPARKLE, getX(), getY() + 0.45, getZ(), 6, 0.35f, 0.95f, 0xFF5555);
 
             player.heal(4.0f);
             Sm64Network.sendToPlayer(player, new Sm64HealthPacket(2, getX(), getY(), getZ(), Sm64HealthPacket.SOUND_COIN_RED));
@@ -199,7 +193,7 @@ public class CoinEntity extends Entity {
             }
         } else if (isBlueCoin()) {
             newCoins = data.addCoins(player.getUUID(), 5, courseId); // Blue Coins = 5 coins + 2 health wedges!
-            level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, getX(), getY() + 0.45, getZ(), 14, 0.3, 0.3, 0.3, 0.05);
+            Sm64ParticlePacket.send(level, Sm64ParticlePacket.SPARKLE, getX(), getY() + 0.45, getZ(), 7, 0.35f, 0.95f, 0x44CCFF);
             player.heal(4.0f);
             Sm64Network.sendToPlayer(player, new Sm64HealthPacket(2, getX(), getY(), getZ(), Sm64HealthPacket.SOUND_COIN_BLUE));
             player.displayClientMessage(
@@ -208,7 +202,7 @@ public class CoinEntity extends Entity {
             );
         } else {
             newCoins = data.addCoins(player.getUUID(), 1, courseId);
-            level.sendParticles(ParticleTypes.WAX_ON, getX(), getY() + 0.4, getZ(), 6, 0.2, 0.2, 0.2, 0.03);
+            Sm64ParticlePacket.send(level, Sm64ParticlePacket.SPARKLE, getX(), getY() + 0.4, getZ(), 4, 0.28f, 0.85f, 0xFFE866);
             player.heal(2.0f);
             Sm64Network.sendToPlayer(player, new Sm64HealthPacket(1, getX(), getY(), getZ(), Sm64HealthPacket.SOUND_COIN_YELLOW));
         }
@@ -224,7 +218,7 @@ public class CoinEntity extends Entity {
                 star.moveTo(player.getX(), player.getY() + 1.9, player.getZ(), 0.0f, 0.0f);
                 level.addFreshEntity(star);
                 level.playSound(null, star.blockPosition(), ModSounds.STAR_SPAWN.get(), SoundSource.MASTER, 1.25f, 1.0f);
-                level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, star.getX(), star.getY(), star.getZ(), 36, 0.5, 0.5, 0.5, 0.16);
+                Sm64ParticlePacket.send(level, Sm64ParticlePacket.SPARKLE, star.getX(), star.getY(), star.getZ(), 14, 0.75f, 1.15f, 0xFFE866);
                 player.sendSystemMessage(
                         Component.literal("★ 100 COINS! A 100-Coin Power Star appeared above you! (Grabbing it won't kick you out of the course!)")
                                 .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
@@ -245,7 +239,7 @@ public class CoinEntity extends Entity {
             star.moveTo(pos.x, pos.y, pos.z, 0.0f, 0.0f);
             level.addFreshEntity(star);
             level.playSound(null, star.blockPosition(), ModSounds.STAR_SPAWN.get(), SoundSource.MASTER, 1.2f, 1.0f);
-            level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, pos.x, pos.y + 0.5, pos.z, 40, 0.6, 0.6, 0.6, 0.16);
+            Sm64ParticlePacket.send(level, Sm64ParticlePacket.SPARKLE, pos.x, pos.y + 0.5, pos.z, 16, 0.85f, 1.2f, 0xFFE866);
         }
     }
 

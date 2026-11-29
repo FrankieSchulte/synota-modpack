@@ -47,6 +47,23 @@ public final class Sm64Warper {
         WARP_COOLDOWNS.put(player.getUUID(), System.currentTimeMillis());
     }
 
+    public static void markExtendedWarpCooldown(ServerPlayer player, long extraMs) {
+        WARP_COOLDOWNS.put(player.getUUID(), System.currentTimeMillis() + Math.max(0L, extraMs));
+    }
+
+    /** Gently steps Mario clear of a course painting when the player cancels Star Select with Esc! */
+    public static void stepAwayFromPainting(ServerPlayer player, String courseId) {
+        markExtendedWarpCooldown(player, 2200L);
+        Vec3 safePos = Sm64Dimension.LOBBY_NEAR_PAINTING;
+        float safeYaw = -90.0f; // Facing +X away from the Bob-omb painting into the room!
+        if (player.level() instanceof ServerLevel sl) {
+            player.teleportTo(sl, safePos.x, safePos.y, safePos.z, safeYaw, 0.0f);
+            Sm64Network.sendToPlayer(player, new Sm64TransitionPacket(
+                    Sm64TransitionPacket.PAINTING_SPLASH, "", true, safePos.x, safePos.y, safePos.z
+            ));
+        }
+    }
+
     private static void markWarped(ServerPlayer player) {
         markWarpCooldown(player);
     }
@@ -143,13 +160,15 @@ public final class Sm64Warper {
      * double doors wide open behind him, walking forward smoothly as they swing shut!
      */
     public static boolean warpToLobbyViaDoor(ServerPlayer player) {
-        Vec3 doorSpawn = Sm64Dimension.fromSm64(Sm64Dimension.ORIGIN_LOBBY, -1023, 15, 2135);
-        Vec3 stepOut = Sm64Dimension.fromSm64(Sm64Dimension.ORIGIN_LOBBY, -1023, 15, 1850);
+        // Place server player cleanly inside the Grand Lobby (2.9 blocks clear of exit door!) while
+        // client Door Closing cutscene glides Mario smoothly from the doorway to stepOut as doors shut!
+        Vec3 stepOut = Sm64Dimension.fromSm64(Sm64Dimension.ORIGIN_LOBBY, -1023, 15, 1790);
         boolean ok = warpToCoords(
-                player, doorSpawn, 180.0f, 0.0f,
+                player, stepOut, 180.0f, 0.0f,
                 Sm64TransitionPacket.DOOR_FADE, Sm64Dimension.Zone.LOBBY.displayName
         );
         if (ok && player.level() instanceof ServerLevel sl) {
+            markExtendedWarpCooldown(player, 2000L);
             triggerNearestDoorArrivalClose(sl, player, Sm64Dimension.LOBBY_EXIT_DOOR, stepOut, 180.0f);
         }
         return ok;
@@ -157,17 +176,17 @@ public final class Sm64Warper {
 
     /**
      * Authentic 1:1 1996 SM64 Grand Lobby -> Castle Courtyard door transition!
-     * Spawns Mario RIGHT inside Peach's Castle front double doorway (0, 803, -3085) facing +Z
-     * down the red carpet steps, walking smoothly out as both double doors swing shut behind him!
+     * Spawns Mario cleanly down the castle front red-carpet steps while the client arrival cutscene
+     * walks him smoothly out of the open double doors as both doors swing shut behind him!
      */
     public static boolean warpToCourtyardViaDoor(ServerPlayer player) {
-        Vec3 doorSpawn = Sm64Dimension.fromSm64(Sm64Dimension.ORIGIN_COURTYARD, 0, 818, -3085);
-        Vec3 stepOut = Sm64Dimension.fromSm64(Sm64Dimension.ORIGIN_COURTYARD, 0, 818, -2810);
+        Vec3 stepOut = Sm64Dimension.fromSm64(Sm64Dimension.ORIGIN_COURTYARD, 0, 818, -2760);
         boolean ok = warpToCoords(
-                player, doorSpawn, 0.0f, 0.0f,
+                player, stepOut, 0.0f, 0.0f,
                 Sm64TransitionPacket.DOOR_FADE, Sm64Dimension.Zone.COURTYARD.displayName
         );
         if (ok && player.level() instanceof ServerLevel sl) {
+            markExtendedWarpCooldown(player, 2000L);
             triggerNearestDoorArrivalClose(sl, player, Sm64Dimension.COURTYARD_FRONT_DOOR, stepOut, 0.0f);
         }
         return ok;

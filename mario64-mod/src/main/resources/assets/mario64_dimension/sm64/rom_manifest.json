@@ -1177,8 +1177,8 @@
       "png": "textures/segment2/font_graphics.05900.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 22784,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1192,8 +1192,8 @@
       "png": "textures/segment2/font_graphics.05940.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 22848,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1207,8 +1207,8 @@
       "png": "textures/segment2/font_graphics.05980.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 22912,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1222,8 +1222,8 @@
       "png": "textures/segment2/font_graphics.059C0.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 22976,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1237,8 +1237,8 @@
       "png": "textures/segment2/font_graphics.05A00.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 23040,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1252,8 +1252,8 @@
       "png": "textures/segment2/font_graphics.05A40.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 23104,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1267,8 +1267,8 @@
       "png": "textures/segment2/font_graphics.05A80.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 23168,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1282,8 +1282,8 @@
       "png": "textures/segment2/font_graphics.05AC0.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 23232,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1297,8 +1297,8 @@
       "png": "textures/segment2/font_graphics.05B00.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 23296,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1312,8 +1312,8 @@
       "png": "textures/segment2/font_graphics.05B40.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 23360,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1327,8 +1327,8 @@
       "png": "textures/segment2/font_graphics.05B80.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 23424,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1342,8 +1342,8 @@
       "png": "textures/segment2/font_graphics.05BC0.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 23488,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1357,8 +1357,8 @@
       "png": "textures/segment2/font_graphics.05C00.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 23552,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1372,8 +1372,8 @@
       "png": "textures/segment2/font_graphics.05C40.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 23616,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1387,8 +1387,8 @@
       "png": "textures/segment2/font_graphics.05C80.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 23680,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1402,8 +1402,8 @@
       "png": "textures/segment2/font_graphics.05CC0.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 23744,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1417,8 +1417,8 @@
       "png": "textures/segment2/font_graphics.05D00.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 23808,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1432,8 +1432,8 @@
       "png": "textures/segment2/font_graphics.05D40.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 23872,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1447,8 +1447,8 @@
       "png": "textures/segment2/font_graphics.05D80.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 23936,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1462,8 +1462,8 @@
       "png": "textures/segment2/font_graphics.05DC0.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 24000,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1477,8 +1477,8 @@
       "png": "textures/segment2/font_graphics.05E00.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 24064,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1492,8 +1492,8 @@
       "png": "textures/segment2/font_graphics.05E40.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 24128,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1507,8 +1507,8 @@
       "png": "textures/segment2/font_graphics.05E80.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 24192,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1522,8 +1522,8 @@
       "png": "textures/segment2/font_graphics.05EC0.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 24256,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1537,8 +1537,8 @@
       "png": "textures/segment2/font_graphics.05F00.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 24320,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1552,8 +1552,8 @@
       "png": "textures/segment2/font_graphics.05F40.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 24384,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1567,8 +1567,8 @@
       "png": "textures/segment2/font_graphics.05F80.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 24448,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1582,8 +1582,8 @@
       "png": "textures/segment2/font_graphics.05FC0.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 24512,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1597,8 +1597,8 @@
       "png": "textures/segment2/font_graphics.06000.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 24576,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1612,8 +1612,8 @@
       "png": "textures/segment2/font_graphics.06040.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 24640,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1627,8 +1627,8 @@
       "png": "textures/segment2/font_graphics.06080.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 24704,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1642,8 +1642,8 @@
       "png": "textures/segment2/font_graphics.060C0.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 24768,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1657,8 +1657,8 @@
       "png": "textures/segment2/font_graphics.06100.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 24832,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1672,8 +1672,8 @@
       "png": "textures/segment2/font_graphics.06140.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 24896,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1687,8 +1687,8 @@
       "png": "textures/segment2/font_graphics.06180.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 24960,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1702,8 +1702,8 @@
       "png": "textures/segment2/font_graphics.061C0.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 25024,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1717,8 +1717,8 @@
       "png": "textures/segment2/font_graphics.06200.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 25088,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1732,8 +1732,8 @@
       "png": "textures/segment2/font_graphics.06240.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 25152,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1747,8 +1747,8 @@
       "png": "textures/segment2/font_graphics.06280.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 25216,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1762,8 +1762,8 @@
       "png": "textures/segment2/font_graphics.062C0.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 25280,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1777,8 +1777,8 @@
       "png": "textures/segment2/font_graphics.06300.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 25344,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1792,8 +1792,8 @@
       "png": "textures/segment2/font_graphics.06340.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 25408,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1807,8 +1807,8 @@
       "png": "textures/segment2/font_graphics.06380.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 25472,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1822,8 +1822,8 @@
       "png": "textures/segment2/font_graphics.063C0.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 25536,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1837,8 +1837,8 @@
       "png": "textures/segment2/font_graphics.06400.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 25600,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1852,8 +1852,8 @@
       "png": "textures/segment2/font_graphics.06440.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 25664,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1867,8 +1867,8 @@
       "png": "textures/segment2/font_graphics.06480.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 25728,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1882,8 +1882,8 @@
       "png": "textures/segment2/font_graphics.064C0.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 25792,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1897,8 +1897,8 @@
       "png": "textures/segment2/font_graphics.06500.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 25856,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1912,8 +1912,8 @@
       "png": "textures/segment2/font_graphics.06540.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 25920,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1927,8 +1927,8 @@
       "png": "textures/segment2/font_graphics.06580.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 25984,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1942,8 +1942,8 @@
       "png": "textures/segment2/font_graphics.065C0.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 26048,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1957,8 +1957,8 @@
       "png": "textures/segment2/font_graphics.06600.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 26112,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1972,8 +1972,8 @@
       "png": "textures/segment2/font_graphics.06640.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 26176,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -1987,8 +1987,8 @@
       "png": "textures/segment2/font_graphics.06680.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 26240,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -2002,8 +2002,8 @@
       "png": "textures/segment2/font_graphics.066C0.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 26304,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -2017,8 +2017,8 @@
       "png": "textures/segment2/font_graphics.06700.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 26368,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -2032,8 +2032,8 @@
       "png": "textures/segment2/font_graphics.06740.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 26432,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -2047,8 +2047,8 @@
       "png": "textures/segment2/font_graphics.06780.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 26496,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -2062,8 +2062,8 @@
       "png": "textures/segment2/font_graphics.067C0.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 26560,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -2077,8 +2077,8 @@
       "png": "textures/segment2/font_graphics.06800.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 26624,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -2092,8 +2092,8 @@
       "png": "textures/segment2/font_graphics.06840.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 26688,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -2107,8 +2107,8 @@
       "png": "textures/segment2/font_graphics.06B80.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 27520,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -2122,8 +2122,8 @@
       "png": "textures/segment2/font_graphics.06A80.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 27264,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -2137,8 +2137,8 @@
       "png": "textures/segment2/font_graphics.06B40.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 27456,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -2152,8 +2152,8 @@
       "png": "textures/segment2/font_graphics.068C0.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 26816,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -2167,8 +2167,8 @@
       "png": "textures/segment2/font_graphics.06BC0.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 27584,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -2182,8 +2182,8 @@
       "png": "textures/segment2/font_graphics.06D80.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 28032,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -2197,8 +2197,8 @@
       "png": "textures/segment2/font_graphics.06AC0.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 27328,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -2212,8 +2212,8 @@
       "png": "textures/segment2/font_graphics.06A40.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 27200,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -2227,8 +2227,8 @@
       "png": "textures/segment2/font_graphics.06A40.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 27200,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -2242,8 +2242,8 @@
       "png": "textures/segment2/font_graphics.06980.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 27008,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -2257,8 +2257,8 @@
       "png": "textures/segment2/font_graphics.06A00.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 27136,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -2272,8 +2272,8 @@
       "png": "textures/segment2/font_graphics.06D40.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 27968,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -2287,8 +2287,8 @@
       "png": "textures/segment2/font_graphics.06C80.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 27776,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -2302,8 +2302,8 @@
       "png": "textures/segment2/font_graphics.06C00.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 27648,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -2317,8 +2317,8 @@
       "png": "textures/segment2/font_graphics.06C40.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 27712,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -2332,8 +2332,8 @@
       "png": "textures/segment2/font_graphics.06900.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 26880,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -2347,8 +2347,8 @@
       "png": "textures/segment2/font_graphics.06940.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 26944,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -2362,8 +2362,8 @@
       "png": "textures/segment2/font_graphics.06880.ia4.png",
       "mio0_off": 1083968,
       "inner_off": 26752,
-      "w": 16,
-      "h": 8,
+      "w": 8,
+      "h": 16,
       "fmt_id": 5,
       "fallback": [
         210,
@@ -2417,5 +2417,322 @@
       "h": 32,
       "fmt_id": 1
     }
-  ]
+  ],
+  "particles": {
+    "sparkle": [
+      {
+        "mio0_off": 1132368,
+        "inner_off": 160912,
+        "w": 32,
+        "h": 32,
+        "fmt_id": 0
+      },
+      {
+        "mio0_off": 1132368,
+        "inner_off": 162960,
+        "w": 32,
+        "h": 32,
+        "fmt_id": 0
+      },
+      {
+        "mio0_off": 1132368,
+        "inner_off": 165008,
+        "w": 32,
+        "h": 32,
+        "fmt_id": 0
+      },
+      {
+        "mio0_off": 1132368,
+        "inner_off": 167056,
+        "w": 32,
+        "h": 32,
+        "fmt_id": 0
+      },
+      {
+        "mio0_off": 1132368,
+        "inner_off": 169104,
+        "w": 32,
+        "h": 32,
+        "fmt_id": 0
+      },
+      {
+        "mio0_off": 1132368,
+        "inner_off": 171152,
+        "w": 32,
+        "h": 32,
+        "fmt_id": 0
+      }
+    ],
+    "walk_smoke": [
+      {
+        "mio0_off": 1132368,
+        "inner_off": 122528,
+        "w": 32,
+        "h": 32,
+        "fmt_id": 1
+      },
+      {
+        "mio0_off": 1132368,
+        "inner_off": 124576,
+        "w": 32,
+        "h": 32,
+        "fmt_id": 1
+      },
+      {
+        "mio0_off": 1132368,
+        "inner_off": 126624,
+        "w": 32,
+        "h": 32,
+        "fmt_id": 1
+      },
+      {
+        "mio0_off": 1132368,
+        "inner_off": 128672,
+        "w": 32,
+        "h": 32,
+        "fmt_id": 1
+      },
+      {
+        "mio0_off": 1132368,
+        "inner_off": 130720,
+        "w": 32,
+        "h": 32,
+        "fmt_id": 1
+      },
+      {
+        "mio0_off": 1132368,
+        "inner_off": 132768,
+        "w": 32,
+        "h": 32,
+        "fmt_id": 1
+      },
+      {
+        "mio0_off": 1132368,
+        "inner_off": 134816,
+        "w": 32,
+        "h": 32,
+        "fmt_id": 1
+      }
+    ],
+    "stomp_smoke": [
+      {
+        "mio0_off": 1132368,
+        "inner_off": 139592,
+        "w": 32,
+        "h": 32,
+        "fmt_id": 1
+      },
+      {
+        "mio0_off": 1132368,
+        "inner_off": 141640,
+        "w": 32,
+        "h": 32,
+        "fmt_id": 1
+      },
+      {
+        "mio0_off": 1132368,
+        "inner_off": 143688,
+        "w": 32,
+        "h": 32,
+        "fmt_id": 1
+      },
+      {
+        "mio0_off": 1132368,
+        "inner_off": 145736,
+        "w": 32,
+        "h": 32,
+        "fmt_id": 1
+      },
+      {
+        "mio0_off": 1132368,
+        "inner_off": 147784,
+        "w": 32,
+        "h": 32,
+        "fmt_id": 1
+      },
+      {
+        "mio0_off": 1132368,
+        "inner_off": 149832,
+        "w": 32,
+        "h": 32,
+        "fmt_id": 1
+      }
+    ],
+    "explosion": [
+      {
+        "mio0_off": 2102288,
+        "inner_off": 2568,
+        "w": 32,
+        "h": 32,
+        "fmt_id": 0
+      },
+      {
+        "mio0_off": 2102288,
+        "inner_off": 4616,
+        "w": 32,
+        "h": 32,
+        "fmt_id": 0
+      },
+      {
+        "mio0_off": 2102288,
+        "inner_off": 6664,
+        "w": 32,
+        "h": 32,
+        "fmt_id": 0
+      },
+      {
+        "mio0_off": 2102288,
+        "inner_off": 8712,
+        "w": 32,
+        "h": 32,
+        "fmt_id": 0
+      },
+      {
+        "mio0_off": 2102288,
+        "inner_off": 10760,
+        "w": 32,
+        "h": 32,
+        "fmt_id": 0
+      },
+      {
+        "mio0_off": 2102288,
+        "inner_off": 12808,
+        "w": 32,
+        "h": 32,
+        "fmt_id": 0
+      },
+      {
+        "mio0_off": 2102288,
+        "inner_off": 14856,
+        "w": 32,
+        "h": 32,
+        "fmt_id": 0
+      }
+    ],
+    "flame": [
+      {
+        "mio0_off": 2102288,
+        "inner_off": 95008,
+        "w": 32,
+        "h": 32,
+        "fmt_id": 1
+      },
+      {
+        "mio0_off": 2102288,
+        "inner_off": 97056,
+        "w": 32,
+        "h": 32,
+        "fmt_id": 1
+      },
+      {
+        "mio0_off": 2102288,
+        "inner_off": 99104,
+        "w": 32,
+        "h": 32,
+        "fmt_id": 1
+      },
+      {
+        "mio0_off": 2102288,
+        "inner_off": 101152,
+        "w": 32,
+        "h": 32,
+        "fmt_id": 1
+      },
+      {
+        "mio0_off": 2102288,
+        "inner_off": 103200,
+        "w": 32,
+        "h": 32,
+        "fmt_id": 1
+      },
+      {
+        "mio0_off": 2102288,
+        "inner_off": 105248,
+        "w": 32,
+        "h": 32,
+        "fmt_id": 1
+      },
+      {
+        "mio0_off": 2102288,
+        "inner_off": 107296,
+        "w": 32,
+        "h": 32,
+        "fmt_id": 1
+      },
+      {
+        "mio0_off": 2102288,
+        "inner_off": 109344,
+        "w": 32,
+        "h": 32,
+        "fmt_id": 1
+      }
+    ],
+    "water_splash": [
+      {
+        "mio0_off": 1132368,
+        "inner_off": 173512,
+        "w": 32,
+        "h": 64,
+        "fmt_id": 0
+      },
+      {
+        "mio0_off": 1132368,
+        "inner_off": 177608,
+        "w": 32,
+        "h": 64,
+        "fmt_id": 0
+      },
+      {
+        "mio0_off": 1132368,
+        "inner_off": 181704,
+        "w": 32,
+        "h": 64,
+        "fmt_id": 0
+      },
+      {
+        "mio0_off": 1132368,
+        "inner_off": 185800,
+        "w": 32,
+        "h": 64,
+        "fmt_id": 0
+      },
+      {
+        "mio0_off": 1132368,
+        "inner_off": 189896,
+        "w": 32,
+        "h": 64,
+        "fmt_id": 0
+      },
+      {
+        "mio0_off": 1132368,
+        "inner_off": 193992,
+        "w": 32,
+        "h": 64,
+        "fmt_id": 0
+      },
+      {
+        "mio0_off": 1132368,
+        "inner_off": 198088,
+        "w": 32,
+        "h": 64,
+        "fmt_id": 0
+      },
+      {
+        "mio0_off": 1132368,
+        "inner_off": 202184,
+        "w": 32,
+        "h": 64,
+        "fmt_id": 0
+      }
+    ],
+    "water_bubble": [
+      {
+        "mio0_off": 1264928,
+        "inner_off": 65152,
+        "w": 32,
+        "h": 32,
+        "fmt_id": 0
+      }
+    ]
+  }
 }

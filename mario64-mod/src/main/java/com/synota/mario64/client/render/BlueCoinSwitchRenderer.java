@@ -26,8 +26,9 @@ public class BlueCoinSwitchRenderer extends EntityRenderer<BlueCoinSwitchEntity>
     @Override
     public void render(BlueCoinSwitchEntity entity, float yaw, float partialTick, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
         poseStack.pushPose();
+        // Exact 1996 blue_coin.inc.c: cur_obj_scale(3.0f) — model is authored at 1/3 scale!
         float yScale = entity.isPressed() ? 0.22f : 1.0f;
-        poseStack.scale(0.85f, 0.85f * yScale, 0.85f);
+        poseStack.scale(3.0f, 3.0f * yScale, 3.0f);
         Sm64LevelMeshRenderer.renderActorMesh("blue_coin_switch", poseStack, buffer, LightTexture.FULL_BRIGHT, 1f, 1f, 1f, 1f);
         poseStack.popPose();
         super.render(entity, yaw, partialTick, poseStack, buffer, packedLight);

@@ -7,6 +7,7 @@ import com.synota.mario64.client.sm64.Sm64CutsceneController;
 import com.synota.mario64.client.sm64.Sm64DynamicCollision;
 import com.synota.mario64.client.sm64.Sm64LevelObjects;
 import com.synota.mario64.client.sm64.Sm64MarioRendererFix;
+import com.synota.mario64.client.sm64.Sm64ParticleManager;
 import com.synota.mario64.client.sm64.Sm64PauseScreen;
 import com.synota.mario64.dimension.Sm64Dimension;
 import com.synota.mario64.dimension.Sm64StageRegistry;
@@ -21,10 +22,10 @@ import com.synota.mario64.network.Sm64AnimSyncPacket;
 import com.synota.mario64.network.Sm64DoorPacket;
 import com.synota.mario64.network.Sm64MovePacket;
 import com.synota.mario64.network.Sm64Network;
+import com.synota.mario64.network.Sm64ParticlePacket;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -126,8 +127,9 @@ public final class Retro64Bridge {
     private static final short SURFACE_SHALLOW_MOVING_QUICKSAND = 0x0025;
     private static final short SURFACE_QUICKSAND = 0x0026;
     private static final short SURFACE_MOVING_QUICKSAND = 0x0027;
-    private static final short SURFACE_NOISE_SLIPPERY = 0x0029;
-    private static final short SURFACE_NOISE_VERY_SLIPPERY = 0x002A;
+    // Exact 1996 surface_terrains.h values: 0x0029 = SURFACE_NOISE_DEFAULT, 0x002A = SURFACE_NOISE_SLIPPERY!
+    private static final short SURFACE_NOISE_DEFAULT = 0x0029;
+    private static final short SURFACE_NOISE_SLIPPERY = 0x002A;
     private static final short SURFACE_HARD_SLIPPERY = 0x0035;
     private static final short SURFACE_HARD_VERY_SLIPPERY = 0x0036;
     private static final short SURFACE_HARD_NOT_SLIPPERY = 0x0037;
@@ -160,6 +162,7 @@ public final class Retro64Bridge {
     private static Method movingSurfacesLoadMethod;
     private static Method surfaceObjectDeleteMethod;
     private static Field libSurfaceObjectsField;
+    private static Field surfObjTransformField;
     private static Method mCharChangeActionIntMethod;
     private static Method mCharChangeStateMethod;
     private static Method playMusicMethod;
@@ -316,6 +319,41 @@ public final class Retro64Bridge {
         return climbingTreeWorldPos != null && climbHeight >= TREE_TOP_HEIGHT - 0.15f;
     }
 
+    /** Exact world position for locking Mario smoothly onto the tree trunk at full render framerate! */
+    public static Vec3 getTreeClimbTargetPos() {
+        if (climbingTreeWorldPos == null) {
+            return null;
+        }
+        float trunkRad = (climbHeight >= TREE_TOP_HEIGHT - 0.15f) ? 0.0f : 0.58f;
+        return new Vec3(
+                climbingTreeWorldPos.x + Mth.cos(climbAngle) * trunkRad,
+                climbingTreeWorldPos.y + climbHeight,
+                climbingTreeWorldPos.z + Mth.sin(climbAngle) * trunkRad
+        );
+    }
+
+    public static float getTreeClimbFaceRad() {
+        return (float) Math.atan2(-Mth.cos(climbAngle), -Mth.sin(climbAngle));
+    }
+
+    /** Called every render frame while climbing so libsm64 gravity/collision never pushes Mario off the trunk! */
+    public static void lockTreeClimbFrame(Object mChar, Player player) {
+        Vec3 target = getTreeClimbTargetPos();
+        if (target == null || mChar == null) {
+            return;
+        }
+        try {
+            setMarioFaceAngle(getTreeClimbFaceRad());
+            mCharTeleportVec3Method.invoke(mChar, target);
+            mCharSetVelocityMethod.invoke(mChar, new Vector3f(0.0f, 0.0f, 0.0f));
+            if (player != null) {
+                player.setPos(target.x, target.y, target.z);
+                player.setDeltaMovement(Vec3.ZERO);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
     private static void ensureInit() {
         if (initAttempted) {
             return;
@@ -353,6 +391,7 @@ public final class Retro64Bridge {
             Class<?> pointerCls = Class.forName("com.sun.jna.Pointer");
             objectTransformCtor = xformCls.getConstructor(float[].class, float[].class);
             surfaceObjectCtor = surfObjCls.getConstructor(xformCls, int.class, pointerCls);
+            surfObjTransformField = surfObjCls.getField("transform");
 
             Class<?> libSm64Cls = Class.forName("com.dylanpdx.retro64.sm64.libsm64.LibSM64");
             movingSurfacesLoadMethod = libSm64Cls.getMethod("MovingSurfacesLoad", surfObjCls);
@@ -476,14 +515,14 @@ public final class Retro64Bridge {
         }
     }
 
-    /** Zeroes movement input during cutscenes, door animations, and sign reading so Mario stays locked! */
+    /** Zeroes movement input during cutscenes, door animations, sign reading, and tree climbing! */
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onMovementInputUpdate(MovementInputUpdateEvent event) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || !Sm64Dimension.isMushroomKingdom(mc.level)) {
             return;
         }
-        if (Sm64CutsceneController.isInputLocked() || Sm64CutsceneController.isDialogOpen()) {
+        if (Sm64CutsceneController.isInputLocked() || Sm64CutsceneController.isDialogOpen() || isClimbingTree()) {
             event.getInput().forwardImpulse = 0.0f;
             event.getInput().leftImpulse = 0.0f;
             event.getInput().up = false;
@@ -787,22 +826,20 @@ public final class Retro64Bridge {
         }
     }
 
-    /** Emits authentic rising underwater bubbles whenever Mario is swimming inside Peach's Castle moat! */
+    /** Emits authentic 1996 SM64 ROM underwater bubbles whenever Mario is swimming inside Peach's Castle moat! */
     private static void spawnSwimmingBubbles(Minecraft mc, LocalPlayer player, int curAction) {
         if ((curAction & ACT_GROUP_MASK) != ACT_GROUP_SUBMERGED) {
             return;
         }
-        int interval = player.getDeltaMovement().lengthSqr() > 0.008 ? 2 : 5;
+        int interval = player.getDeltaMovement().lengthSqr() > 0.008 ? 3 : 6;
         if (player.tickCount % interval != 0) {
             return;
         }
-        double bx = player.getX() + (mc.level.random.nextDouble() - 0.5) * 0.65;
-        double by = player.getY() + 0.45 + mc.level.random.nextDouble() * 0.55;
-        double bz = player.getZ() + (mc.level.random.nextDouble() - 0.5) * 0.65;
-        mc.level.addParticle(ParticleTypes.BUBBLE, bx, by, bz, 0.0, 0.08 + mc.level.random.nextDouble() * 0.05, 0.0);
-        if (mc.level.random.nextInt(4) == 0) {
-            mc.level.addParticle(ParticleTypes.BUBBLE_POP, bx, by + 0.15, bz, 0.0, 0.04, 0.0);
-        }
+        Sm64ParticleManager.spawnBurst(
+                Sm64ParticlePacket.WATER_BUBBLE,
+                player.getX(), player.getY() + 0.65, player.getZ(),
+                2, 0.45f, 0.85f, 0xE8F8FF
+        );
     }
 
     /** Enforces exact SM64 fatal health (< 256 = 0x0100 -> clean exit back to Castle with full 2176 HP!). */
@@ -844,7 +881,8 @@ public final class Retro64Bridge {
 
         try {
             if (climbingTreeWorldPos == null) {
-                if (treeRegrabCooldown > 0 || player.onGround()) {
+                boolean airborne = !player.onGround() || (cachedMarioAction & ACT_GROUP_MASK) == 0x00000080;
+                if (treeRegrabCooldown > 0 || !airborne) {
                     return;
                 }
                 Sm64LevelObjects.ZoneObjects objs = Sm64LevelObjects.getForStage(stage);
@@ -854,9 +892,9 @@ public final class Retro64Bridge {
                     double dz = player.getZ() - tw.z;
                     double hDist = Math.hypot(dx, dz);
                     double relY = player.getY() - tw.y;
-                    if (hDist < 0.78 && relY >= 0.35 && relY <= TREE_TOP_HEIGHT) {
+                    if (hDist < 0.96 && relY >= 0.25 && relY <= TREE_TOP_HEIGHT) {
                         climbingTreeWorldPos = tw;
-                        climbHeight = Mth.clamp((float) relY, 0.5f, TREE_TOP_HEIGHT);
+                        climbHeight = Mth.clamp((float) relY, 0.55f, TREE_TOP_HEIGHT);
                         climbAngle = (float) Math.atan2(dz, dx);
                         playRomSound("SOUND_ACTION_CLIMB_UP_TREE");
                         break;
@@ -927,15 +965,15 @@ public final class Retro64Bridge {
                 climbAngle += 0.11f;
             }
 
-            // Lock Mario smoothly on the trunk cylinder (or perched atop the crown when at top!)
-            float trunkRad = (climbHeight >= TREE_TOP_HEIGHT - 0.15f) ? 0.0f : 0.42f;
-            double tx = climbingTreeWorldPos.x + Mth.cos(climbAngle) * trunkRad;
-            double ty = climbingTreeWorldPos.y + climbHeight;
-            double tz = climbingTreeWorldPos.z + Mth.sin(climbAngle) * trunkRad;
-            float faceIntoTrunk = (float) Math.atan2(-Mth.cos(climbAngle), -Mth.sin(climbAngle));
-            setMarioFaceAngle(faceIntoTrunk);
-            mCharTeleportVec3Method.invoke(selfMChar, new Vec3(tx, ty, tz));
-            mCharSetVelocityMethod.invoke(selfMChar, new Vector3f(0.0f, 0.0f, 0.0f));
+            // Lock Mario smoothly on the trunk cylinder (outside trunk collision!) or perched atop the crown!
+            Vec3 target = getTreeClimbTargetPos();
+            if (target != null) {
+                setMarioFaceAngle(getTreeClimbFaceRad());
+                mCharTeleportVec3Method.invoke(selfMChar, target);
+                mCharSetVelocityMethod.invoke(selfMChar, new Vector3f(0.0f, 0.0f, 0.0f));
+                player.setPos(target.x, target.y, target.z);
+                player.setDeltaMovement(Vec3.ZERO);
+            }
         } catch (Throwable ignored) {
         }
     }
@@ -1199,8 +1237,9 @@ public final class Retro64Bridge {
             case SURFACE_BURNING -> SURFACE_BURNING;
             case SURFACE_HANGABLE -> SURFACE_HANGABLE;
             case SURFACE_SLOW -> SURFACE_SLOW;
-            case SURFACE_VERY_SLIPPERY, SURFACE_NOISE_VERY_SLIPPERY -> SURFACE_VERY_SLIPPERY;
+            case SURFACE_VERY_SLIPPERY -> SURFACE_VERY_SLIPPERY;
             case SURFACE_SLIPPERY, SURFACE_NOISE_SLIPPERY -> SURFACE_SLIPPERY;
+            case SURFACE_NOISE_DEFAULT -> SURFACE_DEFAULT;
             case SURFACE_NOT_SLIPPERY -> SURFACE_NOT_SLIPPERY;
             case SURFACE_SHALLOW_QUICKSAND, SURFACE_DEEP_QUICKSAND, SURFACE_INSTANT_QUICKSAND,
                  SURFACE_DEEP_MOVING_QUICKSAND, SURFACE_SHALLOW_MOVING_QUICKSAND,
@@ -1214,6 +1253,10 @@ public final class Retro64Bridge {
     private static void pollMarioActionInteractions(int action) {
         if (groundPoundPacketCooldown > 0) {
             groundPoundPacketCooldown--;
+        }
+        // Notify server the instant a Ground Pound starts so Goombas NEVER damage Mario while descending!
+        if (action == ACT_GROUND_POUND && prevMarioAction != ACT_GROUND_POUND) {
+            Sm64Network.sendToServer(new Sm64MovePacket(Sm64MovePacket.ACTION_GROUND_POUND_START, 0, -1, 0));
         }
         boolean landedGroundPound = (action == ACT_GROUND_POUND_LAND && prevMarioAction != ACT_GROUND_POUND_LAND)
                 || (prevMarioAction == ACT_GROUND_POUND && action != ACT_GROUND_POUND && action != ACT_GROUND_POUND_LAND);
@@ -1509,6 +1552,16 @@ public final class Retro64Bridge {
             float[] rot = new float[]{rxDeg, ryDeg, rzDeg};
             Object xform = objectTransformCtor.newInstance(pos, rot);
             surfaceObjectMoveMethod.invoke(libsm64Instance, handle, xform);
+            // Mirror Retro64's CreateCompat: keep surfaceObjects.get(handle).transform updated in lockstep!
+            if (libSurfaceObjectsField != null && surfObjTransformField != null) {
+                Object mapObj = libSurfaceObjectsField.get(null);
+                if (mapObj instanceof Map<?, ?> map) {
+                    Object surfObj = map.get(handle);
+                    if (surfObj != null) {
+                        surfObjTransformField.set(surfObj, xform);
+                    }
+                }
+            }
         } catch (Throwable ignored) {
         }
     }

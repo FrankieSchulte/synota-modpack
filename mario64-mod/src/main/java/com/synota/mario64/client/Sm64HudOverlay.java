@@ -198,14 +198,14 @@ public final class Sm64HudOverlay {
             gg.drawCenteredString(font, hint, screenW / 2, hy + 3, 0xFFFFFFFF);
         }
 
-        // Tree-top balance hint when climbing a bubbly tree!
+        // Tree-top balance hint cleanly at top-center (well clear of hotbar and chat!)
         if (Retro64Bridge.isClimbingTree()) {
             String hint = Retro64Bridge.isAtTreeTop()
                     ? "Tree Top! Press [Space] to Backflip off!"
                     : "Climbing Tree • [W/S] Climb • [A/D] Spin • [Space] Jump Off";
             int hw = font.width(hint) + 14;
             int hx = screenW / 2 - hw / 2;
-            int hy = screenH - 66;
+            int hy = 34;
             gg.fill(hx, hy, hx + hw, hy + 15, 0xA8000000);
             gg.drawCenteredString(font, hint, screenW / 2, hy + 3, 0xFFFFE14D);
         }
@@ -455,8 +455,15 @@ public final class Sm64HudOverlay {
         gg.drawCenteredString(font, total, cx, by + 38, fgAlpha | 0x00FFD84D);
     }
 
-    /** Authentic 1996 SM64 Transitions: White Painting Fade & Classic Circular/Star Iris Wipe! */
+    /** Authentic 1996 SM64 Transitions: White Painting Dive-In Fade & Classic Circular/Star Iris Wipe! */
     private static void renderTransition(ForgeGui gui, GuiGraphics gg, float partialTick, int screenW, int screenH) {
+        float paintFade = Sm64CutsceneController.getPaintingEnterFadeAlpha();
+        if (paintFade > 0.01f) {
+            int alpha = Mth.clamp((int) (paintFade * 255.0f), 0, 255) << 24;
+            // Smooth fade into warm SM64 Star Select ivory (#FBF9EE) so opening Star Select is 100% seamless!
+            gg.fill(0, 0, screenW, screenH, alpha | 0x00FBF9EE);
+            return;
+        }
         long now = System.currentTimeMillis();
         if (!ClientSm64State.isTransitionActive(now)) {
             return;

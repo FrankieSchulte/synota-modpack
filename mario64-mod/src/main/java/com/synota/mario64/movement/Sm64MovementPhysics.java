@@ -13,10 +13,10 @@ import com.synota.mario64.entity.KoopaQuickEntity;
 import com.synota.mario64.entity.LaunchCannonEntity;
 import com.synota.mario64.entity.WoodenPostEntity;
 import com.synota.mario64.network.Sm64MovePacket;
+import com.synota.mario64.network.Sm64ParticlePacket;
 import com.synota.mario64.registry.ModItems;
 import com.synota.mario64.registry.ModSounds;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -26,13 +26,28 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+
 /**
  * Shared eligibility checks and authoritative server-side effects for pure-Java SM64 movement:
  * Triple Jump, Long Jump, Backflip, Ground Pound (breaks '!' blocks, drives Chain Chomp stake,
- * squashes Goombas, bonus-stuns King Bob-omb), Wall Kick, and Launch Cannon firing.
+ * squashes Goombas cleanly with zero player damage, bonus-stuns King Bob-omb), Wall Kick, and Launch Cannon firing.
  */
 public final class Sm64MovementPhysics {
+    private static final Map<UUID, Long> GROUND_POUND_GRACE_UNTIL = new ConcurrentHashMap<>();
+
     private Sm64MovementPhysics() {}
+
+    /** True while a player is descending in or just landing a Ground Pound (protects against Goomba contact damage!). */
+    public static boolean isPlayerGroundPounding(Player player) {
+        if (player == null) {
+            return false;
+        }
+        long until = GROUND_POUND_GRACE_UNTIL.getOrDefault(player.getUUID(), 0L);
+        return System.currentTimeMillis() < until;
+    }
 
     public static boolean isSm64MovementActive(Player player) {
         if (player == null) {
@@ -68,36 +83,39 @@ public final class Sm64MovementPhysics {
         switch (msg.action()) {
             case Sm64MovePacket.ACTION_JUMP_1 -> {
                 level.playSound(null, player.blockPosition(), ModSounds.JUMP_1.get(), SoundSource.PLAYERS, 0.55f, 1.0f);
-                level.sendParticles(ParticleTypes.CLOUD, pos.x, pos.y + 0.05, pos.z, 4, 0.2, 0.05, 0.2, 0.02);
+                Sm64ParticlePacket.send(level, Sm64ParticlePacket.WALK_SMOKE, pos.x, pos.y + 0.05, pos.z, 3, 0.35f, 0.7f);
             }
             case Sm64MovePacket.ACTION_JUMP_2 -> {
                 level.playSound(null, player.blockPosition(), ModSounds.JUMP_2.get(), SoundSource.PLAYERS, 0.72f, 1.08f);
-                level.sendParticles(ParticleTypes.END_ROD, pos.x, pos.y + 0.15, pos.z, 10, 0.35, 0.1, 0.35, 0.05);
+                Sm64ParticlePacket.send(level, Sm64ParticlePacket.WALK_SMOKE, pos.x, pos.y + 0.1, pos.z, 5, 0.45f, 0.85f);
             }
             case Sm64MovePacket.ACTION_JUMP_3 -> {
                 level.playSound(null, player.blockPosition(), ModSounds.JUMP_3.get(), SoundSource.PLAYERS, 0.92f, 1.15f);
-                level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, pos.x, pos.y + 0.25, pos.z, 22, 0.45, 0.2, 0.45, 0.12);
-                level.sendParticles(ParticleTypes.END_ROD, pos.x, pos.y + 0.3, pos.z, 12, 0.4, 0.2, 0.4, 0.08);
+                Sm64ParticlePacket.send(level, Sm64ParticlePacket.WALK_SMOKE, pos.x, pos.y + 0.15, pos.z, 6, 0.55f, 1.0f);
+                Sm64ParticlePacket.send(level, Sm64ParticlePacket.SPARKLE, pos.x, pos.y + 0.35, pos.z, 6, 0.55f, 0.9f, 0xFFE866);
             }
             case Sm64MovePacket.ACTION_LONG_JUMP -> {
                 level.playSound(null, player.blockPosition(), ModSounds.LONG_JUMP.get(), SoundSource.PLAYERS, 0.85f, 1.0f);
-                level.sendParticles(ParticleTypes.CLOUD, pos.x, pos.y + 0.2, pos.z, 14, 0.35, 0.1, 0.35, 0.08);
+                Sm64ParticlePacket.send(level, Sm64ParticlePacket.WALK_SMOKE, pos.x, pos.y + 0.15, pos.z, 6, 0.5f, 0.95f);
             }
             case Sm64MovePacket.ACTION_BACKFLIP -> {
                 level.playSound(null, player.blockPosition(), ModSounds.JUMP_2.get(), SoundSource.PLAYERS, 0.80f, 1.22f);
-                level.sendParticles(ParticleTypes.END_ROD, pos.x, pos.y + 0.25, pos.z, 12, 0.35, 0.15, 0.35, 0.06);
+                Sm64ParticlePacket.send(level, Sm64ParticlePacket.WALK_SMOKE, pos.x, pos.y + 0.15, pos.z, 5, 0.45f, 0.85f);
             }
             case Sm64MovePacket.ACTION_GROUND_POUND_START -> {
+                GROUND_POUND_GRACE_UNTIL.put(player.getUUID(), System.currentTimeMillis() + 1800L);
                 level.playSound(null, player.blockPosition(), ModSounds.GROUND_POUND_SPIN.get(), SoundSource.PLAYERS, 0.8f, 1.05f);
-                level.sendParticles(ParticleTypes.END_ROD, pos.x, pos.y + 0.5, pos.z, 10, 0.4, 0.2, 0.4, 0.04);
+                Sm64ParticlePacket.send(level, Sm64ParticlePacket.SPARKLE, pos.x, pos.y + 0.45, pos.z, 4, 0.4f, 0.8f);
             }
-            case Sm64MovePacket.ACTION_GROUND_POUND_LAND -> handleGroundPoundImpact(level, player);
+            case Sm64MovePacket.ACTION_GROUND_POUND_LAND -> {
+                GROUND_POUND_GRACE_UNTIL.put(player.getUUID(), System.currentTimeMillis() + 450L);
+                handleGroundPoundImpact(level, player);
+            }
             case Sm64MovePacket.ACTION_WALL_KICK -> {
                 level.playSound(null, player.blockPosition(), ModSounds.WALL_KICK.get(), SoundSource.PLAYERS, 0.88f, 1.05f);
                 double wx = pos.x - msg.dirX() * 0.45;
                 double wz = pos.z - msg.dirZ() * 0.45;
-                level.sendParticles(ParticleTypes.CLOUD, wx, pos.y + 0.7, wz, 12, 0.25, 0.3, 0.25, 0.06);
-                level.sendParticles(ParticleTypes.CRIT, wx, pos.y + 0.7, wz, 8, 0.25, 0.25, 0.25, 0.08);
+                Sm64ParticlePacket.send(level, Sm64ParticlePacket.WALK_SMOKE, wx, pos.y + 0.65, wz, 6, 0.45f, 0.95f);
             }
             case Sm64MovePacket.ACTION_PUNCH_HIT -> handlePunchOrDiveHit(level, player);
             default -> {
@@ -143,14 +161,8 @@ public final class Sm64MovementPhysics {
         player.resetFallDistance();
         level.playSound(null, player.blockPosition(), ModSounds.GROUND_POUND_THUD.get(), SoundSource.PLAYERS, 1.0f, 1.0f);
 
-        // Expanding radial shockwave particle ring!
-        for (int i = 0; i < 18; i++) {
-            double ang = (Math.PI * 2.0 * i) / 18.0;
-            double rx = p.x + Math.cos(ang) * 1.15;
-            double rz = p.z + Math.sin(ang) * 1.15;
-            level.sendParticles(ParticleTypes.CLOUD, rx, p.y + 0.12, rz, 1, Math.cos(ang) * 0.14, 0.04, Math.sin(ang) * 0.14, 0.05);
-            level.sendParticles(ParticleTypes.CRIT, rx, p.y + 0.15, rz, 1, Math.cos(ang) * 0.18, 0.1, Math.sin(ang) * 0.18, 0.08);
-        }
+        // Iconic 1996 SM64 radial 8-puff Ground Pound dust ring (actors/stomp_smoke)!
+        Sm64ParticlePacket.send(level, Sm64ParticlePacket.STOMP_SMOKE, p.x, p.y + 0.08, p.z, 8, 1.15f, 1.05f);
 
         // 1. Trigger any '!' Exclamation Blocks beneath or adjacent to the slam!
         BlockPos center = player.blockPosition();

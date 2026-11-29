@@ -289,6 +289,7 @@ class F3DContext:
         out_batches: Optional[Dict[Tuple[Optional[str], int, int, int, bool], List[tuple]]] = None,
         state: Optional[Dict[str, Any]] = None,
         visited_depth: int = 0,
+        light_mode: str = "default",
     ) -> Dict[Tuple[Optional[str], int, int, int, bool], List[tuple]]:
         if out_batches is None:
             out_batches = defaultdict(list)
@@ -315,6 +316,7 @@ class F3DContext:
                 "combine_prim": False,
                 "combine_env": False,
                 "layer": default_layer,
+                "light_mode": light_mode,
             }
 
         cos_y = math.cos(math.radians(yaw_deg))
@@ -371,9 +373,11 @@ class F3DContext:
                 else:
                     decal_dy = lift
 
-            is_shadow_decal = is_trans_decal and (tex_sym in ("outside_0900BC00", "outside_0900B400"))
+            # ONLY outside_0900BC00 is the IA16 tree shadow decal (outside_0900B400 is the wooden bridge plank texture!)
+            is_shadow_decal = is_trans_decal and (tex_sym == "outside_0900BC00")
 
             verts_out = []
+            lmode = state.get("light_mode", "default")
             for idx_v, (vx, vy, vz, s_raw, t_raw, c0, c1, c2, c3) in enumerate((v0, v1, v2)):
                 px, py, pz = (p0, p1, p2)[idx_v]
                 px += decal_dx
@@ -393,12 +397,26 @@ class F3DContext:
                     nlen = math.sqrt(rnx * rnx + ny * ny + rnz * rnz) or 1.0
                     rnx, ny, rnz = rnx / nlen, ny / nlen, rnz / nlen
                     ld = state["light_dir"]
-                    dot = max(0.0, rnx * ld[0] + ny * ld[1] + rnz * ld[2])
+                    raw_dot = rnx * ld[0] + ny * ld[1] + rnz * ld[2]
                     amb = state["ambient"]
                     dif = state["diffuse"]
-                    cr = min(255, int(amb[0] + dif[0] * dot * 0.85))
-                    cg = min(255, int(amb[1] + dif[1] * dot * 0.85))
-                    cb = min(255, int(amb[2] + dif[2] * dot * 0.85))
+                    if lmode == "symmetric":
+                        # Evenly illuminate rotated doors (left/right double doors) & flipping platforms!
+                        lit = 0.84 + 0.16 * abs(raw_dot)
+                        cr = min(255, max(amb[0], int(dif[0] * lit)))
+                        cg = min(255, max(amb[1], int(dif[1] * lit)))
+                        cb = min(255, max(amb[2], int(dif[2] * lit)))
+                    elif lmode == "skeletal":
+                        # Smooth bright hemisphere lighting for bone-local skeletal rigs (Koopa, Peach, Bob-omb, etc.)
+                        lit = 0.74 + 0.26 * (0.5 + 0.5 * raw_dot)
+                        cr = min(255, max(amb[0], int(dif[0] * lit)))
+                        cg = min(255, max(amb[1], int(dif[1] * lit)))
+                        cb = min(255, max(amb[2], int(dif[2] * lit)))
+                    else:
+                        dot = max(0.0, raw_dot)
+                        cr = min(255, int(amb[0] + dif[0] * dot * 0.85))
+                        cg = min(255, int(amb[1] + dif[1] * dot * 0.85))
+                        cb = min(255, int(amb[2] + dif[2] * dot * 0.85))
                     ca = c3
                 else:
                     cr, cg, cb, ca = c0, c1, c2, c3
@@ -913,11 +931,11 @@ def drape_shadows_to_terrain(
     col_tris: List[Tuple[int, int, int, int, int, int, int, int, int, int, int]],
 ) -> None:
     """
-    Subdivide tree & bridge shadow decals (outside_0900BC00 / outside_0900B400) cleanly onto
-    BOTH visual opaque surfaces AND col_tris (+0.085 blocks) so shadows conform smoothly to
-    curved hills and the arched wooden Courtyard bridge with ZERO Z-fighting!
+    Subdivide tree shadow decals (outside_0900BC00 ONLY — outside_0900B400 is the wooden bridge plank texture!)
+    cleanly onto BOTH visual opaque surfaces AND col_tris (+0.085 blocks) so shadows conform smoothly to
+    curved hills with ZERO Z-fighting!
     """
-    shadow_keys = [k for k in list(batches.keys()) if k[0] in ("outside_0900BC00", "outside_0900B400")]
+    shadow_keys = [k for k in list(batches.keys()) if k[0] == "outside_0900BC00"]
     if not shadow_keys:
         return
 
@@ -1317,7 +1335,8 @@ def compile_actors(tex_map: Dict[str, Dict[str, Any]], surf_consts: Dict[str, in
                 continue
             seen_dl.add(dl)
             eff_layer = LAYER_CUTOUT if out_name == "bubbly_tree" else layer
-            ctx.execute_dl(dl, default_layer=eff_layer, offset_sm64=off, scale=scale * geo_scale, out_batches=batches)
+            eff_lmode = "symmetric" if out_name in ("checkerboard_platform", "seesaw_platform", "star_door") else "default"
+            ctx.execute_dl(dl, default_layer=eff_layer, offset_sm64=off, scale=scale * geo_scale, out_batches=batches, light_mode=eff_lmode)
         col_tris: List[Tuple[int, int, int, int, int, int, int, int, int, int, int]] = []
         col_file = adir / "collision.inc.c"
         if include_col and col_file.is_file():
@@ -1325,7 +1344,7 @@ def compile_actors(tex_map: Dict[str, Dict[str, Any]], surf_consts: Dict[str, in
         stats = write_sm64_binary(out_dir / f"{out_name}.sm64actor", batches, tex_map, col_tris, [])
         summary[out_name] = stats
 
-    # Compile authentic 1996 SM64 door variants (hinge at X=0, GEO_SCALE=0.25, exact plaques!)
+    # Compile authentic 1996 SM64 door variants (hinge at X=0, GEO_SCALE=0.25, exact plaques, symmetric even shading!)
     door_ctx = F3DContext(tex_map)
     door_ctx.parse_c_file(SM64_ROOT / "actors" / "door" / "model.inc.c")
     door_variants = {
@@ -1340,7 +1359,10 @@ def compile_actors(tex_map: Dict[str, Dict[str, Any]], surf_consts: Dict[str, in
         batches = defaultdict(list)
         for dl in dl_list:
             # GEO_TRANSLATE(78) + GEO_SCALE(0.25) * GEO_ANIMATED_PART(-300) -> hinge cleanly at X=0!
-            door_ctx.execute_dl(dl, default_layer=LAYER_OPAQUE, offset_sm64=(3.0, 0.0, 0.0), scale=0.25, out_batches=batches)
+            door_ctx.execute_dl(
+                dl, default_layer=LAYER_OPAQUE, offset_sm64=(3.0, 0.0, 0.0), scale=0.25,
+                out_batches=batches, light_mode="symmetric"
+            )
         summary[dname] = write_sm64_binary(out_dir / f"{dname}.sm64actor", batches, tex_map, [], [])
 
     # Compile authentic 1996 SM64 Rolling Iron Bowling Ball (bowling_ball_geo = 2.6x bobomb_seg8_dl_08022D08!)
@@ -1716,8 +1738,13 @@ def compile_skeletal_actors(tex_map: Dict[str, Dict[str, Any]]) -> Dict[str, Dic
             geo_scale = 0.25  # outer GEO_SCALE(16384) = 0.25!
         for node in nodes:
             batches: Dict[Tuple[Optional[str], int, int, int, bool], List[tuple]] = defaultdict(list)
+            # Authentic N64 geo_process_billboard: mtxf_billboard resets scale to 1.0 (ignoring GEO_SCALE)!
+            node_scale = 1.0 if node["billboard"] else geo_scale
             for layer, dl in node["dls"]:
-                ctx.execute_dl(dl, default_layer=layer, offset_sm64=(0.0, 0.0, 0.0), scale=geo_scale, out_batches=batches)
+                ctx.execute_dl(
+                    dl, default_layer=layer, offset_sm64=(0.0, 0.0, 0.0), scale=node_scale,
+                    out_batches=batches, light_mode="skeletal"
+                )
             node["batches"] = batches
         anims = parse_actor_animations(adir)
         anim_bones = sum(1 for n in nodes if n["animated"])
@@ -1897,7 +1924,37 @@ def main() -> None:
     }
     for key_ch, sym in menu_font_symbols.items():
         if sym in tex_map:
-            menu_font[key_ch] = tex_map[sym]
+            # N64 font_graphics IA4 glyphs are 8 wide x 16 tall (64 bytes); assets.json lists 16x8 from 16b load block!
+            glyph = dict(tex_map[sym])
+            glyph["w"] = 8
+            glyph["h"] = 16
+            menu_font[key_ch] = glyph
+
+    # Export ALL 7 authentic 1996 SM64 particle spritesheets (exact US MIO0 & inner offsets from assets.json!)
+    def _collect_particle_frames(prefix: str, fmt_id: int) -> List[Dict[str, Any]]:
+        frames: List[Dict[str, Any]] = []
+        for k, v in sorted(assets_json.items()):
+            if k.startswith(prefix) and isinstance(v, list) and len(v) >= 4 and isinstance(v[3], dict):
+                us_pair = v[3].get("us")
+                if isinstance(us_pair, list) and len(us_pair) >= 2:
+                    frames.append({
+                        "mio0_off": int(us_pair[0]),
+                        "inner_off": int(us_pair[1]),
+                        "w": int(v[0]),
+                        "h": int(v[1]),
+                        "fmt_id": fmt_id,
+                    })
+        return frames
+
+    particles: Dict[str, List[Dict[str, Any]]] = {
+        "sparkle": _collect_particle_frames("actors/sparkle/sparkle_", FMT_RGBA16),
+        "walk_smoke": _collect_particle_frames("actors/walk_smoke/walk_smoke_", FMT_IA16),
+        "stomp_smoke": _collect_particle_frames("actors/stomp_smoke/stomp_smoke_", FMT_IA16),
+        "explosion": _collect_particle_frames("actors/explosion/explosion_", FMT_RGBA16),
+        "flame": _collect_particle_frames("actors/flame/flame_", FMT_IA16),
+        "water_splash": _collect_particle_frames("actors/water_splash/water_splash_", FMT_RGBA16),
+        "water_bubble": _collect_particle_frames("actors/water_bubble/water_bubble.", FMT_RGBA16),
+    }
 
     # Export ALL 10 authentic 1996 US N64 Skyboxes (exact MIO0 offsets verified against assets.json!)
     skyboxes: Dict[str, Any] = {}
@@ -1972,6 +2029,7 @@ def main() -> None:
             {"mio0_off": 2102288, "inner_off": 26496, "w": 32, "h": 32, "fmt_id": FMT_IA16},
             {"mio0_off": 2102288, "inner_off": 28544, "w": 32, "h": 32, "fmt_id": FMT_IA16},
         ],
+        "particles": particles,
     }
     manifest_path = MOD_ROOT / "src" / "main" / "resources" / "assets" / "mario64_dimension" / "sm64" / "rom_manifest.json"
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")

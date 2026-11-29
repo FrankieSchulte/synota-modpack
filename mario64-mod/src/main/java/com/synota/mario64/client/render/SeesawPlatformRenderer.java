@@ -21,7 +21,7 @@ public class SeesawPlatformRenderer extends EntityRenderer<SeesawPlatformEntity>
 
     @Override
     public void render(SeesawPlatformEntity entity, float yaw, float partialTick, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
-        float pitch = Mth.lerp(partialTick, entity.prevPitchDeg, entity.getPitchDeg());
+        float pitch = entity.getSmoothedPitchDeg(partialTick);
         float yawDeg = entity.getPlatformYawDeg();
         poseStack.pushPose();
         poseStack.mulPose(Axis.YP.rotationDegrees(yawDeg));

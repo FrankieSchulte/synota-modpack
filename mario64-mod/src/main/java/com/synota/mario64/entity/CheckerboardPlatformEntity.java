@@ -30,14 +30,15 @@ public class CheckerboardPlatformEntity extends Entity {
     private static final EntityDataAccessor<Float> DATA_PITCH_DEG =
             SynchedEntityData.defineId(CheckerboardPlatformEntity.class, EntityDataSerializers.FLOAT);
 
-    // Exact 1996 bob/script.c parameters: BPARAM2(40) -> travel = 40 * 10 = 400 SM64 units!
+    // Exact 1996 checkerboard_platform.inc.c conveyor loop:
+    // BPARAM2(40) -> travel = 400 SM64 (3.636 blks), roller radius = 145 SM64 (1.318 blks),
+    // 44 MC ticks vertical move + 42 MC ticks smooth full 180-deg flip over each roller!
     private static final double TRAVEL_BLOCKS = 400.0 / Sm64Dimension.SM64_SCALE;
-    private static final int MOVE_TICKS = 34;
-    private static final int ROTATE_TICKS = 16;
-    private static final int HALF_CYCLE = MOVE_TICKS + ROTATE_TICKS;
-    private static final int FULL_CYCLE = HALF_CYCLE * 2;
-
-    public float prevPitchDeg = 0.0f;
+    private static final double ROLLER_RADIUS = 145.0 / Sm64Dimension.SM64_SCALE;
+    private static final double MOVE_TICKS = 44.0;
+    private static final double ROTATE_TICKS = 42.0;
+    private static final double HALF_CYCLE = MOVE_TICKS + ROTATE_TICKS;
+    private static final double FULL_CYCLE = HALF_CYCLE * 2.0;
 
     public CheckerboardPlatformEntity(EntityType<? extends CheckerboardPlatformEntity> type, Level level) {
         super(type, level);
@@ -49,8 +50,69 @@ public class CheckerboardPlatformEntity extends Entity {
         this.entityData.set(DATA_SLOT, slot);
     }
 
-    public float getPitchDeg() {
-        return this.entityData.get(DATA_PITCH_DEG);
+    public int getSlot() {
+        return this.entityData.get(DATA_SLOT);
+    }
+
+    private double getContinuousPhase(float partialTick) {
+        double raw = (this.level().getGameTime() + (double) partialTick)
+                + (getSlot() == 1 ? HALF_CYCLE : 0.0);
+        double mod = raw % FULL_CYCLE;
+        return mod < 0.0 ? mod + FULL_CYCLE : mod;
+    }
+
+    /** Exact smooth local offset from the group anchor (this.position()) at sub-frame partialTick! */
+    public Vec3 computeLocalOffset(float partialTick) {
+        double phase = getContinuousPhase(partialTick);
+        double yOff;
+        double zOff;
+        if (phase < MOVE_TICKS) {
+            // Rising along -Z side
+            double f = phase / MOVE_TICKS;
+            zOff = -ROLLER_RADIUS;
+            yOff = f * TRAVEL_BLOCKS;
+        } else if (phase < HALF_CYCLE) {
+            // Smooth full 180-deg semicircular flip over the top roller (-Z -> +Z)
+            double f = (phase - MOVE_TICKS) / ROTATE_TICKS;
+            double ang = f * Math.PI;
+            zOff = -ROLLER_RADIUS * Math.cos(ang);
+            yOff = TRAVEL_BLOCKS + ROLLER_RADIUS * Math.sin(ang);
+        } else if (phase < HALF_CYCLE + MOVE_TICKS) {
+            // Descending along +Z side
+            double f = (phase - HALF_CYCLE) / MOVE_TICKS;
+            zOff = ROLLER_RADIUS;
+            yOff = (1.0 - f) * TRAVEL_BLOCKS;
+        } else {
+            // Smooth full 180-deg semicircular flip under the bottom roller (+Z -> -Z)
+            double f = (phase - HALF_CYCLE - MOVE_TICKS) / ROTATE_TICKS;
+            double ang = Math.PI + f * Math.PI;
+            zOff = -ROLLER_RADIUS * Math.cos(ang);
+            yOff = ROLLER_RADIUS * Math.sin(ang);
+        }
+        return new Vec3(0.0, yOff, zOff);
+    }
+
+    /** Exact world position of this platform deck at sub-frame partialTick (zero server teleport jitter!). */
+    public Vec3 computeWorldPos(float partialTick) {
+        double baseY = this.entityData.get(DATA_BASE_Y);
+        Vec3 off = computeLocalOffset(partialTick);
+        return new Vec3(this.getX(), baseY + off.y, this.getZ() + off.z);
+    }
+
+    /** Exact continuous pitch angle [0..360) with ZERO 359->0 wraparound snapback! */
+    public float computePitchDeg(float partialTick) {
+        double phase = getContinuousPhase(partialTick);
+        if (phase < MOVE_TICKS) {
+            return 0.0f;
+        } else if (phase < HALF_CYCLE) {
+            double f = (phase - MOVE_TICKS) / ROTATE_TICKS;
+            return (float) (f * 180.0);
+        } else if (phase < HALF_CYCLE + MOVE_TICKS) {
+            return 180.0f;
+        } else {
+            double f = (phase - HALF_CYCLE - MOVE_TICKS) / ROTATE_TICKS;
+            return (float) (180.0 + f * 180.0);
+        }
     }
 
     @Override
@@ -63,49 +125,10 @@ public class CheckerboardPlatformEntity extends Entity {
     @Override
     public void tick() {
         super.tick();
-        this.xo = this.getX();
-        this.yo = this.getY();
-        this.zo = this.getZ();
-        this.prevPitchDeg = getPitchDeg();
-
-        // Deterministic world-gameTime phase so both elevators stay 100% synced on client & server!
-        long t = this.level().getGameTime();
-        int slot = this.entityData.get(DATA_SLOT);
-        int phase = (int) ((t + (slot == 1 ? HALF_CYCLE : 0)) % FULL_CYCLE);
-
-        double baseY = this.entityData.get(DATA_BASE_Y);
-        double yOffset;
-        float pitch;
-
-        if (phase < MOVE_TICKS) {
-            // Moving UP
-            float frac = phase / (float) MOVE_TICKS;
-            yOffset = frac * TRAVEL_BLOCKS;
-            pitch = 0.0f;
-        } else if (phase < HALF_CYCLE) {
-            // Rotating 180 deg at top!
-            float frac = (phase - MOVE_TICKS) / (float) ROTATE_TICKS;
-            yOffset = TRAVEL_BLOCKS;
-            pitch = frac * 180.0f;
-        } else if (phase < HALF_CYCLE + MOVE_TICKS) {
-            // Moving DOWN
-            float frac = (phase - HALF_CYCLE) / (float) MOVE_TICKS;
-            yOffset = (1.0 - frac) * TRAVEL_BLOCKS;
-            pitch = 180.0f;
-        } else {
-            // Rotating 180 deg at bottom!
-            float frac = (phase - HALF_CYCLE - MOVE_TICKS) / (float) ROTATE_TICKS;
-            yOffset = 0.0;
-            pitch = 180.0f + frac * 180.0f;
-        }
-
-        double newY = baseY + yOffset;
-        this.setPos(this.getX(), newY, this.getZ());
-        if (!this.level().isClientSide) {
-            this.entityData.set(DATA_PITCH_DEG, pitch);
-        } else {
-            final Vec3 colPos = new Vec3(this.getX(), newY, this.getZ());
-            final float pDeg = pitch;
+        // Keep MC entity fixed at the group anchor so MC never sends conflicting entity-move packets!
+        if (this.level().isClientSide) {
+            final Vec3 colPos = computeWorldPos(0.0f);
+            final float pDeg = computePitchDeg(0.0f);
             final String key = "checker_" + this.getId();
             DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () ->
                     Sm64DynamicCollision.updateActorCollision(key, "checkerboard_platform", colPos, pDeg, 0.0f, 0.0f, 0.7f, 1.5f, 0.7f));

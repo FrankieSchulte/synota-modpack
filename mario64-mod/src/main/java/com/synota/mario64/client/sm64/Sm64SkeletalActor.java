@@ -313,12 +313,14 @@ public final class Sm64SkeletalActor {
         int g = clampByte((int) ((rgba[i4 + 1] & 0xFF) * tintG));
         int b = clampByte((int) ((rgba[i4 + 2] & 0xFF) * tintB));
         int a = clampByte((int) ((rgba[i4 + 3] & 0xFF) * tintA));
+        // Unrotated world-up normal (0, 1, 0): authentic N64 lighting is already baked into vertex RGB, so
+        // rotated skeletal bones (Koopa shell, limbs, Peach, Bob-omb) NEVER darken under MC directional light!
         vc.vertex(pose, xyz[i3], xyz[i3 + 1], xyz[i3 + 2])
                 .color(r, g, b, a)
                 .uv(uv[i2], uv[i2 + 1])
                 .overlayCoords(OverlayTexture.NO_OVERLAY)
                 .uv2(light)
-                .normal(normal, 0.0f, 1.0f, 0.0f)
+                .normal(0.0f, 1.0f, 0.0f)
                 .endVertex();
     }
 
