@@ -53,7 +53,8 @@ Open **Options → Video Settings** and use the **Embeddium Extra** tabs to trim
 ### Worldgen, RAM & Co-op TPS (`side = "both"` — Active on Client & Dedicated Server)
 - **ModernFix** (`5.28.8`): Memory, load-time, item-rendering (`faster_item_rendering=true`), spawn-chunk removal (`remove_spawn_chunks=true`), ResourceLocation deduplication (`deduplicate_location=true`), search-tree, and worldgen-allocation optimizations.
 - **FerriteCore** (`6.0.1`): Cuts BlockState/model RAM usage dramatically.
-- **Noisiumed** (`3.0.6`): Speeds up terrain noise & chunk generation for **Terralith + Tectonic + Streams Reflowing (`terrainAccuracyLevel=LOW`, `watershedSize=BLOCKS_384`) + Incendium + Nullscape + The Aether**.
+- **Noisiumed** (`3.0.6`): Speeds up terrain noise & chunk generation for **Terralith + Tectonic + Streams Reflowing (`terrainAccuracyLevel=LOW`, `watershedSize=BLOCKS_512`) + Incendium + Nullscape + The Aether**.
+- **Chunky** (`1.3.146`): Pre-generates Overworld/Nether/Aether chunks on dedicated servers (`/chunky radius 3000`, `/chunky start`) so Day 1 exploration & Distant Horizons stay lag-free.
 - **Radium Re-Reforged** (`0.15.0`): Forge Lithium port optimizing mob AI, chunk ticking, and block/physics lookups.
 - **ServerCore** (`1.5.2`): Tuned in `config/servercore/{config,optimizations}.yml` with spawn-chunk disabling, dynamic MSPT scaling (`target-mspt: 35`), fast biome lookups, duplicate fluid tick cancellation, villager lobotomization, and boss/Verity/SM64-safe entity activation ranges.
 - **FastSuite** (`5.1.2`) + **FastWorkbench** (`8.0.4`) + **FastFurnace** (`8.0.2`) *(sharing `Placebo`)*: Indexed JSON recipe matching plus cached crafting-grid and furnace recipe lookups.

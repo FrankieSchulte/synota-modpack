@@ -82,7 +82,7 @@ hash = "3b4ea14a935dc0960a869ca3f19d5ad4aa6ee995263d17b2f45e6d454c4acd7c"
 
 [[files]]
 file = "config/ars_nouveau-common.toml"
-hash = "53a8a8a04cb8c620eaee559ef82d333350a8233427e7fb8a24f88e6947f157fe"
+hash = "16ca8cabf6dea3387581879a2930c5ff2f4925142ab230c2c2c85d6aceb50c52"
 
 [[files]]
 file = "config/artifacts/common.json5"
@@ -94,11 +94,11 @@ hash = "f99cbc677c171875edacd9cc310af8bc34dbb4a1750ebb1598e2f13090111f06"
 
 [[files]]
 file = "config/blur-client.toml"
-hash = "59923d19804fcdcefad06f86dd1848efcc99901f743fce3b4b9f22b47811f094"
+hash = "073e94f09f5e16930d6dc065cf7d4e422ee2eb193344bf745588f0f9ed02a734"
 
 [[files]]
 file = "config/botania-common.toml"
-hash = "bec857d804e9046d93d07d54dc3d4a64e0e88824f880c9903ccbb2e059c7c0d5"
+hash = "a2464fdfd5171fb5648a86688d2372b07c0e0f3daad93ede2cd74880073af395"
 
 [[files]]
 file = "config/cumulus_menus-client.toml"
@@ -134,7 +134,7 @@ hash = "43d03d38207fc95f210dc3e004a908198843687d831db2c86f18fd4122a8a97a"
 
 [[files]]
 file = "config/epicfight-common.toml"
-hash = "c4840ca32c6b9690fb5f7dc006ee8007498b33f8334a56ba28608efed8c4724f"
+hash = "a95f76e871daf2f8e9a3b5d7a061dc71e6108624809598989ccacd5789fc2af6"
 
 [[files]]
 file = "config/fml.toml"
@@ -250,7 +250,7 @@ hash = "aabd2b3b6e80cdc4d0cd1a67ee658b2e51c1bb5260de4025978c14cef2bd3f01"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
-hash = "9ebc214edb4478d4f1b27ca92aa3c8260fc2971f6adb9ea2e77c95ac55ba21bb"
+hash = "f4f3cd45d9f5c9255a881df03be59baf34665bb915487eb97ce75b4797ca4e54"
 
 [[files]]
 file = "config/nyfsspiders-common.toml"
@@ -366,15 +366,15 @@ hash = "6019d3906f3ca46f5d05b258761bdd36955154ef58a4c9358e275b0d6cf5f4a5"
 
 [[files]]
 file = "config/streamsreflowing.properties"
-hash = "d4f7867e5fe6b761f6b59912ea2a31827b0da7962cf7616305c1e5151aae3990"
+hash = "db848b623572447d0582fb408b61c7952f40ead5fb1b1c87b98071331deb69f9"
 
 [[files]]
 file = "config/supplementaries-client.toml"
-hash = "b9d19b31c4d1a616e68e6118194d219bef6a1a34faf739ff48050c9914c05989"
+hash = "f14f3ba1bb809d78c37d3c99210459b72f2471743ce3ec6a68373d69e680ef80"
 
 [[files]]
 file = "config/tconstruct-common.toml"
-hash = "5df0b1ba18d1c0fa60d6fd8ea12a392f00824d4f4673d647d72e870b8ed6804d"
+hash = "f83dc8e62f9d22fd0960671c680e360f71f47a0fd94e1c42b7ee625eb6e9c429"
 
 [[files]]
 file = "config/weatherglass.properties"
@@ -2194,6 +2194,11 @@ metafile = true
 [[files]]
 file = "mods/chunk-sending-forge-fabric.pw.toml"
 hash = "ef08de66a0bd700968800253c3d35293721ce05d4a221bed7450073e26816fda"
+metafile = true
+
+[[files]]
+file = "mods/chunky-pregenerator-forge.pw.toml"
+hash = "7d3fded0a343b2953e2a77fd1d2ed7abc547d7008f5b1b842546f28b8df1b802"
 metafile = true
 
 [[files]]
