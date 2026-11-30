@@ -80,27 +80,27 @@
 		}
 		{
 			id: "4EADB5C635B22BAD"
-			title: "Skill Trees \\& Respec Scrolls"
-			subtitle: "Four independent skill tabs and Mastery Tomes"
+			title: "Skill Trees \\& Reroll Tokens"
+			subtitle: "Combat Mastery drafts, Life Skills, and Fateweaver Reroll Tokens"
 			x: 4.4d
 			y: 0.0d
 			shape: "rsquare"
-			icon: "synota:skill_tome_minor"
+			icon: "synota:perk_reroll_token"
 			dependencies: ["5E1AACE9900B8352"]
 			description: [
-				"Open your Skill Tree from the Controls menu (Puffish Skills) to view four independent progression tabs: Combat, Mining, Farming, and Exploration.",
+				"Your character grows through two complementary progression systems: Roguelike Combat Mastery and Life Skills.",
 				"",
-				"1. Each tab levels naturally as you fight, mine, harvest, cook, trade, and explore.",
+				"1. Roguelike Combat Mastery (K): Fight with your favorite weapons, spells, or shields to level combat styles and draft 3-card perks at each milestone. Boss milestones and Guild Scholarships also award Mastery Tomes.",
 				"",
-				"2. Boss milestones and Guild Scholarships award Mastery Tomes for bonus skill points.",
+				"2. Life Skills (P): Level Mining, Farming, and Exploration naturally as you mine, smelt, harvest, cook, trade, and travel across the Frontier.",
 				"",
-				"3. Want to rebuild your character? Buy a Guild Respec Scroll in Market: Essentials \\& Decrees to refund every spent point across all four tabs."
+				"3. Want to revise an earlier combat perk? Find rare Fateweaver Reroll Tokens inside dungeon \\& treasure chests, use them to gain Reroll Points, and open Combat Mastery (K) to reroll any past combat level's perk into three fresh choices."
 			]
 			tasks: [
 				{
 					id: "7056C37825625594"
 					type: "checkmark"
-					title: "Learn how Skill Trees work"
+					title: "Learn how Skill Trees \\& Reroll Tokens work"
 				}
 			]
 			rewards: [
