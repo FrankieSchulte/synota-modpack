@@ -509,21 +509,6 @@ ItemEvents.rightClicked('synota:skill_tome_major', function (event) {
   player.tell(Text.lightPurple('✦ Absorbed Grand Frontier Mastery Tome: +1 Level across Melee, Ranged, Magic & Defense (press K to draft) and +1 Mining/Farming/Exploration points (P)!'))
 })
 
-ItemEvents.rightClicked('synota:guild_respec_scroll', function (event) {
-  var player = event.player
-  var item = event.item
-  var server = event.server
-  if (player.level.isClientSide()) return
-
-  item.count--
-  server.runCommandSilent('synota skills respec ' + player.username)
-  server.runCommandSilent('puffish_skills skills reset ' + player.username + ' puffish_skills:mining')
-  server.runCommandSilent('puffish_skills skills reset ' + player.username + ' puffish_skills:farming')
-  server.runCommandSilent('puffish_skills skills reset ' + player.username + ' puffish_skills:exploration')
-  server.runCommandSilent('synota toast ' + player.username + ' info Combat & Life Skills Reset | Fresh 3-card drafts queued (press K)')
-  player.tell(Text.gold('✦ Guild Respec Scroll activated: All Combat perks cleared and re-queued for fresh 3-card drafts (press K), and Mining/Farming/Exploration points refunded (P)!'))
-})
-
 ItemEvents.rightClicked('synota:frontier_boss_trophy', function (event) {
   var player = event.player
   if (player.level.isClientSide()) return

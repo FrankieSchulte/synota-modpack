@@ -1,7 +1,7 @@
 // priority: 1000
 // Custom progression items for ScrubNub Synota's Super Slimy Scientifically Sanctimonious Suite of Mods
 
-StartupEvents.registry('item', event => {
+StartupEvents.registry('item', function (event) {
   event.create('synota:guild_charter')
     .displayName('Frontier Guild Charter')
     .tooltip('§7Proof of induction into the Frontier Guild.')
@@ -13,12 +13,6 @@ StartupEvents.registry('item', event => {
     .tooltip('§aTier 0 Capstone — Claim in Questbook or Right-click to unlock Tier 1!')
     .tooltip('§7Unlocks Iron, Tin, Silver, Lead, Tinkers, Magic & Market Tier 1 for your party.')
     .glow(true)
-    .maxStackSize(16)
-
-  event.create('synota:guild_respec_scroll')
-    .displayName('Guild Respec Scroll')
-    .tooltip('§eRight-click to reset all Combat Mastery perks (re-queuing fresh drafts) & refund Life Skill points.')
-    .tooltip('§7Purchasable anytime from the Frontier Guild Market.')
     .maxStackSize(16)
 
   event.create('synota:perk_reroll_token')

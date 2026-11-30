@@ -11,7 +11,8 @@
 //    Overworld Terramity structures, no Tier 5 Black Matter in Tier 3 Nether, no Tier 3 Ender IO
 //    Dark Steel / Vibrant alloys in Tier 0-1 Overworld chests, and toned-down Terralith Day-1 villages.
 // 4. Additive Biome-Tier Chest Caches (#synota:biome_tier_0 .. #synota:biome_tier_4) layering
-//    Terraria 100:1 Coin caches + tier-appropriate bonus ores/supplies on top of ANY chest.
+//    rebalanced Terraria 100:1 Coin caches + Fateweaver Reroll Tokens (ONLY on non-junk chests!)
+//    + tier-appropriate bonus ores/supplies on top of real loot chests.
 // 5. Spawn-Locked Tiered Mob Coin & XP Rewards (reads synota_biome_tier stamped on spawn by
 //    synota_core so kiting a Tier 2-3 mob across a biome border never cheeses rewards) + baseline
 //    mob coins + non-overlapping Wave 2 side encounters + missing Vanilla/Modded boss coin payouts
@@ -19,6 +20,322 @@
 //    Monuments, Witch Huts, BOMD Lich Tower & Gauntlet).
 //
 // NOTE: Strictly uses `var` (KubeJS 2001.6.5 / Rhino rule — never `const` or `let`).
+
+function synotaRandInt(minVal, maxVal) {
+  return minVal + Math.floor(Math.random() * (maxVal - minVal + 1))
+}
+
+// =========================================================================
+// CHEST JUNK FILTER & TIERED COIN + FATEWEAVER REROLL TOKEN HELPERS
+// =========================================================================
+var SYNOTA_JUNK_CHEST_EXACT = {
+  // Ice & Snow
+  'minecraft:ice': true,
+  'minecraft:packed_ice': true,
+  'minecraft:blue_ice': true,
+  'minecraft:snow': true,
+  'minecraft:snow_block': true,
+  'minecraft:snowball': true,
+  'minecraft:powder_snow_bucket': true,
+  // Basic terrain & stone
+  'minecraft:dirt': true,
+  'minecraft:coarse_dirt': true,
+  'minecraft:rooted_dirt': true,
+  'minecraft:grass_block': true,
+  'minecraft:podzol': true,
+  'minecraft:mycelium': true,
+  'minecraft:sand': true,
+  'minecraft:red_sand': true,
+  'minecraft:gravel': true,
+  'minecraft:clay': true,
+  'minecraft:clay_ball': true,
+  'minecraft:mud': true,
+  'minecraft:packed_mud': true,
+  'minecraft:cobblestone': true,
+  'minecraft:cobbled_deepslate': true,
+  'minecraft:stone': true,
+  'minecraft:deepslate': true,
+  'minecraft:granite': true,
+  'minecraft:diorite': true,
+  'minecraft:andesite': true,
+  'minecraft:tuff': true,
+  'minecraft:calcite': true,
+  'minecraft:netherrack': true,
+  'minecraft:basalt': true,
+  'minecraft:blackstone': true,
+  'minecraft:soul_sand': true,
+  'minecraft:soul_soil': true,
+  'minecraft:end_stone': true,
+  'minecraft:flint': true,
+  'minecraft:sandstone': true,
+  'minecraft:red_sandstone': true,
+  // Plants, starter crops & basic food filler
+  'minecraft:stick': true,
+  'minecraft:dead_bush': true,
+  'minecraft:grass': true,
+  'minecraft:tall_grass': true,
+  'minecraft:fern': true,
+  'minecraft:large_fern': true,
+  'minecraft:vine': true,
+  'minecraft:seagrass': true,
+  'minecraft:kelp': true,
+  'minecraft:dried_kelp': true,
+  'minecraft:lily_pad': true,
+  'minecraft:sugar_cane': true,
+  'minecraft:bamboo': true,
+  'minecraft:cactus': true,
+  'minecraft:wheat': true,
+  'minecraft:wheat_seeds': true,
+  'minecraft:pumpkin_seeds': true,
+  'minecraft:melon_seeds': true,
+  'minecraft:beetroot_seeds': true,
+  'minecraft:torchflower_seeds': true,
+  'minecraft:potato': true,
+  'minecraft:poisonous_potato': true,
+  'minecraft:carrot': true,
+  'minecraft:beetroot': true,
+  'minecraft:bread': true,
+  'minecraft:apple': true,
+  'minecraft:sweet_berries': true,
+  'minecraft:glow_berries': true,
+  'minecraft:pumpkin': true,
+  'minecraft:melon_slice': true,
+  'minecraft:cocoa_beans': true,
+  'minecraft:sugar': true,
+  'minecraft:egg': true,
+  'minecraft:brown_mushroom': true,
+  'minecraft:red_mushroom': true,
+  'minecraft:dandelion': true,
+  'minecraft:poppy': true,
+  'minecraft:blue_orchid': true,
+  'minecraft:allium': true,
+  'minecraft:azure_bluet': true,
+  'minecraft:red_tulip': true,
+  'minecraft:orange_tulip': true,
+  'minecraft:white_tulip': true,
+  'minecraft:pink_tulip': true,
+  'minecraft:oxeye_daisy': true,
+  'minecraft:cornflower': true,
+  'minecraft:lily_of_the_valley': true,
+  'minecraft:sunflower': true,
+  'minecraft:lilac': true,
+  'minecraft:rose_bush': true,
+  'minecraft:peony': true,
+  // Common mob drops & village filler
+  'minecraft:rotten_flesh': true,
+  'minecraft:bone': true,
+  'minecraft:bone_meal': true,
+  'minecraft:string': true,
+  'minecraft:feather': true,
+  'minecraft:spider_eye': true,
+  'minecraft:paper': true,
+  'minecraft:leather': true,
+  'minecraft:rabbit_hide': true,
+  'minecraft:ink_sac': true,
+  'minecraft:bowl': true,
+  'minecraft:bucket': true,
+  'minecraft:glass_bottle': true,
+  'minecraft:torch': true,
+  'minecraft:soul_torch': true,
+  'minecraft:coal': true,
+  'minecraft:charcoal': true,
+  'minecraft:gunpowder': true,
+  'minecraft:brick': true,
+  'minecraft:flower_pot': true,
+  'minecraft:painting': true,
+  'minecraft:item_frame': true,
+  'minecraft:candle': true,
+  'minecraft:lantern': true,
+  'minecraft:ladder': true,
+  'minecraft:arrow': true,
+  'minecraft:book': true,
+  'minecraft:map': true,
+  'minecraft:compass': true,
+  'minecraft:clock': true,
+  'minecraft:wooden_hoe': true,
+  'minecraft:wooden_shovel': true,
+  'minecraft:wooden_pickaxe': true,
+  'minecraft:wooden_axe': true,
+  'minecraft:wooden_sword': true,
+  'minecraft:stone_hoe': true,
+  'minecraft:stone_shovel': true,
+  'minecraft:stone_pickaxe': true,
+  'minecraft:stone_axe': true,
+  'minecraft:leather_helmet': true,
+  'minecraft:leather_chestplate': true,
+  'minecraft:leather_leggings': true,
+  'minecraft:leather_boots': true,
+}
+
+var SYNOTA_JUNK_CHEST_SUFFIXES = [
+  '_sapling', '_leaves', '_log', '_wood', '_planks', '_slab', '_stairs',
+  '_fence', '_fence_gate', '_wall', '_wool', '_carpet', '_bed', '_banner',
+  '_seeds', '_flower', '_grass', '_fern', '_bush', '_moss', '_vine',
+  '_ice', '_snow', '_dirt', '_sand', '_sandstone', '_stone', '_cobblestone',
+  '_brick', '_bricks', '_terracotta', '_concrete', '_concrete_powder',
+  '_glass', '_glass_pane', '_dye', '_mushroom', '_fungus', '_roots',
+  '_sprouts', '_torch', '_candle', '_lantern', '_sign', '_hanging_sign',
+  '_boat', '_door', '_trapdoor', '_button', '_pressure_plate',
+]
+
+function synotaIsJunkChestItem(stack) {
+  if (!stack || stack.isEmpty()) return true
+  var id = String(stack.id)
+  if (!id || id === 'minecraft:air') return true
+  if (id.indexOf('lightmanscurrency:') === 0) return true
+  if (SYNOTA_JUNK_CHEST_EXACT[id] === true) return true
+
+  var colonIdx = id.indexOf(':')
+  var path = colonIdx !== -1 ? id.substring(colonIdx + 1) : id
+  if (path.indexOf('wooden_') === 0 || path.indexOf('stone_') === 0 || path.indexOf('leather_') === 0) {
+    return true
+  }
+  for (var i = 0; i < SYNOTA_JUNK_CHEST_SUFFIXES.length; i++) {
+    if (path.endsWith(SYNOTA_JUNK_CHEST_SUFFIXES[i])) return true
+  }
+  return false
+}
+
+function synotaChestHasRealLoot(ctx) {
+  try {
+    if (!ctx) return false
+    if (ctx.getLootTableId) {
+      var tid = String(ctx.getLootTableId())
+      if (tid === 'minecraft:chests/spawn_bonus_chest') return false
+    }
+    if (ctx.lootSize && ctx.lootSize() <= 0) return false
+    var hasReal = false
+    ctx.forEachLoot(function (stack) {
+      if (hasReal) return
+      if (!synotaIsJunkChestItem(stack)) {
+        hasReal = true
+      }
+    })
+    return hasReal
+  } catch (err) {
+    return false
+  }
+}
+
+function synotaIsTier5Chest(ctx) {
+  try {
+    if (!ctx) return false
+    var tid = ctx.getLootTableId ? String(ctx.getLootTableId()) : ''
+    if (
+      tid.indexOf('end_city') !== -1 ||
+      tid.indexOf('cataclysm:') === 0 ||
+      tid.indexOf('bloodmagic:') === 0 ||
+      tid.indexOf('dungeons_and_taverns:chests/end') !== -1 ||
+      tid.indexOf('terramity:chests/gundalf') !== -1 ||
+      tid.indexOf('terramity:chests/spire') !== -1
+    ) {
+      return true
+    }
+    var lvl = ctx.getLevel ? ctx.getLevel() : null
+    if (lvl) {
+      if (String(lvl.dimension) === 'bloodmagic:dungeon') return true
+      var pos = ctx.getBlockPos ? ctx.getBlockPos() : null
+      if (pos) {
+        var bHolder = lvl.getBiome(pos)
+        if (bHolder && bHolder.unwrapKey && bHolder.unwrapKey().isPresent()) {
+          var bId = String(bHolder.unwrapKey().get().location())
+          if (bId.indexOf('nullscape:') === 0) return true
+        }
+      }
+    }
+  } catch (err) {
+    return false
+  }
+  return false
+}
+
+function synotaApplyTierChestRewards(ctx, cfg) {
+  if (!synotaChestHasRealLoot(ctx)) return
+  if (cfg.primaryCoin && Math.random() < cfg.primaryChance) {
+    ctx.addLoot(LootEntry.of(cfg.primaryCoin, synotaRandInt(cfg.primaryMin, cfg.primaryMax)))
+  }
+  if (cfg.rareCoin && Math.random() < cfg.rareChance) {
+    ctx.addLoot(LootEntry.of(cfg.rareCoin, synotaRandInt(cfg.rareMin, cfg.rareMax)))
+  }
+  if (cfg.rerollChance > 0 && Math.random() < cfg.rerollChance) {
+    ctx.addLoot(LootEntry.of('synota:perk_reroll_token', 1))
+  }
+}
+
+var SYNOTA_CHEST_TIER_CFGS = {
+  // Tier 0: Copper ONLY (~35% for 2-6 Copper), Reroll Token 0.1%
+  t0: {
+    primaryCoin: 'lightmanscurrency:coin_copper',
+    primaryChance: 0.35,
+    primaryMin: 2,
+    primaryMax: 6,
+    rareCoin: null,
+    rareChance: 0,
+    rareMin: 0,
+    rareMax: 0,
+    rerollChance: 0.001,
+  },
+  // Tier 1: Copper ONLY (~45% for 5-14 Copper), Reroll Token 0.5%
+  t1: {
+    primaryCoin: 'lightmanscurrency:coin_copper',
+    primaryChance: 0.45,
+    primaryMin: 5,
+    primaryMax: 14,
+    rareCoin: null,
+    rareChance: 0,
+    rareMin: 0,
+    rareMax: 0,
+    rerollChance: 0.005,
+  },
+  // Tier 2: Copper (~50% for 10-24 Copper) + RARE Silver (~12% for 1-2 Silver), Reroll Token 1.0%
+  t2: {
+    primaryCoin: 'lightmanscurrency:coin_copper',
+    primaryChance: 0.50,
+    primaryMin: 10,
+    primaryMax: 24,
+    rareCoin: 'lightmanscurrency:coin_iron',
+    rareChance: 0.12,
+    rareMin: 1,
+    rareMax: 2,
+    rerollChance: 0.01,
+  },
+  // Tier 3: Copper (~50% for 18-40 Copper) + RARE Silver (~22% for 1-4 Silver; NO Gold!), Reroll Token 2.0%
+  t3: {
+    primaryCoin: 'lightmanscurrency:coin_copper',
+    primaryChance: 0.50,
+    primaryMin: 18,
+    primaryMax: 40,
+    rareCoin: 'lightmanscurrency:coin_iron',
+    rareChance: 0.22,
+    rareMin: 1,
+    rareMax: 4,
+    rerollChance: 0.02,
+  },
+  // Tier 4: Silver (~45% for 2-6 Silver) + RARE Gold (~12% for 1 Gold), Reroll Token 3.0%
+  t4: {
+    primaryCoin: 'lightmanscurrency:coin_iron',
+    primaryChance: 0.45,
+    primaryMin: 2,
+    primaryMax: 6,
+    rareCoin: 'lightmanscurrency:coin_gold',
+    rareChance: 0.12,
+    rareMin: 1,
+    rareMax: 1,
+    rerollChance: 0.03,
+  },
+  // Tier 5: Silver (~55% for 4-10 Silver) + RARE Gold (~22% for 1-2 Gold), Reroll Token 4.0%
+  t5: {
+    primaryCoin: 'lightmanscurrency:coin_iron',
+    primaryChance: 0.55,
+    primaryMin: 4,
+    primaryMax: 10,
+    rareCoin: 'lightmanscurrency:coin_gold',
+    rareChance: 0.22,
+    rareMin: 1,
+    rareMax: 2,
+    rerollChance: 0.04,
+  },
+}
 
 LootJS.modifiers(function (event) {
   // =========================================================================
@@ -243,22 +560,20 @@ LootJS.modifiers(function (event) {
     .removeLoot('minecraft:trident')
 
   // =========================================================================
-  // 4. ADDITIVE BIOME-TIER CHEST CACHES (SCALES WITH #synota:biome_tier_0..4)
-  //    Adds scaled Terraria Coins + tier ores/supplies ON TOP of native loot!
+  // 4. ADDITIVE BIOME-TIER CHEST CACHES & FATEWEAVER REROLL TOKENS (TIERS 0-5)
+  //    Evaluates native chest loot FIRST: empty, spawn_bonus_chest, and
+  //    junk-only filler chests receive ZERO bonus coins and ZERO Reroll Tokens!
   // =========================================================================
-  // Tier 0 (Homestead): light Copper pocket change
+  // Tier 0 (Homestead): Copper ONLY (~35% for 2-6 Copper) + 0.1% Reroll Token
   event
     .addLootTypeModifier(LootType.CHEST)
     .anyBiome('#synota:biome_tier_0')
-    .randomChance(0.45)
-    .addWeightedLoot([1, 2], [
-      LootEntry.of('lightmanscurrency:coin_copper', 6).withWeight(5),
-      LootEntry.of('lightmanscurrency:coin_copper', 12).withWeight(3),
-      LootEntry.of('lightmanscurrency:coin_copper', 18).withWeight(1),
-    ])
+    .apply(function (ctx) {
+      synotaApplyTierChestRewards(ctx, SYNOTA_CHEST_TIER_CFGS.t0)
+    })
 
-  // Modest 1-2 Silver bonus specifically on classic Overworld Treasure chests (Buried Treasure,
-  // Pyramids, Jungle Temples, Shipwreck Treasure) so finding a treasure map still feels rewarding!
+  // Modest Copper bonus on classic Overworld Treasure chests (Buried Treasure, Pyramids,
+  // Jungle Temples, Shipwreck Treasure) — NO early Silver leaks in Tier 0-1!
   var overworldTreasureTables = [
     'minecraft:chests/buried_treasure',
     'minecraft:chests/desert_pyramid',
@@ -271,21 +586,18 @@ LootJS.modifiers(function (event) {
     event
       .addLootTableModifier(tableId)
       .addWeightedLoot([1, 2], [
-        LootEntry.of('lightmanscurrency:coin_iron', 1).withWeight(3),
-        LootEntry.of('lightmanscurrency:coin_iron', 2).withWeight(2),
+        LootEntry.of('lightmanscurrency:coin_copper', 8).withWeight(3),
+        LootEntry.of('lightmanscurrency:coin_copper', 14).withWeight(2),
       ])
   })
 
-  // Tier 1 (Frontier Wilds): 2-6 Silver + Frontier ore/arcane supplies
+  // Tier 1 (Frontier Wilds): Copper ONLY (~45% for 5-14 Copper) + 0.5% Reroll Token + Frontier supplies
   event
     .addLootTypeModifier(LootType.CHEST)
     .anyBiome('#synota:biome_tier_1')
-    .randomChance(0.65)
-    .addWeightedLoot([1, 2], [
-      LootEntry.of('lightmanscurrency:coin_iron', 2).withWeight(4),
-      LootEntry.of('lightmanscurrency:coin_iron', 3).withWeight(3),
-      LootEntry.of('lightmanscurrency:coin_iron', 4).withWeight(1),
-    ])
+    .apply(function (ctx) {
+      synotaApplyTierChestRewards(ctx, SYNOTA_CHEST_TIER_CFGS.t1)
+    })
 
   event
     .addLootTypeModifier(LootType.CHEST)
@@ -300,16 +612,14 @@ LootJS.modifiers(function (event) {
       LootEntry.of('irons_spellbooks:arcane_essence', 3).withWeight(2),
     ])
 
-  // Tier 2 (Harsh Overworld Peaks/Caves + The Aether): 8-20 Silver + Tier 2 ores & alloys
+  // Tier 2 (Harsh Overworld Peaks/Caves + The Aether):
+  // Copper (~50% for 10-24) + RARE Silver (~12% for 1-2) + 1.0% Reroll Token + Tier 2 ores & alloys
   event
     .addLootTypeModifier(LootType.CHEST)
     .anyBiome('#synota:biome_tier_2')
-    .randomChance(0.8)
-    .addWeightedLoot([1, 2], [
-      LootEntry.of('lightmanscurrency:coin_iron', 6).withWeight(4),
-      LootEntry.of('lightmanscurrency:coin_iron', 10).withWeight(3),
-      LootEntry.of('lightmanscurrency:coin_iron', 14).withWeight(1),
-    ])
+    .apply(function (ctx) {
+      synotaApplyTierChestRewards(ctx, SYNOTA_CHEST_TIER_CFGS.t2)
+    })
 
   event
     .addLootTypeModifier(LootType.CHEST)
@@ -326,19 +636,16 @@ LootJS.modifiers(function (event) {
       LootEntry.of('irons_spellbooks:uncommon_ink', 1).withWeight(2),
     ])
 
-  // Tier 3 Dimension Chests (The Nether / Eternal Starlight / Otherside): 45-75 Silver / 1-2 Gold + T3 ores
+  // Tier 3 Dimension Chests (The Nether / Eternal Starlight / Otherside):
+  // Copper (~50% for 18-40) + RARE Silver (~22% for 1-4; NO Gold!) + 2.0% Reroll Token + T3 ores
   var tier3Dims = ['minecraft:the_nether', 'eternal_starlight:starlight', 'deeperdarker:otherside']
   event
     .addLootTypeModifier(LootType.CHEST)
     .anyDimension(tier3Dims)
     .anyBiome('#synota:biome_tier_3')
-    .randomChance(0.85)
-    .addWeightedLoot([1, 1], [
-      LootEntry.of('lightmanscurrency:coin_iron', 45).withWeight(4),
-      LootEntry.of('lightmanscurrency:coin_iron', 75).withWeight(3),
-      LootEntry.of('lightmanscurrency:coin_gold', 1).withWeight(3),
-      LootEntry.of('lightmanscurrency:coin_gold', 2).withWeight(1),
-    ])
+    .apply(function (ctx) {
+      synotaApplyTierChestRewards(ctx, SYNOTA_CHEST_TIER_CFGS.t3)
+    })
 
   event
     .addLootTypeModifier(LootType.CHEST)
@@ -357,17 +664,14 @@ LootJS.modifiers(function (event) {
     ])
 
   // Overworld Tier 3 Hotspots (Deep Dark / Volcanic / Caldera / Scorched Caves):
-  // Capped to Tier 2+ loot so Day-1 Overworld explorers cannot skip straight to Netherite/Cobalt/Dark Steel!
+  // Capped to Tier 2 coin/reroll curve & Tier 2+ loot so Day-1 Overworld explorers cannot skip progression!
   event
     .addLootTypeModifier(LootType.CHEST)
     .anyDimension('minecraft:overworld')
     .anyBiome('#synota:biome_tier_3')
-    .randomChance(0.75)
-    .addWeightedLoot([1, 1], [
-      LootEntry.of('lightmanscurrency:coin_iron', 12).withWeight(4),
-      LootEntry.of('lightmanscurrency:coin_iron', 18).withWeight(3),
-      LootEntry.of('lightmanscurrency:coin_iron', 25).withWeight(1),
-    ])
+    .apply(function (ctx) {
+      synotaApplyTierChestRewards(ctx, SYNOTA_CHEST_TIER_CFGS.t2)
+    })
 
   event
     .addLootTypeModifier(LootType.CHEST)
@@ -382,16 +686,17 @@ LootJS.modifiers(function (event) {
       LootEntry.of('irons_spellbooks:uncommon_ink', 2).withWeight(2),
     ])
 
-  // Tier 4 (The End / Nullscape): 2-5 Gold + Tier 4 Void Mastery materials (zero Platinum in chests!)
+  // Tier 4 & Tier 5 (The End / Nullscape / Blood Magic Dungeon / End Cities / Cataclysm Vaults):
+  //   Tier 4: Silver (~45% for 2-6) + RARE Gold (~12% for 1) + 3.0% Reroll Token
+  //   Tier 5 (End Cities, Nullscape outer biomes, Blood Magic Dungeon, Cataclysm/Pinnacle vaults):
+  //           Silver (~55% for 4-10) + RARE Gold (~22% for 1-2) + 4.0% Reroll Token
   event
     .addLootTypeModifier(LootType.CHEST)
     .anyBiome('#synota:biome_tier_4')
-    .randomChance(0.9)
-    .addWeightedLoot([1, 1], [
-      LootEntry.of('lightmanscurrency:coin_gold', 2).withWeight(4),
-      LootEntry.of('lightmanscurrency:coin_gold', 3).withWeight(3),
-      LootEntry.of('lightmanscurrency:coin_gold', 5).withWeight(2),
-    ])
+    .apply(function (ctx) {
+      var cfg = synotaIsTier5Chest(ctx) ? SYNOTA_CHEST_TIER_CFGS.t5 : SYNOTA_CHEST_TIER_CFGS.t4
+      synotaApplyTierChestRewards(ctx, cfg)
+    })
 
   event
     .addLootTypeModifier(LootType.CHEST)
@@ -709,10 +1014,6 @@ var SYNOTA_CURATED_BOSS_EXCLUSIONS = [
   'born_in_chaos_v1:fallen_chaos_knight',
   'born_in_chaos_v1:dire_hound_leader',
 ]
-
-function synotaRandInt(minVal, maxVal) {
-  return minVal + Math.floor(Math.random() * (maxVal - minVal + 1))
-}
 
 EntityEvents.death(function (event) {
   try {
