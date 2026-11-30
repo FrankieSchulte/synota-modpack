@@ -2611,6 +2611,11 @@ hash = "accca91718f2ad7d5cdc43175ccdd7cc83b4a5f25d2a33345ac309f4800b3273"
 metafile = true
 
 [[files]]
+file = "mods/auroras.pw.toml"
+hash = "db633cf7f2797928319ad5908ecdd3f6af8de5b7058d909b582675e28bf86dcf"
+metafile = true
+
+[[files]]
 file = "mods/badoptimizations.pw.toml"
 hash = "be77be9d48b9211eda54c133e098cd889056d9dfd8ecf3c10a2bedc52255c53d"
 metafile = true
@@ -2678,6 +2683,11 @@ metafile = true
 [[files]]
 file = "mods/caverns-and-chasms.pw.toml"
 hash = "131cea9141ce517bb9837b73a73da8d4ef00c470ada9d0f268c94921e02fcbbb"
+metafile = true
+
+[[files]]
+file = "mods/celestia-sky.pw.toml"
+hash = "f7d2bac1dde3c8fb16179d16e1ace0dcb6a57ad566f7128a3ac1856a5b31bad8"
 metafile = true
 
 [[files]]
