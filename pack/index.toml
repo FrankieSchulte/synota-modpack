@@ -314,7 +314,7 @@ hash = "e2606c8e5a642c9787d561de407ad82b5ab0e959d0e546df24836e2f953f4611"
 
 [[files]]
 file = "config/puffish_skills/categories/farming/experience.json"
-hash = "fd4b96b15a93c136ff48825dc4141d3e804d20a75ddba6ef7a938a5343a0cd0b"
+hash = "6685270a4955676c191bccd0d7396b9ed330387fd9ae90695f4aa854b498b350"
 
 [[files]]
 file = "config/puffish_skills/categories/farming/skills.json"
@@ -334,7 +334,7 @@ hash = "a3be5d3952dd024fb47702de2f5fd6ad2348de4077bfbac1dabd736c15a1a377"
 
 [[files]]
 file = "config/puffish_skills/categories/mining/experience.json"
-hash = "73160c8a277bc1a9b9d6ac74c276be89a0a4c811ed05c399d1e4ecba56d7d315"
+hash = "66b85e597dba7e6048cbf7de261aea6fd39dc24918b6740073bc86dbc7780327"
 
 [[files]]
 file = "config/puffish_skills/categories/mining/skills.json"
@@ -574,7 +574,7 @@ hash = "9623a7da05b19645a55f092da8376118983112a3c39c62874bc9558620fdbeed"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_decrees/bountiful/frontier_convergence.json"
-hash = "fb3bffe1eb2f5c9d9dba8f0863e151bf7eb6d76df2ce97d9370706fe723d59d4"
+hash = "ff12358de0dc537a5b64008a1cb9eff9d3375d2d69e5fe014e3e35c522232b32"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_decrees/bountiful/frontier_guild.json"
@@ -582,15 +582,15 @@ hash = "ee836c4c3a3d5394f566ca2be6fbc396fd00e5fbb859bc2837370c458ce8b33b"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_decrees/bountiful/frontier_scorched_depths.json"
-hash = "cad5e2605d592a9d9267423915646ce40e480ea3a50a5f18c4c164962dc863ba"
+hash = "c2e8f38819a088cb203581b4aebd227679ab04392cfa4d9176df7ef330fee0d1"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_decrees/bountiful/frontier_sky_and_steel.json"
-hash = "d4413d1101e328fb5167203aeaaee706740cce132254620398d2597e25606c36"
+hash = "825cb07ad464f03216daa394b20a99e612540aa3994bbd69847e15221f314931"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_decrees/bountiful/frontier_void_mastery.json"
-hash = "da6d9abc7802c4085694b5bf35699f1c4d18c48f1a20521f68ef81b328614565"
+hash = "bcc71e44498abb84334e521f8dc87845c0f9984ed0582d011cf3ab99cf50012d"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_pools/bountiful/_all_objs.json"
@@ -626,7 +626,7 @@ hash = "226563580345a3cdcd5fc0862308f0b18d7bc2cdb8092c47c4c01e161cc1d1c6"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_pools/bountiful/synota_t4_objs.json"
-hash = "3096386d33494aabb16ade52220b4b2bc572be782f2f60623197b8bd7a7e0b28"
+hash = "3b06e5f170b7a7ee72eb3c21f2da4bd586ddf5bc25f9c047e204269de06f04a9"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_pools/bountiful/synota_t4_rews.json"
@@ -1370,7 +1370,7 @@ hash = "31d67cb17688c51cf0a2d18336345fd0e1c27260f018450cfc1835772c93c372"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_malum_refined_soulstone.json"
-hash = "02da05ca1ec942e902efc44ebb1285a38cc6ca64033bb495b1c11717b6871ae0"
+hash = "e1aff26a5a3fd9c4e304a743c029801723a88b63e36c7c394168efaacd61dd4d"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_malum_soul_stained_steel.json"
@@ -1781,6 +1781,22 @@ file = "kubejs/data/synota/forge/biome_modifier/bonus_ores_tier_3.json"
 hash = "e2a8fd7194338d39920473371435d453b8c382dda87d5cd3d94c0fc2e3dd5c31"
 
 [[files]]
+file = "kubejs/data/synota/tags/blocks/farming_xp_crops.json"
+hash = "94bf02fbd7f91075703f915aa4980545c289c48dc0f85582e4798324c5c4796c"
+
+[[files]]
+file = "kubejs/data/synota/tags/blocks/mining_xp_ores.json"
+hash = "e21017541b3bf54686c905586c1b55a11bbd3111a00b74248d5974ec1f258c16"
+
+[[files]]
+file = "kubejs/data/synota/tags/items/hearty_meals.json"
+hash = "9a2794cd838896f703aed93b2ce411f1b3fa7cba57bdf03730fd52dd7ccbcc9b"
+
+[[files]]
+file = "kubejs/data/synota/tags/items/mining_xp_smeltables.json"
+hash = "a079e04fcac2ce85187cd2e06cf1252f633d15397f8c1b01015030c72df6d9ae"
+
+[[files]]
 file = "kubejs/data/synota/tags/worldgen/biome/biome_tier_0.json"
 hash = "c9b96aeace7accb441c1a7b0f7f71c29dff5784df6a7a4e0f822197b19059f5a"
 
@@ -2078,7 +2094,7 @@ hash = "bb41510583e149e68872c5b24be0c0304996517390732925972193a63891045d"
 
 [[files]]
 file = "kubejs/server_scripts/06_loot_balance.js"
-hash = "e3c05bae6737156f25af4d1f2a823b81f717e803338cbc1c38132a429d964e8d"
+hash = "b616490a9f91cb4b06b844099761a8e285ca3ef82a1cce319af659790bb83a94"
 
 [[files]]
 file = "kubejs/startup_scripts/00_synota_items.js"
@@ -2661,7 +2677,7 @@ metafile = true
 
 [[files]]
 file = "mods/mario64_dimension-1.0.0.jar"
-hash = "b3a5aa62872a6455581e7a01bd74d97ef24b340b10878a5e5fbe87d1da52a667"
+hash = "665b9ac06cb7c9a73830256966fb4b0379fa089d7041666e024a14968e0c9ec6"
 
 [[files]]
 file = "mods/mekanism-generators.pw.toml"
@@ -2980,11 +2996,11 @@ metafile = true
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "f8d7e26aadbe5029b7de25c74f2d6b0bed61a127f60bdfc0cd325729c9587029"
+hash = "cf0499d31ee8c173adc571911f6cbde348ce091132e1ff5ad4c81bd7a269f97c"
 
 [[files]]
 file = "mods/synota_oracle-1.0.0.jar"
-hash = "d65ea74d4a4eaf06d5f9fbeaf9bf78a30f2caba189840f199bc566f70aa2be0f"
+hash = "27370d66280a9b1c1149eefe24bca9abb3453e66f6f2f676f938cab85bb35f0b"
 
 [[files]]
 file = "mods/tectonic.pw.toml"
