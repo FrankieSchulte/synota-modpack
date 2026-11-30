@@ -19,6 +19,8 @@ import os
 import re
 import shutil
 import sys
+import urllib.parse
+import urllib.request
 import zipfile
 from pathlib import Path
 
@@ -200,6 +202,26 @@ def is_client_only_config(name: str) -> bool:
     return any(name.startswith(pref) for pref in CLIENT_ONLY_CONFIG_PREFIXES)
 
 
+def download_cf_jar(meta: dict[str, str], dest: Path) -> bool:
+    fid_str = meta.get("update.curseforge.file-id", "")
+    filename = meta.get("filename", "")
+    if not fid_str.isdigit() or not filename:
+        return False
+    fid = int(fid_str)
+    major = fid // 1000
+    minor = fid % 1000
+    url = f"https://edge.forgecdn.net/files/{major}/{minor}/{urllib.parse.quote(filename)}"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    req = urllib.request.Request(url, headers={"User-Agent": "SynotaServerExporter/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            dest.write_bytes(resp.read())
+        return dest.is_file() and dest.stat().st_size > 0
+    except Exception as exc:
+        print(f"  [FAIL] Could not download {filename} from {url}: {exc}", file=sys.stderr)
+        return False
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Export dedicated Forge 1.20.1 server pack")
     parser.add_argument("--out", default=str(ROOT / "dist" / "server-pack"), help="Output directory")
@@ -210,8 +232,10 @@ def main() -> int:
     args = parser.parse_args()
 
     cf_mods_dir = resolve_cf_mods_dir(args.cf_instance)
-    server_mods: list[tuple[str, str, Path | None]] = []
+    server_cache_dir = ROOT / "dist" / ".server-mod-cache"
+    server_mods: list[tuple[str, str, Path | None, dict[str, str] | None]] = []
     skipped_client: list[str] = []
+    server_only_fetch: list[str] = []
     missing_jars: list[str] = []
 
     for pw in sorted(MODS_DIR.glob("*.pw.toml")):
@@ -221,23 +245,33 @@ def main() -> int:
         if side == "client":
             skipped_client.append(f"{pw.stem} ({filename})")
             continue
-        src = (cf_mods_dir / filename) if (cf_mods_dir and filename) else None
-        if src is not None and not src.is_file():
-            missing_jars.append(filename)
-            src = None
-        server_mods.append((pw.stem, filename, src))
+        src = None
+        if cf_mods_dir and filename and (cf_mods_dir / filename).is_file():
+            src = cf_mods_dir / filename
+        elif filename and (server_cache_dir / filename).is_file():
+            src = server_cache_dir / filename
+        if src is None:
+            if side == "server":
+                server_only_fetch.append(f"{pw.stem} ({filename})")
+            else:
+                missing_jars.append(filename)
+        server_mods.append((pw.stem, filename, src, meta))
 
     local_jars = sorted(MODS_DIR.glob("*.jar"))
     for lj in local_jars:
-        server_mods.append((lj.stem, lj.name, lj))
+        server_mods.append((lj.stem, lj.name, lj, None))
 
     if not args.no_retro64 and cf_mods_dir:
         retro = cf_mods_dir / "retro64-1.2.4-forge-1.20.1.jar"
         if retro.is_file():
-            server_mods.append(("retro64", retro.name, retro))
+            server_mods.append(("retro64", retro.name, retro, None))
 
     print(f"Server mods selected : {len(server_mods)}")
     print(f"Client mods excluded : {len(skipped_client)}")
+    if server_only_fetch:
+        print(f"Server-only mods (auto-fetched on export): {len(server_only_fetch)}")
+        for s in server_only_fetch:
+            print(f"  - {s}")
     if missing_jars:
         print(f"WARNING: {len(missing_jars)} server JAR(s) missing from CurseForge cache (run ./scripts/sync.sh first):")
         for m in missing_jars[:10]:
@@ -259,8 +293,13 @@ def main() -> int:
     (out_dir / "mods").mkdir(parents=True, exist_ok=True)
     (out_dir / "config").mkdir(parents=True, exist_ok=True)
 
-    # 1. Copy server JARs
-    for _, filename, src in server_mods:
+    # 1. Copy (or fetch server-only) JARs
+    for _, filename, src, meta in server_mods:
+        if src is None and meta is not None:
+            cached = server_cache_dir / filename
+            if not download_cf_jar(meta, cached):
+                return 1
+            src = cached
         assert src is not None
         shutil.copy2(src, out_dir / "mods" / filename)
 
