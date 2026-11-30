@@ -720,6 +720,7 @@ LootJS.modifiers(function (event) {
   w9BossesRiseDrops.forEach(function (entry) {
     event
       .addEntityLootModifier(entry.entity)
+      .killedByPlayer()
       .addLoot(
         LootEntry.of(entry.coin, entry.count),
         LootEntry.of(Item.of('epicfight:skillbook', '{skill:"' + entry.skill + '"}'))
@@ -727,9 +728,10 @@ LootJS.modifiers(function (event) {
   })
 
   // --- Eternal Starlight Bosses (uses eternal_starlight:bosses/* loot tables!) ---
+  // The Gatekeeper is a repeatable Overworld spar, so cap coin payout to prevent farming.
   event
     .addLootTableModifier('eternal_starlight:bosses/the_gatekeeper')
-    .addLoot(LootEntry.of('lightmanscurrency:coin_iron', 65))
+    .addLoot(LootEntry.of('lightmanscurrency:coin_iron', 20))
 
   event
     .addLootTableModifier('eternal_starlight:bosses/permafrost')
@@ -749,13 +751,14 @@ LootJS.modifiers(function (event) {
     .addLoot(LootEntry.of('lightmanscurrency:coin_gold', 4))
 
   // --- Born in Chaos Bosses & Mini-Bosses ---
+  // Multi-phase bosses split their payout across phases so phase transitions never double-pay.
   var w9BicBossCoins = [
-    { entity: 'born_in_chaos_v1:lord_pumpkinhead', coin: 'lightmanscurrency:coin_gold', count: 3 },
-    { entity: 'born_in_chaos_v1:lord_the_headless', coin: 'lightmanscurrency:coin_gold', count: 3 },
-    { entity: 'born_in_chaos_v1:sir_pumpkinhead', coin: 'lightmanscurrency:coin_iron', count: 45 },
-    { entity: 'born_in_chaos_v1:sir_the_headless', coin: 'lightmanscurrency:coin_iron', count: 45 },
-    { entity: 'born_in_chaos_v1:supreme_bonescaller', coin: 'lightmanscurrency:coin_iron', count: 40 },
-    { entity: 'born_in_chaos_v1:supreme_bonescaller_stage_2', coin: 'lightmanscurrency:coin_iron', count: 40 },
+    { entity: 'born_in_chaos_v1:lord_pumpkinhead', coin: 'lightmanscurrency:coin_gold', count: 1 },
+    { entity: 'born_in_chaos_v1:lord_the_headless', coin: 'lightmanscurrency:coin_gold', count: 2 },
+    { entity: 'born_in_chaos_v1:sir_pumpkinhead', coin: 'lightmanscurrency:coin_iron', count: 15 },
+    { entity: 'born_in_chaos_v1:sir_the_headless', coin: 'lightmanscurrency:coin_iron', count: 30 },
+    { entity: 'born_in_chaos_v1:supreme_bonescaller', coin: 'lightmanscurrency:coin_iron', count: 15 },
+    { entity: 'born_in_chaos_v1:supreme_bonescaller_stage_2', coin: 'lightmanscurrency:coin_iron', count: 25 },
     { entity: 'born_in_chaos_v1:krampus', coin: 'lightmanscurrency:coin_iron', count: 55 },
     { entity: 'born_in_chaos_v1:missioner', coin: 'lightmanscurrency:coin_iron', count: 30 },
     { entity: 'born_in_chaos_v1:nightmare_stalker', coin: 'lightmanscurrency:coin_iron', count: 25 },
