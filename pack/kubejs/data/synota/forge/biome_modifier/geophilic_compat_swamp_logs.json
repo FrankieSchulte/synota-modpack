@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#synota:geophilic_swamps",
+  "features": [
+    "geophilic:swamp/logs",
+    "geophilic:common/moss"
+  ],
+  "step": "vegetal_decoration"
+}

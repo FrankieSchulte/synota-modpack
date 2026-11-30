@@ -1,0 +1,8 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#synota:geophilic_plains_rocks",
+  "features": [
+    "geophilic:plains/rocks"
+  ],
+  "step": "local_modifications"
+}

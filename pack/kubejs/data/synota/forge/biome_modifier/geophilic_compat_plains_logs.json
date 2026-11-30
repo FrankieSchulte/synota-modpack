@@ -1,0 +1,8 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#synota:geophilic_treed_plains",
+  "features": [
+    "geophilic:plains/logs"
+  ],
+  "step": "vegetal_decoration"
+}

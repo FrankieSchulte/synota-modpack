@@ -1,0 +1,8 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#synota:geophilic_jungle_rocks",
+  "features": [
+    "geophilic:jungle/rocks"
+  ],
+  "step": "local_modifications"
+}

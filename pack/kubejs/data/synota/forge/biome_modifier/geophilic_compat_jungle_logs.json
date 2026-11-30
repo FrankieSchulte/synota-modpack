@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#synota:geophilic_jungles",
+  "features": [
+    "geophilic:jungle/logs",
+    "geophilic:common/moss"
+  ],
+  "step": "vegetal_decoration"
+}

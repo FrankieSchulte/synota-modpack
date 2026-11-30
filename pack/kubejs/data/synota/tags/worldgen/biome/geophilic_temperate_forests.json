@@ -1,0 +1,57 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "ars_nouveau:archwood_forest",
+      "required": false
+    },
+    {
+      "id": "ars_elemental:blazing_forest",
+      "required": false
+    },
+    {
+      "id": "ars_elemental:cascading_forest",
+      "required": false
+    },
+    {
+      "id": "ars_elemental:flashing_forest",
+      "required": false
+    },
+    {
+      "id": "ars_elemental:flourishing_forest",
+      "required": false
+    },
+    {
+      "id": "skarrier_mobs:ouranwood_forest",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:forgotten_forest",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:overgrowth_woodlands",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:pumpkin_valley",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:temperate_grove",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:zelkova_forest",
+      "required": false
+    },
+    {
+      "id": "terralith:lush_valley",
+      "required": false
+    },
+    {
+      "id": "tectonic:autumn_forest",
+      "required": false
+    }
+  ]
+}

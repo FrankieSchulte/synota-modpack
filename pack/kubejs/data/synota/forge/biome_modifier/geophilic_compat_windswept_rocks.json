@@ -1,0 +1,8 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#synota:geophilic_windswept_rocks",
+  "features": [
+    "geophilic:windswept/rocks"
+  ],
+  "step": "local_modifications"
+}
