@@ -11,7 +11,7 @@ public enum SkillCategory {
     MELEE(
             "melee",
             "Melee",
-            "Earned by striking foes with swords, axes, and melee weapons",
+            "Earned by fighting with swords, heavy weapons, fast blades, gauntlets, and polearms",
             0xE05252,
             0xFFB085,
             "minecraft:netherite_sword"
@@ -19,7 +19,7 @@ public enum SkillCategory {
     RANGED(
             "ranged",
             "Ranged",
-            "Earned by landing hits with bows, crossbows, tridents, and firearms",
+            "Earned by landing hits with bows, crossbows, firearms, cannons, and thrown weapons",
             0x46C97D,
             0xA8FFD0,
             "minecraft:bow"
@@ -27,15 +27,15 @@ public enum SkillCategory {
     MAGIC(
             "magic",
             "Magic",
-            "Earned by casting spells and dealing magic damage across all magic schools",
+            "Earned by casting offensive, healing, buff, and summoning spells across magic schools",
             0xA86BFF,
             0xE2C4FF,
             "minecraft:amethyst_shard"
     ),
-    ARMOR(
-            "armor",
-            "Armor",
-            "Earned by enduring enemy hits and blocking attacks with a shield",
+    DEFENSE(
+            "defense",
+            "Defense",
+            "Earned by enduring enemy hits and blocking attacks with shields",
             0x4FA8E8,
             0xB8E6FF,
             "minecraft:shield"
@@ -64,9 +64,9 @@ public enum SkillCategory {
             if (c.id.equals(key)) return c;
         }
         return switch (key) {
-            case "bow", "archery" -> RANGED;
-            case "arcane", "spell", "spells" -> MAGIC;
-            case "defense", "tank", "bulwark" -> ARMOR;
+            case "bow", "archery", "firearms", "guns" -> RANGED;
+            case "arcane", "spell", "spells", "support", "summon", "healing" -> MAGIC;
+            case "armor", "shield", "tank", "bulwark" -> DEFENSE;
             default -> MELEE;
         };
     }

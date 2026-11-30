@@ -106,7 +106,7 @@ hash = "675ac82d89be709331639efcc0d4f5f99d5714a35491a9b22919f70c111a5de0"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "e70ac69b405f28e6db4b32f66ce8470a3afd2d9e1ef8261e513dd472c14cf7c1"
+hash = "d51d4e229f99c6e81b5409039b0e3e611bb5121da9abdf51af39eb27e4fa9732"
 
 [[files]]
 file = "config/domestication-innovation.toml"
@@ -322,7 +322,7 @@ hash = "6224462fc9a2681285dde6488f080c8270d0778fba319ac1bf8f994a8445b98d"
 
 [[files]]
 file = "config/puffish_skills/config.json"
-hash = "a0c5d83e4bb04247ac3dc271b51549ede9df73451135f73f3c878ee6ed55012d"
+hash = "27c4d29366067fffd3449196b5ba95ef04038a3fc39e503bd0354021600bf758"
 
 [[files]]
 file = "config/sereneseasons/fertility.toml"
@@ -503,6 +503,10 @@ hash = "740a9758e177952e4d29c0c8b786fc2ba5157c0e39558479a22d7a8aed66e3e8"
 [[files]]
 file = "kubejs/assets/synota/textures/item/nether_lord_trophy.png"
 hash = "031d9bc92cc9ed665d18c5e8395d07eb4aebbaaaba9ce46022291819b882605c"
+
+[[files]]
+file = "kubejs/assets/synota/textures/item/perk_reroll_token.png"
+hash = "84f2423f61961b5d2141a53362b565177e7d2cc2e052ff35ec0be78539ab5133"
 
 [[files]]
 file = "kubejs/assets/synota/textures/item/skill_tome_major.png"
@@ -1998,7 +2002,7 @@ hash = "a70a413841d0ee43319add966ed56b78df680585f9bca0431c4cc64345546126"
 
 [[files]]
 file = "kubejs/server_scripts/01_welcome_and_stages.js"
-hash = "3e47bfdf828794a3e221d226b06a69ceb14e41b4d12c8ba696c852853d0478a1"
+hash = "119d81c0f283fd8d5f08aa3191ded326aeeba8c1069c522d124c4bada7d926de"
 
 [[files]]
 file = "kubejs/server_scripts/02_astages_gating.js"
@@ -2078,7 +2082,7 @@ hash = "b616490a9f91cb4b06b844099761a8e285ca3ef82a1cce319af659790bb83a94"
 
 [[files]]
 file = "kubejs/startup_scripts/00_synota_items.js"
-hash = "dfb49c2aaa909e3a0d59f5494159b9cbcd9ad9a2687f11a64b933b0c048526f7"
+hash = "ef25f3e159039745685829e9e13c1b8bf1727c7a226f49f354e60faf017141f3"
 
 [[files]]
 file = "mods/absolute-afk-cinema.pw.toml"
@@ -2976,7 +2980,7 @@ metafile = true
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "7724fae22c4ead04f093cb31fa92eee9597e21e5bbe1943e292af56c367f2577"
+hash = "7d8605235567b9dc0f27b62f60b1dbb4541639eef8d2a33abad705546b70a4c5"
 
 [[files]]
 file = "mods/synota_oracle-1.0.0.jar"

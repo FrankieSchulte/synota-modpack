@@ -11,7 +11,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 import java.util.Optional;
 
 public final class SynotaNetwork {
-    private static final String PROTOCOL_VERSION = "4";
+    private static final String PROTOCOL_VERSION = "5";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             ResourceLocation.fromNamespaceAndPath(SynotaCore.MOD_ID, "main"),
             () -> PROTOCOL_VERSION,
@@ -90,18 +90,10 @@ public final class SynotaNetwork {
         );
         CHANNEL.registerMessage(
                 nextId++,
-                EquipActiveSkillPacket.class,
-                EquipActiveSkillPacket::encode,
-                EquipActiveSkillPacket::decode,
-                EquipActiveSkillPacket::handle,
-                Optional.of(NetworkDirection.PLAY_TO_SERVER)
-        );
-        CHANNEL.registerMessage(
-                nextId++,
-                TriggerActiveSkillPacket.class,
-                TriggerActiveSkillPacket::encode,
-                TriggerActiveSkillPacket::decode,
-                TriggerActiveSkillPacket::handle,
+                RerollLevelPacket.class,
+                RerollLevelPacket::encode,
+                RerollLevelPacket::decode,
+                RerollLevelPacket::handle,
                 Optional.of(NetworkDirection.PLAY_TO_SERVER)
         );
     }

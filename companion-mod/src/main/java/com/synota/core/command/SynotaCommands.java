@@ -17,8 +17,6 @@ import com.synota.core.progression.ProgressionSyncHandler;
 import com.synota.core.skills.PlayerSkillData;
 import com.synota.core.skills.SkillCategory;
 import com.synota.core.skills.SkillCombatHandler;
-import com.synota.core.skills.SkillPerk;
-import com.synota.core.skills.SkillRegistry;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
@@ -48,7 +46,7 @@ public final class SynotaCommands {
     private static final SuggestionProvider<CommandSourceStack> PREVIEW_MODE_SUGGESTIONS =
             (ctx, builder) -> SharedSuggestionProvider.suggest(List.of("all", "biome", "milestone", "boss", "danger", "toast", "locked", "death", "convergence"), builder);
     private static final SuggestionProvider<CommandSourceStack> SKILL_CAT_SUGGESTIONS =
-            (ctx, builder) -> SharedSuggestionProvider.suggest(List.of("melee", "ranged", "magic", "armor", "held", "all"), builder);
+            (ctx, builder) -> SharedSuggestionProvider.suggest(List.of("melee", "ranged", "magic", "defense", "held", "all"), builder);
 
     private SynotaCommands() {}
 
@@ -213,6 +211,14 @@ public final class SynotaCommands {
                                                         .then(Commands.argument("amount", IntegerArgumentType.integer(1, 100000))
                                                                 .executes(ctx -> executeSkillAddXp(ctx.getSource(), EntityArgument.getPlayers(ctx, "players"), StringArgumentType.getString(ctx, "category"), IntegerArgumentType.getInteger(ctx, "amount")))
                                                         )
+                                                )
+                                        )
+                                )
+                                .then(Commands.literal("addreroll")
+                                        .then(Commands.argument("players", EntityArgument.players())
+                                                .executes(ctx -> executeSkillAddReroll(ctx.getSource(), EntityArgument.getPlayers(ctx, "players"), 1))
+                                                .then(Commands.argument("amount", IntegerArgumentType.integer(1, 50))
+                                                        .executes(ctx -> executeSkillAddReroll(ctx.getSource(), EntityArgument.getPlayers(ctx, "players"), IntegerArgumentType.getInteger(ctx, "amount")))
                                                 )
                                         )
                                 )
@@ -406,13 +412,18 @@ public final class SynotaCommands {
                     .append(" §7(").append(xp).append("/").append(req).append(" XP)  ");
         }
         sb.append("\n§ePending Drafts: §f").append(data.getPendingDrafts().size())
-                .append(" §8| §ePerks: §f").append(data.getPerkRanksView().size());
-        SkillPerk s0 = SkillRegistry.get(data.getEquippedActive(0));
-        SkillPerk s1 = SkillRegistry.get(data.getEquippedActive(1));
-        sb.append(" §8| §eActives: §f[1] ").append(s0 != null ? s0.name : "Empty")
-                .append(", [2] ").append(s1 != null ? s1.name : "Empty");
+                .append(" §8| §ePerks: §f").append(data.getPerkRanksView().size())
+                .append(" §8| §eReroll Points: §6").append(data.getRerollPoints());
         source.sendSuccess(() -> Component.literal(sb.toString()), false);
         return 1;
+    }
+
+    private static int executeSkillAddReroll(CommandSourceStack source, Collection<ServerPlayer> players, int amount) {
+        for (ServerPlayer sp : players) {
+            SkillCombatHandler.addRerollPoints(sp, amount);
+        }
+        source.sendSuccess(() -> Component.literal("Granted +" + amount + " Reroll Point(s) to " + players.size() + " player(s)."), false);
+        return players.size();
     }
 
     private static int executeSkillLevelUp(CommandSourceStack source, Collection<ServerPlayer> players, String rawCat, int count) {

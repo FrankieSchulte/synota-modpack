@@ -16,8 +16,8 @@ import java.util.UUID;
 
 /**
  * Computes and applies all passive attribute modifiers from a player's unlocked roguelike perks
- * (plus any active timed overdrive buffs) using deterministic per-(attribute, operation) UUIDs.
- * Zero stale modifiers ever accumulate across respawns, dimension transfers, or respecs.
+ * using deterministic per-(attribute, operation) UUIDs so rerolls, respecs, and respawns never
+ * leave stale modifiers behind.
  */
 public final class SkillAttributeApplier {
     private static final Set<String> MANAGED_ATTRIBUTES = new HashSet<>();
@@ -28,13 +28,6 @@ public final class SkillAttributeApplier {
                 MANAGED_ATTRIBUTES.add(bonus.attributeId());
             }
         }
-        // Temporary active-buff attributes
-        MANAGED_ATTRIBUTES.add("puffish_attributes:melee_damage");
-        MANAGED_ATTRIBUTES.add("minecraft:generic.attack_speed");
-        MANAGED_ATTRIBUTES.add("puffish_attributes:life_steal");
-        MANAGED_ATTRIBUTES.add("puffish_attributes:ranged_damage");
-        MANAGED_ATTRIBUTES.add("irons_spellbooks:spell_power");
-        MANAGED_ATTRIBUTES.add("puffish_attributes:magic_damage");
     }
 
     private SkillAttributeApplier() {}
@@ -45,7 +38,6 @@ public final class SkillAttributeApplier {
         Map<String, Double> additions = new HashMap<>();
         Map<String, Double> multBases = new HashMap<>();
 
-        // 1. Aggregate permanent unlocked perk bonuses
         for (Map.Entry<String, Integer> entry : data.getPerkRanksView().entrySet()) {
             SkillPerk perk = SkillRegistry.get(entry.getKey());
             int rank = entry.getValue();
@@ -59,22 +51,6 @@ public final class SkillAttributeApplier {
             }
         }
 
-        // 2. Layer active timed buffs from SkillActiveExecutor
-        long now = player.level().getGameTime();
-        if (SkillActiveExecutor.isBloodlustActive(player, now)) {
-            multBases.merge("puffish_attributes:melee_damage", 0.25, Double::sum);
-            multBases.merge("minecraft:generic.attack_speed", 0.35, Double::sum);
-            additions.merge("puffish_attributes:life_steal", 0.10, Double::sum);
-        }
-        if (SkillActiveExecutor.isHawkeyeActive(player, now)) {
-            multBases.merge("puffish_attributes:ranged_damage", 0.30, Double::sum);
-        }
-        if (SkillActiveExecutor.isOverchargeActive(player, now)) {
-            multBases.merge("irons_spellbooks:spell_power", 0.30, Double::sum);
-            multBases.merge("puffish_attributes:magic_damage", 0.30, Double::sum);
-        }
-
-        // 3. Apply or remove cleanly for every managed attribute
         float prevMaxHealth = player.getMaxHealth();
         float prevHealth = player.getHealth();
 
@@ -92,7 +68,6 @@ public final class SkillAttributeApplier {
 
         float newMaxHealth = player.getMaxHealth();
         if (newMaxHealth > prevMaxHealth && prevHealth > 0.0f) {
-            // Heal the newly gained bonus max HP when drafting vitality/titan heart!
             float gain = newMaxHealth - prevMaxHealth;
             player.setHealth(Math.min(newMaxHealth, prevHealth + gain));
         } else if (prevHealth > newMaxHealth) {

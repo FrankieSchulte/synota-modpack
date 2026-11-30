@@ -2,8 +2,6 @@ package com.synota.core.client.skills;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.synota.core.SynotaCore;
-import com.synota.core.network.SynotaNetwork;
-import com.synota.core.network.TriggerActiveSkillPacket;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraftforge.api.distmarker.Dist;
@@ -18,8 +16,8 @@ import java.lang.reflect.Method;
 import java.util.Optional;
 
 /**
- * Registers keybindings for the Roguelike Combat Mastery screen (K) and Active Ability Slots 1 & 2 (Z / C),
- * and provides a reflection bridge to open Pufferfish's Life Skills screen (Mining/Farming/Exploration).
+ * Registers the Combat Mastery keybinding (K) and provides a reflection bridge
+ * to open Pufferfish's Life Skills screen (Mining / Farming / Exploration).
  */
 public final class SkillKeyBindings {
     public static final String CATEGORY = "key.categories.synota_core";
@@ -32,22 +30,6 @@ public final class SkillKeyBindings {
             CATEGORY
     );
 
-    public static final KeyMapping ACTIVE_SKILL_1 = new KeyMapping(
-            "key.synota_core.active_skill_1",
-            KeyConflictContext.IN_GAME,
-            InputConstants.Type.KEYSYM,
-            GLFW.GLFW_KEY_Z,
-            CATEGORY
-    );
-
-    public static final KeyMapping ACTIVE_SKILL_2 = new KeyMapping(
-            "key.synota_core.active_skill_2",
-            KeyConflictContext.IN_GAME,
-            InputConstants.Type.KEYSYM,
-            GLFW.GLFW_KEY_C,
-            CATEGORY
-    );
-
     private SkillKeyBindings() {}
 
     public static String shortKeyLabel(KeyMapping mapping) {
@@ -57,10 +39,6 @@ public final class SkillKeyBindings {
         return label.length() > 5 ? label.substring(0, 5) : label;
     }
 
-    /**
-     * Opens Pufferfish's Skills screen (Mining / Farming / Exploration) directly from a button inside
-     * the Synota Combat Mastery screen via safe reflection.
-     */
     public static boolean openPufferfishLifeSkills() {
         try {
             Class<?> cls = Class.forName("net.puffish.skillsmod.client.SkillsClientMod");
@@ -81,8 +59,6 @@ public final class SkillKeyBindings {
         @SubscribeEvent
         public static void onRegisterKeyMappings(RegisterKeyMappingsEvent event) {
             event.register(OPEN_SKILLS);
-            event.register(ACTIVE_SKILL_1);
-            event.register(ACTIVE_SKILL_2);
         }
     }
 
@@ -97,12 +73,6 @@ public final class SkillKeyBindings {
             while (OPEN_SKILLS.consumeClick()) {
                 boolean hasPending = ClientSkillState.getData().hasPendingDrafts();
                 mc.setScreen(new RoguelikeSkillScreen(hasPending));
-            }
-            while (ACTIVE_SKILL_1.consumeClick()) {
-                SynotaNetwork.sendToServer(new TriggerActiveSkillPacket(0));
-            }
-            while (ACTIVE_SKILL_2.consumeClick()) {
-                SynotaNetwork.sendToServer(new TriggerActiveSkillPacket(1));
             }
         }
     }

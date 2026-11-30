@@ -11,9 +11,7 @@ import com.synota.core.progression.FrontierTier;
 import com.synota.core.progression.LockedContentHandler;
 import com.synota.core.progression.ProgressionSyncHandler;
 import com.synota.core.skills.PlayerSkillData;
-import com.synota.core.skills.SkillPerk;
 import com.synota.core.skills.SkillRarity;
-import com.synota.core.skills.SkillRegistry;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -891,7 +889,7 @@ public final class SynotaHudOverlays {
     }
 
     // ------------------------------------------------------------------------
-    // 7. Roguelike Combat Mastery HUD: Active Ability Slots [Z]/[C] & Pending Draft Pill
+    // 7. Roguelike Combat Mastery HUD: Pending Draft Indicator Pill
     // ------------------------------------------------------------------------
     private static void renderRoguelikeSkillsHud(ForgeGui gui, GuiGraphics gg, float partialTick, int screenW, int screenH) {
         if (!SynotaConfig.CLIENT.enableSkillHudOverlays.get()) return;
@@ -899,91 +897,33 @@ public final class SynotaHudOverlays {
         if (mc.options.hideGui || mc.options.renderDebug || mc.player == null || isNonChatScreenOpen(mc)) return;
 
         PlayerSkillData data = ClientSkillState.getData();
+        if (!data.hasPendingDrafts()) return;
+
         long now = Util.getMillis();
         Font font = mc.font;
+        PlayerSkillData.PendingDraft next = data.peekNextDraft();
+        boolean legendary = next != null && next.legendaryGuaranteed();
+        int pendingCount = data.getPendingDrafts().size();
+        String openKey = SkillKeyBindings.shortKeyLabel(SkillKeyBindings.OPEN_SKILLS);
+        String label = (legendary ? "★ Legendary Draft" : "✦ " + pendingCount + " Draft" + (pendingCount > 1 ? "s" : ""))
+                + " [" + openKey + "]";
 
-        // A. Active Ability Cooldown Slots right beside the hotbar (symmetrical to offhand slot)
-        SkillPerk slot0 = SkillRegistry.get(data.getEquippedActive(0));
-        SkillPerk slot1 = SkillRegistry.get(data.getEquippedActive(1));
-        boolean hasAnyActive = slot0 != null || slot1 != null;
+        float pulse = (float) (0.55 + 0.45 * Math.sin(now / 320.0));
+        int prim = legendary ? SkillRarity.LEGENDARY.primaryRgb : SkillRarity.EPIC.primaryRgb;
+        int acc = FrontierTheme.lerpRgb(legendary ? SkillRarity.LEGENDARY.accentRgb : SkillRarity.EPIC.accentRgb, 0xFFFFFF, pulse * 0.35f);
 
-        int baseX = screenW / 2 + 98;
-        int slotY = screenH - 27;
-        int tileSize = 24;
+        float scale = 0.78f;
+        int textW = Math.round(font.width(label) * scale);
+        int pillW = textW + 12;
+        int pillH = 14;
+        int pillX = Math.min(screenW - pillW - 6, screenW / 2 + 98);
+        int pillY = screenH - pillH - 8;
 
-        if (hasAnyActive) {
-            for (int s = 0; s < PlayerSkillData.ACTIVE_SLOTS; s++) {
-                SkillPerk perk = (s == 0) ? slot0 : slot1;
-                if (perk == null) continue;
-                int sx = baseX + s * (tileSize + 4);
-                int remTicks = ClientSkillState.getCooldownRemainingTicks(s);
-                int totTicks = ClientSkillState.getCooldownTotalTicks(s);
-                boolean ready = remTicks <= 0;
-
-                int primary = ready ? perk.category.primaryRgb : 0x3E4658;
-                int accent = ready ? perk.category.accentRgb : 0x8A94A8;
-                float shimmer = ready ? ((now % 4200L) / 4200.0f + s * 0.4f) : 0.0f;
-
-                FrontierTheme.drawFrontierPanel(gg, sx, slotY, tileSize, tileSize, 0.92f, primary, accent, shimmer, false);
-
-                ItemStack icon = resolveIcon(ResourceLocation.tryParse(perk.iconItemId));
-                if (!icon.isEmpty()) {
-                    gg.renderFakeItem(icon, sx + 4, slotY + 4);
-                }
-
-                // Cooldown vertical curtain + crisp remaining seconds readout
-                if (!ready) {
-                    float frac = FrontierTheme.clamp01(remTicks / (float) Math.max(1, totTicks));
-                    int overlayH = Math.max(2, Math.round((tileSize - 2) * frac));
-                    gg.fill(sx + 1, slotY + tileSize - 1 - overlayH, sx + tileSize - 1, slotY + tileSize - 1,
-                            FrontierTheme.withAlpha(0x07090E, 0.72f));
-                    String secStr = remTicks >= 200
-                            ? String.valueOf((int) Math.ceil(remTicks / 20.0))
-                            : String.format("%.1f", remTicks / 20.0f);
-                    gg.pose().pushPose();
-                    gg.pose().translate(sx + tileSize / 2.0f, slotY + 8.5f, 200.0f);
-                    gg.pose().scale(0.76f, 0.76f, 1.0f);
-                    gg.drawCenteredString(font, secStr, 0, 0, FrontierTheme.withAlpha(0xFFFFFF, 0.98f));
-                    gg.pose().popPose();
-                }
-
-                // Keybind badge in bottom-right corner
-                String keyLbl = SkillKeyBindings.shortKeyLabel(s == 0 ? SkillKeyBindings.ACTIVE_SKILL_1 : SkillKeyBindings.ACTIVE_SKILL_2);
-                gg.pose().pushPose();
-                gg.pose().translate(sx + tileSize - 2, slotY + tileSize - 7, 210.0f);
-                gg.pose().scale(0.68f, 0.68f, 1.0f);
-                int kw = font.width(keyLbl);
-                gg.drawString(font, keyLbl, -kw, 0, FrontierTheme.withAlpha(ready ? FrontierTheme.BRASS_BRIGHT : 0xAAB4C6, 0.98f), true);
-                gg.pose().popPose();
-            }
-        }
-
-        // B. Pending Roguelike Draft Pill (pulses cleanly beside/above hotbar right edge)
-        if (data.hasPendingDrafts()) {
-            PlayerSkillData.PendingDraft next = data.peekNextDraft();
-            boolean mythic = next != null && next.mythic();
-            int pendingCount = data.getPendingDrafts().size();
-            String openKey = SkillKeyBindings.shortKeyLabel(SkillKeyBindings.OPEN_SKILLS);
-            String label = (mythic ? "★ Mythic Draft" : "✦ " + pendingCount + " Draft" + (pendingCount > 1 ? "s" : ""))
-                    + " [" + openKey + "]";
-
-            float pulse = (float) (0.55 + 0.45 * Math.sin(now / 320.0));
-            int prim = mythic ? SkillRarity.MYTHIC.primaryRgb : SkillRarity.LEGENDARY.primaryRgb;
-            int acc = FrontierTheme.lerpRgb(mythic ? SkillRarity.MYTHIC.accentRgb : SkillRarity.LEGENDARY.accentRgb, 0xFFFFFF, pulse * 0.35f);
-
-            float scale = 0.78f;
-            int textW = Math.round(font.width(label) * scale);
-            int pillW = textW + 12;
-            int pillH = 14;
-            int pillX = Math.min(screenW - pillW - 6, baseX);
-            int pillY = hasAnyActive ? (slotY - pillH - 4) : (screenH - pillH - 8);
-
-            FrontierTheme.drawFrontierPanel(gg, pillX, pillY, pillW, pillH, 0.94f, prim, acc, (now % 3000L) / 3000.0f, true);
-            gg.pose().pushPose();
-            gg.pose().translate(pillX + 6, pillY + 4.0f, 0.0f);
-            gg.pose().scale(scale, scale, 1.0f);
-            gg.drawString(font, label, 0, 0, FrontierTheme.withAlpha(acc, 1.0f), true);
-            gg.pose().popPose();
-        }
+        FrontierTheme.drawFrontierPanel(gg, pillX, pillY, pillW, pillH, 0.94f, prim, acc, (now % 3000L) / 3000.0f, true);
+        gg.pose().pushPose();
+        gg.pose().translate(pillX + 6, pillY + 4.0f, 0.0f);
+        gg.pose().scale(scale, scale, 1.0f);
+        gg.drawString(font, label, 0, 0, FrontierTheme.withAlpha(acc, 1.0f), true);
+        gg.pose().popPose();
     }
 }

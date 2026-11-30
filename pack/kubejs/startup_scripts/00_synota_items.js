@@ -17,13 +17,20 @@ StartupEvents.registry('item', event => {
 
   event.create('synota:guild_respec_scroll')
     .displayName('Guild Respec Scroll')
-    .tooltip('§eRight-click to refund all spent Skill Tree points across all 4 tabs.')
+    .tooltip('§eRight-click to reset all Combat Mastery perks (re-queuing fresh drafts) & refund Life Skill points.')
     .tooltip('§7Purchasable anytime from the Frontier Guild Market.')
+    .maxStackSize(16)
+
+  event.create('synota:perk_reroll_token')
+    .displayName('Fateweaver Reroll Token')
+    .tooltip('§6Right-click to gain +1 Combat Mastery Reroll Point.')
+    .tooltip('§7Open Combat Mastery (K) -> History to reroll any past level\'s perk into 3 fresh choices.')
+    .glow(true)
     .maxStackSize(16)
 
   event.create('synota:skill_tome_minor')
     .displayName('Frontier Mastery Tome')
-    .tooltip('§bRight-click to gain +1 Combat Mastery Point.')
+    .tooltip('§bRight-click to gain +1 Combat Mastery Level for your held weapon style (up to Tier cap).')
     .tooltip('§7Earned through Quests, Boss milestones & rare Guild Bounties.')
     .glow(true)
     .maxStackSize(16)

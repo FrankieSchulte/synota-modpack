@@ -8,26 +8,49 @@ import net.minecraft.world.entity.player.Player;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
+import java.util.EnumMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
 /**
  * Per-player persistent state for Synota's Roguelike Combat Mastery system.
- * Stored under {@code player.getPersistentData().getCompound("synota_roguelike_skills")}
- * and cloned across death/respawn so levels, perks, active loadouts, and pending drafts are never lost.
+ * Tracks per-category levels, XP, perk ranks, exact per-level choice history (enabling targeted
+ * level rerolls via Reroll Points), pending 3-card drafts, and weapon/pick subcategory affinities.
  */
 public final class PlayerSkillData {
     public static final String NBT_ROOT = "synota_roguelike_skills";
     public static final int MAX_LEVEL_CAP = 50;
-    public static final int ACTIVE_SLOTS = 2;
 
-    public record PendingDraft(SkillCategory category, int levelReached, boolean mythic, List<String> offerIds) {
+    public record LevelChoice(int level, String perkId) {
+        public CompoundTag toTag() {
+            CompoundTag t = new CompoundTag();
+            t.putInt("level", level);
+            t.putString("perk", perkId);
+            return t;
+        }
+
+        public static LevelChoice fromTag(CompoundTag t) {
+            return new LevelChoice(t.getInt("level"), t.getString("perk"));
+        }
+    }
+
+    public record PendingDraft(
+            SkillCategory category,
+            int levelReached,
+            boolean legendaryGuaranteed,
+            List<String> offerIds,
+            boolean isReroll,
+            String replacingPerkId
+    ) {
         public CompoundTag toTag() {
             CompoundTag t = new CompoundTag();
             t.putString("category", category.id);
             t.putInt("level", levelReached);
-            t.putBoolean("mythic", mythic);
+            t.putBoolean("legendary", legendaryGuaranteed);
+            t.putBoolean("reroll", isReroll);
+            t.putString("replacing", replacingPerkId == null ? "" : replacingPerkId);
             ListTag list = new ListTag();
             for (String id : offerIds) {
                 list.add(StringTag.valueOf(id));
@@ -39,7 +62,9 @@ public final class PlayerSkillData {
         public static PendingDraft fromTag(CompoundTag t) {
             SkillCategory cat = SkillCategory.byId(t.getString("category"));
             int lvl = t.getInt("level");
-            boolean mythic = t.getBoolean("mythic");
+            boolean leg = t.getBoolean("legendary") || t.getBoolean("mythic") || SkillRegistry.isGuaranteedLegendaryLevel(lvl);
+            boolean reroll = t.getBoolean("reroll");
+            String rep = t.getString("replacing");
             List<String> offers = new ArrayList<>();
             ListTag list = t.getList("offers", Tag.TAG_STRING);
             for (int i = 0; i < list.size(); i++) {
@@ -48,19 +73,24 @@ public final class PlayerSkillData {
                     offers.add(id);
                 }
             }
-            return new PendingDraft(cat, lvl, mythic, Collections.unmodifiableList(offers));
+            return new PendingDraft(cat, lvl, leg, Collections.unmodifiableList(offers), reroll, rep);
         }
     }
 
     private final int[] levels = new int[SkillCategory.values().length];
     private final int[] xp = new int[SkillCategory.values().length];
     private final Map<String, Integer> perkRanks = new LinkedHashMap<>();
+    private final Map<SkillCategory, List<LevelChoice>> levelHistory = new EnumMap<>(SkillCategory.class);
     private final List<PendingDraft> pendingDrafts = new ArrayList<>();
-    private final String[] equippedActives = new String[]{"", ""};
-    private final long[] activeCooldownUntilTick = new long[]{0L, 0L};
-    // Transitory client display cooldown remaining ticks (populated during network sync)
-    private final int[] syncedCooldownRemainingTicks = new int[]{0, 0};
-    private final int[] syncedCooldownTotalTicks = new int[]{1, 1};
+    private final PerkSubcategory[] lastUsedSubcategory = new PerkSubcategory[SkillCategory.values().length];
+    private final PerkSubcategory[] lastPickedSubcategory = new PerkSubcategory[SkillCategory.values().length];
+    private int rerollPoints = 0;
+
+    public PlayerSkillData() {
+        for (SkillCategory c : SkillCategory.values()) {
+            levelHistory.put(c, new ArrayList<>());
+        }
+    }
 
     public static int getTierCap(int partyTier) {
         if (partyTier <= 0) return 5;
@@ -94,6 +124,38 @@ public final class PlayerSkillData {
         return sum;
     }
 
+    public int getRerollPoints() {
+        return rerollPoints;
+    }
+
+    public void setRerollPoints(int points) {
+        this.rerollPoints = Math.max(0, points);
+    }
+
+    public void addRerollPoints(int delta) {
+        this.rerollPoints = Math.max(0, this.rerollPoints + delta);
+    }
+
+    public PerkSubcategory getLastUsedSubcategory(SkillCategory cat) {
+        return lastUsedSubcategory[cat.ordinal()];
+    }
+
+    public void setLastUsedSubcategory(SkillCategory cat, PerkSubcategory sub) {
+        if (cat != null && sub != null && sub.category == cat) {
+            lastUsedSubcategory[cat.ordinal()] = sub;
+        }
+    }
+
+    public PerkSubcategory getLastPickedSubcategory(SkillCategory cat) {
+        return lastPickedSubcategory[cat.ordinal()];
+    }
+
+    public void setLastPickedSubcategory(SkillCategory cat, PerkSubcategory sub) {
+        if (cat != null && sub != null && sub.category == cat) {
+            lastPickedSubcategory[cat.ordinal()] = sub;
+        }
+    }
+
     public int getPerkRank(String perkId) {
         return perkRanks.getOrDefault(perkId, 0);
     }
@@ -109,69 +171,41 @@ public final class PlayerSkillData {
         if (cur < perk.maxRank) {
             perkRanks.put(perkId, cur + 1);
         }
-        // Auto-equip new active ability into first free slot if not already equipped
-        if (perk.activeAbility && !isEquipped(perkId)) {
-            for (int i = 0; i < ACTIVE_SLOTS; i++) {
-                if (equippedActives[i] == null || equippedActives[i].isEmpty()) {
-                    equippedActives[i] = perkId;
-                    break;
-                }
-            }
+    }
+
+    public void decrementPerkRank(String perkId) {
+        if (perkId == null || perkId.isEmpty()) return;
+        int cur = perkRanks.getOrDefault(perkId, 0);
+        if (cur <= 1) {
+            perkRanks.remove(perkId);
+        } else {
+            perkRanks.put(perkId, cur - 1);
         }
     }
 
-    public boolean isEquipped(String perkId) {
-        if (perkId == null || perkId.isEmpty()) return false;
-        for (String s : equippedActives) {
-            if (perkId.equals(s)) return true;
+    public List<LevelChoice> getLevelHistory(SkillCategory cat) {
+        return Collections.unmodifiableList(levelHistory.getOrDefault(cat, List.of()));
+    }
+
+    public LevelChoice findLevelChoice(SkillCategory cat, int level) {
+        for (LevelChoice lc : levelHistory.getOrDefault(cat, List.of())) {
+            if (lc.level() == level) return lc;
+        }
+        return null;
+    }
+
+    public void recordLevelChoice(SkillCategory cat, int level, String perkId) {
+        List<LevelChoice> list = levelHistory.computeIfAbsent(cat, k -> new ArrayList<>());
+        list.removeIf(lc -> lc.level() == level);
+        list.add(new LevelChoice(level, perkId));
+        list.sort(Comparator.comparingInt(LevelChoice::level));
+    }
+
+    public boolean hasPendingRerollFor(SkillCategory cat, int level) {
+        for (PendingDraft d : pendingDrafts) {
+            if (d.isReroll() && d.category() == cat && d.levelReached() == level) return true;
         }
         return false;
-    }
-
-    public String getEquippedActive(int slot) {
-        if (slot < 0 || slot >= ACTIVE_SLOTS) return "";
-        return equippedActives[slot] == null ? "" : equippedActives[slot];
-    }
-
-    public void setEquippedActive(int slot, String perkId) {
-        if (slot < 0 || slot >= ACTIVE_SLOTS) return;
-        String clean = perkId == null ? "" : perkId;
-        if (!clean.isEmpty()) {
-            SkillPerk p = SkillRegistry.get(clean);
-            if (p == null || !p.activeAbility || getPerkRank(clean) <= 0) return;
-            // If already in the other slot, swap cleanly
-            int other = slot == 0 ? 1 : 0;
-            if (clean.equals(equippedActives[other])) {
-                equippedActives[other] = equippedActives[slot];
-            }
-        }
-        equippedActives[slot] = clean;
-    }
-
-    public long getCooldownUntilTick(int slot) {
-        if (slot < 0 || slot >= ACTIVE_SLOTS) return 0L;
-        return activeCooldownUntilTick[slot];
-    }
-
-    public void setCooldownUntilTick(int slot, long gameTick) {
-        if (slot < 0 || slot >= ACTIVE_SLOTS) return;
-        activeCooldownUntilTick[slot] = Math.max(0L, gameTick);
-    }
-
-    public int getSyncedCooldownRemaining(int slot) {
-        if (slot < 0 || slot >= ACTIVE_SLOTS) return 0;
-        return syncedCooldownRemainingTicks[slot];
-    }
-
-    public int getSyncedCooldownTotal(int slot) {
-        if (slot < 0 || slot >= ACTIVE_SLOTS) return 1;
-        return Math.max(1, syncedCooldownTotalTicks[slot]);
-    }
-
-    public void setSyncedCooldown(int slot, int remainingTicks, int totalTicks) {
-        if (slot < 0 || slot >= ACTIVE_SLOTS) return;
-        syncedCooldownRemainingTicks[slot] = Math.max(0, remainingTicks);
-        syncedCooldownTotalTicks[slot] = Math.max(1, totalTicks);
     }
 
     public List<PendingDraft> getPendingDrafts() {
@@ -184,13 +218,6 @@ public final class PlayerSkillData {
 
     public PendingDraft peekNextDraft() {
         return pendingDrafts.isEmpty() ? null : pendingDrafts.get(0);
-    }
-
-    public PendingDraft peekNextDraftFor(SkillCategory category) {
-        for (PendingDraft d : pendingDrafts) {
-            if (d.category() == category) return d;
-        }
-        return null;
     }
 
     public int countPendingDraftsFor(SkillCategory category) {
@@ -207,6 +234,12 @@ public final class PlayerSkillData {
         }
     }
 
+    public void enqueueDraftFront(PendingDraft draft) {
+        if (draft != null && !draft.offerIds().isEmpty()) {
+            pendingDrafts.add(0, draft);
+        }
+    }
+
     public PendingDraft pollDraft(int index) {
         if (index < 0 || index >= pendingDrafts.size()) return null;
         return pendingDrafts.remove(index);
@@ -217,41 +250,53 @@ public final class PlayerSkillData {
             SkillPerk p = SkillRegistry.get(e.getKey());
             return p == null || p.category == category;
         });
+        levelHistory.get(category).clear();
         pendingDrafts.removeIf(d -> d.category() == category);
-        for (int i = 0; i < ACTIVE_SLOTS; i++) {
-            SkillPerk p = SkillRegistry.get(equippedActives[i]);
-            if (p != null && p.category == category) {
-                equippedActives[i] = "";
-                activeCooldownUntilTick[i] = 0L;
-            }
-        }
+        lastPickedSubcategory[category.ordinal()] = null;
     }
 
     public void clearAll() {
         for (int i = 0; i < levels.length; i++) {
             levels[i] = 0;
             xp[i] = 0;
+            lastUsedSubcategory[i] = null;
+            lastPickedSubcategory[i] = null;
         }
         perkRanks.clear();
-        pendingDrafts.clear();
-        for (int i = 0; i < ACTIVE_SLOTS; i++) {
-            equippedActives[i] = "";
-            activeCooldownUntilTick[i] = 0L;
-            syncedCooldownRemainingTicks[i] = 0;
-            syncedCooldownTotalTicks[i] = 1;
+        for (SkillCategory c : SkillCategory.values()) {
+            levelHistory.get(c).clear();
         }
+        pendingDrafts.clear();
     }
 
-    public CompoundTag toTag(long currentGameTick) {
+    public CompoundTag toTag() {
         CompoundTag root = new CompoundTag();
         CompoundTag lvls = new CompoundTag();
         CompoundTag xps = new CompoundTag();
+        CompoundTag usedSub = new CompoundTag();
+        CompoundTag pickSub = new CompoundTag();
+        CompoundTag histTag = new CompoundTag();
+
         for (SkillCategory c : SkillCategory.values()) {
             lvls.putInt(c.id, levels[c.ordinal()]);
             xps.putInt(c.id, xp[c.ordinal()]);
+            PerkSubcategory u = lastUsedSubcategory[c.ordinal()];
+            if (u != null) usedSub.putString(c.id, u.id);
+            PerkSubcategory p = lastPickedSubcategory[c.ordinal()];
+            if (p != null) pickSub.putString(c.id, p.id);
+
+            ListTag hList = new ListTag();
+            for (LevelChoice lc : levelHistory.get(c)) {
+                hList.add(lc.toTag());
+            }
+            histTag.put(c.id, hList);
         }
         root.put("levels", lvls);
         root.put("xp", xps);
+        root.put("last_used_sub", usedSub);
+        root.put("last_picked_sub", pickSub);
+        root.put("history", histTag);
+        root.putInt("reroll_points", rerollPoints);
 
         CompoundTag ranks = new CompoundTag();
         for (Map.Entry<String, Integer> entry : perkRanks.entrySet()) {
@@ -266,24 +311,6 @@ public final class PlayerSkillData {
             drafts.add(d.toTag());
         }
         root.put("pending_drafts", drafts);
-
-        root.putString("active_0", equippedActives[0] == null ? "" : equippedActives[0]);
-        root.putString("active_1", equippedActives[1] == null ? "" : equippedActives[1]);
-        root.putLong("cd_until_0", activeCooldownUntilTick[0]);
-        root.putLong("cd_until_1", activeCooldownUntilTick[1]);
-
-        // Also serialize relative remaining cooldown ticks for crisp client HUD sync
-        for (int i = 0; i < ACTIVE_SLOTS; i++) {
-            int rem = currentGameTick > 0L
-                    ? (int) Math.max(0L, activeCooldownUntilTick[i] - currentGameTick)
-                    : syncedCooldownRemainingTicks[i];
-            SkillPerk p = SkillRegistry.get(equippedActives[i]);
-            int tot = (p != null && p.activeAbility)
-                    ? Math.max(20, p.cooldownSecondsForRank(getPerkRank(p.id)) * 20)
-                    : syncedCooldownTotalTicks[i];
-            root.putInt("cd_rem_" + i, rem);
-            root.putInt("cd_tot_" + i, Math.max(tot, rem));
-        }
         return root;
     }
 
@@ -293,10 +320,34 @@ public final class PlayerSkillData {
 
         CompoundTag lvls = root.getCompound("levels");
         CompoundTag xps = root.getCompound("xp");
+        CompoundTag usedSub = root.getCompound("last_used_sub");
+        CompoundTag pickSub = root.getCompound("last_picked_sub");
+        CompoundTag histTag = root.getCompound("history");
+
         for (SkillCategory c : SkillCategory.values()) {
-            data.levels[c.ordinal()] = Math.max(0, Math.min(MAX_LEVEL_CAP, lvls.getInt(c.id)));
-            data.xp[c.ordinal()] = Math.max(0, xps.getInt(c.id));
+            // Backward compatibility: migrate legacy "armor" key -> "defense"
+            int lv = lvls.contains(c.id) ? lvls.getInt(c.id) : (c == SkillCategory.DEFENSE ? lvls.getInt("armor") : 0);
+            int xpVal = xps.contains(c.id) ? xps.getInt(c.id) : (c == SkillCategory.DEFENSE ? xps.getInt("armor") : 0);
+            data.levels[c.ordinal()] = Math.max(0, Math.min(MAX_LEVEL_CAP, lv));
+            data.xp[c.ordinal()] = Math.max(0, xpVal);
+
+            PerkSubcategory u = PerkSubcategory.byId(usedSub.getString(c.id));
+            if (u != null && u.category == c) data.lastUsedSubcategory[c.ordinal()] = u;
+            PerkSubcategory p = PerkSubcategory.byId(pickSub.getString(c.id));
+            if (p != null && p.category == c) data.lastPickedSubcategory[c.ordinal()] = p;
+
+            ListTag hList = histTag.getList(c.id, Tag.TAG_COMPOUND);
+            List<LevelChoice> target = data.levelHistory.get(c);
+            for (int i = 0; i < hList.size(); i++) {
+                LevelChoice lc = LevelChoice.fromTag(hList.getCompound(i));
+                if (lc.level() > 0 && SkillRegistry.get(lc.perkId()) != null) {
+                    target.add(lc);
+                }
+            }
+            target.sort(Comparator.comparingInt(LevelChoice::level));
         }
+
+        data.rerollPoints = Math.max(0, root.getInt("reroll_points"));
 
         CompoundTag ranks = root.getCompound("perks");
         for (String key : ranks.getAllKeys()) {
@@ -307,6 +358,22 @@ public final class PlayerSkillData {
             }
         }
 
+        // Backfill history cleanly if loading a pre-history Draft 1 save
+        for (SkillCategory c : SkillCategory.values()) {
+            List<LevelChoice> h = data.levelHistory.get(c);
+            if (h.isEmpty() && !data.perkRanks.isEmpty()) {
+                int lvCursor = 1;
+                for (Map.Entry<String, Integer> e : data.perkRanks.entrySet()) {
+                    SkillPerk p = SkillRegistry.get(e.getKey());
+                    if (p != null && p.category == c) {
+                        for (int k = 0; k < e.getValue(); k++) {
+                            h.add(new LevelChoice(lvCursor++, p.id));
+                        }
+                    }
+                }
+            }
+        }
+
         ListTag drafts = root.getList("pending_drafts", Tag.TAG_COMPOUND);
         for (int i = 0; i < drafts.size(); i++) {
             PendingDraft d = PendingDraft.fromTag(drafts.getCompound(i));
@@ -314,15 +381,6 @@ public final class PlayerSkillData {
                 data.pendingDrafts.add(d);
             }
         }
-
-        data.equippedActives[0] = root.getString("active_0");
-        data.equippedActives[1] = root.getString("active_1");
-        data.activeCooldownUntilTick[0] = root.getLong("cd_until_0");
-        data.activeCooldownUntilTick[1] = root.getLong("cd_until_1");
-        data.syncedCooldownRemainingTicks[0] = root.getInt("cd_rem_0");
-        data.syncedCooldownRemainingTicks[1] = root.getInt("cd_rem_1");
-        data.syncedCooldownTotalTicks[0] = Math.max(1, root.getInt("cd_tot_0"));
-        data.syncedCooldownTotalTicks[1] = Math.max(1, root.getInt("cd_tot_1"));
         return data;
     }
 
@@ -335,7 +393,6 @@ public final class PlayerSkillData {
     }
 
     public static void save(Player player, PlayerSkillData data) {
-        long gameTick = player.level().getGameTime();
-        player.getPersistentData().put(NBT_ROOT, data.toTag(gameTick));
+        player.getPersistentData().put(NBT_ROOT, data.toTag());
     }
 }

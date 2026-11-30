@@ -470,6 +470,18 @@ ItemEvents.rightClicked('synota:guild_catchup_t4', function (event) {
   )
 })
 
+ItemEvents.rightClicked('synota:perk_reroll_token', function (event) {
+  var player = event.player
+  var item = event.item
+  var server = event.server
+  if (player.level.isClientSide()) return
+
+  item.count--
+  server.runCommandSilent('synota skills addreroll ' + player.username + ' 1')
+  server.runCommandSilent('synota toast ' + player.username + ' unlock +1 Perk Reroll Point | Press K -> Reroll Lv to redo any past level')
+  player.tell(Text.gold('✦ Absorbed Fateweaver Reroll Token: +1 Reroll Point! Press K -> Reroll Lv to redo any past level\'s perk.'))
+})
+
 ItemEvents.rightClicked('synota:skill_tome_minor', function (event) {
   var player = event.player
   var item = event.item
@@ -494,7 +506,7 @@ ItemEvents.rightClicked('synota:skill_tome_major', function (event) {
   server.runCommandSilent('puffish_skills points add ' + player.username + ' puffish_skills:farming 1')
   server.runCommandSilent('puffish_skills points add ' + player.username + ' puffish_skills:exploration 1')
   server.runCommandSilent('synota toast ' + player.username + ' unlock Grand Mastery Absorbed | +1 All Combat Tracks & +1 Life Skill Points')
-  player.tell(Text.lightPurple('✦ Absorbed Grand Frontier Mastery Tome: +1 Level across Melee, Ranged, Magic & Armor (press K to draft) and +1 Mining/Farming/Exploration points (P)!'))
+  player.tell(Text.lightPurple('✦ Absorbed Grand Frontier Mastery Tome: +1 Level across Melee, Ranged, Magic & Defense (press K to draft) and +1 Mining/Farming/Exploration points (P)!'))
 })
 
 ItemEvents.rightClicked('synota:guild_respec_scroll', function (event) {

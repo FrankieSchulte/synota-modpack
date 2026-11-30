@@ -10,7 +10,5 @@
   "synota_core.hud.sealed_ore_sub": "Vein crumbled to stone · %s to harvest",
   "synota_core.pack.terraria_coins": "Synota Terraria Coins & Guild Art",
   "key.categories.synota_core": "Synota Frontier Skills",
-  "key.synota_core.open_skills": "Open Combat Mastery (Roguelike Skills)",
-  "key.synota_core.active_skill_1": "Use Active Ability Slot 1",
-  "key.synota_core.active_skill_2": "Use Active Ability Slot 2"
+  "key.synota_core.open_skills": "Open Combat Mastery (Roguelike Skills)"
 }

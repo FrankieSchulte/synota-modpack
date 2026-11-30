@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.function.IntFunction;
 
 /**
- * Immutable definition of a single roguelike perk, legendary proc, capstone, or activatable ability.
+ * Immutable definition of a single roguelike combat perk across Melee, Ranged, Magic, or Defense.
  */
 public final class SkillPerk {
     public record AttributeBonus(String attributeId, AttributeModifier.Operation operation, double amountPerRank) {}
@@ -16,9 +16,8 @@ public final class SkillPerk {
     public final String id;
     public final String name;
     public final SkillCategory category;
+    public final PerkSubcategory subcategory;
     public final SkillRarity rarity;
-    public final boolean activeAbility;
-    public final int baseCooldownSeconds;
     public final int maxRank;
     public final String iconItemId;
     public final List<AttributeBonus> attributeBonuses;
@@ -28,9 +27,8 @@ public final class SkillPerk {
         this.id = b.id;
         this.name = b.name;
         this.category = b.category;
+        this.subcategory = b.subcategory;
         this.rarity = b.rarity;
-        this.activeAbility = b.activeAbility;
-        this.baseCooldownSeconds = b.baseCooldownSeconds;
         this.maxRank = b.maxRank;
         this.iconItemId = b.iconItemId;
         this.attributeBonuses = Collections.unmodifiableList(new ArrayList<>(b.attributeBonuses));
@@ -42,47 +40,33 @@ public final class SkillPerk {
         return descriptionSupplier.apply(clamped);
     }
 
-    public int cooldownSecondsForRank(int rank) {
-        if (!activeAbility || baseCooldownSeconds <= 0) return 0;
-        int extra = Math.max(0, rank - 1);
-        return Math.max(6, Math.round(baseCooldownSeconds * (1.0f - extra * 0.12f)));
-    }
-
-    public static Builder builder(String id, String name, SkillCategory category, SkillRarity rarity) {
-        return new Builder(id, name, category, rarity);
+    public static Builder builder(String id, String name, SkillCategory category, PerkSubcategory subcategory, SkillRarity rarity) {
+        return new Builder(id, name, category, subcategory, rarity);
     }
 
     public static final class Builder {
         private final String id;
         private final String name;
         private final SkillCategory category;
+        private final PerkSubcategory subcategory;
         private final SkillRarity rarity;
-        private boolean activeAbility = false;
-        private int baseCooldownSeconds = 0;
         private int maxRank = 5;
-        private String iconItemId = "minecraft:nether_star";
+        private String iconItemId;
         private final List<AttributeBonus> attributeBonuses = new ArrayList<>();
         private IntFunction<String> descriptionSupplier = r -> "";
 
-        private Builder(String id, String name, SkillCategory category, SkillRarity rarity) {
+        private Builder(String id, String name, SkillCategory category, PerkSubcategory subcategory, SkillRarity rarity) {
             this.id = id;
             this.name = name;
             this.category = category;
+            this.subcategory = subcategory;
             this.rarity = rarity;
             this.iconItemId = category.iconItemId;
             if (rarity == SkillRarity.LEGENDARY) {
                 this.maxRank = 3;
-            } else if (rarity == SkillRarity.MYTHIC) {
-                this.maxRank = 3;
             } else if (rarity == SkillRarity.EPIC) {
                 this.maxRank = 4;
             }
-        }
-
-        public Builder active(int cooldownSeconds) {
-            this.activeAbility = true;
-            this.baseCooldownSeconds = cooldownSeconds;
-            return this;
         }
 
         public Builder maxRank(int maxRank) {
@@ -107,11 +91,6 @@ public final class SkillPerk {
 
         public Builder desc(IntFunction<String> supplier) {
             this.descriptionSupplier = supplier;
-            return this;
-        }
-
-        public Builder desc(String staticText) {
-            this.descriptionSupplier = r -> staticText;
             return this;
         }
 

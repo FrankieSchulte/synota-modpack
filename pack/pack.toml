@@ -1,12 +1,12 @@
 name = "ScrubNub Synota's Super Slimy Scientifically Sanctimonious Suite of Mods"
 author = "ScrubNub Synota"
-version = "0.9.9-roguelike-skills"
+version = "0.9.10-roguelike-v2"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "2f95b87fc05cec05def705aa95bd0349e24e3d05cf44ec9dd45b73538df33938"
+hash = "f972ec404d21ab8e7cc028afde993691d3b75709f3f203e429f09596071d439f"
 
 [versions]
 forge = "47.4.29"
