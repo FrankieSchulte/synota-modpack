@@ -8,42 +8,149 @@
     "minecraft:nether_wart",
     "minecraft:sweet_berry_bush",
     "minecraft:chorus_flower",
-    "farmersdelight:rice",
-    "farmersdelight:wild_beetroots",
-    "farmersdelight:wild_cabbages",
-    "farmersdelight:wild_carrots",
-    "farmersdelight:wild_onions",
-    "farmersdelight:wild_potatoes",
-    "farmersdelight:wild_rice",
-    "farmersdelight:wild_tomatoes",
-    "farmersdelight:brown_mushroom_colony",
-    "farmersdelight:red_mushroom_colony",
-    "mynethersdelight:bullet_pepper",
-    "mynethersdelight:powdery_cane",
-    "mynethersdelight:powdery_cannon",
-    "mynethersdelight:crimson_fungus_colony",
-    "mynethersdelight:warped_fungus_colony",
-    "ends_delight:chorus_succulent",
-    "aether:berry_bush",
-    "deep_aether:blue_squash",
-    "deep_aether:green_squash",
-    "deep_aether:purple_squash",
-    "aether_redux:wyndoats",
-    "aether_redux:zanberry_bush",
-    "aether_redux:aevyrn_bush",
-    "biomeswevegone:blueberry_bush",
-    "biomeswevegone:aloe_vera",
-    "biomeswevegone:blooming_aloe_vera",
-    "biomeswevegone:white_puffball",
-    "biomeswevegone:apple_fruit",
-    "biomeswevegone:green_apple_fruit",
-    "biomeswevegone:baobab_fruit",
-    "biomeswevegone:yucca_fruit",
-    "hexerei:belladonna_plant",
-    "hexerei:mandrake_plant",
-    "hexerei:mugwort_bush",
-    "hexerei:yellow_dock_bush",
-    "thermal:frost_melon",
-    "ars_nouveau:sourceberry_bush"
+    {
+      "id": "farmersdelight:rice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:wild_beetroots",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:wild_cabbages",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:wild_carrots",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:wild_onions",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:wild_potatoes",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:wild_rice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:wild_tomatoes",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:brown_mushroom_colony",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:red_mushroom_colony",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:bullet_pepper",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:powdery_cane",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:powdery_cannon",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:crimson_fungus_colony",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:warped_fungus_colony",
+      "required": false
+    },
+    {
+      "id": "ends_delight:chorus_succulent",
+      "required": false
+    },
+    {
+      "id": "aether:berry_bush",
+      "required": false
+    },
+    {
+      "id": "deep_aether:blue_squash",
+      "required": false
+    },
+    {
+      "id": "deep_aether:green_squash",
+      "required": false
+    },
+    {
+      "id": "deep_aether:purple_squash",
+      "required": false
+    },
+    {
+      "id": "aether_redux:wyndoats",
+      "required": false
+    },
+    {
+      "id": "aether_redux:zanberry_bush",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:blueberry_bush",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:aloe_vera",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:blooming_aloe_vera",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:white_puffball",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:apple_fruit",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:green_apple_fruit",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:baobab_fruit",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:yucca_fruit",
+      "required": false
+    },
+    {
+      "id": "hexerei:belladonna_plant",
+      "required": false
+    },
+    {
+      "id": "hexerei:mandrake_plant",
+      "required": false
+    },
+    {
+      "id": "hexerei:mugwort_bush",
+      "required": false
+    },
+    {
+      "id": "hexerei:yellow_dock_bush",
+      "required": false
+    },
+    {
+      "id": "thermal:frost_melon",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:sourceberry_bush",
+      "required": false
+    }
   ]
 }
