@@ -19,8 +19,11 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Arrow;
@@ -30,7 +33,7 @@ import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ProjectileWeaponItem;
-import net.minecraft.world.item.TridentItem;
+import net.minecraft.world.item.ThrowablePotionItem;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
@@ -42,6 +45,7 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.living.ShieldBlockEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.event.server.ServerStoppingEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -64,14 +68,24 @@ import java.util.concurrent.ConcurrentHashMap;
  * - Full suite of Melee (Heavy/Fast/Reach), Ranged (Archery/Firearms/Thrown), Magic, and Defense/Shield combat procs
  */
 public final class SkillCombatHandler {
+    private static final float MAX_SITUATIONAL_BONUS = 1.20f; // Caps additive perk multiplier at 2.20x (~3.2x total non-crit with attributes)
+    private static final float MAX_TOTAL_DEFENSE_DR = 0.40f;  // Caps combined Defense handler DR so players cannot reach 100% immortality
+    private static final int MAX_ACTIVE_BLEEDS = 256;
+    private static final long BUFF_ITEM_ICD_MS = 4000L;
+    private static final long SHIELD_PROC_ICD_MS = 1500L;
+    private static final long TWIN_ECHO_ICD_MS = 750L;
+
     private static final ThreadLocal<Boolean> IN_SKILL_PROC = ThreadLocal.withInitial(() -> false);
 
     private static final Map<UUID, Long> DEFENSE_XP_LAST_TICK = new ConcurrentHashMap<>();
-    private static final Map<UUID, Long> SHIELD_HEAL_LAST_TICK = new ConcurrentHashMap<>();
-    private static final Map<UUID, Long> SIPHON_LAST_TICK = new ConcurrentHashMap<>();
-    private static final Map<UUID, Long> REACTIVE_AEGIS_LAST_TICK = new ConcurrentHashMap<>();
-    private static final Map<UUID, Long> VANGUARD_OATH_LAST_TICK = new ConcurrentHashMap<>();
-    private static final Map<UUID, Long> UNDYING_LAST_TICK = new ConcurrentHashMap<>();
+    private static final Map<UUID, Long> SHIELD_HEAL_LAST_MS = new ConcurrentHashMap<>();
+    private static final Map<UUID, Long> SIPHON_LAST_MS = new ConcurrentHashMap<>();
+    private static final Map<UUID, Long> REACTIVE_AEGIS_LAST_MS = new ConcurrentHashMap<>();
+    private static final Map<UUID, Long> VANGUARD_OATH_LAST_MS = new ConcurrentHashMap<>();
+    private static final Map<UUID, Long> MIRROR_AEGIS_LAST_MS = new ConcurrentHashMap<>();
+    private static final Map<UUID, Long> SHOCKWAVE_PARRY_LAST_MS = new ConcurrentHashMap<>();
+    private static final Map<UUID, Long> BUFF_ITEM_LAST_MS = new ConcurrentHashMap<>();
+    private static final Map<UUID, Long> TWIN_ECHO_LAST_MS = new ConcurrentHashMap<>();
     private static final Map<UUID, Float> CHARGE_FRACTION = new ConcurrentHashMap<>();
     private static final Map<UUID, Integer> HEAVY_HIT_COUNTER = new ConcurrentHashMap<>();
     private static final Map<UUID, FastComboState> FAST_COMBOS = new ConcurrentHashMap<>();
@@ -79,10 +93,11 @@ public final class SkillCombatHandler {
 
     private static final List<ScheduledDoubleStrike> DOUBLE_STRIKES = new ArrayList<>();
     private static final List<ScheduledArcaneEcho> ARCANE_ECHOS = new ArrayList<>();
-    private static final List<ActiveBleed> BLEEDS = new ArrayList<>();
+    private static final Map<BleedKey, ActiveBleed> BLEEDS = new ConcurrentHashMap<>();
 
     private record FastComboState(int stacks, long untilTick) {}
     private record HunterMark(long untilTick, float bonusMult) {}
+    private record BleedKey(UUID targetId, UUID attackerId, boolean magic) {}
     private record ScheduledDoubleStrike(UUID playerId, UUID targetId, String dimId, float damage, int ticksLeft) {}
     private record ScheduledArcaneEcho(UUID playerId, String dimId, Vec3 pos, float damage, int ticksLeft) {}
     private record ActiveBleed(UUID playerId, UUID targetId, String dimId, float damagePerTick, int ticksLeft, boolean magic) {}
@@ -95,23 +110,50 @@ public final class SkillCombatHandler {
         boolean prev = IN_SKILL_PROC.get();
         IN_SKILL_PROC.set(true);
         try {
-            target.invulnerableTime = 0;
             target.hurt(source, amount);
         } finally {
             IN_SKILL_PROC.set(prev);
         }
     }
 
+    /**
+     * Used strictly by Twin Echo Strike (scheduled 3 ticks after primary swing on the same target)
+     * so the echo hit lands without globally stripping i-frames for other attacks.
+     */
+    private static void dealEchoDamage(ServerPlayer attacker, LivingEntity target, DamageSource source, float amount) {
+        if (target == null || !target.isAlive() || amount <= 0.0f) return;
+        boolean prev = IN_SKILL_PROC.get();
+        IN_SKILL_PROC.set(true);
+        int prevInvuln = target.invulnerableTime;
+        try {
+            target.invulnerableTime = 0;
+            target.hurt(source, amount);
+        } finally {
+            target.invulnerableTime = Math.max(target.invulnerableTime, prevInvuln);
+            IN_SKILL_PROC.set(prev);
+        }
+    }
+
     public static void applyBleed(ServerPlayer attacker, LivingEntity target, float totalDamage, int durationTicks) {
-        if (attacker == null || target == null || !target.isAlive() || durationTicks <= 0) return;
-        int pulses = Math.max(1, durationTicks / 15);
-        BLEEDS.add(new ActiveBleed(attacker.getUUID(), target.getUUID(), attacker.serverLevel().dimension().location().toString(), totalDamage / pulses, durationTicks, false));
+        upsertBleed(attacker, target, totalDamage, durationTicks, false);
     }
 
     public static void applyMagicScorch(ServerPlayer attacker, LivingEntity target, float totalDamage, int durationTicks) {
-        if (attacker == null || target == null || !target.isAlive() || durationTicks <= 0) return;
+        upsertBleed(attacker, target, totalDamage, durationTicks, true);
+    }
+
+    private static void upsertBleed(ServerPlayer attacker, LivingEntity target, float totalDamage, int durationTicks, boolean magic) {
+        if (attacker == null || target == null || !target.isAlive() || totalDamage <= 0.0f || durationTicks <= 0) return;
+        BleedKey key = new BleedKey(target.getUUID(), attacker.getUUID(), magic);
+        if (!BLEEDS.containsKey(key) && BLEEDS.size() >= MAX_ACTIVE_BLEEDS) return;
         int pulses = Math.max(1, durationTicks / 15);
-        BLEEDS.add(new ActiveBleed(attacker.getUUID(), target.getUUID(), attacker.serverLevel().dimension().location().toString(), totalDamage / pulses, durationTicks, true));
+        float dmgPerTick = totalDamage / pulses;
+        String dimId = attacker.serverLevel().dimension().location().toString();
+        BLEEDS.compute(key, (k, existing) -> {
+            float dpt = existing != null ? Math.max(existing.damagePerTick(), dmgPerTick) : dmgPerTick;
+            int ticks = existing != null ? Math.max(existing.ticksLeft(), durationTicks) : durationTicks;
+            return new ActiveBleed(attacker.getUUID(), target.getUUID(), dimId, dpt, ticks, magic);
+        });
     }
 
     public static int computeBonusPierce(PlayerSkillData data) {
@@ -371,12 +413,12 @@ public final class SkillCombatHandler {
         data.setLastUsedSubcategory(SkillCategory.MAGIC, PerkSubcategory.MAGIC_OFFENSE);
         PlayerSkillData.save(sp, data);
 
-        float out = amount;
-
+        float bonusMult = 0.0f;
         HunterMark mark = HUNTER_MARKS.get(target.getUUID());
         if (mark != null && mark.untilTick() > sp.level().getGameTime()) {
-            out *= (1.0f + mark.bonusMult());
+            bonusMult += mark.bonusMult();
         }
+        float out = amount * (1.0f + Math.min(MAX_SITUATIONAL_BONUS, bonusMult));
 
         // Astral Surge (Spell Crit)
         int critRank = data.getPerkRank("magic_spell_crit");
@@ -412,7 +454,7 @@ public final class SkillCombatHandler {
             ARCANE_ECHOS.add(new ScheduledArcaneEcho(sp.getUUID(), sp.serverLevel().dimension().location().toString(), target.getBoundingBox().getCenter(), echoDmg, 8));
         }
 
-        int xp = computeOffenseXp(target, out);
+        int xp = computeOffenseXp(sp, target, out);
         if (xp > 0) {
             grantCategoryXp(sp, SkillCategory.MAGIC, xp, true);
         }
@@ -430,15 +472,15 @@ public final class SkillCombatHandler {
         DamageSource src = event.getSource();
         if (src.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
 
-        // Ghost Step + Immortal Bulwark — chance to negate hit completely
+        // Ghost Step + Immortal Bulwark — chance to negate hit completely (capped at 25%)
         if (src.getEntity() != null || src.getDirectEntity() != null) {
             PlayerSkillData data = PlayerSkillData.load(defender);
             int ghostRank = data.getPerkRank("def_leg_ghost_step");
             int bulwarkRank = data.getPerkRank("def_leg_immortal_bulwark");
             double chance = 0.0;
-            if (ghostRank > 0) chance += 0.08 + (ghostRank - 1) * 0.08;
-            if (bulwarkRank > 0) chance += bulwarkRank * 0.04;
-            chance = Math.min(0.40, chance);
+            if (ghostRank > 0) chance += 0.06 + (ghostRank - 1) * 0.06;
+            if (bulwarkRank > 0) chance += bulwarkRank * 0.02;
+            chance = Math.min(0.25, chance);
             if (chance > 0.0 && defender.getRandom().nextDouble() < chance) {
                 event.setCanceled(true);
                 defender.serverLevel().sendParticles(ParticleTypes.END_ROD, defender.getX(), defender.getY() + 1.0, defender.getZ(), 14, 0.4, 0.6, 0.4, 0.08);
@@ -464,30 +506,29 @@ public final class SkillCombatHandler {
         if (victim instanceof ServerPlayer defender && !defender.isCreative() && !defender.isSpectator()) {
             PlayerSkillData defData = PlayerSkillData.load(defender);
             long now = defender.level().getGameTime();
+            long nowMs = System.currentTimeMillis();
 
-            // 1. Shield Brace + Unbreakable Bastion (passive DR while holding a shield)
+            // 1. Shield Brace + Unbreakable Bastion (passive DR while holding a shield, capped at 20%)
+            float shieldDr = 0.0f;
             if (WeaponClassifier.isHoldingShield(defender)) {
                 int braceRank = defData.getPerkRank("def_shield_brace");
                 int bastionRank = defData.getPerkRank("def_leg_bastion_wall");
-                float shieldDr = 0.0f;
-                if (braceRank > 0) shieldDr += 0.04f + braceRank * 0.03f;
-                if (bastionRank > 0) shieldDr += bastionRank * 0.06f;
-                if (shieldDr > 0.0f) {
-                    amount *= (1.0f - Math.min(0.35f, shieldDr));
-                }
+                if (braceRank > 0) shieldDr += 0.03f + braceRank * 0.02f;
+                if (bastionRank > 0) shieldDr += bastionRank * 0.04f;
+                shieldDr = Math.min(0.20f, shieldDr);
             }
 
-            // 2. Last Stand (<40% HP damage reduction + Regen)
+            // 2. Last Stand (<40% HP damage reduction + Regen, capped at 25%)
+            float lastStandDr = 0.0f;
             int lastStandRank = defData.getPerkRank("def_last_stand");
             if (lastStandRank > 0 && defender.getHealth() <= defender.getMaxHealth() * 0.40f) {
-                float dr = Math.min(0.40f, 0.12f + lastStandRank * 0.07f);
-                amount *= (1.0f - dr);
+                lastStandDr = Math.min(0.25f, 0.09f + lastStandRank * 0.05f);
                 if (!defender.hasEffect(MobEffects.REGENERATION)) {
                     defender.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 60, 0, true, false));
                 }
             }
 
-            // 3. Vanguard Aura & Vanguard's Oath (nearby co-op ally protection!)
+            // 3. Vanguard Aura & Vanguard's Oath (nearby co-op ally protection, capped at 18%)
             float bestAllyAura = 0.0f;
             ServerPlayer oathOwner = null;
             for (ServerPlayer ally : defender.serverLevel().players()) {
@@ -497,7 +538,7 @@ public final class SkillCombatHandler {
                 PlayerSkillData allyData = PlayerSkillData.load(ally);
                 if (distSq <= 100.0) {
                     int auraRank = allyData.getPerkRank("def_guardian_aura");
-                    if (auraRank > 0) bestAllyAura = Math.max(bestAllyAura, 0.05f + auraRank * 0.03f);
+                    if (auraRank > 0) bestAllyAura = Math.max(bestAllyAura, 0.04f + auraRank * 0.03f);
                 }
                 int oathRank = allyData.getPerkRank("def_leg_vanguard_oath");
                 if (oathRank > 0) {
@@ -505,24 +546,29 @@ public final class SkillCombatHandler {
                     oathOwner = ally;
                 }
             }
-            if (bestAllyAura > 0.0f) {
-                amount *= (1.0f - Math.min(0.25f, bestAllyAura));
+            float allyAuraDr = Math.min(0.18f, bestAllyAura);
+
+            // Apply single capped total Defense perk DR (max 40% combined) to prevent 100% immortality
+            float totalDr = Math.min(MAX_TOTAL_DEFENSE_DR, shieldDr + lastStandDr + allyAuraDr);
+            if (totalDr > 0.0f) {
+                amount *= (1.0f - totalDr);
             }
+
             if (oathOwner != null && amount >= 4.0f) {
-                long lastOath = VANGUARD_OATH_LAST_TICK.getOrDefault(oathOwner.getUUID(), 0L);
-                if (now - lastOath >= 160L) {
-                    VANGUARD_OATH_LAST_TICK.put(oathOwner.getUUID(), now);
+                long lastOath = VANGUARD_OATH_LAST_MS.getOrDefault(oathOwner.getUUID(), 0L);
+                if (nowMs - lastOath >= 8000L) {
+                    VANGUARD_OATH_LAST_MS.put(oathOwner.getUUID(), nowMs);
                     defender.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 80, 1, true, false));
                     oathOwner.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 80, 1, true, false));
                 }
             }
 
-            // 4. Reactive Aegis on heavy hit
+            // 4. Reactive Aegis on heavy hit (12s wall-clock ICD)
             int reactiveRank = defData.getPerkRank("def_reactive_shield");
             if (reactiveRank > 0 && amount >= 4.0f) {
-                long last = REACTIVE_AEGIS_LAST_TICK.getOrDefault(defender.getUUID(), 0L);
-                if (now - last >= 240L) {
-                    REACTIVE_AEGIS_LAST_TICK.put(defender.getUUID(), now);
+                long last = REACTIVE_AEGIS_LAST_MS.getOrDefault(defender.getUUID(), 0L);
+                if (nowMs - last >= 12000L) {
+                    REACTIVE_AEGIS_LAST_MS.put(defender.getUUID(), nowMs);
                     float abs = Math.min(18.0f, Math.max(defender.getAbsorptionAmount(), reactiveRank * 3.0f));
                     defender.setAbsorptionAmount(abs);
                     defender.serverLevel().sendParticles(ParticleTypes.WAX_ON, defender.getX(), defender.getY() + 1.0, defender.getZ(), 10, 0.4, 0.5, 0.4, 0.05);
@@ -554,7 +600,7 @@ public final class SkillCombatHandler {
         if (trueAttacker != null && !(trueAttacker instanceof Player) && !(victim instanceof Player)) {
             ServerPlayer summonOwner = resolveSummonOwner(trueAttacker, victim.getServer());
             if (summonOwner != null && summonOwner.serverLevel() == victim.level()) {
-                amount = processSummonHit(summonOwner, victim, amount);
+                amount = processSummonHit(summonOwner, trueAttacker, victim, amount);
                 event.setAmount(amount);
                 return;
             }
@@ -574,9 +620,10 @@ public final class SkillCombatHandler {
         PlayerSkillData atkData = PlayerSkillData.load(attacker);
         long now = attacker.level().getGameTime();
 
+        float markBonus = 0.0f;
         HunterMark existingMark = HUNTER_MARKS.get(victim.getUUID());
         if (existingMark != null && existingMark.untilTick() > now) {
-            amount *= (1.0f + existingMark.bonusMult());
+            markBonus = existingMark.bonusMult();
         }
 
         Entity direct = source.getDirectEntity();
@@ -595,38 +642,50 @@ public final class SkillCombatHandler {
         );
 
         if (isProjectile) {
+            boolean isSplitArrow = direct != null && direct.getPersistentData().getBoolean("synota_split_arrow");
             PerkSubcategory rangedSub = inferProjectileSubcategory(attacker, direct, msgId);
-            atkData.setLastUsedSubcategory(SkillCategory.RANGED, rangedSub);
-            PlayerSkillData.save(attacker, atkData);
-            amount = processRangedHit(attacker, victim, rangedSub, atkData, amount, now);
-            int xp = computeOffenseXp(victim, amount);
-            if (xp > 0) grantCategoryXp(attacker, SkillCategory.RANGED, xp, true);
+            if (!isSplitArrow) {
+                atkData.setLastUsedSubcategory(SkillCategory.RANGED, rangedSub);
+                PlayerSkillData.save(attacker, atkData);
+            }
+            amount = processRangedHit(attacker, victim, rangedSub, atkData, amount, markBonus, now, isSplitArrow);
+            if (!isSplitArrow) {
+                int xp = computeOffenseXp(attacker, victim, amount);
+                if (xp > 0) grantCategoryXp(attacker, SkillCategory.RANGED, xp, true);
+            }
         } else if (isMagic) {
             amount = handleMagicDamageDealt(attacker, victim, amount);
         } else if (direct == attacker || msgId.contains("player") || msgId.contains("mob") || msgId.contains("slash") || msgId.contains("epicfight")) {
             PerkSubcategory meleeSub = WeaponClassifier.classifyMeleeWeapon(attacker.getMainHandItem());
             atkData.setLastUsedSubcategory(SkillCategory.MELEE, meleeSub);
             PlayerSkillData.save(attacker, atkData);
-            amount = processMeleeHit(attacker, victim, meleeSub, atkData, amount, now);
-            int xp = computeOffenseXp(victim, amount);
+            amount = processMeleeHit(attacker, victim, meleeSub, atkData, amount, markBonus, now);
+            int xp = computeOffenseXp(attacker, victim, amount);
             if (xp > 0) grantCategoryXp(attacker, SkillCategory.MELEE, xp, true);
         }
 
         event.setAmount(amount);
     }
 
-    private float processSummonHit(ServerPlayer owner, LivingEntity target, float amount) {
+    private float processSummonHit(ServerPlayer owner, Entity summonEntity, LivingEntity target, float amount) {
         PlayerSkillData data = PlayerSkillData.load(owner);
         data.setLastUsedSubcategory(SkillCategory.MAGIC, PerkSubcategory.MAGIC_SUMMONING);
         PlayerSkillData.save(owner, data);
 
         float out = amount;
-        // Bonus summon damage from Summon Bond + Minion Vigor + Pack Commander + Sovereign Legion
-        float mult = data.getPerkRank("magic_summon_bond") * 0.05f
-                + data.getPerkRank("magic_summon_vigor") * 0.08f
-                + data.getPerkRank("magic_summon_frenzy") * 0.14f
-                + data.getPerkRank("magic_leg_sovereign_legion") * 0.22f;
-        if (mult > 0.0f) out *= (1.0f + mult);
+        // Iron's Spellbooks summons already scale via the owner's irons_spellbooks:summon_damage attribute.
+        // Only apply a single capped fallback multiplier for non-Iron's summons (e.g. Ars/vanilla tamed) so summon damage never double-dips!
+        ResourceLocation summonTypeId = ForgeRegistries.ENTITY_TYPES.getKey(summonEntity.getType());
+        boolean isIronsSummon = summonTypeId != null && "irons_spellbooks".equals(summonTypeId.getNamespace());
+        if (!isIronsSummon) {
+            float mult = data.getPerkRank("magic_summon_bond") * 0.04f
+                    + data.getPerkRank("magic_summon_vigor") * 0.06f
+                    + data.getPerkRank("magic_summon_frenzy") * 0.09f
+                    + data.getPerkRank("magic_leg_sovereign_legion") * 0.12f;
+            if (mult > 0.0f) {
+                out *= (1.0f + Math.min(1.15f, mult));
+            }
+        }
 
         // Pack Commander Weakness
         if (data.getPerkRank("magic_summon_frenzy") > 0) {
@@ -651,20 +710,24 @@ public final class SkillCombatHandler {
             }
         }
 
-        int xp = Math.max(2, Math.min(28, computeOffenseXp(target, out)));
-        grantCategoryXp(owner, SkillCategory.MAGIC, xp, true);
+        int xp = computeOffenseXp(owner, target, out);
+        if (xp > 0) {
+            grantCategoryXp(owner, SkillCategory.MAGIC, Math.min(28, xp), true);
+        }
         return out;
     }
 
-    private float processMeleeHit(ServerPlayer attacker, LivingEntity target, PerkSubcategory sub, PlayerSkillData data, float amount, long now) {
-        float out = amount;
+    private float processMeleeHit(ServerPlayer attacker, LivingEntity target, PerkSubcategory sub, PlayerSkillData data, float amount, float markBonus, long now) {
+        float bonusMult = markBonus;
+        boolean triggerColossus = false;
+        int colRank = 0;
+        boolean triggerSkewer = false;
 
-        // 1. Subcategory damage bonuses
+        // 1. Collect all situational Melee bonuses additively (prevents 25x–29x multiplicative explosions!)
         if (sub == PerkSubcategory.MELEE_HEAVY) {
-            float heavyMult = data.getPerkRank("melee_heavy_blow") * 0.03f
+            bonusMult += data.getPerkRank("melee_heavy_blow") * 0.03f
                     + data.getPerkRank("melee_heavy_heft") * 0.05f
                     + data.getPerkRank("melee_heavy_crush") * 0.07f;
-            out *= (1.0f + heavyMult);
 
             // Crushing Blows Slow + Weaken
             int crushRank = data.getPerkRank("melee_heavy_crush");
@@ -674,24 +737,18 @@ public final class SkillCombatHandler {
             }
 
             // Colossus Shatter (Legendary: every 3rd heavy hit AoE shockwave!)
-            int colRank = data.getPerkRank("melee_leg_colossus_slam");
+            colRank = data.getPerkRank("melee_leg_colossus_slam");
             if (colRank > 0) {
                 int c = HEAVY_HIT_COUNTER.getOrDefault(attacker.getUUID(), 0) + 1;
                 if (c >= 3) {
                     HEAVY_HIT_COUNTER.put(attacker.getUUID(), 0);
-                    float slamDmg = out * (0.50f + colRank * 0.15f);
-                    attacker.serverLevel().sendParticles(ParticleTypes.EXPLOSION, target.getX(), target.getY() + 0.5, target.getZ(), 3, 0.6, 0.2, 0.6, 0.0);
-                    attacker.serverLevel().playSound(null, target.blockPosition(), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 0.55f, 0.75f);
-                    for (LivingEntity nb : findHostileNeighbors(attacker, target, 3.8)) {
-                        dealSkillDamage(attacker, nb, attacker.damageSources().playerAttack(attacker), slamDmg);
-                        nb.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
-                    }
+                    triggerColossus = true;
                 } else {
                     HEAVY_HIT_COUNTER.put(attacker.getUUID(), c);
                 }
             }
         } else if (sub == PerkSubcategory.MELEE_FAST) {
-            out *= (1.0f + data.getPerkRank("melee_fast_edge") * 0.05f);
+            bonusMult += data.getPerkRank("melee_fast_edge") * 0.05f;
 
             // Blade Dance (Legendary: consecutive fast hits build bonus damage & Haste)
             int danceRank = data.getPerkRank("melee_leg_phantom_flurry");
@@ -699,20 +756,19 @@ public final class SkillCombatHandler {
                 FastComboState st = FAST_COMBOS.get(attacker.getUUID());
                 int nextStacks = (st != null && st.untilTick() > now) ? Math.min(4, st.stacks() + 1) : 1;
                 FAST_COMBOS.put(attacker.getUUID(), new FastComboState(nextStacks, now + 80L));
-                out *= (1.0f + nextStacks * (0.0175f * danceRank));
+                bonusMult += nextStacks * (0.0175f * danceRank);
                 if (nextStacks >= 3) {
                     attacker.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 80, 0, true, false));
                 }
             }
         } else if (sub == PerkSubcategory.MELEE_REACH) {
-            float reachMult = data.getPerkRank("melee_reach_poise") * 0.03f
+            bonusMult += data.getPerkRank("melee_reach_poise") * 0.03f
                     + data.getPerkRank("melee_reach_thrust") * 0.05f;
-            out *= (1.0f + reachMult);
 
             // Keep At Bay (+bonus dmg at 2.4+ blocks + knockback)
             int zoneRank = data.getPerkRank("melee_reach_zone");
             if (zoneRank > 0 && attacker.distanceTo(target) >= 2.4f) {
-                out *= (1.0f + zoneRank * 0.09f);
+                bonusMult += zoneRank * 0.09f;
                 Vec3 push = target.position().subtract(attacker.position()).normalize().scale(0.35);
                 target.push(push.x, 0.12, push.z);
             }
@@ -720,38 +776,29 @@ public final class SkillCombatHandler {
             // Longarm Skewer (Legendary: pierce foes in a 4.5-block line ahead!)
             int skewRank = data.getPerkRank("melee_leg_spear_tempest");
             if (skewRank > 0) {
-                out *= (1.0f + skewRank * 0.14f);
-                Vec3 eye = attacker.getEyePosition();
-                Vec3 look = attacker.getLookAngle().normalize();
-                AABB lineBox = attacker.getBoundingBox().expandTowards(look.scale(4.5)).inflate(0.8);
-                int hitExtra = 0;
-                for (LivingEntity cand : attacker.serverLevel().getEntitiesOfClass(LivingEntity.class, lineBox, e -> isHostileTarget(attacker, e) && e != target)) {
-                    Vec3 to = cand.getBoundingBox().getCenter().subtract(eye);
-                    double proj = to.dot(look);
-                    if (proj > 0.5 && proj <= 4.8 && cand.getBoundingBox().inflate(0.65).contains(eye.add(look.scale(proj)))) {
-                        dealSkillDamage(attacker, cand, attacker.damageSources().playerAttack(attacker), out * 0.80f);
-                        hitExtra++;
-                    }
-                }
-                if (hitExtra > 0 && data.getPerkRank("melee_reach_impale") > 0) {
-                    attacker.heal(data.getPerkRank("melee_reach_impale") * 1.0f);
-                }
+                bonusMult += skewRank * 0.14f;
+                triggerSkewer = true;
             }
         }
 
-        // 2. Executioner (<35% HP) & Giant Slayer (80+ max HP) & Reaper's Harvest
+        // 2. Executioner (<35% HP) & Giant Slayer (80+ max HP)
         int execRank = data.getPerkRank("melee_executioner");
         if (execRank > 0 && target.getHealth() <= target.getMaxHealth() * 0.35f) {
-            out *= (1.0f + execRank * 0.10f);
+            bonusMult += execRank * 0.10f;
         }
         int giantRank = data.getPerkRank("melee_giant_slayer");
         if (giantRank > 0 && target.getMaxHealth() >= 80.0f) {
-            out *= (1.0f + giantRank * 0.09f);
+            bonusMult += giantRank * 0.09f;
         }
+
+        // Apply single capped additive multiplier (~3.2x max non-crit including attribute scaling)
+        float out = amount * (1.0f + Math.min(MAX_SITUATIONAL_BONUS, bonusMult));
+
+        // Reaper's Harvest flat missing-HP bonus (boss-capped)
         int reaperRank = data.getPerkRank("melee_leg_reaper_harvest");
         if (reaperRank > 0) {
             float missing = Math.max(0.0f, target.getMaxHealth() - target.getHealth());
-            out += Math.min(16.0f * reaperRank, missing * (0.035f * reaperRank));
+            out += Math.min(12.0f * reaperRank, missing * (0.035f * reaperRank));
         }
 
         // 3. Brutal Criticals
@@ -761,6 +808,34 @@ public final class SkillCombatHandler {
             attacker.serverLevel().sendParticles(ParticleTypes.CRIT, target.getX(), target.getY() + target.getBbHeight() * 0.6, target.getZ(), 10, 0.3, 0.3, 0.3, 0.15);
             attacker.serverLevel().playSound(null, target.blockPosition(), SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.PLAYERS, 0.8f, 1.25f);
             if (sub == PerkSubcategory.MELEE_REACH && data.getPerkRank("melee_reach_impale") > 0) {
+                attacker.heal(data.getPerkRank("melee_reach_impale") * 1.0f);
+            }
+        }
+
+        // Trigger Heavy Colossus Shatter & Reach Longarm Skewer using final scaled out damage
+        if (triggerColossus) {
+            float slamDmg = out * (0.50f + colRank * 0.15f);
+            attacker.serverLevel().sendParticles(ParticleTypes.EXPLOSION, target.getX(), target.getY() + 0.5, target.getZ(), 3, 0.6, 0.2, 0.6, 0.0);
+            attacker.serverLevel().playSound(null, target.blockPosition(), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 0.55f, 0.75f);
+            for (LivingEntity nb : findHostileNeighbors(attacker, target, 3.8)) {
+                dealSkillDamage(attacker, nb, attacker.damageSources().playerAttack(attacker), slamDmg);
+                nb.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
+            }
+        }
+        if (triggerSkewer) {
+            Vec3 eye = attacker.getEyePosition();
+            Vec3 look = attacker.getLookAngle().normalize();
+            AABB lineBox = attacker.getBoundingBox().expandTowards(look.scale(4.5)).inflate(0.8);
+            int hitExtra = 0;
+            for (LivingEntity cand : attacker.serverLevel().getEntitiesOfClass(LivingEntity.class, lineBox, e -> isHostileTarget(attacker, e) && e != target)) {
+                Vec3 to = cand.getBoundingBox().getCenter().subtract(eye);
+                double proj = to.dot(look);
+                if (proj > 0.5 && proj <= 4.8 && cand.getBoundingBox().inflate(0.65).contains(eye.add(look.scale(proj)))) {
+                    dealSkillDamage(attacker, cand, attacker.damageSources().playerAttack(attacker), out * 0.80f);
+                    hitExtra++;
+                }
+            }
+            if (hitExtra > 0 && data.getPerkRank("melee_reach_impale") > 0) {
                 attacker.heal(data.getPerkRank("melee_reach_impale") * 1.0f);
             }
         }
@@ -788,49 +863,75 @@ public final class SkillCombatHandler {
             }
         }
 
-        // 6. Twin Echo Strike (Legendary Double Strike!)
+        // 6. Twin Echo Strike (Legendary Double Strike: 25/45/65% chance for 45/55/65% dmg, 0.75s ICD)
         int dblRank = data.getPerkRank("melee_leg_double_strike");
         if (dblRank > 0) {
-            double chance = dblRank >= 3 ? 1.0 : 0.32 * dblRank;
-            if (attacker.getRandom().nextDouble() < chance) {
-                DOUBLE_STRIKES.add(new ScheduledDoubleStrike(
-                        attacker.getUUID(),
-                        target.getUUID(),
-                        attacker.serverLevel().dimension().location().toString(),
-                        out * (0.50f + dblRank * 0.10f),
-                        3
-                ));
+            long nowMs = System.currentTimeMillis();
+            long lastEcho = TWIN_ECHO_LAST_MS.getOrDefault(attacker.getUUID(), 0L);
+            if (nowMs - lastEcho >= TWIN_ECHO_ICD_MS) {
+                double chance = Math.min(0.65, 0.25 + (dblRank - 1) * 0.20);
+                if (attacker.getRandom().nextDouble() < chance) {
+                    TWIN_ECHO_LAST_MS.put(attacker.getUUID(), nowMs);
+                    float echoMult = 0.45f + (dblRank - 1) * 0.10f;
+                    DOUBLE_STRIKES.add(new ScheduledDoubleStrike(
+                            attacker.getUUID(),
+                            target.getUUID(),
+                            attacker.serverLevel().dimension().location().toString(),
+                            out * echoMult,
+                            3
+                    ));
+                }
             }
         }
         return out;
     }
 
-    private float processRangedHit(ServerPlayer attacker, LivingEntity target, PerkSubcategory sub, PlayerSkillData data, float amount, long now) {
-        float out = amount;
+    private float processRangedHit(ServerPlayer attacker, LivingEntity target, PerkSubcategory sub, PlayerSkillData data, float amount, float markBonus, long now, boolean isSplitArrow) {
+        float bonusMult = markBonus;
 
-        // 1. Subcategory damage bonuses (Firearms, Thrown)
+        // 1. Collect all situational Ranged bonuses additively
         if (sub == PerkSubcategory.RANGED_FIREARMS) {
-            float gunMult = data.getPerkRank("ranged_rifled_barrel") * 0.03f
+            bonusMult += data.getPerkRank("ranged_rifled_barrel") * 0.03f
                     + data.getPerkRank("ranged_firearm_haste") * 0.04f;
             if (attacker.distanceTo(target) <= 8.0f) {
                 int pbRank = data.getPerkRank("ranged_point_blank");
                 if (pbRank > 0) {
-                    gunMult += pbRank * 0.10f;
-                    Vec3 push = target.position().subtract(attacker.position()).normalize().scale(0.45);
-                    target.push(push.x, 0.18, push.z);
+                    bonusMult += pbRank * 0.10f;
+                    if (!isSplitArrow) {
+                        Vec3 push = target.position().subtract(attacker.position()).normalize().scale(0.45);
+                        target.push(push.x, 0.18, push.z);
+                    }
                 }
             }
             int tungRank = data.getPerkRank("ranged_armor_pierce_rounds");
             if (tungRank > 0 && target.getMaxHealth() >= 50.0f) {
-                gunMult += tungRank * 0.11f;
+                bonusMult += tungRank * 0.11f;
             }
-            out *= (1.0f + gunMult);
         } else if (sub == PerkSubcategory.RANGED_THROWN) {
-            float thrownMult = data.getPerkRank("ranged_balanced_grip") * 0.04f
+            bonusMult += data.getPerkRank("ranged_balanced_grip") * 0.04f
                     + data.getPerkRank("ranged_thrown_bleed") * 0.05f
                     + data.getPerkRank("ranged_leg_phantom_return") * 0.16f;
-            out *= (1.0f + thrownMult);
+        }
 
+        int longshotRank = data.getPerkRank("ranged_longshot");
+        if (longshotRank > 0) {
+            double dist = Math.min(24.0, attacker.distanceTo(target));
+            bonusMult += (float) (dist / 24.0) * (0.10f * longshotRank);
+        }
+        int railRank = data.getPerkRank("ranged_leg_rail_pierce");
+        if (railRank > 0) {
+            bonusMult += railRank * 0.12f;
+        }
+
+        // Apply single capped additive multiplier
+        float out = amount * (1.0f + Math.min(MAX_SITUATIONAL_BONUS, bonusMult));
+
+        // Twin Volley split arrows only deal base scaled damage — skip all secondary procs to prevent 3x proc loops!
+        if (isSplitArrow) {
+            return out;
+        }
+
+        if (sub == PerkSubcategory.RANGED_THROWN) {
             int jaggedRank = data.getPerkRank("ranged_thrown_bleed");
             if (jaggedRank > 0 && attacker.getRandom().nextDouble() < (0.18 + jaggedRank * 0.10)) {
                 applyBleed(attacker, target, 2.0f + jaggedRank * 2.0f, 60);
@@ -848,22 +949,11 @@ public final class SkillCombatHandler {
             }
         }
 
-        // 2. Projectile-agnostic General Ranged bonuses (work for Bows, Firearms, Cannons, Darts & Thrown!)
-        int longshotRank = data.getPerkRank("ranged_longshot");
-        if (longshotRank > 0) {
-            double dist = Math.min(24.0, attacker.distanceTo(target));
-            out *= (1.0f + (float) (dist / 24.0) * (0.10f * longshotRank));
-        }
-        int railRank = data.getPerkRank("ranged_leg_rail_pierce");
-        if (railRank > 0) {
-            out *= (1.0f + railRank * 0.12f);
-        }
-
         // Crit (Pinpoint Focus + Apex Deadeye)
         int critRank = data.getPerkRank("ranged_pinpoint_crit");
         int deadeyeRank = data.getPerkRank("ranged_leg_deadeye");
         double critChance = (critRank > 0 ? 0.09 + critRank * 0.06 : 0.0) + deadeyeRank * 0.08;
-        if (critChance > 0.0 && attacker.getRandom().nextDouble() < Math.min(0.85, critChance)) {
+        if (critChance > 0.0 && attacker.getRandom().nextDouble() < Math.min(0.75, critChance)) {
             out *= (deadeyeRank > 0 ? 1.75f : 1.65f);
             attacker.serverLevel().sendParticles(ParticleTypes.CRIT, target.getX(), target.getY() + target.getBbHeight() * 0.6, target.getZ(), 10, 0.25, 0.25, 0.25, 0.12);
         }
@@ -909,12 +999,13 @@ public final class SkillCombatHandler {
             }
         }
 
-        // Siphoning Shots
+        // Siphoning Shots (1s wall-clock ICD)
         int siphonRank = data.getPerkRank("ranged_vampiric_quiver");
         if (siphonRank > 0) {
-            long last = SIPHON_LAST_TICK.getOrDefault(attacker.getUUID(), 0L);
-            if (now - last >= 20L) {
-                SIPHON_LAST_TICK.put(attacker.getUUID(), now);
+            long nowMs = System.currentTimeMillis();
+            long last = SIPHON_LAST_MS.getOrDefault(attacker.getUUID(), 0L);
+            if (nowMs - last >= 1000L) {
+                SIPHON_LAST_MS.put(attacker.getUUID(), nowMs);
                 attacker.heal(siphonRank * 1.0f);
             }
         }
@@ -922,28 +1013,47 @@ public final class SkillCombatHandler {
     }
 
     /**
-     * Tracks right-click use of Support items (Spell Horn, Music Sheet of the Aegis, Totems, Flask Cannons)
-     * AND speeds up Firearm/Cannon item cooldowns via Quick Reloader + Apex Deadeye!
+     * Tracks right-click use of genuine active Support items (Spell Horn, Music Sheet, Warhorns,
+     * active Aether support totems, spell scrolls, throwable potions) with a 4-second per-player ICD.
+     * Explicitly excludes Totem of Undying and passive revive totems!
      */
     @SubscribeEvent
     public void onRightClickItem(PlayerInteractEvent.RightClickItem event) {
         if (event.getLevel().isClientSide()) return;
         if (!(event.getEntity() instanceof ServerPlayer sp)) return;
         ItemStack stack = event.getItemStack();
-        if (stack.isEmpty()) return;
+        if (stack.isEmpty() || sp.getCooldowns().isOnCooldown(stack.getItem())) return;
 
         ResourceLocation rl = ForgeRegistries.ITEMS.getKey(stack.getItem());
         if (rl == null) return;
+        String ns = rl.getNamespace();
         String path = rl.getPath().toLowerCase(Locale.ROOT);
 
-        // Support/Healing item usage (Warhorns, Music Sheets, Totems, Flask Cannons)
-        if (path.contains("spell_horn") || path.contains("music_sheet") || path.contains("totem_of_")
-                || path.contains("aerwhale_totem") || path.contains("moa_totem") || path.contains("zephyr_totem")) {
-            PlayerSkillData data = PlayerSkillData.load(sp);
-            data.setLastUsedSubcategory(SkillCategory.MAGIC, PerkSubcategory.MAGIC_SUPPORT);
-            PlayerSkillData.save(sp, data);
-            SkillModCompatBridge.triggerSupportBuffAuras(sp, data);
-            grantCategoryXp(sp, SkillCategory.MAGIC, 10, true);
+        // Explicitly block Totem of Undying and passive death/revive totems from triggering support auras or XP!
+        if (path.contains("totem_of_undying") || path.contains("death_totem")) {
+            return;
+        }
+
+        boolean isActiveSupportItem = path.contains("spell_horn")
+                || path.contains("music_sheet")
+                || path.contains("warhorn")
+                || path.equals("aerwhale_totem")
+                || path.equals("moa_totem")
+                || path.equals("zephyr_totem")
+                || stack.getItem() instanceof ThrowablePotionItem
+                || ("irons_spellbooks".equals(ns) && path.contains("scroll"));
+
+        if (isActiveSupportItem) {
+            long nowMs = System.currentTimeMillis();
+            long lastBuff = BUFF_ITEM_LAST_MS.getOrDefault(sp.getUUID(), 0L);
+            if (nowMs - lastBuff >= BUFF_ITEM_ICD_MS) {
+                BUFF_ITEM_LAST_MS.put(sp.getUUID(), nowMs);
+                PlayerSkillData data = PlayerSkillData.load(sp);
+                data.setLastUsedSubcategory(SkillCategory.MAGIC, PerkSubcategory.MAGIC_SUPPORT);
+                PlayerSkillData.save(sp, data);
+                SkillModCompatBridge.triggerSupportBuffAuras(sp, data);
+                grantCategoryXp(sp, SkillCategory.MAGIC, 10, true);
+            }
         } else if (path.contains("flask_cannon")) {
             PlayerSkillData data = PlayerSkillData.load(sp);
             data.setLastUsedSubcategory(SkillCategory.MAGIC, PerkSubcategory.MAGIC_HEALING);
@@ -963,6 +1073,7 @@ public final class SkillCombatHandler {
         PlayerSkillData.save(defender, data);
 
         long now = defender.level().getGameTime();
+        long nowMs = System.currentTimeMillis();
         long lastXp = DEFENSE_XP_LAST_TICK.getOrDefault(defender.getUUID(), 0L);
         if (now - lastXp >= 10L) {
             DEFENSE_XP_LAST_TICK.put(defender.getUUID(), now);
@@ -992,45 +1103,53 @@ public final class SkillCombatHandler {
             }
         }
 
-        // 2. Bulwark Mending & Unbreakable Bastion heal-on-block
+        // 2. Bulwark Mending & Unbreakable Bastion heal-on-block (1.5s ICD)
         int mendRank = data.getPerkRank("def_shield_mending");
         int bastionRank = data.getPerkRank("def_leg_bastion_wall");
         if (mendRank > 0 || bastionRank > 0) {
-            long lastHeal = SHIELD_HEAL_LAST_TICK.getOrDefault(defender.getUUID(), 0L);
-            if (now - lastHeal >= 30L) {
-                SHIELD_HEAL_LAST_TICK.put(defender.getUUID(), now);
+            long lastHeal = SHIELD_HEAL_LAST_MS.getOrDefault(defender.getUUID(), 0L);
+            if (nowMs - lastHeal >= SHIELD_PROC_ICD_MS) {
+                SHIELD_HEAL_LAST_MS.put(defender.getUUID(), nowMs);
                 defender.heal(mendRank * 1.0f + bastionRank * 2.0f);
-            }
-            if (bastionRank > 0) {
-                for (ServerPlayer ally : defender.serverLevel().players()) {
-                    if (ally.isAlive() && ally.distanceToSqr(defender) <= 100.0) {
-                        ally.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 100, 0, true, false));
+                if (bastionRank > 0) {
+                    for (ServerPlayer ally : defender.serverLevel().players()) {
+                        if (ally.isAlive() && ally.distanceToSqr(defender) <= 100.0) {
+                            ally.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 100, 0, true, false));
+                        }
                     }
                 }
             }
         }
 
-        // 3. Shockwave Parry (4-block AoE Slowness II + Absorption)
+        // 3. Shockwave Parry (4-block AoE Slowness II + Absorption, 1.5s ICD)
         int shockRank = data.getPerkRank("def_shield_shockwave");
         if (shockRank > 0) {
-            float abs = Math.min(16.0f, Math.max(defender.getAbsorptionAmount(), shockRank * 2.0f));
-            defender.setAbsorptionAmount(abs);
-            for (LivingEntity nb : findHostileNeighbors(defender, defender, 4.0)) {
-                nb.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
+            long lastShock = SHOCKWAVE_PARRY_LAST_MS.getOrDefault(defender.getUUID(), 0L);
+            if (nowMs - lastShock >= SHIELD_PROC_ICD_MS) {
+                SHOCKWAVE_PARRY_LAST_MS.put(defender.getUUID(), nowMs);
+                float abs = Math.min(16.0f, Math.max(defender.getAbsorptionAmount(), shockRank * 2.0f));
+                defender.setAbsorptionAmount(abs);
+                for (LivingEntity nb : findHostileNeighbors(defender, defender, 4.0)) {
+                    nb.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
+                }
+                defender.serverLevel().sendParticles(ParticleTypes.CLOUD, defender.getX(), defender.getY() + 0.6, defender.getZ(), 14, 1.2, 0.2, 1.2, 0.05);
             }
-            defender.serverLevel().sendParticles(ParticleTypes.CLOUD, defender.getX(), defender.getY() + 0.6, defender.getZ(), 14, 1.2, 0.2, 1.2, 0.05);
         }
 
-        // 4. Mirror Aegis (Legendary: reflect 80%..185% blocked dmg in a 4-block blast!)
+        // 4. Mirror Aegis (Legendary: reflect 80%..185% blocked dmg in a 4-block blast, 1.5s ICD!)
         int mirrorRank = data.getPerkRank("def_leg_mirror_aegis");
         if (mirrorRank > 0 && blocked > 0.5f) {
-            float blastDmg = Math.min(60.0f, blocked * (0.80f + mirrorRank * 0.35f));
-            defender.setAbsorptionAmount(Math.min(18.0f, Math.max(defender.getAbsorptionAmount(), 4.0f)));
-            defender.serverLevel().sendParticles(ParticleTypes.END_ROD, defender.getX(), defender.getY() + 1.0, defender.getZ(), 20, 1.4, 0.5, 1.4, 0.08);
-            defender.serverLevel().playSound(null, defender.blockPosition(), SoundEvents.BELL_RESONATE, SoundSource.PLAYERS, 0.8f, 1.35f);
-            for (LivingEntity nb : findHostileNeighbors(defender, defender, 4.0)) {
-                dealSkillDamage(defender, nb, defender.damageSources().thorns(defender), blastDmg);
-                nb.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 1));
+            long lastMirror = MIRROR_AEGIS_LAST_MS.getOrDefault(defender.getUUID(), 0L);
+            if (nowMs - lastMirror >= SHIELD_PROC_ICD_MS) {
+                MIRROR_AEGIS_LAST_MS.put(defender.getUUID(), nowMs);
+                float blastDmg = Math.min(45.0f, blocked * (0.80f + mirrorRank * 0.35f));
+                defender.setAbsorptionAmount(Math.min(18.0f, Math.max(defender.getAbsorptionAmount(), 4.0f)));
+                defender.serverLevel().sendParticles(ParticleTypes.END_ROD, defender.getX(), defender.getY() + 1.0, defender.getZ(), 20, 1.4, 0.5, 1.4, 0.08);
+                defender.serverLevel().playSound(null, defender.blockPosition(), SoundEvents.BELL_RESONATE, SoundSource.PLAYERS, 0.8f, 1.35f);
+                for (LivingEntity nb : findHostileNeighbors(defender, defender, 4.0)) {
+                    dealSkillDamage(defender, nb, defender.damageSources().thorns(defender), blastDmg);
+                    nb.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 1));
+                }
             }
         }
     }
@@ -1039,16 +1158,16 @@ public final class SkillCombatHandler {
     public void onLivingDeath(LivingDeathEvent event) {
         if (event.getEntity().level().isClientSide()) return;
 
-        // 1. Undying Resolve (Defense Legendary cheat death)
+        // 1. Undying Resolve (Defense Legendary cheat death — persisted to PlayerSkillData NBT so relogging NEVER resets cooldown!)
         if (event.getEntity() instanceof ServerPlayer sp && !event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             PlayerSkillData data = PlayerSkillData.load(sp);
             int undyingRank = data.getPerkRank("def_leg_undying_resolve");
             if (undyingRank > 0) {
-                long now = sp.level().getGameTime();
-                long cdTicks = (155L - undyingRank * 20L) * 20L;
-                long last = UNDYING_LAST_TICK.getOrDefault(sp.getUUID(), -999999L);
-                if (now - last >= cdTicks) {
-                    UNDYING_LAST_TICK.put(sp.getUUID(), now);
+                long nowMs = System.currentTimeMillis();
+                long cdMs = (155L - undyingRank * 20L) * 1000L;
+                if (nowMs >= data.getUndyingCooldownUntilMs()) {
+                    data.setUndyingCooldownUntilMs(nowMs + cdMs);
+                    PlayerSkillData.save(sp, data);
                     event.setCanceled(true);
                     sp.setHealth(4.0f);
                     sp.setAbsorptionAmount(Math.max(sp.getAbsorptionAmount(), 8.0f));
@@ -1076,7 +1195,7 @@ public final class SkillCombatHandler {
                     SkillModCompatBridge.restoreManaFraction(owner, siphonRank * 0.10f);
                     owner.heal(siphonRank * 1.0f);
                 }
-                if (dead.getMaxHealth() >= 100.0f) {
+                if (dead.getMaxHealth() >= 100.0f && isHostileTarget(owner, dead)) {
                     grantCategoryXp(owner, SkillCategory.MAGIC, 65, true);
                 }
                 return;
@@ -1113,7 +1232,7 @@ public final class SkillCombatHandler {
             }
         }
 
-        if (dead.getMaxHealth() >= 100.0f) {
+        if (dead.getMaxHealth() >= 100.0f && isHostileTarget(sp, dead)) {
             SkillCategory bonusCat = magicKill ? SkillCategory.MAGIC : (rangedKill ? SkillCategory.RANGED : SkillCategory.MELEE);
             grantCategoryXp(sp, bonusCat, 65, true);
         }
@@ -1190,6 +1309,7 @@ public final class SkillCombatHandler {
             bonus.setPierceLevel((byte) Math.min(12, original.getPierceLevel()));
             bonus.pickup = AbstractArrow.Pickup.CREATIVE_ONLY;
             bonus.getPersistentData().putBoolean("synota_skill_arrow", true);
+            bonus.getPersistentData().putBoolean("synota_split_arrow", true);
             bonus.setDeltaMovement(splitDir.scale(speed));
             level.addFreshEntity(bonus);
         }
@@ -1219,7 +1339,7 @@ public final class SkillCombatHandler {
                 if (sp == null || !sp.serverLevel().dimension().location().toString().equals(s.dimId())) continue;
                 Entity targetEnt = sp.serverLevel().getEntity(s.targetId());
                 if (targetEnt instanceof LivingEntity target && target.isAlive()) {
-                    dealSkillDamage(sp, target, sp.damageSources().playerAttack(sp), s.damage());
+                    dealEchoDamage(sp, target, sp.damageSources().playerAttack(sp), s.damage());
                     sp.serverLevel().sendParticles(ParticleTypes.SWEEP_ATTACK, target.getX(), target.getY() + target.getBbHeight() * 0.5, target.getZ(), 1, 0, 0, 0, 0);
                     sp.serverLevel().sendParticles(ParticleTypes.CRIT, target.getX(), target.getY() + target.getBbHeight() * 0.5, target.getZ(), 8, 0.25, 0.25, 0.25, 0.12);
                     sp.serverLevel().playSound(null, target.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.7f, 1.45f);
@@ -1253,17 +1373,22 @@ public final class SkillCombatHandler {
             ARCANE_ECHOS.addAll(next);
         }
 
-        // 3. Bleeds & Arcane Scorch ticks
+        // 3. Bounded Bleeds & Arcane Scorch ticks (never strips target invulnerableTime!)
         if (!BLEEDS.isEmpty()) {
-            Iterator<ActiveBleed> it = BLEEDS.iterator();
-            List<ActiveBleed> next = new ArrayList<>();
+            Iterator<Map.Entry<BleedKey, ActiveBleed>> it = BLEEDS.entrySet().iterator();
             while (it.hasNext()) {
-                ActiveBleed b = it.next();
-                it.remove();
+                Map.Entry<BleedKey, ActiveBleed> entry = it.next();
+                ActiveBleed b = entry.getValue();
                 ServerPlayer sp = server.getPlayerList().getPlayer(b.playerId());
-                if (sp == null || !sp.serverLevel().dimension().location().toString().equals(b.dimId())) continue;
+                if (sp == null || !sp.serverLevel().dimension().location().toString().equals(b.dimId())) {
+                    it.remove();
+                    continue;
+                }
                 Entity targetEnt = sp.serverLevel().getEntity(b.targetId());
-                if (!(targetEnt instanceof LivingEntity target) || !target.isAlive()) continue;
+                if (!(targetEnt instanceof LivingEntity target) || !target.isAlive()) {
+                    it.remove();
+                    continue;
+                }
 
                 if (b.ticksLeft() % 15 == 0) {
                     DamageSource ds = b.magic() ? sp.damageSources().indirectMagic(sp, sp) : sp.damageSources().playerAttack(sp);
@@ -1275,10 +1400,11 @@ public final class SkillCombatHandler {
                     );
                 }
                 if (b.ticksLeft() > 1) {
-                    next.add(new ActiveBleed(b.playerId(), b.targetId(), b.dimId(), b.damagePerTick(), b.ticksLeft() - 1, b.magic()));
+                    entry.setValue(new ActiveBleed(b.playerId(), b.targetId(), b.dimId(), b.damagePerTick(), b.ticksLeft() - 1, b.magic()));
+                } else {
+                    it.remove();
                 }
             }
-            BLEEDS.addAll(next);
         }
 
         // 4. Quick Reloader + Apex Deadeye — tick down firearm/cannon item cooldowns faster!
@@ -1308,6 +1434,19 @@ public final class SkillCombatHandler {
             long now = server.overworld().getGameTime();
             HUNTER_MARKS.entrySet().removeIf(e -> e.getValue().untilTick() <= now);
         }
+
+        // 6. Periodic pruning of expired wall-clock cooldown maps
+        if (server.getTickCount() % 200 == 0) {
+            long nowMs = System.currentTimeMillis();
+            SHIELD_HEAL_LAST_MS.entrySet().removeIf(e -> nowMs - e.getValue() > 30_000L);
+            SIPHON_LAST_MS.entrySet().removeIf(e -> nowMs - e.getValue() > 30_000L);
+            REACTIVE_AEGIS_LAST_MS.entrySet().removeIf(e -> nowMs - e.getValue() > 60_000L);
+            VANGUARD_OATH_LAST_MS.entrySet().removeIf(e -> nowMs - e.getValue() > 60_000L);
+            MIRROR_AEGIS_LAST_MS.entrySet().removeIf(e -> nowMs - e.getValue() > 30_000L);
+            SHOCKWAVE_PARRY_LAST_MS.entrySet().removeIf(e -> nowMs - e.getValue() > 30_000L);
+            BUFF_ITEM_LAST_MS.entrySet().removeIf(e -> nowMs - e.getValue() > 30_000L);
+            TWIN_ECHO_LAST_MS.entrySet().removeIf(e -> nowMs - e.getValue() > 30_000L);
+        }
     }
 
     // -------------------------------------------------------------------------
@@ -1322,15 +1461,32 @@ public final class SkillCombatHandler {
     public void onPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
         UUID id = event.getEntity().getUUID();
         DEFENSE_XP_LAST_TICK.remove(id);
-        SHIELD_HEAL_LAST_TICK.remove(id);
-        SIPHON_LAST_TICK.remove(id);
-        REACTIVE_AEGIS_LAST_TICK.remove(id);
-        VANGUARD_OATH_LAST_TICK.remove(id);
-        UNDYING_LAST_TICK.remove(id);
         CHARGE_FRACTION.remove(id);
         HEAVY_HIT_COUNTER.remove(id);
         FAST_COMBOS.remove(id);
+        // Active combat cooldowns (Reactive Aegis, Vanguard Oath, Shield Procs, Buff ICD) intentionally survive relogging
+        // and Undying Resolve is persisted directly in PlayerSkillData NBT!
         SkillModCompatBridge.cleanupPlayer(id);
+    }
+
+    @SubscribeEvent
+    public void onServerStopping(ServerStoppingEvent event) {
+        DEFENSE_XP_LAST_TICK.clear();
+        SHIELD_HEAL_LAST_MS.clear();
+        SIPHON_LAST_MS.clear();
+        REACTIVE_AEGIS_LAST_MS.clear();
+        VANGUARD_OATH_LAST_MS.clear();
+        MIRROR_AEGIS_LAST_MS.clear();
+        SHOCKWAVE_PARRY_LAST_MS.clear();
+        BUFF_ITEM_LAST_MS.clear();
+        TWIN_ECHO_LAST_MS.clear();
+        CHARGE_FRACTION.clear();
+        HEAVY_HIT_COUNTER.clear();
+        FAST_COMBOS.clear();
+        HUNTER_MARKS.clear();
+        DOUBLE_STRIKES.clear();
+        ARCANE_ECHOS.clear();
+        BLEEDS.clear();
     }
 
     @SubscribeEvent
@@ -1405,13 +1561,18 @@ public final class SkillCombatHandler {
 
     private static boolean isHostileTarget(ServerPlayer owner, LivingEntity e) {
         if (e == null || e == owner || !e.isAlive() || e.isInvulnerable()) return false;
-        if (e instanceof Player) return false;
+        if (e instanceof Player || e instanceof AbstractVillager) return false;
         if (e instanceof TamableAnimal ta && ta.isTame()) return false;
-        return !e.getPersistentData().hasUUID("synota_summon_owner");
+        if (e.getPersistentData().hasUUID("synota_summon_owner")) return false;
+        if (e instanceof Enemy) return true;
+        if (e instanceof Mob m) {
+            return m.getTarget() == owner || m.getTarget() instanceof Player || m.isAggressive();
+        }
+        return false;
     }
 
-    private static int computeOffenseXp(LivingEntity target, float damage) {
-        if (target == null || damage <= 0.0f) return 0;
+    private static int computeOffenseXp(ServerPlayer attacker, LivingEntity target, float damage) {
+        if (target == null || damage <= 0.0f || !isHostileTarget(attacker, target)) return 0;
         float cappedDmg = Math.min(damage, Math.max(4.0f, target.getMaxHealth()));
         return Math.max(2, Math.min(48, Math.round(cappedDmg * 1.45f)));
     }

@@ -16,6 +16,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.SwordItem;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.eventbus.api.Event;
@@ -25,6 +28,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -41,7 +45,14 @@ import java.util.function.Consumer;
  * - Support Buff auras on buff casts (Lingering Blessing, Aegis Chant, Warhorn Resonance, Archon's Chorus)
  */
 public final class SkillModCompatBridge {
-    private static final Map<UUID, Long> SUPPORT_WARD_COOLDOWN = new ConcurrentHashMap<>();
+    private static final long CAST_XP_ICD_MS = 2500L;
+    private static final long SUPPORT_WARD_ICD_MS = 8000L;
+
+    private static final Map<UUID, Long> SUPPORT_WARD_LAST_MS = new ConcurrentHashMap<>();
+    private static final Map<UUID, Long> SUPPORT_AURA_LAST_MS = new ConcurrentHashMap<>();
+    private static final Map<UUID, Long> IRONS_CAST_XP_LAST_MS = new ConcurrentHashMap<>();
+    private static final Map<UUID, Long> HEAL_XP_LAST_MS = new ConcurrentHashMap<>();
+    private static final Map<UUID, Long> ARS_CAST_XP_LAST_MS = new ConcurrentHashMap<>();
 
     private static boolean ironsLoaded = false;
     private static Method ironsGetPlayerMagicData;
@@ -102,16 +113,27 @@ public final class SkillModCompatBridge {
                         sp.displayClientMessage(Component.literal("§d✦ Amplified Sigil (+1 Spell Level)"), true);
                     }
 
-                    // Support/Buff aura procs when casting support spells
-                    if (sub == PerkSubcategory.MAGIC_SUPPORT) {
-                        triggerSupportBuffAuras(sp, data);
+                    // Support/Buff aura procs when casting support spells (2.5s ICD)
+                    long nowMs = System.currentTimeMillis();
+                    if (sub == PerkSubcategory.MAGIC_SUPPORT && cost > 0) {
+                        long lastAura = SUPPORT_AURA_LAST_MS.getOrDefault(sp.getUUID(), 0L);
+                        if (nowMs - lastAura >= CAST_XP_ICD_MS) {
+                            SUPPORT_AURA_LAST_MS.put(sp.getUUID(), nowMs);
+                            triggerSupportBuffAuras(sp, data);
+                        }
                     }
 
-                    // Magic cast XP (higher for support/healing casts since they don't deal damage!)
-                    int baseXp = (sub == PerkSubcategory.MAGIC_SUPPORT || sub == PerkSubcategory.MAGIC_HEALING)
-                            ? Math.max(8, Math.min(26, Math.round(cost * 0.35f)))
-                            : Math.max(4, Math.min(18, Math.round(cost * 0.20f)));
-                    SkillCombatHandler.grantCategoryXp(sp, SkillCategory.MAGIC, baseXp, false);
+                    // Magic cast XP (requires non-zero cost & 2.5s ICD; Healing XP is gated on actual HP restored in SpellHealEvent)
+                    if (cost > 0 && sub != PerkSubcategory.MAGIC_HEALING) {
+                        long lastCastXp = IRONS_CAST_XP_LAST_MS.getOrDefault(sp.getUUID(), 0L);
+                        if (nowMs - lastCastXp >= CAST_XP_ICD_MS) {
+                            IRONS_CAST_XP_LAST_MS.put(sp.getUUID(), nowMs);
+                            int baseXp = (sub == PerkSubcategory.MAGIC_SUPPORT)
+                                    ? Math.max(6, Math.min(20, Math.round(cost * 0.28f)))
+                                    : Math.max(4, Math.min(14, Math.round(cost * 0.16f)));
+                            SkillCombatHandler.grantCategoryXp(sp, SkillCategory.MAGIC, baseXp, false);
+                        }
+                    }
                 } catch (Throwable t) {
                     SynotaCore.LOGGER.debug("Error handling Iron's SpellOnCastEvent: {}", t.toString());
                 }
@@ -220,15 +242,25 @@ public final class SkillModCompatBridge {
 
                     int cost = costField.getInt(evt);
                     if (cost > 0) {
+                        long nowMs = System.currentTimeMillis();
                         if (rollFreeCast(sp, data)) {
                             costField.setInt(evt, 0);
                             notifyFreeCast(sp);
                         }
                         if (sub == PerkSubcategory.MAGIC_SUPPORT) {
-                            triggerSupportBuffAuras(sp, data);
+                            long lastAura = SUPPORT_AURA_LAST_MS.getOrDefault(sp.getUUID(), 0L);
+                            if (nowMs - lastAura >= CAST_XP_ICD_MS) {
+                                SUPPORT_AURA_LAST_MS.put(sp.getUUID(), nowMs);
+                                triggerSupportBuffAuras(sp, data);
+                            }
                         }
-                        int castXp = Math.max(5, Math.min(20, Math.round(cost * 0.18f)));
-                        SkillCombatHandler.grantCategoryXp(sp, SkillCategory.MAGIC, castXp, false);
+                        // Require non-zero cost + 2.5s per-caster ICD so 0-cost/macro spam cannot print Magic XP
+                        long lastArsXp = ARS_CAST_XP_LAST_MS.getOrDefault(sp.getUUID(), 0L);
+                        if (nowMs - lastArsXp >= CAST_XP_ICD_MS) {
+                            ARS_CAST_XP_LAST_MS.put(sp.getUUID(), nowMs);
+                            int castXp = Math.max(3, Math.min(14, Math.round(cost * 0.12f)));
+                            SkillCombatHandler.grantCategoryXp(sp, SkillCategory.MAGIC, castXp, false);
+                        }
                     }
                 } catch (Throwable t) {
                     SynotaCore.LOGGER.debug("Error handling Ars SpellCostCalcEvent: {}", t.toString());
@@ -325,9 +357,17 @@ public final class SkillModCompatBridge {
             }
         }
 
-        // 6. Grant Magic XP (bonus for healing teammates!)
-        int xp = Math.max(6, Math.min(28, Math.round(baseHeal * (target != caster ? 2.8f : 1.6f))));
-        SkillCombatHandler.grantCategoryXp(caster, SkillCategory.MAGIC, xp, true);
+        // 6. Grant Magic XP ONLY when target actually needed healing (> 0.5 missing HP) with a 2.5s per-caster ICD
+        if (missingBefore > 0.5f) {
+            long nowMs = System.currentTimeMillis();
+            long lastHealXp = HEAL_XP_LAST_MS.getOrDefault(caster.getUUID(), 0L);
+            if (nowMs - lastHealXp >= CAST_XP_ICD_MS) {
+                HEAL_XP_LAST_MS.put(caster.getUUID(), nowMs);
+                float actualHealed = Math.min(baseHeal + extraHeal, missingBefore);
+                int xp = Math.max(4, Math.min(24, Math.round(actualHealed * (target != caster ? 2.6f : 1.5f))));
+                SkillCombatHandler.grantCategoryXp(caster, SkillCategory.MAGIC, xp, true);
+            }
+        }
     }
 
     public static void handleSummonSpawned(ServerPlayer caster, LivingEntity summon) {
@@ -346,13 +386,17 @@ public final class SkillModCompatBridge {
         if (legionRank > 0) {
             summon.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 1200, 1, true, false));
         }
-        SkillCombatHandler.grantCategoryXp(caster, SkillCategory.MAGIC, 10, true);
+        long nowMs = System.currentTimeMillis();
+        long lastXp = IRONS_CAST_XP_LAST_MS.getOrDefault(caster.getUUID(), 0L);
+        if (nowMs - lastXp >= CAST_XP_ICD_MS) {
+            IRONS_CAST_XP_LAST_MS.put(caster.getUUID(), nowMs);
+            SkillCombatHandler.grantCategoryXp(caster, SkillCategory.MAGIC, 8, true);
+        }
     }
 
     public static void triggerSupportBuffAuras(ServerPlayer sp, PlayerSkillData data) {
         if (sp == null || data == null) return;
         ServerLevel level = sp.serverLevel();
-        long now = level.getGameTime();
         float durMult = 1.0f + data.getPerkRank("magic_ward_cadence") * 0.08f;
 
         // 1. Lingering Blessing (Speed I to nearby allies)
@@ -369,9 +413,10 @@ public final class SkillModCompatBridge {
         // 2. Aegis Chant (Absorption shield to self + allies, 8s ICD)
         int wardRank = data.getPerkRank("magic_support_ward");
         if (wardRank > 0) {
-            long last = SUPPORT_WARD_COOLDOWN.getOrDefault(sp.getUUID(), 0L);
-            if (now - last >= 160L) {
-                SUPPORT_WARD_COOLDOWN.put(sp.getUUID(), now);
+            long nowMs = System.currentTimeMillis();
+            long last = SUPPORT_WARD_LAST_MS.getOrDefault(sp.getUUID(), 0L);
+            if (nowMs - last >= SUPPORT_WARD_ICD_MS) {
+                SUPPORT_WARD_LAST_MS.put(sp.getUUID(), nowMs);
                 float abs = Math.min(12.0f, wardRank * 2.0f);
                 for (ServerPlayer ally : level.players()) {
                     if (ally.isAlive() && ally.distanceToSqr(sp) <= 100.0 && ally.getAbsorptionAmount() < abs) {
@@ -464,27 +509,51 @@ public final class SkillModCompatBridge {
 
     public static boolean isMagicItem(Player player) {
         if (player == null) return false;
-        var rl = ForgeRegistries.ITEMS.getKey(player.getMainHandItem().getItem());
+        ItemStack stack = player.getMainHandItem();
+        if (stack.isEmpty()) return false;
+        var rl = ForgeRegistries.ITEMS.getKey(stack.getItem());
         if (rl == null) return false;
-        String ns = rl.getNamespace();
-        String path = rl.getPath();
-        return ns.equals("irons_spellbooks")
-                || ns.equals("ars_nouveau")
-                || ns.equals("ars_elemental")
-                || ns.equals("malum")
-                || ns.equals("bloodmagic")
-                || ns.equals("hexerei")
-                || path.contains("staff")
+        String path = rl.getPath().toLowerCase(Locale.ROOT);
+
+        // Never hijack melee or ranged weapons (e.g. Malum scythes, Blood Magic sentient swords/axes, Ars swords/bows)
+        if (stack.getItem() instanceof SwordItem
+                || stack.getItem() instanceof AxeItem
+                || path.contains("sword")
+                || path.contains("scythe")
+                || path.contains("axe")
+                || path.contains("dagger")
+                || path.contains("knife")
+                || path.contains("glaive")
+                || path.contains("spear")
+                || path.contains("halberd")
+                || path.contains("hammer")
+                || path.contains("katana")
+                || path.contains("blade")
+                || path.contains("cleaver")
+                || path.contains("mace")
+                || path.contains("bow")) {
+            return false;
+        }
+
+        return path.contains("staff")
                 || path.contains("wand")
                 || path.contains("spellbook")
                 || path.contains("spell_book")
                 || path.contains("grimoire")
                 || path.contains("scepter")
                 || path.contains("spell_horn")
-                || path.contains("music_sheet");
+                || path.contains("music_sheet")
+                || path.contains("caster")
+                || path.contains("tome")
+                || path.contains("codex");
     }
 
     public static void cleanupPlayer(UUID uuid) {
-        SUPPORT_WARD_COOLDOWN.remove(uuid);
+        long nowMs = System.currentTimeMillis();
+        SUPPORT_WARD_LAST_MS.computeIfPresent(uuid, (k, v) -> (nowMs - v >= SUPPORT_WARD_ICD_MS) ? null : v);
+        SUPPORT_AURA_LAST_MS.computeIfPresent(uuid, (k, v) -> (nowMs - v >= CAST_XP_ICD_MS) ? null : v);
+        IRONS_CAST_XP_LAST_MS.computeIfPresent(uuid, (k, v) -> (nowMs - v >= CAST_XP_ICD_MS) ? null : v);
+        HEAL_XP_LAST_MS.computeIfPresent(uuid, (k, v) -> (nowMs - v >= CAST_XP_ICD_MS) ? null : v);
+        ARS_CAST_XP_LAST_MS.computeIfPresent(uuid, (k, v) -> (nowMs - v >= CAST_XP_ICD_MS) ? null : v);
     }
 }

@@ -85,6 +85,7 @@ public final class PlayerSkillData {
     private final PerkSubcategory[] lastUsedSubcategory = new PerkSubcategory[SkillCategory.values().length];
     private final PerkSubcategory[] lastPickedSubcategory = new PerkSubcategory[SkillCategory.values().length];
     private int rerollPoints = 0;
+    private long undyingCooldownUntilMs = 0L;
 
     public PlayerSkillData() {
         for (SkillCategory c : SkillCategory.values()) {
@@ -134,6 +135,14 @@ public final class PlayerSkillData {
 
     public void addRerollPoints(int delta) {
         this.rerollPoints = Math.max(0, this.rerollPoints + delta);
+    }
+
+    public long getUndyingCooldownUntilMs() {
+        return undyingCooldownUntilMs;
+    }
+
+    public void setUndyingCooldownUntilMs(long epochMs) {
+        this.undyingCooldownUntilMs = Math.max(0L, epochMs);
     }
 
     public PerkSubcategory getLastUsedSubcategory(SkillCategory cat) {
@@ -267,6 +276,7 @@ public final class PlayerSkillData {
             levelHistory.get(c).clear();
         }
         pendingDrafts.clear();
+        undyingCooldownUntilMs = 0L;
     }
 
     public CompoundTag toTag() {
@@ -297,6 +307,9 @@ public final class PlayerSkillData {
         root.put("last_picked_sub", pickSub);
         root.put("history", histTag);
         root.putInt("reroll_points", rerollPoints);
+        if (undyingCooldownUntilMs > 0L) {
+            root.putLong("undying_cd_until_ms", undyingCooldownUntilMs);
+        }
 
         CompoundTag ranks = new CompoundTag();
         for (Map.Entry<String, Integer> entry : perkRanks.entrySet()) {
@@ -348,6 +361,7 @@ public final class PlayerSkillData {
         }
 
         data.rerollPoints = Math.max(0, root.getInt("reroll_points"));
+        data.undyingCooldownUntilMs = Math.max(0L, root.getLong("undying_cd_until_ms"));
 
         CompoundTag ranks = root.getCompound("perks");
         for (String key : ranks.getAllKeys()) {

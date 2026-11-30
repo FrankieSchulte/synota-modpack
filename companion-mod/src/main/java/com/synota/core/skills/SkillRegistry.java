@@ -298,7 +298,7 @@ public final class SkillRegistry {
         // Legendary (1% normal / Guaranteed 3-card draft every 5 levels!)
         reg(SkillPerk.builder("melee_leg_double_strike", "Twin Echo Strike", SkillCategory.MELEE, PerkSubcategory.MELEE_FAST, SkillRarity.LEGENDARY)
                 .icon("minecraft:netherite_sword").maxRank(3)
-                .desc(r -> (r >= 3 ? "100%" : (32 * r) + "%") + " chance to echo a second melee hit (" + (50 + r * 10) + "% dmg).")
+                .desc(r -> (25 + (r - 1) * 20) + "% chance to echo a second melee hit (" + (45 + (r - 1) * 10) + "% dmg).")
                 .build());
         reg(SkillPerk.builder("melee_leg_colossus_slam", "Colossus Shatter", SkillCategory.MELEE, PerkSubcategory.MELEE_HEAVY, SkillRarity.LEGENDARY)
                 .icon("minecraft:netherite_axe").maxRank(3)
@@ -471,10 +471,10 @@ public final class SkillRegistry {
                 .build());
         reg(SkillPerk.builder("magic_spell_weave", "Spell Weave", SkillCategory.MAGIC, PerkSubcategory.MAGIC_OFFENSE, SkillRarity.COMMON)
                 .icon("minecraft:blaze_rod").maxRank(6)
-                .attrMultBase("irons_spellbooks:spell_power", 0.025)
-                .attrMultBase("puffish_attributes:magic_damage", 0.025)
+                .attrMultBase("irons_spellbooks:spell_power", 0.015)
+                .attrMultBase("puffish_attributes:magic_damage", 0.015)
                 .attrAdd("ars_nouveau:ars_nouveau.perk.spell_damage", 0.35)
-                .desc(r -> "+" + String.format("%.1f", r * 2.5) + "% Spell Power & Magic Damage.")
+                .desc(r -> "+" + String.format("%.1f", r * 1.5) + "% Spell Power & Magic Damage.")
                 .build());
         reg(SkillPerk.builder("magic_mending_grace", "Mending Grace", SkillCategory.MAGIC, PerkSubcategory.MAGIC_HEALING, SkillRarity.COMMON)
                 .icon("minecraft:glistering_melon_slice").maxRank(6)
@@ -483,8 +483,8 @@ public final class SkillRegistry {
                 .build());
         reg(SkillPerk.builder("magic_summon_bond", "Conjurer's Bond", SkillCategory.MAGIC, PerkSubcategory.MAGIC_SUMMONING, SkillRarity.COMMON)
                 .icon("minecraft:bone").maxRank(6)
-                .attrMultBase("irons_spellbooks:summon_damage", 0.05)
-                .desc(r -> "+" + (r * 5) + "% Summon & Minion Damage.")
+                .attrMultBase("irons_spellbooks:summon_damage", 0.04)
+                .desc(r -> "+" + (r * 4) + "% Summon & Minion Damage.")
                 .build());
         reg(SkillPerk.builder("magic_ward_cadence", "Support Cadence", SkillCategory.MAGIC, PerkSubcategory.MAGIC_SUPPORT, SkillRarity.COMMON)
                 .icon("minecraft:prismarine_crystals").maxRank(5)
@@ -506,10 +506,10 @@ public final class SkillRegistry {
                 .build());
         reg(SkillPerk.builder("magic_archmage_focus", "Archmage Focus", SkillCategory.MAGIC, PerkSubcategory.MAGIC_OFFENSE, SkillRarity.UNCOMMON)
                 .icon("minecraft:enchanted_book").maxRank(5)
-                .attrMultBase("irons_spellbooks:spell_power", 0.05)
-                .attrMultBase("puffish_attributes:magic_damage", 0.05)
-                .attrAdd("ars_nouveau:ars_nouveau.perk.spell_damage", 0.75)
-                .desc(r -> "+" + (r * 5) + "% Spell Power & Magic Damage.")
+                .attrMultBase("irons_spellbooks:spell_power", 0.025)
+                .attrMultBase("puffish_attributes:magic_damage", 0.025)
+                .attrAdd("ars_nouveau:ars_nouveau.perk.spell_damage", 0.65)
+                .desc(r -> "+" + String.format("%.1f", r * 2.5) + "% Spell Power & Magic Damage.")
                 .build());
         reg(SkillPerk.builder("magic_soothing_light", "Soothing Light", SkillCategory.MAGIC, PerkSubcategory.MAGIC_HEALING, SkillRarity.UNCOMMON)
                 .icon("minecraft:golden_apple").maxRank(4)
@@ -517,8 +517,8 @@ public final class SkillRegistry {
                 .build());
         reg(SkillPerk.builder("magic_summon_vigor", "Minion Vigor", SkillCategory.MAGIC, PerkSubcategory.MAGIC_SUMMONING, SkillRarity.UNCOMMON)
                 .icon("minecraft:golden_carrot").maxRank(4)
-                .attrMultBase("irons_spellbooks:summon_damage", 0.08)
-                .desc(r -> "Summons spawn with Speed I, Res I & +" + (r * 8) + "% dmg.")
+                .attrMultBase("irons_spellbooks:summon_damage", 0.06)
+                .desc(r -> "Summons spawn with Speed I, Res I & +" + (r * 6) + "% dmg.")
                 .build());
         reg(SkillPerk.builder("magic_boon_echo", "Lingering Blessing", SkillCategory.MAGIC, PerkSubcategory.MAGIC_SUPPORT, SkillRarity.UNCOMMON)
                 .icon("minecraft:bell").maxRank(4)
@@ -566,8 +566,8 @@ public final class SkillRegistry {
                 .build());
         reg(SkillPerk.builder("magic_summon_frenzy", "Pack Commander", SkillCategory.MAGIC, PerkSubcategory.MAGIC_SUMMONING, SkillRarity.EPIC)
                 .icon("minecraft:totem_of_undying").maxRank(3)
-                .attrMultBase("irons_spellbooks:summon_damage", 0.14)
-                .desc(r -> "Summons deal +" + (r * 14) + "% dmg & inflict Weakness I (3s).")
+                .attrMultBase("irons_spellbooks:summon_damage", 0.09)
+                .desc(r -> "Summons deal +" + (r * 9) + "% dmg & inflict Weakness I (3s).")
                 .build());
         reg(SkillPerk.builder("magic_support_haste_aura", "Warhorn Resonance", SkillCategory.MAGIC, PerkSubcategory.MAGIC_SUPPORT, SkillRarity.EPIC)
                 .icon("minecraft:goat_horn").maxRank(3)
@@ -589,8 +589,8 @@ public final class SkillRegistry {
                 .build());
         reg(SkillPerk.builder("magic_leg_sovereign_legion", "Sovereign Legion", SkillCategory.MAGIC, PerkSubcategory.MAGIC_SUMMONING, SkillRarity.LEGENDARY)
                 .icon("minecraft:wither_skeleton_skull").maxRank(3)
-                .attrMultBase("irons_spellbooks:summon_damage", 0.22)
-                .desc(r -> "Summons: +" + (r * 22) + "% dmg, Res II & heal " + r + (r == 1 ? " heart" : " hearts") + " per kill.")
+                .attrMultBase("irons_spellbooks:summon_damage", 0.12)
+                .desc(r -> "Summons: +" + (r * 12) + "% dmg, Res II & heal " + r + (r == 1 ? " heart" : " hearts") + " per kill.")
                 .build());
         reg(SkillPerk.builder("magic_leg_soul_detonation", "Soul Detonation", SkillCategory.MAGIC, PerkSubcategory.MAGIC_SUMMONING, SkillRarity.LEGENDARY)
                 .icon("minecraft:soul_lantern").maxRank(3)
@@ -606,9 +606,9 @@ public final class SkillRegistry {
                 .attrMultBase("ars_nouveau:ars_nouveau.perk.max_mana", 0.16)
                 .attrMultBase("irons_spellbooks:mana_regen", 0.14)
                 .attrMultBase("ars_nouveau:ars_nouveau.perk.mana_regen", 0.14)
-                .attrMultBase("irons_spellbooks:spell_power", 0.08)
-                .attrMultBase("puffish_attributes:magic_damage", 0.08)
-                .desc(r -> "+" + (r * 16) + "% Mana, +" + (r * 14) + "% Regen, +" + (r * 8) + "% Spell Pwr, +" + (r * 6) + "% Free Cast.")
+                .attrMultBase("irons_spellbooks:spell_power", 0.04)
+                .attrMultBase("puffish_attributes:magic_damage", 0.04)
+                .desc(r -> "+" + (r * 16) + "% Mana, +" + (r * 14) + "% Regen, +" + (r * 4) + "% Spell Pwr, +" + (r * 6) + "% Free Cast.")
                 .build());
     }
 
@@ -616,21 +616,21 @@ public final class SkillRegistry {
     // 4. DEFENSE (Armor & Vitality, Shieldcraft) — Carefully Rebalanced Commons!
     // =========================================================================
     private static void registerDefense() {
-        // Common (44%) — balanced modest bumps (0.5 heart Vitality, 0.75 armor, etc.)
+        // Common (44%) — balanced modest bumps (0.5 heart Vitality, 0.5 armor, etc.)
         reg(SkillPerk.builder("def_vitality", "Hardy Constitution", SkillCategory.DEFENSE, PerkSubcategory.DEFENSE_ARMOR, SkillRarity.COMMON)
-                .icon("minecraft:apple").maxRank(6)
+                .icon("minecraft:apple").maxRank(5)
                 .attrAdd("minecraft:generic.max_health", 1.0)
                 .desc(r -> "+" + r + " Max Health (+" + String.format("%.1f", r * 0.5) + " hearts).")
                 .build());
         reg(SkillPerk.builder("def_reinforced_plate", "Reinforced Plating", SkillCategory.DEFENSE, PerkSubcategory.DEFENSE_ARMOR, SkillRarity.COMMON)
-                .icon("minecraft:iron_chestplate").maxRank(6)
-                .attrAdd("minecraft:generic.armor", 0.75)
-                .desc(r -> "+" + String.format("%.2f", r * 0.75) + " flat Armor.")
+                .icon("minecraft:iron_chestplate").maxRank(5)
+                .attrAdd("minecraft:generic.armor", 0.5)
+                .desc(r -> "+" + String.format("%.1f", r * 0.5) + " flat Armor.")
                 .build());
         reg(SkillPerk.builder("def_tempered_steel", "Tempered Steel", SkillCategory.DEFENSE, PerkSubcategory.DEFENSE_ARMOR, SkillRarity.COMMON)
-                .icon("minecraft:iron_ingot").maxRank(5)
-                .attrAdd("minecraft:generic.armor_toughness", 0.5)
-                .desc(r -> "+" + String.format("%.1f", r * 0.5) + " Armor Toughness.")
+                .icon("minecraft:iron_ingot").maxRank(4)
+                .attrAdd("minecraft:generic.armor_toughness", 0.4)
+                .desc(r -> "+" + String.format("%.1f", r * 0.4) + " Armor Toughness.")
                 .build());
         reg(SkillPerk.builder("def_firm_footing", "Firm Footing", SkillCategory.DEFENSE, PerkSubcategory.DEFENSE_ARMOR, SkillRarity.COMMON)
                 .icon("minecraft:iron_boots").maxRank(5)
@@ -650,20 +650,20 @@ public final class SkillRegistry {
 
         // Uncommon (30%)
         reg(SkillPerk.builder("def_iron_heart", "Iron Heart", SkillCategory.DEFENSE, PerkSubcategory.DEFENSE_ARMOR, SkillRarity.UNCOMMON)
-                .icon("minecraft:golden_apple").maxRank(5)
+                .icon("minecraft:golden_apple").maxRank(4)
                 .attrAdd("minecraft:generic.max_health", 1.5)
                 .desc(r -> "+" + String.format("%.1f", r * 1.5) + " Max Health.")
                 .build());
         reg(SkillPerk.builder("def_bulwark_plate", "Steelmail", SkillCategory.DEFENSE, PerkSubcategory.DEFENSE_ARMOR, SkillRarity.UNCOMMON)
-                .icon("minecraft:diamond_chestplate").maxRank(5)
-                .attrAdd("minecraft:generic.armor", 1.5)
-                .attrAdd("minecraft:generic.armor_toughness", 0.75)
-                .desc(r -> "+" + String.format("%.1f", r * 1.5) + " Armor & +" + String.format("%.2f", r * 0.75) + " Toughness.")
+                .icon("minecraft:diamond_chestplate").maxRank(4)
+                .attrAdd("minecraft:generic.armor", 1.0)
+                .attrAdd("minecraft:generic.armor_toughness", 0.5)
+                .desc(r -> "+" + r + " Armor & +" + String.format("%.1f", r * 0.5) + " Toughness.")
                 .build());
         reg(SkillPerk.builder("def_warding_weave", "Warding Weave", SkillCategory.DEFENSE, PerkSubcategory.DEFENSE_ARMOR, SkillRarity.UNCOMMON)
                 .icon("minecraft:prismarine_shard").maxRank(5)
-                .attrAdd("puffish_attributes:magic_resistance", 0.035)
-                .desc(r -> "+" + String.format("%.1f", r * 3.5) + "% Magic Resistance.")
+                .attrAdd("puffish_attributes:magic_resistance", 0.03)
+                .desc(r -> "+" + (r * 3) + "% Magic Resistance.")
                 .build());
         reg(SkillPerk.builder("def_shield_mending", "Bulwark Mending", SkillCategory.DEFENSE, PerkSubcategory.DEFENSE_SHIELD, SkillRarity.UNCOMMON)
                 .icon("minecraft:shield").maxRank(4)
@@ -676,19 +676,19 @@ public final class SkillRegistry {
 
         // Rare (20%)
         reg(SkillPerk.builder("def_titan_heart", "Titan Heart", SkillCategory.DEFENSE, PerkSubcategory.DEFENSE_ARMOR, SkillRarity.RARE)
-                .icon("minecraft:enchanted_golden_apple").maxRank(4)
+                .icon("minecraft:enchanted_golden_apple").maxRank(3)
                 .attrAdd("minecraft:generic.max_health", 2.0)
                 .desc(r -> "+" + (r * 2) + " Max Health (+" + r + (r == 1 ? " heart" : " hearts") + ").")
                 .build());
         reg(SkillPerk.builder("def_spiked_mail", "Spiked Mail", SkillCategory.DEFENSE, PerkSubcategory.DEFENSE_ARMOR, SkillRarity.RARE)
                 .icon("minecraft:cactus").maxRank(4)
-                .attrAdd("puffish_attributes:damage_reflection", 0.10)
-                .desc(r -> "Reflect +" + (r * 10) + "% incoming melee damage.")
+                .attrAdd("puffish_attributes:damage_reflection", 0.08)
+                .desc(r -> "Reflect +" + (r * 8) + "% incoming melee damage.")
                 .build());
         reg(SkillPerk.builder("def_stone_skin", "Stoneskin", SkillCategory.DEFENSE, PerkSubcategory.DEFENSE_ARMOR, SkillRarity.RARE)
                 .icon("minecraft:obsidian").maxRank(4)
-                .attrAdd("puffish_attributes:resistance", 0.035)
-                .desc(r -> "+" + String.format("%.1f", r * 3.5) + "% All-Damage Resistance.")
+                .attrAdd("puffish_attributes:resistance", 0.025)
+                .desc(r -> "+" + String.format("%.1f", r * 2.5) + "% All-Damage Resistance.")
                 .build());
         reg(SkillPerk.builder("def_shield_bash", "Counter-Guard", SkillCategory.DEFENSE, PerkSubcategory.DEFENSE_SHIELD, SkillRarity.RARE)
                 .icon("minecraft:iron_sword").maxRank(4)
@@ -696,7 +696,7 @@ public final class SkillRegistry {
                 .build());
         reg(SkillPerk.builder("def_shield_brace", "Shield Brace", SkillCategory.DEFENSE, PerkSubcategory.DEFENSE_SHIELD, SkillRarity.RARE)
                 .icon("minecraft:netherite_chestplate").maxRank(4)
-                .desc(r -> "Holding a shield: -" + (4 + r * 3) + "% damage taken.")
+                .desc(r -> "Holding a shield: -" + (3 + r * 2) + "% damage taken.")
                 .build());
 
         // Epic (5%)
@@ -706,11 +706,11 @@ public final class SkillRegistry {
                 .build());
         reg(SkillPerk.builder("def_last_stand", "Last Stand", SkillCategory.DEFENSE, PerkSubcategory.DEFENSE_ARMOR, SkillRarity.EPIC)
                 .icon("minecraft:totem_of_undying").maxRank(3)
-                .desc(r -> "Below 40% HP: -" + (12 + r * 7) + "% damage taken & Regen I.")
+                .desc(r -> "Below 40% HP: -" + (9 + r * 5) + "% damage taken & Regen I.")
                 .build());
         reg(SkillPerk.builder("def_guardian_aura", "Vanguard Aura", SkillCategory.DEFENSE, PerkSubcategory.DEFENSE_ARMOR, SkillRarity.EPIC)
                 .icon("minecraft:bell").maxRank(3)
-                .desc(r -> "Allies within 10b take " + (5 + r * 3) + "% less damage.")
+                .desc(r -> "Allies within 10b take " + (4 + r * 3) + "% less damage.")
                 .build());
         reg(SkillPerk.builder("def_shield_shockwave", "Shockwave Parry", SkillCategory.DEFENSE, PerkSubcategory.DEFENSE_SHIELD, SkillRarity.EPIC)
                 .icon("minecraft:shield").maxRank(3)
@@ -718,14 +718,14 @@ public final class SkillRegistry {
                 .build());
         reg(SkillPerk.builder("def_unstoppable", "Unstoppable", SkillCategory.DEFENSE, PerkSubcategory.DEFENSE_ARMOR, SkillRarity.EPIC)
                 .icon("minecraft:netherite_boots").maxRank(3)
-                .attrAdd("minecraft:generic.armor_toughness", 1.5)
-                .desc(r -> "Slowness immune above 50% HP & +" + String.format("%.1f", r * 1.5) + " Toughness.")
+                .attrAdd("minecraft:generic.armor_toughness", 1.0)
+                .desc(r -> "Slowness immune above 50% HP & +" + r + " Toughness.")
                 .build());
 
         // Legendary (1% normal / Guaranteed 3-card draft every 5 levels!)
         reg(SkillPerk.builder("def_leg_ghost_step", "Ghost Step", SkillCategory.DEFENSE, PerkSubcategory.DEFENSE_ARMOR, SkillRarity.LEGENDARY)
                 .icon("minecraft:chorus_fruit").maxRank(3)
-                .desc(r -> (8 + (r - 1) * 8) + "% chance when struck to negate all damage.")
+                .desc(r -> (6 + (r - 1) * 6) + "% chance when struck to negate all damage.")
                 .build());
         reg(SkillPerk.builder("def_leg_undying_resolve", "Undying Resolve", SkillCategory.DEFENSE, PerkSubcategory.DEFENSE_ARMOR, SkillRarity.LEGENDARY)
                 .icon("minecraft:totem_of_undying").maxRank(3)
@@ -737,14 +737,14 @@ public final class SkillRegistry {
                 .build());
         reg(SkillPerk.builder("def_leg_bastion_wall", "Unbreakable Bastion", SkillCategory.DEFENSE, PerkSubcategory.DEFENSE_SHIELD, SkillRarity.LEGENDARY)
                 .icon("minecraft:diamond_block").maxRank(3)
-                .desc(r -> "Shield: +" + (r * 6) + "% Res; blocks heal " + r + (r == 1 ? " heart" : " hearts") + " & grant allies Res I.")
+                .desc(r -> "Shield: +" + (r * 4) + "% DR; blocks heal " + r + (r == 1 ? " heart" : " hearts") + " & grant allies Res I.")
                 .build());
         reg(SkillPerk.builder("def_leg_immortal_bulwark", "Immortal Bulwark", SkillCategory.DEFENSE, PerkSubcategory.DEFENSE_ARMOR, SkillRarity.LEGENDARY)
                 .icon("minecraft:nether_star").maxRank(3)
-                .attrAdd("minecraft:generic.max_health", 4.0)
-                .attrAdd("minecraft:generic.armor", 2.0)
-                .attrAdd("puffish_attributes:resistance", 0.045)
-                .desc(r -> "+" + (r * 4) + " HP, +" + (r * 2) + " Armor, +" + String.format("%.1f", r * 4.5) + "% Res & +" + (r * 4) + "% Negation.")
+                .attrAdd("minecraft:generic.max_health", 3.0)
+                .attrAdd("minecraft:generic.armor", 1.5)
+                .attrAdd("puffish_attributes:resistance", 0.03)
+                .desc(r -> "+" + (r * 3) + " HP, +" + String.format("%.1f", r * 1.5) + " Armor, +" + (r * 3) + "% Res & +" + (r * 2) + "% Negation.")
                 .build());
         reg(SkillPerk.builder("def_leg_vanguard_oath", "Vanguard's Oath", SkillCategory.DEFENSE, PerkSubcategory.DEFENSE_ARMOR, SkillRarity.LEGENDARY)
                 .icon("minecraft:beacon").maxRank(3)
