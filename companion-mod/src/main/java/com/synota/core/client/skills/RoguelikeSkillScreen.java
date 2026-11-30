@@ -19,6 +19,8 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
@@ -31,6 +33,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -52,12 +55,15 @@ public final class RoguelikeSkillScreen extends Screen {
     private final Map<String, ItemStack> iconCache = new HashMap<>();
 
     private final List<HitRect> hitboxes = new ArrayList<>();
+    private HoveredPerkTooltip hoveredTooltip = null;
 
     private record HitRect(int x, int y, int w, int h, Runnable action) {
         boolean contains(double mx, double my) {
             return mx >= x && mx < x + w && my >= y && my < y + h;
         }
     }
+
+    private record HoveredPerkTooltip(SkillPerk perk, int displayRank, String rankLabel) {}
 
     public RoguelikeSkillScreen(boolean startInDraftMode) {
         super(Component.literal("Frontier Combat Mastery"));
@@ -113,6 +119,7 @@ public final class RoguelikeSkillScreen extends Screen {
     @Override
     public void render(GuiGraphics gg, int mouseX, int mouseY, float partialTick) {
         hitboxes.clear();
+        hoveredTooltip = null;
         long now = Util.getMillis();
         float elapsed = (now - openedMs) / 1000.0f;
         float intro = FrontierTheme.easeOutCubic(elapsed / 0.28f);
@@ -144,6 +151,10 @@ public final class RoguelikeSkillScreen extends Screen {
         }
 
         super.render(gg, mouseX, mouseY, partialTick);
+
+        if (hoveredTooltip != null) {
+            renderPerkTooltip(gg, hoveredTooltip, mouseX, mouseY);
+        }
     }
 
     // -------------------------------------------------------------------------
@@ -374,6 +385,13 @@ public final class RoguelikeSkillScreen extends Screen {
                 FrontierTheme.drawFloatingMotes(gg, cardX + cardW / 2, cardY + cardH / 2, cardW / 2 - 6, cardH / 2 - 10, elapsed, 0.75f, rar.primaryRgb, rar.accentRgb, 8);
             }
 
+            if (hovered) {
+                String tipRank = curRank == 0
+                        ? ("New · Max " + perk.maxRank)
+                        : ("Rank " + curRank + " → " + nextRank + " / " + perk.maxRank);
+                hoveredTooltip = new HoveredPerkTooltip(perk, nextRank, tipRank);
+            }
+
             hitboxes.add(new HitRect(cardX, cardY, cardW, cardH, () -> {
                 playUiClick(rar == SkillRarity.LEGENDARY || rar == SkillRarity.EPIC ? 1.35f : 1.15f);
                 SynotaNetwork.sendToServer(new PickSkillOfferPacket(0, choiceIdx));
@@ -438,13 +456,16 @@ public final class RoguelikeSkillScreen extends Screen {
                 (now % 8000L) / 8000.0f, false);
 
         if (showAllCategories) {
-            gg.drawString(this.font, "All Combat Builds", boxX + 8, stripY + 6, FrontierTheme.withAlpha(FrontierTheme.BRASS_BRIGHT, 1.0f), true);
-            String summary = "Total Levels: " + data.getTotalLevels() + " · Unique Perks: " + data.getPerkRanksView().size();
+            gg.drawString(this.font, "All Combat Builds", boxX + 8, stripY + 10, FrontierTheme.withAlpha(FrontierTheme.BRASS_BRIGHT, 1.0f), true);
+            String summary = trimToWidth(
+                    "Total Levels: " + data.getTotalLevels() + " · Unique Perks: " + data.getPerkRanksView().size(),
+                    leftW - 16,
+                    0.76f
+            );
             gg.pose().pushPose();
-            gg.pose().translate(boxX + 8, stripY + 19, 0.0f);
+            gg.pose().translate(boxX + 8, stripY + 25, 0.0f);
             gg.pose().scale(0.76f, 0.76f, 1.0f);
             gg.drawString(this.font, summary, 0, 0, FrontierTheme.withAlpha(FrontierTheme.TEXT_LIGHT, 0.95f), false);
-            gg.drawString(this.font, "Odds: 44% C · 30% U · 20% R · 5% E · 1% L (Every 5 Lv = 3 Legendaries)", 0, 13, FrontierTheme.withAlpha(FrontierTheme.TEXT_MUTED, 0.92f), false);
             gg.pose().popPose();
         } else {
             int lvl = data.getLevel(selectedCategory);
@@ -458,9 +479,10 @@ public final class RoguelikeSkillScreen extends Screen {
             gg.drawString(this.font, selectedCategory.displayName + " Lv. " + lvl + " / " + tierCap, boxX + 26, stripY + 6,
                     FrontierTheme.withAlpha(selectedCategory.accentRgb, 1.0f), true);
 
-            String xpText = atCap
+            String xpRaw = atCap
                     ? (lvl >= PlayerSkillData.MAX_LEVEL_CAP ? "MAX LEVEL" : "TIER CAP · Unlock Next Tier")
-                    : (curXp + " / " + reqXp + " XP · 3x Legendary at Lv." + Math.min(50, nextLeg));
+                    : (curXp + " / " + reqXp + " XP · Legendary Lv." + Math.min(50, nextLeg));
+            String xpText = trimToWidth(xpRaw, leftW - 34, 0.72f);
             gg.pose().pushPose();
             gg.pose().translate(boxX + 26, stripY + 17, 0.0f);
             gg.pose().scale(0.72f, 0.72f, 1.0f);
@@ -479,9 +501,10 @@ public final class RoguelikeSkillScreen extends Screen {
                         FrontierTheme.withAlpha(selectedCategory.accentRgb, 0.95f));
             }
 
-            String affText = aff != null
-                    ? ("Focus Affinity: " + aff.displayName)
+            String affRaw = aff != null
+                    ? ("Focus: " + aff.displayName)
                     : selectedCategory.xpHint;
+            String affText = trimToWidth(affRaw, leftW - 16, 0.68f);
             gg.pose().pushPose();
             gg.pose().translate(boxX + 8, stripY + 35, 0.0f);
             gg.pose().scale(0.68f, 0.68f, 1.0f);
@@ -536,7 +559,7 @@ public final class RoguelikeSkillScreen extends Screen {
         if (historyView && !showAllCategories) {
             renderLevelHistoryList(gg, listX, listY, listW, listH, data, mouseX, mouseY);
         } else {
-            renderSummaryPerkList(gg, listX, listY, listW, listH, data);
+            renderSummaryPerkList(gg, listX, listY, listW, listH, data, mouseX, mouseY);
         }
     }
 
@@ -574,10 +597,12 @@ public final class RoguelikeSkillScreen extends Screen {
             int rw = listW - 16;
             SkillRarity rar = perk.rarity;
             boolean legSlot = SkillRegistry.isGuaranteedLegendaryLevel(entry.level());
+            boolean inListBounds = mouseX >= listX && mouseX < listX + listW && mouseY >= listY && mouseY < listY + listH;
+            boolean rowHovered = inListBounds && mouseX >= rx && mouseX < rx + rw && mouseY >= ry && mouseY < ry + rowH;
 
-            gg.fill(rx, ry, rx + rw, ry + rowH, FrontierTheme.withAlpha(0x131824, 0.94f));
-            gg.fill(rx, ry, rx + 2, ry + rowH, FrontierTheme.withAlpha(rar.primaryRgb, 0.95f));
-            gg.fill(rx, ry, rx + rw, ry + 1, FrontierTheme.withAlpha(rar.primaryRgb, 0.42f));
+            gg.fill(rx, ry, rx + rw, ry + rowH, FrontierTheme.withAlpha(rowHovered ? 0x1A2133 : 0x131824, 0.94f));
+            gg.fill(rx, ry, rx + 2, ry + rowH, FrontierTheme.withAlpha(rowHovered ? rar.accentRgb : rar.primaryRgb, 0.95f));
+            gg.fill(rx, ry, rx + rw, ry + 1, FrontierTheme.withAlpha(rowHovered ? rar.accentRgb : rar.primaryRgb, rowHovered ? 0.72f : 0.42f));
 
             // Level pill ("Lv. 5 ★" or "Lv. 3")
             String lvLbl = "Lv." + entry.level() + (legSlot ? " ★" : "");
@@ -589,7 +614,7 @@ public final class RoguelikeSkillScreen extends Screen {
 
             gg.renderFakeItem(resolveIcon(perk.iconItemId), rx + 40, ry + 5);
 
-            String title = perk.name + "  [" + rar.displayName + " · " + perk.subcategory.displayName + "]";
+            String title = trimToWidth(perk.name + "  [" + rar.displayName + " · " + perk.subcategory.displayName + "]", rw - 120, 0.78f);
             gg.pose().pushPose();
             gg.pose().translate(rx + 60, ry + 4, 0.0f);
             gg.pose().scale(0.78f, 0.78f, 1.0f);
@@ -604,6 +629,15 @@ public final class RoguelikeSkillScreen extends Screen {
                 gg.pose().scale(0.70f, 0.70f, 1.0f);
                 gg.drawString(this.font, dLines.get(0), 0, 0, FrontierTheme.withAlpha(FrontierTheme.TEXT_MUTED, 0.92f), false);
                 gg.pose().popPose();
+            }
+
+            if (rowHovered) {
+                int totalRank = Math.max(1, data.getPerkRank(perk.id));
+                hoveredTooltip = new HoveredPerkTooltip(
+                        perk,
+                        totalRank,
+                        "Lv." + entry.level() + " Pick · Stacks: " + totalRank + " / " + perk.maxRank
+                );
             }
 
             // [Reroll] button on right
@@ -638,7 +672,7 @@ public final class RoguelikeSkillScreen extends Screen {
         drawScrollbar(gg, listX, listY, listW, listH, contentH);
     }
 
-    private void renderSummaryPerkList(GuiGraphics gg, int listX, int listY, int listW, int listH, PlayerSkillData data) {
+    private void renderSummaryPerkList(GuiGraphics gg, int listX, int listY, int listW, int listH, PlayerSkillData data, int mouseX, int mouseY) {
         List<SkillPerk> unlocked = new ArrayList<>();
         for (Map.Entry<String, Integer> entry : data.getPerkRanksView().entrySet()) {
             if (entry.getValue() <= 0) continue;
@@ -657,7 +691,7 @@ public final class RoguelikeSkillScreen extends Screen {
                     ? "You have pending level-up drafts ready! Click 'Draft' above to choose upgrades."
                     : (showAllCategories
                     ? "No combat perks unlocked yet. Fight mobs, cast spells, shoot projectiles, or block hits to level up."
-                    : ("No " + selectedCategory.displayName + " perks unlocked yet. " + selectedCategory.xpHint + "."));
+                    : ("No " + selectedCategory.displayName + " perks yet. Train with " + selectedCategory.xpHint.toLowerCase(Locale.ROOT) + "."));
             List<FormattedCharSequence> lines = this.font.split(Component.literal(emptyMsg), listW - 36);
             int cy = listY + listH / 2 - lines.size() * 5;
             for (int i = 0; i < lines.size(); i++) {
@@ -675,6 +709,7 @@ public final class RoguelikeSkillScreen extends Screen {
         maxScroll = Math.max(0, contentH - listH);
         scrollOffset = Math.max(0, Math.min(maxScroll, scrollOffset));
 
+        boolean inListBounds = mouseX >= listX && mouseX < listX + listW && mouseY >= listY && mouseY < listY + listH;
         gg.enableScissor(listX + 1, listY + 1, listX + listW - 1, listY + listH - 1);
         for (int i = 0; i < unlocked.size(); i++) {
             SkillPerk perk = unlocked.get(i);
@@ -686,14 +721,15 @@ public final class RoguelikeSkillScreen extends Screen {
             if (ry + rowH < listY || ry > listY + listH) continue;
 
             SkillRarity rar = perk.rarity;
-            gg.fill(rx, ry, rx + colW, ry + rowH, FrontierTheme.withAlpha(0x131824, 0.94f));
-            gg.fill(rx, ry, rx + 2, ry + rowH, FrontierTheme.withAlpha(rar.primaryRgb, 0.95f));
-            gg.fill(rx, ry, rx + colW, ry + 1, FrontierTheme.withAlpha(rar.primaryRgb, 0.45f));
-            gg.fill(rx, ry + rowH - 1, rx + colW, ry + rowH, FrontierTheme.withAlpha(rar.primaryRgb, 0.30f));
+            boolean cardHovered = inListBounds && mouseX >= rx && mouseX < rx + colW && mouseY >= ry && mouseY < ry + rowH;
+            gg.fill(rx, ry, rx + colW, ry + rowH, FrontierTheme.withAlpha(cardHovered ? 0x1B2234 : 0x131824, 0.94f));
+            gg.fill(rx, ry, rx + 2, ry + rowH, FrontierTheme.withAlpha(cardHovered ? rar.accentRgb : rar.primaryRgb, 0.95f));
+            gg.fill(rx, ry, rx + colW, ry + 1, FrontierTheme.withAlpha(cardHovered ? rar.accentRgb : rar.primaryRgb, cardHovered ? 0.75f : 0.45f));
+            gg.fill(rx, ry + rowH - 1, rx + colW, ry + rowH, FrontierTheme.withAlpha(cardHovered ? rar.accentRgb : rar.primaryRgb, cardHovered ? 0.60f : 0.30f));
 
             gg.renderFakeItem(resolveIcon(perk.iconItemId), rx + 5, ry + 9);
 
-            String title = perk.name + "  x" + rank;
+            String title = trimToWidth(perk.name + "  x" + rank, colW - 30, 0.80f);
             gg.pose().pushPose();
             gg.pose().translate(rx + 25, ry + 4, 0.0f);
             gg.pose().scale(0.80f, 0.80f, 1.0f);
@@ -709,9 +745,42 @@ public final class RoguelikeSkillScreen extends Screen {
                 gg.drawString(this.font, dLines.get(ln), 0, 0, FrontierTheme.withAlpha(FrontierTheme.TEXT_MUTED, 0.94f), false);
                 gg.pose().popPose();
             }
+
+            if (cardHovered) {
+                hoveredTooltip = new HoveredPerkTooltip(perk, rank, "Stacks: " + rank + " / " + perk.maxRank);
+            }
         }
         gg.disableScissor();
         drawScrollbar(gg, listX, listY, listW, listH, contentH);
+    }
+
+    private void renderPerkTooltip(GuiGraphics gg, HoveredPerkTooltip tip, int mouseX, int mouseY) {
+        SkillPerk perk = tip.perk();
+        SkillRarity rar = perk.rarity;
+        List<FormattedCharSequence> lines = new ArrayList<>();
+
+        String namePrefix = rar == SkillRarity.LEGENDARY ? "★ " : "";
+        Component titleLine = Component.literal(namePrefix + perk.name)
+                .withStyle(Style.EMPTY.withColor(TextColor.fromRgb(rar.accentRgb)).withBold(true));
+        Component metaLine = Component.literal(rar.displayName + " · " + perk.subcategory.displayName + " · " + tip.rankLabel())
+                .withStyle(Style.EMPTY.withColor(TextColor.fromRgb(rar.primaryRgb)));
+        Component descLine = Component.literal(perk.describeForRank(tip.displayRank()))
+                .withStyle(Style.EMPTY.withColor(TextColor.fromRgb(FrontierTheme.TEXT_LIGHT)));
+
+        int maxTooltipW = 210;
+        lines.addAll(this.font.split(titleLine, maxTooltipW));
+        lines.addAll(this.font.split(metaLine, maxTooltipW));
+        lines.addAll(this.font.split(descLine, maxTooltipW));
+
+        gg.renderTooltip(this.font, lines, mouseX, mouseY);
+    }
+
+    private String trimToWidth(String text, int maxPx, float scale) {
+        if (text == null || text.isEmpty()) return "";
+        if (Math.round(this.font.width(text) * scale) <= maxPx) return text;
+        int ellipsisW = Math.round(this.font.width("…") * scale);
+        int budget = Math.max(12, Math.round((maxPx - ellipsisW) / scale));
+        return this.font.plainSubstrByWidth(text, budget) + "…";
     }
 
     private void drawScrollbar(GuiGraphics gg, int listX, int listY, int listW, int listH, int contentH) {

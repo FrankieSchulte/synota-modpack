@@ -11,7 +11,7 @@ public enum SkillCategory {
     MELEE(
             "melee",
             "Melee",
-            "Earned by fighting with swords, heavy weapons, fast blades, gauntlets, and polearms",
+            "Melee weapons & strikes",
             0xE05252,
             0xFFB085,
             "minecraft:netherite_sword"
@@ -19,7 +19,7 @@ public enum SkillCategory {
     RANGED(
             "ranged",
             "Ranged",
-            "Earned by landing hits with bows, crossbows, firearms, cannons, and thrown weapons",
+            "Bows, firearms & thrown",
             0x46C97D,
             0xA8FFD0,
             "minecraft:bow"
@@ -27,7 +27,7 @@ public enum SkillCategory {
     MAGIC(
             "magic",
             "Magic",
-            "Earned by casting offensive, healing, buff, and summoning spells across magic schools",
+            "Spells, healing & summons",
             0xA86BFF,
             0xE2C4FF,
             "minecraft:amethyst_shard"
@@ -35,7 +35,7 @@ public enum SkillCategory {
     DEFENSE(
             "defense",
             "Defense",
-            "Earned by enduring enemy hits and blocking attacks with shields",
+            "Armor, vitality & shields",
             0x4FA8E8,
             0xB8E6FF,
             "minecraft:shield"

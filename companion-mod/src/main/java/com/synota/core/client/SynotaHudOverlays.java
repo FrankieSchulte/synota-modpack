@@ -256,7 +256,6 @@ public final class SynotaHudOverlays {
         int techT = ClientProgressState.getTechTier();
         int magicT = ClientProgressState.getMagicTier();
         boolean earlySynergy = ProgressionSyncHandler.hasEarlySynergy(techT, magicT);
-        boolean inDanger = ClientProgressState.isCurrentlyInDangerBiome();
 
         String tierLabel = "Tier " + tier.roman;
         String subLabel = tier.displayName;
@@ -265,8 +264,7 @@ public final class SynotaHudOverlays {
         int textLeftPad = 27;
         int rightPad = 9;
         int branchAreaW = showBranchBars ? (earlySynergy ? 29 : 23) : 0;
-        int dangerAreaW = inDanger ? 12 : 0;
-        int topRowW = textLeftPad + Math.round(font.width(tierLabel) * 0.85f) + (branchAreaW + dangerAreaW > 0 ? 8 + branchAreaW + dangerAreaW : 0) + rightPad;
+        int topRowW = textLeftPad + Math.round(font.width(tierLabel) * 0.85f) + (branchAreaW > 0 ? 8 + branchAreaW : 0) + rightPad;
         int subRowW = textLeftPad + Math.round(font.width(subLabel) * 0.76f) + rightPad;
         int boxW = Math.max(98, Math.max(topRowW, subRowW));
 
@@ -291,7 +289,6 @@ public final class SynotaHudOverlays {
         int magicT = ClientProgressState.getMagicTier();
         boolean earlySynergy = ProgressionSyncHandler.hasEarlySynergy(techT, magicT);
         boolean apexSynergy = ProgressionSyncHandler.hasApexSynergy(techT, magicT);
-        boolean inDanger = ClientProgressState.isCurrentlyInDangerBiome();
 
         String tierLabel = "Tier " + tier.roman;
         String subLabel = tier.displayName;
@@ -303,10 +300,9 @@ public final class SynotaHudOverlays {
                 ? (1.0f - FrontierTheme.easeOutCubic(tierUpElapsed / 1.5f))
                 : 0.0f;
 
-        float dangerPulse = inDanger ? (float) (0.50 + 0.50 * Math.sin(now / 260.0)) : 0.0f;
-        int panelPrimary = inDanger
-                ? FrontierTheme.lerpRgb(tier.primaryRgb, FrontierTheme.DANGER_RED, 0.50f * dangerPulse)
-                : (flare > 0.01f ? FrontierTheme.lerpRgb(tier.primaryRgb, FrontierTheme.BRASS_BRIGHT, flare * 0.7f) : tier.primaryRgb);
+        int panelPrimary = flare > 0.01f
+                ? FrontierTheme.lerpRgb(tier.primaryRgb, FrontierTheme.BRASS_BRIGHT, flare * 0.7f)
+                : tier.primaryRgb;
         int panelAccent = apexSynergy
                 ? FrontierTheme.lerpRgb(FrontierTheme.BRASS_BRIGHT, FrontierTheme.SYNERGY_CYAN, (float) (0.5 + 0.5 * Math.sin(now / 500.0)))
                 : (earlySynergy ? FrontierTheme.lerpRgb(tier.accentRgb, FrontierTheme.SYNERGY_CYAN, 0.35f) : tier.accentRgb);
@@ -328,16 +324,6 @@ public final class SynotaHudOverlays {
         gg.pose().popPose();
 
         int rightCursor = x + boxW - 6;
-        if (inDanger) {
-            int warnCol = FrontierTheme.lerpRgb(FrontierTheme.DANGER_AMBER, FrontierTheme.DANGER_RED, dangerPulse);
-            gg.pose().pushPose();
-            gg.pose().translate(rightCursor - 6, y + 5, 0.0f);
-            gg.pose().scale(0.82f, 0.82f, 1.0f);
-            gg.drawString(font, "⚠", 0, 0, FrontierTheme.withAlpha(warnCol, 0.95f * alpha), true);
-            gg.pose().popPose();
-            rightCursor -= 11;
-        }
-
         if (showBranchBars) {
             int barX = rightCursor - 19;
             drawMasteryPips(gg, barX, y + 5, techT, FrontierTheme.TECH_AMBER, alpha);

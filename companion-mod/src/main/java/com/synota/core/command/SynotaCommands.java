@@ -244,6 +244,33 @@ public final class SynotaCommands {
                                         )
                                 )
                         )
+                        // /synota tier <set|get> — move players cleanly to any tier (0..5) or inspect tier & active stages
+                        .then(Commands.literal("tier")
+                                .then(Commands.literal("set")
+                                        .then(Commands.argument("tier", IntegerArgumentType.integer(0, 5))
+                                                .executes(ctx -> executeTierSet(
+                                                        ctx.getSource(),
+                                                        List.of(ctx.getSource().getPlayerOrException()),
+                                                        IntegerArgumentType.getInteger(ctx, "tier")
+                                                ))
+                                        )
+                                        .then(Commands.argument("players", EntityArgument.players())
+                                                .then(Commands.argument("tier", IntegerArgumentType.integer(0, 5))
+                                                        .executes(ctx -> executeTierSet(
+                                                                ctx.getSource(),
+                                                                EntityArgument.getPlayers(ctx, "players"),
+                                                                IntegerArgumentType.getInteger(ctx, "tier")
+                                                        ))
+                                                )
+                                        )
+                                )
+                                .then(Commands.literal("get")
+                                        .executes(ctx -> executeTierGet(ctx.getSource(), ctx.getSource().getPlayerOrException()))
+                                        .then(Commands.argument("player", EntityArgument.player())
+                                                .executes(ctx -> executeTierGet(ctx.getSource(), EntityArgument.getPlayer(ctx, "player")))
+                                        )
+                                )
+                        )
                         // /synota resync [players] — push fresh server progression & biome overrides to clients
                         .then(Commands.literal("resync")
                                 .executes(ctx -> {
@@ -461,6 +488,46 @@ public final class SynotaCommands {
         final int countFinal = count;
         source.sendSuccess(() -> Component.literal("Granted " + amount + " " + key + " XP to " + countFinal + " player(s)."), false);
         return countFinal;
+    }
+
+    private static int executeTierSet(CommandSourceStack source, Collection<ServerPlayer> players, int targetTier) {
+        FrontierTier ft = FrontierTier.byLevel(targetTier);
+        int cap = PlayerSkillData.getTierCap(ft.level);
+        ServerPlayer single = null;
+        for (ServerPlayer sp : players) {
+            ProgressionSyncHandler.setPlayerTierWithStages(sp, ft.level);
+            SynotaNetwork.sendToPlayer(sp, new ShowToastPacket(
+                    ShowToastPacket.Kind.INFO,
+                    "Tier " + ft.roman + " · " + ft.displayName,
+                    "Tier synced · Combat Mastery Cap: Lv." + cap
+            ));
+            single = sp;
+        }
+        String who = players.size() == 1 && single != null
+                ? single.getScoreboardName()
+                : (players.size() + " player(s)");
+        source.sendSuccess(() -> Component.literal(
+                "§6[Synota Tier] §fSet §e" + who + " §fto §6Tier " + ft.roman + " (" + ft.displayName + ") §7[Combat Cap: Lv." + cap + "]"
+        ), true);
+        return players.size();
+    }
+
+    private static int executeTierGet(CommandSourceStack source, ServerPlayer target) {
+        int party = ProgressionSyncHandler.getPartyTier(target);
+        int tech = ProgressionSyncHandler.getTechTier(target);
+        int magic = ProgressionSyncHandler.getMagicTier(target);
+        FrontierTier ft = FrontierTier.byLevel(party);
+        int cap = PlayerSkillData.getTierCap(party);
+        List<String> activeStages = ProgressionSyncHandler.getActiveTierStages(target);
+        String stagesStr = activeStages.isEmpty() ? "None" : String.join(", ", activeStages);
+
+        source.sendSuccess(() -> Component.literal(
+                "§6[Synota Tier — " + target.getScoreboardName() + "]\n"
+                        + "§eParty: §fTier " + ft.roman + " (" + ft.displayName + ") §7[Combat Cap: Lv." + cap + "]\n"
+                        + "§6Tech: §f" + tech + " §8| §dMagic: §f" + magic + "\n"
+                        + "§eActive Tier Stages: §f" + stagesStr
+        ), false);
+        return 1;
     }
 
     private static int executeSkillRespec(CommandSourceStack source, Collection<ServerPlayer> players, String rawCat) {
