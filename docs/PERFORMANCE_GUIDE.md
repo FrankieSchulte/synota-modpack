@@ -62,7 +62,7 @@ Open **Options → Video Settings** and use the **Embeddium Extra** tabs to trim
 - **Packet Fixer** (`3.3.2`): Prevents oversized NBT/recipe/quest packet kicks (`DecoderException`) on 150–220 mod co-op servers.
 - **Let Me Despawn** (`1.26.11.1` + `Almanac Lib` + `DungeonConfig`): Lets mobs holding picked-up items despawn properly instead of leaking entity ticks.
 - **Alternate Current** (`1.7.0`): Fast, lag-free redstone dust updates.
-- **AllTheLeaks** (`1.1.6`): Patches vanilla/Forge/modded memory leaks across long sessions and dimension hops, with `ingredientDedupe` + `resourceLocationDedupe` + F3 summary enabled in `config/alltheleaks.json`.
+- **AllTheLeaks** (`1.1.6`): Patches vanilla/Forge/modded memory leaks across long sessions and dimension hops, with `resourceLocationDedupe` + F3 summary enabled (`ingredientDedupe: false` so ModernFix handles ingredient deduplication cleanly without mixin conflict) in `config/alltheleaks.json`.
 - **Clumps** (`12.0.0.4`): Merges XP orbs near mob farms and bosses.
 - **spark** (`1.10.53`): Live TPS/FPS profiler (`/spark profiler --timeout 30`, `/sparkc profiler --timeout 30`).
 

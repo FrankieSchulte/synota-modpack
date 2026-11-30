@@ -17,7 +17,7 @@ key_key.epicfight.skill_gui:key.keyboard.j
 
 # Visual UI, Audio & Camera (Oculus, ATMOSPHERICS, Cinematic Zoom, Presence Footsteps, AFK Cinema)
 key_iris.keybind.toggleShaders:key.keyboard.f8
-key_iris.keybind.reload:key.keyboard.f9
+key_iris.keybind.reload:key.keyboard.f9:CONTROL
 key_iris.keybind.shaderPackSelection:key.keyboard.f10
 key_key.atmospherics.open:key.keyboard.unknown
 key_key.cinematiczoom.zoom:key.keyboard.right.control
@@ -48,10 +48,10 @@ key_key.ftbchunks.toggle_minimap:key.keyboard.unknown
 key_key.ftbchunks.minimap.zoomIn:key.keyboard.unknown
 key_key.ftbchunks.minimap.zoomOut:key.keyboard.unknown
 
-# Iron's Spells 'n Spellbooks
+# Iron's Spells 'n Spellbooks (Spell Bar Modifier unbound to free Right Alt for Retro64 Action Key)
 key_key.irons_spellbooks.spellbook_cast:key.keyboard.v
 key_key.irons_spellbooks.spell_wheel:key.keyboard.x
-key_key.irons_spellbooks.spell_bar_modifier:key.keyboard.right.alt
+key_key.irons_spellbooks.spell_bar_modifier:key.keyboard.unknown
 
 # Ars Nouveau
 key_key.ars_nouveau.open_book:key.keyboard.c
@@ -91,8 +91,8 @@ key_key.aether.open_accessories.desc:key.keyboard.unknown
 key_key.aether.gravitite_jump_ability.desc:key.keyboard.equal
 key_key.aether.invisibility_toggle.desc:key.keyboard.keypad.0
 
-# Phase 3 — L_Ender's Cataclysm (Weapon & Boss Armor Abilities; freed '[' & ']' for Sophisticated Storage)
-key_key.cataclysm.ability:key.keyboard.u
+# Phase 3 — L_Ender's Cataclysm (Weapon & Boss Armor Abilities; moved Ability from 'U' to '0' to free JEI Show Uses)
+key_key.cataclysm.ability:key.keyboard.0
 key_key.cataclysm.helmet_ability:key.keyboard.keypad.6
 key_key.cataclysm.chestplate_ability:key.keyboard.keypad.7
 key_key.cataclysm.boots_ability:key.keyboard.minus
@@ -182,6 +182,26 @@ key_key.clientsort.op.stackFill:key.keyboard.unknown
 key_key.clientsort.op.matchTransfer:key.keyboard.unknown
 key_key.clientsort.op.transfer:key.keyboard.unknown
 key_key.bicycle.lights:key.keyboard.unknown
+
+# Wave 9 & Retro64 — Bosses' Rise, Eternal Starlight, Retro64, Jade & Placebo Cosmetics
+# Unbind Bosses' Rise duplicate Dodge Roll (Epic Fight Left Alt owns dodging; Tinkers Helmet owns Z)
+key_key.block_factorys_bosses.dodge_roll:key.keyboard.unknown
+# Eternal Starlight Switch Crest freed from 'H' (Ars Nouveau Selection HUD owns 'H')
+key_key.eternal_starlight.switch_crest:key.keyboard.up
+# Retro64 freed from 'M' (Diorama Map), 'Z' (Tinkers Helmet), and 'Left Alt' (Epic Fight Dodge)
+key_key.retro64.mToggle:key.keyboard.down
+key_key.retro64.mMenu:key.keyboard.f9
+key_key.retro64.actKey:key.keyboard.right.alt
+# Unbind Jade debug hotkeys (Keypad 0..5 freed cleanly for Aether Invisibility, Terramity Slam/Dash/Active/Armor & Living Boots Dash)
+key_key.jade.config:key.keyboard.unknown
+key_key.jade.show_overlay:key.keyboard.unknown
+key_key.jade.toggle_liquid:key.keyboard.unknown
+key_key.jade.show_recipes:key.keyboard.unknown
+key_key.jade.show_uses:key.keyboard.unknown
+key_key.jade.narrate:key.keyboard.unknown
+# Unbind Placebo supporter cosmetic toggles (Keypad 8..9 freed cleanly for Mekanism Mode & HUD)
+key_placebo.toggleWings:key.keyboard.unknown
+key_placebo.toggleTrails:key.keyboard.unknown
 
 # Unbind Creative-only Vanilla Hotbar Savers to free C and X cleanly
 key_key.saveToolbarActivator:key.keyboard.unknown

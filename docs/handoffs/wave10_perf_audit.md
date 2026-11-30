@@ -7,13 +7,12 @@
 
 ## 1. Config Changes Applied & Rationale
 
-### 1.1 `pack/config/alltheleaks.json` *(Created)*
+### 1.1 `pack/config/alltheleaks.json` *(Created — Updated in Follow-Up)*
 Enabled AllTheLeaks (`1.1.6`) RAM deduplication and live F3 leak diagnostics:
-- `"ingredientDedupe": true` — deduplicates vanilla/modded recipe `Ingredient` objects in memory.
+- `"ingredientDedupe": false` — disabled because AllTheLeaks' `IngredientWithCountMixin` conflicts with ModernFix's `m_43908_` overwrite (1,070 log errors); ModernFix already handles ingredient deduplication cleanly with zero conflict.
 - `"resourceLocationDedupe": true` — deduplicates `ResourceLocation` instances across the 200+ mod registry.
 - `"showSummaryOnDebugScreen": true`, `"logIntervalInMinutes": 10`, `"memoryUsageWarningPercentage": 90` — surfaces leak/memory telemetry on F3 and logs periodic health summaries without spam.
 - `"preventSearchIgnoredItems": false`, `"debugItemStackModifications": false`, `"debugThreadsStuck": false`, `"skipMods": []` — zero runtime overhead from debug hooks.
-- *Watchpoint:* AllTheLeaks is ModernFix-aware (`modernfix-mixins.properties` also runs `deduplicate_location=true` and `ingredient_item_deduplication=true`). If any mod ever throws an `ATLUnsupportedOperation` exception from mutating a cached recipe `ItemStack`, flip `"ingredientDedupe": false` while keeping `"resourceLocationDedupe": true` and all leak patches active.
 
 ### 1.2 `pack/config/entityculling.json` *(Updated)*
 Appended **25 verified entities** to both `entityWhitelist` and `tickCullingWhitelist` so tall arena bosses, burrowing/multi-part encounters, and Verity never vanish or stall animations when partially occluded behind arena pillars, waves, or terrain:
