@@ -1,5 +1,5 @@
 # ScrubNub Synota's Suite — Productive Bees Server Defaults
-# Optimized for 4-6 player co-op TPS: Simulation hives enabled, bee wander goal disabled, unified comb outputs, resin mob-encasing disabled.
+# Optimized for 4-6 player co-op TPS: Simulation hives enabled, bee wander goal preserved (prevents bees stalling under trees), unified comb outputs, resin mob-encasing disabled.
 
 [General]
 	hiveTickRate = 600
@@ -7,5 +7,5 @@
 
 [Bees]
 	allowBeeSimulation = true
-	disableWanderGoal = true
+	disableWanderGoal = false
 	enableResinBeeEncasing = false

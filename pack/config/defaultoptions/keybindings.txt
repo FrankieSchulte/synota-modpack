@@ -10,7 +10,7 @@ key_key.ftbquests.quests:key.keyboard.n
 key_key.dungeonconfig.open:key.keyboard.unknown
 
 # Epic Fight (Souls-Like Melee)
-key_key.epicfight.switch_mode:key.keyboard.r
+key_key.epicfight.switch_mode:key.keyboard.unknown
 key_key.epicfight.dodge:key.keyboard.left.alt
 key_key.epicfight.lock_on:key.keyboard.g
 key_key.epicfight.skill_gui:key.keyboard.j

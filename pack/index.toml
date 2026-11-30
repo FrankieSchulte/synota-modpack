@@ -2190,13 +2190,28 @@ hash = "b9db465dc932e15bc8b652bb6b675f4b53abc12367eac2a451fc380008474663"
 metafile = true
 
 [[files]]
+file = "mods/blueprint.pw.toml"
+hash = "dadb84a2306529f1b93c743453bbc0dbc01908788e4ee6389fc0d5432e6f2787"
+metafile = true
+
+[[files]]
 file = "mods/blur-forge.pw.toml"
 hash = "6d120e37e9bce55fdd8b209265863dfcc6b64ac9cdf4e3afaa7dc9be08db2978"
 metafile = true
 
 [[files]]
+file = "mods/born-in-chaos.pw.toml"
+hash = "d61aee2e0abf58c9a923bfebd86b9b1e88e8001164c2ebf2ac4c96842acc7423"
+metafile = true
+
+[[files]]
 file = "mods/bosses-of-mass-destruction-forge.pw.toml"
 hash = "87260d15b05d7cba793c9ddbebae06dc22e042fe747120db9b5b8f441d875524"
+metafile = true
+
+[[files]]
+file = "mods/bossesrise.pw.toml"
+hash = "b66345a42cf78fc591a935a17907d135370348a015125fd06de6aba168240362"
 metafile = true
 
 [[files]]
@@ -2217,6 +2232,16 @@ metafile = true
 [[files]]
 file = "mods/caelus.pw.toml"
 hash = "da069e723737ae49203f7572eb774be0fd21f5f083ce7a7ee1bed25916befca8"
+metafile = true
+
+[[files]]
+file = "mods/carry-on.pw.toml"
+hash = "ba1bdad41e3c9ec131330f048fc6f9bcb753ca3e9bfa1e41d60d6ca11afbc2e6"
+metafile = true
+
+[[files]]
+file = "mods/caverns-and-chasms.pw.toml"
+hash = "131cea9141ce517bb9837b73a73da8d4ef00c470ada9d0f268c94921e02fcbbb"
 metafile = true
 
 [[files]]
@@ -2435,6 +2460,11 @@ hash = "ad4032f727d8ebb26ef5ae8783a27cf8ac188b0767a7cdcbb79991fbc7bc83d4"
 metafile = true
 
 [[files]]
+file = "mods/eternal-starlight-forge.pw.toml"
+hash = "8774553d379c3e598f10bedb9eb040bb39fd649015c3aae8bf80d63a1bce7f91"
+metafile = true
+
+[[files]]
 file = "mods/expandability.pw.toml"
 hash = "a9c35b5265445218f14be7bce6c01bcaf7f6c3e456e8ef675ae41b3d0298e3a5"
 metafile = true
@@ -2482,6 +2512,11 @@ metafile = true
 [[files]]
 file = "mods/forbidden-arcanus.pw.toml"
 hash = "edeefca9053ee0da1511185568d0241798273fb7d03ed09f7b5fd3dbbbc582bb"
+metafile = true
+
+[[files]]
+file = "mods/from-the-fog.pw.toml"
+hash = "c2fb39a9d55078a3929cfee2b922b725704d0fdff4b24936b2c0d1500061885d"
 metafile = true
 
 [[files]]
@@ -2756,6 +2791,11 @@ metafile = true
 [[files]]
 file = "mods/oh-the-trees-youll-grow.pw.toml"
 hash = "51c0cf9be90b52c3021aa48a2d0ba0ad7e4e55ec5a56b60dad0ab7274e37ee8a"
+metafile = true
+
+[[files]]
+file = "mods/orbital-arsenal.pw.toml"
+hash = "2c681e235860a01f6a7e660d5b684b08d61dd22b038e18df5fb35d51010bc5c7"
 metafile = true
 
 [[files]]

@@ -8,9 +8,9 @@
 [default_gamerule]
 	globalStun = true
 	keepSkills = true
-	hasFallAnimation = true
+	hasFallAnimation = false
 	disapleEntityUI = false
-	canSwitchPlayerMode = true
+	canSwitchPlayerMode = false
 	stiffComboAttacks = true
 	noMobsInBossfight = true
 	#0 = vanilla, 1 = epicfight
