@@ -1,0 +1,14 @@
+{
+  "replace": true,
+  "values": [
+    "minecraft:desert",
+    { "id": "terralith:ancient_sands", "required": false },
+    { "id": "terralith:bryce_canyon", "required": false },
+    { "id": "terralith:mirage_isles", "required": false },
+    { "id": "terralith:ashen_savanna", "required": false },
+    { "id": "biomeswevegone:red_rock_peaks", "required": false },
+    { "id": "biomeswevegone:dead_sea", "required": false },
+    { "id": "biomeswevegone:windswept_desert", "required": false },
+    { "id": "biomeswevegone:mojave_desert", "required": false }
+  ]
+}

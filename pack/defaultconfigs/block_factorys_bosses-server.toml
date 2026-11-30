@@ -1,0 +1,34 @@
+# Bosses' Rise (block_factorys_bosses) — Synota Tiered Boss Balance
+# Tuned to align with Synota's Tier 2 (Yeti, Sandworm), Tier 3 (Kraken, Infernal Dragon),
+# and Tier 4 (Underworld Knight) boss progression alongside Aether, BOMD, and Cataclysm.
+
+["Boss Health"]
+	#Max Health : 1024
+	"Sandworm Health" = 240.0
+	"Yeti Health" = 260.0
+	"Dragon Health" = 380.0
+	"Knight Health" = 340.0
+	"Kraken Health" = 460.0
+
+["Boss Armor"]
+	#Max Armor : 30
+	"Sandworm Armor" = 14.0
+	"Yeti Armor" = 8.0
+	"Dragon Armor" = 16.0
+	"Knight Armor" = 16.0
+	"Kraken Armor" = 12.0
+
+["Base Boss Damages"]
+	#Not all damages sources depends on this variable !
+	"Sandworm Damage" = 14.0
+	"Yeti Damage" = 15.0
+	"Dragon Damage" = 16.0
+	"Knight Damage" = 18.0
+	"Kraken Damage" = 15.0
+
+["Gameplay Changes"]
+	# Disabled so Bosses' Rise's standalone roll keybind & HUD do not clash with Epic Fight's Dodge/Step skill system.
+	"Can players use the Roll ability" = false
+	"How many roll charges does the player have by default?" = 2
+	"How many ticks does it take for a roll to cooldown? (20 ticks is 1 second)" = 60
+	"How many additional ticks should each roll above 1 take to cooldown? (20 ticks is 1 second)" = 20

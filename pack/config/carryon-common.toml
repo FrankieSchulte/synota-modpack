@@ -1,0 +1,249 @@
+# Carry On — Synota Balanced Configuration
+# Allows smooth carrying of vanilla/modded chests, barrels, furnaces, crates, and storage,
+# while blacklisting quest, economy, teleportation, multiblock, and boss-spawner exploit blocks.
+
+[settings]
+	maxDistance = 2.5
+	maxEntityWidth = 1.5
+	maxEntityHeight = 1.5
+	blockSlownessMultiplier = 1.0
+	entitySlownessMultiplier = 1.0
+	maxEntityStackLimit = 10
+	heavyTiles = true
+	pickupAllBlocks = false
+	slownessInCreative = true
+	pickupHostileMobs = false
+	heavyEntities = true
+	allowBabies = false
+	useWhitelistBlocks = false
+	useWhitelistEntities = false
+	useWhitelistStacking = false
+	hitWhileCarrying = false
+	dropCarriedWhenHit = false
+	useScripts = false
+	stackableEntities = true
+	entitySizeMattersStacking = true
+	pickupPlayers = false
+	pickupUnbreakableBlocks = false
+	placementStateExceptions = [
+		"minecraft:chest[type]",
+		"minecraft:stone_button[face]",
+		"minecraft:vine[north,east,south,west,up]",
+		"minecraft:creeper_head[rotation]",
+		"minecraft:glow_lichen[north,east,south,west,up,down]",
+		"minecraft:oak_sign[rotation]",
+		"minecraft:oak_trapdoor[half]"
+	]
+
+[blacklist]
+	# Blocks that cannot be picked up (all Carry On defaults preserved + Synota anti-exploit blocks)
+	forbiddenTiles = [
+		"#forge:immovable",
+		"#forge:relocation_not_supported",
+		"minecraft:end_portal",
+		"minecraft:piston_head",
+		"minecraft:end_gateway",
+		"minecraft:tall_grass",
+		"minecraft:large_fern",
+		"minecraft:peony",
+		"minecraft:rose_bush",
+		"minecraft:lilac",
+		"minecraft:sunflower",
+		"minecraft:*_bed",
+		"minecraft:*_door",
+		"minecraft:big_dripleaf_stem",
+		"minecraft:waterlily",
+		"minecraft:cake",
+		"minecraft:nether_portal",
+		"minecraft:tall_seagrass",
+		"minecraft:spawner",
+		"minecraft:command_block",
+		"minecraft:repeating_command_block",
+		"minecraft:chain_command_block",
+		"minecraft:bedrock",
+		"animania:block_trough",
+		"animania:block_invisiblock",
+		"colossalchests:*",
+		"ic2:*",
+		"bigreactors:*",
+		"forestry:*",
+		"tconstruct:*",
+		"rustic:*",
+		"botania:*",
+		"astralsorcery:*",
+		"quark:colored_bed_*",
+		"immersiveengineering:*",
+		"embers:block_furnace",
+		"embers:ember_bore",
+		"embers:ember_activator",
+		"embers:mixer",
+		"embers:heat_coil",
+		"embers:large_tank",
+		"embers:crystal_cell",
+		"embers:alchemy_pedestal",
+		"embers:boiler",
+		"embers:combustor",
+		"embers:catalzyer",
+		"embers:field_chart",
+		"embers:inferno_forge",
+		"storagedrawers:framingtable",
+		"skyresources:*",
+		"lootbags:*",
+		"exsartagine:*",
+		"aquamunda:tank",
+		"opencomputers:*",
+		"malisisdoors:*",
+		"industrialforegoing:*",
+		"minecolonies:*",
+		"thaumcraft:pillar*",
+		"thaumcraft:infernal_furnace",
+		"thaumcraft:placeholder*",
+		"thaumcraft:infusion_matrix",
+		"thaumcraft:golem_builder",
+		"thaumcraft:thaumatorium*",
+		"magneticraft:oil_heater",
+		"magneticraft:solar_panel",
+		"magneticraft:steam_engine",
+		"magneticraft:shelving_unit",
+		"magneticraft:grinder",
+		"magneticraft:sieve",
+		"magneticraft:solar_tower",
+		"magneticraft:solar_mirror",
+		"magneticraft:container",
+		"magneticraft:pumpjack",
+		"magneticraft:refinery",
+		"magneticraft:hydraulic_press",
+		"magneticraft:multiblock_gap",
+		"refinedstorage:*",
+		"mcmultipart:*",
+		"enderstorage:*",
+		"betterstorage:*",
+		"practicallogistics2:*",
+		"wearablebackpacks:*",
+		"rftools:screen",
+		"rftools:creative_screen",
+		"create:*",
+		"magic_doorknob:*",
+		"iceandfire:*",
+		"ftbquests:*",
+		"waystones:*",
+		"contact:*",
+		"framedblocks:*",
+		"securitycraft:*",
+		"forgemultipartcbe:*",
+		"integrateddynamics:cable",
+		"mekanismgenerators:wind_generator",
+		"mekanismgenerators:heat_generator",
+		"cookingforblockheads:cabinet",
+		"cookingforblockheads:corner",
+		"cookingforblockheads:counter",
+		"cookingforblockheads:oven",
+		"cookingforblockheads:toaster",
+		"cookingforblockheads:milk_jar",
+		"cookingforblockheads:cow_jar",
+		"cookingforblockheads:fruit_basket",
+		"cookingforblockheads:cooking_table",
+		"cookingforblockheads:fridge",
+		"cookingforblockheads:sink",
+		"powah:*",
+		"advancementtrophies:trophy",
+		"mna:filler_block",
+		# Synota Economy, Quest, Multiblock, Portal & Boss Spawner Protections
+		"bountiful:*",
+		"lootr:*",
+		"shippingbin:*",
+		"lightmanscurrency:*",
+		"block_factorys_bosses:boss_spawner",
+		"block_factorys_bosses:kraken_spawner",
+		"block_factorys_bosses:underworld_arena_door",
+		"eternal_starlight:starlight_portal",
+		"eternal_starlight:*_spawner",
+		"cataclysm:*",
+		"aether:chest_mimic",
+		"aether:locked_*",
+		"aether:boss_doorway_*",
+		"aether:treasure_doorway_*",
+		"sophisticatedbackpacks:*",
+		"mekanism:*",
+		"mekanismgenerators:*",
+		"enderio:*",
+		"occultism:*",
+		"bloodmagic:*",
+		"forbidden_arcanus:hephaestus_forge",
+		"ars_nouveau:mob_jar",
+		"orbital_arsenal:*"
+	]
+
+	# Entities that cannot be picked up (all Carry On defaults preserved + Synota bosses)
+	forbiddenEntities = [
+		"#forge:bosses",
+		"minecraft:end_crystal",
+		"minecraft:ender_dragon",
+		"minecraft:wither",
+		"minecraft:warden",
+		"minecraft:elder_guardian",
+		"minecraft:ghast",
+		"minecraft:shulker",
+		"minecraft:leash_knot",
+		"minecraft:armor_stand",
+		"minecraft:item_frame",
+		"minecraft:painting",
+		"minecraft:shulker_bullet",
+		"animania:hamster",
+		"animania:ferret*",
+		"animania:hedgehog*",
+		"animania:cart",
+		"animania:wagon",
+		"mynko:*",
+		"pixelmon:*",
+		"mocreatures:*",
+		"quark:totem",
+		"vehicle:*",
+		"taterzens:npc",
+		"easy_npc:*",
+		"bodiesbodies:dead_body",
+		"block_factorys_bosses:*",
+		"cataclysm:*",
+		"bosses_of_mass_destruction:*",
+		"mowziesmobs:*",
+		"aether:slider",
+		"aether:valkyrie_queen",
+		"aether:sun_spirit",
+		"deep_aether:eots_*",
+		"deeperdarker:stalker",
+		"deeperdarker:shriek_worm",
+		"eternal_starlight:the_gatekeeper",
+		"eternal_starlight:starlight_golem",
+		"eternal_starlight:lunar_monstrosity",
+		"eternal_starlight:permafrost",
+		"eternal_starlight:solar_creeper",
+		"born_in_chaos_v1:lord_pumpkinhead*",
+		"born_in_chaos_v1:sir_pumpkinhead*",
+		"born_in_chaos_v1:krampus",
+		"born_in_chaos_v1:missioner",
+		"born_in_chaos_v1:supreme_bonescaller*",
+		"terramity:gob",
+		"terramity:gundalf",
+		"terramity:trial_guardian",
+		"terramity:virtue",
+		"terramity:super_sniffer",
+		"terramity:ultra_sniffer",
+		"botania:doppleganger",
+		"irons_spellbooks:dead_king",
+		"skarrier_mobs:endorah*",
+		"skarrier_mobs:grave_construct*"
+	]
+
+	# Entities that cannot have other entities stacked on top of them
+	forbiddenStacking = [
+		"minecraft:horse"
+	]
+
+[whitelist]
+	allowedEntities = []
+	allowedBlocks = []
+	allowedStacking = []
+
+[customPickupConditions]
+	customPickupConditionsBlocks = []
+	customPickupConditionsEntities = []
