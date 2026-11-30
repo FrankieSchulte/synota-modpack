@@ -9,39 +9,10 @@
 	default_hide_dependency_lines: true
 	quests: [
 		{
-			id: "3E4A5E29D0032098"
-			title: "Buy: Guild Respec Scroll"
-			subtitle: "5 Silver · Reset all 4 Skill Tree tabs"
-			x: 0.0d
-			y: 0.0d
-			shape: "circle"
-			icon: "synota:guild_respec_scroll"
-			can_repeat: true
-			description: [
-				"Refund all spent Skill Tree points across Combat, Mining, Farming \\& Exploration anytime."
-			]
-			tasks: [
-				{
-					id: "1B1B32965359A6EC"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 5L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "102CEE6572202986"
-					type: "item"
-					item: "synota:guild_respec_scroll"
-				}
-			]
-		}
-		{
 			id: "5D2A81F4C09B3E17"
 			title: "Buy: Frontier Cooking Pot"
 			subtitle: "1 Silver · Tier 0 Starter Hearth"
-			x: 1.6d
+			x: 0.0d
 			y: 0.0d
 			shape: "circle"
 			icon: "farmersdelight:cooking_pot"
@@ -69,7 +40,7 @@
 			id: "3A7C90E5B21F4D68"
 			title: "Buy: Guild Bounty Board"
 			subtitle: "2 Silver · Tier 0 Contract Board"
-			x: 3.2d
+			x: 1.6d
 			y: 0.0d
 			shape: "circle"
 			icon: "bountiful:bountyboard"
@@ -98,7 +69,7 @@
 			id: "4C57EE2F48223A84"
 			title: "Buy: Gourmet Beef Stew (x4)"
 			subtitle: "6 Silver · Hearty expedition food"
-			x: 4.8d
+			x: 3.2d
 			y: 0.0d
 			shape: "circle"
 			icon: "farmersdelight:beef_stew"
@@ -128,7 +99,7 @@
 			id: "188DAD9D365BAC74"
 			title: "Buy: Guild ATM Terminal"
 			subtitle: "6 Silver · Bank your coins safely"
-			x: 6.4d
+			x: 4.8d
 			y: 0.0d
 			shape: "circle"
 			icon: "lightmanscurrency:atm"
@@ -157,7 +128,7 @@
 			id: "6B76F02331DE74A3"
 			title: "Permit: Waystone"
 			subtitle: "20 Silver · Fast Travel Beacon"
-			x: 8.0d
+			x: 6.4d
 			y: 0.0d
 			shape: "circle"
 			icon: "waystones:waystone"
@@ -193,7 +164,7 @@
 			id: "05567C90DBD6CED8"
 			title: "Buy: Tier II Expedition Feast (x4)"
 			subtitle: "20 Silver · Aether Quail Stew"
-			x: 9.6d
+			x: 8.0d
 			y: 0.0d
 			shape: "circle"
 			icon: "aetherdelight:quail_stew"
@@ -230,7 +201,7 @@
 			id: "0FF77980DD8FF873"
 			title: "Buy: Aether Portal Starter Kit"
 			subtitle: "40 Silver · 10 Glowstone + Water Bucket"
-			x: 11.2d
+			x: 9.6d
 			y: 0.0d
 			shape: "circle"
 			icon: "minecraft:glowstone"
@@ -272,7 +243,7 @@
 			id: "10EB024C40CD19DE"
 			title: "Buy: Player Commerce Kit"
 			subtitle: "3 Gold · Vending Machine for Co-op Shops"
-			x: 12.8d
+			x: 11.2d
 			y: 0.0d
 			shape: "circle"
 			icon: "lightmanscurrency:vending_machine"
