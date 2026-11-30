@@ -87,8 +87,8 @@ public final class SynotaConfig {
                     .comment("Suppress raw duplicate 'Locked' / 'Portal is sealed' system chat lines when promoted into a Frontier HUD Toast or Banner.")
                     .define("suppressDuplicateLockChat", true);
             enableTitleWatermark = builder
-                    .comment("Show the Frontier Guild crest badge on the Minecraft title screen.")
-                    .define("enableTitleWatermark", true);
+                    .comment("Legacy option (unused): the title screen crest badge was removed to avoid overlapping the title logo.")
+                    .define("enableTitleWatermark", false);
             enableHudSounds = builder
                     .comment("Play subtle atmospheric chimes and chords when Biome Banners, Milestones, or Toasts trigger.")
                     .define("enableHudSounds", true);

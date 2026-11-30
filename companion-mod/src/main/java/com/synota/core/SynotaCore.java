@@ -16,6 +16,7 @@ import com.synota.core.progression.ProgressionSyncHandler;
 import com.synota.core.progression.StructureDiscoveryHandler;
 import com.synota.core.skills.SkillCombatHandler;
 import com.synota.core.skills.SkillModCompatBridge;
+import com.synota.core.world.FloatingSnowCleanupHandler;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -53,6 +54,7 @@ public final class SynotaCore {
         MinecraftForge.EVENT_BUS.register(new EpicFightModeEnforcer());
         MinecraftForge.EVENT_BUS.register(new BeeAiUnstuckHandler());
         MinecraftForge.EVENT_BUS.register(new SynotaLeakFixes());
+        MinecraftForge.EVENT_BUS.register(new FloatingSnowCleanupHandler());
         MinecraftForge.EVENT_BUS.addListener(this::onRegisterCommands);
 
         LOGGER.info("Initialized {} — Frontier Guild HUD, Roguelike Combat Mastery, Terraria Coins/Wallet Condenser, Biome/Structure Banners, Co-op Alerts & Selective Death Stakes ready.", MOD_ID);
