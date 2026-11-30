@@ -1,13 +1,13 @@
 {
   "attribute": "shippingbin:gem_sell_multiplier",
   "input": {
-    "count": 2,
+    "count": 4,
     "ingredient": {
       "item": "botania:dragonstone"
     }
   },
   "output": {
     "item": "lightmanscurrency:coin_iron",
-    "count": 36
+    "count": 22
   }
 }

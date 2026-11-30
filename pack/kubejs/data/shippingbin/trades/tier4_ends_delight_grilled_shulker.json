@@ -1,13 +1,13 @@
 {
   "attribute": "shippingbin:meat_sell_multiplier",
   "input": {
-    "count": 2,
+    "count": 4,
     "ingredient": {
       "item": "ends_delight:grilled_shulker"
     }
   },
   "output": {
     "item": "lightmanscurrency:coin_iron",
-    "count": 30
+    "count": 14
   }
 }

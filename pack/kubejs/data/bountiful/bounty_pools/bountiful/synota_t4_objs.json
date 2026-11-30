@@ -17,7 +17,7 @@
         "min": 6,
         "max": 18
       },
-      "unitWorth": 70000
+      "unitWorth": 13000
     },
     "t4_obj_life_essence": {
       "type": "item",
@@ -161,7 +161,7 @@
         "min": 10,
         "max": 28
       },
-      "unitWorth": 50000
+      "unitWorth": 16000
     },
     "t4_obj_mek_refined_glowstone": {
       "type": "item",
@@ -170,7 +170,7 @@
         "min": 4,
         "max": 12
       },
-      "unitWorth": 135000
+      "unitWorth": 26000
     },
     "t4_obj_mek_refined_obsidian": {
       "type": "item",
@@ -179,7 +179,7 @@
         "min": 4,
         "max": 12
       },
-      "unitWorth": 170000
+      "unitWorth": 32000
     },
     "t4_obj_mek_atomic_alloy": {
       "type": "item",

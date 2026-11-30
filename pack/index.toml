@@ -2767,6 +2767,11 @@ hash = "5d3e048430ab826a34860bbce8ffd3f4088c5740ea6e2099694d66ad4ebcc108"
 metafile = true
 
 [[files]]
+file = "mods/geophilic.pw.toml"
+hash = "9f978fc40af94a2712a860cccd6cb44513992a1b03ce318b25dcb2de716669ce"
+metafile = true
+
+[[files]]
 file = "mods/glitchcore.pw.toml"
 hash = "c46659c3e873e0ca121f5215991ae8bc989132a3fea0c2da9eed0f22a947b2b9"
 metafile = true
@@ -3256,6 +3261,11 @@ metafile = true
 [[files]]
 file = "mods/terramity.pw.toml"
 hash = "b0f2b37f3451ff8a65a716215402826844f9a1874e79b0ea4202637a4cdd5a6b"
+metafile = true
+
+[[files]]
+file = "mods/terraphilic.pw.toml"
+hash = "42c4204cbea5a0a4641ced24262d59c093a2fddd8bd19385deff8538eb625c95"
 metafile = true
 
 [[files]]

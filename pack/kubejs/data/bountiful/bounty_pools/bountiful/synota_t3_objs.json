@@ -8,7 +8,7 @@
         "min": 3,
         "max": 10
       },
-      "unitWorth": 20000
+      "unitWorth": 7800
     },
     "t3_obj_cobalt": {
       "type": "item",
@@ -35,7 +35,7 @@
         "min": 6,
         "max": 18
       },
-      "unitWorth": 10000
+      "unitWorth": 2600
     },
     "t3_obj_vibrant_alloy": {
       "type": "item",
@@ -44,7 +44,7 @@
         "min": 4,
         "max": 12
       },
-      "unitWorth": 16000
+      "unitWorth": 5200
     },
     "t3_obj_pink_slime_ingot": {
       "type": "item",
@@ -53,7 +53,7 @@
         "min": 2,
         "max": 8
       },
-      "unitWorth": 20000
+      "unitWorth": 5800
     },
     "t3_obj_advanced_processor": {
       "type": "item",
@@ -62,7 +62,7 @@
         "min": 2,
         "max": 8
       },
-      "unitWorth": 26000
+      "unitWorth": 7200
     },
     "t3_obj_iesnium": {
       "type": "item",
@@ -80,7 +80,7 @@
         "min": 6,
         "max": 16
       },
-      "unitWorth": 13500
+      "unitWorth": 5200
     },
     "t3_obj_elementium": {
       "type": "item",
@@ -89,7 +89,7 @@
         "min": 4,
         "max": 12
       },
-      "unitWorth": 20000
+      "unitWorth": 4500
     },
     "t3_obj_arcane_crystal": {
       "type": "item",
@@ -125,7 +125,7 @@
         "min": 6,
         "max": 16
       },
-      "unitWorth": 6800
+      "unitWorth": 2600
     },
     "t3_obj_fried_hoglin_chop": {
       "type": "item",
@@ -134,7 +134,7 @@
         "min": 6,
         "max": 16
       },
-      "unitWorth": 6000
+      "unitWorth": 2300
     },
     "t3_obj_hunt_blaze": {
       "type": "entity",

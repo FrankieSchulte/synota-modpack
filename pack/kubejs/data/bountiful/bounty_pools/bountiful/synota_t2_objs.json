@@ -8,7 +8,7 @@
         "min": 6,
         "max": 18
       },
-      "unitWorth": 1700
+      "unitWorth": 800
     },
     "t2_obj_electrum": {
       "type": "item",
@@ -17,7 +17,7 @@
         "min": 6,
         "max": 16
       },
-      "unitWorth": 2000
+      "unitWorth": 650
     },
     "t2_obj_signalum": {
       "type": "item",
@@ -26,7 +26,7 @@
         "min": 4,
         "max": 12
       },
-      "unitWorth": 3200
+      "unitWorth": 1300
     },
     "t2_obj_lumium": {
       "type": "item",
@@ -35,7 +35,7 @@
         "min": 4,
         "max": 12
       },
-      "unitWorth": 3800
+      "unitWorth": 1600
     },
     "t2_obj_ambrosium": {
       "type": "item",
@@ -44,7 +44,7 @@
         "min": 12,
         "max": 36
       },
-      "unitWorth": 700
+      "unitWorth": 250
     },
     "t2_obj_zanite": {
       "type": "item",
@@ -89,7 +89,7 @@
         "min": 6,
         "max": 18
       },
-      "unitWorth": 1700
+      "unitWorth": 650
     },
     "t2_obj_mana_pearl": {
       "type": "item",
@@ -98,7 +98,7 @@
         "min": 3,
         "max": 10
       },
-      "unitWorth": 4500
+      "unitWorth": 1300
     },
     "t2_obj_mana_diamond": {
       "type": "item",

@@ -1,0 +1,8 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#synota:geophilic_taiga_rocks",
+  "features": [
+    "geophilic:taiga/rocks"
+  ],
+  "step": "local_modifications"
+}

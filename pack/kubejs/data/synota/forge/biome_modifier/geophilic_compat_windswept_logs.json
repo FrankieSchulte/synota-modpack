@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#synota:geophilic_windswept_forests",
+  "features": [
+    "geophilic:windswept/forest/logs",
+    "geophilic:common/moss"
+  ],
+  "step": "vegetal_decoration"
+}

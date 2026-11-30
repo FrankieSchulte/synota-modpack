@@ -147,21 +147,88 @@ LootJS.modifiers(function (event) {
     .replaceLoot('terramity:black_matter', 'terramity:daemonium_chunk')
     .replaceLoot('terramity:prismatic_jewel', 'terramity:ruby')
 
-  // Ender IO Tier 3 Alloys, Ungated Dark Steel Sword & stray Netherite: strip/downgrade in Tier 0-1 Overworld chests only
-  // (Players braving Tier 2-3 Overworld hotspots or the Nether/End can still find them!)
+  // High-tier Alloys, Weapons, Relics & Boss Materials: strip/downgrade in Tier 0-1 Overworld chests only
+  // (Players braving Tier 2-3 Overworld hotspots or the Nether/Starlight/End can still find them!)
   var earlyBiomeTags = ['#synota:biome_tier_0', '#synota:biome_tier_1']
+  var earlyBlockedHighTierLoot = [
+    // Ender IO Tier 3
+    'enderio:dark_steel_sword',
+    'enderio:dark_steel_ingot',
+    'enderio:vibrant_alloy_ingot',
+    'enderio:pulsating_alloy_ingot',
+    'enderio:vibrant_gear',
+    'enderio:energized_gear',
+    // Born in Chaos Tier 3-5
+    'born_in_chaos_v1:dark_metal_ingot',
+    'born_in_chaos_v1:dark_metal_nugget',
+    'born_in_chaos_v1:dark_metal_block',
+    'born_in_chaos_v1:nightmare_scythe',
+    'born_in_chaos_v1:darkwarblade',
+    'born_in_chaos_v1:soulbane',
+    'born_in_chaos_v1:great_reaper_axe',
+    'born_in_chaos_v1:supreme_measure',
+    'born_in_chaos_v1:all_charm',
+    'born_in_chaos_v1:death_totem',
+    'born_in_chaos_v1:charmof_fury',
+    'born_in_chaos_v1:charmof_power',
+    'born_in_chaos_v1:charmof_resistance',
+    // Caverns & Chasms Tier 3 Necromium
+    'caverns_and_chasms:necromium_ingot',
+    'caverns_and_chasms:necromium_nugget',
+    'caverns_and_chasms:necromium_sword',
+    'caverns_and_chasms:necromium_pickaxe',
+    'caverns_and_chasms:necromium_helmet',
+    'caverns_and_chasms:necromium_chestplate',
+    'caverns_and_chasms:necromium_leggings',
+    'caverns_and_chasms:necromium_boots',
+    // Iron's Spellbooks Tier 3-4 inks & endgame books
+    'irons_spellbooks:epic_ink',
+    'irons_spellbooks:legendary_ink',
+    'irons_spellbooks:dragonskin_spell_book',
+    'irons_spellbooks:netherite_spell_book',
+    'irons_spellbooks:blaze_spell_book',
+    // Relics progression-skipping curios in Day-1 chests
+    'relics:elytra_booster',
+    'relics:space_dissector',
+    'relics:infinity_ham',
+    // Cataclysm / Terramity / Bosses' Rise Tier 3-5 materials & boss gear
+    'cataclysm:ignitium_ingot',
+    'cataclysm:cursium_ingot',
+    'cataclysm:witherite_ingot',
+    'cataclysm:void_core',
+    'cataclysm:essence_of_the_storm',
+    'terramity:black_matter',
+    'terramity:profanum',
+    'terramity:antiprism',
+    'terramity:prismatic_jewel',
+    'terramity:void_alloy',
+    'terramity:exodium_superalloy',
+    'terramity:hellspec_alloy',
+    'terramity:conductite',
+    'terramity:nyxium',
+    'terramity:reverium',
+    'terramity:onyx',
+    'terramity:iridium',
+    'terramity:iridium_chunk',
+    'block_factorys_bosses:knight_sword',
+    'block_factorys_bosses:knight_helmet',
+    'block_factorys_bosses:knight_chestplate',
+    'block_factorys_bosses:knight_leggings',
+    'block_factorys_bosses:knight_boots',
+    'block_factorys_bosses:kraken_trident',
+    'block_factorys_bosses:dragon_shank',
+  ]
   earlyBiomeTags.forEach(function (bTag) {
-    event
+    var mod = event
       .addLootTypeModifier(LootType.CHEST)
+      .anyDimension('minecraft:overworld')
       .anyBiome(bTag)
-      .removeLoot('enderio:dark_steel_sword')
-      .removeLoot('enderio:dark_steel_ingot')
-      .removeLoot('enderio:vibrant_alloy_ingot')
-      .removeLoot('enderio:pulsating_alloy_ingot')
-      .removeLoot('enderio:vibrant_gear')
-      .removeLoot('enderio:energized_gear')
       .replaceLoot('minecraft:ancient_debris', 'minecraft:gold_ingot')
       .replaceLoot('minecraft:netherite_ingot', 'minecraft:diamond')
+      .replaceLoot('minecraft:netherite_scrap', 'minecraft:gold_ingot')
+    earlyBlockedHighTierLoot.forEach(function (blockedId) {
+      mod.removeLoot(blockedId)
+    })
   })
 
   // Terralith Day-1 Fortified/Desert Villages: prevent Day-1 Emerald Blocks, Diamond Ore & Notch Apples
@@ -259,9 +326,11 @@ LootJS.modifiers(function (event) {
       LootEntry.of('irons_spellbooks:uncommon_ink', 1).withWeight(2),
     ])
 
-  // Tier 3 (Rare Overworld Volcanic/Deep Dark/Scorched + The Nether): 35-75 Silver / 1-2 Gold + T3 ores
+  // Tier 3 Dimension Chests (The Nether / Eternal Starlight / Otherside): 45-75 Silver / 1-2 Gold + T3 ores
+  var tier3Dims = ['minecraft:the_nether', 'eternal_starlight:starlight', 'deeperdarker:otherside']
   event
     .addLootTypeModifier(LootType.CHEST)
+    .anyDimension(tier3Dims)
     .anyBiome('#synota:biome_tier_3')
     .randomChance(0.85)
     .addWeightedLoot([1, 1], [
@@ -273,6 +342,7 @@ LootJS.modifiers(function (event) {
 
   event
     .addLootTypeModifier(LootType.CHEST)
+    .anyDimension(tier3Dims)
     .anyBiome('#synota:biome_tier_3')
     .randomChance(0.55)
     .addWeightedLoot([1, 1], [
@@ -284,6 +354,32 @@ LootJS.modifiers(function (event) {
       LootEntry.of('terramity:iridium_chunk', 2).withWeight(2),
       LootEntry.of('enderio:dark_steel_ingot', 2).withWeight(2),
       LootEntry.of('irons_spellbooks:rare_ink', 1).withWeight(2),
+    ])
+
+  // Overworld Tier 3 Hotspots (Deep Dark / Volcanic / Caldera / Scorched Caves):
+  // Capped to Tier 2+ loot so Day-1 Overworld explorers cannot skip straight to Netherite/Cobalt/Dark Steel!
+  event
+    .addLootTypeModifier(LootType.CHEST)
+    .anyDimension('minecraft:overworld')
+    .anyBiome('#synota:biome_tier_3')
+    .randomChance(0.75)
+    .addWeightedLoot([1, 1], [
+      LootEntry.of('lightmanscurrency:coin_iron', 12).withWeight(4),
+      LootEntry.of('lightmanscurrency:coin_iron', 18).withWeight(3),
+      LootEntry.of('lightmanscurrency:coin_iron', 25).withWeight(1),
+    ])
+
+  event
+    .addLootTypeModifier(LootType.CHEST)
+    .anyDimension('minecraft:overworld')
+    .anyBiome('#synota:biome_tier_3')
+    .randomChance(0.45)
+    .addWeightedLoot([1, 1], [
+      LootEntry.of('minecraft:diamond', 2).withWeight(3),
+      LootEntry.of('minecraft:raw_gold', 4).withWeight(3),
+      LootEntry.of('terramity:sapphire', 2).withWeight(3),
+      LootEntry.of('terramity:topaz', 2).withWeight(3),
+      LootEntry.of('irons_spellbooks:uncommon_ink', 2).withWeight(2),
     ])
 
   // Tier 4 (The End / Nullscape): 2-5 Gold + Tier 4 Void Mastery materials (zero Platinum in chests!)
@@ -510,7 +606,7 @@ LootJS.modifiers(function (event) {
     { entity: 'skarrier_mobs:slither_matriarch', coin: 'lightmanscurrency:coin_iron', count: 40 },
     { entity: 'skarrier_mobs:colossadon', coin: 'lightmanscurrency:coin_iron', count: 45 },
     { entity: 'skarrier_mobs:tunnel_gore', coin: 'lightmanscurrency:coin_iron', count: 50 },
-    { entity: 'terramity:duskrok', coin: 'lightmanscurrency:coin_iron', count: 50 },
+    { entity: 'terramity:duskrok', coin: 'lightmanscurrency:coin_iron', count: 12 },
     // Tier 3 Nether Bosses
     { entity: 'terramity:hellrok', coin: 'lightmanscurrency:coin_gold', count: 3 },
     { entity: 'minecraft:wither', coin: 'lightmanscurrency:coin_gold', count: 3 },
@@ -585,6 +681,33 @@ var SYNOTA_CURATED_BOSS_EXCLUSIONS = [
   'skarrier_mobs:slither_matriarch',
   'skarrier_mobs:colossadon',
   'skarrier_mobs:tunnel_gore',
+  // Wave 9 Curated Bosses & Named Elites (Bosses' Rise, Eternal Starlight, Born in Chaos)
+  'block_factorys_bosses:yeti',
+  'block_factorys_bosses:sandworm',
+  'block_factorys_bosses:kraken',
+  'block_factorys_bosses:kraken_tentacle',
+  'block_factorys_bosses:infernal_dragon',
+  'block_factorys_bosses:underworld_knight',
+  'eternal_starlight:the_gatekeeper',
+  'eternal_starlight:permafrost',
+  'eternal_starlight:starlight_golem',
+  'eternal_starlight:lunar_monstrosity',
+  'eternal_starlight:solar_creeper',
+  'born_in_chaos_v1:lord_pumpkinhead',
+  'born_in_chaos_v1:lord_pumpkinhead_withouta_horse',
+  'born_in_chaos_v1:lord_the_headless',
+  'born_in_chaos_v1:sir_pumpkinhead',
+  'born_in_chaos_v1:sir_pumpkinhead_without_horse',
+  'born_in_chaos_v1:sir_the_headless',
+  'born_in_chaos_v1:supreme_bonescaller',
+  'born_in_chaos_v1:supreme_bonescaller_stage_2',
+  'born_in_chaos_v1:krampus',
+  'born_in_chaos_v1:missioner',
+  'born_in_chaos_v1:nightmare_stalker',
+  'born_in_chaos_v1:lifestealer',
+  'born_in_chaos_v1:lifestealer_true_form',
+  'born_in_chaos_v1:fallen_chaos_knight',
+  'born_in_chaos_v1:dire_hound_leader',
 ]
 
 function synotaRandInt(minVal, maxVal) {
@@ -596,6 +719,7 @@ EntityEvents.death(function (event) {
     var entity = event.entity
     var source = event.source
     if (!entity || !source || entity.level.isClientSide()) return
+    if (!entity.monster) return
 
     var player = source.player
     if (!player || player.fake) return
@@ -603,32 +727,30 @@ EntityEvents.death(function (event) {
     var mobTier = entity.persistentData.getInt('synota_biome_tier')
     if (!mobTier || mobTier <= 0) return
 
-    var etype = entity.type
+    var etype = String(entity.type)
     if (SYNOTA_CURATED_BOSS_EXCLUSIONS.indexOf(etype) !== -1) return
 
-    // Grant spawn-tier scaled coin pouch & bonus XP matching the extra combat threat
+    // Grant spawn-tier scaled coin pouch & bonus XP (capped to prevent Enderman/Nether mob-farm inflation)
     if (mobTier === 1) {
-      if (Math.random() < 0.6) {
-        if (Math.random() < 0.25) {
-          entity.block.popItem(Item.of('lightmanscurrency:coin_iron', 1))
-        } else {
-          entity.block.popItem(Item.of('lightmanscurrency:coin_copper', synotaRandInt(8, 18)))
-        }
+      if (Math.random() < 0.45) {
+        entity.block.popItem(Item.of('lightmanscurrency:coin_copper', synotaRandInt(8, 16)))
       }
       player.giveExperiencePoints(6)
     } else if (mobTier === 2) {
-      if (Math.random() < 0.75) {
-        entity.block.popItem(Item.of('lightmanscurrency:coin_iron', synotaRandInt(1, 3)))
+      if (Math.random() < 0.50) {
+        entity.block.popItem(Item.of('lightmanscurrency:coin_iron', synotaRandInt(1, 2)))
       }
-      player.giveExperiencePoints(14)
+      player.giveExperiencePoints(12)
     } else if (mobTier === 3) {
-      if (Math.random() < 0.85) {
-        entity.block.popItem(Item.of('lightmanscurrency:coin_iron', synotaRandInt(4, 10)))
+      if (Math.random() < 0.45) {
+        entity.block.popItem(Item.of('lightmanscurrency:coin_iron', synotaRandInt(2, 5)))
       }
-      player.giveExperiencePoints(28)
+      player.giveExperiencePoints(22)
     } else if (mobTier >= 4) {
-      entity.block.popItem(Item.of('lightmanscurrency:coin_iron', synotaRandInt(12, 24)))
-      player.giveExperiencePoints(45)
+      if (Math.random() < 0.50) {
+        entity.block.popItem(Item.of('lightmanscurrency:coin_iron', synotaRandInt(4, 8)))
+      }
+      player.giveExperiencePoints(32)
     }
   } catch (err) {
     console.warn('[Synota Loot Balance] Spawn-tier mob bonus skipped: ' + err)
