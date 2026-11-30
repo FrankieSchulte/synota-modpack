@@ -2082,67 +2082,67 @@ hash = "e2a8fd7194338d39920473371435d453b8c382dda87d5cd3d94c0fc2e3dd5c31"
 
 [[files]]
 file = "kubejs/data/synota/forge/biome_modifier/geophilic_compat_birch_logs.json"
-hash = "9729e2422ccd9aacc5f17df6038dd6ec40bd93fca8997ed32ec711d544d9c3c5"
+hash = "9f7410771ead3eb64dc3c672244a4a2a7122e839fb9b8c8f51da2614d31a77ad"
 
 [[files]]
 file = "kubejs/data/synota/forge/biome_modifier/geophilic_compat_cherry_logs.json"
-hash = "b4296641381ad1f7aa45190a546a8301128b9892c36970b14280cf296a5cbbd9"
+hash = "3d406e51140d8a83420a3cfc1e766ab73ebf8535ec9179553af506f2ca7beaaf"
 
 [[files]]
 file = "kubejs/data/synota/forge/biome_modifier/geophilic_compat_cherry_rocks.json"
-hash = "33a4203bb4df523de624a4225078f2c31f633496f495070d9e6a7055a711d256"
+hash = "c480f7cb94984acdcb2a4f27f77a2a172e0906830f4a9c87d16e42cd22534e9a"
 
 [[files]]
 file = "kubejs/data/synota/forge/biome_modifier/geophilic_compat_dark_forest_logs.json"
-hash = "773a109d96de2f5905ad8f425e21b41a49c9046985cc35922bc0a9112db2916d"
+hash = "e9b383c8abdf2d190d3dde49a653c9d56539f7d064868a2e1eba22ccb49fc995"
 
 [[files]]
 file = "kubejs/data/synota/forge/biome_modifier/geophilic_compat_forest_logs.json"
-hash = "052dd847bc419c7510b8b90f8a3f6d2be4106e2c3231838d412ca689d574afb7"
+hash = "486dc616dc9e70f8092f9e24760f484f4d34854c9efc2d3dd179509b0f8321af"
 
 [[files]]
 file = "kubejs/data/synota/forge/biome_modifier/geophilic_compat_forest_rocks.json"
-hash = "0a9a97586157106a79b095fa17a78cc427283c66e0c87c3b1ddd5467412694e1"
+hash = "820bc2fd4ac679480e3693f067a84d33888358ad01e4097e95d48d05b521f6df"
 
 [[files]]
 file = "kubejs/data/synota/forge/biome_modifier/geophilic_compat_jungle_logs.json"
-hash = "5bb4c2da8d916574db7d62b732406a4fba7d4ba22bc429d89af27c380d91fa40"
+hash = "be0d4aafc02eae32dcea7bfcc1c81594f5baec5d8a6ed646607ae3864ae42b94"
 
 [[files]]
 file = "kubejs/data/synota/forge/biome_modifier/geophilic_compat_jungle_rocks.json"
-hash = "a2e946f00740c0b2e3fa41ee64b5b77e1a318c81d04fe44c86be2ad6b484aa8f"
+hash = "f8de395b70bb5ce0a91bfb532d042668d23b70d362aaa22c34a0d0d060c4ea51"
 
 [[files]]
 file = "kubejs/data/synota/forge/biome_modifier/geophilic_compat_plains_logs.json"
-hash = "bdd5e9f7bea3555b2035c577da152f53bd174d3c545a05186d3bd43d3ef52e53"
+hash = "9fed1cfb5509dd7d03cdbfab84cd63f3b67e03cf2ce57de4295dabdbcf27e551"
 
 [[files]]
 file = "kubejs/data/synota/forge/biome_modifier/geophilic_compat_plains_rocks.json"
-hash = "99113d4efd3296b1c64bd0a60caee1d72d86f1a85b29a2fb75f44f0b7fadba36"
+hash = "b82d7a21827b0035294c50d6e412bc49ed991f5fd069569a9840cc8edd029f93"
 
 [[files]]
 file = "kubejs/data/synota/forge/biome_modifier/geophilic_compat_savanna_logs.json"
-hash = "4c9083c1e0b2354be088ca1f5fa6e53ced591d6837c37310d792c1fe69d3ef92"
+hash = "fc0b18d1ada2d63be7d92ba727b3990c1e67b2312786fb7e447130693e0448b5"
 
 [[files]]
 file = "kubejs/data/synota/forge/biome_modifier/geophilic_compat_swamp_logs.json"
-hash = "f4ec90e19227fb902825a32d29b756020ad129f5eaaaff97df7ef230885a337f"
+hash = "495d6a6ec69c0d00351cc6123198d855d9c943f657c6d389003ab0dcf9b132ab"
 
 [[files]]
 file = "kubejs/data/synota/forge/biome_modifier/geophilic_compat_taiga_logs.json"
-hash = "f5fafd3a852a2dd249775779d78cd24be6d2e8f00100ac032bd89732e6e1c601"
+hash = "cc578ce81f6d171def8be5fe0b19c23f24593ddf2d07c0abdf4046e1ca97f8dd"
 
 [[files]]
 file = "kubejs/data/synota/forge/biome_modifier/geophilic_compat_taiga_rocks.json"
-hash = "5635d211274ef67b02d729e8a4882a3c268f7e9a0f75e157e7e6aced0fc78d3d"
+hash = "0733bfd48ee4da58de0681f3aaa837f773d57fef44df5682d14e7d3acfe5e300"
 
 [[files]]
 file = "kubejs/data/synota/forge/biome_modifier/geophilic_compat_windswept_logs.json"
-hash = "1e8dbfef23b345476c191ad8396365b57ccb9ec9e082580df23f9863fc97467b"
+hash = "a53c45b1121eb402458d436d1cc65e941fe64b392dccbb283eae980fa3fd766a"
 
 [[files]]
 file = "kubejs/data/synota/forge/biome_modifier/geophilic_compat_windswept_rocks.json"
-hash = "3c5319bd633a2db544a2ef1b93fa4ce0665b01d31d2cf3ebcfabdf7117dfc90a"
+hash = "369f4412c3ff910af0ae73a57b519eb3ceb8efa6f5441a725012efd06d1670d2"
 
 [[files]]
 file = "kubejs/data/synota/tags/blocks/farming_xp_crops.json"
@@ -2395,6 +2395,74 @@ hash = "ddd150976cb7775e36025f3336cc7dd4c7e001406ccad07d7c91f8f82defece2"
 [[files]]
 file = "kubejs/data/synota/worldgen/placed_feature/bonus_tin_ore.json"
 hash = "87b8a4ae8e4a080b54e2c5424d2da845f17b62915c3797fd5afc60992ee9c68f"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/placed_feature/geophilic_compat/cherry_grove/fallen_logs.json"
+hash = "64fb5cdbd296ca8ad63f3648709c9e7756ba26e8a3cf289e3df152e5fe918343"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/placed_feature/geophilic_compat/cherry_grove/rocks.json"
+hash = "b4c8a68c0bd1fbfcf0efa7e46b78ea080d1a125dc4cbd3f0bee14201b19e3537"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/placed_feature/geophilic_compat/common/moss.json"
+hash = "8d964ced25811a70178043f11be4ea1514b896c0a1ebd672aedfbca1a8d24513"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/placed_feature/geophilic_compat/forest/birch/logs.json"
+hash = "f2e9e22fe8e5b41880ce9bf3b0a01adb8919a6d29b1261ef1078e67058298e62"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/placed_feature/geophilic_compat/forest/dark/logs.json"
+hash = "5dc4714ad15014e26422a908ef9e347103930478e9ad3c42cfcdc3d818fbb6cf"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/placed_feature/geophilic_compat/forest/logs.json"
+hash = "20ee401246c4d79b4e49fb97c1ace58abfb39563abff3c701350fdebb8f3e1c8"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/placed_feature/geophilic_compat/forest/rocks.json"
+hash = "0805182c1fe0357ad32113b08befb90ddd8043b0ebca554dd35d0a60124f3073"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/placed_feature/geophilic_compat/jungle/logs.json"
+hash = "5013447e0281ab2b92e0ddf736a7dabc546fb727309f51aaaf1cd7098398fbc9"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/placed_feature/geophilic_compat/jungle/rocks.json"
+hash = "181aafe00d2635239b97ed762ab7d4655e6e006fd34500550fbf1c8671837e4c"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/placed_feature/geophilic_compat/plains/logs.json"
+hash = "e61a2cca9330e7b8282760252115ceda1c8d16943a8ff0712899fe81dc089b15"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/placed_feature/geophilic_compat/plains/rocks.json"
+hash = "76a1f75539df5784ccd78c825480a922bfdeb1f1e070b0d67df2930d0b9e0d2a"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/placed_feature/geophilic_compat/savanna/logs.json"
+hash = "7aef3967d624d79023404f41d5f4b8e650f9c1a14700356dd672842fec7ad605"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/placed_feature/geophilic_compat/swamp/logs.json"
+hash = "3bc030fe422e713aa368cead545a9daba7942b3ca79745b87197a5d57ae74fba"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/placed_feature/geophilic_compat/taiga/logs.json"
+hash = "47d2bca5318503439d0e92c53aa28fd9477e9c9eee4532ed397602e6122b6a4f"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/placed_feature/geophilic_compat/taiga/rocks.json"
+hash = "c446c8622f7b47d51076bf92d95df060813f9652cb4caa95a61ae5849b56c20d"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/placed_feature/geophilic_compat/windswept/forest/logs.json"
+hash = "0191934d7f6b952ed1e774026bd542d7a1dd5c03348fc8b8fadba078c2b4e3a1"
+
+[[files]]
+file = "kubejs/data/synota/worldgen/placed_feature/geophilic_compat/windswept/rocks.json"
+hash = "c446c8622f7b47d51076bf92d95df060813f9652cb4caa95a61ae5849b56c20d"
 
 [[files]]
 file = "kubejs/data/terralith/functions/toast.mcfunction"

@@ -2,8 +2,8 @@
   "type": "forge:add_features",
   "biomes": "#synota:geophilic_birch_forests",
   "features": [
-    "geophilic:forest/birch/logs",
-    "geophilic:common/moss"
+    "synota:geophilic_compat/forest/birch/logs",
+    "synota:geophilic_compat/common/moss"
   ],
   "step": "vegetal_decoration"
 }

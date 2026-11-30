@@ -2,7 +2,7 @@
   "type": "forge:add_features",
   "biomes": "#synota:geophilic_forest_rocks",
   "features": [
-    "geophilic:forest/rocks"
+    "synota:geophilic_compat/forest/rocks"
   ],
   "step": "local_modifications"
 }

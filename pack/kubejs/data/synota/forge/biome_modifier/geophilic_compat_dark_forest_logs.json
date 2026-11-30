@@ -2,8 +2,8 @@
   "type": "forge:add_features",
   "biomes": "#synota:geophilic_dark_forests",
   "features": [
-    "geophilic:forest/dark/logs",
-    "geophilic:common/moss"
+    "synota:geophilic_compat/forest/dark/logs",
+    "synota:geophilic_compat/common/moss"
   ],
   "step": "vegetal_decoration"
 }

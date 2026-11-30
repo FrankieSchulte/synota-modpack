@@ -2,7 +2,7 @@
   "type": "forge:add_features",
   "biomes": "#synota:geophilic_cherry_rocks",
   "features": [
-    "geophilic:cherry_grove/rocks"
+    "synota:geophilic_compat/cherry_grove/rocks"
   ],
   "step": "local_modifications"
 }

@@ -2,8 +2,8 @@
   "type": "forge:add_features",
   "biomes": "#synota:geophilic_cherry_groves",
   "features": [
-    "geophilic:cherry_grove/fallen_logs",
-    "geophilic:common/moss"
+    "synota:geophilic_compat/cherry_grove/fallen_logs",
+    "synota:geophilic_compat/common/moss"
   ],
   "step": "vegetal_decoration"
 }
