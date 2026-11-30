@@ -1,0 +1,13 @@
+name = "Terraphilic"
+filename = "Terraphilic v1.1.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "055b94a74f8ab3f4d2a3c553e2c08b140667fd23"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 6158429
+project-id = 1098706
