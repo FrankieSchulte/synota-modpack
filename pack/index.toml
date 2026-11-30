@@ -78,19 +78,35 @@ hash = "dd13074e121e6b8dcd06117424a6023ee167a36fcb2710f2917295210e669bbf"
 
 [[files]]
 file = "config/ambientfog/biome_fog.json"
-hash = "3b4ea14a935dc0960a869ca3f19d5ad4aa6ee995263d17b2f45e6d454c4acd7c"
+hash = "1e8237811ec1481ec39321e329e082f58129a6331cd126d4ea6046e60156dc01"
 
 [[files]]
 file = "config/ambientfog/presets/Synota Frontier.json"
-hash = "3b4ea14a935dc0960a869ca3f19d5ad4aa6ee995263d17b2f45e6d454c4acd7c"
+hash = "1e8237811ec1481ec39321e329e082f58129a6331cd126d4ea6046e60156dc01"
 
 [[files]]
 file = "config/ars_nouveau-common.toml"
 hash = "16ca8cabf6dea3387581879a2930c5ff2f4925142ab230c2c2c85d6aceb50c52"
 
 [[files]]
+file = "config/artifacts/client.json5"
+hash = "dfae4a12bf924a5e12380032ff257ec535c6b003fef539a3893adb05c0a69c56"
+
+[[files]]
 file = "config/artifacts/common.json5"
 hash = "110a502ec69c98e6e4af88d6cc84a555a2d379aa1e6d1ee6f373790dfe24825e"
+
+[[files]]
+file = "config/auroras-common.toml"
+hash = "2028bf750b07e7623c9e1bb574c60e4673496e6dce5007df07e6f13cfe0c7787"
+
+[[files]]
+file = "config/auroras/overworld.json"
+hash = "369e35a15f76e1a79ba4ff888e2c54088eae3ba361d29e9dfb986d341ad903c3"
+
+[[files]]
+file = "config/auroras/overworld_temperate_rare.json"
+hash = "c02316671e041b0db249e1f39234b7a4e0b2cdb62866fcf8edb0e2602ba33d18"
 
 [[files]]
 file = "config/badoptimizations.txt"
@@ -98,7 +114,7 @@ hash = "f99cbc677c171875edacd9cc310af8bc34dbb4a1750ebb1598e2f13090111f06"
 
 [[files]]
 file = "config/blur-client.toml"
-hash = "073e94f09f5e16930d6dc065cf7d4e422ee2eb193344bf745588f0f9ed02a734"
+hash = "2aa024ad739b3984bf1e1887a48ac4e7ca457f78feeb36ff534048a3f0b1e030"
 
 [[files]]
 file = "config/botania-common.toml"
@@ -357,6 +373,18 @@ file = "config/servercore/optimizations.yml"
 hash = "a30cd9e19a0898f36469b573d68d388b57abbca8cab6b7bb10c630de326ffd57"
 
 [[files]]
+file = "config/sound_physics_remastered/occlusion.properties"
+hash = "cb08fad009eefaaf888bb4324c351ac426a49fb0db7cb75c4fddbcdcf8d8f414"
+
+[[files]]
+file = "config/sound_physics_remastered/reflectivity.properties"
+hash = "bc029afc200ba2fba522a27245d65c8e5db0f20cd0eddd5873a316054d962923"
+
+[[files]]
+file = "config/sound_physics_remastered/sound_rates.properties"
+hash = "abd06a62a5462742c423f3eee8ce1978d56d8e4ff86496e9bd9065861f0890c5"
+
+[[files]]
 file = "config/sound_physics_remastered/soundphysics.properties"
 hash = "6019d3906f3ca46f5d05b258761bdd36955154ef58a4c9358e275b0d6cf5f4a5"
 
@@ -403,6 +431,10 @@ hash = "7cf44bc2b79d6798ac1b0bca7dc52ab570a14ade2c11eccf4e1272ce6e081001"
 [[files]]
 file = "defaultconfigs/ftbquests/client-config.snbt"
 hash = "9e81651d680291e2c8ab65f4a1168a9f8ccb974d688cf8203d9abf843c8bd346"
+
+[[files]]
+file = "defaultconfigs/ftbxmodcompat/ftbxmodcompat.snbt"
+hash = "a16630bdc2fbecab73b939d2adb903481b3c1f84bf1bd02cc2bed1d1189f9770"
 
 [[files]]
 file = "defaultconfigs/occultism-server.toml"
@@ -3471,7 +3503,7 @@ metafile = true
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "b811d0b8d9dda92f0fcd7a0ea1412cdaf50d44ea9949e404d970e3e100ec24f9"
+hash = "cc618c268720fdd9c917ba7a46f3421aea4e931acf938ea88894a502f0e558c7"
 
 [[files]]
 file = "mods/synota_oracle-1.0.0.jar"
