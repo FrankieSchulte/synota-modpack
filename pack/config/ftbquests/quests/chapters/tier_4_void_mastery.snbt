@@ -1412,5 +1412,46 @@
 				}
 			]
 		}
+		{
+			id: "6082182546E5C858"
+			title: "Bounty: Helvar, The Underworld Knight (Optional)"
+			subtitle: "Challenge Helvar inside a Nether Underworld Arena"
+			x: 0.0d
+			y: 2.0d
+			shape: "rsquare"
+			optional: true
+			icon: "block_factorys_bosses:knight_sword"
+			dependencies: ["7623BF98DF795424"]
+			description: [
+				"An optional Tier 4 endgame boss bounty from Bosses' Rise.",
+				"",
+				"1. Search the Nether for an Underworld Arena (an Explorer's Compass helps pinpoint it) and prepare top-tier armor and mobility.",
+				"",
+				"2. Watch for Helvar's rift projectiles and heavy melee combos. Defeating Helvar, The Underworld Knight drops Helvar's Sword, which unleashes a ranged slash on right-click."
+			]
+			tasks: [
+				{
+					id: "286953023CF52842"
+					type: "kill"
+					entity: "block_factorys_bosses:underworld_knight"
+					value: 1L
+					title: "Defeat Helvar, The Underworld Knight"
+					icon: "block_factorys_bosses:knight_sword"
+				}
+			]
+			rewards: [
+				{
+					id: "23CA4E29616B5F7B"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 8
+				}
+				{
+					id: "63AF287726CFD82C"
+					type: "xp"
+					xp: 320
+				}
+			]
+		}
 	]
 }

@@ -1453,5 +1453,209 @@
 				}
 			]
 		}
+		{
+			id: "4958E40C2676EDC1"
+			title: "Eternal Starlight: The Starlight Realm"
+			subtitle: "Optional: Challenge The Gatekeeper and cross the Starlight Portal"
+			x: 3.2d
+			y: 1.9d
+			shape: "rsquare"
+			optional: true
+			icon: "eternal_starlight:blossom_of_stars"
+			dependencies: ["22EA2ED65F9DF1F5"]
+			description: [
+				"Sealed until Tier 3, the Eternal Starlight is a twilight dimension of luminous forests, crystalline caverns, and ancient boss citadels.",
+				"",
+				"1. Locate Overworld Portal Ruins (an Explorer's Compass can track them) and confront The Gatekeeper guarding the dormant gateway.",
+				"",
+				"2. Earn the Orb of Prophecy from The Gatekeeper's trial and use it to open the Starlight Portal, then step through into the Eternal Starlight."
+			]
+			tasks: [
+				{
+					id: "1C37FAF50E565417"
+					type: "dimension"
+					dimension: "eternal_starlight:starlight"
+					title: "Enter the Eternal Starlight"
+					icon: "eternal_starlight:orb_of_prophecy"
+				}
+			]
+			rewards: [
+				{
+					id: "3B84100102EE1DE4"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "3E48E027E1A28A64"
+					type: "xp"
+					xp: 200
+				}
+			]
+		}
+		{
+			id: "0247B00864901DD2"
+			title: "Eternal Starlight: Starlight Golem (Optional)"
+			subtitle: "Challenge the Golem Forge guardian for Golem Steel"
+			x: 6.0d
+			y: 1.3d
+			shape: "rsquare"
+			optional: true
+			icon: "eternal_starlight:golem_steel_greatsword"
+			dependencies: ["4958E40C2676EDC1"]
+			description: [
+				"Deep within the Eternal Starlight stands the Golem Forge, home to the Starlight Golem.",
+				"",
+				"1. Follow Seeking Eyes or explore the Starlight Realm to locate a Golem Forge landmark.",
+				"",
+				"2. Defeat the Starlight Golem to claim Golem Steel and unlock high-tier Eternal Starlight weaponry and tools."
+			]
+			tasks: [
+				{
+					id: "71285F60C5D5478B"
+					type: "kill"
+					entity: "eternal_starlight:starlight_golem"
+					value: 1L
+					title: "Defeat the Starlight Golem"
+					icon: "eternal_starlight:golem_steel_ingot"
+				}
+			]
+			rewards: [
+				{
+					id: "1F911E5CAFEF900A"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 4
+				}
+				{
+					id: "045E533AC4BCE085"
+					type: "xp"
+					xp: 240
+				}
+			]
+		}
+		{
+			id: "019CA582BE0024B6"
+			title: "Eternal Starlight: Lunar Monstrosity (Optional)"
+			subtitle: "Purge the Cursed Garden guardian for starlight relics"
+			x: 6.0d
+			y: 2.5d
+			shape: "rsquare"
+			optional: true
+			icon: "eternal_starlight:petal_scythe"
+			dependencies: ["4958E40C2676EDC1"]
+			description: [
+				"The overgrown Cursed Garden within the Eternal Starlight harbors the Lunar Monstrosity.",
+				"",
+				"1. Locate a Cursed Garden landmark in the Starlight Realm and prepare ranged or high-mobility gear against its breath and vine attacks.",
+				"",
+				"2. Defeat the Lunar Monstrosity to claim its lunar drops and craft signature starlight gear."
+			]
+			tasks: [
+				{
+					id: "21B577823D1A00ED"
+					type: "kill"
+					entity: "eternal_starlight:lunar_monstrosity"
+					value: 1L
+					title: "Defeat the Lunar Monstrosity"
+					icon: "eternal_starlight:petal_scythe"
+				}
+			]
+			rewards: [
+				{
+					id: "1FD95C0A4574C6AF"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 4
+				}
+				{
+					id: "709F50747D5B5BF4"
+					type: "xp"
+					xp: 240
+				}
+			]
+		}
+		{
+			id: "5414DC813F1B9B35"
+			title: "Bounty: Nerakyss, The Kraken (Optional)"
+			subtitle: "Board a Kraken Ship in deep oceans for the Kraken Trident"
+			x: 0.0d
+			y: -1.9d
+			shape: "rsquare"
+			optional: true
+			icon: "block_factorys_bosses:kraken_trident"
+			dependencies: ["22EA2ED65F9DF1F5"]
+			description: [
+				"An optional Tier 3 boss bounty from Bosses' Rise.",
+				"",
+				"1. Sail across deep ocean biomes (or track Kraken Ship with an Explorer's Compass) to discover the haunted flagship.",
+				"",
+				"2. Clear the pirate crew and defeat Nerakyss, The Kraken while dodging its sweeping tentacles to earn Kraken Teeth and the Kraken Trident."
+			]
+			tasks: [
+				{
+					id: "5DFD5DC41B5910C3"
+					type: "kill"
+					entity: "block_factorys_bosses:kraken"
+					value: 1L
+					title: "Defeat Nerakyss, The Kraken"
+					icon: "block_factorys_bosses:kraken_trident"
+				}
+			]
+			rewards: [
+				{
+					id: "387B6736C8753B42"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 4
+				}
+				{
+					id: "31ED0730A1B964F2"
+					type: "xp"
+					xp: 240
+				}
+			]
+		}
+		{
+			id: "7BCAD21E07D1F4E7"
+			title: "Bounty: Ashlord, The Infernal Dragon (Optional)"
+			subtitle: "Ascend a Dragon Tower on volcanic peaks to slay Ashlord"
+			x: 0.0d
+			y: 1.9d
+			shape: "rsquare"
+			optional: true
+			icon: "block_factorys_bosses:dragon_shank"
+			dependencies: ["22EA2ED65F9DF1F5"]
+			description: [
+				"An optional Tier 3 boss bounty from Bosses' Rise.",
+				"",
+				"1. Locate a towering Dragon Tower perched atop volcanic or jagged peaks (an Explorer's Compass helps find it).",
+				"",
+				"2. Bring fire resistance and ranged options to battle Ashlord, The Infernal Dragon above its fiery arena for dragon trophies and rare loot."
+			]
+			tasks: [
+				{
+					id: "005ADA518121DF1E"
+					type: "kill"
+					entity: "block_factorys_bosses:infernal_dragon"
+					value: 1L
+					title: "Defeat Ashlord, The Infernal Dragon"
+					icon: "block_factorys_bosses:dragon_shank"
+				}
+			]
+			rewards: [
+				{
+					id: "064FE2F8AB38D68E"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 5
+				}
+				{
+					id: "6FD045CF991A5386"
+					type: "xp"
+					xp: 260
+				}
+			]
+		}
 	]
 }
