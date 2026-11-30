@@ -57,6 +57,8 @@ public final class SynotaConfig {
         public final ForgeConfigSpec.IntValue tierCrestXOffset;
         public final ForgeConfigSpec.IntValue tierCrestYOffset;
         public final ForgeConfigSpec.IntValue maxVisibleToasts;
+        public final ForgeConfigSpec.BooleanValue autoOpenSkillDraftOnLevelUp;
+        public final ForgeConfigSpec.BooleanValue enableSkillHudOverlays;
 
         Client(ForgeConfigSpec.Builder builder) {
             builder.push("hud");
@@ -120,6 +122,12 @@ public final class SynotaConfig {
             maxVisibleToasts = builder
                     .comment("Maximum number of Frontier Guild toast cards stacked on screen simultaneously.")
                     .defineInRange("maxVisibleToasts", 3, 1, 5);
+            autoOpenSkillDraftOnLevelUp = builder
+                    .comment("If true, automatically opens the 3-card Roguelike Combat Mastery draft screen on level-up. Default false keeps combat uninterrupted (use K to open queued drafts).")
+                    .define("autoOpenSkillDraftOnLevelUp", false);
+            enableSkillHudOverlays = builder
+                    .comment("Show the Pending Skill Draft indicator pill and Equipped Active Ability cooldown slots beside the hotbar.")
+                    .define("enableSkillHudOverlays", true);
             builder.pop();
         }
     }

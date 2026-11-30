@@ -14,6 +14,11 @@ import com.synota.core.progression.BiomeTierResolver;
 import com.synota.core.progression.ConvergenceRitualHandler;
 import com.synota.core.progression.FrontierTier;
 import com.synota.core.progression.ProgressionSyncHandler;
+import com.synota.core.skills.PlayerSkillData;
+import com.synota.core.skills.SkillCategory;
+import com.synota.core.skills.SkillCombatHandler;
+import com.synota.core.skills.SkillPerk;
+import com.synota.core.skills.SkillRegistry;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
@@ -42,6 +47,8 @@ public final class SynotaCommands {
             (ctx, builder) -> SharedSuggestionProvider.suggest(List.of("info", "unlock", "locked", "death"), builder);
     private static final SuggestionProvider<CommandSourceStack> PREVIEW_MODE_SUGGESTIONS =
             (ctx, builder) -> SharedSuggestionProvider.suggest(List.of("all", "biome", "milestone", "boss", "danger", "toast", "locked", "death", "convergence"), builder);
+    private static final SuggestionProvider<CommandSourceStack> SKILL_CAT_SUGGESTIONS =
+            (ctx, builder) -> SharedSuggestionProvider.suggest(List.of("melee", "ranged", "magic", "armor", "held", "all"), builder);
 
     private SynotaCommands() {}
 
@@ -180,6 +187,57 @@ public final class SynotaCommands {
                                         .executes(ctx -> executeStatus(ctx.getSource(), EntityArgument.getPlayer(ctx, "player")))
                                 )
                         )
+                        // /synota skills <status|levelup|addxp|respec|reset> — Roguelike Combat Mastery controls & Tome hooks
+                        .then(Commands.literal("skills")
+                                .then(Commands.literal("status")
+                                        .executes(ctx -> executeSkillStatus(ctx.getSource(), ctx.getSource().getPlayerOrException()))
+                                        .then(Commands.argument("player", EntityArgument.player())
+                                                .executes(ctx -> executeSkillStatus(ctx.getSource(), EntityArgument.getPlayer(ctx, "player")))
+                                        )
+                                )
+                                .then(Commands.literal("levelup")
+                                        .then(Commands.argument("players", EntityArgument.players())
+                                                .then(Commands.argument("category", StringArgumentType.word())
+                                                        .suggests(SKILL_CAT_SUGGESTIONS)
+                                                        .executes(ctx -> executeSkillLevelUp(ctx.getSource(), EntityArgument.getPlayers(ctx, "players"), StringArgumentType.getString(ctx, "category"), 1))
+                                                        .then(Commands.argument("levels", IntegerArgumentType.integer(1, 50))
+                                                                .executes(ctx -> executeSkillLevelUp(ctx.getSource(), EntityArgument.getPlayers(ctx, "players"), StringArgumentType.getString(ctx, "category"), IntegerArgumentType.getInteger(ctx, "levels")))
+                                                        )
+                                                )
+                                        )
+                                )
+                                .then(Commands.literal("addxp")
+                                        .then(Commands.argument("players", EntityArgument.players())
+                                                .then(Commands.argument("category", StringArgumentType.word())
+                                                        .suggests(SKILL_CAT_SUGGESTIONS)
+                                                        .then(Commands.argument("amount", IntegerArgumentType.integer(1, 100000))
+                                                                .executes(ctx -> executeSkillAddXp(ctx.getSource(), EntityArgument.getPlayers(ctx, "players"), StringArgumentType.getString(ctx, "category"), IntegerArgumentType.getInteger(ctx, "amount")))
+                                                        )
+                                                )
+                                        )
+                                )
+                                .then(Commands.literal("respec")
+                                        .then(Commands.argument("players", EntityArgument.players())
+                                                .executes(ctx -> executeSkillRespec(ctx.getSource(), EntityArgument.getPlayers(ctx, "players"), "all"))
+                                                .then(Commands.argument("category", StringArgumentType.word())
+                                                        .suggests(SKILL_CAT_SUGGESTIONS)
+                                                        .executes(ctx -> executeSkillRespec(ctx.getSource(), EntityArgument.getPlayers(ctx, "players"), StringArgumentType.getString(ctx, "category")))
+                                                )
+                                        )
+                                )
+                                .then(Commands.literal("reset")
+                                        .then(Commands.argument("players", EntityArgument.players())
+                                                .executes(ctx -> {
+                                                    Collection<ServerPlayer> players = EntityArgument.getPlayers(ctx, "players");
+                                                    for (ServerPlayer sp : players) {
+                                                        SkillCombatHandler.resetPlayerAll(sp);
+                                                    }
+                                                    ctx.getSource().sendSuccess(() -> Component.literal("Reset all Roguelike Combat Mastery levels & perks for " + players.size() + " player(s)."), false);
+                                                    return players.size();
+                                                })
+                                        )
+                                )
+                        )
                         // /synota resync [players] — push fresh server progression & biome overrides to clients
                         .then(Commands.literal("resync")
                                 .executes(ctx -> {
@@ -192,6 +250,7 @@ public final class SynotaCommands {
                                             Collection<ServerPlayer> players = EntityArgument.getPlayers(ctx, "players");
                                             for (ServerPlayer sp : players) {
                                                 ProgressionSyncHandler.syncToClient(sp);
+                                                SkillCombatHandler.syncPlayerNow(sp);
                                             }
                                             ctx.getSource().sendSuccess(() -> Component.literal("Resynced Synota Core state to " + players.size() + " player(s)."), false);
                                             return players.size();
@@ -330,5 +389,78 @@ public final class SynotaCommands {
             return new String[]{raw.trim(), ""};
         }
         return new String[]{raw.substring(0, sep).trim(), raw.substring(sep + 1).trim()};
+    }
+
+    private static int executeSkillStatus(CommandSourceStack source, ServerPlayer target) {
+        PlayerSkillData data = PlayerSkillData.load(target);
+        int partyTier = ProgressionSyncHandler.getPartyTier(target);
+        int cap = PlayerSkillData.getTierCap(partyTier);
+        StringBuilder sb = new StringBuilder();
+        sb.append("§6[Roguelike Combat Mastery — ").append(target.getScoreboardName())
+                .append(" · Tier Cap Lv.").append(cap).append("]\n");
+        for (SkillCategory c : SkillCategory.values()) {
+            int lv = data.getLevel(c);
+            int xp = data.getXp(c);
+            int req = PlayerSkillData.xpRequiredForNextLevel(lv);
+            sb.append("§e").append(c.displayName).append(": §fLv.").append(lv).append("/").append(cap)
+                    .append(" §7(").append(xp).append("/").append(req).append(" XP)  ");
+        }
+        sb.append("\n§ePending Drafts: §f").append(data.getPendingDrafts().size())
+                .append(" §8| §ePerks: §f").append(data.getPerkRanksView().size());
+        SkillPerk s0 = SkillRegistry.get(data.getEquippedActive(0));
+        SkillPerk s1 = SkillRegistry.get(data.getEquippedActive(1));
+        sb.append(" §8| §eActives: §f[1] ").append(s0 != null ? s0.name : "Empty")
+                .append(", [2] ").append(s1 != null ? s1.name : "Empty");
+        source.sendSuccess(() -> Component.literal(sb.toString()), false);
+        return 1;
+    }
+
+    private static int executeSkillLevelUp(CommandSourceStack source, Collection<ServerPlayer> players, String rawCat, int count) {
+        String key = rawCat.trim().toLowerCase(Locale.ROOT);
+        int totalGained = 0;
+        for (ServerPlayer sp : players) {
+            if ("all".equals(key)) {
+                for (SkillCategory c : SkillCategory.values()) {
+                    totalGained += SkillCombatHandler.grantLevels(sp, c, count, false);
+                }
+            } else {
+                SkillCategory c = "held".equals(key) ? SkillCombatHandler.inferHeldCategory(sp) : SkillCategory.byId(key);
+                totalGained += SkillCombatHandler.grantLevels(sp, c, count, false);
+            }
+        }
+        final int gainedFinal = totalGained;
+        source.sendSuccess(() -> Component.literal("Granted " + gainedFinal + " combat level(s) across " + players.size() + " player(s)."), false);
+        return gainedFinal;
+    }
+
+    private static int executeSkillAddXp(CommandSourceStack source, Collection<ServerPlayer> players, String rawCat, int amount) {
+        String key = rawCat.trim().toLowerCase(Locale.ROOT);
+        int count = 0;
+        for (ServerPlayer sp : players) {
+            if ("all".equals(key)) {
+                for (SkillCategory c : SkillCategory.values()) {
+                    SkillCombatHandler.grantCategoryXp(sp, c, amount, false);
+                }
+            } else {
+                SkillCategory c = "held".equals(key) ? SkillCombatHandler.inferHeldCategory(sp) : SkillCategory.byId(key);
+                SkillCombatHandler.grantCategoryXp(sp, c, amount, false);
+            }
+            count++;
+        }
+        final int countFinal = count;
+        source.sendSuccess(() -> Component.literal("Granted " + amount + " " + key + " XP to " + countFinal + " player(s)."), false);
+        return countFinal;
+    }
+
+    private static int executeSkillRespec(CommandSourceStack source, Collection<ServerPlayer> players, String rawCat) {
+        String key = rawCat.trim().toLowerCase(Locale.ROOT);
+        SkillCategory single = "all".equals(key) ? null : SkillCategory.byId(key);
+        int totalDrafts = 0;
+        for (ServerPlayer sp : players) {
+            totalDrafts += SkillCombatHandler.respecPlayer(sp, single);
+        }
+        final int draftsFinal = totalDrafts;
+        source.sendSuccess(() -> Component.literal("Respecced Roguelike Combat Mastery (" + draftsFinal + " draft(s) re-queued)."), false);
+        return players.size();
     }
 }

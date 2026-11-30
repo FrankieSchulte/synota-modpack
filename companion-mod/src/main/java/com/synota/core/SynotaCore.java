@@ -11,6 +11,8 @@ import com.synota.core.progression.ConvergenceRitualHandler;
 import com.synota.core.progression.LockedContentHandler;
 import com.synota.core.progression.ProgressionSyncHandler;
 import com.synota.core.progression.StructureDiscoveryHandler;
+import com.synota.core.skills.SkillCombatHandler;
+import com.synota.core.skills.SkillModCompatBridge;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -44,13 +46,17 @@ public final class SynotaCore {
         MinecraftForge.EVENT_BUS.register(new CoopDownedAlertHandler());
         MinecraftForge.EVENT_BUS.register(new StructureDiscoveryHandler());
         MinecraftForge.EVENT_BUS.register(new ConvergenceRitualHandler());
+        MinecraftForge.EVENT_BUS.register(new SkillCombatHandler());
         MinecraftForge.EVENT_BUS.addListener(this::onRegisterCommands);
 
-        LOGGER.info("Initialized {} — Frontier Guild HUD, Terraria Coins/Wallet Condenser, Biome/Structure Banners, Co-op Alerts & Selective Death Stakes ready.", MOD_ID);
+        LOGGER.info("Initialized {} — Frontier Guild HUD, Roguelike Combat Mastery, Terraria Coins/Wallet Condenser, Biome/Structure Banners, Co-op Alerts & Selective Death Stakes ready.", MOD_ID);
     }
 
     private void onCommonSetup(final FMLCommonSetupEvent event) {
-        event.enqueueWork(SynotaNetwork::register);
+        event.enqueueWork(() -> {
+            SynotaNetwork.register();
+            SkillModCompatBridge.registerDynamicListeners();
+        });
     }
 
     private void onConfigReload(final ModConfigEvent.Reloading event) {

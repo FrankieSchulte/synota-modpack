@@ -29,12 +29,14 @@ public final class ProgressionSyncHandler {
         root.putInt(KEY_TECH, clamp(techTier, 0, 4));
         root.putInt(KEY_MAGIC, clamp(magicTier, 0, 4));
         syncToClient(player);
+        com.synota.core.skills.SkillCombatHandler.syncPlayerNow(player);
     }
 
     public static void setPartyTier(ServerPlayer player, int partyTier) {
         CompoundTag root = getOrCreateTag(player);
         root.putInt(KEY_PARTY, Math.max(root.getInt(KEY_PARTY), clamp(partyTier, 0, 5)));
         syncToClient(player);
+        com.synota.core.skills.SkillCombatHandler.syncPlayerNow(player);
     }
 
     public static void setTechTier(ServerPlayer player, int techTier) {

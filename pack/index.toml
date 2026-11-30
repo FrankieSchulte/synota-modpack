@@ -62,7 +62,7 @@ hash = "379e72e6179d01fcd329ff721c158becfe25eaca095c3dac5262b443248c4c0e"
 
 [[files]]
 file = "config/aether-client.toml"
-hash = "e6db94c5927a3fd9d46ac3e9c2bfcaf69863964aeb727699fee6589f4d80f8bb"
+hash = "38acc67e208bda1de4261c7d5b28cdd396f3128bd2d53997be67c28c69a570c6"
 
 [[files]]
 file = "config/aether-common.toml"
@@ -74,7 +74,7 @@ hash = "dd13074e121e6b8dcd06117424a6023ee167a36fcb2710f2917295210e669bbf"
 
 [[files]]
 file = "config/ambientfog/biome_fog.json"
-hash = "8ef9002d34a4a8798caaf525654a6856a51ee1e2c9be40b5c45886d3957092ce"
+hash = "3b4ea14a935dc0960a869ca3f19d5ad4aa6ee995263d17b2f45e6d454c4acd7c"
 
 [[files]]
 file = "config/ambientfog/presets/Synota Frontier.json"
@@ -85,12 +85,8 @@ file = "config/ars_nouveau-common.toml"
 hash = "16ca8cabf6dea3387581879a2930c5ff2f4925142ab230c2c2c85d6aceb50c52"
 
 [[files]]
-file = "config/artifacts/client.json5"
-hash = "dfae4a12bf924a5e12380032ff257ec535c6b003fef539a3893adb05c0a69c56"
-
-[[files]]
 file = "config/artifacts/common.json5"
-hash = "6ac18c62c523f944b15a9e3f86191e04b3ebae309d43de53fe1ce13eaac28482"
+hash = "110a502ec69c98e6e4af88d6cc84a555a2d379aa1e6d1ee6f373790dfe24825e"
 
 [[files]]
 file = "config/badoptimizations.txt"
@@ -106,11 +102,11 @@ hash = "a2464fdfd5171fb5648a86688d2372b07c0e0f3daad93ede2cd74880073af395"
 
 [[files]]
 file = "config/cumulus_menus-client.toml"
-hash = "ed577a5f879d797bac579fc0a558ba985b465bb492dab9411ead2939fe51ca73"
+hash = "675ac82d89be709331639efcc0d4f5f99d5714a35491a9b22919f70c111a5de0"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "8e32239c7df41a034d65b5004f80bffbc6b6695c5b7ce5089de4030fa6a0f0a1"
+hash = "e70ac69b405f28e6db4b32f66ce8470a3afd2d9e1ef8261e513dd472c14cf7c1"
 
 [[files]]
 file = "config/domestication-innovation.toml"
@@ -226,7 +222,7 @@ hash = "c393bce6e4524688e6197b0da886964e5f8313741b43417180dccc312fa72943"
 
 [[files]]
 file = "config/handson_delight.properties"
-hash = "d88f58347df7779cbe9fc00d458c92ad6fae98acd65be396365624a68b760c51"
+hash = "7c25b25056d23128ccafff6b4b4c263093e2d7f8009656fa9bed1b72211ef9ac"
 
 [[files]]
 file = "config/hostilenetworks.cfg"
@@ -238,11 +234,11 @@ hash = "f2b7f219198f0a911d04b09f545f2c1256e8d114951443924878dc10963e16aa"
 
 [[files]]
 file = "config/lightmanscurrency-client.txt"
-hash = "5d305b2e2698acf9e3a0f73f22cf27baac6bd8e6cb25d7d3e31915e65cd6e79e"
+hash = "76c293736ad80efd039d15de9db31c678c35092ccc6df949ce8fd9698a7f1a5b"
 
 [[files]]
 file = "config/lightmanscurrency-common.txt"
-hash = "80ab31f3d813cbbe1652cde04dc9d901197106b8e53de2bc57cb241593f690a0"
+hash = "f48db0e5ea940fa28b5cdbe0e804f8a3d09df30da6180f40ebf95bb57fe5480d"
 
 [[files]]
 file = "config/lightmanscurrency-server.txt"
@@ -262,27 +258,7 @@ hash = "4a5c6ebcee81070c2e8794ce20416b11c8543c3c764bbefeb60030f7b14285bf"
 
 [[files]]
 file = "config/oculus.properties"
-hash = "c229a124020ce79f34163b81b999f3371e7a01e25a592355c1db644ded71c0b8"
-
-[[files]]
-file = "config/puffish_skills/categories/combat/category.json"
-hash = "4f2309f0baf672b6414340a45e2ee1e5be11decf08db549cd88ff908f8fed59f"
-
-[[files]]
-file = "config/puffish_skills/categories/combat/connections.json"
-hash = "df7d122aa78ea075042ee499837dd7c572afe6d1e0e828db81124e8148b57795"
-
-[[files]]
-file = "config/puffish_skills/categories/combat/definitions.json"
-hash = "dafb2d67e23d47352ce5f83c4a8585dd49890b795884a4805f93f5853dfb21ea"
-
-[[files]]
-file = "config/puffish_skills/categories/combat/experience.json"
-hash = "445595e040e0364d558b08ff4f66fe4f7b84530b9303a5cd1bcec5dd413bbca8"
-
-[[files]]
-file = "config/puffish_skills/categories/combat/skills.json"
-hash = "146623bb8f48b5e64b82d8831ff900b846e20160d8bd3053adbbde56aeb8741f"
+hash = "ec0d40a3b8d9def5ea74200ac456287eeecd9d0db43b142278e2f55aaf65e247"
 
 [[files]]
 file = "config/puffish_skills/categories/exploration/category.json"
@@ -354,7 +330,7 @@ hash = "20d67bfad02733825b7b0655d2fbc341921e897f67c749f582fc9c21c047caf6"
 
 [[files]]
 file = "config/sereneseasons/seasons.toml"
-hash = "a297fd2363c1f5864fafcc44f1099d5c088808187f61cd2b18103796b69daef5"
+hash = "f4489f4324d37f18aad502b1c7d23e01217d95cdf43c4f121e74ebaa8032625b"
 
 [[files]]
 file = "config/servercore/config.yml"
@@ -363,18 +339,6 @@ hash = "3819562b63bc7740de21f89e9a5dcd817f2e8900bf706f3fbf29a4c3a8b4f2f5"
 [[files]]
 file = "config/servercore/optimizations.yml"
 hash = "a30cd9e19a0898f36469b573d68d388b57abbca8cab6b7bb10c630de326ffd57"
-
-[[files]]
-file = "config/sound_physics_remastered/occlusion.properties"
-hash = "cb08fad009eefaaf888bb4324c351ac426a49fb0db7cb75c4fddbcdcf8d8f414"
-
-[[files]]
-file = "config/sound_physics_remastered/reflectivity.properties"
-hash = "bc029afc200ba2fba522a27245d65c8e5db0f20cd0eddd5873a316054d962923"
-
-[[files]]
-file = "config/sound_physics_remastered/sound_rates.properties"
-hash = "ae62e2b8e0f9bd8f0483a4428c1f120fe2ca867609b95bbab471505fe3ec28b1"
 
 [[files]]
 file = "config/sound_physics_remastered/soundphysics.properties"
@@ -415,10 +379,6 @@ hash = "7cf44bc2b79d6798ac1b0bca7dc52ab570a14ade2c11eccf4e1272ce6e081001"
 [[files]]
 file = "defaultconfigs/ftbquests/client-config.snbt"
 hash = "9e81651d680291e2c8ab65f4a1168a9f8ccb974d688cf8203d9abf843c8bd346"
-
-[[files]]
-file = "defaultconfigs/ftbxmodcompat/ftbxmodcompat.snbt"
-hash = "a16630bdc2fbecab73b939d2adb903481b3c1f84bf1bd02cc2bed1d1189f9770"
 
 [[files]]
 file = "defaultconfigs/occultism-server.toml"
@@ -2038,7 +1998,7 @@ hash = "a70a413841d0ee43319add966ed56b78df680585f9bca0431c4cc64345546126"
 
 [[files]]
 file = "kubejs/server_scripts/01_welcome_and_stages.js"
-hash = "1da35b0ce2056c125b86d47615e7b29d927c6814c74b8eb60520b9b79f544815"
+hash = "3e47bfdf828794a3e221d226b06a69ceb14e41b4d12c8ba696c852853d0478a1"
 
 [[files]]
 file = "kubejs/server_scripts/02_astages_gating.js"
@@ -3016,7 +2976,7 @@ metafile = true
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "cf0499d31ee8c173adc571911f6cbde348ce091132e1ff5ad4c81bd7a269f97c"
+hash = "7724fae22c4ead04f093cb31fa92eee9597e21e5bbe1943e292af56c367f2577"
 
 [[files]]
 file = "mods/synota_oracle-1.0.0.jar"

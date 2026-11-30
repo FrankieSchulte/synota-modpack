@@ -11,7 +11,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 import java.util.Optional;
 
 public final class SynotaNetwork {
-    private static final String PROTOCOL_VERSION = "3";
+    private static final String PROTOCOL_VERSION = "4";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             ResourceLocation.fromNamespaceAndPath(SynotaCore.MOD_ID, "main"),
             () -> PROTOCOL_VERSION,
@@ -70,6 +70,38 @@ public final class SynotaNetwork {
                 WalletActionPacket::encode,
                 WalletActionPacket::decode,
                 WalletActionPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_SERVER)
+        );
+        CHANNEL.registerMessage(
+                nextId++,
+                SyncSkillStatePacket.class,
+                SyncSkillStatePacket::encode,
+                SyncSkillStatePacket::decode,
+                SyncSkillStatePacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT)
+        );
+        CHANNEL.registerMessage(
+                nextId++,
+                PickSkillOfferPacket.class,
+                PickSkillOfferPacket::encode,
+                PickSkillOfferPacket::decode,
+                PickSkillOfferPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_SERVER)
+        );
+        CHANNEL.registerMessage(
+                nextId++,
+                EquipActiveSkillPacket.class,
+                EquipActiveSkillPacket::encode,
+                EquipActiveSkillPacket::decode,
+                EquipActiveSkillPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_SERVER)
+        );
+        CHANNEL.registerMessage(
+                nextId++,
+                TriggerActiveSkillPacket.class,
+                TriggerActiveSkillPacket::encode,
+                TriggerActiveSkillPacket::decode,
+                TriggerActiveSkillPacket::handle,
                 Optional.of(NetworkDirection.PLAY_TO_SERVER)
         );
     }

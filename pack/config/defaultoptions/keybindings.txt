@@ -2,8 +2,12 @@
 # Applied automatically to fresh CurseForge profiles via Default Options,
 # and syncable into existing local instances via `./scripts/sync.sh --apply-keybinds`.
 
-# Progression, Quests & Skill Tree
-key_key.puffish_skills.open:key.keyboard.k
+# Progression, Quests & Skill Trees (K = Roguelike Combat Mastery, Z/C = Active Ability Slots, P = Life Skills)
+key_key.synota_core.open_skills:key.keyboard.k
+key_key.synota_core.active_skill_1:key.keyboard.z
+key_key.synota_core.active_skill_2:key.keyboard.c
+key_key.puffish_skills.open:key.keyboard.p
+key_key.socialInteractions:key.keyboard.unknown
 key_key.ftbquests.quests:key.keyboard.n
 key_key.dungeonconfig.open:key.keyboard.unknown
 
@@ -51,12 +55,12 @@ key_key.irons_spellbooks.spellbook_cast:key.keyboard.v
 key_key.irons_spellbooks.spell_wheel:key.keyboard.x
 key_key.irons_spellbooks.spell_bar_modifier:key.keyboard.right.alt
 
-# Ars Nouveau
-key_key.ars_nouveau.open_book:key.keyboard.c
+# Ars Nouveau (Moved Open Book to Y so C is free for Combat Active Ability Slot 2)
+key_key.ars_nouveau.open_book:key.keyboard.y
 key_key.ars_nouveau.selection_hud:key.keyboard.h
 key_key.ars_nouveau.previous_slot:key.keyboard.comma
 key_key.ars_nouveau.next_slot:key.keyboard.period
-key_key.ars_nouveau.head_curio_hotkey:key.keyboard.y
+key_key.ars_nouveau.head_curio_hotkey:key.keyboard.unknown
 
 # Curios, Relics & Sophisticated Backpacks / Storage (Owns '[' & ']' GUI transfers cleanly)
 key_key.curios.open.desc:key.keyboard.i
@@ -77,8 +81,8 @@ key_key.lightmanscurrency.open_wallet:key.keyboard.apostrophe
 key_key.lightmanscurrency.portable_atm:key.keyboard.semicolon
 key_key.lightmanscurrency.portable_terminal:key.keyboard.backslash
 
-# Tinkers' Construct, CoFH Core & Corpse
-key_key.tconstruct.helmet_interact:key.keyboard.z
+# Tinkers' Construct, CoFH Core & Corpse (Freed Z for Combat Active Ability Slot 1)
+key_key.tconstruct.helmet_interact:key.keyboard.unknown
 key_key.tconstruct.leggings_interact:key.keyboard.unknown
 key_key.cofh.mode_change_increment:key.keyboard.home
 key_key.cofh.mode_change_decrement:key.keyboard.end
