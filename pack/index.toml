@@ -69,6 +69,10 @@ file = "config/aether-common.toml"
 hash = "890402afba6d1316b9d17f8b54b47276b8ebaea4c0f67123cc76b47317376dd6"
 
 [[files]]
+file = "config/alltheleaks.json"
+hash = "0b242c1726521219603e4ada401945f887ed32bc566f8e29c1fd2bd5fc4ec0fa"
+
+[[files]]
 file = "config/almostunified/unify.json"
 hash = "dd13074e121e6b8dcd06117424a6023ee167a36fcb2710f2917295210e669bbf"
 
@@ -134,7 +138,7 @@ hash = "755253a43d966b49323ed536a09f1519d244da91a97424532f2af4a7a4cbb009"
 
 [[files]]
 file = "config/entityculling.json"
-hash = "43d03d38207fc95f210dc3e004a908198843687d831db2c86f18fd4122a8a97a"
+hash = "eb6d318fb886fb451bcdcb416894afda629dfae71b20456f38d61763bfd17e70"
 
 [[files]]
 file = "config/epicfight-client.toml"
@@ -346,7 +350,7 @@ hash = "f4489f4324d37f18aad502b1c7d23e01217d95cdf43c4f121e74ebaa8032625b"
 
 [[files]]
 file = "config/servercore/config.yml"
-hash = "fe271f4f946ef72cb91de7c11b95143d250301822fc7d77fc7c9e79240617ea0"
+hash = "9418a9f95116504d8266cc39405150eef5c28c650d1cef74a446c48a272a36a4"
 
 [[files]]
 file = "config/servercore/optimizations.yml"
@@ -358,7 +362,7 @@ hash = "6019d3906f3ca46f5d05b258761bdd36955154ef58a4c9358e275b0d6cf5f4a5"
 
 [[files]]
 file = "config/streamsreflowing-client.properties"
-hash = "47f44426624813a62362b1e78dcc0f0cd27ddb413ff8a2873a064bbbbd485bfb"
+hash = "8f9b6cbc6208705d832e996d86c9b691c5a2f1357d686fa88fa15204e711ab6c"
 
 [[files]]
 file = "config/streamsreflowing.properties"
@@ -374,7 +378,7 @@ hash = "f83dc8e62f9d22fd0960671c680e360f71f47a0fd94e1c42b7ee625eb6e9c429"
 
 [[files]]
 file = "config/weatherglass.properties"
-hash = "88f2aedb3f1388ba9d3dc1d33918d44f58cb381ff716fcd8d105ed5013668ea0"
+hash = "094a8ebe7f7a081e8d446808fc2bdcba9e4af0caeb02fadb27d30203752c5c27"
 
 [[files]]
 file = "defaultconfigs/aether-server.toml"
@@ -766,7 +770,7 @@ hash = "9623a7da05b19645a55f092da8376118983112a3c39c62874bc9558620fdbeed"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_decrees/bountiful/frontier_convergence.json"
-hash = "ff12358de0dc537a5b64008a1cb9eff9d3375d2d69e5fe014e3e35c522232b32"
+hash = "833e3f5d661ebd68cfb5e9b0abc18dbd1eb87445dc02a2174ebc0bc86544eaf9"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_decrees/bountiful/frontier_guild.json"
@@ -774,15 +778,15 @@ hash = "ee836c4c3a3d5394f566ca2be6fbc396fd00e5fbb859bc2837370c458ce8b33b"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_decrees/bountiful/frontier_scorched_depths.json"
-hash = "c2e8f38819a088cb203581b4aebd227679ab04392cfa4d9176df7ef330fee0d1"
+hash = "b1bae73e748838577b56341196797e734de66c3ff0a9156cfd916d89697a266a"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_decrees/bountiful/frontier_sky_and_steel.json"
-hash = "825cb07ad464f03216daa394b20a99e612540aa3994bbd69847e15221f314931"
+hash = "196c7010ff4145cd4bd305b2054f97e5d160823edeaf4d065ffbab04183a88cd"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_decrees/bountiful/frontier_void_mastery.json"
-hash = "bcc71e44498abb84334e521f8dc87845c0f9984ed0582d011cf3ab99cf50012d"
+hash = "23dd9a76905ea9dfd448fa7726fc901b6fda9f77d629eed001577fa3c23c0586"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_pools/bountiful/_all_objs.json"
@@ -790,7 +794,7 @@ hash = "7e9b9c32dcfb2e5de76b544f09cb60a237fb6d201b5242a6ed6c003be8208e2b"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_pools/bountiful/_all_rews.json"
-hash = "55673e4b171432080b0990f6255330dc263990daf93711da5e506023d076ea06"
+hash = "72f4493ee8f5c0bf503b33a692bb14959b7016d904b99545febdf37ca880e835"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_pools/bountiful/frontier_guild_objs.json"
@@ -802,27 +806,27 @@ hash = "0560d1bd1f3c45353a22917f83cd03b297c657e4ed38da523634db2c66c0192b"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_pools/bountiful/synota_t2_objs.json"
-hash = "812b8ffd61dded44931595a7041c88d3119fe0148c362e324732fdd6be3a3f19"
+hash = "20abb928d92c956501caa24de3c47278ac4daaa14610aa1b9eb8e405bddbe8d8"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_pools/bountiful/synota_t2_rews.json"
-hash = "28c5ca8ddd40a543d52c5f0c3b64b6545fd68f617f3fcac8a977c42760672356"
+hash = "b7cc696e76752f62f280f1bdd043aa019fc4e43e20a61736dc974d2db4544763"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_pools/bountiful/synota_t3_objs.json"
-hash = "5c038e6e0ffe71060648acc4782716289cb722244aabaa247c155c393505793f"
+hash = "5dd64fb0479864ccaca1abb0370c7a862a6f0983f33821c36b09069eddcb28cd"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_pools/bountiful/synota_t3_rews.json"
-hash = "226563580345a3cdcd5fc0862308f0b18d7bc2cdb8092c47c4c01e161cc1d1c6"
+hash = "6fe5880bf3f13f72032da856b7f1a0a60e0f20396f7d8b8076352625da00a48c"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_pools/bountiful/synota_t4_objs.json"
-hash = "3b06e5f170b7a7ee72eb3c21f2da4bd586ddf5bc25f9c047e204269de06f04a9"
+hash = "283eaed6c6ec44f80b5704eb7bccfeaf421a3bbda68ba8d5c0b2b21e6aed4de2"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_pools/bountiful/synota_t4_rews.json"
-hash = "b5a07a5c00c0966340301f17e9634f7db7edf19a593ba22b15b08c600d36e7f7"
+hash = "12f30454eabea22a3f3b4bd44f83359d1eeebc5d7f54cfc4290770f322631466"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_pools/bountiful/synota_t5_objs.json"
@@ -955,6 +959,94 @@ hash = "a75d5d611e58e3c80bbf0244f82a8a8351c4e8c4aa0f3a1c56da5343aa6d5ae5"
 [[files]]
 file = "kubejs/data/minecraft/epicfight_mobpatch/creeper.json"
 hash = "d2753cb830c8b5a8bd4e8651c07c1153ab864ca28e4c13675e176ace12a71af5"
+
+[[files]]
+file = "kubejs/data/minecraft/worldgen/biome/birch_forest.json"
+hash = "1314968371d158193807451a5cdac6876de8cc04ff59eb1996829ad3663fbde3"
+
+[[files]]
+file = "kubejs/data/minecraft/worldgen/biome/cherry_grove.json"
+hash = "efbb466c42eb30c3fa20f6139bc9f4895d0c4a7fd88af8ea8aa87c80b13d6e54"
+
+[[files]]
+file = "kubejs/data/minecraft/worldgen/biome/dark_forest.json"
+hash = "630ae3ce38fbda9af539d1807f84b9ec891d00317a9a9be3af24e5a86bcb8b1a"
+
+[[files]]
+file = "kubejs/data/minecraft/worldgen/biome/desert.json"
+hash = "df3f44524318a2285bb0d61ad6fb5cec2729b4bd29a3d8acb56a2ce891238d67"
+
+[[files]]
+file = "kubejs/data/minecraft/worldgen/biome/flower_forest.json"
+hash = "81b0406f8f2482d56cf2c065b584eef30181c746473507d900ac1ddbbb8f0e2c"
+
+[[files]]
+file = "kubejs/data/minecraft/worldgen/biome/forest.json"
+hash = "9dce1ef3b1893020be9f053c49849b93758686a2452aa5c73473b53bf9675977"
+
+[[files]]
+file = "kubejs/data/minecraft/worldgen/biome/grove.json"
+hash = "29935701cd18ebd1242018dfd8d80c232882c254e1ac090c124164b9bafcd526"
+
+[[files]]
+file = "kubejs/data/minecraft/worldgen/biome/jungle.json"
+hash = "29dc53b3c0f48ddb9e04abe284ac898e3d1b555ddd15cb1c31acbd8ceb6b7635"
+
+[[files]]
+file = "kubejs/data/minecraft/worldgen/biome/meadow.json"
+hash = "771fb7f60c7917c450c1293cb34668cfdb47f91a4bc302602c375b3de651b868"
+
+[[files]]
+file = "kubejs/data/minecraft/worldgen/biome/old_growth_birch_forest.json"
+hash = "adbb146bc9ef1a0bab09825b3924db525bccca67ae098ccec50ff919aaa2e599"
+
+[[files]]
+file = "kubejs/data/minecraft/worldgen/biome/old_growth_pine_taiga.json"
+hash = "206baa440dd1642d5eb38e8fb46053b8a3424e5058033c66ef765def38f9ac2a"
+
+[[files]]
+file = "kubejs/data/minecraft/worldgen/biome/old_growth_spruce_taiga.json"
+hash = "a2af80e07e100c85ca2427846456eb2d3dae493e855f5b485bc177ec9dbc4a06"
+
+[[files]]
+file = "kubejs/data/minecraft/worldgen/biome/plains.json"
+hash = "71c57cdafd329e7e9fbece20c6b4c2a4a1dafb301c2c41de733e8841d30b89ec"
+
+[[files]]
+file = "kubejs/data/minecraft/worldgen/biome/savanna.json"
+hash = "740e43208477842fc8e1b64969b7105480674824338a6a465f664f03a1e4c4d5"
+
+[[files]]
+file = "kubejs/data/minecraft/worldgen/biome/savanna_plateau.json"
+hash = "3f53255f402501fa27cc06da03d3f3c4383a84a1c79d96767c71050aac916554"
+
+[[files]]
+file = "kubejs/data/minecraft/worldgen/biome/snowy_plains.json"
+hash = "4d329953a8145ea32eebf7e5f38d8c6aaae90450c2967c15890959497a0823fc"
+
+[[files]]
+file = "kubejs/data/minecraft/worldgen/biome/snowy_taiga.json"
+hash = "d3d0215a38dcc91330fdb256f331d7539a830c72338f6aef7d2836ee7b33d946"
+
+[[files]]
+file = "kubejs/data/minecraft/worldgen/biome/stony_shore.json"
+hash = "1a5f9adba2f6e12ae36bedccacdbf1aa6a7c414fca321f6a5d5edb69ab08a116"
+
+[[files]]
+file = "kubejs/data/minecraft/worldgen/biome/sunflower_plains.json"
+hash = "8d9ea7d2d99537dbfcbd7144935916b0c04ec0614722cbb7ee458a336c4f4707"
+
+[[files]]
+file = "kubejs/data/minecraft/worldgen/biome/swamp.json"
+hash = "6078bdd58440e243d480db3a3702c7fafbfc53b5606d33b1e3a4d7f1dc6f714a"
+
+[[files]]
+file = "kubejs/data/minecraft/worldgen/biome/taiga.json"
+hash = "5543adb0e9faaf26f589e57faa144da06a9a83d8098cf21ad6b07d7a0a88a125"
+
+[[files]]
+file = "kubejs/data/minecraft/worldgen/biome/wooded_badlands.json"
+hash = "5a6eaff5f3360092028100940d762f948e5a843b0b7f2d8208d8c7fa65200d98"
 
 [[files]]
 file = "kubejs/data/naturalist/tags/worldgen/biome/has_desert_scorpion.json"
@@ -1270,11 +1362,11 @@ hash = "bb7ea7125a42aa8751b7c4b475d35692bf1e94a9a4b947e4e5a46ee360b42639"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/synota_tech_copper_gear.json"
-hash = "2a434f035b04efa6f1da2a3d8bebea8969d5e93f790008d918f051f1bfd78905"
+hash = "84e2bd90896b81adad7bda48f785abd31ef9078d1663470f47943c611f806cf9"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/synota_tech_iron_gear.json"
-hash = "5486af2f1433489bf91927c42f368927ef0284132b1208460db0d6810aa48fbd"
+hash = "6d65c905806daa96909a9fa8e9b6c936ceae10bebb2e11a0e4e34ff315af703a"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/synota_tech_lead.json"
@@ -1294,27 +1386,27 @@ hash = "992328e84ca8632037e4c988cf89d31a23750394538a9a1e0ed3eb6126a4f370"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier1_hexerei_dried_belladonna.json"
-hash = "b9808f03f79326470093d54c397daeb1aaaf7e97f43ed5e4797f88abab8f76dc"
+hash = "f40a269731c20832d7ae3895203081c430857ab7bc7b0e9addcd43a74b25205a"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier1_hexerei_dried_mandrake.json"
-hash = "445e4294cbe3c5d590f78722903100e218994a34f5a5285d7645159c1620a46f"
+hash = "9373ca4aa46935f073c8d8c9d525e399f5c6ef8cef908f2879c5b9730a7ebba3"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier1_hexerei_dried_mugwort.json"
-hash = "a34b6984b150d800e5c83396b106d59d50d4c979fc87dd5f158120a93f289b0f"
+hash = "268c488c6db1420cf0919a5c317124a60996172d00cd7f3aaa9a09fb339ccea1"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier1_hexerei_dried_sage_bundle.json"
-hash = "1c064a4ff378685677156f8a6b5480811a678b600306b0e700d81510bae3b24f"
+hash = "b88c56b7fea1abb7e6985ed811f835110c4ef0f741e60332db011e1345259320"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier1_hexerei_dried_yellow_dock.json"
-hash = "6a52549e3d54680ba2701d6ba5145331482dbf1ee8db542ce270a94e8709dae7"
+hash = "afca3e37cb3d00f073df010b54e8548b842191f62cde216fdcfd4dfbc33d4483"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier2_aether_ambrosium.json"
-hash = "7b0ec92996f7d0a7f37eef53327504e8d9818c7740b310cb81d617cd9b29b778"
+hash = "03aa6617e1ff0640adf787ecc38ded06eb6ab74a184b21d072c88a26a0b7f01c"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier2_aether_gravitite.json"
@@ -1370,11 +1462,11 @@ hash = "f56ef5bccb0bbafc05595b02734d41f41eeac2b50d5836e0950b9f62da44a0ba"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier2_botania_mana_pearl.json"
-hash = "f910740146698fb171da6ad427d681292f61c87912748026c1c01896c79453a7"
+hash = "9efb576f4b0c82138d047309d74d892e66eed7ae96c25716db9ff6a3932103f5"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier2_botania_manasteel.json"
-hash = "0ab71bc12ba442a7592561656b047b6d731574df8f35998ed2e3c53dcbd1cef3"
+hash = "d5d85fdae5b89a4bd5fec2d70d990f92857c00a12fa6115fcf77287530dd254e"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier2_botania_terrasteel.json"
@@ -1382,7 +1474,7 @@ hash = "2796b437f67d2110a639e07bd6d09b8d95634f7ecb7e0d8402893255f43fcbe4"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier2_cured_rubber.json"
-hash = "dc73c76d011bfb0019a70416fe1bb49dd2c3becaa0325dd5c88d6eafbd3f73e7"
+hash = "43455a643c753a2897b9a33dd46702cd65f91e433a30bdad9a04aba71f037a3e"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier2_deep_aether_cooked_aerglow.json"
@@ -1402,7 +1494,7 @@ hash = "5575c4808e06a7d48b2af0f35d7c75ee145bb0efc009464a8553b082042b94b3"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier2_electrum_ingot.json"
-hash = "7bbbb3240dcf7f4954d62454e61ae7c34140e8b1a5f8dae579e272c4af41192b"
+hash = "41f2b0f7cf884784cbbdcca36bf6ae850f2247b5709846dc932b8db07c696da4"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier2_hexerei_infused_fabric.json"
@@ -1418,11 +1510,11 @@ hash = "2a6090e298cbbd347c06a450f0db33dcc64a8436f65648929ee7d26f6aa4bd52"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier2_invar_ingot.json"
-hash = "0eac64c9c6bf5ac756b55266f4e20a9f19aefe5923251dc039f315485e1492d1"
+hash = "eab8bca731dd7820ca94ed0ba9ddc3435915f0dbf36efe253a980a4ccffbe166"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier2_lumium_ingot.json"
-hash = "48f997afbc5f44c4e2d216daeab67726b71273cb855303f63fedc354d42bfce6"
+hash = "bb36b0facf16d144add39699a8e73017d15e7d298d188aac0ddd310797ddaa8c"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier2_nickel_ingot.json"
@@ -1434,7 +1526,7 @@ hash = "6c55815473017d5e4c43c1b3385ea533e482564f83590dedb039f720ca4afedd"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier2_signalum_ingot.json"
-hash = "1bb37bf5264abbb81dd691e95c8bd01a36af3bde57a6fc66a5f01a542e711b70"
+hash = "62dd5a36721198693abf5ddbcd3f20084bc6bbe9ddc6e4fbdcabfcc8cef2f8aa"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier2_skarrier_resisteel.json"
@@ -1470,15 +1562,15 @@ hash = "aa5600fe466b56faaf1e47d27a5a12fa3bb0e848cecd0a63e2bfc65b39441d5b"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_blaze_rod.json"
-hash = "3f77fa80b9d8474c14d7a7f2b4f8156ac336b99a28e2921a2e9a6a78278a8397"
+hash = "31ffbb8212d2c93ff9c0d379d2c86e4d43f02c55d42ed56114abece8872efc1f"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_bloodmagic_infused_slate.json"
-hash = "5dc5598f07265079010f6f0a79b924383624c51fef1bf393bbaa20c3302e9b5d"
+hash = "3e270c9f08cb476be2ad9438bab6ee86308dcd16ae9ff587973f7a08a2312f86"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_bloodmagic_reinforced_slate.json"
-hash = "f2be6cbb4f8db89f8087251d244e166fd58d4c3d209ba2cc8575baa31d7dd1e4"
+hash = "b49ba3917c11a7c1615658bccfd0fb9e5408f8216c6ef4f93521dabd65cd6ffa"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_boss_nether_lord_trophy.json"
@@ -1486,11 +1578,11 @@ hash = "618dd95324f1b64d659d02bcd78aeae023440511602390479fb9eb3032485593"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_botania_dragonstone.json"
-hash = "a895b3af3a4fb1863f5399bb4b21018983c07116cfc3ca97356e6bdc4a6bb06d"
+hash = "c6bcea87fa73996d34cbba5fd51548e6672ae4c6c78d1325004fd03ad251c343"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_botania_elementium.json"
-hash = "638bd1154790f92af8ad58b24e7daf75c4c83fcffd5a3d6488fc316a75d3fa69"
+hash = "a457b386d4eaa3793651a4c143bcae13081bdf1db5c78cd083c3bc199cdbf4d3"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_cobalt_ingot.json"
@@ -1506,23 +1598,23 @@ hash = "c82bef8ad756bf386325d1e7eaa3f508e463a4d9af3d84ac7dd739f212bf13ae"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_enderio_dark_steel.json"
-hash = "eeb347c6b963996e2b591c1d4454ae0b74ee0c8cb45064a0946a2a11b4dcad0f"
+hash = "431af57cf5dcc1a837da55d6a3c99a22b268e09dd21bfed7e1059f2db71302dd"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_enderio_energetic_alloy.json"
-hash = "f7e605557065d7c222dacfbca97f783831a37973dd0159bfc504c81d467090de"
+hash = "918393a5f42ccf808fd39b90b952488a18330d74cffdcf8f69d6d0d5806d251a"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_enderio_soularium.json"
-hash = "65cedbc42e086a7da3f6c301b09cff02b8aa1a7c38524749799019deb77d1e37"
+hash = "580581ca4f1f90a138bf786486ef7bc8124d87bdf969d56d47491f757edc86d2"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_enderio_vibrant_alloy.json"
-hash = "3695a009404f8feb9866b75edfffdcdd1c3559184d293f184c8246eb5f52e942"
+hash = "5bd45bdeca383afb9005ed6730c21a84ce9c27fa89c87ae764693a46a7f04d08"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_enderium_ingot.json"
-hash = "6f94c00d08a65cc384adc2a74cfea85b2a8c67b8358b3d57caad5a3c5df2e805"
+hash = "f0d3b8ef6716730e7995e8516acaafdc0cb8624264bc9eb55627e20759f97fa9"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_epic_ink.json"
@@ -1538,7 +1630,7 @@ hash = "c4dcfd57982300ccb7690a860d963dcd52c48a9a16b137d7f6681593a1bdd8d8"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_fa_obsidian_ingot.json"
-hash = "0b48efc84c4ec975dc67429bce1520da0a1f06c2b689d66cc55593260f721076"
+hash = "a6f9aff9e0101ce37f832dfeb717d0e3563024b9b92b6f43206f2f1add1ca7ad"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_hepatizon_ingot.json"
@@ -1546,11 +1638,11 @@ hash = "b922e21f4efcd4527ea0d9347ecf24c57c2dbd0e3c5756a7c5a8e3c9615ea51d"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_if_pink_slime_ingot.json"
-hash = "d477e4584eac64a359872adb89c9b7e9c0f4ba2f03f131abb612a0f08e5d0441"
+hash = "dff60b2a5f9f1ba72529e6d3f59f60e8ecd5a7341d006fa28109f320459fd85a"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_if_plastic.json"
-hash = "33353a54dc4f827c63e1fcfe9cfd32566f80b195a7c2fda8608fec1db63e23ad"
+hash = "d074eae9abc7226f8660c668a4b35e4c43dec2ca3d96a4d1e367aa832fbf5094"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_legendary_ink.json"
@@ -1558,7 +1650,7 @@ hash = "3be58793811bc3399a2dae492fbe0ed8ad51461a593d6824e5b5045157d29b8d"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_malum_hallowed_gold.json"
-hash = "31d67cb17688c51cf0a2d18336345fd0e1c27260f018450cfc1835772c93c372"
+hash = "7853ffe147789979d43aa5f795d25cf9ac78891a9640f297fc4136da2c0b9911"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_malum_refined_soulstone.json"
@@ -1566,7 +1658,7 @@ hash = "e1aff26a5a3fd9c4e304a743c029801723a88b63e36c7c394168efaacd61dd4d"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_malum_soul_stained_steel.json"
-hash = "c19d77bfa92772f103f42d4dde90a8ad73f303b0eb5415128289b82308a192b3"
+hash = "668ce7c499e2cf700a5a657bab564be1be900912874fe1b6cc4c7d9e2a6e8ac1"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_manyullyn_ingot.json"
@@ -1574,23 +1666,23 @@ hash = "b26f429f2be8b3fc5f1cfe556808877a74955161aa2b2ae5866d8ba62829790a"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_mnd_chilidog.json"
-hash = "43c1cc7f3420531d0f4f629ed412480fd3d978d022313e994df573faff7eb3c8"
+hash = "c1baae896df92cfaa9f6f35453d1904d1a591b8e29b268c62fabebcbf5df1e0b"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_mnd_crimson_stroganoff.json"
-hash = "598a44ac3c06e262a93fc32964dceb884bbe8ba4d101b62e1cacdece456d336c"
+hash = "618d919734e26b2cc76af62faac8a7a9de9e1bbb377b531bbfadbee76bcb4c44"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_mnd_fried_hoglin_chop.json"
-hash = "a390828b1e62a120e6e0a0e253efec6dfa32b1a71ae345b24a19f129fbb4e1ce"
+hash = "f651eff4b5309035f85c2d42ac948996ada7a7c6b8798f98f583df4015dbf2f6"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_mnd_fries_ghasta.json"
-hash = "51ec1749def506edabcf8531696d016e91d595f9526afeab39971ec7b724befb"
+hash = "2c2c2b4ab325425c99b32dc92b7a418579b02736aa9b55943f30d35adb169d5e"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_mnd_striderloaf.json"
-hash = "597441da17546ca05a281a95d0bda4df491580964ccaa6ec5877c4c9c911783b"
+hash = "c83c3b71efee7b2b1c5e226452d8a182949dc9f60955d614239e2069247d83be"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_occultism_iesnium.json"
@@ -1602,19 +1694,19 @@ hash = "0f75f69c156637cac919944de84bfcaff5fb8f70773b469f34db558c05ea36d5"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_pbees_honey_treat.json"
-hash = "f937f5c8bd8a9f4488c586d70e0a7d36d03b0a2156249f0a32b562093b1b7fa9"
+hash = "3af6685bf1dc4e780a5457ecb303312877075a9cd3b074425e70be1e3b0ef1e7"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_rs_advanced_processor.json"
-hash = "b685f51aa51cc6406ae2748b154c010191b18afc0a263454d24e8cd0ac3d3412"
+hash = "b8b828c9876970ac679c44aa2221578154db5990e8b63f380ff121a47e7856e2"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_rs_improved_processor.json"
-hash = "777e860f336583c29869cf5277fe3235375a8f1daa1985f220d71179032442fe"
+hash = "6f1ded36c4a935873c9a909e573f80201252a5cce537fbebcfeae07ecef5703b"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_rs_quartz_enriched_iron.json"
-hash = "ef64c82be83aefe3268a5c8272e8b618115d9a6640462b7c06f78f5d5a9ebee3"
+hash = "e1f219404abb72d9a1415010d433cf73fb5f4001aa474e0720d7f4a383e30bfd"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_skarrier_contagium.json"
@@ -1650,11 +1742,11 @@ hash = "178e9c0aabdb2341b7cd4f7c2c57c6f37701d0e3925ec789604f6978e6a668e4"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier4_bloodmagic_demon_slate.json"
-hash = "013efb61cb1635639119629b3375dd4319d02c1fa9d990f25db4eff7bc996ad9"
+hash = "64ca89d449e6fc17bf51bbe3f145dbdd44b40d64f2043a8b78e7a0191caa5794"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier4_bloodmagic_ethereal_slate.json"
-hash = "829f7b755442310bbed3bb9cd13e12eb6ff176f9afaae40047c8a693be6365e5"
+hash = "515156f04228ab22522777bd3ef70d0404591f1b5ffba1c28fcf64b449af86a9"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier4_bloodmagic_hellforged.json"
@@ -1706,51 +1798,51 @@ hash = "2e2d3f0fd10673374b9b7fcb5d98b063caafee3b3af5e8c1904fe24e320eb842"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier4_enderio_end_steel.json"
-hash = "8a0d76a9699924b8e2da0454c470281c39031ee4bc8c9d477405f5990722917d"
+hash = "70b7439842ccb7dc93637a2bccb514353297f3efb6c0bbfdf875f41d9ed04ec1"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier4_ends_delight_bubble_tea.json"
-hash = "2f7333a30835fc2fff239f466c02a49faa19b4f56333bb53248cf62134bc0583"
+hash = "aad880d1c914ab807ab42c13e777ce964670cfe9389f68d77a5b42eaac9479d0"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier4_ends_delight_chorus_tea.json"
-hash = "0be675f8755a9b66f9f7fd0c77247755e2995dba4a029a319993daadc8059522"
+hash = "bdd9599f6f5b649b98e10a73f27c5840c15e544542e3533aa55ff3e662337e59"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier4_ends_delight_dragon_breath_soda.json"
-hash = "e542aed15dee1edcb0363b3f15834acd5d2cb97f3d9dbfea61a3296ea1a813f7"
+hash = "984956ecb6a690aa8bfb7134897bbbb62b0c9a1dc2f5445d719cc418b883a24b"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier4_ends_delight_dragon_leg_sauce.json"
-hash = "fd054468869182c53e696b7441c73707356e756da6175ff7d9c6e6d45e98a349"
+hash = "e6c18f3e01b89a295a287d2e3fb56e621fe6d3c120c3cf33d328c5a95b2a95e6"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier4_ends_delight_dragon_meat_stew.json"
-hash = "890c19926f01c135361769663e6089075f6c8bd2bbb9645a24a28ca21ef48998"
+hash = "e5366208bcbe08e9b866b3535d65f1b73b7f69d51070aac3db086df204d04ccb"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier4_ends_delight_dragon_steak.json"
-hash = "073e6ba533970e39ef5b469b0a1bb7e23bf93895b2d077015813dcd9ac36445d"
+hash = "ead2172742cb190753da6d5027bf33b060a298815d44779dc6eee37ee2f0b1af"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier4_ends_delight_end_mixed_salad.json"
-hash = "fafab87c28f5ab11cd398082fcf9c7a28f5951a67e0ad6f95a0bcd1f5777829e"
+hash = "c03211af3b100705e3ea9585c07c2f9349e341130377ac5c440963acde4a3834"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier4_ends_delight_ender_bamboo_rice.json"
-hash = "0886a0eb73843b385d414db8fc3b79b276395a5e5ca387e6ab5c30d751c425af"
+hash = "8dd4a32d697728bb6c685c2503a412c6b65ec6e255ca4bd1ca930182f15f5d28"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier4_ends_delight_ender_noodle.json"
-hash = "04da03647e2b78baef4e8d952f8fafa9129a067e14c955c9517eedac7e3bfdce"
+hash = "8b3b02cbc797062c13f632d8e534315a9c9a861eff8d4ac7513978c31bc5b757"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier4_ends_delight_grilled_shulker.json"
-hash = "eaa55d59a4c63e4e6dceb8e1047b69a1f351b10774c70a39d421e4153e397b2f"
+hash = "e60885dfbe4ad9a3f4b6badd81d2b1ccfcc150fe7931b401d93181a13d6e52ff"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier4_ends_delight_shulker_soup.json"
-hash = "39e2eb41ec5ab88a4af2f2ee4a5c2419f1856912b12d2442b10128667b72738e"
+hash = "5f3e4d4fc57f6b661038e52c0bdc1d54574308761e7ef2ab3967544e31950fee"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier4_fa_dark_matter.json"
@@ -1770,11 +1862,11 @@ hash = "38ee48c4720922ea388ec24418cf939a315b0bf18b94119694b9cb99f9c6ba52"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier4_mek_hdpe_sheet.json"
-hash = "b1bbc6a355e118c340c61bdd8c294372a97593031a14163fa3421d068e82282f"
+hash = "00c651f38708469c676287e79474aceb5d78a6427d0be8de4af8b5a9cf8aa54f"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier4_mek_osmium.json"
-hash = "7bfe8998a8c4ab5d64cb89f37c761069fd0ffedf4517bbaccfc55cbea0c3b529"
+hash = "783ec05f629f671e3c1922928b72448f169caa3152246ccb226dec0c865c3ba0"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier4_mek_plutonium.json"
@@ -1786,15 +1878,15 @@ hash = "232df667964f00dca821dfaa300fcbe4dda8d9511198ab8f04ebccd91b79809e"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier4_mek_refined_glowstone.json"
-hash = "a776fbc09cbd50c52f217a30cd06bd4a7a8699f0e945cf19293bf79a3eeb70bc"
+hash = "02e5e4a545db5d4bd529ef264159ec0fb1552ef5eae3d0b4aaa4db6e5a5c642e"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier4_mek_refined_obsidian.json"
-hash = "8e6efb34e55ae5869815cc5ec9a54e23a0d336eb0d863cd528d4d15597d524ae"
+hash = "5879b983e23834842c7f957066699339e9f91859d36aaf9402eafeda13b4d114"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier4_mek_uranium.json"
-hash = "e8b2cca40089b9371f55cce7025211cb41020b1d8d9a6fa1727d4cf1d89279ac"
+hash = "31e2b2c3b0049caf81d6f5a09ec19c2ecdfe4e54f19e89c59298abc59c791126"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier4_skarrier_ascendant.json"
@@ -1973,6 +2065,70 @@ file = "kubejs/data/synota/forge/biome_modifier/bonus_ores_tier_3.json"
 hash = "e2a8fd7194338d39920473371435d453b8c382dda87d5cd3d94c0fc2e3dd5c31"
 
 [[files]]
+file = "kubejs/data/synota/forge/biome_modifier/geophilic_compat_birch_logs.json"
+hash = "9729e2422ccd9aacc5f17df6038dd6ec40bd93fca8997ed32ec711d544d9c3c5"
+
+[[files]]
+file = "kubejs/data/synota/forge/biome_modifier/geophilic_compat_cherry_logs.json"
+hash = "b4296641381ad1f7aa45190a546a8301128b9892c36970b14280cf296a5cbbd9"
+
+[[files]]
+file = "kubejs/data/synota/forge/biome_modifier/geophilic_compat_cherry_rocks.json"
+hash = "33a4203bb4df523de624a4225078f2c31f633496f495070d9e6a7055a711d256"
+
+[[files]]
+file = "kubejs/data/synota/forge/biome_modifier/geophilic_compat_dark_forest_logs.json"
+hash = "773a109d96de2f5905ad8f425e21b41a49c9046985cc35922bc0a9112db2916d"
+
+[[files]]
+file = "kubejs/data/synota/forge/biome_modifier/geophilic_compat_forest_logs.json"
+hash = "052dd847bc419c7510b8b90f8a3f6d2be4106e2c3231838d412ca689d574afb7"
+
+[[files]]
+file = "kubejs/data/synota/forge/biome_modifier/geophilic_compat_forest_rocks.json"
+hash = "0a9a97586157106a79b095fa17a78cc427283c66e0c87c3b1ddd5467412694e1"
+
+[[files]]
+file = "kubejs/data/synota/forge/biome_modifier/geophilic_compat_jungle_logs.json"
+hash = "5bb4c2da8d916574db7d62b732406a4fba7d4ba22bc429d89af27c380d91fa40"
+
+[[files]]
+file = "kubejs/data/synota/forge/biome_modifier/geophilic_compat_jungle_rocks.json"
+hash = "a2e946f00740c0b2e3fa41ee64b5b77e1a318c81d04fe44c86be2ad6b484aa8f"
+
+[[files]]
+file = "kubejs/data/synota/forge/biome_modifier/geophilic_compat_plains_logs.json"
+hash = "bdd5e9f7bea3555b2035c577da152f53bd174d3c545a05186d3bd43d3ef52e53"
+
+[[files]]
+file = "kubejs/data/synota/forge/biome_modifier/geophilic_compat_plains_rocks.json"
+hash = "99113d4efd3296b1c64bd0a60caee1d72d86f1a85b29a2fb75f44f0b7fadba36"
+
+[[files]]
+file = "kubejs/data/synota/forge/biome_modifier/geophilic_compat_savanna_logs.json"
+hash = "4c9083c1e0b2354be088ca1f5fa6e53ced591d6837c37310d792c1fe69d3ef92"
+
+[[files]]
+file = "kubejs/data/synota/forge/biome_modifier/geophilic_compat_swamp_logs.json"
+hash = "f4ec90e19227fb902825a32d29b756020ad129f5eaaaff97df7ef230885a337f"
+
+[[files]]
+file = "kubejs/data/synota/forge/biome_modifier/geophilic_compat_taiga_logs.json"
+hash = "f5fafd3a852a2dd249775779d78cd24be6d2e8f00100ac032bd89732e6e1c601"
+
+[[files]]
+file = "kubejs/data/synota/forge/biome_modifier/geophilic_compat_taiga_rocks.json"
+hash = "5635d211274ef67b02d729e8a4882a3c268f7e9a0f75e157e7e6aced0fc78d3d"
+
+[[files]]
+file = "kubejs/data/synota/forge/biome_modifier/geophilic_compat_windswept_logs.json"
+hash = "1e8dbfef23b345476c191ad8396365b57ccb9ec9e082580df23f9863fc97467b"
+
+[[files]]
+file = "kubejs/data/synota/forge/biome_modifier/geophilic_compat_windswept_rocks.json"
+hash = "3c5319bd633a2db544a2ef1b93fa4ce0665b01d31d2cf3ebcfabdf7117dfc90a"
+
+[[files]]
 file = "kubejs/data/synota/tags/blocks/farming_xp_crops.json"
 hash = "6ffdd005e82e297cbe673ef1fdf64f8c1850f9225475da59a6086fe77e890e3c"
 
@@ -2007,6 +2163,70 @@ hash = "b0246e9c23dc5523c4e3f8626c585d265e7eb39461f1201e53f6448861bd7dcf"
 [[files]]
 file = "kubejs/data/synota/tags/worldgen/biome/biome_tier_4.json"
 hash = "92d2f668690bf0b21376cd1b2faf6fc0cdbbe30c5fc2ef303f21e1c5fc0ab17e"
+
+[[files]]
+file = "kubejs/data/synota/tags/worldgen/biome/geophilic_birch_forests.json"
+hash = "d1fb0355e19b55382238139e5d5639f938134faf29cb04f9ab44c5daa8068624"
+
+[[files]]
+file = "kubejs/data/synota/tags/worldgen/biome/geophilic_cherry_groves.json"
+hash = "ee7cd9f5821625d74c35c948c1154b4b50a8f401ca0b2abcdf6012f37619b264"
+
+[[files]]
+file = "kubejs/data/synota/tags/worldgen/biome/geophilic_cherry_rocks.json"
+hash = "75df293f66ad2891a66dcca444abba6cf39c1f09fe7f221994ad128a3f66aa79"
+
+[[files]]
+file = "kubejs/data/synota/tags/worldgen/biome/geophilic_dark_forests.json"
+hash = "11fefa8994b0e143b1e878d83b0365dbd86cc7d39fb1062ce04dbd312bd7aa05"
+
+[[files]]
+file = "kubejs/data/synota/tags/worldgen/biome/geophilic_forest_rocks.json"
+hash = "38cd7119732a0798aa05a3b0bd985e5beba5597652e064b14b301e867341ec36"
+
+[[files]]
+file = "kubejs/data/synota/tags/worldgen/biome/geophilic_jungle_rocks.json"
+hash = "18e540e7acc5abd64ac5e4a91cf417b06d8fe87b02a28ad05da37ca0da813f08"
+
+[[files]]
+file = "kubejs/data/synota/tags/worldgen/biome/geophilic_jungles.json"
+hash = "f85863a84d95f8fee5775905ff84dc01de1d3d8c778266090d13f8d19c1f93b8"
+
+[[files]]
+file = "kubejs/data/synota/tags/worldgen/biome/geophilic_plains_rocks.json"
+hash = "e9b5bf4d8f72f73fdcdeafb07d8113c4bfb61d7499cfd3389dbc0fe964d2d16f"
+
+[[files]]
+file = "kubejs/data/synota/tags/worldgen/biome/geophilic_savannas.json"
+hash = "e8f2d74841e354752ba36554e29994263c9a4ef50efb8af7cedead9570c820ff"
+
+[[files]]
+file = "kubejs/data/synota/tags/worldgen/biome/geophilic_swamps.json"
+hash = "524d57370200fad51c6dd51395279faf85b8724dfaf7e1082feff2ee503a5d17"
+
+[[files]]
+file = "kubejs/data/synota/tags/worldgen/biome/geophilic_taiga_forests.json"
+hash = "44e5648696423db35a7e16b726092ec9ac119084ba923ad350c5a7db7be9c286"
+
+[[files]]
+file = "kubejs/data/synota/tags/worldgen/biome/geophilic_taiga_rocks.json"
+hash = "1061dddf6c15690f8d077b3fc80af7e87a86191332fdf86d40e5caed6c57330b"
+
+[[files]]
+file = "kubejs/data/synota/tags/worldgen/biome/geophilic_temperate_forests.json"
+hash = "5a2f4090b2004a683601b893b4467e0eafb48fb4d357001b91406d1e36bbc5eb"
+
+[[files]]
+file = "kubejs/data/synota/tags/worldgen/biome/geophilic_treed_plains.json"
+hash = "3236e561df444a2c01a0acc63a401dd5232a14c4308b126a5e02cd0909c2428f"
+
+[[files]]
+file = "kubejs/data/synota/tags/worldgen/biome/geophilic_windswept_forests.json"
+hash = "6aa2b1edc52621f866f10e2a0940871884e38e66d81040612def0168c0f4219a"
+
+[[files]]
+file = "kubejs/data/synota/tags/worldgen/biome/geophilic_windswept_rocks.json"
+hash = "c1bffd2224f61fcfaf847c71056c6e88af71f79b7906858949d5cbe594869eef"
 
 [[files]]
 file = "kubejs/data/synota/worldgen/configured_feature/bonus_diamond_ore.json"
@@ -2286,11 +2506,15 @@ hash = "bb41510583e149e68872c5b24be0c0304996517390732925972193a63891045d"
 
 [[files]]
 file = "kubejs/server_scripts/05_compat_wave9_mods.js"
-hash = "e10863cea9aa560b2f1190d49cc0b608c444e65ea30d31b8542ef529256d6092"
+hash = "f2d9918898860fa8fbed4efb8fbbb224642ebc33ec41a013cdb9ff01171cf618"
 
 [[files]]
 file = "kubejs/server_scripts/06_loot_balance.js"
-hash = "b616490a9f91cb4b06b844099761a8e285ca3ef82a1cce319af659790bb83a94"
+hash = "ada3102359bf8cdc39fe243eb261ef2ca08468a7cf77566c42a0984ba85305ee"
+
+[[files]]
+file = "kubejs/server_scripts/07_balance_hardening.js"
+hash = "d4c4e4e8199250feedd784124d9dba80aa8efc1df6b17aba7c23be8fb7462870"
 
 [[files]]
 file = "kubejs/startup_scripts/00_synota_items.js"
@@ -3237,7 +3461,7 @@ metafile = true
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "0c04ed4023bfe1815537799c4500cec60c74713e7db74e0286a9b362ee4e62a5"
+hash = "b811d0b8d9dda92f0fcd7a0ea1412cdaf50d44ea9949e404d970e3e100ec24f9"
 
 [[files]]
 file = "mods/synota_oracle-1.0.0.jar"
