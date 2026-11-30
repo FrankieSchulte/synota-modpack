@@ -3,7 +3,7 @@
   "input": {
     "count": 8,
     "ingredient": {
-      "item": "malum:refined_soulstone"
+      "item": "malum:processed_soulstone"
     }
   },
   "output": {

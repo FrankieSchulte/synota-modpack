@@ -20,33 +20,7 @@
               {
                 "type": "puffish_skills:test",
                 "data": {
-                  "block": "#minecraft:crops"
-                }
-              }
-            ]
-          },
-          "is_pumpkin": {
-            "operations": [
-              {
-                "type": "get_broken_block_state"
-              },
-              {
-                "type": "puffish_skills:test",
-                "data": {
-                  "block": "minecraft:pumpkin"
-                }
-              }
-            ]
-          },
-          "is_melon": {
-            "operations": [
-              {
-                "type": "get_broken_block_state"
-              },
-              {
-                "type": "puffish_skills:test",
-                "data": {
-                  "block": "minecraft:melon"
+                  "block": "#synota:farming_xp_crops"
                 }
               }
             ]
@@ -55,14 +29,6 @@
         "experience": [
           {
             "condition": "is_crop",
-            "expression": "2"
-          },
-          {
-            "condition": "is_pumpkin",
-            "expression": "2"
-          },
-          {
-            "condition": "is_melon",
             "expression": "2"
           }
         ]
@@ -155,29 +121,12 @@
                 }
               }
             ]
-          },
-          "is_pie": {
-            "operations": [
-              {
-                "type": "get_crafted_item_stack"
-              },
-              {
-                "type": "puffish_skills:test",
-                "data": {
-                  "item": "farmersdelight:apple_pie"
-                }
-              }
-            ]
           }
         },
         "experience": [
           {
             "condition": "is_meal",
             "expression": "12"
-          },
-          {
-            "condition": "is_pie",
-            "expression": "10"
           },
           {
             "condition": "is_cake",

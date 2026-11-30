@@ -141,6 +141,7 @@ public final class Retro64Bridge {
     // Cached reflection handles into com.dylanpdx.retro64.*
     private static Field envInitializedField;
     private static Field envSelfMCharField;
+    private static Field envLastVolField;
     private static Method getIsMCharMethod;
     private static Method mCharOnMethod;
     private static Method mCharOffMethod;
@@ -181,6 +182,7 @@ public final class Retro64Bridge {
     private static Object libsm64Instance;
     private static Method stopBgMusicMethod;
     private static Method getCurrentBgMusicMethod;
+    private static Method sm64SetVolumeMethod;
     private static Method surfaceObjectMoveMethod;
     private static Method mCharSetAngleMethod;
     private static Method mCharSetWaterLevelMethod;
@@ -204,6 +206,7 @@ public final class Retro64Bridge {
     // Audio, Wing Cap timer & action tracking
     private static int currentMusicSeqId = -1;
     private static int musicHoldTicks = 0;
+    private static float lastAppliedAudioVol = -1.0f;
     private static int wingCapTicksRemaining = 0;
     private static int outdoorAmbientCooldown = 0;
     private static int prevMarioAction = 0;
@@ -366,6 +369,7 @@ public final class Retro64Bridge {
             Class<?> envCls = Class.forName("com.dylanpdx.retro64.SM64EnvManager");
             envInitializedField = envCls.getField("initialized");
             envSelfMCharField = envCls.getField("selfMChar");
+            envLastVolField = envCls.getField("lastVol");
 
             Class<?> remoteCls = Class.forName("com.dylanpdx.retro64.RemoteMCharHandler");
             getIsMCharMethod = remoteCls.getMethod("getIsMChar", Player.class);
@@ -424,6 +428,7 @@ public final class Retro64Bridge {
             libsm64Instance = libIfaceCls.getField("INSTANCE").get(null);
             stopBgMusicMethod = libIfaceCls.getMethod("sm64_stop_background_music", short.class);
             getCurrentBgMusicMethod = libIfaceCls.getMethod("sm64_get_current_background_music");
+            sm64SetVolumeMethod = libIfaceCls.getMethod("sm64_set_volume", float.class);
             surfaceObjectMoveMethod = libIfaceCls.getMethod("sm64_surface_object_move", int.class, xformCls);
             mCharSetAngleMethod = libIfaceCls.getMethod("sm64_mChar_set_angle", int.class, float.class);
             try {
@@ -742,6 +747,11 @@ public final class Retro64Bridge {
         }
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
+        // Always sync SM64 audio volume EVEN while paused on Options -> Music & Sounds (fixes max-volume bug when muted!)
+        ensureInit();
+        if (available && isLibInitialized()) {
+            syncAudioVolume(mc);
+        }
         if (player == null || mc.level == null || mc.isPaused()) {
             return;
         }
@@ -751,7 +761,6 @@ public final class Retro64Bridge {
 
         Sm64CutsceneController.tick();
 
-        ensureInit();
         if (!available || !isLibInitialized()) {
             ModCompatBridges.tickInsideMushroomKingdom(false, 0);
             return;
@@ -1132,6 +1141,7 @@ public final class Retro64Bridge {
         cachedMarioAction = 0;
         attackMirroredToAct = false;
         autoEnableCooldown = 0;
+        lastAppliedAudioVol = -1.0f;
     }
 
     public static void ensureStageCollisionLoaded(Sm64StageRegistry.StageDef stage) {
@@ -1278,7 +1288,66 @@ public final class Retro64Bridge {
         prevMarioAction = action;
     }
 
+    /**
+     * Synchronizes libsm64's master audio volume directly with Minecraft's Master & Music volume sliders!
+     * Fixes TWO upstream Retro64 bugs:
+     *  1. SM64EnvManager.lastVol defaults to 0.0f while libsm64 starts at 1.0f, so muted audio stayed at 100%!
+     *  2. SM64EnvManager.updateVol() only checked MASTER * PLAYERS (ignoring SoundSource.MUSIC!) and didn't run while paused!
+     */
+    public static void syncAudioVolume(Minecraft mc) {
+        if (!available || !isLibInitialized() || sm64SetVolumeMethod == null || mc == null || mc.options == null) {
+            return;
+        }
+        try {
+            float master = mc.options.getSoundSourceVolume(SoundSource.MASTER);
+            float music = mc.options.getSoundSourceVolume(SoundSource.MUSIC);
+            float players = mc.options.getSoundSourceVolume(SoundSource.PLAYERS);
+            boolean inMk = mc.level != null && Sm64Dimension.isMushroomKingdom(mc.level);
+
+            if (inMk && (master <= 0.001f || music <= 0.001f) && currentMusicSeqId >= 0) {
+                stopBackgroundMusic();
+            }
+
+            float targetVol;
+            if (!inMk) {
+                targetVol = master * players;
+            } else if (master <= 0.001f) {
+                targetVol = 0.0f;
+            } else if (currentMusicSeqId >= 0) {
+                // Stage BGM or Fanfare is actively playing: respond directly to Master * Music!
+                targetVol = master * music;
+            } else {
+                // No BGM playing (e.g. quiet Courtyard or Music=0%): scale Mario SFX cleanly by Master * Players!
+                targetVol = master * players;
+            }
+            targetVol = Mth.clamp(targetVol, 0.0f, 1.0f);
+
+            // Prevent Retro64's own SM64EnvManager.updateVol() from clobbering our Music-aware volume!
+            if (envLastVolField != null) {
+                envLastVolField.setFloat(null, master * players);
+            }
+            if (Math.abs(targetVol - lastAppliedAudioVol) > 0.001f) {
+                sm64SetVolumeMethod.invoke(libsm64Instance, targetVol);
+                lastAppliedAudioVol = targetVol;
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
     private static void updateStageMusic(Minecraft mc, LocalPlayer player, Sm64StageRegistry.StageDef stage) {
+        if (mc.options != null) {
+            float master = mc.options.getSoundSourceVolume(SoundSource.MASTER);
+            float music = mc.options.getSoundSourceVolume(SoundSource.MUSIC);
+            if (master <= 0.001f || music <= 0.001f) {
+                if (currentMusicSeqId >= 0) {
+                    stopBackgroundMusic();
+                }
+                if (musicHoldTicks > 0) {
+                    musicHoldTicks--;
+                }
+                return;
+            }
+        }
         if (musicHoldTicks > 0) {
             musicHoldTicks--;
             return;
@@ -1315,6 +1384,7 @@ public final class Retro64Bridge {
                 }
                 playMusicMethod.invoke(null, seqVal);
                 currentMusicSeqId = seqVal;
+                syncAudioVolume(mc);
             } catch (Throwable ignored) {
             }
         }
@@ -1667,6 +1737,11 @@ public final class Retro64Bridge {
         if (!available || !isLibInitialized()) {
             return false;
         }
+        Minecraft mc = Minecraft.getInstance();
+        syncAudioVolume(mc);
+        if (mc.options != null && mc.options.getSoundSourceVolume(SoundSource.MASTER) <= 0.001f) {
+            return false;
+        }
         try {
             @SuppressWarnings({"unchecked", "rawtypes"})
             Object snd = Enum.valueOf((Class<? extends Enum>) sm64SoundsEnumClass, enumName);
@@ -1682,6 +1757,16 @@ public final class Retro64Bridge {
         if (!available || !isLibInitialized()) {
             return false;
         }
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.options != null) {
+            float master = mc.options.getSoundSourceVolume(SoundSource.MASTER);
+            float music = mc.options.getSoundSourceVolume(SoundSource.MUSIC);
+            if (master <= 0.001f || music <= 0.001f) {
+                stopBackgroundMusic();
+                syncAudioVolume(mc);
+                return false;
+            }
+        }
         int seqVal = resolveSeqId(seqEnumName);
         if (seqVal < 0) {
             return false;
@@ -1691,6 +1776,7 @@ public final class Retro64Bridge {
             playMusicMethod.invoke(null, seqVal);
             currentMusicSeqId = seqVal;
             musicHoldTicks = holdTicks;
+            syncAudioVolume(mc);
             return true;
         } catch (Throwable ignored) {
             return false;

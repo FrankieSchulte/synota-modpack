@@ -194,6 +194,7 @@ public final class Sm64MarioRendererFix {
                     Retro64Bridge.lockTreeClimbFrame(mCharClimb, player);
                 } else {
                     clientMCharTickMethod.invoke(null);
+                    Retro64Bridge.syncAudioVolume(Minecraft.getInstance());
                     if (Sm64CutsceneController.isDoorCutsceneActive()) {
                         Retro64Bridge.setMarioFaceAngle(Sm64CutsceneController.getActiveDoorFaceRad());
                     }
