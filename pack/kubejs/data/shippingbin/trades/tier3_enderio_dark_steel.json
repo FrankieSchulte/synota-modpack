@@ -1,13 +1,13 @@
 {
   "attribute": "shippingbin:gem_sell_multiplier",
   "input": {
-    "count": 4,
+    "count": 8,
     "ingredient": {
       "item": "enderio:dark_steel_ingot"
     }
   },
   "output": {
     "item": "lightmanscurrency:coin_iron",
-    "count": 30
+    "count": 16
   }
 }

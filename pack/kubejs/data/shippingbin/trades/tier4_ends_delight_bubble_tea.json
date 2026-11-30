@@ -1,13 +1,13 @@
 {
   "attribute": "shippingbin:crop_sell_multiplier",
   "input": {
-    "count": 4,
+    "count": 8,
     "ingredient": {
       "item": "ends_delight:bubble_tea"
     }
   },
   "output": {
     "item": "lightmanscurrency:coin_iron",
-    "count": 26
+    "count": 10
   }
 }

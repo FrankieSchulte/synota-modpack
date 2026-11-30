@@ -1,13 +1,13 @@
 {
   "attribute": "shippingbin:crop_sell_multiplier",
   "input": {
-    "count": 4,
+    "count": 8,
     "ingredient": {
       "item": "ends_delight:ender_noodle"
     }
   },
   "output": {
     "item": "lightmanscurrency:coin_iron",
-    "count": 28
+    "count": 12
   }
 }

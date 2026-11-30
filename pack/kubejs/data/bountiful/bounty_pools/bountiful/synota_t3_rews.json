@@ -30,7 +30,7 @@
         "min": 4,
         "max": 8
       },
-      "unitWorth": 6500,
+      "unitWorth": 2600,
       "weightMult": 0.45
     },
     "t3_rew_skill_tome_major": {

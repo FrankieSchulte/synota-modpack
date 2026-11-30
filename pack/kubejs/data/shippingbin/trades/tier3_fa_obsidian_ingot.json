@@ -1,13 +1,13 @@
 {
   "attribute": "shippingbin:gem_sell_multiplier",
   "input": {
-    "count": 2,
+    "count": 4,
     "ingredient": {
       "item": "forbidden_arcanus:obsidian_ingot"
     }
   },
   "output": {
     "item": "lightmanscurrency:coin_iron",
-    "count": 20
+    "count": 8
   }
 }
