@@ -1334,5 +1334,87 @@
 				}
 			]
 		}
+		{
+			id: "6E56F126C510CAF3"
+			title: "Bounty: Skor, The Yeti (Optional)"
+			subtitle: "Hunt Skor in a frozen Yeti Hideout for Skor Gauntlet"
+			x: 0.0d
+			y: -1.8d
+			shape: "rsquare"
+			optional: true
+			icon: "block_factorys_bosses:ice_gauntlet"
+			dependencies: ["6D5EEEAD40CB0917"]
+			description: [
+				"An optional Tier 2 Overworld boss bounty from Bosses' Rise.",
+				"",
+				"1. Search Tier 2 glacial and frozen peak biomes (or use an Explorer's Compass for Yeti Hideout) to find Skor's lair.",
+				"",
+				"2. Watch for Skor's freezing ice-spike waves and slam-leaps. Defeating Skor rewards the Skor Gauntlet, which freezes targets, fires ice spikes, and blocks like a shield."
+			]
+			tasks: [
+				{
+					id: "2AAEDD71ED9347A8"
+					type: "kill"
+					entity: "block_factorys_bosses:yeti"
+					value: 1L
+					title: "Defeat Skor, The Yeti"
+					icon: "block_factorys_bosses:ice_gauntlet"
+				}
+			]
+			rewards: [
+				{
+					id: "57201CEAF36C913D"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2
+				}
+				{
+					id: "557841CDA16DBCAD"
+					type: "xp"
+					xp: 160
+				}
+			]
+		}
+		{
+			id: "4DAAF0F827D6A4C3"
+			title: "Bounty: Sirok, The Sandworm (Optional)"
+			subtitle: "Hunt Sirok in a desert Sandworm Nest for Sirok Gauntlet"
+			x: 0.0d
+			y: 1.8d
+			shape: "rsquare"
+			optional: true
+			icon: "block_factorys_bosses:sandworm_gauntlet"
+			dependencies: ["6D5EEEAD40CB0917"]
+			description: [
+				"An optional Tier 2 Overworld boss bounty from Bosses' Rise.",
+				"",
+				"1. Track down a Sandworm Nest across desert and canyon biomes (an Explorer's Compass helps pinpoint the structure).",
+				"",
+				"2. Stay mobile to avoid burrowing ambushes and poison bursts. Slaying Sirok drops the Sirok Gauntlet, allowing you to channel streams of poison on right-click."
+			]
+			tasks: [
+				{
+					id: "5E3FE8E1DD80A8BA"
+					type: "kill"
+					entity: "block_factorys_bosses:sandworm"
+					value: 1L
+					title: "Defeat Sirok, The Sandworm"
+					icon: "block_factorys_bosses:sandworm_gauntlet"
+				}
+			]
+			rewards: [
+				{
+					id: "2B68A5D418BCA76A"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2
+				}
+				{
+					id: "7040B64C89523397"
+					type: "xp"
+					xp: 160
+				}
+			]
+		}
 	]
 }

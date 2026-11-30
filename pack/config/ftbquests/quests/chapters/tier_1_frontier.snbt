@@ -1053,5 +1053,43 @@
 				}
 			]
 		}
+		{
+			id: "0EF15741D01935DB"
+			title: "Caverns \\& Chasms: Deep Silver \\& Spinel"
+			subtitle: "Optional: Mine Spinel and explore underground Vaults"
+			x: 6.6d
+			y: -1.5d
+			shape: "rsquare"
+			optional: true
+			icon: "caverns_and_chasms:spinel"
+			dependencies: ["4697164021341509"]
+			description: [
+				"Caverns \\& Chasms enriches deep Overworld caves with new ores, hazards, and subterranean structures.",
+				"",
+				"1. Delve below deepslate level to mine Spinel Ore and Silver veins, and watch for Lush Mineshafts, Tin Monoliths, underground Forges, and locked Vaults.",
+				"",
+				"2. Spinel crafts decorative Spinel Bricks, glowing Spinel Lamps, and utility gear — check JEI for Silver, Spinel, and Necromium recipes as you progress."
+			]
+			tasks: [
+				{
+					id: "516716436CA09379"
+					type: "item"
+					item: "caverns_and_chasms:spinel"
+				}
+			]
+			rewards: [
+				{
+					id: "61DE561530E4F4B3"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 3
+				}
+				{
+					id: "29D1EA064FD76A69"
+					type: "xp"
+					xp: 60
+				}
+			]
+		}
 	]
 }

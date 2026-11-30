@@ -5,118 +5,453 @@
     "minecraft:rabbit_stew",
     "minecraft:beetroot_soup",
     "minecraft:pumpkin_pie",
-    "farmersdelight:apple_cider",
-    "farmersdelight:apple_pie",
-    "farmersdelight:bacon_sandwich",
-    "farmersdelight:baked_cod_stew",
-    "farmersdelight:barbecue_stick",
-    "farmersdelight:beef_stew",
-    "farmersdelight:chicken_sandwich",
-    "farmersdelight:chicken_soup",
-    "farmersdelight:chocolate_pie",
-    "farmersdelight:cod_roll",
-    "farmersdelight:dumplings",
-    "farmersdelight:fish_stew",
-    "farmersdelight:fried_rice",
-    "farmersdelight:fruit_salad",
-    "farmersdelight:grilled_salmon",
-    "farmersdelight:hamburger",
-    "farmersdelight:honey_glazed_ham",
-    "farmersdelight:kelp_roll",
-    "farmersdelight:melon_juice",
-    "farmersdelight:mixed_salad",
-    "farmersdelight:mushroom_rice",
-    "farmersdelight:mutton_wrap",
-    "farmersdelight:nether_salad",
-    "farmersdelight:noodle_soup",
-    "farmersdelight:onion_soup",
-    "farmersdelight:pasta_with_meatballs",
-    "farmersdelight:pasta_with_mutton_chop",
-    "farmersdelight:pumpkin_soup",
-    "farmersdelight:ratatouille",
-    "farmersdelight:roast_chicken",
-    "farmersdelight:roasted_mutton_chops",
-    "farmersdelight:salmon_roll",
-    "farmersdelight:shepherds_pie",
-    "farmersdelight:squid_ink_pasta",
-    "farmersdelight:stuffed_pumpkin",
-    "farmersdelight:sweet_berry_cheesecake",
-    "farmersdelight:vegetable_noodles",
-    "farmersdelight:vegetable_soup",
-    "aetherdelight:ambrosia_glazed_apple",
-    "aetherdelight:bowl_of_blue_berries",
-    "aetherdelight:bowl_of_enchanted_berries",
-    "aetherdelight:bowl_of_ginger_cookies",
-    "aetherdelight:cooked_aerfillet",
-    "aetherdelight:goldenleaf_salad",
-    "aetherdelight:luxbuds_salad",
-    "aetherdelight:quail_stew",
-    "aetherdelight:strange_root_salad",
-    "aetherdelight:sweet_and_sour_soup",
-    "aetherdelight:swet_pudding",
-    "aether_redux:blueberry_bagel",
-    "aether_redux:blueberry_pie",
-    "aether_redux:enchanted_blueberry_pie",
-    "aether_redux:mouse_ear_soup",
-    "aether_redux:oatmeal",
-    "aether_redux:wynd_bagel",
-    "mynethersdelight:bacon-wrapped_sausage_on_a_stick",
-    "mynethersdelight:bleeding_tartar",
-    "mynethersdelight:blue_tenderloin_steak",
-    "mynethersdelight:chilidog",
-    "mynethersdelight:crimson_stroganoff",
-    "mynethersdelight:fried_hoglin_chop",
-    "mynethersdelight:fries_ghasta",
-    "mynethersdelight:ghast_salad",
-    "mynethersdelight:ghasta_with_cream",
-    "mynethersdelight:hotdog_with_mixed_salad",
-    "mynethersdelight:hotdog_with_nether_salad",
-    "mynethersdelight:magma_cake",
-    "mynethersdelight:nether_burger",
-    "mynethersdelight:plate_of_cold_striderloaf",
-    "mynethersdelight:plate_of_ghasta_with_cream",
-    "mynethersdelight:plate_of_striderloaf",
-    "mynethersdelight:plate_of_stuffed_hoglin",
-    "mynethersdelight:plate_of_stuffed_hoglin_ham",
-    "mynethersdelight:plate_of_stuffed_hoglin_snout",
-    "mynethersdelight:roast_stuffed_hoglin",
-    "mynethersdelight:rock_soup",
-    "mynethersdelight:sizzling_pudding",
-    "mynethersdelight:spicy_curry",
-    "mynethersdelight:spicy_hoglin_stew",
-    "mynethersdelight:spicy_noodle_soup",
-    "mynethersdelight:spicy_skewer",
-    "mynethersdelight:strider_stew",
-    "mynethersdelight:strider_with_grilled_fungus",
-    "mynethersdelight:stuffed_pepper",
-    "ends_delight:assorted_salad",
-    "ends_delight:bubble_tea",
-    "ends_delight:chorus_flower_pie",
-    "ends_delight:chorus_flower_tea",
-    "ends_delight:chorus_fruit_milk_tea",
-    "ends_delight:chorus_fruit_pie",
-    "ends_delight:chorus_fruit_wine",
-    "ends_delight:dragon_breath_and_chorus_soup",
-    "ends_delight:dragon_breath_soda",
-    "ends_delight:dragon_leg_with_sauce",
-    "ends_delight:dragon_meat_stew",
-    "ends_delight:end_barbecue_stick",
-    "ends_delight:end_mixed_salad",
-    "ends_delight:ender_bamboo_rice",
-    "ends_delight:ender_congee",
-    "ends_delight:ender_noodle",
-    "ends_delight:enderman_gristle_stew",
-    "ends_delight:grilled_shulker",
-    "ends_delight:roasted_dragon_steak",
-    "ends_delight:shulker_omelette",
-    "ends_delight:shulker_soup",
-    "ends_delight:steamed_dragon_egg",
-    "ends_delight:stir_fried_shulker_meat",
-    "ends_delight:stuffed_rice_cake",
-    "biomeswevegone:allium_oddion_soup",
-    "biomeswevegone:aloe_vera_juice",
-    "biomeswevegone:blueberry_pie",
-    "biomeswevegone:green_apple_pie",
-    "biomeswevegone:white_puffball_stew"
+    {
+      "id": "farmersdelight:apple_cider",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:apple_pie",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:bacon_sandwich",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:baked_cod_stew",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:barbecue_stick",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:beef_stew",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:chicken_sandwich",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:chicken_soup",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:chocolate_pie",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:cod_roll",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:dumplings",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:fish_stew",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:fried_rice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:fruit_salad",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:grilled_salmon",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:hamburger",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:honey_glazed_ham",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:kelp_roll",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:melon_juice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:mixed_salad",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:mushroom_rice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:mutton_wrap",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:nether_salad",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:noodle_soup",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:onion_soup",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:pasta_with_meatballs",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:pasta_with_mutton_chop",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:pumpkin_soup",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:ratatouille",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:roast_chicken",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:roasted_mutton_chops",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:salmon_roll",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:shepherds_pie",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:squid_ink_pasta",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:stuffed_pumpkin",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:sweet_berry_cheesecake",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:vegetable_noodles",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:vegetable_soup",
+      "required": false
+    },
+    {
+      "id": "aetherdelight:ambrosia_glazed_apple",
+      "required": false
+    },
+    {
+      "id": "aetherdelight:bowl_of_blue_berries",
+      "required": false
+    },
+    {
+      "id": "aetherdelight:bowl_of_enchanted_berries",
+      "required": false
+    },
+    {
+      "id": "aetherdelight:bowl_of_ginger_cookies",
+      "required": false
+    },
+    {
+      "id": "aetherdelight:cooked_aerfillet",
+      "required": false
+    },
+    {
+      "id": "aetherdelight:goldenleaf_salad",
+      "required": false
+    },
+    {
+      "id": "aetherdelight:luxbuds_salad",
+      "required": false
+    },
+    {
+      "id": "aetherdelight:quail_stew",
+      "required": false
+    },
+    {
+      "id": "aetherdelight:strange_root_salad",
+      "required": false
+    },
+    {
+      "id": "aetherdelight:sweet_and_sour_soup",
+      "required": false
+    },
+    {
+      "id": "aetherdelight:swet_pudding",
+      "required": false
+    },
+    {
+      "id": "aether_redux:blueberry_bagel",
+      "required": false
+    },
+    {
+      "id": "aether_redux:blueberry_pie",
+      "required": false
+    },
+    {
+      "id": "aether_redux:enchanted_blueberry_pie",
+      "required": false
+    },
+    {
+      "id": "aether_redux:mouse_ear_soup",
+      "required": false
+    },
+    {
+      "id": "aether_redux:oatmeal",
+      "required": false
+    },
+    {
+      "id": "aether_redux:wynd_bagel",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:bacon-wrapped_sausage_on_a_stick",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:bleeding_tartar",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:blue_tenderloin_steak",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:chilidog",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:crimson_stroganoff",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:fried_hoglin_chop",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:fries_ghasta",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:ghast_salad",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:ghasta_with_cream",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:hotdog_with_mixed_salad",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:hotdog_with_nether_salad",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:nether_burger",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:plate_of_cold_striderloaf",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:plate_of_ghasta_with_cream",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:plate_of_striderloaf",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:plate_of_stuffed_hoglin",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:plate_of_stuffed_hoglin_ham",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:plate_of_stuffed_hoglin_snout",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:roast_stuffed_hoglin",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:rock_soup",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:sizzling_pudding",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:spicy_curry",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:spicy_hoglin_stew",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:spicy_noodle_soup",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:spicy_skewer",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:strider_stew",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:strider_with_grilled_fungus",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:stuffed_pepper",
+      "required": false
+    },
+    {
+      "id": "ends_delight:assorted_salad",
+      "required": false
+    },
+    {
+      "id": "ends_delight:bubble_tea",
+      "required": false
+    },
+    {
+      "id": "ends_delight:chorus_flower_pie",
+      "required": false
+    },
+    {
+      "id": "ends_delight:chorus_flower_tea",
+      "required": false
+    },
+    {
+      "id": "ends_delight:chorus_fruit_milk_tea",
+      "required": false
+    },
+    {
+      "id": "ends_delight:chorus_fruit_pie",
+      "required": false
+    },
+    {
+      "id": "ends_delight:chorus_fruit_wine",
+      "required": false
+    },
+    {
+      "id": "ends_delight:dragon_breath_and_chorus_soup",
+      "required": false
+    },
+    {
+      "id": "ends_delight:dragon_breath_soda",
+      "required": false
+    },
+    {
+      "id": "ends_delight:dragon_leg_with_sauce",
+      "required": false
+    },
+    {
+      "id": "ends_delight:dragon_meat_stew",
+      "required": false
+    },
+    {
+      "id": "ends_delight:end_barbecue_stick",
+      "required": false
+    },
+    {
+      "id": "ends_delight:end_mixed_salad",
+      "required": false
+    },
+    {
+      "id": "ends_delight:ender_bamboo_rice",
+      "required": false
+    },
+    {
+      "id": "ends_delight:ender_congee",
+      "required": false
+    },
+    {
+      "id": "ends_delight:ender_noodle",
+      "required": false
+    },
+    {
+      "id": "ends_delight:enderman_gristle_stew",
+      "required": false
+    },
+    {
+      "id": "ends_delight:grilled_shulker",
+      "required": false
+    },
+    {
+      "id": "ends_delight:roasted_dragon_steak",
+      "required": false
+    },
+    {
+      "id": "ends_delight:shulker_omelette",
+      "required": false
+    },
+    {
+      "id": "ends_delight:shulker_soup",
+      "required": false
+    },
+    {
+      "id": "ends_delight:steamed_dragon_egg",
+      "required": false
+    },
+    {
+      "id": "ends_delight:stir_fried_shulker_meat",
+      "required": false
+    },
+    {
+      "id": "ends_delight:stuffed_rice_cake",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:allium_oddion_soup",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:aloe_vera_juice",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:blueberry_pie",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:green_apple_pie",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:white_puffball_stew",
+      "required": false
+    }
   ]
 }
