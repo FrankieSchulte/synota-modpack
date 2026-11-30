@@ -1,0 +1,201 @@
+package com.synota.core.progression;
+
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraftforge.event.entity.EntityJoinLevelEvent;
+import net.minecraftforge.event.server.ServerStartedEvent;
+import net.minecraftforge.event.server.ServerStoppingEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.registries.ForgeRegistries;
+
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+
+/**
+ * Stamps `synota_biome_tier` (0..5) onto newly spawned hostile mobs based on the spawn biome's
+ * Frontier Tier (used by KubeJS tiered mob coin/XP drops in 06_loot_balance.js) and applies
+ * deterministic permanent AttributeModifiers for Tier 1..5 hostile mobs while skipping curated bosses.
+ */
+public final class BiomeMobScalingHandler {
+    public static final String NBT_BIOME_TIER = "synota_biome_tier";
+
+    private static final TagKey<EntityType<?>> FORGE_BOSSES =
+            TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("forge", "bosses"));
+
+    private static final Set<String> BOSS_NAMESPACES = Set.of(
+            "cataclysm",
+            "bosses_of_mass_destruction",
+            "block_factorys_bosses"
+    );
+
+    private static final Set<String> CURATED_BOSS_IDS = Set.of(
+            "minecraft:ender_dragon",
+            "minecraft:wither",
+            "minecraft:warden",
+            "minecraft:elder_guardian",
+            "mowziesmobs:ferrous_wroughtnaut",
+            "mowziesmobs:frostmaw",
+            "mowziesmobs:umvuthi",
+            "aether:slider",
+            "aether:valkyrie_queen",
+            "aether:sun_spirit",
+            "deep_aether:eots_controller",
+            "botania:doppleganger",
+            "irons_spellbooks:dead_king",
+            "eternal_starlight:the_gatekeeper",
+            "eternal_starlight:starlight_golem",
+            "eternal_starlight:lunar_monstrosity",
+            "eternal_starlight:permafrost",
+            "eternal_starlight:solar_creeper",
+            "born_in_chaos_v1:lord_pumpkinhead",
+            "born_in_chaos_v1:lord_the_headless",
+            "born_in_chaos_v1:krampus"
+    );
+
+    private static final UUID MOD_HEALTH_UUID = UUID.fromString("b4f1a2d0-8c3e-4a91-9e01-7105a1000001");
+    private static final UUID MOD_DAMAGE_UUID = UUID.fromString("b4f1a2d0-8c3e-4a91-9e01-7105a1000002");
+    private static final UUID MOD_ARMOR_UUID = UUID.fromString("b4f1a2d0-8c3e-4a91-9e01-7105a1000003");
+    private static final UUID MOD_KB_RES_UUID = UUID.fromString("b4f1a2d0-8c3e-4a91-9e01-7105a1000004");
+    private static final UUID MOD_SPEED_UUID = UUID.fromString("b4f1a2d0-8c3e-4a91-9e01-7105a1000005");
+
+    // Index 0..5 -> Tier 0..5 scaling tables
+    private static final double[] HEALTH_MULT = {0.00, 0.25, 0.65, 1.25, 2.10, 3.00};
+    private static final double[] DAMAGE_MULT = {0.00, 0.15, 0.35, 0.65, 1.05, 1.50};
+    private static final double[] ARMOR_ADD = {0.0, 0.0, 2.0, 4.0, 6.0, 8.0};
+    private static final double[] KB_RES_ADD = {0.00, 0.00, 0.00, 0.10, 0.20, 0.30};
+    private static final double[] SPEED_MULT = {0.00, 0.00, 0.00, 0.00, 0.06, 0.10};
+
+    private static volatile Map<String, Integer> cachedOverrides = null;
+
+    public static void invalidateOverrideCache() {
+        cachedOverrides = null;
+    }
+
+    @SubscribeEvent
+    public void onServerStarted(ServerStartedEvent event) {
+        cachedOverrides = ProgressionSyncHandler.parseOverrides();
+    }
+
+    @SubscribeEvent
+    public void onServerStopping(ServerStoppingEvent event) {
+        cachedOverrides = null;
+    }
+
+    @SubscribeEvent
+    public void onEntityJoinLevel(EntityJoinLevelEvent event) {
+        if (event.getLevel().isClientSide()) return;
+        if (!(event.getEntity() instanceof Mob mob)) return;
+        if (!(mob instanceof Enemy)) return;
+
+        CompoundTag pd = mob.getPersistentData();
+        if (pd.contains(NBT_BIOME_TIER)) return;
+        if (isCuratedBoss(mob)) return;
+        if (!(event.getLevel() instanceof ServerLevel serverLevel)) return;
+
+        ResourceLocation dimId = serverLevel.dimension().location();
+        Holder<Biome> biomeHolder = serverLevel.getBiome(mob.blockPosition());
+        ResourceLocation biomeId = biomeHolder.unwrapKey().map(k -> k.location()).orElse(null);
+
+        Map<String, Integer> overrides = cachedOverrides;
+        if (overrides == null) {
+            overrides = ProgressionSyncHandler.parseOverrides();
+            cachedOverrides = overrides;
+        }
+
+        int tier = Math.max(0, Math.min(5, BiomeTierResolver.resolveTier(dimId, biomeId, overrides).level));
+        pd.putInt(NBT_BIOME_TIER, tier);
+
+        if (tier < 1) return;
+
+        boolean healthScaled = applyPermanentModifier(
+                mob,
+                Attributes.MAX_HEALTH,
+                MOD_HEALTH_UUID,
+                "synota_biome_tier_health",
+                HEALTH_MULT[tier],
+                AttributeModifier.Operation.MULTIPLY_BASE
+        );
+        if (DAMAGE_MULT[tier] > 0.0) {
+            applyPermanentModifier(
+                    mob,
+                    Attributes.ATTACK_DAMAGE,
+                    MOD_DAMAGE_UUID,
+                    "synota_biome_tier_damage",
+                    DAMAGE_MULT[tier],
+                    AttributeModifier.Operation.MULTIPLY_BASE
+            );
+        }
+        if (ARMOR_ADD[tier] > 0.0) {
+            applyPermanentModifier(
+                    mob,
+                    Attributes.ARMOR,
+                    MOD_ARMOR_UUID,
+                    "synota_biome_tier_armor",
+                    ARMOR_ADD[tier],
+                    AttributeModifier.Operation.ADDITION
+            );
+        }
+        if (KB_RES_ADD[tier] > 0.0) {
+            applyPermanentModifier(
+                    mob,
+                    Attributes.KNOCKBACK_RESISTANCE,
+                    MOD_KB_RES_UUID,
+                    "synota_biome_tier_kb_res",
+                    KB_RES_ADD[tier],
+                    AttributeModifier.Operation.ADDITION
+            );
+        }
+        if (SPEED_MULT[tier] > 0.0) {
+            applyPermanentModifier(
+                    mob,
+                    Attributes.MOVEMENT_SPEED,
+                    MOD_SPEED_UUID,
+                    "synota_biome_tier_speed",
+                    SPEED_MULT[tier],
+                    AttributeModifier.Operation.MULTIPLY_BASE
+            );
+        }
+
+        if (healthScaled) {
+            mob.setHealth(mob.getMaxHealth());
+        }
+    }
+
+    private static boolean isCuratedBoss(Mob mob) {
+        if (mob.getMaxHealth() >= 80.0f) return true;
+        if (mob.getType().is(FORGE_BOSSES)) return true;
+        ResourceLocation typeId = ForgeRegistries.ENTITY_TYPES.getKey(mob.getType());
+        if (typeId == null) return false;
+        if (BOSS_NAMESPACES.contains(typeId.getNamespace())) return true;
+        return CURATED_BOSS_IDS.contains(typeId.toString());
+    }
+
+    private static boolean applyPermanentModifier(
+            Mob mob,
+            Attribute attribute,
+            UUID uuid,
+            String name,
+            double amount,
+            AttributeModifier.Operation operation
+    ) {
+        AttributeInstance inst = mob.getAttribute(attribute);
+        if (inst == null || inst.getModifier(uuid) != null) {
+            return false;
+        }
+        inst.addPermanentModifier(new AttributeModifier(uuid, name, amount, operation));
+        return true;
+    }
+}

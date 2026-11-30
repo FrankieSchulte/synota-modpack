@@ -10,6 +10,7 @@ import com.synota.core.coop.CoopDownedAlertHandler;
 import com.synota.core.death.DeathStakesHandler;
 import com.synota.core.economy.WalletCoinCondenser;
 import com.synota.core.network.SynotaNetwork;
+import com.synota.core.progression.BiomeMobScalingHandler;
 import com.synota.core.progression.ConvergenceRitualHandler;
 import com.synota.core.progression.LockedContentHandler;
 import com.synota.core.progression.ProgressionSyncHandler;
@@ -44,6 +45,7 @@ public final class SynotaCore {
         modBus.addListener(this::onConfigReload);
 
         MinecraftForge.EVENT_BUS.register(new ProgressionSyncHandler());
+        MinecraftForge.EVENT_BUS.register(new BiomeMobScalingHandler());
         MinecraftForge.EVENT_BUS.register(new DeathStakesHandler());
         MinecraftForge.EVENT_BUS.register(new WalletCoinCondenser());
         MinecraftForge.EVENT_BUS.register(new LockedContentHandler());
@@ -69,6 +71,7 @@ public final class SynotaCore {
 
     private void onConfigReload(final ModConfigEvent.Reloading event) {
         if (event.getConfig().getSpec() == SynotaConfig.SERVER_SPEC) {
+            BiomeMobScalingHandler.invalidateOverrideCache();
             ProgressionSyncHandler.syncAllOnlinePlayers(ServerLifecycleHooks.getCurrentServer());
         }
     }

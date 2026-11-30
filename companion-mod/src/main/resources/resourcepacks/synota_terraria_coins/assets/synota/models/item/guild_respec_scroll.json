@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "synota_core:item/custom_guild_respec_scroll"
-  }
-}
