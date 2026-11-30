@@ -1,5 +1,5 @@
 {
-  "ingredientDedupe": true,
+  "ingredientDedupe": false,
   "resourceLocationDedupe": true,
   "preventSearchIgnoredItems": false,
   "debugItemStackModifications": false,
