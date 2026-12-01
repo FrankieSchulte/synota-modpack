@@ -19,8 +19,12 @@
 	addCashier=false
 
 [loot]
-	lootItemT5=""
-	lootItemT6=""
+	lootItemT1="lightmanscurrency:coin_copper"
+	lootItemT2="lightmanscurrency:coin_iron"
+	lootItemT3="lightmanscurrency:coin_gold"
+	lootItemT4="lightmanscurrency:coin_emerald"
+	lootItemT5="lightmanscurrency:coin_emerald"
+	lootItemT6="lightmanscurrency:coin_emerald"
 
 [loot.entities]
 	enabled=false

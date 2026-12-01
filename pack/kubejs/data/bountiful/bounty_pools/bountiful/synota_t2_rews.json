@@ -32,6 +32,17 @@
       },
       "unitWorth": 30000,
       "weightMult": 0.14
+    },
+    "t2_rew_reroll_token": {
+      "type": "item",
+      "rarity": "LEGENDARY",
+      "content": "synota:perk_reroll_token",
+      "amount": {
+        "min": 1,
+        "max": 1
+      },
+      "unitWorth": 38000,
+      "weightMult": 0.08
     }
   }
 }
