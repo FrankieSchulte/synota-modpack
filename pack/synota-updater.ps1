@@ -316,15 +316,23 @@ if (-not $DryRun -and $failures.Count -eq 0) {
     }
     $stateOut | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath $statePath -Encoding UTF8
 
-    # Auto-set CurseForge profile icon if icon.png exists and no custom icon is configured yet
+    # Sync CurseForge profile icon & displayed manifest version in minecraftinstance.json
     $iconPath = Join-Path $InstanceDir "icon.png"
     $cfJsonPath = Join-Path $InstanceDir "minecraftinstance.json"
-    if ((Test-Path -LiteralPath $iconPath) -and (Test-Path -LiteralPath $cfJsonPath)) {
+    if (Test-Path -LiteralPath $cfJsonPath) {
         try {
             $cfRaw = Get-Content -LiteralPath $cfJsonPath -Raw -Encoding UTF8
             $cfObj = $cfRaw | ConvertFrom-Json
-            if ([string]::IsNullOrWhiteSpace([string]$cfObj.profileImagePath)) {
+            $cfChanged = $false
+            if ((Test-Path -LiteralPath $iconPath) -and [string]::IsNullOrWhiteSpace([string]$cfObj.profileImagePath)) {
                 $cfObj.profileImagePath = (Resolve-Path -LiteralPath $iconPath).Path
+                $cfChanged = $true
+            }
+            if ($null -ne $cfObj.manifest -and ([string]$cfObj.manifest.version -ne [string]$manifest.version)) {
+                $cfObj.manifest.version = [string]$manifest.version
+                $cfChanged = $true
+            }
+            if ($cfChanged) {
                 $cfObj | ConvertTo-Json -Depth 32 | Set-Content -LiteralPath $cfJsonPath -Encoding UTF8
             }
         } catch {

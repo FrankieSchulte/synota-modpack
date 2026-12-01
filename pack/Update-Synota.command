@@ -237,11 +237,18 @@ if not dry_run and not failures:
 
     icon_path = instance_dir / "icon.png"
     cf_json_path = instance_dir / "minecraftinstance.json"
-    if icon_path.exists() and cf_json_path.exists():
+    if cf_json_path.exists():
         try:
             cf_obj = json.loads(cf_json_path.read_text(encoding="utf-8"))
-            if not (cf_obj.get("profileImagePath") or "").strip():
+            cf_changed = False
+            if icon_path.exists() and not (cf_obj.get("profileImagePath") or "").strip():
                 cf_obj["profileImagePath"] = str(icon_path.resolve())
+                cf_changed = True
+            cf_manifest = cf_obj.get("manifest")
+            if isinstance(cf_manifest, dict) and cf_manifest.get("version") != str(manifest["version"]):
+                cf_manifest["version"] = str(manifest["version"])
+                cf_changed = True
+            if cf_changed:
                 cf_json_path.write_text(json.dumps(cf_obj), encoding="utf-8")
         except Exception:
             pass
