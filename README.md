@@ -2,8 +2,6 @@
 
 A curated **Minecraft 1.20.1 (Forge)** progression modpack built for 4–6 friends co-op and CurseForge distribution.
 
-> **Hard Constraints:** Minecraft `1.20.1` · Loader `Forge` · Digital Storage: **Refined Storage** · **Zero Create** (no Create or Create addons).
-
 ## Design Highlights
 - **Valheim / Terraria Biome Progression:** Gorgeous *Terralith + Tectonic* Overworld, *Incendium* Nether, *Nullscape* End, and *The Aether* (Phase 3). Explore freely early, but clear tier & boss gates (`AStages`) to harvest higher ores, wield gated gear, or enter sealed dimensions.
 - **Parallel Tech & Magic → Magitech Convergence:** Advance through **Pure Tech** (*Tinkers' Construct*, *Thermal*, *Ender IO*, *Industrial Foregoing*, *Refined Storage*, *Mekanism*), **Pure Magic** (*Ars Nouveau*, *Iron's Spells*, *Botania*, *Occultism*, *Malum*, *Forbidden & Arcanus*), or **Both**. At Tier 5 Endgame, Tech and Magic unite solo or across teammates.
