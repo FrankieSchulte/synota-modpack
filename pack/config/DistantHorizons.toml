@@ -872,7 +872,7 @@ _version = 5
 				farFogMax = "1.0"
 				#
 				# Determines if fog is drawn on DH LODs.
-				enableDhFog = true
+				enableDhFog = false
 				#
 				# At what distance should the far fog start? 
 				# 

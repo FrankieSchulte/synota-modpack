@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "pack_name": "ScrubNub Synota's Super Slimy Scientifically Sanctimonious Suite of Mods",
-  "version": "0.9.17-launch",
+  "version": "0.9.18-bliss",
   "minecraft": "1.20.1",
   "forge": "47.4.29",
   "protected_paths": [
@@ -37,7 +37,7 @@
     },
     {
       "path": "config/DistantHorizons.toml",
-      "sha256": "7a28c9b74cb7fc223bf1a1677450658af45b0d283b5f4100c51bbb921258c995"
+      "sha256": "7395ebc1b92b5f098f35c116e5cef193a7b5f15d653eda1389b313f267a056bd"
     },
     {
       "path": "config/Mekanism/client.toml",
@@ -321,7 +321,7 @@
     },
     {
       "path": "config/oculus.properties",
-      "sha256": "ec0d40a3b8d9def5ea74200ac456287eeecd9d0db43b142278e2f55aaf65e247"
+      "sha256": "4750fb9788a7b2d1628195c4a0b674112cd2a1b73efe495588ce4ff0e70765fb"
     },
     {
       "path": "config/particular-common.toml",
@@ -2884,6 +2884,10 @@
       "sha256": "27370d66280a9b1c1149eefe24bca9abb3453e66f6f2f676f938cab85bb35f0b"
     },
     {
+      "path": "shaderpacks/Bliss_v2.1.2_(Chocapic13_Shaders_edit).zip.txt",
+      "sha256": "c8bfb7acfc6f06129c8147c0e862457e90a062d2e8285ad4e9437e4e5ab3a8f2"
+    },
+    {
       "path": "synota-keep.txt",
       "sha256": "a4b4f634f086826b16ddf9cc21577b696c6ac5dec371603866edb52ad8b1226c"
     },
@@ -5161,13 +5165,13 @@
       ]
     },
     {
-      "name": "Complementary Shaders - Unbound",
-      "target": "shaderpacks/ComplementaryUnbound_r5.10.zip",
-      "hash": "7a9a6b667b89d6b442837c5c367cd6cc8356b400",
+      "name": "Bliss Shaders",
+      "target": "shaderpacks/Bliss_v2.1.2_(Chocapic13_Shaders_edit).zip",
+      "hash": "ded6c8a98305f8aff90ef781e7585b33b8452cfd",
       "algo": "sha1",
       "urls": [
-        "https://mediafilez.forgecdn.net/files/9687/815/ComplementaryUnbound_r5.10.zip",
-        "https://edge.forgecdn.net/files/9687/815/ComplementaryUnbound_r5.10.zip"
+        "https://mediafilez.forgecdn.net/files/7251/787/Bliss_v2.1.2_%28Chocapic13_Shaders_edit%29.zip",
+        "https://edge.forgecdn.net/files/7251/787/Bliss_v2.1.2_%28Chocapic13_Shaders_edit%29.zip"
       ]
     },
     {

@@ -10,7 +10,7 @@ hash = "3408008f5263a28ef71d381a8c6709cdeba7342c6cf35212556a4a2bca357976"
 
 [[files]]
 file = "config/DistantHorizons.toml"
-hash = "7a28c9b74cb7fc223bf1a1677450658af45b0d283b5f4100c51bbb921258c995"
+hash = "7395ebc1b92b5f098f35c116e5cef193a7b5f15d653eda1389b313f267a056bd"
 
 [[files]]
 file = "config/Mekanism/client.toml"
@@ -294,7 +294,7 @@ hash = "4a5c6ebcee81070c2e8794ce20416b11c8543c3c764bbefeb60030f7b14285bf"
 
 [[files]]
 file = "config/oculus.properties"
-hash = "ec0d40a3b8d9def5ea74200ac456287eeecd9d0db43b142278e2f55aaf65e247"
+hash = "4750fb9788a7b2d1628195c4a0b674112cd2a1b73efe495588ce4ff0e70765fb"
 
 [[files]]
 file = "config/particular-common.toml"
@@ -3997,8 +3997,12 @@ hash = "65b91c7c913f52dd44a88643f685e3ffe06a75b4a2ef0d6c2b794f457c8cad88"
 metafile = true
 
 [[files]]
-file = "shaderpacks/complementary-unbound.pw.toml"
-hash = "13e0201a02815748bf386b288772a179d6d8bcc2000855cf71d54deda910844c"
+file = "shaderpacks/Bliss_v2.1.2_(Chocapic13_Shaders_edit).zip.txt"
+hash = "c8bfb7acfc6f06129c8147c0e862457e90a062d2e8285ad4e9437e4e5ab3a8f2"
+
+[[files]]
+file = "shaderpacks/bliss-shader.pw.toml"
+hash = "960ff0bf24fac909dd6c99fc7a3630d833c21937c07f2c713c8b43ba308185bc"
 metafile = true
 
 [[files]]
