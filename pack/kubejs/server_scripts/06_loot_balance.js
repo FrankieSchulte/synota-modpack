@@ -249,8 +249,15 @@ function synotaIsTier5Chest(ctx) {
   return false
 }
 
-function synotaApplyTierChestRewards(ctx, cfg) {
+function synotaApplyTierChestRewards(ctx, biomeTier) {
   if (!synotaChestHasRealLoot(ctx)) return
+  var tid = ctx.getLootTableId ? String(ctx.getLootTableId()) : ''
+  var structureTier = synotaGetStructureLootTier(tid)
+  var effectiveTier = structureTier > biomeTier ? structureTier : biomeTier
+  if (effectiveTier < 0) effectiveTier = 0
+  if (effectiveTier > 5) effectiveTier = 5
+  var cfg = SYNOTA_CHEST_TIER_BY_NUM[effectiveTier]
+  if (!cfg) return
   if (cfg.primaryCoin && Math.random() < cfg.primaryChance) {
     ctx.addLoot(LootEntry.of(cfg.primaryCoin, synotaRandInt(cfg.primaryMin, cfg.primaryMax)))
   }
@@ -259,6 +266,261 @@ function synotaApplyTierChestRewards(ctx, cfg) {
   }
   if (cfg.rerollChance > 0 && Math.random() < cfg.rerollChance) {
     ctx.addLoot(LootEntry.of('synota:perk_reroll_token', 1))
+  }
+}
+
+// =========================================================================
+// WAVE 14 STRUCTURE-TIER RESOLVER & ANTI-SKIP / ANTI-FLOOD SANITIZER
+// Covers all 7 landmark structure mods:
+//   totw_modded, structory, structory_towers, dungeons_arise,
+//   dungeons_arise_seven_seas, explorify, valhelsia_structures
+// Canonical tiers match StructureTierRegistry (1..4); returns 0 otherwise.
+// =========================================================================
+function synotaStartsWithAny(str, prefixes) {
+  for (var i = 0; i < prefixes.length; i++) {
+    if (str.indexOf(prefixes[i]) === 0) return true
+  }
+  return false
+}
+
+function synotaContainsAny(str, parts) {
+  for (var i = 0; i < parts.length; i++) {
+    if (str.indexOf(parts[i]) !== -1) return true
+  }
+  return false
+}
+
+var SYNOTA_W14_STRUCTORY_T2 = [
+  'harvest/manor2/',
+  'harvest/old_manor/',
+  'ruin/taiga/',
+  'library/high',
+]
+
+var SYNOTA_W14_TOWERS_T1 = [
+  'farm_',
+  'forager_',
+  'nomad_',
+  'small_firetower_',
+  'taiga_',
+]
+
+var SYNOTA_W14_TOWERS_T3 = [
+  'crimson_',
+  'warped_',
+  'sword_portal',
+]
+
+var SYNOTA_W14_WDA_T4 = [
+  'chests/heavenly_rider/',
+  'chests/heavenly_challenger/',
+  'chests/heavenly_conqueror/',
+]
+
+var SYNOTA_W14_WDA_T3 = [
+  'chests/bandit_towers/',
+  'chests/ceryneian_hind/',
+  'chests/coliseum/',
+  'chests/foundry/',
+  'chests/keep_kayra/',
+  'chests/mechanical_nest/',
+  'chests/mining_system/',
+  'chests/monastery/',
+  'chests/mushroom_mines/',
+  'chests/plague_asylum/',
+  'chests/scorched_mines/',
+  'chests/shiraz_palace/',
+  'chests/typhon/',
+  'chests/mines_treasure_big',
+]
+
+var SYNOTA_W14_WDA_T1 = [
+  'chests/fishing_hut/',
+  'chests/wishing_well/',
+  'chests/small_prairie_house/',
+  'chests/merchant_campsite/',
+  'chests/small_blimp/',
+  'chests/greenwood_pub/',
+  'chests/jungle_tree_house/',
+  'chests/mines_treasure_small',
+]
+
+var SYNOTA_W14_EXPLORIFY_T2 = [
+  'dark_forest_settlement',
+  'mausoleum',
+  'pyramid',
+  'watchtower',
+  'settlement',
+]
+
+var SYNOTA_W14_VALHELSIA_T2 = [
+  'chests/castle',
+  'chests/deep_spawner_room',
+  'chests/forge',
+  'chests/spawner_dungeon',
+  'chests/witch_hut',
+  'chests/treasure',
+]
+
+function synotaGetStructureLootTier(tableId) {
+  if (!tableId) return 0
+  var colon = tableId.indexOf(':')
+  if (colon === -1) return 0
+  var ns = tableId.substring(0, colon)
+  var path = tableId.substring(colon + 1)
+
+  if (ns === 'totw_modded') {
+    return 1
+  }
+  if (ns === 'structory') {
+    if (synotaStartsWithAny(path, SYNOTA_W14_STRUCTORY_T2)) return 2
+    return 1
+  }
+  if (ns === 'structory_towers') {
+    if (path.indexOf('end_tower') !== -1) return 4
+    if (synotaContainsAny(path, SYNOTA_W14_TOWERS_T3)) return 3
+    if (synotaContainsAny(path, SYNOTA_W14_TOWERS_T1)) return 1
+    return 2
+  }
+  if (ns === 'dungeons_arise') {
+    if (path.indexOf('chests/') !== 0) return 0
+    if (synotaStartsWithAny(path, SYNOTA_W14_WDA_T4)) return 4
+    if (synotaStartsWithAny(path, SYNOTA_W14_WDA_T3)) return 3
+    if (synotaStartsWithAny(path, SYNOTA_W14_WDA_T1)) return 1
+    return 2
+  }
+  if (ns === 'dungeons_arise_seven_seas') {
+    if (path.indexOf('chests/') !== 0) return 0
+    if (path.indexOf('chests/unicorn_galleon/') === 0) return 3
+    if (path.indexOf('chests/small_yacht/') === 0) return 1
+    return 2
+  }
+  if (ns === 'explorify') {
+    if (path.indexOf('end_shipwreck') !== -1) return 4
+    if (path.indexOf('black_spiral') !== -1) return 3
+    if (synotaContainsAny(path, SYNOTA_W14_EXPLORIFY_T2)) return 2
+    return 1
+  }
+  if (ns === 'valhelsia_structures') {
+    if (path.indexOf('chests/') !== 0 && path.indexOf('treasure/') !== 0) return 0
+    if (synotaStartsWithAny(path, SYNOTA_W14_VALHELSIA_T2)) return 2
+    return 1
+  }
+  return 0
+}
+
+var SYNOTA_DIAMOND_TO_IRON = {
+  'minecraft:diamond_sword': 'minecraft:iron_sword',
+  'minecraft:diamond_axe': 'minecraft:iron_axe',
+  'minecraft:diamond_pickaxe': 'minecraft:iron_pickaxe',
+  'minecraft:diamond_shovel': 'minecraft:iron_shovel',
+  'minecraft:diamond_hoe': 'minecraft:iron_hoe',
+  'minecraft:diamond_helmet': 'minecraft:iron_helmet',
+  'minecraft:diamond_chestplate': 'minecraft:iron_chestplate',
+  'minecraft:diamond_leggings': 'minecraft:iron_leggings',
+  'minecraft:diamond_boots': 'minecraft:iron_boots',
+}
+
+function synotaSanitizeWave14StructureLoot(ctx) {
+  try {
+    if (!ctx || !ctx.getLootTableId) return
+    var tid = String(ctx.getLootTableId())
+    var sTier = synotaGetStructureLootTier(tid)
+    if (sTier <= 0) return
+
+    var toRemove = {}
+    var toAdd = []
+
+    ctx.forEachLoot(function (stack) {
+      if (!stack || stack.isEmpty()) return
+      var id = String(stack.id)
+      var isNetherite = id.indexOf('minecraft:netherite_') === 0 || id === 'minecraft:ancient_debris'
+
+      if (sTier === 1) {
+        if (isNetherite) {
+          toRemove[id] = true
+          toAdd.push(LootEntry.of('minecraft:iron_ingot', 1))
+          toAdd.push(LootEntry.of('lightmanscurrency:coin_copper', synotaRandInt(4, 10)))
+        } else if (
+          id === 'minecraft:elytra' ||
+          id === 'minecraft:nether_star' ||
+          id === 'minecraft:wither_skeleton_skull' ||
+          id === 'minecraft:trident'
+        ) {
+          toRemove[id] = true
+          toAdd.push(LootEntry.of('lightmanscurrency:coin_copper', synotaRandInt(4, 10)))
+        } else if (id === 'minecraft:totem_of_undying' || id === 'minecraft:enchanted_golden_apple') {
+          toRemove[id] = true
+          toAdd.push(LootEntry.of('minecraft:golden_apple', 1))
+          toAdd.push(LootEntry.of('lightmanscurrency:coin_copper', synotaRandInt(4, 8)))
+        } else if (id === 'minecraft:diamond_block') {
+          toRemove[id] = true
+          toAdd.push(LootEntry.of('minecraft:iron_ingot', synotaRandInt(2, 3)))
+        } else if (id === 'minecraft:emerald_block') {
+          toRemove[id] = true
+          toAdd.push(LootEntry.of('minecraft:emerald', synotaRandInt(1, 2)))
+        } else if (id === 'minecraft:gold_block') {
+          toRemove[id] = true
+          toAdd.push(LootEntry.of('minecraft:gold_ingot', synotaRandInt(2, 3)))
+        } else if (SYNOTA_DIAMOND_TO_IRON[id]) {
+          toRemove[id] = true
+          toAdd.push(LootEntry.of(SYNOTA_DIAMOND_TO_IRON[id], 1))
+        }
+      } else if (sTier === 2) {
+        if (isNetherite) {
+          toRemove[id] = true
+          toAdd.push(LootEntry.of('minecraft:diamond', synotaRandInt(1, 2)))
+        } else if (id === 'minecraft:elytra' || id === 'minecraft:nether_star' || id === 'minecraft:wither_skeleton_skull') {
+          toRemove[id] = true
+          toAdd.push(LootEntry.of('lightmanscurrency:coin_iron', 1))
+        } else if (id === 'minecraft:diamond_block') {
+          toRemove[id] = true
+          toAdd.push(LootEntry.of('minecraft:diamond', synotaRandInt(2, 3)))
+        } else if (id === 'minecraft:emerald_block') {
+          toRemove[id] = true
+          toAdd.push(LootEntry.of('minecraft:emerald', synotaRandInt(3, 4)))
+        } else if (id === 'minecraft:totem_of_undying' || id === 'minecraft:enchanted_golden_apple') {
+          toRemove[id] = true
+          toAdd.push(LootEntry.of('minecraft:golden_apple', 1))
+          toAdd.push(LootEntry.of('lightmanscurrency:coin_iron', 1))
+        }
+      } else if (sTier === 3) {
+        if (id === 'minecraft:elytra' || id === 'minecraft:nether_star') {
+          toRemove[id] = true
+          toAdd.push(LootEntry.of('lightmanscurrency:coin_iron', 2))
+        } else if (id === 'minecraft:netherite_block') {
+          toRemove[id] = true
+          toAdd.push(LootEntry.of('minecraft:netherite_scrap', 1))
+        } else if (id === 'minecraft:diamond_block' || id === 'minecraft:emerald_block') {
+          if (stack.count > 1) stack.count = 1
+        } else if (id === 'minecraft:gold_block' || id === 'minecraft:netherite_scrap') {
+          if (stack.count > 2) stack.count = 2
+        } else if (id === 'minecraft:netherite_ingot') {
+          if (stack.count > 1) stack.count = 1
+        }
+      } else if (sTier >= 4) {
+        if (id === 'minecraft:nether_star') {
+          toRemove[id] = true
+          toAdd.push(LootEntry.of('lightmanscurrency:coin_gold', 1))
+        } else if (id === 'minecraft:netherite_block') {
+          toRemove[id] = true
+          toAdd.push(LootEntry.of('minecraft:netherite_ingot', 2))
+        } else if (id === 'minecraft:diamond_block' || id === 'minecraft:emerald_block') {
+          if (stack.count > 2) stack.count = 2
+        }
+      }
+    })
+
+    for (var remId in toRemove) {
+      if (toRemove[remId] === true) {
+        ctx.removeLoot(remId)
+      }
+    }
+    for (var j = 0; j < toAdd.length; j++) {
+      ctx.addLoot(toAdd[j])
+    }
+  } catch (err) {
+    console.warn('[Synota Loot Balance] Wave 14 sanitizer skipped: ' + err)
   }
 }
 
@@ -336,6 +598,15 @@ var SYNOTA_CHEST_TIER_CFGS = {
     rerollChance: 0.04,
   },
 }
+
+var SYNOTA_CHEST_TIER_BY_NUM = [
+  SYNOTA_CHEST_TIER_CFGS.t0,
+  SYNOTA_CHEST_TIER_CFGS.t1,
+  SYNOTA_CHEST_TIER_CFGS.t2,
+  SYNOTA_CHEST_TIER_CFGS.t3,
+  SYNOTA_CHEST_TIER_CFGS.t4,
+  SYNOTA_CHEST_TIER_CFGS.t5,
+]
 
 LootJS.modifiers(function (event) {
   // =========================================================================
@@ -540,13 +811,42 @@ LootJS.modifiers(function (event) {
       .addLootTypeModifier(LootType.CHEST)
       .anyDimension('minecraft:overworld')
       .anyBiome(bTag)
-      .replaceLoot('minecraft:ancient_debris', 'minecraft:gold_ingot')
-      .replaceLoot('minecraft:netherite_ingot', 'minecraft:diamond')
-      .replaceLoot('minecraft:netherite_scrap', 'minecraft:gold_ingot')
+      .apply(function (ctx) {
+        var tid = ctx && ctx.getLootTableId ? String(ctx.getLootTableId()) : ''
+        // Preserve properly sanitized Tier 3-4 megastructure rewards (e.g. WDA Skyships/Palaces/Foundry)
+        if (synotaGetStructureLootTier(tid) >= 3) return
+        var rem = {}
+        var add = []
+        ctx.forEachLoot(function (stack) {
+          if (!stack || stack.isEmpty()) return
+          var id = String(stack.id)
+          if (id === 'minecraft:ancient_debris' || id === 'minecraft:netherite_scrap') {
+            rem[id] = true
+            add.push(LootEntry.of('minecraft:gold_ingot', 1))
+          } else if (id === 'minecraft:netherite_ingot') {
+            rem[id] = true
+            add.push(LootEntry.of('minecraft:diamond', 1))
+          }
+        })
+        for (var k in rem) {
+          if (rem[k] === true) ctx.removeLoot(k)
+        }
+        for (var a = 0; a < add.length; a++) {
+          ctx.addLoot(add[a])
+        }
+      })
     earlyBlockedHighTierLoot.forEach(function (blockedId) {
       mod.removeLoot(blockedId)
     })
   })
+
+  // Wave 14 Landmark & Structure Mods (TotW Modded, Structory, Structory Towers, WDA, Seven Seas,
+  // Explorify, Valhelsia Structures): tier-matched anti-skip & mineral-block flood sanitizer!
+  event
+    .addLootTableModifier(/^(totw_modded|structory|structory_towers|dungeons_arise|dungeons_arise_seven_seas|explorify|valhelsia_structures):.*/)
+    .apply(function (ctx) {
+      synotaSanitizeWave14StructureLoot(ctx)
+    })
 
   // Terralith Day-1 Fortified/Desert Villages: prevent Day-1 Emerald Blocks, Diamond Ore & Notch Apples
   event
@@ -560,16 +860,17 @@ LootJS.modifiers(function (event) {
     .removeLoot('minecraft:trident')
 
   // =========================================================================
-  // 4. ADDITIVE BIOME-TIER CHEST CACHES & FATEWEAVER REROLL TOKENS (TIERS 0-5)
+  // 4. ADDITIVE BIOME-TIER + STRUCTURE-TIER CHEST CACHES & REROLL TOKENS (T0-T5)
   //    Evaluates native chest loot FIRST: empty, spawn_bonus_chest, and
   //    junk-only filler chests receive ZERO bonus coins and ZERO Reroll Tokens!
+  //    Uses effectiveTier = Math.max(biomeTier, structureTier) for Wave 14 mods.
   // =========================================================================
   // Tier 0 (Homestead): Copper ONLY (~35% for 2-6 Copper) + 0.1% Reroll Token
   event
     .addLootTypeModifier(LootType.CHEST)
     .anyBiome('#synota:biome_tier_0')
     .apply(function (ctx) {
-      synotaApplyTierChestRewards(ctx, SYNOTA_CHEST_TIER_CFGS.t0)
+      synotaApplyTierChestRewards(ctx, 0)
     })
 
   // Modest Copper bonus on classic Overworld Treasure chests (Buried Treasure, Pyramids,
@@ -596,7 +897,7 @@ LootJS.modifiers(function (event) {
     .addLootTypeModifier(LootType.CHEST)
     .anyBiome('#synota:biome_tier_1')
     .apply(function (ctx) {
-      synotaApplyTierChestRewards(ctx, SYNOTA_CHEST_TIER_CFGS.t1)
+      synotaApplyTierChestRewards(ctx, 1)
     })
 
   event
@@ -618,7 +919,7 @@ LootJS.modifiers(function (event) {
     .addLootTypeModifier(LootType.CHEST)
     .anyBiome('#synota:biome_tier_2')
     .apply(function (ctx) {
-      synotaApplyTierChestRewards(ctx, SYNOTA_CHEST_TIER_CFGS.t2)
+      synotaApplyTierChestRewards(ctx, 2)
     })
 
   event
@@ -644,7 +945,7 @@ LootJS.modifiers(function (event) {
     .anyDimension(tier3Dims)
     .anyBiome('#synota:biome_tier_3')
     .apply(function (ctx) {
-      synotaApplyTierChestRewards(ctx, SYNOTA_CHEST_TIER_CFGS.t3)
+      synotaApplyTierChestRewards(ctx, 3)
     })
 
   event
@@ -670,7 +971,7 @@ LootJS.modifiers(function (event) {
     .anyDimension('minecraft:overworld')
     .anyBiome('#synota:biome_tier_3')
     .apply(function (ctx) {
-      synotaApplyTierChestRewards(ctx, SYNOTA_CHEST_TIER_CFGS.t2)
+      synotaApplyTierChestRewards(ctx, 2)
     })
 
   event
@@ -694,8 +995,7 @@ LootJS.modifiers(function (event) {
     .addLootTypeModifier(LootType.CHEST)
     .anyBiome('#synota:biome_tier_4')
     .apply(function (ctx) {
-      var cfg = synotaIsTier5Chest(ctx) ? SYNOTA_CHEST_TIER_CFGS.t5 : SYNOTA_CHEST_TIER_CFGS.t4
-      synotaApplyTierChestRewards(ctx, cfg)
+      synotaApplyTierChestRewards(ctx, synotaIsTier5Chest(ctx) ? 5 : 4)
     })
 
   event
