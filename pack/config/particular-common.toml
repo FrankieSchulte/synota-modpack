@@ -149,10 +149,10 @@
 			heightScaling = true
 			#Cascade intensity for a 1 block fall (1.0 = normal)
 			#Range: 0.0 ~ 5.0
-			minIntensity = 0.4
+			minIntensity = 0.15
 			#Cascade intensity for a fall of maxFallHeight blocks or more (1.0 = normal)
 			#Range: 0.0 ~ 5.0
-			maxIntensity = 1.6
+			maxIntensity = 0.5
 			#Fall height (in blocks) at which a cascade reaches its maximum intensity
 			#Range: 1 ~ 64
 			maxFallHeight = 16
@@ -161,10 +161,10 @@
 			foamDensity = 0.1
 			#Multiplier for the size of cascade foam puffs
 			#Range: 0.25 ~ 4.0
-			puffSize = 0.3
+			puffSize = 0.25
 			#Multiplier for the amount of cascade mist
 			#Range: 0.0 ~ 2.0
-			mistDensity = 1.25
+			mistDensity = 1.4
 
 		[general.advancedSettings.leafSnowSettings]
 			#Chance of snow falling off a leaf block (higher = less frequent). Twice as frequent while it is snowing
