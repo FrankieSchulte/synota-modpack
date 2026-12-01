@@ -89,6 +89,10 @@ file = "config/ars_nouveau-common.toml"
 hash = "16ca8cabf6dea3387581879a2930c5ff2f4925142ab230c2c2c85d6aceb50c52"
 
 [[files]]
+file = "config/artifacts/client.json5"
+hash = "dfae4a12bf924a5e12380032ff257ec535c6b003fef539a3893adb05c0a69c56"
+
+[[files]]
 file = "config/artifacts/common.json5"
 hash = "110a502ec69c98e6e4af88d6cc84a555a2d379aa1e6d1ee6f373790dfe24825e"
 
@@ -98,11 +102,11 @@ hash = "2028bf750b07e7623c9e1bb574c60e4673496e6dce5007df07e6f13cfe0c7787"
 
 [[files]]
 file = "config/auroras/overworld.json"
-hash = "369e35a15f76e1a79ba4ff888e2c54088eae3ba361d29e9dfb986d341ad903c3"
+hash = "27caa1aa08ee66e31411d49c0e337082106359f2dc27b21280a3364af96618cc"
 
 [[files]]
 file = "config/auroras/overworld_temperate_rare.json"
-hash = "c02316671e041b0db249e1f39234b7a4e0b2cdb62866fcf8edb0e2602ba33d18"
+hash = "5432f3bc15607b9128b79b18cb2e6beb5aa4b823bb1e4a9cd23a9bc324200234"
 
 [[files]]
 file = "config/badoptimizations.txt"
@@ -218,27 +222,27 @@ hash = "26f374c27fda2a577d3ecd56f708d5cdaa0874c8c0c1740c59f55d80b4ac9ef5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tier_0_homestead.snbt"
-hash = "48d855a0fe8b0026a8e64c152168703a14094fb2b2dcd5b7ee6aaab3742f47cc"
+hash = "9b096f15bfd16129f8b4a2692ed2c4d95e114b07f480329197bcf4b1b5425388"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tier_1_frontier.snbt"
-hash = "fce9e006aaf698c30b0435772f04c31b301dbb78200a8602d1b34910372046bd"
+hash = "f6632b2a9310dd8a4cfd1c5261e44b18fe627ba09f14201d1d504f710b758bb0"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tier_2_sky_and_steel.snbt"
-hash = "df1cee1ccc6213e4d12d186fb3faacf023cf1801d3c8a285b9a5d3d21931823e"
+hash = "c825360e517cbe2f5c1f54e7d4daa9ccbbff7e60936483e14583d2381699c99d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tier_3_scorched_depths.snbt"
-hash = "d6ebc7eab0437f0812dee34245eccd792ca23aecc10d590446ce9a3a92906457"
+hash = "c8ebdc96960d3dcb9c19f7402053799854ee729dbf29cea11b31c9e5813bbaea"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tier_4_void_mastery.snbt"
-hash = "8b28244439e228860a95d1a6c78cdc87dba4dfb3eb3062bf574e543fd04a0aee"
+hash = "41bed7df3421474a871c56fb78382ccfbd1b533e91b82cd533212f29a62dbde4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tier_5_magitech_convergence.snbt"
-hash = "2a2bc1026ac0546a9323383aa11ef778a1f9fabca827eb26d0c8221e4802f5b6"
+hash = "afcaca45500f33b1b9608ffaf9f04f455d43bf4307ea2015da3bcfc81c9c41d7"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -262,7 +266,7 @@ hash = "76c293736ad80efd039d15de9db31c678c35092ccc6df949ce8fd9698a7f1a5b"
 
 [[files]]
 file = "config/lightmanscurrency-common.txt"
-hash = "f48db0e5ea940fa28b5cdbe0e804f8a3d09df30da6180f40ebf95bb57fe5480d"
+hash = "e315129aaea2893f376a3db49db9f4311485cab1b72dc47826bd4d616cf2fc3d"
 
 [[files]]
 file = "config/lightmanscurrency-server.txt"
@@ -286,7 +290,7 @@ hash = "ec0d40a3b8d9def5ea74200ac456287eeecd9d0db43b142278e2f55aaf65e247"
 
 [[files]]
 file = "config/particular-common.toml"
-hash = "94a98bd3f8713906bcfadcddb73cabb284f434b472afc0c9bb2e28e9db99d255"
+hash = "fb00f723cb66d9ea65dc9831ae64c2e2e8bb54d3964b685e499fd82fa2f2b6ff"
 
 [[files]]
 file = "config/puffish_skills/categories/exploration/category.json"
@@ -369,12 +373,24 @@ file = "config/servercore/optimizations.yml"
 hash = "a30cd9e19a0898f36469b573d68d388b57abbca8cab6b7bb10c630de326ffd57"
 
 [[files]]
+file = "config/sound_physics_remastered/occlusion.properties"
+hash = "cb08fad009eefaaf888bb4324c351ac426a49fb0db7cb75c4fddbcdcf8d8f414"
+
+[[files]]
+file = "config/sound_physics_remastered/reflectivity.properties"
+hash = "bc029afc200ba2fba522a27245d65c8e5db0f20cd0eddd5873a316054d962923"
+
+[[files]]
+file = "config/sound_physics_remastered/sound_rates.properties"
+hash = "abd06a62a5462742c423f3eee8ce1978d56d8e4ff86496e9bd9065861f0890c5"
+
+[[files]]
 file = "config/sound_physics_remastered/soundphysics.properties"
 hash = "6019d3906f3ca46f5d05b258761bdd36955154ef58a4c9358e275b0d6cf5f4a5"
 
 [[files]]
 file = "config/streamsreflowing-client.properties"
-hash = "8f9b6cbc6208705d832e996d86c9b691c5a2f1357d686fa88fa15204e711ab6c"
+hash = "fdf00824844e8a019daff6c91545b9534d01bd80b2bce98d072a201e686cc312"
 
 [[files]]
 file = "config/streamsreflowing.properties"
@@ -390,7 +406,7 @@ hash = "f83dc8e62f9d22fd0960671c680e360f71f47a0fd94e1c42b7ee625eb6e9c429"
 
 [[files]]
 file = "config/weatherglass.properties"
-hash = "094a8ebe7f7a081e8d446808fc2bdcba9e4af0caeb02fadb27d30203752c5c27"
+hash = "1565dcad9d9a604b8ac8a5eb83a3f384b9b20202674f5b1375840db6067fce77"
 
 [[files]]
 file = "defaultconfigs/aether-server.toml"
@@ -415,6 +431,10 @@ hash = "7cf44bc2b79d6798ac1b0bca7dc52ab570a14ade2c11eccf4e1272ce6e081001"
 [[files]]
 file = "defaultconfigs/ftbquests/client-config.snbt"
 hash = "9e81651d680291e2c8ab65f4a1168a9f8ccb974d688cf8203d9abf843c8bd346"
+
+[[files]]
+file = "defaultconfigs/ftbxmodcompat/ftbxmodcompat.snbt"
+hash = "a16630bdc2fbecab73b939d2adb903481b3c1f84bf1bd02cc2bed1d1189f9770"
 
 [[files]]
 file = "defaultconfigs/occultism-server.toml"
@@ -455,6 +475,14 @@ hash = "d2b88c7a3f70a0209949e300cbf8634e3b66a9b7763d30afd7e44b3f2cc03409"
 [[files]]
 file = "kubejs/assets/minecraft/textures/entity/creeper/hector_creeper.png"
 hash = "d372db3d4296741dbde8dc02dc9df5ddccc0a35d4bed0bc9561655f40dff69e0"
+
+[[files]]
+file = "kubejs/assets/particular/particles/cascade.json"
+hash = "56068a34dae6f0e3a4c8fea864b44c92309d27c28d2dec2c90897a816010401a"
+
+[[files]]
+file = "kubejs/assets/particular/textures/particle/cascade_empty.png"
+hash = "2aa4fa20701cdd6d8d56046069001186b5267e3ee7d0ef618ad2f4a683723e11"
 
 [[files]]
 file = "kubejs/assets/synota/lang/en_us.json"
@@ -826,7 +854,7 @@ hash = "20abb928d92c956501caa24de3c47278ac4daaa14610aa1b9eb8e405bddbe8d8"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_pools/bountiful/synota_t2_rews.json"
-hash = "b7cc696e76752f62f280f1bdd043aa019fc4e43e20a61736dc974d2db4544763"
+hash = "aa3faaa8a33549e2e741ecc0f54063292240a3551c440e477e0311a03ee0f6ad"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_pools/bountiful/synota_t3_objs.json"
@@ -834,7 +862,7 @@ hash = "5dd64fb0479864ccaca1abb0370c7a862a6f0983f33821c36b09069eddcb28cd"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_pools/bountiful/synota_t3_rews.json"
-hash = "6fe5880bf3f13f72032da856b7f1a0a60e0f20396f7d8b8076352625da00a48c"
+hash = "571d32f97e8766cb14adddfedd75aec229693e5cd23542c5bb63b34ad02410f3"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_pools/bountiful/synota_t4_objs.json"
@@ -842,7 +870,7 @@ hash = "283eaed6c6ec44f80b5704eb7bccfeaf421a3bbda68ba8d5c0b2b21e6aed4de2"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_pools/bountiful/synota_t4_rews.json"
-hash = "12f30454eabea22a3f3b4bd44f83359d1eeebc5d7f54cfc4290770f322631466"
+hash = "0c374d928750398e09943e57ead8f6a7f1b53c72a835d6d0f093c7f750ebbee7"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_pools/bountiful/synota_t5_objs.json"
@@ -850,7 +878,7 @@ hash = "12a7933390384e83eefa8dfe72d036438d8dc4a70e2ad13e559a8d00675302cc"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_pools/bountiful/synota_t5_rews.json"
-hash = "b11fcf06ec33d7331018fb279cbdfb0e721513902e71fbda0e99035eed764d81"
+hash = "a0cb4f7dafba524cbe20ba4fd34115cde7375c6fdc1a3562c099af2cfaf80e56"
 
 [[files]]
 file = "kubejs/data/cataclysm/tags/worldgen/biome/amethyst_crab_spawn.json"
@@ -3555,7 +3583,7 @@ metafile = true
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "74fbfd8152a07ad6f1017300f43f437f7704c3b0f6663cbf2fb061febb02529e"
+hash = "8364ab3d4a48ee2544e949c3eedd8c2ed094a5008b708ffcafd3649cea78a8f3"
 
 [[files]]
 file = "mods/synota_oracle-1.0.0.jar"
