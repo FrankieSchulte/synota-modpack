@@ -1,0 +1,24 @@
+{
+  "placement": {
+    "type": "valhelsia_structures:valhelsia_random_spread",
+    "exclusion_zones": [
+      {
+        "other_set": "betterwitchhuts:witch_hut",
+        "chunk_count": 10
+      },
+      {
+        "other_set": "betterwitchhuts:witch_circle",
+        "chunk_count": 8
+      }
+    ],
+    "salt": 174100042,
+    "separation": 28,
+    "spacing": 56
+  },
+  "structures": [
+    {
+      "structure": "valhelsia_structures:witch_hut",
+      "weight": 1
+    }
+  ]
+}

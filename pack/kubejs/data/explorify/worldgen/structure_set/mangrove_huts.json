@@ -1,0 +1,16 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spread_type": "linear",
+    "salt": 174100028,
+    "spacing": 48,
+    "separation": 24,
+    "frequency": 1.0
+  },
+  "structures": [
+    {
+      "structure": "explorify:mangrove_hut",
+      "weight": 1
+    }
+  ]
+}

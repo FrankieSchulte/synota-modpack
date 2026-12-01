@@ -1,0 +1,16 @@
+{
+  "structures": [
+    {
+      "structure": "explorify:ruins",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 174100020,
+    "frequency": 0.8,
+    "spread_type": "linear",
+    "spacing": 64,
+    "separation": 32
+  }
+}

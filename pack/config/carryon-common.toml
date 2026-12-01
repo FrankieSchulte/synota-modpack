@@ -171,7 +171,14 @@
 		"bloodmagic:*",
 		"forbidden_arcanus:hephaestus_forge",
 		"ars_nouveau:mob_jar",
-		"orbital_arsenal:*"
+		"orbital_arsenal:*",
+		"valhelsia_structures:special_spawner",
+		"valhelsia_structures:dungeon_door",
+		"valhelsia_structures:explorers_tent",
+		"valhelsia_structures:giant_fern",
+		"valhelsia_structures:*glazed_jar",
+		"valhelsia_structures:big_jar_top",
+		"valhelsia_structures:*sleeping_bag"
 	]
 
 	# Entities that cannot be picked up (all Carry On defaults preserved + Synota bosses)

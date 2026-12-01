@@ -1,0 +1,16 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spread_type": "linear",
+    "salt": 174100031,
+    "spacing": 44,
+    "separation": 20,
+    "frequency": 0.5
+  },
+  "structures": [
+    {
+      "structure": "explorify:end_shipwreck",
+      "weight": 1
+    }
+  ]
+}

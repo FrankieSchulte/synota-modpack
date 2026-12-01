@@ -1,0 +1,30 @@
+{
+  "structures": [
+    {
+      "structure": "dungeons_arise_seven_seas:unicorn_galleon",
+      "weight": 1
+    },
+    {
+      "structure": "dungeons_arise_seven_seas:pirate_junk",
+      "weight": 1
+    },
+    {
+      "structure": "dungeons_arise_seven_seas:small_yacht",
+      "weight": 1
+    },
+    {
+      "structure": "dungeons_arise_seven_seas:victory_frigate",
+      "weight": 1
+    },
+    {
+      "structure": "dungeons_arise_seven_seas:corsair_corvette",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 174100017,
+    "spacing": 88,
+    "separation": 56,
+    "type": "minecraft:random_spread"
+  }
+}

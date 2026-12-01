@@ -509,6 +509,9 @@ ServerEvents.tags('block', function (event) {
     'block_factorys_bosses:boss_spawner',
     'block_factorys_bosses:kraken_spawner',
     'block_factorys_bosses:underworld_arena_door',
+    'valhelsia_structures:special_spawner',
+    'valhelsia_structures:dungeon_door',
+    'valhelsia_structures:explorers_tent',
     'shippingbin:shipping_bin',
     'bountiful:bountyboard',
   ])

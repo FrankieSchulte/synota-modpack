@@ -1,0 +1,16 @@
+{
+  "structures": [
+    {
+      "structure": "explorify:mausoleum",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 174100019,
+    "frequency": 0.8,
+    "spread_type": "linear",
+    "spacing": 68,
+    "separation": 34
+  }
+}
