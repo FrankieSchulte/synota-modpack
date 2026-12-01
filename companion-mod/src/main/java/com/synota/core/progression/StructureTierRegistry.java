@@ -1,0 +1,391 @@
+package com.synota.core.progression;
+
+import it.unimi.dsi.fastutil.longs.LongIterator;
+import it.unimi.dsi.fastutil.longs.LongSet;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.StructureManager;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
+
+import java.util.IdentityHashMap;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+/**
+ * Canonical Structure-to-Tier registry (Tiers 1..4) covering all 7 Wave 14 structure mods
+ * (totw_modded, structory, structory_towers, dungeons_arise, dungeons_arise_seven_seas,
+ * explorify, valhelsia_structures) plus major vanilla/YUNG's/modded dungeons.
+ *
+ * Used by {@link BiomeMobScalingHandler} so hostile mobs spawning inside higher-tier dungeons
+ * scale to {@code Math.max(biomeTier, structureTier)} cleanly with zero chunk loading.
+ */
+public final class StructureTierRegistry {
+    private static final Map<String, Integer> STRUCTURE_TIERS = new LinkedHashMap<>();
+
+    private static volatile Registry<Structure> cachedRegistry = null;
+    private static volatile Map<Structure, Integer> cachedStructureMap = null;
+
+    static {
+        // =====================================================================
+        // TIER 1 — Frontier
+        // =====================================================================
+        // Towers of the Wild Modded
+        reg(1,
+                "totw_modded:regular",
+                "totw_modded:desert",
+                "totw_modded:ice",
+                "totw_modded:derelict",
+                "totw_modded:derelict_grass",
+                "totw_modded:jungle",
+                "totw_modded:badlands",
+                "totw_modded:ocean",
+                "totw_modded:ocean_warm"
+        );
+        // Structory
+        reg(1,
+                "structory:abandoned_camp",
+                "structory:abandoned_chapel",
+                "structory:boat",
+                "structory:firetower",
+                "structory:graveyard",
+                "structory:outcast_villager_desert",
+                "structory:outcast_villager_grassy",
+                "structory:ruin_grassy",
+                "structory:swamp_ruin",
+                "structory:taiga_ruin_surface",
+                "structory:jungle_ruin",
+                "structory:dense_forest_ruin"
+        );
+        // Structory: Towers
+        reg(1,
+                "structory_towers:farmer_outpost",
+                "structory_towers:foraging_outpost",
+                "structory_towers:small_firetower",
+                "structory_towers:nomad_outpost",
+                "structory_towers:taiga_outpost"
+        );
+        // When Dungeons Arise
+        reg(1,
+                "dungeons_arise:fishing_hut",
+                "dungeons_arise:wishing_well",
+                "dungeons_arise:small_prairie_house",
+                "dungeons_arise:merchant_campsite",
+                "dungeons_arise:small_blimp",
+                "dungeons_arise:greenwood_pub",
+                "dungeons_arise:jungle_tree_house"
+        );
+        // When Dungeons Arise: Seven Seas
+        reg(1,
+                "dungeons_arise_seven_seas:small_yacht"
+        );
+        // Explorify
+        reg(1,
+                "explorify:campsite",
+                "explorify:farmstead",
+                "explorify:guide_post_cold",
+                "explorify:guide_post_warm",
+                "explorify:mangrove_hut",
+                "explorify:supply_cache/birch",
+                "explorify:supply_cache/dark",
+                "explorify:supply_cache/desert",
+                "explorify:supply_cache/forest",
+                "explorify:supply_cache/jungle",
+                "explorify:supply_cache/mangrove",
+                "explorify:supply_cache/taiga",
+                "explorify:tavern",
+                "explorify:desert_shrine",
+                "explorify:ruins"
+        );
+        // Valhelsia Structures
+        reg(1,
+                "valhelsia_structures:big_tree",
+                "valhelsia_structures:desert_house",
+                "valhelsia_structures:player_house",
+                "valhelsia_structures:spawner_room",
+                "valhelsia_structures:tower_ruin"
+        );
+        // Existing Tier 1 Dungeons
+        reg(1,
+                "minecraft:monument",
+                "betteroceanmonuments:ocean_monument",
+                "minecraft:mansion",
+                "nova_structures:undead_crypt",
+                "nova_structures:witch_villa",
+                "nova_structures:ruin_town"
+        );
+
+        // =====================================================================
+        // TIER 2 — Sky & Steel
+        // =====================================================================
+        // Towers of the Wild Modded
+        reg(2,
+                "totw_modded:aether"
+        );
+        // Structory
+        reg(2,
+                "structory:old_manor",
+                "structory:northern_ruin",
+                "structory:taiga_ruin_underground"
+        );
+        // Structory: Towers
+        reg(2,
+                "structory_towers:ancient_temple",
+                "structory_towers:engineer_tower",
+                "structory_towers:great_toadstool",
+                "structory_towers:lighthouse",
+                "structory_towers:mirage_outpost",
+                "structory_towers:ocean_pillar",
+                "structory_towers:overgrown_mangrove",
+                "structory_towers:pillager_lookout",
+                "structory_towers:quarter_outpost",
+                "structory_towers:sacred_relic_temple",
+                "structory_towers:wizard_tower"
+        );
+        // When Dungeons Arise
+        reg(2,
+                "dungeons_arise:abandoned_temple",
+                "dungeons_arise:aviary",
+                "dungeons_arise:bandit_village",
+                "dungeons_arise:bathhouse",
+                "dungeons_arise:giant_mushroom",
+                "dungeons_arise:illager_campsite",
+                "dungeons_arise:illager_corsair",
+                "dungeons_arise:illager_fort",
+                "dungeons_arise:illager_galley",
+                "dungeons_arise:illager_windmill",
+                "dungeons_arise:infested_temple",
+                "dungeons_arise:lighthouse",
+                "dungeons_arise:mushroom_house",
+                "dungeons_arise:mushroom_village",
+                "dungeons_arise:thornborn_towers",
+                "dungeons_arise:undead_pirate_ship"
+        );
+        // When Dungeons Arise: Seven Seas
+        reg(2,
+                "dungeons_arise_seven_seas:corsair_corvette",
+                "dungeons_arise_seven_seas:pirate_junk",
+                "dungeons_arise_seven_seas:victory_frigate"
+        );
+        // Explorify
+        reg(2,
+                "explorify:badlands_pyramid",
+                "explorify:dark_forest_settlement",
+                "explorify:mausoleum",
+                "explorify:watchtower/plains",
+                "explorify:watchtower/savanna",
+                "explorify:watchtower/taiga"
+        );
+        // Valhelsia Structures
+        reg(2,
+                "valhelsia_structures:castle",
+                "valhelsia_structures:castle_ruin",
+                "valhelsia_structures:deep_spawner_room",
+                "valhelsia_structures:forge",
+                "valhelsia_structures:spawner_dungeon",
+                "valhelsia_structures:witch_hut"
+        );
+        // Existing Tier 2 Dungeons
+        reg(2,
+                "minecraft:ancient_city",
+                "aether:bronze_dungeon",
+                "aether:silver_dungeon",
+                "aether:gold_dungeon",
+                "deep_aether:brass_dungeon",
+                "nova_structures:illager_manor",
+                "nova_structures:stray_fort",
+                "nova_structures:donjon",
+                "nova_structures:conduit_ruin",
+                "bosses_of_mass_destruction:lich_tower",
+                "terramity:infested_laboratory",
+                "terramity:overgrown_facility",
+                "terramity:mausoleum"
+        );
+
+        // =====================================================================
+        // TIER 3 — Scorched Depths
+        // =====================================================================
+        // Towers of the Wild Modded
+        reg(3,
+                "totw_modded:nether"
+        );
+        // Structory: Towers
+        reg(3,
+                "structory_towers:nether/fortress_tower",
+                "structory_towers:nether/strange_outpost",
+                "structory_towers:nether/warped_outpost",
+                "structory_towers:warped_greatsword"
+        );
+        // When Dungeons Arise
+        reg(3,
+                "dungeons_arise:bandit_towers",
+                "dungeons_arise:ceryneian_hind",
+                "dungeons_arise:coliseum",
+                "dungeons_arise:foundry",
+                "dungeons_arise:keep_kayra",
+                "dungeons_arise:mechanical_nest",
+                "dungeons_arise:mining_system",
+                "dungeons_arise:monastery",
+                "dungeons_arise:mushroom_mines",
+                "dungeons_arise:plague_asylum",
+                "dungeons_arise:scorched_mines",
+                "dungeons_arise:shiraz_palace",
+                "dungeons_arise:typhon"
+        );
+        // When Dungeons Arise: Seven Seas
+        reg(3,
+                "dungeons_arise_seven_seas:unicorn_galleon"
+        );
+        // Explorify
+        reg(3,
+                "explorify:black_spiral"
+        );
+        // Existing Tier 3 Dungeons
+        reg(3,
+                "minecraft:fortress",
+                "betterfortresses:fortress",
+                "minecraft:bastion_remnant",
+                "deeperdarker:ancient_temple",
+                "incendium:forbidden_castle",
+                "incendium:sanctum",
+                "incendium:infernal_altar",
+                "incendium:pipeline",
+                "incendium:reactor",
+                "cataclysm:soul_black_smith",
+                "cataclysm:burning_arena",
+                "terramity:trial_spire",
+                "terramity:chthonic_cathedral",
+                "terramity:chthonic_dungeon",
+                "terramity:chthonian_breach"
+        );
+
+        // =====================================================================
+        // TIER 4 — Void & Mastery
+        // =====================================================================
+        // Towers of the Wild Modded
+        reg(4,
+                "totw_modded:end"
+        );
+        // Structory: Towers
+        reg(4,
+                "structory_towers:end/end_tower"
+        );
+        // When Dungeons Arise
+        reg(4,
+                "dungeons_arise:heavenly_rider",
+                "dungeons_arise:heavenly_challenger",
+                "dungeons_arise:heavenly_conqueror"
+        );
+        // Explorify
+        reg(4,
+                "explorify:end_shipwreck"
+        );
+        // Existing Tier 4 Dungeons
+        reg(4,
+                "minecraft:stronghold",
+                "betterstrongholds:stronghold",
+                "minecraft:end_city",
+                "cataclysm:ruined_citadel",
+                "cataclysm:ancient_factory",
+                "cataclysm:sunken_city",
+                "cataclysm:cursed_pyramid",
+                "cataclysm:frosted_prison",
+                "cataclysm:acropolis"
+        );
+    }
+
+    private StructureTierRegistry() {}
+
+    private static void reg(int tier, String... ids) {
+        for (String id : ids) {
+            STRUCTURE_TIERS.put(id, tier);
+        }
+    }
+
+    public static int getTierForId(ResourceLocation id) {
+        if (id == null) return 0;
+        return STRUCTURE_TIERS.getOrDefault(id.toString(), 0);
+    }
+
+    public static void clearCache() {
+        cachedRegistry = null;
+        cachedStructureMap = null;
+    }
+
+    /**
+     * Returns the highest registered Synota Tier (1..4) of any structure whose actual pieces
+     * contain {@code pos}, or {@code 0} if none match. Strictly non-chunk-loading and safe during
+     * entity spawn / chunk promotion.
+     */
+    public static int getHighestStructureTierAt(ServerLevel level, BlockPos pos) {
+        if (level == null || pos == null) return 0;
+        if (!level.isLoaded(pos)) return 0;
+
+        try {
+            StructureManager sm = level.structureManager();
+            Map<Structure, LongSet> all = sm.getAllStructuresAt(pos);
+            if (all == null || all.isEmpty()) return 0;
+
+            Map<Structure, Integer> tierByStructure = resolveStructureCache(level);
+            int bestTier = 0;
+
+            for (Map.Entry<Structure, LongSet> entry : all.entrySet()) {
+                Structure structure = entry.getKey();
+                Integer mappedTier = tierByStructure.get(structure);
+                if (mappedTier == null || mappedTier <= bestTier) continue;
+
+                // Ensure all start chunks referenced by this structure are already loaded so
+                // getStructureWithPieceAt never triggers a synchronous neighboring chunk load!
+                LongSet startChunks = entry.getValue();
+                if (startChunks == null || startChunks.isEmpty() || !areAllStartChunksLoaded(level, startChunks)) {
+                    continue;
+                }
+
+                StructureStart start = sm.getStructureWithPieceAt(pos, structure);
+                if (start != null && start.isValid()) {
+                    bestTier = mappedTier;
+                    if (bestTier >= 4) {
+                        return bestTier;
+                    }
+                }
+            }
+            return bestTier;
+        } catch (Throwable ignored) {
+            return 0;
+        }
+    }
+
+    private static boolean areAllStartChunksLoaded(ServerLevel level, LongSet startChunks) {
+        LongIterator it = startChunks.iterator();
+        while (it.hasNext()) {
+            long packed = it.nextLong();
+            if (!level.hasChunk(ChunkPos.getX(packed), ChunkPos.getZ(packed))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static Map<Structure, Integer> resolveStructureCache(ServerLevel level) {
+        Registry<Structure> registry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
+        if (cachedRegistry == registry && cachedStructureMap != null) {
+            return cachedStructureMap;
+        }
+        Map<Structure, Integer> built = new IdentityHashMap<>();
+        for (Map.Entry<String, Integer> entry : STRUCTURE_TIERS.entrySet()) {
+            ResourceLocation rl = ResourceLocation.tryParse(entry.getKey());
+            if (rl == null) continue;
+            Structure s = registry.get(rl);
+            if (s != null) {
+                built.put(s, entry.getValue());
+            }
+        }
+        cachedRegistry = registry;
+        cachedStructureMap = built;
+        return built;
+    }
+}

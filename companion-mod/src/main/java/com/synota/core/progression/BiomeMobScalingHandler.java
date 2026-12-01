@@ -25,12 +25,14 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * Stamps `synota_biome_tier` (0..5) onto newly spawned hostile mobs based on the spawn biome's
- * Frontier Tier (used by KubeJS tiered mob coin/XP drops in 06_loot_balance.js) and applies
- * deterministic permanent AttributeModifiers for Tier 1..5 hostile mobs while skipping curated bosses.
+ * Stamps `synota_biome_tier` (0..5) onto newly spawned hostile mobs based on the higher of the
+ * spawn biome's Frontier Tier and any containing dungeon's Structure Tier (used by KubeJS tiered
+ * mob coin/XP drops in 06_loot_balance.js) and applies deterministic permanent AttributeModifiers
+ * for Tier 1..5 hostile mobs while skipping curated bosses.
  */
 public final class BiomeMobScalingHandler {
     public static final String NBT_BIOME_TIER = "synota_biome_tier";
+    public static final String NBT_STRUCTURE_SCALED = "synota_structure_scaled";
 
     private static final TagKey<EntityType<?>> FORGE_BOSSES =
             TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("forge", "bosses"));
@@ -92,6 +94,7 @@ public final class BiomeMobScalingHandler {
     @SubscribeEvent
     public void onServerStopping(ServerStoppingEvent event) {
         cachedOverrides = null;
+        StructureTierRegistry.clearCache();
     }
 
     @SubscribeEvent
@@ -115,8 +118,14 @@ public final class BiomeMobScalingHandler {
             cachedOverrides = overrides;
         }
 
-        int tier = Math.max(0, Math.min(5, BiomeTierResolver.resolveTier(dimId, biomeId, overrides).level));
+        int biomeTier = Math.max(0, Math.min(5, BiomeTierResolver.resolveTier(dimId, biomeId, overrides).level));
+        int structureTier = StructureTierRegistry.getHighestStructureTierAt(serverLevel, mob.blockPosition());
+        int tier = Math.max(biomeTier, Math.min(5, structureTier));
+
         pd.putInt(NBT_BIOME_TIER, tier);
+        if (structureTier > biomeTier) {
+            pd.putBoolean(NBT_STRUCTURE_SCALED, true);
+        }
 
         if (tier < 1) return;
 
