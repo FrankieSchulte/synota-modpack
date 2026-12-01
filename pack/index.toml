@@ -1209,12 +1209,40 @@ file = "kubejs/data/minecraft/worldgen/biome/wooded_badlands.json"
 hash = "5a6eaff5f3360092028100940d762f948e5a843b0b7f2d8208d8c7fa65200d98"
 
 [[files]]
+file = "kubejs/data/naturalist/tags/worldgen/biome/blacklist_capybara.json"
+hash = "b4655dc42f3b4cb8c6ac11a5ecef34132f2ce618f43fa5999c976554ff75debc"
+
+[[files]]
+file = "kubejs/data/naturalist/tags/worldgen/biome/blacklist_great_white_shark.json"
+hash = "457c86baec5bd342bebe4defa957398d686cc12eb11174b6331f21304b65b9bf"
+
+[[files]]
+file = "kubejs/data/naturalist/tags/worldgen/biome/has_capybara.json"
+hash = "07698056ef40497b29308b52d8a2e1e8e54a8f448ae30866873a69454186b32d"
+
+[[files]]
 file = "kubejs/data/naturalist/tags/worldgen/biome/has_desert_scorpion.json"
 hash = "46e4b606577f2db02d3464612dff8449d6a10c22bdb921040d6d627ee28170c0"
 
 [[files]]
+file = "kubejs/data/naturalist/tags/worldgen/biome/has_great_white_shark.json"
+hash = "d1de0b914097a391649f4187154e816e80a1e1e9e8948c0273e72c9920de9a78"
+
+[[files]]
+file = "kubejs/data/naturalist/tags/worldgen/biome/has_hedgehog.json"
+hash = "eaed7066f9fd5e6b6df0583ddb1f81379d30df2d088f8ac9fb55e77d448866fb"
+
+[[files]]
 file = "kubejs/data/naturalist/tags/worldgen/biome/has_mammoth.json"
-hash = "42e8eef9720741a01c21b091e14d928881b49ecce9649f26f4758cb3804b1e47"
+hash = "b4655dc42f3b4cb8c6ac11a5ecef34132f2ce618f43fa5999c976554ff75debc"
+
+[[files]]
+file = "kubejs/data/naturalist/tags/worldgen/biome/has_turkey.json"
+hash = "fea4712905307d4ca82132bf31912deb83ac5ce2e60c65b6983fa223d65e9969"
+
+[[files]]
+file = "kubejs/data/naturalist/tags/worldgen/biome/variant/tiger/white_tiger.json"
+hash = "b4655dc42f3b4cb8c6ac11a5ecef34132f2ce618f43fa5999c976554ff75debc"
 
 [[files]]
 file = "kubejs/data/occultism/forge/biome_modifier/add_ore_silver.json"
@@ -4022,6 +4050,9 @@ metafile = true
 file = "synota-keep.txt"
 hash = "fc6fa861abe6fb5e3e78be8fea508d3e46e711346aec3756e027673f241f7035"
 
+[[files]]
+file = "synota-prism-updater.jar"
+hash = "c53ffcfbd3c03ef15a3eef0dc8c1763e92c8e75515f3f2219c44e2abaa5a216f"
 
 [[files]]
 file = "synota-updater.ps1"

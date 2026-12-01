@@ -1,6 +1,6 @@
 {
   "replace": false,
   "values": [
-    "#forge:is_snowy"
+    { "id": "#forge:is_snowy", "required": false }
   ]
 }
