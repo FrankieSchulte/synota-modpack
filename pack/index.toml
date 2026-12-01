@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/DistantHorizons.toml"
-hash = "d803757a88e56b8a8bf971107221ed7ebd2fc288427d64c4a6e1372e1a904b08"
+hash = "1dd53e76f38ad2db1d27d63215fa93fd9b802b2203c27ee3a31177d2f3f33434"
 
 [[files]]
 file = "config/Mekanism/client.toml"
@@ -3013,6 +3013,11 @@ hash = "0db85b53cd32bb1d23c33273deaef58bd0f0429a180d171e3f02fe0ab86b0fe2"
 metafile = true
 
 [[files]]
+file = "mods/explorify.pw.toml"
+hash = "ce332988cf7bf001e5589d3c42e5f59ba096fad100bff7036b06adae898286a2"
+metafile = true
+
+[[files]]
 file = "mods/explosive-enhancement-reforged.pw.toml"
 hash = "fc3a91cc43b2233affad54320cfc63cc8d10bf98ad36f8b952e29dd5c203056c"
 metafile = true
@@ -3552,6 +3557,16 @@ hash = "e55a2c810db11022efc092ab7f2215e23145ee8d2a0bddc60980f9fd04f80d6c"
 metafile = true
 
 [[files]]
+file = "mods/structory-towers.pw.toml"
+hash = "34b542ad473b6a70a744b3b6efbada3e9ca9d4033b625cfb0f99d6ef320b32c6"
+metafile = true
+
+[[files]]
+file = "mods/structory.pw.toml"
+hash = "17f162241760e4a26023aff789daa5455a8657e8e68d3bafe6aa19a7b46dd4f3"
+metafile = true
+
+[[files]]
 file = "mods/structure-essentials-forge-fabric.pw.toml"
 hash = "021977e176fc928586c7dd6793b788be01a524e7d8547226d30d9ec9c5fb454a"
 metafile = true
@@ -3563,7 +3578,7 @@ metafile = true
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "7701be8b3c2232867fc5c2c7220feb34d53d98e1d8ab3120ac19cac7cc6b4d2d"
+hash = "5b124164a45931ed214ca11698b8c68ba176d9fec6ddc96f72bc938751c261dc"
 
 [[files]]
 file = "mods/synota_oracle-1.0.0.jar"
@@ -3625,6 +3640,11 @@ hash = "b17092dd7614b036e48c461a6876eefe816146d0ac6ada05673ef3476baf15d8"
 metafile = true
 
 [[files]]
+file = "mods/towers-of-the-wild-modded.pw.toml"
+hash = "f682fdce5007b2cc228712342f981beb4ef2efa0a7df29f7ee7f3d3fd0ace9e9"
+metafile = true
+
+[[files]]
 file = "mods/undertale-death-screen.pw.toml"
 hash = "4177d4a0c6cb6579fa35e7928da121af591bdc09e4c30a97c600a5be998641d2"
 metafile = true
@@ -3632,6 +3652,11 @@ metafile = true
 [[files]]
 file = "mods/valhelsia-core.pw.toml"
 hash = "d8d6daa50fdac46d3176520da691a94c6905465c164dd07458ac02338ae2f62f"
+metafile = true
+
+[[files]]
+file = "mods/valhelsia-structures.pw.toml"
+hash = "9f2c16f52891ba7d1442115421baaedc93a0bff1b7288311a8ac4a48cdf6f180"
 metafile = true
 
 [[files]]
@@ -3652,6 +3677,16 @@ metafile = true
 [[files]]
 file = "mods/weather-glass.pw.toml"
 hash = "6a8a6bd3a6c71a8efb190d53f7fe3082e2cc5c651d2de58a76ae5e0905a581a6"
+metafile = true
+
+[[files]]
+file = "mods/when-dungeons-arise-seven-seas.pw.toml"
+hash = "0b03ce76554551677c7c083f468c789739b4837b015232b89b6f4d9378a42766"
+metafile = true
+
+[[files]]
+file = "mods/when-dungeons-arise.pw.toml"
+hash = "0cb70caa22009a495a64a4332480b5ae80cb7fc7ba34c0a48ab8aff7df20b4f7"
 metafile = true
 
 [[files]]
