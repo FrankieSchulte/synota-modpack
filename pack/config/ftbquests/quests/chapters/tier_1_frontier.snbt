@@ -357,6 +357,11 @@
 					item: "synota:skill_tome_minor"
 				}
 				{
+					id: "27FCD1A83C369A01"
+					type: "item"
+					item: "synota:perk_reroll_token"
+				}
+				{
 					id: "3DA2A1F0E433857F"
 					type: "item"
 					item: "lightmanscurrency:coin_iron"
@@ -642,6 +647,11 @@
 					item: "synota:skill_tome_minor"
 				}
 				{
+					id: "759BC59B31C69715"
+					type: "item"
+					item: "synota:perk_reroll_token"
+				}
+				{
 					id: "1FA183286E820775"
 					type: "item"
 					item: "lightmanscurrency:coin_iron"
@@ -770,6 +780,11 @@
 					type: "item"
 					item: "synota:skill_tome_minor"
 					count: 2
+				}
+				{
+					id: "6FFA153086F6CC7C"
+					type: "item"
+					item: "synota:perk_reroll_token"
 				}
 				{
 					id: "636024552831DC75"
