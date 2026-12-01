@@ -10,7 +10,7 @@ hash = "3408008f5263a28ef71d381a8c6709cdeba7342c6cf35212556a4a2bca357976"
 
 [[files]]
 file = "config/DistantHorizons.toml"
-hash = "7395ebc1b92b5f098f35c116e5cef193a7b5f15d653eda1389b313f267a056bd"
+hash = "27c8ec746c02ff9fa6e4f75b62b4cac68ff79f5220cacf7629d7248082cf5a21"
 
 [[files]]
 file = "config/Mekanism/client.toml"
@@ -154,7 +154,7 @@ hash = "97c36e42c33a241cbfb87fa51a7b2f55e05939456937ff837bc6cff041fecda2"
 
 [[files]]
 file = "config/embeddium-options.json"
-hash = "494bc5424a31473c2ed4a6c4d4f8a140b15db5583d146678884334bb36807c7a"
+hash = "a8190b4b6fe2f7b417bec3ab451efafb84d90660f61cb26e252c2ac2ca538d1b"
 
 [[files]]
 file = "config/enigmaticlegacy-common.omniconf"
@@ -294,7 +294,7 @@ hash = "4a5c6ebcee81070c2e8794ce20416b11c8543c3c764bbefeb60030f7b14285bf"
 
 [[files]]
 file = "config/oculus.properties"
-hash = "4750fb9788a7b2d1628195c4a0b674112cd2a1b73efe495588ce4ff0e70765fb"
+hash = "d9f746597d8ba21a99b8b907bd8e59f6a249ccfd76b98214dffb777165796366"
 
 [[files]]
 file = "config/particular-common.toml"
