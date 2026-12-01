@@ -130,7 +130,7 @@ function Download-VerifiedFile([string[]]$urls, [string]$destPath, [string]$expe
 }
 
 Write-Host "============================================================" -ForegroundColor Cyan
-Write-Host "  ScrubNub Synota Modpack — 1-Click GitHub Updater" -ForegroundColor Cyan
+Write-Host "  ScrubNub Synota Modpack - 1-Click GitHub Updater" -ForegroundColor Cyan
 Write-Host "============================================================" -ForegroundColor Cyan
 Write-Host "Instance: $InstanceDir"
 if ($DryRun) { Write-Host "Mode:     DRY RUN (no files will be modified)" -ForegroundColor Yellow }
