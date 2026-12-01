@@ -794,7 +794,7 @@ hash = "9623a7da05b19645a55f092da8376118983112a3c39c62874bc9558620fdbeed"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_decrees/bountiful/frontier_convergence.json"
-hash = "833e3f5d661ebd68cfb5e9b0abc18dbd1eb87445dc02a2174ebc0bc86544eaf9"
+hash = "ff12358de0dc537a5b64008a1cb9eff9d3375d2d69e5fe014e3e35c522232b32"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_decrees/bountiful/frontier_guild.json"
@@ -802,15 +802,15 @@ hash = "ee836c4c3a3d5394f566ca2be6fbc396fd00e5fbb859bc2837370c458ce8b33b"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_decrees/bountiful/frontier_scorched_depths.json"
-hash = "b1bae73e748838577b56341196797e734de66c3ff0a9156cfd916d89697a266a"
+hash = "c2e8f38819a088cb203581b4aebd227679ab04392cfa4d9176df7ef330fee0d1"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_decrees/bountiful/frontier_sky_and_steel.json"
-hash = "196c7010ff4145cd4bd305b2054f97e5d160823edeaf4d065ffbab04183a88cd"
+hash = "825cb07ad464f03216daa394b20a99e612540aa3994bbd69847e15221f314931"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_decrees/bountiful/frontier_void_mastery.json"
-hash = "23dd9a76905ea9dfd448fa7726fc901b6fda9f77d629eed001577fa3c23c0586"
+hash = "bcc71e44498abb84334e521f8dc87845c0f9984ed0582d011cf3ab99cf50012d"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_pools/bountiful/_all_objs.json"
