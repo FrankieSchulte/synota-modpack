@@ -309,6 +309,11 @@
 					item: "synota:skill_tome_minor"
 				}
 				{
+					id: "06B3F7FD517742C8"
+					type: "item"
+					item: "synota:perk_reroll_token"
+				}
+				{
 					id: "2C24ABFBC7D3F861"
 					type: "item"
 					item: "lightmanscurrency:coin_iron"

@@ -897,6 +897,11 @@
 					count: 50
 				}
 				{
+					id: "57CEF14A9083606E"
+					type: "item"
+					item: "synota:perk_reroll_token"
+				}
+				{
 					id: "1DA7B11EAC1B9259"
 					type: "xp"
 					xp: 200
@@ -974,6 +979,11 @@
 					type: "item"
 					item: "synota:skill_tome_minor"
 					count: 2
+				}
+				{
+					id: "687432100B96731A"
+					type: "item"
+					item: "synota:perk_reroll_token"
 				}
 				{
 					id: "7A3E267D1BE8732C"

@@ -999,6 +999,11 @@
 					item: "synota:skill_tome_major"
 				}
 				{
+					id: "51333E5D2BEBC592"
+					type: "item"
+					item: "synota:perk_reroll_token"
+				}
+				{
 					id: "3123656C455DDE96"
 					type: "item"
 					item: "lightmanscurrency:coin_gold"
@@ -1043,6 +1048,11 @@
 					type: "item"
 					item: "lightmanscurrency:coin_gold"
 					count: 10
+				}
+				{
+					id: "2EC03D2425857124"
+					type: "item"
+					item: "synota:perk_reroll_token"
 				}
 				{
 					id: "0ED35017C007F7B3"
@@ -1485,6 +1495,11 @@
 					type: "item"
 					item: "lightmanscurrency:coin_gold"
 					count: 3
+				}
+				{
+					id: "63A44C541B54D173"
+					type: "item"
+					item: "synota:perk_reroll_token"
 				}
 				{
 					id: "3E48E027E1A28A64"

@@ -322,6 +322,12 @@
 					count: 2
 				}
 				{
+					id: "4798F3EA33D7735F"
+					type: "item"
+					item: "synota:perk_reroll_token"
+					count: 2
+				}
+				{
 					id: "10048B0F820C1CB1"
 					type: "item"
 					item: "lightmanscurrency:coin_emerald"

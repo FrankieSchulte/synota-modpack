@@ -1109,6 +1109,11 @@
 			]
 			rewards: [
 				{
+					id: "7F803B1D1E958777"
+					type: "item"
+					item: "synota:perk_reroll_token"
+				}
+				{
 					id: "7A78D0398E3C11BB"
 					type: "xp"
 					xp: 100
@@ -1213,6 +1218,12 @@
 					id: "6F0D7DA0D13E9402"
 					type: "item"
 					item: "synota:skill_tome_major"
+					count: 2
+				}
+				{
+					id: "35100609E591B11F"
+					type: "item"
+					item: "synota:perk_reroll_token"
 					count: 2
 				}
 				{
