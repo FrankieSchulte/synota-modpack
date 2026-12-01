@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "structory:jungle_ruin",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 174100008,
+    "spacing": 46,
+    "separation": 22,
+    "type": "minecraft:random_spread"
+  }
+}

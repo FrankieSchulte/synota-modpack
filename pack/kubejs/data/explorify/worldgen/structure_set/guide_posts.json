@@ -1,0 +1,20 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spread_type": "linear",
+    "salt": 174100029,
+    "spacing": 48,
+    "separation": 22,
+    "frequency": 0.75
+  },
+  "structures": [
+    {
+      "structure": "explorify:guide_post_cold",
+      "weight": 1
+    },
+    {
+      "structure": "explorify:guide_post_warm",
+      "weight": 1
+    }
+  ]
+}

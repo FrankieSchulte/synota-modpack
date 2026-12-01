@@ -1,0 +1,28 @@
+{
+  "placement": {
+    "type": "valhelsia_structures:valhelsia_random_spread",
+    "exclusion_zones": [
+      {
+        "chunk_count": 10,
+        "other_set": "valhelsia_structures:tower_ruins"
+      },
+      {
+        "chunk_count": 10,
+        "other_set": "valhelsia_structures:big_trees"
+      },
+      {
+        "other_set": "minecraft:villages",
+        "chunk_count": 10
+      }
+    ],
+    "salt": 174100040,
+    "separation": 28,
+    "spacing": 56
+  },
+  "structures": [
+    {
+      "structure": "valhelsia_structures:player_house",
+      "weight": 1
+    }
+  ]
+}

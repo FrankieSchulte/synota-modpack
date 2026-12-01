@@ -1,0 +1,22 @@
+{
+  "structures": [
+    {
+      "structure": "structory:old_manor",
+      "weight": 3
+    },
+    {
+      "structure": "structory:dense_forest_ruin",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 174100006,
+    "spacing": 64,
+    "separation": 32,
+    "type": "minecraft:random_spread",
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 10
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "type": "valhelsia_structures:valhelsia_random_spread",
+    "exclusion_zones": [],
+    "salt": 174100039,
+    "separation": 26,
+    "spacing": 54
+  },
+  "structures": [
+    {
+      "structure": "valhelsia_structures:big_tree",
+      "weight": 1
+    }
+  ]
+}

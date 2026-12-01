@@ -1,0 +1,36 @@
+{
+  "placement": {
+    "type": "valhelsia_structures:valhelsia_random_spread",
+    "exclusion_zones": [
+      {
+        "chunk_count": 10,
+        "other_set": "valhelsia_structures:forges"
+      },
+      {
+        "chunk_count": 10,
+        "other_set": "valhelsia_structures:player_houses"
+      },
+      {
+        "chunk_count": 10,
+        "other_set": "valhelsia_structures:tower_ruins"
+      },
+      {
+        "chunk_count": 10,
+        "other_set": "valhelsia_structures:big_trees"
+      },
+      {
+        "other_set": "minecraft:villages",
+        "chunk_count": 8
+      }
+    ],
+    "salt": 174100035,
+    "separation": 32,
+    "spacing": 64
+  },
+  "structures": [
+    {
+      "structure": "valhelsia_structures:castle_ruin",
+      "weight": 1
+    }
+  ]
+}

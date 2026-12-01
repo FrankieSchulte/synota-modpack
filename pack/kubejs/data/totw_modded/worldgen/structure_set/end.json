@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "totw_modded:end",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 72,
+    "separation": 38,
+    "salt": 174100004,
+    "exclusion_zone": {
+      "other_set": "minecraft:end_cities",
+      "chunk_count": 8
+    }
+  }
+}

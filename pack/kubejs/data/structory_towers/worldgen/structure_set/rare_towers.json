@@ -1,0 +1,33 @@
+{
+  "structures": [
+    {
+      "structure": "structory_towers:sacred_relic_temple",
+      "weight": 1
+    },
+    {
+      "structure": "structory_towers:quarter_outpost",
+      "weight": 1
+    },
+    {
+      "structure": "structory_towers:mirage_outpost",
+      "weight": 1
+    },
+    {
+      "structure": "structory_towers:pillager_lookout",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 174100011,
+    "frequency_reduction_method": "default",
+    "frequency": 0.625,
+    "spread_type": "triangular",
+    "spacing": 80,
+    "separation": 40,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 10
+    }
+  }
+}

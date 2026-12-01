@@ -1,0 +1,16 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spread_type": "linear",
+    "salt": 174100021,
+    "spacing": 56,
+    "separation": 28,
+    "frequency": 0.75
+  },
+  "structures": [
+    {
+      "structure": "explorify:badlands_pyramid",
+      "weight": 1
+    }
+  ]
+}
