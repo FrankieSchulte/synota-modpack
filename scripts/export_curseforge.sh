@@ -11,14 +11,17 @@ fi
 
 python3 "$ROOT_DIR/scripts/validate_pack.py"
 
+PACK_VERSION="$(python3 -c 'import re; from pathlib import Path; m = re.search(r"^version\s*=\s*\"([^\"]+)\"", Path("'"$ROOT_DIR"'/pack/pack.toml").read_text(), re.M); print(m.group(1) if m else "dev")')"
+OUT_ZIP="$ROOT_DIR/dist/scrubnub-synota-suite-v${PACK_VERSION}.zip"
+
 mkdir -p "$ROOT_DIR/dist"
 cd "$ROOT_DIR/pack"
 "$PACKWIZ_BIN" refresh
 python3 "$ROOT_DIR/scripts/build_updater_manifest.py"
-"$PACKWIZ_BIN" cf export -o "$ROOT_DIR/dist/scrubnub-synota-suite.zip"
+"$PACKWIZ_BIN" cf export -o "$OUT_ZIP"
 
 # Preserve Unix +x permission on Update-Synota.command inside the zip for macOS users
-python3 - "$ROOT_DIR/dist/scrubnub-synota-suite.zip" <<'PYEOF'
+python3 - "$OUT_ZIP" <<'PYEOF'
 import shutil, sys, tempfile, zipfile
 from pathlib import Path
 
@@ -37,4 +40,4 @@ with zipfile.ZipFile(zip_path, "r") as zin, zipfile.ZipFile(tmp_path, "w", compr
 shutil.move(str(tmp_path), str(zip_path))
 PYEOF
 
-echo "Exported CurseForge pack to: $ROOT_DIR/dist/scrubnub-synota-suite.zip"
+echo "Exported CurseForge pack to: $OUT_ZIP"
