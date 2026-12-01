@@ -137,6 +137,10 @@ file = "config/defaultoptions/keybindings.txt"
 hash = "88e3daa2df43ff4deeb06cc77829199cede7e47733010d93ecb0bd7468eae9b1"
 
 [[files]]
+file = "config/defaultoptions/options.txt"
+hash = "08557c8e07fce98ac1bfce85780e6001b1f95459a108e5ca1b1367458241b72f"
+
+[[files]]
 file = "config/defaultoptions/servers.dat"
 hash = "a225453d05de38670e2fdf8b97fede0667f5cf306182fc686695eb94dc2e48dc"
 
@@ -294,7 +298,7 @@ hash = "4a5c6ebcee81070c2e8794ce20416b11c8543c3c764bbefeb60030f7b14285bf"
 
 [[files]]
 file = "config/oculus.properties"
-hash = "d9f746597d8ba21a99b8b907bd8e59f6a249ccfd76b98214dffb777165796366"
+hash = "4635cad3bbb8890a4b4f87e7503328a27cae8c8f0681939dec7ab01a1f879298"
 
 [[files]]
 file = "config/particular-common.toml"
@@ -3846,7 +3850,7 @@ metafile = true
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "779a450337cb3d7f77e580ea875601f0a326d53844ae586fb4bac8b080969f5e"
+hash = "6c21f386ad2e4b36d2a025e2416b1c1f9bc91ccb398e43b559893ca785a85e4f"
 
 [[files]]
 file = "mods/synota_oracle-1.0.0.jar"

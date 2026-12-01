@@ -332,9 +332,10 @@ public final class HardwareGraphicsPresetManager {
         try {
             String content = Files.exists(path)
                     ? Files.readString(path, StandardCharsets.UTF_8)
-                    : "colorSpace=SRGB\ndisableUpdateMessage=false\nenableDebugOptions=false\nmaxShadowRenderDistance=16\n";
+                    : "colorSpace=SRGB\ndisableUpdateMessage=false\nenableDebugOptions=false\nmaxShadowRenderDistance=8\n";
             content = upsertProperty(content, "shaderPack", preset.shaderPack);
             content = upsertProperty(content, "enableShaders", Boolean.toString(preset.enableShaders));
+            content = upsertProperty(content, "maxShadowRenderDistance", "8");
             Files.createDirectories(path.getParent());
             Files.writeString(path, content, StandardCharsets.UTF_8);
         } catch (IOException e) {
@@ -403,6 +404,9 @@ public final class HardwareGraphicsPresetManager {
                     } catch (NoSuchMethodException ignored) {}
                     try {
                         irisCfg.getClass().getMethod("setShadersEnabled", boolean.class).invoke(irisCfg, preset.enableShaders);
+                    } catch (NoSuchMethodException ignored) {}
+                    try {
+                        irisCfg.getClass().getMethod("setMaxShadowRenderDistance", int.class).invoke(irisCfg, 8);
                     } catch (NoSuchMethodException ignored) {}
                     try {
                         irisCfg.getClass().getMethod("save").invoke(irisCfg);
