@@ -3,6 +3,7 @@ package com.synota.core;
 import com.mojang.logging.LogUtils;
 import com.synota.core.client.AurorasCompatHandler;
 import com.synota.core.client.ClientModListDisplayTestFix;
+import com.synota.core.client.EmbeddiumSynotaTab;
 import com.synota.core.client.Retro64HeadlessCrashFix;
 import com.synota.core.command.SynotaCommands;
 import com.synota.core.compat.BeeAiUnstuckHandler;
@@ -72,6 +73,7 @@ public final class SynotaCore {
             modBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(() -> {
                 ClientModListDisplayTestFix.apply();
                 Retro64HeadlessCrashFix.apply();
+                EmbeddiumSynotaTab.register();
             }));
         });
 

@@ -15,9 +15,9 @@ import net.minecraftforge.fml.common.Mod;
 
 /**
  * 1. Triggers first-launch hardware auto-tuning once TitleScreen initializes (OpenGL active).
- * 2. Injects a compact "Synota: Low / Medium / High" preset cycler button into both
- *    Embeddium's Video Settings screen and Vanilla VideoSettingsScreen so players can
- *    adjust Shaders, Distant Horizons, Embeddium, and Particular in one click.
+ * 2. Injects a fallback "Synota: Low / Medium / High" preset button onto Vanilla
+ *    VideoSettingsScreen (when Embeddium is installed, the dedicated "Graphics & Tweaks"
+ *    tab in {@link EmbeddiumSynotaTab} handles it natively inside Embeddium's Video Settings).
  */
 @Mod.EventBusSubscriber(modid = SynotaCore.MOD_ID, value = Dist.CLIENT)
 public final class GraphicsPresetScreenButton {
@@ -32,7 +32,7 @@ public final class GraphicsPresetScreenButton {
             return;
         }
 
-        if (!isVideoSettingsScreen(screen)) {
+        if (!(screen instanceof VideoSettingsScreen)) {
             return;
         }
 
@@ -52,17 +52,6 @@ public final class GraphicsPresetScreenButton {
                 .build();
 
         event.addListener(presetButton);
-    }
-
-    private static boolean isVideoSettingsScreen(Screen screen) {
-        if (screen instanceof VideoSettingsScreen) {
-            return true;
-        }
-        String cls = screen.getClass().getName();
-        return cls.endsWith("SodiumOptionsGUI")
-                || cls.endsWith("EmbeddiumVideoOptionsScreen")
-                || cls.contains("sodium.client.gui.SodiumOptionsGUI")
-                || cls.contains("embeddium.client.gui.EmbeddiumVideoOptionsScreen");
     }
 
     private static Component buildLabel(HardwareGraphicsPresetManager.Preset preset) {

@@ -3818,7 +3818,7 @@ metafile = true
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "128d5f896535eaa280446102330ca84e3a89f9e10b1f83e9da0dd64b22e8bbdb"
+hash = "d1bdfd9fef5c97375181d2813c58e928f9a1021741f04316c0aa9b717e83c811"
 
 [[files]]
 file = "mods/synota_oracle-1.0.0.jar"
@@ -4021,6 +4021,7 @@ metafile = true
 [[files]]
 file = "synota-keep.txt"
 hash = "fc6fa861abe6fb5e3e78be8fea508d3e46e711346aec3756e027673f241f7035"
+
 
 [[files]]
 file = "synota-updater.ps1"
