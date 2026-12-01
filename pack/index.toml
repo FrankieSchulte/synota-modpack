@@ -3693,6 +3693,10 @@ hash = "ef0264b7d819848f72ab2f34643306187e712965a8246e1f733e1bd39d8fd681"
 metafile = true
 
 [[files]]
+file = "mods/retro64-1.2.4-forge-1.20.1.jar"
+hash = "6df6af5d30b43a82bba93d47f5737708f97d68c09e14874329fede0bd08b0072"
+
+[[files]]
 file = "mods/rhino.pw.toml"
 hash = "ca4411ac6d8a9a892948bb63cd0ba52ae5523ca5e257632d6ae8c933b660c5ee"
 metafile = true
@@ -4016,7 +4020,7 @@ metafile = true
 
 [[files]]
 file = "synota-keep.txt"
-hash = "a4b4f634f086826b16ddf9cc21577b696c6ac5dec371603866edb52ad8b1226c"
+hash = "fc6fa861abe6fb5e3e78be8fea508d3e46e711346aec3756e027673f241f7035"
 
 [[files]]
 file = "synota-updater.ps1"

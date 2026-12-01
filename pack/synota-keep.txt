@@ -12,7 +12,7 @@
 #   - config/lightmanscurrency-client.txt, config/particular-common.toml
 #   - config/weatherglass.properties, config/ambientfog/**, config/auroras/**
 #   - diorama/config.json, shaderpacks/*.txt
-#   - mods/retro64-*.jar, mods/baserom.us.z64, and any extra mods you added yourself
+#   - mods/baserom.us.z64, and any extra mods you added yourself
 #
 # To protect additional files or folders, add one relative path per line below.
 # Examples:

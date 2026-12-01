@@ -1,12 +1,12 @@
 name = "ScrubNub Synota's Super Slimy Scientifically Sanctimonious Suite of Mods"
 author = "ScrubNub Synota"
-version = "0.9.24"
+version = "0.9.25"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "7f92607ce13b9e21845107f08d92c592890cb555ffcc3a56ad84c60e861a78e6"
+hash = "c3f062e751771010ea22bc353df6875c8416862378436206a1eff4d9b656609f"
 
 [versions]
 forge = "47.4.29"
