@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "pack_name": "ScrubNub Synota's Super Slimy Scientifically Sanctimonious Suite of Mods",
-  "version": "0.9.19-pc-defaults",
+  "version": "0.9.20",
   "minecraft": "1.20.1",
   "forge": "47.4.29",
   "protected_paths": [
@@ -474,6 +474,10 @@
     {
       "path": "diorama/config.json",
       "sha256": "bcccc31f186ecfd781a9fb6f16ca0bd5eef89e02de4a319816480d6c8b40d17e"
+    },
+    {
+      "path": "icon.png",
+      "sha256": "79a8e27b05bf96089ded1f5723980f7da0d1de871cf7172cbfe4cac7f57d04dc"
     },
     {
       "path": "kubejs/assets/epicfight/animmodels/animations/biped/living/pov/fall.json",

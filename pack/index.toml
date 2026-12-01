@@ -449,6 +449,10 @@ file = "diorama/config.json"
 hash = "bcccc31f186ecfd781a9fb6f16ca0bd5eef89e02de4a319816480d6c8b40d17e"
 
 [[files]]
+file = "icon.png"
+hash = "79a8e27b05bf96089ded1f5723980f7da0d1de871cf7172cbfe4cac7f57d04dc"
+
+[[files]]
 file = "kubejs/assets/epicfight/animmodels/animations/biped/living/pov/fall.json"
 hash = "29896ff691bff256b54bf83c19824559d0735db7e50ba7a631fefe80b7d879af"
 
