@@ -1,6 +1,14 @@
 hash-format = "sha256"
 
 [[files]]
+file = "Update-Synota.bat"
+hash = "0aefc16b825f87749795f3fcf45022713bce98038e9291504ead9314ebfabbf1"
+
+[[files]]
+file = "Update-Synota.command"
+hash = "581f047b90e3ee601bd36ce97e70e1fd9fb291ba63c9e7369b6741ca2dc82a81"
+
+[[files]]
 file = "config/DistantHorizons.toml"
 hash = "1dd53e76f38ad2db1d27d63215fa93fd9b802b2203c27ee3a31177d2f3f33434"
 
@@ -3993,3 +4001,11 @@ metafile = true
 file = "shaderpacks/makeup-ultra-fast-shader.pw.toml"
 hash = "91e6761120ebde52653460f8e6611054214d521ef3de2b9e3126b65adf6cf826"
 metafile = true
+
+[[files]]
+file = "synota-keep.txt"
+hash = "a4b4f634f086826b16ddf9cc21577b696c6ac5dec371603866edb52ad8b1226c"
+
+[[files]]
+file = "synota-updater.ps1"
+hash = "6ef210afb9510440f79579c9e53ff661dd801100122fec946295ef89ef276364"

@@ -1,6 +1,7 @@
-# Exclude OS metadata and KubeJS runtime/cache files from packwiz index & exports
+# Exclude OS metadata, updater manifest, and KubeJS runtime/cache files from packwiz index & exports
 .DS_Store
 **/.DS_Store
+synota-manifest.json
 kubejs/config/**
 kubejs/exported/**
 kubejs/local/**

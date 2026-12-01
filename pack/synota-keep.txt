@@ -1,0 +1,24 @@
+# Synota Modpack — Personal Config Keep List (Blacklist)
+# ======================================================
+# Any file or folder listed here will NEVER be overwritten when you run
+# Update-Synota.bat (Windows) or Update-Synota.command (Mac).
+#
+# Already protected automatically (you do NOT need to add these):
+#   - options.txt, servers.dat, saves/, screenshots/, logs/
+#   - config/DistantHorizons.toml, config/embeddium-options.json, config/oculus.properties
+#   - config/dynamic_fps.json, config/sound_physics_remastered/**, config/epicfight-client.toml
+#   - config/blur-client.toml, config/aether-client.toml, config/cumulus_menus-client.toml
+#   - config/supplementaries-client.toml, config/streamsreflowing-client.properties
+#   - config/lightmanscurrency-client.txt, config/particular-common.toml
+#   - config/weatherglass.properties, config/ambientfog/**, config/auroras/**
+#   - diorama/config.json, shaderpacks/*.txt
+#   - mods/retro64-*.jar, mods/baserom.us.z64, and any extra mods you added yourself
+#
+# To protect additional files or folders, add one relative path per line below.
+# Examples:
+#   config/entityculling.json
+#   config/immediatelyfast.json
+#   config/my_favorite_mod/**
+#
+# Tip: Want to reset a single protected config back to the pack default?
+#      Just delete that one file and run Update-Synota again!
