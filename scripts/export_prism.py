@@ -8,10 +8,11 @@ The exported .zip is a native MultiMC/Prism instance package containing:
   - .minecraft/             (pre-seeded configs, KubeJS, custom JARs, and synota-prism-updater.jar)
 
 On first launch (and every subsequent launch), Prism runs:
-  "$INST_JAVA" -jar "$INST_MC_DIR/synota-prism-updater.jar"
-which syncs all 229+ CurseForge/Modrinth mods, resourcepacks, and shaderpacks in parallel
-directly from CDN URLs via GitHub Pages (zero CurseForge third-party opt-out popups),
-while protecting personal video/keybind configs and synota-keep.txt.
+  $INST_JAVA -jar synota-prism-updater.jar
+(with working directory set to .minecraft/) which syncs all 229+ CurseForge/Modrinth mods,
+resourcepacks, and shaderpacks in parallel directly from CDN URLs via GitHub Pages (zero
+CurseForge third-party opt-out popups), while protecting personal video/keybind configs and
+synota-keep.txt.
 
 Usage:
   python3 scripts/export_prism.py [--no-refresh] [--verify-urls] [--ram-min 4096] [--ram-max 8192]
@@ -157,13 +158,13 @@ def build_instance_cfg(
     auto_update: bool,
 ) -> str:
     notes = (
-        f"ScrubNub Synota's Suite (v{pack_version}) — "
+        f"ScrubNub Synota's Suite (v{pack_version}) - "
         "Auto-updates on launch via GitHub Pages (zero CurseForge opt-out popups). "
         "Multiplayer server pre-added: synota.frankieschulte.com"
     )
     lines = [
         "[General]",
-        "ConfigVersion=1.2",
+        "ConfigVersion=1.3",
         "InstanceType=OneSix",
         f"name={instance_name}",
         f"iconKey={ICON_KEY}",
@@ -173,10 +174,12 @@ def build_instance_cfg(
         f"notes={notes}",
     ]
     if auto_update:
+        # Prism's INIFile uses QSettings::IniFormat (which mangles unescaped quotes) and
+        # Commandline::process splits arguments BEFORE expanding $INST_JAVA, with CWD=.minecraft/.
         lines.extend(
             [
                 "OverrideCommands=true",
-                'PreLaunchCommand="$INST_JAVA" -jar "$INST_MC_DIR/synota-prism-updater.jar"',
+                "PreLaunchCommand=$INST_JAVA -jar synota-prism-updater.jar",
             ]
         )
     return "\n".join(lines) + "\n"
