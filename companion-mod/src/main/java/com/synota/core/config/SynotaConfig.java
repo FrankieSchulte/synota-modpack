@@ -151,6 +151,7 @@ public final class SynotaConfig {
 
         public final ForgeConfigSpec.BooleanValue enableCoopDownedAlerts;
         public final ForgeConfigSpec.IntValue coopDownedAlertRadius;
+        public final ForgeConfigSpec.BooleanValue enableCoopBossLootSharing;
 
         public final ForgeConfigSpec.ConfigValue<List<? extends String>> customBiomeTierOverrides;
 
@@ -210,6 +211,9 @@ public final class SynotaConfig {
             coopDownedAlertRadius = builder
                     .comment("Maximum block radius in the same dimension to alert teammates when a player is downed (0 = entire dimension).")
                     .defineInRange("coopDownedAlertRadius", 256, 0, 2048);
+            enableCoopBossLootSharing = builder
+                    .comment("When multiple players fight a boss together, roll an independent personal boss loot share for each additional participating teammate.")
+                    .define("enableCoopBossLootSharing", true);
             builder.pop();
 
             builder.push("biome_tiers");

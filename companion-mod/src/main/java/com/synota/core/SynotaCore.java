@@ -1,6 +1,7 @@
 package com.synota.core;
 
 import com.mojang.logging.LogUtils;
+import com.synota.core.client.AurorasCompatHandler;
 import com.synota.core.command.SynotaCommands;
 import com.synota.core.compat.BeeAiUnstuckHandler;
 import com.synota.core.compat.EpicFightModeEnforcer;
@@ -12,15 +13,18 @@ import com.synota.core.economy.WalletCoinCondenser;
 import com.synota.core.network.SynotaNetwork;
 import com.synota.core.progression.BiomeMobScalingHandler;
 import com.synota.core.progression.ConvergenceRitualHandler;
+import com.synota.core.progression.CoopBossLootHandler;
 import com.synota.core.progression.LockedContentHandler;
 import com.synota.core.progression.ProgressionSyncHandler;
 import com.synota.core.progression.StructureDiscoveryHandler;
 import com.synota.core.skills.SkillCombatHandler;
 import com.synota.core.skills.SkillModCompatBridge;
 import com.synota.core.world.FloatingSnowCleanupHandler;
+import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.config.ModConfigEvent;
@@ -46,6 +50,7 @@ public final class SynotaCore {
 
         MinecraftForge.EVENT_BUS.register(new ProgressionSyncHandler());
         MinecraftForge.EVENT_BUS.register(new BiomeMobScalingHandler());
+        MinecraftForge.EVENT_BUS.register(new CoopBossLootHandler());
         MinecraftForge.EVENT_BUS.register(new DeathStakesHandler());
         MinecraftForge.EVENT_BUS.register(new WalletCoinCondenser());
         MinecraftForge.EVENT_BUS.register(new LockedContentHandler());
@@ -58,6 +63,10 @@ public final class SynotaCore {
         MinecraftForge.EVENT_BUS.register(new SynotaLeakFixes());
         MinecraftForge.EVENT_BUS.register(new FloatingSnowCleanupHandler());
         MinecraftForge.EVENT_BUS.addListener(this::onRegisterCommands);
+
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () ->
+                MinecraftForge.EVENT_BUS.register(new AurorasCompatHandler())
+        );
 
         LOGGER.info("Initialized {} — Frontier Guild HUD, Roguelike Combat Mastery, Terraria Coins/Wallet Condenser, Biome/Structure Banners, Co-op Alerts & Selective Death Stakes ready.", MOD_ID);
     }
