@@ -118,7 +118,7 @@ hash = "a2464fdfd5171fb5648a86688d2372b07c0e0f3daad93ede2cd74880073af395"
 
 [[files]]
 file = "config/carryon-common.toml"
-hash = "de191b07558b4ea47ddd6efa2538eb42b7a8c380d1562edbbe3a91ef46088208"
+hash = "33c4fd2159ae00d4a79314649244ce39e2590fcfa67801fd3eadeab90b72d858"
 
 [[files]]
 file = "config/cumulus_menus-client.toml"
@@ -885,8 +885,128 @@ file = "kubejs/data/cataclysm/tags/worldgen/biome/koboleton_spawn.json"
 hash = "46e4b606577f2db02d3464612dff8449d6a10c22bdb921040d6d627ee28170c0"
 
 [[files]]
+file = "kubejs/data/dungeons_arise/tags/worldgen/biome/has_structure/bandit_towers_biomes.json"
+hash = "724f31f06fd756d1d276c2c9ee776455f133d8c57b519586afbb162619edfdee"
+
+[[files]]
+file = "kubejs/data/dungeons_arise/tags/worldgen/biome/has_structure/ceryneian_hind_biomes.json"
+hash = "c5e79d266df45e422d1fe8cfdc87584d23c0d30c696af0f67a7273b08bab4e9f"
+
+[[files]]
+file = "kubejs/data/dungeons_arise/tags/worldgen/biome/has_structure/foundry_biomes.json"
+hash = "db8e737c298ba56a2d535aa780fd09c94fbb004335d62f72d91131b12107daef"
+
+[[files]]
+file = "kubejs/data/dungeons_arise/tags/worldgen/biome/has_structure/heavenly_challenger_biomes.json"
+hash = "5541ff9f8bc5d6f16e5085111a291e7a60098bda005f8b16ce8bb777b6300912"
+
+[[files]]
+file = "kubejs/data/dungeons_arise/tags/worldgen/biome/has_structure/heavenly_conqueror_biomes.json"
+hash = "a59d0c886d81b15196ae9f88d7ddedcc81f588ead08914a799e9ce5c0648e619"
+
+[[files]]
+file = "kubejs/data/dungeons_arise/tags/worldgen/biome/has_structure/heavenly_rider_biomes.json"
+hash = "5541ff9f8bc5d6f16e5085111a291e7a60098bda005f8b16ce8bb777b6300912"
+
+[[files]]
+file = "kubejs/data/dungeons_arise/tags/worldgen/biome/has_structure/keep_kayra_biomes.json"
+hash = "eda65f557398199bb4f1811ae4c2129aff0cf9b798bead5f1d2a135105483211"
+
+[[files]]
+file = "kubejs/data/dungeons_arise/tags/worldgen/biome/has_structure/mechanical_nest_biomes.json"
+hash = "9e4dc55bd5c127b6676c08e3931b76f0aa7b69aaa90c7afcb31029125a6545e1"
+
+[[files]]
+file = "kubejs/data/dungeons_arise/tags/worldgen/biome/has_structure/monastery_biomes.json"
+hash = "7cf3ae8ac15603eaa5b714931f48bb08aa20241381507acd064c73cf05bdacc8"
+
+[[files]]
+file = "kubejs/data/dungeons_arise/tags/worldgen/biome/has_structure/plague_asylum_biomes.json"
+hash = "1278bc33da740b86ed30094604ed013efb56a7e54fdc89c294ec0d2f7b3d1b18"
+
+[[files]]
+file = "kubejs/data/dungeons_arise/tags/worldgen/biome/has_structure/scorched_mines_biomes.json"
+hash = "1c953f130f108f7925a2fb99f994862f944a86af0a24909aece2fc6abbd5cb4d"
+
+[[files]]
+file = "kubejs/data/dungeons_arise/tags/worldgen/biome/has_structure/shiraz_palace_biomes.json"
+hash = "8f586ad23b2f1031b515f2d21128f188f30b11d2693616ece6da87f45a7df15b"
+
+[[files]]
+file = "kubejs/data/dungeons_arise/tags/worldgen/biome/has_structure/typhon_biomes.json"
+hash = "3f1f829f54e31cbd558caefda577468cd2cca3a83851db1dfbe82a07a9dadb89"
+
+[[files]]
+file = "kubejs/data/dungeons_arise/worldgen/structure_set/major_structures.json"
+hash = "c7a759cdb90713e4d5159b2e6e75f63a1aceadd4f8c9daae8bf7d68668dc2a30"
+
+[[files]]
+file = "kubejs/data/dungeons_arise/worldgen/structure_set/minor_structures.json"
+hash = "00977c660ed1492bf816e4e31a10405646eab968634229dd0ea23416f2d41c67"
+
+[[files]]
+file = "kubejs/data/dungeons_arise_seven_seas/worldgen/structure_set/minor_structures.json"
+hash = "a1989a923dede1894095df16000ee16455f800fd5312afcbd0af0b089f21efc1"
+
+[[files]]
 file = "kubejs/data/dustydecorations/advancements/welcome_to_dusty_decor.json"
 hash = "e85567ce6fbbaafd5bddfe350387383dbb6ba5c346fd40acf86ece233ba98643"
+
+[[files]]
+file = "kubejs/data/explorify/worldgen/structure_set/badlands_pyramids.json"
+hash = "b51606b4f5e2363058c9e2516714efa70a1e667ccc02828ffc4363de57c826c0"
+
+[[files]]
+file = "kubejs/data/explorify/worldgen/structure_set/black_spirals.json"
+hash = "a65086fcac3616b8e9ff4d1292c08016c3c77c8848c1006e731efc3bbff8d29f"
+
+[[files]]
+file = "kubejs/data/explorify/worldgen/structure_set/campsites.json"
+hash = "70ab13772f83105d507df5d2c4612b03c0440e72e7e6afd98c7cdfe20e2548ab"
+
+[[files]]
+file = "kubejs/data/explorify/worldgen/structure_set/dark_forest_settlements.json"
+hash = "0a0e3249d59c3df7d1a252afe1197016239ed75be8e2c6f3b3df6cd6572c9e7c"
+
+[[files]]
+file = "kubejs/data/explorify/worldgen/structure_set/desert_shrines.json"
+hash = "d5f408be6525643684602fc07e7e51813a6aa39a94b568b6c217a1ca5c7c7c1e"
+
+[[files]]
+file = "kubejs/data/explorify/worldgen/structure_set/end_shipwrecks.json"
+hash = "68218c45275c0779c90b3a1e4495eb938795db6c37391f451597358f1b7c8093"
+
+[[files]]
+file = "kubejs/data/explorify/worldgen/structure_set/farmsteads.json"
+hash = "984366bde01b4666fd9222df26723190b5efa1b7293deccdebf55b8f66afe456"
+
+[[files]]
+file = "kubejs/data/explorify/worldgen/structure_set/guide_posts.json"
+hash = "09e4a46b4c40e149559dd9df5887ebc95e900e4113c06bac2490b24689fe9248"
+
+[[files]]
+file = "kubejs/data/explorify/worldgen/structure_set/mangrove_huts.json"
+hash = "7fe838a645cb0d3ead559e22cac437aa46b53110d4dbcac899752fd445c38e79"
+
+[[files]]
+file = "kubejs/data/explorify/worldgen/structure_set/mausoleums.json"
+hash = "6f9aee10fdf7f56b99831bc71c8d3c4fbf4d14f19c2a25d1673bf2a193422048"
+
+[[files]]
+file = "kubejs/data/explorify/worldgen/structure_set/ruins.json"
+hash = "dbd9408f66a7dcb487b229e647486133739dfd420dc8eb047e9c8dc6605d7ead"
+
+[[files]]
+file = "kubejs/data/explorify/worldgen/structure_set/supply_caches.json"
+hash = "9067dcfcd854ae1e48cda184278e625d995affb27dd403b0ee3860ad5483c025"
+
+[[files]]
+file = "kubejs/data/explorify/worldgen/structure_set/taverns.json"
+hash = "e056940d22617e2c1ef18102522b07c1a53945a882a8362ef33333be6a41d740"
+
+[[files]]
+file = "kubejs/data/explorify/worldgen/structure_set/watchtowers.json"
+hash = "22aaf44bf29e72d2ec608d583d7e78efb712bd5892672c7d84e13be37635c631"
 
 [[files]]
 file = "kubejs/data/hexerei/tags/worldgen/biome/has_structure/dark_coven_biomes.json"
@@ -2077,6 +2197,46 @@ file = "kubejs/data/skarrier_mobs/tags/worldgen/biome/alcaves_forlornhollows.jso
 hash = "72231cc32f9655962b78b5bdb9559f7e58238f37002916925fc0994beb227714"
 
 [[files]]
+file = "kubejs/data/structory/worldgen/structure_set/mid_rare_ruin.json"
+hash = "fc46a0d3f65659a400b8ac1d7908e23d7418a0046455976c520002b28aef2ebd"
+
+[[files]]
+file = "kubejs/data/structory/worldgen/structure_set/old_manor.json"
+hash = "f8b081a42d55ee8eed95696847f33794947c7e73219249c7dd7b734d8eb66860"
+
+[[files]]
+file = "kubejs/data/structory/worldgen/structure_set/outcast_villager.json"
+hash = "537f7ee17c25d7bfffe44415930bf3c57c1ed8f200ee6acf1c5e8d9c76a46060"
+
+[[files]]
+file = "kubejs/data/structory/worldgen/structure_set/ruin.json"
+hash = "197dd5c7c50db5bc55bf4fd6e41b54fccd234ae8cfd279091c9079e88a32a7ee"
+
+[[files]]
+file = "kubejs/data/structory/worldgen/structure_set/ruin_quiet.json"
+hash = "b74c6130b0dde870a410b91ffd063ecfe7f7c0bbd96ce2c1c104f6f3e2a9b4b6"
+
+[[files]]
+file = "kubejs/data/structory_towers/worldgen/structure_set/end_towers.json"
+hash = "2362dee0e3725fa17dbeb34690340fa10350fe9e5ef1e392fcfc6e8a56a422f7"
+
+[[files]]
+file = "kubejs/data/structory_towers/worldgen/structure_set/nether_towers.json"
+hash = "0af427b8d9baddcd18512dc56906b3b45f73bc4478a9d467a86d092274cf88e2"
+
+[[files]]
+file = "kubejs/data/structory_towers/worldgen/structure_set/rare_towers.json"
+hash = "22ef126e0df516c17befd22f5f8aea4ee46bddc73b3b1a03cd1c6e813f85fb5b"
+
+[[files]]
+file = "kubejs/data/structory_towers/worldgen/structure_set/towers.json"
+hash = "6ae9c13f6695c40d073bd4c2bdbb5402851b50e4d900d24cf82db3f7fdee377f"
+
+[[files]]
+file = "kubejs/data/structory_towers/worldgen/structure_set/ultra_rare_towers.json"
+hash = "1fb6158da1f9a9a9099ac1278f671509d5cddb509e5c93382b73487c11124b11"
+
+[[files]]
 file = "kubejs/data/synota/forge/biome_modifier/bonus_ores_tier_1.json"
 hash = "35a4a183ee2402d083d532888fe11c5a1d5192cacd91c2869f3d7f59d1c6f08b"
 
@@ -2517,6 +2677,66 @@ file = "kubejs/data/thermal/forge/biome_modifier/basalz_spawn_peaks.json"
 hash = "c3513fc707d091780a7315cc79e239bffbc049c6a1509ac4b84c6005baf78ea1"
 
 [[files]]
+file = "kubejs/data/totw_modded/worldgen/structure_set/aether.json"
+hash = "c89a9f466a59deeb2b59158c5ac2077d9ba8e67b4ac9109136098736c1df85a0"
+
+[[files]]
+file = "kubejs/data/totw_modded/worldgen/structure_set/end.json"
+hash = "2c9b18f6f2a08c0f02a901be6266f565bb1b02f26af2417ec8a1489763075819"
+
+[[files]]
+file = "kubejs/data/totw_modded/worldgen/structure_set/nether.json"
+hash = "5dc7a82b00dbf1c8a3dbeca9d303a14e1070aca1cf2dcc2157600e347d336030"
+
+[[files]]
+file = "kubejs/data/totw_modded/worldgen/structure_set/overworld.json"
+hash = "af90f955771322e7ed00630f9e65c89dfa243e4453eb8660017cef62bd917f9c"
+
+[[files]]
+file = "kubejs/data/valhelsia_structures/worldgen/structure_set/big_trees.json"
+hash = "b0ce16af481edd52be88b068a6c6afb43c2dee18415cefd68281ac5842c28178"
+
+[[files]]
+file = "kubejs/data/valhelsia_structures/worldgen/structure_set/castle_ruins.json"
+hash = "9df468eeb30963b534838864a308568d9d27ad4a0fd9b010851adb8a64057956"
+
+[[files]]
+file = "kubejs/data/valhelsia_structures/worldgen/structure_set/castles.json"
+hash = "8a1636007d3bc000063540904886a2579111e2c232e2c680b7ca8394c9a7eb90"
+
+[[files]]
+file = "kubejs/data/valhelsia_structures/worldgen/structure_set/deep_spawner_rooms.json"
+hash = "a1b8027783879d66caf9336ba9b0ea4da289198d23afc0bf02fd1612d44845ca"
+
+[[files]]
+file = "kubejs/data/valhelsia_structures/worldgen/structure_set/desert_houses.json"
+hash = "363a564a1d39b9a44b0f4675d70a0d1318a69f2992de63fbfeec5b8d5e50ee4f"
+
+[[files]]
+file = "kubejs/data/valhelsia_structures/worldgen/structure_set/forges.json"
+hash = "fa48591aa439f46478565ff292cddb8266d656b1eec2db41551836a54723b571"
+
+[[files]]
+file = "kubejs/data/valhelsia_structures/worldgen/structure_set/player_houses.json"
+hash = "aafd9a327cf92a85307dd0a5f03b88774a0481f603d74f5a79f40ea8f7ba143d"
+
+[[files]]
+file = "kubejs/data/valhelsia_structures/worldgen/structure_set/spawner_dungeons.json"
+hash = "7a4bcf953f1da4918c8e6ae7ac6aa1c80eb9a28018a2193d650f07e74414e4cc"
+
+[[files]]
+file = "kubejs/data/valhelsia_structures/worldgen/structure_set/spawner_rooms.json"
+hash = "7e4cfd41246873cb15a80bab12364ddffcd5d656dc69443898810c8fa30fa363"
+
+[[files]]
+file = "kubejs/data/valhelsia_structures/worldgen/structure_set/tower_ruins.json"
+hash = "bfb57cf0c044ccfa81274f1853fd5bea50d51b7119bace7d2483e424bd8fba69"
+
+[[files]]
+file = "kubejs/data/valhelsia_structures/worldgen/structure_set/witch_huts.json"
+hash = "d1b3b1d545c7a1db97f0d918e3abd26d031942683f2ca90caa4428802bcef9af"
+
+[[files]]
 file = "kubejs/server_scripts/00_stage_constants.js"
 hash = "a70a413841d0ee43319add966ed56b78df680585f9bca0431c4cc64345546126"
 
@@ -2598,11 +2818,11 @@ hash = "bb41510583e149e68872c5b24be0c0304996517390732925972193a63891045d"
 
 [[files]]
 file = "kubejs/server_scripts/05_compat_wave9_mods.js"
-hash = "f2d9918898860fa8fbed4efb8fbbb224642ebc33ec41a013cdb9ff01171cf618"
+hash = "2e0b9707cf2bb98d9624c0324a22251705e0434931156c5eb1adee956e9542ea"
 
 [[files]]
 file = "kubejs/server_scripts/06_loot_balance.js"
-hash = "67dd4956ba5520967341935097d9b64ebf4b2f0aed200ed16d439a68ec9a7da8"
+hash = "207e147c6f50f601b745efe14df4f1f3c7af3ff51c057d436790b07610a9762e"
 
 [[files]]
 file = "kubejs/server_scripts/07_balance_hardening.js"
@@ -3578,7 +3798,7 @@ metafile = true
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "5b124164a45931ed214ca11698b8c68ba176d9fec6ddc96f72bc938751c261dc"
+hash = "926255ff5f634e8303b4a9d1d88f5c611efc50a152a18fd0d6129b425e54182a"
 
 [[files]]
 file = "mods/synota_oracle-1.0.0.jar"
