@@ -315,6 +315,22 @@ if (-not $DryRun -and $failures.Count -eq 0) {
         managed_files = @($currentManaged | Sort-Object)
     }
     $stateOut | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath $statePath -Encoding UTF8
+
+    # Auto-set CurseForge profile icon if icon.png exists and no custom icon is configured yet
+    $iconPath = Join-Path $InstanceDir "icon.png"
+    $cfJsonPath = Join-Path $InstanceDir "minecraftinstance.json"
+    if ((Test-Path -LiteralPath $iconPath) -and (Test-Path -LiteralPath $cfJsonPath)) {
+        try {
+            $cfRaw = Get-Content -LiteralPath $cfJsonPath -Raw -Encoding UTF8
+            $cfObj = $cfRaw | ConvertFrom-Json
+            if ([string]::IsNullOrWhiteSpace([string]$cfObj.profileImagePath)) {
+                $cfObj.profileImagePath = (Resolve-Path -LiteralPath $iconPath).Path
+                $cfObj | ConvertTo-Json -Depth 32 | Set-Content -LiteralPath $cfJsonPath -Encoding UTF8
+            }
+        } catch {
+            # Non-fatal; CurseForge instance metadata left untouched
+        }
+    }
 }
 
 Write-Host ""

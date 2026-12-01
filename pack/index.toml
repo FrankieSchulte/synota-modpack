@@ -6,7 +6,7 @@ hash = "0aefc16b825f87749795f3fcf45022713bce98038e9291504ead9314ebfabbf1"
 
 [[files]]
 file = "Update-Synota.command"
-hash = "3408008f5263a28ef71d381a8c6709cdeba7342c6cf35212556a4a2bca357976"
+hash = "0890d4284840a9a399f7c08b9629e456fd72c51fa3333b605833962a6bd53ffc"
 
 [[files]]
 file = "config/DistantHorizons.toml"
@@ -3814,7 +3814,7 @@ metafile = true
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "7adfd77c40d7d5cccc96a65dc0ef29deb61aeb8e908477d456037ca54b0393c8"
+hash = "2c99a38201d8c23abc05ec46482ac3bace3459312ab3aa63c656c4bf77f220b5"
 
 [[files]]
 file = "mods/synota_oracle-1.0.0.jar"
@@ -4020,4 +4020,4 @@ hash = "a4b4f634f086826b16ddf9cc21577b696c6ac5dec371603866edb52ad8b1226c"
 
 [[files]]
 file = "synota-updater.ps1"
-hash = "2b1d0c012eb1c2dcb11e5e6a7d330b4d6697876e7f6ccabe8a4e27e19399abac"
+hash = "a2172e423228b7b41e1c50fa7546e30a6eb8180e97b21b4b551bc8ed66e04b15"

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "pack_name": "ScrubNub Synota's Super Slimy Scientifically Sanctimonious Suite of Mods",
-  "version": "0.9.21",
+  "version": "0.9.22",
   "minecraft": "1.20.1",
   "forge": "47.4.29",
   "protected_paths": [
@@ -33,7 +33,7 @@
     },
     {
       "path": "Update-Synota.command",
-      "sha256": "3408008f5263a28ef71d381a8c6709cdeba7342c6cf35212556a4a2bca357976"
+      "sha256": "0890d4284840a9a399f7c08b9629e456fd72c51fa3333b605833962a6bd53ffc"
     },
     {
       "path": "config/DistantHorizons.toml",
@@ -2881,7 +2881,7 @@
     },
     {
       "path": "mods/synota_core-1.0.0.jar",
-      "sha256": "7adfd77c40d7d5cccc96a65dc0ef29deb61aeb8e908477d456037ca54b0393c8"
+      "sha256": "2c99a38201d8c23abc05ec46482ac3bace3459312ab3aa63c656c4bf77f220b5"
     },
     {
       "path": "mods/synota_oracle-1.0.0.jar",
@@ -2897,7 +2897,7 @@
     },
     {
       "path": "synota-updater.ps1",
-      "sha256": "2b1d0c012eb1c2dcb11e5e6a7d330b4d6697876e7f6ccabe8a4e27e19399abac"
+      "sha256": "a2172e423228b7b41e1c50fa7546e30a6eb8180e97b21b4b551bc8ed66e04b15"
     }
   ],
   "downloads": [

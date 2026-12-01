@@ -235,6 +235,17 @@ if not dry_run and not failures:
         encoding="utf-8",
     )
 
+    icon_path = instance_dir / "icon.png"
+    cf_json_path = instance_dir / "minecraftinstance.json"
+    if icon_path.exists() and cf_json_path.exists():
+        try:
+            cf_obj = json.loads(cf_json_path.read_text(encoding="utf-8"))
+            if not (cf_obj.get("profileImagePath") or "").strip():
+                cf_obj["profileImagePath"] = str(icon_path.resolve())
+                cf_json_path.write_text(json.dumps(cf_obj), encoding="utf-8")
+        except Exception:
+            pass
+
 print("\n============================================================")
 print(f"  Summary (v{manifest['version']})")
 print("============================================================")

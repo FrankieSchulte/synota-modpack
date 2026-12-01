@@ -135,6 +135,7 @@ public final class HardwareGraphicsPresetManager {
         if (firstLaunchChecked) return;
         firstLaunchChecked = true;
 
+        ensureCurseForgeProfileIcon();
         detectHardware();
         Path markerPath = getConfigDir().resolve(MARKER_FILENAME);
 
@@ -549,5 +550,34 @@ public final class HardwareGraphicsPresetManager {
 
     private static Path getConfigDir() {
         return FMLPaths.CONFIGDIR.get();
+    }
+
+    /**
+     * If running inside a CurseForge instance that has icon.png and no custom profileImagePath yet,
+     * populate profileImagePath in minecraftinstance.json so the CurseForge app shows the pack icon.
+     */
+    private static void ensureCurseForgeProfileIcon() {
+        try {
+            Path gameDir = FMLPaths.GAMEDIR.get();
+            Path iconPath = gameDir.resolve("icon.png");
+            Path instanceJson = gameDir.resolve("minecraftinstance.json");
+            if (!Files.exists(iconPath) || !Files.exists(instanceJson)) {
+                return;
+            }
+            String raw = Files.readString(instanceJson, StandardCharsets.UTF_8);
+            JsonObject obj = JsonParser.parseString(raw).getAsJsonObject();
+            boolean hasExisting = obj.has("profileImagePath")
+                    && !obj.get("profileImagePath").isJsonNull()
+                    && !obj.get("profileImagePath").getAsString().isBlank();
+            if (hasExisting) {
+                return;
+            }
+            String absIcon = iconPath.toAbsolutePath().normalize().toString();
+            obj.addProperty("profileImagePath", absIcon);
+            Files.writeString(instanceJson, GSON.toJson(obj), StandardCharsets.UTF_8);
+            SynotaCore.LOGGER.info("[Synota] Set CurseForge profileImagePath to {}", absIcon);
+        } catch (Throwable t) {
+            SynotaCore.LOGGER.debug("[Synota] Skipped CurseForge profileImagePath update: {}", t.getMessage());
+        }
     }
 }
