@@ -3814,7 +3814,7 @@ metafile = true
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "13886021ae9e625627794355c01d71f4e47014d7fa5c3469da8c17f7a9ce4e4a"
+hash = "7adfd77c40d7d5cccc96a65dc0ef29deb61aeb8e908477d456037ca54b0393c8"
 
 [[files]]
 file = "mods/synota_oracle-1.0.0.jar"
