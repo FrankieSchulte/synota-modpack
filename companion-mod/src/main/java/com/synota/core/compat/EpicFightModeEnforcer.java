@@ -165,15 +165,14 @@ public final class EpicFightModeEnforcer {
                 Class<?> capCls = Class.forName("yesman.epicfight.world.capabilities.EpicFightCapabilities");
                 Class<?> patchCls = Class.forName("yesman.epicfight.world.capabilities.entitypatch.player.PlayerPatch");
 
+                // Use exact getMethod(Entity.class, Class.class) instead of getMethods() so Forge's
+                // RuntimeDistCleaner on DEDICATED_SERVER never resolves unrelated client-only overloads
+                // whose signatures reference LocalPlayer.
                 Method foundGetPatch = null;
-                for (Method m : capCls.getMethods()) {
-                    if ("getEntityPatch".equals(m.getName()) && m.getParameterCount() == 2) {
-                        Class<?>[] params = m.getParameterTypes();
-                        if (params[0].isAssignableFrom(ServerPlayer.class) && params[1] == Class.class) {
-                            foundGetPatch = m;
-                            break;
-                        }
-                    }
+                try {
+                    foundGetPatch = capCls.getMethod("getEntityPatch", net.minecraft.world.entity.Entity.class, Class.class);
+                } catch (NoSuchMethodException ignored) {
+                    foundGetPatch = capCls.getMethod("getEntityPatch", Object.class, Class.class);
                 }
                 if (foundGetPatch == null) {
                     SynotaCore.LOGGER.warn("[Synota] Could not locate EpicFightCapabilities.getEntityPatch(entity, Class).");
