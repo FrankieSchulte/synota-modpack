@@ -46,10 +46,10 @@ public final class VerityClientPacketHandler {
                 Minecraft mc = Minecraft.getInstance();
                 if (mc.player != null) {
                     mc.player.displayClientMessage(
-                            Component.literal("[Verity] ").withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD)
+                            Component.literal("[Verity] ").withStyle(ChatFormatting.YELLOW)
                                     .append(Component.literal("Voice ").withStyle(ChatFormatting.GRAY))
-                                    .append(Component.literal(nowMuted ? "MUTED" : "UNMUTED")
-                                            .withStyle(nowMuted ? ChatFormatting.RED : ChatFormatting.GREEN, ChatFormatting.BOLD)),
+                                    .append(Component.literal(nowMuted ? "muted" : "unmuted")
+                                            .withStyle(nowMuted ? ChatFormatting.RED : ChatFormatting.GREEN)),
                             false
                     );
                 }

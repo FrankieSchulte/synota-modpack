@@ -879,19 +879,15 @@ public final class OracleCommands {
         OracleConfig.ResolvedTts tts = OracleConfig.resolveTts(backend);
         List<ConversationMemory.Turn> history = memory.snapshotHistory(playerId, nowMs);
 
-        // Set 3D Verity face to "curious" while thinking
+        // Set 3D Verity face to "curious" while thinking (no bulky chat spam while waiting)
         VerityEntity activeVerity = VerityCompanionManager.findActiveVerity(player);
         if (activeVerity != null) {
             activeVerity.setExpression("curious");
         }
 
-        OracleChatFormatter.sendThinking(player, snapshot);
-        String thinkingCaption = snapshot.primaryFocusLabel() != null
-                ? "Checking " + snapshot.primaryFocusLabel() + "..."
-                : "Thinking...";
         OracleNetwork.sendToPlayerIfPresent(
                 player,
-                new VerityStatePacket(VerityStatePacket.Action.THINKING, streamId, thinkingCaption, false, "curious")
+                new VerityStatePacket(VerityStatePacket.Action.THINKING, streamId, "", false, "curious")
         );
 
         MinecraftServer server = player.getServer();
@@ -925,7 +921,7 @@ public final class OracleCommands {
                 server.execute(() -> {
                     ServerPlayer online = server.getPlayerList().getPlayer(playerId);
                     if (online != null && !online.hasDisconnected()) {
-                        List<String> actionNotes = applyCompanionActions(online, response.actions());
+                        applyCompanionActions(online, response.actions());
 
                         VerityEntity ve = VerityCompanionManager.findActiveVerity(online);
                         if (ve != null) {
@@ -937,15 +933,8 @@ public final class OracleCommands {
                         }
 
                         OracleChatFormatter.sendAnswer(online, snapshot, response, memory);
-                        for (String note : actionNotes) {
-                            OracleChatFormatter.sendInfo(online, note);
-                        }
-                        if (!response.hasAudio() && response.ttsError() != null && !response.ttsError().isBlank()
-                                && online.hasPermissions(OP_PERMISSION_LEVEL)) {
-                            OracleChatFormatter.sendPrivateNote(
-                                    online.createCommandSourceStack(),
-                                    "Voice unavailable: " + response.ttsError()
-                            );
+                        if (!response.hasAudio() && response.ttsError() != null && !response.ttsError().isBlank()) {
+                            SynotaOracle.LOGGER.warn("[Verity TTS] Voice unavailable for {}: {}", online.getGameProfile().getName(), response.ttsError());
                         }
                         String subtitle = response.spokenText().isBlank() ? response.answer() : response.spokenText();
                         OracleNetwork.sendToPlayerIfPresent(

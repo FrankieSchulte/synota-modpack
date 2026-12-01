@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "pack_name": "ScrubNub Synota's Super Slimy Scientifically Sanctimonious Suite of Mods",
-  "version": "0.9.27",
+  "version": "0.9.28",
   "minecraft": "1.20.1",
   "forge": "47.4.29",
   "protected_paths": [
@@ -2889,7 +2889,7 @@
     },
     {
       "path": "mods/synota_oracle-1.0.0.jar",
-      "sha256": "fe58daf9bd0038f63368b739091c7033140c20c5a98f2b788bdee12d97888e72"
+      "sha256": "5ccdee0b7438afec55f9e708807e4f4d0e5c341905dcf5497148654f5f7ef897"
     },
     {
       "path": "shaderpacks/Bliss_v2.1.2_(Chocapic13_Shaders_edit).zip.txt",

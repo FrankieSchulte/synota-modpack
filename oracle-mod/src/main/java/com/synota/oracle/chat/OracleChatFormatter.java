@@ -77,75 +77,59 @@ public final class OracleChatFormatter {
             OracleHttpClient.OracleResponse response,
             ConversationMemory memory
     ) {
-        MutableComponent header = Component.literal("[Verity]")
-                .withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD);
-        String focus = snapshot.primaryFocusLabel();
-        if (focus != null && !focus.isBlank()) {
-            header.append(Component.literal(" · " + focus).withStyle(ChatFormatting.DARK_GRAY));
-        }
-        player.sendSystemMessage(header);
-
         List<String> cleanedLines = cleanAnswerLines(response.answer());
+        if (cleanedLines.isEmpty()) {
+            return;
+        }
+
         int toShow = Math.min(cleanedLines.size(), MAX_RENDERED_LINES);
         for (int i = 0; i < toShow; i++) {
-            player.sendSystemMessage(formatAnswerLine(cleanedLines.get(i)));
+            MutableComponent line = formatAnswerLine(cleanedLines.get(i));
+            if (i == 0) {
+                player.sendSystemMessage(
+                        Component.literal("[Verity] ").withStyle(ChatFormatting.YELLOW).append(line)
+                );
+            } else {
+                player.sendSystemMessage(Component.literal(" ").append(line));
+            }
         }
 
         int overflowCount = Math.max(0, cleanedLines.size() - toShow);
         if (overflowCount > 0) {
             memory.setOverflowLines(player.getUUID(), cleanedLines.subList(toShow, cleanedLines.size()));
+            player.sendSystemMessage(
+                    Component.literal(" ")
+                            .append(clickableButton(
+                                    "[Show More (+" + overflowCount + ")]",
+                                    "/verity more",
+                                    "Display the remaining " + overflowCount + " lines of Verity's reply",
+                                    ChatFormatting.YELLOW
+                            ))
+            );
         } else {
             memory.setOverflowLines(player.getUUID(), List.of());
         }
-
-        if (!response.sources().isEmpty()) {
-            String joined = String.join(", ", response.sources().subList(0, Math.min(3, response.sources().size())));
-            player.sendSystemMessage(
-                    Component.literal("  Sources: ").withStyle(ChatFormatting.DARK_GRAY)
-                            .append(Component.literal(joined).withStyle(ChatFormatting.GRAY))
-            );
-        }
-
-        MutableComponent footer = Component.literal("  ")
-                .append(Component.literal(response.modelUsed() + " · " + response.latencyMs() + "ms")
-                        .withStyle(ChatFormatting.DARK_GRAY))
-                .append(Component.literal("  "));
-        if (overflowCount > 0) {
-            footer.append(clickableButton(
-                    "[Show More (+" + overflowCount + ")]",
-                    "/verity more",
-                    "Display the remaining " + overflowCount + " lines of Verity's reply",
-                    ChatFormatting.GREEN
-            )).append(Component.literal(" "));
-        }
-        if (response.hasAudio()) {
-            footer.append(clickableButton("[Stop Voice]", "/verity stop", "Stop Verity's current voice playback", ChatFormatting.GOLD))
-                    .append(Component.literal(" "))
-                    .append(clickableButton("[Mute]", "/verity mute", "Toggle Verity's voice playback on/off", ChatFormatting.GRAY))
-                    .append(Component.literal(" "));
-        }
-        footer.append(clickableButton("[Inspect]", "/verity inspect", "Preview what Verity sees without using AI tokens", ChatFormatting.AQUA))
-                .append(Component.literal(" "))
-                .append(clickableButton("[Clear]", "/verity clear", "Reset your conversation memory with Verity", ChatFormatting.YELLOW));
-        player.sendSystemMessage(footer);
     }
 
     public static void sendOverflowPage(ServerPlayer player, List<String> pageLines, int remainingAfter) {
-        player.sendSystemMessage(
-                Component.literal("[Verity] ").withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD)
-                        .append(Component.literal("(Continued)").withStyle(ChatFormatting.GRAY))
-        );
-        for (String line : pageLines) {
-            player.sendSystemMessage(formatAnswerLine(line));
+        for (int i = 0; i < pageLines.size(); i++) {
+            MutableComponent line = formatAnswerLine(pageLines.get(i));
+            if (i == 0) {
+                player.sendSystemMessage(
+                        Component.literal("[Verity] ").withStyle(ChatFormatting.YELLOW).append(line)
+                );
+            } else {
+                player.sendSystemMessage(Component.literal(" ").append(line));
+            }
         }
         if (remainingAfter > 0) {
             player.sendSystemMessage(
-                    Component.literal("  ")
+                    Component.literal(" ")
                             .append(clickableButton(
                                     "[Show More (+" + remainingAfter + ")]",
                                     "/verity more",
                                     "Display the remaining " + remainingAfter + " lines",
-                                    ChatFormatting.GREEN
+                                    ChatFormatting.YELLOW
                             ))
             );
         }
@@ -154,8 +138,8 @@ public final class OracleChatFormatter {
     public static void sendInspectReport(ServerPlayer player, WorldContextSnapshot snapshot) {
         WorldContextSnapshot.PlayerContext p = snapshot.player();
         player.sendSystemMessage(
-                Component.literal("[Verity] ").withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD)
-                        .append(Component.literal("Live World Snapshot (Local Debug · 0 Tokens)").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD))
+                Component.literal("[Verity] ").withStyle(ChatFormatting.YELLOW)
+                        .append(Component.literal("Live World Snapshot (Local Debug · 0 Tokens)").withStyle(ChatFormatting.GOLD))
         );
 
         if (snapshot.companion() != null) {
@@ -393,8 +377,8 @@ public final class OracleChatFormatter {
     ) {
         boolean enabled = OracleConfig.SERVER.enabled.get();
         source.sendSystemMessage(
-                Component.literal("[Verity] ").withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD)
-                        .append(Component.literal("Companion Status").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD))
+                Component.literal("[Verity] ").withStyle(ChatFormatting.YELLOW)
+                        .append(Component.literal("Companion Status").withStyle(ChatFormatting.GOLD))
         );
         source.sendSystemMessage(kvLine("Enabled", enabled ? "yes" : "no", enabled ? ChatFormatting.GREEN : ChatFormatting.RED));
         source.sendSystemMessage(kvLine("Personality", OracleConfig.resolvePersonalityMode(), ChatFormatting.YELLOW));
@@ -462,9 +446,9 @@ public final class OracleChatFormatter {
             return;
         }
         source.sendSystemMessage(
-                Component.literal("[Verity] ").withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD)
+                Component.literal("[Verity] ").withStyle(ChatFormatting.YELLOW)
                         .append(Component.literal("Available Models · " + result.endpointHost()
-                                + " (" + result.latencyMs() + "ms)").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD))
+                                + " (" + result.latencyMs() + "ms)").withStyle(ChatFormatting.GOLD))
         );
 
         List<String> models = result.models();
@@ -516,8 +500,8 @@ public final class OracleChatFormatter {
 
     public static void sendHelp(CommandSourceStack source, boolean showOpCommands) {
         source.sendSystemMessage(
-                Component.literal("[Verity] ").withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD)
-                        .append(Component.literal("Companion Commands").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD))
+                Component.literal("[Verity] ").withStyle(ChatFormatting.YELLOW)
+                        .append(Component.literal("Companion Commands").withStyle(ChatFormatting.GOLD))
         );
         source.sendSystemMessage(helpRow("/verity <question> (or /ask <question>)", "Talk to Verity about what you're looking at, holding, or building."));
         source.sendSystemMessage(helpRow("/verity summon · /verity pocket", "Summon Verity beside you or tuck into inventory as a Verity Orb (Shift+Right-Click works too)."));
@@ -558,14 +542,14 @@ public final class OracleChatFormatter {
 
     private static MutableComponent formatAnswerLine(String trimmed) {
         if (trimmed.startsWith("- ") || trimmed.startsWith("* ")) {
-            return Component.literal(" • ").withStyle(ChatFormatting.YELLOW)
+            return Component.literal("• ").withStyle(ChatFormatting.YELLOW)
                     .append(parseInlineFormatting(trimmed.substring(2).trim(), ChatFormatting.WHITE));
         }
-        return Component.literal(" ").append(parseInlineFormatting(trimmed, ChatFormatting.WHITE));
+        return parseInlineFormatting(trimmed, ChatFormatting.WHITE);
     }
 
     private static MutableComponent prefix() {
-        return Component.literal("[Verity]").withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD);
+        return Component.literal("[Verity]").withStyle(ChatFormatting.YELLOW);
     }
 
     private static MutableComponent kvLine(String key, String value, ChatFormatting valueColor) {
@@ -599,7 +583,7 @@ public final class OracleChatFormatter {
                 if (close > i + 2) {
                     flushBuffer(out, buf, defaultColor);
                     String boldSpan = text.substring(i + 2, close);
-                    out.append(Component.literal(boldSpan).withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD));
+                    out.append(Component.literal(boldSpan).withStyle(ChatFormatting.YELLOW));
                     i = close + 2;
                     continue;
                 }
