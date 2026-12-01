@@ -4022,6 +4022,9 @@ metafile = true
 file = "synota-keep.txt"
 hash = "fc6fa861abe6fb5e3e78be8fea508d3e46e711346aec3756e027673f241f7035"
 
+[[files]]
+file = "synota-prism-updater.jar"
+hash = "c53ffcfbd3c03ef15a3eef0dc8c1763e92c8e75515f3f2219c44e2abaa5a216f"
 
 [[files]]
 file = "synota-updater.ps1"

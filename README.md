@@ -23,6 +23,17 @@ A curated **Minecraft 1.20.1 (Forge `47.4.29`)** co-op progression modpack built
 5. **1-Click Updates (No Re-Importing Zips!):**
    - Whenever a new version ships, close Minecraft and double-click **`Update-Synota.bat`** (Windows) or **`Update-Synota.command`** (macOS) inside your CurseForge instance folder. It syncs only changed mods/scripts/configs while protecting all your personal keybinds, video settings, and `synota-keep.txt` entries.
 
+## Quick Start for Friends (Prism Launcher — Windows, macOS & Linux)
+
+1. **Download the latest Prism Launcher `.zip`:**
+   - **[Download Latest Release (`scrubnub-synota-suite-prism-v*.zip`)](https://github.com/FrankieSchulte/synota-modpack/releases/latest)**
+2. **Import into Prism Launcher:**
+   - Open **Prism Launcher** → **Add Instance** → **Import** → select the downloaded `scrubnub-synota-suite-prism-v*.zip` *(Forge `47.4.29`, 8 GB RAM, custom icon, and auto-updater are pre-configured automatically)*.
+   - Make sure **Java 17** is selected in Prism's Java settings (Prism can auto-download Java 17 if you don't have it yet).
+3. **Click Launch (Automatic First-Run Sync & Zero Opt-Out Popups):**
+   - On first launch, the built-in **`synota-prism-updater.jar`** Pre-Launch updater downloads all 229 CurseForge/Modrinth mods, resource packs, and shaders in parallel directly from verified CDN URLs — **no CurseForge third-party opt-out browser popups**, and every future launch automatically stays up to date while protecting your personal video settings, keybinds, and `synota-keep.txt` entries.
+   - *(Optional: drop your own legally owned US Super Mario 64 ROM at `mods/baserom.us.z64` inside the instance's `.minecraft` folder.)*
+
 ---
 
 ## What Makes This Pack Different
@@ -66,7 +77,8 @@ Explore freely from Day 1, while major tier & boss gates sync across your entire
   - [`MODPACK_GUIDE_AND_VERITY_KB.md`](docs/MODPACK_GUIDE_AND_VERITY_KB.md) *(Master Player & Verity Reference)*
   - [`PROGRESSION_CONTRACT.md`](docs/PROGRESSION_CONTRACT.md) · [`stages_and_tiers.md`](docs/stages_and_tiers.md) · [`GEAR_TIER_BALANCE.md`](docs/GEAR_TIER_BALANCE.md)
   - [`DESIGN_BLUEPRINT.md`](docs/DESIGN_BLUEPRINT.md) · [`PERFORMANCE_GUIDE.md`](docs/PERFORMANCE_GUIDE.md)
-- [`scripts/`](scripts/) — Local live-link sync (`sync.sh`), mod builders (`build_companion_mod.sh`, `build_oracle_mod.sh`), pack validator (`validate_pack.py`), updater manifest generator (`build_updater_manifest.py`), CurseForge exporter (`export_curseforge.sh`), and dedicated server bundler (`export_server.py`).
+- [`prism-updater/`](prism-updater/) — Zero-dependency Java 17 Pre-Launch auto-updater (`SynotaPrismUpdater.java` → `pack/synota-prism-updater.jar`) for Prism Launcher instances across Windows, macOS, and Linux.
+- [`scripts/`](scripts/) — Local live-link sync (`sync.sh`), mod & updater builders (`build_companion_mod.sh`, `build_oracle_mod.sh`, `build_prism_updater.sh`), pack validator (`validate_pack.py`), updater manifest generator (`build_updater_manifest.py`), CurseForge exporter (`export_curseforge.sh`), Prism Launcher exporter (`export_prism.py`), and dedicated server bundler (`export_server.py`).
 - [`dist/`](dist/) — Local versioned `.zip` exports (git-ignored; published via GitHub Releases).
 
 ---
@@ -81,8 +93,9 @@ Explore freely from Day 1, while major tier & boss gates sync across your entire
 ./scripts/build_companion_mod.sh
 ./scripts/build_oracle_mod.sh
 
-# 3. Validate pack, refresh index + updater manifest, and export versioned CurseForge .zip
+# 3. Validate pack, refresh index + updater manifest, and export versioned CurseForge & Prism .zips
 ./scripts/export_curseforge.sh
+python3 ./scripts/export_prism.py --verify-urls
 
 # 4. Build dedicated server archive (strips client-only mods)
 python3 ./scripts/export_server.py
