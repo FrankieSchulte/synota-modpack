@@ -14,8 +14,10 @@ COIN_LABELS: dict[str, str] = {
 }
 
 CURATED_DOC_GLOBS: tuple[str, ...] = (
+    "docs/MODPACK_GUIDE_AND_VERITY_KB.md",
     "docs/PROGRESSION_CONTRACT.md",
     "docs/stages_and_tiers.md",
+    "docs/GEAR_TIER_BALANCE.md",
     "docs/DESIGN_BLUEPRINT.md",
     "docs/PERFORMANCE_GUIDE.md",
     "docs/handoffs/from_mod_integration.md",
