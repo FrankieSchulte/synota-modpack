@@ -89,7 +89,7 @@
   "auroraDistanceFactor": 1.5,
   "auroraMaxPoleOffset": 5000.0,
   "auroraRotationSpeed": 0.5,
-  "auroraVisibilityOctaves": 1,
+  "auroraVisibilityOctaves": -1,
   "aboveHeadPosition": true,
   "playerMovementFactor": 0.0001,
   "playerAltitudeFactor": 1.0,
