@@ -10,10 +10,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.ProjectileWeaponItem;
-import net.minecraft.world.item.ShieldItem;
-import net.minecraft.world.item.TieredItem;
-import net.minecraft.world.item.TridentItem;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.event.TickEvent;
@@ -23,16 +19,13 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.config.ModConfigEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
-import net.minecraftforge.registries.ForgeRegistries;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
-import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -42,15 +35,14 @@ import java.util.concurrent.ConcurrentHashMap;
  * Safe zero-mixin client tweaks & leak guard for Epic Fight:
  * 1. Forces Epic Fight's targeting outline glow (ClientConfig.packedTargetOutlineColor) to pure white
  *    (0xFFFFFFFF), which cannot be selected via Epic Fight's rainbow-only ColorSlider.
- * 2. Ensures white target highlighting works on ALL living mobs (including Creepers & modded mobs
- *    without Epic Fight EntityPatch) via two layers:
- *    - Populates ClientConfig.combatPreferredItems with empty hand + all registered combat weapons/tools
- *      so Epic Fight's native shouldHighlightTarget passes for Creepers & all Epic-Fight-patched mobs.
- *    - Applies a clean, non-leaking client-side vanilla white glowing outline fallback (shared flag 6)
- *      on the currently targeted living mob whenever Epic Fight's shouldHighlightTarget returns false
- *      (e.g. modded mobs without an EntityPatch), while respecting enableTargetEntityGuide, SM64
- *      dimension, and server-applied MobEffects.GLOWING (Hunter's Mark / Spectral Arrows).
- * 3. Prunes dead/respawned LocalPlayerPatch entries from SoftBodyTranslatable.TRACKING_SIMULATION_SUBJECTS
+ * 2. Keeps ClientConfig.combatPreferredItems free of bare hand (Items.AIR) and mining tools so
+ *    Epic Fight's ADAPTIVE mode always lets players punch/mine blocks when aiming at a block while
+ *    still triggering full Epic Fight combat animations when aiming at mobs or swinging in air.
+ * 3. Applies a clean, non-leaking client-side vanilla white glowing outline fallback (shared flag 6)
+ *    on the currently targeted living mob whenever Epic Fight's shouldHighlightTarget returns false
+ *    (e.g. Creepers, modded mobs without an EntityPatch, or while holding non-preferred items),
+ *    while respecting enableTargetEntityGuide, SM64 dimension, and server-applied MobEffects.GLOWING.
+ * 4. Prunes dead/respawned LocalPlayerPatch entries from SoftBodyTranslatable.TRACKING_SIMULATION_SUBJECTS
  *    to prevent pinning old LocalPlayer instances across respawns, dimension switches, and logouts.
  */
 @Mod.EventBusSubscriber(modid = SynotaCore.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
@@ -66,7 +58,6 @@ public final class EpicFightClientTweaks {
     private static Field combatPreferredItemsField = null;
     private static Field enableTargetEntityGuideField = null;
     private static volatile boolean loggedPreferredItemsApplied = false;
-    private static Set<Item> cachedCombatItems = null;
 
     private static volatile boolean cameraApiResolved = false;
     private static Method cameraGetInstanceMethod = null;
@@ -159,110 +150,39 @@ public final class EpicFightClientTweaks {
 
     @SuppressWarnings("unchecked")
     public static void ensureCombatPreferredItemsPopulated() {
+        // Keep bare hand (Items.AIR) out of combatPreferredItems!
+        // In Epic Fight 20.15.2 ADAPTIVE mode, any item in combatPreferredItems blocks mining/punching
+        // blocks unless ItemStack.isCorrectToolForDrops(state) is true (which is always false for bare
+        // hands and mismatched tools). Keeping combatPreferredItems clean lets ADAPTIVE mode mine any
+        // block when looking at a block, while still playing full Epic Fight combat animations when
+        // targeting mobs or swinging in air — and updateFallbackTargetHighlight() still gives every
+        // targeted living mob a pure-white outline.
         resolveClientConfigFields();
         Field field = combatPreferredItemsField;
         if (field == null) return;
         try {
             Object cur = field.get(null);
-            if (cur instanceof Collection<?> col && col.contains(Items.AIR) && col.size() >= 16) {
-                return;
-            }
-            Set<Item> combatItems = getOrBuildCombatItems();
-            if (combatItems.isEmpty()) return;
-
-            if (cur instanceof Collection<?> existing) {
+            if (cur instanceof Collection<?> col && col.contains(Items.AIR)) {
                 try {
-                    Collection<Item> mutable = (Collection<Item>) existing;
-                    mutable.addAll(combatItems);
-                    logPreferredItemsOnce(mutable.size());
-                    return;
+                    ((Collection<Item>) col).remove(Items.AIR);
                 } catch (UnsupportedOperationException ignored) {
-                    // Fall through to replace static field if Epic Fight backed it with an immutable collection
+                    if (!Modifier.isFinal(field.getModifiers())) {
+                        Set<Item> copy = new HashSet<>();
+                        for (Object o : col) {
+                            if (o instanceof Item it && it != Items.AIR) {
+                                copy.add(it);
+                            }
+                        }
+                        field.set(null, copy);
+                    }
                 }
-            }
-            if (!Modifier.isFinal(field.getModifiers())) {
-                Collection<Item> replacement = Set.class.isAssignableFrom(field.getType())
-                        ? new HashSet<>(combatItems)
-                        : new ArrayList<>(combatItems);
-                field.set(null, replacement);
-                logPreferredItemsOnce(replacement.size());
+                if (!loggedPreferredItemsApplied) {
+                    loggedPreferredItemsApplied = true;
+                    SynotaCore.LOGGER.info("[Synota] Removed empty hand from Epic Fight combatPreferredItems so block punching & mining work cleanly in ADAPTIVE mode.");
+                }
             }
         } catch (Throwable ignored) {
         }
-    }
-
-    private static void logPreferredItemsOnce(int count) {
-        if (!loggedPreferredItemsApplied) {
-            loggedPreferredItemsApplied = true;
-            SynotaCore.LOGGER.info("[Synota] Populated Epic Fight combatPreferredItems with {} items (including empty hand) for reliable target highlighting.", count);
-        }
-    }
-
-    private static Set<Item> getOrBuildCombatItems() {
-        if (cachedCombatItems != null) {
-            return cachedCombatItems;
-        }
-        Set<Item> items = new HashSet<>();
-        items.add(Items.AIR);
-        for (Item item : ForgeRegistries.ITEMS.getValues()) {
-            if (item == null || item == Items.AIR) continue;
-            if (isCombatPreferredCandidate(item)) {
-                items.add(item);
-            }
-        }
-        cachedCombatItems = items;
-        return items;
-    }
-
-    private static boolean isCombatPreferredCandidate(Item item) {
-        if (item instanceof TieredItem
-                || item instanceof ProjectileWeaponItem
-                || item instanceof TridentItem
-                || item instanceof ShieldItem) {
-            return true;
-        }
-        ResourceLocation rl = ForgeRegistries.ITEMS.getKey(item);
-        if (rl == null) return false;
-        String path = rl.getPath().toLowerCase(Locale.ROOT);
-        return path.contains("sword")
-                || path.contains("axe")
-                || path.contains("hammer")
-                || path.contains("spear")
-                || path.contains("halberd")
-                || path.contains("glaive")
-                || path.contains("scythe")
-                || path.contains("dagger")
-                || path.contains("knife")
-                || path.contains("katana")
-                || path.contains("tachi")
-                || path.contains("blade")
-                || path.contains("mace")
-                || path.contains("club")
-                || path.contains("flail")
-                || path.contains("whip")
-                || path.contains("rapier")
-                || path.contains("saber")
-                || path.contains("sabre")
-                || path.contains("lance")
-                || path.contains("pike")
-                || path.contains("cleaver")
-                || path.contains("staff")
-                || path.contains("wand")
-                || path.contains("scepter")
-                || path.contains("spellbook")
-                || path.contains("spell_book")
-                || path.contains("grimoire")
-                || path.contains("tome")
-                || path.contains("gun")
-                || path.contains("pistol")
-                || path.contains("rifle")
-                || path.contains("cannon")
-                || path.contains("bow")
-                || path.contains("gauntlet")
-                || path.contains("claw")
-                || path.contains("knuckle")
-                || path.contains("chakram")
-                || path.contains("shuriken");
     }
 
     /**

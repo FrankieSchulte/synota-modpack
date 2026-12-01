@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "pack_name": "ScrubNub Synota's Super Slimy Scientifically Sanctimonious Suite of Mods",
-  "version": "0.9.28",
+  "version": "0.9.29",
   "minecraft": "1.20.1",
   "forge": "47.4.29",
   "protected_paths": [
@@ -2885,7 +2885,7 @@
     },
     {
       "path": "mods/synota_core-1.0.0.jar",
-      "sha256": "d1bdfd9fef5c97375181d2813c58e928f9a1021741f04316c0aa9b717e83c811"
+      "sha256": "779a450337cb3d7f77e580ea875601f0a326d53844ae586fb4bac8b080969f5e"
     },
     {
       "path": "mods/synota_oracle-1.0.0.jar",
@@ -2898,10 +2898,6 @@
     {
       "path": "synota-keep.txt",
       "sha256": "fc6fa861abe6fb5e3e78be8fea508d3e46e711346aec3756e027673f241f7035"
-    },
-    {
-      "path": "synota-prism-updater.jar",
-      "sha256": "c53ffcfbd3c03ef15a3eef0dc8c1763e92c8e75515f3f2219c44e2abaa5a216f"
     },
     {
       "path": "synota-updater.ps1",
