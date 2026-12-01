@@ -40,7 +40,7 @@ if (-not $BaseUrl) {
     if ($env:SYNOTA_BASE_URL) {
         $BaseUrl = $env:SYNOTA_BASE_URL.TrimEnd("/")
     } else {
-        $BaseUrl = "https://raw.githubusercontent.com/FrankieSchulte/synota-modpack/main/pack"
+        $BaseUrl = "https://frankieschulte.github.io/synota-modpack"
     }
 }
 

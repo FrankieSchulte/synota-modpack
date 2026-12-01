@@ -310,7 +310,7 @@ _version = 5
 		# 
 		# DISABLED 
 		# No distant terrain will be generated.
-		generatorPlan = "DISABLED"
+		generatorPlan = "SURFACE_THEN_CHUNKS"
 		#
 		# If true and the player/camera is moving quickly 
 		# Distant Horizons will pause world gen to improve loading speed 
@@ -360,7 +360,7 @@ _version = 5
 			# DEFAULT: Default lod renderer 
 			# DEBUG_TRIANGLE: Debug testing renderer 
 			# DISABLED: Disable rendering
-			rendererMode = "DISABLED"
+			rendererMode = "DEFAULT"
 			#
 			# If true overlapping quads will be rendered as bright red for easy identification. 
 			# If false the quads will be rendered normally.
@@ -493,9 +493,10 @@ _version = 5
 				positionFinderMarginPercent = "0.0"
 
 		# ScrubNub Synota's Suite — Distant Horizons Defaults
-		# Disabled by default so lower-end PCs incur zero CPU/RAM/GPU overhead.
-		# Mid/high-end players can flip LOD rendering ON in 1 click via:
-		#   Options -> Distant Horizons button (next to FOV) -> Enable Rendering = True
+		# Enabled by default at balanced quality (128-chunk LOD radius, MEDIUM quality,
+		# 2 threads, DH clouds off so ATMOSPHERICS clouds shine).
+		# Players can tune quality/distance in-game (Options -> Distant Horizons) and
+		# their personal settings are preserved across updates by Update-Synota.
 		[client.advanced.graphics]
 			#
 			# Enabling Anti-Aliasing smooths edges and reduces flickering when moving.

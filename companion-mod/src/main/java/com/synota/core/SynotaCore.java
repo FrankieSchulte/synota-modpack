@@ -2,6 +2,7 @@ package com.synota.core;
 
 import com.mojang.logging.LogUtils;
 import com.synota.core.client.AurorasCompatHandler;
+import com.synota.core.client.ClientModListDisplayTestFix;
 import com.synota.core.command.SynotaCommands;
 import com.synota.core.compat.BeeAiUnstuckHandler;
 import com.synota.core.compat.EpicFightModeEnforcer;
@@ -28,6 +29,7 @@ import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.config.ModConfigEvent;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.server.ServerLifecycleHooks;
@@ -64,9 +66,10 @@ public final class SynotaCore {
         MinecraftForge.EVENT_BUS.register(new FloatingSnowCleanupHandler());
         MinecraftForge.EVENT_BUS.addListener(this::onRegisterCommands);
 
-        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () ->
-                MinecraftForge.EVENT_BUS.register(new AurorasCompatHandler())
-        );
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
+            MinecraftForge.EVENT_BUS.register(new AurorasCompatHandler());
+            modBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(ClientModListDisplayTestFix::apply));
+        });
 
         LOGGER.info("Initialized {} — Frontier Guild HUD, Roguelike Combat Mastery, Terraria Coins/Wallet Condenser, Biome/Structure Banners, Co-op Alerts & Selective Death Stakes ready.", MOD_ID);
     }

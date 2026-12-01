@@ -30,7 +30,7 @@ reset_configs = "--reset-configs" in cli_args
 dry_run = "--dry-run" in cli_args
 base_url = os.environ.get(
     "SYNOTA_BASE_URL",
-    "https://raw.githubusercontent.com/FrankieSchulte/synota-modpack/main/pack",
+    "https://frankieschulte.github.io/synota-modpack",
 ).rstrip("/")
 for i, arg in enumerate(cli_args):
     if arg == "--base-url" and i + 1 < len(cli_args):

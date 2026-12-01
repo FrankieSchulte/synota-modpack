@@ -6,11 +6,11 @@ hash = "0aefc16b825f87749795f3fcf45022713bce98038e9291504ead9314ebfabbf1"
 
 [[files]]
 file = "Update-Synota.command"
-hash = "581f047b90e3ee601bd36ce97e70e1fd9fb291ba63c9e7369b6741ca2dc82a81"
+hash = "3408008f5263a28ef71d381a8c6709cdeba7342c6cf35212556a4a2bca357976"
 
 [[files]]
 file = "config/DistantHorizons.toml"
-hash = "1dd53e76f38ad2db1d27d63215fa93fd9b802b2203c27ee3a31177d2f3f33434"
+hash = "7a28c9b74cb7fc223bf1a1677450658af45b0d283b5f4100c51bbb921258c995"
 
 [[files]]
 file = "config/Mekanism/client.toml"
@@ -135,6 +135,10 @@ hash = "675ac82d89be709331639efcc0d4f5f99d5714a35491a9b22919f70c111a5de0"
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
 hash = "88e3daa2df43ff4deeb06cc77829199cede7e47733010d93ecb0bd7468eae9b1"
+
+[[files]]
+file = "config/defaultoptions/servers.dat"
+hash = "a225453d05de38670e2fdf8b97fede0667f5cf306182fc686695eb94dc2e48dc"
 
 [[files]]
 file = "config/domestication-innovation.toml"
@@ -3806,7 +3810,7 @@ metafile = true
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "926255ff5f634e8303b4a9d1d88f5c611efc50a152a18fd0d6129b425e54182a"
+hash = "13886021ae9e625627794355c01d71f4e47014d7fa5c3469da8c17f7a9ce4e4a"
 
 [[files]]
 file = "mods/synota_oracle-1.0.0.jar"
@@ -4008,4 +4012,4 @@ hash = "a4b4f634f086826b16ddf9cc21577b696c6ac5dec371603866edb52ad8b1226c"
 
 [[files]]
 file = "synota-updater.ps1"
-hash = "6ef210afb9510440f79579c9e53ff661dd801100122fec946295ef89ef276364"
+hash = "2b1d0c012eb1c2dcb11e5e6a7d330b4d6697876e7f6ccabe8a4e27e19399abac"

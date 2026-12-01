@@ -5,6 +5,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.GameRules;
+import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.server.ServerStartedEvent;
@@ -13,7 +14,9 @@ import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModList;
 
-import java.lang.reflect.Method;
+import java.lang.invoke.MethodHandle;
+import java.lang.invoke.MethodHandles;
+import java.lang.invoke.MethodType;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.UUID;
@@ -31,10 +34,10 @@ public final class EpicFightModeEnforcer {
     private static final String MARIO64_NAMESPACE = "mario64_dimension";
 
     private static volatile boolean reflectionChecked = false;
-    private static Method getEntityPatchMethod = null;
+    private static Capability<?> entityPatchCapability = null;
     private static Class<?> playerPatchClass = null;
-    private static Method isEpicFightModeMethod = null;
-    private static Method toEpicFightModeMethod = null;
+    private static MethodHandle isEpicFightModeHandle = null;
+    private static MethodHandle toEpicFightModeHandle = null;
 
     private final Map<UUID, Integer> pendingModeChecks = new ConcurrentHashMap<>();
 
@@ -139,16 +142,16 @@ public final class EpicFightModeEnforcer {
     private static void ensureEpicFightMode(ServerPlayer player) {
         if (player == null || isMario64Dimension(player)) return;
         ensureReflection();
-        if (getEntityPatchMethod == null || playerPatchClass == null || toEpicFightModeMethod == null) {
+        if (entityPatchCapability == null || playerPatchClass == null || toEpicFightModeHandle == null) {
             return;
         }
         try {
-            Object patch = getEntityPatchMethod.invoke(null, player, playerPatchClass);
-            if (patch == null) return;
-            boolean alreadyEpicFight = isEpicFightModeMethod != null
-                    && Boolean.TRUE.equals(isEpicFightModeMethod.invoke(patch));
+            Object patch = player.getCapability(entityPatchCapability).orElse(null);
+            if (patch == null || !playerPatchClass.isInstance(patch)) return;
+            boolean alreadyEpicFight = isEpicFightModeHandle != null
+                    && Boolean.TRUE.equals(isEpicFightModeHandle.invoke(patch));
             if (!alreadyEpicFight) {
-                toEpicFightModeMethod.invoke(patch, true);
+                toEpicFightModeHandle.invoke(patch, true);
             }
         } catch (Throwable t) {
             SynotaCore.LOGGER.debug("[Synota] Epic Fight mode sync skipped for {}: {}", player.getScoreboardName(), t.getMessage());
@@ -162,27 +165,25 @@ public final class EpicFightModeEnforcer {
             reflectionChecked = true;
             if (!ModList.get().isLoaded("epicfight")) return;
             try {
+                // Access CAPABILITY_ENTITY via field reflection + MethodHandles.findVirtual so the JVM
+                // never scans all public methods of EpicFightCapabilities (which would trigger Forge's
+                // RuntimeDistCleaner on client-only LocalPlayer overloads on DEDICATED_SERVER).
                 Class<?> capCls = Class.forName("yesman.epicfight.world.capabilities.EpicFightCapabilities");
-                Class<?> patchCls = Class.forName("yesman.epicfight.world.capabilities.entitypatch.player.PlayerPatch");
-
-                // Use exact getMethod(Entity.class, Class.class) instead of getMethods() so Forge's
-                // RuntimeDistCleaner on DEDICATED_SERVER never resolves unrelated client-only overloads
-                // whose signatures reference LocalPlayer.
-                Method foundGetPatch = null;
-                try {
-                    foundGetPatch = capCls.getMethod("getEntityPatch", net.minecraft.world.entity.Entity.class, Class.class);
-                } catch (NoSuchMethodException ignored) {
-                    foundGetPatch = capCls.getMethod("getEntityPatch", Object.class, Class.class);
-                }
-                if (foundGetPatch == null) {
-                    SynotaCore.LOGGER.warn("[Synota] Could not locate EpicFightCapabilities.getEntityPatch(entity, Class).");
+                Object capObj = capCls.getField("CAPABILITY_ENTITY").get(null);
+                if (!(capObj instanceof Capability<?> cap)) {
+                    SynotaCore.LOGGER.warn("[Synota] EpicFightCapabilities.CAPABILITY_ENTITY is not a Forge Capability.");
                     return;
                 }
 
-                getEntityPatchMethod = foundGetPatch;
+                Class<?> patchCls = Class.forName("yesman.epicfight.world.capabilities.entitypatch.player.PlayerPatch");
+                MethodHandles.Lookup lookup = MethodHandles.publicLookup();
+                MethodHandle isMode = lookup.findVirtual(patchCls, "isEpicFightMode", MethodType.methodType(boolean.class));
+                MethodHandle toMode = lookup.findVirtual(patchCls, "toEpicFightMode", MethodType.methodType(void.class, boolean.class));
+
+                entityPatchCapability = cap;
                 playerPatchClass = patchCls;
-                isEpicFightModeMethod = patchCls.getMethod("isEpicFightMode");
-                toEpicFightModeMethod = patchCls.getMethod("toEpicFightMode", boolean.class);
+                isEpicFightModeHandle = isMode;
+                toEpicFightModeHandle = toMode;
                 SynotaCore.LOGGER.info("[Synota] Epic Fight server mode enforcer active (all non-SM64 dimensions).");
             } catch (Throwable t) {
                 SynotaCore.LOGGER.warn("[Synota] Epic Fight server reflection unavailable: {}", t.getMessage());
