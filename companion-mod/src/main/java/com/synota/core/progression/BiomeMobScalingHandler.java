@@ -175,7 +175,8 @@ public final class BiomeMobScalingHandler {
     }
 
     private static boolean isCuratedBoss(Mob mob) {
-        if (mob.getMaxHealth() >= 80.0f) return true;
+        if (mob.getAttributeBaseValue(Attributes.MAX_HEALTH) >= 80.0 || mob.getMaxHealth() >= 80.0f) return true;
+        if (CoopBossLootHandler.isBoss(mob)) return true;
         if (mob.getType().is(FORGE_BOSSES)) return true;
         ResourceLocation typeId = ForgeRegistries.ENTITY_TYPES.getKey(mob.getType());
         if (typeId == null) return false;
