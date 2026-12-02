@@ -80,12 +80,12 @@ public final class SkillPerk {
         }
 
         public Builder attrAdd(String attributeId, double perRank) {
-            this.attributeBonuses.add(new AttributeBonus(attributeId, AttributeModifier.Operation.ADDITION, perRank));
+            this.attributeBonuses.add(new AttributeBonus(attributeId, AttributeModifier.Operation.ADD_VALUE, perRank));
             return this;
         }
 
         public Builder attrMultBase(String attributeId, double perRank) {
-            this.attributeBonuses.add(new AttributeBonus(attributeId, AttributeModifier.Operation.MULTIPLY_BASE, perRank));
+            this.attributeBonuses.add(new AttributeBonus(attributeId, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, perRank));
             return this;
         }
 

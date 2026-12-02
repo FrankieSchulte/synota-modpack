@@ -4,9 +4,11 @@ import com.synota.core.config.SynotaConfig;
 import com.synota.core.network.ShowToastPacket;
 import com.synota.core.network.SynotaNetwork;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -33,13 +35,12 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
-import net.minecraftforge.event.server.ServerStoppingEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 import java.util.Iterator;
 import java.util.LinkedHashSet;
@@ -65,6 +66,8 @@ public final class CoopBossLootHandler {
     private static final ResourceLocation REROLL_TOKEN_ID =
             ResourceLocation.fromNamespaceAndPath("synota", "perk_reroll_token");
 
+    public static final TagKey<EntityType<?>> C_BOSSES =
+            TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("c", "bosses"));
     public static final TagKey<EntityType<?>> FORGE_BOSSES =
             TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("forge", "bosses"));
 
@@ -167,24 +170,22 @@ public final class CoopBossLootHandler {
 
     public static boolean isBoss(Mob mob) {
         if (mob == null) return false;
-        ResourceLocation typeId = ForgeRegistries.ENTITY_TYPES.getKey(mob.getType());
-        if (typeId != null) {
-            String fullId = typeId.toString();
-            if (EXCLUDED_MINION_OR_PHASE_IDS.contains(fullId)) {
-                return false;
-            }
-            if (CURATED_BOSS_TIERS.containsKey(fullId)) {
-                return true;
-            }
-            if (BOSS_NAMESPACES.contains(typeId.getNamespace())) {
-                return true;
-            }
+        ResourceLocation typeId = BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType());
+        String fullId = typeId.toString();
+        if (EXCLUDED_MINION_OR_PHASE_IDS.contains(fullId)) {
+            return false;
+        }
+        if (CURATED_BOSS_TIERS.containsKey(fullId)) {
+            return true;
+        }
+        if (BOSS_NAMESPACES.contains(typeId.getNamespace())) {
+            return true;
         }
         if (mob instanceof WitherBoss || mob instanceof EnderDragon
                 || mob instanceof ElderGuardian || mob instanceof Warden) {
             return true;
         }
-        if (mob.getType().is(FORGE_BOSSES)) {
+        if (mob.getType().is(C_BOSSES) || mob.getType().is(FORGE_BOSSES)) {
             return true;
         }
         // Safe fallback for unmapped modded bosses: check BASE max health (never scaled regular mobs!)
@@ -197,8 +198,8 @@ public final class CoopBossLootHandler {
     }
 
     @SubscribeEvent(priority = EventPriority.LOW)
-    public void onLivingHurt(LivingHurtEvent event) {
-        if (event.isCanceled() || event.getAmount() <= 0.0f) return;
+    public void onLivingDamagePost(LivingDamageEvent.Post event) {
+        if (event.getNewDamage() <= 0.0f) return;
         if (event.getEntity().level().isClientSide()) return;
         if (!(event.getEntity() instanceof Mob boss) || !isBoss(boss)) return;
 
@@ -252,8 +253,8 @@ public final class CoopBossLootHandler {
             ServerPlayer primaryRecipient = (killer != null && participants.contains(killer))
                     ? killer
                     : participants.iterator().next();
-            ResourceLocation lootTableId = boss.getLootTable();
-            LootTable table = server.getLootData().getLootTable(lootTableId);
+            ResourceKey<LootTable> lootTableKey = boss.getLootTable();
+            LootTable table = server.reloadableRegistries().getLootTable(lootTableKey);
 
             for (ServerPlayer participant : participants) {
                 if (participant == primaryRecipient) continue;
@@ -262,8 +263,8 @@ public final class CoopBossLootHandler {
                         .withParameter(LootContextParams.ORIGIN, boss.position())
                         .withParameter(LootContextParams.THIS_ENTITY, boss)
                         .withParameter(LootContextParams.DAMAGE_SOURCE, participantSource)
-                        .withOptionalParameter(LootContextParams.KILLER_ENTITY, participant)
-                        .withOptionalParameter(LootContextParams.DIRECT_KILLER_ENTITY, participant)
+                        .withOptionalParameter(LootContextParams.ATTACKING_ENTITY, participant)
+                        .withOptionalParameter(LootContextParams.DIRECT_ATTACKING_ENTITY, participant)
                         .withOptionalParameter(LootContextParams.LAST_DAMAGE_PLAYER, participant)
                         .withLuck(participant.getLuck())
                         .create(LootContextParamSets.ENTITY);
@@ -284,8 +285,8 @@ public final class CoopBossLootHandler {
         }
 
         // 2. Boss Kill Fateweaver Reroll Token Rewards (independent roll per participating player, solo & co-op!)
-        Item rerollTokenItem = ForgeRegistries.ITEMS.getValue(REROLL_TOKEN_ID);
-        if (rerollTokenItem != null && rerollTokenItem != Items.AIR) {
+        Item rerollTokenItem = BuiltInRegistries.ITEM.get(REROLL_TOKEN_ID);
+        if (rerollTokenItem != Items.AIR) {
             int tier = resolveBossTier(boss, level);
             double chance = rerollChanceForTier(tier);
             for (ServerPlayer participant : participants) {
@@ -305,8 +306,8 @@ public final class CoopBossLootHandler {
     }
 
     @SubscribeEvent
-    public void onServerTick(TickEvent.ServerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || bossParticipants.isEmpty()) return;
+    public void onServerTick(ServerTickEvent.Post event) {
+        if (bossParticipants.isEmpty()) return;
         MinecraftServer server = event.getServer();
         if (server == null || server.getTickCount() % 600 != 0) return;
 
@@ -337,12 +338,10 @@ public final class CoopBossLootHandler {
     }
 
     private static int resolveBossTier(Mob boss, ServerLevel level) {
-        ResourceLocation typeId = ForgeRegistries.ENTITY_TYPES.getKey(boss.getType());
-        if (typeId != null) {
-            Integer mapped = CURATED_BOSS_TIERS.get(typeId.toString());
-            if (mapped != null) {
-                return Math.max(1, Math.min(5, mapped));
-            }
+        ResourceLocation typeId = BuiltInRegistries.ENTITY_TYPE.getKey(boss.getType());
+        Integer mapped = CURATED_BOSS_TIERS.get(typeId.toString());
+        if (mapped != null) {
+            return Math.max(1, Math.min(5, mapped));
         }
         ResourceLocation dimId = level.dimension().location();
         Holder<Biome> biomeHolder = level.getBiome(boss.blockPosition());

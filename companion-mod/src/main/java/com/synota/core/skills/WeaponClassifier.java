@@ -1,5 +1,6 @@
 package com.synota.core.skills;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.AxeItem;
@@ -9,7 +10,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.TridentItem;
-import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.Locale;
 
@@ -26,7 +26,7 @@ public final class WeaponClassifier {
      */
     public static PerkSubcategory classifyMeleeWeapon(ItemStack stack) {
         if (stack == null || stack.isEmpty()) return PerkSubcategory.MELEE_GENERAL;
-        ResourceLocation rl = ForgeRegistries.ITEMS.getKey(stack.getItem());
+        ResourceLocation rl = BuiltInRegistries.ITEM.getKey(stack.getItem());
         String path = rl != null ? rl.getPath().toLowerCase(Locale.ROOT) : "";
         String ns = rl != null ? rl.getNamespace().toLowerCase(Locale.ROOT) : "";
 
@@ -78,7 +78,7 @@ public final class WeaponClassifier {
         if (stack.getItem() instanceof BowItem || stack.getItem() instanceof CrossbowItem) {
             return PerkSubcategory.RANGED_ARCHERY;
         }
-        ResourceLocation rl = ForgeRegistries.ITEMS.getKey(stack.getItem());
+        ResourceLocation rl = BuiltInRegistries.ITEM.getKey(stack.getItem());
         String path = rl != null ? rl.getPath().toLowerCase(Locale.ROOT) : "";
 
         if (path.contains("bow") || path.contains("crossbow")) {
@@ -135,7 +135,7 @@ public final class WeaponClassifier {
     public static boolean isShield(ItemStack stack) {
         if (stack == null || stack.isEmpty()) return false;
         if (stack.getItem() instanceof ShieldItem) return true;
-        ResourceLocation rl = ForgeRegistries.ITEMS.getKey(stack.getItem());
+        ResourceLocation rl = BuiltInRegistries.ITEM.getKey(stack.getItem());
         if (rl == null) return false;
         String p = rl.getPath().toLowerCase(Locale.ROOT);
         return p.contains("shield") || p.contains("bulwark") || p.contains("aegis");
@@ -175,7 +175,7 @@ public final class WeaponClassifier {
                 return null;
             }
             case MAGIC -> {
-                ResourceLocation rl = ForgeRegistries.ITEMS.getKey(main.getItem());
+                ResourceLocation rl = BuiltInRegistries.ITEM.getKey(main.getItem());
                 if (rl != null) {
                     String p = rl.getPath().toLowerCase(Locale.ROOT);
                     if (p.contains("spell_horn") || p.contains("music_sheet") || p.contains("totem")) {

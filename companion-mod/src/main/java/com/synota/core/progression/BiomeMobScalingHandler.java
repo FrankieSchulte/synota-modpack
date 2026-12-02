@@ -1,6 +1,8 @@
 package com.synota.core.progression;
 
+import com.synota.core.SynotaCore;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
@@ -14,26 +16,27 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraftforge.event.entity.EntityJoinLevelEvent;
-import net.minecraftforge.event.server.ServerStartedEvent;
-import net.minecraftforge.event.server.ServerStoppingEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 
 import java.util.Map;
 import java.util.Set;
-import java.util.UUID;
 
 /**
  * Stamps `synota_biome_tier` (0..5) onto newly spawned hostile mobs based on the higher of the
- * spawn biome's Frontier Tier and any containing dungeon's Structure Tier (used by KubeJS tiered
- * mob coin/XP drops in 06_loot_balance.js) and applies deterministic permanent AttributeModifiers
- * for Tier 1..5 hostile mobs while skipping curated bosses.
+ * spawn biome's Frontier Tier and any containing dungeon's Structure Tier (including 1.21 Trial
+ * Chambers and #synota:tier_1..4 structure tags; used by KubeJS tiered mob coin/XP drops) and
+ * applies deterministic permanent AttributeModifiers for Tier 1..5 hostile mobs while skipping
+ * curated bosses.
  */
 public final class BiomeMobScalingHandler {
     public static final String NBT_BIOME_TIER = "synota_biome_tier";
     public static final String NBT_STRUCTURE_SCALED = "synota_structure_scaled";
 
+    private static final TagKey<EntityType<?>> C_BOSSES =
+            TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("c", "bosses"));
     private static final TagKey<EntityType<?>> FORGE_BOSSES =
             TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("forge", "bosses"));
 
@@ -67,11 +70,11 @@ public final class BiomeMobScalingHandler {
             "born_in_chaos_v1:krampus"
     );
 
-    private static final UUID MOD_HEALTH_UUID = UUID.fromString("b4f1a2d0-8c3e-4a91-9e01-7105a1000001");
-    private static final UUID MOD_DAMAGE_UUID = UUID.fromString("b4f1a2d0-8c3e-4a91-9e01-7105a1000002");
-    private static final UUID MOD_ARMOR_UUID = UUID.fromString("b4f1a2d0-8c3e-4a91-9e01-7105a1000003");
-    private static final UUID MOD_KB_RES_UUID = UUID.fromString("b4f1a2d0-8c3e-4a91-9e01-7105a1000004");
-    private static final UUID MOD_SPEED_UUID = UUID.fromString("b4f1a2d0-8c3e-4a91-9e01-7105a1000005");
+    private static final ResourceLocation MOD_HEALTH_ID = ResourceLocation.fromNamespaceAndPath(SynotaCore.MOD_ID, "biome_tier_health");
+    private static final ResourceLocation MOD_DAMAGE_ID = ResourceLocation.fromNamespaceAndPath(SynotaCore.MOD_ID, "biome_tier_damage");
+    private static final ResourceLocation MOD_ARMOR_ID = ResourceLocation.fromNamespaceAndPath(SynotaCore.MOD_ID, "biome_tier_armor");
+    private static final ResourceLocation MOD_KB_RES_ID = ResourceLocation.fromNamespaceAndPath(SynotaCore.MOD_ID, "biome_tier_kb_res");
+    private static final ResourceLocation MOD_SPEED_ID = ResourceLocation.fromNamespaceAndPath(SynotaCore.MOD_ID, "biome_tier_speed");
 
     // Index 0..5 -> Tier 0..5 scaling tables
     private static final double[] HEALTH_MULT = {0.00, 0.25, 0.65, 1.25, 2.10, 3.00};
@@ -132,49 +135,44 @@ public final class BiomeMobScalingHandler {
         boolean healthScaled = applyPermanentModifier(
                 mob,
                 Attributes.MAX_HEALTH,
-                MOD_HEALTH_UUID,
-                "synota_biome_tier_health",
+                MOD_HEALTH_ID,
                 HEALTH_MULT[tier],
-                AttributeModifier.Operation.MULTIPLY_BASE
+                AttributeModifier.Operation.ADD_MULTIPLIED_BASE
         );
         if (DAMAGE_MULT[tier] > 0.0) {
             applyPermanentModifier(
                     mob,
                     Attributes.ATTACK_DAMAGE,
-                    MOD_DAMAGE_UUID,
-                    "synota_biome_tier_damage",
+                    MOD_DAMAGE_ID,
                     DAMAGE_MULT[tier],
-                    AttributeModifier.Operation.MULTIPLY_BASE
+                    AttributeModifier.Operation.ADD_MULTIPLIED_BASE
             );
         }
         if (ARMOR_ADD[tier] > 0.0) {
             applyPermanentModifier(
                     mob,
                     Attributes.ARMOR,
-                    MOD_ARMOR_UUID,
-                    "synota_biome_tier_armor",
+                    MOD_ARMOR_ID,
                     ARMOR_ADD[tier],
-                    AttributeModifier.Operation.ADDITION
+                    AttributeModifier.Operation.ADD_VALUE
             );
         }
         if (KB_RES_ADD[tier] > 0.0) {
             applyPermanentModifier(
                     mob,
                     Attributes.KNOCKBACK_RESISTANCE,
-                    MOD_KB_RES_UUID,
-                    "synota_biome_tier_kb_res",
+                    MOD_KB_RES_ID,
                     KB_RES_ADD[tier],
-                    AttributeModifier.Operation.ADDITION
+                    AttributeModifier.Operation.ADD_VALUE
             );
         }
         if (SPEED_MULT[tier] > 0.0) {
             applyPermanentModifier(
                     mob,
                     Attributes.MOVEMENT_SPEED,
-                    MOD_SPEED_UUID,
-                    "synota_biome_tier_speed",
+                    MOD_SPEED_ID,
                     SPEED_MULT[tier],
-                    AttributeModifier.Operation.MULTIPLY_BASE
+                    AttributeModifier.Operation.ADD_MULTIPLIED_BASE
             );
         }
 
@@ -186,26 +184,24 @@ public final class BiomeMobScalingHandler {
     private static boolean isCuratedBoss(Mob mob) {
         if (mob.getAttributeBaseValue(Attributes.MAX_HEALTH) >= 80.0 || mob.getMaxHealth() >= 80.0f) return true;
         if (CoopBossLootHandler.isBoss(mob)) return true;
-        if (mob.getType().is(FORGE_BOSSES)) return true;
-        ResourceLocation typeId = ForgeRegistries.ENTITY_TYPES.getKey(mob.getType());
-        if (typeId == null) return false;
+        if (mob.getType().is(C_BOSSES) || mob.getType().is(FORGE_BOSSES)) return true;
+        ResourceLocation typeId = BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType());
         if (BOSS_NAMESPACES.contains(typeId.getNamespace())) return true;
         return CURATED_BOSS_IDS.contains(typeId.toString());
     }
 
     private static boolean applyPermanentModifier(
             Mob mob,
-            Attribute attribute,
-            UUID uuid,
-            String name,
+            Holder<Attribute> attribute,
+            ResourceLocation id,
             double amount,
             AttributeModifier.Operation operation
     ) {
         AttributeInstance inst = mob.getAttribute(attribute);
-        if (inst == null || inst.getModifier(uuid) != null) {
+        if (inst == null || inst.hasModifier(id)) {
             return false;
         }
-        inst.addPermanentModifier(new AttributeModifier(uuid, name, amount, operation));
+        inst.addPermanentModifier(new AttributeModifier(id, amount, operation));
         return true;
     }
 }

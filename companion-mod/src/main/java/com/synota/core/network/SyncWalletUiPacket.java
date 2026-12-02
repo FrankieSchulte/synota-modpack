@@ -1,30 +1,34 @@
 package com.synota.core.network;
 
+import com.synota.core.SynotaCore;
 import com.synota.core.client.WalletScreenButtons;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.network.NetworkEvent;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-import java.util.function.Supplier;
+public record SyncWalletUiPacket(boolean autoPickupEnabled) implements CustomPacketPayload {
+    public static final Type<SyncWalletUiPacket> TYPE =
+            new Type<>(ResourceLocation.fromNamespaceAndPath(SynotaCore.MOD_ID, "sync_wallet_ui"));
 
-/**
- * S2C packet syncing the currently open Lightman's Currency wallet's Auto Pick-Up state to WalletScreenButtons.
- */
-public record SyncWalletUiPacket(boolean autoPickupEnabled) {
-    public static void encode(SyncWalletUiPacket pkt, FriendlyByteBuf buf) {
+    public static final StreamCodec<FriendlyByteBuf, SyncWalletUiPacket> STREAM_CODEC =
+            StreamCodec.of(SyncWalletUiPacket::encode, SyncWalletUiPacket::decode);
+
+    @Override
+    public Type<? extends CustomPacketPayload> type() {
+        return TYPE;
+    }
+
+    private static void encode(FriendlyByteBuf buf, SyncWalletUiPacket pkt) {
         buf.writeBoolean(pkt.autoPickupEnabled);
     }
 
-    public static SyncWalletUiPacket decode(FriendlyByteBuf buf) {
+    private static SyncWalletUiPacket decode(FriendlyByteBuf buf) {
         return new SyncWalletUiPacket(buf.readBoolean());
     }
 
-    public static void handle(SyncWalletUiPacket pkt, Supplier<NetworkEvent.Context> ctxSupplier) {
-        NetworkEvent.Context ctx = ctxSupplier.get();
-        ctx.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () ->
-                WalletScreenButtons.applyServerState(pkt.autoPickupEnabled)
-        ));
-        ctx.setPacketHandled(true);
+    public static void handle(SyncWalletUiPacket pkt, IPayloadContext context) {
+        context.enqueueWork(() -> WalletScreenButtons.applyServerState(pkt.autoPickupEnabled));
     }
 }

@@ -6,6 +6,7 @@ import com.synota.core.network.SyncCoinBalancePacket;
 import com.synota.core.network.SyncWalletUiPacket;
 import com.synota.core.network.SynotaNetwork;
 import com.synota.core.network.WalletActionPacket;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -15,14 +16,15 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.player.EntityItemPickupEvent;
-import net.minecraftforge.event.entity.player.PlayerContainerEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.event.server.ServerStoppingEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.world.item.Items;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.common.util.TriState;
+import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerContainerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -58,9 +60,8 @@ public final class WalletCoinCondenser {
     private static final Map<UUID, Long> breakdownCeilingCopper = new ConcurrentHashMap<>();
 
     @SubscribeEvent
-    public void onPlayerTick(TickEvent.PlayerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) return;
-        if (!(event.player instanceof ServerPlayer player)) return;
+    public void onPlayerTick(PlayerTickEvent.Post event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
         if (!player.isAlive()) return;
 
         UUID uid = player.getUUID();
@@ -105,11 +106,11 @@ public final class WalletCoinCondenser {
     }
 
     @SubscribeEvent(priority = EventPriority.HIGH)
-    public void onItemPickup(EntityItemPickupEvent event) {
-        if (event.isCanceled()) return;
-        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+    public void onItemPickup(ItemEntityPickupEvent.Pre event) {
+        if (event.canPickup() == TriState.FALSE) return;
+        if (!(event.getPlayer() instanceof ServerPlayer player)) return;
 
-        ItemEntity itemEntity = event.getItem();
+        ItemEntity itemEntity = event.getItemEntity();
         ItemStack picked = itemEntity.getItem();
         if (picked.isEmpty()) return;
 
@@ -143,10 +144,10 @@ public final class WalletCoinCondenser {
                 LightmansWalletBridge.setEquippedWallet(player, equippedWallet);
 
                 if (res.remainder().isEmpty()) {
-                    // 100% absorbed into wallet — cancel vanilla pickup so it never duplicates into inventory
+                    // 100% absorbed into wallet — deny vanilla pickup so it never duplicates into inventory
                     picked.setCount(0);
                     itemEntity.discard();
-                    event.setCanceled(true);
+                    event.setCanPickup(TriState.FALSE);
                     player.level().playSound(
                             null,
                             player.getX(), player.getY(), player.getZ(),
@@ -260,8 +261,8 @@ public final class WalletCoinCondenser {
             for (Slot s : coinSlots) {
                 ItemStack st = s.getItem();
                 if (!st.isEmpty()) {
-                    ResourceLocation id = ForgeRegistries.ITEMS.getKey(st.getItem());
-                    if (id != null && sourceId.equals(id.toString())) {
+                    ResourceLocation id = BuiltInRegistries.ITEM.getKey(st.getItem());
+                    if (sourceId.equals(id.toString())) {
                         sourceSlot = s;
                         break;
                     }
@@ -269,8 +270,8 @@ public final class WalletCoinCondenser {
             }
             if (sourceSlot == null) continue;
 
-            Item targetItem = ForgeRegistries.ITEMS.getValue(toRls[tierIdx]);
-            if (targetItem == null) return;
+            Item targetItem = BuiltInRegistries.ITEM.get(toRls[tierIdx]);
+            if (targetItem == Items.AIR) return;
 
             // 1. Remove exactly 1 coin of the source tier
             ItemStack srcStack = sourceSlot.getItem().copy();
@@ -280,7 +281,7 @@ public final class WalletCoinCondenser {
 
             // 2. Insert exactly 100 (64 + 36) coins of the lower tier into the wallet slots first
             int remaining = 100;
-            int maxStack = Math.max(1, targetItem.getMaxStackSize(new ItemStack(targetItem)));
+            int maxStack = Math.max(1, new ItemStack(targetItem).getMaxStackSize());
 
             // Pass A: top off existing partial stacks of the lower tier in wallet slots
             for (Slot s : coinSlots) {
@@ -351,8 +352,7 @@ public final class WalletCoinCondenser {
         for (Slot slot : coinSlots) {
             ItemStack st = slot.getItem();
             if (st.isEmpty()) continue;
-            ResourceLocation id = ForgeRegistries.ITEMS.getKey(st.getItem());
-            if (id == null) continue;
+            ResourceLocation id = BuiltInRegistries.ITEM.getKey(st.getItem());
             switch (id.toString()) {
                 case TerrariaCoinHelper.COPPER_ID -> copperCount += st.getCount();
                 case TerrariaCoinHelper.SILVER_ID -> silverCount += st.getCount();
@@ -497,15 +497,13 @@ public final class WalletCoinCondenser {
             }
             if (TerrariaCoinHelper.isCoreTerrariaCoin(st)) {
                 coinSlotCount++;
-                ResourceLocation id = ForgeRegistries.ITEMS.getKey(st.getItem());
-                if (id != null) {
-                    switch (id.toString()) {
-                        case TerrariaCoinHelper.COPPER_ID -> existingCopper += st.getCount();
-                        case TerrariaCoinHelper.SILVER_ID -> existingSilver += st.getCount();
-                        case TerrariaCoinHelper.GOLD_ID -> existingGold += st.getCount();
-                        case TerrariaCoinHelper.PLATINUM_ID -> existingPlatinum += st.getCount();
-                        default -> {
-                        }
+                ResourceLocation id = BuiltInRegistries.ITEM.getKey(st.getItem());
+                switch (id.toString()) {
+                    case TerrariaCoinHelper.COPPER_ID -> existingCopper += st.getCount();
+                    case TerrariaCoinHelper.SILVER_ID -> existingSilver += st.getCount();
+                    case TerrariaCoinHelper.GOLD_ID -> existingGold += st.getCount();
+                    case TerrariaCoinHelper.PLATINUM_ID -> existingPlatinum += st.getCount();
+                    default -> {
                     }
                 }
             }
@@ -519,9 +517,10 @@ public final class WalletCoinCondenser {
                     + existingPlatinum * TerrariaCoinHelper.PLATINUM_VALUE
                     + addVal;
 
-            long newCopperCount = existingCopper + (TerrariaCoinHelper.COPPER_ID.equals(String.valueOf(ForgeRegistries.ITEMS.getKey(picked.getItem()))) ? picked.getCount() : 0);
-            long newSilverCount = existingSilver + (TerrariaCoinHelper.SILVER_ID.equals(String.valueOf(ForgeRegistries.ITEMS.getKey(picked.getItem()))) ? picked.getCount() : 0);
-            long newGoldCount = existingGold + (TerrariaCoinHelper.GOLD_ID.equals(String.valueOf(ForgeRegistries.ITEMS.getKey(picked.getItem()))) ? picked.getCount() : 0);
+            String pickedId = BuiltInRegistries.ITEM.getKey(picked.getItem()).toString();
+            long newCopperCount = existingCopper + (TerrariaCoinHelper.COPPER_ID.equals(pickedId) ? picked.getCount() : 0);
+            long newSilverCount = existingSilver + (TerrariaCoinHelper.SILVER_ID.equals(pickedId) ? picked.getCount() : 0);
+            long newGoldCount = existingGold + (TerrariaCoinHelper.GOLD_ID.equals(pickedId) ? picked.getCount() : 0);
             boolean didCondense = (newCopperCount >= 100L || newSilverCount >= 100L || newGoldCount >= 100L);
 
             List<ItemStack> condensedStacks = TerrariaCoinHelper.toTerrariaCoinStacks(combinedCopper);
@@ -550,7 +549,7 @@ public final class WalletCoinCondenser {
         int maxStack = Math.max(1, picked.getMaxStackSize());
         for (int i = 0; i < slots.size() && remaining > 0; i++) {
             ItemStack cur = slots.get(i);
-            if (!cur.isEmpty() && ItemStack.isSameItemSameTags(cur, picked) && cur.getCount() < maxStack) {
+            if (!cur.isEmpty() && ItemStack.isSameItemSameComponents(cur, picked) && cur.getCount() < maxStack) {
                 int add = Math.min(remaining, maxStack - cur.getCount());
                 cur.grow(add);
                 remaining -= add;
@@ -598,8 +597,8 @@ public final class WalletCoinCondenser {
             for (int i = 0; i < inv.items.size(); i++) {
                 ItemStack st = inv.items.get(i);
                 if (!st.isEmpty()) {
-                    ResourceLocation id = ForgeRegistries.ITEMS.getKey(st.getItem());
-                    if (id != null && fromId.equals(id.toString())) {
+                    ResourceLocation id = BuiltInRegistries.ITEM.getKey(st.getItem());
+                    if (fromId.equals(id.toString())) {
                         total += st.getCount();
                     }
                 }
@@ -610,17 +609,17 @@ public final class WalletCoinCondenser {
                 for (int i = 0; i < inv.items.size() && toRemove > 0; i++) {
                     ItemStack st = inv.items.get(i);
                     if (!st.isEmpty()) {
-                        ResourceLocation id = ForgeRegistries.ITEMS.getKey(st.getItem());
-                        if (id != null && fromId.equals(id.toString())) {
+                        ResourceLocation id = BuiltInRegistries.ITEM.getKey(st.getItem());
+                        if (fromId.equals(id.toString())) {
                             int take = Math.min(st.getCount(), toRemove);
                             st.shrink(take);
                             toRemove -= take;
                         }
                     }
                 }
-                Item upgradedItem = ForgeRegistries.ITEMS.getValue(toRls[tier]);
-                if (upgradedItem != null) {
-                    int maxStack = Math.max(1, upgradedItem.getMaxStackSize(new ItemStack(upgradedItem)));
+                Item upgradedItem = BuiltInRegistries.ITEM.get(toRls[tier]);
+                if (upgradedItem != Items.AIR) {
+                    int maxStack = Math.max(1, new ItemStack(upgradedItem).getMaxStackSize());
                     int left = upgrades;
                     while (left > 0) {
                         int chunk = Math.min(left, maxStack);
@@ -722,8 +721,7 @@ public final class WalletCoinCondenser {
         List<ItemStack> slots = contents.slots();
         for (ItemStack st : slots) {
             if (st.isEmpty()) continue;
-            ResourceLocation id = ForgeRegistries.ITEMS.getKey(st.getItem());
-            if (id == null) continue;
+            ResourceLocation id = BuiltInRegistries.ITEM.getKey(st.getItem());
             switch (id.toString()) {
                 case TerrariaCoinHelper.COPPER_ID -> copperCount += st.getCount();
                 case TerrariaCoinHelper.SILVER_ID -> silverCount += st.getCount();

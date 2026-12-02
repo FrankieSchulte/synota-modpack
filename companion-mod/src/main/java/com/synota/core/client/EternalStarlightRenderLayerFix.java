@@ -3,14 +3,15 @@ package com.synota.core.client;
 import com.synota.core.SynotaCore;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.world.level.block.Blocks;
+import net.neoforged.fml.ModList;
 
 /**
  * Switches Eternal Starlight's {@code algaleaves} and {@code marimold_block} from
- * {@code translucent} to {@code cutout_mipped} / {@code cutout} so Oculus + Bliss Shaders
+ * {@code translucent} to {@code cutout_mipped} / {@code cutout} so Iris + Bliss Shaders
  * render them cleanly underwater (in {@code gbuffers_terrain}) instead of sorting them
  * behind the translucent water plane ({@code gbuffers_water}).
  */
@@ -21,15 +22,15 @@ public final class EternalStarlightRenderLayerFix {
     public static void apply() {
         if (!ModList.get().isLoaded("eternal_starlight")) return;
         int patched = 0;
-        Block algaleaves = ForgeRegistries.BLOCKS.getValue(
+        Block algaleaves = BuiltInRegistries.BLOCK.get(
                 ResourceLocation.fromNamespaceAndPath("eternal_starlight", "algaleaves"));
-        if (algaleaves != null) {
+        if (algaleaves != Blocks.AIR) {
             ItemBlockRenderTypes.setRenderLayer(algaleaves, RenderType.cutoutMipped());
             patched++;
         }
-        Block marimoldBlock = ForgeRegistries.BLOCKS.getValue(
+        Block marimoldBlock = BuiltInRegistries.BLOCK.get(
                 ResourceLocation.fromNamespaceAndPath("eternal_starlight", "marimold_block"));
-        if (marimoldBlock != null) {
+        if (marimoldBlock != Blocks.AIR) {
             ItemBlockRenderTypes.setRenderLayer(marimoldBlock, RenderType.cutout());
             patched++;
         }

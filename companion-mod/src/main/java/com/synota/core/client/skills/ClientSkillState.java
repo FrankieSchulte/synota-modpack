@@ -6,15 +6,15 @@ import com.synota.core.skills.PlayerSkillData;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 
 /**
  * Client-side mirror of {@link PlayerSkillData} synchronized from the server.
  */
-@Mod.EventBusSubscriber(modid = SynotaCore.MOD_ID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = SynotaCore.MOD_ID, value = Dist.CLIENT)
 public final class ClientSkillState {
     private static volatile PlayerSkillData currentData = new PlayerSkillData();
     private static volatile long lastSyncMs = 0L;

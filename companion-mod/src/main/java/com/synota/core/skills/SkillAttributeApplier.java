@@ -1,23 +1,25 @@
 package com.synota.core.skills;
 
+import com.synota.core.SynotaCore;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraftforge.registries.ForgeRegistries;
 
-import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
-import java.util.UUID;
 
 /**
  * Computes and applies all passive attribute modifiers from a player's unlocked roguelike perks
- * using deterministic per-(attribute, operation) UUIDs so rerolls, respecs, and respawns never
- * leave stale modifiers behind.
+ * using deterministic per-(attribute, operation) {@link ResourceLocation} IDs so rerolls, respecs,
+ * and respawns never leave stale modifiers behind.
  */
 public final class SkillAttributeApplier {
     private static final Set<String> MANAGED_ATTRIBUTES = new HashSet<>();
@@ -28,8 +30,8 @@ public final class SkillAttributeApplier {
                 MANAGED_ATTRIBUTES.add(bonus.attributeId());
             }
         }
-        // Retired from direct magic offense perks in v0.9.35 to eliminate Puffish double-dipping on
-        // Iron's Spells & Ars Nouveau; keep tracked here so existing players' stale modifiers are purged cleanly.
+        // Retired from direct magic offense perks to eliminate Puffish double-dipping on
+        // Iron's Spells & Ars Nouveau; keep tracked here so stale modifiers are purged cleanly.
         MANAGED_ATTRIBUTES.add("puffish_attributes:magic_damage");
     }
 
@@ -46,9 +48,9 @@ public final class SkillAttributeApplier {
             int rank = entry.getValue();
             if (perk == null || rank <= 0) continue;
             for (SkillPerk.AttributeBonus b : perk.attributeBonuses) {
-                if (b.operation() == AttributeModifier.Operation.ADDITION) {
+                if (b.operation() == AttributeModifier.Operation.ADD_VALUE) {
                     additions.merge(b.attributeId(), b.amountPerRank() * rank, Double::sum);
-                } else if (b.operation() == AttributeModifier.Operation.MULTIPLY_BASE) {
+                } else if (b.operation() == AttributeModifier.Operation.ADD_MULTIPLIED_BASE) {
                     multBases.merge(b.attributeId(), b.amountPerRank() * rank, Double::sum);
                 }
             }
@@ -60,13 +62,13 @@ public final class SkillAttributeApplier {
         for (String attrId : MANAGED_ATTRIBUTES) {
             ResourceLocation rl = ResourceLocation.tryParse(attrId);
             if (rl == null) continue;
-            Attribute attr = ForgeRegistries.ATTRIBUTES.getValue(rl);
-            if (attr == null) continue;
-            AttributeInstance inst = player.getAttribute(attr);
+            Optional<Holder.Reference<Attribute>> attrOpt = BuiltInRegistries.ATTRIBUTE.getHolder(rl);
+            if (attrOpt.isEmpty()) continue;
+            AttributeInstance inst = player.getAttribute(attrOpt.get());
             if (inst == null) continue;
 
-            applySingle(inst, attrId, AttributeModifier.Operation.ADDITION, additions.getOrDefault(attrId, 0.0));
-            applySingle(inst, attrId, AttributeModifier.Operation.MULTIPLY_BASE, multBases.getOrDefault(attrId, 0.0));
+            applySingle(inst, attrId, AttributeModifier.Operation.ADD_VALUE, additions.getOrDefault(attrId, 0.0));
+            applySingle(inst, attrId, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, multBases.getOrDefault(attrId, 0.0));
         }
 
         float newMaxHealth = player.getMaxHealth();
@@ -84,25 +86,26 @@ public final class SkillAttributeApplier {
             AttributeModifier.Operation op,
             double totalValue
     ) {
-        UUID uuid = deterministicUuid(attrId, op);
-        AttributeModifier existing = inst.getModifier(uuid);
+        ResourceLocation modId = deterministicId(attrId, op);
+        AttributeModifier existing = inst.getModifier(modId);
         if (Math.abs(totalValue) < 1e-6) {
             if (existing != null) {
-                inst.removeModifier(uuid);
+                inst.removeModifier(modId);
             }
             return;
         }
-        if (existing != null && Math.abs(existing.getAmount() - totalValue) < 1e-6 && existing.getOperation() == op) {
+        if (existing != null && Math.abs(existing.amount() - totalValue) < 1e-6 && existing.operation() == op) {
             return;
         }
         if (existing != null) {
-            inst.removeModifier(uuid);
+            inst.removeModifier(modId);
         }
-        inst.addPermanentModifier(new AttributeModifier(uuid, "synota_skill:" + attrId, totalValue, op));
+        inst.addPermanentModifier(new AttributeModifier(modId, totalValue, op));
     }
 
-    private static UUID deterministicUuid(String attrId, AttributeModifier.Operation op) {
-        String key = "synota_roguelike_skill:" + attrId + ":" + op.name();
-        return UUID.nameUUIDFromBytes(key.getBytes(StandardCharsets.UTF_8));
+    private static ResourceLocation deterministicId(String attrId, AttributeModifier.Operation op) {
+        String sanitized = attrId.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9._-]", "_");
+        String opTag = op == AttributeModifier.Operation.ADD_VALUE ? "add" : "mult_base";
+        return ResourceLocation.fromNamespaceAndPath(SynotaCore.MOD_ID, "skill_" + sanitized + "_" + opTag);
     }
 }

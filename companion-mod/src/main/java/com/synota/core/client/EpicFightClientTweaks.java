@@ -10,15 +10,14 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.config.ModConfigEvent;
-import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.config.ModConfigEvent;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -45,7 +44,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * 4. Prunes dead/respawned LocalPlayerPatch entries from SoftBodyTranslatable.TRACKING_SIMULATION_SUBJECTS
  *    to prevent pinning old LocalPlayer instances across respawns, dimension switches, and logouts.
  */
-@Mod.EventBusSubscriber(modid = SynotaCore.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
+@EventBusSubscriber(modid = SynotaCore.MOD_ID, value = Dist.CLIENT)
 public final class EpicFightClientTweaks {
     private static final int PURE_WHITE_ARGB = 0xFFFFFFFF;
     private static final int SHARED_FLAG_GLOWING = 6;
@@ -79,7 +78,7 @@ public final class EpicFightClientTweaks {
 
     private EpicFightClientTweaks() {}
 
-    @Mod.EventBusSubscriber(modid = SynotaCore.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+    @EventBusSubscriber(modid = SynotaCore.MOD_ID, value = Dist.CLIENT)
     public static final class ModBusEvents {
         private ModBusEvents() {}
 
@@ -117,8 +116,7 @@ public final class EpicFightClientTweaks {
     }
 
     @SubscribeEvent
-    public static void onClientTick(TickEvent.ClientTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) return;
+    public static void onClientTick(ClientTickEvent.Post event) {
         updateFallbackTargetHighlight();
 
         tickCounter++;
@@ -197,7 +195,8 @@ public final class EpicFightClientTweaks {
             clearFallbackGlowTarget();
             return;
         }
-        if (MARIO64_NAMESPACE.equals(mc.level.dimension().location().getNamespace())) {
+        if (ModList.get().isLoaded("retro64")
+                && MARIO64_NAMESPACE.equals(mc.level.dimension().location().getNamespace())) {
             clearFallbackGlowTarget();
             return;
         }
@@ -313,17 +312,11 @@ public final class EpicFightClientTweaks {
             }
             sharedFlagResolved = true;
             try {
-                entitySetSharedFlagMethod = ObfuscationReflectionHelper.findMethod(
-                        Entity.class, "m_20115_", int.class, boolean.class
-                );
-            } catch (Throwable ignored) {
-                try {
-                    Method m = Entity.class.getDeclaredMethod("setSharedFlag", int.class, boolean.class);
-                    m.setAccessible(true);
-                    entitySetSharedFlagMethod = m;
-                } catch (Throwable t) {
-                    SynotaCore.LOGGER.debug("[Synota] Could not resolve Entity.setSharedFlag: {}", t.getMessage());
-                }
+                Method m = Entity.class.getDeclaredMethod("setSharedFlag", int.class, boolean.class);
+                m.setAccessible(true);
+                entitySetSharedFlagMethod = m;
+            } catch (Throwable t) {
+                SynotaCore.LOGGER.debug("[Synota] Could not resolve Entity.setSharedFlag: {}", t.getMessage());
             }
             return entitySetSharedFlagMethod;
         }

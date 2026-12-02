@@ -1,9 +1,10 @@
 package com.synota.core.economy;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.world.item.Items;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -54,16 +55,15 @@ public final class TerrariaCoinHelper {
 
     public static boolean isLightmansWallet(ItemStack stack) {
         if (stack == null || stack.isEmpty()) return false;
-        ResourceLocation id = ForgeRegistries.ITEMS.getKey(stack.getItem());
-        return id != null
-                && "lightmanscurrency".equals(id.getNamespace())
+        ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
+        return "lightmanscurrency".equals(id.getNamespace())
                 && id.getPath().startsWith("wallet");
     }
 
     public static boolean isCoreTerrariaCoin(ItemStack stack) {
         if (stack == null || stack.isEmpty()) return false;
-        ResourceLocation id = ForgeRegistries.ITEMS.getKey(stack.getItem());
-        if (id == null || !"lightmanscurrency".equals(id.getNamespace())) return false;
+        ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
+        if (!"lightmanscurrency".equals(id.getNamespace())) return false;
         String path = id.getPath();
         return "coin_copper".equals(path)
                 || "coin_iron".equals(path)
@@ -73,8 +73,7 @@ public final class TerrariaCoinHelper {
 
     public static long getUnitCopperValue(ItemStack stack) {
         if (stack == null || stack.isEmpty()) return 0L;
-        ResourceLocation id = ForgeRegistries.ITEMS.getKey(stack.getItem());
-        if (id == null) return 0L;
+        ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
         return ALL_COIN_VALUES.getOrDefault(id.toString(), 0L);
     }
 
@@ -112,9 +111,9 @@ public final class TerrariaCoinHelper {
 
     private static void appendStacks(List<ItemStack> target, ResourceLocation itemId, long count) {
         if (count <= 0L) return;
-        Item item = ForgeRegistries.ITEMS.getValue(itemId);
-        if (item == null) return;
-        int maxStack = Math.max(1, item.getMaxStackSize(new ItemStack(item)));
+        Item item = BuiltInRegistries.ITEM.get(itemId);
+        if (item == Items.AIR) return;
+        int maxStack = Math.max(1, new ItemStack(item).getMaxStackSize());
         long remaining = count;
         while (remaining > 0L) {
             int chunk = (int) Math.min(remaining, maxStack);

@@ -3,10 +3,12 @@ package com.synota.core.progression;
 import it.unimi.dsi.fastutil.longs.LongIterator;
 import it.unimi.dsi.fastutil.longs.LongSet;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -17,14 +19,25 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * Canonical Structure-to-Tier registry (Tiers 1..4) covering all 7 Wave 14 structure mods
- * (totw_modded, structory, structory_towers, dungeons_arise, dungeons_arise_seven_seas,
- * explorify, valhelsia_structures) plus major vanilla/YUNG's/modded dungeons.
+ * Canonical Structure-to-Tier registry (Tiers 1..4) covering vanilla 1.21 Trial Chambers,
+ * structure mods (totw_modded, structory, structory_towers, dungeons_arise, dungeons_arise_seven_seas,
+ * explorify, valhelsia_structures), and major vanilla/YUNG's/modded dungeons — plus live data-driven
+ * structure tag overrides ({@code #synota:tier_1} .. {@code #synota:tier_4} in
+ * {@code data/synota/tags/worldgen/structure/}).
  *
  * Used by {@link BiomeMobScalingHandler} so hostile mobs spawning inside higher-tier dungeons
  * scale to {@code Math.max(biomeTier, structureTier)} cleanly with zero chunk loading.
  */
 public final class StructureTierRegistry {
+    public static final TagKey<Structure> TIER_1_STRUCTURES =
+            TagKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath("synota", "tier_1"));
+    public static final TagKey<Structure> TIER_2_STRUCTURES =
+            TagKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath("synota", "tier_2"));
+    public static final TagKey<Structure> TIER_3_STRUCTURES =
+            TagKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath("synota", "tier_3"));
+    public static final TagKey<Structure> TIER_4_STRUCTURES =
+            TagKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath("synota", "tier_4"));
+
     private static final Map<String, Integer> STRUCTURE_TIERS = new LinkedHashMap<>();
 
     private static volatile Registry<Structure> cachedRegistry = null;
@@ -189,8 +202,9 @@ public final class StructureTierRegistry {
                 "valhelsia_structures:spawner_dungeon",
                 "valhelsia_structures:witch_hut"
         );
-        // Existing Tier 2 Dungeons
+        // Existing Tier 2 Dungeons (including Vanilla 1.21 Trial Chambers)
         reg(2,
+                "minecraft:trial_chambers",
                 "minecraft:ancient_city",
                 "aether:bronze_dungeon",
                 "aether:silver_dungeon",
@@ -383,8 +397,23 @@ public final class StructureTierRegistry {
                 built.put(s, entry.getValue());
             }
         }
+        // Merge data-driven structure tier tags (#synota:tier_1 .. #synota:tier_4) so datapacks/KubeJS can extend/override tiers cleanly
+        applyTagTier(registry, built, TIER_1_STRUCTURES, 1);
+        applyTagTier(registry, built, TIER_2_STRUCTURES, 2);
+        applyTagTier(registry, built, TIER_3_STRUCTURES, 3);
+        applyTagTier(registry, built, TIER_4_STRUCTURES, 4);
         cachedRegistry = registry;
         cachedStructureMap = built;
         return built;
+    }
+
+    private static void applyTagTier(Registry<Structure> registry, Map<Structure, Integer> target, TagKey<Structure> tag, int tier) {
+        registry.getTag(tag).ifPresent(holderSet -> {
+            for (Holder<Structure> holder : holderSet) {
+                if (holder.isBound()) {
+                    target.merge(holder.value(), tier, Math::max);
+                }
+            }
+        });
     }
 }

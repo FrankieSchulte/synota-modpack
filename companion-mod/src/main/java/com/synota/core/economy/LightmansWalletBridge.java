@@ -2,9 +2,8 @@ package com.synota.core.economy;
 
 import com.synota.core.SynotaCore;
 import net.minecraft.core.NonNullList;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.Tag;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
@@ -13,11 +12,12 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.GameRules;
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.items.IItemHandlerModifiable;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.items.IItemHandlerModifiable;
 
 import javax.annotation.Nullable;
 import java.lang.reflect.Method;
@@ -30,9 +30,10 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * Zero-dependency compatibility bridge for Lightman's Currency (1.20.1 2.1–2.3.x) & Curios wallets.
- * Uses native Lightman's / Curios APIs via cached fail-safe reflection with a clean NBT "Items" fallback
- * so synota_core remains lightweight and crash-free regardless of installed optional mods.
+ * Zero-dependency compatibility bridge for Lightman's Currency (NeoForge 1.21.1 2.2–2.3+) & Curios wallets.
+ * Uses native Lightman's / Curios APIs via cached fail-safe reflection with a clean 1.21.1 DataComponent
+ * ({@code DataComponents.CONTAINER} / {@code DataComponents.CUSTOM_DATA}) fallback so synota_core remains
+ * lightweight and crash-free regardless of installed optional mods.
  */
 public final class LightmansWalletBridge {
     public static final String NBT_AUTO_PICKUP = "synota_auto_pickup";
@@ -46,14 +47,13 @@ public final class LightmansWalletBridge {
     private static Method walletItemGetInventory;   // Legacy: WalletItem.getWalletInventory(ItemStack) -> Container
     private static Method walletItemPutInventory;   // Legacy: WalletItem.putWalletInventory(ItemStack, Container)
 
-    // Lightman's Currency equipped wallet handler lookup
-    private static Method walletCapLazyGet;         // WalletCapability.lazyGetWalletHandler(LivingEntity)
-    private static Method walletAttachGet;          // 2.3+ WalletHandler.get(LivingEntity)
-    private static Method walletHandlerGetWallet;   // IWalletHandler / WalletHandler.getWallet() -> ItemStack
-    private static Method walletHandlerSetWallet;   // IWalletHandler / WalletHandler.setWallet(ItemStack)
+    // Lightman's Currency equipped wallet handler lookup (NeoForge 1.21.1 Attachment / WalletHandler.get)
+    private static Method walletAttachGet;          // WalletHandler.get(LivingEntity)
+    private static Method walletHandlerGetWallet;   // WalletHandler.getWallet() -> ItemStack
+    private static Method walletHandlerSetWallet;   // WalletHandler.setWallet(ItemStack)
     private static volatile boolean walletItemClassProbed = false;
 
-    // Curios fallback lookup
+    // Curios fallback lookup (1.21.1 returns Optional<ICuriosItemHandler>)
     private static Method curiosGetInventory;       // CuriosApi.getCuriosInventory(LivingEntity)
     private static Method curiosGetStacksHandler;   // ICuriosItemHandler.getStacksHandler(String)
     private static Method curiosGetCuriosMap;       // ICuriosItemHandler.getCurios()
@@ -76,7 +76,7 @@ public final class LightmansWalletBridge {
     private static void initLightmansReflection() {
         if (!ModList.get().isLoaded("lightmanscurrency")) return;
 
-        // 1. WalletItem content wrappers (2.2 / 2.3 and 2.1 fallback)
+        // 1. WalletItem content wrappers
         String[] walletItemCandidates = {
                 "io.github.lightman314.lightmanscurrency.common.items.WalletItem",
                 "io.github.lightman314.lightmanscurrency.common.items.wallet.WalletItem"
@@ -113,25 +113,10 @@ public final class LightmansWalletBridge {
             }
         }
 
-        // 2. Equipped Wallet capability / attachment lookup
-        String[] walletCapCandidates = {
-                "io.github.lightman314.lightmanscurrency.common.capability.wallet.WalletCapability",
-                "io.github.lightman314.lightmanscurrency.api.misc.player.WalletCapability"
-        };
-        for (String clsName : walletCapCandidates) {
-            try {
-                Class<?> capCls = Class.forName(clsName);
-                Method lazyGet = capCls.getMethod("lazyGetWalletHandler", LivingEntity.class);
-                walletCapLazyGet = lazyGet;
-                SynotaCore.LOGGER.debug("Hooked Lightman's Currency WalletCapability via {}", clsName);
-                break;
-            } catch (Throwable ignored) {
-            }
-        }
-
-        // 3. Lightman's 2.3+ WalletHandler.get(LivingEntity) fallback
+        // 2. Equipped Wallet attachment lookup (Lightman's 1.21.1 WalletHandler.get(LivingEntity))
         String[] walletAttachCandidates = {
                 "io.github.lightman314.lightmanscurrency.common.attachments.WalletHandler",
+                "io.github.lightman314.lightmanscurrency.api.misc.player.WalletHandler",
                 "io.github.lightman314.lightmanscurrency.common.capability.wallet.WalletHandler"
         };
         for (String clsName : walletAttachCandidates) {
@@ -232,7 +217,7 @@ public final class LightmansWalletBridge {
         if (player == null) return ItemStack.EMPTY;
         ensureInit();
 
-        // 1. Lightman's native WalletCapability (also delegates to Curios when active)
+        // 1. Lightman's native WalletHandler (also delegates to Curios when active)
         ItemStack viaLightmans = getEquippedViaLightmans(player);
         if (!viaLightmans.isEmpty() && TerrariaCoinHelper.isLightmansWallet(viaLightmans)) {
             return viaLightmans;
@@ -293,19 +278,12 @@ public final class LightmansWalletBridge {
 
     @Nullable
     private static Object resolveLightmansWalletHandler(ServerPlayer player) {
-        if (walletCapLazyGet != null) {
-            try {
-                Object lazyObj = walletCapLazyGet.invoke(null, player);
-                if (lazyObj instanceof LazyOptional<?> opt && opt.isPresent()) {
-                    Object handler = opt.orElse(null);
-                    if (handler != null) return handler;
-                }
-            } catch (Throwable ignored) {
-            }
-        }
         if (walletAttachGet != null) {
             try {
                 Object handler = walletAttachGet.invoke(null, player);
+                if (handler instanceof Optional<?> opt) {
+                    return opt.orElse(null);
+                }
                 if (handler != null) return handler;
             } catch (Throwable ignored) {
             }
@@ -313,12 +291,20 @@ public final class LightmansWalletBridge {
         return null;
     }
 
+    @Nullable
+    private static Object resolveCuriosHandler(ServerPlayer player) throws Exception {
+        if (curiosGetInventory == null) return null;
+        Object raw = curiosGetInventory.invoke(null, player);
+        if (raw instanceof Optional<?> opt) {
+            return opt.orElse(null);
+        }
+        return raw;
+    }
+
     private static ItemStack getEquippedViaCurios(ServerPlayer player) {
         if (curiosGetInventory == null || stacksHandlerGetStacks == null) return ItemStack.EMPTY;
         try {
-            Object lazyObj = curiosGetInventory.invoke(null, player);
-            if (!(lazyObj instanceof LazyOptional<?> opt) || !opt.isPresent()) return ItemStack.EMPTY;
-            Object curiosHandler = opt.orElse(null);
+            Object curiosHandler = resolveCuriosHandler(player);
             if (curiosHandler == null) return ItemStack.EMPTY;
 
             // Check canonical "wallet" curio slot first
@@ -361,9 +347,7 @@ public final class LightmansWalletBridge {
     private static boolean setEquippedViaCurios(ServerPlayer player, ItemStack newWallet) {
         if (curiosGetInventory == null || stacksHandlerGetStacks == null) return false;
         try {
-            Object lazyObj = curiosGetInventory.invoke(null, player);
-            if (!(lazyObj instanceof LazyOptional<?> opt) || !opt.isPresent()) return false;
-            Object curiosHandler = opt.orElse(null);
+            Object curiosHandler = resolveCuriosHandler(player);
             if (curiosHandler == null) return false;
 
             // If clearing or replacing an existing wallet, find where it currently sits
@@ -410,7 +394,7 @@ public final class LightmansWalletBridge {
         ensureInit();
         probeWalletItemClassIfNeeded(walletStack);
 
-        // 1. Native Lightman's 2.2/2.3 WalletDataWrapper
+        // 1. Native Lightman's 2.2/2.3+ WalletDataWrapper
         if (walletItemGetDataWrapper != null && dataWrapperGetContents != null) {
             try {
                 Object wrapper = walletItemGetDataWrapper.invoke(null, walletStack);
@@ -445,8 +429,8 @@ public final class LightmansWalletBridge {
             }
         }
 
-        // 3. Direct NBT "Items" fallback
-        return readWalletFromNbt(walletStack);
+        // 3. Vanilla 1.21.1 DataComponents.CONTAINER fallback
+        return readWalletFromContainerComponent(walletStack);
     }
 
     /**
@@ -463,7 +447,7 @@ public final class LightmansWalletBridge {
             container.setItem(i, slots.get(i).copy());
         }
 
-        // 1. Native Lightman's 2.2/2.3 WalletDataWrapper
+        // 1. Native Lightman's 2.2/2.3+ WalletDataWrapper
         if (walletItemGetDataWrapper != null && dataWrapperSetContents != null) {
             try {
                 Object wrapper = walletItemGetDataWrapper.invoke(null, walletStack);
@@ -488,57 +472,23 @@ public final class LightmansWalletBridge {
             }
         }
 
-        // 3. Direct NBT "Items" fallback
-        writeWalletToNbt(walletStack, slots);
+        // 3. Vanilla 1.21.1 DataComponents.CONTAINER fallback
+        walletStack.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(slots));
         return true;
     }
 
-    private static WalletContents readWalletFromNbt(ItemStack walletStack) {
+    private static WalletContents readWalletFromContainerComponent(ItemStack walletStack) {
         int cap = guessDefaultWalletSlots(walletStack);
-        CompoundTag tag = walletStack.getTag();
+        ItemContainerContents contents = walletStack.get(DataComponents.CONTAINER);
         NonNullList<ItemStack> list = NonNullList.withSize(cap, ItemStack.EMPTY);
-        if (tag != null && tag.contains("Items", Tag.TAG_LIST)) {
-            ListTag itemsTag = tag.getList("Items", Tag.TAG_COMPOUND);
-            int maxSlot = cap - 1;
-            for (int i = 0; i < itemsTag.size(); i++) {
-                CompoundTag entry = itemsTag.getCompound(i);
-                int slot = entry.getInt("Slot");
-                if (slot > maxSlot) {
-                    maxSlot = slot;
-                }
-            }
-            if (maxSlot + 1 > cap) {
-                cap = maxSlot + 1;
-                list = NonNullList.withSize(cap, ItemStack.EMPTY);
-            }
-            for (int i = 0; i < itemsTag.size(); i++) {
-                CompoundTag entry = itemsTag.getCompound(i);
-                int slot = entry.getInt("Slot");
-                if (slot >= 0 && slot < cap) {
-                    list.set(slot, ItemStack.of(entry));
-                }
-            }
+        if (contents != null) {
+            contents.copyInto(list);
         }
         return new WalletContents(new ArrayList<>(list), cap);
     }
 
-    private static void writeWalletToNbt(ItemStack walletStack, List<ItemStack> slots) {
-        CompoundTag tag = walletStack.getOrCreateTag();
-        ListTag listTag = new ListTag();
-        for (int i = 0; i < slots.size(); i++) {
-            ItemStack st = slots.get(i);
-            if (!st.isEmpty()) {
-                CompoundTag entry = new CompoundTag();
-                entry.putByte("Slot", (byte) i);
-                st.save(entry);
-                listTag.add(entry);
-            }
-        }
-        tag.put("Items", listTag);
-    }
-
     private static int guessDefaultWalletSlots(ItemStack walletStack) {
-        String id = String.valueOf(net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(walletStack.getItem()));
+        String id = BuiltInRegistries.ITEM.getKey(walletStack.getItem()).toString();
         if (id.contains("nether_star") || id.contains("ender_dragon")) return 36;
         if (id.contains("netherite")) return 30;
         if (id.contains("diamond")) return 24;
@@ -600,16 +550,18 @@ public final class LightmansWalletBridge {
      */
     public static boolean isAutoPickupEnabled(ItemStack walletStack) {
         if (!TerrariaCoinHelper.isLightmansWallet(walletStack)) return false;
-        CompoundTag tag = walletStack.getTag();
-        return tag == null || !tag.contains(NBT_AUTO_PICKUP) || tag.getBoolean(NBT_AUTO_PICKUP);
+        CustomData cd = walletStack.get(DataComponents.CUSTOM_DATA);
+        if (cd == null) return true;
+        var tag = cd.copyTag();
+        return !tag.contains(NBT_AUTO_PICKUP) || tag.getBoolean(NBT_AUTO_PICKUP);
     }
 
     /**
-     * Persists Synota's Auto Pick-Up flag on a wallet ItemStack's NBT.
+     * Persists Synota's Auto Pick-Up flag in the wallet ItemStack's 1.21.1 {@code DataComponents.CUSTOM_DATA}.
      */
     public static void setAutoPickupEnabled(ItemStack walletStack, boolean enabled) {
         if (!TerrariaCoinHelper.isLightmansWallet(walletStack)) return;
-        walletStack.getOrCreateTag().putBoolean(NBT_AUTO_PICKUP, enabled);
+        CustomData.update(DataComponents.CUSTOM_DATA, walletStack, tag -> tag.putBoolean(NBT_AUTO_PICKUP, enabled));
     }
 
     /**
@@ -643,7 +595,7 @@ public final class LightmansWalletBridge {
     }
 
     /**
-     * Syncs a mutated open wallet ItemStack (e.g. after toggling synota_auto_pickup) back to its slot/capability.
+     * Syncs a mutated open wallet ItemStack (e.g. after toggling synota_auto_pickup) back to its slot/attachment.
      */
     public static void syncOpenWalletStack(ServerPlayer player, ItemStack walletStack) {
         if (player == null || !TerrariaCoinHelper.isLightmansWallet(walletStack)) return;
@@ -678,8 +630,8 @@ public final class LightmansWalletBridge {
         List<Slot> result = new ArrayList<>();
         if (player == null || !isWalletMenuOpen(player)) return result;
 
-        Item copperItem = ForgeRegistries.ITEMS.getValue(TerrariaCoinHelper.COPPER_RL);
-        ItemStack copperProbe = copperItem != null ? new ItemStack(copperItem) : ItemStack.EMPTY;
+        Item copperItem = BuiltInRegistries.ITEM.get(TerrariaCoinHelper.COPPER_RL);
+        ItemStack copperProbe = copperItem != Items.AIR ? new ItemStack(copperItem) : ItemStack.EMPTY;
 
         for (Slot slot : player.containerMenu.slots) {
             if (slot == null || slot.container == player.getInventory()) continue;

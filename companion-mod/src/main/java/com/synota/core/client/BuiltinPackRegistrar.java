@@ -2,20 +2,23 @@ package com.synota.core.client;
 
 import com.synota.core.SynotaCore;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.packs.PackLocationInfo;
+import net.minecraft.server.packs.PackSelectionConfig;
 import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.PathPackResources;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.event.AddPackFindersEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.forgespi.locating.IModFile;
-import net.minecraftforge.resource.PathPackResources;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.AddPackFindersEvent;
+import net.neoforged.neoforgespi.locating.IModFile;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Optional;
 
 /**
  * Registers Synota Core's built-in Terraria Coin sprites, Silver/Platinum naming, and
@@ -23,7 +26,7 @@ import java.nio.file.Path;
  * priority so it overrides Lightman's Currency defaults and KubeJS's generated item
  * models cleanly without touching pack/kubejs/**.
  */
-@Mod.EventBusSubscriber(modid = SynotaCore.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+@EventBusSubscriber(modid = SynotaCore.MOD_ID, value = Dist.CLIENT)
 public final class BuiltinPackRegistrar {
     private BuiltinPackRegistrar() {}
 
@@ -38,23 +41,21 @@ public final class BuiltinPackRegistrar {
         if (!Files.exists(resourcePath)) return;
 
         String packId = "builtin/" + SynotaCore.MOD_ID + "_terraria_coins";
-        Pack.ResourcesSupplier supplier = id -> new PathPackResources(id, true, resourcePath);
+        PackLocationInfo locationInfo = new PackLocationInfo(
+                packId,
+                Component.translatable("synota_core.pack.terraria_coins"),
+                PackSource.BUILT_IN,
+                Optional.empty()
+        );
+        Pack.ResourcesSupplier supplier = new PathPackResources.PathResourcesSupplier(resourcePath);
+        PackSelectionConfig selectionConfig = new PackSelectionConfig(true, Pack.Position.TOP, true);
 
         event.addRepositorySource(consumer -> {
-            Pack.Info info = Pack.readPackInfo(packId, supplier);
-            if (info == null) return;
-            // fixedPosition=true + Position.TOP with ID sorting before "kubejs" guarantees this
-            // built-in pack remains at the very top over both Lightman's Currency and KubeJS assets.
-            Pack pack = Pack.create(
-                    packId,
-                    Component.translatable("synota_core.pack.terraria_coins"),
-                    true,
+            Pack pack = Pack.readMetaAndCreate(
+                    locationInfo,
                     supplier,
-                    info,
                     PackType.CLIENT_RESOURCES,
-                    Pack.Position.TOP,
-                    true,
-                    PackSource.BUILT_IN
+                    selectionConfig
             );
             if (pack != null) {
                 consumer.accept(pack);

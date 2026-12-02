@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "minecraft:monument", "required": false },
+    { "id": "betteroceanmonuments:ocean_monument", "required": false },
+    { "id": "minecraft:mansion", "required": false },
+    { "id": "nova_structures:undead_crypt", "required": false },
+    { "id": "nova_structures:witch_villa", "required": false },
+    { "id": "nova_structures:ruin_town", "required": false }
+  ]
+}

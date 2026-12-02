@@ -1,5 +1,6 @@
 package com.synota.core.progression;
 
+import com.synota.core.attachment.SynotaAttachments;
 import com.synota.core.config.SynotaConfig;
 import com.synota.core.network.ShowBannerPacket;
 import com.synota.core.network.SynotaNetwork;
@@ -7,14 +8,14 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 import javax.annotation.Nullable;
 import java.util.LinkedHashMap;
@@ -23,11 +24,12 @@ import java.util.Map;
 
 /**
  * Fires one-time Valheim-style discovery banners when a player first enters a major boss citadel
- * or signature adventure landmark (Aether Dungeons, Cataclysm Citadels, Mowzie's/BoMD Boss Lairs,
- * Incendium Fortresses, Strongholds, Ancient Cities, etc.). Persists per-player in NBT.
+ * or signature adventure landmark (Vanilla 1.21 Trial Chambers, Aether Dungeons, Cataclysm Citadels,
+ * Mowzie's/BoMD Boss Lairs, Incendium Fortresses, Strongholds, Ancient Cities, etc.).
+ * Persists per-player via NeoForge Data Attachment {@code synota_core:discovered_structures}.
  */
 public final class StructureDiscoveryHandler {
-    private static final String NBT_DISCOVERED = "synota_core_discovered_structures";
+    private static final String LEGACY_NBT_DISCOVERED = "synota_core_discovered_structures";
     private static final int CHECK_INTERVAL_TICKS = 40;
 
     private record LandmarkMeta(String displayName, String regionSubtitle, int recommendedTier) {}
@@ -99,7 +101,8 @@ public final class StructureDiscoveryHandler {
         EXACT_LANDMARKS.put("skarrier_mobs:tunnel_gore_lair_x", new LandmarkMeta("Tunnel Gore Lair", "Skarrier Mobs · Predator Den", 3));
         EXACT_LANDMARKS.put("skarrier_mobs:stone_golem_circle", new LandmarkMeta("Stone Golem Circle", "Skarrier Mobs · Ancient Monolith Ring", 2));
 
-        // Iconic Vanilla & YUNG's Landmarks
+        // Iconic Vanilla 1.21 & YUNG's Landmarks
+        EXACT_LANDMARKS.put("minecraft:trial_chambers", new LandmarkMeta("Trial Chambers", "Overworld · Copper Vaults", 2));
         EXACT_LANDMARKS.put("minecraft:ancient_city", new LandmarkMeta("Ancient City", "Deep Dark · Sculk Ruins", 2));
         EXACT_LANDMARKS.put("minecraft:stronghold", new LandmarkMeta("Ancient Stronghold", "End Portal Vault", 4));
         EXACT_LANDMARKS.put("betterstrongholds:stronghold", new LandmarkMeta("Ancient Stronghold", "End Portal Vault", 4));
@@ -113,9 +116,8 @@ public final class StructureDiscoveryHandler {
     }
 
     @SubscribeEvent
-    public void onPlayerTick(TickEvent.PlayerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) return;
-        if (!(event.player instanceof ServerPlayer player)) return;
+    public void onPlayerTick(PlayerTickEvent.Post event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
         if (!SynotaConfig.SERVER.enableStructureDiscoveryBanners.get()) return;
         if (!player.isAlive() || player.isSpectator()) return;
         if (((player.tickCount + player.getId()) % CHECK_INTERVAL_TICKS) != 0) return;
@@ -126,7 +128,7 @@ public final class StructureDiscoveryHandler {
         if (structuresAt.isEmpty()) return;
 
         Registry<Structure> registry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
-        CompoundTag discovered = getOrCreateDiscovered(player);
+        CompoundTag discovered = getOrMigrateDiscovered(player);
 
         for (Structure structure : structuresAt.keySet()) {
             ResourceLocation structId = registry.getKey(structure);
@@ -150,14 +152,6 @@ public final class StructureDiscoveryHandler {
                     meta.regionSubtitle()
             ));
             return;
-        }
-    }
-
-    @SubscribeEvent
-    public void onPlayerClone(PlayerEvent.Clone event) {
-        CompoundTag oldTag = event.getOriginal().getPersistentData().getCompound(NBT_DISCOVERED);
-        if (!oldTag.isEmpty()) {
-            event.getEntity().getPersistentData().put(NBT_DISCOVERED, oldTag.copy());
         }
     }
 
@@ -185,11 +179,18 @@ public final class StructureDiscoveryHandler {
         return null;
     }
 
-    private static CompoundTag getOrCreateDiscovered(ServerPlayer player) {
-        CompoundTag persistent = player.getPersistentData();
-        if (!persistent.contains(NBT_DISCOVERED, 10)) {
-            persistent.put(NBT_DISCOVERED, new CompoundTag());
+    private static CompoundTag getOrMigrateDiscovered(ServerPlayer player) {
+        CompoundTag discovered = player.getData(SynotaAttachments.DISCOVERED_STRUCTURES);
+        CompoundTag legacy = player.getPersistentData();
+        if (legacy.contains(LEGACY_NBT_DISCOVERED, Tag.TAG_COMPOUND)) {
+            CompoundTag oldTag = legacy.getCompound(LEGACY_NBT_DISCOVERED);
+            for (String k : oldTag.getAllKeys()) {
+                if (oldTag.getBoolean(k)) {
+                    discovered.putBoolean(k, true);
+                }
+            }
+            legacy.remove(LEGACY_NBT_DISCOVERED);
         }
-        return persistent.getCompound(NBT_DISCOVERED);
+        return discovered;
     }
 }

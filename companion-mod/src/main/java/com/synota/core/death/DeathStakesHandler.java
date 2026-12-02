@@ -1,10 +1,16 @@
 package com.synota.core.death;
 
+import com.synota.core.attachment.SynotaAttachments;
 import com.synota.core.config.SynotaConfig;
 import com.synota.core.economy.LightmansWalletBridge;
 import com.synota.core.economy.TerrariaCoinHelper;
 import com.synota.core.network.ShowToastPacket;
 import com.synota.core.network.SynotaNetwork;
+import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -16,16 +22,16 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.GameRules;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
-import net.minecraftforge.event.entity.living.LivingDropsEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.event.server.ServerStoppingEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -38,8 +44,9 @@ import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Selective Death Stakes harmonized with PlayerRevive, Corpse, Curios, and Lightman's Currency:
- * - Persists soulbound items (including Lightman's Currency wallets, equipped or carried!) in player NBT
- *   so disconnects or server restarts before clicking Respawn never lose items.
+ * - Persists soulbound items (including Lightman's Currency wallets, equipped or carried!) in the
+ *   NeoForge Data Attachment {@code synota_core:death_stakes} (with {@code copyOnDeath()}) so
+ *   disconnects or server restarts before clicking Respawn never lose items.
  * - Aggregates ALL unbanked carried wealth (loose coins, coin piles/blocks, and wallet coins) into a single
  *   Terraria 100:1 copper total so single high-tier coins make proper change instead of suffering 100% loss.
  * - Respects Lightman's Currency's keepWallet / coinDropPercent gamerules so players are never double-taxed.
@@ -47,7 +54,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class DeathStakesHandler {
     public static final TagKey<Item> SOULBOUND_TAG = ItemTags.create(ResourceLocation.fromNamespaceAndPath("synota", "soulbound"));
 
-    private static final String NBT_STAKES = "synota_core_death_stakes";
+    private static final String LEGACY_NBT_STAKES = "synota_core_death_stakes";
     private static final String KEY_SOULBOUND_LIST = "soulbound_items";
     private static final String KEY_EQUIPPED_WALLET = "equipped_wallet";
     private static final String KEY_HAS_REPORT = "has_report";
@@ -82,10 +89,8 @@ public final class DeathStakesHandler {
 
         ItemStack equipped = LightmansWalletBridge.getEquippedWallet(player);
         if (TerrariaCoinHelper.isLightmansWallet(equipped)) {
-            ResourceLocation id = ForgeRegistries.ITEMS.getKey(equipped.getItem());
-            if (id != null) {
-                equippedWalletBeforeDeath.put(player.getUUID(), id.toString());
-            }
+            ResourceLocation id = BuiltInRegistries.ITEM.getKey(equipped.getItem());
+            equippedWalletBeforeDeath.put(player.getUUID(), id.toString());
         } else {
             equippedWalletBeforeDeath.remove(player.getUUID());
         }
@@ -135,7 +140,7 @@ public final class DeathStakesHandler {
                 continue;
             }
 
-            // 2. Standard Soulbound items (#synota:soulbound, NBT, trophies, Soulbound enchant)
+            // 2. Standard Soulbound items (#synota:soulbound, custom_data, trophies, Soulbound enchant)
             if (protectSoulbound && isSoulbound(stack)) {
                 keptStacks.add(stack.copy());
                 it.remove();
@@ -229,11 +234,10 @@ public final class DeathStakesHandler {
                 ItemEntity walletEnt = droppedWalletEntities.get(i);
                 event.getDrops().remove(walletEnt);
 
-                ResourceLocation wid = ForgeRegistries.ITEMS.getKey(walletStack.getItem());
+                ResourceLocation wid = BuiltInRegistries.ITEM.getKey(walletStack.getItem());
                 if (!matchedPrevEquipped
                         && savedEquippedWallet.isEmpty()
                         && prevEquippedWalletId != null
-                        && wid != null
                         && prevEquippedWalletId.equals(wid.toString())) {
                     savedEquippedWallet = walletStack.copy();
                     matchedPrevEquipped = true;
@@ -274,19 +278,9 @@ public final class DeathStakesHandler {
         boolean shouldReport = SynotaConfig.SERVER.sendRespawnStakesReport.get()
                 && (totalSoulboundPreserved > 0 || scatteredCopper > 0L || tolledCopper > 0L);
 
-        // 7. Save soulbound items + equipped wallet + report to player persistent NBT (survives disconnects/restarts!)
+        // 7. Save soulbound items + equipped wallet + report to Data Attachment (survives disconnects/restarts!)
         if (totalSoulboundPreserved > 0 || shouldReport) {
             savePendingStakes(player, keptStacks, savedEquippedWallet, shouldReport, totalSoulboundPreserved, scatteredCopper, tolledCopper, diedInVoid);
-        }
-    }
-
-    @SubscribeEvent
-    public void onPlayerClone(PlayerEvent.Clone event) {
-        if (!event.isWasDeath()) return;
-        CompoundTag oldStakes = event.getOriginal().getPersistentData().getCompound(NBT_STAKES);
-        if (!oldStakes.isEmpty()) {
-            event.getEntity().getPersistentData().put(NBT_STAKES, oldStakes.copy());
-            event.getOriginal().getPersistentData().remove(NBT_STAKES);
         }
     }
 
@@ -302,7 +296,7 @@ public final class DeathStakesHandler {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         if (!player.isAlive()) return;
         // Safety net: if a player disconnected/restarted mid-respawn, restore any pending soulbound items!
-        if (player.getPersistentData().contains(NBT_STAKES, Tag.TAG_COMPOUND)) {
+        if (!getOrMigrateStakes(player).isEmpty()) {
             restorePendingStakes(player);
         }
     }
@@ -310,6 +304,19 @@ public final class DeathStakesHandler {
     @SubscribeEvent
     public void onServerStopping(ServerStoppingEvent event) {
         equippedWalletBeforeDeath.clear();
+    }
+
+    private static CompoundTag getOrMigrateStakes(ServerPlayer player) {
+        CompoundTag stakes = player.getData(SynotaAttachments.DEATH_STAKES);
+        CompoundTag legacy = player.getPersistentData();
+        if (legacy.contains(LEGACY_NBT_STAKES, Tag.TAG_COMPOUND)) {
+            CompoundTag oldStakes = legacy.getCompound(LEGACY_NBT_STAKES);
+            if (!oldStakes.isEmpty() && stakes.isEmpty()) {
+                stakes.merge(oldStakes);
+            }
+            legacy.remove(LEGACY_NBT_STAKES);
+        }
+        return stakes;
     }
 
     private static void savePendingStakes(
@@ -322,14 +329,15 @@ public final class DeathStakesHandler {
             long tolledCopper,
             boolean diedInVoid
     ) {
-        CompoundTag root = player.getPersistentData().getCompound(NBT_STAKES);
+        HolderLookup.Provider provider = player.registryAccess();
+        CompoundTag root = getOrMigrateStakes(player);
         ListTag list = root.contains(KEY_SOULBOUND_LIST, Tag.TAG_LIST)
                 ? root.getList(KEY_SOULBOUND_LIST, Tag.TAG_COMPOUND)
                 : new ListTag();
 
         for (ItemStack stack : keptStacks) {
             if (!stack.isEmpty()) {
-                list.add(stack.save(new CompoundTag()));
+                list.add(stack.save(provider));
             }
         }
         if (!list.isEmpty()) {
@@ -337,7 +345,7 @@ public final class DeathStakesHandler {
         }
 
         if (!equippedWallet.isEmpty()) {
-            root.put(KEY_EQUIPPED_WALLET, equippedWallet.save(new CompoundTag()));
+            root.put(KEY_EQUIPPED_WALLET, equippedWallet.save(provider));
         }
 
         if (hasReport) {
@@ -348,20 +356,21 @@ public final class DeathStakesHandler {
             root.putBoolean(KEY_REPORT_VOID, diedInVoid);
         }
 
-        player.getPersistentData().put(NBT_STAKES, root);
+        player.setData(SynotaAttachments.DEATH_STAKES, root);
     }
 
     private static void restorePendingStakes(ServerPlayer player) {
-        CompoundTag persistent = player.getPersistentData();
-        if (!persistent.contains(NBT_STAKES, Tag.TAG_COMPOUND)) return;
+        CompoundTag current = getOrMigrateStakes(player);
+        if (current.isEmpty()) return;
 
-        // Remove immediately before giving items so no exception or re-entry can ever duplicate items
-        CompoundTag root = persistent.getCompound(NBT_STAKES).copy();
-        persistent.remove(NBT_STAKES);
+        // Clear immediately before giving items so no exception or re-entry can ever duplicate items
+        CompoundTag root = current.copy();
+        player.setData(SynotaAttachments.DEATH_STAKES, new CompoundTag());
+        HolderLookup.Provider provider = player.registryAccess();
 
         // 1. Re-equip soulbound equipped wallet straight back into the wallet slot (fallback to inventory)
         if (root.contains(KEY_EQUIPPED_WALLET, Tag.TAG_COMPOUND)) {
-            ItemStack wallet = ItemStack.of(root.getCompound(KEY_EQUIPPED_WALLET));
+            ItemStack wallet = ItemStack.parseOptional(provider, root.getCompound(KEY_EQUIPPED_WALLET));
             if (!wallet.isEmpty()) {
                 boolean reEquipped = LightmansWalletBridge.getEquippedWallet(player).isEmpty()
                         && LightmansWalletBridge.setEquippedWallet(player, wallet);
@@ -375,7 +384,7 @@ public final class DeathStakesHandler {
         if (root.contains(KEY_SOULBOUND_LIST, Tag.TAG_LIST)) {
             ListTag list = root.getList(KEY_SOULBOUND_LIST, Tag.TAG_COMPOUND);
             for (int i = 0; i < list.size(); i++) {
-                ItemStack stack = ItemStack.of(list.getCompound(i));
+                ItemStack stack = ItemStack.parseOptional(provider, list.getCompound(i));
                 if (!stack.isEmpty() && !player.getInventory().add(stack)) {
                     player.drop(stack, false);
                 }
@@ -471,19 +480,21 @@ public final class DeathStakesHandler {
     public static boolean isSoulbound(ItemStack stack) {
         if (stack.isEmpty()) return false;
         if (stack.is(SOULBOUND_TAG)) return true;
-        if (stack.hasTag() && stack.getTag().getBoolean("synota_soulbound")) return true;
+        CustomData customData = stack.get(DataComponents.CUSTOM_DATA);
+        if (customData != null && customData.copyTag().getBoolean("synota_soulbound")) return true;
 
-        ResourceLocation id = ForgeRegistries.ITEMS.getKey(stack.getItem());
-        if (id != null && BUILTIN_SOULBOUND_IDS.contains(id.toString())) {
+        ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
+        if (BUILTIN_SOULBOUND_IDS.contains(id.toString())) {
             return true;
         }
 
-        Map<Enchantment, Integer> enchants = EnchantmentHelper.getEnchantments(stack);
-        for (Enchantment ench : enchants.keySet()) {
-            ResourceLocation enchId = ForgeRegistries.ENCHANTMENTS.getKey(ench);
-            if (enchId != null && enchId.getPath().toLowerCase(Locale.ROOT).contains("soulbound")) {
-                return true;
-            }
+        ItemEnchantments enchants = stack.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
+        for (Object2IntMap.Entry<Holder<Enchantment>> entry : enchants.entrySet()) {
+            if (entry.getIntValue() <= 0) continue;
+            boolean match = entry.getKey().unwrapKey()
+                    .map(k -> k.location().getPath().toLowerCase(Locale.ROOT).contains("soulbound"))
+                    .orElse(false);
+            if (match) return true;
         }
         return false;
     }
