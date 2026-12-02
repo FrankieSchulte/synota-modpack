@@ -9,7 +9,7 @@ import com.synota.core.client.OrbitalRailgunOculusCompat;
 import com.synota.core.client.PlayerReviveClientFixes;
 import com.synota.core.client.Retro64CameraFix;
 import com.synota.core.client.Retro64HeadlessCrashFix;
-import com.synota.core.client.SereneSeasonsDhSyncHandler;
+import com.synota.core.client.DistantHorizonsBiomeColorHandler;
 import com.synota.core.client.SynotaSettingsMigration;
 import com.synota.core.client.WeaponTooltipHandler;
 import com.synota.core.combat.BossCoopScalingHandler;
@@ -84,7 +84,7 @@ public final class SynotaCore {
             OrbitalRailgunOculusCompat orbitalCompat = new OrbitalRailgunOculusCompat();
             modBus.addListener(orbitalCompat::onRegisterReloadListeners);
             MinecraftForge.EVENT_BUS.register(orbitalCompat);
-            MinecraftForge.EVENT_BUS.register(new SereneSeasonsDhSyncHandler());
+            MinecraftForge.EVENT_BUS.register(new DistantHorizonsBiomeColorHandler());
             MinecraftForge.EVENT_BUS.register(new AtmosphericsShaderCompatHandler());
             MinecraftForge.EVENT_BUS.register(new PlayerReviveClientFixes());
             MinecraftForge.EVENT_BUS.register(new Retro64CameraFix());

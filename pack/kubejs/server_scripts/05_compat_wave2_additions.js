@@ -1,6 +1,5 @@
 // priority: 655
-// Wave 2 Integration: Hands-On Delight x Aether Delight x My Nether's Delight x Naturalist
-// + Serene Seasons x Terralith biome compatibility tags.
+// Wave 2 Integration: Hands-On Delight x Aether Delight x My Nether's Delight x Naturalist.
 
 ServerEvents.tags('item', function (event) {
   // 1. Hands-On Delight 3D cooking animation tags for Aether Delight & Naturalist
@@ -31,19 +30,5 @@ ServerEvents.tags('item', function (event) {
     'naturalist:cooked_mammoth_meat',
     'naturalist:cooked_crab_meat',
     'naturalist:cooked_duck',
-  ])
-})
-
-ServerEvents.tags('worldgen/biome', function (event) {
-  // Serene Seasons x Terralith: map hot/arid/jungle Overworld biomes into Wet/Dry tropical seasons
-  // and keep cave biomes excluded from seasonal surface shifts.
-  event.add('sereneseasons:tropical_biomes', [
-    '#forge:is_desert',
-    '#forge:is_savanna',
-    '#forge:is_jungle',
-  ])
-
-  event.add('sereneseasons:blacklisted_biomes', [
-    '#forge:is_cave',
   ])
 })

@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    { "id": "biomeswevegone:bayou", "required": false },
-    { "id": "biomeswevegone:cypress_swamplands", "required": false },
-    { "id": "biomeswevegone:cypress_wetlands", "required": false },
-    { "id": "terralith:orchid_swamp", "required": false }
-  ]
-}

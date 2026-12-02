@@ -10,7 +10,7 @@ hash = "0e20733d63b532ac5cd2b55547bdd781cda76adfe0e86aafd6e2ab3415cf8c48"
 
 [[files]]
 file = "config/DistantHorizons.toml"
-hash = "4b38d24c728633ccc1d795e577635bb3393bdad9b70f197da88bc76fba64ec05"
+hash = "f269d1661a99424685eadba808b4e03f0052186b1cb3a4981bc3b5decd054919"
 
 [[files]]
 file = "config/Mekanism/client.toml"
@@ -122,7 +122,7 @@ hash = "110a502ec69c98e6e4af88d6cc84a555a2d379aa1e6d1ee6f373790dfe24825e"
 
 [[files]]
 file = "config/badoptimizations.txt"
-hash = "d491cf0ad703e1aff32d6206fe1992158b1faec16393b668b9112e9f61c6b63e"
+hash = "f16c3a1b97baf00a59ead9f30269a43a3ed82f367e158a88f3f2306ae996616f"
 
 [[files]]
 file = "config/blur-client.toml"
@@ -230,7 +230,7 @@ hash = "a26690e7357fa635a39746783934cb00722a64734a1e63cc785b10996130736d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/side_homestead_and_utilities.snbt"
-hash = "653c46a5f2ef3753ef299834624b7e4d43765572717370a533048ca4f2da073d"
+hash = "df990cd2e0ce7c64418c7a628732f726d89739f92953b0318e7b9a349704bfc5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/side_terramity_and_skarrier.snbt"
@@ -385,14 +385,6 @@ file = "config/puffish_skills/config.json"
 hash = "27c4d29366067fffd3449196b5ba95ef04038a3fc39e503bd0354021600bf758"
 
 [[files]]
-file = "config/sereneseasons/fertility.toml"
-hash = "20d67bfad02733825b7b0655d2fbc341921e897f67c749f582fc9c21c047caf6"
-
-[[files]]
-file = "config/sereneseasons/seasons.toml"
-hash = "e57db9582022dbd543cdf2cba4a46b4442cef7ba6108dd85ae2da1ccd81b3c55"
-
-[[files]]
 file = "config/servercore/config.yml"
 hash = "9d3015d8d7fdcf44a0611a298b0492b448a3a7f2c81653ee1574a1d07a162588"
 
@@ -430,7 +422,7 @@ hash = "c401985b1224a3600c41e1c883d8d67609dada7ad1d997b9a1feab4ad088eb32"
 
 [[files]]
 file = "config/weatherglass.properties"
-hash = "d47d6e766d6d443c9c8d72c80fffad87007951601f463c8d297c66f0f67d5501"
+hash = "b246ff1f8938910d8505b89407caba82d0aec3605bb193fbfbaabd24c4914a7b"
 
 [[files]]
 file = "defaultconfigs/aether-server.toml"
@@ -1427,18 +1419,6 @@ hash = "a75d5d611e58e3c80bbf0244f82a8a8351c4e8c4aa0f3a1c56da5343aa6d5ae5"
 [[files]]
 file = "kubejs/data/occultism/forge/biome_modifier/add_ore_silver_deepslate.json"
 hash = "a75d5d611e58e3c80bbf0244f82a8a8351c4e8c4aa0f3a1c56da5343aa6d5ae5"
-
-[[files]]
-file = "kubejs/data/sereneseasons/tags/worldgen/biome/blacklisted_biomes.json"
-hash = "8d3aeb147b3846d020d073c7951f78d0b2bfde102eada1acde18addf849924b6"
-
-[[files]]
-file = "kubejs/data/sereneseasons/tags/worldgen/biome/lesser_color_change_biomes.json"
-hash = "929898b81fda151fa8b46bb311d1c90154fd3c28e518401953c169f44bc5fd45"
-
-[[files]]
-file = "kubejs/data/sereneseasons/tags/worldgen/biome/tropical_biomes.json"
-hash = "bc96f5c1e2d106848f3cd6766fb699e724c001289df6cf2e77b31a759e389d42"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/amethyst.json"
@@ -3054,7 +3034,7 @@ hash = "539b51dd7cefa9ecd4f7be344f0a01a0504baf0ed971298bf6c86657a98e546e"
 
 [[files]]
 file = "kubejs/server_scripts/05_compat_wave2_additions.js"
-hash = "bb41510583e149e68872c5b24be0c0304996517390732925972193a63891045d"
+hash = "0c8d8218893483c74ebea4b103b4ce05e141c0420ae376023784b505f68fe771"
 
 [[files]]
 file = "kubejs/server_scripts/05_compat_wave9_mods.js"
@@ -3557,11 +3537,6 @@ hash = "9f978fc40af94a2712a860cccd6cb44513992a1b03ce318b25dcb2de716669ce"
 metafile = true
 
 [[files]]
-file = "mods/glitchcore.pw.toml"
-hash = "c46659c3e873e0ca121f5215991ae8bc989132a3fea0c2da9eed0f22a947b2b9"
-metafile = true
-
-[[files]]
 file = "mods/hands-on-delight.pw.toml"
 hash = "c901a876ea2f74d35be4534691e54906a103f8e34571f68879e716da29754a9e"
 metafile = true
@@ -3945,11 +3920,6 @@ hash = "7f073e56ebad4ad34119c1502b62f9e70526bbe6e8a8550a6bffdaebcda45aa1"
 metafile = true
 
 [[files]]
-file = "mods/serene-seasons.pw.toml"
-hash = "0c41a171e535eeab09672ffe05724bcc47081ab05b260bbc3882c43ee3446186"
-metafile = true
-
-[[files]]
 file = "mods/servercore.pw.toml"
 hash = "4c1d37d3aecc6d67ce6c6a97d859345cdaefcf619a057069b0a8635f2ad551ac"
 metafile = true
@@ -4046,7 +4016,7 @@ metafile = true
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "7880ab089bdc3915bde944fbf77abc93ba5cff1987e368bde439959d16d6cccb"
+hash = "e7b9c4b47f4ccc5d0b9fa85a57863e35956fedc1d7f4535ff349e59d7ad7526b"
 
 [[files]]
 file = "mods/synota_oracle-1.0.0.jar"

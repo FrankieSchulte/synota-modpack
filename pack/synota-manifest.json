@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "pack_name": "ScrubNub Synota's Super Slimy Scientifically Sanctimonious Suite of Mods",
-  "version": "0.9.35",
+  "version": "0.9.36",
   "minecraft": "1.20.1",
   "forge": "47.4.29",
   "protected_paths": [
@@ -37,7 +37,7 @@
     },
     {
       "path": "config/DistantHorizons.toml",
-      "sha256": "4b38d24c728633ccc1d795e577635bb3393bdad9b70f197da88bc76fba64ec05"
+      "sha256": "f269d1661a99424685eadba808b4e03f0052186b1cb3a4981bc3b5decd054919"
     },
     {
       "path": "config/Mekanism/client.toml",
@@ -149,7 +149,7 @@
     },
     {
       "path": "config/badoptimizations.txt",
-      "sha256": "d491cf0ad703e1aff32d6206fe1992158b1faec16393b668b9112e9f61c6b63e"
+      "sha256": "f16c3a1b97baf00a59ead9f30269a43a3ed82f367e158a88f3f2306ae996616f"
     },
     {
       "path": "config/blur-client.toml",
@@ -257,7 +257,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/side_homestead_and_utilities.snbt",
-      "sha256": "653c46a5f2ef3753ef299834624b7e4d43765572717370a533048ca4f2da073d"
+      "sha256": "df990cd2e0ce7c64418c7a628732f726d89739f92953b0318e7b9a349704bfc5"
     },
     {
       "path": "config/ftbquests/quests/chapters/side_terramity_and_skarrier.snbt",
@@ -412,14 +412,6 @@
       "sha256": "27c4d29366067fffd3449196b5ba95ef04038a3fc39e503bd0354021600bf758"
     },
     {
-      "path": "config/sereneseasons/fertility.toml",
-      "sha256": "20d67bfad02733825b7b0655d2fbc341921e897f67c749f582fc9c21c047caf6"
-    },
-    {
-      "path": "config/sereneseasons/seasons.toml",
-      "sha256": "e57db9582022dbd543cdf2cba4a46b4442cef7ba6108dd85ae2da1ccd81b3c55"
-    },
-    {
       "path": "config/servercore/config.yml",
       "sha256": "9d3015d8d7fdcf44a0611a298b0492b448a3a7f2c81653ee1574a1d07a162588"
     },
@@ -457,7 +449,7 @@
     },
     {
       "path": "config/weatherglass.properties",
-      "sha256": "d47d6e766d6d443c9c8d72c80fffad87007951601f463c8d297c66f0f67d5501"
+      "sha256": "b246ff1f8938910d8505b89407caba82d0aec3605bb193fbfbaabd24c4914a7b"
     },
     {
       "path": "defaultconfigs/aether-server.toml",
@@ -1454,18 +1446,6 @@
     {
       "path": "kubejs/data/occultism/forge/biome_modifier/add_ore_silver_deepslate.json",
       "sha256": "a75d5d611e58e3c80bbf0244f82a8a8351c4e8c4aa0f3a1c56da5343aa6d5ae5"
-    },
-    {
-      "path": "kubejs/data/sereneseasons/tags/worldgen/biome/blacklisted_biomes.json",
-      "sha256": "8d3aeb147b3846d020d073c7951f78d0b2bfde102eada1acde18addf849924b6"
-    },
-    {
-      "path": "kubejs/data/sereneseasons/tags/worldgen/biome/lesser_color_change_biomes.json",
-      "sha256": "929898b81fda151fa8b46bb311d1c90154fd3c28e518401953c169f44bc5fd45"
-    },
-    {
-      "path": "kubejs/data/sereneseasons/tags/worldgen/biome/tropical_biomes.json",
-      "sha256": "bc96f5c1e2d106848f3cd6766fb699e724c001289df6cf2e77b31a759e389d42"
     },
     {
       "path": "kubejs/data/shippingbin/trades/amethyst.json",
@@ -3081,7 +3061,7 @@
     },
     {
       "path": "kubejs/server_scripts/05_compat_wave2_additions.js",
-      "sha256": "bb41510583e149e68872c5b24be0c0304996517390732925972193a63891045d"
+      "sha256": "0c8d8218893483c74ebea4b103b4ce05e141c0420ae376023784b505f68fe771"
     },
     {
       "path": "kubejs/server_scripts/05_compat_wave9_mods.js",
@@ -3113,7 +3093,7 @@
     },
     {
       "path": "mods/synota_core-1.0.0.jar",
-      "sha256": "7880ab089bdc3915bde944fbf77abc93ba5cff1987e368bde439959d16d6cccb"
+      "sha256": "e7b9c4b47f4ccc5d0b9fa85a57863e35956fedc1d7f4535ff349e59d7ad7526b"
     },
     {
       "path": "mods/synota_oracle-1.0.0.jar",
@@ -3447,16 +3427,6 @@
       ]
     },
     {
-      "name": "GlitchCore",
-      "target": "mods/GlitchCore-forge-1.20.1-0.0.1.1.jar",
-      "hash": "1a0aaf7c33b9acb26bf75899a43e8941cac1f6e7",
-      "algo": "sha1",
-      "urls": [
-        "https://mediafilez.forgecdn.net/files/5787/839/GlitchCore-forge-1.20.1-0.0.1.1.jar",
-        "https://edge.forgecdn.net/files/5787/839/GlitchCore-forge-1.20.1-0.0.1.1.jar"
-      ]
-    },
-    {
       "name": "Hostile Neural Networks",
       "target": "mods/HostileNeuralNetworks-1.20.1-5.3.3.jar",
       "hash": "ec0c77124e7e29c6d642410e3b7b3652a866aff5",
@@ -3723,16 +3693,6 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/5284/15/Searchables-forge-1.20.1-1.0.3.jar",
         "https://edge.forgecdn.net/files/5284/15/Searchables-forge-1.20.1-1.0.3.jar"
-      ]
-    },
-    {
-      "name": "Serene Seasons",
-      "target": "mods/SereneSeasons-forge-1.20.1-9.1.0.3.jar",
-      "hash": "e553c2a50dc08d7b8b2aee6da1db0dc156fe961a",
-      "algo": "sha1",
-      "urls": [
-        "https://mediafilez.forgecdn.net/files/8246/702/SereneSeasons-forge-1.20.1-9.1.0.3.jar",
-        "https://edge.forgecdn.net/files/8246/702/SereneSeasons-forge-1.20.1-9.1.0.3.jar"
       ]
     },
     {

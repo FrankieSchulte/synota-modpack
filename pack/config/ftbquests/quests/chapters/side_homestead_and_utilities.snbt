@@ -218,43 +218,6 @@
 			]
 		}
 		{
-			id: "50FEE19075149BEB"
-			title: "Serene Seasons Calendar"
-			subtitle: "Track spring, summer, autumn, and winter skies"
-			x: 11.0d
-			y: 0.0d
-			shape: "rsquare"
-			icon: "sereneseasons:calendar"
-			dependencies: ["0C71825AABB3EC06"]
-			description: [
-				"Serene Seasons cycles foliage colors, weather, and snowfall smoothly across the year.",
-				"",
-				"1. Craft a Season Calendar (or hang a Season Sensor for redstone automation) to check the current sub-season.",
-				"",
-				"2. Crop fertility restrictions are disabled in this pack, so all crops grow reliably year-round while you enjoy seasonal atmosphere."
-			]
-			tasks: [
-				{
-					id: "00967D40801F2435"
-					type: "item"
-					item: "sereneseasons:calendar"
-				}
-			]
-			rewards: [
-				{
-					id: "4D2B0CEA0B7DD883"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 4
-				}
-				{
-					id: "370A8408DDA8989E"
-					type: "xp"
-					xp: 60
-				}
-			]
-		}
-		{
 			id: "42AA98BE9597FAF6"
 			title: "Tier 2: Pipez Logistics \\& Filtering"
 			subtitle: "Route items, fluids, and RF with upgradable pipes"

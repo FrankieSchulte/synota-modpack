@@ -30,7 +30,7 @@ import java.util.regex.Pattern;
  * remain free to customize their settings manually.
  */
 public final class SynotaSettingsMigration {
-    public static final int CURRENT_MIGRATION_VERSION = 3; // v0.9.34 DH Eternal Starlight lanternvine LOD ignore list
+    public static final int CURRENT_MIGRATION_VERSION = 4; // v0.9.36 DH verticalQuality=HIGH (fixes sky-island ocean pillars)
 
     private static final String[] DH_IGNORED_LANTERNVINE_BLOCKS = {
             "eternal_starlight:hanging_sacred_lanternvine",
@@ -78,6 +78,9 @@ public final class SynotaSettingsMigration {
         if (current < 3) {
             migrateV3Files(cfgDir);
         }
+        if (current < 4) {
+            migrateV4Files(cfgDir);
+        }
     }
 
     /**
@@ -97,6 +100,9 @@ public final class SynotaSettingsMigration {
             }
             if (appliedFromVersion < 3) {
                 migrateV3Live();
+            }
+            if (appliedFromVersion < 4) {
+                migrateV4Live();
             }
             if (blissUpdatedThisLaunch) {
                 reloadBlissIfActive();
@@ -202,6 +208,54 @@ public final class SynotaSettingsMigration {
                         merged
                 );
             }
+        }
+    }
+
+    private static void migrateV4Files(Path cfgDir) {
+        // Upgrade DH verticalQuality to HIGH (if currently HEIGHT_MAP / LOW / MEDIUM) so hollow
+        // floating sky islands (terralith:skylands_winter) never stretch down into the ocean at low LOD.
+        Path dhPath = cfgDir.resolve("DistantHorizons.toml");
+        if (!Files.exists(dhPath)) return;
+        try {
+            String content = Files.readString(dhPath, StandardCharsets.UTF_8);
+            Matcher m = Pattern.compile("(?m)^\\s*verticalQuality\\s*=\\s*\"([^\"]+)\"").matcher(content);
+            if (m.find()) {
+                String cur = m.group(1).trim();
+                if ("HEIGHT_MAP".equalsIgnoreCase(cur) || "LOW".equalsIgnoreCase(cur) || "MEDIUM".equalsIgnoreCase(cur)) {
+                    String updated = replaceTomlValue(content, "verticalQuality", "\"HIGH\"");
+                    if (!updated.equals(content)) {
+                        Files.writeString(dhPath, updated, StandardCharsets.UTF_8);
+                    }
+                }
+            }
+        } catch (Throwable t) {
+            SynotaCore.LOGGER.warn("[Synota] Failed migrating DistantHorizons.toml verticalQuality: {}", t.getMessage());
+        }
+    }
+
+    private static void migrateV4Live() {
+        String cur = getDhEnumConfigName(
+                "com.seibel.distanthorizons.core.config.Config$Client$Advanced$Graphics$Quality",
+                "verticalQuality"
+        );
+        if ("HEIGHT_MAP".equalsIgnoreCase(cur) || "LOW".equalsIgnoreCase(cur) || "MEDIUM".equalsIgnoreCase(cur)) {
+            setDhEnumConfigEntry(
+                    "com.seibel.distanthorizons.core.config.Config$Client$Advanced$Graphics$Quality",
+                    "verticalQuality",
+                    "HIGH"
+            );
+        }
+    }
+
+    private static String getDhEnumConfigName(String className, String fieldName) {
+        try {
+            Class<?> cls = Class.forName(className);
+            Object entry = cls.getField(fieldName).get(null);
+            if (entry == null) return null;
+            Object val = entry.getClass().getMethod("get").invoke(entry);
+            return (val instanceof Enum<?> e) ? e.name() : (val != null ? val.toString() : null);
+        } catch (Throwable ignored) {
+            return null;
         }
     }
 

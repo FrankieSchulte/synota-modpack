@@ -40,15 +40,15 @@ public final class HardwareGraphicsPresetManager {
     public enum Preset {
         LOW("Low", ChatFormatting.YELLOW,
                 false, "MakeUp-UltraFast-9.6a.zip",
-                96, "LOW", "LOW", 2, true, false,
+                96, "LOW", "HIGH", 2, true, false,
                 false, false),
         MEDIUM("Medium", ChatFormatting.AQUA,
                 true, "MakeUp-UltraFast-9.6a.zip",
-                128, "MEDIUM", "MEDIUM", 3, false, true,
+                128, "MEDIUM", "HIGH", 3, false, true,
                 true, true),
         HIGH("High", ChatFormatting.GREEN,
                 true, "Bliss_v2.1.2_(Chocapic13_Shaders_edit).zip",
-                144, "MEDIUM", "MEDIUM", 4, false, true,
+                144, "MEDIUM", "HIGH", 4, false, true,
                 true, true);
 
         public final String displayName;

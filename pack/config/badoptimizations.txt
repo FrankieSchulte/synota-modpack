@@ -8,7 +8,7 @@ enable_lightmap_caching: false
 lightmap_time_change_needed_for_update: 80
 
 # Whether the sky's color should be cached unless you're on a biome border.
-# DISABLED: Conflicts with Epic Fight FakeLevel.getBiomeManager() (issue #108) and Serene Seasons sky tinting.
+# DISABLED: Conflicts with Epic Fight FakeLevel.getBiomeManager() (issue #108).
 enable_sky_color_caching: false
 skycolor_time_change_needed_for_update: 3
 
