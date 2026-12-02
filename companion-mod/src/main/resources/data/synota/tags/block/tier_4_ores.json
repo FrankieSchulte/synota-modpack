@@ -7,12 +7,14 @@
     { "id": "mekanism:deepslate_uranium_ore", "required": false },
     { "id": "mekanism:fluorite_ore", "required": false },
     { "id": "mekanism:deepslate_fluorite_ore", "required": false },
-    { "id": "terramity:end_onyx_ore", "required": false },
-    { "id": "terramity:end_iridium_ore", "required": false },
-    { "id": "terramity:cosmic_ore", "required": false },
-    { "id": "terramity:profaned_ore", "required": false },
-    { "id": "terramity:bedrock_black_matter_ore", "required": false },
-    { "id": "terramity:decayed_black_matter_ore", "required": false },
-    { "id": "bloodmagic:dungeon_ore", "required": false }
+    { "id": "oritech:deepslate_uranium_ore", "required": false },
+    { "id": "oritech:endstone_platinum_ore", "required": false },
+    { "id": "silentgear:azure_silver_ore", "required": false },
+    { "id": "modern_industrialization:uranium_ore", "required": false },
+    { "id": "modern_industrialization:deepslate_uranium_ore", "required": false },
+    { "id": "modern_industrialization:platinum_ore", "required": false },
+    { "id": "modern_industrialization:titanium_ore", "required": false },
+    { "id": "modern_industrialization:iridium_ore", "required": false },
+    { "id": "enigmaticlegacyplus:etherium_ore", "required": false }
   ]
 }

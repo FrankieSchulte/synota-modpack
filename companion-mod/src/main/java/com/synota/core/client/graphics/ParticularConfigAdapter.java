@@ -9,12 +9,22 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Optional Particular visual-effects config adapter ({@code config/particular-common.toml}).
- * Silently no-ops if Particular is not installed.
+ * Toggles {@code fireflies}, {@code fallingLeaves}, {@code rainRipples}, {@code cascadeMist},
+ * and {@code footstepDust} off on LOW and on for MEDIUM/HIGH. Silently no-ops if absent.
  */
 public final class ParticularConfigAdapter implements GraphicsBackendAdapter {
+    private static final Set<String> EXTRA_EFFECT_KEYS = Set.of(
+            "fireflies",
+            "fallingLeaves",
+            "rainRipples",
+            "cascadeMist",
+            "footstepDust"
+    );
+
     @Override
     public String id() {
         return "particular";
@@ -35,20 +45,27 @@ public final class ParticularConfigAdapter implements GraphicsBackendAdapter {
     public void applyPreset(Path gameDir, Preset preset, boolean isMacOs, boolean isAppleSilicon) {
         if (!isAvailable(gameDir)) return;
         Path tomlPath = gameDir.resolve("config/particular-common.toml");
-        boolean enableHeavy = preset == Preset.HIGH;
-        boolean enableMedium = preset != Preset.LOW;
+        boolean enableExtraEffects = preset != Preset.LOW;
         try {
             List<String> lines = new ArrayList<>(Files.readAllLines(tomlPath, StandardCharsets.UTF_8));
             boolean changed = false;
             for (int i = 0; i < lines.size(); i++) {
-                String trimmed = lines.get(i).trim();
-                if (trimmed.startsWith("fallingLeaves =")) {
-                    lines.set(i, "fallingLeaves = " + enableMedium);
-                    changed = true;
-                } else if (trimmed.startsWith("waterSplash =") || trimmed.startsWith("cascades =")) {
-                    String key = trimmed.substring(0, trimmed.indexOf('=')).trim();
-                    lines.set(i, key + " = " + enableHeavy);
-                    changed = true;
+                String line = lines.get(i);
+                int eq = line.indexOf('=');
+                if (eq <= 0) continue;
+                String rawKey = line.substring(0, eq);
+                String trimmedKey = rawKey.trim();
+                if (EXTRA_EFFECT_KEYS.contains(trimmedKey)) {
+                    int indentEnd = 0;
+                    while (indentEnd < line.length() && Character.isWhitespace(line.charAt(indentEnd))) {
+                        indentEnd++;
+                    }
+                    String indent = line.substring(0, indentEnd);
+                    String updated = indent + trimmedKey + " = " + enableExtraEffects;
+                    if (!updated.equals(line)) {
+                        lines.set(i, updated);
+                        changed = true;
+                    }
                 }
             }
             if (changed) {

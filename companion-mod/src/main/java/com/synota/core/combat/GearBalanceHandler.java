@@ -45,6 +45,11 @@ public final class GearBalanceHandler {
         ResourceLocation rl = BuiltInRegistries.ITEM.getKey(item);
         String id = rl.toString();
 
+        // Preserve Tier 5 Convergence Apex gear (Modern Industrialization Quantum) untouched
+        if (id.startsWith("modern_industrialization:quantum_")) {
+            return;
+        }
+
         List<ItemAttributeModifiers.Entry> existing = event.getModifiers();
 
         // 1. Melee Weapon Stat Rebalance (MAINHAND)

@@ -16,6 +16,7 @@ import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.MaceItem;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.TieredItem;
 import net.minecraft.world.item.TridentItem;
@@ -31,8 +32,8 @@ import java.util.Map;
 
 /**
  * Computes unified expected DPS, damage track, ammo info, and perk subcategory metadata
- * for every melee weapon, ranged weapon (guns, bows, crossbows, thrown), magic implement,
- * shield, and bullet/arrow across all installed mods.
+ * for every melee weapon, ranged weapon (bows, crossbows, lasers, cannons, thrown),
+ * magic implement, shield, and arrow/dart across all installed NeoForge 1.21.1 mods.
  */
 public final class WeaponDpsCalculator {
     private WeaponDpsCalculator() {}
@@ -93,10 +94,14 @@ public final class WeaponDpsCalculator {
         String ns = rl.getNamespace().toLowerCase(Locale.ROOT);
         String path = rl.getPath().toLowerCase(Locale.ROOT);
 
-        // 1. Check Ammunition (bullets, rounds, shells, darts, arrows)
+        // Skip Silent Gear crafting parts, blueprints, templates & materials
+        if (WeaponClassifier.isSilentGearNonWeaponPart(ns, path)) {
+            return empty();
+        }
+
+        // 1. Check Ammunition (arrows, darts)
         CombatBalanceTable.AmmoProfile ammo = CombatBalanceTable.AMMO_PROFILES.get(id);
-        if (ammo == null && (item instanceof ArrowItem || path.endsWith("_round") || path.endsWith("_bullet")
-                || path.endsWith("_shotshells") || path.endsWith("_dart"))) {
+        if (ammo == null && (item instanceof ArrowItem || path.endsWith("_dart"))) {
             ammo = new CombatBalanceTable.AmmoProfile(0.0, 0.0, "Ammunition (damage determined by launcher)", "Compatible Ranged Weapons");
         }
         if (ammo != null) {
@@ -110,7 +115,7 @@ public final class WeaponDpsCalculator {
                     0, 0, 0, 0, 0, "", null, 0, 0, 0, null);
         }
 
-        // 3. Check Ranged Weapons (explicit profile OR generic Bow/Crossbow/Gun/Thrown fallback)
+        // 3. Check Ranged Weapons (explicit profile OR generic Bow/Crossbow fallback)
         CombatBalanceTable.RangedProfile rangedProfile = CombatBalanceTable.RANGED_PROFILES.get(id);
         PerkSubcategory rangedSub = WeaponClassifier.classifyRangedWeapon(stack);
         boolean isExplicitRanged = rangedProfile != null;
@@ -141,6 +146,11 @@ public final class WeaponDpsCalculator {
             int sharp = getEnchantLevelById(stack, "minecraft:sharpness");
             if (sharp > 0) {
                 meleeDmg += 0.5 * sharp + 0.5;
+            }
+            // Factor 1.21.1 Mace enchantments (Breach armor bypass + Density smash bonus)
+            int breach = getEnchantLevelById(stack, "minecraft:breach");
+            if (breach > 0) {
+                armorPiercePct += Math.min(60.0, 15.0 * breach);
             }
             // Read live Epic Fight armor_negation & Puffish armor_shred attributes if present
             for (Map.Entry<Holder<Attribute>, List<AttributeModifier>> entry : mods.entrySet()) {
@@ -175,13 +185,17 @@ public final class WeaponDpsCalculator {
             if (fireAspect > 0) {
                 meleeAbilityDps += 1.2 * fireAspect;
             }
+            int density = getEnchantLevelById(stack, "minecraft:density");
+            if (density > 0) {
+                meleeAbilityDps += 0.75 * density;
+            }
             armorPiercePct = Math.min(100.0, Math.max(0.0, armorPiercePct));
             // Against benchmark mid-tier armored mob (12 armor, ~38% mitigation), armor piercing adds up to +35% effective DPS
             double pierceMult = 1.0 + 0.35 * (armorPiercePct / 100.0);
             meleeExpectedDps = (meleeDmg * meleeSpd) * pierceMult + meleeAbilityDps;
         }
 
-        // Compute Ranged Expected DPS with live enchants (Power, Flame, Quick Charge, Multishot, Terramity gun enchants)
+        // Compute Ranged Expected DPS with live vanilla enchants (Power, Flame, Quick Charge, Multishot, Piercing)
         double rangedShotDmg = 0.0;
         double rangedRate = 0.0;
         double rangedDps = 0.0;
@@ -212,16 +226,6 @@ public final class WeaponDpsCalculator {
                 dmgMult *= (1.0 + 0.06 * piercing);
             }
 
-            // Terramity gun enchantments
-            int sharper = getEnchantLevelById(stack, "terramity:sharper_rounds");
-            if (sharper > 0) {
-                dmgMult *= (1.0 + 0.12 * sharper);
-            }
-            int rapidReload = getEnchantLevelById(stack, "terramity:rapid_reload");
-            if (rapidReload > 0) {
-                reloadMult *= 1.65;
-            }
-
             rangedShotDmg = rangedProfile.totalShotDamage() * dmgMult;
             rangedRate = rangedProfile.shotsPerSec() * fireMult;
             rangedDps = rangedProfile.sustainedDps(dmgMult, fireMult, reloadMult) + extraDps;
@@ -230,7 +234,7 @@ public final class WeaponDpsCalculator {
         // Decide primary DamageTrack & PerkSubcategory
         if (rangedProfile != null && (isExplicitRanged || rangedSub != PerkSubcategory.RANGED_GENERAL)) {
             boolean dualThrown = (item instanceof TridentItem || path.contains("spear") || path.contains("bardiche")
-                    || path.contains("ceraunus") || path.contains("astrape")) && isCombatMelee;
+                    || path.contains("ceraunus") || path.contains("astrape") || path.contains("trident")) && isCombatMelee;
             if (dualThrown) {
                 PerkSubcategory sub = WeaponClassifier.classifyMeleeWeapon(stack);
                 return new WeaponAnalysis(DamageTrack.MELEE, sub,
@@ -296,7 +300,7 @@ public final class WeaponDpsCalculator {
     }
 
     private static boolean isPureUtilityTool(Item item, String path) {
-        if (item instanceof SwordItem) return false;
+        if (item instanceof SwordItem || item instanceof MaceItem) return false;
         if (path.contains("paxel") || path.contains("waraxe") || path.contains("greataxe")
                 || path.contains("battleaxe") || path.contains("hammer") || path.contains("scythe")
                 || path.contains("gavel") || path.contains("knife") || path.contains("dagger")
@@ -304,8 +308,9 @@ public final class WeaponDpsCalculator {
                 || path.contains("halberd") || path.contains("bardiche") || path.contains("glaive")
                 || path.contains("blade") || path.contains("sword") || path.contains("claymore")
                 || path.contains("katana") || path.contains("tachi") || path.contains("rapier")
+                || path.contains("saber") || path.contains("cutlass") || path.contains("machete")
                 || path.contains("gauntlet") || path.contains("mace") || path.contains("maul")
-                || path.contains("cleaver") || path.contains("axe")) {
+                || path.contains("cleaver") || path.contains("chainsaw") || path.contains("axe")) {
             if (path.contains("pickaxe") || path.contains("mattock")) return true;
             return false;
         }

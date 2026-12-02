@@ -13,8 +13,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 /**
- * Sodium 0.6+ (NeoForge 1.21.1) backend adapter targeting {@code config/sodium-options.json}.
- * Preserves all user and pack keys while tuning quality &amp; chunk builder threading cleanly.
+ * Sodium 0.8.13 (NeoForge 1.21.1) backend adapter targeting {@code config/sodium-options.json}.
+ * Preserves all user/pack keys and never touches {@code config/sodium-mixins.properties}.
  */
 public final class SodiumConfigAdapter implements GraphicsBackendAdapter {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -26,7 +26,7 @@ public final class SodiumConfigAdapter implements GraphicsBackendAdapter {
 
     @Override
     public String displayName() {
-        return "Sodium 0.6+";
+        return "Sodium 0.8";
     }
 
     @Override
@@ -48,40 +48,38 @@ public final class SodiumConfigAdapter implements GraphicsBackendAdapter {
             JsonObject performance = getOrCreateObj(root, "performance");
             JsonObject advanced = getOrCreateObj(root, "advanced");
 
+            // Core Sodium 0.8 performance guards
+            performance.addProperty("use_fog_occlusion", true);
+            performance.addProperty("use_block_face_culling", true);
+            performance.addProperty("use_entity_culling", true);
+            performance.addProperty("animate_only_visible_textures", true);
+            performance.addProperty("always_defer_chunk_updates_v2", true);
+
+            // Staging buffers: OFF on LOW and always OFF on macOS (OpenGL 4.1 driver stability)
+            boolean useStagingBuffers = preset != Preset.LOW && !isMacOs;
+            advanced.addProperty("use_advanced_staging_buffers", useStagingBuffers);
+            advanced.addProperty("enable_memory_tracing", false);
+
             switch (preset) {
                 case LOW -> {
-                    quality.addProperty("cloud_quality", "FAST");
                     quality.addProperty("weather_quality", "FAST");
                     quality.addProperty("leaves_quality", "FAST");
                     quality.addProperty("enable_vignette", false);
-                    performance.addProperty("use_entity_culling", true);
-                    performance.addProperty("animate_only_visible_textures", true);
-                    performance.addProperty("use_block_face_culling", true);
                 }
                 case MEDIUM -> {
-                    quality.addProperty("cloud_quality", "DEFAULT");
                     quality.addProperty("weather_quality", "DEFAULT");
                     quality.addProperty("leaves_quality", "DEFAULT");
                     quality.addProperty("enable_vignette", true);
-                    performance.addProperty("use_entity_culling", true);
-                    performance.addProperty("animate_only_visible_textures", true);
-                    performance.addProperty("use_block_face_culling", true);
                 }
                 case HIGH -> {
-                    quality.addProperty("cloud_quality", "FANCY");
                     quality.addProperty("weather_quality", "FANCY");
                     quality.addProperty("leaves_quality", "FANCY");
                     quality.addProperty("enable_vignette", true);
-                    performance.addProperty("use_entity_culling", true);
-                    performance.addProperty("animate_only_visible_textures", true);
-                    performance.addProperty("use_block_face_culling", true);
                 }
             }
 
-            // macOS / Apple Silicon safety: avoid persistent mapped staging buffer driver stalls
             if (isMacOs) {
-                advanced.addProperty("enable_memory_tracing", false);
-                performance.addProperty("cpu_render_ahead_limit", isAppleSilicon ? 3 : 2);
+                advanced.addProperty("cpu_render_ahead_limit", isAppleSilicon ? 3 : 2);
             }
 
             Files.writeString(cfgPath, GSON.toJson(root), StandardCharsets.UTF_8);

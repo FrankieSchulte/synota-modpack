@@ -2,6 +2,7 @@ package com.synota.core.client.graphics;
 
 import com.synota.core.SynotaCore;
 import com.synota.core.client.HardwareGraphicsPresetManager.Preset;
+import net.minecraft.client.Minecraft;
 import net.neoforged.fml.ModList;
 
 import java.lang.reflect.Method;
@@ -14,18 +15,19 @@ import java.util.Locale;
 import java.util.stream.Stream;
 
 /**
- * Iris Shaders (NeoForge 1.21.1) backend adapter targeting {@code config/iris.properties}
+ * Iris Shaders 1.8.14 (NeoForge 1.21.1) backend adapter targeting {@code config/iris.properties}
  * and live runtime reload via {@code net.irisshaders.iris.Iris}.
  *
  * <ul>
- *   <li>LOW: Shaders disabled ({@code enableShaders=false})</li>
- *   <li>MEDIUM: Lightweight shaderpack (auto-detects MakeUp-UltraFast or Bliss in {@code shaderpacks/})</li>
- *   <li>HIGH: Full Bliss Shaders (auto-detects {@code Bliss*.zip} in {@code shaderpacks/})</li>
+ *   <li>LOW: Shaders OFF ({@code enableShaders=false}, {@code MakeUp-UltraFast-9.6b.zip}, {@code maxShadowRenderDistance=8})</li>
+ *   <li>MEDIUM: Shaders ON ({@code Solas-Shader-V3.9.zip}, {@code maxShadowRenderDistance=8})</li>
+ *   <li>HIGH: Shaders ON ({@code Bliss-Shader-Unstable-5609760a.zip}, {@code maxShadowRenderDistance=10})</li>
  * </ul>
  */
 public final class IrisConfigAdapter implements GraphicsBackendAdapter {
-    private static final String DEFAULT_HIGH_PACK = "Bliss_v2.1.1_(Chocapic13_Shaders_edit).zip";
-    private static final String DEFAULT_MEDIUM_PACK = "MakeUp-UltraFast-9.4a.zip";
+    private static final String LOW_PACK = "MakeUp-UltraFast-9.6b.zip";
+    private static final String MEDIUM_PACK = "Solas-Shader-V3.9.zip";
+    private static final String HIGH_PACK = "Bliss-Shader-Unstable-5609760a.zip";
 
     @Override
     public String id() {
@@ -34,7 +36,7 @@ public final class IrisConfigAdapter implements GraphicsBackendAdapter {
 
     @Override
     public String displayName() {
-        return "Iris Shaders";
+        return "Iris Shaders 1.8";
     }
 
     @Override
@@ -48,6 +50,7 @@ public final class IrisConfigAdapter implements GraphicsBackendAdapter {
         Path propsPath = gameDir.resolve("config/iris.properties");
         boolean enableShaders = preset != Preset.LOW;
         String chosenPack = resolveShaderPackName(gameDir, preset);
+        int maxShadowDist = preset == Preset.HIGH ? 10 : 8;
 
         try {
             Files.createDirectories(propsPath.getParent());
@@ -56,14 +59,12 @@ public final class IrisConfigAdapter implements GraphicsBackendAdapter {
                     : new ArrayList<>();
 
             setProperty(lines, "enableShaders", String.valueOf(enableShaders));
-            if (chosenPack != null && !chosenPack.isEmpty()) {
-                setProperty(lines, "shaderPack", chosenPack);
-            }
-            // Keep Iris update nag quiet cleanly
-            setPropertyIfAbsent(lines, "disableUpdateMessage", "true");
+            setProperty(lines, "shaderPack", chosenPack);
+            setProperty(lines, "maxShadowRenderDistance", String.valueOf(maxShadowDist));
+            setPropertyIfAbsent(lines, "colorSpace", "SRGB");
 
             Files.write(propsPath, lines, StandardCharsets.UTF_8);
-            reloadIrisLive();
+            syncIrisLive(enableShaders, chosenPack, maxShadowDist);
         } catch (Throwable t) {
             SynotaCore.LOGGER.warn("[Synota] Failed updating iris.properties: {}", t.getMessage());
         }
@@ -71,16 +72,24 @@ public final class IrisConfigAdapter implements GraphicsBackendAdapter {
 
     private static String resolveShaderPackName(Path gameDir, Preset preset) {
         Path shaderDir = gameDir.resolve("shaderpacks");
-        if (preset == Preset.LOW) {
-            return null;
-        }
-        String bliss = findShaderPack(shaderDir, "bliss");
-        String makeup = findShaderPack(shaderDir, "makeup");
-        if (preset == Preset.HIGH) {
-            return bliss != null ? bliss : (makeup != null ? makeup : DEFAULT_HIGH_PACK);
-        }
-        // MEDIUM prefers lightweight MakeUp if installed, otherwise falls back to Bliss
-        return makeup != null ? makeup : (bliss != null ? bliss : DEFAULT_MEDIUM_PACK);
+        return switch (preset) {
+            case LOW -> {
+                String makeup = findShaderPack(shaderDir, "makeup");
+                yield makeup != null ? makeup : LOW_PACK;
+            }
+            case MEDIUM -> {
+                String solas = findShaderPack(shaderDir, "solas");
+                if (solas != null) yield solas;
+                String makeup = findShaderPack(shaderDir, "makeup");
+                yield makeup != null ? makeup : MEDIUM_PACK;
+            }
+            case HIGH -> {
+                String bliss = findShaderPack(shaderDir, "bliss");
+                if (bliss != null) yield bliss;
+                String solas = findShaderPack(shaderDir, "solas");
+                yield solas != null ? solas : HIGH_PACK;
+            }
+        };
     }
 
     private static String findShaderPack(Path shaderDir, String needleLower) {
@@ -117,22 +126,37 @@ public final class IrisConfigAdapter implements GraphicsBackendAdapter {
         lines.add(prefix + value);
     }
 
-    private static void reloadIrisLive() {
+    private static void syncIrisLive(boolean enableShaders, String shaderPack, int maxShadowDist) {
         if (!ModList.get().isLoaded("iris")) return;
         try {
             Class<?> irisCls = Class.forName("net.irisshaders.iris.Iris");
-            try {
-                Method getConfig = irisCls.getMethod("getIrisConfig");
-                Object cfg = getConfig.invoke(null);
-                if (cfg != null) {
-                    cfg.getClass().getMethod("load").invoke(cfg);
-                }
-            } catch (Throwable ignored) {
+            Method getConfig = irisCls.getMethod("getIrisConfig");
+            Object cfg = getConfig.invoke(null);
+            if (cfg != null) {
+                Class<?> cfgCls = cfg.getClass();
+                tryInvoke(cfgCls, cfg, "setShaderPackName", new Class<?>[]{String.class}, new Object[]{shaderPack});
+                tryInvoke(cfgCls, cfg, "setShadersEnabled", new Class<?>[]{boolean.class}, new Object[]{enableShaders});
+                tryInvoke(cfgCls, cfg, "setMaxShadowRenderDistance", new Class<?>[]{int.class}, new Object[]{maxShadowDist});
+                tryInvoke(cfgCls, cfg, "save", new Class<?>[0], new Object[0]);
             }
             Method reload = irisCls.getMethod("reload");
-            reload.invoke(null);
+            Minecraft mc = Minecraft.getInstance();
+            mc.execute(() -> {
+                try {
+                    reload.invoke(null);
+                } catch (Throwable t) {
+                    SynotaCore.LOGGER.debug("[Synota] Deferred Iris reload skipped: {}", t.getMessage());
+                }
+            });
         } catch (Throwable t) {
-            SynotaCore.LOGGER.debug("[Synota] Live Iris reload skipped (applies on next reload): {}", t.getMessage());
+            SynotaCore.LOGGER.debug("[Synota] Live Iris sync skipped (applies on next reload): {}", t.getMessage());
+        }
+    }
+
+    private static void tryInvoke(Class<?> cls, Object target, String name, Class<?>[] types, Object[] args) {
+        try {
+            cls.getMethod(name, types).invoke(target, args);
+        } catch (Throwable ignored) {
         }
     }
 }

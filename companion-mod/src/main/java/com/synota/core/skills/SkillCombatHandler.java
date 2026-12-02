@@ -1623,10 +1623,10 @@ public final class SkillCombatHandler {
         }
         String dName = direct != null ? direct.getType().toString().toLowerCase(Locale.ROOT) : "";
         if (dName.contains("bullet") || dName.contains("gun") || dName.contains("laser") || dName.contains("rocket")
-                || dName.contains("cannon") || dName.contains("dart") || dName.contains("terramity")) {
+                || dName.contains("cannon") || dName.contains("dart") || dName.contains("railgun")) {
             return PerkSubcategory.RANGED_FIREARMS;
         }
-        if (dName.contains("trident") || dName.contains("shuriken") || dName.contains("chakram")
+        if (dName.contains("trident") || dName.contains("kunai") || dName.contains("chakram")
                 || dName.contains("dagger") || dName.contains("spear") || dName.contains("bomb") || msgId.contains("trident")) {
             return PerkSubcategory.RANGED_THROWN;
         }
