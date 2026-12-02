@@ -48,7 +48,7 @@ public final class HardwareGraphicsPresetManager {
                 true, true),
         HIGH("High", ChatFormatting.GREEN,
                 true, "Bliss_v2.1.2_(Chocapic13_Shaders_edit).zip",
-                256, "HIGH", "HIGH", 4, false, true,
+                144, "MEDIUM", "MEDIUM", 4, false, true,
                 true, true);
 
         public final String displayName;
@@ -141,6 +141,7 @@ public final class HardwareGraphicsPresetManager {
 
         if (Files.exists(markerPath)) {
             loadMarker(markerPath);
+            SynotaSettingsMigration.runLiveOptionsSyncIfPending();
             SynotaCore.LOGGER.info("[Synota] Graphics preset loaded: {} (GPU: {}, recommended: {})",
                     currentPreset.displayName, detectedGpu, detectedPreset.displayName);
             return;
@@ -157,6 +158,7 @@ public final class HardwareGraphicsPresetManager {
         if (detectedPreset != Preset.HIGH || isMac) {
             applyPreset(detectedPreset, false);
         }
+        SynotaSettingsMigration.runLiveOptionsSyncIfPending();
 
         showToast(
                 Component.literal("Synota Graphics: " + detectedPreset.displayName),
@@ -196,7 +198,7 @@ public final class HardwareGraphicsPresetManager {
             String subtitle = switch (preset) {
                 case LOW -> "Shaders OFF · DH 96 (Low)";
                 case MEDIUM -> "MakeUp Ultra Fast · DH 128 (Med)";
-                case HIGH -> "Bliss Shaders · DH 256 (High)";
+                case HIGH -> "Bliss Shaders · DH 144 (Med)";
             };
             showToast(
                     Component.literal("Synota Graphics: " + preset.displayName),

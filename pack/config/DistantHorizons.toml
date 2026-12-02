@@ -621,7 +621,7 @@ _version = 5
 				#  
 				# Larger numbers texture more distant LODs 
 				# but increase memory usage.
-				maxTexturedLodDetailLevel = 2
+				maxTexturedLodDetailLevel = 4
 				#
 				# If true nearby and zoomed-in LODs will render with their block's 
 				# actual texture instead of a single flat color. 
@@ -784,7 +784,7 @@ _version = 5
 				# but will increase memory and GPU usage while zoomed in. 
 				#  
 				# A vanilla spyglass needs 4 detail levels to reach its full quality.
-				maxZoomQualityIncrease = 4
+				maxZoomQualityIncrease = 6
 				#
 				# How should LODs be shaded? 
 				# 
@@ -807,14 +807,14 @@ _version = 5
 				# 
 				# Lowest Quality: HEIGHT_MAP
 				# Highest Quality: PIXEL_ART
-				verticalQuality = "HIGH"
+				verticalQuality = "MEDIUM"
 				#
 				# The radius of the mod's render distance. (measured in chunks)
 				# 
 				# Note: this is a best effort number. 
 				# The actual render distance may be above or below this number 
 				# depending on your other graphic settings.
-				lodChunkRenderDistanceRadius = 256
+				lodChunkRenderDistanceRadius = 144
 				#
 				# How should the sides and bottom of grass block LODs render? 
 				# 
@@ -827,7 +827,7 @@ _version = 5
 				# 
 				# Higher settings will increase the distance between drops 
 				# but will increase memory and GPU usage.
-				horizontalQuality = "HIGH"
+				horizontalQuality = "MEDIUM"
 				#
 				# How should LOD transparency be handled. 
 				# 

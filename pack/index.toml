@@ -10,7 +10,7 @@ hash = "0e20733d63b532ac5cd2b55547bdd781cda76adfe0e86aafd6e2ab3415cf8c48"
 
 [[files]]
 file = "config/DistantHorizons.toml"
-hash = "27c8ec746c02ff9fa6e4f75b62b4cac68ff79f5220cacf7629d7248082cf5a21"
+hash = "62c6e0c7bd68a209434750cd9a650d042e0ac55f9b5995e129da6e73dc33e0c0"
 
 [[files]]
 file = "config/Mekanism/client.toml"
@@ -69,6 +69,10 @@ file = "config/TerramityCommonConfig.toml"
 hash = "379e72e6179d01fcd329ff721c158becfe25eaca095c3dac5262b443248c4c0e"
 
 [[files]]
+file = "config/absoluteafkcinema-client.json"
+hash = "ab4e9f791a940ef775037a5a8285e6d8006621f0510784f2b56105c391196df2"
+
+[[files]]
 file = "config/aether-client.toml"
 hash = "38acc67e208bda1de4261c7d5b28cdd396f3128bd2d53997be67c28c69a570c6"
 
@@ -102,15 +106,15 @@ hash = "110a502ec69c98e6e4af88d6cc84a555a2d379aa1e6d1ee6f373790dfe24825e"
 
 [[files]]
 file = "config/auroras-common.toml"
-hash = "2028bf750b07e7623c9e1bb574c60e4673496e6dce5007df07e6f13cfe0c7787"
+hash = "a775cd318a4d436da55d5d722849e109c771337e1703ab91bc995990ec51ac53"
 
 [[files]]
 file = "config/auroras/overworld.json"
-hash = "27caa1aa08ee66e31411d49c0e337082106359f2dc27b21280a3364af96618cc"
+hash = "36dad98c8ffb4f3b2193cf5286ecaffa67f022ecb35c2c9d267bd37faa70a3af"
 
 [[files]]
 file = "config/auroras/overworld_temperate_rare.json"
-hash = "5432f3bc15607b9128b79b18cb2e6beb5aa4b823bb1e4a9cd23a9bc324200234"
+hash = "af052fd6052a87190d7803c1b2449700586e819a0f815524a203a820924b7b54"
 
 [[files]]
 file = "config/badoptimizations.txt"
@@ -305,6 +309,10 @@ file = "config/particular-common.toml"
 hash = "fb00f723cb66d9ea65dc9831ae64c2e2e8bb54d3964b685e499fd82fa2f2b6ff"
 
 [[files]]
+file = "config/playerrevive.json"
+hash = "999ff2faf5e67b3a9d9190b9ff53c8f8cbdd129694a2d2983182f30183536e91"
+
+[[files]]
 file = "config/puffish_skills/categories/exploration/category.json"
 hash = "56788b2bd01a6c6f4580b08f670e1976255c1e815cbd66bcb1559148c6c09ca0"
 
@@ -385,12 +393,16 @@ file = "config/servercore/optimizations.yml"
 hash = "a30cd9e19a0898f36469b573d68d388b57abbca8cab6b7bb10c630de326ffd57"
 
 [[files]]
+file = "config/snowrealmagic-common.yaml"
+hash = "2966e02eed1283b7cb6bf5584214df1255f3131466755f6ea8b701f0c71f8eba"
+
+[[files]]
 file = "config/sound_physics_remastered/soundphysics.properties"
 hash = "6019d3906f3ca46f5d05b258761bdd36955154ef58a4c9358e275b0d6cf5f4a5"
 
 [[files]]
 file = "config/streamsreflowing-client.properties"
-hash = "fdf00824844e8a019daff6c91545b9534d01bd80b2bce98d072a201e686cc312"
+hash = "a86e98b31236161f18a523eb92dd971bd5a2300aa2f9156d271409f75a964b55"
 
 [[files]]
 file = "config/streamsreflowing.properties"
@@ -403,6 +415,10 @@ hash = "f14f3ba1bb809d78c37d3c99210459b72f2471743ce3ec6a68373d69e680ef80"
 [[files]]
 file = "config/tconstruct-common.toml"
 hash = "f83dc8e62f9d22fd0960671c680e360f71f47a0fd94e1c42b7ee625eb6e9c429"
+
+[[files]]
+file = "config/tectonic.json"
+hash = "c401985b1224a3600c41e1c883d8d67609dada7ad1d997b9a1feab4ad088eb32"
 
 [[files]]
 file = "config/weatherglass.properties"
@@ -614,7 +630,7 @@ hash = "0a95e34ec922ef9101537adbabd36dce5b3e964d0b55c882237ad973ac64a5b8"
 
 [[files]]
 file = "kubejs/client_scripts/01_jei_cleanup.js"
-hash = "8113aa71cde2412a024566b832ff506db151065cf43a9f5e74313b0783af1e92"
+hash = "16a60a466f850b9d5edf781b7b0501ee316bea60af3241e64ea31a728fe968cc"
 
 [[files]]
 file = "kubejs/data/block_factorys_bosses/tags/worldgen/biome/dragon_tower.json"
@@ -2814,7 +2830,7 @@ hash = "2f3812a4d7f510cfc8b590ac15875d73c67f112d41c51e3dfc03a7d5c1fd8bd3"
 
 [[files]]
 file = "kubejs/server_scripts/03_recipes_and_unification.js"
-hash = "2019fcd767de2b6eef6acfe154a6bc8d7894ba9dc3f308846bbe9e0c9bd8e952"
+hash = "9e871f1b92850e2288dad8500b6823dcd0efcebe4acb114a054110535ca8d0d6"
 
 [[files]]
 file = "kubejs/server_scripts/04_loot_and_bosses.js"
@@ -3441,6 +3457,11 @@ hash = "b7d3d553250955d3b3a669647e66ef6c4c7a31ee07f04e308432acdebb87adb0"
 metafile = true
 
 [[files]]
+file = "mods/kiwi.pw.toml"
+hash = "9124261ff2f214a18d4b10255eb5a8aeefc19a2a25278fae95629def76eef42a"
+metafile = true
+
+[[files]]
 file = "mods/kotlin-for-forge.pw.toml"
 hash = "9f9711d67d906fd15153085849669ea6f4ccac382eaece652a8a5f12cbcb1c6c"
 metafile = true
@@ -3784,6 +3805,11 @@ hash = "8d3e9ef52ac3b65fb976629b55652ca30f9ad8b7ff37925c3111ae78386e1a97"
 metafile = true
 
 [[files]]
+file = "mods/snow-real-magic.pw.toml"
+hash = "1be3f2d08a1454a32fdba9010e3f11d7722de36e45083a4b73c3e55c6f708407"
+metafile = true
+
+[[files]]
 file = "mods/sodium-options-api.pw.toml"
 hash = "bec4fd7f9b90e9040786e31d14bf4af7fb42fce842b9f5acfdd0821c973ecb82"
 metafile = true
@@ -3850,11 +3876,11 @@ metafile = true
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "6c21f386ad2e4b36d2a025e2416b1c1f9bc91ccb398e43b559893ca785a85e4f"
+hash = "6b3685f050e3c1d328755eb3fffbe6be2ba24430a542bb5cf8ea545d4d7ec670"
 
 [[files]]
 file = "mods/synota_oracle-1.0.0.jar"
-hash = "5ccdee0b7438afec55f9e708807e4f4d0e5c341905dcf5497148654f5f7ef897"
+hash = "ef173750e987b2d6afd36d5ff5135963f7be62b659576841874614bec3562822"
 
 [[files]]
 file = "mods/tectonic.pw.toml"

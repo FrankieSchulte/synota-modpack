@@ -80,6 +80,12 @@ ServerEvents.recipes(function (event) {
     event.remove({ input: itemId })
   })
   event.remove({ type: 'lightmanscurrency:coin_mint' })
+
+  // Remove decorative Dusty Decorations duplicates of functional questbook items
+  // so players never accidentally craft decorative-only versions of Farmer's Delight tools.
+  event.remove({ output: 'dustydecorations:knife_and_cutting_board' })
+  event.remove({ output: 'dustydecorations:cooking_pot' })
+
   // =========================================================================
   // 1. TIER 0: PRIMITIVE HOMESTEAD (Zero Iron / Zero Diamond Softlocks!)
   // =========================================================================

@@ -21,6 +21,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -81,9 +82,12 @@ public final class VerityEntity extends PathfinderMob {
         this.setInvulnerable(true);
     }
 
+    /** Safe vanilla RangedAttribute maximum for MAX_HEALTH (Jade displays ∞ / ∞ via VerityJadePlugin). */
+    public static final double MAX_HEALTH_VALUE = 1024.0;
+
     public static AttributeSupplier.Builder createAttributes() {
         return PathfinderMob.createMobAttributes()
-                .add(Attributes.MAX_HEALTH, 20.0)
+                .add(Attributes.MAX_HEALTH, MAX_HEALTH_VALUE)
                 .add(Attributes.MOVEMENT_SPEED, 0.35)
                 .add(Attributes.FLYING_SPEED, 0.55)
                 .add(Attributes.FOLLOW_RANGE, 32.0)
@@ -186,7 +190,11 @@ public final class VerityEntity extends PathfinderMob {
             if (this.tickCount == 1 || this.tickCount % 40 == 0) {
                 getOwnerUuid().ifPresent(ownerId -> VerityCompanionManager.trackLiveEntity(ownerId, this.getUUID()));
             }
-            // Keep Verity permanently healthy & unburnable
+            // Keep Verity permanently at max health (and upgrade pre-existing 20 HP entities) & unburnable
+            AttributeInstance maxHealthAttr = this.getAttribute(Attributes.MAX_HEALTH);
+            if (maxHealthAttr != null && maxHealthAttr.getBaseValue() < MAX_HEALTH_VALUE) {
+                maxHealthAttr.setBaseValue(MAX_HEALTH_VALUE);
+            }
             if (this.getHealth() < this.getMaxHealth()) {
                 this.setHealth(this.getMaxHealth());
             }

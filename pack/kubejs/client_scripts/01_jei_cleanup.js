@@ -76,6 +76,10 @@ JEIEvents.hideItems(function (event) {
     'lightmanscurrency:coinblock_chocolate_emerald',
     'lightmanscurrency:coinblock_chocolate_diamond',
     'lightmanscurrency:coinblock_chocolate_netherite',
+
+    // Decorative Dusty Decorations duplicates of functional Farmer's Delight quest items
+    'dustydecorations:knife_and_cutting_board',
+    'dustydecorations:cooking_pot',
   ]
 
   hiddenItems.forEach(function (itemId) {

@@ -1,0 +1,69 @@
+{
+  "general": {
+    "enabled": true,
+    "idleSeconds": 180,
+    "showStartMessage": true,
+    "onDamage": "STOP",
+    "interruptOnMonster": true,
+    "interruptOnPlayerWithin": 0,
+    "maxShots": 0,
+    "onlyWhenWindowFocused": false,
+    "heldButtonCounts": true,
+    "whileInventoryOpen": true,
+    "checkForUpdates": true,
+    "pauseMenuButton": true
+  },
+  "look": {
+    "minShotSeconds": 6,
+    "maxShotSeconds": 11,
+    "transition": "MIXED",
+    "returnStyle": "FLY",
+    "returnMillis": 2600,
+    "letterbox": true,
+    "letterboxHeight": 0.11,
+    "hideHud": true,
+    "hideChat": true,
+    "hideNametags": true,
+    "allowRoll": true,
+    "allowZoom": true,
+    "distanceScale": 1.0,
+    "zoomBias": 1.6,
+    "cameraSpeed": 1.0,
+    "subjectMix": 0.5
+  },
+  "director": {
+    "director": true,
+    "titleCard": true,
+    "endCard": true,
+    "bestFrames": true,
+    "bestFramesPerShow": 6
+  },
+  "music": {
+    "enabled": true,
+    "volume": 0.7,
+    "source": "MIXED",
+    "musicDiscs": false,
+    "playlists": [],
+    "scenePlaylists": []
+  },
+  "targets": {
+    "searchRadius": 32,
+    "weightSelf": 4.0,
+    "weightPlayers": 10.0,
+    "weightVillagers": 6.0,
+    "weightAnimals": 3.0,
+    "weightMonsters": 3.5,
+    "weightOtherMobs": 2.0,
+    "weightBlocks": 2.0,
+    "weightVehicles": 12.0,
+    "weightVista": 3.0,
+    "blockSamples": 250,
+    "rememberTargets": 3,
+    "entityBlacklist": [
+      "minecraft:bat",
+      "minecraft:silverfish",
+      "minecraft:endermite",
+      "minecraft:phantom"
+    ]
+  }
+}

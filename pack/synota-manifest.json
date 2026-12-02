@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "pack_name": "ScrubNub Synota's Super Slimy Scientifically Sanctimonious Suite of Mods",
-  "version": "0.9.31",
+  "version": "0.9.32",
   "minecraft": "1.20.1",
   "forge": "47.4.29",
   "protected_paths": [
@@ -24,6 +24,7 @@
     "config/weatherglass.properties",
     "config/ambientfog/**",
     "config/auroras/**",
+    "config/absoluteafkcinema-client.json",
     "diorama/config.json"
   ],
   "files": [
@@ -37,7 +38,7 @@
     },
     {
       "path": "config/DistantHorizons.toml",
-      "sha256": "27c8ec746c02ff9fa6e4f75b62b4cac68ff79f5220cacf7629d7248082cf5a21"
+      "sha256": "62c6e0c7bd68a209434750cd9a650d042e0ac55f9b5995e129da6e73dc33e0c0"
     },
     {
       "path": "config/Mekanism/client.toml",
@@ -96,6 +97,10 @@
       "sha256": "379e72e6179d01fcd329ff721c158becfe25eaca095c3dac5262b443248c4c0e"
     },
     {
+      "path": "config/absoluteafkcinema-client.json",
+      "sha256": "ab4e9f791a940ef775037a5a8285e6d8006621f0510784f2b56105c391196df2"
+    },
+    {
       "path": "config/aether-client.toml",
       "sha256": "38acc67e208bda1de4261c7d5b28cdd396f3128bd2d53997be67c28c69a570c6"
     },
@@ -129,15 +134,15 @@
     },
     {
       "path": "config/auroras-common.toml",
-      "sha256": "2028bf750b07e7623c9e1bb574c60e4673496e6dce5007df07e6f13cfe0c7787"
+      "sha256": "a775cd318a4d436da55d5d722849e109c771337e1703ab91bc995990ec51ac53"
     },
     {
       "path": "config/auroras/overworld.json",
-      "sha256": "27caa1aa08ee66e31411d49c0e337082106359f2dc27b21280a3364af96618cc"
+      "sha256": "36dad98c8ffb4f3b2193cf5286ecaffa67f022ecb35c2c9d267bd37faa70a3af"
     },
     {
       "path": "config/auroras/overworld_temperate_rare.json",
-      "sha256": "5432f3bc15607b9128b79b18cb2e6beb5aa4b823bb1e4a9cd23a9bc324200234"
+      "sha256": "af052fd6052a87190d7803c1b2449700586e819a0f815524a203a820924b7b54"
     },
     {
       "path": "config/badoptimizations.txt",
@@ -332,6 +337,10 @@
       "sha256": "fb00f723cb66d9ea65dc9831ae64c2e2e8bb54d3964b685e499fd82fa2f2b6ff"
     },
     {
+      "path": "config/playerrevive.json",
+      "sha256": "999ff2faf5e67b3a9d9190b9ff53c8f8cbdd129694a2d2983182f30183536e91"
+    },
+    {
       "path": "config/puffish_skills/categories/exploration/category.json",
       "sha256": "56788b2bd01a6c6f4580b08f670e1976255c1e815cbd66bcb1559148c6c09ca0"
     },
@@ -412,12 +421,16 @@
       "sha256": "a30cd9e19a0898f36469b573d68d388b57abbca8cab6b7bb10c630de326ffd57"
     },
     {
+      "path": "config/snowrealmagic-common.yaml",
+      "sha256": "2966e02eed1283b7cb6bf5584214df1255f3131466755f6ea8b701f0c71f8eba"
+    },
+    {
       "path": "config/sound_physics_remastered/soundphysics.properties",
       "sha256": "6019d3906f3ca46f5d05b258761bdd36955154ef58a4c9358e275b0d6cf5f4a5"
     },
     {
       "path": "config/streamsreflowing-client.properties",
-      "sha256": "fdf00824844e8a019daff6c91545b9534d01bd80b2bce98d072a201e686cc312"
+      "sha256": "a86e98b31236161f18a523eb92dd971bd5a2300aa2f9156d271409f75a964b55"
     },
     {
       "path": "config/streamsreflowing.properties",
@@ -430,6 +443,10 @@
     {
       "path": "config/tconstruct-common.toml",
       "sha256": "f83dc8e62f9d22fd0960671c680e360f71f47a0fd94e1c42b7ee625eb6e9c429"
+    },
+    {
+      "path": "config/tectonic.json",
+      "sha256": "c401985b1224a3600c41e1c883d8d67609dada7ad1d997b9a1feab4ad088eb32"
     },
     {
       "path": "config/weatherglass.properties",
@@ -641,7 +658,7 @@
     },
     {
       "path": "kubejs/client_scripts/01_jei_cleanup.js",
-      "sha256": "8113aa71cde2412a024566b832ff506db151065cf43a9f5e74313b0783af1e92"
+      "sha256": "16a60a466f850b9d5edf781b7b0501ee316bea60af3241e64ea31a728fe968cc"
     },
     {
       "path": "kubejs/data/block_factorys_bosses/tags/worldgen/biome/dragon_tower.json",
@@ -2841,7 +2858,7 @@
     },
     {
       "path": "kubejs/server_scripts/03_recipes_and_unification.js",
-      "sha256": "2019fcd767de2b6eef6acfe154a6bc8d7894ba9dc3f308846bbe9e0c9bd8e952"
+      "sha256": "9e871f1b92850e2288dad8500b6823dcd0efcebe4acb114a054110535ca8d0d6"
     },
     {
       "path": "kubejs/server_scripts/04_loot_and_bosses.js",
@@ -2917,11 +2934,11 @@
     },
     {
       "path": "mods/synota_core-1.0.0.jar",
-      "sha256": "6c21f386ad2e4b36d2a025e2416b1c1f9bc91ccb398e43b559893ca785a85e4f"
+      "sha256": "6b3685f050e3c1d328755eb3fffbe6be2ba24430a542bb5cf8ea545d4d7ec670"
     },
     {
       "path": "mods/synota_oracle-1.0.0.jar",
-      "sha256": "5ccdee0b7438afec55f9e708807e4f4d0e5c341905dcf5497148654f5f7ef897"
+      "sha256": "ef173750e987b2d6afd36d5ff5135963f7be62b659576841874614bec3562822"
     },
     {
       "path": "shaderpacks/Bliss_v2.1.2_(Chocapic13_Shaders_edit).zip.txt",
@@ -3330,6 +3347,15 @@
       ]
     },
     {
+      "name": "Kiwi \ud83e\udd5d",
+      "target": "mods/Kiwi-1.20.1-Forge-11.10.3.jar",
+      "hash": "95357497d6042c6c1d33b222da06ada6eb03b78004720d0610cd82dc83e6f0a23bca2a87ba8c1a02b1de323e8235b94cb2107b5e3c04150fbb4760521173cdfc",
+      "algo": "sha512",
+      "urls": [
+        "https://cdn.modrinth.com/data/ufdDoWPd/versions/NSxwah05/Kiwi-1.20.1-Forge-11.10.3.jar"
+      ]
+    },
+    {
       "name": "L_Ender 's Cataclysm",
       "target": "mods/L_Enders_Cataclysm-3.31.jar",
       "hash": "4f1165cb39521292e826b471b4808bb89f0f4f3f",
@@ -3567,6 +3593,15 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/5654/964/SmartBrainLib-forge-1.20.1-1.15.jar",
         "https://edge.forgecdn.net/files/5654/964/SmartBrainLib-forge-1.20.1-1.15.jar"
+      ]
+    },
+    {
+      "name": "Snow! Real Magic! \u26c4",
+      "target": "mods/SnowRealMagic-1.20.1-Forge-10.7.0.jar",
+      "hash": "7b3972ab9db7e90ac989c0d98e04771583b21141d76531f1905fa0438eb5b95cf89f283c0b43ac9f51e98bd373ccabc7fef8325912f97456bda8157f69a3ffbe",
+      "algo": "sha512",
+      "urls": [
+        "https://cdn.modrinth.com/data/iJNje1E8/versions/aQw97T9l/SnowRealMagic-1.20.1-Forge-10.7.0.jar"
       ]
     },
     {

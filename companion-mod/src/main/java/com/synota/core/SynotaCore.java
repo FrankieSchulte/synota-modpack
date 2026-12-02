@@ -1,10 +1,14 @@
 package com.synota.core;
 
 import com.mojang.logging.LogUtils;
+import com.synota.core.client.AtmosphericsShaderCompatHandler;
 import com.synota.core.client.AurorasCompatHandler;
 import com.synota.core.client.ClientModListDisplayTestFix;
 import com.synota.core.client.EmbeddiumSynotaTab;
+import com.synota.core.client.PlayerReviveClientFixes;
+import com.synota.core.client.Retro64CameraFix;
 import com.synota.core.client.Retro64HeadlessCrashFix;
+import com.synota.core.client.SynotaSettingsMigration;
 import com.synota.core.command.SynotaCommands;
 import com.synota.core.compat.BeeAiUnstuckHandler;
 import com.synota.core.compat.EpicFightModeEnforcer;
@@ -69,7 +73,11 @@ public final class SynotaCore {
         MinecraftForge.EVENT_BUS.addListener(this::onRegisterCommands);
 
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
+            SynotaSettingsMigration.runEarlyFileMigrations();
             MinecraftForge.EVENT_BUS.register(new AurorasCompatHandler());
+            MinecraftForge.EVENT_BUS.register(new AtmosphericsShaderCompatHandler());
+            MinecraftForge.EVENT_BUS.register(new PlayerReviveClientFixes());
+            MinecraftForge.EVENT_BUS.register(new Retro64CameraFix());
             modBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(() -> {
                 ClientModListDisplayTestFix.apply();
                 Retro64HeadlessCrashFix.apply();

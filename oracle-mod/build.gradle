@@ -36,10 +36,19 @@ minecraft {
 
 repositories {
     mavenCentral()
+    maven {
+        name = 'CurseMaven'
+        url = 'https://cursemaven.com'
+        content {
+            includeGroup 'curse.maven'
+        }
+    }
 }
 
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    // Optional Jade integration (soft dependency; VerityJadePlugin is only loaded when Jade is installed)
+    compileOnly fg.deobf("curse.maven:jade-324717:8479276")
 }
 
 tasks.named('processResources', ProcessResources).configure {

@@ -138,7 +138,10 @@ public final class OracleHttpClient {
     }
 
     public OracleHttpClient() {
+        // Force HTTP/1.1 so Java 17's HttpClient never sends cleartext HTTP/2 (h2c) Upgrade headers
+        // to plain-HTTP sidecars (FastAPI/uvicorn rejects h2c upgrades and drops the POST body -> HTTP 422).
         this.httpClient = HttpClient.newBuilder()
+                .version(HttpClient.Version.HTTP_1_1)
                 .connectTimeout(Duration.ofSeconds(10))
                 .followRedirects(HttpClient.Redirect.NORMAL)
                 .build();
@@ -433,6 +436,7 @@ public final class OracleHttpClient {
         payload.add("history", histArr);
 
         HttpRequest.Builder reqBuilder = HttpRequest.newBuilder(uri)
+                .version(HttpClient.Version.HTTP_1_1)
                 .timeout(Duration.ofSeconds(Math.max(timeoutSec, 45)))
                 .header("Content-Type", "application/json")
                 .header("Accept", "application/json")
