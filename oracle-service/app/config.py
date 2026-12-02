@@ -123,6 +123,7 @@ class Settings:
     personality_mode: str
     extra_system_instructions: str
     enable_web_ui: bool
+    enable_mushroom_kingdom_immersion: bool
     # Verity Voice / TTS settings
     tts_provider: str
     tts_base_url: str
@@ -275,6 +276,10 @@ def load_settings() -> Settings:
         personality_mode=personality_mode,
         extra_system_instructions=_env_str("EXTRA_SYSTEM_INSTRUCTIONS", ""),
         enable_web_ui=_env_bool("ENABLE_WEB_UI", True),
+        enable_mushroom_kingdom_immersion=_env_bool(
+            "ENABLE_MUSHROOM_KINGDOM_IMMERSION",
+            _env_bool("SYNOTA_ORACLE_ENABLE_MUSHROOM_KINGDOM_IMMERSION", False),
+        ),
         tts_provider=tts_provider,
         tts_base_url=tts_base_url,
         tts_api_key=tts_api_key,

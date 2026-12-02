@@ -2,8 +2,8 @@
 
 Lightweight, zero-GPU Python/FastAPI service designed to run on Proxmox alongside your Pelican Minecraft server container.
 
-It powers **Verity** (your friendly yellow smiley companion in-game) with:
-1. **Pack-Accurate Hybrid RAG:** Automatically indexes live docs, FTB Quests, KubeJS recipes/gating (including Wave 4b expansion mods: Blood Magic, Ars Elemental, Hexerei, Deep Aether, Aether Redux, Deeper & Darker, End's Delight, Supplementaries, Chipped, Nature's/Explorer's Compass), and Shipping Bin trades into a fast pure-Python BM25 + TF-IDF cosine + exact Minecraft ID retriever (<5ms/query).
+It powers **Verity** (your friendly yellow smiley companion in-game on **Synota 2.0 / NeoForge 1.21.1**) with:
+1. **Pack-Accurate Hybrid RAG:** Automatically indexes live docs (including `docs/handoffs/from_*_nf21.md`), FTB Quests, KubeJS scripts, Shipping Bin trades, and Minecraft 1.21.1 datapack JSON (`pack/kubejs/data/*/recipe`, `loot_table`, `tags/item`, `tags/block`) into a fast pure-Python BM25 + TF-IDF cosine + exact Minecraft ID retriever (<5ms/query).
 2. **Pluggable Spoken Verity Voice (TTS):** Synthesizes friendly spoken voice replies server-side and streams compact 16 kHz µ-law audio (~16 KB/sec) back through the Minecraft server so **no TTS API keys ever touch clients** and **no extra Proxmox ports need to be exposed**.
 
 ## Recommended Gemini Brain Models

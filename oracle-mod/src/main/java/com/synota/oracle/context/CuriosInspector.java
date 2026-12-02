@@ -1,11 +1,11 @@
 package com.synota.oracle.context;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.items.IItemHandler;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.neoforge.items.IItemHandler;
 
 import java.lang.reflect.Method;
 import java.util.ArrayList;
@@ -15,7 +15,7 @@ import java.util.Optional;
 
 /**
  * Safely reads equipped Curios accessory slots via cached reflection with ZERO hard dependency on Curios API.
- * Supports Curios 5.x for Minecraft 1.20.1 ({@code CuriosApi.getCuriosInventory(LivingEntity)}).
+ * Supports Curios 9.x for Minecraft 1.21.1 NeoForge ({@code CuriosApi.getCuriosInventory(LivingEntity)}).
  */
 public final class CuriosInspector {
     private static final int MAX_CURIOS_REPORTED = 24;
@@ -92,7 +92,7 @@ public final class CuriosInspector {
         for (int i = 0; i < slots && out.size() < MAX_CURIOS_REPORTED; i++) {
             ItemStack st = handler.getStackInSlot(i);
             if (!st.isEmpty()) {
-                ResourceLocation key = ForgeRegistries.ITEMS.getKey(st.getItem());
+                ResourceLocation key = BuiltInRegistries.ITEM.getKey(st.getItem());
                 String itemId = key != null ? key.toString() : "unknown";
                 out.add(new EquippedCurio(slotName, itemId, st.getHoverName().getString()));
             }

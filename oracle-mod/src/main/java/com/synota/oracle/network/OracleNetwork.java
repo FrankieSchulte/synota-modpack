@@ -1,52 +1,35 @@
 package com.synota.oracle.network;
 
-import com.synota.oracle.SynotaOracle;
-import net.minecraft.resources.ResourceLocation;
+import com.synota.oracle.client.VerityClientPacketHandler;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkDirection;
-import net.minecraftforge.network.NetworkRegistry;
-import net.minecraftforge.network.PacketDistributor;
-import net.minecraftforge.network.simple.SimpleChannel;
-
-import java.util.Optional;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 /**
- * Optional S2C Forge network channel for Verity's animated yellow smiley HUD & chunked voice audio.
+ * Optional S2C NeoForge 1.21.1 payload channel for Verity's animated yellow smiley HUD &amp; chunked voice audio.
  *
- * <p>Both client and server version predicates return {@code true} so vanilla / server-only clients
- * connect cleanly without needing {@code synota_oracle} installed.
+ * <p>Registered as {@code optional()} so vanilla / server-only clients connect cleanly without needing
+ * {@code synota_oracle} installed.
  */
 public final class OracleNetwork {
-    private static final String PROTOCOL_VERSION = "1";
+    private static final String PROTOCOL_VERSION = "2";
     public static final int AUDIO_CHUNK_SIZE = 20_000;
-
-    public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
-            ResourceLocation.fromNamespaceAndPath(SynotaOracle.MOD_ID, "main"),
-            () -> PROTOCOL_VERSION,
-            version -> true,
-            version -> true
-    );
-
-    private static int nextId = 0;
 
     private OracleNetwork() {}
 
-    public static void register() {
-        CHANNEL.registerMessage(
-                nextId++,
-                VerityStatePacket.class,
-                VerityStatePacket::encode,
-                VerityStatePacket::decode,
-                VerityStatePacket::handle,
-                Optional.of(NetworkDirection.PLAY_TO_CLIENT)
+    public static void onRegisterPayloads(final RegisterPayloadHandlersEvent event) {
+        PayloadRegistrar registrar = event.registrar(PROTOCOL_VERSION).optional();
+        registrar.playToClient(
+                VerityStatePacket.TYPE,
+                VerityStatePacket.STREAM_CODEC,
+                (payload, context) -> context.enqueueWork(() -> VerityClientPacketHandler.handleState(payload))
         );
-        CHANNEL.registerMessage(
-                nextId++,
-                VerityAudioChunkPacket.class,
-                VerityAudioChunkPacket::encode,
-                VerityAudioChunkPacket::decode,
-                VerityAudioChunkPacket::handle,
-                Optional.of(NetworkDirection.PLAY_TO_CLIENT)
+        registrar.playToClient(
+                VerityAudioChunkPacket.TYPE,
+                VerityAudioChunkPacket.STREAM_CODEC,
+                (payload, context) -> context.enqueueWork(() -> VerityClientPacketHandler.handleAudioChunk(payload))
         );
     }
 
@@ -55,15 +38,15 @@ public final class OracleNetwork {
             return false;
         }
         try {
-            return CHANNEL.isRemotePresent(player.connection.connection);
+            return player.connection.hasChannel(VerityStatePacket.TYPE);
         } catch (Throwable ignored) {
             return false;
         }
     }
 
-    public static void sendToPlayerIfPresent(ServerPlayer player, Object packet) {
+    public static void sendToPlayerIfPresent(ServerPlayer player, CustomPacketPayload packet) {
         if (hasClientMod(player)) {
-            CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), packet);
+            PacketDistributor.sendToPlayer(player, packet);
         }
     }
 
@@ -80,8 +63,8 @@ public final class OracleNetwork {
             int len = Math.min(AUDIO_CHUNK_SIZE, ulaw16k.length - offset);
             byte[] slice = new byte[len];
             System.arraycopy(ulaw16k, offset, slice, 0, len);
-            CHANNEL.send(
-                    PacketDistributor.PLAYER.with(() -> player),
+            PacketDistributor.sendToPlayer(
+                    player,
                     new VerityAudioChunkPacket(streamId, idx, totalChunks, sampleRate, slice)
             );
         }

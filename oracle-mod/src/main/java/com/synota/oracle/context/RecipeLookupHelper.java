@@ -2,6 +2,7 @@ package com.synota.oracle.context;
 
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
@@ -9,7 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.world.item.crafting.RecipeHolder;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -22,7 +23,7 @@ import java.util.Set;
  * Lightweight server-thread lookup against Minecraft's live {@link net.minecraft.world.item.crafting.RecipeManager}
  * (including KubeJS overrides and all loaded mods) for held items and looked-at blocks.
  *
- * <p>Gives the AI exact live 1.20.1 recipes so it never falls back on stale 1.12/1.16 pretraining guesses.
+ * <p>Gives the AI exact live 1.21.1 recipes so it never falls back on stale pretraining guesses.
  */
 public final class RecipeLookupHelper {
     private static final int MAX_RECIPES_PER_ITEM = 2;
@@ -70,10 +71,11 @@ public final class RecipeLookupHelper {
         Map<Item, Integer> foundPerItem = new LinkedHashMap<>();
         List<LiveRecipeSummary> results = new ArrayList<>();
 
-        for (Recipe<?> recipe : level.getRecipeManager().getRecipes()) {
+        for (RecipeHolder<?> holder : level.getRecipeManager().getRecipes()) {
             if (results.size() >= MAX_TOTAL_RECIPES) {
                 break;
             }
+            Recipe<?> recipe = holder.value();
             ItemStack output;
             try {
                 output = recipe.getResultItem(registryAccess);
@@ -98,10 +100,10 @@ public final class RecipeLookupHelper {
                 continue;
             }
 
-            ResourceLocation typeKey = ForgeRegistries.RECIPE_TYPES.getKey(recipe.getType());
-            ResourceLocation outKey = ForgeRegistries.ITEMS.getKey(outItem);
+            ResourceLocation typeKey = BuiltInRegistries.RECIPE_TYPE.getKey(recipe.getType());
+            ResourceLocation outKey = BuiltInRegistries.ITEM.getKey(outItem);
             results.add(new LiveRecipeSummary(
-                    recipe.getId().toString(),
+                    holder.id().toString(),
                     typeKey != null ? typeKey.toString() : "unknown",
                     outKey != null ? outKey.toString() : "unknown",
                     output.getCount(),
@@ -117,7 +119,7 @@ public final class RecipeLookupHelper {
         if (item == null || item == Items.AIR) {
             return;
         }
-        ResourceLocation key = ForgeRegistries.ITEMS.getKey(item);
+        ResourceLocation key = BuiltInRegistries.ITEM.getKey(item);
         String id = key != null ? key.toString() : "";
         if (!id.isEmpty() && !TRIVIAL_ITEMS.contains(id)) {
             set.add(item);
@@ -144,7 +146,7 @@ public final class RecipeLookupHelper {
             if (matching == null || matching.length == 0) {
                 continue;
             }
-            ResourceLocation firstKey = ForgeRegistries.ITEMS.getKey(matching[0].getItem());
+            ResourceLocation firstKey = BuiltInRegistries.ITEM.getKey(matching[0].getItem());
             String label = firstKey != null ? firstKey.toString() : matching[0].getHoverName().getString();
             if (matching.length > 1) {
                 label = label + " (or " + (matching.length - 1) + " alt)";

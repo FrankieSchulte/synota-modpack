@@ -1,5 +1,6 @@
 package com.synota.oracle.context;
 
+import com.synota.oracle.config.OracleConfig;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.state.BlockState;
@@ -47,8 +48,16 @@ public final class Sm64ReflectionBridge {
 
     private Sm64ReflectionBridge() {}
 
+    public static boolean isImmersionEnabled() {
+        try {
+            return OracleConfig.SERVER.enableMushroomKingdomImmersion.get();
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
     public static boolean isMushroomKingdom(String dimensionId) {
-        return MUSHROOM_KINGDOM_DIM.equals(dimensionId);
+        return isImmersionEnabled() && MUSHROOM_KINGDOM_DIM.equals(dimensionId);
     }
 
     public static String resolveAreaName(int x, int z) {

@@ -20,6 +20,12 @@ CURATED_DOC_GLOBS: tuple[str, ...] = (
     "docs/GEAR_TIER_BALANCE.md",
     "docs/DESIGN_BLUEPRINT.md",
     "docs/PERFORMANCE_GUIDE.md",
+    "docs/handoffs/from_mod_integration_nf21.md",
+    "docs/handoffs/from_core_nf21.md",
+    "docs/handoffs/from_quests_nf21.md",
+    "docs/handoffs/from_skills_economy_nf21.md",
+    "docs/handoffs/from_visuals_perf_nf21.md",
+    "docs/handoffs/from_oracle_nf21.md",
     "docs/handoffs/from_mod_integration.md",
     "docs/handoffs/from_quests_gating.md",
     "docs/handoffs/from_skills_economy.md",
@@ -32,7 +38,27 @@ KUBEJS_GLOBS: tuple[str, ...] = (
     "pack/kubejs/startup_scripts/*.js",
     "pack/kubejs/server_scripts/*.js",
 )
-SHIPPING_TRADES_GLOB = "pack/kubejs/data/shippingbin/trades/*.json"
+SHIPPING_TRADES_GLOBS: tuple[str, ...] = (
+    "pack/kubejs/data/shippingbin/trades/*.json",
+    "pack/kubejs/data/shippingbin/recipe/*.json",
+    "pack/kubejs/data/shippingbin/recipes/*.json",
+)
+# MC 1.21.1 uses singular datapack directories (`recipe`, `loot_table`, `tags/item`, `tags/block`)
+# while legacy 1.20.1 uses plural (`recipes`, `loot_tables`, `tags/items`, `tags/blocks`).
+DATAPACK_RECIPE_GLOBS: tuple[str, ...] = (
+    "pack/kubejs/data/*/recipe/**/*.json",
+    "pack/kubejs/data/*/recipes/**/*.json",
+)
+DATAPACK_LOOT_TABLE_GLOBS: tuple[str, ...] = (
+    "pack/kubejs/data/*/loot_table/**/*.json",
+    "pack/kubejs/data/*/loot_tables/**/*.json",
+)
+DATAPACK_TAG_GLOBS: tuple[str, ...] = (
+    "pack/kubejs/data/*/tags/item/**/*.json",
+    "pack/kubejs/data/*/tags/block/**/*.json",
+    "pack/kubejs/data/*/tags/items/**/*.json",
+    "pack/kubejs/data/*/tags/blocks/**/*.json",
+)
 
 
 @dataclass(frozen=True)
@@ -342,25 +368,41 @@ def _index_kubejs_file(path: Path, root: Path) -> list[KnowledgeChunk]:
 
 
 def _index_shipping_bin_trades(root: Path) -> tuple[list[KnowledgeChunk], int]:
-    trade_files = sorted(root.glob(SHIPPING_TRADES_GLOB))
+    trade_files = _iter_existing(root, SHIPPING_TRADES_GLOBS)
     if not trade_files:
         return [], 0
 
     grouped: dict[str, list[str]] = {}
+    parsed_count = 0
     for tf in trade_files:
         try:
             data = json.loads(tf.read_text(encoding="utf-8"))
         except Exception:
             continue
+        if not isinstance(data, dict):
+            continue
         inp = data.get("input") or {}
-        ing = inp.get("ingredient") or {}
-        item_id = ing.get("item") or (f"#{ing['tag']}" if "tag" in ing else "unknown")
+        if not isinstance(inp, dict):
+            continue
+        ing = inp.get("ingredient") or inp
+        if isinstance(ing, dict):
+            item_id = ing.get("item") or (f"#{ing['tag']}" if "tag" in ing else "unknown")
+        elif isinstance(ing, str):
+            item_id = ing
+        else:
+            item_id = "unknown"
         in_count = int(inp.get("count", 1))
 
-        out = data.get("output") or {}
-        out_id = str(out.get("item", "unknown"))
+        out = data.get("output") or data.get("result") or {}
+        if not isinstance(out, dict):
+            continue
+        # 1.21.1 uses `id`, legacy 1.20.1 uses `item`
+        out_id = str(out.get("id") or out.get("item") or "unknown")
+        if out_id == "unknown" and item_id == "unknown":
+            continue
         out_count = int(out.get("count", 1))
         payout = _format_item_entry(out_id, out_count)
+        parsed_count += 1
 
         stem = tf.stem
         if stem.startswith("tier1_"):
@@ -388,13 +430,211 @@ def _index_shipping_bin_trades(root: Path) -> tuple[list[KnowledgeChunk], int]:
             chunks.append(
                 KnowledgeChunk(
                     chunk_id=f"shipping:{bucket}:{b_idx}",
-                    source=f"pack/kubejs/data/shippingbin/trades/ ({bucket})",
+                    source=f"pack/kubejs/data/shippingbin/ ({bucket})",
                     category="shippingbin",
                     title=bucket,
                     text=f"[SHIPPING BIN ECONOMY] {bucket}\n" + "\n".join(batch),
                 )
             )
-    return chunks, len(trade_files)
+    return chunks, parsed_count
+
+
+def _extract_ingredient_label(obj: object) -> str:
+    if isinstance(obj, str):
+        return obj
+    if isinstance(obj, dict):
+        if "item" in obj:
+            return str(obj["item"])
+        if "tag" in obj:
+            return f"#{obj['tag']}"
+        if "id" in obj:
+            return str(obj["id"])
+    if isinstance(obj, list) and obj:
+        first = _extract_ingredient_label(obj[0])
+        return f"{first} (+{len(obj) - 1} alt)" if len(obj) > 1 else first
+    return ""
+
+
+def _summarize_datapack_recipe(path: Path, data: dict) -> str | None:
+    rtype = str(data.get("type") or "unknown")
+    result = data.get("result") or data.get("output")
+    out_id = ""
+    out_count = 1
+    if isinstance(result, str):
+        out_id = result
+    elif isinstance(result, dict):
+        # MC 1.21.1 uses `result.id`, 1.20.1 uses `result.item`
+        out_id = str(result.get("id") or result.get("item") or "")
+        out_count = int(result.get("count", 1))
+    elif isinstance(result, list) and result and isinstance(result[0], dict):
+        out_id = str(result[0].get("id") or result[0].get("item") or "")
+        out_count = int(result[0].get("count", 1))
+
+    ingredients: list[str] = []
+    if isinstance(data.get("key"), dict):
+        for val in data["key"].values():
+            lbl = _extract_ingredient_label(val)
+            if lbl and lbl not in ingredients:
+                ingredients.append(lbl)
+    if isinstance(data.get("ingredients"), list):
+        for val in data["ingredients"]:
+            lbl = _extract_ingredient_label(val)
+            if lbl:
+                ingredients.append(lbl)
+    if "ingredient" in data:
+        lbl = _extract_ingredient_label(data["ingredient"])
+        if lbl:
+            ingredients.append(lbl)
+    for field in ("base", "addition", "template"):
+        if field in data:
+            lbl = _extract_ingredient_label(data[field])
+            if lbl:
+                ingredients.append(lbl)
+
+    if not out_id and not ingredients:
+        return None
+    out_str = f"{out_count}x {out_id}" if out_id else path.stem
+    ing_str = ", ".join(ingredients[:8]) if ingredients else "see recipe json"
+    return f"- {path.stem} ({rtype}): {ing_str} -> {out_str}"
+
+
+def _index_datapack_recipes(root: Path) -> tuple[list[KnowledgeChunk], int]:
+    recipe_files = [
+        p
+        for p in _iter_existing(root, DATAPACK_RECIPE_GLOBS)
+        if "data/shippingbin/" not in p.as_posix()
+    ]
+    if not recipe_files:
+        return [], 0
+
+    grouped: dict[str, list[str]] = {}
+    parsed = 0
+    for rf in recipe_files:
+        try:
+            data = json.loads(rf.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if not isinstance(data, dict):
+            continue
+        line = _summarize_datapack_recipe(rf, data)
+        if not line:
+            continue
+        parsed += 1
+        rel_parts = _rel_path(rf, root).split("/")
+        ns = rel_parts[3] if len(rel_parts) > 3 else "datapack"
+        grouped.setdefault(ns, []).append(line)
+
+    chunks: list[KnowledgeChunk] = []
+    for ns, lines in sorted(grouped.items()):
+        batch_size = 14
+        for b_idx in range(0, len(lines), batch_size):
+            batch = lines[b_idx : b_idx + batch_size]
+            chunks.append(
+                KnowledgeChunk(
+                    chunk_id=f"datapack:recipe:{ns}:{b_idx}",
+                    source=f"pack/kubejs/data/{ns}/recipe/ (Datapack Recipes)",
+                    category="datapack",
+                    title=f"Datapack Recipes ({ns})",
+                    text=f"[DATAPACK RECIPES: {ns}]\n" + "\n".join(batch),
+                )
+            )
+    return chunks, parsed
+
+
+def _index_datapack_loot_tables(root: Path) -> tuple[list[KnowledgeChunk], int]:
+    loot_files = _iter_existing(root, DATAPACK_LOOT_TABLE_GLOBS)
+    if not loot_files:
+        return [], 0
+
+    grouped: dict[str, list[str]] = {}
+    parsed = 0
+    for lf in loot_files:
+        try:
+            data = json.loads(lf.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if not isinstance(data, dict):
+            continue
+        entries: list[str] = []
+        for pool in data.get("pools") or []:
+            if not isinstance(pool, dict):
+                continue
+            for entry in pool.get("entries") or []:
+                if isinstance(entry, dict):
+                    name = entry.get("name")
+                    if name and str(name) not in entries:
+                        entries.append(str(name))
+        if not entries:
+            continue
+        parsed += 1
+        rel = _rel_path(lf, root)
+        rel_parts = rel.split("/")
+        ns = rel_parts[3] if len(rel_parts) > 3 else "datapack"
+        subpath = "/".join(rel_parts[5:])[:-5] if len(rel_parts) > 5 else lf.stem
+        preview = ", ".join(entries[:12]) + (f" (+{len(entries) - 12} more)" if len(entries) > 12 else "")
+        grouped.setdefault(ns, []).append(f"- {ns}:{subpath} drops: {preview}")
+
+    chunks: list[KnowledgeChunk] = []
+    for ns, lines in sorted(grouped.items()):
+        batch_size = 12
+        for b_idx in range(0, len(lines), batch_size):
+            batch = lines[b_idx : b_idx + batch_size]
+            chunks.append(
+                KnowledgeChunk(
+                    chunk_id=f"datapack:loot_table:{ns}:{b_idx}",
+                    source=f"pack/kubejs/data/{ns}/loot_table/ (Loot Tables)",
+                    category="datapack",
+                    title=f"Datapack Loot Tables ({ns})",
+                    text=f"[DATAPACK LOOT TABLES: {ns}]\n" + "\n".join(batch),
+                )
+            )
+    return chunks, parsed
+
+
+def _index_datapack_tags(root: Path) -> tuple[list[KnowledgeChunk], int]:
+    tag_files = _iter_existing(root, DATAPACK_TAG_GLOBS)
+    if not tag_files:
+        return [], 0
+
+    chunks: list[KnowledgeChunk] = []
+    parsed = 0
+    for tf in tag_files:
+        try:
+            data = json.loads(tf.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if not isinstance(data, dict):
+            continue
+        raw_vals = data.get("values")
+        if not isinstance(raw_vals, list) or not raw_vals:
+            continue
+        values: list[str] = []
+        for entry in raw_vals:
+            if isinstance(entry, str):
+                values.append(entry)
+            elif isinstance(entry, dict) and entry.get("id"):
+                values.append(str(entry["id"]))
+        if not values:
+            continue
+        parsed += 1
+        rel = _rel_path(tf, root)
+        rel_parts = rel.split("/")
+        ns = rel_parts[3] if len(rel_parts) > 3 else "datapack"
+        tag_kind = rel_parts[5] if len(rel_parts) > 5 else "item"
+        tag_path = "/".join(rel_parts[6:])[:-5] if len(rel_parts) > 6 else tf.stem
+        tag_id = f"#{ns}:{tag_path}"
+        body = f"[DATAPACK TAG {tag_kind}] {tag_id}\nValues ({len(values)}): " + ", ".join(values)
+        for sub_idx, part in enumerate(_split_long_block(body, max_chars=1500)):
+            chunks.append(
+                KnowledgeChunk(
+                    chunk_id=f"datapack:tag:{ns}:{tag_kind}:{tag_path}:{sub_idx}",
+                    source=f"{rel} ({tag_id})",
+                    category="datapack",
+                    title=f"Tag {tag_id} ({tag_kind})",
+                    text=part,
+                )
+            )
+    return chunks, parsed
 
 
 def _iter_existing(root: Path, globs: Iterable[str]) -> list[Path]:
@@ -415,6 +655,7 @@ def build_knowledge_chunks(pack_root: Path) -> IndexBuildReport:
         "quests": 0,
         "kubejs": 0,
         "shippingbin": 0,
+        "datapack": 0,
     }
     file_count = 0
 
@@ -440,6 +681,15 @@ def build_knowledge_chunks(pack_root: Path) -> IndexBuildReport:
     chunks.extend(ship_chunks)
     counts_by_category["shippingbin"] += len(ship_chunks)
     file_count += ship_files
+
+    for dp_chunks, dp_files in (
+        _index_datapack_recipes(pack_root),
+        _index_datapack_loot_tables(pack_root),
+        _index_datapack_tags(pack_root),
+    ):
+        chunks.extend(dp_chunks)
+        counts_by_category["datapack"] += len(dp_chunks)
+        file_count += dp_files
 
     return IndexBuildReport(
         chunks=chunks,

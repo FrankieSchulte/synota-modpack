@@ -1,17 +1,21 @@
 package com.synota.oracle.network;
 
-import com.synota.oracle.client.VerityClientPacketHandler;
+import com.synota.oracle.SynotaOracle;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.network.NetworkEvent;
-
-import java.util.function.Supplier;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
 
 /**
- * Chunked S2C voice audio packet carrying compact 16 kHz mono µ-law speech samples for Verity.
+ * Chunked S2C NeoForge 1.21.1 payload carrying compact 16 kHz mono µ-law speech samples for Verity.
  */
-public final class VerityAudioChunkPacket {
+public final class VerityAudioChunkPacket implements CustomPacketPayload {
+    public static final CustomPacketPayload.Type<VerityAudioChunkPacket> TYPE =
+            new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath(SynotaOracle.MOD_ID, "verity_audio_chunk"));
+
+    public static final StreamCodec<FriendlyByteBuf, VerityAudioChunkPacket> STREAM_CODEC =
+            StreamCodec.ofMember(VerityAudioChunkPacket::write, VerityAudioChunkPacket::decode);
+
     private final int streamId;
     private final int chunkIndex;
     private final int totalChunks;
@@ -24,6 +28,11 @@ public final class VerityAudioChunkPacket {
         this.totalChunks = totalChunks;
         this.sampleRate = sampleRate;
         this.ulawData = ulawData == null ? new byte[0] : ulawData;
+    }
+
+    @Override
+    public Type<? extends CustomPacketPayload> type() {
+        return TYPE;
     }
 
     public int streamId() {
@@ -46,12 +55,12 @@ public final class VerityAudioChunkPacket {
         return ulawData;
     }
 
-    public static void encode(VerityAudioChunkPacket pkt, FriendlyByteBuf buf) {
-        buf.writeVarInt(pkt.streamId);
-        buf.writeVarInt(pkt.chunkIndex);
-        buf.writeVarInt(pkt.totalChunks);
-        buf.writeVarInt(pkt.sampleRate);
-        buf.writeByteArray(pkt.ulawData);
+    private void write(FriendlyByteBuf buf) {
+        buf.writeVarInt(this.streamId);
+        buf.writeVarInt(this.chunkIndex);
+        buf.writeVarInt(this.totalChunks);
+        buf.writeVarInt(this.sampleRate);
+        buf.writeByteArray(this.ulawData);
     }
 
     public static VerityAudioChunkPacket decode(FriendlyByteBuf buf) {
@@ -61,13 +70,5 @@ public final class VerityAudioChunkPacket {
         int sampleRate = buf.readVarInt();
         byte[] data = buf.readByteArray(24_576);
         return new VerityAudioChunkPacket(streamId, chunkIndex, totalChunks, sampleRate, data);
-    }
-
-    public static void handle(VerityAudioChunkPacket pkt, Supplier<NetworkEvent.Context> ctxSupplier) {
-        NetworkEvent.Context ctx = ctxSupplier.get();
-        ctx.enqueueWork(() ->
-                DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> VerityClientPacketHandler.handleAudioChunk(pkt))
-        );
-        ctx.setPacketHandled(true);
     }
 }

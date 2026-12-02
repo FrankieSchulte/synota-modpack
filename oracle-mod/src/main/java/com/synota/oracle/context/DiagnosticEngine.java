@@ -4,6 +4,7 @@ import com.synota.oracle.context.WorldContextSnapshot.DiagnosticFinding;
 import com.synota.oracle.context.WorldContextSnapshot.Severity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
@@ -18,9 +19,11 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.Property;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.items.IItemHandler;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -310,7 +313,7 @@ public final class DiagnosticEngine {
         if (stack == null || stack.isEmpty()) {
             return;
         }
-        ResourceLocation key = ForgeRegistries.ITEMS.getKey(stack.getItem());
+        ResourceLocation key = BuiltInRegistries.ITEM.getKey(stack.getItem());
         String itemId = key != null ? key.toString() : "";
         int reqTier = getRequiredTierForItem(stack, itemId);
         if (reqTier > 0 && stages.partyTier() < reqTier) {
@@ -1941,18 +1944,20 @@ public final class DiagnosticEngine {
                 currentBlood = targetBe.fluidTanks().get(0).amountMb();
                 capacity = targetBe.fluidTanks().get(0).capacityMb();
             } else if (altarBe != null) {
-                final int[] bloodCap = new int[]{-1, -1};
                 try {
-                    altarBe.getCapability(ForgeCapabilities.FLUID_HANDLER).ifPresent(handler -> {
-                        if (handler.getTanks() > 0) {
-                            bloodCap[0] = handler.getFluidInTank(0).getAmount();
-                            bloodCap[1] = handler.getTankCapacity(0);
-                        }
-                    });
+                    IFluidHandler handler = level.getCapability(
+                            Capabilities.FluidHandler.BLOCK,
+                            altarPos,
+                            level.getBlockState(altarPos),
+                            altarBe,
+                            null
+                    );
+                    if (handler != null && handler.getTanks() > 0) {
+                        currentBlood = handler.getFluidInTank(0).getAmount();
+                        capacity = handler.getTankCapacity(0);
+                    }
                 } catch (Throwable ignored) {
                 }
-                currentBlood = bloodCap[0];
-                capacity = bloodCap[1];
             }
         }
 
@@ -2254,13 +2259,13 @@ public final class DiagnosticEngine {
         if (be == null) {
             return -1;
         }
-        final int[] stored = new int[]{-1};
         try {
-            be.getCapability(ForgeCapabilities.ENERGY).ifPresent(e -> stored[0] = e.getEnergyStored());
+            BlockState st = level.getBlockState(pos);
+            IEnergyStorage e = level.getCapability(Capabilities.EnergyStorage.BLOCK, pos, st, be, null);
+            if (e != null) {
+                return e.getEnergyStored();
+            }
         } catch (Throwable ignored) {
-        }
-        if (stored[0] >= 0) {
-            return stored[0];
         }
         CompoundTag tag = safeSaveNbt(be);
         if (tag.contains("Energy")) {
@@ -2282,20 +2287,17 @@ public final class DiagnosticEngine {
         if (be == null) {
             return false;
         }
-        final boolean[] found = new boolean[]{false};
         try {
-            be.getCapability(ForgeCapabilities.ITEM_HANDLER).ifPresent(handler -> {
+            BlockState st = level.getBlockState(pos);
+            IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, st, be, null);
+            if (handler != null) {
                 for (int i = 0; i < Math.min(handler.getSlots(), 27); i++) {
                     if (!handler.getStackInSlot(i).isEmpty()) {
-                        found[0] = true;
-                        break;
+                        return true;
                     }
                 }
-            });
+            }
         } catch (Throwable ignored) {
-        }
-        if (found[0]) {
-            return true;
         }
         CompoundTag tag = safeSaveNbt(be);
         if (tag.contains("inventory", Tag.TAG_COMPOUND)) {
@@ -2311,11 +2313,11 @@ public final class DiagnosticEngine {
     }
 
     private static CompoundTag safeSaveNbt(BlockEntity be) {
-        if (be == null) {
+        if (be == null || be.getLevel() == null) {
             return new CompoundTag();
         }
         try {
-            return be.saveWithoutMetadata();
+            return be.saveWithoutMetadata(be.getLevel().registryAccess());
         } catch (Throwable ignored) {
             return new CompoundTag();
         }
@@ -2326,21 +2328,18 @@ public final class DiagnosticEngine {
         if (be == null) {
             return false;
         }
-        final boolean[] hasFluid = new boolean[]{false};
         try {
-            be.getCapability(ForgeCapabilities.FLUID_HANDLER).ifPresent(handler -> {
+            BlockState st = level.getBlockState(pos);
+            IFluidHandler handler = level.getCapability(Capabilities.FluidHandler.BLOCK, pos, st, be, null);
+            if (handler != null) {
                 for (int i = 0; i < handler.getTanks(); i++) {
                     FluidStack fs = handler.getFluidInTank(i);
                     if (!fs.isEmpty() && fs.getAmount() > 0) {
-                        hasFluid[0] = true;
-                        break;
+                        return true;
                     }
                 }
-            });
+            }
         } catch (Throwable ignored) {
-        }
-        if (hasFluid[0]) {
-            return true;
         }
         CompoundTag tag = safeSaveNbt(be);
         return tag.contains("tank") && tag.getCompound("tank").getInt("Amount") > 0;
@@ -2407,7 +2406,7 @@ public final class DiagnosticEngine {
     }
 
     private static String blockIdOf(BlockState state) {
-        ResourceLocation key = ForgeRegistries.BLOCKS.getKey(state.getBlock());
+        ResourceLocation key = BuiltInRegistries.BLOCK.getKey(state.getBlock());
         return key != null ? key.toString() : "unknown";
     }
 
@@ -2415,7 +2414,7 @@ public final class DiagnosticEngine {
         if (stack == null || stack.isEmpty()) {
             return "";
         }
-        ResourceLocation key = ForgeRegistries.ITEMS.getKey(stack.getItem());
+        ResourceLocation key = BuiltInRegistries.ITEM.getKey(stack.getItem());
         return key != null ? key.toString() : "";
     }
 

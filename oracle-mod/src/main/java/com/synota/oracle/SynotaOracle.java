@@ -11,24 +11,23 @@ import com.synota.oracle.memory.VerityPlayerData;
 import com.synota.oracle.network.OracleNetwork;
 import com.synota.oracle.registry.VerityRegistry;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.RegisterCommandsEvent;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.event.server.ServerStartedEvent;
-import net.minecraftforge.event.server.ServerStoppingEvent;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.config.ModConfig;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import org.slf4j.Logger;
 
 /**
- * Verity (Synota Frontier Oracle) — Standalone Forge 1.20.1 AI companion mod featuring a physical
+ * Verity (Synota Frontier Oracle) — Standalone NeoForge 1.21.1 AI companion mod featuring a physical
  * 3D floating yellow sphere companion ({@code synota_oracle:verity}), pocketable {@code verity_orb},
  * spatial/muffled spoken voice replies, persistent Karma &amp; memory, and live server-side world,
- * entity, Curios, multiblock, NBT, recipe, and progression diagnostics.
+ * entity, Curios, multiblock, Data Component/capability, recipe, and progression diagnostics.
  */
 @Mod(SynotaOracle.MOD_ID)
 public final class SynotaOracle {
@@ -38,32 +37,26 @@ public final class SynotaOracle {
     private final ConversationMemory memory = new ConversationMemory();
     private final OracleHttpClient httpClient = new OracleHttpClient();
 
-    public SynotaOracle(FMLJavaModLoadingContext context) {
-        IEventBus modBus = context.getModEventBus();
-
+    public SynotaOracle(IEventBus modBus, ModContainer modContainer) {
         // Register 3D Verity companion entity & pocketable Verity Orb item
         VerityRegistry.register(modBus);
 
-        // Registered as COMMON with explicit filename synota_oracle-server.toml so Forge ConfigSync
+        // Registered as COMMON with explicit filename synota_oracle-server.toml so NeoForge ConfigSync
         // NEVER transmits apiKey or endpoint settings to connecting clients.
-        context.registerConfig(ModConfig.Type.COMMON, OracleConfig.SERVER_SPEC, OracleConfig.CONFIG_FILENAME);
-        context.registerConfig(ModConfig.Type.CLIENT, OracleClientConfig.CLIENT_SPEC, OracleClientConfig.CLIENT_CONFIG_FILENAME);
+        modContainer.registerConfig(ModConfig.Type.COMMON, OracleConfig.SERVER_SPEC, OracleConfig.CONFIG_FILENAME);
+        modContainer.registerConfig(ModConfig.Type.CLIENT, OracleClientConfig.CLIENT_SPEC, OracleClientConfig.CLIENT_CONFIG_FILENAME);
 
-        modBus.addListener(this::onCommonSetup);
+        modBus.addListener(OracleNetwork::onRegisterPayloads);
 
-        MinecraftForge.EVENT_BUS.addListener(this::onRegisterCommands);
-        MinecraftForge.EVENT_BUS.addListener(this::onServerStarted);
-        MinecraftForge.EVENT_BUS.addListener(this::onServerStopping);
-        MinecraftForge.EVENT_BUS.addListener(this::onPlayerLoggedOut);
-        MinecraftForge.EVENT_BUS.addListener(this::onPlayerClone);
-        MinecraftForge.EVENT_BUS.addListener(this::onPlayerChangedDimension);
-        MinecraftForge.EVENT_BUS.addListener(this::onPlayerTick);
+        NeoForge.EVENT_BUS.addListener(this::onRegisterCommands);
+        NeoForge.EVENT_BUS.addListener(this::onServerStarted);
+        NeoForge.EVENT_BUS.addListener(this::onServerStopping);
+        NeoForge.EVENT_BUS.addListener(this::onPlayerLoggedOut);
+        NeoForge.EVENT_BUS.addListener(this::onPlayerClone);
+        NeoForge.EVENT_BUS.addListener(this::onPlayerChangedDimension);
+        NeoForge.EVENT_BUS.addListener(this::onPlayerTick);
 
-        LOGGER.info("Initialized {} — Verity 3D AI Companion (/verity, /ask, /oracle) ready.", MOD_ID);
-    }
-
-    private void onCommonSetup(final FMLCommonSetupEvent event) {
-        event.enqueueWork(OracleNetwork::register);
+        LOGGER.info("Initialized {} — Verity 3D AI Companion (/verity, /ask, /oracle) ready for NeoForge 1.21.1.", MOD_ID);
     }
 
     private void onRegisterCommands(final RegisterCommandsEvent event) {
@@ -115,11 +108,8 @@ public final class SynotaOracle {
         }
     }
 
-    private void onPlayerTick(final TickEvent.PlayerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) {
-            return;
-        }
-        if (event.player instanceof ServerPlayer sp && sp.tickCount % 20 == 0) {
+    private void onPlayerTick(final PlayerTickEvent.Post event) {
+        if (event.getEntity() instanceof ServerPlayer sp && sp.tickCount % 20 == 0) {
             VerityCompanionManager.tickPlayerFollow(sp);
         }
     }
