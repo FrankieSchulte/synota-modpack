@@ -1,9 +1,0 @@
-{
-  "type": "forge:add_features",
-  "biomes": "#synota:geophilic_taiga_forests",
-  "features": [
-    "synota:geophilic_compat/taiga/logs",
-    "synota:geophilic_compat/common/moss"
-  ],
-  "step": "vegetal_decoration"
-}

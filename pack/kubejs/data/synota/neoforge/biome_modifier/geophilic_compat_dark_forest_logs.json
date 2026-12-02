@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#synota:geophilic_dark_forests",
+  "features": [
+    "synota:geophilic_compat/forest/dark/logs",
+    "synota:geophilic_compat/common/moss"
+  ],
+  "step": "vegetal_decoration"
+}

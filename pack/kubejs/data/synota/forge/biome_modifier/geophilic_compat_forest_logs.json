@@ -1,9 +1,0 @@
-{
-  "type": "forge:add_features",
-  "biomes": "#synota:geophilic_temperate_forests",
-  "features": [
-    "synota:geophilic_compat/forest/logs",
-    "synota:geophilic_compat/common/moss"
-  ],
-  "step": "vegetal_decoration"
-}

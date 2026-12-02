@@ -1,0 +1,18 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": {
+    "type": "neoforge:and",
+    "values": [
+      "#minecraft:is_overworld",
+      "#synota:biome_tier_1"
+    ]
+  },
+  "features": [
+    "synota:bonus_iron_ore",
+    "synota:bonus_tin_ore",
+    "synota:bonus_silver_ore",
+    "synota:bonus_lead_ore",
+    "synota:bonus_gold_ore"
+  ],
+  "step": "underground_ores"
+}

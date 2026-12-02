@@ -1,13 +1,13 @@
 name = "Forbidden and Arcanus"
-filename = "forbidden_arcanus-1.20.1-2.2.6.jar"
+filename = "forbidden_arcanus-1.21.1-2.6.2.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "eefcb28a80c6a8e42d452b2caf232a49a40f7b3c"
+hash = "7abec512fc48cf996f54444a0af6f740ef209856"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 5198323
+file-id = 9308904
 project-id = 309858

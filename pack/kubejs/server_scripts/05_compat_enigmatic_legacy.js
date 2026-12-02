@@ -1,86 +1,51 @@
-// priority: 675
-// Curated & Strict Enigmatic Legacy Integration:
-// 1. Suppresses Day-1 free spawn grants (Ring of the Seven Curses, Enigmatic Amulet, The Acknowledgment)
-//    so the Seven Curses stays 100% opt-in and death-stakes / Tier 0 pacing stay intact.
-// 2. Removes recipes for OP / creative-flight / death-bypass / hunger-breaking items disabled in enigmaticlegacy-common.omniconf.
-// 3. Adds clean Tier 3 opt-in recipes for Ring of the Seven Curses and The Acknowledgment.
-
-var SYNOTA_DISABLED_ENIGMATIC_ITEMS = [
-  'enigmaticlegacy:enigmatic_amulet',
-  'enigmaticlegacy:ascension_amulet',
-  'enigmaticlegacy:deception_amulet',
-  'enigmaticlegacy:escape_scroll',
-  'enigmaticlegacy:heaven_scroll',
-  'enigmaticlegacy:fabulous_scroll',
-  'enigmaticlegacy:extradimensional_eye',
-  'enigmaticlegacy:forbidden_fruit',
-  'enigmaticlegacy:the_cube',
-  'enigmaticlegacy:desolation_ring',
-  'enigmaticlegacy:the_infinitum',
-  'enigmaticlegacy:astral_breaker',
-  'enigmaticlegacy:etherium_helmet',
-  'enigmaticlegacy:etherium_chestplate',
-  'enigmaticlegacy:etherium_leggings',
-  'enigmaticlegacy:etherium_boots',
-  'enigmaticlegacy:etherium_pickaxe',
-  'enigmaticlegacy:etherium_axe',
-  'enigmaticlegacy:etherium_shovel',
-  'enigmaticlegacy:etherium_sword',
-  'enigmaticlegacy:etherium_scythe',
-]
-
-PlayerEvents.loggedIn(function (event) {
-  var player = event.player
-  var pData = player.persistentData
-
-  // Pre-mark Enigmatic Legacy starter-gift persistent keys so it never grants Day-1 freebies
-  pData.putBoolean('enigmaticlegacy.cursedgift', true)
-  pData.putBoolean('enigmaticlegacy.firstjoin', true)
-  pData.putBoolean('enigmaticlegacy.patchouliforce', true)
-
-  // One-time cleanup on very first join in case EnigmaticEventHandler ran before KubeJS on tick 0
-  if (!pData.getBoolean('synota_el_spawn_cleaned')) {
-    pData.putBoolean('synota_el_spawn_cleaned', true)
-    player.server.scheduleInTicks(1, function () {
-      var starterGifts = [
-        'enigmaticlegacy:cursed_ring',
-        'enigmaticlegacy:enigmatic_amulet',
-        'enigmaticlegacy:the_acknowledgment',
-      ]
-      starterGifts.forEach(function (itemId) {
-        for (var slot = 0; slot < player.inventory.slots; slot++) {
-          var stack = player.inventory.getStackInSlot(slot)
-          if (stack && !stack.isEmpty() && stack.id === itemId) {
-            player.inventory.setStackInSlot(slot, Item.empty)
-          }
-        }
-      })
-    })
-  }
-})
+// ScrubNub Synota's Suite — Enigmatic Legacy+ 1.21.1 Balance & Recipe Integration
+// Mod ID on NeoForge 1.21.1 is `enigmaticlegacyplus` (verified in enigmaticlegacyplus-1.21.1-1.1.2.jar).
+// Strict Rhino var-only discipline.
 
 ServerEvents.recipes(function (event) {
-  SYNOTA_DISABLED_ENIGMATIC_ITEMS.forEach(function (itemId) {
-    event.remove({ output: itemId })
-  })
+    // Remove overpowered / creative-tier / anti-progression Enigmatic Legacy+ items
+    // (mirrors v0.9.36 GEAR_TIER_BALANCE policy so Tier 4-5 Mekanism/MI/Cataclysm gear stays meaningful)
+    var disabledOutputs = [
+        'enigmaticlegacyplus:ascension_amulet',
+        'enigmaticlegacyplus:desolation_ring',
+        'enigmaticlegacyplus:forbidden_fruit',
+        'enigmaticlegacyplus:heaven_scroll',
+        'enigmaticlegacyplus:cosmic_scroll',
+        'enigmaticlegacyplus:fabulous_scroll',
+        'enigmaticlegacyplus:the_infinitum',
+        'enigmaticlegacyplus:the_cube',
+        'enigmaticlegacyplus:etherium_helmet',
+        'enigmaticlegacyplus:etherium_chestplate',
+        'enigmaticlegacyplus:etherium_leggings',
+        'enigmaticlegacyplus:etherium_boots',
+        'enigmaticlegacyplus:etherium_sword',
+        'enigmaticlegacyplus:etherium_hammer',
+        'enigmaticlegacyplus:etherium_scythe'
+    ];
+    for (var i = 0; i < disabledOutputs.length; i++) {
+        event.remove({ output: disabledOutputs[i] });
+    }
 
-  // Opt-in Tier 3 Ring of the Seven Curses (requires Nether materials — never forced on Day 1)
-  event.shaped('enigmaticlegacy:cursed_ring', [
-    'CNC',
-    'BRB',
-    'CGC',
-  ], {
-    C: 'minecraft:crying_obsidian',
-    N: 'minecraft:netherite_scrap',
-    B: 'minecraft:blaze_powder',
-    R: 'enigmaticlegacy:golden_ring',
-    G: 'minecraft:gold_ingot',
-  }).id('synota:compat/enigmatic_opt_in_cursed_ring')
+    // Opt-in Ring of the Seven Curses recipe (never forced on player spawn; craftable at Tier 1+ if desired)
+    event.remove({ output: 'enigmaticlegacyplus:cursed_ring' });
+    event.shaped('enigmaticlegacyplus:cursed_ring', [
+        'OGO',
+        'GRG',
+        'OGO'
+    ], {
+        O: '#c:obsidian',
+        G: '#c:ingots/gold',
+        R: 'enigmaticlegacyplus:iron_ring'
+    }).id('synota:opt_in_cursed_ring');
 
-  // Craftable guidebook (The Acknowledgment)
-  event.shapeless('enigmaticlegacy:the_acknowledgment', [
-    'minecraft:book',
-    'minecraft:gold_nugget',
-    'minecraft:ender_pearl',
-  ]).id('synota:compat/enigmatic_acknowledgment_book')
-})
+    // Keep Etherium Ingot as a valuable Tier 4-5 magic/convergence crafting material
+    event.shaped('enigmaticlegacyplus:etherium_ingot', [
+        'ADA',
+        'DND',
+        'ADA'
+    ], {
+        A: 'enigmaticlegacyplus:astral_dust',
+        D: '#c:gems/diamond',
+        N: '#c:ingots/netherite'
+    }).id('synota:etherium_ingot_convergence_alt');
+});

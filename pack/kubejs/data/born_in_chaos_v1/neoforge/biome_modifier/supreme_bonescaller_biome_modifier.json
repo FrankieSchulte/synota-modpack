@@ -1,0 +1,16 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": {
+    "type": "neoforge:or",
+    "values": [
+      "#synota:biome_tier_3",
+      "#synota:biome_tier_4"
+    ]
+  },
+  "spawners": {
+    "type": "born_in_chaos_v1:supreme_bonescaller",
+    "weight": 2,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

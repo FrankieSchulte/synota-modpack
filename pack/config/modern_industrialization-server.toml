@@ -1,0 +1,4 @@
+# ScrubNub Synota's Suite — Modern Industrialization Server Config
+# Disable automatic guidebook grant on first join and respawn (delivered cleanly via FTB Quests).
+spawnWithGuideBook = false
+respawnWithGuideBook = false

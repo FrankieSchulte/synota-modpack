@@ -1,13 +1,13 @@
 name = "Hands-On Delight"
-filename = "handson_delight-forge-1.20.1-1.7.0.jar"
+filename = "handson_delight-neoforge-1.21.1-1.8.0.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "e43c2c693775e9a5797be1485baa10c954b34ca1"
+hash = "572a383cfba66e2d074e7647c3c8aa7daf8e9aa8"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 9770852
+file-id = 9846898
 project-id = 1790221

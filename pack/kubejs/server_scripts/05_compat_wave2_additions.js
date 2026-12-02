@@ -1,34 +1,35 @@
-// priority: 655
-// Wave 2 Integration: Hands-On Delight x Aether Delight x My Nether's Delight x Naturalist.
+// ScrubNub Synota's Suite — Culinary, Leisure & Aether Delight Integration
+// NeoForge 1.21.1 / KubeJS 2101.7: The Aether's Delight (`aethersdelight`), End's Delight,
+// My Nether's Delight, Farmer's Delight, Spice of Life: Onion (`solonion`), Pool Table (`pooltable`)
+// Strict Rhino var-only discipline.
 
 ServerEvents.tags('item', function (event) {
-  // 1. Hands-On Delight 3D cooking animation tags for Aether Delight & Naturalist
-  //    (My Nether's Delight's nether_stove & recipes are already supported natively by Hands-On Delight!)
-  event.add('handson_delight:tossed', [
-    'aetherdelight:goldenleaf_salad',
-    'aetherdelight:luxbuds_salad',
-    'aetherdelight:strange_root_salad',
-  ])
+    // Unify dimensional knives into #c:tools/knife for Farmer's Delight cutting board compat
+    event.add('c:tools/knife', 'aethersdelight:arkenium_knife');
+    event.add('c:tools/knife', 'aethersdelight:gravitite_knife');
 
-  event.add('handson_delight:poured', [
-    'aetherdelight:ambrosia_dew',
-    'aetherdelight:aetherflower_tea',
-    'aetherdelight:swet_syrup',
-  ])
+    // Tag SoL: Onion lunch containers for quest/skill visibility
+    event.add('synota:lunch_containers', [
+        'solonion:lunchbag',
+        'solonion:lunchbox',
+        'solonion:golden_lunchbox'
+    ]);
+});
 
-  event.add('handson_delight:cracked', [
-    'naturalist:duck_egg',
-  ])
+ServerEvents.recipes(function (event) {
+    // Accessible Spice of Life: Onion Food Book recipe for homestead cooks
+    event.shapeless('solonion:food_book', [
+        'minecraft:book',
+        'farmersdelight:onion'
+    ]).id('synota:solonion_food_book_fd_alt');
 
-  // 2. Naturalist culinary tag harmonization with Farmer's Delight & #synota:hearty_meals
-  event.add('forge:eggs', [
-    'naturalist:duck_egg',
-  ])
-
-  event.add('synota:hearty_meals', [
-    'naturalist:cooked_venison',
-    'naturalist:cooked_mammoth_meat',
-    'naturalist:cooked_crab_meat',
-    'naturalist:cooked_duck',
-  ])
-})
+    // Pool Table cue & felt convenience bridge using #c:ingots/brass or gold
+    event.shaped('pooltable:cue', [
+        '  W',
+        ' S ',
+        'S  '
+    ], {
+        W: 'minecraft:white_wool',
+        S: '#c:rods/wooden'
+    }).id('synota:pooltable_cue_alt');
+});

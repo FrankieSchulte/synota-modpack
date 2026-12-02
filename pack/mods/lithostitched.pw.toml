@@ -1,13 +1,13 @@
 name = "Lithostitched"
-filename = "lithostitched-forge-1.20.1-1.4.12.jar"
+filename = "lithostitched-1.8.1-neoforge-21.1.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "c8a23f9c1975f11a8d10110aa862251a6043db78"
+hash = "88cdded5b617e19b4d2676948b5550699de23578"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 9486341
+file-id = 9170709
 project-id = 936015

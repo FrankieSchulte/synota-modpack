@@ -1,0 +1,8 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#synota:geophilic_cherry_rocks",
+  "features": [
+    "synota:geophilic_compat/cherry_grove/rocks"
+  ],
+  "step": "local_modifications"
+}

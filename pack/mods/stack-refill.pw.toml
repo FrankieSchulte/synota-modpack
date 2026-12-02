@@ -1,13 +1,13 @@
 name = "Stack Refill"
-filename = "stackrefill-1.20.1-6.2.jar"
+filename = "stackrefill-1.21.1-6.2.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "db68d23b7cf036fde2dc11f5efff4bfc61ac46e5"
+hash = "4ae6462ef07c3528175ebeb5af86fc64d390c291"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 9278138
+file-id = 9278140
 project-id = 411813

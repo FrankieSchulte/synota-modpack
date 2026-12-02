@@ -1,13 +1,13 @@
 name = "ExtraStorage"
-filename = "ExtraStorage-1.20.1-4.0.7.jar"
+filename = "ExtraStorage-1.21.1-5.1.0.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "ba1f5826f8f5d0772c9adf46fbe93befcdd5796a"
+hash = "369c689c5d1cc93df1462edd9f523d474d298874"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 5168999
+file-id = 9221026
 project-id = 410168

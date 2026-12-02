@@ -1,13 +1,13 @@
 name = "When Dungeons Arise - Seven Seas"
-filename = "DungeonsAriseSevenSeas-1.20.x-1.0.2-forge.jar"
+filename = "DungeonsAriseSevenSeas-1.21.x-1.0.4-neoforge.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "0390b912cc5534bbe0f01853337d777453ca08de"
+hash = "ac9edb266a1360e9e4c80ed0b2f931f1505307eb"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 4981380
+file-id = 7142896
 project-id = 953637

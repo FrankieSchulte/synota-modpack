@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#synota:geophilic_jungles",
+  "features": [
+    "synota:geophilic_compat/jungle/logs",
+    "synota:geophilic_compat/common/moss"
+  ],
+  "step": "vegetal_decoration"
+}

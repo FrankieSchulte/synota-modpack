@@ -1,0 +1,19 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": {
+    "type": "neoforge:and",
+    "values": [
+      "#minecraft:is_overworld",
+      "#synota:biome_tier_3"
+    ]
+  },
+  "features": [
+    "synota:bonus_malum_soulstone_ore",
+    "synota:bonus_malum_cthonic_gold_ore",
+    "synota:bonus_fa_arcane_crystal_ore",
+    "synota:bonus_fa_stella_arcanum_ore",
+    "synota:bonus_oritech_platinum_ore",
+    "synota:bonus_mi_tungsten_ore"
+  ],
+  "step": "underground_ores"
+}

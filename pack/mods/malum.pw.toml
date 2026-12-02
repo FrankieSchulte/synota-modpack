@@ -1,13 +1,13 @@
 name = "Malum"
-filename = "malum-1.20.1-1.6.7.jar"
+filename = "malum-1.21.1-1.8.2.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "ecf1d9a6e4e69119f9583f90b9587107a75d8195"
+hash = "7bea3f874f186a17ad3e271df145c179e81c2a1d"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 6646111
+file-id = 7307339
 project-id = 484064
