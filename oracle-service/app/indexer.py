@@ -21,17 +21,45 @@ CURATED_DOC_GLOBS: tuple[str, ...] = (
     "docs/DESIGN_BLUEPRINT.md",
     "docs/PERFORMANCE_GUIDE.md",
     "docs/handoffs/from_mod_integration_nf21.md",
+    "docs/handoffs/from_synota_core_nf21.md",
     "docs/handoffs/from_core_nf21.md",
+    "docs/handoffs/from_quests_gating_nf21.md",
     "docs/handoffs/from_quests_nf21.md",
     "docs/handoffs/from_skills_economy_nf21.md",
     "docs/handoffs/from_visuals_perf_nf21.md",
     "docs/handoffs/from_oracle_nf21.md",
-    "docs/handoffs/from_mod_integration.md",
-    "docs/handoffs/from_quests_gating.md",
-    "docs/handoffs/from_skills_economy.md",
-    "docs/handoffs/from_synota_core.md",
-    "docs/handoffs/from_oracle.md",
 )
+
+# Explicitly excluded internal/legacy documents that must NEVER enter player-facing RAG chunks.
+# In particular, `world_audit_1201_to_1211.md` contains raw 1.20.1 audit tables and dropped-mod names
+# (terramity, skarrier_mobs, fromthefog, deeperdarker, aether_redux, tconstruct, thermal, botania,
+# bloodmagic) that would pollute Verity's 1.21.1 retrieval; curated 1.21.1 worldgen facts live in
+# `llm.py` / `OracleSystemPrompt.java` and `from_mod_integration_nf21.md`.
+EXCLUDED_DOC_NAMES: frozenset[str] = frozenset(
+    {
+        "world_audit_1201_to_1211.md",
+        "from_mod_integration.md",
+        "from_quests_gating.md",
+        "from_skills_economy.md",
+        "from_synota_core.md",
+        "from_visuals_perf.md",
+        "from_oracle.md",
+        "from_mario64.md",
+        "from_core.md",
+        "from_quests.md",
+        "from_integrator.md",
+    }
+)
+
+
+def is_excluded_doc(path: Path) -> bool:
+    """Return True if a doc file is a raw audit or legacy 1.20.1 handoff excluded from RAG."""
+    name_lower = path.name.lower()
+    if name_lower in EXCLUDED_DOC_NAMES:
+        return True
+    if "world_audit" in name_lower:
+        return True
+    return False
 
 QUEST_CHAPTER_GLOB = "pack/config/ftbquests/quests/chapters/*.snbt"
 KUBEJS_GLOBS: tuple[str, ...] = (
@@ -121,6 +149,8 @@ def _split_long_block(text: str, max_chars: int = 1500, overlap: int = 160) -> l
 
 
 def _index_markdown_file(path: Path, root: Path) -> list[KnowledgeChunk]:
+    if is_excluded_doc(path):
+        return []
     rel = _rel_path(path, root)
     raw = path.read_text(encoding="utf-8", errors="ignore")
     heading_re = re.compile(r"^(#{1,3})\s+(.+?)\s*$")
@@ -660,6 +690,8 @@ def build_knowledge_chunks(pack_root: Path) -> IndexBuildReport:
     file_count = 0
 
     for doc_path in _iter_existing(pack_root, CURATED_DOC_GLOBS):
+        if is_excluded_doc(doc_path):
+            continue
         doc_chunks = _index_markdown_file(doc_path, pack_root)
         chunks.extend(doc_chunks)
         counts_by_category["docs"] += len(doc_chunks)

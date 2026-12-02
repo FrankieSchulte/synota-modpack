@@ -368,7 +368,11 @@ public record WorldContextSnapshot(
         if (p.curios() != null && !p.curios().isEmpty()) {
             JsonArray curiosArr = new JsonArray();
             for (CuriosInspector.EquippedCurio c : p.curios()) {
-                curiosArr.add(c.slotType() + ":" + c.itemId());
+                String label = c.slotType() + ":" + c.itemId();
+                if (c.componentSummary() != null && !c.componentSummary().isBlank()) {
+                    label = label + " " + c.componentSummary();
+                }
+                curiosArr.add(label);
             }
             obj.add("curios", curiosArr);
         }

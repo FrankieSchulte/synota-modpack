@@ -1,5 +1,6 @@
 package com.synota.oracle.context;
 
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -16,9 +17,12 @@ import java.util.Optional;
 /**
  * Safely reads equipped Curios accessory slots via cached reflection with ZERO hard dependency on Curios API.
  * Supports Curios 9.x for Minecraft 1.21.1 NeoForge ({@code CuriosApi.getCuriosInventory(LivingEntity)}).
+ * Captures compact 1.21.1 Data Component summaries for Reliquified Artifacts, Relics, Reliquary, and
+ * Iron's Gems 'n Jewelry accessories so Verity can inspect levels, XP, charges, and toggle states live.
  */
 public final class CuriosInspector {
     private static final int MAX_CURIOS_REPORTED = 24;
+    private static final int MAX_CURIO_COMPONENT_SUMMARY_LEN = 140;
 
     private static volatile boolean initialized = false;
     private static Method getCuriosInventoryMethod = null;
@@ -32,8 +36,13 @@ public final class CuriosInspector {
     public record EquippedCurio(
             String slotType,
             String itemId,
-            String displayName
-    ) {}
+            String displayName,
+            String componentSummary
+    ) {
+        public EquippedCurio(String slotType, String itemId, String displayName) {
+            this(slotType, itemId, displayName, "");
+        }
+    }
 
     public static List<EquippedCurio> inspect(ServerPlayer player) {
         ensureInit();
@@ -41,6 +50,7 @@ public final class CuriosInspector {
             return List.of();
         }
 
+        HolderLookup.Provider registries = player.serverLevel().registryAccess();
         List<EquippedCurio> equipped = new ArrayList<>();
         try {
             Object lazyOpt = getCuriosInventoryMethod.invoke(null, player);
@@ -67,7 +77,7 @@ public final class CuriosInspector {
                         }
                         Object itemHandlerObj = getStacksMethod.invoke(stacksHandler);
                         if (itemHandlerObj instanceof IItemHandler itemHandler) {
-                            collectStacks(slotName, itemHandler, equipped);
+                            collectStacks(slotName, itemHandler, registries, equipped);
                         }
                     }
                     return List.copyOf(equipped);
@@ -78,7 +88,7 @@ public final class CuriosInspector {
             if (getEquippedCuriosMethod != null) {
                 Object itemHandlerObj = getEquippedCuriosMethod.invoke(handler);
                 if (itemHandlerObj instanceof IItemHandler itemHandler) {
-                    collectStacks("curio", itemHandler, equipped);
+                    collectStacks("curio", itemHandler, registries, equipped);
                 }
             }
         } catch (Throwable ignored) {
@@ -87,15 +97,44 @@ public final class CuriosInspector {
         return List.copyOf(equipped);
     }
 
-    private static void collectStacks(String slotName, IItemHandler handler, List<EquippedCurio> out) {
+    private static void collectStacks(
+            String slotName,
+            IItemHandler handler,
+            HolderLookup.Provider registries,
+            List<EquippedCurio> out
+    ) {
         int slots = Math.min(handler.getSlots(), 32);
         for (int i = 0; i < slots && out.size() < MAX_CURIOS_REPORTED; i++) {
             ItemStack st = handler.getStackInSlot(i);
             if (!st.isEmpty()) {
                 ResourceLocation key = BuiltInRegistries.ITEM.getKey(st.getItem());
                 String itemId = key != null ? key.toString() : "unknown";
-                out.add(new EquippedCurio(slotName, itemId, st.getHoverName().getString()));
+                String compSummary = summarizeCurioComponents(itemId, st, registries);
+                out.add(new EquippedCurio(slotName, itemId, st.getHoverName().getString(), compSummary));
             }
+        }
+    }
+
+    private static String summarizeCurioComponents(String itemId, ItemStack stack, HolderLookup.Provider registries) {
+        if (!itemId.startsWith("artifacts:")
+                && !itemId.startsWith("relics:")
+                && !itemId.startsWith("reliquified_artifacts:")
+                && !itemId.startsWith("reliquary:")
+                && !itemId.startsWith("irons_jewelry:")) {
+            return "";
+        }
+        try {
+            NbtSanitizer.ItemInspection inspected = NbtSanitizer.inspectItem(stack, registries, 220);
+            if (inspected == null || inspected.sanitizedNbt() == null || inspected.sanitizedNbt().size() == 0) {
+                return "";
+            }
+            String raw = inspected.sanitizedNbt().toString();
+            if (raw.length() > MAX_CURIO_COMPONENT_SUMMARY_LEN) {
+                return raw.substring(0, MAX_CURIO_COMPONENT_SUMMARY_LEN) + "...";
+            }
+            return raw;
+        } catch (Throwable ignored) {
+            return "";
         }
     }
 
