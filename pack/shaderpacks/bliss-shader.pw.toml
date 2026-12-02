@@ -1,13 +1,8 @@
-name = "Bliss Shaders"
-filename = "Bliss_v2.1.2_(Chocapic13_Shaders_edit).zip"
+name = "Bliss Shaders (Voxy Dev — Unstable 5609760a)"
+filename = "Bliss-Shader-Unstable-5609760a.zip"
 side = "client"
 
 [download]
+url = "https://github.com/X0nk/Bliss-Shader/archive/5609760a2083af89fbad18f1a1e85cc93a1fa4b3.zip"
 hash-format = "sha1"
-hash = "ded6c8a98305f8aff90ef781e7585b33b8452cfd"
-mode = "metadata:curseforge"
-
-[update]
-[update.curseforge]
-file-id = 7251787
-project-id = 610844
+hash = "87550129a0936a58723628c8dfa0fddfde79be17"

@@ -1,0 +1,13 @@
+name = "Roxy"
+filename = "roxy-1.21.1-NeoForge-0.4.2.1.jar"
+side = "client"
+
+[download]
+hash-format = "sha1"
+hash = "708a946046f3a95154166b87c4f08c576bf216fb"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9739751
+project-id = 1626949

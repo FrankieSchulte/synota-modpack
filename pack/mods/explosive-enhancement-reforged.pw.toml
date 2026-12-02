@@ -1,13 +1,13 @@
 name = "Explosive Enhancement: Reforged"
-filename = "explosiveenhancement-forge-1.20.1-1.1.0-client.jar"
+filename = "explosiveenhancement-neoforge-1.21.1-1.2.0.jar"
 side = "client"
 
 [download]
 hash-format = "sha1"
-hash = "fcea37ff4cbd3302e0f1976264c98c8e874d713b"
+hash = "84aa1cd862ac5053a7e5c722370556ac12ccead8"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 5959611
+file-id = 8965905
 project-id = 1036246

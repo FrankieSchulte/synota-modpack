@@ -1,0 +1,41 @@
+# Pre-tuned Bliss Shaders (Unstable 5609760a — Voxy Dev Build) for ScrubNub Synota's Suite (NeoForge 1.21.1)
+# Verified against X0nk/Bliss-Shader@5609760a shaders/lib/settings.glsl & shaders/dimensions/voxy.json
+# Tuned for Voxy 0.2.16-beta + Roxy 0.4.2.1 + Iris 1.8.14 + Tectonic/Terralith/BWG (RTX 3090 HIGH baseline)
+#
+# Voxy / LOD Blending & Zero Distant Tree AO Darkening / Clipping:
+DH_OVERDRAW_PREVENTION=true
+OVERDRAW_MAX_DISTANCE=0
+DH_AMBIENT_OCCLUSION=false
+DH_SUBSURFACE_SCATTERING=true
+DH_NOISE_TEXTURE=true
+NOISE_DROPOFF=2048
+VOXY_SCREENSPACE_REFLECTIONS=true
+TERRIBLE_SSR_LOD_FALLBACK=false
+BorderFog=false
+#
+# Shadow Distance matched to 10-chunk vanilla render distance (160 blocks) to avoid hard shadow cutoff:
+shadowDistance=160.0
+shadowMapResolution=2048
+#
+# Volumetric Fog & Atmospheric Scattering (clean panoramic valley fog, clear midday visibility):
+TOGGLE_VL_FOG=true
+VL_SAMPLES=8
+TOD_FOG_AMOUNT=100
+Morning_Uniform_Fog=0.03
+Morning_Cloudy_Fog=0.06
+Noon_Uniform_Fog=0.0
+Noon_Cloudy_Fog=0.02
+Evening_Uniform_Fog=0.05
+Evening_Cloudy_Fog=0.04
+Night_Uniform_Fog=0.14
+Night_Cloudy_Fog=0.05
+Haze_amount=1.0
+#
+# Particles, Weather & Water Clarity (harmonizes with Particular, Cool Rain, and Weather Glass):
+PARTICLE_RENDERING_FIX=true
+WATER_ON_CAMERA_EFFECT_AMOUNT=0
+Dirt_Amount=0.04
+Water_Absorb_R=0.13
+Water_Absorb_G=0.0275
+Water_Absorb_B=0.005
+RESOURCEPACK_SKY=0

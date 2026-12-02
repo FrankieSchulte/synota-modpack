@@ -1,0 +1,29 @@
+{
+  "blurContainers": true,
+  "blurBooks": true,
+  "blurSigns": true,
+  "blurCommandBlocks": true,
+  "blurDeathScreen": false,
+  "blurTitleScreen": false,
+  "darkenTitleScreen": false,
+  "reduceInGameBlur": false,
+  "showScreenID": false,
+  "forceEnabledScreens": [],
+  "forceDisabledScreens": [
+    "net.minecraft.client.gui.screens.ChatScreen",
+    "net.irisshaders.iris.gui.screen.ShaderPackScreen",
+    "dev.emi.emi.screen.RecipeScreen",
+    "me.shedaniel.rei.impl.client.gui.screen.DefaultDisplayViewingScreen",
+    "com.beash.atmospherics.screen.",
+    "com.michael.celestia.client.config.CelestiaConfigScreen"
+  ],
+  "useGradient": true,
+  "gradientStart": "#000000",
+  "gradientStartAlpha": 70,
+  "gradientEnd": "#000000",
+  "gradientEndAlpha": 70,
+  "gradientRotation": 0,
+  "rainbowMode": false,
+  "fadeTimeMillis": 180,
+  "fadeOutTimeMillis": 180
+}
