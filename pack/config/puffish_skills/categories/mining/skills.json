@@ -1,98 +1,98 @@
 {
   "origin": {
     "definition": "mining_origin",
-    "x": 0,
-    "y": 320,
+    "x": -196,
+    "y": 8,
     "root": true
   },
   "mining_1": {
     "definition": "mining_foundation",
-    "x": 0,
-    "y": 248
+    "x": -140,
+    "y": 8
   },
   "mining_2a": {
     "definition": "mining_excavator",
-    "x": -76,
-    "y": 184
+    "x": -88,
+    "y": -38
   },
   "mining_3a": {
     "definition": "mining_earthmover",
-    "x": -120,
-    "y": 112
+    "x": -36,
+    "y": -62
   },
   "mining_4a": {
     "definition": "mining_fortune",
-    "x": -128,
-    "y": 36
+    "x": 18,
+    "y": -66
   },
   "mining_5a": {
     "definition": "mining_shaft_work",
-    "x": -128,
-    "y": -40
+    "x": 72,
+    "y": -66
   },
   "mining_6a": {
     "definition": "mining_rotary",
-    "x": -128,
-    "y": -116
+    "x": 126,
+    "y": -66
   },
   "mining_7a": {
     "definition": "mining_crystal_sense",
-    "x": -124,
-    "y": -192
+    "x": 178,
+    "y": -62
   },
   "mining_8a": {
     "definition": "mining_rich_veins",
-    "x": -112,
-    "y": -268
+    "x": 228,
+    "y": -50
   },
   "mining_apex_a": {
     "definition": "mining_apex_excavator",
-    "x": -72,
-    "y": -348
+    "x": 282,
+    "y": -32
   },
   "mining_2b": {
     "definition": "mining_smeltery",
-    "x": 76,
-    "y": 184
+    "x": -88,
+    "y": 54
   },
   "mining_3b": {
     "definition": "mining_slag_guard",
-    "x": 120,
-    "y": 112
+    "x": -36,
+    "y": 78
   },
   "mining_4b": {
     "definition": "mining_foundry_export",
-    "x": 128,
-    "y": 36
+    "x": 18,
+    "y": 82
   },
   "mining_5b": {
     "definition": "mining_anvil_craft",
-    "x": 128,
-    "y": -40
+    "x": 72,
+    "y": 82
   },
   "mining_6b": {
     "definition": "mining_chassis",
-    "x": 128,
-    "y": -116
+    "x": 126,
+    "y": 82
   },
   "mining_7b": {
     "definition": "mining_slag_ward",
-    "x": 124,
-    "y": -192
+    "x": 178,
+    "y": 78
   },
   "mining_8b": {
     "definition": "mining_alloy_baron",
-    "x": 112,
-    "y": -268
+    "x": 228,
+    "y": 66
   },
   "mining_apex_b": {
     "definition": "mining_apex_forgemaster",
-    "x": 72,
-    "y": -348
+    "x": 282,
+    "y": 48
   },
   "mining_key": {
     "definition": "mining_keystone",
-    "x": 0,
-    "y": -40
+    "x": 100,
+    "y": 8
   }
 }

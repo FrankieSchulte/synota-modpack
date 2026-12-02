@@ -1,98 +1,98 @@
 {
   "origin": {
     "definition": "farming_origin",
-    "x": 0,
-    "y": 320,
+    "x": -196,
+    "y": 8,
     "root": true
   },
   "farming_1": {
     "definition": "farming_homestead_roots",
-    "x": 0,
-    "y": 248
+    "x": -140,
+    "y": 8
   },
   "farming_2a": {
     "definition": "farming_hearth",
-    "x": -76,
-    "y": 184
+    "x": -88,
+    "y": -38
   },
   "farming_3a": {
     "definition": "farming_butcher",
-    "x": -120,
-    "y": 112
+    "x": -36,
+    "y": -62
   },
   "farming_4a": {
     "definition": "farming_seasoning",
-    "x": -128,
-    "y": 36
+    "x": 18,
+    "y": -66
   },
   "farming_5a": {
     "definition": "farming_ranch_vigor",
-    "x": -128,
-    "y": -40
+    "x": 72,
+    "y": -66
   },
   "farming_6a": {
     "definition": "farming_quick_feast",
-    "x": -128,
-    "y": -116
+    "x": 126,
+    "y": -66
   },
   "farming_7a": {
     "definition": "farming_steward_table",
-    "x": -124,
-    "y": -192
+    "x": 178,
+    "y": -62
   },
   "farming_8a": {
     "definition": "farming_banquet",
-    "x": -112,
-    "y": -268
+    "x": 228,
+    "y": -50
   },
   "farming_apex_a": {
     "definition": "farming_apex_hearthkeeper",
-    "x": -72,
-    "y": -348
+    "x": 282,
+    "y": -32
   },
   "farming_2b": {
     "definition": "farming_harvest",
-    "x": 76,
-    "y": 184
+    "x": -88,
+    "y": 54
   },
   "farming_3b": {
     "definition": "farming_ledger",
-    "x": 120,
-    "y": 112
+    "x": -36,
+    "y": 78
   },
   "farming_4b": {
     "definition": "farming_greenhouse",
-    "x": 128,
-    "y": 36
+    "x": 18,
+    "y": 82
   },
   "farming_5b": {
     "definition": "farming_broker",
-    "x": 128,
-    "y": -40
+    "x": 72,
+    "y": 82
   },
   "farming_6b": {
     "definition": "farming_orchards",
-    "x": 128,
-    "y": -116
+    "x": 126,
+    "y": 82
   },
   "farming_7b": {
     "definition": "farming_charter",
-    "x": 124,
-    "y": -192
+    "x": 178,
+    "y": 78
   },
   "farming_8b": {
     "definition": "farming_caravan",
-    "x": 112,
-    "y": -268
+    "x": 228,
+    "y": 66
   },
   "farming_apex_b": {
     "definition": "farming_apex_magnate",
-    "x": 72,
-    "y": -348
+    "x": 282,
+    "y": 48
   },
   "farming_key": {
     "definition": "farming_keystone",
-    "x": 0,
-    "y": -40
+    "x": 100,
+    "y": 8
   }
 }

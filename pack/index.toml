@@ -338,7 +338,7 @@ hash = "bb5a7e9adf0e3f8f40661b2c338a53cf46216d8e73a94a059551ce7e2c0a8dab"
 
 [[files]]
 file = "config/puffish_skills/categories/exploration/skills.json"
-hash = "b38d7f464deb9aefd7e05f6b0de2fc5740022c35a5c769818fe951b4cff61d64"
+hash = "2d315f8fac688fa370e2f0074694570e588041d8f5171ae039749a00345c2523"
 
 [[files]]
 file = "config/puffish_skills/categories/farming/category.json"
@@ -358,7 +358,7 @@ hash = "6685270a4955676c191bccd0d7396b9ed330387fd9ae90695f4aa854b498b350"
 
 [[files]]
 file = "config/puffish_skills/categories/farming/skills.json"
-hash = "9a527ac372d83d24b36206afc3856a9cf3028539ca1241cb31728e0a7b185d77"
+hash = "cbacbf52daaa6972efdc79b827c2d65944eddfdda6a5e881261eccc2890a434a"
 
 [[files]]
 file = "config/puffish_skills/categories/mining/category.json"
@@ -378,7 +378,7 @@ hash = "66b85e597dba7e6048cbf7de261aea6fd39dc24918b6740073bc86dbc7780327"
 
 [[files]]
 file = "config/puffish_skills/categories/mining/skills.json"
-hash = "6224462fc9a2681285dde6488f080c8270d0778fba319ac1bf8f994a8445b98d"
+hash = "9f275a0e595c150579302e85ada315426f5d7e46439ef2de31a8782a71dffed9"
 
 [[files]]
 file = "config/puffish_skills/config.json"
