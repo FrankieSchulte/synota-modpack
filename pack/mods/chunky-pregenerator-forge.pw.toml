@@ -1,13 +1,13 @@
 name = "Chunky (Forge/NeoForge)"
-filename = "Chunky-1.3.146.jar"
-side = "server"
+filename = "Chunky-NeoForge-1.4.23.jar"
+side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "0b782d12b4ac3b03a94c28f32e9b2d5587d1dd50"
+hash = "ab0c74743a653020fe2dfc4986b43e893947f3e9"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 5320028
+file-id = 6383261
 project-id = 485681

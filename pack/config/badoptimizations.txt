@@ -3,12 +3,12 @@
 # *All* of these require restarts.
 
 # Whether we should cancel updating the lightmap if not needed.
-# DISABLED: Prevents lightmap/framebuffer desyncs and screen flicker alongside Oculus 1.8.0 + Bliss Shaders + Distant Horizons.
+# DISABLED: Prevents lightmap/framebuffer desyncs and screen flicker alongside Iris 1.8 + Bliss Shaders + Voxy.
 enable_lightmap_caching: false
 lightmap_time_change_needed_for_update: 80
 
 # Whether the sky's color should be cached unless you're on a biome border.
-# DISABLED: Conflicts with Epic Fight FakeLevel.getBiomeManager() (issue #108).
+# DISABLED: Prevents sky-color caching desyncs with Epic Fight, ATMOSPHERICS, and Iris shaders.
 enable_sky_color_caching: false
 skycolor_time_change_needed_for_update: 3
 
@@ -21,14 +21,12 @@ enable_debug_renderer_disable_if_not_needed: true
 
 enable_particle_manager_optimization: true
 enable_toast_optimizations: true
-# DISABLED: Hard @Redirect Mixin conflict with Citadel 2.6.3's LevelRendererMixin (citadel_getTimeOfDay).
+# DISABLED: Prevents LevelRenderer sky-angle @Redirect mixin conflicts with Citadel / custom sky renderers.
 enable_sky_angle_caching_in_worldrenderer: false
 enable_entity_renderer_caching: true
 enable_block_entity_renderer_caching: true
 
-# DISABLED: Unneeded alongside Radium Re-Reforged (Lithium fork) and causes
-# `IllegalArgumentException: Invalid hand null` in Epic Fight's SkeletonPatch /
-# MobPatch.commonAggressiveRangedMobUpdateMotion when `bo$activeHand` is null on spawn.
+# DISABLED: Unneeded alongside official Lithium and prevents Epic Fight null-hand entity flag caching crashes.
 enable_entity_flag_caching: false
 
 enable_remove_redundant_fov_calculations: true

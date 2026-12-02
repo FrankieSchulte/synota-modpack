@@ -1,13 +1,13 @@
 name = "Crops 3D Reforged"
-filename = "crops3d1.20.1.zip"
+filename = "crops3d1.21.1.zip"
 side = "client"
 
 [download]
 hash-format = "sha1"
-hash = "41521035b4af321539eb6dfbafe4bb0dea5b291a"
+hash = "9ed8b48e76d22a92325e57dd6e3cf5ddf0f270ca"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 5963803
+file-id = 7215691
 project-id = 1153593

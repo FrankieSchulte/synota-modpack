@@ -1,13 +1,13 @@
 name = "Let Me Despawn"
-filename = "letmedespawn-forge-1.20.1-1.26.11.1.jar"
+filename = "letmedespawn-neoforge-1.21.1-1.26.11.1.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "131866d694899a5c53222aa922719f42145f08dc"
+hash = "59f0390eb44ccb90a7d188143125b4d64a96b7e5"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 9415973
+file-id = 9415983
 project-id = 663477
