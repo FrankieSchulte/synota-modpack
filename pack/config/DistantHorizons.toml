@@ -543,7 +543,7 @@ _version = 5
 				# Note:
 				# If you see gaps, or holes you may have to change
 				# worldCompression to [MERGE_SAME_BLOCKS] and re-generate the LODs.
-				ignoredRenderBlockCsv = "minecraft:barrier,minecraft:structure_void,minecraft:light,minecraft:tripwire,minecraft:brown_mushroom"
+				ignoredRenderBlockCsv = "minecraft:barrier,minecraft:structure_void,minecraft:light,minecraft:tripwire,minecraft:brown_mushroom,eternal_starlight:hanging_sacred_lanternvine,eternal_starlight:hanging_sacred_lanternvine_plant,eternal_starlight:sacred_lanternvine,eternal_starlight:sacred_lanternvine_plant"
 				#
 				# A comma separated list of block resource locations that will be removed 
 				# when on top of water.

@@ -254,6 +254,16 @@ public final class PlayerSkillData {
         return pendingDrafts.remove(index);
     }
 
+    public void replacePendingDrafts(List<PendingDraft> updated) {
+        pendingDrafts.clear();
+        if (updated == null) return;
+        for (PendingDraft d : updated) {
+            if (d != null && !d.offerIds().isEmpty()) {
+                pendingDrafts.add(d);
+            }
+        }
+    }
+
     public void clearCategoryPerks(SkillCategory category) {
         perkRanks.entrySet().removeIf(e -> {
             SkillPerk p = SkillRegistry.get(e.getKey());

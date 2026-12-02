@@ -64,24 +64,6 @@ global.synotaSafe('synota/dim_bloodmagic_dungeon', function () {
 })
 global.synotaRestrictOre('synota/ore_bloodmagic_dungeon', T4_STAGE, 'bloodmagic:dungeon_ore', 'minecraft:deepslate')
 
-// Wave 5 — Deeper and Darker Warden Gear & Soul Elytra (Tier 4)
-global.synotaRestrictItemsSoftLoot('synota/t4_deeperdarker_warden_gear', T4_STAGE, T4_DESC, [
-  'deeperdarker:warden_sword',
-  'deeperdarker:warden_pickaxe',
-  'deeperdarker:warden_axe',
-  'deeperdarker:warden_shovel',
-  'deeperdarker:warden_hoe',
-  'deeperdarker:warden_upgrade_smithing_template',
-])
-
-global.synotaRestrictArmorSoftLoot('synota/t4_deeperdarker_warden_armor', T4_STAGE, T4_DESC, [
-  'deeperdarker:warden_helmet',
-  'deeperdarker:warden_chestplate',
-  'deeperdarker:warden_leggings',
-  'deeperdarker:warden_boots',
-  'deeperdarker:soul_elytra',
-])
-
 global.synotaRestrictArmorSoftLoot('synota/t4_fa_tyr_armor', T4_STAGE, T4_DESC, [
   'forbidden_arcanus:tyr_helmet',
   'forbidden_arcanus:tyr_chestplate',

@@ -9,7 +9,7 @@ import java.util.Set;
 
 /**
  * Classifies Vanilla, Terralith, Tectonic, Oh The Biomes We've Gone, Incendium, Nullscape,
- * Aether (Deep Aether / Redux), Deeper and Darker (The Otherside), Blood Magic, Ars Elemental,
+ * Aether (Deep Aether / Redux), Eternal Starlight, Blood Magic, Ars Elemental,
  * Hexerei, and modded biomes into cohesive Frontier Guild Tiers with biome-specific atmospheric
  * palettes, region tags, and audio cue profiles for Valheim-style Biome Banners.
  */
@@ -85,7 +85,7 @@ public final class BiomeTierResolver {
             if ("minecraft:the_end".equals(dim) || "bloodmagic:dungeon".equals(dim)) {
                 return FrontierTier.TIER_4;
             }
-            if ("minecraft:the_nether".equals(dim) || "deeperdarker:otherside".equals(dim)) {
+            if ("minecraft:the_nether".equals(dim)) {
                 return FrontierTier.TIER_3;
             }
             if (dim.contains("aether")) {
@@ -103,7 +103,7 @@ public final class BiomeTierResolver {
         if ("nullscape".equals(ns) || "bloodmagic".equals(ns)) {
             return FrontierTier.TIER_4;
         }
-        if ("incendium".equals(ns) || "deeperdarker".equals(ns)) {
+        if ("incendium".equals(ns)) {
             return FrontierTier.TIER_3;
         }
         if ("aether".equals(ns) || "deep_aether".equals(ns) || "aether_redux".equals(ns)) {
@@ -171,21 +171,7 @@ public final class BiomeTierResolver {
             return new BiomePresentation(tier, name, "The Aether", "Celestial Skyrealm", 0x6FD8FF, 0xD6F0FF, 0xEFF9FF, SoundProfile.CELESTIAL_AETHER);
         }
 
-        // 2. DEEPER AND DARKER — THE OTHERSIDE (Tier III — Sculk Dimension)
-        if ("deeperdarker:otherside".equals(dim) || "deeperdarker".equals(ns)) {
-            if (path.contains("echoing_forest")) {
-                return new BiomePresentation(tier, name, "The Otherside", "Echoing Sculk Canopy", 0x168A9E, 0x64F0FF, 0xDFFBFF, SoundProfile.ABYSSAL_VOID);
-            }
-            if (path.contains("blooming_caverns")) {
-                return new BiomePresentation(tier, name, "The Otherside", "Bioluminescent Sculk", 0x3E7CC9, 0x8FE3FF, 0xEBF8FF, SoundProfile.CRYSTAL_VOID);
-            }
-            if (path.contains("overcast_columns")) {
-                return new BiomePresentation(tier, name, "The Otherside", "Gloomslate Spires", 0x3D6A80, 0xA3DCE8, 0xE6F5FA, SoundProfile.ABYSSAL_VOID);
-            }
-            return new BiomePresentation(tier, name, "The Otherside", "Ancient Sculk Depths", 0x1D96A6, 0x75EEFA, 0xDCFDFF, SoundProfile.ABYSSAL_VOID);
-        }
-
-        // 3. BLOOD MAGIC — ENDLESS DEMON REALM (Tier IV)
+        // 2. BLOOD MAGIC — ENDLESS DEMON REALM (Tier IV)
         if ("bloodmagic:dungeon".equals(dim) || "bloodmagic".equals(ns)) {
             return new BiomePresentation(tier, name, "Demon Realm", "Endless Demon Dungeon", 0xB81D3A, 0xFF7A8A, 0xFFE8EC, SoundProfile.SOUL_NETHER);
         }
@@ -327,7 +313,6 @@ public final class BiomeTierResolver {
             String dim = dimensionId.toString().toLowerCase(Locale.ROOT);
             if ("minecraft:the_nether".equals(dim)) return "The Nether";
             if ("minecraft:the_end".equals(dim)) return "The End";
-            if ("deeperdarker:otherside".equals(dim)) return "The Otherside";
             if ("bloodmagic:dungeon".equals(dim)) return "Demon Realm";
             if (dim.contains("aether")) return "The Aether";
         }
@@ -335,7 +320,6 @@ public final class BiomeTierResolver {
             String ns = biomeId.getNamespace().toLowerCase(Locale.ROOT);
             return switch (ns) {
                 case "minecraft", "biomeswevegone" -> "Overworld";
-                case "deeperdarker" -> "The Otherside";
                 case "bloodmagic" -> "Demon Realm";
                 case "ars_elemental" -> "Arcane Wilds";
                 case "hexerei" -> "Witchwood";

@@ -1335,7 +1335,7 @@
 			description: [
 				"Unlocks after defeating the Aether Sun Spirit (Tier 3).",
 				"",
-				"Covers Netherite, Elementium, Malum, Occultism, Forbidden \\& Arcanus, Blood Magic Living Armor, Resonarium, Ignitium, Battlemage, Terramity Tier 3, and Skarrier Tier 3."
+				"Covers Netherite, Elementium, Malum, Occultism, Forbidden \\& Arcanus, Blood Magic Living Armor, Ignitium, Battlemage, Terramity Tier 3, and Skarrier Tier 3."
 			]
 			tasks: [
 				{
@@ -1358,7 +1358,7 @@
 			description: [
 				"Pieces: Netherite Helmet, Chestplate, Leggings, and Boots.",
 				"",
-				"Fireproof, knockback-resistant foundation for Nether and Deeper \\& Darker upgrades."
+				"Fireproof, knockback-resistant foundation for Nether and endgame armor upgrades."
 			]
 			tasks: [
 				{
@@ -1524,29 +1524,6 @@
 			tasks: [
 				{
 					id: "6EE94AED6CF7DAAB"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "159EE5B0544F7AEA"
-			title: "Deeper \\& Darker: Resonarium"
-			subtitle: "Tier 3 · Otherside 4-Piece Set"
-			x: 12.8d
-			y: 7.5d
-			shape: "rsquare"
-			optional: true
-			icon: "deeperdarker:resonarium_chestplate"
-			description: [
-				"Pieces: Resonarium Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Forged in The Otherside as your stepping stone toward Tier 4 Warden Armor."
-			]
-			tasks: [
-				{
-					id: "3D0263B1CC9F2399"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1842,7 +1819,7 @@
 			description: [
 				"Unlocks after conquering a Tier 3 Nether Lord and Tier 3 Branch Mastery (Tier 4).",
 				"",
-				"Covers MekaSuit, Mekanism Tools, Terrasteel, Malignant Stronghold, Tyr, Warden, Cursium, Netherite Mage, Etherium, Terramity Void/Endgame sets, and Tyrant Armor."
+				"Covers MekaSuit, Mekanism Tools, Terrasteel, Malignant Stronghold, Tyr, Cursium, Netherite Mage, Etherium, Terramity Void/Endgame sets, and Tyrant Armor."
 			]
 			tasks: [
 				{
@@ -2031,29 +2008,6 @@
 			tasks: [
 				{
 					id: "5D66BA0251E3C997"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "28CB0154FB6BE471"
-			title: "Deeper \\& Darker: Warden \\& Soul Elytra"
-			subtitle: "Tier 4 · Sculk Apex Set"
-			x: 12.8d
-			y: 10.0d
-			shape: "rsquare"
-			optional: true
-			icon: "deeperdarker:warden_chestplate"
-			description: [
-				"Pieces: Warden Helmet, Chestplate, Leggings, Boots, plus boostable Soul Elytra.",
-				"",
-				"Smithed from Netherite and Warden Carapace — grants Darkness immunity and strong combat stats."
-			]
-			tasks: [
-				{
-					id: "1055DD7921591557"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}

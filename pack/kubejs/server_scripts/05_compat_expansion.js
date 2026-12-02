@@ -1,6 +1,6 @@
 // priority: 640
 // Expansion Integration: Blood Magic, Ars Elemental, Hexerei, End's Delight, Deep Aether,
-// The Aether: Redux, Deeper and Darker, Supplementaries, Chipped & Explorer's Compass.
+// The Aether: Redux, Supplementaries, Chipped & Explorer's Compass.
 
 ServerEvents.tags('block', function (event) {
   // Prevent Blood Magic Teleposers & Mekanism Cardboard Boxes from relocating spawners,

@@ -169,11 +169,6 @@
     { "id": "forbidden_arcanus:tyr_chestplate", "required": false },
     { "id": "forbidden_arcanus:tyr_leggings", "required": false },
     { "id": "forbidden_arcanus:tyr_boots", "required": false },
-    { "id": "deeperdarker:warden_helmet", "required": false },
-    { "id": "deeperdarker:warden_chestplate", "required": false },
-    { "id": "deeperdarker:warden_leggings", "required": false },
-    { "id": "deeperdarker:warden_boots", "required": false },
-    { "id": "deeperdarker:soul_elytra", "required": false },
     { "id": "irons_spellbooks:netherite_mage_helmet", "required": false },
     { "id": "irons_spellbooks:netherite_mage_chestplate", "required": false },
     { "id": "irons_spellbooks:netherite_mage_leggings", "required": false },
@@ -207,8 +202,6 @@
     { "id": "mekanism:electric_bow", "required": false },
     { "id": "botania:terra_sword", "required": false },
     { "id": "botania:terra_axe", "required": false },
-    { "id": "deeperdarker:warden_sword", "required": false },
-    { "id": "deeperdarker:warden_axe", "required": false },
     { "id": "ends_delight:end_stone_knife", "required": false },
     { "id": "ends_delight:purpur_knife", "required": false },
     { "id": "ends_delight:dragon_tooth_knife", "required": false },
@@ -240,7 +233,6 @@
     { "id": "terramity:reverium_axe", "required": false },
     { "id": "terramity:exodium_sword", "required": false },
     { "id": "terramity:exodium_waraxe", "required": false },
-    { "id": "terramity:excalibur", "required": false },
     { "id": "terramity:murasama", "required": false },
     { "id": "terramity:guiding_moonlight", "required": false },
     { "id": "terramity:devastation", "required": false },
@@ -262,9 +254,6 @@
     { "id": "bloodmagic:hellforgedparts", "required": false },
     { "id": "ends_delight:end_stove", "required": false },
     { "id": "ends_delight:dragon_egg_shell_knife", "required": false },
-    { "id": "deeperdarker:warden_pickaxe", "required": false },
-    { "id": "deeperdarker:warden_shovel", "required": false },
-    { "id": "deeperdarker:warden_hoe", "required": false },
-    { "id": "deeperdarker:warden_upgrade_smithing_template", "required": false }
+    { "id": "orbital_railgun:orbital_railgun", "required": false }
   ]
 }

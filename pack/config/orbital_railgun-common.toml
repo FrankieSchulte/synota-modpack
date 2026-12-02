@@ -1,0 +1,40 @@
+# ScrubNub Synota's Suite — Orbital Railgun Reforged Common Config
+# FTB Chunks claims respected by default; balanced Tier 4 superweapon cooldown & performance cap.
+
+[orbitalStrike]
+	#Maximum selection range of the orbital railgun
+	range = 256.0
+	#Maximum block hardness the orbital strike can destroy(set to -1 to destroy all blocks)
+	maxBreakHardness = 50.0
+	#Cooldown of the Railgun in ticks (2400 = 2 minutes)
+	cooldown = 2400
+	#Damage of the Orbital Strike
+	strikeDamage = 80
+	#Blocks that won't be destroyed by the orbital strike.
+	blacklistedBlocks = ["minecraft:bedrock", "minecraft:end_portal_frame", "minecraft:end_portal", "minecraft:barrier"]
+	#Whether entities are pulled towards the strike before detonation.
+	suckEntities = true
+	#Diameter in blocks used for destruction/physics (server-authoritative).
+	destructionDiameter = 16.0
+	#Max blocks removed per server tick for an active strike (performance safety).
+	blocksPerTick = 2000
+	#Strike removes blocks from world max build height down to this Y (clamped to world min).
+	minDestroyY = -64
+	#If true, destroyed blocks drop items (heavier). If false, they are vaporized.
+	dropBlocks = false
+	#Toggle Debug mode
+	debugMode = false
+
+[protection]
+	#If true, the railgun respects FTB Chunks claims and cancels actions in protected areas.
+	respectClaims = true
+	#Respect Open Parties & Claims protection (if the mod is installed).
+	respectOPACClaims = true
+	#If true, the railgun can damage entities inside claims only if the shooter has permission.
+	allowEntityDamageInClaims = false
+	#If true, the railgun can break blocks inside claims only if the shooter has permission.
+	allowBlockBreakInClaims = false
+	#If true, the railgun explosions are allowed inside claims only if the shooter has permission.
+	allowExplosionsInClaims = false
+	#If true, operators (permission level >= 2) bypass claim checks.
+	opsBypassClaims = true

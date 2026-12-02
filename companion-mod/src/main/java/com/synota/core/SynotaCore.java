@@ -4,11 +4,15 @@ import com.mojang.logging.LogUtils;
 import com.synota.core.client.AtmosphericsShaderCompatHandler;
 import com.synota.core.client.ClientModListDisplayTestFix;
 import com.synota.core.client.EmbeddiumSynotaTab;
+import com.synota.core.client.EternalStarlightRenderLayerFix;
+import com.synota.core.client.OrbitalRailgunOculusCompat;
 import com.synota.core.client.PlayerReviveClientFixes;
 import com.synota.core.client.Retro64CameraFix;
 import com.synota.core.client.Retro64HeadlessCrashFix;
 import com.synota.core.client.SereneSeasonsDhSyncHandler;
 import com.synota.core.client.SynotaSettingsMigration;
+import com.synota.core.client.WeaponTooltipHandler;
+import com.synota.core.combat.GearBalanceHandler;
 import com.synota.core.command.SynotaCommands;
 import com.synota.core.compat.BeeAiUnstuckHandler;
 import com.synota.core.compat.EpicFightModeEnforcer;
@@ -70,17 +74,23 @@ public final class SynotaCore {
         MinecraftForge.EVENT_BUS.register(new BeeAiUnstuckHandler());
         MinecraftForge.EVENT_BUS.register(new SynotaLeakFixes());
         MinecraftForge.EVENT_BUS.register(new FloatingSnowCleanupHandler());
+        MinecraftForge.EVENT_BUS.register(new GearBalanceHandler());
         MinecraftForge.EVENT_BUS.addListener(this::onRegisterCommands);
 
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
             SynotaSettingsMigration.runEarlyFileMigrations();
+            OrbitalRailgunOculusCompat orbitalCompat = new OrbitalRailgunOculusCompat();
+            modBus.addListener(orbitalCompat::onRegisterReloadListeners);
+            MinecraftForge.EVENT_BUS.register(orbitalCompat);
             MinecraftForge.EVENT_BUS.register(new SereneSeasonsDhSyncHandler());
             MinecraftForge.EVENT_BUS.register(new AtmosphericsShaderCompatHandler());
             MinecraftForge.EVENT_BUS.register(new PlayerReviveClientFixes());
             MinecraftForge.EVENT_BUS.register(new Retro64CameraFix());
+            MinecraftForge.EVENT_BUS.register(new WeaponTooltipHandler());
             modBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(() -> {
                 ClientModListDisplayTestFix.apply();
                 Retro64HeadlessCrashFix.apply();
+                EternalStarlightRenderLayerFix.apply();
                 EmbeddiumSynotaTab.register();
             }));
         });

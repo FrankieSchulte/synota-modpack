@@ -126,8 +126,6 @@ public final class CoopBossLootHandler {
             Map.entry("minecraft:wither", 3),
             Map.entry("minecraft:warden", 3),
             Map.entry("bosses_of_mass_destruction:gauntlet", 3),
-            Map.entry("deeperdarker:shriek_worm", 3),
-            Map.entry("deeperdarker:stalker", 3),
             Map.entry("cataclysm:netherite_monstrosity", 3),
             Map.entry("cataclysm:ignis", 3),
             Map.entry("terramity:hellrok", 3),

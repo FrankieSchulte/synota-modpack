@@ -133,7 +133,6 @@
     { "id": "terramity:flintlock_pistol", "required": false },
     { "id": "terramity:blunderbuss", "required": false },
     { "id": "terramity:flare_gun", "required": false },
-    { "id": "terramity:hero_sword", "required": false },
     { "id": "terramity:embedded_sword", "required": false },
     { "id": "cataclysm:chitin_claw", "required": false },
     { "id": "cataclysm:athame", "required": false },

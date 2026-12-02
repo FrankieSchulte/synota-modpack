@@ -55,7 +55,7 @@
 - **Iron's Spells 'n Spellbooks:** `irons_spellbooks:graybeard_staff`, `irons_spellbooks:artificer_cane`, `irons_spellbooks:blood_staff`, `irons_spellbooks:amethyst_rapier`, `irons_spellbooks:autoloader_crossbow`
 - **Mowzie's Mobs:** `mowziesmobs:wrought_axe`, `mowziesmobs:ice_crystal`, `mowziesmobs:naga_fang_dagger`, `mowziesmobs:sculptor_staff`, `mowziesmobs:earthrend_gauntlet`
 - **Forbidden & Arcanus:** `forbidden_arcanus:iron_blacksmith_gavel`, `forbidden_arcanus:golden_blacksmith_gavel`, `forbidden_arcanus:mystical_dagger`
-- **Terramity (Early Firearms & Swords):** `terramity:basic_pistol`, `terramity:flintlock_pistol`, `terramity:blunderbuss`, `terramity:flare_gun`, `terramity:hero_sword`, `terramity:embedded_sword`
+- **Terramity (Early Firearms & Swords):** `terramity:basic_pistol`, `terramity:flintlock_pistol`, `terramity:blunderbuss`, `terramity:flare_gun`, `terramity:embedded_sword`
 - **Cataclysm (Early Craft):** `cataclysm:chitin_claw`, `cataclysm:athame`
 
 ---
@@ -91,13 +91,13 @@
 - **Forbidden & Arcanus:** `forbidden_arcanus:diamond_blacksmith_gavel`
 - **Tinkers' Construct:** `tconstruct:ichor_staff`
 - **Cataclysm:** `cataclysm:black_steel_{sword,axe}`, `cataclysm:coral_spear`, `cataclysm:coral_bardiche`, `cataclysm:khopesh`
-- **Terramity (Tier 2 Alloys, Gems & Early-Mid Firearms):** `terramity:dimlite_{sword,axe}`, `terramity:virentium_{sword,axe}`, `terramity:cosmilite_{sword,axe}`, `terramity:sapphire_{sword,axe}`, `terramity:topaz_{sword,axe}`, `terramity:gobs_claymore`, `terramity:icebrand`, `terramity:crescent_moonblade`, `terramity:diamond_gauntlet`, `terramity:experience_sapping_gauntlet`, `terramity:famine_gauntlet`, `terramity:gravity_gauntlet`, `terramity:basic_rifle`, `terramity:plague_pistol`, `terramity:pump_action_shotgun`, `terramity:sawed_off_shotgun`, `terramity:handcannon`, `terramity:lightning_staff`
+- **Terramity (Tier 2 Alloys, Gems & Early-Mid Firearms):** `terramity:dimlite_{sword,axe}`, `terramity:virentium_{sword,axe}`, `terramity:cosmilite_{sword,axe}`, `terramity:sapphire_{sword,axe}`, `terramity:topaz_{sword,axe}`, `terramity:gobs_claymore`, `terramity:excalibur`, `terramity:icebrand`, `terramity:crescent_moonblade`, `terramity:diamond_gauntlet`, `terramity:experience_sapping_gauntlet`, `terramity:famine_gauntlet`, `terramity:gravity_gauntlet`, `terramity:basic_rifle`, `terramity:plague_pistol`, `terramity:pump_action_shotgun`, `terramity:sawed_off_shotgun`, `terramity:handcannon`, `terramity:lightning_staff`
 - **Skarrier Mobs:** `skarrier_mobs:resisteel_{sword,axe}`, `skarrier_mobs:blitzblade`, `skarrier_mobs:serraxe`
 
 ---
 
 ## Tier 3 — Scorched Depths (`tier_3_scorched_depths`)
-*Unlocks The Nether (Incendium), Netherite, Botania Elementium, Malum, Occultism, Forbidden & Arcanus Draco/Mortem, Blood Magic Living Armor & Sentient Weapons, Deeper & Darker Resonarium, Ender IO Dark Steel, Terramity Hellspec/Conductite/Ruby/Iridium, Skarrier Deep Alloy/Invulnerite, and Nether Cataclysm Boss gear.*
+*Unlocks The Nether (Incendium), Netherite, Botania Elementium, Malum, Occultism, Forbidden & Arcanus Draco/Mortem, Blood Magic Living Armor & Sentient Weapons, Ender IO Dark Steel, Terramity Hellspec/Conductite/Ruby/Iridium, Skarrier Deep Alloy/Invulnerite, and Nether Cataclysm Boss gear.*
 
 ### Tier 3 Armor Sets
 - **Vanilla:** `minecraft:netherite_{helmet,chestplate,leggings,boots}`
@@ -106,7 +106,6 @@
 - **Occultism:** `occultism:otherworld_goggles`
 - **Forbidden & Arcanus:** `forbidden_arcanus:mortem_{helmet,chestplate,leggings,boots}`, `forbidden_arcanus:draco_arcanus_{helmet,chestplate,leggings,boots}`
 - **Blood Magic:** `bloodmagic:livinghelmet`, `bloodmagic:livingplate`, `bloodmagic:livingleggings`, `bloodmagic:livingboots`
-- **Deeper and Darker:** `deeperdarker:resonarium_{helmet,chestplate,leggings,boots}`
 - **Cataclysm (Tier 3 Nether Bosses & Elites):** `cataclysm:bone_reptile_{helmet,chestplate}`, `cataclysm:ignitium_{helmet,chestplate,leggings,boots}`, `cataclysm:ignitium_elytra_chestplate`, `cataclysm:bloom_stone_pauldrons`, `cataclysm:sturdy_boots`
 - **Iron's Spells 'n Spellbooks:** `irons_spellbooks:infernal_sorcerer_chestplate`
 - **Ars Nouveau:** `ars_nouveau:battlemage_{hood,robes,leggings,boots}`
@@ -125,27 +124,25 @@
 - **Occultism:** `occultism:butcher_knife`
 - **Forbidden & Arcanus:** `forbidden_arcanus:netherite_blacksmith_gavel`, `forbidden_arcanus:reinforced_deorum_{sword,axe,blacksmith_gavel}`, `forbidden_arcanus:draco_arcanus_{sword,axe,staff,scepter}`
 - **Blood Magic:** `bloodmagic:soulsword`, `bloodmagic:soulaxe`, `bloodmagic:soulscythe`, `bloodmagic:soulpickaxe`, `bloodmagic:soulshovel`, `bloodmagic:throwing_dagger`, `bloodmagic:throwing_dagger_syringe`
-- **Deeper and Darker:** `deeperdarker:resonarium_{sword,axe}`, `deeperdarker:sonorous_staff`
 - **Ender IO:** `enderio:dark_steel_sword`
 - **Tinkers' Construct:** `tconstruct:scorched_fluid_cannon`
 - **Iron's Spells 'n Spellbooks:** `irons_spellbooks:pyrium_staff`, `irons_spellbooks:spellbreaker`
 - **Cataclysm (Tier 3 Nether Bosses):** `cataclysm:the_incinerator`, `cataclysm:bulwark_of_the_flame`, `cataclysm:infernal_forge`, `cataclysm:brontes`, `cataclysm:cursed_bow`, `cataclysm:ancient_spear`, `cataclysm:wrath_of_the_desert`
 - **Bosses of Mass Destruction:** `bosses_of_mass_destruction:earthdive_spear`
 - **Enigmatic Legacy:** `enigmaticlegacy:forbidden_axe`, `enigmaticlegacy:eldritch_pan`
-- **Terramity (Tier 3 Nether, Heavy Firearms & Boss Blades):** `terramity:ruby_{sword,axe}`, `terramity:iridium_{sword,axe}`, `terramity:hellspec_{sword,axe}`, `terramity:conductite_{sword,axe}`, `terramity:conductite_laser_rifle`, `terramity:duskrok_greatsword`, `terramity:hellrok_gigaton_hammer`, `terramity:hellrok_gauntlet`, `terramity:lava_gauntlet`, `terramity:stratus_storm_ruler`, `terramity:perish_staff`, `terramity:advanced_pistol`, `terramity:suppressed_advanced_pistol`, `terramity:advanced_automatic_rifle`, `terramity:advanced_burst_rifle`, `terramity:elite_rifle`, `terramity:anti_material_rifle`, `terramity:rocket_launcher`, `terramity:railgun`, `terramity:meteor_cannon`, `terramity:moondrill_cannon`
+- **Terramity (Tier 3 Nether, Heavy Firearms & Boss Blades):** `terramity:ruby_{sword,axe}`, `terramity:iridium_{sword,axe}`, `terramity:hellspec_{sword,axe}`, `terramity:conductite_{sword,axe}`, `terramity:hero_sword`, `terramity:conductite_laser_rifle`, `terramity:duskrok_greatsword`, `terramity:hellrok_gigaton_hammer`, `terramity:hellrok_gauntlet`, `terramity:lava_gauntlet`, `terramity:stratus_storm_ruler`, `terramity:perish_staff`, `terramity:advanced_pistol`, `terramity:suppressed_advanced_pistol`, `terramity:advanced_automatic_rifle`, `terramity:advanced_burst_rifle`, `terramity:elite_rifle`, `terramity:anti_material_rifle`, `terramity:rocket_launcher`, `terramity:railgun`, `terramity:meteor_cannon`, `terramity:moondrill_cannon`
 - **Skarrier Mobs:** `skarrier_mobs:decayerite_{sword,axe}`, `skarrier_mobs:deep_alloy_{sword,axe}`, `skarrier_mobs:invulnerite_{sword,axe}`, `skarrier_mobs:behemoth_blade`, `skarrier_mobs:voracious_blade`
 
 ---
 
 ## Tier 4 — Void & Mastery (`tier_4_void_mastery`)
-*Unlocks The End (Nullscape), Mekanism & MekaSuit, Botania Terrasteel, Malum Malignant Stronghold, F&A Tyr, Deeper & Darker Warden, Cataclysm Tier 4 Guardians, Enigmatic Legacy Etherium, Terramity Void/Onyx/Nyxium/Reverium/Exodium, Skarrier Tyrant Armor, and Archmage Endgame Gear.*
+*Unlocks The End (Nullscape), Mekanism & MekaSuit, Botania Terrasteel, Malum Malignant Stronghold, F&A Tyr, Cataclysm Tier 4 Guardians, Enigmatic Legacy Etherium, Orbital Railgun Reforged, Terramity Void/Onyx/Nyxium/Reverium/Exodium, Skarrier Tyrant Armor, and Archmage Endgame Gear.*
 
 ### Tier 4 Armor Sets
 - **Mekanism & Mekanism Tools:** `mekanism:mekasuit_{helmet,bodyarmor,pants,boots}`, `mekanism:hazmat_{mask,pants,boots}`, `mekanism:scuba_mask`, `mekanism:hdpe_elytra`, `mekanismtools:osmium_{helmet,chestplate,leggings,boots}`, `mekanismtools:refined_glowstone_{helmet,chestplate,leggings,boots}`, `mekanismtools:refined_obsidian_{helmet,chestplate,leggings,boots}`
 - **Botania:** `botania:terrasteel_{helmet,chestplate,leggings,boots}`
 - **Malum:** `malum:malignant_stronghold_{helmet,chestplate,leggings,boots}`
 - **Forbidden & Arcanus:** `forbidden_arcanus:tyr_{helmet,chestplate,leggings,boots}`
-- **Deeper and Darker:** `deeperdarker:warden_{helmet,chestplate,leggings,boots}`, `deeperdarker:soul_elytra`
 - **Cataclysm (Tier 4 Guardians):** `cataclysm:cursium_{helmet,chestplate,leggings,boots}`
 - **Iron's Spells 'n Spellbooks:** `irons_spellbooks:netherite_mage_{helmet,chestplate,leggings,boots}`
 - **Enigmatic Legacy:** `enigmaticlegacy:etherium_{helmet,chestplate,leggings,boots}`, `enigmaticlegacy:enigmatic_elytra`
@@ -155,14 +152,14 @@
 ### Tier 4 Weapons
 - **Mekanism & Mekanism Tools:** `mekanism:meka_tool`, `mekanism:atomic_disassembler`, `mekanism:electric_bow`, `mekanismtools:osmium_{sword,axe,paxel}`, `mekanismtools:refined_glowstone_{sword,axe,paxel}`, `mekanismtools:refined_obsidian_{sword,axe,paxel}`
 - **Botania:** `botania:terra_{sword,axe}`
-- **Deeper and Darker:** `deeperdarker:warden_{sword,axe}`
+- **Orbital Railgun Reforged:** `orbital_railgun:orbital_railgun`
 - **End's Delight:** `ends_delight:end_stone_knife`, `ends_delight:purpur_knife`, `ends_delight:dragon_tooth_knife`
 - **Tinkers' Construct:** `tconstruct:end_fluid_cannon`, `tconstruct:ender_staff`
 - **Industrial Foregoing:** `industrialforegoing:infinity_hammer`, `industrialforegoing:infinity_launcher`, `industrialforegoing:infinity_trident`
 - **Cataclysm (Tier 4 Guardians):** `cataclysm:the_annihilator`, `cataclysm:the_immolator`, `cataclysm:void_forge`, `cataclysm:gauntlet_of_guard`, `cataclysm:gauntlet_of_bulwark`, `cataclysm:gauntlet_of_maelstrom`, `cataclysm:meat_shredder`, `cataclysm:laser_gatling`, `cataclysm:wither_assault_shoulder_weapon`, `cataclysm:void_assault_shoulder_weapon`, `cataclysm:tidal_claws`, `cataclysm:soul_render`, `cataclysm:ceraunus`, `cataclysm:astrape`
 - **Weapons of Miracles (Apex):** `wom:solar`, `wom:moonless`, `wom:antitheus`, `wom:ender_blaster`, `wom:torment` *(verify ID if registered)*
 - **Enigmatic Legacy:** `enigmaticlegacy:etherium_{sword,axe,scythe}`, `enigmaticlegacy:ender_slayer`, `enigmaticlegacy:astral_breaker`, `enigmaticlegacy:the_infinitum`
-- **Terramity (Tier 4 Void, Exodium & Endgame Signatures):** `terramity:onyx_{sword,axe}`, `terramity:void_{sword,axe}`, `terramity:nyxium_{greatsword,axe}`, `terramity:reverium_{sword,axe}`, `terramity:exodium_{sword,waraxe}`, `terramity:antimatter_rifle`, `terramity:excalibur`, `terramity:murasama`, `terramity:guiding_moonlight`, `terramity:devastation`, `terramity:unholy_lance`, `terramity:sword_of_the_imprisoned`, `terramity:axe_of_unholy_divinity`
+- **Terramity (Tier 4 Void, Exodium & Endgame Signatures):** `terramity:onyx_{sword,axe}`, `terramity:void_{sword,axe}`, `terramity:nyxium_{greatsword,axe}`, `terramity:reverium_{sword,axe}`, `terramity:exodium_{sword,waraxe}`, `terramity:antimatter_rifle`, `terramity:murasama`, `terramity:guiding_moonlight`, `terramity:devastation`, `terramity:unholy_lance`, `terramity:sword_of_the_imprisoned`, `terramity:axe_of_unholy_divinity`
 - **Skarrier Mobs:** `skarrier_mobs:wretched_claymore`, `skarrier_mobs:ban_sword`
 
 ---

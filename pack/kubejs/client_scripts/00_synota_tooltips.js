@@ -294,18 +294,6 @@ ItemEvents.tooltip(function (event) {
 
   addNote(
     [
-      'deeperdarker:heart_of_the_deep',
-      'deeperdarker:warden_carapace',
-      'deeperdarker:resonarium',
-      'deeperdarker:soul_elytra',
-      'deeperdarker:sculk_transmitter',
-    ],
-    function (t) { return Text.darkAqua(t) },
-    '◆ Tier 3–4 Dimension: The Otherside (Deeper and Darker — Ancient City Portal)'
-  )
-
-  addNote(
-    [
       'ends_delight:end_stove',
       'ends_delight:dragon_meat_stew',
       'ends_delight:grilled_shulker',

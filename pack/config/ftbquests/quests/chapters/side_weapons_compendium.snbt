@@ -562,9 +562,9 @@
 			y: 2.5d
 			shape: "rsquare"
 			optional: true
-			icon: "terramity:hero_sword"
+			icon: "terramity:embedded_sword"
 			description: [
-				"Includes: Terramity Hero Sword and Embedded Sword, plus Cataclysm Chitin Claw and Athame."
+				"Includes: Terramity Embedded Sword, plus Cataclysm Chitin Claw and Athame."
 			]
 			tasks: [
 				{
@@ -1043,6 +1043,29 @@
 			rewards: []
 		}
 		{
+			id: "0AA85DDC27FB6D71"
+			title: "Terramity: Excalibur"
+			subtitle: "Tier 2 · Sword Shrine Relic Blade"
+			x: 33.6d
+			y: 5.0d
+			shape: "rsquare"
+			optional: true
+			icon: "terramity:excalibur"
+			description: [
+				"Includes: Excalibur.",
+				"",
+				"Iconic radiant blade pulled from Overworld Sword Shrines once you reach 13 hearts."
+			]
+			tasks: [
+				{
+					id: "1F69D0D12285939B"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
 			id: "3CF7207CD5F18BCA"
 			title: "Tier 3: Scorched Depths Weapons"
 			subtitle: "Tier 3 Overview · Hover any icon to check JEI"
@@ -1258,20 +1281,20 @@
 			rewards: []
 		}
 		{
-			id: "6797AD82A07BA387"
-			title: "Deeper \\& Darker: Resonarium \\& Sonorous"
-			subtitle: "Tier 3 · Otherside Arsenal"
+			id: "6797AD82A07BA388"
+			title: "Terramity: Hero Sword"
+			subtitle: "Tier 3 · High-DPS Legendary Blade"
 			x: 14.4d
 			y: 7.5d
 			shape: "rsquare"
 			optional: true
-			icon: "deeperdarker:sonorous_staff"
+			icon: "terramity:hero_sword"
 			description: [
-				"Includes: Resonarium Sword/Axe and the sonic-blast Sonorous Staff."
+				"Includes: Hero Sword — fast, hard-hitting Terramity Tier 3 blade."
 			]
 			tasks: [
 				{
-					id: "64A95DC7840033B7"
+					id: "64A95DC7840033B8"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1541,11 +1564,11 @@
 			shape: "diamond"
 			size: 1.45d
 			optional: true
-			icon: "terramity:excalibur"
+			icon: "terramity:murasama"
 			description: [
 				"Unlocks after conquering a Tier 3 Nether Lord and Tier 3 Branch Mastery (Tier 4).",
 				"",
-				"Covers Meka-Tool, Terra Blade, Warden Sword, Infinity Weapons, all 6 Cataclysm Guardians, Apex WoM, Etherium, Terramity Endgame Signatures, and Skarrier Apex blades."
+				"Covers Meka-Tool, Terra Blade, Orbital Railgun, Infinity Weapons, all 6 Cataclysm Guardians, Apex WoM, Etherium, Terramity Endgame Signatures, and Skarrier Apex blades."
 			]
 			tasks: [
 				{
@@ -1620,20 +1643,20 @@
 			rewards: []
 		}
 		{
-			id: "63D51B243661012F"
-			title: "Deeper \\& Darker: Warden Sword \\& Axe"
-			subtitle: "Tier 4 · Sculk Apex Melee"
+			id: "63D51B243661012E"
+			title: "Orbital Railgun Reforged"
+			subtitle: "Tier 4 · Orbital Strike Superweapon"
 			x: 4.8d
 			y: 10.0d
 			shape: "rsquare"
 			optional: true
-			icon: "deeperdarker:warden_sword"
+			icon: "orbital_railgun:orbital_railgun"
 			description: [
-				"Includes: Warden Sword and Warden Axe smithed from Netherite and Warden Carapace."
+				"Includes: Orbital Railgun — lock onto a target to call down a devastating orbital beam (respects FTB Chunks claims and supports Oculus shaders)."
 			]
 			tasks: [
 				{
-					id: "113468A6A476D969"
+					id: "113468A6A476D968"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1913,29 +1936,6 @@
 			tasks: [
 				{
 					id: "2966F69A8340D9BF"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "0AA85DDC27FB6D71"
-			title: "Terramity: Excalibur"
-			subtitle: "Tier 4 · Legendary Relic Blade"
-			x: 27.2d
-			y: 10.0d
-			shape: "rsquare"
-			optional: true
-			icon: "terramity:excalibur"
-			description: [
-				"Includes: Excalibur.",
-				"",
-				"Iconic radiant Terramity endgame greatsword."
-			]
-			tasks: [
-				{
-					id: "1F69D0D12285939B"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}

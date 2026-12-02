@@ -37,8 +37,7 @@ import java.util.Set;
  * Forbidden & Arcanus (Hephaestus Forge), Refined Storage (Controller FE/Disk Drive/Cables),
  * Ender IO (Capacitor/Soul), Mekanism (Infuser/Reactor/Turbine/SPS/Miner/Cardboard Box),
  * Blood Magic (Blood Altar tier/runes/LP), Hexerei (Mixing Cauldron heat/fluid),
- * Deeper & Darker (Otherside portal Sculk Veins & Heart of the Deep), Ars Nouveau,
- * and generic FE/fluid machines.
+ * Ars Nouveau, and generic FE/fluid machines.
  */
 public final class DiagnosticEngine {
     public static final TagKey<Item> TIER_1_LOCKED_ITEMS = ItemTags.create(ResourceLocation.fromNamespaceAndPath("synota", "tier_1_locked"));
@@ -222,11 +221,9 @@ public final class DiagnosticEngine {
             checkMekanismDiagnostics(level, targetPos, targetState, targetBlockId, targetBe, mainhand, offhand, findings);
             checkBloodMagicDiagnostics(level, targetPos, targetBlockId, targetBe, findings);
             checkHexereiDiagnostics(level, targetPos, targetBlockId, targetBe, findings);
-            checkDeeperDarkerDiagnostics(level, stages, targetPos, targetBlockId, mainhand, offhand, hotbarAndKeyItems, findings);
             checkGenericMachineDiagnostics(targetState, targetBlockId, targetBe, findings);
         } else {
             checkCardboardBoxHeldOnly(mainhand, offhand, findings);
-            checkDeeperDarkerHeldOnly(stages, mainhand, offhand, findings);
         }
 
         return List.copyOf(findings);
@@ -2173,143 +2170,6 @@ public final class DiagnosticEngine {
                 || id.contains("stove")
                 || id.contains("brazier")
                 || id.contains("magma");
-    }
-
-    // -------------------------------------------------------------------------
-    // Wave 4b — Deeper and Darker: The Otherside Portal & Heart of the Deep
-    // -------------------------------------------------------------------------
-    private static void checkDeeperDarkerDiagnostics(
-            ServerLevel level,
-            StageInspector.StageProfile stages,
-            BlockPos targetPos,
-            String targetBlockId,
-            ItemStack mainhand,
-            ItemStack offhand,
-            List<String> hotbarAndKeyItems,
-            List<DiagnosticFinding> out
-    ) {
-        boolean lookingAtPortal = targetBlockId.equals("deeperdarker:otherside_portal");
-        boolean lookingAtFrame = targetBlockId.equals("minecraft:reinforced_deepslate");
-        boolean holdingHeart = isHoldingItem(mainhand, offhand, "deeperdarker:heart_of_the_deep");
-
-        if (!lookingAtPortal && !lookingAtFrame) {
-            if (holdingHeart) {
-                checkDeeperDarkerHeldOnly(stages, mainhand, offhand, out);
-            }
-            return;
-        }
-
-        if (lookingAtPortal) {
-            out.add(new DiagnosticFinding(
-                    Severity.INFO,
-                    "deeperdarker_otherside",
-                    "This Otherside Portal (deeperdarker:otherside_portal) is active and leads to The Otherside dimension.",
-                    "Watch out for Stalkers, Shriek Worms, and Shattered elites inside — bring Resonarium/Tier 3+ combat gear and clear Sculk Jaw traps."
-            ));
-            if (stages.partyTier() < 3) {
-                out.add(new DiagnosticFinding(
-                        Severity.WARN,
-                        "deeperdarker_otherside",
-                        "Player is at Party Tier " + stages.partyTier() + ", while Deeper & Darker (The Otherside) is balanced for Tier 3-4+ progression.",
-                        "Gear up to at least Tier 3 (Scorched Depths) before pushing deep into The Otherside or Ancient Temples."
-                ));
-            }
-            return;
-        }
-
-        // Looking at minecraft:reinforced_deepslate (Ancient City Otherside Portal frame)
-        boolean portalActiveNearby = false;
-        int frameSculkVeins = 0;
-        for (int dx = -8; dx <= 8; dx++) {
-            for (int dy = -5; dy <= 5; dy++) {
-                for (int dz = -8; dz <= 8; dz++) {
-                    BlockPos p = targetPos.offset(dx, dy, dz);
-                    String id = blockIdOf(level.getBlockState(p));
-                    if (id.equals("deeperdarker:otherside_portal")) {
-                        portalActiveNearby = true;
-                    } else if (id.equals("minecraft:sculk_vein") && isAdjacentToBlock(level, p, "minecraft:reinforced_deepslate")) {
-                        frameSculkVeins++;
-                    }
-                }
-            }
-        }
-
-        boolean hasHeart = holdingHeart;
-        if (!hasHeart && hotbarAndKeyItems != null) {
-            for (String entry : hotbarAndKeyItems) {
-                if (entry.contains("deeperdarker:heart_of_the_deep")) {
-                    hasHeart = true;
-                    break;
-                }
-            }
-        }
-
-        if (portalActiveNearby) {
-            out.add(new DiagnosticFinding(
-                    Severity.INFO,
-                    "deeperdarker_otherside",
-                    "This Reinforced Deepslate frame already has an active Otherside Portal nearby!",
-                    ""
-            ));
-        } else {
-            if (frameSculkVeins > 0) {
-                out.add(new DiagnosticFinding(
-                        Severity.ERROR,
-                        "deeperdarker_otherside",
-                        "Found " + frameSculkVeins + " Sculk Vein block(s) still clinging to the Reinforced Deepslate portal frame!",
-                        "Clear EVERY single Sculk Vein off the inner edges of the Ancient City Reinforced Deepslate frame — even one leftover Sculk Vein prevents lighting the Otherside Portal."
-                ));
-            }
-            if (!hasHeart) {
-                out.add(new DiagnosticFinding(
-                        Severity.WARN,
-                        "deeperdarker_otherside",
-                        "No Heart of the Deep (deeperdarker:heart_of_the_deep) detected in your hands or inventory.",
-                        "Defeat a Warden to obtain a Heart of the Deep, remove all Sculk Veins from the Reinforced Deepslate frame, and right-click the inner frame with the Heart of the Deep."
-                ));
-            } else if (frameSculkVeins == 0) {
-                out.add(new DiagnosticFinding(
-                        Severity.INFO,
-                        "deeperdarker_otherside",
-                        "Reinforced Deepslate frame has 0 nearby Sculk Veins and you have a Heart of the Deep ready!",
-                        "Right-click the inner Reinforced Deepslate frame with your Heart of the Deep to ignite the Otherside Portal (make sure the whole inner rectangle is open air)."
-                ));
-            }
-        }
-
-        if (stages.partyTier() < 3) {
-            out.add(new DiagnosticFinding(
-                    Severity.WARN,
-                    "deeperdarker_otherside",
-                    "Player is at Party Tier " + stages.partyTier() + "; The Otherside is recommended for Party Tier 3-4+.",
-                    "You can scout Ancient Cities earlier, but bringing Tier 3+ gear (Netherite/Resonarium/Tier 3 magic) is strongly recommended before entering The Otherside."
-            ));
-        }
-    }
-
-    private static void checkDeeperDarkerHeldOnly(
-            StageInspector.StageProfile stages,
-            ItemStack mainhand,
-            ItemStack offhand,
-            List<DiagnosticFinding> out
-    ) {
-        if (!isHoldingItem(mainhand, offhand, "deeperdarker:heart_of_the_deep")) {
-            return;
-        }
-        out.add(new DiagnosticFinding(
-                Severity.INFO,
-                "deeperdarker_otherside",
-                "Player is holding a Heart of the Deep (used to open Deeper & Darker's Otherside Portal).",
-                "Find the large Reinforced Deepslate portal frame in the center of an Ancient City, break ALL Sculk Veins touching the inner frame, and right-click the frame with the Heart of the Deep."
-        ));
-        if (stages.partyTier() < 3) {
-            out.add(new DiagnosticFinding(
-                    Severity.WARN,
-                    "deeperdarker_otherside",
-                    "Party Tier is currently " + stages.partyTier() + "; The Otherside is balanced for Tier 3-4+ combat.",
-                    "Stock up on hearty meals and Tier 3+ gear before stepping through."
-            ));
-        }
     }
 
     private static boolean isAdjacentToBlock(ServerLevel level, BlockPos pos, String expectedId) {

@@ -1,0 +1,29 @@
+{
+  "targets": [
+    "swap",
+    "composite"
+  ],
+  "passes": [
+    {
+      "name": "synota_core:strike_oculus",
+      "intarget": "minecraft:main",
+      "outtarget": "swap",
+      "auxtargets": [
+        { "name": "DepthSampler", "id": "minecraft:main:depth" }
+      ]
+    },
+    {
+      "name": "synota_core:chromatic_abjuration_oculus",
+      "intarget": "swap",
+      "outtarget": "composite"
+    },
+    {
+      "name": "synota_core:gui_oculus",
+      "intarget": "composite",
+      "outtarget": "minecraft:main",
+      "auxtargets": [
+        { "name": "DepthSampler", "id": "minecraft:main:depth" }
+      ]
+    }
+  ]
+}

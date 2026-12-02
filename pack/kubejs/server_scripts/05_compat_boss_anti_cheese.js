@@ -61,12 +61,9 @@ ServerEvents.tags('entity_type', function (event) {
     'skarrier_mobs:colossadon',
     'skarrier_mobs:tunnel_gore',
 
-    // Expansion Bosses & Elite Encounters (Deep Aether & Deeper and Darker)
+    // Expansion Bosses & Elite Encounters (Deep Aether)
     'deep_aether:eots_controller',
     'deep_aether:eots_segment',
-    'deeperdarker:stalker',
-    'deeperdarker:shriek_worm',
-    'deeperdarker:shattered',
   ]
 
   var blacklistTags = [

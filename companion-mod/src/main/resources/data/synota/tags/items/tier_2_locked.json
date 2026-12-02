@@ -238,6 +238,7 @@
     { "id": "terramity:conjuror_leggings", "required": false },
     { "id": "terramity:conjuror_boots", "required": false },
     { "id": "terramity:gobs_gilded_hat_helmet", "required": false },
+    { "id": "terramity:excalibur", "required": false },
     { "id": "skarrier_mobs:semi_living_flesh_armor_helmet", "required": false },
     { "id": "skarrier_mobs:semi_living_flesh_armor_chestplate", "required": false },
     { "id": "skarrier_mobs:semi_living_flesh_armor_leggings", "required": false },

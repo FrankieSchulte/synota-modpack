@@ -3,41 +3,56 @@ package com.synota.core.client;
 import com.synota.core.SynotaCore;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModList;
+import net.minecraftforge.registries.ForgeRegistries;
 
 import java.lang.ref.WeakReference;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 
 /**
- * Dynamically synchronizes Distant Horizons 3.3.3 LOD grass and foliage colors with
- * Serene Seasons whenever the active SubSeason or TropicalSeason changes (including
- * initial multiplayer season sync and dimension changes).
- *
- * <p>How it works: Distant Horizons resolves LOD foliage/grass tints through Minecraft's
- * {@code BlockColors} / {@code BiomeColors} resolvers (which Serene Seasons hooks), but
- * caches the resulting RGB per {@code (BlockState, Biome)} pair inside
- * {@code AbstractDhTintGetter_forge.COLOR_BY_BLOCK_BIOME_PAIR} and bakes them into
- * in-memory GPU LOD render meshes. When the season changes, clearing only the tint cache
- * and DH's in-memory render cache ({@code clearRenderDataCache()}) re-tints every distant
- * forest smoothly from the local SQLite database with zero LOD data loss or server re-sync.
+ * Dynamically synchronizes Distant Horizons 3.3.3 LOD grass and foliage colors with:
+ * <ol>
+ *   <li>Serene Seasons whenever the active SubSeason or TropicalSeason changes (including
+ *       initial multiplayer season sync and dimension changes).</li>
+ *   <li>Strongly-colored custom biomes (such as {@code terralith:scarlet_mountains},
+ *       {@code biomeswevegone:crimson_tundra}, {@code eternal_starlight:scarlet_forest},
+ *       {@code ars_elemental:blazing_forest}, etc.) that declare explicit
+ *       {@code grassColorOverride} / {@code foliageColorOverride} values — pre-seeding DH's
+ *       {@code AbstractDhTintGetter_forge.setStaticColor} cache after biome sync so LODs render
+ *       in their true saturated red/purple/pink biome colors instead of defaulting to green.</li>
+ * </ol>
  *
  * <p>Uses pure reflection so {@code synota_core} has zero hard compile-time dependency
  * on either Serene Seasons or Distant Horizons.
  */
 public final class SereneSeasonsDhSyncHandler {
     private static final int CHECK_INTERVAL_TICKS = 5;
-    // Wait ~2s after entering a whitelisted level so multiplayer SyncSeasonCyclePacket and
-    // biome tags have settled before doing a single initial LOD tint refresh.
     private static final int INITIAL_JOIN_SYNC_DELAY_TICKS = 40;
 
+    private static final TagKey<Biome> SS_BLACKLISTED_BIOMES =
+            TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("sereneseasons", "blacklisted_biomes"));
+
     private boolean reflectionChecked = false;
-    private boolean reflectionReady = false;
+    private boolean dhReady = false;
+    private boolean ssReady = false;
     private int tickCounter = 0;
 
     private WeakReference<ClientLevel> lastLevelRef = new WeakReference<>(null);
@@ -55,6 +70,10 @@ public final class SereneSeasonsDhSyncHandler {
     private Method dhClearCachedTintsMethod;
     private Field dhDelayedRenderProxyField;
     private Field dhRenderProxyInstanceField;
+    private Method dhClientLevelGetWrapper;
+    private Method dhBlockStateFromMc;
+    private Method dhBiomeGetWrapper;
+    private Method dhTintSetStaticColor;
 
     @SubscribeEvent
     public void onClientTick(TickEvent.ClientTickEvent event) {
@@ -69,11 +88,11 @@ public final class SereneSeasonsDhSyncHandler {
             return;
         }
 
-        if (!ModList.get().isLoaded("sereneseasons") || !ModList.get().isLoaded("distanthorizons")) {
+        if (!ModList.get().isLoaded("distanthorizons")) {
             return;
         }
         ensureReflection();
-        if (!reflectionReady) return;
+        if (!dhReady) return;
 
         ClientLevel prevLevel = lastLevelRef.get();
         if (level != prevLevel) {
@@ -83,41 +102,34 @@ public final class SereneSeasonsDhSyncHandler {
             clearDhTintCache();
         }
 
-        if (!isDimensionWhitelisted(level)) {
-            joinSyncDelayTicks = -1;
-            return;
-        }
-
-        String currentSeasonKey = readCurrentSeasonKey(level);
-        if (currentSeasonKey == null) {
-            return;
-        }
-
-        if (lastSeasonKey == null) {
-            lastSeasonKey = currentSeasonKey;
-            return;
-        }
-
-        if (!currentSeasonKey.equals(lastSeasonKey)) {
-            String previous = lastSeasonKey;
-            lastSeasonKey = currentSeasonKey;
-            joinSyncDelayTicks = -1;
-            refreshDistantHorizonsColors();
-            SynotaCore.LOGGER.info(
-                    "[Synota] Season changed ({} -> {}) — cleared Distant Horizons tint cache and refreshed LOD foliage/grass colors.",
-                    previous, currentSeasonKey
-            );
-            return;
+        boolean seasonalDim = ssReady && isDimensionWhitelisted(level);
+        if (seasonalDim) {
+            String currentSeasonKey = readCurrentSeasonKey(level);
+            if (currentSeasonKey != null) {
+                if (lastSeasonKey == null) {
+                    lastSeasonKey = currentSeasonKey;
+                } else if (!currentSeasonKey.equals(lastSeasonKey)) {
+                    String previous = lastSeasonKey;
+                    lastSeasonKey = currentSeasonKey;
+                    joinSyncDelayTicks = -1;
+                    refreshDistantHorizonsColors(level);
+                    SynotaCore.LOGGER.info(
+                            "[Synota] Season changed ({} -> {}) — cleared Distant Horizons tint cache and refreshed LOD foliage/grass colors.",
+                            previous, currentSeasonKey
+                    );
+                    return;
+                }
+            }
         }
 
         if (joinSyncDelayTicks > 0) {
             joinSyncDelayTicks -= CHECK_INTERVAL_TICKS;
             if (joinSyncDelayTicks <= 0) {
                 joinSyncDelayTicks = -1;
-                refreshDistantHorizonsColors();
+                refreshDistantHorizonsColors(level);
                 SynotaCore.LOGGER.info(
-                        "[Synota] Synced Distant Horizons LOD colors for active season ({}).",
-                        currentSeasonKey
+                        "[Synota] Synced Distant Horizons LOD biome colors for dimension {} (season={}).",
+                        level.dimension().location(), lastSeasonKey != null ? lastSeasonKey : "none"
                 );
             }
         }
@@ -126,7 +138,7 @@ public final class SereneSeasonsDhSyncHandler {
     @SubscribeEvent
     public void onClientLogout(ClientPlayerNetworkEvent.LoggingOut event) {
         resetTracking();
-        if (reflectionReady) {
+        if (dhReady) {
             clearDhTintCache();
         }
     }
@@ -139,7 +151,7 @@ public final class SereneSeasonsDhSyncHandler {
 
     private boolean isDimensionWhitelisted(ClientLevel level) {
         if (ssModConfigSeasonsField == null || ssIsDimensionWhitelistedMethod == null) {
-            return true;
+            return level.dimension().equals(Level.OVERWORLD);
         }
         try {
             Object seasonsCfg = ssModConfigSeasonsField.get(null);
@@ -151,6 +163,7 @@ public final class SereneSeasonsDhSyncHandler {
     }
 
     private String readCurrentSeasonKey(ClientLevel level) {
+        if (!ssReady) return null;
         try {
             Object state = ssGetSeasonStateMethod.invoke(null, level);
             if (state == null) return null;
@@ -173,8 +186,9 @@ public final class SereneSeasonsDhSyncHandler {
         }
     }
 
-    private void refreshDistantHorizonsColors() {
+    private void refreshDistantHorizonsColors(ClientLevel level) {
         clearDhTintCache();
+        seedExplicitBiomeColorOverrides(level);
 
         Object renderProxy = null;
         try {
@@ -203,26 +217,91 @@ public final class SereneSeasonsDhSyncHandler {
         }
     }
 
+    /**
+     * Pre-seeds Distant Horizons' {@code AbstractDhTintGetter_forge.COLOR_BY_BLOCK_BIOME_PAIR}
+     * with exact {@code grassColorOverride} / {@code foliageColorOverride} tints for every biome
+     * that is not seasonally shifted (non-Overworld biomes + {@code sereneseasons:blacklisted_biomes}).
+     * Prevents crimson/scarlet/strongly-colored biomes from caching plains-green LOD colors.
+     */
+    private void seedExplicitBiomeColorOverrides(ClientLevel level) {
+        if (level == null || dhClientLevelGetWrapper == null || dhBlockStateFromMc == null
+                || dhBiomeGetWrapper == null || dhTintSetStaticColor == null) {
+            return;
+        }
+        try {
+            Object levelWrapper = dhClientLevelGetWrapper.invoke(null, level);
+            if (levelWrapper == null) return;
+
+            List<Object> grassWrappers = new ArrayList<>();
+            addBlockWrapper(grassWrappers, Blocks.GRASS_BLOCK.defaultBlockState(), levelWrapper);
+            Block bwgLushGrass = ForgeRegistries.BLOCKS.getValue(
+                    ResourceLocation.fromNamespaceAndPath("biomeswevegone", "lush_grass_block"));
+            if (bwgLushGrass != null && bwgLushGrass != Blocks.AIR) {
+                addBlockWrapper(grassWrappers, bwgLushGrass.defaultBlockState(), levelWrapper);
+            }
+
+            List<Object> leafWrappers = new ArrayList<>();
+            addBlockWrapper(leafWrappers, Blocks.OAK_LEAVES.defaultBlockState(), levelWrapper);
+            addBlockWrapper(leafWrappers, Blocks.JUNGLE_LEAVES.defaultBlockState(), levelWrapper);
+            addBlockWrapper(leafWrappers, Blocks.ACACIA_LEAVES.defaultBlockState(), levelWrapper);
+            addBlockWrapper(leafWrappers, Blocks.DARK_OAK_LEAVES.defaultBlockState(), levelWrapper);
+            addBlockWrapper(leafWrappers, Blocks.MANGROVE_LEAVES.defaultBlockState(), levelWrapper);
+
+            boolean seasonalDim = ssReady && isDimensionWhitelisted(level);
+            Registry<Biome> biomeRegistry = level.registryAccess().registryOrThrow(Registries.BIOME);
+            int seeded = 0;
+
+            for (Holder.Reference<Biome> holder : biomeRegistry.holders().toList()) {
+                // If this biome actively participates in Serene Seasons color shifting, let Serene Seasons drive it
+                if (seasonalDim && !holder.is(SS_BLACKLISTED_BIOMES)) {
+                    continue;
+                }
+                Biome biome = holder.value();
+                Optional<Integer> grassOverride = biome.getSpecialEffects().getGrassColorOverride();
+                Optional<Integer> foliageOverride = biome.getSpecialEffects().getFoliageColorOverride();
+                if (grassOverride.isEmpty() && foliageOverride.isEmpty()) {
+                    continue;
+                }
+
+                Object biomeWrapper = dhBiomeGetWrapper.invoke(null, holder, levelWrapper);
+                if (biomeWrapper == null) continue;
+
+                if (grassOverride.isPresent()) {
+                    int rgb = 0xFF000000 | (grassOverride.get() & 0xFFFFFF);
+                    for (Object gw : grassWrappers) {
+                        dhTintSetStaticColor.invoke(null, gw, biomeWrapper, rgb);
+                    }
+                    seeded++;
+                }
+                if (foliageOverride.isPresent()) {
+                    int rgb = 0xFF000000 | (foliageOverride.get() & 0xFFFFFF);
+                    for (Object lw : leafWrappers) {
+                        dhTintSetStaticColor.invoke(null, lw, biomeWrapper, rgb);
+                    }
+                }
+            }
+            if (seeded > 0) {
+                SynotaCore.LOGGER.info("[Synota] Pre-seeded {} strongly-colored biome grass/foliage overrides into Distant Horizons LOD tint cache.", seeded);
+            }
+        } catch (Throwable t) {
+            SynotaCore.LOGGER.debug("[Synota] DH explicit biome color pre-seed skipped: {}", t.toString());
+        }
+    }
+
+    private void addBlockWrapper(List<Object> list, BlockState state, Object levelWrapper) {
+        try {
+            Object w = dhBlockStateFromMc.invoke(null, state, levelWrapper);
+            if (w != null) list.add(w);
+        } catch (Throwable ignored) {
+        }
+    }
+
     private void ensureReflection() {
         if (reflectionChecked) return;
         reflectionChecked = true;
+
+        // 1. Distant Horizons handles
         try {
-            Class<?> seasonHelperCls = Class.forName("sereneseasons.api.season.SeasonHelper");
-            Class<?> seasonStateCls = Class.forName("sereneseasons.api.season.ISeasonState");
-            ssGetSeasonStateMethod = seasonHelperCls.getMethod("getSeasonState", Level.class);
-            ssGetSubSeasonMethod = seasonStateCls.getMethod("getSubSeason");
-            ssGetTropicalSeasonMethod = seasonStateCls.getMethod("getTropicalSeason");
-
-            try {
-                Class<?> modConfigCls = Class.forName("sereneseasons.init.ModConfig");
-                ssModConfigSeasonsField = modConfigCls.getField("seasons");
-                Class<?> seasonsCfgCls = Class.forName("sereneseasons.config.SeasonsConfig");
-                ssIsDimensionWhitelistedMethod = seasonsCfgCls.getMethod("isDimensionWhitelisted", ResourceKey.class);
-            } catch (Throwable ignored) {
-                ssModConfigSeasonsField = null;
-                ssIsDimensionWhitelistedMethod = null;
-            }
-
             try {
                 Class<?> colorCacheCls = Class.forName(
                         "com.seibel.distanthorizons.common.wrappers.block.ClientBlockStateColorCache_forge"
@@ -249,12 +328,61 @@ public final class SereneSeasonsDhSyncHandler {
                 dhRenderProxyInstanceField = null;
             }
 
-            reflectionReady = (dhDelayedRenderProxyField != null || dhRenderProxyInstanceField != null);
-            if (reflectionReady) {
-                SynotaCore.LOGGER.info("[Synota] Serene Seasons <-> Distant Horizons dynamic LOD tint sync enabled.");
+            try {
+                Class<?> clientLevelWrapCls = Class.forName(
+                        "com.seibel.distanthorizons.common.wrappers.world.ClientLevelWrapper_forge"
+                );
+                Class<?> iLevelWrapCls = Class.forName(
+                        "com.seibel.distanthorizons.core.wrapperInterfaces.world.ILevelWrapper"
+                );
+                Class<?> blockWrapCls = Class.forName(
+                        "com.seibel.distanthorizons.common.wrappers.block.BlockStateWrapper_forge"
+                );
+                Class<?> biomeWrapCls = Class.forName(
+                        "com.seibel.distanthorizons.common.wrappers.block.BiomeWrapper_forge"
+                );
+                Class<?> tintGetterCls = Class.forName(
+                        "com.seibel.distanthorizons.common.wrappers.block.AbstractDhTintGetter_forge"
+                );
+                dhClientLevelGetWrapper = clientLevelWrapCls.getMethod("getWrapper", ClientLevel.class);
+                dhBlockStateFromMc = blockWrapCls.getMethod("fromBlockState", BlockState.class, iLevelWrapCls);
+                dhBiomeGetWrapper = biomeWrapCls.getMethod("getBiomeWrapper", Holder.class, iLevelWrapCls);
+                dhTintSetStaticColor = tintGetterCls.getMethod("setStaticColor", blockWrapCls, biomeWrapCls, Integer.class);
+            } catch (Throwable t) {
+                SynotaCore.LOGGER.debug("[Synota] DH static biome tint override reflection unavailable: {}", t.toString());
             }
+
+            dhReady = (dhDelayedRenderProxyField != null || dhRenderProxyInstanceField != null);
         } catch (Throwable t) {
-            SynotaCore.LOGGER.warn("[Synota] Serene Seasons <-> DH sync reflection setup skipped: {}", t.toString());
+            SynotaCore.LOGGER.warn("[Synota] Distant Horizons sync reflection setup skipped: {}", t.toString());
+        }
+
+        // 2. Serene Seasons handles (optional)
+        if (ModList.get().isLoaded("sereneseasons")) {
+            try {
+                Class<?> seasonHelperCls = Class.forName("sereneseasons.api.season.SeasonHelper");
+                Class<?> seasonStateCls = Class.forName("sereneseasons.api.season.ISeasonState");
+                ssGetSeasonStateMethod = seasonHelperCls.getMethod("getSeasonState", Level.class);
+                ssGetSubSeasonMethod = seasonStateCls.getMethod("getSubSeason");
+                ssGetTropicalSeasonMethod = seasonStateCls.getMethod("getTropicalSeason");
+
+                try {
+                    Class<?> modConfigCls = Class.forName("sereneseasons.init.ModConfig");
+                    ssModConfigSeasonsField = modConfigCls.getField("seasons");
+                    Class<?> seasonsCfgCls = Class.forName("sereneseasons.config.SeasonsConfig");
+                    ssIsDimensionWhitelistedMethod = seasonsCfgCls.getMethod("isDimensionWhitelisted", ResourceKey.class);
+                } catch (Throwable ignored) {
+                    ssModConfigSeasonsField = null;
+                    ssIsDimensionWhitelistedMethod = null;
+                }
+                ssReady = true;
+            } catch (Throwable t) {
+                SynotaCore.LOGGER.warn("[Synota] Serene Seasons sync reflection setup skipped: {}", t.toString());
+            }
+        }
+
+        if (dhReady) {
+            SynotaCore.LOGGER.info("[Synota] Distant Horizons dynamic biome & seasonal LOD color sync enabled (sereneseasons={}).", ssReady);
         }
     }
 }

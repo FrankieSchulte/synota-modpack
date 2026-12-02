@@ -937,9 +937,9 @@ LootJS.modifiers(function (event) {
       LootEntry.of('irons_spellbooks:uncommon_ink', 1).withWeight(2),
     ])
 
-  // Tier 3 Dimension Chests (The Nether / Eternal Starlight / Otherside):
+  // Tier 3 Dimension Chests (The Nether / Eternal Starlight):
   // Copper (~50% for 18-40) + RARE Silver (~22% for 1-4; NO Gold!) + 2.0% Reroll Token + T3 ores
-  var tier3Dims = ['minecraft:the_nether', 'eternal_starlight:starlight', 'deeperdarker:otherside']
+  var tier3Dims = ['minecraft:the_nether', 'eternal_starlight:starlight']
   event
     .addLootTypeModifier(LootType.CHEST)
     .anyDimension(tier3Dims)
@@ -1166,16 +1166,6 @@ LootJS.modifiers(function (event) {
       ])
   })
 
-  // Wave 4b Otherside Elite (Deeper & Darker): 6-12 Silver Coins on player kill
-  // (Excluded from generic spawn-tier mob bonus below to prevent double-dropping)
-  event
-    .addEntityLootModifier('deeperdarker:shattered')
-    .killedByPlayer()
-    .randomChance(0.8)
-    .addWeightedLoot([1, 2], [
-      LootEntry.of('lightmanscurrency:coin_iron', 6).withWeight(1),
-    ])
-
   // Restore vanilla Sculk Catalyst on Warden (wiped out by skarrier_mobs' warden.json override!)
   // + award 80 Silver for conquering the Deep Dark's apex threat
   event
@@ -1206,8 +1196,6 @@ LootJS.modifiers(function (event) {
     { entity: 'irons_spellbooks:dead_king', coin: 'lightmanscurrency:coin_iron', count: 60 },
     // Tier 2-3 Wave 2 & Wave 4b Non-Overlapping Side Encounters
     { entity: 'deep_aether:eots_controller', coin: 'lightmanscurrency:coin_iron', count: 75 },
-    { entity: 'deeperdarker:shriek_worm', coin: 'lightmanscurrency:coin_iron', count: 45 },
-    { entity: 'deeperdarker:stalker', coin: 'lightmanscurrency:coin_gold', count: 2 },
     { entity: 'skarrier_mobs:slither_matriarch', coin: 'lightmanscurrency:coin_iron', count: 40 },
     { entity: 'skarrier_mobs:colossadon', coin: 'lightmanscurrency:coin_iron', count: 45 },
     { entity: 'skarrier_mobs:tunnel_gore', coin: 'lightmanscurrency:coin_iron', count: 50 },
@@ -1255,9 +1243,6 @@ var SYNOTA_CURATED_BOSS_EXCLUSIONS = [
   'aether:valkyrie_queen',
   'aether:sun_spirit',
   'deep_aether:eots_controller',
-  'deeperdarker:shattered',
-  'deeperdarker:shriek_worm',
-  'deeperdarker:stalker',
   'cataclysm:netherite_monstrosity',
   'cataclysm:ignis',
   'cataclysm:ender_guardian',

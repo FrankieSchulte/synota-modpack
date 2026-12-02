@@ -1234,44 +1234,6 @@
 			]
 		}
 		{
-			id: "759DA9A888CA5B7B"
-			title: "Deeper \\& Darker Endgame: Warden Gear \\& Soul Elytra"
-			subtitle: "Optional: Smith Warden Armor, Warden Sword, and Soul Elytra"
-			x: 2.4d
-			y: -2.0d
-			shape: "rsquare"
-			optional: true
-			icon: "deeperdarker:warden_chestplate"
-			dependencies: ["69F676D8F8B58D12"]
-			description: [
-				"Bring Netherite gear and Otherside materials together to forge Deeper \\& Darker's pinnacle Sculk equipment.",
-				"",
-				"1. Combine Netherite pieces with a Warden Upgrade Smithing Template and Reinforced Echo Shards at a Smithing Table to craft Warden Armor and the Warden Sword.",
-				"",
-				"2. Craft a Soul Elytra for self-propelled flight boosts without firework rockets (check Controls for Deeper \\& Darker's boost key)."
-			]
-			tasks: [
-				{
-					id: "0E81EA59A5ADF8A1"
-					type: "item"
-					item: "deeperdarker:warden_chestplate"
-				}
-			]
-			rewards: [
-				{
-					id: "41089F64BA96EEEE"
-					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 8
-				}
-				{
-					id: "339354E5BDA5B8B1"
-					type: "xp"
-					xp: 300
-				}
-			]
-		}
-		{
 			id: "1DB178947554564C"
 			title: "Nullscape End, Better End Island \\& End's Delight"
 			subtitle: "Optional: Explore End spires and cook Dragon feasts"

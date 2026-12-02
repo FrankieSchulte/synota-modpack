@@ -145,14 +145,14 @@
       },
       "unitWorth": 50000
     },
-    "t4_obj_hunt_shattered": {
+    "t4_obj_hunt_enderman": {
       "type": "entity",
-      "content": "deeperdarker:shattered",
+      "content": "minecraft:enderman",
       "amount": {
-        "min": 8,
-        "max": 16
+        "min": 15,
+        "max": 30
       },
-      "unitWorth": 45000
+      "unitWorth": 24000
     },
     "t4_obj_mek_osmium": {
       "type": "item",

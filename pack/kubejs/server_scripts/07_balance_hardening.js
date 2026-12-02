@@ -1,6 +1,6 @@
 // priority: 640
 // Wave 10 Full-Loop Balance & Anti-Exploit Hardening
-// 1. Gates Orbital Arsenal (added in Wave 9 with 0 gating) to Tier 4: Void & Mastery.
+// 1. Gates Orbital Railgun Reforged (replaces Orbital Arsenal) to Tier 4: Void & Mastery.
 // 2. Gates progression-breaking movement/food curios (Helium Flamingo, Elytra Booster, Space Dissector, Infinity Ham).
 // 3. Reconciles terramity:deepslate_iridescent_ore block tag (Tier 2 -> Tier 3) to match AStages & bonus_ores_tier_3.
 //
@@ -13,13 +13,13 @@ var W10_T4_STAGE = global.SYNOTA_STAGES.TEAM_TIERS.T4
 var W10_T4_DESC = 'Tier 4: Void & Mastery (Conquer a Tier 3 Nether Lord + T3 Branch Proof)'
 
 // =========================================================================
-// 1. ORBITAL ARSENAL — FULL TIER 4 ENDGAME GATING (WAS 100% UNGATED!)
+// 1. ORBITAL RAILGUN REFORGED — FULL TIER 4 ENDGAME GATING
 // =========================================================================
-var w10OrbitalArmor = global.synotaCollectModItemIds('orbital_arsenal', function (path) {
+var w10OrbitalArmor = global.synotaCollectModItemIds('orbital_railgun', function (path) {
   return global.synotaIsArmorPath(path)
 })
 
-var w10OrbitalItems = global.synotaCollectModItemIds('orbital_arsenal', function (path) {
+var w10OrbitalItems = global.synotaCollectModItemIds('orbital_railgun', function (path) {
   return !global.synotaIsArmorPath(path)
 })
 

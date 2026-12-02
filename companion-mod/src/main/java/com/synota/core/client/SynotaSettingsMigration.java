@@ -30,7 +30,14 @@ import java.util.regex.Pattern;
  * remain free to customize their settings manually.
  */
 public final class SynotaSettingsMigration {
-    public static final int CURRENT_MIGRATION_VERSION = 2; // v0.9.33 2x underwater visibility (Bliss + AmbientFog)
+    public static final int CURRENT_MIGRATION_VERSION = 3; // v0.9.34 DH Eternal Starlight lanternvine LOD ignore list
+
+    private static final String[] DH_IGNORED_LANTERNVINE_BLOCKS = {
+            "eternal_starlight:hanging_sacred_lanternvine",
+            "eternal_starlight:hanging_sacred_lanternvine_plant",
+            "eternal_starlight:sacred_lanternvine",
+            "eternal_starlight:sacred_lanternvine_plant"
+    };
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final String STAMP_FILENAME = "synota-migrations.json";
@@ -68,6 +75,9 @@ public final class SynotaSettingsMigration {
         if (current < 2) {
             migrateV2Files(gameDir, cfgDir);
         }
+        if (current < 3) {
+            migrateV3Files(cfgDir);
+        }
     }
 
     /**
@@ -84,6 +94,9 @@ public final class SynotaSettingsMigration {
         try {
             if (appliedFromVersion < 1) {
                 migrateV1Live();
+            }
+            if (appliedFromVersion < 3) {
+                migrateV3Live();
             }
             if (blissUpdatedThisLaunch) {
                 reloadBlissIfActive();
@@ -153,6 +166,66 @@ public final class SynotaSettingsMigration {
         // 2. AmbientFog ~2x underwater visibility for players with shaders off
         migrateAmbientFogUnderwaterV2(cfgDir.resolve("ambientfog").resolve("biome_fog.json"));
         migrateAmbientFogUnderwaterV2(cfgDir.resolve("ambientfog").resolve("presets").resolve("Synota Frontier.json"));
+    }
+
+    private static void migrateV3Files(Path cfgDir) {
+        // Append Eternal Starlight sacred lanternvine blocks to DH ignoredRenderBlockCsv
+        Path dhPath = cfgDir.resolve("DistantHorizons.toml");
+        if (!Files.exists(dhPath)) return;
+        try {
+            String content = Files.readString(dhPath, StandardCharsets.UTF_8);
+            Pattern p = Pattern.compile("(?m)^(\\s*ignoredRenderBlockCsv\\s*=\\s*\")([^\"]*)(\")");
+            Matcher m = p.matcher(content);
+            if (m.find()) {
+                String merged = appendMissingCsvEntries(m.group(2), DH_IGNORED_LANTERNVINE_BLOCKS);
+                if (!merged.equals(m.group(2))) {
+                    String updated = m.replaceFirst(Matcher.quoteReplacement(m.group(1) + merged + m.group(3)));
+                    Files.writeString(dhPath, updated, StandardCharsets.UTF_8);
+                }
+            }
+        } catch (Throwable t) {
+            SynotaCore.LOGGER.warn("[Synota] Failed migrating DistantHorizons.toml ignoredRenderBlockCsv: {}", t.getMessage());
+        }
+    }
+
+    private static void migrateV3Live() {
+        String cur = getDhStringConfigEntry(
+                "com.seibel.distanthorizons.core.config.Config$Client$Advanced$Graphics$Culling",
+                "ignoredRenderBlockCsv"
+        );
+        if (cur != null) {
+            String merged = appendMissingCsvEntries(cur, DH_IGNORED_LANTERNVINE_BLOCKS);
+            if (!merged.equals(cur)) {
+                setDhConfigEntry(
+                        "com.seibel.distanthorizons.core.config.Config$Client$Advanced$Graphics$Culling",
+                        "ignoredRenderBlockCsv",
+                        merged
+                );
+            }
+        }
+    }
+
+    private static String appendMissingCsvEntries(String csv, String[] additions) {
+        StringBuilder sb = new StringBuilder(csv == null ? "" : csv.trim());
+        for (String item : additions) {
+            if (sb.indexOf(item) == -1) {
+                if (!sb.isEmpty()) sb.append(',');
+                sb.append(item);
+            }
+        }
+        return sb.toString();
+    }
+
+    private static String getDhStringConfigEntry(String className, String fieldName) {
+        try {
+            Class<?> cls = Class.forName(className);
+            Object entry = cls.getField(fieldName).get(null);
+            if (entry == null) return null;
+            Object val = entry.getClass().getMethod("get").invoke(entry);
+            return (val instanceof String s) ? s : null;
+        } catch (Throwable ignored) {
+            return null;
+        }
     }
 
     private static void migrateAmbientFogUnderwaterV2(Path path) {

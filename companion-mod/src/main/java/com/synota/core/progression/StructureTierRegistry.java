@@ -249,7 +249,6 @@ public final class StructureTierRegistry {
                 "minecraft:fortress",
                 "betterfortresses:fortress",
                 "minecraft:bastion_remnant",
-                "deeperdarker:ancient_temple",
                 "incendium:forbidden_castle",
                 "incendium:sanctum",
                 "incendium:infernal_altar",

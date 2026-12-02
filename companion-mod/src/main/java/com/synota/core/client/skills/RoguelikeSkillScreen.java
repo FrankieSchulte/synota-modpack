@@ -282,8 +282,21 @@ public final class RoguelikeSkillScreen extends Screen {
         gg.drawCenteredString(this.font, queueSub, 0, 0, FrontierTheme.withAlpha(FrontierTheme.TEXT_MUTED, 0.95f));
         gg.pose().popPose();
 
-        List<String> offers = draft.offerIds();
-        int count = Math.min(3, offers.size());
+        List<String> rawOffers = draft.offerIds();
+        List<Integer> validChoiceIndices = new ArrayList<>(3);
+        List<SkillPerk> validPerks = new ArrayList<>(3);
+        for (int i = 0; i < rawOffers.size() && validPerks.size() < 3; i++) {
+            SkillPerk p = SkillRegistry.get(rawOffers.get(i));
+            if (p != null && data.getPerkRank(p.id) < p.maxRank) {
+                validChoiceIndices.add(i);
+                validPerks.add(p);
+            }
+        }
+        int count = validPerks.size();
+        if (count == 0) {
+            gg.drawCenteredString(this.font, "All perks in this track are maxed out!", cx, y + h / 2, FrontierTheme.withAlpha(FrontierTheme.TEXT_MUTED, 0.95f));
+            return;
+        }
         int gap = 10;
         int cardW = Math.min(132, (w - 24 - gap * (count - 1)) / Math.max(1, count));
         int cardH = Math.min(198, h - 38);
@@ -292,9 +305,8 @@ public final class RoguelikeSkillScreen extends Screen {
         int baseCardY = y + 30 + Math.max(0, (h - 36 - cardH) / 2);
 
         for (int i = 0; i < count; i++) {
-            final int choiceIdx = i;
-            SkillPerk perk = SkillRegistry.get(offers.get(i));
-            if (perk == null) continue;
+            final int choiceIdx = validChoiceIndices.get(i);
+            SkillPerk perk = validPerks.get(i);
 
             int cardX = startX + i * (cardW + gap);
             boolean hovered = mouseX >= cardX && mouseX < cardX + cardW && mouseY >= baseCardY && mouseY < baseCardY + cardH;

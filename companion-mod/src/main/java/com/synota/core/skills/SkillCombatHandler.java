@@ -169,8 +169,90 @@ public final class SkillCombatHandler {
     public static void syncPlayerNow(ServerPlayer player) {
         if (player == null) return;
         PlayerSkillData data = PlayerSkillData.load(player);
+        if (sanitizePendingDrafts(player, data)) {
+            PlayerSkillData.save(player, data);
+        }
         SkillAttributeApplier.applyAll(player, data);
         syncToClient(player, data, false);
+    }
+
+    /**
+     * Removes or re-rolls any offer inside queued {@link PlayerSkillData.PendingDraft}s whose perk
+     * has reached {@code maxRank} (for example, when multiple drafts were queued before picking a
+     * perk to max rank, or during a multi-level respec). Returns {@code true} if any draft changed.
+     */
+    private static boolean sanitizePendingDrafts(ServerPlayer player, PlayerSkillData data) {
+        if (player == null || data == null || !data.hasPendingDrafts()) return false;
+        Map<String, Integer> liveRanks = data.getPerkRanksView();
+        List<PlayerSkillData.PendingDraft> existing = data.getPendingDrafts();
+        List<PlayerSkillData.PendingDraft> updated = new ArrayList<>(existing.size());
+        boolean changed = false;
+
+        for (PlayerSkillData.PendingDraft draft : existing) {
+            String replacingId = (draft.isReroll() && draft.replacingPerkId() != null) ? draft.replacingPerkId() : "";
+            List<String> kept = new ArrayList<>(draft.offerIds().size());
+            boolean draftNeedsFix = false;
+
+            for (String id : draft.offerIds()) {
+                SkillPerk p = SkillRegistry.get(id);
+                if (p == null || kept.contains(id)) {
+                    draftNeedsFix = true;
+                    continue;
+                }
+                int curRank = liveRanks.getOrDefault(id, 0);
+                // Even during a reroll, exclude the replaced perk and any perk already at maxRank
+                if (curRank >= p.maxRank || (!replacingId.isEmpty() && id.equals(replacingId))) {
+                    draftNeedsFix = true;
+                    continue;
+                }
+                kept.add(id);
+            }
+
+            if (!draftNeedsFix && !kept.isEmpty()) {
+                updated.add(draft);
+                continue;
+            }
+
+            changed = true;
+            PerkSubcategory weaponSub = resolveWeaponAffinity(player, data, draft.category());
+            PerkSubcategory pickedSub = data.getLastPickedSubcategory(draft.category());
+            List<String> fresh = SkillRegistry.rollThreeOffers(
+                    draft.category(),
+                    draft.levelReached(),
+                    liveRanks,
+                    weaponSub,
+                    pickedSub,
+                    replacingId.isEmpty() ? null : replacingId,
+                    player.getRandom()
+            );
+
+            List<String> merged = new ArrayList<>(kept);
+            for (String candidate : fresh) {
+                if (merged.size() >= 3) break;
+                if (!merged.contains(candidate)) {
+                    merged.add(candidate);
+                }
+            }
+
+            if (!merged.isEmpty()) {
+                updated.add(new PlayerSkillData.PendingDraft(
+                        draft.category(),
+                        draft.levelReached(),
+                        draft.legendaryGuaranteed(),
+                        java.util.Collections.unmodifiableList(merged),
+                        draft.isReroll(),
+                        draft.replacingPerkId()
+                ));
+            } else {
+                // Entire category has zero unmaxed perks left — refund a Reroll Point instead of stalling
+                data.addRerollPoints(1);
+            }
+        }
+
+        if (changed) {
+            data.replacePendingDrafts(updated);
+        }
+        return changed;
     }
 
     // -------------------------------------------------------------------------
@@ -328,6 +410,17 @@ public final class SkillCombatHandler {
         SkillPerk perk = SkillRegistry.get(pickedId);
         if (perk == null) return;
 
+        // Guard: NEVER allow claiming a perk that is already at maxRank (re-roll the draft cleanly instead)
+        boolean replacingSelf = draft.isReroll() && pickedId.equals(draft.replacingPerkId());
+        if (!replacingSelf && data.getPerkRank(pickedId) >= perk.maxRank) {
+            data.enqueueDraftFront(draft);
+            sanitizePendingDrafts(player, data);
+            PlayerSkillData.save(player, data);
+            syncToClient(player, data, false);
+            player.displayClientMessage(Component.literal("§eThat perk is already maxed — refreshed draft options!"), true);
+            return;
+        }
+
         // If this was a targeted level reroll, cleanly remove 1 rank of the replaced perk first
         if (draft.isReroll() && draft.replacingPerkId() != null && !draft.replacingPerkId().isEmpty()) {
             data.decrementPerkRank(draft.replacingPerkId());
@@ -336,6 +429,9 @@ public final class SkillCombatHandler {
         data.addPerkRank(pickedId);
         data.recordLevelChoice(draft.category(), draft.levelReached(), pickedId);
         data.setLastPickedSubcategory(draft.category(), perk.subcategory);
+
+        // Immediately strip/re-roll any queued drafts that still offered this newly maxed perk!
+        sanitizePendingDrafts(player, data);
 
         int newRank = data.getPerkRank(pickedId);
         PlayerSkillData.save(player, data);

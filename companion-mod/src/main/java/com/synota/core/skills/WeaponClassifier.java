@@ -52,7 +52,8 @@ public final class WeaponClassifier {
                 || path.contains("annihilator") || path.contains("immolator") || path.contains("infernal_forge")
                 || path.contains("void_forge") || path.contains("brontes") || path.contains("behemoth")
                 || path.contains("gesetz") || path.contains("solar") || path.contains("ruine")
-                || path.contains("torment") || path.contains("storm_ruler") || path.contains("astral_breaker")) {
+                || path.contains("torment") || path.contains("storm_ruler") || path.contains("astral_breaker")
+                || path.contains("devastation") || path.contains("wretched_claymore")) {
             return PerkSubcategory.MELEE_HEAVY;
         }
 
@@ -87,16 +88,16 @@ public final class WeaponClassifier {
                 || path.contains("blunderbuss") || path.contains("gun") || path.contains("cannon")
                 || path.contains("launcher") || path.contains("railgun") || path.contains("gatling")
                 || path.contains("blaster") || path.contains("handcannon") || path.contains("shoulder_weapon")
-                || path.contains("dart_shooter") || path.contains("blowgun") || path.contains("devastation")
+                || path.contains("dart_shooter") || path.contains("blowgun") || path.contains("vulcan")
                 || path.contains("napoleon")) {
             return PerkSubcategory.RANGED_FIREARMS;
         }
         if (stack.getItem() instanceof TridentItem
                 || path.contains("shuriken") || path.contains("chakram") || path.contains("throwing")
-                || path.contains("bomb") || path.contains("slingshot") || path.contains("lightning_knife")
-                || path.contains("trident") || path.contains("spear") || path.contains("bardiche")
-                || path.contains("ceraunus") || path.contains("astrape") || path.contains("brontes")
-                || path.contains("shadow_glaive")) {
+                || path.contains("boomerang") || path.contains("bomb") || path.contains("slingshot")
+                || path.contains("lightning_knife") || path.contains("trident") || path.contains("spear")
+                || path.contains("bardiche") || path.contains("ceraunus") || path.contains("astrape")
+                || path.contains("brontes") || path.contains("shadow_glaive")) {
             return PerkSubcategory.RANGED_THROWN;
         }
         return PerkSubcategory.RANGED_GENERAL;

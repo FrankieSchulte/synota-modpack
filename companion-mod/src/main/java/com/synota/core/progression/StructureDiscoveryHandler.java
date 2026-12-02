@@ -41,9 +41,6 @@ public final class StructureDiscoveryHandler {
         EXACT_LANDMARKS.put("aether:gold_dungeon", new LandmarkMeta("Gold Dungeon", "The Aether · Sun Spirit's Vault", 2));
         EXACT_LANDMARKS.put("deep_aether:brass_dungeon", new LandmarkMeta("Brass Dungeon", "Deep Aether · Eye of the Storm", 2));
 
-        // Deeper and Darker — The Otherside (Tier III)
-        EXACT_LANDMARKS.put("deeperdarker:ancient_temple", new LandmarkMeta("Ancient Temple", "The Otherside · Sculk Citadel", 3));
-
         // Hexerei & Ars Elemental Arcane Landmarks (Tiers I–II)
         EXACT_LANDMARKS.put("hexerei:baba_yaga_hut", new LandmarkMeta("Baba Yaga's Hut", "Hexerei · Witchwood Sanctuary", 1));
         EXACT_LANDMARKS.put("hexerei:dark_coven", new LandmarkMeta("Dark Coven", "Hexerei · Occult Enclave", 2));

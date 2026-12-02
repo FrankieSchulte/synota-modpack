@@ -178,10 +178,6 @@
     { "id": "bloodmagic:livingplate", "required": false },
     { "id": "bloodmagic:livingleggings", "required": false },
     { "id": "bloodmagic:livingboots", "required": false },
-    { "id": "deeperdarker:resonarium_helmet", "required": false },
-    { "id": "deeperdarker:resonarium_chestplate", "required": false },
-    { "id": "deeperdarker:resonarium_leggings", "required": false },
-    { "id": "deeperdarker:resonarium_boots", "required": false },
     { "id": "cataclysm:bone_reptile_helmet", "required": false },
     { "id": "cataclysm:bone_reptile_chestplate", "required": false },
     { "id": "cataclysm:bloom_stone_pauldrons", "required": false },
@@ -248,9 +244,6 @@
     { "id": "bloodmagic:soulshovel", "required": false },
     { "id": "bloodmagic:throwing_dagger", "required": false },
     { "id": "bloodmagic:throwing_dagger_syringe", "required": false },
-    { "id": "deeperdarker:resonarium_sword", "required": false },
-    { "id": "deeperdarker:resonarium_axe", "required": false },
-    { "id": "deeperdarker:sonorous_staff", "required": false },
     { "id": "enderio:dark_steel_sword", "required": false },
     { "id": "tconstruct:scorched_fluid_cannon", "required": false },
     { "id": "irons_spellbooks:pyrium_staff", "required": false },
@@ -262,6 +255,7 @@
     { "id": "bosses_of_mass_destruction:earthdive_spear", "required": false },
     { "id": "enigmaticlegacy:eldritch_pan", "required": false },
     { "id": "terramity:ruby_sword", "required": false },
+    { "id": "terramity:hero_sword", "required": false },
     { "id": "terramity:ruby_axe", "required": false },
     { "id": "terramity:iridium_sword", "required": false },
     { "id": "terramity:iridium_axe", "required": false },
@@ -348,10 +342,6 @@
     { "id": "bloodmagic:masterbloodorb", "required": false },
     { "id": "bloodmagic:teleposer", "required": false },
     { "id": "bloodmagic:divinationsigil", "required": false },
-    { "id": "bloodmagic:sigilofholding", "required": false },
-    { "id": "deeperdarker:resonarium_pickaxe", "required": false },
-    { "id": "deeperdarker:resonarium_shovel", "required": false },
-    { "id": "deeperdarker:resonarium_hoe", "required": false },
-    { "id": "deeperdarker:sculk_transmitter", "required": false }
+    { "id": "bloodmagic:sigilofholding", "required": false }
   ]
 }

@@ -140,9 +140,6 @@ public final class WorldContextCollector {
             "skarrier_mobs:tunnel_gore",
             "deep_aether:eots_controller",
             "deep_aether:eots_segment",
-            "deeperdarker:stalker",
-            "deeperdarker:shriek_worm",
-            "deeperdarker:shattered",
             "mario64_dimension:king_bob_omb",
             "mario64_dimension:chain_chomp"
     );
@@ -467,7 +464,6 @@ public final class WorldContextCollector {
                     || id.contains("trophy")
                     || id.contains("spell_book")
                     || id.contains("wallet")
-                    || id.equals("deeperdarker:heart_of_the_deep")
                     || id.contains("bloodorb")) {
                 out.add("inv:" + id + (st.getCount() > 1 ? " x" + st.getCount() : ""));
                 if (out.size() >= 16) {

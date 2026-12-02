@@ -63,22 +63,6 @@
     {
       "id": "incendium:withered_forest",
       "required": false
-    },
-    {
-      "id": "deeperdarker:blooming_caverns",
-      "required": false
-    },
-    {
-      "id": "deeperdarker:deeplands",
-      "required": false
-    },
-    {
-      "id": "deeperdarker:echoing_forest",
-      "required": false
-    },
-    {
-      "id": "deeperdarker:overcast_columns",
-      "required": false
     }
   ]
 }

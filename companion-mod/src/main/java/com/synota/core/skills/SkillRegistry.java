@@ -88,10 +88,12 @@ public final class SkillRegistry {
             }
         }
 
-        // Fallback if player somehow maxed nearly all Legendaries in this track
+        // Fallback if player somehow maxed nearly all Legendaries in this track:
+        // pull from unmaxed Epics first, then any remaining unmaxed perks in this category.
+        // NEVER re-add perks that are already at maxRank!
         if (legendaryDraft && pool.size() < 3) {
             for (SkillPerk perk : allCat) {
-                if (excludePerkId != null && perk.id.equals(excludePerkId)) continue;
+                if (excludePerkId != null && !excludePerkId.isEmpty() && perk.id.equals(excludePerkId)) continue;
                 int rank = currentRanks.getOrDefault(perk.id, 0);
                 if (rank < perk.maxRank && perk.rarity == SkillRarity.EPIC && !pool.contains(perk)) {
                     pool.add(perk);
@@ -101,10 +103,16 @@ public final class SkillRegistry {
 
         if (pool.size() < 3) {
             for (SkillPerk perk : allCat) {
-                if (!pool.contains(perk) && (excludePerkId == null || !perk.id.equals(excludePerkId))) {
+                if (excludePerkId != null && !excludePerkId.isEmpty() && perk.id.equals(excludePerkId)) continue;
+                int rank = currentRanks.getOrDefault(perk.id, 0);
+                if (rank < perk.maxRank && !pool.contains(perk)) {
                     pool.add(perk);
                 }
             }
+        }
+
+        if (pool.isEmpty()) {
+            return Collections.emptyList();
         }
 
         List<String> chosen = new ArrayList<>(3);
