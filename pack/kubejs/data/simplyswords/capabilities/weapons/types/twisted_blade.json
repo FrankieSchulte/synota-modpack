@@ -1,0 +1,64 @@
+{
+  "collider": {
+    "number": 3,
+    "size": [
+      0.25,
+      0.35,
+      0.9
+    ],
+    "center": [
+      0.0,
+      0.0,
+      -0.75
+    ]
+  },
+  "hit_particle": "epicfight:hit_blade",
+  "hit_sound": "epicfight:entity.hit.blade",
+  "livingmotion_modifier": {
+    "two_hand": {
+      "idle": "wom:biped/living/ruine_idle",
+      "block": "wom:biped/skill/ruine_guard",
+      "run": "reimportrob:biped/asanginxst_run_holding_weapon",
+      "sneak": "epicfight:biped/living/hold_tachi",
+      "swim": "epicfight:biped/living/hold_longsword",
+      "kneel": "epicfight:biped/living/hold_tachi",
+      "walk": "wom:biped/living/ruine_walk",
+      "sit": "wom:biped/living/solar_obscuridad_idle"
+    }
+  },
+  "swing_sound": "simplyswords:magic_sword_parry_02",
+  "styles": {
+    "default": "two_hand",
+    "cases": [
+      {
+        "style": "two_hand",
+        "conditions": [
+          {
+            "predicate": "epicfight:skill_active",
+            "skill": "wom:plunder_perdition"
+          }
+        ]
+      }
+    ]
+  },
+  "combos": {
+    "two_hand": [
+      "wom:biped/combat/ruine_auto_1",
+      "epicfight:biped/combat/tachi_auto2",
+      "cdmoveset:biped/new/longsword/tachi_twohand_auto_3",
+      "epicfight:biped/combat/tachi_auto3",
+      "cdmoveset:biped/new/longsword/longsword_twohand_auto_2",
+      "reimportrob:biped/asanginxst_tachi_dash",
+      "epicfight:biped/combat/tachi_auto1",
+      "epicfight:biped/skill/rushing_tempo2",
+      "epicfight:biped/combat/tachi_auto3",
+      "wom:biped/combat/agony_auto_4",
+      "wom:biped/skill/ruine_redemption"
+    ]
+  },
+  "category": "tachi",
+  "innate_skills": {
+    "two_hand": "epicfight:rushing_tempo"
+  },
+  "usable_in_offhand": false
+}

@@ -1,0 +1,25 @@
+{
+  "collider": {
+    "number": 3,
+    "size": [
+      0.25,
+      0.4,
+      0.8
+    ],
+    "center": [
+      0.0,
+      0.1,
+      -0.45
+    ]
+  },
+  "attributes": {
+    "two_hand": {
+      "impact": 3.2,
+      "max_strikes": 5,
+      "armor_negation": 25.0,
+      "damage_bonus": -0.36,
+      "speed_bonus": 0.25
+    }
+  },
+  "type": "simplyswords:hammer"
+}

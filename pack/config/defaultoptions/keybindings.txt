@@ -1,4 +1,4 @@
-# ScrubNub Synota's Suite — Curated Zero-Conflict Default Keybindings (NeoForge 1.21.1)
+# ScrubNub Synota's Suite — Curated Zero-Conflict Default Keybindings (NeoForge 1.21.1 — Wave 4)
 # Applied automatically to fresh CurseForge profiles via Default Options,
 # and syncable into existing local instances via `./scripts/sync.sh --apply-keybinds`.
 
@@ -9,7 +9,7 @@ key_key.socialInteractions:key.keyboard.unknown
 key_key.ftbquests.quests:key.keyboard.n
 key_key.dungeonconfig.open:key.keyboard.unknown
 
-# Epic Fight 21.17 (Souls-Like Melee)
+# Epic Fight 21.17 + Extended Datapacks (Souls-Like Melee; G = Lock-On)
 key_key.epicfight.switch_mode:key.keyboard.unknown
 key_key.epicfight.dodge:key.keyboard.left.alt
 key_key.epicfight.lock_on:key.keyboard.g
@@ -17,8 +17,9 @@ key_key.epicfight.skill_gui:key.keyboard.j
 key_key.epicfight.mover_skill:key.keyboard.unknown
 key_key.epicfight.emote:key.keyboard.unknown
 key_key.epicfight.config:key.keyboard.unknown
+key_epicfight_edp.key.charged_attack:key.keyboard.unknown
 
-# Visual UI, Audio & Camera (Iris/Oculus, ATMOSPHERICS, Cinematic Zoom, Presence Footsteps, AFK Cinema)
+# Visual UI, Audio & Camera (Iris, ATMOSPHERICS, Cinematic Zoom, Presence Footsteps, AFK Cinema, More Overlays, Loot Beams)
 key_iris.keybind.toggleShaders:key.keyboard.f8
 key_iris.keybind.reload:key.keyboard.f9:CONTROL
 key_iris.keybind.shaderPackSelection:key.keyboard.f10
@@ -28,6 +29,9 @@ key_key.presencefootsteps.settings:key.keyboard.unknown
 key_key.absoluteafkcinema.toggle:key.keyboard.unknown
 key_key.absoluteafkcinema.settings:key.keyboard.unknown
 key_key.absoluteafkcinema.nextTrack:key.keyboard.unknown
+key_key.moreoverlays.lightoverlay.desc:key.keyboard.f4
+key_key.moreoverlays.chunkbounds.desc:key.keyboard.unknown
+key_key.lootbeams.config:key.keyboard.unknown
 
 # Diorama 3D Map (Owns 'M'; FTB Chunks corner minimap disabled, Claims accessed via sidebar button)
 key_key.diorama.open_map:key.keyboard.m
@@ -51,23 +55,39 @@ key_key.ftbchunks.toggle_minimap:key.keyboard.unknown
 key_key.ftbchunks.minimap.zoomIn:key.keyboard.unknown
 key_key.ftbchunks.minimap.zoomOut:key.keyboard.unknown
 
+# Co-op Communication — Simple Voice Chat & Ping Wheel (Caps Lock = PTT, Right Arrow = Ping, Pause = Voice Menu)
+key_key.push_to_talk:key.keyboard.caps.lock
+key_key.voice_chat:key.keyboard.pause
+key_key.mute_microphone:key.keyboard.scroll.lock
+key_key.voice_chat_group:key.keyboard.unknown
+key_key.whisper:key.keyboard.unknown
+key_key.disable_voice_chat:key.keyboard.unknown
+key_key.hide_icons:key.keyboard.unknown
+key_key.voice_chat_settings:key.keyboard.unknown
+key_key.voice_chat_toggle_recording:key.keyboard.unknown
+key_key.voice_chat_adjust_volumes:key.keyboard.unknown
+key_key.pingwheel.ping_location:key.keyboard.right
+key_key.pingwheel.open_settings:key.keyboard.unknown
+
 # Iron's Spells 'n Spellbooks (Right Alt restored cleanly after Retro64 removal)
 key_key.irons_spellbooks.spellbook_cast:key.keyboard.v
 key_key.irons_spellbooks.spell_wheel:key.keyboard.x
 key_key.irons_spellbooks.spell_bar_modifier:key.keyboard.right.alt
 
-# Ars Nouveau & Ars Elemental
+# Ars Nouveau, Ars Elemental & Ars Additions
 key_key.ars_nouveau.open_book:key.keyboard.c
 key_key.ars_nouveau.selection_hud:key.keyboard.h
 key_key.ars_nouveau.previous_slot:key.keyboard.comma
 key_key.ars_nouveau.next_slot:key.keyboard.period
 key_key.ars_nouveau.head_curio_hotkey:key.keyboard.y
 key_key.ars_elemental.open_pouch:key.keyboard.unknown
+key_key.ars_additions.open_lectern:key.keyboard.unknown
 
-# Curios, Relics & Sophisticated Backpacks / Storage (Owns '[' & ']' GUI transfers cleanly)
+# Curios, Relics, Reliquary & Sophisticated Backpacks / Storage (Owns '[' & ']' GUI transfers cleanly)
 key_key.curios.open.desc:key.keyboard.i
 key_key.relics.active_abilities_list:key.keyboard.grave.accent
 key_key.relics.research_relic:key.keyboard.unknown
+key_keybind.reliquary.fortune_coin:key.keyboard.unknown
 key_key.sophisticatedbackpacks.open_backpack:key.keyboard.b
 key_key.sophisticatedbackpacks.inventory_interaction:key.keyboard.unknown
 key_key.sophisticatedbackpacks.tool_swap:key.keyboard.unknown
@@ -79,11 +99,39 @@ key_key.sophisticatedbackpacks.toggle_upgrade_5:key.keyboard.unknown
 key_key.sophisticatedcore.transfer_to_storage:key.keyboard.left.bracket
 key_key.sophisticatedcore.transfer_to_inventory:key.keyboard.right.bracket
 
-# Economy (Lightman's Currency) & Corpse
+# Economy (Lightman's Currency) & Corpse (F7 owned by Corpse)
 key_key.lightmanscurrency.open_wallet:key.keyboard.apostrophe
 key_key.lightmanscurrency.portable_atm:key.keyboard.semicolon
 key_key.lightmanscurrency.portable_terminal:key.keyboard.backslash
 key_key.corpse.death_history:key.keyboard.f7
+
+# Wave 4 Combat — Scorched Guns, Simply Swords & AzureLib (R stays JEI-safe when GUI open; Left Arrow = Reload)
+key_key.scguns.reload:key.keyboard.left
+key_key.scguns.unload:key.keyboard.unknown
+key_key.scguns.swap_ammo:key.keyboard.unknown
+key_key.scguns.melee:key.keyboard.unknown
+key_key.scguns.attachments:key.keyboard.f9
+key_key.scguns.inspect:key.keyboard.unknown
+key_key.scguns.enable_exo_helmet:key.keyboard.unknown
+key_key.scguns.enable_exo_chestplate:key.keyboard.unknown
+key_key.scguns.enable_exo_boots:key.keyboard.unknown
+key_key.simplyswords.mainhand_ability:key.keyboard.unknown
+key_key.simplyswords.offhand_ability:key.keyboard.unknown
+key_key.azurelib.reload:key.keyboard.unknown
+key_key.azurelib.scope:key.keyboard.unknown
+key_key.azurelib.fire:key.keyboard.unknown
+
+# Wave 4 Utilities — TrashSlot, Compact Machines, FramedBlocks & Simply Tooltips
+key_key.trashslot.toggle:key.keyboard.unknown
+key_key.trashslot.toggle_lock:key.keyboard.unknown
+key_key.trashslot.delete:key.keyboard.unknown
+key_key.trashslot.delete_all:key.keyboard.unknown
+key_key.mapping.compactmachines.exit_room:key.keyboard.unknown
+key_key.mapping.compactmachines.open_upgrade_screen:key.keyboard.unknown
+key_framedblocks.key.update_cull:key.keyboard.unknown
+key_framedblocks.key.wipe_cache:key.keyboard.unknown
+key_simplytooltips.key.cycle_tab:key.keyboard.unknown
+key_simplytooltips.key.capture_gif:key.keyboard.unknown
 
 # The Aether 1.5.10 (Accessories) & Deep Aether
 key_key.aether.open_accessories.desc:key.keyboard.down

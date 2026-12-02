@@ -1,0 +1,49 @@
+{
+  "collider": {
+    "number": 3,
+    "size": [
+      0.4,
+      0.4,
+      0.8
+    ],
+    "center": [
+      0.0,
+      0.0,
+      -0.75
+    ]
+  },
+  "hit_particle": "epicfight:hit_blade",
+  "hit_sound": "epicfight:entity.hit.blade",
+  "livingmotion_modifier": {
+    "two_hand": {
+      "idle": "reimportrob:biped/reascer_staff_idle_old",
+      "run": "wom:biped/living/staff_run",
+      "block": "cdmoveset:biped/hit/guard_longsword",
+      "sneak": "reimportrob:biped/reascer_staff_idle_old",
+      "swim": "epicfight:biped/living/hold_spear",
+      "kneel": "reimportrob:biped/reascer_staff_idle_old",
+      "walk": "reimportrob:biped/reascer_old_sowrd_onehand_walk_forward"
+    }
+  },
+  "swing_sound": "epicfight:entity.weapon.whoosh",
+  "styles": {
+    "default": "two_hand",
+    "cases": []
+  },
+  "combos": {
+    "two_hand": [ 
+      "reimportrob:biped/reascer_old_staff_auto_1",
+      "reimportrob:biped/reascer_old_staff_auto_2",
+	  "reimportrob:biped/reascer_old_staff_auto_3",
+      "wom:biped/combat/napoleon_austerlitz",
+      "wom:biped/skill/napoleon_shoot_1",
+      "cdmoveset:biped/new/longsword/longsword_dash",
+      "reimportrob:biped/asanginxst_spear_twohand_airslash"
+    ]
+  },
+  "category": "longsword",
+  "innate_skills": {
+    "two_hand": "cdmoveset:spearslash"
+  },
+  "usable_in_offhand": false
+}

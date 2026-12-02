@@ -1,0 +1,24 @@
+{
+	"nameKey": "item.simplyswords.toxic_longsword",
+	"nameColorKey": "gold",
+	"scale": [5, 5, 5],
+	"translate": [0, -10, 0],
+	"rotation": "up",
+	"itemType": "weapon",
+	"transferInnate": false,
+	"overwritteTooltip": false,
+	"passiveSkills": [
+		{
+			"title": "simplyswords_epicfied.toxic_longsword.title.passives",
+			"description": "simplyswords_epicfied.toxic_longsword.description.passives",
+			"additional": "simplyswords_epicfied.toxic_longsword.aditional.passive",
+			"dynamicArgsAdditional": [
+				{
+					"argTargetType": "scripted_text",
+					"translatableKey": "simplyswords_epicfied.toxic_longsword.values.probability",
+					"colorKey": "red"
+				}
+			]
+		}
+	 ]
+}

@@ -1,0 +1,25 @@
+{
+  "collider": {
+    "number": 3,
+    "size": [
+      0.3,
+      0.4,
+      0.85
+    ],
+    "center": [
+      0.0,
+      0.0,
+      -0.6
+    ]
+  },
+  "attributes": {
+    "two_hand": {
+      "impact": 2.2,
+      "max_strikes": 4,
+      "armor_negation": 20.0,
+      "damage_bonus": 0.55,
+      "speed_bonus": 0.18
+    }
+  },
+  "type": "simplyswords:greathammer"
+}

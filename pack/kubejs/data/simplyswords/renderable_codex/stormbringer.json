@@ -1,0 +1,44 @@
+{
+	"nameKey": "item.simplyswords.stormbringer",
+	"nameColorKey": "gold",
+	"scale": [5, 5, 5],
+	"translate": [0, -10, 0],
+	"rotation": "up",
+	"itemType": "weapon",
+	"transferInnate": false,
+	"overwritteTooltip": false,
+		"activeSkills": [
+		{
+			"title": "simplyswords_epicfied.storms_edge.title.active",
+			"description": "simplyswords_epicfied.storms_edge.description.active",
+			"additional": "simplyswords_epicfied.storms_edge.aditional.active",
+			"dynamicArgsDescription": [
+				{
+					"argTargetType": "key_binding",
+					"translatableKey": "key.mouse.right",
+					"colorKey": "aqua"
+				}
+			],
+            "dynamicArgsAdditional": [
+				{
+					"argTargetType": "scripted_text",
+					"translatableKey": "simplyswords_epicfied.storms_edge.values.cooldown",
+					"colorKey": "red"
+				}
+			]
+		}
+	 ],
+	"passiveSkills": [
+		{
+			"title": "simplyswords_epicfied.storms_edge.title.passives",
+			"description": "simplyswords_epicfied.storms_edge.description.passives",
+			"dynamicArgsDescription": [
+				{
+					"argTargetType": "scripted_text",
+					"translatableKey": "simplyswords_epicfied.storms_edge.values.probability",
+					"colorKey": "aqua"
+				}
+			]
+		}
+	 ]
+}

@@ -1,0 +1,13 @@
+name = "Compact Machines"
+filename = "compactmachines-neoforge-7.0.89.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "9ceac65bc5c5b3dfbbca2380e83e7125dff54fa7"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9805199
+project-id = 224218

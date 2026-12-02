@@ -1,0 +1,5 @@
+# ScrubNub Synota's Suite — Waystones 21.1.47 (NeoForge 1.21.1 / Balm) Common Config
+# 32 chunks = 512 blocks minimum distance between wild Waystones (prevents tight double-Waystones).
+
+[worldGen]
+	chunksBetweenWildWaystones = 32

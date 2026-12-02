@@ -1,0 +1,32 @@
+{
+  "collider": {
+    "number": 3,
+    "size": [
+      0.25,
+      0.35,
+      0.55
+    ],
+    "center": [
+      0.0,
+      0.0,
+      -0.4
+    ]
+  },
+  "attributes": {
+    "common": {
+      "impact": 1.9,
+      "max_strikes": 2,
+      "armor_negation": 18.8,
+      "damage_bonus": 1.01,
+      "speed_bonus": -0.29
+    },
+    "ochs": {
+      "impact": 1.4,
+      "max_strikes": 2,
+      "armor_negation": 20.0,
+      "damage_bonus": 1.05,
+      "speed_bonus": -0.31
+    }
+  },
+  "type": "epicfight:dagger"
+}

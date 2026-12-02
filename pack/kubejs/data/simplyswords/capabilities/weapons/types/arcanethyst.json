@@ -1,0 +1,51 @@
+{
+  "collider": {
+    "number": 3,
+    "size": [
+      0.6,
+      0.6,
+      1.0
+    ],
+    "center": [
+      0.0,
+      0.0,
+      -1.0
+    ]
+  },
+  "hit_particle": "epicfight:hit_blade",
+  "hit_sound": "epicfight:entity.hit.blade",
+  "livingmotion_modifier": {
+    "two_hand": {
+      "idle": "wom:biped/living/staff_idle",
+      "run": "reimportrob:biped/roberton_polearm_run",
+      "block": "reimportrob:biped/reascer_ruine_block",
+      "sneak": "reimportrob:biped/asanginxst_hold_spear",
+      "swim": "wom:biped/living/solar_idle",
+      "kneel": "reimportrob:biped/asanginxst_hold_spear",
+      "walk": "wom:biped/living/staff_idle",
+      "sit": "reimportrob:biped/asanginxst_hold_spear"
+    }
+  },
+  "swing_sound": "simplyswords:magic_sword_attack_04",
+  "styles": {
+    "default": "two_hand",
+    "cases": []
+  },
+  "combos": {
+    "two_hand": [
+      "cdmoveset:biped/new/spear/spear_twohand_auto1",
+      "wom:biped/combat/orbit_attack_1",
+	  "wom:biped/combat/torment_auto_2",
+      "wom:biped/combat/orbit_attack_2",
+      "wom:biped/combat/blackstar_basic_attack_3",
+      "wom:biped/combat/orbit_attack_3",
+      "wom:biped/combat/agony_clawstrike",
+      "wom:biped/combat/orbit_mad_reach"
+    ]
+  },
+  "category": "spear",
+  "innate_skills": {
+    "two_hand": "wom:agony_plunge"
+  },
+  "usable_in_offhand": false
+}

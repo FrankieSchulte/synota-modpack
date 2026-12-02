@@ -1,0 +1,25 @@
+{
+  "collider": {
+    "number": 3,
+    "size": [
+      0.25,
+      0.45,
+      1.1
+    ],
+    "center": [
+      0.0,
+      0.25,
+      -0.1
+    ]
+  },
+  "attributes": {
+    "common": {
+      "impact": 0.9,
+      "max_strikes": 2,
+      "armor_negation": 3.3,
+      "damage_bonus": 1.2,
+      "speed_bonus": -0.19
+    }
+  },
+  "type": "epicfight:longsword"
+}

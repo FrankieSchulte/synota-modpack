@@ -1,0 +1,51 @@
+{
+  "collider": {
+    "number": 3,
+    "size": [
+      0.25,
+      0.4,
+      1.0
+    ],
+    "center": [
+      0.0,
+      0.0,
+      -1.0
+    ]
+  },
+  "hit_particle": "epicfight:hit_blade",
+  "hit_sound": "simplyswords:dark_sword_attack_with_blood_03",
+  "livingmotion_modifier": {
+    "two_hand": {
+      "idle": "wom:biped/living/agony_idle",
+      "block": "reimportrob:biped/reascer_ruine_block",
+      "run": "wom:biped/living/agony_run",
+      "sneak": "reimportrob:biped/reascer_staff_idle_old",
+      "swim": "epicfight:biped/living/hold_tachi",
+      "kneel": "reimportrob:biped/reascer_staff_idle_old",
+      "walk": "wom:biped/living/agony_walk"
+    }
+  },
+  "swing_sound": "simplyswords:magic_sword_attack_02",
+  "styles": {
+    "default": "two_hand",
+    "cases": []
+  },
+  "combos": {
+    "two_hand": [
+      "cdmoveset:biped/new/spear/spear_onehand_auto",
+      "wom:biped/combat/agony_auto_1",
+      "cdmoveset:biped/new/spear/spear_dash",
+      "wom:biped/combat/agony_clawstrike",
+      "wom:biped/combat/agony_auto_3",
+      "wom:biped/skill/napoleon_shoot_2",
+      "wom:biped/combat/agony_auto_4",
+      "wom:biped/combat/agony_auto_2",
+      "wom:biped/combat/ruine_comet"
+    ]
+  },
+  "category": "spear",
+  "innate_skills": {
+    "two_hand": "wom:agony_plunge"
+  },
+  "usable_in_offhand": false
+}

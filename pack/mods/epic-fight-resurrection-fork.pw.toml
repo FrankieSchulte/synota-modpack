@@ -1,0 +1,13 @@
+name = "Epic Fight: Resurrection"
+filename = "cdmoveset-2.0-neoforge1.21.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "0c0609b51c94a95cb260c4198b655d132f6b60de"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 7927181
+project-id = 1514242

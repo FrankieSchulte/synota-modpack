@@ -3,8 +3,8 @@
     "type": "valhelsia_structures:valhelsia_random_spread",
     "exclusion_zones": [],
     "salt": 174100033,
-    "separation": 10,
-    "spacing": 20
+    "separation": 16,
+    "spacing": 32
   },
   "structures": [
     {

@@ -1,0 +1,55 @@
+{
+  "collider": {
+    "number": 3,
+    "size": [
+      0.25,
+      0.4,
+      1.2
+    ],
+    "center": [
+      0.0,
+      0.15,
+      0.0
+    ]
+  },
+  "hit_particle": "wom:antitheus_hit",
+  "hit_sound": "epicfight:entity.hit.blade",
+  "livingmotion_modifier": {
+    "two_hand": {
+      "idle": "epicfight:biped/living/hold_spear",
+      "run": "wom:biped/living/staff_run",
+      "block": "wom:biped/skill/agony_guard",
+      "sneak": "epicfight:biped/living/hold_spear",
+      "swim": "epicfight:biped/living/hold_spear",
+      "kneel": "wom:biped/living/staff_idle",
+      "walk": "epicfight:biped/living/walk_spear"
+    }
+  },
+  "swing_sound": "simplyswords:dark_sword_whoosh_04",
+  "styles": {
+    "default": "two_hand",
+    "cases": [
+      {
+        "style": "two_hand",
+        "conditions": []
+      }
+    ]
+  },
+  "combos": {
+    "two_hand": [
+      "cdmoveset:biped/new/longsword/longsword_twohand_auto_3",
+      "cdmoveset:biped/new/longsword/longsword_twohand_auto_2",
+      "wom:biped/combat/napoleon_austerlitz",
+      "wom:biped/skill/napoleon_shoot_2",
+      "wom:biped/skill/napoleon_reload_3",
+      "wom:biped/combat/napoleon_auto_3",
+      "wom:biped/combat/napoleon_auto_1",
+      "wom:biped/combat/napoleon_waterlow"
+    ]
+  },
+  "category": "spear",
+  "innate_skills": {
+    "two_hand": "wom:rechargement"
+  },
+  "usable_in_offhand": false
+}

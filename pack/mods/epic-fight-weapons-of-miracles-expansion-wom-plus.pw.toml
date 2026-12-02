@@ -1,0 +1,13 @@
+name = "Epic Fight: Weapons of Miracles Expansion (wom plus)"
+filename = "womplus-21.17-1.0.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "950a2c544421abd47e4dbbf70c5abcb21c89c8a8"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9364758
+project-id = 1587633

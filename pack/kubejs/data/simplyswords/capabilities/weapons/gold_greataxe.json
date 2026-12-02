@@ -1,0 +1,25 @@
+{
+  "collider": {
+    "number": 3,
+    "size": [
+      0.25,
+      0.45,
+      0.9
+    ],
+    "center": [
+      0.0,
+      -0.1,
+      -0.75
+    ]
+  },
+  "attributes": {
+    "two_hand": {
+      "impact": 2.0,
+      "max_strikes": 3,
+      "armor_negation": 8.8,
+      "damage_bonus": 1.4,
+      "speed_bonus": 0.22
+    }
+  },
+  "type": "cdmoveset:s_greatsword"
+}

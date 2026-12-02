@@ -22,7 +22,7 @@
     "erosion_scale": 0.25,
     "flat_terrain_skew": 0.0,
     "jungle_pillars": true,
-    "ocean_offset": -0.35,
+    "ocean_offset": -0.55,
     "ridge_scale": 0.25,
     "river_lanterns": true,
     "rolling_hills": true,

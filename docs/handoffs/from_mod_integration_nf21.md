@@ -341,3 +341,143 @@ For Agents 1, 2, and 3 migrating their own KubeJS scripts:
   - `Spice of Life: Onion` Food Book → **`Keypad 5`**
   - `The Aether 1.5.10` Accessories Inventory → **`Down Arrow`** (distinct from Curios `I`)
   - `GuideME` (`key.guideme.guide`) & `Configured` unbound so `G` stays strictly owned by Epic Fight Lock-On.
+
+---
+
+## 7. Wave 4A Update — World Audit Fixes, Approved Mod Additions & JAR-Verified IDs
+
+- **Rebased Baseline:** `neoforge-1.21.1` @ `9e1fde3` · Minecraft `1.21.1` · **NeoForge `21.1.268`** · Java 21
+- **Wave 4A Delta:** **+56** verified NeoForge 1.21.1 `.pw.toml` mods (43 approved Wave 4 mods + 13 required library dependencies), **-2** removed mods (`citadel`, `nyfs-spiders` + `pack/config/nyfsspiders-common.toml`), **-1** stale 1.20.1 config (`pack/defaultconfigs/solapplepie-server.toml`).
+- **Hard Rules Verified:** **0** Forge-only JARs (every JAR verified for `META-INF/neoforge.mods.toml`), **0** missing required deps (caught and added `atlas-api` for `irons-jewelry`), **0** Create/Flywheel, **0** AE2, **0** full Apotheosis (standalone `apothic-enchanting` + `apothic-attributes` only), **0** keybind conflicts, **0** `#forge:` biome tags remaining.
+
+### 7.1 World Audit Priority 1, 2 & 3 Applied Changes
+
+#### Terrain, Biome & Co-op Configs
+- `pack/config/tectonic.json`: Changed `continents.ocean_offset` `-0.35` → **`-0.55`** (restores deep oceans below `-0.45` for Leviathan, Kraken, Ocean Monuments, Typhon). Preserved `continents_scale: 0.18`, `max_y: 640`, `vertical_scale: 1.5`, `snow_start_offset: 192`, `temperature_scale: 0.25`, `vegetation_scale: 0.25`.
+- `pack/config/terrablender.toml`: Kept `overworld_region_size = 5`, `nether_region_size = 3`, `vanilla_overworld_region_weight = 10`.
+- `pack/config/biomeswevegone/world_generation.json` *(new)*: Set `region_1_weight = 4`, `region_2_weight = 4`, `region_3_weight = 4` (drops OTBWG pure-land dominance from 45% → ~29%; individual biome disables untouched pending Agent 5).
+- `pack/config/waystones-common.toml` *(new)*: Set `[worldGen]` `chunksBetweenWildWaystones = 32` (`32 × 16 = 512` blocks — verified NeoForge 1.21.1 Waystones `21.1.47` Balm config key).
+- `pack/config/ars_nouveau-common.toml`: Raised `archwoodForest` `2` → **`4`**.
+- `pack/config/snowrealmagic-common.yaml`: Set `snowGravity: false` and `accumulation.maxLayers: 3` (paired with `Snow Under Trees` so blizzards don't choke chunk remeshing / Voxy LODs).
+
+#### Biome Tag & Structure Fixes (`pack/kubejs/data/`)
+- **All 14 `#forge:is_*` Biome Tags Migrated → `#c:is_*`** (+ explicit Terralith/OTBWG optional IDs): `bosses_of_mass_destruction/collections/cold.json`, `cataclysm/has_structure/{cursed_pyramid_biomes,frosted_prison_biomes}.json`, `cataclysm/koboleton_spawn.json`, `hexerei/has_structure/{dark_coven_biomes,witch_hut_biomes,baba_yaga_hut_biomes}.json`, and all 8 `naturalist/tags/worldgen/biome/**/*.json` files.
+- **Cataclysm Missing Boss Tags Added:** `cataclysm/tags/worldgen/biome/has_structure/acropolis_biomes.json` (adds `warm_ocean`, `lukewarm_ocean`, `deep_lukewarm_ocean`, `biomeswevegone:lush_stacks`) and `soul_black_smith_biomes.json` (adds `incendium:quartz_flats`, `weeping_valley`, `withered_forest`).
+- **Hexerei 0.5.0.3 Hardcoded Biome Fix:** Confirmed `hexerei-0.5.0.3.jar` still hardcoded `"biomes": "minecraft:swamp"` / `"minecraft:forest"`; overrode `pack/kubejs/data/hexerei/worldgen/structure/{dark_coven,witch_hut,baba_yaga_hut}.json` to reference `#hexerei:has_structure/*_biomes` (including `hexerei:willow_swamp` & `biomeswevegone:weeping_witch_forest`).
+- **Bosses' Rise / Mowzie's / Iron's Spells Expansions:** Expanded `block_factorys_bosses/tags/worldgen/biome/yeti_hideout.json` with vanilla + OTBWG snowy biomes; created `mowziesmobs/tags/worldgen/biome/has_structure/has_mowzie_structure.json` (`#minecraft:is_overworld`); expanded `irons_spellbooks/tags/worldgen/biome/has_structure/{mountain_tower,impaled_icebreaker}.json` with `#c:is_mountain`, `#c:is_snowy`, Terralith & OTBWG peaks/glaciers.
+- **Duplicate Lush Mineshaft Disabled:** Overrode `pack/kubejs/data/caverns_and_chasms/tags/worldgen/biome/has_structure/mineshaft_lush.json` with `{"replace": true, "values": []}` so YUNG's `bettermineshafts:mineshaft_lush` owns lush mineshafts exclusively.
+- **Priority 3 `structure_set` Overrides Applied (22 files):**
+  - `caverns_and_chasms/worldgen/structure_set/{forges,vaults}.json` (`40/20`, `48/24`)
+  - `betterdungeons/worldgen/structure_set/small_dungeons.json` (`22/12`)
+  - `terralith/worldgen/structure_set/{underground,rubble,mage}.json` (`24/12`, `34/18` + village EZ `6`, `36/18` + unique salt `174100101`)
+  - `mowziesmobs/worldgen/structure_set/wrought_chambers.json` (`40/20`)
+  - `valhelsia_structures/worldgen/structure_set/{deep_spawner_rooms,spawner_rooms,big_trees}.json` (`32/16`, `32/16`, added village EZ `10` to `big_trees`; `castles` & `player_houses` already had village EZ `10`)
+  - `nova_structures/worldgen/structure_set/{underground_house,illager_camp,wild_ruin,taverns,villages_jungle,villages_swamp}.json` (`36/18`, `50/32` salt `174100102`, `40/22`, `48/22` salt `174100103`, `40/16` salts `174100104` / `174100105`, preserving village EZs)
+  - `biomeswevegone/worldgen/structure_set/lush_arch.json` (`20/10`)
+  - `eternal_starlight/worldgen/structure_set/portal_ruins_{cold,common,desert,forest,jungle}.json` (`56/36` + village EZ `8`; note `cursed_garden` & `golem_forge` use custom `eternal_starlight:landmark` placement natively)
+  - `block_factorys_bosses/worldgen/structure_set/dragon_tower.json` (`64/28`), `bosses_of_mass_destruction/worldgen/structure_set/lich_tower.json` (`68/34`), `hexerei/worldgen/structure_set/baba_yaga_hut.json` (`72/48`).
+  - *Note:* `forbidden_arcanus` `2.6.2` removed the `nipas` `structure_set` natively (zero `worldgen/structure_set/` entries in JAR), so no fake override was created.
+
+### 7.2 Complete Wave 4A Added Mods Table (All 56 New `.pw.toml` Entries)
+
+| Slug | Display Name | Verified 1.21.1 JAR Filename | Exact `modId`(s) | Side |
+|---|---|---|---|---|
+| `aces-spell-utils` | Ace's Spell Utils | `aces_spell_utils-1.2.7.5-1.21.1.jar` | `aces_spell_utils` | `both` |
+| `another-furniture` | Another Furniture | `another_furniture-neoforge-4.0.3.jar` | `another_furniture` | `both` |
+| `apothic-attributes` | Apothic Attributes | `ApothicAttributes-1.21.1-2.11.0.jar` | `apothic_attributes` | `both` |
+| `apothic-enchanting` | Apothic Enchanting | `ApothicEnchanting-1.21.1-1.6.4.jar` | `apothic_enchanting` | `both` |
+| `ars-additions` | Ars Additions | `ars_additions-1.21.1-21.3.0.jar` | `ars_additions` | `both` |
+| `ars-ocultas` | Ars Ocultas | `ars_ocultas-1.21.1-2.6.2.jar` | `ars_ocultas` | `both` |
+| `atlas-api` | Atlas Api | `atlas_api-1.21.1-1.2.0.jar` | `atlas_api` | `both` |
+| `attributefix` | AttributeFix | `attributefix-neoforge-1.21.1-21.1.3.jar` | `attributefix` | `both` |
+| `azurelib` | AzureLib | `azurelib-neo-1.21.1-3.2.10.jar` | `azurelib` | `both` |
+| `baguettelib` | BaguetteLib | `baguettelib-1.21.1-NeoForge-2.0.7.jar` | `baguettelib` | `both` |
+| `bookshelf` | Bookshelf | `bookshelf-neoforge-1.21.1-21.1.81.jar` | `bookshelf` | `both` |
+| `cataclysm-spellbooks` | Cataclysm: Spellbooks | `cataclysm_spellbooks-1.1.15-1.21.jar` | `cataclysm_spellbooks` | `both` |
+| `cataclysm-x-yungs-better-nether-fortress` | Cataclysm x YUNG's Better Nether Fortress | `cataclysm_betterfortresses-1.0.0.jar` | `cataclysm_betterfortresses` | `both` |
+| `compact-machines` | Compact Machines | `compactmachines-neoforge-7.0.89.jar` | `compactmachines` | `both` |
+| `corpse-x-curios-api-compat` | Corpse x Curios API Compat | `corpsecurioscompat-1.21.1-NeoForge-4.2.1.jar` | `corpsecurioscompat` | `both` |
+| `easy-magic` | Easy Magic | `EasyMagic-v21.1.4-1.21.1-NeoForge.jar` | `easymagic` | `both` |
+| `epic-fight-edp` | Epic Fight - EDP (Extended Datapacks) | `EF-ExtendedDatapacks-2.5.6-1.21.1-NeoForge.jar` | `epicfight_edp` | `both` |
+| `epic-fight-resurrection-fork` | Epic Fight: Resurrection | `cdmoveset-2.0-neoforge1.21.1.jar` | `cdmoveset` | `both` |
+| `epic-fight-weapons-compat` | Epic Fight Weapons Compat | `efweaponscompat-1.0.0.jar` | `efweaponscompat` | `both` |
+| `epic-fight-weapons-of-miracles-expansion-wom-plus` | Epic Fight: Weapons of Miracles Expansion (wom plus) | `womplus-21.17-1.0.1.jar` | `womplus` | `both` |
+| `flux-networks` | Flux Networks | `FluxNetworks-1.21.1-8.0.0.jar` | `fluxnetworks` | `both` |
+| `framedblocks` | FramedBlocks | `FramedBlocks-10.6.3.jar` | `framedblocks` | `both` |
+| `framework` | Framework | `framework-neoforge-1.21.1-0.13.11.jar` | `framework` | `both` |
+| `functional-storage` | Functional Storage | `functionalstorage-1.21.1-1.5.8.jar` | `functionalstorage` | `both` |
+| `horseman` | Horseman | `horseman-neoforge-1.21.1-1.5.13.jar` | `horseman` | `both` |
+| `irons-jewelry` | Iron's Gems 'n Jewelry | `irons_jewelry-1.21.1-2.0.2.jar` | `irons_jewelry` | `both` |
+| `jade-addons` | Jade Addons (Neo/Forge) | `JadeAddons-1.21.1-NeoForge-6.1.2.jar` | `jadeaddons` | `both` |
+| `just-enough-effect-descriptions-jeed` | Just Enough Effect Descriptions (JEED) | `jeed-1.21-2.3.6-neoforge.jar` | `jeed` | `both` |
+| `just-enough-professions-jep` | Just Enough Professions (JEP) | `JustEnoughProfessions-neoforge-1.21.1-4.0.5.jar` | `justenoughprofessions` | `client` |
+| `leaves-be-gone` | Leaves Be Gone | `LeavesBeGone-v21.1.1-1.21.1-NeoForge.jar` | `leavesbegone` | `both` |
+| `netherportalfix` | NetherPortalFix | `netherportalfix-neoforge-1.21.1-21.1.1.jar` | `netherportalfix` | `both` |
+| `not-enough-trials` | Not Enough Trials | `NotEnoughTrials-1.21-v6.4-Neoforge.jar` | `notenoughtrials` | `both` |
+| `openblocks-elevator` | OpenBlocks Elevator | `elevatorid-neoforge-1.21.1-1.11.4.jar` | `elevatorid` | `both` |
+| `passable-foliage` | Passable Foliage 🌳 (Neo/Forge) | `PassableFoliage-1.21.1-NeoForge-9.3.2.jar` | `passablefoliage` | `both` |
+| `ping-wheel` | Ping Wheel | `Ping-Wheel-1.12.2-neoforge-1.21.1.jar` | `pingwheel` | `both` |
+| `powah-rearchitected` | Powah! (Rearchitected) | `Powah-6.2.10.jar` | `powah` | `both` |
+| `prickle` | Prickle | `prickle-neoforge-1.21.1-21.1.11.jar` | `prickle` | `both` |
+| `reliquary-reincarnations` | Reliquary Reincarnations | `reliquary-1.21.1-2.0.87.1606.jar` | `reliquary` | `both` |
+| `reliquified-artifacts` | Reliquified Artifacts | `reliquified_artifacts-1.21.1-1.0.13.jar` | `reliquified_artifacts` | `both` |
+| `scorched-guns-neoforged` | Scorched Guns Neoforged | `ScorchedGuns-1.5.jar` | `scguns` | `both` |
+| `silent-gear-metalworks` | Silent Gear Metalworks | `sgearmetalworks-1.21.1-1.5.0.jar` | `sgearmetalworks` | `both` |
+| `simple-voice-chat` | Simple Voice Chat | `voicechat-neoforge-1.21.1-2.6.27.jar` | `voicechat, voicechat_api` | `both` |
+| `simply-swords` | Simply Swords [Fabric & Forge] | `simplyswords-neoforge-1.70.2-1.21.1.jar` | `simplyswords` | `both` |
+| `simply-swords-epicfied-reforged` | Simply Swords Epicfied: Reforged | `simply-swords-epicfied-reforged-0.6.jar` | `simplyswords_epicfied_reforged` | `both` |
+| `simply-tooltips` | Simply Tooltips | `SimplyTooltips-neoforge-0.1.5.jar` | `simplytooltips` | `both` |
+| `sl-library` | SL Library | `SL-Library-PRE-2.0-1.21.1-NeoForge.jar` | `sl_library, sl_data_driven` | `both` |
+| `slm-epic-fight` | SLM: Epic Fight | `SLM-EpicFight-1.4.1-1.21.1-NeoForge.jar` | `slm_epicfight` | `both` |
+| `slm-shader` | SLM: Shader | `SLM-Shaders-3.0.1-1.21.1+[NeoForge]-api.jar` | `slm_shaders` | `both` |
+| `snow-under-trees` | Snow Under Trees | `snowundertrees-1.21.1-1.7.jar` | `snowundertrees` | `both` |
+| `supermartijn642s-config-lib` | SuperMartijn642's Config Lib | `supermartijn642configlib-1.1.8-neoforge-mc1.21.jar` | `supermartijn642configlib` | `both` |
+| `supermartijn642s-core-lib` | SuperMartijn642's Core Lib | `supermartijn642corelib-1.1.26b-neoforge-mc1.21.jar` | `supermartijn642corelib` | `both` |
+| `torchmaster` | Torchmaster | `torchmaster-neoforge-1.21.1-21.1.13.jar` | `torchmaster` | `both` |
+| `trading-post` | Trading Post | `TradingPost-v21.1.1-1.21.1-NeoForge.jar` | `tradingpost` | `both` |
+| `trash-cans` | Trash Cans | `trashcans-1.1.2-neoforge-mc1.21.jar` | `trashcans` | `both` |
+| `trashslot` | TrashSlot | `trashslot-neoforge-1.21.1-21.1.11.jar` | `trashslot` | `both` |
+| `visual-workbench` | Visual Workbench | `VisualWorkbench-v21.1.2-1.21.1-NeoForge.jar` | `visualworkbench` | `both` |
+
+### 7.3 Wave 4A Cross-Mod Integrations & Balance Passes
+
+- **Simply Swords + Epic Fight Dual-Compat Resolution:** Mirrored all **172** `data/simplyswords/**` capability/skill JSONs from `simply-swords-epicfied-reforged-0.6.jar` into `pack/kubejs/data/simplyswords/` so KubeJS loads last and **Simply Swords Epicfied: Reforged** wins 100% of Simply Swords weapons while **Epic Fight Weapons Compat (`efweaponscompat`)** cleanly handles Cataclysm (`data/cataclysm/**`).
+- **Powah! (Rearchitected) Balance Pass (`pack/config/powah.json5`):**
+  - `thermo_generators` (passive): `20 / 40 / 100 / 220 / 450 / 850 / 1400` FE/t (`starter..nitro`, ~50% of stock)
+  - `solar_panels` (passive): `15 / 35 / 90 / 180 / 360 / 700 / 1200` FE/t
+  - `magmators`: `40 / 100 / 240 / 550 / 1200 / 2400 / 4800` FE/t
+  - `furnators`: `40 / 100 / 240 / 500 / 1100 / 2200 / 4200` FE/t
+  - `reactors` (multiblock): `600 / 1500 / 4000 / 9000 / 18000 / 36000 / 64000` FE/t (capped at 64k FE/t Nitro so Mekanism Fission/Fusion & MI Nuclear remain T4–5 endgame kings)
+  - **Uraninite Ore Deduplication:** Suppressed `powah:uraninite_ore`, `uraninite_ore_dense`, `uraninite_ore_poor` via `neoforge:none` in `pack/kubejs/data/powah/neoforge/biome_modifier/` and hid them in JEI; players craft `powah:uraninite` from Mekanism `#c:ingots/uranium` via Powah's native Energizing Orb recipe (or starter blend in `05_compat_wave4_additions.js`). `powah:dry_ice` worldgen preserved.
+- **Scorched Guns Neoforged (`scguns` 1.5) Co-op Safety (`pack/config/scguns-common.toml`):** Disabled `enableBlockRemovalOnExplosions`, `enableGlassBreaking`, `setFireToBlocks`, `enableBlockBreaking`, `enableBeamMining`; tuned `[common.raids]` `nightlyRaidChance = 0.03`, `minDaysBetweenRaids = 7`. Verified **0 Create dependency**. Scorched Guns ores (`anthralite_ore`, `phosphorite`, `rich_phosphorite`, `vehement_coal_ore`, `sulfur_ore`, `nether_sulfur_ore`) are unique (no other mod spawns sulfur ore in worldgen) and `scguns:sulfur_dust` is unified into `#c:dusts/sulfur` (`mekanism` canonical priority in `materials.json`).
+- **Not Enough Trials (`notenoughtrials` v6.4 NeoForge) + Lootr Safety (`pack/config/lootr-common.toml`):**
+  - Uses `yungsapi:yung_jigsaw` (`spacing: 38, separation: 14, salt: 94251327`; `minecraft:trial_chambers` weight `1`, `notenoughtrials:vertical_trial_chambers` weight `10` in `#minecraft:is_mountain`/`#c:is_mountain` with `start_height: -95` below `WORLD_SURFACE_WG` — fits Tectonic `y640` mountains cleanly!).
+  - Explicitly blacklisted all 9 NET Vault loot tables (`minecraft:chests/trial_chambers/vault/{armor,weapons,valuables,ominous,luck_potion,luck_potion_double,tutorial/armor,tutorial/weapons,tutorial/valuables}`) in `pack/config/lootr-common.toml` `[whitelist]` `loot_table_blacklist` (vaults stay per-player natively while regular Trial Chamber supply/end chests convert cleanly to Lootr).
+- **Simple Voice Chat (`voicechat` 2.6.27):** Sensible defaults; **server host note:** expose **UDP port `24454`** on Pelican / Proxmox firewall for voice chat.
+- **Another Furniture (`another_furniture` 4.0.3):** Verified **0 shaped crafting recipe overlaps** against Supplementaries and Dusty Decorations.
+
+### 7.4 Wave 4A JAR-Verified ID Reference (for Wave 4B Agents 1, 2, 3, 5 & 6)
+
+- **Powah! (`powah`):** `powah:dielectric_paste`, `dielectric_casing`, `uraninite`, `energizing_orb`, `energizing_rod_{starter,basic,hardened,blazing,niotic,spirited,nitro}`, `thermo_generator_*`, `solar_panel_*`, `magmator_*`, `furnator_*`, `reactor_*`, `ender_cell_*`, `ender_gate_*`, `crystal_blazing`, `crystal_niotic`, `crystal_spirited`, `crystal_nitro`.
+- **Functional Storage (`functionalstorage`):** `functionalstorage:oak_1`, `oak_2`, `oak_4`, `compacting_drawer`, `simple_compacting_drawer`, `armory_cabinet`, `ender_drawer`, `fluid_1/2/4`, `framed_storage_controller`, `controller_extension`, `linking_tool`, `configuration_tool`, `copper_upgrade`, `gold_upgrade`, `diamond_upgrade`, `netherite_upgrade`, `void_upgrade`, `collector_upgrade`, `puller_upgrade`, `pusher_upgrade`.
+- **Flux Networks (`fluxnetworks`):** `fluxnetworks:flux_dust`, `flux_core`, `flux_block`, `flux_plug`, `flux_point`, `flux_controller`, `flux_configurator`, `basic_flux_storage`, `herculean_flux_storage`, `gargantuan_flux_storage`.
+- **Compact Machines (`compactmachines`):** `compactmachines:personal_shrinking_device`, `machine`, `new_machine`, `wall`, `solid_wall`, `enlarging_module`, `shrinking_module`.
+- **Torchmaster (`torchmaster`):** `torchmaster:megatorch`, `dreadlamp`, `feral_flare_lantern`, `frozen_pearl`.
+- **Trash Cans (`trashcans`):** `trashcans:item_trash_can`, `liquid_trash_can`, `energy_trash_can`, `ultimate_trash_can`.
+- **Trading Post (`tradingpost`):** `tradingpost:trading_post` · **ElevatorMod (`elevatorid`):** `elevatorid:elevator_<color>` · **FramedBlocks (`framedblocks`):** `framedblocks:framed_cube`, `framed_slope`, `framed_stairs`, `framed_slab`, `framed_hammer`, `framed_wrench`, `framing_saw`, `powered_framing_saw`.
+- **Apothic Enchanting (`apothic_enchanting`):** `apothic_enchanting:apothic_enchanting_table`, `hellshelf`, `infused_hellshelf`, `blazing_hellshelf`, `glowing_hellshelf`, `seashelf`, `infused_seashelf`, `crystal_seashelf`, `heart_seashelf`, `deepshelf`, `infused_deepshelf`, `echoing_deepshelf`, `echoing_sculkshelf`, `endshelf`, `infused_endshelf`, `draconic_endshelf`, `library`, `ender_library`, `extraction_tome`, `improved_scrap_tome`. *(Standalone module only — NO full Apotheosis bosses/affixes!)*
+- **Simply Swords (`simplyswords`):** 492 items across standard tiers + Runic (`runic_tablet`, `empowered_remnant`, `runic_forge`, `runic_*`) and Uniques (`brimstone_claymore`, `watcher_claymore`, `storms_edge`, `mjolnir`, `emberblade`, `hearthflame`, `soulkeeper`, `frostfall`, `molten_edge`, `livyatan`, `icewhisper`, `arcanethyst`, `thunderbrand`, `sunfire`, `harbinger`, `whisperwind`, `emberlash`, `waxweaver`, `hiveheart`, `stars_edge`, `wickpiercer`, `tempest`, `flamewind`, `ribboncleaver`, `caelestis`).
+- **Scorched Guns (`scguns`):** 820 items (`anthralite_ingot`, `anthralite_ore`, `sulfur_ore`, `nether_sulfur_ore`, `sulfur_dust`, `vehement_coal_ore`, `phosphorite`, `basic_turret`, `auto_turret`, `advanced_exo_suit_core`, `blunderbuss`, `cr4k_mining_laser`, etc.), 6 structures (`scguns:asgharian_citadel`, `asgharian_tower`, `cog_chambers`, `osgood_lab`, `osgood_lab_outpost`, `trench`), 30 chest loot tables (`scguns:chests/*`).
+- **Silent Gear Metalworks (`sgearmetalworks`):** Tool/armor casts (`axe_cast`, `katana_cast`, `hammer_cast`, `helmet_cast`, `chestplate_cast`, `leggings_cast`, `boots_cast`, etc.) + molten Silent Gear buckets (`molten_crimson_iron_bucket`, `molten_crimson_steel_bucket`, `molten_azure_silver_bucket`, `molten_azure_electrum_bucket`, `molten_blaze_gold_bucket`, etc.).
+- **Cataclysm: Spellbooks (`cataclysm_spellbooks`):** `abyss_spell_book`, `codex_of_malice_spell_book`, `abyssal_warlock_{helmet,mask,chestplate,leggings,boots}`, `bloom_stone_{hat,chestplate,skirt,greaves,staff}`, `amber_staff`, `abyssal_rune`, `abyssal_upgrade_orb`, `affinity_ring_abyssal`, `arcane_cog`, plus 2 loot injections (`additional_amethyst_nest_loot`, `additional_frosted_prison_loot`).
+- **Iron's Gems 'n Jewelry (`irons_jewelry`):** `irons_jewelry:jewelcrafting_station`, `jewelcrafting_guide`, `ring`, `necklace`, `ruby`, `sapphire`, `topaz`, `moonstone`, `peridot`, `onyx`, `garnet`, `recipe` (loot: `irons_jewelry:chests/village/village_jeweler`).
+- **Reliquary Reincarnations (`reliquary`):** `reliquary:alkahestry_tome`, `alkahestry_altar`, `fortune_coin`, `lantern_of_paranoia`, `emperor_chalice`, `infernal_chalice`, `ender_staff`, `glacial_staff`, `harvest_rod`, `ice_magus_rod`, `mercy_cross`, `mob_charm`, `mob_charm_belt`, `handgun`, `pedestal`.
+- **Reliquified Artifacts (`reliquified_artifacts`):** Verified compatible with `relics 0.12.13`, `artifacts 13.2.5`, `octolib 0.6.3.3` (adds Relics-style leveling/research to Artifacts curios).
+- **Ars Additions (`ars_additions`):** `warp_index`, `stabilized_warp_index`, `warp_nexus`, `ender_source_jar`, `ritual_chunk_loading`, `ritual_locate_structure`, `codex_entry`, `lost_codex_entry`, `ancient_codex_entry`, protection charms (`undying_charm`, `void_protection_charm`, `wither_protection_charm`, `sonic_boom_protection_charm`, `fire_resistance_charm`, `fall_prevention_charm`); 4 structures (`arcane_library`, `nexus_tower`, `ruined_portal`, `ruined_portal_large`).
+- **Ars Ocultas (`ars_ocultas`):** `ars_ocultas:altar` (bridges Ars Nouveau Source with Occultism golden sacrificial rituals).
+- **Not Enough Trials (`notenoughtrials` v6.4):** `notenoughtrials:secret_key_single`, `secret_key_multiple`, `ominous_secret_key_single`, `ominous_secret_key_multiple`; 3 custom enchantments (`notenoughtrials:daredevil`, `equity`, `storm_front`); structure `notenoughtrials:vertical_trial_chambers`; 38 `minecraft:chests/trial_chambers/*` & `spawners/trial_chamber/*` tables.
+
+### 7.5 Wave 4A Keybindings Audit Summary (`pack/config/defaultoptions/keybindings.txt`)
+- **0 active keybinding conflicts** across all bound keys.
+- Preserved **`F7`** = Corpse Death History, **`G`** = Epic Fight Lock-On, **`M`** = Diorama 3D Map, **`I`** = Curios, **`B`** = Backpack, **`K`/`P`** = Skill Trees, **`N`** = FTB Quests.
+- New Wave 4 binds: **Simple Voice Chat** Push-to-Talk → `Caps Lock`, Voice Menu → `Pause`, Mute Mic → `Scroll Lock`; **Ping Wheel** Ping → `Right Arrow`; **Scorched Guns** Reload → `Left Arrow`, Modify Attachments → `F9`; **More Overlays** Light Overlay → `F4` (Chunk Bounds unbound); **Loot Beams** Config unbound; secondary TrashSlot / Compact Machines / FramedBlocks / Reliquary / Ars Additions / Simply Swords / AzureLib keys cleanly unbound to avoid conflicts.

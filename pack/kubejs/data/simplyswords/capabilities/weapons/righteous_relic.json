@@ -1,0 +1,32 @@
+{
+  "collider": {
+    "number": 3,
+    "size": [
+      0.25,
+      0.35,
+      0.8
+    ],
+    "center": [
+      0.0,
+      0.0,
+      -0.75
+    ]
+  },
+  "attributes": {
+    "two_hand": {
+      "impact": 1.6,
+      "max_strikes": 3,
+      "armor_negation": 2.8,
+      "damage_bonus": -2.0,
+      "speed_bonus": -0.2
+    },
+    "one_hand": {
+      "impact": 1.2,
+      "max_strikes": 2,
+      "armor_negation": 3.2,
+      "damage_bonus": -2.4,
+      "speed_bonus": -0.3
+    }
+  },
+  "type": "wom:herrscher"
+}

@@ -73,4 +73,18 @@ ItemEvents.modifyTooltips(function (event) {
         Text.yellow('Modern Industrialization — Tier 2 Steam Gateway'),
         Text.gray('Unlocks MI Steam, LV/MV & Quantum lines alongside Oritech and Mekanism.')
     ]);
+
+    // Wave 4 balance & cross-mod clarity tooltips
+    event.add('powah:uraninite', [
+        Text.green('Synota Unification: Craft from Mekanism Uranium'),
+        Text.gray('Energize #c:ingots/uranium in the Powah Energizing Orb (or blend with Dielectric Paste).')
+    ]);
+    event.add('powah:thermo_generator_nitro', [
+        Text.yellow('Synota Balance: Passive Base/Outpost Generator (1,400 FE/t)'),
+        Text.gray('Tuned alongside Oritech, MI, Ender IO & Mekanism power curves.')
+    ]);
+    event.add('powah:reactor_nitro', [
+        Text.yellow('Synota Balance: Multiblock Reactor (up to 64,000 FE/t)'),
+        Text.gray('Complements Tier 4-5 Mekanism Fission/Fusion and MI Nuclear.')
+    ]);
 });

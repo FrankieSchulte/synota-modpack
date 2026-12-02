@@ -36,7 +36,13 @@ RecipeViewerEvents.removeEntries('item', function (event) {
         'modern_industrialization:uranium_ore',
         'modern_industrialization:deepslate_uranium_ore',
         'modern_industrialization:salt_ore',
-        'modern_industrialization:deepslate_salt_ore'
+        'modern_industrialization:deepslate_salt_ore',
+        'powah:uraninite_ore',
+        'powah:uraninite_ore_poor',
+        'powah:uraninite_ore_dense',
+        'powah:deepslate_uraninite_ore',
+        'powah:deepslate_uraninite_ore_poor',
+        'powah:deepslate_uraninite_ore_dense'
     ];
     for (var j = 0; j < hiddenDuplicateOres.length; j++) {
         event.remove(hiddenDuplicateOres[j]);

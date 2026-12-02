@@ -1,0 +1,27 @@
+{
+	"nameKey": "item.simplyswords.arcanethyst",
+	"descriptionKey": "item.simplyswords_epicfied.arcanethyst.desc",
+	"scale": [5, 5, 5],
+	"translate": [0, -10, 0],
+	"rotation": "up",
+	"itemType": "weapon",
+	"transfer Innate": false,
+	"overwritteTooltip": false,
+	"activeSkills": [
+		{
+			"title": "title.simplyswords_epicfied.combo_guide",
+			"description": "description.simplyswords_epicfied.combo_guide_simple",
+			"additional": "additional.simplyswords_epicfied.arcanethyst_combo"
+		},
+		{
+			"title": "title.simplyswords_epicfied.arcanethyst_skill_1",
+			"description": "description.simplyswords_epicfied.arcanethyst_skill_1",
+			"additional": "additional.simplyswords_epicfied.arcanethyst_skill_1"
+		},
+		{
+			"title": "title.simplyswords_epicfied.arcanethyst_skill_2",
+			"description": "description.simplyswords_epicfied.arcanethyst_skill_2",
+			"additional": "additional.simplyswords_epicfied.arcanethyst_skill_2"
+		}
+	 ]
+}

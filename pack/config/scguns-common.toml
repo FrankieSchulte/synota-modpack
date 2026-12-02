@@ -1,0 +1,17 @@
+# ScrubNub Synota's Suite — Scorched Guns Neoforged 1.5 Common Config
+# Co-op claim-safe defaults: disables explosive/heavy/beam/fire block griefing and keeps nightly gun raids paced.
+
+[common]
+	[common.gameplay]
+		[common.gameplay.griefing]
+			enableBlockRemovalOnExplosions = false
+			enableGlassBreaking = false
+			fragileBlockDrops = true
+			setFireToBlocks = false
+			enableBlockBreaking = false
+			enableBeamMining = false
+
+	[common.raids]
+		raidsEnabled = true
+		nightlyRaidChance = 0.03
+		minDaysBetweenRaids = 7

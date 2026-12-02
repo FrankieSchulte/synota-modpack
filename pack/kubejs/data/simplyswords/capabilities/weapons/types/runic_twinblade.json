@@ -1,0 +1,49 @@
+{
+  "collider": {
+    "number": 3,
+    "size": [
+      0.4,
+      0.4,
+      0.8
+    ],
+    "center": [
+      0.0,
+      0.0,
+      -0.75
+    ]
+  },
+  "livingmotion_modifier": {
+    "two_hand": {
+      "idle": "reimportrob:biped/reascer_staff_idle_old",
+      "run": "wom:biped/living/staff_run",
+      "block": "wom:biped/skill/agony_guard",
+      "sneak": "reimportrob:biped/reascer_staff_idle_old",
+      "swim": "epicfight:biped/living/hold_spear",
+      "kneel": "reimportrob:biped/reascer_staff_idle_old",
+      "walk": "reimportrob:biped/reascer_old_sowrd_onehand_walk_forward"
+    }
+  },
+  "hit_particle": "epicfight:hit_blade",
+  "hit_sound": "epicfight:entity.hit.blade",
+  "swing_sound": "simplyswords:elemental_sword_holy_attack_03",
+  "styles": {
+    "default": "two_hand",
+    "cases": []
+  },
+  "combos": {
+    "two_hand": [
+      "reimportrob:biped/reascer_old_staff_auto_1",
+      "wom:biped/combat/ruine_auto_2",
+      "wom:biped/combat/napoleon_auto_1",
+      "wom:biped/combat/napoleon_austerlitz",
+      "wom:biped/skill/napoleon_reload_2",
+      "wom:biped/skill/napoleon_shoot_1",
+      "wom:biped/combat/agony_counter",
+      "wom:biped/combat/napoleon_waterlow"
+    ]
+  },
+  "category": "longsword",
+  "innate_skills": {
+    "two_hand": "s_epicfied:twinblade_skill"
+  }
+}

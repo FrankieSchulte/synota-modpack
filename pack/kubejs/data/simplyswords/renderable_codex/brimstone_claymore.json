@@ -1,0 +1,46 @@
+{
+	"nameKey": "item.simplyswords.brimstone_claymore",
+	"nameColorKey": "gold",
+	"scale": [5, 5, 5],
+	"translate": [0, -10, 0],
+	"rotation": "up",
+	"itemType": "weapon",
+	"transferInnate": false,
+	"overwritteTooltip": false,
+	"passiveSkills": [
+		{
+			"title": "simplyswords_epicfied.brimstone_claymore.title.passive",
+			"description": "simplyswords_epicfied.brimstone_claymore.description.passive",
+			"additional": "simplyswords_epicfied.brimstone_claymore.aditional.passive",
+			"dynamicArgsDescription": [
+				{
+					"argTargetType": "scripted_text",
+					"translatableKey": "simplyswords_epicfied.brimstone_claymore.values.probability",
+					"colorKey": "aqua"
+				}
+			],
+			"dynamicArgsAdditional": [
+				{
+					"argTargetType": "damage_operation",
+					"operation": "addition",
+                    "baseValue": 1,
+					"modifier": 2,
+					"colorKey": "gold",
+					"format": "%.0f"
+				},
+								{
+					"argTargetType": "damage_operation",
+					"operation": "multiplication",
+					"modifier": 1,
+					"colorKey": "red",
+					"format": "%.1f"
+				},
+				{
+					"argTargetType": "scripted_text",
+					"translatableKey": "simplyswords_epicfied.brimstone_claymore.values.seconds",
+					"colorKey": "red"
+				}
+			]
+		}
+	 ]
+}

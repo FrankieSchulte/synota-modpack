@@ -1,0 +1,58 @@
+{
+	"nameKey": "item.simplyswords.watcher_claymore",
+	"nameColorKey": "gold",
+	"scale": [5, 5, 5],
+	"translate": [0, -10, 0],
+	"rotation": "up",
+	"itemType": "weapon",
+	"transferInnate": false,
+	"overwritteTooltip": false,
+	"passiveSkills": [
+		{
+			"title": "simplyswords_epicfied.watcher_claymore.title.passives.one",
+			"description": "simplyswords_epicfied.watcher_claymore.description.passives.one",
+			"additional": "simplyswords_epicfied.watcher_claymore.aditional.passives.one",
+			"dynamicArgsDescription": [
+				{
+					"argTargetType": "scripted_text",
+					"translatableKey": "simplyswords_epicfied.watcher_claymore.values.life.omen",
+					"colorKey": "aqua"
+				},
+				{
+					"argTargetType": "scripted_text",
+					"translatableKey": "simplyswords_epicfied.watcher_claymore.values.probability.omen",
+					"colorKey": "aqua"
+				}
+			]
+		},
+		{
+			"title": "simplyswords_epicfied.watcher_claymore.title.passives.two",
+			"description": "simplyswords_epicfied.watcher_claymore.title.description.two",
+			"additional": "simplyswords_epicfied.watcher_claymore.title.aditional.two",
+			"dynamicArgsDescription": [
+				{
+					"argTargetType": "scripted_text",
+					"translatableKey": "simplyswords_epicfied.watcher_claymore.values.probability.watcher",
+					"colorKey": "aqua"
+				}
+			],
+			"dynamicArgsAdditional": [
+				{
+					"argTargetType": "scripted_text",
+					"translatableKey": "simplyswords_epicfied.watcher_claymore.values.radius.watcher",
+					"colorKey": "red"
+				},
+				{
+					"argTargetType": "scripted_text",
+					"translatableKey": "simplyswords_epicfied.watcher_claymore.values.radius.height.watcher",
+					"colorKey": "red"
+				},
+				{
+					"argTargetType": "scripted_text",
+					"translatableKey": "simplyswords_epicfied.watcher_claymore.values.effect.watcher",
+					"colorKey": "gold"
+				}
+			]
+		}
+	 ]
+}

@@ -1,0 +1,73 @@
+// ScrubNub Synota's Suite — Powah! (Rearchitected) 6.2.10 Balance Config
+// Tuned so Powah complements Oritech, Modern Industrialization, Ender IO 8 & Mekanism
+// instead of outclassing multiblock tech with passive Thermo Generators or 250k FE/t Reactors.
+{
+	general: {
+		player_aerial_pearl: true,
+		dimensional_binding_card: true,
+		lens_of_ender: true,
+		energy_per_fuel_tick: 20,
+		energizing_range: 4,
+		energizing_energy_ratio: 1.0
+	},
+	generators: {
+		// Passive zero-fuel generators (~50% of stock so they are base/outpost helpers, not endgame reactors)
+		thermo_generators: {
+			generation_rates: {
+				starter: 20,
+				basic: 40,
+				hardened: 100,
+				blazing: 220,
+				niotic: 450,
+				spirited: 850,
+				nitro: 1400
+			}
+		},
+		solar_panels: {
+			generation_rates: {
+				starter: 15,
+				basic: 35,
+				hardened: 90,
+				blazing: 180,
+				niotic: 360,
+				spirited: 700,
+				nitro: 1200
+			}
+		},
+		// Active fluid/solid fuel generators (competitive mid-tier power alongside Oritech & Ender IO)
+		magmators: {
+			generation_rates: {
+				starter: 40,
+				basic: 100,
+				hardened: 240,
+				blazing: 550,
+				niotic: 1200,
+				spirited: 2400,
+				nitro: 4800
+			}
+		},
+		furnators: {
+			generation_rates: {
+				starter: 40,
+				basic: 100,
+				hardened: 240,
+				blazing: 500,
+				niotic: 1100,
+				spirited: 2200,
+				nitro: 4200
+			}
+		},
+		// Multiblock Uraninite Reactors (capped at 64k FE/t Nitro so Mekanism Fission/Fusion & MI Nuclear remain T4-5 kings)
+		reactors: {
+			generation_rates: {
+				starter: 600,
+				basic: 1500,
+				hardened: 4000,
+				blazing: 9000,
+				niotic: 18000,
+				spirited: 36000,
+				nitro: 64000
+			}
+		}
+	}
+}

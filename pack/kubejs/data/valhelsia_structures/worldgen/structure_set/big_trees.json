@@ -1,7 +1,12 @@
 {
   "placement": {
     "type": "valhelsia_structures:valhelsia_random_spread",
-    "exclusion_zones": [],
+    "exclusion_zones": [
+      {
+        "other_set": "minecraft:villages",
+        "chunk_count": 10
+      }
+    ],
     "salt": 174100039,
     "separation": 26,
     "spacing": 54
