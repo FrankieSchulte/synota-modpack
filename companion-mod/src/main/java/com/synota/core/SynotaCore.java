@@ -39,6 +39,8 @@ public final class SynotaCore {
     public static final String PACK_DISPLAY_NAME = "ScrubNub Synota's Suite";
     public static final Logger LOGGER = LogUtils.getLogger();
 
+    private final LockedContentHandler lockedContentHandler = new LockedContentHandler();
+
     public SynotaCore(IEventBus modBus, ModContainer modContainer) {
         SynotaAttachments.ATTACHMENT_TYPES.register(modBus);
 
@@ -54,7 +56,7 @@ public final class SynotaCore {
         NeoForge.EVENT_BUS.register(new CoopBossLootHandler());
         NeoForge.EVENT_BUS.register(new DeathStakesHandler());
         NeoForge.EVENT_BUS.register(new WalletCoinCondenser());
-        NeoForge.EVENT_BUS.register(new LockedContentHandler());
+        NeoForge.EVENT_BUS.register(lockedContentHandler);
         NeoForge.EVENT_BUS.register(new CoopDownedAlertHandler());
         NeoForge.EVENT_BUS.register(new StructureDiscoveryHandler());
         NeoForge.EVENT_BUS.register(new ConvergenceRitualHandler());
@@ -71,7 +73,10 @@ public final class SynotaCore {
     }
 
     private void onCommonSetup(final FMLCommonSetupEvent event) {
-        event.enqueueWork(SkillModCompatBridge::registerDynamicListeners);
+        event.enqueueWork(() -> {
+            SkillModCompatBridge.registerDynamicListeners();
+            lockedContentHandler.registerDynamicModListeners();
+        });
     }
 
     private void onConfigReload(final ModConfigEvent.Reloading event) {

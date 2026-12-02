@@ -739,9 +739,16 @@ public final class SkillCombatHandler {
         }
 
         Entity direct = source.getDirectEntity();
+        ResourceLocation directTypeId = direct != null ? BuiltInRegistries.ENTITY_TYPE.getKey(direct.getType()) : null;
+        boolean isScgunsProjectile = directTypeId != null && "scguns".equals(directTypeId.getNamespace());
         PerkSubcategory heldRangedSub = WeaponClassifier.classifyRangedWeapon(attacker.getMainHandItem());
+        boolean isScgunsBeamOrShot = WeaponClassifier.isScorchedGun(attacker.getMainHandItem())
+                && (direct != attacker || msgId.contains("bullet") || msgId.contains("beam")
+                || msgId.contains("laser") || msgId.contains("scguns"));
         boolean isProjectile = source.is(DamageTypeTags.IS_PROJECTILE)
                 || direct instanceof Projectile
+                || isScgunsProjectile
+                || isScgunsBeamOrShot
                 || msgId.contains("arrow") || msgId.contains("trident") || msgId.contains("bullet")
                 || msgId.contains("shot") || msgId.contains("gun") || msgId.contains("laser")
                 || (direct != attacker && heldRangedSub != PerkSubcategory.RANGED_GENERAL);
@@ -1622,6 +1629,14 @@ public final class SkillCombatHandler {
             return PerkSubcategory.RANGED_ARCHERY;
         }
         String dName = direct != null ? direct.getType().toString().toLowerCase(Locale.ROOT) : "";
+        ResourceLocation directTypeId = direct != null ? BuiltInRegistries.ENTITY_TYPE.getKey(direct.getType()) : null;
+        if (directTypeId != null && "scguns".equals(directTypeId.getNamespace())) {
+            String p = directTypeId.getPath().toLowerCase(Locale.ROOT);
+            if (p.contains("grenade") || p.contains("bomb")) {
+                return PerkSubcategory.RANGED_THROWN;
+            }
+            return PerkSubcategory.RANGED_FIREARMS;
+        }
         if (dName.contains("bullet") || dName.contains("gun") || dName.contains("laser") || dName.contains("rocket")
                 || dName.contains("cannon") || dName.contains("dart") || dName.contains("railgun")) {
             return PerkSubcategory.RANGED_FIREARMS;

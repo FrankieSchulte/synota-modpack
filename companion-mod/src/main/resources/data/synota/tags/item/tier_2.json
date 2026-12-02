@@ -5,6 +5,10 @@
     { "id": "synota:tech_proof_t2", "required": false },
     { "id": "synota:magic_proof_t2", "required": false },
     { "id": "synota:sun_spirit_trophy", "required": false },
-    { "id": "synota:guild_catchup_t2", "required": false }
+    { "id": "synota:guild_catchup_t2", "required": false },
+    { "id": "notenoughtrials:secret_key_single", "required": false },
+    { "id": "notenoughtrials:secret_key_multiple", "required": false },
+    { "id": "notenoughtrials:ominous_secret_key_single", "required": false },
+    { "id": "notenoughtrials:ominous_secret_key_multiple", "required": false }
   ]
 }

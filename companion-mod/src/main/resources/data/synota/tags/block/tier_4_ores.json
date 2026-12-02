@@ -15,6 +15,12 @@
     { "id": "modern_industrialization:platinum_ore", "required": false },
     { "id": "modern_industrialization:titanium_ore", "required": false },
     { "id": "modern_industrialization:iridium_ore", "required": false },
-    { "id": "enigmaticlegacyplus:etherium_ore", "required": false }
+    { "id": "enigmaticlegacyplus:etherium_ore", "required": false },
+    { "id": "powah:uraninite_ore", "required": false },
+    { "id": "powah:uraninite_ore_poor", "required": false },
+    { "id": "powah:uraninite_ore_dense", "required": false },
+    { "id": "powah:deepslate_uraninite_ore", "required": false },
+    { "id": "powah:deepslate_uraninite_ore_poor", "required": false },
+    { "id": "powah:deepslate_uraninite_ore_dense", "required": false }
   ]
 }

@@ -32,6 +32,7 @@ public final class SynotaCoreClient {
             Retro64HeadlessCrashFix.apply();
             EternalStarlightRenderLayerFix.apply();
             VideoSettingsSynotaTab.register();
+            LockedFeedbackClientHandler.registerDynamicClientListeners();
         }));
     }
 }

@@ -37,22 +37,29 @@ public final class BiomeTierResolver {
             SoundProfile soundProfile
     ) {}
 
-    private static final Set<String> TIER_2_EXACT_PATHS = Set.of(
+    private static final Set<String> TIER_3_EXACT_PATHS = Set.of(
             "deep_dark",
-            "cave/thermal_caves",
             "cave/mantle_caves",
+            "volcanic_crater",
+            "volcanic_peaks",
+            "caldera",
+            "degraded"
+    );
+
+    private static final Set<String> TIER_2_EXACT_PATHS = Set.of(
+            "cave/thermal_caves",
             "cave/frostfire_caves",
             "cave/deep_caves",
             "icy_cliff"
     );
 
     private static final Set<String> TIER_2_KEYWORDS = Set.of(
-            "deep_dark", "frozen_peaks", "jagged_peaks", "stony_peaks", "howling_peaks",
-            "ice_spikes", "volcanic", "caldera", "basalt", "scarlet_mountains", "mirage",
+            "frozen_peaks", "jagged_peaks", "stony_peaks", "howling_peaks",
+            "ice_spikes", "basalt", "scarlet_mountains", "mirage",
             "skyland", "emerald_peaks", "glacial", "glacier", "alpha_islands", "ancient_sands",
             "bryce", "amethyst", "moonlight", "wintry_lowlands", "snowy_shield",
             "rocky_mountains", "obsidian", "ashen", "crater", "frost", "thermal_caves",
-            "mantle_caves", "icy_cliff", "dead_sea"
+            "icy_cliff", "dead_sea"
     );
 
     private static final Set<String> TIER_1_KEYWORDS = Set.of(
@@ -85,7 +92,7 @@ public final class BiomeTierResolver {
             if ("minecraft:the_end".equals(dim) || "bloodmagic:dungeon".equals(dim)) {
                 return FrontierTier.TIER_4;
             }
-            if ("minecraft:the_nether".equals(dim)) {
+            if ("minecraft:the_nether".equals(dim) || dim.contains("eternal_starlight")) {
                 return FrontierTier.TIER_3;
             }
             if (dim.contains("aether")) {
@@ -103,7 +110,7 @@ public final class BiomeTierResolver {
         if ("nullscape".equals(ns) || "bloodmagic".equals(ns)) {
             return FrontierTier.TIER_4;
         }
-        if ("incendium".equals(ns)) {
+        if ("incendium".equals(ns) || "eternal_starlight".equals(ns)) {
             return FrontierTier.TIER_3;
         }
         if ("aether".equals(ns) || "deep_aether".equals(ns) || "aether_redux".equals(ns)) {
@@ -113,6 +120,9 @@ public final class BiomeTierResolver {
             return FrontierTier.TIER_1;
         }
 
+        if (TIER_3_EXACT_PATHS.contains(path) || path.contains("deep_dark")) {
+            return FrontierTier.TIER_3;
+        }
         if (TIER_2_EXACT_PATHS.contains(path)) {
             return FrontierTier.TIER_2;
         }
@@ -174,6 +184,20 @@ public final class BiomeTierResolver {
         // 2. BLOOD MAGIC — ENDLESS DEMON REALM (Tier IV)
         if ("bloodmagic:dungeon".equals(dim) || "bloodmagic".equals(ns)) {
             return new BiomePresentation(tier, name, "Demon Realm", "Endless Demon Dungeon", 0xB81D3A, 0xFF7A8A, 0xFFE8EC, SoundProfile.SOUL_NETHER);
+        }
+
+        // 3. ETERNAL STARLIGHT (Tier III — Starlit Dimension)
+        if (dim.contains("eternal_starlight") || "eternal_starlight".equals(ns)) {
+            if (path.contains("abyss") || path.contains("umbral") || path.contains("dark")) {
+                return new BiomePresentation(tier, name, "Eternal Starlight", "Abyssal Starlight", 0x6E5AE6, 0xC4B8FF, 0xEFEBFF, SoundProfile.ABYSSAL_VOID);
+            }
+            if (path.contains("permafrost") || path.contains("icy")) {
+                return new BiomePresentation(tier, name, "Eternal Starlight", "Starlit Permafrost", 0x6EC8F5, 0xC9ECFF, 0xEDF9FF, SoundProfile.CRYSTAL_VOID);
+            }
+            if (path.contains("scarlet") || path.contains("solaris")) {
+                return new BiomePresentation(tier, name, "Eternal Starlight", "Crimson Starfall", 0xE6647A, 0xFFB8C6, 0xFFEDF0, SoundProfile.CRYSTAL_VOID);
+            }
+            return new BiomePresentation(tier, name, "Eternal Starlight", "Starlit Expanse", 0x5EC9E8, 0xB8F0FF, 0xEBFAFF, SoundProfile.CRYSTAL_VOID);
         }
 
         // 4. INCENDIUM & VANILLA NETHER (Tier III — Scorched Depths)
@@ -313,6 +337,7 @@ public final class BiomeTierResolver {
             String dim = dimensionId.toString().toLowerCase(Locale.ROOT);
             if ("minecraft:the_nether".equals(dim)) return "The Nether";
             if ("minecraft:the_end".equals(dim)) return "The End";
+            if (dim.contains("eternal_starlight")) return "Eternal Starlight";
             if ("bloodmagic:dungeon".equals(dim)) return "Demon Realm";
             if (dim.contains("aether")) return "The Aether";
         }
@@ -320,6 +345,7 @@ public final class BiomeTierResolver {
             String ns = biomeId.getNamespace().toLowerCase(Locale.ROOT);
             return switch (ns) {
                 case "minecraft", "biomeswevegone" -> "Overworld";
+                case "eternal_starlight" -> "Eternal Starlight";
                 case "bloodmagic" -> "Demon Realm";
                 case "ars_elemental" -> "Arcane Wilds";
                 case "hexerei" -> "Witchwood";

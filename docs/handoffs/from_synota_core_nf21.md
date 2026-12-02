@@ -1,8 +1,8 @@
 # Agent 1 (`synota_core`) — NeoForge 1.21.1 Migration Handoff
 
-- **Branch:** `nf21/synota-core` (branched from `neoforge-1.21.1` / v0.9.36 baseline `a85746f`)
+- **Branch:** `nf21/synota-core` (rebased onto `neoforge-1.21.1` / `9e1fde3`)
 - **Target Stack:** Minecraft `1.21.1` · NeoForge `21.1.268` (`versionRange="[21.1,)"`) · ModDevGradle `2.0.107` · Java `21` (bytecode major `65`)
-- **Artifact:** `pack/mods/synota_core-1.0.0.jar` (307 entries, 142 classes, 54 validated JSON/mcmeta files, **0 errors, 0 warnings** under `-Xlint:deprecation -Xlint:unchecked`, **0 `net/minecraftforge/` references**)
+- **Artifact:** `pack/mods/synota_core-1.0.0.jar` (309 entries, 144 classes, 54 validated JSON/mcmeta files, **0 errors, 0 warnings** under `-Xlint:deprecation -Xlint:unchecked`, **0 `net/minecraftforge/` references**)
 
 ---
 
@@ -133,3 +133,60 @@ for candidate in \
   fi
 done
 ```
+
+---
+
+## 9. Wave 4 Update — World Audit Structure Alignment & Full Wave 4 Mod Integration
+
+All Wave 4 mod item/block/structure/gun/accessory IDs and event hooks were audited directly against the exact NeoForge 1.21.1 JARs before editing. Every mod datapack tag entry uses `{"id": "...", "required": false}` with **0 ghost IDs**, **0 cross-tier duplicates**, and **0 stale `nyfsspiders` / Alex's `citadel` / `incendium:reactor` references**.
+
+### Part A — World Audit Structure Tiers, Discovery Banners & Biome Alignment (`world_audit_1201_to_1211.md`)
+
+- **Fixed broken Incendium structure ID:** Replaced `"incendium:reactor"` → **`"incendium:nether_reactor"`** across `data/synota/tags/worldgen/structure/tier_3.json`, `StructureTierRegistry.java`, and `StructureDiscoveryHandler.java`.
+- **Resolved `minecraft:ancient_city` Tier Alignment:** Moved `"minecraft:ancient_city"` from `tier_2.json` → **`tier_3.json`** so Ancient Cities match `pack/kubejs/data/synota/tags/worldgen/biome/biome_tier_3.json` (`minecraft:deep_dark`). Updated `BiomeTierResolver.java` accordingly (`deep_dark`, `cave/mantle_caves`, `volcanic_crater`, `volcanic_peaks`, `caldera`, `evilcraft:degraded`, and `eternal_starlight:*` all resolve cleanly to Tier 3 with bespoke Eternal Starlight atmospheric HUD palettes).
+- **Added missing progression boss & dungeon structures** across `data/synota/tags/worldgen/structure/tier_1..4.json` (total `14 / 24 / 19 / 11` entries), mirrored 1:1 in `StructureTierRegistry.java` and given Valheim-style discovery banners in `StructureDiscoveryHandler.java` (stripping dropped 1.20.1 `terramity:*` & `skarrier_mobs:*` structures):
+  - **Tier 1 (`14`):** `mowziesmobs:wrought_chamber`, `hexerei:dark_coven`, `hexerei:nature_coven`, `irons_spellbooks:evoker_fort`, `irons_spellbooks:pyromancer_tower`, `bosses_of_mass_destruction:void_blossom`, plus existing early frontier structures.
+  - **Tier 2 (`24`):** `notenoughtrials:vertical_trial_chambers` (alongside `minecraft:trial_chambers`), `mowziesmobs:{frostmaw_spawn,umvuthana_grove,monastery}`, `hexerei:baba_yaga_hut`, `irons_spellbooks:{catacombs,impaled_icebreaker,mountain_tower}`, `bosses_of_mass_destruction:lich_tower`, `block_factorys_bosses:{yeti_hideout,sandworm_nest}`, `eternal_starlight:{golem_forge,starlight_ruins}`, `scguns:{osgood_lab,trench}`, `ars_additions:ruined_warp_portal`, plus Aether & Deep Aether dungeons.
+  - **Tier 3 (`19`):** `minecraft:ancient_city`, `incendium:nether_reactor`, `bosses_of_mass_destruction:gauntlet_arena`, `block_factorys_bosses:{underworld_arena,kraken_arena}`, `eternal_starlight:{cursed_garden,ice_island}`, `irons_spellbooks:citadel`, `scguns:{asgharian_citadel,cog_knight_camp}`, `ars_additions:arcane_library`, plus Cataclysm & Incendium Nether landmarks.
+  - **Tier 4 (`11`):** `bosses_of_mass_destruction:obsidilith_arena`, `block_factorys_bosses:dragon_tower`, `cataclysm:acropolis` (verified present), plus Cataclysm & End citadels.
+
+### Part B.1 — Wave 4 Item & Block Ore Tags (1,864 Unique Locked Items, 0 Ghost IDs)
+
+- **Ore Block Tags (`data/synota/tags/block/tier_{1..4}_ores.json`):**
+  - `tier_1_ores.json` (`22`): `+4` (`scguns:sulfur_ore`, `deepslate_sulfur_ore`, `phosphorite`, `rich_phosphorite`).
+  - `tier_2_ores.json` (`23`): `+2` (`scguns:anthralite_ore`, `deepslate_anthralite_ore`).
+  - `tier_3_ores.json` (`27`): `+2` (`scguns:nether_sulfur_ore`, `vehement_coal_ore`).
+  - `tier_4_ores.json` (`21`): `+6` (`powah:uraninite_ore{_poor,,_dense}` & `deepslate_uraninite_ore{_poor,,_dense}` defensive fallback).
+- **Gear & Tech Lock Tags (`data/synota/tags/item/tier_{1..5}_locked.json`):**
+  - `tier_1_locked.json` (`330`, `+154`), `tier_2_locked.json` (`542`, `+202`), `tier_3_locked.json` (`573`, `+260`), `tier_4_locked.json` (`411`, `+153`), `tier_5_locked.json` (`8`).
+  - Covers all Wave 4 mods aligned 1:1 with Agent 4's KubeJS wave (`05_compat_wave4_additions.js`):
+    - **Scorched Guns Neoforged (`scguns`):** All 141 firearms (`T1` scrap/flintlock/copper → `T2` iron/anthralite/treated brass → `T3` diamond-steel/nether/brass-heavy/Scorched → `T4` plasma/energy/boss firearms), ExoSuit + specialty armor, and gunsmithing stations.
+    - **Simply Swords (`simplyswords`):** Iron/Gold/Bronze/Copper archetypes (`T1`), Diamond/Steel/Relic tier (`T2`), Netherite/Runic/Tier-3 Uniques (`T3`), Osmium/Prometheum/Tier-4 Uniques (`T4`).
+    - **Powah! (`powah`):** Starter/Basic/Hardened (`T2`), Blazing/Niotic (`T3`), Spirited/Nitro (`T4`) across all 14 machine/battery/cable families.
+    - **Cataclysm: Spellbooks (`cataclysm_spellbooks`):** Tier 3 Nether/Ignis/Monstrosity & Tier 4 Void/Abyss/Desert/Harbinger/Scylla spellbooks, weapons, staves & armor.
+    - **Iron's Gems 'n Jewelry (`irons_jewelry`):** Tier 1 crafting stations + ring/necklace (raw gems tagged in `tier_1.json` for Tier 1 badges/Loot Beams without locking pickup).
+    - **Reliquary Reincarnations (`reliquary`):** Tier 1–3 relics & Hunter's Handgun.
+    - **Ars Additions (`ars_additions`) & Ars Ocultas (`ars_ocultas:altar`):** Tier 1–4 magical utilities/altars.
+    - **Apothic Enchanting (`apothic_enchanting`), Flux Networks (`fluxnetworks`), Compact Machines (`compactmachines`), Functional Storage (`functionalstorage`), Torchmaster (`torchmaster`):** Tiered across T1–T4.
+    - **Not Enough Trials (`notenoughtrials`):** Secret keys tagged in `tier_2.json`.
+
+### Part B.2 — Weapon Classification, Combat Balance, & Firearm Locks
+
+- **`WeaponClassifier.java`:** Added cached reflection check `isScorchedGun(Item/ItemStack)` (`top.ribs.scguns.item.GunItem`) so all 141 Scorched Guns classify as `PerkSubcategory.RANGED_FIREARMS`; mapped all Simply Swords archetypes & uniques (`MELEE_REACH`, `MELEE_HEAVY`, `MELEE_FAST`, preventing `simplyswords:*` chakrams/spears from misclassifying as `RANGED_THROWN`) and all Cataclysm: Spellbooks weapons/staves/spellbooks.
+- **`SkillCombatHandler.java` & `SkillModCompatBridge.java`:** Recognized `scguns` projectiles & beam weapons as `RANGED_FIREARMS` (grenades/bombs → `RANGED_THROWN`) so Roguelike Ranged/Firearms XP and Fateweaver perks apply cleanly; added `cataclysm_spellbooks:disc_driver` to magic implements without intercepting melee spellblades.
+- **`CombatBalanceTable.java`, `WeaponDpsCalculator.java`, & `GearBalanceHandler.java`:**
+  - Audited all 141 `ScorchedGuns-1.5.jar` gun JSONs & `ProjectileEntity` (which resets `invulnerableTime = 0` and divides `damage` by `projectileAmount`): added cached reflection `resolveScorchedGunProfile(ItemStack)` reading live `GunItem.getModifiedGun(stack)` stats + dynamic per-tier DPS/alpha ceiling scaling (`computeScorchedGunScale`: `T1 12 DPS / 18 alpha`, `T2 16 / 24`, `T3 21.5 / 32`, `T4 28 / 42`), applied live in `GearBalanceHandler.onRangedDamageRebalance` for both projectile and beam hits (leaving balanced guns untouched at `1.0x` and excluding bayonet melee swings).
+  - Audited Simply Swords (`ModToolMaterial.RUNIC`/`UNIQUE`): added targeted T3 DPS ceiling trims for the 6 fastest T3 uniques (`bramblethorn`, `molten_edge`, `wickpiercer`, `dreadtide`, `whisperwind`, `magiblade`) and added `MELEE_ABILITIES` entries for iconic Simply Swords uniques & Cataclysm: Spellbooks weapons, plus `reliquary:handgun` ranged profile.
+- **`LockedContentHandler.java` & `LockedFeedbackClientHandler.java` (registered in `SynotaCore` / `SynotaCoreClient`):**
+  - Because `GunItem.use()` returns `PASS` and firing runs through `C2SMessageShoot`, added reflection-safe `EventPriority.HIGHEST` hooks on **`top.ribs.scguns.event.GunFireEvent$Pre`**: server cancels firing & sends locked toast BEFORE ammo consumption or projectile spawn; client cancels local recoil/sound desync & pulses the hotbar Lock Pill.
+
+### Part B.3 — Loot Beams: Refork (`3.4.7`) Verification
+
+- Verified against Agent 5's Wave 4 handoff (`from_visuals_perf_nf21.md` §4.3) and `pack/config/lootbeams/light_config.toml`: **Loot Beams: Refork natively evaluates `#synota:tier_1..5`** via `color_override_by_tag` and `whitelist_by_tag` with the exact progression RGB hexes (`#55FF55`, `#55CCFF`, `#FF6B2B`, `#B855FF`, `#FFD700`) and **zero `ItemStack` NBT / DataComponent mutation** (preserving chest & Refined Storage 2 stacking). No redundant client bridge in `synota_core` is needed; our updated `#synota:tier_1..5` tags feed Loot Beams automatically.
+
+### Part B.4 — Death Protection Completeness (`DeathStakesHandler.java`)
+
+- **Verified via bytecode (`accessories-neoforge-1.1.0-beta.48+1.21.1.jar`, `corpse-neoforge-1.21.1-1.1.22.jar`, `ScorchedGuns-1.5.jar`):**
+  - **Scorched Guns ExoSuit:** All ExoSuit upgrades, cores, and pouch inventories live inside `DataComponents.CUSTOM_DATA` directly on the 4 worn armor `ItemStack`s → 100% preserved by both `Corpse` (normal death) and `DeathStakesHandler` (if Soulbound).
+  - **The Aether 1.5.10 Embedded `Accessories` + `Corpse`:** `AccessoriesForge.onEntityDeath` runs at `EventPriority.NORMAL` and appends dropped Aether accessories (gloves, pendants, capes, rings, misc) into `LivingDropsEvent.getDrops()` (while `DropRule.KEEP` / `keepAccessoryInventory` accessories stay equipped via `HOLDER_ATTACHMENT_TYPE` `.copyOnDeath()`). `Corpse` runs at `EventPriority.LOWEST` and sweeps all remaining `getDrops()` into `Death.additionalItems`.
+- **Gap Fixed in `DeathStakesHandler.java`:** Added **`onPlayerDropsLate(LivingDropsEvent)` at `EventPriority.LOW`** (strictly AFTER `Accessories`/`Curios` at `NORMAL`, strictly BEFORE `Corpse` at `LOWEST`). Any Soulbound Aether accessory/Curio or late-dropped Lightman's wallet is rescued into `SynotaAttachments.DEATH_STAKES` via `appendLateSoulboundItems` (preserving `HIGH`-pass coin scatter/toll report counters), while non-soulbound Aether accessories flow untouched into `Corpse`'s `additionalItems`. Also cleared `equippedWalletBeforeDeath` on `PlayerLoggedOutEvent`.

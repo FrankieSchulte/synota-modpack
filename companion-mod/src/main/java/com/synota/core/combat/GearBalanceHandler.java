@@ -1,6 +1,7 @@
 package com.synota.core.combat;
 
 import com.synota.core.SynotaCore;
+import com.synota.core.skills.WeaponClassifier;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -24,6 +25,7 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Applies Synota's DPS-driven item attribute rebalances (melee damage/speed, armor defense/toughness/KB res),
@@ -120,16 +122,24 @@ public final class GearBalanceHandler {
     }
 
     /**
-     * Applies firearm / ranged weapon damage scale multipliers so rebalanced guns & bows
-     * deal the exact DPS shown in their tooltips.
+     * Applies firearm / ranged weapon damage scale multipliers so rebalanced guns (including
+     * Scorched Guns Neoforged projectiles and beam weapons) &amp; bows deal the exact DPS shown in their tooltips.
      */
     @SubscribeEvent(priority = EventPriority.HIGH)
     public void onRangedDamageRebalance(LivingDamageEvent.Pre event) {
         if (event.getEntity().level().isClientSide()) return;
         if (event.getNewDamage() <= 0.0f) return;
         if (!(event.getSource().getEntity() instanceof ServerPlayer player)) return;
-        // Only scale indirect/projectile hits (never melee swings with a gun)
-        if (event.getSource().getDirectEntity() == player) return;
+
+        // Only scale indirect/projectile hits or Scorched Guns beam/bullet damage (never bayonet/melee swings with a gun)
+        if (event.getSource().getDirectEntity() == player) {
+            String msgId = event.getSource().getMsgId() == null ? "" : event.getSource().getMsgId().toLowerCase(Locale.ROOT);
+            boolean isGunBeam = msgId.contains("bullet") || msgId.contains("beam")
+                    || msgId.contains("laser") || msgId.contains("scguns");
+            if (!isGunBeam) {
+                return;
+            }
+        }
 
         ItemStack held = player.getMainHandItem();
         CombatBalanceTable.RangedProfile profile = resolveHeldRangedProfile(held);
@@ -187,7 +197,12 @@ public final class GearBalanceHandler {
     private static CombatBalanceTable.RangedProfile resolveHeldRangedProfile(ItemStack stack) {
         if (stack == null || stack.isEmpty()) return null;
         ResourceLocation rl = BuiltInRegistries.ITEM.getKey(stack.getItem());
-        return CombatBalanceTable.RANGED_PROFILES.get(rl.toString());
+        CombatBalanceTable.RangedProfile explicit = CombatBalanceTable.RANGED_PROFILES.get(rl.toString());
+        if (explicit != null) return explicit;
+        if (WeaponClassifier.isScorchedGun(stack.getItem())) {
+            return WeaponDpsCalculator.resolveScorchedGunProfile(stack);
+        }
+        return null;
     }
 
     private static double sumAdditions(

@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    { "id": "minecraft:ancient_city", "required": false },
     { "id": "minecraft:fortress", "required": false },
     { "id": "betterfortresses:fortress", "required": false },
     { "id": "minecraft:bastion_remnant", "required": false },
@@ -8,8 +9,16 @@
     { "id": "incendium:sanctum", "required": false },
     { "id": "incendium:infernal_altar", "required": false },
     { "id": "incendium:pipeline", "required": false },
-    { "id": "incendium:reactor", "required": false },
+    { "id": "incendium:nether_reactor", "required": false },
     { "id": "cataclysm:soul_black_smith", "required": false },
-    { "id": "cataclysm:burning_arena", "required": false }
+    { "id": "cataclysm:burning_arena", "required": false },
+    { "id": "block_factorys_bosses:kraken_ship", "required": false },
+    { "id": "block_factorys_bosses:underworld_arena", "required": false },
+    { "id": "bosses_of_mass_destruction:gauntlet_arena", "required": false },
+    { "id": "irons_spellbooks:citadel", "required": false },
+    { "id": "irons_spellbooks:ancient_battleground", "required": false },
+    { "id": "eternal_starlight:cursed_garden", "required": false },
+    { "id": "eternal_starlight:golem_forge", "required": false },
+    { "id": "scguns:asgharian_citadel", "required": false }
   ]
 }
