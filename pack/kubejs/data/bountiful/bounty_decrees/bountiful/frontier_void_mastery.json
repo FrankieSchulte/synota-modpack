@@ -4,5 +4,8 @@
   ],
   "rewards": [
     "synota_t4_rews"
-  ]
+  ],
+  "canSpawn": false,
+  "canReveal": false,
+  "canWanderBuy": false
 }

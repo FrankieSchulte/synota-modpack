@@ -1,28 +1,53 @@
 // priority: 650
-// Agent 3 (Skill Tree, Economy & Loot) — Biome-Tier Loot Progression & Balance (Tiers 0-5)
+// Agent 3 (Skill Tree, Economy & Loot) — NeoForge 1.21.1 / LootJS 3.7.0
+// Biome-Tier & Structure-Tier Loot Progression & Balance (Tiers 0-5)
 //
 // 1. Disables Lightman's Currency's native chest GLM & Epic Fight's global random skillbook GLM
-//    (paired with empty datapack overrides for lightmanscurrency:loot_addons/{chest,entity,boss}/*)
+//    (paired with empty datapack overrides for lightmanscurrency:loot_table/loot_addons/{chest,entity,boss}/*)
 //    so Day-1 Buried Treasure never drops Platinum Coins and Combat Manuals stay curated rewards.
-// 2. Strips all 33 unused non-Terraria Lightman's coins/piles/blocks + village archaeology coin leaks
-//    + Terramity progression/grief-bypass items + Overworld Helium Flamingo.
+// 2. Strips all 33 unused non-Terraria Lightman's coins/piles/blocks across CHEST, ENTITY, and VAULT
+//    loot + Lightman's village/archaeology coin leaks + Overworld Helium Flamingo.
 // 3. Surgical P0 Overworld anti-skip nerfs (preserving every mod's unique structure personality!):
-//    no Day-1 Desert Ancient Debris/Netherite, no Tier 4 Onyx / Tier 3 Daemonium / Wither Skulls in
-//    Overworld Terramity structures, no Tier 5 Black Matter in Tier 3 Nether, no Tier 3 Ender IO
-//    Dark Steel / Vibrant alloys in Tier 0-1 Overworld chests, and toned-down Terralith Day-1 villages.
-// 4. Additive Biome-Tier Chest Caches (#synota:biome_tier_0 .. #synota:biome_tier_4) layering
-//    rebalanced Terraria 100:1 Coin caches + Fateweaver Reroll Tokens (ONLY on non-junk chests!)
-//    + tier-appropriate bonus ores/supplies on top of real loot chests.
+//    no Day-1 Ancient Debris / Netherite / Tier 3-5 alloys / Heavy Core / Mace in Tier 0-1 Overworld
+//    chests, toned-down Terralith Day-1 villages, Wave 14 landmark anti-flood sanitizer, and Vanilla
+//    1.21 Trial Chambers & Ominous Vaults (LootType.VAULT) Tier 2 pacing & coin rewards.
+// 4. Additive Biome-Tier + Structure-Tier Chest Caches (#synota:biome_tier_0 .. #synota:biome_tier_4)
+//    layering Terraria 100:1 Coin caches + Fateweaver Reroll Tokens (ONLY on non-junk chests!)
+//    + tier-appropriate 1.21.1 bonus ores/supplies (Oritech, JDT, MI, Silent Gear, Nature's Aura,
+//    EvilCraft, Aether's Delight, Eternal Starlight, Mekanism, Iron's Spellbooks).
 // 5. Spawn-Locked Tiered Mob Coin & XP Rewards (reads synota_biome_tier stamped on spawn by
-//    synota_core so kiting a Tier 2-3 mob across a biome border never cheeses rewards) + baseline
-//    mob coins + non-overlapping Wave 2 side encounters + missing Vanilla/Modded boss coin payouts
-//    + Warden Sculk Catalyst restoration + barren dungeon chest buffs (Aether, Mowzie's, Ocean
-//    Monuments, Witch Huts, BOMD Lich Tower & Gauntlet).
+//    synota_core so kiting a Tier 2-4 mob across a biome border never cheeses rewards) + baseline
+//    mob coins (incl. 1.21 Bogged & Breeze) + non-overlapping 1.21.1 boss coin payouts + barren
+//    dungeon chest buffs (Aether, Mowzie's, Ocean Monuments, Witch Huts, BOMD Lich Tower & Gauntlet).
 //
-// NOTE: Strictly uses `var` (KubeJS 2001.6.5 / Rhino rule — never `const` or `let`).
+// NOTE: Strictly uses `var` and `function` (KubeJS 2101.7 / Rhino rule — never `const` or `let`).
 
 function synotaRandInt(minVal, maxVal) {
   return minVal + Math.floor(Math.random() * (maxVal - minVal + 1))
+}
+
+function synotaRolls(minVal, maxVal) {
+  if (minVal === maxVal) return NumberProvider.constant(minVal)
+  return NumberProvider.uniform(NumberProvider.constant(minVal), NumberProvider.constant(maxVal))
+}
+
+function synotaEntry(itemId, count, weight) {
+  var entry = LootEntry.of(Item.of(itemId, count || 1))
+  if (weight !== undefined && weight !== null) {
+    entry = entry.withWeight(weight)
+  }
+  return entry
+}
+
+function synotaGetTableId(context) {
+  try {
+    if (!context) return ''
+    if (context.getId) return String(context.getId())
+    if (context.getQueriedLootTableId) return String(context.getQueriedLootTableId())
+  } catch (err) {
+    return ''
+  }
+  return ''
 }
 
 // =========================================================================
@@ -72,6 +97,7 @@ var SYNOTA_JUNK_CHEST_EXACT = {
   // Plants, starter crops & basic food filler
   'minecraft:stick': true,
   'minecraft:dead_bush': true,
+  'minecraft:short_grass': true,
   'minecraft:grass': true,
   'minecraft:tall_grass': true,
   'minecraft:fern': true,
@@ -196,49 +222,44 @@ function synotaIsJunkChestItem(stack) {
   return false
 }
 
-function synotaChestHasRealLoot(ctx) {
+function synotaChestHasRealLoot(context, loot) {
   try {
-    if (!ctx) return false
-    if (ctx.getLootTableId) {
-      var tid = String(ctx.getLootTableId())
-      if (tid === 'minecraft:chests/spawn_bonus_chest') return false
-    }
-    if (ctx.lootSize && ctx.lootSize() <= 0) return false
-    var hasReal = false
-    ctx.forEachLoot(function (stack) {
-      if (hasReal) return
+    if (!context || !loot) return false
+    var tid = synotaGetTableId(context)
+    if (tid === 'minecraft:chests/spawn_bonus_chest') return false
+    var sz = loot.size()
+    if (sz <= 0) return false
+    for (var i = 0; i < sz; i++) {
+      var stack = loot.get(i)
       if (!synotaIsJunkChestItem(stack)) {
-        hasReal = true
+        return true
       }
-    })
-    return hasReal
+    }
+    return false
   } catch (err) {
     return false
   }
 }
 
-function synotaIsTier5Chest(ctx) {
+function synotaIsTier5Chest(context) {
   try {
-    if (!ctx) return false
-    var tid = ctx.getLootTableId ? String(ctx.getLootTableId()) : ''
+    if (!context) return false
+    var tid = synotaGetTableId(context)
     if (
       tid.indexOf('end_city') !== -1 ||
       tid.indexOf('cataclysm:') === 0 ||
-      tid.indexOf('bloodmagic:') === 0 ||
       tid.indexOf('dungeons_and_taverns:chests/end') !== -1 ||
-      tid.indexOf('terramity:chests/gundalf') !== -1 ||
-      tid.indexOf('terramity:chests/spire') !== -1
+      tid.indexOf('enigmaticlegacyplus:chests/end_') === 0
     ) {
       return true
     }
-    var lvl = ctx.getLevel ? ctx.getLevel() : null
-    if (lvl) {
-      if (String(lvl.dimension) === 'bloodmagic:dungeon') return true
-      var pos = ctx.getBlockPos ? ctx.getBlockPos() : null
+    var lvl = context.getLevel ? context.getLevel() : null
+    if (lvl && context.getPosition) {
+      var pos = context.getPosition()
       if (pos) {
-        var bHolder = lvl.getBiome(pos)
-        if (bHolder && bHolder.unwrapKey && bHolder.unwrapKey().isPresent()) {
-          var bId = String(bHolder.unwrapKey().get().location())
+        var blk = lvl.getBlock(Math.floor(pos.x()), Math.floor(pos.y()), Math.floor(pos.z()))
+        if (blk && blk.biomeId) {
+          var bId = String(blk.biomeId)
           if (bId.indexOf('nullscape:') === 0) return true
         }
       }
@@ -249,9 +270,9 @@ function synotaIsTier5Chest(ctx) {
   return false
 }
 
-function synotaApplyTierChestRewards(ctx, biomeTier) {
-  if (!synotaChestHasRealLoot(ctx)) return
-  var tid = ctx.getLootTableId ? String(ctx.getLootTableId()) : ''
+function synotaApplyTierChestRewards(context, loot, biomeTier) {
+  if (!synotaChestHasRealLoot(context, loot)) return
+  var tid = synotaGetTableId(context)
   var structureTier = synotaGetStructureLootTier(tid)
   var effectiveTier = structureTier > biomeTier ? structureTier : biomeTier
   if (effectiveTier < 0) effectiveTier = 0
@@ -259,21 +280,20 @@ function synotaApplyTierChestRewards(ctx, biomeTier) {
   var cfg = SYNOTA_CHEST_TIER_BY_NUM[effectiveTier]
   if (!cfg) return
   if (cfg.primaryCoin && Math.random() < cfg.primaryChance) {
-    ctx.addLoot(LootEntry.of(cfg.primaryCoin, synotaRandInt(cfg.primaryMin, cfg.primaryMax)))
+    loot.addItem(Item.of(cfg.primaryCoin, synotaRandInt(cfg.primaryMin, cfg.primaryMax)))
   }
   if (cfg.rareCoin && Math.random() < cfg.rareChance) {
-    ctx.addLoot(LootEntry.of(cfg.rareCoin, synotaRandInt(cfg.rareMin, cfg.rareMax)))
+    loot.addItem(Item.of(cfg.rareCoin, synotaRandInt(cfg.rareMin, cfg.rareMax)))
   }
   if (cfg.rerollChance > 0 && Math.random() < cfg.rerollChance) {
-    ctx.addLoot(LootEntry.of('synota:perk_reroll_token', 1))
+    loot.addItem(Item.of('synota:perk_reroll_token', 1))
   }
 }
 
 // =========================================================================
-// WAVE 14 STRUCTURE-TIER RESOLVER & ANTI-SKIP / ANTI-FLOOD SANITIZER
-// Covers all 7 landmark structure mods:
-//   totw_modded, structory, structory_towers, dungeons_arise,
-//   dungeons_arise_seven_seas, explorify, valhelsia_structures
+// STRUCTURE-TIER RESOLVER & ANTI-SKIP / ANTI-FLOOD SANITIZER
+// Covers all 7 landmark structure mods + Vanilla 1.21 Trial Chambers +
+// Bosses' Rise + Eternal Starlight.
 // Canonical tiers match StructureTierRegistry (1..4); returns 0 otherwise.
 // =========================================================================
 function synotaStartsWithAny(str, prefixes) {
@@ -369,6 +389,19 @@ function synotaGetStructureLootTier(tableId) {
   var ns = tableId.substring(0, colon)
   var path = tableId.substring(colon + 1)
 
+  if (ns === 'minecraft') {
+    if (path.indexOf('chests/trial_chambers/') === 0) return 2
+    return 0
+  }
+  if (ns === 'eternal_starlight') {
+    if (path.indexOf('chests/') === 0) return 3
+    return 0
+  }
+  if (ns === 'block_factorys_bosses') {
+    if (path.indexOf('chests/dragon_tower') === 0) return 4
+    if (path.indexOf('chests/underworld_arena') === 0) return 3
+    return 0
+  }
   if (ns === 'totw_modded') {
     return 1
   }
@@ -421,76 +454,80 @@ var SYNOTA_DIAMOND_TO_IRON = {
   'minecraft:diamond_boots': 'minecraft:iron_boots',
 }
 
-function synotaSanitizeWave14StructureLoot(ctx) {
+function synotaSanitizeWave14StructureLoot(context, loot) {
   try {
-    if (!ctx || !ctx.getLootTableId) return
-    var tid = String(ctx.getLootTableId())
+    if (!context || !loot) return
+    var tid = synotaGetTableId(context)
     var sTier = synotaGetStructureLootTier(tid)
     if (sTier <= 0) return
 
     var toRemove = {}
     var toAdd = []
+    var sz = loot.size()
 
-    ctx.forEachLoot(function (stack) {
-      if (!stack || stack.isEmpty()) return
+    for (var i = 0; i < sz; i++) {
+      var stack = loot.get(i)
+      if (!stack || stack.isEmpty()) continue
       var id = String(stack.id)
       var isNetherite = id.indexOf('minecraft:netherite_') === 0 || id === 'minecraft:ancient_debris'
 
       if (sTier === 1) {
         if (isNetherite) {
           toRemove[id] = true
-          toAdd.push(LootEntry.of('minecraft:iron_ingot', 1))
-          toAdd.push(LootEntry.of('lightmanscurrency:coin_copper', synotaRandInt(4, 10)))
+          toAdd.push(Item.of('minecraft:iron_ingot', 1))
+          toAdd.push(Item.of('lightmanscurrency:coin_copper', synotaRandInt(4, 10)))
         } else if (
           id === 'minecraft:elytra' ||
           id === 'minecraft:nether_star' ||
           id === 'minecraft:wither_skeleton_skull' ||
-          id === 'minecraft:trident'
+          id === 'minecraft:trident' ||
+          id === 'minecraft:heavy_core' ||
+          id === 'minecraft:mace'
         ) {
           toRemove[id] = true
-          toAdd.push(LootEntry.of('lightmanscurrency:coin_copper', synotaRandInt(4, 10)))
+          toAdd.push(Item.of('lightmanscurrency:coin_copper', synotaRandInt(4, 10)))
         } else if (id === 'minecraft:totem_of_undying' || id === 'minecraft:enchanted_golden_apple') {
           toRemove[id] = true
-          toAdd.push(LootEntry.of('minecraft:golden_apple', 1))
-          toAdd.push(LootEntry.of('lightmanscurrency:coin_copper', synotaRandInt(4, 8)))
+          toAdd.push(Item.of('minecraft:golden_apple', 1))
+          toAdd.push(Item.of('lightmanscurrency:coin_copper', synotaRandInt(4, 8)))
         } else if (id === 'minecraft:diamond_block') {
           toRemove[id] = true
-          toAdd.push(LootEntry.of('minecraft:iron_ingot', synotaRandInt(2, 3)))
+          toAdd.push(Item.of('minecraft:iron_ingot', synotaRandInt(2, 3)))
         } else if (id === 'minecraft:emerald_block') {
           toRemove[id] = true
-          toAdd.push(LootEntry.of('minecraft:emerald', synotaRandInt(1, 2)))
+          toAdd.push(Item.of('minecraft:emerald', synotaRandInt(1, 2)))
         } else if (id === 'minecraft:gold_block') {
           toRemove[id] = true
-          toAdd.push(LootEntry.of('minecraft:gold_ingot', synotaRandInt(2, 3)))
+          toAdd.push(Item.of('minecraft:gold_ingot', synotaRandInt(2, 3)))
         } else if (SYNOTA_DIAMOND_TO_IRON[id]) {
           toRemove[id] = true
-          toAdd.push(LootEntry.of(SYNOTA_DIAMOND_TO_IRON[id], 1))
+          toAdd.push(Item.of(SYNOTA_DIAMOND_TO_IRON[id], 1))
         }
       } else if (sTier === 2) {
         if (isNetherite) {
           toRemove[id] = true
-          toAdd.push(LootEntry.of('minecraft:diamond', synotaRandInt(1, 2)))
+          toAdd.push(Item.of('minecraft:diamond', synotaRandInt(1, 2)))
         } else if (id === 'minecraft:elytra' || id === 'minecraft:nether_star' || id === 'minecraft:wither_skeleton_skull') {
           toRemove[id] = true
-          toAdd.push(LootEntry.of('lightmanscurrency:coin_iron', 1))
+          toAdd.push(Item.of('lightmanscurrency:coin_iron', 1))
         } else if (id === 'minecraft:diamond_block') {
           toRemove[id] = true
-          toAdd.push(LootEntry.of('minecraft:diamond', synotaRandInt(2, 3)))
+          toAdd.push(Item.of('minecraft:diamond', synotaRandInt(2, 3)))
         } else if (id === 'minecraft:emerald_block') {
           toRemove[id] = true
-          toAdd.push(LootEntry.of('minecraft:emerald', synotaRandInt(3, 4)))
+          toAdd.push(Item.of('minecraft:emerald', synotaRandInt(3, 4)))
         } else if (id === 'minecraft:totem_of_undying' || id === 'minecraft:enchanted_golden_apple') {
           toRemove[id] = true
-          toAdd.push(LootEntry.of('minecraft:golden_apple', 1))
-          toAdd.push(LootEntry.of('lightmanscurrency:coin_iron', 1))
+          toAdd.push(Item.of('minecraft:golden_apple', 1))
+          toAdd.push(Item.of('lightmanscurrency:coin_iron', 1))
         }
       } else if (sTier === 3) {
         if (id === 'minecraft:elytra' || id === 'minecraft:nether_star') {
           toRemove[id] = true
-          toAdd.push(LootEntry.of('lightmanscurrency:coin_iron', 2))
+          toAdd.push(Item.of('lightmanscurrency:coin_iron', 2))
         } else if (id === 'minecraft:netherite_block') {
           toRemove[id] = true
-          toAdd.push(LootEntry.of('minecraft:netherite_scrap', 1))
+          toAdd.push(Item.of('minecraft:netherite_scrap', 1))
         } else if (id === 'minecraft:diamond_block' || id === 'minecraft:emerald_block') {
           if (stack.count > 1) stack.count = 1
         } else if (id === 'minecraft:gold_block' || id === 'minecraft:netherite_scrap') {
@@ -501,23 +538,23 @@ function synotaSanitizeWave14StructureLoot(ctx) {
       } else if (sTier >= 4) {
         if (id === 'minecraft:nether_star') {
           toRemove[id] = true
-          toAdd.push(LootEntry.of('lightmanscurrency:coin_gold', 1))
+          toAdd.push(Item.of('lightmanscurrency:coin_gold', 1))
         } else if (id === 'minecraft:netherite_block') {
           toRemove[id] = true
-          toAdd.push(LootEntry.of('minecraft:netherite_ingot', 2))
+          toAdd.push(Item.of('minecraft:netherite_ingot', 2))
         } else if (id === 'minecraft:diamond_block' || id === 'minecraft:emerald_block') {
           if (stack.count > 2) stack.count = 2
         }
       }
-    })
+    }
 
     for (var remId in toRemove) {
       if (toRemove[remId] === true) {
-        ctx.removeLoot(remId)
+        loot.remove(remId)
       }
     }
     for (var j = 0; j < toAdd.length; j++) {
-      ctx.addLoot(toAdd[j])
+      loot.addItem(toAdd[j])
     }
   } catch (err) {
     console.warn('[Synota Loot Balance] Wave 14 sanitizer skipped: ' + err)
@@ -613,10 +650,10 @@ LootJS.modifiers(function (event) {
   // 1. DISABLE UNCURATED GLOBAL LOOT MODIFIERS (P0 FIX)
   // =========================================================================
   // Kills Lightman's Currency T3/T4/T5 chest coin injection (6 Platinum in Buried Treasure!)
-  event.removeGlobalModifier('lightmanscurrency:coins_in_chests')
+  event.removeGlobalModifiers('lightmanscurrency:coins_in_chests')
   // Kills random Epic Fight skillbook drops across ALL vanilla & modded mobs/chests
   // (04_loot_and_bosses.js / 04b / 04c run at lower priority 600-580 and still award boss manuals!)
-  event.removeGlobalModifier('epicfight:skillbook_modifier')
+  event.removeGlobalModifiers('epicfight:skillbook_modifier')
 
   // =========================================================================
   // 2. STRIP UNUSED LIGHTMAN'S CURRENCY ITEMS & ARCHAEOLOGY COIN LEAKS
@@ -658,13 +695,14 @@ LootJS.modifiers(function (event) {
   ]
 
   removedLightmansCoins.forEach(function (coinId) {
-    event.addLootTypeModifier(LootType.CHEST).removeLoot(coinId)
-    event.addLootTypeModifier(LootType.ENTITY).removeLoot(coinId)
+    event.addTypeModifier(LootType.CHEST).removeLoot(coinId)
+    event.addTypeModifier(LootType.ENTITY).removeLoot(coinId)
+    event.addTypeModifier(LootType.VAULT).removeLoot(coinId)
   })
 
   // Strip Lightman's Desert Banker & Village Shop archaeology Platinum/Gold coin leaks
   event
-    .addLootTableModifier(/^lightmanscurrency:(archaeology|chest)\/.*/)
+    .addTableModifier(/^lightmanscurrency:(archaeology|chest)\/.*/)
     .removeLoot('lightmanscurrency:coin_emerald')
     .removeLoot('lightmanscurrency:coin_gold')
     .removeLoot('lightmanscurrency:coin_iron')
@@ -673,72 +711,24 @@ LootJS.modifiers(function (event) {
   // =========================================================================
   // 3. SURGICAL P0 PROGRESSION-SKIP NERFS (KEEPING UNIQUE LOOT INTACT)
   // =========================================================================
-  // Block Terramity grief/economy-skip gadgets from generic chests
-  var blockedChestItems = [
-    'terramity:slot_machine',
-    'terramity:antimatter_bomb',
-    'terramity:black_hole_bomb',
-    'terramity:warp_whistle',
-    'terramity:ocarina_of_power',
-  ]
-  blockedChestItems.forEach(function (itemId) {
-    event.addLootTypeModifier(LootType.CHEST).removeLoot(itemId)
-  })
-
-  // Keep Helium Flamingo flight End City-only (remove from Overworld Strongholds/Ancient Cities)
+  // Keep Helium Flamingo flight End City-only (remove from Overworld chests & Trial Vaults)
   event
-    .addLootTypeModifier(LootType.CHEST)
-    .anyDimension('minecraft:overworld')
+    .addTypeModifier(LootType.CHEST)
+    .matchDimension(['minecraft:overworld'])
     .removeLoot('artifacts:helium_flamingo')
 
-  // Terramity Overworld Desert Ancient Outcrop: no Day-1 Ancient Debris, Netherite Scrap, or Iridium
   event
-    .addLootTableModifier('terramity:chests/ancient_outcrop_loot')
-    .replaceLoot('minecraft:ancient_debris', 'terramity:sapphire')
-    .replaceLoot('minecraft:netherite_scrap', 'terramity:topaz')
-    .replaceLoot('terramity:iridium_chunk', 'minecraft:gold_ingot')
-
-  // Terramity Overworld Structures: strip Tier 3-4 ores/materials, pre-Nether Wither Skulls,
-  // and OP early flight/immortality curios (keep all other themed Terramity loot intact!)
-  var terramityOverworldTables = [
-    'terramity:chests/infested_lab_loot',
-    'terramity:chests/overgrown_facility_loot',
-    'terramity:chests/subterranean_shrine_loot',
-    'terramity:chests/catacombs_loot',
-    'terramity:chests/suspicious_shrine_loot',
-  ]
-  terramityOverworldTables.forEach(function (tableId) {
-    event
-      .addLootTableModifier(tableId)
-      .replaceLoot('terramity:onyx', 'terramity:sapphire')
-      .replaceLoot('terramity:daemonium_chunk', 'minecraft:iron_ingot')
-      .replaceLoot('terramity:deepslate_iridescent_ore', 'terramity:topaz')
-      .removeLoot('minecraft:wither_skeleton_skull')
-      .removeLoot('terramity:hover_charm')
-      .removeLoot('terramity:anti_gravity_belt')
-      .removeLoot('terramity:tome_of_ascension')
-      .removeLoot('terramity:die_of_revival')
-  })
-
-  // Terramity Overworld Mobs: stop Duskrok Netherite Scrap & Gatmancer Tier 4 Onyx farming
-  event
-    .addEntityLootModifier('terramity:duskrok')
-    .replaceLoot('minecraft:netherite_scrap', 'minecraft:gold_ingot')
-
-  event
-    .addEntityLootModifier('terramity:gatmancer')
-    .replaceLoot('terramity:onyx', 'terramity:sapphire')
-
-  // Terramity Tier 3 Nether Chthonic Dungeon: keep Tier 5 Black Matter & Prismatic Jewel in T4-5!
-  event
-    .addLootTableModifier('terramity:chests/chthonic_dungeon_loot')
-    .replaceLoot('terramity:black_matter', 'terramity:daemonium_chunk')
-    .replaceLoot('terramity:prismatic_jewel', 'terramity:ruby')
+    .addTypeModifier(LootType.VAULT)
+    .matchDimension(['minecraft:overworld'])
+    .removeLoot('artifacts:helium_flamingo')
 
   // High-tier Alloys, Weapons, Relics & Boss Materials: strip/downgrade in Tier 0-1 Overworld chests only
-  // (Players braving Tier 2-3 Overworld hotspots or the Nether/Starlight/End can still find them!)
+  // (Players braving Tier 2-3 Overworld hotspots, Trial Vaults, or the Nether/Starlight/End still find them!)
   var earlyBiomeTags = ['#synota:biome_tier_0', '#synota:biome_tier_1']
   var earlyBlockedHighTierLoot = [
+    // Vanilla 1.21 Trial Chamber apex items (keep strictly inside Ominous Vaults!)
+    'minecraft:heavy_core',
+    'minecraft:mace',
     // Ender IO Tier 3
     'enderio:dark_steel_sword',
     'enderio:dark_steel_ingot',
@@ -746,6 +736,20 @@ LootJS.modifiers(function (event) {
     'enderio:pulsating_alloy_ingot',
     'enderio:vibrant_gear',
     'enderio:energized_gear',
+    // Oritech / Just Dire Things / Modern Industrialization Tier 3-5 alloys & circuits
+    'oritech:adamant_ingot',
+    'oritech:duratium_ingot',
+    'oritech:energite_ingot',
+    'oritech:prometheum_ingot',
+    'justdirethings:celestigem',
+    'justdirethings:eclipsealloy_ingot',
+    'modern_industrialization:titanium_ingot',
+    'modern_industrialization:iridium_ingot',
+    'modern_industrialization:quantum_circuit',
+    // Enigmatic Legacy+ & Eternal Starlight Tier 3-4 metals
+    'enigmaticlegacyplus:etherium_ingot',
+    'eternal_starlight:golem_steel_ingot',
+    'eternal_starlight:aethersent_ingot',
     // Born in Chaos Tier 3-5
     'born_in_chaos_v1:dark_metal_ingot',
     'born_in_chaos_v1:dark_metal_nugget',
@@ -779,25 +783,12 @@ LootJS.modifiers(function (event) {
     'relics:elytra_booster',
     'relics:space_dissector',
     'relics:infinity_ham',
-    // Cataclysm / Terramity / Bosses' Rise Tier 3-5 materials & boss gear
+    // Cataclysm & Bosses' Rise Tier 3-5 materials & boss gear
     'cataclysm:ignitium_ingot',
     'cataclysm:cursium_ingot',
     'cataclysm:witherite_ingot',
     'cataclysm:void_core',
     'cataclysm:essence_of_the_storm',
-    'terramity:black_matter',
-    'terramity:profanum',
-    'terramity:antiprism',
-    'terramity:prismatic_jewel',
-    'terramity:void_alloy',
-    'terramity:exodium_superalloy',
-    'terramity:hellspec_alloy',
-    'terramity:conductite',
-    'terramity:nyxium',
-    'terramity:reverium',
-    'terramity:onyx',
-    'terramity:iridium',
-    'terramity:iridium_chunk',
     'block_factorys_bosses:knight_sword',
     'block_factorys_bosses:knight_helmet',
     'block_factorys_bosses:knight_chestplate',
@@ -808,31 +799,33 @@ LootJS.modifiers(function (event) {
   ]
   earlyBiomeTags.forEach(function (bTag) {
     var mod = event
-      .addLootTypeModifier(LootType.CHEST)
-      .anyDimension('minecraft:overworld')
-      .anyBiome(bTag)
-      .apply(function (ctx) {
-        var tid = ctx && ctx.getLootTableId ? String(ctx.getLootTableId()) : ''
+      .addTypeModifier(LootType.CHEST)
+      .matchDimension(['minecraft:overworld'])
+      .matchBiome(bTag)
+      .customAction(function (context, loot) {
+        var tid = synotaGetTableId(context)
         // Preserve properly sanitized Tier 3-4 megastructure rewards (e.g. WDA Skyships/Palaces/Foundry)
         if (synotaGetStructureLootTier(tid) >= 3) return
         var rem = {}
         var add = []
-        ctx.forEachLoot(function (stack) {
-          if (!stack || stack.isEmpty()) return
+        var sz = loot.size()
+        for (var i = 0; i < sz; i++) {
+          var stack = loot.get(i)
+          if (!stack || stack.isEmpty()) continue
           var id = String(stack.id)
           if (id === 'minecraft:ancient_debris' || id === 'minecraft:netherite_scrap') {
             rem[id] = true
-            add.push(LootEntry.of('minecraft:gold_ingot', 1))
+            add.push(Item.of('minecraft:gold_ingot', 1))
           } else if (id === 'minecraft:netherite_ingot') {
             rem[id] = true
-            add.push(LootEntry.of('minecraft:diamond', 1))
+            add.push(Item.of('minecraft:diamond', 1))
           }
-        })
+        }
         for (var k in rem) {
-          if (rem[k] === true) ctx.removeLoot(k)
+          if (rem[k] === true) loot.remove(k)
         }
         for (var a = 0; a < add.length; a++) {
-          ctx.addLoot(add[a])
+          loot.addItem(add[a])
         }
       })
     earlyBlockedHighTierLoot.forEach(function (blockedId) {
@@ -840,37 +833,67 @@ LootJS.modifiers(function (event) {
     })
   })
 
-  // Wave 14 Landmark & Structure Mods (TotW Modded, Structory, Structory Towers, WDA, Seven Seas,
+  // Landmark & Structure Mods (TotW Modded, Structory, Structory Towers, WDA, Seven Seas,
   // Explorify, Valhelsia Structures): tier-matched anti-skip & mineral-block flood sanitizer!
   event
-    .addLootTableModifier(/^(totw_modded|structory|structory_towers|dungeons_arise|dungeons_arise_seven_seas|explorify|valhelsia_structures):.*/)
-    .apply(function (ctx) {
-      synotaSanitizeWave14StructureLoot(ctx)
+    .addTableModifier(/^(totw_modded|structory|structory_towers|dungeons_arise|dungeons_arise_seven_seas|explorify|valhelsia_structures):.*/)
+    .customAction(function (context, loot) {
+      synotaSanitizeWave14StructureLoot(context, loot)
     })
 
   // Terralith Day-1 Fortified/Desert Villages: prevent Day-1 Emerald Blocks, Diamond Ore & Notch Apples
   event
-    .addLootTableModifier(/^terralith:village\/.*/)
-    .replaceLoot('minecraft:emerald_block', 'minecraft:gold_ingot')
-    .replaceLoot('minecraft:deepslate_diamond_ore', 'minecraft:raw_iron')
-    .replaceLoot('minecraft:enchanted_golden_apple', 'minecraft:golden_apple')
+    .addTableModifier(/^terralith:village\/.*/)
+    .replaceLoot('minecraft:emerald_block', synotaEntry('minecraft:gold_ingot', 1))
+    .replaceLoot('minecraft:deepslate_diamond_ore', synotaEntry('minecraft:raw_iron', 1))
+    .replaceLoot('minecraft:enchanted_golden_apple', synotaEntry('minecraft:golden_apple', 1))
 
   event
-    .addLootTableModifier('terralith:spire/treasure')
+    .addTableModifier('terralith:spire/treasure')
     .removeLoot('minecraft:trident')
+
+  // Vanilla 1.21 Trial Chambers & Ominous Vaults (Tier 2 Landmark Balance):
+  // - Normal Trial Vaults / Trial Chamber chests: downgrade mineral-block floods & pay Tier 2 coins
+  // - Ominous Vaults: preserve Heavy Core / Mace progression & pay a curated 2-5 Silver + 4% Reroll Token
+  event
+    .addTypeModifier(LootType.VAULT)
+    .replaceLoot('minecraft:diamond_block', synotaEntry('minecraft:diamond', 2))
+    .replaceLoot('minecraft:emerald_block', synotaEntry('minecraft:emerald', 3))
+    .customAction(function (context, loot) {
+      var tid = synotaGetTableId(context)
+      if (tid.indexOf('ominous') !== -1) {
+        loot.addItem(Item.of('lightmanscurrency:coin_iron', synotaRandInt(2, 5)))
+        if (Math.random() < 0.04) {
+          loot.addItem(Item.of('synota:perk_reroll_token', 1))
+        }
+      } else {
+        loot.addItem(Item.of('lightmanscurrency:coin_copper', synotaRandInt(12, 28)))
+        if (Math.random() < 0.18) {
+          loot.addItem(Item.of('lightmanscurrency:coin_iron', synotaRandInt(1, 2)))
+        }
+        if (Math.random() < 0.01) {
+          loot.addItem(Item.of('synota:perk_reroll_token', 1))
+        }
+      }
+    })
+
+  event
+    .addTableModifier(/^minecraft:chests\/trial_chambers\/.*/)
+    .replaceLoot('minecraft:diamond_block', synotaEntry('minecraft:diamond', 2))
+    .replaceLoot('minecraft:emerald_block', synotaEntry('minecraft:emerald', 3))
 
   // =========================================================================
   // 4. ADDITIVE BIOME-TIER + STRUCTURE-TIER CHEST CACHES & REROLL TOKENS (T0-T5)
   //    Evaluates native chest loot FIRST: empty, spawn_bonus_chest, and
   //    junk-only filler chests receive ZERO bonus coins and ZERO Reroll Tokens!
-  //    Uses effectiveTier = Math.max(biomeTier, structureTier) for Wave 14 mods.
+  //    Uses effectiveTier = Math.max(biomeTier, structureTier) for landmark mods.
   // =========================================================================
   // Tier 0 (Homestead): Copper ONLY (~35% for 2-6 Copper) + 0.1% Reroll Token
   event
-    .addLootTypeModifier(LootType.CHEST)
-    .anyBiome('#synota:biome_tier_0')
-    .apply(function (ctx) {
-      synotaApplyTierChestRewards(ctx, 0)
+    .addTypeModifier(LootType.CHEST)
+    .matchBiome('#synota:biome_tier_0')
+    .customAction(function (context, loot) {
+      synotaApplyTierChestRewards(context, loot, 0)
     })
 
   // Modest Copper bonus on classic Overworld Treasure chests (Buried Treasure, Pyramids,
@@ -885,219 +908,233 @@ LootJS.modifiers(function (event) {
   ]
   overworldTreasureTables.forEach(function (tableId) {
     event
-      .addLootTableModifier(tableId)
-      .addWeightedLoot([1, 2], [
-        LootEntry.of('lightmanscurrency:coin_copper', 8).withWeight(3),
-        LootEntry.of('lightmanscurrency:coin_copper', 14).withWeight(2),
-      ])
+      .addTableModifier(tableId)
+      .pool(function (pool) {
+        pool.rolls(synotaRolls(1, 2))
+        pool.addEntry(synotaEntry('lightmanscurrency:coin_copper', 8, 3))
+        pool.addEntry(synotaEntry('lightmanscurrency:coin_copper', 14, 2))
+      })
   })
 
   // Tier 1 (Frontier Wilds): Copper ONLY (~45% for 5-14 Copper) + 0.5% Reroll Token + Frontier supplies
   event
-    .addLootTypeModifier(LootType.CHEST)
-    .anyBiome('#synota:biome_tier_1')
-    .apply(function (ctx) {
-      synotaApplyTierChestRewards(ctx, 1)
+    .addTypeModifier(LootType.CHEST)
+    .matchBiome('#synota:biome_tier_1')
+    .customAction(function (context, loot) {
+      synotaApplyTierChestRewards(context, loot, 1)
     })
 
   event
-    .addLootTypeModifier(LootType.CHEST)
-    .anyBiome('#synota:biome_tier_1')
+    .addTypeModifier(LootType.CHEST)
+    .matchBiome('#synota:biome_tier_1')
     .randomChance(0.4)
-    .addWeightedLoot([1, 1], [
-      LootEntry.of('minecraft:raw_iron', 3).withWeight(4),
-      LootEntry.of('thermal:raw_tin', 3).withWeight(3),
-      LootEntry.of('thermal:raw_silver', 2).withWeight(3),
-      LootEntry.of('thermal:raw_lead', 2).withWeight(3),
-      LootEntry.of('minecraft:raw_gold', 2).withWeight(2),
-      LootEntry.of('irons_spellbooks:arcane_essence', 3).withWeight(2),
-    ])
+    .pool(function (pool) {
+      pool.rolls(synotaRolls(1, 1))
+      pool.addEntry(synotaEntry('minecraft:raw_iron', 3, 4))
+      pool.addEntry(synotaEntry('mekanism:raw_tin', 3, 3))
+      pool.addEntry(synotaEntry('occultism:raw_silver', 2, 3))
+      pool.addEntry(synotaEntry('mekanism:raw_lead', 2, 3))
+      pool.addEntry(synotaEntry('minecraft:raw_gold', 2, 2))
+      pool.addEntry(synotaEntry('caverns_and_chasms:spinel', 2, 2))
+      pool.addEntry(synotaEntry('silentgear:bort', 2, 2))
+      pool.addEntry(synotaEntry('irons_spellbooks:arcane_essence', 3, 2))
+    })
 
   // Tier 2 (Harsh Overworld Peaks/Caves + The Aether):
   // Copper (~50% for 10-24) + RARE Silver (~12% for 1-2) + 1.0% Reroll Token + Tier 2 ores & alloys
   event
-    .addLootTypeModifier(LootType.CHEST)
-    .anyBiome('#synota:biome_tier_2')
-    .apply(function (ctx) {
-      synotaApplyTierChestRewards(ctx, 2)
+    .addTypeModifier(LootType.CHEST)
+    .matchBiome('#synota:biome_tier_2')
+    .customAction(function (context, loot) {
+      synotaApplyTierChestRewards(context, loot, 2)
     })
 
   event
-    .addLootTypeModifier(LootType.CHEST)
-    .anyBiome('#synota:biome_tier_2')
+    .addTypeModifier(LootType.CHEST)
+    .matchBiome('#synota:biome_tier_2')
     .randomChance(0.5)
-    .addWeightedLoot([1, 1], [
-      LootEntry.of('minecraft:diamond', 2).withWeight(3),
-      LootEntry.of('thermal:raw_nickel', 3).withWeight(3),
-      LootEntry.of('terramity:sapphire', 2).withWeight(3),
-      LootEntry.of('terramity:topaz', 2).withWeight(3),
-      LootEntry.of('aether:zanite_gemstone', 2).withWeight(2),
-      LootEntry.of('tconstruct:steel_ingot', 2).withWeight(2),
-      LootEntry.of('botania:manasteel_ingot', 2).withWeight(2),
-      LootEntry.of('irons_spellbooks:uncommon_ink', 1).withWeight(2),
-    ])
+    .pool(function (pool) {
+      pool.rolls(synotaRolls(1, 1))
+      pool.addEntry(synotaEntry('minecraft:diamond', 2, 3))
+      pool.addEntry(synotaEntry('oritech:raw_nickel', 3, 3))
+      pool.addEntry(synotaEntry('justdirethings:ferricore_ingot', 2, 3))
+      pool.addEntry(synotaEntry('modern_industrialization:aluminum_ingot', 2, 2))
+      pool.addEntry(synotaEntry('aether:zanite_gemstone', 2, 2))
+      pool.addEntry(synotaEntry('naturesaura:infused_iron', 2, 2))
+      pool.addEntry(synotaEntry('aethersdelight:arkenium_ingot', 2, 2))
+      pool.addEntry(synotaEntry('irons_spellbooks:uncommon_ink', 1, 2))
+    })
 
   // Tier 3 Dimension Chests (The Nether / Eternal Starlight):
   // Copper (~50% for 18-40) + RARE Silver (~22% for 1-4; NO Gold!) + 2.0% Reroll Token + T3 ores
   var tier3Dims = ['minecraft:the_nether', 'eternal_starlight:starlight']
   event
-    .addLootTypeModifier(LootType.CHEST)
-    .anyDimension(tier3Dims)
-    .anyBiome('#synota:biome_tier_3')
-    .apply(function (ctx) {
-      synotaApplyTierChestRewards(ctx, 3)
+    .addTypeModifier(LootType.CHEST)
+    .matchDimension(tier3Dims)
+    .matchBiome('#synota:biome_tier_3')
+    .customAction(function (context, loot) {
+      synotaApplyTierChestRewards(context, loot, 3)
     })
 
   event
-    .addLootTypeModifier(LootType.CHEST)
-    .anyDimension(tier3Dims)
-    .anyBiome('#synota:biome_tier_3')
+    .addTypeModifier(LootType.CHEST)
+    .matchDimension(tier3Dims)
+    .matchBiome('#synota:biome_tier_3')
     .randomChance(0.55)
-    .addWeightedLoot([1, 1], [
-      LootEntry.of('minecraft:netherite_scrap', 1).withWeight(2),
-      LootEntry.of('tconstruct:raw_cobalt', 3).withWeight(3),
-      LootEntry.of('forbidden_arcanus:arcane_crystal', 2).withWeight(3),
-      LootEntry.of('malum:raw_soulstone', 3).withWeight(3),
-      LootEntry.of('terramity:ruby', 2).withWeight(3),
-      LootEntry.of('terramity:iridium_chunk', 2).withWeight(2),
-      LootEntry.of('enderio:dark_steel_ingot', 2).withWeight(2),
-      LootEntry.of('irons_spellbooks:rare_ink', 1).withWeight(2),
-    ])
+    .pool(function (pool) {
+      pool.rolls(synotaRolls(1, 1))
+      pool.addEntry(synotaEntry('minecraft:netherite_scrap', 1, 2))
+      pool.addEntry(synotaEntry('oritech:adamant_ingot', 2, 3))
+      pool.addEntry(synotaEntry('justdirethings:celestigem', 1, 2))
+      pool.addEntry(synotaEntry('forbidden_arcanus:arcane_crystal', 2, 3))
+      pool.addEntry(synotaEntry('malum:raw_soulstone', 3, 3))
+      pool.addEntry(synotaEntry('evilcraft:dark_power_gem', 2, 2))
+      pool.addEntry(synotaEntry('eternal_starlight:deepsilver_ingot', 2, 3))
+      pool.addEntry(synotaEntry('enderio:dark_steel_ingot', 2, 2))
+      pool.addEntry(synotaEntry('irons_spellbooks:rare_ink', 1, 2))
+    })
 
   // Overworld Tier 3 Hotspots (Deep Dark / Volcanic / Caldera / Scorched Caves):
   // Capped to Tier 2 coin/reroll curve & Tier 2+ loot so Day-1 Overworld explorers cannot skip progression!
   event
-    .addLootTypeModifier(LootType.CHEST)
-    .anyDimension('minecraft:overworld')
-    .anyBiome('#synota:biome_tier_3')
-    .apply(function (ctx) {
-      synotaApplyTierChestRewards(ctx, 2)
+    .addTypeModifier(LootType.CHEST)
+    .matchDimension(['minecraft:overworld'])
+    .matchBiome('#synota:biome_tier_3')
+    .customAction(function (context, loot) {
+      synotaApplyTierChestRewards(context, loot, 2)
     })
 
   event
-    .addLootTypeModifier(LootType.CHEST)
-    .anyDimension('minecraft:overworld')
-    .anyBiome('#synota:biome_tier_3')
+    .addTypeModifier(LootType.CHEST)
+    .matchDimension(['minecraft:overworld'])
+    .matchBiome('#synota:biome_tier_3')
     .randomChance(0.45)
-    .addWeightedLoot([1, 1], [
-      LootEntry.of('minecraft:diamond', 2).withWeight(3),
-      LootEntry.of('minecraft:raw_gold', 4).withWeight(3),
-      LootEntry.of('terramity:sapphire', 2).withWeight(3),
-      LootEntry.of('terramity:topaz', 2).withWeight(3),
-      LootEntry.of('irons_spellbooks:uncommon_ink', 2).withWeight(2),
-    ])
+    .pool(function (pool) {
+      pool.rolls(synotaRolls(1, 1))
+      pool.addEntry(synotaEntry('minecraft:diamond', 2, 3))
+      pool.addEntry(synotaEntry('minecraft:raw_gold', 4, 3))
+      pool.addEntry(synotaEntry('oritech:raw_nickel', 3, 3))
+      pool.addEntry(synotaEntry('justdirethings:ferricore_ingot', 2, 2))
+      pool.addEntry(synotaEntry('evilcraft:dark_gem', 2, 2))
+      pool.addEntry(synotaEntry('irons_spellbooks:uncommon_ink', 2, 2))
+    })
 
-  // Tier 4 & Tier 5 (The End / Nullscape / Blood Magic Dungeon / End Cities / Cataclysm Vaults):
+  // Tier 4 & Tier 5 (The End / Nullscape / End Cities / Cataclysm Vaults):
   //   Tier 4: Silver (~45% for 2-6) + RARE Gold (~12% for 1) + 3.0% Reroll Token
-  //   Tier 5 (End Cities, Nullscape outer biomes, Blood Magic Dungeon, Cataclysm/Pinnacle vaults):
+  //   Tier 5 (End Cities, Nullscape outer biomes, Cataclysm/Enigmatic End vaults):
   //           Silver (~55% for 4-10) + RARE Gold (~22% for 1-2) + 4.0% Reroll Token
   event
-    .addLootTypeModifier(LootType.CHEST)
-    .anyBiome('#synota:biome_tier_4')
-    .apply(function (ctx) {
-      synotaApplyTierChestRewards(ctx, synotaIsTier5Chest(ctx) ? 5 : 4)
+    .addTypeModifier(LootType.CHEST)
+    .matchBiome('#synota:biome_tier_4')
+    .customAction(function (context, loot) {
+      synotaApplyTierChestRewards(context, loot, synotaIsTier5Chest(context) ? 5 : 4)
     })
 
   event
-    .addLootTypeModifier(LootType.CHEST)
-    .anyBiome('#synota:biome_tier_4')
+    .addTypeModifier(LootType.CHEST)
+    .matchBiome('#synota:biome_tier_4')
     .randomChance(0.6)
-    .addWeightedLoot([1, 1], [
-      LootEntry.of('mekanism:raw_osmium', 3).withWeight(3),
-      LootEntry.of('mekanism:raw_uranium', 2).withWeight(3),
-      LootEntry.of('mekanism:fluorite_gem', 4).withWeight(3),
-      LootEntry.of('terramity:onyx', 2).withWeight(2),
-      LootEntry.of('botania:mana_diamond', 2).withWeight(2),
-      LootEntry.of('irons_spellbooks:epic_ink', 1).withWeight(2),
-    ])
+    .pool(function (pool) {
+      pool.rolls(synotaRolls(1, 1))
+      pool.addEntry(synotaEntry('mekanism:raw_osmium', 3, 3))
+      pool.addEntry(synotaEntry('mekanism:raw_uranium', 2, 3))
+      pool.addEntry(synotaEntry('mekanism:fluorite_gem', 4, 3))
+      pool.addEntry(synotaEntry('oritech:prometheum_ingot', 1, 2))
+      pool.addEntry(synotaEntry('modern_industrialization:titanium_ingot', 2, 2))
+      pool.addEntry(synotaEntry('eternal_starlight:aethersent_ingot', 1, 2))
+      pool.addEntry(synotaEntry('irons_spellbooks:epic_ink', 1, 2))
+    })
 
   // =========================================================================
   // 5. BARREN MODDED DUNGEON CHEST BUFFS (MAKING HARD LANDMARKS WORTH CLEARING!)
   // =========================================================================
-  // The Aether (Tier 2 Hub): Bronze & Silver Dungeons get Aether Delight & T2 synergy fuel; Gold gets Gold Coins
+  // The Aether (Tier 2 Hub): Bronze & Silver Dungeons get Aether's Delight & T2 synergy fuel; Gold gets Gold Coins
   event
-    .addLootTableModifier('aether:chests/dungeon/bronze/bronze_dungeon_loot')
+    .addTableModifier('aether:chests/dungeon/bronze/bronze_dungeon_loot')
     .randomChance(0.65)
-    .addWeightedLoot([1, 2], [
-      LootEntry.of('aetherdelight:ambrosia_dew', 1).withWeight(3),
-      LootEntry.of('aetherdelight:swet_syrup', 1).withWeight(3),
-      LootEntry.of('tconstruct:steel_ingot', 2).withWeight(2),
-      LootEntry.of('botania:manasteel_ingot', 2).withWeight(2),
-    ])
+    .pool(function (pool) {
+      pool.rolls(synotaRolls(1, 2))
+      pool.addEntry(synotaEntry('aethersdelight:ginger_ale', 2, 3))
+      pool.addEntry(synotaEntry('aethersdelight:arkenium_ingot', 2, 3))
+      pool.addEntry(synotaEntry('oritech:biosteel_ingot', 2, 2))
+      pool.addEntry(synotaEntry('naturesaura:infused_iron', 2, 2))
+    })
 
   event
-    .addLootTableModifier('aether:chests/dungeon/silver/silver_dungeon_loot')
+    .addTableModifier('aether:chests/dungeon/silver/silver_dungeon_loot')
     .randomChance(0.75)
-    .addWeightedLoot([1, 2], [
-      LootEntry.of('aetherdelight:ambrosia_dew', 2).withWeight(3),
-      LootEntry.of('tconstruct:steel_ingot', 3).withWeight(3),
-      LootEntry.of('botania:manasteel_ingot', 3).withWeight(3),
-      LootEntry.of('irons_spellbooks:rare_ink', 1).withWeight(2),
-    ])
+    .pool(function (pool) {
+      pool.rolls(synotaRolls(1, 2))
+      pool.addEntry(synotaEntry('aethersdelight:flying_beef_stew', 2, 3))
+      pool.addEntry(synotaEntry('aether_treasure_reforging:valkyrum_ingot', 1, 2))
+      pool.addEntry(synotaEntry('naturesaura:sky_ingot', 2, 3))
+      pool.addEntry(synotaEntry('irons_spellbooks:rare_ink', 1, 2))
+    })
 
   event
-    .addLootTableModifier('aether:chests/dungeon/gold/gold_dungeon_reward')
-    .addLoot(LootEntry.of('lightmanscurrency:coin_gold', 2))
+    .addTableModifier('aether:chests/dungeon/gold/gold_dungeon_reward')
+    .addLoot(synotaEntry('lightmanscurrency:coin_gold', 2))
 
   // Mowzie's Mobs Monastery & Umvuthana Grove (currently 90%+ stone/grass/paper)
   event
-    .addLootTableModifier('mowziesmobs:chests/monastery_chest')
+    .addTableModifier('mowziesmobs:chests/monastery_chest')
     .addLoot(
-      LootEntry.of('lightmanscurrency:coin_iron', 10),
-      LootEntry.of('farmersdelight:roast_chicken', 1),
-      LootEntry.of('irons_spellbooks:arcane_essence', 6)
+      synotaEntry('lightmanscurrency:coin_iron', 10),
+      synotaEntry('farmersdelight:roast_chicken', 1),
+      synotaEntry('irons_spellbooks:arcane_essence', 6)
     )
 
   event
-    .addLootTableModifier('mowziesmobs:chests/umvuthana_grove_chest')
+    .addTableModifier('mowziesmobs:chests/umvuthana_grove_chest')
     .addLoot(
-      LootEntry.of('lightmanscurrency:coin_iron', 8),
-      LootEntry.of('minecraft:gold_ingot', 3),
-      LootEntry.of('irons_spellbooks:arcane_essence', 4)
+      synotaEntry('lightmanscurrency:coin_iron', 8),
+      synotaEntry('minecraft:gold_ingot', 3),
+      synotaEntry('irons_spellbooks:arcane_essence', 4)
     )
 
   // YUNG's Better Ocean Monument (currently only Nautilus Shells + Prismarine)
   event
-    .addLootTableModifier('betteroceanmonuments:chests/upper_side_chamber')
+    .addTableModifier('betteroceanmonuments:chests/upper_side_chamber')
     .addLoot(
-      LootEntry.of('lightmanscurrency:coin_iron', 20),
-      LootEntry.of('minecraft:gold_ingot', 6),
-      LootEntry.of('minecraft:diamond', 2)
+      synotaEntry('lightmanscurrency:coin_iron', 20),
+      synotaEntry('minecraft:gold_ingot', 6),
+      synotaEntry('minecraft:diamond', 2)
     )
-    .addWeightedLoot([1, 1], [
-      LootEntry.of('minecraft:trident', 1).withWeight(1),
-      LootEntry.of('irons_spellbooks:rare_ink', 1).withWeight(2),
-      LootEntry.of('minecraft:heart_of_the_sea', 1).withWeight(1),
-    ])
+    .pool(function (pool) {
+      pool.rolls(synotaRolls(1, 1))
+      pool.addEntry(synotaEntry('minecraft:trident', 1, 1))
+      pool.addEntry(synotaEntry('irons_spellbooks:rare_ink', 1, 2))
+      pool.addEntry(synotaEntry('minecraft:heart_of_the_sea', 1, 1))
+    })
 
   // YUNG's Better Witch Hut (modest early alchemical/coin boost)
   event
-    .addLootTableModifier('betterwitchhuts:chests/hut_0')
+    .addTableModifier('betterwitchhuts:chests/hut_0')
     .addLoot(
-      LootEntry.of('lightmanscurrency:coin_iron', 5),
-      LootEntry.of('irons_spellbooks:arcane_essence', 5)
+      synotaEntry('lightmanscurrency:coin_iron', 5),
+      synotaEntry('irons_spellbooks:arcane_essence', 5)
     )
 
-  // BOMD Lich Tower (currently generic iron/ice/basalt) & Nether Gauntlet (currently ONLY 1x blazing_eye!)
+  // BOMD Lich Tower & Nether Gauntlet
   event
-    .addLootTableModifier('bosses_of_mass_destruction:chests/lich_tower')
+    .addTableModifier('bosses_of_mass_destruction:chests/lich_tower')
     .addLoot(
-      LootEntry.of('lightmanscurrency:coin_iron', 18),
-      LootEntry.of('irons_spellbooks:arcane_essence', 10),
-      LootEntry.of('irons_spellbooks:rare_ink', 1)
+      synotaEntry('lightmanscurrency:coin_iron', 18),
+      synotaEntry('irons_spellbooks:arcane_essence', 10),
+      synotaEntry('irons_spellbooks:rare_ink', 1)
     )
 
   event
-    .addLootTableModifier('bosses_of_mass_destruction:chests/gauntlet')
+    .addTableModifier('bosses_of_mass_destruction:chests/gauntlet')
     .addLoot(
-      LootEntry.of('lightmanscurrency:coin_gold', 2),
-      LootEntry.of('minecraft:netherite_scrap', 2),
-      LootEntry.of('minecraft:blaze_rod', 3),
-      LootEntry.of('irons_spellbooks:epic_ink', 1)
+      synotaEntry('lightmanscurrency:coin_gold', 2),
+      synotaEntry('minecraft:netherite_scrap', 2),
+      synotaEntry('minecraft:blaze_rod', 3),
+      synotaEntry('irons_spellbooks:epic_ink', 1)
     )
 
   // =========================================================================
-  // 6. BASELINE MOB COINS + MISSING VANILLA/MODDED BOSS PAYOUTS + WARDEN FIX
+  // 6. BASELINE MOB COINS + MISSING VANILLA/MODDED BOSS PAYOUTS
   //    (Zero overlap with 04_loot_and_bosses.js, 04b_bosses_tier2_3.js, 04c!)
   // =========================================================================
   // Standard hostile mobs: light Copper Coin pocket change on player kill (Tier 0 baseline)
@@ -1107,6 +1144,7 @@ LootJS.modifiers(function (event) {
     'minecraft:drowned',
     'minecraft:skeleton',
     'minecraft:stray',
+    'minecraft:bogged',
     'minecraft:creeper',
     'minecraft:spider',
     'minecraft:cave_spider',
@@ -1116,19 +1154,21 @@ LootJS.modifiers(function (event) {
   ]
   standardMobs.forEach(function (mobId) {
     event
-      .addEntityLootModifier(mobId)
+      .addEntityModifier(mobId)
       .killedByPlayer()
       .randomChance(0.25)
-      .addWeightedLoot([1, 4], [
-        LootEntry.of('lightmanscurrency:coin_copper', 1).withWeight(1),
-      ])
+      .pool(function (pool) {
+        pool.rolls(synotaRolls(1, 4))
+        pool.addEntry(synotaEntry('lightmanscurrency:coin_copper', 1, 1))
+      })
   })
 
-  // Tough / Aether / Nether / Deep mobs: modest Copper pouches on player kill
+  // Tough / Trial Chamber / Aether / Nether mobs: modest Copper pouches on player kill
   var toughMobs = [
     'minecraft:enderman',
     'minecraft:witch',
     'minecraft:vindicator',
+    'minecraft:breeze',
     'minecraft:blaze',
     'minecraft:wither_skeleton',
     'minecraft:piglin',
@@ -1141,13 +1181,14 @@ LootJS.modifiers(function (event) {
   ]
   toughMobs.forEach(function (mobId) {
     event
-      .addEntityLootModifier(mobId)
+      .addEntityModifier(mobId)
       .killedByPlayer()
       .randomChance(0.45)
-      .addWeightedLoot([1, 3], [
-        LootEntry.of('lightmanscurrency:coin_copper', 3).withWeight(3),
-        LootEntry.of('lightmanscurrency:coin_copper', 5).withWeight(2),
-      ])
+      .pool(function (pool) {
+        pool.rolls(synotaRolls(1, 3))
+        pool.addEntry(synotaEntry('lightmanscurrency:coin_copper', 3, 3))
+        pool.addEntry(synotaEntry('lightmanscurrency:coin_copper', 5, 2))
+      })
   })
 
   // Elite / Raid mini-bosses: 2-4 Silver Coins on player kill
@@ -1158,64 +1199,63 @@ LootJS.modifiers(function (event) {
   ]
   eliteMobs.forEach(function (mobId) {
     event
-      .addEntityLootModifier(mobId)
+      .addEntityModifier(mobId)
       .killedByPlayer()
       .randomChance(0.85)
-      .addWeightedLoot([1, 2], [
-        LootEntry.of('lightmanscurrency:coin_iron', 2).withWeight(1),
-      ])
+      .pool(function (pool) {
+        pool.rolls(synotaRolls(1, 2))
+        pool.addEntry(synotaEntry('lightmanscurrency:coin_iron', 2, 1))
+      })
   })
 
-  // Restore vanilla Sculk Catalyst on Warden (wiped out by skarrier_mobs' warden.json override!)
-  // + award 80 Silver for conquering the Deep Dark's apex threat
+  // Warden: award 80 Silver for conquering the Deep Dark's apex threat
   event
-    .addEntityLootModifier('minecraft:warden')
-    .addLoot(LootEntry.of('minecraft:sculk_catalyst', 1))
-
-  event
-    .addEntityLootModifier('minecraft:warden')
+    .addEntityModifier('minecraft:warden')
     .killedByPlayer()
-    .addLoot(LootEntry.of('lightmanscurrency:coin_iron', 80))
+    .addLoot(synotaEntry('lightmanscurrency:coin_iron', 80))
 
-  // Elder Guardian (Ocean Monument mini-boss): buffed from 1-2 S -> 15 Silver + rare Heart of the Sea
+  // Elder Guardian (Ocean Monument mini-boss): 15 Silver + rare Heart of the Sea
   event
-    .addEntityLootModifier('minecraft:elder_guardian')
+    .addEntityModifier('minecraft:elder_guardian')
     .killedByPlayer()
-    .addLoot(LootEntry.of('lightmanscurrency:coin_iron', 15))
+    .addLoot(synotaEntry('lightmanscurrency:coin_iron', 15))
 
   event
-    .addEntityLootModifier('minecraft:elder_guardian')
+    .addEntityModifier('minecraft:elder_guardian')
     .killedByPlayer()
     .randomChance(0.25)
-    .addLoot(LootEntry.of('minecraft:heart_of_the_sea', 1))
+    .addLoot(synotaEntry('minecraft:heart_of_the_sea', 1))
 
   // Curated coin payouts for Vanilla & Modded Bosses NOT covered by 04 / 04b / 04c
   var curatedExtraBossCoins = [
-    // Tier 1-2 Overworld Martial / Crypt Bosses
+    // Tier 1-2 Overworld, Aether & Bosses' Rise Side Bosses
     { entity: 'mowziesmobs:sculptor', coin: 'lightmanscurrency:coin_iron', count: 30 },
+    { entity: 'block_factorys_bosses:yeti', coin: 'lightmanscurrency:coin_iron', count: 40 },
+    { entity: 'block_factorys_bosses:sandworm', coin: 'lightmanscurrency:coin_iron', count: 55 },
     { entity: 'irons_spellbooks:dead_king', coin: 'lightmanscurrency:coin_iron', count: 60 },
-    // Tier 2-3 Wave 2 & Wave 4b Non-Overlapping Side Encounters
+    { entity: 'eternal_starlight:the_gatekeeper', coin: 'lightmanscurrency:coin_iron', count: 65 },
     { entity: 'deep_aether:eots_controller', coin: 'lightmanscurrency:coin_iron', count: 75 },
-    { entity: 'skarrier_mobs:slither_matriarch', coin: 'lightmanscurrency:coin_iron', count: 40 },
-    { entity: 'skarrier_mobs:colossadon', coin: 'lightmanscurrency:coin_iron', count: 45 },
-    { entity: 'skarrier_mobs:tunnel_gore', coin: 'lightmanscurrency:coin_iron', count: 50 },
-    { entity: 'terramity:duskrok', coin: 'lightmanscurrency:coin_iron', count: 12 },
-    // Tier 3 Nether Bosses
-    { entity: 'terramity:hellrok', coin: 'lightmanscurrency:coin_gold', count: 3 },
+    // Tier 3 Nether, Eternal Starlight, Born in Chaos & Bosses' Rise Bosses
+    { entity: 'block_factorys_bosses:kraken', coin: 'lightmanscurrency:coin_gold', count: 2 },
     { entity: 'minecraft:wither', coin: 'lightmanscurrency:coin_gold', count: 3 },
     { entity: 'bosses_of_mass_destruction:gauntlet', coin: 'lightmanscurrency:coin_gold', count: 3 },
-    // Tier 4 End & Shadow Wizard Side Bosses
+    { entity: 'block_factorys_bosses:underworld_knight', coin: 'lightmanscurrency:coin_gold', count: 3 },
+    { entity: 'eternal_starlight:starlight_golem', coin: 'lightmanscurrency:coin_gold', count: 3 },
+    { entity: 'eternal_starlight:lunar_monstrosity', coin: 'lightmanscurrency:coin_gold', count: 3 },
+    { entity: 'eternal_starlight:permafrost', coin: 'lightmanscurrency:coin_gold', count: 3 },
+    { entity: 'born_in_chaos_v1:lord_pumpkinhead_head', coin: 'lightmanscurrency:coin_gold', count: 3 },
+    { entity: 'irons_spellbooks:fire_boss', coin: 'lightmanscurrency:coin_gold', count: 4 },
+    // Tier 4 End & Apex Side Bosses
+    { entity: 'block_factorys_bosses:infernal_dragon', coin: 'lightmanscurrency:coin_gold', count: 8 },
     { entity: 'minecraft:ender_dragon', coin: 'lightmanscurrency:coin_gold', count: 10 },
     { entity: 'bosses_of_mass_destruction:obsidilith', coin: 'lightmanscurrency:coin_gold', count: 12 },
-    { entity: 'terramity:enchanter_merlin', coin: 'lightmanscurrency:coin_gold', count: 12 },
-    { entity: 'terramity:sorceress_circe', coin: 'lightmanscurrency:coin_gold', count: 12 },
   ]
 
   curatedExtraBossCoins.forEach(function (entry) {
     event
-      .addEntityLootModifier(entry.entity)
+      .addEntityModifier(entry.entity)
       .killedByPlayer()
-      .addLoot(LootEntry.of(entry.coin, entry.count))
+      .addLoot(synotaEntry(entry.coin, entry.count))
   })
 })
 
@@ -1235,6 +1275,7 @@ var SYNOTA_CURATED_BOSS_EXCLUSIONS = [
   'mowziesmobs:umvuthi',
   'mowziesmobs:sculptor',
   'irons_spellbooks:dead_king',
+  'irons_spellbooks:fire_boss',
   'bosses_of_mass_destruction:void_blossom',
   'bosses_of_mass_destruction:lich',
   'bosses_of_mass_destruction:gauntlet',
@@ -1251,27 +1292,7 @@ var SYNOTA_CURATED_BOSS_EXCLUSIONS = [
   'cataclysm:ancient_remnant',
   'cataclysm:maledictus',
   'cataclysm:scylla',
-  'botania:doppleganger',
-  'terramity:gob',
-  'terramity:super_sniffer',
-  'terramity:ultra_sniffer',
-  'terramity:trial_guardian',
-  'terramity:virtue',
-  'terramity:enchanter_merlin',
-  'terramity:sorceress_circe',
-  'terramity:gundalf',
-  'terramity:duskrok',
-  'terramity:hellrok',
-  'skarrier_mobs:endorah_body',
-  'skarrier_mobs:endorah_head_main',
-  'skarrier_mobs:endorah_head_main_flying',
-  'skarrier_mobs:grave_construct',
-  'skarrier_mobs:grave_construct_phase_melee',
-  'skarrier_mobs:grave_construct_phase_ranged',
-  'skarrier_mobs:slither_matriarch',
-  'skarrier_mobs:colossadon',
-  'skarrier_mobs:tunnel_gore',
-  // Wave 9 Curated Bosses & Named Elites (Bosses' Rise, Eternal Starlight, Born in Chaos)
+  // Bosses' Rise, Eternal Starlight & Born in Chaos Curated Bosses & Named Elites
   'block_factorys_bosses:yeti',
   'block_factorys_bosses:sandworm',
   'block_factorys_bosses:kraken',
@@ -1282,8 +1303,8 @@ var SYNOTA_CURATED_BOSS_EXCLUSIONS = [
   'eternal_starlight:permafrost',
   'eternal_starlight:starlight_golem',
   'eternal_starlight:lunar_monstrosity',
-  'eternal_starlight:solar_creeper',
   'born_in_chaos_v1:lord_pumpkinhead',
+  'born_in_chaos_v1:lord_pumpkinhead_head',
   'born_in_chaos_v1:lord_pumpkinhead_withouta_horse',
   'born_in_chaos_v1:lord_the_headless',
   'born_in_chaos_v1:sir_pumpkinhead',
@@ -1307,7 +1328,7 @@ EntityEvents.death(function (event) {
     if (!entity || !source || entity.level.isClientSide()) return
     if (!entity.monster) return
 
-    var player = source.player
+    var player = source.player || (source.actual && source.actual.isPlayer && source.actual.isPlayer() ? source.actual : null)
     if (!player || player.fake) return
 
     var mobTier = entity.persistentData.getInt('synota_biome_tier')

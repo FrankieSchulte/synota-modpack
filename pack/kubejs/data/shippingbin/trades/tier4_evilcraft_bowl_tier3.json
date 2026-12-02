@@ -1,0 +1,13 @@
+{
+  "attribute": "shippingbin:sell_multiplier",
+  "input": {
+    "count": 2,
+    "ingredient": {
+      "item": "evilcraft:bowl_of_promises_tier3"
+    }
+  },
+  "output": {
+    "id": "lightmanscurrency:coin_gold",
+    "count": 4
+  }
+}

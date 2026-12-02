@@ -178,38 +178,6 @@
       "required": false
     },
     {
-      "id": "aether_redux:cloudcaps",
-      "required": false
-    },
-    {
-      "id": "aether_redux:frosted_forests",
-      "required": false
-    },
-    {
-      "id": "aether_redux:gilded_grasslands",
-      "required": false
-    },
-    {
-      "id": "aether_redux:gilded_groves",
-      "required": false
-    },
-    {
-      "id": "aether_redux:glacial_tundra",
-      "required": false
-    },
-    {
-      "id": "aether_redux:skyfields",
-      "required": false
-    },
-    {
-      "id": "aether_redux:skyroot_shrublands",
-      "required": false
-    },
-    {
-      "id": "aether_redux:the_blight",
-      "required": false
-    },
-    {
       "id": "biomeswevegone:basalt_barrera",
       "required": false
     },

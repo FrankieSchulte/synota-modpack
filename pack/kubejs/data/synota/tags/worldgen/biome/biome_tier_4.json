@@ -22,10 +22,6 @@
     {
       "id": "nullscape:void_barrens",
       "required": false
-    },
-    {
-      "id": "bloodmagic:none",
-      "required": false
     }
   ]
 }

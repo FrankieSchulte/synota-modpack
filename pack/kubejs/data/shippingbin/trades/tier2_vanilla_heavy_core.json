@@ -1,0 +1,13 @@
+{
+  "attribute": "shippingbin:sell_multiplier",
+  "input": {
+    "count": 1,
+    "ingredient": {
+      "item": "minecraft:heavy_core"
+    }
+  },
+  "output": {
+    "id": "lightmanscurrency:coin_gold",
+    "count": 2
+  }
+}

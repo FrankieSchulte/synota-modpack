@@ -28,42 +28,6 @@
       },
       "unitWorth": 780000
     },
-    "t5_obj_terramity_black_matter": {
-      "type": "item",
-      "content": "terramity:black_matter",
-      "amount": {
-        "min": 3,
-        "max": 8
-      },
-      "unitWorth": 400000
-    },
-    "t5_obj_terramity_profanum": {
-      "type": "item",
-      "content": "terramity:profanum",
-      "amount": {
-        "min": 2,
-        "max": 8
-      },
-      "unitWorth": 1050000
-    },
-    "t5_obj_terramity_antiprism": {
-      "type": "item",
-      "content": "terramity:antiprism",
-      "amount": {
-        "min": 4,
-        "max": 12
-      },
-      "unitWorth": 200000
-    },
-    "t5_obj_terramity_prismatic_jewel": {
-      "type": "item",
-      "content": "terramity:prismatic_jewel",
-      "amount": {
-        "min": 4,
-        "max": 10
-      },
-      "unitWorth": 260000
-    },
     "t5_obj_cataclysm_void_core": {
       "type": "item",
       "content": "cataclysm:void_core",
@@ -100,15 +64,6 @@
       },
       "unitWorth": 780000
     },
-    "t5_obj_botania_gaia_ingot": {
-      "type": "item",
-      "content": "botania:gaia_ingot",
-      "amount": {
-        "min": 4,
-        "max": 12
-      },
-      "unitWorth": 520000
-    },
     "t5_obj_fa_dark_nether_star": {
       "type": "item",
       "content": "forbidden_arcanus:dark_nether_star",
@@ -118,14 +73,59 @@
       },
       "unitWorth": 1050000
     },
-    "t5_obj_skarrier_ascendant": {
+    "t5_obj_mi_iridium": {
       "type": "item",
-      "content": "skarrier_mobs:ascendant_ingot",
+      "content": "modern_industrialization:iridium_ingot",
       "amount": {
         "min": 4,
         "max": 12
       },
       "unitWorth": 520000
+    },
+    "t5_obj_mi_quantum_circuit": {
+      "type": "item",
+      "content": "modern_industrialization:quantum_circuit",
+      "amount": {
+        "min": 2,
+        "max": 6
+      },
+      "unitWorth": 1170000
+    },
+    "t5_obj_oritech_prometheum": {
+      "type": "item",
+      "content": "oritech:prometheum_ingot",
+      "amount": {
+        "min": 4,
+        "max": 12
+      },
+      "unitWorth": 325000
+    },
+    "t5_obj_jdt_eclipsealloy": {
+      "type": "item",
+      "content": "justdirethings:eclipsealloy_ingot",
+      "amount": {
+        "min": 4,
+        "max": 12
+      },
+      "unitWorth": 325000
+    },
+    "t5_obj_silentgear_tyrian_steel": {
+      "type": "item",
+      "content": "silentgear:tyrian_steel_ingot",
+      "amount": {
+        "min": 4,
+        "max": 12
+      },
+      "unitWorth": 325000
+    },
+    "t5_obj_enigmatic_etherium": {
+      "type": "item",
+      "content": "enigmaticlegacyplus:etherium_ingot",
+      "amount": {
+        "min": 4,
+        "max": 12
+      },
+      "unitWorth": 325000
     }
   }
 }

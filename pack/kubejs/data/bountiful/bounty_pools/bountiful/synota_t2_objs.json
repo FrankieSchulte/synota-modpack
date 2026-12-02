@@ -1,42 +1,6 @@
 {
   "replace": true,
   "content": {
-    "t2_obj_invar": {
-      "type": "item",
-      "content": "thermal:invar_ingot",
-      "amount": {
-        "min": 6,
-        "max": 18
-      },
-      "unitWorth": 800
-    },
-    "t2_obj_electrum": {
-      "type": "item",
-      "content": "thermal:electrum_ingot",
-      "amount": {
-        "min": 6,
-        "max": 16
-      },
-      "unitWorth": 650
-    },
-    "t2_obj_signalum": {
-      "type": "item",
-      "content": "thermal:signalum_ingot",
-      "amount": {
-        "min": 4,
-        "max": 12
-      },
-      "unitWorth": 1300
-    },
-    "t2_obj_lumium": {
-      "type": "item",
-      "content": "thermal:lumium_ingot",
-      "amount": {
-        "min": 4,
-        "max": 12
-      },
-      "unitWorth": 1600
-    },
     "t2_obj_ambrosium": {
       "type": "item",
       "content": "aether:ambrosium_shard",
@@ -63,51 +27,6 @@
         "max": 6
       },
       "unitWorth": 9500
-    },
-    "t2_obj_quail_stew": {
-      "type": "item",
-      "content": "aetherdelight:quail_stew",
-      "amount": {
-        "min": 4,
-        "max": 12
-      },
-      "unitWorth": 2000
-    },
-    "t2_obj_goldenleaf_salad": {
-      "type": "item",
-      "content": "aetherdelight:goldenleaf_salad",
-      "amount": {
-        "min": 4,
-        "max": 12
-      },
-      "unitWorth": 2000
-    },
-    "t2_obj_manasteel": {
-      "type": "item",
-      "content": "botania:manasteel_ingot",
-      "amount": {
-        "min": 6,
-        "max": 18
-      },
-      "unitWorth": 650
-    },
-    "t2_obj_mana_pearl": {
-      "type": "item",
-      "content": "botania:mana_pearl",
-      "amount": {
-        "min": 3,
-        "max": 10
-      },
-      "unitWorth": 1300
-    },
-    "t2_obj_mana_diamond": {
-      "type": "item",
-      "content": "botania:mana_diamond",
-      "amount": {
-        "min": 2,
-        "max": 8
-      },
-      "unitWorth": 6000
     },
     "t2_obj_uncommon_ink": {
       "type": "item",
@@ -153,6 +72,105 @@
         "max": 14
       },
       "unitWorth": 1600
+    },
+    "t2_obj_oritech_electrum": {
+      "type": "item",
+      "content": "oritech:electrum_ingot",
+      "amount": {
+        "min": 4,
+        "max": 12
+      },
+      "unitWorth": 3200
+    },
+    "t2_obj_oritech_biosteel": {
+      "type": "item",
+      "content": "oritech:biosteel_ingot",
+      "amount": {
+        "min": 4,
+        "max": 10
+      },
+      "unitWorth": 4500
+    },
+    "t2_obj_jdt_ferricore": {
+      "type": "item",
+      "content": "justdirethings:ferricore_ingot",
+      "amount": {
+        "min": 6,
+        "max": 16
+      },
+      "unitWorth": 1950
+    },
+    "t2_obj_jdt_blazegold": {
+      "type": "item",
+      "content": "justdirethings:blazegold_ingot",
+      "amount": {
+        "min": 3,
+        "max": 10
+      },
+      "unitWorth": 5200
+    },
+    "t2_obj_mi_aluminum": {
+      "type": "item",
+      "content": "modern_industrialization:aluminum_ingot",
+      "amount": {
+        "min": 6,
+        "max": 16
+      },
+      "unitWorth": 1950
+    },
+    "t2_obj_naturesaura_infused_iron": {
+      "type": "item",
+      "content": "naturesaura:infused_iron",
+      "amount": {
+        "min": 6,
+        "max": 16
+      },
+      "unitWorth": 1950
+    },
+    "t2_obj_naturesaura_sky_ingot": {
+      "type": "item",
+      "content": "naturesaura:sky_ingot",
+      "amount": {
+        "min": 3,
+        "max": 10
+      },
+      "unitWorth": 5800
+    },
+    "t2_obj_aethersdelight_flying_stew": {
+      "type": "item",
+      "content": "aethersdelight:flying_beef_stew",
+      "amount": {
+        "min": 4,
+        "max": 12
+      },
+      "unitWorth": 2200
+    },
+    "t2_obj_aethersdelight_apple_pie": {
+      "type": "item",
+      "content": "aethersdelight:white_apple_pie",
+      "amount": {
+        "min": 4,
+        "max": 10
+      },
+      "unitWorth": 2600
+    },
+    "t2_obj_breeze_rod": {
+      "type": "item",
+      "content": "minecraft:breeze_rod",
+      "amount": {
+        "min": 4,
+        "max": 14
+      },
+      "unitWorth": 1950
+    },
+    "t2_obj_hunt_breeze": {
+      "type": "entity",
+      "content": "minecraft:breeze",
+      "amount": {
+        "min": 3,
+        "max": 8
+      },
+      "unitWorth": 2600
     }
   }
 }

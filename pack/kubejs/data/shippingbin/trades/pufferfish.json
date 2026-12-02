@@ -7,7 +7,7 @@
     }
   },
   "output": {
-    "item": "lightmanscurrency:coin_copper",
+    "id": "lightmanscurrency:coin_copper",
     "count": 36
   }
 }

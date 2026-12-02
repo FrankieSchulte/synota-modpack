@@ -141,7 +141,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "thermal:bronze_ingot"
+        "item": "mekanism:ingot_bronze"
       }
     },
     "frame": {
@@ -381,7 +381,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "tconstruct:seared_bricks"
+        "item": "productivemetalworks:fire_brick"
       }
     },
     "frame": {
@@ -453,7 +453,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "thermal:copper_gear"
+        "item": "productivemetalworks:gear_cast"
       }
     },
     "frame": {
@@ -525,7 +525,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "thermal:iron_gear"
+        "item": "oritech:motor"
       }
     },
     "frame": {
@@ -569,7 +569,7 @@
     "icon": {
       "type": "item",
       "data": {
-        "item": "thermal:tin_ingot"
+        "item": "mekanism:ingot_tin"
       }
     },
     "frame": {

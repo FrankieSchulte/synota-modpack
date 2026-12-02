@@ -7,7 +7,7 @@
     }
   },
   "output": {
-    "item": "lightmanscurrency:coin_gold",
+    "id": "lightmanscurrency:coin_gold",
     "count": 40
   }
 }

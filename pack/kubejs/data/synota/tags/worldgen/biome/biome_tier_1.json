@@ -220,10 +220,6 @@
       "required": false
     },
     {
-      "id": "skarrier_mobs:ouranwood_forest",
-      "required": false
-    },
-    {
       "id": "ars_elemental:blazing_forest",
       "required": false
     },

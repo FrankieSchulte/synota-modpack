@@ -1,10 +1,10 @@
 // priority: 640
-// Wave 10 Full-Loop Balance & Anti-Exploit Hardening
-// 1. Gates Orbital Railgun Reforged (replaces Orbital Arsenal) to Tier 4: Void & Mastery.
+// NeoForge 1.21.1 Full-Loop Balance & Anti-Exploit Hardening
+// 1. Gates Orbital Railgun: Renewed (`orbital_railgun`) to Tier 4: Void & Mastery.
 // 2. Gates progression-breaking movement/food curios (Helium Flamingo, Elytra Booster, Space Dissector, Infinity Ham).
-// 3. Reconciles terramity:deepslate_iridescent_ore block tag (Tier 2 -> Tier 3) to match AStages & bonus_ores_tier_3.
+// 3. Reconciles #synota:tier_3_locked / #synota:tier_4_locked item tags.
 //
-// NOTE: Strictly ES5 `var` and `function (...) {}` (KubeJS 2001.6.5 / Rhino rule — never `const` or `let`).
+// NOTE: Strictly ES5 `var` and `function (...) {}` (KubeJS 2101.7 / Rhino rule — never `const` or `let`).
 
 var W10_T3_STAGE = global.SYNOTA_STAGES.TEAM_TIERS.T3
 var W10_T3_DESC = 'Tier 3: Scorched Depths (Defeat the Aether Sun Spirit)'
@@ -43,7 +43,7 @@ global.synotaRestrictItemsSoftLoot('synota/w10_t3_curios', W10_T3_STAGE, W10_T3_
 global.synotaRestrictItemsSoftLoot('synota/w10_t4_curios', W10_T4_STAGE, W10_T4_DESC, W10_T4_CURIOS)
 
 // =========================================================================
-// 3. TAG RECONCILIATION (#synota:tier_X_locked + #synota:tier_3_ores)
+// 3. TAG RECONCILIATION (#synota:tier_X_locked)
 // =========================================================================
 ServerEvents.tags('item', function (event) {
   if (w10OrbitalArmor.length > 0) {
@@ -58,10 +58,4 @@ ServerEvents.tags('item', function (event) {
   event.add('synota:tier_3', W10_T3_CURIOS)
   event.add('synota:tier_4_locked', W10_T4_CURIOS)
   event.add('synota:tier_4', W10_T4_CURIOS)
-})
-
-ServerEvents.tags('block', function (event) {
-  // Align synota_core ore-toast tier with 02c_gating_tier3.js & bonus_ores_tier_3.json
-  event.remove('synota:tier_2_ores', 'terramity:deepslate_iridescent_ore')
-  event.add('synota:tier_3_ores', 'terramity:deepslate_iridescent_ore')
 })

@@ -1,13 +1,13 @@
 {
   "attribute": "shippingbin:gem_sell_multiplier",
   "input": {
-    "count": 8,
+    "count": 16,
     "ingredient": {
       "item": "mekanism:ingot_uranium"
     }
   },
   "output": {
-    "item": "lightmanscurrency:coin_gold",
-    "count": 1
+    "id": "lightmanscurrency:coin_gold",
+    "count": 2
   }
 }

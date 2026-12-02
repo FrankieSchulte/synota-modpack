@@ -1,0 +1,13 @@
+{
+  "attribute": "shippingbin:gem_sell_multiplier",
+  "input": {
+    "count": 16,
+    "ingredient": {
+      "item": "refinedstorage:quartz_enriched_copper"
+    }
+  },
+  "output": {
+    "id": "lightmanscurrency:coin_iron",
+    "count": 18
+  }
+}
