@@ -1,6 +1,6 @@
 // priority: 650
 // Agent 3 (Skill Tree, Economy & Loot) — NeoForge 1.21.1 / LootJS 3.7.0
-// Biome-Tier & Structure-Tier Loot Progression & Balance (Tiers 0-5)
+// Biome-Tier, Structure-Tier & Wave 4 Loot Progression & Balance (Tiers 0-5)
 //
 // 1. Disables Lightman's Currency's native chest GLM & Epic Fight's global random skillbook GLM
 //    (paired with empty datapack overrides for lightmanscurrency:loot_table/loot_addons/{chest,entity,boss}/*)
@@ -8,17 +8,16 @@
 // 2. Strips all 33 unused non-Terraria Lightman's coins/piles/blocks across CHEST, ENTITY, and VAULT
 //    loot + Lightman's village/archaeology coin leaks + Overworld Helium Flamingo.
 // 3. Surgical P0 Overworld anti-skip nerfs (preserving every mod's unique structure personality!):
-//    no Day-1 Ancient Debris / Netherite / Tier 3-5 alloys / Heavy Core / Mace in Tier 0-1 Overworld
-//    chests, toned-down Terralith Day-1 villages, Wave 14 landmark anti-flood sanitizer, and Vanilla
-//    1.21 Trial Chambers & Ominous Vaults (LootType.VAULT) Tier 2 pacing & coin rewards.
+//    no Day-1 Ancient Debris / Netherite / Tier 3-5 alloys / Heavy Core / Mace / Simply Swords uniques
+//    / high-tier Scorched Guns blueprints & guns / Reliquary OP charms in Tier 0-1 Overworld chests,
+//    toned-down Terralith Day-1 villages, Hexerei coffer gold-block caps, landmark anti-flood sanitizer,
+//    and Vanilla 1.21 + Not Enough Trials split/secret/tutorial vaults & Boss Spawner Heavy Core/Trident guards.
 // 4. Additive Biome-Tier + Structure-Tier Chest Caches (#synota:biome_tier_0 .. #synota:biome_tier_4)
-//    layering Terraria 100:1 Coin caches + Fateweaver Reroll Tokens (ONLY on non-junk chests!)
-//    + tier-appropriate 1.21.1 bonus ores/supplies (Oritech, JDT, MI, Silent Gear, Nature's Aura,
-//    EvilCraft, Aether's Delight, Eternal Starlight, Mekanism, Iron's Spellbooks).
+//    tuned for the post-World-Audit ~80% underground clutter trim + Underground Delve bonuses +
+//    Cataclysm Acropolis / Bosses' Rise / Hexerei Dark Coven / Scorched Guns coverage.
 // 5. Spawn-Locked Tiered Mob Coin & XP Rewards (reads synota_biome_tier stamped on spawn by
 //    synota_core so kiting a Tier 2-4 mob across a biome border never cheeses rewards) + baseline
-//    mob coins (incl. 1.21 Bogged & Breeze) + non-overlapping 1.21.1 boss coin payouts + barren
-//    dungeon chest buffs (Aether, Mowzie's, Ocean Monuments, Witch Huts, BOMD Lich Tower & Gauntlet).
+//    mob coins (incl. 1.21 Bogged & Breeze) + non-overlapping boss coin payouts + barren dungeon buffs.
 //
 // NOTE: Strictly uses `var` and `function` (KubeJS 2101.7 / Rhino rule — never `const` or `let`).
 
@@ -227,6 +226,8 @@ function synotaChestHasRealLoot(context, loot) {
     if (!context || !loot) return false
     var tid = synotaGetTableId(context)
     if (tid === 'minecraft:chests/spawn_bonus_chest') return false
+    // Skip Trial Spawner drop tables (type=minecraft:chest) so NET spawners never stack chest coins
+    if (tid.indexOf('spawners/') !== -1) return false
     var sz = loot.size()
     if (sz <= 0) return false
     for (var i = 0; i < sz; i++) {
@@ -247,7 +248,9 @@ function synotaIsTier5Chest(context) {
     var tid = synotaGetTableId(context)
     if (
       tid.indexOf('end_city') !== -1 ||
-      tid.indexOf('cataclysm:') === 0 ||
+      tid === 'cataclysm:chests/acropolis_treasure' ||
+      tid === 'cataclysm:chests/desert_treasure' ||
+      tid === 'cataclysm:chests/frosted_prison_treasure' ||
       tid.indexOf('dungeons_and_taverns:chests/end') !== -1 ||
       tid.indexOf('enigmaticlegacyplus:chests/end_') === 0
     ) {
@@ -292,8 +295,9 @@ function synotaApplyTierChestRewards(context, loot, biomeTier) {
 
 // =========================================================================
 // STRUCTURE-TIER RESOLVER & ANTI-SKIP / ANTI-FLOOD SANITIZER
-// Covers all 7 landmark structure mods + Vanilla 1.21 Trial Chambers +
-// Bosses' Rise + Eternal Starlight.
+// Covers all 7 landmark structure mods + Vanilla 1.21 & Not Enough Trials
+// + Cataclysm (incl. Acropolis) + Bosses' Rise + Hexerei + Scorched Guns +
+// Ars Additions + Caverns & Chasms + Nova Structures + Eternal Starlight.
 // Canonical tiers match StructureTierRegistry (1..4); returns 0 otherwise.
 // =========================================================================
 function synotaStartsWithAny(str, prefixes) {
@@ -393,6 +397,17 @@ function synotaGetStructureLootTier(tableId) {
     if (path.indexOf('chests/trial_chambers/') === 0) return 2
     return 0
   }
+  if (ns === 'cataclysm') {
+    if (
+      path === 'chests/acropolis_treasure' ||
+      path === 'chests/desert_treasure' ||
+      path === 'chests/frosted_prison_treasure'
+    ) {
+      return 4
+    }
+    if (path.indexOf('chests/') === 0) return 2
+    return 0
+  }
   if (ns === 'eternal_starlight') {
     if (path.indexOf('chests/') === 0) return 3
     return 0
@@ -400,6 +415,44 @@ function synotaGetStructureLootTier(tableId) {
   if (ns === 'block_factorys_bosses') {
     if (path.indexOf('chests/dragon_tower') === 0) return 4
     if (path.indexOf('chests/underworld_arena') === 0) return 3
+    return 0
+  }
+  if (ns === 'hexerei') {
+    if (path === 'chests/dark_coven_coffer' || path === 'chests/nature_coven_coffer') return 2
+    if (path.indexOf('chests/') === 0) return 1
+    return 0
+  }
+  if (ns === 'scguns') {
+    if (path === 'chests/trench_supply' || path === 'chests/village_gunsmith') return 1
+    if (
+      path.indexOf('chests/asgharian_') === 0 ||
+      path.indexOf('chests/cog_chamber_') === 0 ||
+      path.indexOf('chests/osgood_lab_') === 0
+    ) {
+      return 2
+    }
+    return 0
+  }
+  if (ns === 'ars_additions') {
+    if (path === 'chests/nexus_tower') return 2
+    if (path === 'chests/arcane_library' || path === 'chests/ruined_portal') return 1
+    return 0
+  }
+  if (ns === 'caverns_and_chasms') {
+    if (path === 'chests/vault') return 2
+    if (path === 'chests/simple_dungeon' || path === 'chests/abandoned_mineshaft') return 1
+    return 0
+  }
+  if (ns === 'nova_structures') {
+    if (path.indexOf('chests/end_') === 0) return 4
+    if (
+      path.indexOf('chests/nether_keep/') === 0 ||
+      path.indexOf('chests/piglin_donjon/') === 0 ||
+      path.indexOf('chests/piglin_outstation/') === 0
+    ) {
+      return 3
+    }
+    if (path.indexOf('chests/dungeon_') === 0) return 1
     return 0
   }
   if (ns === 'totw_modded') {
@@ -561,39 +614,41 @@ function synotaSanitizeWave14StructureLoot(context, loot) {
   }
 }
 
+// Tuned for post-World-Audit underground structure trim (~74/km² -> ~12-15/km²):
+// slightly more consistent Copper rewards in Tier 0-1 so rarer cave delves feel rewarding!
 var SYNOTA_CHEST_TIER_CFGS = {
-  // Tier 0: Copper ONLY (~35% for 2-6 Copper), Reroll Token 0.1%
+  // Tier 0: Copper ONLY (~45% for 3-8 Copper), Reroll Token 0.15%
   t0: {
     primaryCoin: 'lightmanscurrency:coin_copper',
-    primaryChance: 0.35,
-    primaryMin: 2,
-    primaryMax: 6,
+    primaryChance: 0.45,
+    primaryMin: 3,
+    primaryMax: 8,
     rareCoin: null,
     rareChance: 0,
     rareMin: 0,
     rareMax: 0,
-    rerollChance: 0.001,
+    rerollChance: 0.0015,
   },
-  // Tier 1: Copper ONLY (~45% for 5-14 Copper), Reroll Token 0.5%
+  // Tier 1: Copper ONLY (~55% for 6-16 Copper), Reroll Token 0.6%
   t1: {
     primaryCoin: 'lightmanscurrency:coin_copper',
-    primaryChance: 0.45,
-    primaryMin: 5,
-    primaryMax: 14,
+    primaryChance: 0.55,
+    primaryMin: 6,
+    primaryMax: 16,
     rareCoin: null,
     rareChance: 0,
     rareMin: 0,
     rareMax: 0,
-    rerollChance: 0.005,
+    rerollChance: 0.006,
   },
-  // Tier 2: Copper (~50% for 10-24 Copper) + RARE Silver (~12% for 1-2 Silver), Reroll Token 1.0%
+  // Tier 2: Copper (~55% for 12-26 Copper) + RARE Silver (~14% for 1-2 Silver), Reroll Token 1.0%
   t2: {
     primaryCoin: 'lightmanscurrency:coin_copper',
-    primaryChance: 0.50,
-    primaryMin: 10,
-    primaryMax: 24,
+    primaryChance: 0.55,
+    primaryMin: 12,
+    primaryMax: 26,
     rareCoin: 'lightmanscurrency:coin_iron',
-    rareChance: 0.12,
+    rareChance: 0.14,
     rareMin: 1,
     rareMax: 2,
     rerollChance: 0.01,
@@ -726,9 +781,94 @@ LootJS.modifiers(function (event) {
   // (Players braving Tier 2-3 Overworld hotspots, Trial Vaults, or the Nether/Starlight/End still find them!)
   var earlyBiomeTags = ['#synota:biome_tier_0', '#synota:biome_tier_1']
   var earlyBlockedHighTierLoot = [
-    // Vanilla 1.21 Trial Chamber apex items (keep strictly inside Ominous Vaults!)
+    // Vanilla 1.21 Trial Chamber apex items (keep strictly inside Ominous Vaults / Boss Rooms!)
     'minecraft:heavy_core',
     'minecraft:mace',
+    // Simply Swords: keep all 40 lootable Uniques & Runic relics out of Day-1 Tier 0-1 chests
+    'simplyswords:runic_tablet',
+    'simplyswords:empowered_remnant',
+    'simplyswords:contained_remnant',
+    'simplyswords:watcher_claymore',
+    'simplyswords:brimstone_claymore',
+    'simplyswords:storms_edge',
+    'simplyswords:stormscale',
+    'simplyswords:stormbringer',
+    'simplyswords:bramblethorn',
+    'simplyswords:watching_warglaive',
+    'simplyswords:toxic_longsword',
+    'simplyswords:emberblade',
+    'simplyswords:frostfall',
+    'simplyswords:soulpyre',
+    'simplyswords:molten_edge',
+    'simplyswords:livyatan',
+    'simplyswords:icewhisper',
+    'simplyswords:arcanethyst',
+    'simplyswords:thunderbrand',
+    'simplyswords:hearthflame',
+    'simplyswords:twisted_blade',
+    'simplyswords:soulrender',
+    'simplyswords:soulkeeper',
+    'simplyswords:soulstealer',
+    'simplyswords:mjolnir',
+    'simplyswords:slumbering_lichblade',
+    'simplyswords:shadowsting',
+    'simplyswords:dormant_relic',
+    'simplyswords:whisperwind',
+    'simplyswords:emberlash',
+    'simplyswords:waxweaver',
+    'simplyswords:hiveheart',
+    'simplyswords:stars_edge',
+    'simplyswords:wickpiercer',
+    'simplyswords:tempest',
+    'simplyswords:flamewind',
+    'simplyswords:ribboncleaver',
+    'simplyswords:riftmane',
+    'simplyswords:dawnquiver',
+    'simplyswords:caelestis',
+    'simplyswords:wraithfang',
+    'simplyswords:bloodwake',
+    'simplyswords:chompolotl',
+    // Scorched Guns: keep Tier 3-4 blueprints, exo-cores & endgame firearms out of Tier 0-1 chests
+    'scguns:diamond_steel_blueprint',
+    'scguns:scorched_blueprint',
+    'scguns:deep_dark_blueprint',
+    'scguns:end_blueprint',
+    'scguns:exo_suit_blueprint',
+    'scguns:piglin_blueprint',
+    'scguns:ocean_blueprint',
+    'scguns:advanced_exo_suit_core',
+    'scguns:super_shotgun',
+    'scguns:greaser_smg',
+    'scguns:gauss_rifle',
+    'scguns:raygun',
+    'scguns:plasgun',
+    'scguns:cr4k_mining_laser',
+    'scguns:flayed_god',
+    'scguns:dark_matter',
+    'scguns:dozier_rl',
+    'scguns:sculk_resonator',
+    'scguns:rocket_rifle',
+    'scguns:pulsar',
+    'scguns:grandle_og',
+    'scguns:boomstick',
+    'scguns:m3_carabine',
+    'scguns:llr_director',
+    // Reliquary: keep progression-skipping flight/dupe/immortality charms out of Tier 0-1 chests
+    'reliquary:alkahestry_tome',
+    'reliquary:angelic_feather',
+    'reliquary:phoenix_down',
+    'reliquary:rending_gale',
+    'reliquary:ender_staff',
+    'reliquary:angelheart_vial',
+    'reliquary:fortune_coin',
+    'reliquary:emperor_chalice',
+    'reliquary:infernal_chalice',
+    'reliquary:destruction_catalyst',
+    'reliquary:midas_touchstone',
+    'reliquary:witherless_rose',
+    'reliquary:void_tear',
+    'reliquary:interdiction_torch',
+    'reliquary:hero_medallion',
     // Ender IO Tier 3
     'enderio:dark_steel_sword',
     'enderio:dark_steel_ingot',
@@ -804,7 +944,7 @@ LootJS.modifiers(function (event) {
       .matchBiome(bTag)
       .customAction(function (context, loot) {
         var tid = synotaGetTableId(context)
-        // Preserve properly sanitized Tier 3-4 megastructure rewards (e.g. WDA Skyships/Palaces/Foundry)
+        // Preserve properly sanitized Tier 3-4 megastructure & Cataclysm Guardian rewards
         if (synotaGetStructureLootTier(tid) >= 3) return
         var rem = {}
         var add = []
@@ -852,28 +992,64 @@ LootJS.modifiers(function (event) {
     .addTableModifier('terralith:spire/treasure')
     .removeLoot('minecraft:trident')
 
-  // Vanilla 1.21 Trial Chambers & Ominous Vaults (Tier 2 Landmark Balance):
-  // - Normal Trial Vaults / Trial Chamber chests: downgrade mineral-block floods & pay Tier 2 coins
-  // - Ominous Vaults: preserve Heavy Core / Mace progression & pay a curated 2-5 Silver + 4% Reroll Token
+  // Hexerei Dark Coven & Nature Coven Coffers (newly spawning in 1.21.1 after hardcoded swamp fix):
+  // downgrade Day-1 Gold Blocks to Gold Ingots in Tier 0-1 swamps & buff dark_coven_basic alchemy loot
+  var hexereiCofferTables = [
+    'hexerei:chests/dark_coven_coffer',
+    'hexerei:chests/nature_coven_coffer',
+  ]
+  hexereiCofferTables.forEach(function (cofferId) {
+    event
+      .addTableModifier(cofferId)
+      .replaceLoot('minecraft:gold_block', synotaEntry('minecraft:gold_ingot', 3))
+  })
+
+  event
+    .addTableModifier('hexerei:chests/dark_coven_basic')
+    .addLoot(
+      synotaEntry('lightmanscurrency:coin_copper', 12),
+      synotaEntry('irons_spellbooks:arcane_essence', 4)
+    )
+
+  // =========================================================================
+  // 3B. VANILLA 1.21 & NOT ENOUGH TRIALS (NET v6.4) VAULTS & BOSS GUARDS
+  //     NET split vaults all declare type=minecraft:vault (zero CHEST overlap):
+  //       - vault/{armor,weapons,valuables}: Tier 2 Trial rewards
+  //       - vault/ominous & vanilla reward_ominous*: Ominous 2-5 S + 4% Reroll
+  //       - vault/luck_potion*: Secret 1-3 S + 2% Reroll
+  //       - vault/tutorial/* & vault/error: capped to 4-8 Copper (no farm!)
+  //     NET Boss Spawners (100% Heavy Core / Trident): capped to protect economy!
+  // =========================================================================
   event
     .addTypeModifier(LootType.VAULT)
     .replaceLoot('minecraft:diamond_block', synotaEntry('minecraft:diamond', 2))
     .replaceLoot('minecraft:emerald_block', synotaEntry('minecraft:emerald', 3))
     .customAction(function (context, loot) {
       var tid = synotaGetTableId(context)
+      if (tid.indexOf('/tutorial/') !== -1 || tid.indexOf('/error') !== -1) {
+        loot.addItem(Item.of('lightmanscurrency:coin_copper', synotaRandInt(4, 8)))
+        return
+      }
       if (tid.indexOf('ominous') !== -1) {
         loot.addItem(Item.of('lightmanscurrency:coin_iron', synotaRandInt(2, 5)))
         if (Math.random() < 0.04) {
           loot.addItem(Item.of('synota:perk_reroll_token', 1))
         }
-      } else {
-        loot.addItem(Item.of('lightmanscurrency:coin_copper', synotaRandInt(12, 28)))
-        if (Math.random() < 0.18) {
-          loot.addItem(Item.of('lightmanscurrency:coin_iron', synotaRandInt(1, 2)))
-        }
-        if (Math.random() < 0.01) {
+        return
+      }
+      if (tid.indexOf('luck_potion') !== -1) {
+        loot.addItem(Item.of('lightmanscurrency:coin_iron', synotaRandInt(1, 3)))
+        if (Math.random() < 0.02) {
           loot.addItem(Item.of('synota:perk_reroll_token', 1))
         }
+        return
+      }
+      loot.addItem(Item.of('lightmanscurrency:coin_copper', synotaRandInt(12, 28)))
+      if (Math.random() < 0.18) {
+        loot.addItem(Item.of('lightmanscurrency:coin_iron', synotaRandInt(1, 2)))
+      }
+      if (Math.random() < 0.01) {
+        loot.addItem(Item.of('synota:perk_reroll_token', 1))
       }
     })
 
@@ -882,13 +1058,53 @@ LootJS.modifiers(function (event) {
     .replaceLoot('minecraft:diamond_block', synotaEntry('minecraft:diamond', 2))
     .replaceLoot('minecraft:emerald_block', synotaEntry('minecraft:emerald', 3))
 
+  // NET End Chest: replace Enchanted Golden Apple with Golden Apple + 1 Silver
+  event
+    .addTableModifier('minecraft:chests/trial_chambers/end_chest')
+    .replaceLoot('minecraft:enchanted_golden_apple', synotaEntry('minecraft:golden_apple', 1))
+    .addLoot(synotaEntry('lightmanscurrency:coin_iron', 1))
+
+  // NET Ominous Boss Spawner Balance Guard:
+  // NET drops a 100% guaranteed Heavy Core -> cap to 25% so Heavy Core (2 G bin / 8 G market)
+  // stays an exciting chase drop; 75% fallback still rewards a generous Ominous Trial Trophy payout!
+  event
+    .addTableModifier('minecraft:spawners/ominous/trial_chamber/boss')
+    .customAction(function (context, loot) {
+      if (Math.random() >= 0.25) {
+        loot.remove('minecraft:heavy_core')
+        loot.addItem(Item.of('lightmanscurrency:coin_iron', synotaRandInt(2, 4)))
+        loot.addItem(Item.of('minecraft:breeze_rod', synotaRandInt(2, 3)))
+        loot.addItem(Item.of('minecraft:ominous_trial_key', 1))
+        if (Math.random() < 0.10) {
+          loot.addItem(Item.of('synota:perk_reroll_token', 1))
+        }
+      } else {
+        loot.addItem(Item.of('lightmanscurrency:coin_iron', 2))
+      }
+    })
+
+  // NET Normal Boss Spawner Balance Guard:
+  // NET drops a 100% guaranteed Trident -> cap to 35% so Ocean Monuments / Elder Guardians keep value!
+  event
+    .addTableModifier('minecraft:spawners/trial_chamber/boss')
+    .customAction(function (context, loot) {
+      if (Math.random() >= 0.35) {
+        loot.remove('minecraft:trident')
+        loot.addItem(Item.of('lightmanscurrency:coin_iron', synotaRandInt(1, 2)))
+        loot.addItem(Item.of('minecraft:breeze_rod', 2))
+        loot.addItem(Item.of('minecraft:trial_key', 1))
+      } else {
+        loot.addItem(Item.of('lightmanscurrency:coin_copper', synotaRandInt(18, 30)))
+      }
+    })
+
   // =========================================================================
   // 4. ADDITIVE BIOME-TIER + STRUCTURE-TIER CHEST CACHES & REROLL TOKENS (T0-T5)
-  //    Evaluates native chest loot FIRST: empty, spawn_bonus_chest, and
-  //    junk-only filler chests receive ZERO bonus coins and ZERO Reroll Tokens!
-  //    Uses effectiveTier = Math.max(biomeTier, structureTier) for landmark mods.
+  //    Evaluates native chest loot FIRST: empty, spawn_bonus_chest, spawners/*,
+  //    and junk-only filler chests receive ZERO bonus coins / Reroll Tokens!
+  //    Uses effectiveTier = Math.max(biomeTier, structureTier).
   // =========================================================================
-  // Tier 0 (Homestead): Copper ONLY (~35% for 2-6 Copper) + 0.1% Reroll Token
+  // Tier 0 (Homestead): Copper ONLY (~45% for 3-8 Copper) + 0.15% Reroll Token
   event
     .addTypeModifier(LootType.CHEST)
     .matchBiome('#synota:biome_tier_0')
@@ -916,7 +1132,42 @@ LootJS.modifiers(function (event) {
       })
   })
 
-  // Tier 1 (Frontier Wilds): Copper ONLY (~45% for 5-14 Copper) + 0.5% Reroll Token + Frontier supplies
+  // Post-World-Audit Underground Delve Bonus:
+  // Now that underground dungeon/forge/mineshaft clutter was trimmed ~80% (74/km² -> ~12-15/km²),
+  // real underground discoveries grant a modest extra Copper & Frontier mineral/gem roll!
+  var undergroundDelveTables = [
+    'minecraft:chests/simple_dungeon',
+    'minecraft:chests/abandoned_mineshaft',
+    'caverns_and_chasms:chests/simple_dungeon',
+    'caverns_and_chasms:chests/abandoned_mineshaft',
+    'caverns_and_chasms:chests/vault',
+  ]
+  undergroundDelveTables.forEach(function (tableId) {
+    event
+      .addTableModifier(tableId)
+      .randomChance(0.50)
+      .pool(function (pool) {
+        pool.rolls(synotaRolls(1, 1))
+        pool.addEntry(synotaEntry('lightmanscurrency:coin_copper', 10, 4))
+        pool.addEntry(synotaEntry('minecraft:raw_iron', 3, 3))
+        pool.addEntry(synotaEntry('caverns_and_chasms:spinel', 2, 2))
+        pool.addEntry(synotaEntry('scguns:anthralite_ingot', 2, 2))
+        pool.addEntry(synotaEntry('irons_jewelry:garnet', 1, 1))
+      })
+  })
+
+  event
+    .addTableModifier(/^(terralith:underground\/.*|nova_structures:chests\/dungeon_.*)/)
+    .randomChance(0.45)
+    .pool(function (pool) {
+      pool.rolls(synotaRolls(1, 1))
+      pool.addEntry(synotaEntry('lightmanscurrency:coin_copper', 10, 4))
+      pool.addEntry(synotaEntry('minecraft:raw_iron', 3, 3))
+      pool.addEntry(synotaEntry('scguns:anthralite_ingot', 2, 2))
+      pool.addEntry(synotaEntry('irons_jewelry:topaz', 1, 1))
+    })
+
+  // Tier 1 (Frontier Wilds): Copper ONLY (~55% for 6-16 Copper) + 0.6% Reroll Token + Frontier supplies
   event
     .addTypeModifier(LootType.CHEST)
     .matchBiome('#synota:biome_tier_1')
@@ -927,7 +1178,7 @@ LootJS.modifiers(function (event) {
   event
     .addTypeModifier(LootType.CHEST)
     .matchBiome('#synota:biome_tier_1')
-    .randomChance(0.4)
+    .randomChance(0.50)
     .pool(function (pool) {
       pool.rolls(synotaRolls(1, 1))
       pool.addEntry(synotaEntry('minecraft:raw_iron', 3, 4))
@@ -937,11 +1188,13 @@ LootJS.modifiers(function (event) {
       pool.addEntry(synotaEntry('minecraft:raw_gold', 2, 2))
       pool.addEntry(synotaEntry('caverns_and_chasms:spinel', 2, 2))
       pool.addEntry(synotaEntry('silentgear:bort', 2, 2))
+      pool.addEntry(synotaEntry('scguns:anthralite_ingot', 2, 2))
+      pool.addEntry(synotaEntry('irons_jewelry:garnet', 1, 1))
       pool.addEntry(synotaEntry('irons_spellbooks:arcane_essence', 3, 2))
     })
 
   // Tier 2 (Harsh Overworld Peaks/Caves + The Aether):
-  // Copper (~50% for 10-24) + RARE Silver (~12% for 1-2) + 1.0% Reroll Token + Tier 2 ores & alloys
+  // Copper (~55% for 12-26) + RARE Silver (~14% for 1-2) + 1.0% Reroll Token + Tier 2 ores & alloys
   event
     .addTypeModifier(LootType.CHEST)
     .matchBiome('#synota:biome_tier_2')
@@ -952,16 +1205,19 @@ LootJS.modifiers(function (event) {
   event
     .addTypeModifier(LootType.CHEST)
     .matchBiome('#synota:biome_tier_2')
-    .randomChance(0.5)
+    .randomChance(0.50)
     .pool(function (pool) {
       pool.rolls(synotaRolls(1, 1))
       pool.addEntry(synotaEntry('minecraft:diamond', 2, 3))
       pool.addEntry(synotaEntry('oritech:raw_nickel', 3, 3))
       pool.addEntry(synotaEntry('justdirethings:ferricore_ingot', 2, 3))
       pool.addEntry(synotaEntry('modern_industrialization:aluminum_ingot', 2, 2))
+      pool.addEntry(synotaEntry('powah:steel_energized', 2, 2))
+      pool.addEntry(synotaEntry('scguns:treated_brass_ingot', 2, 2))
       pool.addEntry(synotaEntry('aether:zanite_gemstone', 2, 2))
       pool.addEntry(synotaEntry('naturesaura:infused_iron', 2, 2))
       pool.addEntry(synotaEntry('aethersdelight:arkenium_ingot', 2, 2))
+      pool.addEntry(synotaEntry('irons_jewelry:sapphire', 1, 2))
       pool.addEntry(synotaEntry('irons_spellbooks:uncommon_ink', 1, 2))
     })
 
@@ -986,11 +1242,14 @@ LootJS.modifiers(function (event) {
       pool.addEntry(synotaEntry('minecraft:netherite_scrap', 1, 2))
       pool.addEntry(synotaEntry('oritech:adamant_ingot', 2, 3))
       pool.addEntry(synotaEntry('justdirethings:celestigem', 1, 2))
+      pool.addEntry(synotaEntry('powah:crystal_blazing', 2, 2))
+      pool.addEntry(synotaEntry('scguns:diamond_steel_ingot', 2, 2))
       pool.addEntry(synotaEntry('forbidden_arcanus:arcane_crystal', 2, 3))
       pool.addEntry(synotaEntry('malum:raw_soulstone', 3, 3))
       pool.addEntry(synotaEntry('evilcraft:dark_power_gem', 2, 2))
       pool.addEntry(synotaEntry('eternal_starlight:deepsilver_ingot', 2, 3))
       pool.addEntry(synotaEntry('enderio:dark_steel_ingot', 2, 2))
+      pool.addEntry(synotaEntry('irons_jewelry:onyx', 1, 2))
       pool.addEntry(synotaEntry('irons_spellbooks:rare_ink', 1, 2))
     })
 
@@ -1016,6 +1275,7 @@ LootJS.modifiers(function (event) {
       pool.addEntry(synotaEntry('oritech:raw_nickel', 3, 3))
       pool.addEntry(synotaEntry('justdirethings:ferricore_ingot', 2, 2))
       pool.addEntry(synotaEntry('evilcraft:dark_gem', 2, 2))
+      pool.addEntry(synotaEntry('irons_jewelry:ruby', 1, 2))
       pool.addEntry(synotaEntry('irons_spellbooks:uncommon_ink', 2, 2))
     })
 
@@ -1033,12 +1293,14 @@ LootJS.modifiers(function (event) {
   event
     .addTypeModifier(LootType.CHEST)
     .matchBiome('#synota:biome_tier_4')
-    .randomChance(0.6)
+    .randomChance(0.60)
     .pool(function (pool) {
       pool.rolls(synotaRolls(1, 1))
       pool.addEntry(synotaEntry('mekanism:raw_osmium', 3, 3))
       pool.addEntry(synotaEntry('mekanism:raw_uranium', 2, 3))
       pool.addEntry(synotaEntry('mekanism:fluorite_gem', 4, 3))
+      pool.addEntry(synotaEntry('powah:uraninite', 3, 2))
+      pool.addEntry(synotaEntry('powah:crystal_spirited', 1, 2))
       pool.addEntry(synotaEntry('oritech:prometheum_ingot', 1, 2))
       pool.addEntry(synotaEntry('modern_industrialization:titanium_ingot', 2, 2))
       pool.addEntry(synotaEntry('eternal_starlight:aethersent_ingot', 1, 2))
@@ -1046,8 +1308,16 @@ LootJS.modifiers(function (event) {
     })
 
   // =========================================================================
-  // 5. BARREN MODDED DUNGEON CHEST BUFFS (MAKING HARD LANDMARKS WORTH CLEARING!)
+  // 5. BARREN MODDED DUNGEON & NEW 1.21.1 LANDMARK CHEST BUFFS
   // =========================================================================
+  // Cataclysm Acropolis (Scylla — Tier 4 Warm/Lukewarm Ocean Guardian Vault)
+  event
+    .addTableModifier('cataclysm:chests/acropolis_treasure')
+    .addLoot(
+      synotaEntry('lightmanscurrency:coin_iron', 12),
+      synotaEntry('irons_spellbooks:epic_ink', 1)
+    )
+
   // The Aether (Tier 2 Hub): Bronze & Silver Dungeons get Aether's Delight & T2 synergy fuel; Gold gets Gold Coins
   event
     .addTableModifier('aether:chests/dungeon/bronze/bronze_dungeon_loot')

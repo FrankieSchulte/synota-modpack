@@ -38,6 +38,94 @@
     "eternal_starlight:deepsilver_ingot",
     "eternal_starlight:golem_steel_ingot",
     "eternal_starlight:aethersent_ingot",
-    "eternal_starlight:amaramber_ingot"
+    "eternal_starlight:amaramber_ingot",
+    {
+      "id": "powah:uraninite",
+      "required": false
+    },
+    {
+      "id": "powah:steel_energized",
+      "required": false
+    },
+    {
+      "id": "powah:crystal_blazing",
+      "required": false
+    },
+    {
+      "id": "powah:crystal_niotic",
+      "required": false
+    },
+    {
+      "id": "powah:crystal_spirited",
+      "required": false
+    },
+    {
+      "id": "powah:crystal_nitro",
+      "required": false
+    },
+    {
+      "id": "scguns:anthralite_ingot",
+      "required": false
+    },
+    {
+      "id": "scguns:treated_iron_ingot",
+      "required": false
+    },
+    {
+      "id": "scguns:treated_brass_ingot",
+      "required": false
+    },
+    {
+      "id": "scguns:diamond_steel_ingot",
+      "required": false
+    },
+    {
+      "id": "scguns:scorched_ingot",
+      "required": false
+    },
+    {
+      "id": "scguns:ancient_brass",
+      "required": false
+    },
+    {
+      "id": "scguns:sulfur_dust",
+      "required": false
+    },
+    {
+      "id": "scguns:vehement_coal",
+      "required": false
+    },
+    {
+      "id": "scguns:peal",
+      "required": false
+    },
+    {
+      "id": "irons_jewelry:ruby",
+      "required": false
+    },
+    {
+      "id": "irons_jewelry:sapphire",
+      "required": false
+    },
+    {
+      "id": "irons_jewelry:topaz",
+      "required": false
+    },
+    {
+      "id": "irons_jewelry:moonstone",
+      "required": false
+    },
+    {
+      "id": "irons_jewelry:peridot",
+      "required": false
+    },
+    {
+      "id": "irons_jewelry:onyx",
+      "required": false
+    },
+    {
+      "id": "irons_jewelry:garnet",
+      "required": false
+    }
   ]
 }

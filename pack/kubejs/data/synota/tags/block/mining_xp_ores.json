@@ -21,6 +21,66 @@
     "caverns_and_chasms:soul_silver_ore",
     "caverns_and_chasms:spinel_ore",
     "caverns_and_chasms:tin_ore",
-    "caverns_and_chasms:turquoise_ore"
+    "caverns_and_chasms:turquoise_ore",
+    {
+      "id": "scguns:anthralite_ore",
+      "required": false
+    },
+    {
+      "id": "scguns:deepslate_anthralite_ore",
+      "required": false
+    },
+    {
+      "id": "scguns:sulfur_ore",
+      "required": false
+    },
+    {
+      "id": "scguns:deepslate_sulfur_ore",
+      "required": false
+    },
+    {
+      "id": "scguns:nether_sulfur_ore",
+      "required": false
+    },
+    {
+      "id": "scguns:phosphorite",
+      "required": false
+    },
+    {
+      "id": "scguns:rich_phosphorite",
+      "required": false
+    },
+    {
+      "id": "scguns:vehement_coal_ore",
+      "required": false
+    },
+    {
+      "id": "powah:uraninite_ore",
+      "required": false
+    },
+    {
+      "id": "powah:uraninite_ore_poor",
+      "required": false
+    },
+    {
+      "id": "powah:uraninite_ore_dense",
+      "required": false
+    },
+    {
+      "id": "powah:deepslate_uraninite_ore",
+      "required": false
+    },
+    {
+      "id": "powah:deepslate_uraninite_ore_poor",
+      "required": false
+    },
+    {
+      "id": "powah:deepslate_uraninite_ore_dense",
+      "required": false
+    },
+    {
+      "id": "powah:dry_ice",
+      "required": false
+    }
   ]
 }

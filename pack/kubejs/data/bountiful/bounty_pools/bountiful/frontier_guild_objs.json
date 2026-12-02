@@ -135,6 +135,33 @@
         "max": 10
       },
       "unitWorth": 800
+    },
+    "guild_obj_anthralite": {
+      "type": "item",
+      "content": "scguns:anthralite_ingot",
+      "amount": {
+        "min": 4,
+        "max": 12
+      },
+      "unitWorth": 650
+    },
+    "guild_obj_garnet": {
+      "type": "item",
+      "content": "irons_jewelry:garnet",
+      "amount": {
+        "min": 2,
+        "max": 6
+      },
+      "unitWorth": 1300
+    },
+    "guild_obj_zombie_heart": {
+      "type": "item",
+      "content": "reliquary:zombie_heart",
+      "amount": {
+        "min": 6,
+        "max": 16
+      },
+      "unitWorth": 240
     }
   }
 }

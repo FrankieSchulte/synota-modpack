@@ -1,10 +1,69 @@
 // priority: 620
 // Dynamically tags all registered weapons & shields with #synota:perk_* item tags
 // matching WeaponClassifier.java so players can filter subcategories directly in JEI!
-// Covers Vanilla 1.21 (Mace, Trident, Bows), Silent Gear, Oritech, Just Dire Things,
-// Modern Industrialization, EvilCraft, Eternal Starlight, Born in Chaos, Enigmatic Legacy+,
+// Covers Vanilla 1.21 (Mace, Trident, Bows), Simply Swords, Scorched Guns Neoforged,
+// Cataclysm: Spellbooks, Reliquary, Silent Gear, Oritech, Just Dire Things, Modern
+// Industrialization, EvilCraft, Eternal Starlight, Born in Chaos, Enigmatic Legacy+,
 // The Aether's Delight, Cataclysm, Mowzie's Mobs, Orbital Railgun, and Epic Fight / WoM.
 // NOTE: Strictly ES5 `var` and `function (...) {}` (KubeJS 2101.7 / Rhino rule).
+
+// Exact JAR-verified Scorched Guns 1.5 firearms (data/scguns/guns/*.json)
+var SYNOTA_SCGUNS_FIREARMS = {
+  arc_worker: true, astella: true, auvtomag: true, basker: true, big_bore: true,
+  birdfeeder: true, blasphemy: true, blooper: true, blunderbuss: true, bomb_lance: true,
+  boomstick: true, brawler: true, bruiser: true, callwell: true, callwell_conversion: true,
+  callwell_terminal: true, carapice: true, cogloader: true, combat_shotgun: true, cr4k_mining_laser: true,
+  crusader: true, cyclone: true, dark_matter: true, defender_pistol: true, doublet: true,
+  dozier_rl: true, drill: true, drill_conversion: true, earths_corpse: true, echoes_2: true,
+  fencer_carabine: true, fencer_thumper: true, flayed_god: true, flintlock_pistol: true, floundergat: true,
+  forlorn_hope: true, freyr: true, gale: true, gattaler: true, gauss_rifle: true,
+  grandle: true, grandle_og: true, greaser_smg: true, gyrojet_pistol: true, hammer_gl: true,
+  handcannon: true, homemaker: true, howler: true, howler_conversion: true, hullbreaker: true,
+  hyperbaria: true, inertial: true, inquisitor: true, iron_javelin: true, iron_spear: true,
+  jackhammer: true, jr_wristbreaker: true, kalaskah: true, killer_23: true, kiln_gun: true,
+  krauser: true, laser_musket: true, libertas: true, llr_director: true, lockewood: true,
+  locust: true, lone_wonder: true, longarm: true, m22_waltz: true, m3_carabine: true,
+  m3_marksman: true, mak_mkii: true, makeshift_rifle: true, mangalitsa: true, marlin: true,
+  mas_55: true, mas_peddler: true, micina: true, minksy: true, mk43_rifle: true,
+  mokova: true, musket: true, nailer: true, nervepinch: true, newborn_cyst: true,
+  niami: true, osgood_50: true, pax: true, plasgun: true, plasmabuss: true,
+  prima_materia: true, prush_gun: true, pulsar: true, pyroclastic_flow: true, railworker: true,
+  rat_king_and_queen: true, raygun: true, red_raydar: true, repeating_musket: true, rg_jigsaw: true,
+  ribs_glory: true, rocket_rifle: true, rusty_gnat: true, saketini: true, saketini_ironport: true,
+  scrapper: true, scratches: true, sculk_resonator: true, sequoia: true, shard_culler: true,
+  shellurker: true, soul_drummer: true, spirulida: true, spitfire: true, sterilizer: true,
+  stigg: true, stiletto: true, super_shotgun: true, terra_incognita: true, teslock_rifle: true,
+  thunderhead: true, tl_runner: true, trenchur: true, triquetra: true, trotters: true,
+  truant: true, turnpike: true, ultra_knight_hawk: true, umax_pistol: true, uppercut: true,
+  valora: true, venturi: true, vulcanic_repeater: true, waltz_conversion: true, weevil: true,
+  whispers: true, whistler: true, whizzbanger: true, winnie: true, winnie_millend: true,
+  zilk_45: true,
+}
+
+// Simply Swords uniques whose names don't contain standard weapon-type keywords
+var SYNOTA_SIMPLYSWORDS_REACH = {
+  magispear: true, magiscythe: true, watching_warglaive: true, soulrender: true,
+  soulpyre: true, icewhisper: true, arcanethyst: true, emberlash: true,
+  waxweaver: true, ribboncleaver: true, wickpiercer: true, gloampiercer: true,
+  dreadtide: true,
+}
+
+var SYNOTA_SIMPLYSWORDS_HEAVY = {
+  mjolnir: true, hearthflame: true, frostfall: true, livyatan: true,
+  soulkeeper: true, harbinger: true, hiveheart: true, flamewind: true,
+  awakened_lichblade: true, waking_lichblade: true, slumbering_lichblade: true,
+  the_devourer: true, wraithmaw: true, chompolotl: true, bloodwake: true,
+  caelestis: true,
+}
+
+var SYNOTA_SIMPLYSWORDS_FAST = {
+  storms_edge: true, stormbringer: true, stormscale: true, ionbound_stormscale: true,
+  emberblade: true, molten_edge: true, thunderbrand: true, sunfire: true,
+  whisperwind: true, stars_edge: true, tempest: true, shadowsting: true,
+  bramblethorn: true, twisted_blade: true, soulstealer: true, soulstalker: true,
+  enigma: true, twilight: true, riftmane: true, dawnquiver: true,
+  dreadwhisper: true, wraithfang: true, magiblade: true, magic_estoc: true,
+}
 
 ServerEvents.tags('item', function (event) {
   var allIds = Item.getTypeList ? Item.getTypeList() : Ingredient.all.itemIds
@@ -31,6 +90,7 @@ ServerEvents.tags('item', function (event) {
     'bucket', 'cell', 'disc', 'record', 'egg', 'meat', 'steak', 'fish',
     'bread', 'apple', 'berry', 'flower', 'leaves', 'log', 'wood', 'stone',
     'sand', 'dirt', 'gravel', 'clay', '_pulling_', '_using', '_idle',
+    '_remnant', '_relic', '_tablet', '_forge', '_gem', '_slot', 'guide_book',
   ]
 
   allIds.forEach(function (rawId) {
@@ -40,7 +100,103 @@ ServerEvents.tags('item', function (event) {
     var ns = parts[0].toLowerCase()
     var p = parts[1].toLowerCase()
 
-    // Skip obvious non-weapon items & Silent Gear / Foundry craft components
+    // Direct exact-ID handlers for Scorched Guns firearms, Cataclysm: Spellbooks, and Reliquary
+    if (ns === 'scguns') {
+      if (SYNOTA_SCGUNS_FIREARMS[p] === true) {
+        firearms.push(id)
+        if (p === 'iron_javelin' || p === 'iron_spear') {
+          thrown.push(id)
+        }
+        return
+      }
+      if (p === 'cog_mace' || p === 'anthralite_hammer' || p === 'anthralite_paxel' || p === 'anthralite_axe') {
+        heavyWeapon.push(id)
+        return
+      }
+      if (p === 'anthralite_knife') {
+        fastBlade.push(id)
+        return
+      }
+      return
+    }
+
+    if (ns === 'cataclysm_spellbooks') {
+      if (p === 'amber_staff' || p === 'bloom_stone_staff' || p === 'coral_staff' || p === 'void_staff') {
+        longReach.push(id)
+        return
+      }
+      if (p === 'monstrous_flamberge' || p === 'hellfire_forge' || p === 'spirit_sunderer' || p === 'the_berserker' || p === 'the_combuster') {
+        heavyWeapon.push(id)
+        return
+      }
+      if (p === 'murasama_blade' || p === 'gauntlet_of_power' || p === 'the_nightstalker' || p === 'spellstealer' || p === 'burst_sheath') {
+        fastBlade.push(id)
+        return
+      }
+      if (p === 'gauntlet_of_gattling') {
+        firearms.push(id)
+        fastBlade.push(id)
+        return
+      }
+      if (p === 'disc_driver') {
+        firearms.push(id)
+        return
+      }
+      return
+    }
+
+    if (ns === 'reliquary') {
+      if (p === 'handgun') {
+        firearms.push(id)
+        return
+      }
+      if (p === 'magicbane') {
+        fastBlade.push(id)
+        return
+      }
+      if (p === 'mercy_cross') {
+        heavyWeapon.push(id)
+        return
+      }
+      return
+    }
+
+    // Silent Gear non-weapon part guard (matches WeaponClassifier.isSilentGearNonWeaponPart)
+    if (ns === 'silentgear') {
+      if (
+        p.indexOf('blueprint') !== -1 || p.indexOf('template') !== -1 || p.indexOf('guide_book') !== -1 ||
+        p.endsWith('_part') || p.endsWith('_head') || p.endsWith('_blade') || p.endsWith('_rod') ||
+        p.endsWith('_tip') || p.endsWith('_grip') || p.endsWith('_binding') || p.endsWith('_lining') ||
+        p.endsWith('_coating') || p.endsWith('_fletching') || p.endsWith('_bowstring') ||
+        p.endsWith('_casing') || p.endsWith('_plates') || p.endsWith('_shard') ||
+        p.endsWith('_fragment') || p.endsWith('_limbs') || p.endsWith('_prongs')
+      ) {
+        return
+      }
+    }
+
+    // Simply Swords explicit unique classification (before generic skip tokens)
+    if (ns === 'simplyswords') {
+      if (p.indexOf('chakram') !== -1) {
+        thrown.push(id)
+        fastBlade.push(id)
+        return
+      }
+      if (SYNOTA_SIMPLYSWORDS_REACH[p] === true) {
+        longReach.push(id)
+        return
+      }
+      if (SYNOTA_SIMPLYSWORDS_HEAVY[p] === true) {
+        heavyWeapon.push(id)
+        return
+      }
+      if (SYNOTA_SIMPLYSWORDS_FAST[p] === true) {
+        fastBlade.push(id)
+        return
+      }
+    }
+
+    // Skip obvious non-weapon items & craft components
     for (var s = 0; s < skipTokens.length; s++) {
       if (p.indexOf(skipTokens[s]) !== -1) return
     }
@@ -75,10 +231,10 @@ ServerEvents.tags('item', function (event) {
 
     if (
       p.indexOf('shuriken') !== -1 || p.indexOf('chakram') !== -1 || p.indexOf('throwing') !== -1 ||
-      p.indexOf('boomerang') !== -1 || p.indexOf('slingshot') !== -1 || p.indexOf('lightning_knife') !== -1 ||
-      p.indexOf('trident') !== -1 || p.indexOf('coral_spear') !== -1 || p.indexOf('coral_bardiche') !== -1 ||
-      p.indexOf('ceraunus') !== -1 || p.indexOf('astrape') !== -1 || p.indexOf('brontes') !== -1 ||
-      p.indexOf('shadow_glaive') !== -1
+      p.indexOf('kunai') !== -1 || p.indexOf('boomerang') !== -1 || p.indexOf('slingshot') !== -1 ||
+      p.indexOf('lightning_knife') !== -1 || p.indexOf('trident') !== -1 || p.indexOf('coral_spear') !== -1 ||
+      p.indexOf('coral_bardiche') !== -1 || p.indexOf('ceraunus') !== -1 || p.indexOf('astrape') !== -1 ||
+      p.indexOf('brontes') !== -1 || p.indexOf('shadow_glaive') !== -1
     ) {
       thrown.push(id)
     }
@@ -106,7 +262,9 @@ ServerEvents.tags('item', function (event) {
       p.indexOf('annihilator') !== -1 || p.indexOf('immolator') !== -1 || p.indexOf('infernal_forge') !== -1 ||
       p.indexOf('void_forge') !== -1 || p.indexOf('brontes') !== -1 || p.indexOf('behemoth') !== -1 ||
       p.indexOf('gesetz') !== -1 || p.indexOf('solar') !== -1 || p.indexOf('ruine') !== -1 ||
-      p.indexOf('torment') !== -1 || p.indexOf('storm_ruler') !== -1 || p.indexOf('astral_breaker') !== -1 ||
+      p.indexOf('torment') !== -1 || p.indexOf('large_sword') !== -1 || p.indexOf('darkwarblade') !== -1 ||
+      p.indexOf('tyrving') !== -1 || p.indexOf('the_twist') !== -1 || p.indexOf('annihilating_sword') !== -1 ||
+      p.indexOf('storm_ruler') !== -1 || p.indexOf('astral_breaker') !== -1 ||
       p.indexOf('devastation') !== -1 || p.indexOf('wretched_claymore') !== -1 ||
       p.endsWith('_axe') || id === 'mowziesmobs:wrought_axe' || id === 'modern_industrialization:quantum_sword'
     ) {
@@ -114,10 +272,13 @@ ServerEvents.tags('item', function (event) {
       return
     }
 
+    var isSai = p === 'sai' || p.endsWith('_sai')
     if (
-      p.indexOf('dagger') !== -1 || p.indexOf('knife') !== -1 || p.indexOf('athame') !== -1 ||
-      p.indexOf('katana') !== -1 || p.indexOf('tachi') !== -1 || p.indexOf('uchigatana') !== -1 ||
-      p.indexOf('rapier') !== -1 || p.indexOf('sickle') !== -1 || p.indexOf('satsujin') !== -1 ||
+      p.indexOf('dagger') !== -1 || p.indexOf('knife') !== -1 || p.indexOf('kunai') !== -1 ||
+      p.indexOf('athame') !== -1 || p.indexOf('katana') !== -1 || p.indexOf('tachi') !== -1 ||
+      p.indexOf('uchigatana') !== -1 || p.indexOf('rapier') !== -1 || p.indexOf('saber') !== -1 ||
+      p.indexOf('cutlass') !== -1 || p.indexOf('machete') !== -1 || p.indexOf('twinblade') !== -1 ||
+      isSai || p.indexOf('sickle') !== -1 || p.indexOf('satsujin') !== -1 ||
       p.indexOf('murasama') !== -1 || p.indexOf('gauntlet') !== -1 || p.indexOf('claw') !== -1 ||
       p.indexOf('knuckle') !== -1 || p.indexOf('kama') !== -1 || p.indexOf('jabberwocky') !== -1 ||
       p.indexOf('herrscher') !== -1

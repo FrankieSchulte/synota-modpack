@@ -216,6 +216,42 @@
         "max": 6
       },
       "unitWorth": 325000
+    },
+    "t4_obj_powah_uraninite": {
+      "type": "item",
+      "content": "powah:uraninite",
+      "amount": {
+        "min": 10,
+        "max": 28
+      },
+      "unitWorth": 16000
+    },
+    "t4_obj_powah_nitro": {
+      "type": "item",
+      "content": "powah:crystal_nitro",
+      "amount": {
+        "min": 4,
+        "max": 12
+      },
+      "unitWorth": 32500
+    },
+    "t4_obj_scguns_plasma_core": {
+      "type": "item",
+      "content": "scguns:plasma_core",
+      "amount": {
+        "min": 2,
+        "max": 6
+      },
+      "unitWorth": 195000
+    },
+    "t4_obj_apothic_infused_breath": {
+      "type": "item",
+      "content": "apothic_enchanting:infused_breath",
+      "amount": {
+        "min": 3,
+        "max": 10
+      },
+      "unitWorth": 65000
     }
   }
 }

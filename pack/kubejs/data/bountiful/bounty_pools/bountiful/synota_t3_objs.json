@@ -207,6 +207,60 @@
         "max": 10
       },
       "unitWorth": 10400
+    },
+    "t3_obj_jewelry_onyx": {
+      "type": "item",
+      "content": "irons_jewelry:onyx",
+      "amount": {
+        "min": 4,
+        "max": 12
+      },
+      "unitWorth": 4500
+    },
+    "t3_obj_scguns_diamond_steel": {
+      "type": "item",
+      "content": "scguns:diamond_steel_ingot",
+      "amount": {
+        "min": 3,
+        "max": 10
+      },
+      "unitWorth": 9100
+    },
+    "t3_obj_scguns_scorched": {
+      "type": "item",
+      "content": "scguns:scorched_ingot",
+      "amount": {
+        "min": 3,
+        "max": 10
+      },
+      "unitWorth": 11000
+    },
+    "t3_obj_powah_niotic": {
+      "type": "item",
+      "content": "powah:crystal_niotic",
+      "amount": {
+        "min": 4,
+        "max": 12
+      },
+      "unitWorth": 4500
+    },
+    "t3_obj_reliquary_withered_rib": {
+      "type": "item",
+      "content": "reliquary:withered_rib",
+      "amount": {
+        "min": 4,
+        "max": 12
+      },
+      "unitWorth": 3250
+    },
+    "t3_obj_apothic_deepshelf": {
+      "type": "item",
+      "content": "apothic_enchanting:deepshelf",
+      "amount": {
+        "min": 2,
+        "max": 6
+      },
+      "unitWorth": 15600
     }
   }
 }

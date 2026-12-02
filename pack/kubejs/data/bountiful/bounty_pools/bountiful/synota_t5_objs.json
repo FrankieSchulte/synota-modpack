@@ -126,6 +126,24 @@
         "max": 12
       },
       "unitWorth": 325000
+    },
+    "t5_obj_powah_nitro": {
+      "type": "item",
+      "content": "powah:crystal_nitro",
+      "amount": {
+        "min": 12,
+        "max": 32
+      },
+      "unitWorth": 32500
+    },
+    "t5_obj_scguns_plasma_core": {
+      "type": "item",
+      "content": "scguns:plasma_core",
+      "amount": {
+        "min": 4,
+        "max": 12
+      },
+      "unitWorth": 195000
     }
   }
 }

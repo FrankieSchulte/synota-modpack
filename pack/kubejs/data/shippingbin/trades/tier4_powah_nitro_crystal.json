@@ -1,0 +1,13 @@
+{
+  "attribute": "shippingbin:gem_sell_multiplier",
+  "input": {
+    "count": 8,
+    "ingredient": {
+      "item": "powah:crystal_nitro"
+    }
+  },
+  "output": {
+    "id": "lightmanscurrency:coin_gold",
+    "count": 2
+  }
+}
