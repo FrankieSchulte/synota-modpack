@@ -152,3 +152,93 @@ All schemas & item/block/entity IDs were verified directly against **74 cached N
    - `06_loot_balance.js` classifies `minecraft:chests/trial_chambers/*` as **Tier 2**, downgrades Trial Chamber Diamond/Emerald blocks to individual gems, strips `minecraft:heavy_core` and `minecraft:mace` from Tier 0–1 Overworld chests, awards Tier 2 coin pouches on Normal Vaults (`12–28 C`, `18%` `1–2 S`, `1%` Reroll Token), and awards `2–5 S` + `4%` Reroll Token on Ominous Vaults while keeping the Heavy Core / Mace crafting loop intact.
 4. **Biome Tier Tags (`pack/kubejs/data/synota/tags/worldgen/biome/`):**
    - `biome_tier_0.json` (`92` entries) · `biome_tier_1.json` (`101` entries) · `biome_tier_2.json` (`56` entries) · `biome_tier_3.json` (`44` entries, now includes `evilcraft:degraded` + all `23` `eternal_starlight:*` biomes) · `biome_tier_4.json` (`10` entries). All dropped 1.20.1 mod namespaces removed.
+
+
+---
+
+## 5. Wave 4B Update — World Audit Loot Rebalance, Not Enough Trials & Wave 4 Economy Expansion
+
+- **Baseline:** Rebased onto `neoforge-1.21.1` @ `9e1fde3` · Verified against **85 cached NeoForge 1.21.1 JARs** (74 Wave 1–3 JARs + 11 Wave 4 JARs: `NotEnoughTrials v6.4`, `Simply Swords 1.70.2`, `Scorched Guns 1.5`, `Cataclysm: Spellbooks 1.1.15`, `Iron's Gems 'n Jewelry 2.0.2`, `Powah 6.2.10`, `Reliquary 2.0.87`, `Reliquified Artifacts 1.0.13`, `Apothic Enchanting 1.6.4`, `Ars Additions 21.3.0`, `Ars Ocultas 2.6.2`).
+- **Live Anti-Arbitrage Audit:** All **53/53** overlapping live Market ↔ Shipping Bin trades pass `>= 2.5×` with **0 violations**; all **259** Shipping Bin trades use 1.21.1 `output.id` with `2 <= output.count <= 42`; all **22** new Wave 4 Bountiful objectives stay `<= 1.35×` Shipping Bin base.
+
+### 5.1 Part A — World Audit Underground Trim & Structure Coverage (`06_loot_balance.js`)
+- **Post-Trim Underground Uplift:** Because World Audit Priority 3 trims ~80% of underground clutter (`~74/km²` → `~12–15/km²`, including `caverns_and_chasms:forge`, `betterdungeons:small_dungeon`, `terralith:underground`, `mowziesmobs:wrought_chamber`, `nova_structures:underground_house`, `valhelsia` spawner rooms, and disabling duplicate `caverns_and_chasms:mineshaft_lush`), Tier 0–2 chest coin chances were gently uplifted (`t0`: `45%` `3–8 C` / `0.15%` Reroll; `t1`: `55%` `6–16 C` / `0.6%` Reroll + `50%` Frontier ore pool; `t2`: `55%` `12–26 C` + `14%` `1–2 S`), and trimmed underground dungeon/vault tables (`simple_dungeon`, `abandoned_mineshaft`, `caverns_and_chasms:chests/vault`, `terralith:underground/*`, `nova_structures:chests/dungeon_*`) now receive an additive **Underground Delve Bonus** roll (`10 Copper` / raw iron / Spinel / Anthralite / Jeweler gem).
+- **Newly Active 1.21.1 Landmark Coverage:**
+  - **`cataclysm:chests/acropolis_treasure` (Scylla — Tier 4):** Classified as Tier 4 in `synotaGetStructureLootTier` (and Tier 5 in `synotaIsTier5Chest`) so warm/lukewarm oceans never cap Acropolis loot to Tier 0–1; added `12 Silver` + `1x irons_spellbooks:epic_ink` treasure bonus. Tightened `synotaIsTier5Chest` so `amethyst_nest_chest` and `abandoned*` stay Tier 2.
+  - **`hexerei:chests/{dark_coven,nature_coven}_*`:** Classified as Tier 1–2; downgraded Day-1 `minecraft:gold_block` in `*_coffer` tables to `3x gold_ingot` and added `12 Copper` + `4x arcane_essence` to `dark_coven_basic`.
+  - **`block_factorys_bosses:chests/*`:** Confirmed `dragon_tower*` (Tier 4) and `underworld_arena*` (Tier 3) route through `synotaGetStructureLootTier` while `*_common` / `*_trash` chests are cleanly skipped by `synotaChestHasRealLoot`.
+  - **`scguns:chests/*` & `ars_additions:chests/*`:** Mapped `trench_supply`/`village_gunsmith`/`arcane_library` → Tier 1 and `asgharian_*`/`cog_chamber_*`/`osgood_lab_*`/`nexus_tower` → Tier 2.
+
+### 5.2 Part B — Not Enough Trials Vaults, Boss Guards, Hardening & Perk Tags
+- **Not Enough Trials (`NotEnoughTrials v6.4` — 100% JAR-verified):**
+  - All 9 NET split vault tables declare `"type": "minecraft:vault"` (`LootType.VAULT` — zero overlap with `LootType.CHEST`!):
+    - `vault/{armor,weapons,valuables}` & vanilla `reward`: `12–28 Copper` + `18%` `1–2 Silver` + `1.0%` Reroll Token.
+    - `vault/ominous` & vanilla `reward_ominous*`: `2–5 Silver` + `4.0%` Reroll Token.
+    - `vault/luck_potion*` (Secret Vaults): `1–3 Silver` + `2.0%` Reroll Token.
+    - `vault/tutorial/*` & `vault/error`: capped to `4–8 Copper` (no Silver/Reroll farming on tutorial vaults!).
+  - **`minecraft:chests/trial_chambers/end_chest`:** Downgrades `enchanted_golden_apple` → `golden_apple` + `1 Silver`.
+  - **Boss Spawner Economy Guards (`synotaChestHasRealLoot` also excludes `spawners/` tables):**
+    - `minecraft:spawners/ominous/trial_chamber/boss` (NET drops `100%` Heavy Core): capped to **`25%`** `minecraft:heavy_core` (+ `2 S`); `75%` fallback pays `2–4 Silver` + `2–3x breeze_rod` + `1x ominous_trial_key` + `10%` Reroll Token — protecting the `2 G` bin / `8 G` market Heavy Core economy!
+    - `minecraft:spawners/trial_chamber/boss` (NET drops `100%` Trident): capped to **`35%`** `minecraft:trident` (+ `18–30 C`); `65%` fallback pays `1–2 Silver` + `2x breeze_rod` + `1x trial_key`.
+- **Reliquified Artifacts, Reliquary, Simply Swords & Scorched Guns Hardening (`06_loot_balance.js` + `07_balance_hardening.js`):**
+  - Verified **`reliquified_artifacts 1.0.13`** preserves every `artifacts:*` and `relics:*` item ID identically — existing `W10_T3_CURIOS` (`relics:infinity_ham`) and `W10_T4_CURIOS` (`artifacts:helium_flamingo`, `relics:elytra_booster`, `relics:space_dissector`) remain 100% matched!
+  - Stripped from Tier 0–1 Overworld chests (`06_loot_balance.js`) AND soft-loot gated (`07_balance_hardening.js` + `#synota:tier_{3,4}_locked`):
+    - **Simply Swords (Tier 3):** All 40 `#simplyswords:lootable_uniques` + `runic_tablet`, `empowered_remnant`, `contained_remnant`.
+    - **Scorched Guns (Tier 3–4):** Tier 3 blueprints (`diamond_steel`, `scorched`, `piglin`, `ocean`) & mid-high guns (`super_shotgun`, `greaser_smg`, `boomstick`, `grandle_og`, `m3_carabine`, `llr_director`) → Tier 3; endgame blueprints (`deep_dark`, `end`, `exo_suit`), `advanced_exo_suit_core`, and apex guns (`gauss_rifle`, `raygun`, `plasgun`, `cr4k_mining_laser`, `flayed_god`, `dark_matter`, `dozier_rl`, `sculk_resonator`, `rocket_rifle`, `pulsar`) → Tier 4.
+    - **Reliquary (Tier 3–4):** Utility/immunity curios (`angelic_feather`, `phoenix_down`, `angelheart_vial`, `fortune_coin`, `emperor_chalice`, `infernal_chalice`, `ender_staff`, `hero_medallion`, `void_tear`, `interdiction_torch`, `witherless_rose`) → Tier 3; flight/duplication/3×3 demolition artifacts (`alkahestry_tome`, `rending_gale`, `destruction_catalyst`, `midas_touchstone`) → Tier 4.
+- **Perk Subcategory & Mining XP Tags (`08_perk_subcategory_tags.js`, `mining_xp_ores.json`, `mining_xp_smeltables.json`):**
+  - `08_perk_subcategory_tags.js` synced with Agent 1's NeoForge 1.21.1 `WeaponClassifier.java`, plus explicit classification for all 15 Simply Swords weapon families & uniques, all **141** verified `scguns` firearms (`data/scguns/guns/*.json`), `cataclysm_spellbooks` weapons/staves/gauntlets, and `reliquary` (`handgun`, `magicbane`, `mercy_cross`).
+  - Added optional (`required: false`) Wave 4 entries to `mining_xp_ores.json` (`scguns` Anthralite/Sulfur/Phosphorite/Vehement Coal + `powah` Uraninite/Dry Ice) and `mining_xp_smeltables.json` (`powah` Uraninite/Energized Steel/crystals + `scguns` alloys + `irons_jewelry` cut gems).
+
+### 5.3 Continental Travel & Tracker Market Pricing Recommendations (For Agent 2)
+
+> With Tectonic `temperature_scale: 0.25` on a `r = 5,000–6,000b` continental Overworld and wild Waystones spaced to `512` blocks (`chunksBetweenWildWaystones = 32`), long-distance biome & boss travel tools should feel accessible and rewarding rather than grind-locked. None of these travel/tracker items are sellable in the Shipping Bin (zero arbitrage risk).
+
+| Market Entry | Tier | Current Market Price | Recommended Price | Verified Item ID | Rationale |
+| :--- | :---: | :---: | :---: | :--- | :--- |
+| **Nature's Compass** *(NEW Market card)* | T1 | *(Not in Market)* | **`12 Silver`** | `naturescompass:naturescompass` | Essential biome locator on `temperature_scale: 0.25` continents (deserts, swamps, snowy peaks). |
+| **Permit: Waystone** | T1 | `20 Silver` | **`12 Silver`** | `waystones:waystone` | Wild Waystones are now `512b` apart; lower permit cost encourages continental outpost networks. |
+| **Warp Stone** *(NEW optional)* | T1–T2 | *(Not in Market)* | **`25 Silver`** | `waystones:warp_stone` | Reusable home-link for long continental expeditions. |
+| **Explorer's Compass** *(NEW Market card)* | T2 | *(Not in Market)* | **`25 Silver`** | `explorerscompass:explorerscompass` | Structure locator for Trial Chambers, Aether/Overworld dungeons, and sparse landmarks. |
+| **Boss Tracker: Void Lily** | T1 | `15 Silver` | **`12 Silver`** *(keep/trim)* | `bosses_of_mass_destruction:void_lily` | Friendly early Tier 1 boss pacing. |
+| **Boss Tracker: Night Lich** | T2 | `50 Silver` | **`35 Silver`** | `bosses_of_mass_destruction:soul_star` | Lich Tower requires snowy biomes that may be 2,500+ blocks away. |
+| **Cataclysm T3 Boss Eyes** (`monstrous_eye`, `flame_eye`) | T3 | `6 Gold` | **`4 Gold`** | `cataclysm:{monstrous,flame}_eye` | Meaningful Nether sink without punishing Incendium traversal. |
+| **Cataclysm T4 Boss Eyes** (`void`, `mech`, `abyss`, `desert`, `cursed`) | T4 | `15 Gold` | **`8 Gold`** | `cataclysm:{void,mech,abyss,desert,cursed}_eye` | Locators shouldn't cost 50%+ of a boss's gold payout on 5,000b continents. |
+| **Cataclysm T4 Boss Eye: Scylla** (`storm_eye`) | T4 | `18 Gold` | **`10 Gold`** | `cataclysm:storm_eye` | Warm/lukewarm ocean Acropolis locator (`+2 G` premium matches Scylla's `18 G` kill payout). |
+
+### 5.4 Approved Wave 4 Market Price Table (For Agent 2 — All Verified `>= 2.5×` Live Shipping Bin Base)
+
+| Market Entry | Tier | Approved Price | Reward Item & Qty | Live Bin Base (same qty) | Buy/Sell Ratio |
+| :--- | :---: | :--- | :--- | :---: | :---: |
+| Jewelry T1: Cut Garnet / Peridot / Topaz (x4) | T1 | `12 Silver` | `4x irons_jewelry:{garnet,peridot,topaz}` | `4 S` | `3.0×` |
+| Ordnance T1: Anthralite Ingots (x8) | T1 | `12 Silver` | `8x scguns:anthralite_ingot` | `4 S` | `3.0×` |
+| Ordnance T1: Treated Iron Ingots (x8) | T1 | `15 Silver` | `8x scguns:treated_iron_ingot` | `5 S` | `3.0×` |
+| Ordnance T1: Standard Copper Rounds (x32) | T1 | `12 Silver` | `32x scguns:standard_copper_round` | `4 S` | `3.0×` |
+| Jewelry T2: Cut Ruby / Sapphire (x4) | T2 | `24 Silver` | `4x irons_jewelry:{ruby,sapphire}` | `8 S` | `3.0×` |
+| Jewelry T2: Cut Moonstone (x4) | T2 | `30 Silver` | `4x irons_jewelry:moonstone` | `10 S` | `3.0×` |
+| Ordnance T2: Treated Brass Ingots (x8) | T2 | `30 Silver` | `8x scguns:treated_brass_ingot` | `10 S` | `3.0×` |
+| Ordnance T2: Ancient Brass (x4) | T2 | `36 Silver` | `4x scguns:ancient_brass` | `12 S` | `3.0×` |
+| Ordnance T2: Advanced Rounds (x32) | T2 | `36 Silver` | `32x scguns:advanced_round` | `12 S` | `3.0×` |
+| Tech T2: Powah Energized Steel (x8) | T2 | `15 Silver` | `8x powah:steel_energized` | `4 S` | `3.8×` |
+| Tech T2: Powah Blazing Crystals (x8) | T2 | `25 Silver` | `8x powah:crystal_blazing` | `8 S` | `3.1×` |
+| Magic T2: Apothic Hellshelves (x4) | T2 | `45 Silver` | `4x apothic_enchanting:hellshelf` | `14 S` | `3.2×` |
+| Magic T2: Apothic Seashelves (x4) | T2 | `36 Silver` | `4x apothic_enchanting:seashelf` | `12 S` | `3.0×` |
+| Trophy T2: Guardian Spikes (x8) | T2 | `30 Silver` | `8x reliquary:guardian_spike` | `10 S` | `3.0×` |
+| Trophy T2: Nebulous Hearts (x8) | T2 | `36 Silver` | `8x reliquary:nebulous_heart` | `12 S` | `3.0×` |
+| Jewelry T3: Cut Onyx (x4) | T3 | `45 Silver` | `4x irons_jewelry:onyx` | `14 S` | `3.2×` |
+| Ordnance T3: Diamond Steel Ingots (x4) | T3 | `90 Silver` | `4x scguns:diamond_steel_ingot` | `28 S` | `3.2×` |
+| Ordnance T3: Scorched Ingots (x4) | T3 | `110 Silver` *(or `2 G` for x8)* | `4x scguns:scorched_ingot` | `34 S` | `3.2×` |
+| Ordnance T3: Energy Cells (x8) | T3 | `75 Silver` | `8x scguns:energy_cell` | `24 S` | `3.1×` |
+| Tech T3: Powah Niotic Crystals (x4) | T3 | `45 Silver` | `4x powah:crystal_niotic` | `14 S` | `3.2×` |
+| Tech T3: Powah Spirited Crystals (x8) | T3 | `30 Silver` | `8x powah:crystal_spirited` | `8 S` | `3.8×` |
+| Magic T3: Apothic Deepshelves (x2) | T3 | `75 Silver` | `2x apothic_enchanting:deepshelf` | `24 S` | `3.1×` |
+| Magic T3: Apothic Extraction Tomes (x2) | T3 | `55 Silver` | `2x apothic_enchanting:extraction_tome` | `18 S` | `3.1×` |
+| Trophy T3: Molten Cores (x8) | T3 | `50 Silver` | `8x reliquary:molten_core` | `16 S` | `3.1×` |
+| Trophy T3: Withered Ribs (x8) | T3 | `65 Silver` | `8x reliquary:withered_rib` | `20 S` | `3.3×` |
+| Trophy T3: Eyes of the Storm (x2) | T3 | `75 Silver` | `2x reliquary:eye_of_the_storm` | `24 S` | `3.1×` |
+| Tech T4: Powah Uraninite (x16) | T4 | `8 Gold` | `16x powah:uraninite` | `2 G` | `4.0×` |
+| Tech T4: Powah Nitro Crystals (x8) | T4 | `8 Gold` | `8x powah:crystal_nitro` | `2 G` | `4.0×` |
+| Ordnance T4: Sculk Cells (x4) | T4 | `7 Gold` | `4x scguns:sculk_cell` | `2 G` | `3.5×` |
+| Ordnance T4: Plasma Cores (x2) | T4 | `10 Gold` | `2x scguns:plasma_core` | `3 G` | `3.3×` |
+| Magic T4: Apothic Infused Breath (x4) | T4 | `7 Gold` | `4x apothic_enchanting:infused_breath` | `2 G` | `3.5×` |
+| Magic T4: Apothic Endshelves (x4) | T4 | `7 Gold` | `4x apothic_enchanting:endshelf` | `2 G` | `3.5×` |

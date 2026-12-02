@@ -171,6 +171,69 @@
         "max": 8
       },
       "unitWorth": 2600
+    },
+    "t2_obj_jewelry_ruby": {
+      "type": "item",
+      "content": "irons_jewelry:ruby",
+      "amount": {
+        "min": 3,
+        "max": 8
+      },
+      "unitWorth": 2600
+    },
+    "t2_obj_jewelry_sapphire": {
+      "type": "item",
+      "content": "irons_jewelry:sapphire",
+      "amount": {
+        "min": 3,
+        "max": 8
+      },
+      "unitWorth": 2600
+    },
+    "t2_obj_scguns_treated_brass": {
+      "type": "item",
+      "content": "scguns:treated_brass_ingot",
+      "amount": {
+        "min": 6,
+        "max": 16
+      },
+      "unitWorth": 1600
+    },
+    "t2_obj_powah_energized_steel": {
+      "type": "item",
+      "content": "powah:steel_energized",
+      "amount": {
+        "min": 8,
+        "max": 24
+      },
+      "unitWorth": 650
+    },
+    "t2_obj_powah_blazing": {
+      "type": "item",
+      "content": "powah:crystal_blazing",
+      "amount": {
+        "min": 6,
+        "max": 16
+      },
+      "unitWorth": 1300
+    },
+    "t2_obj_apothic_hellshelf": {
+      "type": "item",
+      "content": "apothic_enchanting:hellshelf",
+      "amount": {
+        "min": 2,
+        "max": 6
+      },
+      "unitWorth": 4500
+    },
+    "t2_obj_reliquary_guardian_spike": {
+      "type": "item",
+      "content": "reliquary:guardian_spike",
+      "amount": {
+        "min": 4,
+        "max": 12
+      },
+      "unitWorth": 1600
     }
   }
 }

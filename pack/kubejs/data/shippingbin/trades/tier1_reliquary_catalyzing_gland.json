@@ -1,0 +1,13 @@
+{
+  "attribute": "shippingbin:sell_multiplier",
+  "input": {
+    "count": 16,
+    "ingredient": {
+      "item": "reliquary:catalyzing_gland"
+    }
+  },
+  "output": {
+    "id": "lightmanscurrency:coin_iron",
+    "count": 4
+  }
+}
