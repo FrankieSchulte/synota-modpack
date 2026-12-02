@@ -55,24 +55,6 @@
       },
       "unitWorth": 600
     },
-    "guild_obj_seared_bricks": {
-      "type": "item",
-      "content": "tconstruct:seared_bricks",
-      "amount": {
-        "min": 8,
-        "max": 24
-      },
-      "unitWorth": 80
-    },
-    "guild_obj_bronze": {
-      "type": "item",
-      "content": "thermal:bronze_ingot",
-      "amount": {
-        "min": 6,
-        "max": 16
-      },
-      "unitWorth": 140
-    },
     "guild_obj_source_gem": {
       "type": "item",
       "content": "ars_nouveau:source_gem",
@@ -117,6 +99,42 @@
         "max": 10
       },
       "unitWorth": 180
+    },
+    "guild_obj_fire_brick": {
+      "type": "item",
+      "content": "productivemetalworks:fire_brick",
+      "amount": {
+        "min": 8,
+        "max": 24
+      },
+      "unitWorth": 160
+    },
+    "guild_obj_bronze": {
+      "type": "item",
+      "content": "mekanism:ingot_bronze",
+      "amount": {
+        "min": 4,
+        "max": 12
+      },
+      "unitWorth": 650
+    },
+    "guild_obj_spinel": {
+      "type": "item",
+      "content": "caverns_and_chasms:spinel",
+      "amount": {
+        "min": 4,
+        "max": 12
+      },
+      "unitWorth": 650
+    },
+    "guild_obj_bort": {
+      "type": "item",
+      "content": "silentgear:bort",
+      "amount": {
+        "min": 4,
+        "max": 10
+      },
+      "unitWorth": 800
     }
   }
 }

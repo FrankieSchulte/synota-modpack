@@ -1,0 +1,13 @@
+{
+  "attribute": "shippingbin:crop_sell_multiplier",
+  "input": {
+    "count": 4,
+    "ingredient": {
+      "item": "aethersdelight:aechor_ice_cream"
+    }
+  },
+  "output": {
+    "id": "lightmanscurrency:coin_iron",
+    "count": 7
+  }
+}

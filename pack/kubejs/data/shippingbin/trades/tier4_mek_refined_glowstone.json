@@ -1,13 +1,13 @@
 {
   "attribute": "shippingbin:gem_sell_multiplier",
   "input": {
-    "count": 4,
+    "count": 10,
     "ingredient": {
       "item": "mekanism:ingot_refined_glowstone"
     }
   },
   "output": {
-    "item": "lightmanscurrency:coin_iron",
-    "count": 80
+    "id": "lightmanscurrency:coin_gold",
+    "count": 2
   }
 }

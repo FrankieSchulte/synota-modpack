@@ -1,0 +1,26 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ores",
+    "minecraft:ancient_debris",
+    "irons_spellbooks:arcane_debris",
+    "occultism:iesnium_ore_natural",
+    "eternal_starlight:eternal_ice_redstone_ore",
+    "eternal_starlight:grimstone_redstone_ore",
+    "eternal_starlight:haze_ice_redstone_ore",
+    "eternal_starlight:voidstone_redstone_ore",
+    "caverns_and_chasms:cassiterite_tin_ore",
+    "caverns_and_chasms:copper_ore",
+    "caverns_and_chasms:cylindrite_tin_ore",
+    "caverns_and_chasms:deepslate_copper_ore",
+    "caverns_and_chasms:deepslate_silver_ore",
+    "caverns_and_chasms:deepslate_spinel_ore",
+    "caverns_and_chasms:deepslate_tin_ore",
+    "caverns_and_chasms:deepslate_turquoise_ore",
+    "caverns_and_chasms:silver_ore",
+    "caverns_and_chasms:soul_silver_ore",
+    "caverns_and_chasms:spinel_ore",
+    "caverns_and_chasms:tin_ore",
+    "caverns_and_chasms:turquoise_ore"
+  ]
+}

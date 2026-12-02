@@ -1,0 +1,13 @@
+{
+  "attribute": "shippingbin:sell_multiplier",
+  "input": {
+    "count": 2,
+    "ingredient": {
+      "item": "minecraft:ominous_trial_key"
+    }
+  },
+  "output": {
+    "id": "lightmanscurrency:coin_iron",
+    "count": 24
+  }
+}

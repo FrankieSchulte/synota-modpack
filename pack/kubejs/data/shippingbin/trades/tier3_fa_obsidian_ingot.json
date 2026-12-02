@@ -3,11 +3,11 @@
   "input": {
     "count": 4,
     "ingredient": {
-      "item": "forbidden_arcanus:obsidian_ingot"
+      "item": "forbidden_arcanus:obsidiansteel_ingot"
     }
   },
   "output": {
-    "item": "lightmanscurrency:coin_iron",
+    "id": "lightmanscurrency:coin_iron",
     "count": 8
   }
 }

@@ -1,0 +1,13 @@
+{
+  "attribute": "shippingbin:gem_sell_multiplier",
+  "input": {
+    "count": 4,
+    "ingredient": {
+      "item": "justdirethings:blazegold_ingot"
+    }
+  },
+  "output": {
+    "id": "lightmanscurrency:coin_iron",
+    "count": 16
+  }
+}

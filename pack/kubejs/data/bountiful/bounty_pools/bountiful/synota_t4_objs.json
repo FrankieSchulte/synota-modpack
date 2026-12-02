@@ -19,24 +19,6 @@
       },
       "unitWorth": 13000
     },
-    "t4_obj_life_essence": {
-      "type": "item",
-      "content": "botania:life_essence",
-      "amount": {
-        "min": 4,
-        "max": 14
-      },
-      "unitWorth": 100000
-    },
-    "t4_obj_gaia_ingot": {
-      "type": "item",
-      "content": "botania:gaia_ingot",
-      "amount": {
-        "min": 1,
-        "max": 4
-      },
-      "unitWorth": 520000
-    },
     "t4_obj_stellarite": {
       "type": "item",
       "content": "forbidden_arcanus:stellarite_piece",
@@ -54,51 +36,6 @@
         "max": 6
       },
       "unitWorth": 340000
-    },
-    "t4_obj_onyx": {
-      "type": "item",
-      "content": "terramity:onyx",
-      "amount": {
-        "min": 8,
-        "max": 24
-      },
-      "unitWorth": 33000
-    },
-    "t4_obj_void_alloy": {
-      "type": "item",
-      "content": "terramity:void_alloy",
-      "amount": {
-        "min": 2,
-        "max": 6
-      },
-      "unitWorth": 260000
-    },
-    "t4_obj_exodium": {
-      "type": "item",
-      "content": "terramity:exodium_superalloy",
-      "amount": {
-        "min": 1,
-        "max": 4
-      },
-      "unitWorth": 520000
-    },
-    "t4_obj_tyrant_scale": {
-      "type": "item",
-      "content": "skarrier_mobs:tyrant_scale",
-      "amount": {
-        "min": 2,
-        "max": 6
-      },
-      "unitWorth": 260000
-    },
-    "t4_obj_ascendant": {
-      "type": "item",
-      "content": "skarrier_mobs:ascendant_ingot",
-      "amount": {
-        "min": 1,
-        "max": 4
-      },
-      "unitWorth": 520000
     },
     "t4_obj_ignitium": {
       "type": "item",
@@ -145,14 +82,14 @@
       },
       "unitWorth": 50000
     },
-    "t4_obj_hunt_enderman": {
+    "t4_obj_hunt_fallen_chaos_knight": {
       "type": "entity",
-      "content": "minecraft:enderman",
+      "content": "born_in_chaos_v1:fallen_chaos_knight",
       "amount": {
-        "min": 15,
-        "max": 30
+        "min": 4,
+        "max": 10
       },
-      "unitWorth": 24000
+      "unitWorth": 50000
     },
     "t4_obj_mek_osmium": {
       "type": "item",
@@ -207,6 +144,78 @@
         "max": 3
       },
       "unitWorth": 780000
+    },
+    "t4_obj_oritech_prometheum": {
+      "type": "item",
+      "content": "oritech:prometheum_ingot",
+      "amount": {
+        "min": 2,
+        "max": 6
+      },
+      "unitWorth": 325000
+    },
+    "t4_obj_oritech_enderic_lens": {
+      "type": "item",
+      "content": "oritech:enderic_lens",
+      "amount": {
+        "min": 2,
+        "max": 6
+      },
+      "unitWorth": 260000
+    },
+    "t4_obj_jdt_eclipsealloy": {
+      "type": "item",
+      "content": "justdirethings:eclipsealloy_ingot",
+      "amount": {
+        "min": 2,
+        "max": 6
+      },
+      "unitWorth": 325000
+    },
+    "t4_obj_mi_titanium": {
+      "type": "item",
+      "content": "modern_industrialization:titanium_ingot",
+      "amount": {
+        "min": 4,
+        "max": 12
+      },
+      "unitWorth": 130000
+    },
+    "t4_obj_mi_digital_circuit": {
+      "type": "item",
+      "content": "modern_industrialization:digital_circuit",
+      "amount": {
+        "min": 2,
+        "max": 6
+      },
+      "unitWorth": 325000
+    },
+    "t4_obj_silentgear_tyrian_steel": {
+      "type": "item",
+      "content": "silentgear:tyrian_steel_ingot",
+      "amount": {
+        "min": 2,
+        "max": 6
+      },
+      "unitWorth": 325000
+    },
+    "t4_obj_starlight_aethersent": {
+      "type": "item",
+      "content": "eternal_starlight:aethersent_ingot",
+      "amount": {
+        "min": 2,
+        "max": 6
+      },
+      "unitWorth": 260000
+    },
+    "t4_obj_enigmatic_etherium": {
+      "type": "item",
+      "content": "enigmaticlegacyplus:etherium_ingot",
+      "amount": {
+        "min": 2,
+        "max": 6
+      },
+      "unitWorth": 325000
     }
   }
 }

@@ -1,0 +1,13 @@
+{
+  "attribute": "shippingbin:gem_sell_multiplier",
+  "input": {
+    "count": 2,
+    "ingredient": {
+      "item": "oritech:prometheum_ingot"
+    }
+  },
+  "output": {
+    "id": "lightmanscurrency:coin_gold",
+    "count": 5
+  }
+}

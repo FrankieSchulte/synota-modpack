@@ -1,0 +1,13 @@
+{
+  "attribute": "shippingbin:gem_sell_multiplier",
+  "input": {
+    "count": 2,
+    "ingredient": {
+      "item": "modern_industrialization:iridium_ingot"
+    }
+  },
+  "output": {
+    "id": "lightmanscurrency:coin_gold",
+    "count": 8
+  }
+}

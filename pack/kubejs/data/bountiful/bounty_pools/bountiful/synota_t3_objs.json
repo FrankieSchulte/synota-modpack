@@ -1,33 +1,6 @@
 {
   "replace": true,
   "content": {
-    "t3_obj_enderium": {
-      "type": "item",
-      "content": "thermal:enderium_ingot",
-      "amount": {
-        "min": 3,
-        "max": 10
-      },
-      "unitWorth": 7800
-    },
-    "t3_obj_cobalt": {
-      "type": "item",
-      "content": "tconstruct:cobalt_ingot",
-      "amount": {
-        "min": 8,
-        "max": 24
-      },
-      "unitWorth": 6000
-    },
-    "t3_obj_manyullyn": {
-      "type": "item",
-      "content": "tconstruct:manyullyn_ingot",
-      "amount": {
-        "min": 3,
-        "max": 10
-      },
-      "unitWorth": 23000
-    },
     "t3_obj_dark_steel": {
       "type": "item",
       "content": "enderio:dark_steel_ingot",
@@ -81,15 +54,6 @@
         "max": 16
       },
       "unitWorth": 5200
-    },
-    "t3_obj_elementium": {
-      "type": "item",
-      "content": "botania:elementium_ingot",
-      "amount": {
-        "min": 4,
-        "max": 12
-      },
-      "unitWorth": 4500
     },
     "t3_obj_arcane_crystal": {
       "type": "item",
@@ -162,6 +126,87 @@
         "max": 10
       },
       "unitWorth": 10000
+    },
+    "t3_obj_oritech_adamant": {
+      "type": "item",
+      "content": "oritech:adamant_ingot",
+      "amount": {
+        "min": 3,
+        "max": 10
+      },
+      "unitWorth": 10400
+    },
+    "t3_obj_oritech_duratium": {
+      "type": "item",
+      "content": "oritech:duratium_ingot",
+      "amount": {
+        "min": 3,
+        "max": 10
+      },
+      "unitWorth": 11700
+    },
+    "t3_obj_jdt_celestigem": {
+      "type": "item",
+      "content": "justdirethings:celestigem",
+      "amount": {
+        "min": 3,
+        "max": 8
+      },
+      "unitWorth": 13000
+    },
+    "t3_obj_mi_electronic_circuit": {
+      "type": "item",
+      "content": "modern_industrialization:electronic_circuit",
+      "amount": {
+        "min": 2,
+        "max": 6
+      },
+      "unitWorth": 24000
+    },
+    "t3_obj_silentgear_crimson_steel": {
+      "type": "item",
+      "content": "silentgear:crimson_steel_ingot",
+      "amount": {
+        "min": 3,
+        "max": 10
+      },
+      "unitWorth": 11000
+    },
+    "t3_obj_evilcraft_dark_power_gem": {
+      "type": "item",
+      "content": "evilcraft:dark_power_gem",
+      "amount": {
+        "min": 4,
+        "max": 12
+      },
+      "unitWorth": 9750
+    },
+    "t3_obj_naturesaura_depth_ingot": {
+      "type": "item",
+      "content": "naturesaura:depth_ingot",
+      "amount": {
+        "min": 2,
+        "max": 6
+      },
+      "unitWorth": 26000
+    },
+    "t3_obj_starlight_golem_steel": {
+      "type": "item",
+      "content": "eternal_starlight:golem_steel_ingot",
+      "amount": {
+        "min": 3,
+        "max": 10
+      },
+      "unitWorth": 11700
+    },
+    "t3_obj_born_in_chaos_dark_metal": {
+      "type": "item",
+      "content": "born_in_chaos_v1:dark_metal_ingot",
+      "amount": {
+        "min": 3,
+        "max": 10
+      },
+      "unitWorth": 10400
     }
   }
 }

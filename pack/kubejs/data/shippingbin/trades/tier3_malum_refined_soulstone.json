@@ -3,11 +3,11 @@
   "input": {
     "count": 8,
     "ingredient": {
-      "item": "malum:processed_soulstone"
+      "item": "malum:refined_soulstone"
     }
   },
   "output": {
-    "item": "lightmanscurrency:coin_iron",
+    "id": "lightmanscurrency:coin_iron",
     "count": 20
   }
 }
