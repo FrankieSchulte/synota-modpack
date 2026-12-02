@@ -1,7 +1,9 @@
 package com.synota.core.skills;
 
 import com.synota.core.SynotaCore;
+import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -19,17 +21,16 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SwordItem;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.eventbus.api.Event;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.bus.api.Event;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.common.NeoForge;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
@@ -74,12 +75,15 @@ public final class SkillModCompatBridge {
         }
     }
 
-    @SuppressWarnings("unchecked")
+    private static <T extends Event> void addDynamicListener(Class<T> eventClass, Consumer<T> handler) {
+        NeoForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, eventClass, handler);
+    }
+
     private static void initIronsBridge() {
         try {
             // 1. SpellOnCastEvent
-            Class<? extends Event> onCastClass = (Class<? extends Event>)
-                    Class.forName("io.redspace.ironsspellbooks.api.events.SpellOnCastEvent");
+            Class<? extends Event> onCastClass =
+                    Class.forName("io.redspace.ironsspellbooks.api.events.SpellOnCastEvent").asSubclass(Event.class);
             Method getEntity = onCastClass.getMethod("getEntity");
             Method getSpellId = onCastClass.getMethod("getSpellId");
             Method getManaCost = onCastClass.getMethod("getManaCost");
@@ -87,7 +91,7 @@ public final class SkillModCompatBridge {
             Method getSpellLevel = onCastClass.getMethod("getSpellLevel");
             Method setSpellLevel = onCastClass.getMethod("setSpellLevel", int.class);
 
-            MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, onCastClass, (Consumer) evt -> {
+            addDynamicListener(onCastClass, evt -> {
                 try {
                     Object ent = getEntity.invoke(evt);
                     if (!(ent instanceof ServerPlayer sp)) return;
@@ -140,14 +144,14 @@ public final class SkillModCompatBridge {
             });
 
             // 2. SpellDamageEvent
-            Class<? extends Event> dmgClass = (Class<? extends Event>)
-                    Class.forName("io.redspace.ironsspellbooks.api.events.SpellDamageEvent");
+            Class<? extends Event> dmgClass =
+                    Class.forName("io.redspace.ironsspellbooks.api.events.SpellDamageEvent").asSubclass(Event.class);
             Method dmgGetTarget = dmgClass.getMethod("getEntity");
             Method dmgGetAmount = dmgClass.getMethod("getAmount");
             Method dmgSetAmount = dmgClass.getMethod("setAmount", float.class);
             Method dmgGetSource = dmgClass.getMethod("getSpellDamageSource");
 
-            MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, dmgClass, (Consumer) evt -> {
+            addDynamicListener(dmgClass, evt -> {
                 try {
                     Object targetObj = dmgGetTarget.invoke(evt);
                     Object srcObj = dmgGetSource.invoke(evt);
@@ -168,13 +172,13 @@ public final class SkillModCompatBridge {
             });
 
             // 3. SpellHealEvent (Healing Magic XP, Affinity & Restoration Perks!)
-            Class<? extends Event> healClass = (Class<? extends Event>)
-                    Class.forName("io.redspace.ironsspellbooks.api.events.SpellHealEvent");
+            Class<? extends Event> healClass =
+                    Class.forName("io.redspace.ironsspellbooks.api.events.SpellHealEvent").asSubclass(Event.class);
             Method healGetCaster = healClass.getMethod("getEntity");
             Method healGetTarget = healClass.getMethod("getTargetEntity");
             Method healGetAmount = healClass.getMethod("getHealAmount");
 
-            MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, healClass, (Consumer) evt -> {
+            addDynamicListener(healClass, evt -> {
                 try {
                     Object casterObj = healGetCaster.invoke(evt);
                     Object targetObj = healGetTarget.invoke(evt);
@@ -188,12 +192,12 @@ public final class SkillModCompatBridge {
             });
 
             // 4. SpellSummonEvent (Summoning Magic Affinity, Owner Tag & Minion Buffs!)
-            Class<? extends Event> sumClass = (Class<? extends Event>)
-                    Class.forName("io.redspace.ironsspellbooks.api.events.SpellSummonEvent");
+            Class<? extends Event> sumClass =
+                    Class.forName("io.redspace.ironsspellbooks.api.events.SpellSummonEvent").asSubclass(Event.class);
             Method sumGetCaster = sumClass.getMethod("getCaster");
             Method sumGetCreature = sumClass.getMethod("getCreature");
 
-            MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, sumClass, (Consumer) evt -> {
+            addDynamicListener(sumClass, evt -> {
                 try {
                     Object casterObj = sumGetCaster.invoke(evt);
                     Object mobObj = sumGetCreature.invoke(evt);
@@ -214,18 +218,17 @@ public final class SkillModCompatBridge {
         }
     }
 
-    @SuppressWarnings("unchecked")
     private static void initArsBridge() {
         try {
-            Class<? extends Event> costClass = (Class<? extends Event>)
-                    Class.forName("com.hollingsworth.arsnouveau.api.event.SpellCostCalcEvent");
+            Class<? extends Event> costClass =
+                    Class.forName("com.hollingsworth.arsnouveau.api.event.SpellCostCalcEvent").asSubclass(Event.class);
             Field contextField = costClass.getField("context");
             Field costField = costClass.getField("currentCost");
             Class<?> spellContextClass = Class.forName("com.hollingsworth.arsnouveau.api.spell.SpellContext");
             Method getUnwrappedCaster = spellContextClass.getMethod("getUnwrappedCaster");
             Method getSpell = spellContextClass.getMethod("getSpell");
 
-            MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, costClass, (Consumer) evt -> {
+            addDynamicListener(costClass, evt -> {
                 try {
                     Object ctx = contextField.get(evt);
                     if (ctx == null) return;
@@ -254,7 +257,6 @@ public final class SkillModCompatBridge {
                                 triggerSupportBuffAuras(sp, data);
                             }
                         }
-                        // Require non-zero cost + 2.5s per-caster ICD so 0-cost/macro spam cannot print Magic XP
                         long lastArsXp = ARS_CAST_XP_LAST_MS.getOrDefault(sp.getUUID(), 0L);
                         if (nowMs - lastArsXp >= CAST_XP_ICD_MS) {
                             ARS_CAST_XP_LAST_MS.put(sp.getUUID(), nowMs);
@@ -267,13 +269,13 @@ public final class SkillModCompatBridge {
                 }
             });
 
-            Class<? extends Event> dmgClass = (Class<? extends Event>)
-                    Class.forName("com.hollingsworth.arsnouveau.api.event.SpellDamageEvent");
+            Class<? extends Event> dmgClass =
+                    Class.forName("com.hollingsworth.arsnouveau.api.event.SpellDamageEvent").asSubclass(Event.class);
             Field casterField = dmgClass.getField("caster");
             Field targetField = dmgClass.getField("target");
             Field damageField = dmgClass.getField("damage");
 
-            MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, dmgClass, (Consumer) evt -> {
+            addDynamicListener(dmgClass, evt -> {
                 try {
                     Object caster = casterField.get(evt);
                     Object targetObj = targetField.get(evt);
@@ -478,9 +480,10 @@ public final class SkillModCompatBridge {
         if (ironsLoaded && ironsGetPlayerMagicData != null && ironsAddMana != null) {
             try {
                 float maxMana = 100.0f;
-                Attribute attr = ForgeRegistries.ATTRIBUTES.getValue(ResourceLocation.fromNamespaceAndPath("irons_spellbooks", "max_mana"));
-                if (attr != null) {
-                    AttributeInstance inst = player.getAttribute(attr);
+                Optional<Holder.Reference<Attribute>> attrOpt = BuiltInRegistries.ATTRIBUTE
+                        .getHolder(ResourceLocation.fromNamespaceAndPath("irons_spellbooks", "max_mana"));
+                if (attrOpt.isPresent()) {
+                    AttributeInstance inst = player.getAttribute(attrOpt.get());
                     if (inst != null && inst.getValue() > 0.0) {
                         maxMana = (float) inst.getValue();
                     }
@@ -494,14 +497,11 @@ public final class SkillModCompatBridge {
 
         if (arsLoaded && arsGetManaCap != null && arsAddMana != null && arsGetMaxMana != null) {
             try {
-                Object opt = arsGetManaCap.invoke(null, player);
-                if (opt instanceof LazyOptional<?> lazy) {
-                    lazy.ifPresent(cap -> {
-                        try {
-                            int max = (Integer) arsGetMaxMana.invoke(cap);
-                            arsAddMana.invoke(cap, max * (double) fraction);
-                        } catch (Throwable ignored) {}
-                    });
+                Object raw = arsGetManaCap.invoke(null, player);
+                Object cap = (raw instanceof Optional<?> opt) ? opt.orElse(null) : raw;
+                if (cap != null) {
+                    int max = (Integer) arsGetMaxMana.invoke(cap);
+                    arsAddMana.invoke(cap, max * (double) fraction);
                 }
             } catch (Throwable ignored) {}
         }
@@ -511,8 +511,7 @@ public final class SkillModCompatBridge {
         if (player == null) return false;
         ItemStack stack = player.getMainHandItem();
         if (stack.isEmpty()) return false;
-        var rl = ForgeRegistries.ITEMS.getKey(stack.getItem());
-        if (rl == null) return false;
+        ResourceLocation rl = BuiltInRegistries.ITEM.getKey(stack.getItem());
         String path = rl.getPath().toLowerCase(Locale.ROOT);
 
         // Never hijack melee or ranged weapons (e.g. Malum scythes, Blood Magic sentient swords/axes, Ars swords/bows)

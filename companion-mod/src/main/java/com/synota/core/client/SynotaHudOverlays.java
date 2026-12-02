@@ -13,22 +13,23 @@ import com.synota.core.progression.ProgressionSyncHandler;
 import com.synota.core.skills.PlayerSkillData;
 import com.synota.core.skills.SkillRarity;
 import net.minecraft.Util;
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.ChatScreen;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
-import net.minecraftforge.client.gui.overlay.ForgeGui;
-import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.world.item.Items;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -45,7 +46,7 @@ import java.util.regex.Pattern;
  * 5. Animated Slide-In Notification Toasts (auto-wrapped multi-line text, smooth vertical spring glide)
  * 6. Proactive Held Locked-Item HUD Pill (sleek minimal lock badge above hotbar when holding under-tiered gear)
  */
-@Mod.EventBusSubscriber(modid = SynotaCore.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+@EventBusSubscriber(modid = SynotaCore.MOD_ID, value = Dist.CLIENT)
 public final class SynotaHudOverlays {
     public static final int CREST_HEIGHT = 26;
     public static final int COIN_PILL_HEIGHT = 16;
@@ -79,22 +80,24 @@ public final class SynotaHudOverlays {
     }
 
     @SubscribeEvent
-    public static void onRegisterOverlays(RegisterGuiOverlaysEvent event) {
-        event.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "synota_tier_crest", SynotaHudOverlays::renderTierCrest);
-        event.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "synota_coin_hud", SynotaHudOverlays::renderCoinHud);
-        event.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "synota_locked_item_pill", SynotaHudOverlays::renderLockedItemPill);
-        event.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "synota_biome_banner", SynotaHudOverlays::renderBiomeBanner);
-        event.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "synota_milestone_fanfare", SynotaHudOverlays::renderMilestoneFanfare);
-        event.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "synota_toasts", SynotaHudOverlays::renderToasts);
-        event.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "synota_roguelike_skills", SynotaHudOverlays::renderRoguelikeSkillsHud);
+    public static void onRegisterGuiLayers(RegisterGuiLayersEvent event) {
+        event.registerAbove(VanillaGuiLayers.HOTBAR, ResourceLocation.fromNamespaceAndPath(SynotaCore.MOD_ID, "tier_crest"), SynotaHudOverlays::renderTierCrest);
+        event.registerAbove(VanillaGuiLayers.HOTBAR, ResourceLocation.fromNamespaceAndPath(SynotaCore.MOD_ID, "coin_hud"), SynotaHudOverlays::renderCoinHud);
+        event.registerAbove(VanillaGuiLayers.HOTBAR, ResourceLocation.fromNamespaceAndPath(SynotaCore.MOD_ID, "locked_item_pill"), SynotaHudOverlays::renderLockedItemPill);
+        event.registerAbove(VanillaGuiLayers.HOTBAR, ResourceLocation.fromNamespaceAndPath(SynotaCore.MOD_ID, "biome_banner"), SynotaHudOverlays::renderBiomeBanner);
+        event.registerAbove(VanillaGuiLayers.HOTBAR, ResourceLocation.fromNamespaceAndPath(SynotaCore.MOD_ID, "milestone_fanfare"), SynotaHudOverlays::renderMilestoneFanfare);
+        event.registerAbove(VanillaGuiLayers.HOTBAR, ResourceLocation.fromNamespaceAndPath(SynotaCore.MOD_ID, "toasts"), SynotaHudOverlays::renderToasts);
+        event.registerAbove(VanillaGuiLayers.HOTBAR, ResourceLocation.fromNamespaceAndPath(SynotaCore.MOD_ID, "roguelike_skills"), SynotaHudOverlays::renderRoguelikeSkillsHud);
     }
 
     // ------------------------------------------------------------------------
     // 1. Valheim-Style Biome & Tier Entry Banner
     // ------------------------------------------------------------------------
-    private static void renderBiomeBanner(ForgeGui gui, GuiGraphics gg, float partialTick, int screenW, int screenH) {
+    private static void renderBiomeBanner(GuiGraphics gg, DeltaTracker deltaTracker) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.options.hideGui || mc.player == null) return;
+        int screenW = gg.guiWidth();
+        int screenH = gg.guiHeight();
 
         long now = Util.getMillis();
         ClientProgressState.ActiveBiomeBanner banner = ClientProgressState.getActiveBiomeBanner(now);
@@ -168,9 +171,11 @@ public final class SynotaHudOverlays {
     // ------------------------------------------------------------------------
     // 2. Cinematic Center-Upper Milestone, Boss Triumph & Portal Seal Fanfare
     // ------------------------------------------------------------------------
-    private static void renderMilestoneFanfare(ForgeGui gui, GuiGraphics gg, float partialTick, int screenW, int screenH) {
+    private static void renderMilestoneFanfare(GuiGraphics gg, DeltaTracker deltaTracker) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.options.hideGui || mc.player == null) return;
+        int screenW = gg.guiWidth();
+        int screenH = gg.guiHeight();
 
         long now = Util.getMillis();
         ClientProgressState.ActiveMilestoneBanner banner = ClientProgressState.getActiveMilestone(now);
@@ -239,12 +244,12 @@ public final class SynotaHudOverlays {
     // ------------------------------------------------------------------------
     // 3. Compact Frontier Guild Tier Crest Medallion (4-Corner HUD)
     // ------------------------------------------------------------------------
-    private static void renderTierCrest(ForgeGui gui, GuiGraphics gg, float partialTick, int screenW, int screenH) {
+    private static void renderTierCrest(GuiGraphics gg, DeltaTracker deltaTracker) {
         if (!SynotaConfig.CLIENT.enableTierCrestHud.get()) return;
         Minecraft mc = Minecraft.getInstance();
-        if (mc.options.hideGui || mc.options.renderDebug || mc.player == null || isNonChatScreenOpen(mc)) return;
+        if (mc.options.hideGui || mc.getDebugOverlay().showDebugScreen() || mc.player == null || isNonChatScreenOpen(mc)) return;
 
-        int[] bounds = computeTierCrestBounds(mc.font, screenW, screenH);
+        int[] bounds = computeTierCrestBounds(mc.font, gg.guiWidth(), gg.guiHeight());
         drawTierCrestAt(gg, mc.font, bounds[0], bounds[1], bounds[2], Util.getMillis(), 1.0f);
     }
 
@@ -356,9 +361,11 @@ public final class SynotaHudOverlays {
     // ------------------------------------------------------------------------
     // 4. Live Terraria Coin HUD Counter (Auto-Hide on Change or Persistent)
     // ------------------------------------------------------------------------
-    private static void renderCoinHud(ForgeGui gui, GuiGraphics gg, float partialTick, int screenW, int screenH) {
+    private static void renderCoinHud(GuiGraphics gg, DeltaTracker deltaTracker) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.options.hideGui || mc.options.renderDebug || mc.player == null || isNonChatScreenOpen(mc)) return;
+        if (mc.options.hideGui || mc.getDebugOverlay().showDebugScreen() || mc.player == null || isNonChatScreenOpen(mc)) return;
+        int screenW = gg.guiWidth();
+        int screenH = gg.guiHeight();
 
         long now = Util.getMillis();
         float alpha = computeCoinHudAlpha(now);
@@ -410,8 +417,8 @@ public final class SynotaHudOverlays {
     }
 
     private static ItemStack resolveIcon(ResourceLocation rl) {
-        Item item = ForgeRegistries.ITEMS.getValue(rl);
-        return item != null ? new ItemStack(item) : ItemStack.EMPTY;
+        Item item = BuiltInRegistries.ITEM.get(rl);
+        return item != Items.AIR ? new ItemStack(item) : ItemStack.EMPTY;
     }
 
     public static int measureCoinPillWidth(Font font, long totalCopper) {
@@ -520,13 +527,15 @@ public final class SynotaHudOverlays {
     // ------------------------------------------------------------------------
     // 5. Proactive Held Locked-Item HUD Pill (Cleanly Above Held-Item Name & Actionbar)
     // ------------------------------------------------------------------------
-    private static void renderLockedItemPill(ForgeGui gui, GuiGraphics gg, float partialTick, int screenW, int screenH) {
+    private static void renderLockedItemPill(GuiGraphics gg, DeltaTracker deltaTracker) {
         if (!SynotaConfig.CLIENT.enableLockedItemHud.get()) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.options.hideGui || mc.player == null || mc.player.isCreative() || mc.player.isSpectator() || isNonChatScreenOpen(mc)) {
             lockedPillAlpha = 0.0f;
             return;
         }
+        int screenW = gg.guiWidth();
+        int screenH = gg.guiHeight();
 
         int partyTier = ClientProgressState.getPartyTier();
         ItemStack main = mc.player.getMainHandItem();
@@ -568,7 +577,7 @@ public final class SynotaHudOverlays {
 
         // Dynamically clear BOTH vanilla/AStages held-item tooltip ("Unfamiliar Item") and the actionbar line
         // across all GUI scales (2, 3, 4) and variable heart/armor/oxygen bar heights.
-        int hudStackHeight = Math.max(gui.leftHeight, gui.rightHeight);
+        int hudStackHeight = Math.max(mc.gui.leftHeight, mc.gui.rightHeight);
         int anchorBottom = Math.min(screenH - hudStackHeight - 16, screenH - 74);
         int y = Math.max(40, anchorBottom - h);
 
@@ -586,10 +595,11 @@ public final class SynotaHudOverlays {
     // ------------------------------------------------------------------------
     // 6. Animated Slide-In Frontier Guild Toast Cards (Inline Coin Sprites & Spring-Gliding)
     // ------------------------------------------------------------------------
-    private static void renderToasts(ForgeGui gui, GuiGraphics gg, float partialTick, int screenW, int screenH) {
+    private static void renderToasts(GuiGraphics gg, DeltaTracker deltaTracker) {
         if (!SynotaConfig.CLIENT.enableToasts.get()) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.options.hideGui || mc.player == null) return;
+        int screenW = gg.guiWidth();
 
         long now = Util.getMillis();
         List<ClientProgressState.ActiveToast> toasts = ClientProgressState.snapshotToasts(now);
@@ -877,10 +887,12 @@ public final class SynotaHudOverlays {
     // ------------------------------------------------------------------------
     // 7. Roguelike Combat Mastery HUD: Pending Draft Indicator Pill
     // ------------------------------------------------------------------------
-    private static void renderRoguelikeSkillsHud(ForgeGui gui, GuiGraphics gg, float partialTick, int screenW, int screenH) {
+    private static void renderRoguelikeSkillsHud(GuiGraphics gg, DeltaTracker deltaTracker) {
         if (!SynotaConfig.CLIENT.enableSkillHudOverlays.get()) return;
         Minecraft mc = Minecraft.getInstance();
-        if (mc.options.hideGui || mc.options.renderDebug || mc.player == null || isNonChatScreenOpen(mc)) return;
+        if (mc.options.hideGui || mc.getDebugOverlay().showDebugScreen() || mc.player == null || isNonChatScreenOpen(mc)) return;
+        int screenW = gg.guiWidth();
+        int screenH = gg.guiHeight();
 
         PlayerSkillData data = ClientSkillState.getData();
         if (!data.hasPendingDrafts()) return;

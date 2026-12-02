@@ -1,10 +1,10 @@
 package com.synota.core.client;
 
 import com.synota.core.SynotaCore;
-import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -45,8 +45,7 @@ public final class AtmosphericsShaderCompatHandler {
     private Boolean savedSkyEnabled = null;
 
     @SubscribeEvent
-    public void onClientTick(TickEvent.ClientTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) return;
+    public void onClientTick(ClientTickEvent.Post event) {
         if (++tickCounter < CHECK_INTERVAL_TICKS) return;
         tickCounter = 0;
 

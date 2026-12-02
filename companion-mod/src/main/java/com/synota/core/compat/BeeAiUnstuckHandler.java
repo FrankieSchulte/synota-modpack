@@ -1,6 +1,7 @@
 package com.synota.core.compat;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -11,11 +12,10 @@ import net.minecraft.world.entity.animal.Bee;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.server.ServerStoppingEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -49,8 +49,7 @@ public final class BeeAiUnstuckHandler {
     private final Map<UUID, TrackedBee> trackedBees = new HashMap<>();
 
     @SubscribeEvent
-    public void onServerTick(TickEvent.ServerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) return;
+    public void onServerTick(ServerTickEvent.Post event) {
         if (!ModList.get().isLoaded("productivebees")) return;
 
         MinecraftServer server = event.getServer();
@@ -88,8 +87,8 @@ public final class BeeAiUnstuckHandler {
         if (!bee.isAlive() || bee.isRemoved() || bee.isNoAi() || bee.isLeashed() || bee.isPassenger() || bee.isSleeping()) {
             return false;
         }
-        ResourceLocation typeKey = ForgeRegistries.ENTITY_TYPES.getKey(bee.getType());
-        return typeKey != null && "productivebees".equals(typeKey.getNamespace());
+        ResourceLocation typeKey = BuiltInRegistries.ENTITY_TYPE.getKey(bee.getType());
+        return "productivebees".equals(typeKey.getNamespace());
     }
 
     private void checkAndNudgeBee(ServerLevel level, Bee bee, UUID id, int tick) {
@@ -133,7 +132,7 @@ public final class BeeAiUnstuckHandler {
             BlockPos check = pos.above(dy);
             if (!level.isLoaded(check)) continue;
             BlockState state = level.getBlockState(check);
-            if (!state.isAir() && (state.is(BlockTags.LEAVES) || state.blocksMotion())) {
+            if (!state.isAir() && (state.is(BlockTags.LEAVES) || !state.getCollisionShape(level, check).isEmpty())) {
                 return true;
             }
         }

@@ -5,6 +5,7 @@ import com.synota.core.network.ShowToastPacket;
 import com.synota.core.network.SynotaNetwork;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
@@ -14,7 +15,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
@@ -36,17 +36,16 @@ import net.minecraft.world.level.block.SmithingTableBlock;
 import net.minecraft.world.level.block.StonecutterBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.event.entity.living.LivingAttackEvent;
-import net.minecraftforge.event.entity.living.LivingEquipmentChangeEvent;
-import net.minecraftforge.event.entity.player.AttackEntityEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.event.level.BlockEvent;
-import net.minecraftforge.event.server.ServerStoppingEvent;
-import net.minecraftforge.eventbus.api.Event;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.common.util.TriState;
+import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 
 import java.util.Locale;
 import java.util.Map;
@@ -127,8 +126,8 @@ public final class LockedContentHandler {
     }
 
     private static boolean isTerramityTier5Pinnacle(ItemStack stack) {
-        ResourceLocation key = ForgeRegistries.ITEMS.getKey(stack.getItem());
-        if (key == null || !"terramity".equals(key.getNamespace())) return false;
+        ResourceLocation key = BuiltInRegistries.ITEM.getKey(stack.getItem());
+        if (!"terramity".equals(key.getNamespace())) return false;
         String path = key.getPath().toLowerCase(Locale.ROOT);
         if (path.endsWith("_ore")) return false;
         return path.contains("profan")
@@ -156,11 +155,11 @@ public final class LockedContentHandler {
     }
 
     /**
-     * Enforces weapon tier locks at LivingAttackEvent so Epic Fight Battle Mode swings,
+     * Enforces weapon tier locks at LivingIncomingDamageEvent so Epic Fight Battle Mode swings,
      * weapon skills, and projectiles cannot deal damage with locked weapons.
      */
     @SubscribeEvent(priority = EventPriority.HIGHEST)
-    public void onLivingAttack(LivingAttackEvent event) {
+    public void onLivingIncomingDamage(LivingIncomingDamageEvent event) {
         if (event.isCanceled()) return;
         DamageSource source = event.getSource();
         if (source == null || source.is(DamageTypes.THORNS)) return;
@@ -213,7 +212,7 @@ public final class LockedContentHandler {
 
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.FAIL);
-        boolean armor = isArmorLike(stack);
+        boolean armor = isArmorLike(player, stack);
         sendLockedToast(player, armor ? "armor" : "use", reqTier, armor ? "to equip" : "to use");
     }
 
@@ -230,17 +229,17 @@ public final class LockedContentHandler {
         if (partyTier >= reqTier) return;
 
         // Always deny using/placing/firing/equipping the locked item on a block
-        event.setUseItem(Event.Result.DENY);
+        event.setUseItem(TriState.FALSE);
 
         // Allow opening chests, crafting tables, doors, ATMs, and waystones while holding locked loot (when not sneaking)
         if (!player.isSecondaryUseActive() && isInteractiveBlock(event.getLevel(), event.getPos())) {
             return;
         }
 
-        event.setUseBlock(Event.Result.DENY);
+        event.setUseBlock(TriState.FALSE);
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.FAIL);
-        boolean armor = isArmorLike(stack);
+        boolean armor = isArmorLike(player, stack);
         sendLockedToast(player, armor ? "armor" : "use", reqTier, armor ? "to equip" : "to use");
     }
 
@@ -259,12 +258,12 @@ public final class LockedContentHandler {
 
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.FAIL);
-        boolean armor = isArmorLike(stack);
+        boolean armor = isArmorLike(player, stack);
         sendLockedToast(player, armor ? "armor" : "use", reqTier, armor ? "to equip" : "to use");
     }
 
-    private static boolean isArmorLike(ItemStack stack) {
-        return !stack.isEmpty() && LivingEntity.getEquipmentSlotForItem(stack).getType() == EquipmentSlot.Type.ARMOR;
+    private static boolean isArmorLike(Player player, ItemStack stack) {
+        return !stack.isEmpty() && player.getEquipmentSlotForItem(stack).getType() == EquipmentSlot.Type.HUMANOID_ARMOR;
     }
 
     private static boolean isInteractiveBlock(Level level, BlockPos pos) {
@@ -297,7 +296,7 @@ public final class LockedContentHandler {
         if (player.isCreative() || player.isSpectator()) return;
 
         EquipmentSlot slot = event.getSlot();
-        if (slot.getType() != EquipmentSlot.Type.ARMOR) return;
+        if (slot.getType() != EquipmentSlot.Type.HUMANOID_ARMOR) return;
 
         ItemStack newStack = event.getTo();
         int reqTier = getRequiredTierForItem(newStack);

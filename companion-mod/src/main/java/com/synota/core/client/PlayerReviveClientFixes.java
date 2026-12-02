@@ -4,11 +4,11 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.synota.core.SynotaCore;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.client.event.RenderGuiOverlayEvent;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -37,8 +37,7 @@ public final class PlayerReviveClientFixes {
     private Method cinemaStopMethod;
 
     @SubscribeEvent
-    public void onClientTick(TickEvent.ClientTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) return;
+    public void onClientTick(ClientTickEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null) return;
         if (!isLocalPlayerBleeding(mc.player)) return;
@@ -47,7 +46,7 @@ public final class PlayerReviveClientFixes {
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void onRenderGuiOverlayPost(RenderGuiOverlayEvent.Post event) {
+    public void onRenderGuiLayerPost(RenderGuiLayerEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null) return;
         if (!isLocalPlayerBleeding(mc.player)) return;

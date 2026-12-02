@@ -1,5 +1,6 @@
 package com.synota.core.skills;
 
+import com.synota.core.attachment.SynotaAttachments;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
@@ -409,14 +410,19 @@ public final class PlayerSkillData {
     }
 
     public static PlayerSkillData load(Player player) {
-        CompoundTag persistent = player.getPersistentData();
-        if (!persistent.contains(NBT_ROOT, Tag.TAG_COMPOUND)) {
-            return new PlayerSkillData();
+        if (player == null) return new PlayerSkillData();
+        CompoundTag legacy = player.getPersistentData();
+        if (legacy.contains(NBT_ROOT, Tag.TAG_COMPOUND)) {
+            PlayerSkillData migrated = fromTag(legacy.getCompound(NBT_ROOT));
+            player.setData(SynotaAttachments.SKILL_DATA, migrated);
+            legacy.remove(NBT_ROOT);
+            return migrated;
         }
-        return fromTag(persistent.getCompound(NBT_ROOT));
+        return player.getData(SynotaAttachments.SKILL_DATA);
     }
 
     public static void save(Player player, PlayerSkillData data) {
-        player.getPersistentData().put(NBT_ROOT, data.toTag());
+        if (player == null || data == null) return;
+        player.setData(SynotaAttachments.SKILL_DATA, data);
     }
 }

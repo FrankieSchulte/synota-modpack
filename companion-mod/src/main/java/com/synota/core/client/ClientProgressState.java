@@ -11,11 +11,11 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -30,7 +30,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * Client-side state for synced player progression, Valheim-style Biome Banners,
  * Milestone Fanfare queue, rhythmic multi-note audio cue scheduler, and Frontier Guild Toast cards.
  */
-@Mod.EventBusSubscriber(modid = SynotaCore.MOD_ID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = SynotaCore.MOD_ID, value = Dist.CLIENT)
 public final class ClientProgressState {
     private static volatile int partyTier = 0;
     private static volatile int techTier = 0;
@@ -340,7 +340,7 @@ public final class ClientProgressState {
                 scheduleSound(SoundEvents.AMETHYST_BLOCK_CHIME, 0.74f, 0.24f, 5);
             }
             case SOUL_NETHER -> {
-                scheduleSound(SoundEvents.SOUL_ESCAPE, 0.92f, 0.34f, 0);
+                scheduleSound(SoundEvents.SOUL_ESCAPE.value(), 0.92f, 0.34f, 0);
                 scheduleSound(SoundEvents.AMETHYST_BLOCK_CHIME, 0.76f, 0.22f, 4);
             }
             case TOXIC_NETHER -> {
@@ -409,8 +409,7 @@ public final class ClientProgressState {
     }
 
     @SubscribeEvent
-    public static void onClientTick(TickEvent.ClientTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) return;
+    public static void onClientTick(ClientTickEvent.Post event) {
         synchronized (scheduledSounds) {
             if (scheduledSounds.isEmpty()) return;
             Iterator<ScheduledSound> it = scheduledSounds.iterator();

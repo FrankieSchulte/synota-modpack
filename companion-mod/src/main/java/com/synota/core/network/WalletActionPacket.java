@@ -1,17 +1,15 @@
 package com.synota.core.network;
 
+import com.synota.core.SynotaCore;
 import com.synota.core.economy.WalletCoinCondenser;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-import java.util.function.Supplier;
-
-/**
- * C2S packet sent by Synota Core's injected WalletScreen buttons to query/toggle Auto Pick-Up
- * or perform a lossless 100:1 coin breakdown inside the currently open Lightman's Currency wallet.
- */
-public record WalletActionPacket(Action action) {
+public record WalletActionPacket(Action action) implements CustomPacketPayload {
     public enum Action {
         QUERY_STATE,
         TOGGLE_AUTO_PICKUP,
@@ -19,22 +17,34 @@ public record WalletActionPacket(Action action) {
         BREAK_DOWN_HIGHEST
     }
 
-    public static void encode(WalletActionPacket pkt, FriendlyByteBuf buf) {
+    public static final Type<WalletActionPacket> TYPE =
+            new Type<>(ResourceLocation.fromNamespaceAndPath(SynotaCore.MOD_ID, "wallet_action"));
+
+    public static final StreamCodec<FriendlyByteBuf, WalletActionPacket> STREAM_CODEC =
+            StreamCodec.of(WalletActionPacket::encode, WalletActionPacket::decode);
+
+    public WalletActionPacket {
+        action = action == null ? Action.QUERY_STATE : action;
+    }
+
+    @Override
+    public Type<? extends CustomPacketPayload> type() {
+        return TYPE;
+    }
+
+    private static void encode(FriendlyByteBuf buf, WalletActionPacket pkt) {
         buf.writeEnum(pkt.action);
     }
 
-    public static WalletActionPacket decode(FriendlyByteBuf buf) {
+    private static WalletActionPacket decode(FriendlyByteBuf buf) {
         return new WalletActionPacket(buf.readEnum(Action.class));
     }
 
-    public static void handle(WalletActionPacket pkt, Supplier<NetworkEvent.Context> ctxSupplier) {
-        NetworkEvent.Context ctx = ctxSupplier.get();
-        ctx.enqueueWork(() -> {
-            ServerPlayer sender = ctx.getSender();
-            if (sender != null) {
-                WalletCoinCondenser.handleWalletAction(sender, pkt.action);
+    public static void handle(WalletActionPacket pkt, IPayloadContext context) {
+        context.enqueueWork(() -> {
+            if (context.player() instanceof ServerPlayer player) {
+                WalletCoinCondenser.handleWalletAction(player, pkt.action);
             }
         });
-        ctx.setPacketHandled(true);
     }
 }

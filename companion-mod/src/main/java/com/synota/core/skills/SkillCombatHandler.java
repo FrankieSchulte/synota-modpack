@@ -5,6 +5,7 @@ import com.synota.core.network.SyncSkillStatePacket;
 import com.synota.core.network.SynotaNetwork;
 import com.synota.core.progression.ProgressionSyncHandler;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -36,19 +37,18 @@ import net.minecraft.world.item.ProjectileWeaponItem;
 import net.minecraft.world.item.ThrowablePotionItem;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.EntityJoinLevelEvent;
-import net.minecraftforge.event.entity.living.LivingAttackEvent;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
-import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
-import net.minecraftforge.event.entity.living.ShieldBlockEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.event.server.ServerStoppingEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -574,10 +574,10 @@ public final class SkillCombatHandler {
     }
 
     // -------------------------------------------------------------------------
-    // FORGE COMBAT EVENTS
+    // NEOFORGE COMBAT EVENTS
     // -------------------------------------------------------------------------
     @SubscribeEvent(priority = EventPriority.HIGH)
-    public void onLivingAttack(LivingAttackEvent event) {
+    public void onLivingIncomingDamage(LivingIncomingDamageEvent event) {
         if (event.getEntity().level().isClientSide()) return;
         if (!(event.getEntity() instanceof ServerPlayer defender)) return;
         if (defender.isCreative() || defender.isSpectator()) return;
@@ -603,13 +603,13 @@ public final class SkillCombatHandler {
     }
 
     @SubscribeEvent(priority = EventPriority.NORMAL)
-    public void onLivingHurt(LivingHurtEvent event) {
+    public void onLivingDamagePre(LivingDamageEvent.Pre event) {
         if (event.getEntity().level().isClientSide()) return;
         if (IN_SKILL_PROC.get()) return;
 
         LivingEntity victim = event.getEntity();
         DamageSource source = event.getSource();
-        float amount = event.getAmount();
+        float amount = event.getNewDamage();
         if (amount <= 0.0f) return;
 
         // ---------------------------------------------------------------------
@@ -701,7 +701,7 @@ public final class SkillCombatHandler {
                 }
             }
 
-            event.setAmount(amount);
+            event.setNewDamage(amount);
             return;
         }
 
@@ -713,7 +713,7 @@ public final class SkillCombatHandler {
             ServerPlayer summonOwner = resolveSummonOwner(trueAttacker, victim.getServer());
             if (summonOwner != null && summonOwner.serverLevel() == victim.level()) {
                 amount = processSummonHit(summonOwner, trueAttacker, victim, amount);
-                event.setAmount(amount);
+                event.setNewDamage(amount);
                 return;
             }
         }
@@ -776,7 +776,7 @@ public final class SkillCombatHandler {
             if (xp > 0) grantCategoryXp(attacker, SkillCategory.MELEE, xp, true);
         }
 
-        event.setAmount(amount);
+        event.setNewDamage(amount);
     }
 
     private float processSummonHit(ServerPlayer owner, Entity summonEntity, LivingEntity target, float amount) {
@@ -787,8 +787,8 @@ public final class SkillCombatHandler {
         float out = amount;
         // Iron's Spellbooks summons already scale via the owner's irons_spellbooks:summon_damage attribute.
         // Only apply a single capped fallback multiplier for non-Iron's summons (e.g. Ars/vanilla tamed) so summon damage never double-dips!
-        ResourceLocation summonTypeId = ForgeRegistries.ENTITY_TYPES.getKey(summonEntity.getType());
-        boolean isIronsSummon = summonTypeId != null && "irons_spellbooks".equals(summonTypeId.getNamespace());
+        ResourceLocation summonTypeId = BuiltInRegistries.ENTITY_TYPE.getKey(summonEntity.getType());
+        boolean isIronsSummon = "irons_spellbooks".equals(summonTypeId.getNamespace());
         if (!isIronsSummon) {
             float mult = data.getPerkRank("magic_summon_bond") * 0.04f
                     + data.getPerkRank("magic_summon_vigor") * 0.06f
@@ -1136,8 +1136,7 @@ public final class SkillCombatHandler {
         ItemStack stack = event.getItemStack();
         if (stack.isEmpty() || sp.getCooldowns().isOnCooldown(stack.getItem())) return;
 
-        ResourceLocation rl = ForgeRegistries.ITEMS.getKey(stack.getItem());
-        if (rl == null) return;
+        ResourceLocation rl = BuiltInRegistries.ITEM.getKey(stack.getItem());
         String ns = rl.getNamespace();
         String path = rl.getPath().toLowerCase(Locale.ROOT);
 
@@ -1174,7 +1173,8 @@ public final class SkillCombatHandler {
     }
 
     @SubscribeEvent
-    public void onShieldBlock(ShieldBlockEvent event) {
+    public void onShieldBlock(LivingShieldBlockEvent event) {
+        if (!event.getBlocked()) return;
         if (event.getEntity().level().isClientSide()) return;
         if (!(event.getEntity() instanceof ServerPlayer defender)) return;
         Entity attacker = event.getDamageSource().getEntity();
@@ -1211,7 +1211,9 @@ public final class SkillCombatHandler {
             }
             if (bashRank > 0) {
                 livingAttacker.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0));
-                event.setShieldTakesDamage(defender.getRandom().nextDouble() >= 0.25);
+                if (defender.getRandom().nextDouble() < 0.25) {
+                    event.setShieldDamage(0.0f);
+                }
             }
         }
 
@@ -1384,7 +1386,7 @@ public final class SkillCombatHandler {
 
         int bonusPierce = computeBonusPierce(data);
         if (bonusPierce > 0) {
-            arrow.setPierceLevel((byte) Math.min(12, arrow.getPierceLevel() + bonusPierce));
+            setArrowPierceLevel(arrow, (byte) Math.min(12, arrow.getPierceLevel() + bonusPierce));
         }
 
         int saverRank = data.getPerkRank("ranged_ammo_saver");
@@ -1414,11 +1416,11 @@ public final class SkillCombatHandler {
 
         for (double off : new double[]{-0.095, 0.095}) {
             Vec3 splitDir = dir.add(right.scale(off)).normalize();
-            Arrow bonus = new Arrow(level, sp);
+            Arrow bonus = new Arrow(level, sp, new ItemStack(Items.ARROW), null);
             bonus.setPos(original.getX(), original.getY(), original.getZ());
             bonus.setBaseDamage(original.getBaseDamage() * 0.72);
             bonus.setCritArrow(original.isCritArrow());
-            bonus.setPierceLevel((byte) Math.min(12, original.getPierceLevel()));
+            setArrowPierceLevel(bonus, (byte) Math.min(12, original.getPierceLevel()));
             bonus.pickup = AbstractArrow.Pickup.CREATIVE_ONLY;
             bonus.getPersistentData().putBoolean("synota_skill_arrow", true);
             bonus.getPersistentData().putBoolean("synota_split_arrow", true);
@@ -1431,8 +1433,7 @@ public final class SkillCombatHandler {
     // SERVER TICK LOOP (Double Strikes, Arcane Echoes, Bleeds, Firearm Cooldown Haste)
     // -------------------------------------------------------------------------
     @SubscribeEvent
-    public void onServerTick(TickEvent.ServerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) return;
+    public void onServerTick(ServerTickEvent.Post event) {
         MinecraftServer server = event.getServer();
         if (server == null) return;
 
@@ -1611,14 +1612,6 @@ public final class SkillCombatHandler {
         if (event.getEntity() instanceof ServerPlayer sp) syncPlayerNow(sp);
     }
 
-    @SubscribeEvent
-    public void onPlayerClone(PlayerEvent.Clone event) {
-        CompoundTag oldRoot = event.getOriginal().getPersistentData().getCompound(PlayerSkillData.NBT_ROOT);
-        if (!oldRoot.isEmpty()) {
-            event.getEntity().getPersistentData().put(PlayerSkillData.NBT_ROOT, oldRoot.copy());
-        }
-    }
-
     // -------------------------------------------------------------------------
     // INTERNAL HELPERS
     // -------------------------------------------------------------------------
@@ -1654,7 +1647,7 @@ public final class SkillCombatHandler {
 
     private static void detonateSafeSplash(ServerPlayer attacker, LivingEntity center, float splashDmg, double radius, boolean applyWeakness) {
         attacker.serverLevel().sendParticles(ParticleTypes.EXPLOSION, center.getX(), center.getY() + 0.8, center.getZ(), 2, 0.35, 0.35, 0.35, 0.0);
-        attacker.serverLevel().playSound(null, center.blockPosition(), SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 0.55f, 1.35f);
+        attacker.serverLevel().playSound(null, center.blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 0.55f, 1.35f);
         for (LivingEntity nb : findHostileNeighbors(attacker, center, radius)) {
             dealSkillDamage(attacker, nb, attacker.damageSources().explosion(attacker, attacker), splashDmg);
             if (applyWeakness) {
@@ -1687,6 +1680,27 @@ public final class SkillCombatHandler {
         if (target == null || damage <= 0.0f || !isHostileTarget(attacker, target)) return 0;
         float cappedDmg = Math.min(damage, Math.max(4.0f, target.getMaxHealth()));
         return Math.max(2, Math.min(48, Math.round(cappedDmg * 1.45f)));
+    }
+
+    private static volatile java.lang.reflect.Method arrowSetPierceMethod = null;
+    private static volatile boolean arrowSetPierceResolved = false;
+
+    private static void setArrowPierceLevel(AbstractArrow arrow, byte level) {
+        if (!arrowSetPierceResolved) {
+            arrowSetPierceResolved = true;
+            try {
+                java.lang.reflect.Method m = AbstractArrow.class.getDeclaredMethod("setPierceLevel", byte.class);
+                m.setAccessible(true);
+                arrowSetPierceMethod = m;
+            } catch (Throwable ignored) {
+            }
+        }
+        if (arrowSetPierceMethod != null) {
+            try {
+                arrowSetPierceMethod.invoke(arrow, level);
+            } catch (Throwable ignored) {
+            }
+        }
     }
 
     private static void drawParticleLine(ServerLevel level, Vec3 a, Vec3 b, net.minecraft.core.particles.ParticleOptions particle, int steps) {

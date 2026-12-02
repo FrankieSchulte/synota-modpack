@@ -1,17 +1,19 @@
 package com.synota.core.progression;
 
 import com.synota.core.SynotaCore;
+import com.synota.core.attachment.SynotaAttachments;
 import com.synota.core.config.SynotaConfig;
 import com.synota.core.network.SyncPlayerProgressPacket;
 import com.synota.core.network.SynotaNetwork;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 import java.lang.reflect.Method;
 import java.util.ArrayList;
@@ -21,13 +23,11 @@ import java.util.Map;
 
 /**
  * Persists and synchronizes each player's unlocked Party Tier and Tech/Magic branch tiers
- * from server to client so Valheim-style Biome Banners and the Frontier Crest HUD stay exact.
+ * via NeoForge Data Attachment {@code synota_core:progression} (with automatic death persistence
+ * and one-time legacy Forge NBT migration) so Valheim-style Biome Banners and the Frontier Crest HUD stay exact.
  */
 public final class ProgressionSyncHandler {
-    private static final String NBT_ROOT = "synota_core_progress";
-    private static final String KEY_PARTY = "party_tier";
-    private static final String KEY_TECH = "tech_tier";
-    private static final String KEY_MAGIC = "magic_tier";
+    private static final String LEGACY_NBT_ROOT = "synota_core_progress";
 
     /**
      * Canonical tier stage IDs matching docs/stages_and_tiers.md and 00_stage_constants.js.
@@ -48,18 +48,31 @@ public final class ProgressionSyncHandler {
     private static Method kubeJsStagesAdd;
     private static Method kubeJsStagesRemove;
 
+    private static SynotaAttachments.ProgressionData getOrMigrate(Player player) {
+        SynotaAttachments.ProgressionData data = player.getData(SynotaAttachments.PROGRESSION);
+        CompoundTag legacy = player.getPersistentData();
+        if (legacy.contains(LEGACY_NBT_ROOT, Tag.TAG_COMPOUND)) {
+            CompoundTag oldRoot = legacy.getCompound(LEGACY_NBT_ROOT);
+            data.setPartyTier(Math.max(data.getPartyTier(), oldRoot.getInt("party_tier")));
+            data.setTechTier(Math.max(data.getTechTier(), oldRoot.getInt("tech_tier")));
+            data.setMagicTier(Math.max(data.getMagicTier(), oldRoot.getInt("magic_tier")));
+            legacy.remove(LEGACY_NBT_ROOT);
+        }
+        return data;
+    }
+
     public static void setProgress(ServerPlayer player, int partyTier, int techTier, int magicTier) {
-        CompoundTag root = getOrCreateTag(player);
-        root.putInt(KEY_PARTY, clamp(partyTier, 0, 5));
-        root.putInt(KEY_TECH, clamp(techTier, 0, 4));
-        root.putInt(KEY_MAGIC, clamp(magicTier, 0, 4));
+        SynotaAttachments.ProgressionData data = getOrMigrate(player);
+        data.setPartyTier(partyTier);
+        data.setTechTier(techTier);
+        data.setMagicTier(magicTier);
         syncToClient(player);
         com.synota.core.skills.SkillCombatHandler.syncPlayerNow(player);
     }
 
     public static void setPartyTier(ServerPlayer player, int partyTier) {
-        CompoundTag root = getOrCreateTag(player);
-        root.putInt(KEY_PARTY, Math.max(root.getInt(KEY_PARTY), clamp(partyTier, 0, 5)));
+        SynotaAttachments.ProgressionData data = getOrMigrate(player);
+        data.setPartyTier(Math.max(data.getPartyTier(), clamp(partyTier, 0, 5)));
         syncToClient(player);
         com.synota.core.skills.SkillCombatHandler.syncPlayerNow(player);
     }
@@ -69,15 +82,15 @@ public final class ProgressionSyncHandler {
      * progression & Combat Mastery level cap immediately to the client.
      */
     public static void setPartyTierExact(ServerPlayer player, int partyTier) {
-        CompoundTag root = getOrCreateTag(player);
-        root.putInt(KEY_PARTY, clamp(partyTier, 0, 5));
+        SynotaAttachments.ProgressionData data = getOrMigrate(player);
+        data.setPartyTier(partyTier);
         syncToClient(player);
         com.synota.core.skills.SkillCombatHandler.syncPlayerNow(player);
     }
 
     /**
      * Moves a player cleanly to any tier (0..5), synchronizing KubeJS stages, AStages (or GameStages),
-     * synota_core NBT progression, client HUD state, and Combat Mastery level cap.
+     * synota_core Data Attachment progression, client HUD state, and Combat Mastery level cap.
      */
     public static void setPlayerTierWithStages(ServerPlayer player, int targetTier) {
         int clamped = clamp(targetTier, 0, 5);
@@ -202,27 +215,27 @@ public final class ProgressionSyncHandler {
     }
 
     public static void setTechTier(ServerPlayer player, int techTier) {
-        CompoundTag root = getOrCreateTag(player);
-        root.putInt(KEY_TECH, Math.max(root.getInt(KEY_TECH), clamp(techTier, 0, 4)));
+        SynotaAttachments.ProgressionData data = getOrMigrate(player);
+        data.setTechTier(Math.max(data.getTechTier(), clamp(techTier, 0, 4)));
         syncToClient(player);
     }
 
     public static void setMagicTier(ServerPlayer player, int magicTier) {
-        CompoundTag root = getOrCreateTag(player);
-        root.putInt(KEY_MAGIC, Math.max(root.getInt(KEY_MAGIC), clamp(magicTier, 0, 4)));
+        SynotaAttachments.ProgressionData data = getOrMigrate(player);
+        data.setMagicTier(Math.max(data.getMagicTier(), clamp(magicTier, 0, 4)));
         syncToClient(player);
     }
 
     public static int getPartyTier(Player player) {
-        return getOrCreateTag(player).getInt(KEY_PARTY);
+        return getOrMigrate(player).getPartyTier();
     }
 
     public static int getTechTier(Player player) {
-        return getOrCreateTag(player).getInt(KEY_TECH);
+        return getOrMigrate(player).getTechTier();
     }
 
     public static int getMagicTier(Player player) {
-        return getOrCreateTag(player).getInt(KEY_MAGIC);
+        return getOrMigrate(player).getMagicTier();
     }
 
     public static boolean hasEarlySynergy(int techTier, int magicTier) {
@@ -234,11 +247,11 @@ public final class ProgressionSyncHandler {
     }
 
     public static void syncToClient(ServerPlayer player) {
-        CompoundTag root = getOrCreateTag(player);
+        SynotaAttachments.ProgressionData data = getOrMigrate(player);
         SynotaNetwork.sendToPlayer(player, new SyncPlayerProgressPacket(
-                root.getInt(KEY_PARTY),
-                root.getInt(KEY_TECH),
-                root.getInt(KEY_MAGIC),
+                data.getPartyTier(),
+                data.getTechTier(),
+                data.getMagicTier(),
                 parseOverrides()
         ));
     }
@@ -247,11 +260,11 @@ public final class ProgressionSyncHandler {
         if (server == null) return;
         Map<String, Integer> overrides = parseOverrides();
         for (ServerPlayer sp : server.getPlayerList().getPlayers()) {
-            CompoundTag root = getOrCreateTag(sp);
+            SynotaAttachments.ProgressionData data = getOrMigrate(sp);
             SynotaNetwork.sendToPlayer(sp, new SyncPlayerProgressPacket(
-                    root.getInt(KEY_PARTY),
-                    root.getInt(KEY_TECH),
-                    root.getInt(KEY_MAGIC),
+                    data.getPartyTier(),
+                    data.getTechTier(),
+                    data.getMagicTier(),
                     overrides
             ));
         }
@@ -276,22 +289,6 @@ public final class ProgressionSyncHandler {
         if (event.getEntity() instanceof ServerPlayer sp) {
             syncToClient(sp);
         }
-    }
-
-    @SubscribeEvent
-    public void onPlayerClone(PlayerEvent.Clone event) {
-        CompoundTag oldRoot = event.getOriginal().getPersistentData().getCompound(NBT_ROOT);
-        if (!oldRoot.isEmpty()) {
-            event.getEntity().getPersistentData().put(NBT_ROOT, oldRoot.copy());
-        }
-    }
-
-    private static CompoundTag getOrCreateTag(Player player) {
-        CompoundTag persistent = player.getPersistentData();
-        if (!persistent.contains(NBT_ROOT, 10)) {
-            persistent.put(NBT_ROOT, new CompoundTag());
-        }
-        return persistent.getCompound(NBT_ROOT);
     }
 
     public static Map<String, Integer> parseOverrides() {

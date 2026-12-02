@@ -1,18 +1,18 @@
 package com.synota.core.network;
 
+import com.synota.core.SynotaCore;
 import com.synota.core.client.ClientProgressState;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.network.NetworkEvent;
-
-import java.util.function.Supplier;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public record ShowToastPacket(
         Kind kind,
         String title,
         String subtitle
-) {
+) implements CustomPacketPayload {
     public enum Kind {
         INFO,
         UNLOCK,
@@ -20,24 +20,38 @@ public record ShowToastPacket(
         DEATH_STAKES
     }
 
-    public static void encode(ShowToastPacket pkt, FriendlyByteBuf buf) {
+    public static final Type<ShowToastPacket> TYPE =
+            new Type<>(ResourceLocation.fromNamespaceAndPath(SynotaCore.MOD_ID, "show_toast"));
+
+    public static final StreamCodec<FriendlyByteBuf, ShowToastPacket> STREAM_CODEC =
+            StreamCodec.of(ShowToastPacket::encode, ShowToastPacket::decode);
+
+    public ShowToastPacket {
+        kind = kind == null ? Kind.INFO : kind;
+        title = title == null ? "" : title;
+        subtitle = subtitle == null ? "" : subtitle;
+    }
+
+    @Override
+    public Type<? extends CustomPacketPayload> type() {
+        return TYPE;
+    }
+
+    private static void encode(FriendlyByteBuf buf, ShowToastPacket pkt) {
         buf.writeEnum(pkt.kind);
-        buf.writeUtf(pkt.title, 140);
-        buf.writeUtf(pkt.subtitle, 240);
+        buf.writeUtf(pkt.title, 128);
+        buf.writeUtf(pkt.subtitle, 256);
     }
 
-    public static ShowToastPacket decode(FriendlyByteBuf buf) {
-        Kind kind = buf.readEnum(Kind.class);
-        String title = buf.readUtf(140);
-        String subtitle = buf.readUtf(240);
-        return new ShowToastPacket(kind, title, subtitle);
+    private static ShowToastPacket decode(FriendlyByteBuf buf) {
+        return new ShowToastPacket(
+                buf.readEnum(Kind.class),
+                buf.readUtf(128),
+                buf.readUtf(256)
+        );
     }
 
-    public static void handle(ShowToastPacket pkt, Supplier<NetworkEvent.Context> ctxSupplier) {
-        NetworkEvent.Context ctx = ctxSupplier.get();
-        ctx.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () ->
-                ClientProgressState.pushToast(pkt.kind, pkt.title, pkt.subtitle)
-        ));
-        ctx.setPacketHandled(true);
+    public static void handle(ShowToastPacket pkt, IPayloadContext context) {
+        context.enqueueWork(() -> ClientProgressState.pushToast(pkt.kind, pkt.title, pkt.subtitle));
     }
 }

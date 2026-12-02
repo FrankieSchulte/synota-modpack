@@ -1,7 +1,9 @@
 package com.synota.core.combat;
 
+import com.synota.core.SynotaCore;
 import com.synota.core.config.SynotaConfig;
 import com.synota.core.progression.CoopBossLootHandler;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -18,14 +20,13 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.EntityJoinLevelEvent;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
-import net.minecraftforge.event.server.ServerStoppingEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -41,7 +42,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * <p>When multiple alive survival/adventure players engage a boss within the configured radius
  * (default 48 blocks), the boss scales cleanly:
  * <ul>
- *   <li><b>Max HP</b>: {@code +35%} per extra player (MULTIPLY_TOTAL, capped at 6 players -> 2.75x)</li>
+ *   <li><b>Max HP</b>: {@code +35%} per extra player (ADD_MULTIPLIED_TOTAL, capped at 6 players -> 2.75x)</li>
  *   <li><b>Outgoing Damage</b>: {@code +8%} per extra player (light bump across melee &amp; ranged/spell hits, capped at +40%)</li>
  * </ul>
  *
@@ -52,7 +53,8 @@ import java.util.concurrent.ConcurrentHashMap;
  * the boss is at full health (&ge;99.5% HP).
  */
 public final class BossCoopScalingHandler {
-    private static final UUID COOP_BOSS_HP_UUID = UUID.fromString("e31a9b01-7c2d-4e5a-9b01-51a07a000010");
+    private static final ResourceLocation COOP_BOSS_HP_ID =
+            ResourceLocation.fromNamespaceAndPath(SynotaCore.MOD_ID, "coop_boss_hp");
     private static final String NBT_COOP_PEAK_PLAYERS = "synota_coop_peak_players";
     private static final long RESET_GRACE_TICKS = 1200L; // 60 seconds at full HP with no nearby players
 
@@ -74,15 +76,13 @@ public final class BossCoopScalingHandler {
 
     public static boolean isScalableBoss(Mob mob) {
         if (mob == null) return false;
-        ResourceLocation typeId = ForgeRegistries.ENTITY_TYPES.getKey(mob.getType());
-        if (typeId != null) {
-            String fullId = typeId.toString();
-            if (NON_SCALABLE_APPENDAGES.contains(fullId)) {
-                return false;
-            }
-            if (CombatBalanceTable.BOSS_TARGET_MAX_HP.containsKey(fullId)) {
-                return true;
-            }
+        ResourceLocation typeId = BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType());
+        String fullId = typeId.toString();
+        if (NON_SCALABLE_APPENDAGES.contains(fullId)) {
+            return false;
+        }
+        if (CombatBalanceTable.BOSS_TARGET_MAX_HP.containsKey(fullId)) {
+            return true;
         }
         return CoopBossLootHandler.isBoss(mob);
     }
@@ -110,8 +110,8 @@ public final class BossCoopScalingHandler {
      * dealt by co-op scaled bosses without double-scaling or requiring an ATTACK_DAMAGE attribute.
      */
     @SubscribeEvent(priority = EventPriority.HIGH)
-    public void onBossDealDamage(LivingHurtEvent event) {
-        if (event.isCanceled() || event.getAmount() <= 0.0f) return;
+    public void onBossDealDamage(LivingDamageEvent.Pre event) {
+        if (event.getNewDamage() <= 0.0f) return;
         if (event.getEntity().level().isClientSide()) return;
         if (!SynotaConfig.SERVER.enableCoopBossScaling.get()) return;
 
@@ -128,7 +128,7 @@ public final class BossCoopScalingHandler {
         int maxPlayers = SynotaConfig.SERVER.coopBossMaxScaledPlayers.get();
         int clampedExtra = Math.max(0, Math.min(maxPlayers, peak) - 1);
         if (clampedExtra > 0) {
-            event.setAmount((float) (event.getAmount() * (1.0 + dmgPerExtra * clampedExtra)));
+            event.setNewDamage((float) (event.getNewDamage() * (1.0 + dmgPerExtra * clampedExtra)));
         }
     }
 
@@ -136,8 +136,8 @@ public final class BossCoopScalingHandler {
      * Engages co-op proximity scaling immediately when any player damages a boss.
      */
     @SubscribeEvent(priority = EventPriority.LOW)
-    public void onBossDamaged(LivingHurtEvent event) {
-        if (event.isCanceled() || event.getAmount() <= 0.0f) return;
+    public void onBossDamaged(LivingDamageEvent.Post event) {
+        if (event.getNewDamage() <= 0.0f) return;
         if (event.getEntity().level().isClientSide()) return;
         if (!SynotaConfig.SERVER.enableCoopBossScaling.get()) return;
         if (!(event.getEntity() instanceof Mob boss) || !isScalableBoss(boss)) return;
@@ -155,8 +155,7 @@ public final class BossCoopScalingHandler {
     }
 
     @SubscribeEvent
-    public void onServerTick(TickEvent.ServerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) return;
+    public void onServerTick(ServerTickEvent.Post event) {
         MinecraftServer server = event.getServer();
         if (server == null || trackedBosses.isEmpty()) return;
         if (server.getTickCount() % 40 != 0) return;
@@ -200,11 +199,6 @@ public final class BossCoopScalingHandler {
         trackedBosses.clear();
     }
 
-    /**
-     * Evaluates nearby alive survival players around an engaged boss and steps up its co-op
-     * scaling modifier if a new high-water player count is reached. Returns {@code true} if the
-     * boss has been completely abandoned at full HP and was reset back to solo scaling.
-     */
     private static boolean evaluateBossScaling(Mob boss, ServerLevel level, TrackedBoss tracked, long nowTick) {
         int radius = SynotaConfig.SERVER.coopBossScalingRadius.get();
         int maxPlayers = SynotaConfig.SERVER.coopBossMaxScaledPlayers.get();
@@ -231,7 +225,6 @@ public final class BossCoopScalingHandler {
         int currentPeak = Math.max(1, boss.getPersistentData().getInt(NBT_COOP_PEAK_PLAYERS));
         int effectiveCount = Math.min(maxPlayers, Math.max(1, nearbyEligible.size()));
 
-        // High-water step-up (never scales down mid-fight to prevent exit/re-enter heal cheese)
         if (effectiveCount > currentPeak) {
             applyCoopHpScaling(boss, effectiveCount, hpPerExtra);
             boss.getPersistentData().putInt(NBT_COOP_PEAK_PLAYERS, effectiveCount);
@@ -250,7 +243,6 @@ public final class BossCoopScalingHandler {
             return false;
         }
 
-        // Only reset if the boss is abandoned (0 players in disengage radius) AND back at full HP for 60s
         boolean atFullHp = boss.getHealth() >= boss.getMaxHealth() * 0.995f;
         if (!anyWithinDisengage && atFullHp) {
             if (tracked.emptyFullHpSinceTick == 0L) {
@@ -272,17 +264,16 @@ public final class BossCoopScalingHandler {
         float oldMax = boss.getMaxHealth();
         float healthRatio = oldMax > 0.0f ? Math.min(1.0f, boss.getHealth() / oldMax) : 1.0f;
 
-        if (maxHp.getModifier(COOP_BOSS_HP_UUID) != null) {
-            maxHp.removeModifier(COOP_BOSS_HP_UUID);
+        if (maxHp.hasModifier(COOP_BOSS_HP_ID)) {
+            maxHp.removeModifier(COOP_BOSS_HP_ID);
         }
 
         double bonusFrac = Math.max(0.0, (playerCount - 1) * hpPerExtra);
         if (bonusFrac > 0.001) {
             maxHp.addPermanentModifier(new AttributeModifier(
-                    COOP_BOSS_HP_UUID,
-                    "synota_coop_boss_hp",
+                    COOP_BOSS_HP_ID,
                     bonusFrac,
-                    AttributeModifier.Operation.MULTIPLY_TOTAL
+                    AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
             ));
         }
 
@@ -294,8 +285,8 @@ public final class BossCoopScalingHandler {
 
     private static void clearCoopScaling(Mob boss) {
         AttributeInstance maxHp = boss.getAttribute(Attributes.MAX_HEALTH);
-        if (maxHp != null && maxHp.getModifier(COOP_BOSS_HP_UUID) != null) {
-            maxHp.removeModifier(COOP_BOSS_HP_UUID);
+        if (maxHp != null && maxHp.hasModifier(COOP_BOSS_HP_ID)) {
+            maxHp.removeModifier(COOP_BOSS_HP_ID);
             if (boss.getHealth() > boss.getMaxHealth()) {
                 boss.setHealth(boss.getMaxHealth());
             }

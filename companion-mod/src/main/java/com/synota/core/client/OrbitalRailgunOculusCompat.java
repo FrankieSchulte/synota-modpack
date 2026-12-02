@@ -17,14 +17,13 @@ import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
-import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
-import net.minecraftforge.client.event.RenderLevelStageEvent;
-import net.minecraftforge.client.event.ViewportEvent;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.client.event.ViewportEvent;
 import org.joml.Matrix4f;
 
 import java.lang.reflect.Field;
@@ -106,8 +105,7 @@ public final class OrbitalRailgunOculusCompat {
     }
 
     @SubscribeEvent
-    public void onClientTick(TickEvent.ClientTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) return;
+    public void onClientTick(ClientTickEvent.Post event) {
         ensureReflection();
         if (!modsPresent) return;
 
@@ -159,7 +157,7 @@ public final class OrbitalRailgunOculusCompat {
             if (!strikeActive && !charging) return;
 
             resizeChainIfNeeded(mc);
-            float partialTick = mc.isPaused() ? 0.0f : event.getPartialTick();
+            float partialTick = mc.isPaused() ? 0.0f : event.getPartialTick().getGameTimeDeltaPartialTick(false);
             float effectTime = strikeActive
                     ? ((Number) rgGetStrikeSeconds.invoke(state, partialTick)).floatValue()
                     : ((Number) rgGetChargeSeconds.invoke(state, partialTick)).floatValue();
@@ -394,13 +392,7 @@ public final class OrbitalRailgunOculusCompat {
 
     private static Field findPassesField() {
         try {
-            Field f = ObfuscationReflectionHelper.findField(PostChain.class, "f_110009_");
-            f.setAccessible(true);
-            return f;
-        } catch (Throwable ignored) {
-        }
-        try {
-            Field f = ObfuscationReflectionHelper.findField(PostChain.class, "passes");
+            Field f = PostChain.class.getDeclaredField("passes");
             f.setAccessible(true);
             return f;
         } catch (Throwable ignored) {

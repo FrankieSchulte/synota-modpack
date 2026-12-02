@@ -1,11 +1,13 @@
 package com.synota.core.combat;
 
-import com.google.common.collect.Multimap;
+import com.synota.core.SynotaCore;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -14,15 +16,14 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.event.ItemAttributeModifierEvent;
-import net.minecraftforge.event.entity.EntityJoinLevelEvent;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 
-import java.util.Collection;
-import java.util.UUID;
+import java.util.List;
 
 /**
  * Applies Synota's DPS-driven item attribute rebalances (melee damage/speed, armor defense/toughness/KB res),
@@ -30,12 +31,9 @@ import java.util.UUID;
  * both live combat and client tooltips stay 100% in sync without patching third-party JARs.
  */
 public final class GearBalanceHandler {
-    private static final UUID MELEE_DMG_UUID = UUID.fromString("e31a9b01-7c2d-4e5a-9b01-51a07a000001");
-    private static final UUID MELEE_SPD_UUID = UUID.fromString("e31a9b01-7c2d-4e5a-9b01-51a07a000002");
-    private static final UUID ARMOR_DEF_UUID = UUID.fromString("e31a9b01-7c2d-4e5a-9b01-51a07a000003");
-    private static final UUID ARMOR_TGH_UUID = UUID.fromString("e31a9b01-7c2d-4e5a-9b01-51a07a000004");
-    private static final UUID ARMOR_KBR_UUID = UUID.fromString("e31a9b01-7c2d-4e5a-9b01-51a07a000005");
-    private static final UUID BOSS_HP_UUID   = UUID.fromString("e31a9b01-7c2d-4e5a-9b01-51a07a000006");
+    private static final ResourceLocation MELEE_DMG_ID = ResourceLocation.fromNamespaceAndPath(SynotaCore.MOD_ID, "weapon_balance_dmg");
+    private static final ResourceLocation MELEE_SPD_ID = ResourceLocation.fromNamespaceAndPath(SynotaCore.MOD_ID, "weapon_balance_spd");
+    private static final ResourceLocation BOSS_HP_ID   = ResourceLocation.fromNamespaceAndPath(SynotaCore.MOD_ID, "boss_hp_balance");
 
     private static final String NBT_BOSS_HP_TUNED = "synota_boss_hp_tuned_v2";
 
@@ -44,58 +42,73 @@ public final class GearBalanceHandler {
         ItemStack stack = event.getItemStack();
         if (stack.isEmpty()) return;
         Item item = stack.getItem();
-        ResourceLocation rl = ForgeRegistries.ITEMS.getKey(item);
-        if (rl == null) return;
+        ResourceLocation rl = BuiltInRegistries.ITEM.getKey(item);
         String id = rl.toString();
 
+        List<ItemAttributeModifiers.Entry> existing = event.getModifiers();
+
         // 1. Melee Weapon Stat Rebalance (MAINHAND)
-        if (event.getSlotType() == EquipmentSlot.MAINHAND) {
-            CombatBalanceTable.MeleeOverride mo = CombatBalanceTable.MELEE_OVERRIDES.get(id);
-            if (mo != null) {
-                Multimap<Attribute, AttributeModifier> existing = event.getModifiers();
-                if (!Double.isNaN(mo.targetTotalDamage())) {
-                    double curTotal = 1.0 + sumAdditions(existing.get(Attributes.ATTACK_DAMAGE));
-                    double delta = mo.targetTotalDamage() - curTotal;
-                    if (Math.abs(delta) > 0.01) {
-                        event.addModifier(Attributes.ATTACK_DAMAGE, new AttributeModifier(
-                                MELEE_DMG_UUID, "synota_weapon_balance_dmg", delta, AttributeModifier.Operation.ADDITION));
-                    }
+        CombatBalanceTable.MeleeOverride mo = CombatBalanceTable.MELEE_OVERRIDES.get(id);
+        if (mo != null) {
+            if (!Double.isNaN(mo.targetTotalDamage())) {
+                double curTotal = 1.0 + sumAdditions(existing, Attributes.ATTACK_DAMAGE, EquipmentSlot.MAINHAND);
+                double delta = mo.targetTotalDamage() - curTotal;
+                if (Math.abs(delta) > 0.01) {
+                    event.addModifier(
+                            Attributes.ATTACK_DAMAGE,
+                            new AttributeModifier(MELEE_DMG_ID, delta, AttributeModifier.Operation.ADD_VALUE),
+                            EquipmentSlotGroup.MAINHAND
+                    );
                 }
-                if (!Double.isNaN(mo.targetAttackSpeed())) {
-                    double curSpeed = 4.0 + sumAdditions(existing.get(Attributes.ATTACK_SPEED));
-                    double delta = mo.targetAttackSpeed() - curSpeed;
-                    if (Math.abs(delta) > 0.005) {
-                        event.addModifier(Attributes.ATTACK_SPEED, new AttributeModifier(
-                                MELEE_SPD_UUID, "synota_weapon_balance_spd", delta, AttributeModifier.Operation.ADDITION));
-                    }
+            }
+            if (!Double.isNaN(mo.targetAttackSpeed())) {
+                double curSpeed = 4.0 + sumAdditions(existing, Attributes.ATTACK_SPEED, EquipmentSlot.MAINHAND);
+                double delta = mo.targetAttackSpeed() - curSpeed;
+                if (Math.abs(delta) > 0.005) {
+                    event.addModifier(
+                            Attributes.ATTACK_SPEED,
+                            new AttributeModifier(MELEE_SPD_ID, delta, AttributeModifier.Operation.ADD_VALUE),
+                            EquipmentSlotGroup.MAINHAND
+                    );
                 }
             }
         }
 
         // 2. Armor Piece Stat Rebalance (Matching EquipmentSlot)
-        if (item instanceof ArmorItem armorItem && event.getSlotType() == armorItem.getEquipmentSlot()) {
+        if (item instanceof ArmorItem armorItem) {
             CombatBalanceTable.ArmorPieceTarget at = CombatBalanceTable.ARMOR_OVERRIDES.get(id);
             if (at != null) {
-                Multimap<Attribute, AttributeModifier> existing = event.getModifiers();
-                double curArmor = sumAdditions(existing.get(Attributes.ARMOR));
+                EquipmentSlot slot = armorItem.getEquipmentSlot();
+                EquipmentSlotGroup slotGroup = EquipmentSlotGroup.bySlot(slot);
+
+                double curArmor = sumAdditions(existing, Attributes.ARMOR, slot);
                 double armorDelta = at.armor() - curArmor;
                 if (Math.abs(armorDelta) > 0.01) {
-                    event.addModifier(Attributes.ARMOR, new AttributeModifier(
-                            slotUuid(ARMOR_DEF_UUID, event.getSlotType()), "synota_armor_balance_def", armorDelta, AttributeModifier.Operation.ADDITION));
+                    event.addModifier(
+                            Attributes.ARMOR,
+                            new AttributeModifier(slotModId("armor_balance_def", slot), armorDelta, AttributeModifier.Operation.ADD_VALUE),
+                            slotGroup
+                    );
                 }
 
-                double curTough = sumAdditions(existing.get(Attributes.ARMOR_TOUGHNESS));
+                double curTough = sumAdditions(existing, Attributes.ARMOR_TOUGHNESS, slot);
                 double toughDelta = at.toughness() - curTough;
                 if (Math.abs(toughDelta) > 0.01) {
-                    event.addModifier(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(
-                            slotUuid(ARMOR_TGH_UUID, event.getSlotType()), "synota_armor_balance_tgh", toughDelta, AttributeModifier.Operation.ADDITION));
+                    event.addModifier(
+                            Attributes.ARMOR_TOUGHNESS,
+                            new AttributeModifier(slotModId("armor_balance_tgh", slot), toughDelta, AttributeModifier.Operation.ADD_VALUE),
+                            slotGroup
+                    );
                 }
 
-                double curKb = sumAdditions(existing.get(Attributes.KNOCKBACK_RESISTANCE));
+                double curKb = sumAdditions(existing, Attributes.KNOCKBACK_RESISTANCE, slot);
                 double kbDelta = at.knockbackRes() - curKb;
                 if (Math.abs(kbDelta) > 0.005) {
-                    event.addModifier(Attributes.KNOCKBACK_RESISTANCE, new AttributeModifier(
-                            slotUuid(ARMOR_KBR_UUID, event.getSlotType()), "synota_armor_balance_kbr", kbDelta, AttributeModifier.Operation.ADDITION));
+                    event.addModifier(
+                            Attributes.KNOCKBACK_RESISTANCE,
+                            new AttributeModifier(slotModId("armor_balance_kbr", slot), kbDelta, AttributeModifier.Operation.ADD_VALUE),
+                            slotGroup
+                    );
                 }
             }
         }
@@ -106,9 +119,9 @@ public final class GearBalanceHandler {
      * deal the exact DPS shown in their tooltips.
      */
     @SubscribeEvent(priority = EventPriority.HIGH)
-    public void onRangedDamageRebalance(LivingHurtEvent event) {
+    public void onRangedDamageRebalance(LivingDamageEvent.Pre event) {
         if (event.getEntity().level().isClientSide()) return;
-        if (event.getAmount() <= 0.0f) return;
+        if (event.getNewDamage() <= 0.0f) return;
         if (!(event.getSource().getEntity() instanceof ServerPlayer player)) return;
         // Only scale indirect/projectile hits (never melee swings with a gun)
         if (event.getSource().getDirectEntity() == player) return;
@@ -119,7 +132,7 @@ public final class GearBalanceHandler {
             profile = resolveHeldRangedProfile(player.getOffhandItem());
         }
         if (profile != null && Math.abs(profile.damageScaleMult() - 1.0) > 0.005) {
-            event.setAmount((float) (event.getAmount() * profile.damageScaleMult()));
+            event.setNewDamage((float) (event.getNewDamage() * profile.damageScaleMult()));
         }
     }
 
@@ -132,8 +145,7 @@ public final class GearBalanceHandler {
         if (event.getLevel().isClientSide()) return;
         if (!(event.getEntity() instanceof Mob mob)) return;
 
-        ResourceLocation typeId = ForgeRegistries.ENTITY_TYPES.getKey(mob.getType());
-        if (typeId == null) return;
+        ResourceLocation typeId = BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType());
         Double targetHp = CombatBalanceTable.BOSS_TARGET_MAX_HP.get(typeId.toString());
         if (targetHp == null || targetHp <= 0.0) return;
 
@@ -148,15 +160,15 @@ public final class GearBalanceHandler {
         boolean wasFull = mob.getHealth() >= prevMax - 1.0f;
         float healthRatio = prevMax > 0.0f ? Math.min(1.0f, mob.getHealth() / prevMax) : 1.0f;
 
-        if (maxHp.getModifier(BOSS_HP_UUID) != null) {
-            maxHp.removeModifier(BOSS_HP_UUID);
+        if (maxHp.hasModifier(BOSS_HP_ID)) {
+            maxHp.removeModifier(BOSS_HP_ID);
         }
 
         double base = maxHp.getBaseValue();
         double delta = targetHp - base;
         if (Math.abs(delta) > 1.0) {
             maxHp.addPermanentModifier(new AttributeModifier(
-                    BOSS_HP_UUID, "synota_boss_hp_balance", delta, AttributeModifier.Operation.ADDITION));
+                    BOSS_HP_ID, delta, AttributeModifier.Operation.ADD_VALUE));
         }
 
         float newMax = mob.getMaxHealth();
@@ -169,22 +181,28 @@ public final class GearBalanceHandler {
 
     private static CombatBalanceTable.RangedProfile resolveHeldRangedProfile(ItemStack stack) {
         if (stack == null || stack.isEmpty()) return null;
-        ResourceLocation rl = ForgeRegistries.ITEMS.getKey(stack.getItem());
-        return rl == null ? null : CombatBalanceTable.RANGED_PROFILES.get(rl.toString());
+        ResourceLocation rl = BuiltInRegistries.ITEM.getKey(stack.getItem());
+        return CombatBalanceTable.RANGED_PROFILES.get(rl.toString());
     }
 
-    private static double sumAdditions(Collection<AttributeModifier> modifiers) {
-        if (modifiers == null || modifiers.isEmpty()) return 0.0;
+    private static double sumAdditions(
+            List<ItemAttributeModifiers.Entry> entries,
+            Holder<Attribute> attribute,
+            EquipmentSlot slot
+    ) {
+        if (entries == null || entries.isEmpty()) return 0.0;
         double sum = 0.0;
-        for (AttributeModifier mod : modifiers) {
-            if (mod.getOperation() == AttributeModifier.Operation.ADDITION) {
-                sum += mod.getAmount();
+        for (ItemAttributeModifiers.Entry entry : entries) {
+            if (entry.attribute().equals(attribute)
+                    && entry.slot().test(slot)
+                    && entry.modifier().operation() == AttributeModifier.Operation.ADD_VALUE) {
+                sum += entry.modifier().amount();
             }
         }
         return sum;
     }
 
-    private static UUID slotUuid(UUID base, EquipmentSlot slot) {
-        return new UUID(base.getMostSignificantBits(), base.getLeastSignificantBits() + slot.ordinal() * 17L);
+    private static ResourceLocation slotModId(String prefix, EquipmentSlot slot) {
+        return ResourceLocation.fromNamespaceAndPath(SynotaCore.MOD_ID, prefix + "_" + slot.getName());
     }
 }

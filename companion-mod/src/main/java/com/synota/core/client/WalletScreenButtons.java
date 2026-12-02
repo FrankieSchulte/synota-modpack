@@ -15,10 +15,10 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.ScreenEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ScreenEvent;
 
 import java.lang.reflect.Method;
 import java.util.Locale;
@@ -29,7 +29,7 @@ import java.util.Locale;
  * 1. "Auto Pick-Up: ON/OFF" — toggles wallet NBT synota_auto_pickup (routes picked-up coins into wallet & condenses 100:1)
  * 2. "Break Down" — losslessly splits 1 coin into 100 (64 + 36) lower-tier coins (Click: lowest tier · Shift+Click: highest tier)
  */
-@Mod.EventBusSubscriber(modid = SynotaCore.MOD_ID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = SynotaCore.MOD_ID, value = Dist.CLIENT)
 public final class WalletScreenButtons {
     private static volatile boolean autoPickupState = true;
     private static FrontierWalletButton activeAutoPickupButton = null;

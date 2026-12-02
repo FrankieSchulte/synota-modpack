@@ -14,11 +14,11 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.level.ChunkEvent;
-import net.minecraftforge.event.level.LevelEvent;
-import net.minecraftforge.event.server.ServerStoppingEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.level.ChunkEvent;
+import net.neoforged.neoforge.event.level.LevelEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 import java.util.ArrayDeque;
 import java.util.HashMap;
@@ -83,15 +83,14 @@ public final class FloatingSnowCleanupHandler {
         if (!Level.OVERWORLD.equals(sl.dimension())) return;
         if (!(event.getChunk() instanceof LevelChunk lc)) return;
 
-        int minY = sl.getSeaLevel() - SEA_LEVEL_MARGIN;
+        int minY = sl.getChunkSource().getGenerator().getSeaLevel() - SEA_LEVEL_MARGIN;
         if (!hasSnowAtOrAbove(lc, minY)) return;
 
         enqueue(sl.dimension(), lc.getPos());
     }
 
     @SubscribeEvent
-    public void onServerTick(TickEvent.ServerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) return;
+    public void onServerTick(ServerTickEvent.Post event) {
         MinecraftServer server = event.getServer();
         if (server == null) return;
 
@@ -181,7 +180,7 @@ public final class FloatingSnowCleanupHandler {
     }
 
     private static void cleanFloatingSnow(ServerLevel sl, LevelChunk lc) {
-        int minY = sl.getSeaLevel() - SEA_LEVEL_MARGIN;
+        int minY = sl.getChunkSource().getGenerator().getSeaLevel() - SEA_LEVEL_MARGIN;
         LevelChunkSection[] sections = lc.getSections();
         int minSection = lc.getMinSection();
         ChunkPos chunkPos = lc.getPos();

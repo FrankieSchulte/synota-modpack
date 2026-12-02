@@ -5,17 +5,17 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 import java.lang.ref.WeakReference;
 import java.lang.reflect.Field;
@@ -56,8 +56,7 @@ public final class DistantHorizonsBiomeColorHandler {
     private Method dhTintSetStaticColor;
 
     @SubscribeEvent
-    public void onClientTick(TickEvent.ClientTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) return;
+    public void onClientTick(ClientTickEvent.Post event) {
         if (++tickCounter < CHECK_INTERVAL_TICKS) return;
         tickCounter = 0;
 
@@ -164,9 +163,9 @@ public final class DistantHorizonsBiomeColorHandler {
 
             List<Object> grassWrappers = new ArrayList<>();
             addBlockWrapper(grassWrappers, Blocks.GRASS_BLOCK.defaultBlockState(), levelWrapper);
-            Block bwgLushGrass = ForgeRegistries.BLOCKS.getValue(
+            Block bwgLushGrass = BuiltInRegistries.BLOCK.get(
                     ResourceLocation.fromNamespaceAndPath("biomeswevegone", "lush_grass_block"));
-            if (bwgLushGrass != null && bwgLushGrass != Blocks.AIR) {
+            if (bwgLushGrass != Blocks.AIR) {
                 addBlockWrapper(grassWrappers, bwgLushGrass.defaultBlockState(), levelWrapper);
             }
 

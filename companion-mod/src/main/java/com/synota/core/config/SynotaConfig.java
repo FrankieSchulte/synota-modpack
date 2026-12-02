@@ -1,22 +1,22 @@
 package com.synota.core.config;
 
-import net.minecraftforge.common.ForgeConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec;
 
 import java.util.List;
 
 public final class SynotaConfig {
-    public static final ForgeConfigSpec CLIENT_SPEC;
+    public static final ModConfigSpec CLIENT_SPEC;
     public static final Client CLIENT;
 
-    public static final ForgeConfigSpec SERVER_SPEC;
+    public static final ModConfigSpec SERVER_SPEC;
     public static final Server SERVER;
 
     static {
-        ForgeConfigSpec.Builder clientBuilder = new ForgeConfigSpec.Builder();
+        ModConfigSpec.Builder clientBuilder = new ModConfigSpec.Builder();
         CLIENT = new Client(clientBuilder);
         CLIENT_SPEC = clientBuilder.build();
 
-        ForgeConfigSpec.Builder serverBuilder = new ForgeConfigSpec.Builder();
+        ModConfigSpec.Builder serverBuilder = new ModConfigSpec.Builder();
         SERVER = new Server(serverBuilder);
         SERVER_SPEC = serverBuilder.build();
     }
@@ -37,30 +37,30 @@ public final class SynotaConfig {
     }
 
     public static final class Client {
-        public final ForgeConfigSpec.BooleanValue enableBiomeBanners;
-        public final ForgeConfigSpec.BooleanValue enableMilestoneFanfare;
-        public final ForgeConfigSpec.BooleanValue enableTierCrestHud;
-        public final ForgeConfigSpec.BooleanValue enableGuildSummaryDrawer;
-        public final ForgeConfigSpec.EnumValue<CoinHudMode> coinHudMode;
-        public final ForgeConfigSpec.BooleanValue enableToasts;
-        public final ForgeConfigSpec.BooleanValue enableLockedItemHud;
-        public final ForgeConfigSpec.BooleanValue suppressDuplicateLockChat;
-        public final ForgeConfigSpec.BooleanValue enableTitleWatermark;
-        public final ForgeConfigSpec.BooleanValue enableHudSounds;
-        public final ForgeConfigSpec.BooleanValue enableDangerBiomeSound;
-        public final ForgeConfigSpec.DoubleValue hudSoundVolume;
-        public final ForgeConfigSpec.DoubleValue biomeBannerDurationSeconds;
-        public final ForgeConfigSpec.IntValue biomeBannerYOffset;
-        public final ForgeConfigSpec.IntValue biomeReannounceCooldownSeconds;
-        public final ForgeConfigSpec.BooleanValue suppressMinorRiverBanners;
-        public final ForgeConfigSpec.EnumValue<CrestPosition> tierCrestPosition;
-        public final ForgeConfigSpec.IntValue tierCrestXOffset;
-        public final ForgeConfigSpec.IntValue tierCrestYOffset;
-        public final ForgeConfigSpec.IntValue maxVisibleToasts;
-        public final ForgeConfigSpec.BooleanValue autoOpenSkillDraftOnLevelUp;
-        public final ForgeConfigSpec.BooleanValue enableSkillHudOverlays;
+        public final ModConfigSpec.BooleanValue enableBiomeBanners;
+        public final ModConfigSpec.BooleanValue enableMilestoneFanfare;
+        public final ModConfigSpec.BooleanValue enableTierCrestHud;
+        public final ModConfigSpec.BooleanValue enableGuildSummaryDrawer;
+        public final ModConfigSpec.EnumValue<CoinHudMode> coinHudMode;
+        public final ModConfigSpec.BooleanValue enableToasts;
+        public final ModConfigSpec.BooleanValue enableLockedItemHud;
+        public final ModConfigSpec.BooleanValue suppressDuplicateLockChat;
+        public final ModConfigSpec.BooleanValue enableTitleWatermark;
+        public final ModConfigSpec.BooleanValue enableHudSounds;
+        public final ModConfigSpec.BooleanValue enableDangerBiomeSound;
+        public final ModConfigSpec.DoubleValue hudSoundVolume;
+        public final ModConfigSpec.DoubleValue biomeBannerDurationSeconds;
+        public final ModConfigSpec.IntValue biomeBannerYOffset;
+        public final ModConfigSpec.IntValue biomeReannounceCooldownSeconds;
+        public final ModConfigSpec.BooleanValue suppressMinorRiverBanners;
+        public final ModConfigSpec.EnumValue<CrestPosition> tierCrestPosition;
+        public final ModConfigSpec.IntValue tierCrestXOffset;
+        public final ModConfigSpec.IntValue tierCrestYOffset;
+        public final ModConfigSpec.IntValue maxVisibleToasts;
+        public final ModConfigSpec.BooleanValue autoOpenSkillDraftOnLevelUp;
+        public final ModConfigSpec.BooleanValue enableSkillHudOverlays;
 
-        Client(ForgeConfigSpec.Builder builder) {
+        Client(ModConfigSpec.Builder builder) {
             builder.push("hud");
             enableBiomeBanners = builder
                     .comment("Show animated Valheim-style Biome & Tier entry banners when entering new regions.")
@@ -133,34 +133,34 @@ public final class SynotaConfig {
     }
 
     public static final class Server {
-        public final ForgeConfigSpec.BooleanValue enableSelectiveDeathStakes;
-        public final ForgeConfigSpec.IntValue unbankedCoinLossPercent;
-        public final ForgeConfigSpec.IntValue guildRecoveryFeePercent;
-        public final ForgeConfigSpec.BooleanValue dropLostCoinsPhysically;
-        public final ForgeConfigSpec.BooleanValue glowScatteredCoins;
-        public final ForgeConfigSpec.BooleanValue riskWalletCoins;
-        public final ForgeConfigSpec.BooleanValue keepWalletsSoulbound;
-        public final ForgeConfigSpec.BooleanValue protectSoulboundItems;
-        public final ForgeConfigSpec.BooleanValue sendRespawnStakesReport;
+        public final ModConfigSpec.BooleanValue enableSelectiveDeathStakes;
+        public final ModConfigSpec.IntValue unbankedCoinLossPercent;
+        public final ModConfigSpec.IntValue guildRecoveryFeePercent;
+        public final ModConfigSpec.BooleanValue dropLostCoinsPhysically;
+        public final ModConfigSpec.BooleanValue glowScatteredCoins;
+        public final ModConfigSpec.BooleanValue riskWalletCoins;
+        public final ModConfigSpec.BooleanValue keepWalletsSoulbound;
+        public final ModConfigSpec.BooleanValue protectSoulboundItems;
+        public final ModConfigSpec.BooleanValue sendRespawnStakesReport;
 
-        public final ForgeConfigSpec.BooleanValue enableWalletAutoCondense;
+        public final ModConfigSpec.BooleanValue enableWalletAutoCondense;
 
-        public final ForgeConfigSpec.BooleanValue enableLockedOreBreakFeedback;
-        public final ForgeConfigSpec.IntValue lockedOreHintCooldownSeconds;
-        public final ForgeConfigSpec.BooleanValue enableStructureDiscoveryBanners;
+        public final ModConfigSpec.BooleanValue enableLockedOreBreakFeedback;
+        public final ModConfigSpec.IntValue lockedOreHintCooldownSeconds;
+        public final ModConfigSpec.BooleanValue enableStructureDiscoveryBanners;
 
-        public final ForgeConfigSpec.BooleanValue enableCoopDownedAlerts;
-        public final ForgeConfigSpec.IntValue coopDownedAlertRadius;
-        public final ForgeConfigSpec.BooleanValue enableCoopBossLootSharing;
-        public final ForgeConfigSpec.BooleanValue enableCoopBossScaling;
-        public final ForgeConfigSpec.DoubleValue coopBossHpPerExtraPlayer;
-        public final ForgeConfigSpec.DoubleValue coopBossDamagePerExtraPlayer;
-        public final ForgeConfigSpec.IntValue coopBossScalingRadius;
-        public final ForgeConfigSpec.IntValue coopBossMaxScaledPlayers;
+        public final ModConfigSpec.BooleanValue enableCoopDownedAlerts;
+        public final ModConfigSpec.IntValue coopDownedAlertRadius;
+        public final ModConfigSpec.BooleanValue enableCoopBossLootSharing;
+        public final ModConfigSpec.BooleanValue enableCoopBossScaling;
+        public final ModConfigSpec.DoubleValue coopBossHpPerExtraPlayer;
+        public final ModConfigSpec.DoubleValue coopBossDamagePerExtraPlayer;
+        public final ModConfigSpec.IntValue coopBossScalingRadius;
+        public final ModConfigSpec.IntValue coopBossMaxScaledPlayers;
 
-        public final ForgeConfigSpec.ConfigValue<List<? extends String>> customBiomeTierOverrides;
+        public final ModConfigSpec.ConfigValue<List<? extends String>> customBiomeTierOverrides;
 
-        Server(ForgeConfigSpec.Builder builder) {
+        Server(ModConfigSpec.Builder builder) {
             builder.push("death_stakes");
             enableSelectiveDeathStakes = builder
                     .comment("Enable Selective Death Stakes (unbanked coin risk + soulbound relic/wallet protection, compatible with PlayerRevive & Corpse).")
@@ -184,7 +184,7 @@ public final class SynotaConfig {
                     .comment("If true, Lightman's Currency wallet items remain soulbound across death (both carried in inventory and equipped in the wallet slot), while unbanked coins inside still respect death stakes.")
                     .define("keepWalletsSoulbound", true);
             protectSoulboundItems = builder
-                    .comment("If true, items in #synota:soulbound, with NBT tag 'synota_soulbound: 1b', or with a Soulbound enchantment stay in your inventory across death.")
+                    .comment("If true, items in #synota:soulbound, with custom_data 'synota_soulbound: 1b', or with a Soulbound enchantment stay in your inventory across death.")
                     .define("protectSoulboundItems", true);
             sendRespawnStakesReport = builder
                     .comment("Show an animated Frontier Death Stakes toast upon respawning summarizing coins scattered/tolled and soulbound items kept.")
@@ -240,8 +240,9 @@ public final class SynotaConfig {
             customBiomeTierOverrides = builder
                     .comment("Optional manual biome tier overrides formatted as 'namespace:biome_path=tier' or wildcard 'namespace:*=tier' (tier 0-5). Example: 'terralith:volcanic_crater=2'.")
                     .defineListAllowEmpty(
-                            List.of("customBiomeTierOverrides"),
-                            List.of(),
+                            "customBiomeTierOverrides",
+                            List::of,
+                            () -> "",
                             o -> o instanceof String s && s.contains("=")
                     );
             builder.pop();

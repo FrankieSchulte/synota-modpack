@@ -1,8 +1,11 @@
 package com.synota.core.combat;
 
-import com.google.common.collect.Multimap;
 import com.synota.core.skills.PerkSubcategory;
 import com.synota.core.skills.WeaponClassifier;
+import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -17,11 +20,12 @@ import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.TieredItem;
 import net.minecraft.world.item.TridentItem;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraft.world.item.enchantment.Enchantments;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
@@ -84,10 +88,7 @@ public final class WeaponDpsCalculator {
             return empty();
         }
         Item item = stack.getItem();
-        ResourceLocation rl = ForgeRegistries.ITEMS.getKey(item);
-        if (rl == null) {
-            return empty();
-        }
+        ResourceLocation rl = BuiltInRegistries.ITEM.getKey(item);
         String id = rl.toString();
         String ns = rl.getNamespace().toLowerCase(Locale.ROOT);
         String path = rl.getPath().toLowerCase(Locale.ROOT);
@@ -121,25 +122,29 @@ public final class WeaponDpsCalculator {
             }
         }
 
-        // 4. Inspect Live MAINHAND Attributes for Melee / Magic weapons
-        Multimap<Attribute, AttributeModifier> mods = stack.getAttributeModifiers(EquipmentSlot.MAINHAND);
+        // 4. Inspect Live MAINHAND Attributes for Melee / Magic weapons (1.21.1 DataComponent-aware!)
+        Map<Holder<Attribute>, List<AttributeModifier>> mods = new LinkedHashMap<>();
+        stack.forEachModifier(EquipmentSlot.MAINHAND, (attr, mod) ->
+                mods.computeIfAbsent(attr, k -> new ArrayList<>()).add(mod));
+
         double meleeDmg = 0.0;
         double meleeSpd = 0.0;
         double armorPiercePct = 0.0;
-        boolean hasAttackDmgMod = mods.containsKey(Attributes.ATTACK_DAMAGE) && !mods.get(Attributes.ATTACK_DAMAGE).isEmpty();
+        List<AttributeModifier> attackDmgMods = mods.get(Attributes.ATTACK_DAMAGE);
+        boolean hasAttackDmgMod = attackDmgMods != null && !attackDmgMods.isEmpty();
 
         if (hasAttackDmgMod) {
-            meleeDmg = computeAttributeValue(1.0, mods.get(Attributes.ATTACK_DAMAGE));
+            meleeDmg = computeAttributeValue(1.0, attackDmgMods);
             meleeSpd = Math.max(0.25, computeAttributeValue(4.0, mods.get(Attributes.ATTACK_SPEED)));
 
-            // Factor live Sharpness / Fire Aspect enchants
-            int sharp = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.SHARPNESS, stack);
+            // Factor live Sharpness enchant
+            int sharp = getEnchantLevelById(stack, "minecraft:sharpness");
             if (sharp > 0) {
                 meleeDmg += 0.5 * sharp + 0.5;
             }
             // Read live Epic Fight armor_negation & Puffish armor_shred attributes if present
-            for (Map.Entry<Attribute, Collection<AttributeModifier>> entry : mods.asMap().entrySet()) {
-                ResourceLocation attrKey = ForgeRegistries.ATTRIBUTES.getKey(entry.getKey());
+            for (Map.Entry<Holder<Attribute>, List<AttributeModifier>> entry : mods.entrySet()) {
+                ResourceLocation attrKey = BuiltInRegistries.ATTRIBUTE.getKey(entry.getKey().value());
                 if (attrKey == null) continue;
                 String ak = attrKey.toString();
                 if ("epicfight:armor_negation".equals(ak)) {
@@ -166,7 +171,7 @@ public final class WeaponDpsCalculator {
                 armorPiercePct += ab.extraArmorPiercePct();
                 meleeAbilityNote = ab.note();
             }
-            int fireAspect = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.FIRE_ASPECT, stack);
+            int fireAspect = getEnchantLevelById(stack, "minecraft:fire_aspect");
             if (fireAspect > 0) {
                 meleeAbilityDps += 1.2 * fireAspect;
             }
@@ -186,28 +191,28 @@ public final class WeaponDpsCalculator {
             double reloadMult = 1.0;
             double extraDps = 0.0;
 
-            int power = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.POWER_ARROWS, stack);
+            int power = getEnchantLevelById(stack, "minecraft:power");
             if (power > 0) {
                 dmgMult *= (1.0 + 0.25 * (power + 1));
             }
-            int flame = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.FLAMING_ARROWS, stack);
+            int flame = getEnchantLevelById(stack, "minecraft:flame");
             if (flame > 0) {
                 extraDps += 1.2;
             }
-            int quickCharge = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.QUICK_CHARGE, stack);
+            int quickCharge = getEnchantLevelById(stack, "minecraft:quick_charge");
             if (quickCharge > 0) {
                 fireMult *= 1.0 / Math.max(0.35, 1.0 - 0.20 * quickCharge);
             }
-            int multishot = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.MULTISHOT, stack);
+            int multishot = getEnchantLevelById(stack, "minecraft:multishot");
             if (multishot > 0) {
-                dmgMult *= 1.35; // Effective multi-target / close spread boost
+                dmgMult *= 1.35;
             }
-            int piercing = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.PIERCING, stack);
+            int piercing = getEnchantLevelById(stack, "minecraft:piercing");
             if (piercing > 0) {
                 dmgMult *= (1.0 + 0.06 * piercing);
             }
 
-            // Terramity gun enchantments (dynamic lookup by ResourceLocation)
+            // Terramity gun enchantments
             int sharper = getEnchantLevelById(stack, "terramity:sharper_rounds");
             if (sharper > 0) {
                 dmgMult *= (1.0 + 0.12 * sharper);
@@ -224,8 +229,6 @@ public final class WeaponDpsCalculator {
 
         // Decide primary DamageTrack & PerkSubcategory
         if (rangedProfile != null && (isExplicitRanged || rangedSub != PerkSubcategory.RANGED_GENERAL)) {
-            // Dual-mode weapons (Trident, Spears, Ceraunus, Astrape) keep melee stats too,
-            // while pure bows/guns report RANGED as primary track
             boolean dualThrown = (item instanceof TridentItem || path.contains("spear") || path.contains("bardiche")
                     || path.contains("ceraunus") || path.contains("astrape")) && isCombatMelee;
             if (dualThrown) {
@@ -269,25 +272,30 @@ public final class WeaponDpsCalculator {
         double multBase = 0.0;
         double multTotal = 1.0;
         for (AttributeModifier mod : modifiers) {
-            switch (mod.getOperation()) {
-                case ADDITION -> sumAdd += mod.getAmount();
-                case MULTIPLY_BASE -> multBase += mod.getAmount();
-                case MULTIPLY_TOTAL -> multTotal *= (1.0 + mod.getAmount());
+            switch (mod.operation()) {
+                case ADD_VALUE -> sumAdd += mod.amount();
+                case ADD_MULTIPLIED_BASE -> multBase += mod.amount();
+                case ADD_MULTIPLIED_TOTAL -> multTotal *= (1.0 + mod.amount());
             }
         }
         return sumAdd * (1.0 + multBase) * multTotal;
     }
 
     private static int getEnchantLevelById(ItemStack stack, String rlStr) {
-        ResourceLocation rl = ResourceLocation.tryParse(rlStr);
-        if (rl == null) return 0;
-        Enchantment ench = ForgeRegistries.ENCHANTMENTS.getValue(rl);
-        return ench == null ? 0 : EnchantmentHelper.getItemEnchantmentLevel(ench, stack);
+        ItemEnchantments enchants = stack.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
+        if (enchants.isEmpty()) return 0;
+        for (Object2IntMap.Entry<Holder<Enchantment>> entry : enchants.entrySet()) {
+            boolean matches = entry.getKey().unwrapKey()
+                    .map(k -> k.location().toString().equals(rlStr))
+                    .orElse(false);
+            if (matches) {
+                return entry.getIntValue();
+            }
+        }
+        return 0;
     }
 
     private static boolean isPureUtilityTool(Item item, String path) {
-        // Keep Swords, Axes, Paxels, Scythes, Hammers, Knives, Claws, Spears, Gavels, Tridents, Modded Weapons;
-        // skip plain mining/digging tools (pickaxe, shovel, hoe, shears, wrench, brush)
         if (item instanceof SwordItem) return false;
         if (path.contains("paxel") || path.contains("waraxe") || path.contains("greataxe")
                 || path.contains("battleaxe") || path.contains("hammer") || path.contains("scythe")
@@ -298,7 +306,6 @@ public final class WeaponDpsCalculator {
                 || path.contains("katana") || path.contains("tachi") || path.contains("rapier")
                 || path.contains("gauntlet") || path.contains("mace") || path.contains("maul")
                 || path.contains("cleaver") || path.contains("axe")) {
-            // Exclude non-combat utility items containing "pickaxe"
             if (path.contains("pickaxe") || path.contains("mattock")) return true;
             return false;
         }
@@ -313,8 +320,8 @@ public final class WeaponDpsCalculator {
     }
 
     private static boolean isPureMagicImplement(String ns, String path, boolean hasAttackDmgMod, double meleeDmg) {
-        if (ns.equals("wom") && path.contains("staff")) return false; // WoM staves are melee polearms!
-        if (ns.equals("mowziesmobs") && path.contains("sculptor_staff")) return false; // Melee polearm
+        if (ns.equals("wom") && path.contains("staff")) return false;
+        if (ns.equals("mowziesmobs") && path.contains("sculptor_staff")) return false;
         if (path.contains("spell_book") || path.contains("spellbook") || path.contains("grimoire")
                 || path.contains("wand") || path.contains("scepter") || path.contains("sceptre")
                 || path.contains("artificer_cane") || path.contains("ice_crystal")
@@ -328,15 +335,15 @@ public final class WeaponDpsCalculator {
         return false;
     }
 
-    private static boolean isHybridSpellblade(String ns, String path, Multimap<Attribute, AttributeModifier> mods) {
+    private static boolean isHybridSpellblade(String ns, String path, Map<Holder<Attribute>, List<AttributeModifier>> mods) {
         if (ns.equals("ars_nouveau") && path.contains("enchanters_sword")) return true;
         if (ns.equals("irons_spellbooks") && (path.contains("sword") || path.contains("blade")
                 || path.contains("rapier") || path.contains("flamberge") || path.contains("scythe")
                 || path.contains("spellbreaker"))) {
             return true;
         }
-        for (Attribute attr : mods.keySet()) {
-            ResourceLocation k = ForgeRegistries.ATTRIBUTES.getKey(attr);
+        for (Holder<Attribute> attr : mods.keySet()) {
+            ResourceLocation k = BuiltInRegistries.ATTRIBUTE.getKey(attr.value());
             if (k != null && (k.getNamespace().equals("irons_spellbooks") || k.getPath().contains("spell_power"))) {
                 return true;
             }

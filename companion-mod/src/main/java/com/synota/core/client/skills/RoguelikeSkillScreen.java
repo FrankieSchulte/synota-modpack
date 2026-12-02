@@ -18,6 +18,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
@@ -27,7 +28,6 @@ import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -90,12 +90,17 @@ public final class RoguelikeSkillScreen extends Screen {
     }
 
     @Override
-    public boolean mouseScrolled(double mouseX, double mouseY, double delta) {
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
         if (!draftMode && maxScroll > 0) {
-            scrollOffset = Math.max(0, Math.min(maxScroll, scrollOffset - (int) Math.round(delta * 22.0)));
+            scrollOffset = Math.max(0, Math.min(maxScroll, scrollOffset - (int) Math.round(scrollY * 22.0)));
             return true;
         }
-        return super.mouseScrolled(mouseX, mouseY, delta);
+        return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
+    }
+
+    @Override
+    public void renderBackground(GuiGraphics gg, int mouseX, int mouseY, float partialTick) {
+        // Custom obsidian gradient backdrop is rendered inside render() without double-blurring.
     }
 
     @Override
@@ -852,8 +857,8 @@ public final class RoguelikeSkillScreen extends Screen {
     private ItemStack resolveIcon(String itemId) {
         return iconCache.computeIfAbsent(itemId, id -> {
             ResourceLocation rl = ResourceLocation.tryParse(id);
-            Item item = rl != null ? ForgeRegistries.ITEMS.getValue(rl) : null;
-            return item != null && item != Items.AIR ? new ItemStack(item) : new ItemStack(Items.NETHER_STAR);
+            Item item = rl != null ? BuiltInRegistries.ITEM.get(rl) : Items.AIR;
+            return item != Items.AIR ? new ItemStack(item) : new ItemStack(Items.NETHER_STAR);
         });
     }
 }

@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "minecraft:trial_chambers", "required": false },
+    { "id": "minecraft:ancient_city", "required": false },
+    { "id": "aether:bronze_dungeon", "required": false },
+    { "id": "aether:silver_dungeon", "required": false },
+    { "id": "aether:gold_dungeon", "required": false },
+    { "id": "deep_aether:brass_dungeon", "required": false },
+    { "id": "nova_structures:illager_manor", "required": false },
+    { "id": "nova_structures:stray_fort", "required": false },
+    { "id": "nova_structures:donjon", "required": false },
+    { "id": "nova_structures:conduit_ruin", "required": false },
+    { "id": "bosses_of_mass_destruction:lich_tower", "required": false },
+    { "id": "terramity:infested_laboratory", "required": false },
+    { "id": "terramity:overgrown_facility", "required": false },
+    { "id": "terramity:mausoleum", "required": false }
+  ]
+}
