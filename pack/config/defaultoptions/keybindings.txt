@@ -1,4 +1,4 @@
-# ScrubNub Synota's Suite — Curated Zero-Conflict Default Keybindings
+# ScrubNub Synota's Suite — Curated Zero-Conflict Default Keybindings (NeoForge 1.21.1)
 # Applied automatically to fresh CurseForge profiles via Default Options,
 # and syncable into existing local instances via `./scripts/sync.sh --apply-keybinds`.
 
@@ -9,13 +9,16 @@ key_key.socialInteractions:key.keyboard.unknown
 key_key.ftbquests.quests:key.keyboard.n
 key_key.dungeonconfig.open:key.keyboard.unknown
 
-# Epic Fight (Souls-Like Melee)
+# Epic Fight 21.17 (Souls-Like Melee)
 key_key.epicfight.switch_mode:key.keyboard.unknown
 key_key.epicfight.dodge:key.keyboard.left.alt
 key_key.epicfight.lock_on:key.keyboard.g
 key_key.epicfight.skill_gui:key.keyboard.j
+key_key.epicfight.mover_skill:key.keyboard.unknown
+key_key.epicfight.emote:key.keyboard.unknown
+key_key.epicfight.config:key.keyboard.unknown
 
-# Visual UI, Audio & Camera (Oculus, ATMOSPHERICS, Cinematic Zoom, Presence Footsteps, AFK Cinema)
+# Visual UI, Audio & Camera (Iris/Oculus, ATMOSPHERICS, Cinematic Zoom, Presence Footsteps, AFK Cinema)
 key_iris.keybind.toggleShaders:key.keyboard.f8
 key_iris.keybind.reload:key.keyboard.f9:CONTROL
 key_iris.keybind.shaderPackSelection:key.keyboard.f10
@@ -48,21 +51,23 @@ key_key.ftbchunks.toggle_minimap:key.keyboard.unknown
 key_key.ftbchunks.minimap.zoomIn:key.keyboard.unknown
 key_key.ftbchunks.minimap.zoomOut:key.keyboard.unknown
 
-# Iron's Spells 'n Spellbooks (Spell Bar Modifier unbound to free Right Alt for Retro64 Action Key)
+# Iron's Spells 'n Spellbooks (Right Alt restored cleanly after Retro64 removal)
 key_key.irons_spellbooks.spellbook_cast:key.keyboard.v
 key_key.irons_spellbooks.spell_wheel:key.keyboard.x
-key_key.irons_spellbooks.spell_bar_modifier:key.keyboard.unknown
+key_key.irons_spellbooks.spell_bar_modifier:key.keyboard.right.alt
 
-# Ars Nouveau
+# Ars Nouveau & Ars Elemental
 key_key.ars_nouveau.open_book:key.keyboard.c
 key_key.ars_nouveau.selection_hud:key.keyboard.h
 key_key.ars_nouveau.previous_slot:key.keyboard.comma
 key_key.ars_nouveau.next_slot:key.keyboard.period
 key_key.ars_nouveau.head_curio_hotkey:key.keyboard.y
+key_key.ars_elemental.open_pouch:key.keyboard.unknown
 
 # Curios, Relics & Sophisticated Backpacks / Storage (Owns '[' & ']' GUI transfers cleanly)
 key_key.curios.open.desc:key.keyboard.i
-key_key.relics.ability_list:key.keyboard.grave.accent
+key_key.relics.active_abilities_list:key.keyboard.grave.accent
+key_key.relics.research_relic:key.keyboard.unknown
 key_key.sophisticatedbackpacks.open_backpack:key.keyboard.b
 key_key.sophisticatedbackpacks.inventory_interaction:key.keyboard.unknown
 key_key.sophisticatedbackpacks.tool_swap:key.keyboard.unknown
@@ -74,50 +79,68 @@ key_key.sophisticatedbackpacks.toggle_upgrade_5:key.keyboard.unknown
 key_key.sophisticatedcore.transfer_to_storage:key.keyboard.left.bracket
 key_key.sophisticatedcore.transfer_to_inventory:key.keyboard.right.bracket
 
-# Economy (Lightman's Currency)
+# Economy (Lightman's Currency) & Corpse
 key_key.lightmanscurrency.open_wallet:key.keyboard.apostrophe
 key_key.lightmanscurrency.portable_atm:key.keyboard.semicolon
 key_key.lightmanscurrency.portable_terminal:key.keyboard.backslash
-
-# Tinkers' Construct, CoFH Core & Corpse
-key_key.tconstruct.helmet_interact:key.keyboard.z
-key_key.tconstruct.leggings_interact:key.keyboard.unknown
-key_key.cofh.mode_change_increment:key.keyboard.home
-key_key.cofh.mode_change_decrement:key.keyboard.end
 key_key.corpse.death_history:key.keyboard.f7
 
-# Phase 3 — The Aether (Accessories unified into Curios 'I')
-key_key.aether.open_accessories.desc:key.keyboard.unknown
+# The Aether 1.5.10 (Accessories) & Deep Aether
+key_key.aether.open_accessories.desc:key.keyboard.down
 key_key.aether.gravitite_jump_ability.desc:key.keyboard.equal
 key_key.aether.invisibility_toggle.desc:key.keyboard.keypad.0
+key_key.deep_aether.stratus_dash_ability.desc:key.keyboard.unknown
+key_key.deep_aether.slider_eye_ability:key.keyboard.unknown
+key_key.deep_aether.toggle_skyjade_transparency:key.keyboard.unknown
 
-# Phase 3 — L_Ender's Cataclysm (Weapon & Boss Armor Abilities; moved Ability from 'U' to '0' to free JEI Show Uses)
+# L_Ender's Cataclysm (Weapon & Boss Armor Abilities; '0' keeps 'U' free for JEI Show Uses)
 key_key.cataclysm.ability:key.keyboard.0
 key_key.cataclysm.helmet_ability:key.keyboard.keypad.6
 key_key.cataclysm.chestplate_ability:key.keyboard.keypad.7
 key_key.cataclysm.boots_ability:key.keyboard.minus
 
-# Phase 3 — Enigmatic Legacy (Freed from K/X/I conflicts)
+# Enigmatic Legacy+ 1.21.1 (Freed from K/X/I conflicts)
 key_key.spellstoneAbility:key.keyboard.o
 key_key.enderRing:key.keyboard.unknown
-key_key.xpScroll:key.keyboard.unknown
+key_key.scrollAbility:key.keyboard.unknown
 
-# Phase 3 — Botania & Ender IO (Freed Page Up & Page Down cleanly for JEI Recipe Pages)
-key_key.botania_corporea_request:key.keyboard.unknown
-key_keybinding.enderio.probe_mode:key.keyboard.unknown
+# NeoForge 1.21.1 Flagships — Oritech, Just Dire Things, Modern Industrialization, EvilCraft, Silent Gear & SoL: Onion
+key_key.oritech.augment_screen:key.keyboard.z
+key_justdirethings.key.toggle_tool:key.keyboard.home
+key_justdirethings.key.toolUI:key.keyboard.end
+key_key.modern_industrialization.toggle_3x3:key.keyboard.keypad.1
+key_key.modern_industrialization.toggle_flight:key.keyboard.keypad.2
+key_key.evilcraft.exaltedCrafting:key.keyboard.keypad.3
+key_key.evilcraft.fart:key.keyboard.unknown
+key_key.silentgear.openItem:key.keyboard.keypad.4
+key_key.silentgear.cycle.back:key.keyboard.unknown
+key_key.silentgear.cycle.next:key.keyboard.unknown
+key_key.silentgear.cycleMaterialInfo:key.keyboard.unknown
+key_key.silentgear.displayItemConstruction:key.keyboard.unknown
+key_key.silentgear.displayItemProperties:key.keyboard.unknown
+key_key.silentgear.displayTraitDescriptions:key.keyboard.unknown
+key_key.solonion.open_food_book:key.keyboard.keypad.5
+key_key.guideme.guide:key.keyboard.unknown
+key_key.configured.open_mod_list:key.keyboard.unknown
 
-# Phase 3 — Refined Storage & Addons (Unbound Tab so Vanilla List Players never conflicts)
-key_key.refinedstorage.focusSearchBar:key.keyboard.unknown
-key_key.refinedstorage.clearGridCraftingMatrix:key.keyboard.delete
-key_key.refinedstorageaddons.openWirelessCraftingGrid:key.keyboard.f12
-key_key.refinedstorage.openWirelessGrid:key.keyboard.unknown
-key_key.refinedstorage.openWirelessFluidGrid:key.keyboard.unknown
-key_key.refinedstorage.openWirelessCraftingMonitor:key.keyboard.unknown
-key_key.refinedstorage.openPortableGrid:key.keyboard.unknown
+# Ender IO 8 (Freed from JEI / movement conflicts)
+key_key.enderio.toggle_magnet:key.keyboard.unknown
+key_key.enderio.travel_staff:key.keyboard.unknown
 
-# Phase 3 — Industrial Foregoing & Occultism (Freed from B/N conflicts; Familiars cleanly unbound)
+# Refined Storage 2 & Quartz Arsenal (1.21.1 snake_case keys; Tab freed for Vanilla List Players)
+key_key.refinedstorage.focus_search_bar:key.keyboard.unknown
+key_key.refinedstorage.clear_crafting_grid_matrix_to_network:key.keyboard.delete
+key_key.refinedstorage.clear_crafting_grid_matrix_to_inventory:key.keyboard.unknown
+key_key.refinedstorage_quartz_arsenal.open_wireless_crafting_grid:key.keyboard.f12
+key_key.refinedstorage.open_wireless_grid:key.keyboard.unknown
+key_key.refinedstorage.open_portable_grid:key.keyboard.unknown
+key_key.refinedstorage.open_wireless_autocrafting_monitor:key.keyboard.unknown
+
+# Industrial Foregoing, Hostile Neural Networks & Occultism
 key_key.industrialforegoing.backpack.desc:key.keyboard.unknown
+key_key.hostilenetworks.open_deep_learner:key.keyboard.unknown
 key_key.occultism.backpack:key.keyboard.unknown
+key_key.occultism.ender_bag:key.keyboard.unknown
 key_key.occultism.storage_remote:key.keyboard.insert
 key_key.occultism.familiar.bat_familiar:key.keyboard.unknown
 key_key.occultism.familiar.beaver_familiar:key.keyboard.unknown
@@ -137,15 +160,7 @@ key_key.occultism.familiar.mummy_familiar:key.keyboard.unknown
 key_key.occultism.familiar.otherworld_bird:key.keyboard.unknown
 key_key.occultism.familiar.shub_niggurath_familiar:key.keyboard.unknown
 
-# Wave 2 — Terramity & Skarrier Mobs (Active abilities freed from K/C/V/H/X/Y conflicts)
-# Note: Terramity's fire_gun, sword_swing_keybind & double_jump intentionally remain on mouse/Space hooks.
-key_key.terramity.slam:key.keyboard.keypad.1
-key_key.terramity.dash_ability:key.keyboard.keypad.2
-key_key.terramity.active_ability:key.keyboard.keypad.3
-key_key.terramity.armor_set_bonus_ability:key.keyboard.keypad.4
-key_key.skarrier_mobs.semi_living_boots_dash_keybind:key.keyboard.keypad.5
-
-# Phase 4 — Mekanism (Freed from N/V/G/J/B/H/LCtrl/\ conflicts; details stays GUI-only LShift)
+# Mekanism 10.7 (Freed from N/V/G/J/B/H/LCtrl/\ conflicts; details stays GUI-only LShift)
 key_key.mekanism.module_tweaker:key.keyboard.f6
 key_key.mekanism.mode:key.keyboard.keypad.8
 key_key.mekanism.key_hud:key.keyboard.keypad.9
@@ -156,48 +171,32 @@ key_key.mekanism.legs_mode:key.keyboard.unknown
 key_key.mekanism.feet_mode:key.keyboard.unknown
 key_key.mekanism.description:key.keyboard.unknown
 
-# Content Expansion — Blood Magic, Ars Elemental, Hexerei, Deep Aether, Aether Redux, Supplementaries
-# (All freed from J/V/Y/H/R/LAlt/B/LCtrl/U/Z conflicts; rebind any active ability cleanly in Controls)
-key_bloodmagic.keybind.open_holding:key.keyboard.unknown
-key_bloodmagic.keybind.cycle_holding_pos:key.keyboard.unknown
-key_bloodmagic.keybind.cycle_holding_neg:key.keyboard.unknown
+# Hexerei & Supplementaries
 key_supplementaries.keybind.quiver:key.keyboard.unknown
-key_key.ars_elemental.open_pouch:key.keyboard.unknown
-key_key.aether_redux.shoot_fireball.desc:key.keyboard.unknown
-key_key.deep_aether.stratus_dash_ability.desc:key.keyboard.unknown
-key_key.deep_aether.slider_eye_ability:key.keyboard.unknown
-key_key.hexerei.broomDescend:key.keyboard.unknown
+key_key.hexerei.broomDown:key.keyboard.unknown
+key_key.hexerei.broomUp:key.keyboard.unknown
+key_key.hexerei.broomDismount:key.keyboard.unknown
 key_key.hexerei.book_hovering_recipe:key.keyboard.unknown
 key_key.hexerei.book_hovering_uses:key.keyboard.unknown
 key_key.hexerei.glasses_zoom:key.keyboard.unknown
 
-# QoL & Leisure — Client Sort & Real Bicycles
-# Note: Real Bicycles' brake, bell & jump use a riding-only IKeyConflictContext on mouse/Space; lights freed from 'H' (Ars Nouveau).
+# QoL — Client Sort
 key_key.clientsort.op.sort:key.mouse.middle
 key_key.clientsort.edit:key.keyboard.unknown
 key_key.clientsort.cancelAuto:key.keyboard.unknown
 key_key.clientsort.op.stackFill:key.keyboard.unknown
 key_key.clientsort.op.matchTransfer:key.keyboard.unknown
 key_key.clientsort.op.transfer:key.keyboard.unknown
-key_key.bicycle.lights:key.keyboard.unknown
 
-# Wave 9 & Retro64 — Bosses' Rise, Eternal Starlight, Retro64, Jade & Placebo Cosmetics
-# Unbind Bosses' Rise duplicate Dodge Roll (Epic Fight Left Alt owns dodging; Tinkers Helmet owns Z)
+# Bosses' Rise, Eternal Starlight, Jade & Placebo Cosmetics
 key_key.block_factorys_bosses.dodge_roll:key.keyboard.unknown
-# Eternal Starlight Switch Crest freed from 'H' (Ars Nouveau Selection HUD owns 'H')
 key_key.eternal_starlight.switch_crest:key.keyboard.up
-# Retro64 freed from 'M' (Diorama Map), 'Z' (Tinkers Helmet), and 'Left Alt' (Epic Fight Dodge)
-key_key.retro64.mToggle:key.keyboard.down
-key_key.retro64.mMenu:key.keyboard.f9
-key_key.retro64.actKey:key.keyboard.right.alt
-# Unbind Jade debug hotkeys (Keypad 0..5 freed cleanly for Aether Invisibility, Terramity Slam/Dash/Active/Armor & Living Boots Dash)
 key_key.jade.config:key.keyboard.unknown
 key_key.jade.show_overlay:key.keyboard.unknown
 key_key.jade.toggle_liquid:key.keyboard.unknown
 key_key.jade.show_recipes:key.keyboard.unknown
 key_key.jade.show_uses:key.keyboard.unknown
 key_key.jade.narrate:key.keyboard.unknown
-# Unbind Placebo supporter cosmetic toggles (Keypad 8..9 freed cleanly for Mekanism Mode & HUD)
 key_placebo.toggleWings:key.keyboard.unknown
 key_placebo.toggleTrails:key.keyboard.unknown
 

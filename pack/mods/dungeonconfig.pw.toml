@@ -1,13 +1,13 @@
 name = "Dungeon Config"
-filename = "DungeonConfig-1.20.1-forge-1.26.11.1.jar"
+filename = "DungeonConfig-1.21.1-neoforge-1.26.11.2.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "6125cbbdf52e2df149d77645ce19cc5850799c6c"
+hash = "b3b022a604ef2498d02180bebce08f67969366f6"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 9415970
+file-id = 9848935
 project-id = 1745540

@@ -1,13 +1,13 @@
 name = "ShatterLib | OctoLib"
-filename = "OctoLib-FORGE-0.5.0.2-1.20.1.jar"
+filename = "OctoLib-NEOFORGE-0.6.3.3-1.21.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "e963794076d2799db02eb91c4d61278ae8d4f179"
+hash = "13f9804713b57daf4b1f3a519dabd3225c51ef67"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 9588804
+file-id = 9809320
 project-id = 916747

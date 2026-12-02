@@ -1,0 +1,8 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#synota:geophilic_windswept_rocks",
+  "features": [
+    "synota:geophilic_compat/windswept/rocks"
+  ],
+  "step": "local_modifications"
+}

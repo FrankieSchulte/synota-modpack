@@ -1,0 +1,8 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#synota:geophilic_plains_rocks",
+  "features": [
+    "synota:geophilic_compat/plains/rocks"
+  ],
+  "step": "local_modifications"
+}

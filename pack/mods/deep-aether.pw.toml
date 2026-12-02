@@ -1,13 +1,13 @@
 name = "Deep Aether"
-filename = "deep_aether-1.20.1-1.1.7.jar"
+filename = "deep_aether-1.21.1-1.1.5.1.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "3f0240c6ae68eb55a16173d22c06689e78442f06"
+hash = "2cffdb08d7cb068186cf0fe766fd937425889af1"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 6839617
+file-id = 7843283
 project-id = 852465

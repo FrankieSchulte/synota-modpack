@@ -1,13 +1,13 @@
 name = "ExpandAbility"
-filename = "expandability-9.0.4.jar"
+filename = "expandability-12.0.0.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "2ea3c2ec654e11a5548f33d0d733aa6ecd9a0d6d"
+hash = "70cf454b1217a350f1789fabb39b6622aac8be12"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 5301414
+file-id = 5428824
 project-id = 465066

@@ -1,13 +1,13 @@
 name = "RSInfinityBooster"
-filename = "rsinfinitybooster-forge-2.0.0+mc1.20.1.jar"
+filename = "rsinfinitybooster-neoforge-2.0.0+mc1.21.1.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "332302d3f107b28392d39f0452cb3d85cb2586f7"
+hash = "823c3a0d7082a0a812b653bc62b6f82d47f54212"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 9295459
+file-id = 9295492
 project-id = 446870

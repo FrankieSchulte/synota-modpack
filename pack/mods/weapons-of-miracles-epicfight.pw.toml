@@ -1,13 +1,13 @@
 name = "Weapons of Miracles - epic fight"
-filename = "WeaponsOfMiracles-2.0.171-mc1.20.1-forge.jar"
+filename = "WeaponsOfMiracles-2.0.178.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "25eaf24b3062a4491565936a5588cb22223a9ffe"
+hash = "b507eb376778cfd1cbecec2841c38891b26a7349"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 8632596
+file-id = 8829395
 project-id = 918614

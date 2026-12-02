@@ -51,10 +51,9 @@ EntityEvents.spawned('minecraft:creeper', function (event) {
   }
 })
 
-EntityEvents.hurt(function (event) {
+EntityEvents.afterHurt('minecraft:creeper', function (event) {
   var entity = event.entity
   if (!entity || !entity.level || entity.level.isClientSide()) return
-  if (String(entity.type) != 'minecraft:creeper') return
   if (!synotaIsHectorCreeper(entity)) return
   synotaPlayHectorSound(entity.server, entity.level, entity, 'synota:entity.hector_creeper.hurt', '1.15')
 })

@@ -6,7 +6,7 @@
     "targets": [
       {
         "state": {
-          "Name": "thermal:silver_ore"
+          "Name": "occultism:silver_ore"
         },
         "target": {
           "predicate_type": "minecraft:tag_match",
@@ -15,7 +15,7 @@
       },
       {
         "state": {
-          "Name": "thermal:deepslate_silver_ore"
+          "Name": "occultism:silver_ore_deepslate"
         },
         "target": {
           "predicate_type": "minecraft:tag_match",

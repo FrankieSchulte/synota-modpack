@@ -1,0 +1,22 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": {
+    "type": "neoforge:and",
+    "values": [
+      "#minecraft:is_overworld",
+      {
+        "type": "neoforge:or",
+        "values": [
+          "#synota:biome_tier_2",
+          "#synota:biome_tier_3"
+        ]
+      }
+    ]
+  },
+  "spawners": {
+    "type": "born_in_chaos_v1:pumpkin_bruiser",
+    "weight": 9,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

@@ -1,13 +1,13 @@
 name = "Relics"
-filename = "relics-1.20.1-0.8.0.13.jar"
+filename = "relics-1.21.1-0.12.13.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "940358d190780a9a59a69dd7e75a5e7cf07e4209"
+hash = "04a167c548332404bacf9355f197cb84a8107804"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 7708970
+file-id = 9929862
 project-id = 445274

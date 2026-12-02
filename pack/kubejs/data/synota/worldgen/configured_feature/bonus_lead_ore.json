@@ -6,7 +6,7 @@
     "targets": [
       {
         "state": {
-          "Name": "thermal:lead_ore"
+          "Name": "mekanism:lead_ore"
         },
         "target": {
           "predicate_type": "minecraft:tag_match",
@@ -15,7 +15,7 @@
       },
       {
         "state": {
-          "Name": "thermal:deepslate_lead_ore"
+          "Name": "mekanism:deepslate_lead_ore"
         },
         "target": {
           "predicate_type": "minecraft:tag_match",

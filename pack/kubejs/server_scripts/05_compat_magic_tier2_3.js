@@ -1,86 +1,49 @@
-// priority: 660
-// Phase 3 Magic T2-T3, Botania Pre-Nether Bridges, Dimensional Food & Magitech Synergy
-// Covers: Aether Delight, My Nether's Delight, Botania, Occultism, Malum, Forbidden & Arcanus
-
-ServerEvents.tags('item', function (event) {
-  // Expand #synota:hearty_meals with curated Phase 3 Aether & Nether Delight meals
-  event.add('synota:hearty_meals', [
-    'aetherdelight:quail_stew',
-    'aetherdelight:goldenleaf_salad',
-    'aetherdelight:luxbuds_salad',
-    'aetherdelight:cooked_aerfillet',
-    'mynethersdelight:crimson_stroganoff',
-    'mynethersdelight:fried_hoglin_chop',
-    'mynethersdelight:chilidog',
-    'mynethersdelight:plate_of_cold_striderloaf',
-  ])
-})
+// ScrubNub Synota's Suite — Tier 2-4 Magic Branch Integration
+// NeoForge 1.21.1 / KubeJS 2101.7: Nature's Aura (T2-3) + EvilCraft (T3-4) + Hexerei + Occultism + Malum + F&A
+// Strict Rhino var-only discipline.
 
 ServerEvents.recipes(function (event) {
-  // 1. Botania Pre-Nether Tier 2 Bridges (Nether Portal stays sealed until Tier 3!)
-  //    Alternate Fire Rune via Aether Ambrosium + Bricks (keeps vanilla Nether recipe too)
-  event.custom({
-    type: 'botania:runic_altar',
-    ingredients: [
-      { tag: 'botania:mana_dusts' },
-      { tag: 'botania:manasteel_ingots' },
-      { item: 'minecraft:bricks' },
-      { item: 'minecraft:gunpowder' },
-      { item: 'aether:ambrosium_shard' },
-    ],
-    mana: 5200,
-    output: {
-      item: 'botania:rune_fire',
-      count: 2,
-    },
-  }).id('synota:compat/botania_rune_fire_pre_nether')
+    // Tier 2 Verdant Magic Bridge: Nature's Aura Infused Iron <-> Ars Nouveau & Hexerei
+    event.shaped('naturesaura:nature_altar', [
+        'SGS',
+        'SFS',
+        'III'
+    ], {
+        S: 'minecraft:stone_bricks',
+        G: 'naturesaura:gold_leaf',
+        F: 'ars_nouveau:source_gem',
+        I: '#c:ingots/gold'
+    }).id('synota:nature_altar_ars_alt');
 
-  //    Alternate Botania Spark via Aether Ambrosium instead of Blaze Powder
-  event.shaped('botania:spark', [
-    ' P ',
-    'ANA',
-    ' P ',
-  ], {
-    P: '#botania:petals',
-    A: 'aether:ambrosium_shard',
-    N: 'minecraft:gold_nugget',
-  }).id('synota:compat/botania_spark_pre_nether')
+    // Tier 2 -> Tier 3 Magic Bridge: Nature's Aura Sky Ingot + Hexerei Moon Dust -> Occultism Spirit Attuned Gem
+    event.shapeless('2x occultism:spirit_attuned_gem', [
+        '#c:gems/diamond',
+        'naturesaura:sky_ingot',
+        'hexerei:moon_dust'
+    ]).id('synota:sky_ingot_spirit_gem_bridge');
 
-  // 2. Occultism Silver fallback conversion -> canonical Thermal Silver (in case loot yields Occultism silver)
-  event.shapeless('thermal:silver_ingot', ['occultism:silver_ingot'])
-    .id('synota:compat/occultism_silver_ingot_to_thermal')
-  event.shapeless('thermal:silver_nugget', ['occultism:silver_nugget'])
-    .id('synota:compat/occultism_silver_nugget_to_thermal')
-  event.shapeless('thermal:raw_silver', ['occultism:raw_silver'])
-    .id('synota:compat/occultism_raw_silver_to_thermal')
+    // Tier 3 Sanguine Magic Bridge: EvilCraft Blood Infuser -> Malum & Forbidden and Arcanus synergy
+    event.shaped('evilcraft:blood_infusion_core', [
+        'BDB',
+        'DMD',
+        'BDB'
+    ], {
+        B: 'evilcraft:condensed_blood',
+        D: 'evilcraft:dark_power_gem',
+        M: 'forbidden_arcanus:mundabitur_dust'
+    }).id('synota:blood_infusion_core_fa_alt');
 
-  // 3. Forbidden & Arcanus Anti-Skip: Gate Orb of Temporary Flight behind Tier 3 Nether/Arcane components
-  event.remove({ output: 'forbidden_arcanus:orb_of_temporary_flight' })
-  event.shaped('forbidden_arcanus:orb_of_temporary_flight', [
-    'DAD',
-    'PBP',
-    'DGD',
-  ], {
-    D: 'forbidden_arcanus:deorum_ingot',
-    A: 'forbidden_arcanus:arcane_crystal',
-    P: 'minecraft:phantom_membrane',
-    B: 'minecraft:blaze_rod',
-    G: 'minecraft:ghast_tear',
-  }).id('synota:compat/fa_orb_of_temporary_flight_tier3')
+    // Tier 3 Malum <-> EvilCraft <-> Occultism cross-catalyst
+    event.shapeless('malum:hallowed_gold_ingot', [
+        '#c:ingots/gold',
+        'malum:refined_soulstone',
+        'evilcraft:dark_gem'
+    ]).id('synota:hallowed_gold_evilcraft_alt');
 
-  // 4. Optional Early Magitech Synergy Bridge (Tier 2 Tech + Magic hybrid efficiency!)
-  event.shapeless(Item.of('thermal:signalum_ingot', 2), [
-    'botania:manasteel_ingot',
-    '#forge:ingots/invar',
-    'ars_nouveau:source_gem',
-    'minecraft:redstone',
-  ]).id('synota:compat/magitech_early_signalum_bridge')
-
-  // 5. Mid-Game Magitech Synergy Bridge (Tier 3 Tech + Magic hybrid efficiency!)
-  event.shapeless(Item.of('enderio:vibrant_alloy_ingot', 2), [
-    'botania:mana_pearl',
-    'enderio:grains_of_infinity',
-    'ars_nouveau:source_gem',
-    'enderio:energetic_alloy_ingot',
-  ]).id('synota:compat/magitech_mid_vibrant_bridge')
-})
+    // Tier 4 Forbidden & Arcanus Obsidiansteel <-> Malum Soul Stained Steel bridge
+    event.shapeless('forbidden_arcanus:obsidiansteel_ingot', [
+        '#c:ingots/steel',
+        '#c:obsidian',
+        'forbidden_arcanus:arcane_crystal'
+    ]).id('synota:obsidiansteel_steel_alt');
+});

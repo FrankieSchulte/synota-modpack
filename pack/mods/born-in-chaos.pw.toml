@@ -1,13 +1,13 @@
 name = "Born in Chaos"
-filename = "born_in_chaos_[Forge]1.20.1_1.7.5.jar"
+filename = "born_in_chaos_[Neoforge]_1.21.1_1.7.6.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "4d616e1ccef4c55e14b04ca63228d826f4fdda5e"
+hash = "73704f38ac368c03716f9cc8f537470d3b352fa2"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 7917933
+file-id = 8268280
 project-id = 686437

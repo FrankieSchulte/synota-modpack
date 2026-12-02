@@ -1,13 +1,13 @@
 name = "My Nether's Delight"
-filename = "MyNethersDelight-1.20.1-1.10.4-backport.1.jar"
+filename = "MyNethersDelight-1.21.1-1.10.4.1.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "661313382f1764e14df775b0061050d946699de6"
+hash = "9c54439d65e77c7b4b711831138f81f3a849ff35"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 8636385
+file-id = 8854319
 project-id = 1003673

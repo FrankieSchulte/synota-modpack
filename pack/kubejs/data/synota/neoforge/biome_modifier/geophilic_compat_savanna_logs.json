@@ -1,0 +1,8 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#synota:geophilic_savannas",
+  "features": [
+    "synota:geophilic_compat/savanna/logs"
+  ],
+  "step": "vegetal_decoration"
+}

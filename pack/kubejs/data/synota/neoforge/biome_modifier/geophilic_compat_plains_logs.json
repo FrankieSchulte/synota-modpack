@@ -1,0 +1,8 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#synota:geophilic_treed_plains",
+  "features": [
+    "synota:geophilic_compat/plains/logs"
+  ],
+  "step": "vegetal_decoration"
+}
