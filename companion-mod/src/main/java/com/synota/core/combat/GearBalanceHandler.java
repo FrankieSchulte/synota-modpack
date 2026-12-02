@@ -37,7 +37,7 @@ public final class GearBalanceHandler {
     private static final UUID ARMOR_KBR_UUID = UUID.fromString("e31a9b01-7c2d-4e5a-9b01-51a07a000005");
     private static final UUID BOSS_HP_UUID   = UUID.fromString("e31a9b01-7c2d-4e5a-9b01-51a07a000006");
 
-    private static final String NBT_BOSS_HP_TUNED = "synota_boss_hp_tuned_v1";
+    private static final String NBT_BOSS_HP_TUNED = "synota_boss_hp_tuned_v2";
 
     @SubscribeEvent(priority = EventPriority.LOW)
     public void onItemAttributeModifiers(ItemAttributeModifierEvent event) {
@@ -142,17 +142,28 @@ public final class GearBalanceHandler {
         pd.putBoolean(NBT_BOSS_HP_TUNED, true);
 
         AttributeInstance maxHp = mob.getAttribute(Attributes.MAX_HEALTH);
-        if (maxHp == null || maxHp.getModifier(BOSS_HP_UUID) != null) return;
+        if (maxHp == null) return;
+
+        float prevMax = mob.getMaxHealth();
+        boolean wasFull = mob.getHealth() >= prevMax - 1.0f;
+        float healthRatio = prevMax > 0.0f ? Math.min(1.0f, mob.getHealth() / prevMax) : 1.0f;
+
+        if (maxHp.getModifier(BOSS_HP_UUID) != null) {
+            maxHp.removeModifier(BOSS_HP_UUID);
+        }
 
         double base = maxHp.getBaseValue();
         double delta = targetHp - base;
         if (Math.abs(delta) > 1.0) {
-            boolean wasFull = mob.getHealth() >= mob.getMaxHealth() - 1.0f;
             maxHp.addPermanentModifier(new AttributeModifier(
                     BOSS_HP_UUID, "synota_boss_hp_balance", delta, AttributeModifier.Operation.ADDITION));
-            if (wasFull || mob.getHealth() > mob.getMaxHealth()) {
-                mob.setHealth(mob.getMaxHealth());
-            }
+        }
+
+        float newMax = mob.getMaxHealth();
+        if (wasFull || mob.getHealth() > newMax) {
+            mob.setHealth(newMax);
+        } else if (Math.abs(newMax - prevMax) > 1.0f && mob.isAlive()) {
+            mob.setHealth(Math.max(1.0f, Math.min(newMax, healthRatio * newMax)));
         }
     }
 

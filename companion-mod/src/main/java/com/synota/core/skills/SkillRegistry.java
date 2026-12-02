@@ -480,8 +480,7 @@ public final class SkillRegistry {
         reg(SkillPerk.builder("magic_spell_weave", "Spell Weave", SkillCategory.MAGIC, PerkSubcategory.MAGIC_OFFENSE, SkillRarity.COMMON)
                 .icon("minecraft:blaze_rod").maxRank(6)
                 .attrMultBase("irons_spellbooks:spell_power", 0.015)
-                .attrMultBase("puffish_attributes:magic_damage", 0.015)
-                .attrAdd("ars_nouveau:ars_nouveau.perk.spell_damage", 0.35)
+                .attrAdd("ars_nouveau:ars_nouveau.perk.spell_damage", 0.20)
                 .desc(r -> "+" + String.format("%.1f", r * 1.5) + "% Spell Power & Magic Damage.")
                 .build());
         reg(SkillPerk.builder("magic_mending_grace", "Mending Grace", SkillCategory.MAGIC, PerkSubcategory.MAGIC_HEALING, SkillRarity.COMMON)
@@ -515,8 +514,7 @@ public final class SkillRegistry {
         reg(SkillPerk.builder("magic_archmage_focus", "Archmage Focus", SkillCategory.MAGIC, PerkSubcategory.MAGIC_OFFENSE, SkillRarity.UNCOMMON)
                 .icon("minecraft:enchanted_book").maxRank(5)
                 .attrMultBase("irons_spellbooks:spell_power", 0.025)
-                .attrMultBase("puffish_attributes:magic_damage", 0.025)
-                .attrAdd("ars_nouveau:ars_nouveau.perk.spell_damage", 0.65)
+                .attrAdd("ars_nouveau:ars_nouveau.perk.spell_damage", 0.35)
                 .desc(r -> "+" + String.format("%.1f", r * 2.5) + "% Spell Power & Magic Damage.")
                 .build());
         reg(SkillPerk.builder("magic_soothing_light", "Soothing Light", SkillCategory.MAGIC, PerkSubcategory.MAGIC_HEALING, SkillRarity.UNCOMMON)
@@ -615,7 +613,7 @@ public final class SkillRegistry {
                 .attrMultBase("irons_spellbooks:mana_regen", 0.14)
                 .attrMultBase("ars_nouveau:ars_nouveau.perk.mana_regen", 0.14)
                 .attrMultBase("irons_spellbooks:spell_power", 0.04)
-                .attrMultBase("puffish_attributes:magic_damage", 0.04)
+                .attrAdd("ars_nouveau:ars_nouveau.perk.spell_damage", 0.45)
                 .desc(r -> "+" + (r * 16) + "% Mana, +" + (r * 14) + "% Regen, +" + (r * 4) + "% Spell Pwr, +" + (r * 6) + "% Free Cast.")
                 .build());
     }

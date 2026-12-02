@@ -152,6 +152,11 @@ public final class SynotaConfig {
         public final ForgeConfigSpec.BooleanValue enableCoopDownedAlerts;
         public final ForgeConfigSpec.IntValue coopDownedAlertRadius;
         public final ForgeConfigSpec.BooleanValue enableCoopBossLootSharing;
+        public final ForgeConfigSpec.BooleanValue enableCoopBossScaling;
+        public final ForgeConfigSpec.DoubleValue coopBossHpPerExtraPlayer;
+        public final ForgeConfigSpec.DoubleValue coopBossDamagePerExtraPlayer;
+        public final ForgeConfigSpec.IntValue coopBossScalingRadius;
+        public final ForgeConfigSpec.IntValue coopBossMaxScaledPlayers;
 
         public final ForgeConfigSpec.ConfigValue<List<? extends String>> customBiomeTierOverrides;
 
@@ -214,6 +219,21 @@ public final class SynotaConfig {
             enableCoopBossLootSharing = builder
                     .comment("When multiple players fight a boss together, roll an independent personal boss loot share for each additional participating teammate.")
                     .define("enableCoopBossLootSharing", true);
+            enableCoopBossScaling = builder
+                    .comment("Enable light proximity-based co-op boss scaling when multiple alive survival players fight a boss together.")
+                    .define("enableCoopBossScaling", true);
+            coopBossHpPerExtraPlayer = builder
+                    .comment("Fractional bonus Max HP added to a boss for each additional nearby player beyond the first (0.35 = +35% HP per extra player).")
+                    .defineInRange("coopBossHpPerExtraPlayer", 0.35, 0.0, 2.0);
+            coopBossDamagePerExtraPlayer = builder
+                    .comment("Light fractional outgoing damage bonus added to a boss for each additional nearby player beyond the first (0.08 = +8% damage per extra player).")
+                    .defineInRange("coopBossDamagePerExtraPlayer", 0.08, 0.0, 1.0);
+            coopBossScalingRadius = builder
+                    .comment("Block radius around an engaged boss within which alive survival players count toward co-op boss scaling.")
+                    .defineInRange("coopBossScalingRadius", 48, 16, 128);
+            coopBossMaxScaledPlayers = builder
+                    .comment("Maximum number of nearby players counted toward co-op boss scaling (default 6 -> max 2.75x HP & 1.40x damage).")
+                    .defineInRange("coopBossMaxScaledPlayers", 6, 2, 16);
             builder.pop();
 
             builder.push("biome_tiers");

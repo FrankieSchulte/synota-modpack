@@ -502,6 +502,17 @@ public final class SkillCombatHandler {
     // MAGIC DAMAGE HOOK (Invoked by SkillModCompatBridge AND vanilla/mod magic hits)
     // -------------------------------------------------------------------------
     public static float handleMagicDamageDealt(ServerPlayer sp, LivingEntity target, float amount) {
+        return handleMagicDamageDealt(sp, target, amount, true);
+    }
+
+    /**
+     * Applies Magic roguelike combat procs (Astral Surge crit, Arcane Scorch, Chain Conduit, Astral Echo)
+     * and grants Magic XP. When {@code externalModManaged} is {@code false} (i.e. generic magic hits such as
+     * Botania, Malum, Terramity, or Forbidden &amp; Arcanus staves routed via {@code LivingHurtEvent} rather than
+     * Iron's Spells or Ars Nouveau attribute-scaled bridges), applies the Spell Weave / Archmage Focus /
+     * Leyline Heart percentage bonus directly so non-Iron's/Ars magic weapons scale cleanly without double-dipping.
+     */
+    public static float handleMagicDamageDealt(ServerPlayer sp, LivingEntity target, float amount, boolean externalModManaged) {
         if (IN_SKILL_PROC.get() || sp == null || target == null || amount <= 0.0f) return amount;
         if (target instanceof Player) return amount;
 
@@ -510,6 +521,11 @@ public final class SkillCombatHandler {
         PlayerSkillData.save(sp, data);
 
         float bonusMult = 0.0f;
+        if (!externalModManaged) {
+            bonusMult += data.getPerkRank("magic_spell_weave") * 0.015f
+                    + data.getPerkRank("magic_archmage_focus") * 0.025f
+                    + data.getPerkRank("magic_leg_leyline_heart") * 0.04f;
+        }
         HunterMark mark = HUNTER_MARKS.get(target.getUUID());
         if (mark != null && mark.untilTick() > sp.level().getGameTime()) {
             bonusMult += mark.bonusMult();
@@ -750,7 +766,7 @@ public final class SkillCombatHandler {
                 if (xp > 0) grantCategoryXp(attacker, SkillCategory.RANGED, xp, true);
             }
         } else if (isMagic) {
-            amount = handleMagicDamageDealt(attacker, victim, amount);
+            amount = handleMagicDamageDealt(attacker, victim, amount, false);
         } else if (direct == attacker || msgId.contains("player") || msgId.contains("mob") || msgId.contains("slash") || msgId.contains("epicfight")) {
             PerkSubcategory meleeSub = WeaponClassifier.classifyMeleeWeapon(attacker.getMainHandItem());
             atkData.setLastUsedSubcategory(SkillCategory.MELEE, meleeSub);

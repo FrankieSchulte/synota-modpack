@@ -12,6 +12,7 @@ import com.synota.core.client.Retro64HeadlessCrashFix;
 import com.synota.core.client.SereneSeasonsDhSyncHandler;
 import com.synota.core.client.SynotaSettingsMigration;
 import com.synota.core.client.WeaponTooltipHandler;
+import com.synota.core.combat.BossCoopScalingHandler;
 import com.synota.core.combat.GearBalanceHandler;
 import com.synota.core.command.SynotaCommands;
 import com.synota.core.compat.BeeAiUnstuckHandler;
@@ -75,6 +76,7 @@ public final class SynotaCore {
         MinecraftForge.EVENT_BUS.register(new SynotaLeakFixes());
         MinecraftForge.EVENT_BUS.register(new FloatingSnowCleanupHandler());
         MinecraftForge.EVENT_BUS.register(new GearBalanceHandler());
+        MinecraftForge.EVENT_BUS.register(new BossCoopScalingHandler());
         MinecraftForge.EVENT_BUS.addListener(this::onRegisterCommands);
 
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {

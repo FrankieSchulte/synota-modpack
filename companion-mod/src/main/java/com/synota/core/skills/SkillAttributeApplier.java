@@ -28,6 +28,9 @@ public final class SkillAttributeApplier {
                 MANAGED_ATTRIBUTES.add(bonus.attributeId());
             }
         }
+        // Retired from direct magic offense perks in v0.9.35 to eliminate Puffish double-dipping on
+        // Iron's Spells & Ars Nouveau; keep tracked here so existing players' stale modifiers are purged cleanly.
+        MANAGED_ATTRIBUTES.add("puffish_attributes:magic_damage");
     }
 
     private SkillAttributeApplier() {}

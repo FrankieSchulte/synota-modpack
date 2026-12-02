@@ -326,6 +326,7 @@ public final class CombatBalanceTable {
         Map<String, Double> bosses = new LinkedHashMap<>();
         // Tier 1 Frontier Bosses (~10.5 DPS -> 25-40s solo TTK)
         bosses.put("mowziesmobs:frostmaw", 215.0);                                     // Was 250 HP
+        bosses.put("bosses_of_mass_destruction:void_blossom", 230.0);                  // Was 350 HP (Tier 1 Frontier Boss)
         // Tier 2 Aether & BiC Bosses (~13.5 DPS -> 35-50s solo TTK)
         bosses.put("aether:slider", 260.0);                                            // Was 400 HP (pickaxe-only!)
         bosses.put("aether:valkyrie_queen", 300.0);                                    // Was 500 HP!
@@ -336,7 +337,6 @@ public final class CombatBalanceTable {
         // Tier 3-4 BOMD Bosses (prevent melting too fast at T3/T4 DPS)
         bosses.put("bosses_of_mass_destruction:gauntlet", 360.0);                      // Was 250 HP (T3 Nether)
         bosses.put("bosses_of_mass_destruction:lich", 380.0);                          // Was 300 HP (T3)
-        bosses.put("bosses_of_mass_destruction:void_blossom", 380.0);                  // Was 350 HP (T3)
         bosses.put("bosses_of_mass_destruction:obsidilith", 480.0);                    // Was 300 HP (T4 End)
         BOSS_TARGET_MAX_HP = Collections.unmodifiableMap(bosses);
     }

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "pack_name": "ScrubNub Synota's Super Slimy Scientifically Sanctimonious Suite of Mods",
-  "version": "0.9.34",
+  "version": "0.9.35",
   "minecraft": "1.20.1",
   "forge": "47.4.29",
   "protected_paths": [
@@ -124,8 +124,24 @@
       "sha256": "ac6bc3bd4868ffca68629aca2604fa667911c05350c82b59ad3b2d5c6e8bcf07"
     },
     {
+      "path": "config/ars_elemental-common.toml",
+      "sha256": "09a27c5dd48757225044760d6b651f3bcc8a818437de613d87d59e13156a08e8"
+    },
+    {
+      "path": "config/ars_elemental/glyph_discharge.toml",
+      "sha256": "720f263430f75a8b720f55f6398ee56ce22abc9c68c6be20ae505ab91d5b846f"
+    },
+    {
+      "path": "config/ars_elemental/glyph_spike.toml",
+      "sha256": "78cded2ec116a626bb9ddb716d1424faaf16880549cf9869319c4b0bf20a2b07"
+    },
+    {
       "path": "config/ars_nouveau-common.toml",
       "sha256": "16ca8cabf6dea3387581879a2930c5ff2f4925142ab230c2c2c85d6aceb50c52"
+    },
+    {
+      "path": "config/ars_nouveau/glyph_flare.toml",
+      "sha256": "7eea58ced668a7e6d09dd286ff2ea4d04ca16acc89e7f485a8c71b6994f999a0"
     },
     {
       "path": "config/artifacts/common.json5",
@@ -480,6 +496,10 @@
       "sha256": "a19dc81ab3479708df0515464a56df168a3616a37a2a14c9cc6e5d3de68e3e8b"
     },
     {
+      "path": "defaultconfigs/solapplepie-server.toml",
+      "sha256": "66f4ae450b846a8814871cb05c8e6696274c220382dc4f780b0f9d9628c88f5f"
+    },
+    {
       "path": "defaultconfigs/sophisticatedbackpacks-server.toml",
       "sha256": "c8411699a848772c7193c8babbcfd291de806fd96eac18f8aca40fdd0d29e5ff"
     },
@@ -658,6 +678,66 @@
     {
       "path": "kubejs/client_scripts/01_jei_cleanup.js",
       "sha256": "16a60a466f850b9d5edf781b7b0501ee316bea60af3241e64ea31a728fe968cc"
+    },
+    {
+      "path": "kubejs/data/aether_redux/recipes/genesis_dark_gummy_swet.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf"
+    },
+    {
+      "path": "kubejs/data/aether_treasure_reforging/recipes/neptune_upgrade_smithing_template.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf"
+    },
+    {
+      "path": "kubejs/data/aether_treasure_reforging/recipes/phoenix_upgrade_smithing_template.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf"
+    },
+    {
+      "path": "kubejs/data/aether_treasure_reforging/recipes/valkyrie_upgrade_smithing_template.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf"
+    },
+    {
+      "path": "kubejs/data/aetherdelight/recipes/addon_redux/aether_grass_bale.json",
+      "sha256": "491f7830024b44e093dd8cebf10fce0cff87c5da78c6f8318d76ae555e7f797b"
+    },
+    {
+      "path": "kubejs/data/aetherdelight/recipes/addon_redux/aether_grass_from_bale.json",
+      "sha256": "0ed0d47ead40f40edfcc30675f141774db3cf1633fb1f4da7329d99e1d157170"
+    },
+    {
+      "path": "kubejs/data/aetherdelight/recipes/addon_redux/chromaberry_crate.json",
+      "sha256": "24c07071b59461c874ac6358228f2c0bdb6bfd7b1333a597c473487f2717f502"
+    },
+    {
+      "path": "kubejs/data/aetherdelight/recipes/addon_redux/chromaberry_from_crate.json",
+      "sha256": "28452b6dc0bba40957f220d6f53119287af87abfff8c341ac1233daf444903aa"
+    },
+    {
+      "path": "kubejs/data/aetherdelight/recipes/addon_redux/luxbuds_salad.json",
+      "sha256": "1137d5735a20459276103bacb69d006ef0413a8f4b13e4466a94b2f747f5916d"
+    },
+    {
+      "path": "kubejs/data/aetherdelight/recipes/addon_redux/oat_cookie.json",
+      "sha256": "0363ebbc210e724ea3ee616edb3d1b57025c44081afffe94fb1e85a3fdaea4b2"
+    },
+    {
+      "path": "kubejs/data/aetherdelight/recipes/addon_redux/quickroot_crate.json",
+      "sha256": "9e2eb77ac495b7352c773c1f6c57b538ebeab9f806e166a4def046e187e17ec9"
+    },
+    {
+      "path": "kubejs/data/aetherdelight/recipes/addon_redux/quickroot_from_crate.json",
+      "sha256": "8b162a3da7e0c492beb36367e9227946cfd31c60f8444dc7f1141cecb7a0a0a9"
+    },
+    {
+      "path": "kubejs/data/aetherdelight/recipes/addon_redux/strange_root_salad.json",
+      "sha256": "4b9b9351a4c62d67b8eeee57bb930067c5f9de9c80f91fad2aef123a4b146e90"
+    },
+    {
+      "path": "kubejs/data/aetherdelight/recipes/addon_redux/straw.json",
+      "sha256": "14aa46cc30110aa15d276572e39bdce0989c906ccea6a5c894de46e0cc13de53"
+    },
+    {
+      "path": "kubejs/data/ancient_aether/recipes/ancient_rune.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf"
     },
     {
       "path": "kubejs/data/block_factorys_bosses/tags/worldgen/biome/dragon_tower.json",
@@ -924,6 +1004,10 @@
       "sha256": "a0cb4f7dafba524cbe20ba4fd34115cde7375c6fdc1a3562c099af2cfaf80e56"
     },
     {
+      "path": "kubejs/data/cataclysm/recipes/stonecutting/azure_seastone_brick_stair_from_stonecutting.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf"
+    },
+    {
       "path": "kubejs/data/cataclysm/tags/worldgen/biome/amethyst_crab_spawn.json",
       "sha256": "e12515df96448144173109213d81677fe750dd582e0701b2a7089301bd9a8e1d"
     },
@@ -1072,6 +1156,18 @@
       "sha256": "22aaf44bf29e72d2ec608d583d7e78efb712bd5892672c7d84e13be37635c631"
     },
     {
+      "path": "kubejs/data/farmersrespite/recipes/chilidog_alt.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf"
+    },
+    {
+      "path": "kubejs/data/forbidden_arcanus/recipes/aurum_chest_boat.json",
+      "sha256": "d867f04bc75229e9f4bab959801a261969a5d6d4796402a742a1b541a3fa6601"
+    },
+    {
+      "path": "kubejs/data/forbidden_arcanus/recipes/edelwood_chest_boat.json",
+      "sha256": "9c76468fb1795c7a70647cfd78d8a062c01c119081ff17a6458bfbed2685a4bd"
+    },
+    {
       "path": "kubejs/data/hexerei/tags/worldgen/biome/has_structure/dark_coven_biomes.json",
       "sha256": "b812397e8e0705f66940116d903229e0660b5196e30be9088f4e77447e61cd14"
     },
@@ -1080,8 +1176,64 @@
       "sha256": "b812397e8e0705f66940116d903229e0660b5196e30be9088f4e77447e61cd14"
     },
     {
+      "path": "kubejs/data/incendium/recipes/upgrade_elytra.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf"
+    },
+    {
       "path": "kubejs/data/irons_spellbooks/forge/biome_modifier/necromancer_spawns.json",
       "sha256": "9a9ddc22681ccc8ce73004a6492dfc79c4b01f5f4335b38ee84f5f2c143b4703"
+    },
+    {
+      "path": "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/cone_of_cold.json",
+      "sha256": "6a6d6d1efea435bab02054714b199d073197a783e3d2e4b6d1770245c6d51547"
+    },
+    {
+      "path": "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/dragon_breath.json",
+      "sha256": "6a6d6d1efea435bab02054714b199d073197a783e3d2e4b6d1770245c6d51547"
+    },
+    {
+      "path": "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/eldritch_blast.json",
+      "sha256": "744571a7677fe4f849d64aac9372a84d284e0a132fc2d0f8fb3fdff56d8dc610"
+    },
+    {
+      "path": "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/electrocute.json",
+      "sha256": "6a6d6d1efea435bab02054714b199d073197a783e3d2e4b6d1770245c6d51547"
+    },
+    {
+      "path": "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/fire_breath.json",
+      "sha256": "6a6d6d1efea435bab02054714b199d073197a783e3d2e4b6d1770245c6d51547"
+    },
+    {
+      "path": "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/fireball.json",
+      "sha256": "efd37e3416c1d2fe0aed18bfdd646ddd0dff62f1329f35cf3aeac3a1b6c5859b"
+    },
+    {
+      "path": "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/lightning_bolt.json",
+      "sha256": "d2933e3343fd942e5394f8cbdd383726f27d4075a1b5281c6684598caac0c80f"
+    },
+    {
+      "path": "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/lightning_lance.json",
+      "sha256": "31765de3a8ce1b5b30718b7b44ec76863540abeb3b1de8185f66bd2f6b08c86e"
+    },
+    {
+      "path": "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/magic_arrow.json",
+      "sha256": "e20fdf7b0eb0478777a98b4247d52a9df5cb2f98b286aee51dc8185c236e979c"
+    },
+    {
+      "path": "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/magma_bomb.json",
+      "sha256": "ad0bcafe360602d1d1702a5fb892992c6fdee00a2b4cd5ed25a349c14ce1db8b"
+    },
+    {
+      "path": "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/poison_breath.json",
+      "sha256": "6a6d6d1efea435bab02054714b199d073197a783e3d2e4b6d1770245c6d51547"
+    },
+    {
+      "path": "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/sonic_boom.json",
+      "sha256": "d2933e3343fd942e5394f8cbdd383726f27d4075a1b5281c6684598caac0c80f"
+    },
+    {
+      "path": "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/starfall.json",
+      "sha256": "3853b61f53e74b6de5f7c546c8a0457736e6d5d0cdb03c98c1d1666b9046a12b"
     },
     {
       "path": "kubejs/data/lightmanscurrency/loot_tables/loot_addons/boss/tier1.json",
@@ -1154,6 +1306,10 @@
     {
       "path": "kubejs/data/lightmanscurrency/loot_tables/loot_addons/entity/tier6.json",
       "sha256": "4ee67ce3c4778b20c41855fd87a19e6cb9af97622b0c22944abfcc624114d27c"
+    },
+    {
+      "path": "kubejs/data/lost_aether_content/recipes/gravitite_shield.json",
+      "sha256": "47ee5feb005eca8b6403edd9fe5d41bd8531939f4fa86c020beb3a8ea90c94bf"
     },
     {
       "path": "kubejs/data/mekanism/forge/biome_modifier/lead.json",
@@ -2957,7 +3113,7 @@
     },
     {
       "path": "mods/synota_core-1.0.0.jar",
-      "sha256": "2cdce8939c8b2270f110120596d6608b51d1d8ee09902d6bfd695a65801db966"
+      "sha256": "7880ab089bdc3915bde944fbf77abc93ba5cff1987e368bde439959d16d6cccb"
     },
     {
       "path": "mods/synota_oracle-1.0.0.jar",

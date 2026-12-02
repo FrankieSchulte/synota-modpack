@@ -158,7 +158,7 @@ public final class SkillModCompatBridge {
                     float amount = (Float) dmgGetAmount.invoke(evt);
                     if (amount <= 0.0f) return;
 
-                    float modified = SkillCombatHandler.handleMagicDamageDealt(sp, target, amount);
+                    float modified = SkillCombatHandler.handleMagicDamageDealt(sp, target, amount, true);
                     if (Math.abs(modified - amount) > 0.01f) {
                         dmgSetAmount.invoke(evt, modified);
                     }
@@ -280,7 +280,7 @@ public final class SkillModCompatBridge {
                     if (!(caster instanceof ServerPlayer sp) || !(targetObj instanceof LivingEntity target) || target == sp) return;
                     float dmg = damageField.getFloat(evt);
                     if (dmg <= 0.0f) return;
-                    float modified = SkillCombatHandler.handleMagicDamageDealt(sp, target, dmg);
+                    float modified = SkillCombatHandler.handleMagicDamageDealt(sp, target, dmg, true);
                     if (Math.abs(modified - dmg) > 0.01f) {
                         damageField.setFloat(evt, modified);
                     }
