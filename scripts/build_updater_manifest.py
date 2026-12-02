@@ -28,9 +28,14 @@ DEFAULT_PROTECTED_PATHS = [
     "synota-keep.txt",
     "options.txt",
     "servers.dat",
-    "config/DistantHorizons.toml",
-    "config/embeddium-options.json",
-    "config/oculus.properties",
+    "config/voxy-config.json",
+    "config/roxy-compat.json",
+    "config/roxy-fog.json",
+    "config/sodium-options.json",
+    "config/sodium-extra-options.json",
+    "config/iris.properties",
+    "config/moreculling.toml",
+    "config/lambdynamiclights.toml",
     "config/dynamic_fps.json",
     "config/sound_physics_remastered/**",
     "config/epicfight-client.toml",
@@ -187,12 +192,17 @@ def main() -> int:
     files_list.sort(key=lambda x: x["path"])
     downloads_list.sort(key=lambda x: str(x["target"]))
 
+    loader_ver = pack_meta.get("versions.neoforge") or pack_meta.get("versions.forge", "21.1.268")
+    loader_name = "neoforge" if "versions.neoforge" in pack_meta else "forge"
+
     manifest = {
         "schema_version": 1,
         "pack_name": pack_meta.get("name", "Synota Modpack"),
         "version": pack_meta.get("version", "0.0.0"),
-        "minecraft": pack_meta.get("versions.minecraft", "1.20.1"),
-        "forge": pack_meta.get("versions.forge", "47.4.29"),
+        "minecraft": pack_meta.get("versions.minecraft", "1.21.1"),
+        "loader": loader_name,
+        "neoforge": loader_ver,
+        "forge": loader_ver,
         "protected_paths": DEFAULT_PROTECTED_PATHS,
         "files": files_list,
         "downloads": downloads_list,

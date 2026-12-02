@@ -1,0 +1,13 @@
+name = "Cave Dust Rethinking"
+filename = "cave_dust_rethinking-3.4.0+1.21.1-neoforge.jar"
+side = "client"
+
+[download]
+hash-format = "sha1"
+hash = "26f3f75844267d64e0ca94482bd4762ff045b001"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8975999
+project-id = 1617531

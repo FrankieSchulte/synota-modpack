@@ -1,0 +1,15 @@
+[general]
+	# Enable TerraBlender's biome placement debugging logs
+	enable_debugging = false
+
+[generation_settings]
+	# The size of overworld biome regions from each mod that uses TerraBlender.
+	# Raised from default 3 -> 5 so Terralith + OTBWG regions span cohesive valleys and
+	# mountain chains in Voxy vistas instead of small patchwork quilt squares.
+	overworld_region_size = 5
+	# The size of nether biome regions from each mod that uses TerraBlender.
+	nether_region_size = 3
+	# The weighting of vanilla biome regions in the overworld.
+	vanilla_overworld_region_weight = 10
+	# The weighting of vanilla biome regions in the nether.
+	vanilla_nether_region_weight = 10

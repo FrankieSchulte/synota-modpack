@@ -11,14 +11,14 @@
 		{
 			id: "5EBD8C35964C0917"
 			title: "Cross-Branch: Bronze Ingots (x8)"
-			subtitle: "6 Silver · Tier 1 Foundry Alloy"
+			subtitle: "12 Silver · Tier 1 Foundry Alloy"
 			x: 0.0d
 			y: 0.0d
 			shape: "circle"
 			icon: "mekanism:ingot_bronze"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (6 Silver · Tier 1 Foundry Alloy)"
+				"Frontier Guild Market trade. (12 Silver · Tier 1 Foundry Alloy)"
 			]
 			tasks: [
 				{
@@ -32,7 +32,7 @@
 					id: "3542509645094F46"
 					type: "item"
 					item: "lightmanscurrency:coin_iron"
-					count: 6L
+					count: 12L
 					consume_items: true
 				}
 			]
@@ -302,15 +302,15 @@
 		}
 		{
 			id: "5C2DB0382A5EC962"
-			title: "Tech T2: Biosteel Ingots (x8)"
-			subtitle: "35 Silver · Oritech Alloy"
+			title: "Tech T2: Biosteel Ingots (x4)"
+			subtitle: "42 Silver · Oritech Alloy"
 			x: 0.0d
 			y: 1.8d
 			shape: "circle"
 			icon: "oritech:biosteel_ingot"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (35 Silver · Oritech Alloy)"
+				"Frontier Guild Market trade. (42 Silver · Oritech Alloy)"
 			]
 			tasks: [
 				{
@@ -324,7 +324,7 @@
 					id: "1921038383BECE28"
 					type: "item"
 					item: "lightmanscurrency:coin_iron"
-					count: 35L
+					count: 42L
 					consume_items: true
 				}
 			]
@@ -333,21 +333,21 @@
 					id: "4367F080F3C04D76"
 					type: "item"
 					item: "oritech:biosteel_ingot"
-					count: 8
+					count: 4
 				}
 			]
 		}
 		{
 			id: "47F8DE21D2CB87BD"
 			title: "Tech T2: Electrum Ingots (x8)"
-			subtitle: "40 Silver · Oritech Alloy"
+			subtitle: "60 Silver · Oritech Alloy"
 			x: 1.6d
 			y: 1.8d
 			shape: "circle"
 			icon: "oritech:electrum_ingot"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (40 Silver · Oritech Alloy)"
+				"Frontier Guild Market trade. (60 Silver · Oritech Alloy)"
 			]
 			tasks: [
 				{
@@ -361,7 +361,7 @@
 					id: "121497EE812D25AB"
 					type: "item"
 					item: "lightmanscurrency:coin_iron"
-					count: 40L
+					count: 60L
 					consume_items: true
 				}
 			]

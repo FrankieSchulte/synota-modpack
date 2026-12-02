@@ -5,13 +5,24 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 MOD_DIR="$ROOT_DIR/companion-mod"
 PACK_MODS="$ROOT_DIR/pack/mods"
 
-# Auto-detect JDK 17 (required by ForgeGradle 6 + MC 1.20.1)
+# Auto-detect JDK 21 (required by NeoForge ModDevGradle + MC 1.21.1)
+if [[ -z "${JAVA_HOME:-}" || ! -x "${JAVA_HOME}/bin/javac" ]]; then
+  if command -v /usr/libexec/java_home >/dev/null 2>&1; then
+    JH21="$(/usr/libexec/java_home -v 21 2>/dev/null || true)"
+    if [[ -n "$JH21" && -x "$JH21/bin/javac" ]]; then
+      export JAVA_HOME="$JH21"
+    fi
+  fi
+fi
+
 if [[ -z "${JAVA_HOME:-}" || ! -x "${JAVA_HOME}/bin/javac" ]]; then
   for candidate in \
-    "/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home" \
-    "/usr/local/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home" \
-    "$HOME/Documents/curseforge/minecraft/Install/runtime/java-runtime-gamma/mac-os-arm64/java-runtime-gamma/jre.bundle/Contents/Home" \
-    "$HOME/Documents/curseforge/minecraft/Install/runtime/java-runtime-gamma/mac-os/java-runtime-gamma/jre.bundle/Contents/Home"; do
+    "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home" \
+    "/usr/local/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home" \
+    "$HOME"/.gradle/jdks/*-21-*/Contents/Home \
+    "$HOME/Documents/curseforge/minecraft/Install/runtime/java-runtime-delta/mac-os-arm64/java-runtime-delta/jre.bundle/Contents/Home" \
+    "$HOME/Documents/curseforge/minecraft/Install/runtime/java-runtime-delta/mac-os/java-runtime-delta/jre.bundle/Contents/Home" \
+    "$HOME/Documents/curseforge/minecraft/Install/runtime/java-runtime-gamma/mac-os-arm64/java-runtime-gamma/jre.bundle/Contents/Home"; do
     if [[ -x "$candidate/bin/javac" ]]; then
       export JAVA_HOME="$candidate"
       break
@@ -20,7 +31,7 @@ if [[ -z "${JAVA_HOME:-}" || ! -x "${JAVA_HOME}/bin/javac" ]]; then
 fi
 
 if [[ -z "${JAVA_HOME:-}" || ! -x "${JAVA_HOME}/bin/javac" ]]; then
-  echo "Error: Could not find a JDK 17 installation (javac required)." >&2
+  echo "Error: Could not find a JDK 21 installation (javac required)." >&2
   exit 1
 fi
 

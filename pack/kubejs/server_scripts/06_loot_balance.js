@@ -1226,29 +1226,16 @@ LootJS.modifiers(function (event) {
     .randomChance(0.25)
     .addLoot(synotaEntry('minecraft:heart_of_the_sea', 1))
 
-  // Curated coin payouts for Vanilla & Modded Bosses NOT covered by 04 / 04b / 04c
+  // Curated coin payouts ONLY for Vanilla & Modded Bosses NOT already paid in 04 / 04b / 04c
+  // (All Bosses' Rise, Eternal Starlight main bosses, BOMD, Mowzie's, Deep Aether EotS, and Iron's Spells
+  //  bosses receive their curated coins in 04_loot_and_bosses.js / 04b_bosses_tier2_3.js / 04c_bosses_tier4_5.js.)
   var curatedExtraBossCoins = [
-    // Tier 1-2 Overworld, Aether & Bosses' Rise Side Bosses
-    { entity: 'mowziesmobs:sculptor', coin: 'lightmanscurrency:coin_iron', count: 30 },
-    { entity: 'block_factorys_bosses:yeti', coin: 'lightmanscurrency:coin_iron', count: 40 },
-    { entity: 'block_factorys_bosses:sandworm', coin: 'lightmanscurrency:coin_iron', count: 55 },
-    { entity: 'irons_spellbooks:dead_king', coin: 'lightmanscurrency:coin_iron', count: 60 },
-    { entity: 'eternal_starlight:the_gatekeeper', coin: 'lightmanscurrency:coin_iron', count: 65 },
-    { entity: 'deep_aether:eots_controller', coin: 'lightmanscurrency:coin_iron', count: 75 },
-    // Tier 3 Nether, Eternal Starlight, Born in Chaos & Bosses' Rise Bosses
-    { entity: 'block_factorys_bosses:kraken', coin: 'lightmanscurrency:coin_gold', count: 2 },
+    // Tier 3 Nether, Eternal Starlight & Born in Chaos Variant Bosses
     { entity: 'minecraft:wither', coin: 'lightmanscurrency:coin_gold', count: 3 },
-    { entity: 'bosses_of_mass_destruction:gauntlet', coin: 'lightmanscurrency:coin_gold', count: 3 },
-    { entity: 'block_factorys_bosses:underworld_knight', coin: 'lightmanscurrency:coin_gold', count: 3 },
-    { entity: 'eternal_starlight:starlight_golem', coin: 'lightmanscurrency:coin_gold', count: 3 },
-    { entity: 'eternal_starlight:lunar_monstrosity', coin: 'lightmanscurrency:coin_gold', count: 3 },
     { entity: 'eternal_starlight:permafrost', coin: 'lightmanscurrency:coin_gold', count: 3 },
     { entity: 'born_in_chaos_v1:lord_pumpkinhead_head', coin: 'lightmanscurrency:coin_gold', count: 3 },
-    { entity: 'irons_spellbooks:fire_boss', coin: 'lightmanscurrency:coin_gold', count: 4 },
-    // Tier 4 End & Apex Side Bosses
-    { entity: 'block_factorys_bosses:infernal_dragon', coin: 'lightmanscurrency:coin_gold', count: 8 },
+    // Tier 4 Vanilla End Boss
     { entity: 'minecraft:ender_dragon', coin: 'lightmanscurrency:coin_gold', count: 10 },
-    { entity: 'bosses_of_mass_destruction:obsidilith', coin: 'lightmanscurrency:coin_gold', count: 12 },
   ]
 
   curatedExtraBossCoins.forEach(function (entry) {

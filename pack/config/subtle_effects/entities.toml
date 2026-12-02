@@ -1,0 +1,5 @@
+# ScrubNub Synota's Suite (1.21.1 NeoForge) — Subtle Effects Entities Config
+# 3D water splashes disabled here so Particular Reforged handles fluid splashes cleanly.
+
+[splashes]
+splashEffects = false

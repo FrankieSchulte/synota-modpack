@@ -1,0 +1,13 @@
+name = "Subtle Effects"
+filename = "SubtleEffects-neoforge-1.21.1-1.15.3.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "886b352836f2453ed73e6b7b3142fdf34a6cdd72"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9671909
+project-id = 1023913

@@ -1,0 +1,8 @@
+# ScrubNub Synota's Suite (1.21.1 NeoForge) — Subtle Effects General Config
+# Deduplicated against Particular Reforged & Make Bubbles Pop, with particle culling enabled.
+enableParticleCulling = true
+cullParticlesInUnloadedChunks = true
+# Handled by Make Bubbles Pop
+poppingBubbles = false
+# Handled by Particular Reforged
+dropLandInFluidRipples = false

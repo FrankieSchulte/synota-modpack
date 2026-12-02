@@ -186,7 +186,7 @@ hash = "d78141763ae156869b846a9da191be51938bc3e4b5055b69dd2fd8cdf73c0e74"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/market_materials_and_trackers.snbt"
-hash = "13f8999b0e9836878c720f43ef6205ff922839430e51cdc48efe9ce27d7b3ef6"
+hash = "575808d9bdef769af6a088b8208d117dda08e7ac9a7fea9d32938fba7cbde87d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/side_armors_compendium.snbt"
@@ -397,12 +397,28 @@ file = "config/streamsreflowing.properties"
 hash = "db848b623572447d0582fb408b61c7952f40ead5fb1b1c87b98071331deb69f9"
 
 [[files]]
+file = "config/subtle_effects/entities.toml"
+hash = "be570b6353dae61bd04dc66da7d4acdda3bdc6754e6c4cd341d57428ec5b9e58"
+
+[[files]]
+file = "config/subtle_effects/environment.toml"
+hash = "8773596f8b7c2c55922115b62549598711a4ebe7700619fd18381c95acda1917"
+
+[[files]]
+file = "config/subtle_effects/general.toml"
+hash = "cf77202f237d838316d9606d3fc8fb9c527fbd82d9c7136a02882268eb574e6c"
+
+[[files]]
 file = "config/supplementaries-client.toml"
 hash = "f14f3ba1bb809d78c37d3c99210459b72f2471743ce3ec6a68373d69e680ef80"
 
 [[files]]
 file = "config/tectonic.json"
-hash = "c401985b1224a3600c41e1c883d8d67609dada7ad1d997b9a1feab4ad088eb32"
+hash = "ccd51e3999d6d12cb9f81150e654349e65b5ddce6f1d6f5237e1766c69a26186"
+
+[[files]]
+file = "config/terrablender.toml"
+hash = "da3d2324849646c8a6bf8337832596002022aa3da0dbab20cf57cc81b3765f7f"
 
 [[files]]
 file = "config/voxy-config.json"
@@ -2374,7 +2390,7 @@ hash = "11fefa8994b0e143b1e878d83b0365dbd86cc7d39fb1062ce04dbd312bd7aa05"
 
 [[files]]
 file = "kubejs/data/synota/tags/worldgen/biome/geophilic_forest_rocks.json"
-hash = "38cd7119732a0798aa05a3b0bd985e5beba5597652e064b14b301e867341ec36"
+hash = "41d8937ca8c5d90724b7abb3bd3416e2ae56ef6ae60b6176e9b093db48f3f885"
 
 [[files]]
 file = "kubejs/data/synota/tags/worldgen/biome/geophilic_jungle_rocks.json"
@@ -2406,7 +2422,7 @@ hash = "1061dddf6c15690f8d077b3fc80af7e87a86191332fdf86d40e5caed6c57330b"
 
 [[files]]
 file = "kubejs/data/synota/tags/worldgen/biome/geophilic_temperate_forests.json"
-hash = "5a2f4090b2004a683601b893b4467e0eafb48fb4d357001b91406d1e36bbc5eb"
+hash = "914246347d72e524b15c8e3b36a79997ae3e0fc1e13e3ef0f4254299c9c1216e"
 
 [[files]]
 file = "kubejs/data/synota/tags/worldgen/biome/geophilic_treed_plains.json"
@@ -2766,7 +2782,7 @@ hash = "078c32672a3bdfefe8f3670bc26ddfe8debbded313dd35ff7cd74487dff08fef"
 
 [[files]]
 file = "kubejs/server_scripts/06_loot_balance.js"
-hash = "deeaf2be0b28c4de9aa99beea9b583c512f90e7848f6ad8a5e64839cecf7934f"
+hash = "42f0d2a353f1156a3b151cbe025b4d579ea435559eeb410e48f43c93e3e2e308"
 
 [[files]]
 file = "kubejs/server_scripts/07_balance_hardening.js"
@@ -2933,6 +2949,11 @@ metafile = true
 [[files]]
 file = "mods/carry-on.pw.toml"
 hash = "98250d952145b18c452883997e7e675d445bfce33e9afb35bf372040c429a179"
+metafile = true
+
+[[files]]
+file = "mods/cave-dust-rethinking.pw.toml"
+hash = "3fb3164337d9b0a8ec200de407b8b4510400a4b56a90a67232a70542a5973ac0"
 metafile = true
 
 [[files]]
@@ -3231,6 +3252,11 @@ hash = "2cfad52dbc5bd12df95bf3b3f8de574bb7d185a90caaf32829a9b19bc98aebe8"
 metafile = true
 
 [[files]]
+file = "mods/fzzy-config.pw.toml"
+hash = "0431771ba664f762587b1d876b0cd0ef4ca0751aed1a5604dfb5f4190f29d409"
+metafile = true
+
+[[files]]
 file = "mods/geckolib.pw.toml"
 hash = "496f96a4d4ed8abaf356094ca3622022c1666453c32248262d7ef79973b10329"
 metafile = true
@@ -3393,6 +3419,11 @@ metafile = true
 [[files]]
 file = "mods/lootr.pw.toml"
 hash = "ff152357ebb175e8e8c58ecda4f9814d398c5668f3311b0ad6a4afcb1dc26d13"
+metafile = true
+
+[[files]]
+file = "mods/make-bubbles-pop.pw.toml"
+hash = "b9c641b87db8fe456cc078c44278b49cff07142ed54d6518ea9b41e14f18f415"
 metafile = true
 
 [[files]]
@@ -3771,6 +3802,11 @@ hash = "7eef3e77e4800e7d58cf79919e67b7f4ed10db8ed66e54aca64340657639168e"
 metafile = true
 
 [[files]]
+file = "mods/subtle-effects.pw.toml"
+hash = "868ea5ff4c616d964ddedd3a87a5449f05cce45d7294e63bb42be1e41e9d6100"
+metafile = true
+
+[[files]]
 file = "mods/supplementaries.pw.toml"
 hash = "27de993750a4553ecc08b62f88f79ac476f11d934167ce74ca1201a0c87bbf23"
 metafile = true
@@ -3964,7 +4000,7 @@ metafile = true
 
 [[files]]
 file = "synota-keep.txt"
-hash = "287a361e9cc96d6c77b7ea1991edf8bc929abf6607358957412381e5cae1f684"
+hash = "362339fd84f8f5831027182cc73d08c69f0f7dd0fd50813ad18c520dc0f345f3"
 
 [[files]]
 file = "synota-prism-updater.jar"

@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Build a Proxmox / Pelican ready dedicated Forge 1.20.1 (47.4.29) server pack.
+"""Build a Proxmox / Pelican ready dedicated NeoForge 1.21.1 (21.1.268) server pack.
 
 Reads pack/mods/*.pw.toml, strips all `side = "client"` mods, copies server-safe
 mods, kubejs/, defaultconfigs/, and server-safe config/, and generates tuned
-server.properties, start.sh (Java 17 G1GC), and SERVER_SETUP.md (with Chunky
-pre-generation and Verity Oracle env var instructions).
+server.properties, start.sh (Java 21 Generational ZGC), and SERVER_SETUP.md (with
+Chunky pre-generation and Verity Oracle env var instructions).
 
 Usage:
-  python3 scripts/export_server.py [--out dist/server-pack] [--zip] [--dry-run] [--no-retro64]
+  python3 scripts/export_server.py [--out dist/server-pack] [--zip] [--dry-run]
 """
 
 from __future__ import annotations
@@ -34,32 +34,38 @@ CLIENT_ONLY_CONFIG_PREFIXES = (
     "ambientfog",
     "badoptimizations",
     "blur-client",
+    "cavedust",
     "cumulus_menus-client",
     "defaultoptions",
     "diorama",
-    "DistantHorizons",
     "dynamic_fps",
-    "embeddium",
     "entityculling",
     "epicfight-client",
     "immediatelyfast",
+    "iris",
+    "lambdynamiclights",
     "lightmanscurrency-client",
-    "oculus",
+    "make_bubbles_pop",
+    "moreculling",
     "particular-common",
+    "roxy",
+    "sodium",
     "sound_physics_remastered",
     "streamsreflowing-client",
+    "subtle_effects",
     "supplementaries-client",
+    "voxy",
     "weatherglass",
 )
 
 SERVER_PROPERTIES = """# ScrubNub Synota's Suite — Pre-tuned Co-op Server Properties (4-6 Players)
-motd=ScrubNub Synota's Frontier Guild (1.20.1 Forge)
+motd=ScrubNub Synota's Frontier Guild (1.21.1 NeoForge)
 difficulty=normal
 gamemode=survival
 hardcore=false
 pvp=true
 max-players=12
-# Required for SM64 jumps/cannons, Aether clouds, Hexerei Brooms, MekaSuit & Wing Cap
+# Required for Aether clouds, Hexerei Brooms, MekaSuit & Oritech Jetpacks
 allow-flight=true
 enable-command-block=true
 spawn-protection=0
@@ -78,7 +84,7 @@ START_SH = """#!/usr/bin/env bash
 set -euo pipefail
 
 RAM_MIN="${RAM_MIN:-6G}"
-RAM_MAX="${RAM_MAX:-8G}"
+RAM_MAX="${RAM_MAX:-10G}"
 
 # Optional: Set Verity AI companion credentials via environment variables (never commit keys!)
 # export SYNOTA_ORACLE_API_KEY="your-gemini-key"
@@ -87,44 +93,33 @@ RAM_MAX="${RAM_MAX:-8G}"
 JVM_ARGS=(
   "-Xms${RAM_MIN}"
   "-Xmx${RAM_MAX}"
-  "-XX:+UseG1GC"
-  "-XX:+ParallelRefProcEnabled"
-  "-XX:MaxGCPauseMillis=200"
-  "-XX:+UnlockExperimentalVMOptions"
-  "-XX:+DisableExplicitGC"
+  "-XX:+UseZGC"
+  "-XX:+ZGenerational"
   "-XX:+AlwaysPreTouch"
-  "-XX:G1NewSizePercent=30"
-  "-XX:G1MaxNewSizePercent=40"
-  "-XX:G1HeapRegionSize=8M"
-  "-XX:G1ReservePercent=20"
-  "-XX:G1HeapWastePercent=5"
-  "-XX:G1MixedGCCountTarget=4"
-  "-XX:InitiatingHeapOccupancyPercent=15"
-  "-XX:G1MixedGCLiveThresholdPercent=90"
-  "-XX:G1RSetUpdatingPauseTimePercent=5"
-  "-XX:SurvivorRatio=32"
-  "-XX:+PerfDisableSharedMem"
-  "-XX:MaxTenuringThreshold=1"
+  "-XX:+DisableExplicitGC"
+  "-Dfml.readTimeout=120"
+  "-Djava.net.preferIPv4Stack=true"
 )
 
-if [[ ! -f "libraries/net/minecraftforge/forge/1.20.1-47.4.29/unix_args.txt" ]]; then
-  echo "Forge 1.20.1-47.4.29 server libraries not found yet."
-  echo "Install Forge 47.4.29 server into this directory first (java -jar forge-1.20.1-47.4.29-installer.jar --installServer)."
+NEOFORGE_ARGS="libraries/net/neoforged/neoforge/21.1.268/unix_args.txt"
+if [[ ! -f "$NEOFORGE_ARGS" ]]; then
+  echo "NeoForge 21.1.268 server libraries not found yet."
+  echo "Install NeoForge 21.1.268 server into this directory first (java -jar neoforge-21.1.268-installer.jar --installServer)."
   exit 1
 fi
 
-exec java "${JVM_ARGS[@]}" @libraries/net/minecraftforge/forge/1.20.1-47.4.29/unix_args.txt nogui "$@"
+exec java "${JVM_ARGS[@]}" @"$NEOFORGE_ARGS" nogui "$@"
 """
 
 SERVER_SETUP_MD = """# Dedicated Co-op Server Setup (Proxmox / Pelican)
 
-## 1. Forge Version & Java
-- **Minecraft:** `1.20.1`
-- **Forge:** `47.4.29`
-- **Java:** OpenJDK **17** (`6-8 GB` RAM recommended for 4-6 players)
+## 1. NeoForge Version & Java
+- **Minecraft:** `1.21.1`
+- **NeoForge:** `21.1.268`
+- **Java:** OpenJDK **21** (`6-10 GB` RAM recommended for 4-6 players with Generational ZGC)
 
 ## 2. First Boot & Chunky World Pre-Generation (Highly Recommended)
-Because this pack combines **Tectonic + Terralith + Oh The Biomes We've Gone + Streams Reflowing + YUNG's + Dungeons & Taverns + CTOV**, pre-generating spawn before launch night eliminates Day 1 exploration lag and lets **Distant Horizons** players cache clean terrain:
+Because this pack combines **Tectonic + Terralith + Oh The Biomes We've Gone + Streams Reflowing + YUNG's + Dungeons & Taverns + CTOV + Wave 14 Landmarks** (accelerated by **C2ME + ScalableLux**), pre-generating spawn before launch night eliminates Day 1 exploration lag:
 
 ```text
 /chunky world minecraft:overworld
@@ -151,10 +146,6 @@ Set these environment variables in your Pelican Startup panel (never commit keys
 - `SYNOTA_ORACLE_API_KEY` — Gemini API key (`gemini-3.5-flash-lite`, 15 RPM default)
 - `SYNOTA_ORACLE_TTS_API_KEY` — Groq API key (`canopylabs/orpheus-v1-english`, voice `daniel`)
 - Or switch to single-key Gemini voice in-game with `/oracle setvoice gemini Charon`.
-
-## 4. Super Mario 64 Dimension (`mario64_dimension` + `retro64`)
-- Both `mario64_dimension-1.0.0.jar` and `retro64-1.2.4-forge-1.20.1.jar` are server-side safe (`allow-flight=true` is pre-enabled in `server.properties`).
-- Each player who wants authentic 1996 Mario physics & N64 ROM textures drops their own legally owned US ROM at `mods/baserom.us.z64` on their client (zero ROM data is needed on the server!).
 """
 
 
@@ -227,11 +218,10 @@ def download_cf_jar(meta: dict[str, str], dest: Path) -> bool:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Export dedicated Forge 1.20.1 server pack")
+    parser = argparse.ArgumentParser(description="Export dedicated NeoForge 1.21.1 server pack")
     parser.add_argument("--out", default=str(ROOT / "dist" / "server-pack"), help="Output directory")
-    parser.add_argument("--cf-instance", default=None, help="CurseForge instance dir for local JAR cache")
+    parser.add_argument("--cf-instance", default=None, help="CurseForge/Prism instance dir for local JAR cache")
     parser.add_argument("--zip", action="store_true", help="Also package dist/scrubnub-synota-server.zip")
-    parser.add_argument("--no-retro64", action="store_true", help="Skip bundling retro64-1.2.4-forge-1.20.1.jar")
     parser.add_argument("--dry-run", action="store_true", help="Print server mod/config inventory without writing")
     args = parser.parse_args()
 
@@ -264,11 +254,6 @@ def main() -> int:
     local_jars = sorted(MODS_DIR.glob("*.jar"))
     for lj in local_jars:
         server_mods.append((lj.stem, lj.name, lj, None))
-
-    if not args.no_retro64 and cf_mods_dir:
-        retro = cf_mods_dir / "retro64-1.2.4-forge-1.20.1.jar"
-        if retro.is_file():
-            server_mods.append(("retro64", retro.name, retro, None))
 
     print(f"Server mods selected : {len(server_mods)}")
     print(f"Client mods excluded : {len(skipped_client)}")

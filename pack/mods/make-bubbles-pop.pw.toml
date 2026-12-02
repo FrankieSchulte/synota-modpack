@@ -1,0 +1,13 @@
+name = "Make Bubbles Pop [Client] [Fabric/Forge]"
+filename = "make_bubbles_pop-0.4.0-beta.2-neoforge-mc1.21-1.21.1.jar"
+side = "client"
+
+[download]
+hash-format = "sha1"
+hash = "905fb3f92c4608b021a2d6bc9c2fdcf552ab9829"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8821557
+project-id = 605235

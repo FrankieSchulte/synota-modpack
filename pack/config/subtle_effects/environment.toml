@@ -1,0 +1,8 @@
+# ScrubNub Synota's Suite (1.21.1 NeoForge) — Subtle Effects Environment Config
+# Waterfalls & fireflies disabled here so Particular Reforged handles them without double-spawning.
+
+[waterfalls]
+waterfallsEnabled = false
+
+[fireflies]
+firefliesEnabled = false

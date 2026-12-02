@@ -3,14 +3,21 @@
   "pack_name": "ScrubNub Synota's Super Slimy Scientifically Sanctimonious Suite of Mods",
   "version": "1.0.0-nf21-alpha1",
   "minecraft": "1.21.1",
-  "forge": "47.4.29",
+  "loader": "neoforge",
+  "neoforge": "21.1.268",
+  "forge": "21.1.268",
   "protected_paths": [
     "synota-keep.txt",
     "options.txt",
     "servers.dat",
-    "config/DistantHorizons.toml",
-    "config/embeddium-options.json",
-    "config/oculus.properties",
+    "config/voxy-config.json",
+    "config/roxy-compat.json",
+    "config/roxy-fog.json",
+    "config/sodium-options.json",
+    "config/sodium-extra-options.json",
+    "config/iris.properties",
+    "config/moreculling.toml",
+    "config/lambdynamiclights.toml",
     "config/dynamic_fps.json",
     "config/sound_physics_remastered/**",
     "config/epicfight-client.toml",
@@ -213,7 +220,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/market_materials_and_trackers.snbt",
-      "sha256": "13f8999b0e9836878c720f43ef6205ff922839430e51cdc48efe9ce27d7b3ef6"
+      "sha256": "575808d9bdef769af6a088b8208d117dda08e7ac9a7fea9d32938fba7cbde87d"
     },
     {
       "path": "config/ftbquests/quests/chapters/side_armors_compendium.snbt",
@@ -424,12 +431,28 @@
       "sha256": "db848b623572447d0582fb408b61c7952f40ead5fb1b1c87b98071331deb69f9"
     },
     {
+      "path": "config/subtle_effects/entities.toml",
+      "sha256": "be570b6353dae61bd04dc66da7d4acdda3bdc6754e6c4cd341d57428ec5b9e58"
+    },
+    {
+      "path": "config/subtle_effects/environment.toml",
+      "sha256": "8773596f8b7c2c55922115b62549598711a4ebe7700619fd18381c95acda1917"
+    },
+    {
+      "path": "config/subtle_effects/general.toml",
+      "sha256": "cf77202f237d838316d9606d3fc8fb9c527fbd82d9c7136a02882268eb574e6c"
+    },
+    {
       "path": "config/supplementaries-client.toml",
       "sha256": "f14f3ba1bb809d78c37d3c99210459b72f2471743ce3ec6a68373d69e680ef80"
     },
     {
       "path": "config/tectonic.json",
-      "sha256": "c401985b1224a3600c41e1c883d8d67609dada7ad1d997b9a1feab4ad088eb32"
+      "sha256": "ccd51e3999d6d12cb9f81150e654349e65b5ddce6f1d6f5237e1766c69a26186"
+    },
+    {
+      "path": "config/terrablender.toml",
+      "sha256": "da3d2324849646c8a6bf8337832596002022aa3da0dbab20cf57cc81b3765f7f"
     },
     {
       "path": "config/voxy-config.json",
@@ -2401,7 +2424,7 @@
     },
     {
       "path": "kubejs/data/synota/tags/worldgen/biome/geophilic_forest_rocks.json",
-      "sha256": "38cd7119732a0798aa05a3b0bd985e5beba5597652e064b14b301e867341ec36"
+      "sha256": "41d8937ca8c5d90724b7abb3bd3416e2ae56ef6ae60b6176e9b093db48f3f885"
     },
     {
       "path": "kubejs/data/synota/tags/worldgen/biome/geophilic_jungle_rocks.json",
@@ -2433,7 +2456,7 @@
     },
     {
       "path": "kubejs/data/synota/tags/worldgen/biome/geophilic_temperate_forests.json",
-      "sha256": "5a2f4090b2004a683601b893b4467e0eafb48fb4d357001b91406d1e36bbc5eb"
+      "sha256": "914246347d72e524b15c8e3b36a79997ae3e0fc1e13e3ef0f4254299c9c1216e"
     },
     {
       "path": "kubejs/data/synota/tags/worldgen/biome/geophilic_treed_plains.json",
@@ -2793,7 +2816,7 @@
     },
     {
       "path": "kubejs/server_scripts/06_loot_balance.js",
-      "sha256": "deeaf2be0b28c4de9aa99beea9b583c512f90e7848f6ad8a5e64839cecf7934f"
+      "sha256": "42f0d2a353f1156a3b151cbe025b4d579ea435559eeb410e48f43c93e3e2e308"
     },
     {
       "path": "kubejs/server_scripts/07_balance_hardening.js",
@@ -2821,7 +2844,7 @@
     },
     {
       "path": "synota-keep.txt",
-      "sha256": "287a361e9cc96d6c77b7ea1991edf8bc929abf6607358957412381e5cae1f684"
+      "sha256": "362339fd84f8f5831027182cc73d08c69f0f7dd0fd50813ad18c520dc0f345f3"
     },
     {
       "path": "synota-prism-updater.jar",
@@ -3381,6 +3404,16 @@
       ]
     },
     {
+      "name": "Subtle Effects",
+      "target": "mods/SubtleEffects-neoforge-1.21.1-1.15.3.jar",
+      "hash": "886b352836f2453ed73e6b7b3142fdf34a6cdd72",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/9671/909/SubtleEffects-neoforge-1.21.1-1.15.3.jar",
+        "https://edge.forgecdn.net/files/9671/909/SubtleEffects-neoforge-1.21.1-1.15.3.jar"
+      ]
+    },
+    {
       "name": "TerraBlender (NeoForge)",
       "target": "mods/TerraBlender-neoforge-1.21.1-4.1.0.8.jar",
       "hash": "2016eed89eac0eb0510d2190c3b0b80bf4346191",
@@ -3828,6 +3861,16 @@
       ]
     },
     {
+      "name": "Cave Dust Rethinking",
+      "target": "mods/cave_dust_rethinking-3.4.0+1.21.1-neoforge.jar",
+      "hash": "26f3f75844267d64e0ca94482bd4762ff045b001",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/8975/999/cave_dust_rethinking-3.4.0%2B1.21.1-neoforge.jar",
+        "https://edge.forgecdn.net/files/8975/999/cave_dust_rethinking-3.4.0%2B1.21.1-neoforge.jar"
+      ]
+    },
+    {
       "name": "Caverns & Chasms",
       "target": "mods/caverns_and_chasms-1.21.1-3.0.1.jar",
       "hash": "ea5d7d0c30d321a62c48669202e0e09a94c8c48e",
@@ -4248,6 +4291,16 @@
       ]
     },
     {
+      "name": "Fzzy Config",
+      "target": "mods/fzzy_config-0.7.7+fix1+1.21+neoforge.jar",
+      "hash": "aa04a2ddbce2f50b21d667d2f3e589f9e043e472",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/9326/327/fzzy_config-0.7.7%2Bfix1%2B1.21%2Bneoforge.jar",
+        "https://edge.forgecdn.net/files/9326/327/fzzy_config-0.7.7%2Bfix1%2B1.21%2Bneoforge.jar"
+      ]
+    },
+    {
       "name": "Geckolib",
       "target": "mods/geckolib-neoforge-1.21.1-4.9.6.jar",
       "hash": "71c0a40068fcaeae30d22aae098de107a50d3584aac38f38e0479bd299e7bc1529c8bbdcf1176a7b92ed95fb841e636f07afeb41ab205a5e9ee857231409cf33",
@@ -4484,6 +4537,16 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/8968/561/lootr-neoforge-1.21.1-1.11.38.127.jar",
         "https://edge.forgecdn.net/files/8968/561/lootr-neoforge-1.21.1-1.11.38.127.jar"
+      ]
+    },
+    {
+      "name": "Make Bubbles Pop [Client] [Fabric/Forge]",
+      "target": "mods/make_bubbles_pop-0.4.0-beta.2-neoforge-mc1.21-1.21.1.jar",
+      "hash": "905fb3f92c4608b021a2d6bc9c2fdcf552ab9829",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/8821/557/make_bubbles_pop-0.4.0-beta.2-neoforge-mc1.21-1.21.1.jar",
+        "https://edge.forgecdn.net/files/8821/557/make_bubbles_pop-0.4.0-beta.2-neoforge-mc1.21-1.21.1.jar"
       ]
     },
     {

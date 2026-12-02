@@ -132,7 +132,7 @@ def verify_manifest_urls(manifest: dict) -> bool:
     return True
 
 
-def build_mmc_pack_json(mc_version: str, forge_version: str) -> str:
+def build_mmc_pack_json(mc_version: str, loader_uid: str, loader_version: str) -> str:
     payload = {
         "components": [
             {
@@ -141,8 +141,8 @@ def build_mmc_pack_json(mc_version: str, forge_version: str) -> str:
                 "version": mc_version,
             },
             {
-                "uid": "net.minecraftforge",
-                "version": forge_version,
+                "uid": loader_uid,
+                "version": loader_version,
             },
         ],
         "formatVersion": 1,
@@ -223,8 +223,13 @@ def main() -> int:
 
     pack_meta = parse_pack_toml(PACK_DIR / "pack.toml")
     pack_version = pack_meta.get("version", "dev")
-    mc_version = pack_meta.get("versions.minecraft", "1.20.1")
-    forge_version = pack_meta.get("versions.forge", "47.4.29")
+    mc_version = pack_meta.get("versions.minecraft", "1.21.1")
+    if "versions.neoforge" in pack_meta:
+        loader_uid = "net.neoforged"
+        loader_version = pack_meta["versions.neoforge"]
+    else:
+        loader_uid = "net.minecraftforge"
+        loader_version = pack_meta.get("versions.forge", "47.4.29")
 
     manifest_path = PACK_DIR / "synota-manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -240,7 +245,7 @@ def main() -> int:
     added_paths: set[str] = set()
     with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
         # Root Prism/MultiMC instance descriptors
-        add_bytes_to_zip(zf, "mmc-pack.json", build_mmc_pack_json(mc_version, forge_version).encode("utf-8"))
+        add_bytes_to_zip(zf, "mmc-pack.json", build_mmc_pack_json(mc_version, loader_uid, loader_version).encode("utf-8"))
         add_bytes_to_zip(
             zf,
             "instance.cfg",
