@@ -1,8 +1,12 @@
-# ScrubNub Synota's Suite (1.21.1 NeoForge) — Subtle Effects General Config
-# Deduplicated against Particular Reforged & Make Bubbles Pop, with particle culling enabled.
+# ScrubNub Synota's Suite (NeoForge 1.21.1) — Subtle Effects General Config
+# Deduplicated across Particular Reforged, Cave Dust Rethinking & Make Bubbles Pop,
+# with Subtle Effects particle culling enabled for high FPS.
 enableParticleCulling = true
 cullParticlesInUnloadedChunks = true
-# Handled by Make Bubbles Pop
+# Owned by Make Bubbles Pop
 poppingBubbles = false
-# Handled by Particular Reforged
+# Owned by Particular Reforged (waterDripRipples, emissiveLavaDrips, fallingLeaves)
 dropLandInFluidRipples = false
+glowingLavaDrops = false
+leavesLandOnGround = false
+leavesLandOnWater = false

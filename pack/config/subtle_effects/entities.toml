@@ -1,5 +1,17 @@
-# ScrubNub Synota's Suite (1.21.1 NeoForge) — Subtle Effects Entities Config
-# 3D water splashes disabled here so Particular Reforged handles fluid splashes cleanly.
+# ScrubNub Synota's Suite (NeoForge 1.21.1) — Subtle Effects Entities Config
+# Deduplicated against Particular Reforged (waterSplash, lavaSplash, coldBreath, footstepDust).
 
+# Owned by Particular Reforged (waterSplash + lavaSplash)
 [splashes]
 splashEffects = false
+
+# Owned by Particular Reforged (coldBreath)
+[humanoids.frostyBreath]
+displayType = "OFF"
+
+# Owned by Particular Reforged (footstepDust with replaceSprintParticles & replaceLandingParticles)
+[dustClouds]
+playerRunning = false
+mobRunning = false
+playerFell = false
+mobFell = false

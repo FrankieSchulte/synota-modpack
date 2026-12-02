@@ -1,8 +1,12 @@
-# ScrubNub Synota's Suite (1.21.1 NeoForge) — Subtle Effects Environment Config
-# Waterfalls & fireflies disabled here so Particular Reforged handles them without double-spawning.
+# ScrubNub Synota's Suite (NeoForge 1.21.1) — Subtle Effects Environment Config
+# Deduplicated against Particular Reforged (cascades/cascadeMist, fireflies, spores, pollen).
 
 [waterfalls]
 waterfallsEnabled = false
 
 [fireflies]
 firefliesEnabled = false
+
+[biomes]
+mushroomSporeDensity = 0.0
+pollenDensity = 0.0

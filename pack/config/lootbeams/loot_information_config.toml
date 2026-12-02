@@ -1,0 +1,16 @@
+# ScrubNub Synota's Suite (NeoForge 1.21.1) — Loot Beams: Refork Information Config
+# Keep ground item labels clean: show nametags only when looking at the item, tooltips only when crouching.
+
+[lootInformationControl]
+showInfoForAllItem = false
+
+[rarity]
+showRarityFor = "RARE"
+
+[nameTag]
+render_name_tag_on_look = true
+add_text_border = true
+render_stack_count = true
+
+[tooltips]
+render_tooltips_on_crouch = true

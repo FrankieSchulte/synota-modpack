@@ -23,7 +23,8 @@
 		#Enable spores drifting off moss and mushrooms
 		spores = true
 		#Enable glowing embers rising from campfires and spitting from lit furnaces
-		embers = true
+		#Disabled here: Subtle Effects owns sparks/embers across all heat sources cohesively.
+		embers = false
 		#Enable bushes tumbling across dry sandy biomes
 		tumbleweeds = true
 		#Enable a rainbow in the sky after it stops raining during the day
@@ -37,21 +38,24 @@
 		#Enable falling leaves particles
 		fallingLeaves = true
 		#Enable cave dust particles
-		caveDust = true
+		#Disabled here: Cave Dust Rethinking owns cave dust.
+		caveDust = false
 		#Enable chest bubbles
-		chestBubbles = true
+		#Disabled here: Make Bubbles Pop owns underwater chest/barrel & popping bubbles.
+		chestBubbles = false
 		#Enable soul sand bubbles
 		soulSandBubbles = true
 		#Enable barrel bubbles
-		barrelBubbles = true
+		barrelBubbles = false
 		#Enable popping bubbles
-		poppingBubbles = true
+		poppingBubbles = false
 		#Enable rain ripples
 		rainRipples = true
 		#Enable water drip ripples
 		waterDripRipples = true
 		#Enable cake eating particles
-		cakeEatingParticles = true
+		#Disabled here: Subtle Effects owns cake eat particles + synced sounds.
+		cakeEatingParticles = false
 		#Enable emissive lava drips
 		emissiveLavaDrips = true
 		#Enable lava splash particles when entities hit lava

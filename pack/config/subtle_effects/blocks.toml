@@ -1,0 +1,18 @@
+# ScrubNub Synota's Suite (NeoForge 1.21.1) — Subtle Effects Blocks Config
+# Deduplicated against Particular Reforged & Make Bubbles Pop.
+
+# Owned by Particular Reforged (rainRipples)
+rainWaterRipples = false
+
+# Owned by Make Bubbles Pop (CHEST_BUBBLES_ENABLED / BARREL_BUBBLES_ENABLED)
+openingChestsSpawnsBubbles = false
+openingBarrelsSpawnsBubbles = false
+
+# Owned by Subtle Effects (disabled in particular-common.toml)
+cakeEatParticles = true
+cakeEatSounds = true
+
+# Owned by Subtle Effects across all heat sources (embers = false in particular-common.toml)
+[sparks]
+campfireSparks = true
+furnaceSparks = true
