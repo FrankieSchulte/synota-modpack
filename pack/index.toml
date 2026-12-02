@@ -82,7 +82,7 @@ hash = "5d04de1d11093d030e06d9f631afc6178fd240c662b31a13b229a0f5a9410db1"
 
 [[files]]
 file = "config/almostunified/unification/materials.json"
-hash = "248f27a3bb07b249ca50ec8d7881518b0a39f78a0ad52e15455805e45f319d2f"
+hash = "1dca0b4a676060d5cdb9153d54fd3b009d63627b01f068e8c3712c5a5cdf10c0"
 
 [[files]]
 file = "config/ambientfog/biome_fog.json"
@@ -106,7 +106,7 @@ hash = "78cded2ec116a626bb9ddb716d1424faaf16880549cf9869319c4b0bf20a2b07"
 
 [[files]]
 file = "config/ars_nouveau-common.toml"
-hash = "16ca8cabf6dea3387581879a2930c5ff2f4925142ab230c2c2c85d6aceb50c52"
+hash = "89fff3530bd65c5de39faf175e8d785252bbf998d5bb3ac20fc7976f38e592f6"
 
 [[files]]
 file = "config/ars_nouveau/glyph_flare.toml"
@@ -119,6 +119,10 @@ hash = "110a502ec69c98e6e4af88d6cc84a555a2d379aa1e6d1ee6f373790dfe24825e"
 [[files]]
 file = "config/badoptimizations.txt"
 hash = "48e943609b1d9f8eae7ead14bf2abb538d6729076575b65027bc9582210519ec"
+
+[[files]]
+file = "config/biomeswevegone/world_generation.json"
+hash = "97d01989e27ec7d6efd8e87653128991454eb24ff81762d493ca659827f33413"
 
 [[files]]
 file = "config/blur.json"
@@ -134,7 +138,7 @@ hash = "675ac82d89be709331639efcc0d4f5f99d5714a35491a9b22919f70c111a5de0"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "cfebd660511f7b980765477181b3efe8816b2bb7844f37020ccba49b50ab4b51"
+hash = "3aac028791416a8eda309c2111e465edc008bf9e326909b35b713fc846edfc2a"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
@@ -150,7 +154,7 @@ hash = "edca6902f09e904ac3062cdaa46fdf7ea57d8012955f4fedd24e3082648e181b"
 
 [[files]]
 file = "config/entityculling.json"
-hash = "436b9d056a078fa5222ea73596c4cba51ae5b11dc56b75404b89e30e535d9d88"
+hash = "45604aa1693bee7adc4a9c934027ca3d595b3f03cf01aac68db720ba77574796"
 
 [[files]]
 file = "config/epicfight-client.toml"
@@ -159,6 +163,10 @@ hash = "3699af315c268e543b16dffff82bbff1d6890f443fa9814d06cf6b9d93a00bc1"
 [[files]]
 file = "config/epicfight-common.toml"
 hash = "4f870a135bd36e23c5125f571f243d58e25423ec77ff5598f6cfd3a559a1a829"
+
+[[files]]
+file = "config/equipmentcompare-client.toml"
+hash = "b5d0c107d444ed041ca2927de3e96e6a8f4bb6ec560e4319e6447828a19ea54a"
 
 [[files]]
 file = "config/fml.toml"
@@ -178,7 +186,7 @@ hash = "7af3d90d3189a86c873a1174c67b2f52da21a9732bbbda4983cb0a64dd8a8c06"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/guild_handbook.snbt"
-hash = "599244bce4ff3b75168afc6c9d9da9381b89f7686be9f22112ac133d217957c3"
+hash = "6d32467f83f80a061fd5b98732f809609f6ffabf903fad39f6e598f0587098e2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/market_combat_manuals.snbt"
@@ -190,11 +198,11 @@ hash = "575808d9bdef769af6a088b8208d117dda08e7ac9a7fea9d32938fba7cbde87d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/side_armors_compendium.snbt"
-hash = "9dc0fd558e301786bae61a3b290b54c25af7a0d085e15ece3cd6093e730c49a0"
+hash = "91643d4418c1f7ab0ba43de2caf1e767a67cf339462be99ab6f34f38f55b793d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/side_boss_bestiary.snbt"
-hash = "a9d95dfef40a3b79243d05908a84c887d932f9f76d8cc524be7033d52c762c08"
+hash = "4696672feae0c3480fa177b0306bf59e3c319866f13c4fae10a7e5e9c7aa3b07"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/side_combat_and_relics.snbt"
@@ -206,15 +214,15 @@ hash = "d8fac02ae068c0269defe03cb5acc91d2cdac9e26c954f5faa60409c7ca92209"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/side_homestead_and_utilities.snbt"
-hash = "04b62d74bfd1cde5d4f4d21713349b0020a747cc0e14465aad05976797765d99"
+hash = "30521d3fbd1950611ade7c1f11fc9bc245d078e8942672a9ac0e121f29c88fab"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/side_starlight_and_bosses.snbt"
-hash = "9d2f2d9fd95b0561c5a340824ac72594525a2a996f1a46eea1712ac0ae58ff79"
+hash = "edb215129795b467eb33873f7ca9b701b800d8f8ed67352c775e79b8fba5bb5c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/side_weapons_compendium.snbt"
-hash = "7b8d9f3798d0f4c053a0856a21d547e1caf7ec639e5604fabf38e9bccb273fe2"
+hash = "f6bec1132f91a693550323f186bc4be6495dcbf72c15a60c3339798c2f51082e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tier_0_homestead.snbt"
@@ -222,19 +230,19 @@ hash = "163708a935499e8a23de745d9b2896bf05cf88a12c168052662e6285b6985153"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tier_1_frontier.snbt"
-hash = "5c0df6076a6a16594a133358a70f13d9d79a8f295e2857a37012efe8007ea983"
+hash = "1b7972ad8049931a4ee2021a504af062138b83078ccd0a39c49c53d30298f6c0"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tier_2_sky_and_steel.snbt"
-hash = "7206e7210eab1c48224f1adf8a2b82603d6b786e08e6e5e12d7a232a000a419f"
+hash = "8ea0b7a968714062fe3fe7bf92d6fe783944de01684e2d3dbcea3f923a704ff4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tier_3_scorched_depths.snbt"
-hash = "772ffe3b9dfef1f84f4e93b37b74d252594e878cfbd9dffe2bdc1f971a217f09"
+hash = "decc216ff29c8344535d0eb0452c989f246d38eac977504201ceeaf4ac715ab3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tier_4_void_mastery.snbt"
-hash = "9d6c6792cf5d84a1231789d8c10288fcb192ce8f05e959bb12d101f5bd2b35d2"
+hash = "3fa87544ed6b7477e35a07efad42388fa2a64ced0977e8b50c03ba2e69ffd33f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tier_5_magitech_convergence.snbt"
@@ -277,6 +285,18 @@ file = "config/lightmanscurrency/MasterCoinList.json"
 hash = "aabd2b3b6e80cdc4d0cd1a67ee658b2e51c1bb5260de4025978c14cef2bd3f01"
 
 [[files]]
+file = "config/lootbeams/light_config.toml"
+hash = "28502b00856f76a7bbe2c95017268a472cbd5281dff9a0886867812281e2e0b8"
+
+[[files]]
+file = "config/lootbeams/loot_information_config.toml"
+hash = "a486b58470eb7459c1303f399047cf525fd3c4cdbddce17068546e252748da2b"
+
+[[files]]
+file = "config/lootr-common.toml"
+hash = "e35d6a9f9db75dd5155b87092f07854e1e3bc58004931ecfef1fa45581e78161"
+
+[[files]]
 file = "config/modern_industrialization-server.toml"
 hash = "9dd972d6d54219b9e69a6f2fa0417840ba1ee22870e0901c1dffddf0f43be5ee"
 
@@ -285,20 +305,20 @@ file = "config/modernfix-mixins.properties"
 hash = "f4f3cd45d9f5c9255a881df03be59baf34665bb915487eb97ce75b4797ca4e54"
 
 [[files]]
-file = "config/nyfsspiders-common.toml"
-hash = "4a5c6ebcee81070c2e8794ce20416b11c8543c3c764bbefeb60030f7b14285bf"
-
-[[files]]
 file = "config/orbital_railgun-common.toml"
 hash = "d5927907dface37ebc21cc889b5115faf282a027239e09174cb0e5b256286272"
 
 [[files]]
 file = "config/particular-common.toml"
-hash = "fb00f723cb66d9ea65dc9831ae64c2e2e8bb54d3964b685e499fd82fa2f2b6ff"
+hash = "abbb03ebe5c64969db9d6cf718292618a0a6bc89bb2685263454a23208fed2da"
 
 [[files]]
 file = "config/playerrevive.json"
 hash = "999ff2faf5e67b3a9d9190b9ff53c8f8cbdd129694a2d2983182f30183536e91"
+
+[[files]]
+file = "config/powah.json5"
+hash = "d040b8ef48650d1421dcbbebd9284b92429242f4f6abfc4c41a8636fbaaf1979"
 
 [[files]]
 file = "config/puffish_skills/categories/exploration/category.json"
@@ -365,8 +385,12 @@ file = "config/puffish_skills/config.json"
 hash = "27c4d29366067fffd3449196b5ba95ef04038a3fc39e503bd0354021600bf758"
 
 [[files]]
+file = "config/scguns-common.toml"
+hash = "1e9a5b960ceeea87fa2c13bbb214700fb7ad42e4489a1e7926ab07efba4d433e"
+
+[[files]]
 file = "config/servercore/config.yml"
-hash = "ae2a3b5633b460a6fce5a1bd3548b4ebb2c4a2840b566c79aa87524432be4c47"
+hash = "b371c9bec33b9559b03fe67b55cd73b9975637423020ca857532030759bc80bd"
 
 [[files]]
 file = "config/servercore/optimizations.yml"
@@ -374,7 +398,7 @@ hash = "a30cd9e19a0898f36469b573d68d388b57abbca8cab6b7bb10c630de326ffd57"
 
 [[files]]
 file = "config/snowrealmagic-common.yaml"
-hash = "2966e02eed1283b7cb6bf5584214df1255f3131466755f6ea8b701f0c71f8eba"
+hash = "27fefdb5f8a323051cf61ad0ce84b60b9ead96836321df92430c01e8f3a87403"
 
 [[files]]
 file = "config/sodium-mixins.properties"
@@ -397,16 +421,24 @@ file = "config/streamsreflowing.properties"
 hash = "db848b623572447d0582fb408b61c7952f40ead5fb1b1c87b98071331deb69f9"
 
 [[files]]
+file = "config/subtle_effects/blocks.toml"
+hash = "4f77f5f9e2295a0f30c3e4554743861148d0327a91736a4e72234cb470a55ebb"
+
+[[files]]
 file = "config/subtle_effects/entities.toml"
-hash = "be570b6353dae61bd04dc66da7d4acdda3bdc6754e6c4cd341d57428ec5b9e58"
+hash = "e74bcf16521f8a7739dfcfac2668936f6a65c327e4f19ed5ae0f43418873f78a"
 
 [[files]]
 file = "config/subtle_effects/environment.toml"
-hash = "8773596f8b7c2c55922115b62549598711a4ebe7700619fd18381c95acda1917"
+hash = "f0f8da429046c45288ee9454260abce81951cf4a711f684971bc561937f5bf35"
 
 [[files]]
 file = "config/subtle_effects/general.toml"
-hash = "cf77202f237d838316d9606d3fc8fb9c527fbd82d9c7136a02882268eb574e6c"
+hash = "85ce1afae0ada134a45a0042bf2001470d9bae97f12088374946d24366c93574"
+
+[[files]]
+file = "config/subtle_effects/items.toml"
+hash = "70667d0a11161e1ba23590f16d828a01264d0d21675f0d373c18f7ca141b8f7e"
 
 [[files]]
 file = "config/supplementaries-client.toml"
@@ -414,7 +446,7 @@ hash = "f14f3ba1bb809d78c37d3c99210459b72f2471743ce3ec6a68373d69e680ef80"
 
 [[files]]
 file = "config/tectonic.json"
-hash = "ccd51e3999d6d12cb9f81150e654349e65b5ddce6f1d6f5237e1766c69a26186"
+hash = "ba33a4ff9d11daf7c31808f22261bf5d0e0e43bca03ffd2a7d7039cbef5cde54"
 
 [[files]]
 file = "config/terrablender.toml"
@@ -425,8 +457,12 @@ file = "config/voxy-config.json"
 hash = "00e5df246c281ea5633ccd845847786be61e09b0ba19c796ab5aa5249520d692"
 
 [[files]]
+file = "config/waystones-common.toml"
+hash = "c24370435f62997bfd985c849c5f3dc9eceb04721ac7b356e4de7f1bbd30afd2"
+
+[[files]]
 file = "config/weatherglass.properties"
-hash = "1b9b468cf2bfcc237feef80addd19aa19728fb824367bf1608c4138d21328773"
+hash = "599e173e5baab4b279bf339e254442250f0c07244d2d92a5be9ee6d7c8967636"
 
 [[files]]
 file = "defaultconfigs/aether-server.toml"
@@ -463,10 +499,6 @@ hash = "e1709e90df68d75882e299483345c2afe5b8f90d10e97b0266b74ac167e4ed49"
 [[files]]
 file = "defaultconfigs/rsinfinitybooster-server.toml"
 hash = "a19dc81ab3479708df0515464a56df168a3616a37a2a14c9cc6e5d3de68e3e8b"
-
-[[files]]
-file = "defaultconfigs/solapplepie-server.toml"
-hash = "66f4ae450b846a8814871cb05c8e6696274c220382dc4f780b0f9d9628c88f5f"
 
 [[files]]
 file = "defaultconfigs/sophisticatedbackpacks-server.toml"
@@ -642,11 +674,19 @@ hash = "6d9fba1433edd014d8911a5913a48b922667200564ba625bd8330d9fd41299af"
 
 [[files]]
 file = "kubejs/client_scripts/00_synota_tooltips.js"
-hash = "fc1bc665f8b667ec65045564c33a86919b2f0cea0c592c5e5a32db1cddc7879a"
+hash = "951a295f2a1c9f2efe5ccbc107c4b30500ec2752e1e547417f3063fa6fed9e5f"
 
 [[files]]
 file = "kubejs/client_scripts/01_jei_cleanup.js"
-hash = "b794f7b07996b28d837c3b164d8a63a7f8330f15b27e8036cc2bc1bccd304051"
+hash = "28378ce0955718b0ff0a488b279e983618785bbc7a365b0191ecaa476718e610"
+
+[[files]]
+file = "kubejs/data/betterdungeons/worldgen/structure_set/small_dungeons.json"
+hash = "8da9ab5e270fda916a8f2b13969503f26be3f3ce85b1ef6f8cfa815ba6953624"
+
+[[files]]
+file = "kubejs/data/biomeswevegone/worldgen/structure_set/lush_arch.json"
+hash = "618a4299456eaa855839d99ba21225d08b5ee15d21198468a9d240d8125092ae"
 
 [[files]]
 file = "kubejs/data/block_factorys_bosses/tags/worldgen/biome/dragon_tower.json"
@@ -666,7 +706,11 @@ hash = "46e95c2f2492ab5faec3d949429e31cf72c1c994775453f1e599474347025590"
 
 [[files]]
 file = "kubejs/data/block_factorys_bosses/tags/worldgen/biome/yeti_hideout.json"
-hash = "4c7d5465a2681b86c32b0d4e519318b71d5bcf0f4bfb7019e58f2fac1a0b0ecb"
+hash = "6834a965e1be8b1dfd7e94dfabf48e461ea11635ce5ca9fc3dc3410a7c538705"
+
+[[files]]
+file = "kubejs/data/block_factorys_bosses/worldgen/structure_set/dragon_tower.json"
+hash = "282db6a1eb44c8edca8a0deeb4ae811ab72be60fb2b4c8d0c4a3e46129fe3c33"
 
 [[files]]
 file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/baby_skeleton_biome_modifier.json"
@@ -838,11 +882,15 @@ hash = "a14f5233302affccd9101cd547c18e193a2628063b4a4c72ff7aaf2eb4b7736b"
 
 [[files]]
 file = "kubejs/data/bosses_of_mass_destruction/tags/worldgen/biome/collections/cold.json"
-hash = "42e8eef9720741a01c21b091e14d928881b49ecce9649f26f4758cb3804b1e47"
+hash = "4dbd62a63396840f234cce4ba95be93cdef7d782e7a9493de15cba52ab8a1587"
 
 [[files]]
 file = "kubejs/data/bosses_of_mass_destruction/tags/worldgen/biome/collections/in_end.json"
 hash = "9623a7da05b19645a55f092da8376118983112a3c39c62874bc9558620fdbeed"
+
+[[files]]
+file = "kubejs/data/bosses_of_mass_destruction/worldgen/structure_set/lich_tower.json"
+hash = "25dfe0bf40dc0a0847c056b8d8826658026ee61ef432e7b7e38ccbe0aaa91123"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_decrees/bountiful/frontier_convergence.json"
@@ -874,7 +922,7 @@ hash = "72f4493ee8f5c0bf503b33a692bb14959b7016d904b99545febdf37ca880e835"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_pools/bountiful/frontier_guild_objs.json"
-hash = "e783f11e9b0c8ca5c001e9f792cf68a16cfaf53b6258b8d34d38a22fbe63ca88"
+hash = "0458741ef806e7f2d42f7087b01591d761ad0ab9d3a1c7fc0bec8f0852d5544a"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_pools/bountiful/frontier_guild_rews.json"
@@ -882,7 +930,7 @@ hash = "0560d1bd1f3c45353a22917f83cd03b297c657e4ed38da523634db2c66c0192b"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_pools/bountiful/synota_t2_objs.json"
-hash = "a8e12c88577f6c5aac317bdb96fd784b8a6acde55c51300f114aa974d69ff106"
+hash = "1baa0edba4813ebbb35111aa37ce17a3b184d2007f8a1138b488f3c1f5051dd4"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_pools/bountiful/synota_t2_rews.json"
@@ -890,7 +938,7 @@ hash = "b3e8c4a078ccfa960e088e2e06608a3afc1b4051543b6c2a262ae289f734e371"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_pools/bountiful/synota_t3_objs.json"
-hash = "3eeeb9c8f24d33a559cf0f98b08feab7b183f87f711ad022f34abfde90a27c7c"
+hash = "c42b242c9fcfeb3fbb721a30d4a0c3701defe5e83d9980f44c99c6793056c3bb"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_pools/bountiful/synota_t3_rews.json"
@@ -898,7 +946,7 @@ hash = "571d32f97e8766cb14adddfedd75aec229693e5cd23542c5bb63b34ad02410f3"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_pools/bountiful/synota_t4_objs.json"
-hash = "7bc4a0033980ffea1f37c186eafc9a0ba12a01523fec84a00fbbc51bd5d283d9"
+hash = "1b1b23efa38095af496b5081e2061b42cf44556c93bcf8df5f5c7a3acb60db49"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_pools/bountiful/synota_t4_rews.json"
@@ -906,7 +954,7 @@ hash = "0c374d928750398e09943e57ead8f6a7f1b53c72a835d6d0f093c7f750ebbee7"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_pools/bountiful/synota_t5_objs.json"
-hash = "cea99c30b2a0fa6e1c36106f36799449f6d74e591ac93859c00f25b6a50f7530"
+hash = "326c5e1cec31173a23512cafda84b7cdb5ac41a5c1099df8f01eb595e72ca881"
 
 [[files]]
 file = "kubejs/data/bountiful/bounty_pools/bountiful/synota_t5_rews.json"
@@ -917,24 +965,44 @@ file = "kubejs/data/cataclysm/tags/worldgen/biome/amethyst_crab_spawn.json"
 hash = "e12515df96448144173109213d81677fe750dd582e0701b2a7089301bd9a8e1d"
 
 [[files]]
+file = "kubejs/data/cataclysm/tags/worldgen/biome/has_structure/acropolis_biomes.json"
+hash = "e9447f89a611e0d8374bf55d89bed6662f44271546246ab7761a212e10206179"
+
+[[files]]
 file = "kubejs/data/cataclysm/tags/worldgen/biome/has_structure/burning_arena_biomes.json"
 hash = "c9d7f126a9c231c7e971e159f52408ba028e37219e1a6e8cdd9c0276136526ba"
 
 [[files]]
 file = "kubejs/data/cataclysm/tags/worldgen/biome/has_structure/cursed_pyramid_biomes.json"
-hash = "46e4b606577f2db02d3464612dff8449d6a10c22bdb921040d6d627ee28170c0"
+hash = "75b614498f6c283ff99166cb3e6abfe3a1c43a54b5d73101c4853284da0abd37"
 
 [[files]]
 file = "kubejs/data/cataclysm/tags/worldgen/biome/has_structure/frosted_prison_biomes.json"
-hash = "42e8eef9720741a01c21b091e14d928881b49ecce9649f26f4758cb3804b1e47"
+hash = "4dbd62a63396840f234cce4ba95be93cdef7d782e7a9493de15cba52ab8a1587"
 
 [[files]]
 file = "kubejs/data/cataclysm/tags/worldgen/biome/has_structure/ruined_citadel_biomes.json"
 hash = "9623a7da05b19645a55f092da8376118983112a3c39c62874bc9558620fdbeed"
 
 [[files]]
+file = "kubejs/data/cataclysm/tags/worldgen/biome/has_structure/soul_black_smith_biomes.json"
+hash = "12462d81f04714d4de5b5720898194fad820ce9968eb2e3519bd74b452071dfb"
+
+[[files]]
 file = "kubejs/data/cataclysm/tags/worldgen/biome/koboleton_spawn.json"
-hash = "46e4b606577f2db02d3464612dff8449d6a10c22bdb921040d6d627ee28170c0"
+hash = "75b614498f6c283ff99166cb3e6abfe3a1c43a54b5d73101c4853284da0abd37"
+
+[[files]]
+file = "kubejs/data/caverns_and_chasms/tags/worldgen/biome/has_structure/mineshaft_lush.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "kubejs/data/caverns_and_chasms/worldgen/structure_set/forges.json"
+hash = "5e6f98f265f7d55adf0d41fe61f9ccce646e6b3ae9313933ae055ebb5c8b7cdd"
+
+[[files]]
+file = "kubejs/data/caverns_and_chasms/worldgen/structure_set/vaults.json"
+hash = "c6b299f51ed8db7879d721273e631069eff6a41c2e0f19fc5dd161bea761615f"
 
 [[files]]
 file = "kubejs/data/dungeons_arise/tags/worldgen/biome/has_structure/bandit_towers_biomes.json"
@@ -1001,6 +1069,26 @@ file = "kubejs/data/dungeons_arise_seven_seas/worldgen/structure_set/minor_struc
 hash = "a1989a923dede1894095df16000ee16455f800fd5312afcbd0af0b089f21efc1"
 
 [[files]]
+file = "kubejs/data/eternal_starlight/worldgen/structure_set/portal_ruins_cold.json"
+hash = "f6f5aac3a2df35cb106f84535c64fd236749763cda3c59bfbdafe3b92c2a90ab"
+
+[[files]]
+file = "kubejs/data/eternal_starlight/worldgen/structure_set/portal_ruins_common.json"
+hash = "0e13649350a6d9724d7ad146e03fc749aa01e98b6e3b2a1539b2a8e623d1447a"
+
+[[files]]
+file = "kubejs/data/eternal_starlight/worldgen/structure_set/portal_ruins_desert.json"
+hash = "5b870a56fdb1b1f3dc51cfe5b316982d9026f42cffcff730d88b086befdc620a"
+
+[[files]]
+file = "kubejs/data/eternal_starlight/worldgen/structure_set/portal_ruins_forest.json"
+hash = "0ad6dbad137757effdcb91063b3677167f6c984b4075995b5ee9bb530b9496cb"
+
+[[files]]
+file = "kubejs/data/eternal_starlight/worldgen/structure_set/portal_ruins_jungle.json"
+hash = "e6e6c63fef827b2892719f5f39de23cf6b4088f44d474a8c48d31269953e52fa"
+
+[[files]]
 file = "kubejs/data/explorify/worldgen/structure_set/badlands_pyramids.json"
 hash = "b51606b4f5e2363058c9e2516714efa70a1e667ccc02828ffc4363de57c826c0"
 
@@ -1057,12 +1145,32 @@ file = "kubejs/data/explorify/worldgen/structure_set/watchtowers.json"
 hash = "22aaf44bf29e72d2ec608d583d7e78efb712bd5892672c7d84e13be37635c631"
 
 [[files]]
+file = "kubejs/data/hexerei/tags/worldgen/biome/has_structure/baba_yaga_hut_biomes.json"
+hash = "86ed090108133e1643e7192e97205a5e01eb4c68b71ef84fa2c11dee642ff6ce"
+
+[[files]]
 file = "kubejs/data/hexerei/tags/worldgen/biome/has_structure/dark_coven_biomes.json"
-hash = "b812397e8e0705f66940116d903229e0660b5196e30be9088f4e77447e61cd14"
+hash = "24bd447e207c7cdd5f88de9107d0fb123a27ec462e706453c80f1199d9761c44"
 
 [[files]]
 file = "kubejs/data/hexerei/tags/worldgen/biome/has_structure/witch_hut_biomes.json"
-hash = "b812397e8e0705f66940116d903229e0660b5196e30be9088f4e77447e61cd14"
+hash = "24bd447e207c7cdd5f88de9107d0fb123a27ec462e706453c80f1199d9761c44"
+
+[[files]]
+file = "kubejs/data/hexerei/worldgen/structure/baba_yaga_hut.json"
+hash = "3985cd5bbacbb3b4c65b60a9f12d88f17b425c44e83a2b26845743db4dc75669"
+
+[[files]]
+file = "kubejs/data/hexerei/worldgen/structure/dark_coven.json"
+hash = "aede2b95614e251bcfeeffb391d0353150b299a0b5b359b204b41dc64f10c063"
+
+[[files]]
+file = "kubejs/data/hexerei/worldgen/structure/witch_hut.json"
+hash = "db6902703c4895a50d5e3fb1153ade34470652ce92ead84598f93d3b904caa2f"
+
+[[files]]
+file = "kubejs/data/hexerei/worldgen/structure_set/baba_yaga_hut.json"
+hash = "e6ef95772ddabc7eb2517b0c741078f4a1191a12850fa41ffcd8c6e33469890f"
 
 [[files]]
 file = "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/cone_of_cold.json"
@@ -1119,6 +1227,14 @@ hash = "3853b61f53e74b6de5f7c546c8a0457736e6d5d0cdb03c98c1d1666b9046a12b"
 [[files]]
 file = "kubejs/data/irons_spellbooks/neoforge/biome_modifier/necromancer_spawns.json"
 hash = "280de4a58f7183788b32a55db49204ce879c83448c090da37fa5522f6ebb87f9"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/tags/worldgen/biome/has_structure/impaled_icebreaker.json"
+hash = "089d6a270281f576259834f10eddd07574e220746b8ce6971e39e820972e9668"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/tags/worldgen/biome/has_structure/mountain_tower.json"
+hash = "dd0e4b1996c949f187beafbef79487cb2eb05b68c43b951f6c4819b3dbbc3b00"
 
 [[files]]
 file = "kubejs/data/lightmanscurrency/loot_table/loot_addons/boss/tier1.json"
@@ -1325,20 +1441,28 @@ file = "kubejs/data/modern_industrialization/neoforge/biome_modifier/ore_generat
 hash = "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
 
 [[files]]
+file = "kubejs/data/mowziesmobs/tags/worldgen/biome/has_structure/has_mowzie_structure.json"
+hash = "0ee75ac9e4f5bbcd3fa6ce4f54e081f57590cc6c8831cefcd1870afa88d32ba2"
+
+[[files]]
+file = "kubejs/data/mowziesmobs/worldgen/structure_set/wrought_chambers.json"
+hash = "9db909c997745b5a33dd27a3e18613708e75844300f3fe9e8ab0be40a2983312"
+
+[[files]]
 file = "kubejs/data/naturalist/tags/worldgen/biome/blacklist_capybara.json"
-hash = "b4655dc42f3b4cb8c6ac11a5ecef34132f2ce618f43fa5999c976554ff75debc"
+hash = "c25dc5c55837f120b697fa4f6fb2b6263088889fe9f8c6b662231fb436b8bbe1"
 
 [[files]]
 file = "kubejs/data/naturalist/tags/worldgen/biome/blacklist_great_white_shark.json"
-hash = "457c86baec5bd342bebe4defa957398d686cc12eb11174b6331f21304b65b9bf"
+hash = "ede51d546289faf2fcccf729dc48837eaaa9b4c43e77300acb996087df87d775"
 
 [[files]]
 file = "kubejs/data/naturalist/tags/worldgen/biome/has_capybara.json"
-hash = "07698056ef40497b29308b52d8a2e1e8e54a8f448ae30866873a69454186b32d"
+hash = "9d534fbe4896bd105c9014dbe4f53c0cd53ec419145f380f491e76c86817df18"
 
 [[files]]
 file = "kubejs/data/naturalist/tags/worldgen/biome/has_desert_scorpion.json"
-hash = "46e4b606577f2db02d3464612dff8449d6a10c22bdb921040d6d627ee28170c0"
+hash = "75b614498f6c283ff99166cb3e6abfe3a1c43a54b5d73101c4853284da0abd37"
 
 [[files]]
 file = "kubejs/data/naturalist/tags/worldgen/biome/has_great_white_shark.json"
@@ -1346,19 +1470,55 @@ hash = "d1de0b914097a391649f4187154e816e80a1e1e9e8948c0273e72c9920de9a78"
 
 [[files]]
 file = "kubejs/data/naturalist/tags/worldgen/biome/has_hedgehog.json"
-hash = "eaed7066f9fd5e6b6df0583ddb1f81379d30df2d088f8ac9fb55e77d448866fb"
+hash = "ee584779835e28d4816368a899fdd9db7888a9240f0a982b6d73ff56c0a5ab5d"
 
 [[files]]
 file = "kubejs/data/naturalist/tags/worldgen/biome/has_mammoth.json"
-hash = "b4655dc42f3b4cb8c6ac11a5ecef34132f2ce618f43fa5999c976554ff75debc"
+hash = "16fc5855e6c6af86237e353e2e264252e6bd7acb6cc32ec0a2a5473e7ce8dc83"
 
 [[files]]
 file = "kubejs/data/naturalist/tags/worldgen/biome/has_turkey.json"
-hash = "fea4712905307d4ca82132bf31912deb83ac5ce2e60c65b6983fa223d65e9969"
+hash = "6e7d63681da7e478daa7c41dfd7fc6fea559deefaab827e31c57d9c889bdb579"
 
 [[files]]
 file = "kubejs/data/naturalist/tags/worldgen/biome/variant/tiger/white_tiger.json"
-hash = "b4655dc42f3b4cb8c6ac11a5ecef34132f2ce618f43fa5999c976554ff75debc"
+hash = "16fc5855e6c6af86237e353e2e264252e6bd7acb6cc32ec0a2a5473e7ce8dc83"
+
+[[files]]
+file = "kubejs/data/nova_structures/worldgen/structure_set/illager_camp.json"
+hash = "fce93390e08425f604311ff305a2e1289b3cf455f20c8eb7e132e48bc5d1ede4"
+
+[[files]]
+file = "kubejs/data/nova_structures/worldgen/structure_set/taverns.json"
+hash = "c9d439a2abc6060a496cde20801722273bcf4fa07e9c8a831b61497b58f17f5f"
+
+[[files]]
+file = "kubejs/data/nova_structures/worldgen/structure_set/underground_house.json"
+hash = "ea5a8f572ba47c684cfdd85fb97225838a8f5ae04394e693bbcd8d73169c56d1"
+
+[[files]]
+file = "kubejs/data/nova_structures/worldgen/structure_set/villages_jungle.json"
+hash = "aaeea2ee37f017fafd80de4e40074c2293d2bef72a36287966ed97f8ee3540db"
+
+[[files]]
+file = "kubejs/data/nova_structures/worldgen/structure_set/villages_swamp.json"
+hash = "c8885776c561f46da6c160a2b43aac7a163b81186cb4d53c6c6a8f90c1fe9ff1"
+
+[[files]]
+file = "kubejs/data/nova_structures/worldgen/structure_set/wild_ruin.json"
+hash = "fd3dc76b5469240674cc005de3add9114befc83fd8ef6c7b6330011f0b44af02"
+
+[[files]]
+file = "kubejs/data/powah/neoforge/biome_modifier/uraninite_ore.json"
+hash = "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+
+[[files]]
+file = "kubejs/data/powah/neoforge/biome_modifier/uraninite_ore_dense.json"
+hash = "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+
+[[files]]
+file = "kubejs/data/powah/neoforge/biome_modifier/uraninite_ore_poor.json"
+hash = "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/amethyst.json"
@@ -1697,6 +1857,50 @@ file = "kubejs/data/shippingbin/trades/tier1_hexerei_dried_yellow_dock.json"
 hash = "736db9269541b489694d8178e1d4b7c9d96e8c583ec1e38c7eedd30c76a947bd"
 
 [[files]]
+file = "kubejs/data/shippingbin/trades/tier1_jewelry_garnet.json"
+hash = "7de504b7df9c9e045161e6eeb80cce5cc29ffe04db5672beab6ef7df8d960d95"
+
+[[files]]
+file = "kubejs/data/shippingbin/trades/tier1_jewelry_peridot.json"
+hash = "78fedda1a762318e6dc9b2f68b540d5956742f822dce2550cae01a24c63eda6f"
+
+[[files]]
+file = "kubejs/data/shippingbin/trades/tier1_jewelry_topaz.json"
+hash = "6e32e55aca0982a847df5d4e2a1319ca933d6113528e820c08a3518d086f6448"
+
+[[files]]
+file = "kubejs/data/shippingbin/trades/tier1_reliquary_catalyzing_gland.json"
+hash = "67ad342aeb9bd1ee48038a480e99fc2dd2b327048c273603e5f4a2b9edb68626"
+
+[[files]]
+file = "kubejs/data/shippingbin/trades/tier1_reliquary_chelicerae.json"
+hash = "de37bde14e362efc805d519f361a8d6339ddb94b776d5ba9c1538e10bf5e4adc"
+
+[[files]]
+file = "kubejs/data/shippingbin/trades/tier1_reliquary_rib_bone.json"
+hash = "58a310e23bd6b2026f965f5d29f9a58aacced39e2a49f8587701e574e6f08dba"
+
+[[files]]
+file = "kubejs/data/shippingbin/trades/tier1_reliquary_slime_pearl.json"
+hash = "08aaf71d1d843da282da0fe0c94e6e9f5ef0e15e1ce2ced72ace437eb63286f7"
+
+[[files]]
+file = "kubejs/data/shippingbin/trades/tier1_reliquary_zombie_heart.json"
+hash = "e93f91a76c12529298f04703600a3ad5050a7059ccb30f2691b4f6a69392f3e2"
+
+[[files]]
+file = "kubejs/data/shippingbin/trades/tier1_scguns_anthralite.json"
+hash = "3c40705e4f57d86e25e01a812e399db207d04042a1aa9c5410088459444ad76a"
+
+[[files]]
+file = "kubejs/data/shippingbin/trades/tier1_scguns_copper_round.json"
+hash = "57c0d4a9103eb03a8412cdc36b53e74d03083e61a7b99348d787db69aa6bd215"
+
+[[files]]
+file = "kubejs/data/shippingbin/trades/tier1_scguns_treated_iron.json"
+hash = "23e5eae858b44275ef70448d2741e02361942d5bfc6cb0523890a4704b61ca2d"
+
+[[files]]
 file = "kubejs/data/shippingbin/trades/tier1_silentgear_bort.json"
 hash = "391f94e8d4b60c57280cdab513edb90aaf58aeeb2079c5ad55bb1deb86db661c"
 
@@ -1745,6 +1949,14 @@ file = "kubejs/data/shippingbin/trades/tier2_aethersdelight_parsnip_pasta.json"
 hash = "474f7efd3b37aa5a441ba34f99818f4e5428bf200ed06807bf8c03aa7fde17e1"
 
 [[files]]
+file = "kubejs/data/shippingbin/trades/tier2_apothic_hellshelf.json"
+hash = "3f42d842b26349eb3f0c5430415eb9df90fcdcb5ed905ac5047409f64ff45f47"
+
+[[files]]
+file = "kubejs/data/shippingbin/trades/tier2_apothic_seashelf.json"
+hash = "0181c44b7d7a56cbdb5ff0e2caeb60e939f40db642026c1416e2ef9c2c6e4881"
+
+[[files]]
 file = "kubejs/data/shippingbin/trades/tier2_boss_sun_spirit_trophy.json"
 hash = "61f8022e119de1ced4959b940775bdeb85d69c19186216037e2d80cc7e5f5c5d"
 
@@ -1783,6 +1995,18 @@ hash = "32bec5b2b38144f8298b037b3b3ac397916c72c93783336a56d93482bb0eaefc"
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier2_jdt_ferricore.json"
 hash = "797e9b6808a008b857c45489a35475b62c374150dc8fdc203e6bf52cd3c02ee9"
+
+[[files]]
+file = "kubejs/data/shippingbin/trades/tier2_jewelry_moonstone.json"
+hash = "5d14dc272b07c6b168322af772b1798da93f42db58533cde22ee65a794690d93"
+
+[[files]]
+file = "kubejs/data/shippingbin/trades/tier2_jewelry_ruby.json"
+hash = "0ebe8ac308de3b92714bff7c0930b6fcdeee9897c3ebea11002b9385d926b1c3"
+
+[[files]]
+file = "kubejs/data/shippingbin/trades/tier2_jewelry_sapphire.json"
+hash = "a8e09e1d0f25619aaa80844de0eea43389935e0e891b3977b1fa279e79c2a9eb"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier2_mi_aluminum.json"
@@ -1829,8 +2053,44 @@ file = "kubejs/data/shippingbin/trades/tier2_oritech_nickel.json"
 hash = "cf6c551a5814131ce666e67128ab477e677ae28683deeb09456c357df09002a1"
 
 [[files]]
+file = "kubejs/data/shippingbin/trades/tier2_powah_blazing_crystal.json"
+hash = "6e9dcc10d36506e68ba74c85eb0d47634d6a12b34eace67f6f9d1af87c46f302"
+
+[[files]]
+file = "kubejs/data/shippingbin/trades/tier2_powah_energized_steel.json"
+hash = "c2f44c7d96466c8eecfb0be79c677f25a455572199905d16cd9dffd9e0c8c71c"
+
+[[files]]
 file = "kubejs/data/shippingbin/trades/tier2_rare_ink.json"
 hash = "fba9888549d682e33bad0aa46bcc0f7d5ada09f6167c8ddbd4931db13196ca1f"
+
+[[files]]
+file = "kubejs/data/shippingbin/trades/tier2_reliquary_frozen_core.json"
+hash = "88d75d5f660fcd342b88db577438d26330df860680c7d98a1d07bfaa08d0e550"
+
+[[files]]
+file = "kubejs/data/shippingbin/trades/tier2_reliquary_guardian_spike.json"
+hash = "dfc3d8cd34f66f62389a2eb1b55ce035630eb4f2e1180865506ad4b6d78d847c"
+
+[[files]]
+file = "kubejs/data/shippingbin/trades/tier2_reliquary_nebulous_heart.json"
+hash = "7f1b79650671cd9b858ce276e5aba56aee44635c2256f7e4cec88a43e5bb393d"
+
+[[files]]
+file = "kubejs/data/shippingbin/trades/tier2_scguns_advanced_round.json"
+hash = "96a37f144f383de0e643760c7c6015d6347d4130db8141e0529899657cb4eb8e"
+
+[[files]]
+file = "kubejs/data/shippingbin/trades/tier2_scguns_ancient_brass.json"
+hash = "d34c75fd62c7db9e58e3db30652857ce7abe172af8dc204b065b7e06ee904e7b"
+
+[[files]]
+file = "kubejs/data/shippingbin/trades/tier2_scguns_shotgun_shell.json"
+hash = "621ddbc0404aa36e3163928ac5329ec00b2b6ce6a99a06776eb92fe3dc38a503"
+
+[[files]]
+file = "kubejs/data/shippingbin/trades/tier2_scguns_treated_brass.json"
+hash = "1ce796f208d8262ccebf3f7b863954191b897da4b4dc2a491165c85417857785"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier2_silentgear_blaze_gold.json"
@@ -1855,6 +2115,18 @@ hash = "ee074b4c78c688ce056a5d42d80e27c08758a396e1ae6ee33783e0ea1474318a"
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier2_vanilla_trial_key.json"
 hash = "c27d861977c4b59cc158b538c191fc6c3f245b9fffd69a4982941254cd299db8"
+
+[[files]]
+file = "kubejs/data/shippingbin/trades/tier3_apothic_deepshelf.json"
+hash = "ea3c37309bf5db7a02ef0b5b844c0654173cb264f2a00e959a773634e3de3a0b"
+
+[[files]]
+file = "kubejs/data/shippingbin/trades/tier3_apothic_extraction_tome.json"
+hash = "f287ccc3398ed7f664e8a238baea0f324cac8fc218de2219e0a220807a5a2674"
+
+[[files]]
+file = "kubejs/data/shippingbin/trades/tier3_apothic_warden_tendril.json"
+hash = "71ba30c0aa8b5420dd037a95e198a9086841c7d581c03513d9abd3b062825e13"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_blaze_rod.json"
@@ -1923,6 +2195,10 @@ hash = "cd17b7d33a75ac57442e1494dce96fd07d5d650c16d30393242d195a34f1d45f"
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_jdt_celestigem.json"
 hash = "a6638170118276bf3d01074bda490849386fe3a99a2bea56c8401221574d69b8"
+
+[[files]]
+file = "kubejs/data/shippingbin/trades/tier3_jewelry_onyx.json"
+hash = "91316f26da66419c63b559c54bd8cd3606731dbb58d1ac18cd29bb2392ea4b2a"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_legendary_ink.json"
@@ -2005,6 +2281,26 @@ file = "kubejs/data/shippingbin/trades/tier3_pbees_honey_treat.json"
 hash = "c150f3e0434dcba2bc7cc79107f33f2211f7c84b5e574f6372ec8001d82c7511"
 
 [[files]]
+file = "kubejs/data/shippingbin/trades/tier3_powah_niotic_crystal.json"
+hash = "3b50e2c072fdac8b0c2138259a8eae46053c194883cb45f45b8fea729ee38a73"
+
+[[files]]
+file = "kubejs/data/shippingbin/trades/tier3_powah_spirited_crystal.json"
+hash = "4ed9ec3b3ad0ec7be6d2d24bf381b600ffded09e34c018a6976596dba147c7e9"
+
+[[files]]
+file = "kubejs/data/shippingbin/trades/tier3_reliquary_eye_of_storm.json"
+hash = "ef7ef57c97b646413b2f3a78e8760888c46388e5bdb2b838f126c0a2fb60148f"
+
+[[files]]
+file = "kubejs/data/shippingbin/trades/tier3_reliquary_molten_core.json"
+hash = "efab512bda73611056be6e330a7853a339a1d56af4fe25f1d060dd0b9c6df8a0"
+
+[[files]]
+file = "kubejs/data/shippingbin/trades/tier3_reliquary_withered_rib.json"
+hash = "dfd1e6107ebf5d46fabc3c4e664bed34f955450d3a31bc60217d81fcfb122fa4"
+
+[[files]]
 file = "kubejs/data/shippingbin/trades/tier3_rs2_quartz_enriched_copper.json"
 hash = "fb09d67ba5147f635dab947b772026c3049befda3433ed0ee2313f13b749457a"
 
@@ -2021,6 +2317,22 @@ file = "kubejs/data/shippingbin/trades/tier3_rs_quartz_enriched_iron.json"
 hash = "aaa351506a0b52e0baacd5a3a7afda9e537b893d48f8fa27fab91064c17e87f3"
 
 [[files]]
+file = "kubejs/data/shippingbin/trades/tier3_scguns_diamond_steel.json"
+hash = "c3b0b128c1ecf88f79238cc22b661636268130edfb73f4859611f094c3902488"
+
+[[files]]
+file = "kubejs/data/shippingbin/trades/tier3_scguns_energy_cell.json"
+hash = "8be7ae23e8aad21a0e0e0724d12fb74d5c631e86a2f6cdb41eb30c0687ef9a76"
+
+[[files]]
+file = "kubejs/data/shippingbin/trades/tier3_scguns_nitro_powder.json"
+hash = "b64ba11076c14b69f8514d733a95adc2e4bbd36c1c95a864b430baaf3b3e1935"
+
+[[files]]
+file = "kubejs/data/shippingbin/trades/tier3_scguns_scorched_ingot.json"
+hash = "49fda068cf0f35e775e311e542beb498c67d77ad6d44a136886c48d84a6ec4c1"
+
+[[files]]
 file = "kubejs/data/shippingbin/trades/tier3_silentgear_crimson_steel.json"
 hash = "d2a59f14d1a6341405f639696471105ea3eb5ab5b7d0a59779fa8e878b40ad73"
 
@@ -2031,6 +2343,14 @@ hash = "3b55d40510114b460978943044117b1d5b5d38a8092513039df024538c1d30c5"
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier3_starlight_golem_steel.json"
 hash = "b4ab274aa0629840392f921910fbd9d36fd85d1096c9952fad51104c8217c74a"
+
+[[files]]
+file = "kubejs/data/shippingbin/trades/tier4_apothic_endshelf.json"
+hash = "1e44c3e29afaf9104a26e92e75a9e56a2a8745aeee83a66e77eaf6a8ed20a53a"
+
+[[files]]
+file = "kubejs/data/shippingbin/trades/tier4_apothic_infused_breath.json"
+hash = "53edcd9b438533e6427e37fef505c3f1ab4db9d0bb662f1bc5b85d3952299338"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/tier4_boss_void_guardian_trophy.json"
@@ -2185,6 +2505,22 @@ file = "kubejs/data/shippingbin/trades/tier4_oritech_prometheum.json"
 hash = "6211c6442c48e54eee4b87ec32d09e4a06d3e862756cbdc42543349b66513340"
 
 [[files]]
+file = "kubejs/data/shippingbin/trades/tier4_powah_nitro_crystal.json"
+hash = "ff2c770b57516a2c023738c5909885493a0dfc9202a329174bae46d149eb71b7"
+
+[[files]]
+file = "kubejs/data/shippingbin/trades/tier4_powah_uraninite.json"
+hash = "c609512d0feaf6168171b9bb226f8ef63d57821d30a3fd2db83b4bfc6ba7d5f4"
+
+[[files]]
+file = "kubejs/data/shippingbin/trades/tier4_scguns_plasma_core.json"
+hash = "ce281f855a4e796aaf4325b7904b5551a7c59f98463bb4c97a79d6b73ce59dfa"
+
+[[files]]
+file = "kubejs/data/shippingbin/trades/tier4_scguns_sculk_cell.json"
+hash = "8d98ec399a29ca81d1536f1bf255fbefed51a024bd5ab382efa931a1051b3b0c"
+
+[[files]]
 file = "kubejs/data/shippingbin/trades/tier4_silentgear_azure_electrum.json"
 hash = "08ff2fe856bd40793a0f0c5244cfdc53c14b34380f4d6ced40cfc01417b8aac5"
 
@@ -2219,6 +2555,694 @@ hash = "6f237fed1cf509ecfda568a54efcf16baf21fad414cbd338e10de37dd8488557"
 [[files]]
 file = "kubejs/data/shippingbin/trades/wheat.json"
 hash = "476b1c8a69d4a013f45789a21ccb7506fb09c29c54a4ceba656e4a410c0ca147"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/arcanethyst.json"
+hash = "cc81cef386b9b5afa2efd3303c381bc2b3dbfcb183b7eab95c3a1d8bc5528680"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/awakened_lichblade.json"
+hash = "4145c0926631d8a7aaae8a3173b29dc3769377623285771df51077973581345b"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/bloodwake.json"
+hash = "518c6f36acd8f2aab633a3f62b6903baac94fff0e2d0726321c10b8f44dd0a96"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/bramblethorn.json"
+hash = "38889eb53856f6e77963255ce4c25967fdbfc56ef898fe9aa6074558e03d479f"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/brimstone_claymore.json"
+hash = "ed4aa7794827bafbfce4317e30466e8c83a6f075c054d8a1d037aa55a73c47dc"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/caelestis.json"
+hash = "dd4544c2d4ac13ea48f8cb77108115bacf28ef10ff9541fcccf9715f87fcbcc2"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/chompolotl.json"
+hash = "aa0a137717806040df9144295377115deb64a5f5ba1c49c9cbadb7688c9aaf55"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/dawnquiver.json"
+hash = "793e79f6dea7d4f7f596ffc6c56419f8d2373657ab3a5c4ece48dfe40a90c3c8"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/decaying_relic.json"
+hash = "cd38dadfac1963b9981d7ddfc039bdb278455c0d1a0939adba9b7eccee4ea97b"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/diamond_chakram.json"
+hash = "ee32b5bad6eb26143a22c5ed4adb051bbeee9d0f012a63f9b69f73160c42c0ff"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/diamond_claymore.json"
+hash = "91fdf7a22be11f8d669e0328d4a5ba7cac9e10c8232aa1b7d8cf04a534d8f6da"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/diamond_cutlass.json"
+hash = "c975241cb84874b17d64341e3ea477ab76c0e56fe218ca0ee003051ef49e3c24"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/diamond_glaive.json"
+hash = "125c02fac30545a3f330a7eb05d19b5c0590afecfcea770a9ad271180a49175e"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/diamond_greataxe.json"
+hash = "22d83ff86030c5cfb56961645a41f7d5539743dc71e3530eb9da9613267c2183"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/diamond_greathammer.json"
+hash = "c1640a5f62d3e1d1381d46dadb1ceef0e4494f3d69c0ac9001c7df51b4955fe6"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/diamond_halberd.json"
+hash = "e3f09a6da0882c6c4c6c806b044583803c1c1c2b46aa7b5fede19403e868605d"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/diamond_katana.json"
+hash = "584eebcd6c9e9eac798bb926519cf6f92f1f74f2debe3dff9666ebb0b6bf874a"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/diamond_longsword.json"
+hash = "2c43fd1f393f79c6a0f325c874626583cb7b907c829f3e6955f3c9181f5873ed"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/diamond_rapier.json"
+hash = "f27693cd4733e8bab0ecad5cfd752dbb90a8a61c4ad9a9d9d00bf250de8162fc"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/diamond_sai.json"
+hash = "9e8e6463cf5aa2a4aba9078a67e0c73f07c5e45bb5853d0334ae7593b1767ce6"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/diamond_scythe.json"
+hash = "c686efeeb77fded7065c0790a6a4cd7ce4d8f6fed5900d1a38d1e12cf7b01911"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/diamond_spear.json"
+hash = "45e01da4e3d2b76384c038430542475d92306c2533440f735df01e0a275b7942"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/diamond_twinblade.json"
+hash = "31053f0808ac9d5f0d39425bc3303c6e5da0f64bd0520c37ff3fe528409d4710"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/diamond_warglaive.json"
+hash = "14160868e0920aeee0bb93c913c8e80d0d99171346103684cf3f491fb59429cd"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/dormant_relic.json"
+hash = "08740d731a70a528077eed84faefed732421000aabe0b40643ece6761ba24053"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/dreadwhisper.json"
+hash = "749b175b40eb37e62290bfa6e209559a222b36cff0e8ad55536dbaa41d691313"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/emberblade.json"
+hash = "8c9765f37ffde07e89be64b7e4b10809a5c7cc9a40ed14b9826f054a49c3ebea"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/emberlash.json"
+hash = "056e97ab1d2592d000873e9b6a10bb5b2630d8d6be9a7a3fb6a866bec94f3163"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/enigma.json"
+hash = "c1286624f99757be4af75f423893ddcd245bf8ee8f82bca1ace553b665054260"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/flamewind.json"
+hash = "1a17a65bcaf137ac0a404ae8b378b1284dd5c3b392102d185a4fc2fdfd414395"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/frostfall.json"
+hash = "ce28a7d7c18b0e723224037974983c8ed672360dca91c1384b63d7672ef19815"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/gloampiercer.json"
+hash = "aa0a137717806040df9144295377115deb64a5f5ba1c49c9cbadb7688c9aaf55"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/gold_chakram.json"
+hash = "51ab704c5e7e3186adc23cb612fb3cef39fbac5b8e2763e908b50cefa3e59c8c"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/gold_claymore.json"
+hash = "fc19763e41dd00500e5cca8e5b47a72cac59aa0ccc105bc53c8089e9fded5b05"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/gold_cutlass.json"
+hash = "399a2a3e38045f2f8276631e64154b470927eabad3474a3051a876e3e4a387a3"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/gold_glaive.json"
+hash = "4b62545947aa48591765d91bcccc068d5b6b9ea918ad4131d1d828023c6b2861"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/gold_greataxe.json"
+hash = "badc1ff1e83ea5eead0ff01ef48b1f408a2fcdf544ef79d9e37448ff78f773d4"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/gold_greathammer.json"
+hash = "9f2beee071fda54662cb2d21ada1b035e84910f98f11b181531743e75e52bac8"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/gold_halberd.json"
+hash = "e3b47aa55f54a52517ad975fca0097c35f53f630b0bac299945f13398a7c2d67"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/gold_katana.json"
+hash = "b8fbf9d65852fb121b7a65e5ab2ab6e657659cc96bea32ced5e6a66735c56af3"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/gold_longsword.json"
+hash = "e9a1bb2bbc6fab9fa28304dff5761649ea8fbae2d51b77a9051cd254429cec56"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/gold_rapier.json"
+hash = "3e39ee4a348d8a96e9546011f8f946a414f652b01f8457f0682642aa6ca8439c"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/gold_sai.json"
+hash = "7e7c64ee6b9572953438038ccba767d2aa5bb6d3d12c68e3af1a1d8e2e3ee8f5"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/gold_scythe.json"
+hash = "2985f5806bf61a59677d943ca5172900e035cf94e623ebe54229a34e334b471c"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/gold_spear.json"
+hash = "245b3f71bfc3694e89d83299b28802190aed7c2e705406c719238af4fea44f37"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/gold_twinblade.json"
+hash = "b762ded500500760663cfcb86d93ec1fd0da815c31801d7b6b294a655252f307"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/gold_warglaive.json"
+hash = "daa6eaa51e9b6f71a4cc37befa21403266d3ef3ec1448e86c866fe3b352aa00c"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/harbinger.json"
+hash = "73ad440ef02d230bddb5519660e9fc9a14dab6ec4a4dfbaf74a8bba0ee305bad"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/hearthflame.json"
+hash = "bc6ce4bc74aef4ccf4539030b1eaf8b03d8268359d693bb6779292de3a7ede2b"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/hiveheart.json"
+hash = "2a10994f3a95655d7ed7039839be5f21434283ed9a9384415cd6574e21aa989e"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/icewhisper.json"
+hash = "fb727612c6c7520312e0fa91fe94c1c76ac5a1ad65dc2eb7d463e9b3e25e66cc"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/iron_chakram.json"
+hash = "bac999c2491a5abc4e02fbf1b40605c8142bc3cb805ef7a183f965236b844567"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/iron_claymore.json"
+hash = "290433e1d1168a87232fd93c1ae338220a217dcf0cfab3bc2a99ac5ce41ac5a0"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/iron_cutlass.json"
+hash = "57d0fc78b873f9fef12f0499e23d88be97ec62ccfbf3c3e4c4ac340a0fde9407"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/iron_glaive.json"
+hash = "f09ca6ee2c424d45e9f86a6fab163e03c655fc91f8dbc0169733a622f4d7a141"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/iron_greataxe.json"
+hash = "e3154bee85ffd6a24d620346cf796b7e600cf3ba21c6e9d37ce5ed386a57e4d0"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/iron_greathammer.json"
+hash = "e33b75546140b5558480eb7ab652c0ee5273f8deac860f5843932c35637e8827"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/iron_halberd.json"
+hash = "865c7e4cc08143f4e8f3e740d8a30ba4bf470035f48e4aebf724b33c4ed28e00"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/iron_katana.json"
+hash = "0c58e5bf174a67e798f907aaafaf3e8079888d9a70b6e4cabe79cb99f1a1e697"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/iron_longsword.json"
+hash = "2fd4d34bd2fa461b89402e4ef3a12aff07185cb89efcdcf6b3e1811100d5078c"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/iron_rapier.json"
+hash = "8fe4e8869a842b2547cce37359a7b87b644d2fd4d0b6d61de1279eda41e4ca56"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/iron_sai.json"
+hash = "b79dced170864284e4f0768c73d41606a298b1529c3bad20e2b3ac948ff3c446"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/iron_scythe.json"
+hash = "63144286a14e1ae7460aa552421d1a0f067fb55159e03af72b9fbf4fe2515ab3"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/iron_spear.json"
+hash = "62bdc66a57c4b5e9fe8fcae750b1d7f03716e1b5759c3a0eb59358850f5aaf0a"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/iron_twinblade.json"
+hash = "3595253a0119940fa8fe6236c4764e360e91bb7df2e027f99b01493b526b62dd"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/iron_warglaive.json"
+hash = "be3ea8c8cb8e69b403acc6434c33c916726554ab38adb92eb2a542af51a0f38b"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/livyatan.json"
+hash = "6e60429a8676389de2d76f0d09c9b97ffa16c153b9ad735f6351ad279b1ad743"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/magiblade.json"
+hash = "69bc32df26aa45d78ea57bbce6bc41a5e16198f685066d3af1651d6036fc250f"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/magiscythe.json"
+hash = "42a27023284aef400bbfd21f9c0480d55422cea02be88c3d7861d0d435305cb8"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/magispear.json"
+hash = "c12467948481b48bfeef9410950d87699a5afafe06d0398922bf0d412d819c93"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/mjolnir.json"
+hash = "f50cec097a67f7e9ddab0f44114b62eca1fd619478782f7a5c7d8e37d300b9ec"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/molten_edge.json"
+hash = "9ffebe72e99544d406b3f526595a212384a854ca0097b0097272e229f4326250"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/netherite_chakram.json"
+hash = "672979add8bb2e6e3f8bddcef9fee2f5c95d8d5e79499962b2281a1b632cc9bd"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/netherite_claymore.json"
+hash = "f5076cd431126900cbc5d032b8b2af4daff55024582826582a4e6d685edbbb14"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/netherite_cutlass.json"
+hash = "d7f8280060e4f688a13e3ccfd1d7f29bfb31bf6f03c724f8cf56c5517bf39851"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/netherite_glaive.json"
+hash = "2cc64c9984ac045a20d1863530e9da93add11f9ac6dd3bedf56e8192aa6f2223"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/netherite_greataxe.json"
+hash = "2e5102a52e7ff50d236d112847576ad9ba6237fef5a20554720d480fd52c439a"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/netherite_greathammer.json"
+hash = "f645b2954361f746daf07f4a8b0e43349f2b3a859257e9e40cb9dd3c853cc97b"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/netherite_halberd.json"
+hash = "e28c8023d6d8c89b8a94292a3a1e040f5fb05b42b2a829d0db838974175ecc65"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/netherite_katana.json"
+hash = "cc577562817c1c310ce5b86de9e47fad0f5be0ebc6c8b936c127aec19a13e0e8"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/netherite_longsword.json"
+hash = "cf6ed91b08ca7122f79824f978a6419c0d62d0f072e8a17ed6083f8dba4afd01"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/netherite_rapier.json"
+hash = "b627a719e9266eda86f55b428f20eacf0967bdc2b8b567ae55f998cd552e18c5"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/netherite_sai.json"
+hash = "fdac042861eb4d0e1146bf9fb9450e8d581c304f8d6686ebf3e52eb35a2e4fc0"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/netherite_scythe.json"
+hash = "cc0886c8726700ab4d4bb2d4c3a8531750b98d810963fc2926e3a867434eaf2d"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/netherite_spear.json"
+hash = "2e3dcff05bd794998db3397cac3bf5c71f74a173331e2defcd1f7af10fc59a6f"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/netherite_twinblade.json"
+hash = "de6e8a30873aedcdb13db65199b4918404689ded26ee9673cc48ede49e3969ba"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/netherite_warglaive.json"
+hash = "85b270a6bdeaff478270bf0ee7123b44f5673a5c9b1a57238cbe720d78e1418c"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/ribboncleaver.json"
+hash = "2c80cad628df68d87e6dae7f939a9c5d60e4d7ba60a634941462065f8793fe9d"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/riftmane.json"
+hash = "d0d7ed87c1a48e24c0e0f9636d88de8f453b4317605c2796774b4694b6ce9e1a"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/righteous_relic.json"
+hash = "f727b19388db0da58350c60fb0521de5171cd53404ecf1a3ddcfe076e6bb1155"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/runic_chakram.json"
+hash = "d0ecc9044d54fe47b9b28f752392c1a867d799fdb436d08d7986fa552edd4a19"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/runic_claymore.json"
+hash = "e430ca4ad09ab022931c7eb0d1c710137895635963f72ed6fdb5437304a03d8c"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/runic_cutlass.json"
+hash = "1090c1a4b755d31fca827ea92f95955595167df57c99b694108c690c02900368"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/runic_glaive.json"
+hash = "aec318d724a0e5d4afe32d48718238bd419f257e4e00e5541dfeaf9639716925"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/runic_greataxe.json"
+hash = "f7f744997e9c174a46cfe980bbae69631073e083f83ebedd0b9b86ac2b9543e5"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/runic_greathammer.json"
+hash = "b175e0a0c2e04c1fa30274fbdd5e2feed2d64587ab2c52b37a7014781bcc8b60"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/runic_halberd.json"
+hash = "5350f15845b271e2983c5a05c89501445cc8df3ca4e9b7404a6c46a262f317b7"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/runic_katana.json"
+hash = "2cd98c0329955fb5b5691abd09b730764a5baa3445a1e223faf91adec6d8ca0f"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/runic_longsword.json"
+hash = "312db435e0eba4b7a5a5f107261ca5986207da168b4da641fac0885951630aa2"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/runic_rapier.json"
+hash = "32a05e16677e4758bd807ca8e0b5376aef7c9115d6b734da57aedecf87c80262"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/runic_sai.json"
+hash = "eaf3d1b2f9159042140f7d847d9a1746e27ac116071e81fc597ac65b12979cc1"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/runic_scythe.json"
+hash = "71062a3642fad0fddc8bd06514d498ed02341de57ae0048cff04fe7ec2374451"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/runic_spear.json"
+hash = "bfdc2a6bde7e1a037d34223477c20223a5b4ad50d718ba3574d912c8bc3df966"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/runic_twinblade.json"
+hash = "d4f457ef2eaa25f59fdd004a838492250309785b7d3fa263f66e1d2e0b6dd7ff"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/runic_warglaive.json"
+hash = "4d8fc1483d3671e733e7f4888c7625166930e1f8ecbd398b773e15ff719f06af"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/shadowsting.json"
+hash = "f04107b84a2bd93bcab9eee0b1de277d53e9811b05903350e647a69f82c816e2"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/slumbering_lichblade.json"
+hash = "54ff24390c4e0f7f4f33448c54517a56ba0caa92ff82c66d1bff155eb09ec3d7"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/soulkeeper.json"
+hash = "bd5aac9e71fcb0af7a48226ee3f6082e0205791bb36c691035e00f18df815f53"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/soulpyre.json"
+hash = "6f1cdfc1627aa5b21a851fb5a8db21c4f70b359fd56c6921cd6d8d8d5fb61232"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/soulrender.json"
+hash = "1f21fce8fc8cd3ede24ff4807a1248d7b57eee5ef19a359fb9b3ac0be5c1d0af"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/soulstalker.json"
+hash = "aa0a137717806040df9144295377115deb64a5f5ba1c49c9cbadb7688c9aaf55"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/soulstealer.json"
+hash = "3d9c019b947836379b297494c930558b08fc78dcd66254212a5e87ee7d499d1e"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/stars_edge.json"
+hash = "005359084c0367eae4e73cc763e651bb98375b5d3a52fead068517beaa8cb9fd"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/stormbringer.json"
+hash = "fab6d73825096dc0122fba7dbb4ef3673ab134789db4671d7b2019854907e576"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/storms_edge.json"
+hash = "c5715f5f320674b7f8b81103a2ae8b58fdc7d6a7728bca5e8c27c50b15dd95f5"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/stormscale.json"
+hash = "aa0a137717806040df9144295377115deb64a5f5ba1c49c9cbadb7688c9aaf55"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/sunfire.json"
+hash = "7f804ed1949bb0736ada337a1941553064fc064d07e2f31402400e0e464e1da6"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/sword_on_a_stick.json"
+hash = "5ec9d7cd31bcf1f6c6e6be1641df399a3bff228c16f3a593e5925f64d107cd8c"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/tainted_relic.json"
+hash = "779abac466eeb6c17f3e30513fb1976ce181278196837650b0be79754a974768"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/tempest.json"
+hash = "5b1010ed96a9a1b28a6b3a9cbf22cfb7f20a086da4cccb5f618b09a2b1b082f2"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/the_devourer.json"
+hash = "d0d7ed87c1a48e24c0e0f9636d88de8f453b4317605c2796774b4694b6ce9e1a"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/thunderbrand.json"
+hash = "ea5ae8349f047bf3111c2e83637fdf5fdd6486bda233738dbec46a8c4d5e6912"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/toxic_longsword.json"
+hash = "9260eb0b2de8638bdcc14115a69bee432aaa059043407babf796c4fafe4612bd"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/twisted_blade.json"
+hash = "49c06fca08618f7a5327f63eb960f151271d26f966db2108803e98823f4083e2"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/types/arcanethyst.json"
+hash = "aa268a0b23297c293a68dc6e308fbba5c5183de5dcf68e103ff1361df42b2acd"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/types/caelestis.json"
+hash = "7c6432778c1a29ad7fb25e996a8fa3c3e7c43e8a4c2484084e1d4a8c3a0b6c85"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/types/chakram.json"
+hash = "cc13ba9f921537355ceaeb0075d253d2c4e534077ece6e5594aa72db2f502dec"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/types/greataxe.json"
+hash = "4c6133c49f040e9b6766c66c5b1abb1a6e0f17c13a39d4117948d0a9d2182aeb"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/types/greathammer.json"
+hash = "aecb2f7cbc93f48b55f76a9b20da5989c262829556adb76558d8e22c4417abe4"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/types/halberd.json"
+hash = "c8a8c42a9922b95bf8a4d30cd24f0301572d1df7730d99f7aefd678c7b1b088a"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/types/hammer.json"
+hash = "771488926041b41e0c03475e1929ff568f88902c2ea058eb0a9de3a3b50f05f1"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/types/katana.json"
+hash = "be055538ea6a22f31502adb44f22a302a8b45212acdd857d30288dad023f6054"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/types/longsword.json"
+hash = "5b9d04bce0a1c27673333437c76dd43062f92edb65da863e34745cb0e8216e4a"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/types/magispear.json"
+hash = "b1723e5da568135960421bdad6c0fc5a81d0690dd435939adaf5b395fe838746"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/types/netherite_twinblade.json"
+hash = "ad5f4fb5edc52542700fc1937cfc53c37572e8208819d82783ef67292cfd6ce9"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/types/netherite_warglaive.json"
+hash = "fb1ab09b4475abfe0aea624db09a0323d41b53673e4153f5097d75e54d40f889"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/types/runic_twinblade.json"
+hash = "d4c7eb5b6d2ceaa7d938c27823d04be5f7954f590c343eecc2f7a179384b5285"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/types/runic_warglaiveve.json"
+hash = "703a1b16bc95669a9cb79d8aa0e642d0cf24a9789cd5b4beb239b78cb39f760b"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/types/scythe.json"
+hash = "88e6b7d145d705f58ff31682fe908cd496526bf415c1a43cb40df8c87600c4dc"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/types/soulkeeper.json"
+hash = "385d2ddcafe7f172a2f509e1d258cbdffa9f9327f01a96d9b92ccd683fd2596f"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/types/twinblade.json"
+hash = "64a386a5e8e19c86269d560faa9c663277a0bbd98b9de7d8276e3fe2d4e434c5"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/types/twisted_blade.json"
+hash = "8050b125c0eebe31f39e75a5b782174c3f5b240d70a54106fafad21494791ada"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/types/warglaive.json"
+hash = "44b89d9dbf5f9184f70bb66bddf633c727dc61253a051df596bf221ffa369919"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/types/watching_warglaive.json"
+hash = "57e4f44b4c49f73753ca6204b74982a82fcb7b92f0f5c1d7f5e93f3ad473e0da"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/types/wickpiercer.json"
+hash = "4f5a0601bad9a4600cecb8f28f67e5245270048aad1a3a4cde1345cbb265020e"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/waking_lichblade.json"
+hash = "18940d8c429948a7c998ced2ed92a644c731992121fad28fbf71953a6e012ede"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/watcher_claymore.json"
+hash = "1c8274712384bdce44043e43c235ae773680b21a71fe1384e68caab2b3523189"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/watching_warglaive.json"
+hash = "ac24cdb2d954c23466228a9dff9a166b006b3ff65be4af69e771de93a37d427f"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/waxweaver.json"
+hash = "ad9a2380323db27d9bc5c0981676155e05ffeb8334d82e240fdaeda664b725a5"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/whisperwind.json"
+hash = "70365530a21c84d8f9ddc740af78f577806361e4900bc80404fbb539da2dd51f"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/wickpiercer.json"
+hash = "b9c933d5843c400107a0a683ebf662c18a80ac574bf61a7cdfc02b70c46d706c"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/wraithfang.json"
+hash = "518c6f36acd8f2aab633a3f62b6903baac94fff0e2d0726321c10b8f44dd0a96"
+
+[[files]]
+file = "kubejs/data/simplyswords/capabilities/weapons/wraithmaw.json"
+hash = "518c6f36acd8f2aab633a3f62b6903baac94fff0e2d0726321c10b8f44dd0a96"
+
+[[files]]
+file = "kubejs/data/simplyswords/renderable_codex/arcanethyst.json"
+hash = "44e17ea478b8a66f57fd51007a6a78dd539ad2c6b6b730b77778ee387bb03afa"
+
+[[files]]
+file = "kubejs/data/simplyswords/renderable_codex/bramblethorn.json"
+hash = "642b7aa78dd2969bc8b4e9ffaa6867eb6ebaa18a2594150d8dd6ddfa3a76cd16"
+
+[[files]]
+file = "kubejs/data/simplyswords/renderable_codex/brimstone_claymore.json"
+hash = "6e3ad0abe6551a52ac00db6c5ba03c754255389a95281cb6736bdd2b6b01b5e6"
+
+[[files]]
+file = "kubejs/data/simplyswords/renderable_codex/dormant_relic.json"
+hash = "3a25926384f5a0010c8fdc1d4c3eb5b1937d53f203fda3cb4f3dfaf160aeddc7"
+
+[[files]]
+file = "kubejs/data/simplyswords/renderable_codex/emberblade.json"
+hash = "b13550cfb73ca1a8ce1080b0f841db7f4dc29edb9da31baeb17e02b63eedd097"
+
+[[files]]
+file = "kubejs/data/simplyswords/renderable_codex/slumbering_lichblade.json"
+hash = "b3416763add92dad7e54c2cde4673169900a344256912bf25cc4556078c171cf"
+
+[[files]]
+file = "kubejs/data/simplyswords/renderable_codex/stormbringer.json"
+hash = "2b1531729a3a97f0d65f1f581a6a2188f50958622e3446f0b5e7d2b4c0a25c40"
+
+[[files]]
+file = "kubejs/data/simplyswords/renderable_codex/storms_edge.json"
+hash = "cb573c49e37755a38fa7d169cd4ccfcd20d5c06196947a24fbaf6319d27cbddb"
+
+[[files]]
+file = "kubejs/data/simplyswords/renderable_codex/template.json"
+hash = "13d773979dbc20e27caf880f7bbd2b63bd8891ae0fd4e40ac330db9b574b426d"
+
+[[files]]
+file = "kubejs/data/simplyswords/renderable_codex/toxic_longsword.json"
+hash = "5aa10954286e1ef83fa7d238d3a531a434ec130d6f67ceeab80988ed93f74e63"
+
+[[files]]
+file = "kubejs/data/simplyswords/renderable_codex/waking_lichblade.json"
+hash = "7f5e3e5939403957be80ed095f13ff9b4f99abbf6a978268f736e83f92351ac6"
+
+[[files]]
+file = "kubejs/data/simplyswords/renderable_codex/watcher_claymore.json"
+hash = "0466af70ad08d51157032210a9582b7cc2148c37d1ad42fe6f6cf69e5c57b182"
+
+[[files]]
+file = "kubejs/data/simplyswords/renderable_codex/watching_warglaive.json"
+hash = "0466af70ad08d51157032210a9582b7cc2148c37d1ad42fe6f6cf69e5c57b182"
+
+[[files]]
+file = "kubejs/data/simplyswords/weapon_item_properties/slumbering_lichblade.json"
+hash = "290e1d7dc34a1860e2020ac6c8020920be4578dd481637ad5f95a554c694a58f"
+
+[[files]]
+file = "kubejs/data/simplyswords/wom_configs/awakened_lichblade.json"
+hash = "ffd500b3578be671c17e7b58ea85fb0ac42230405dd372bb0fa036abe989ddea"
+
+[[files]]
+file = "kubejs/data/simplyswords/wom_configs/brimstone_claymore.json"
+hash = "490bca8171c659802ad2db541de95f263a51a4a7cfba2ea0d140f1222d2c2ad4"
+
+[[files]]
+file = "kubejs/data/simplyswords/wom_configs/slumbering_lichblade.json"
+hash = "490bca8171c659802ad2db541de95f263a51a4a7cfba2ea0d140f1222d2c2ad4"
+
+[[files]]
+file = "kubejs/data/simplyswords/wom_configs/soulrender.json"
+hash = "8cebada20f7ad0eef4c395a0e68e4f77d7af4c087f32906a88f65a36a2e9257e"
+
+[[files]]
+file = "kubejs/data/simplyswords/wom_configs/waking_lichblade.json"
+hash = "490bca8171c659802ad2db541de95f263a51a4a7cfba2ea0d140f1222d2c2ad4"
 
 [[files]]
 file = "kubejs/data/structory/worldgen/structure_set/mid_rare_ruin.json"
@@ -2342,7 +3366,7 @@ hash = "41c153f1bfea4b21f174f5955778820c427719c346ae6adaf744390f9418fb2b"
 
 [[files]]
 file = "kubejs/data/synota/tags/block/mining_xp_ores.json"
-hash = "3ca13d2258810c9e9568ce5c553a0d4dfd5ad5191387f817363b05bd135b052b"
+hash = "adef32ad40c2a7fa9d26d967e86f04f0f5dd4f66f53ce972953c133076f9a508"
 
 [[files]]
 file = "kubejs/data/synota/tags/item/hearty_meals.json"
@@ -2350,7 +3374,7 @@ hash = "548efc7e23ad9ced7a714f3be21141e70274f0ce20fd3c300986e64b3cdb5989"
 
 [[files]]
 file = "kubejs/data/synota/tags/item/mining_xp_smeltables.json"
-hash = "687bed7975c8a5923ae0bddd0cf79461309ac9b60e473a5ac0af78036b117e53"
+hash = "6cb5f767dbd8829df9ac82f636d638324153be0fd2543ea6a8da4313af22dd28"
 
 [[files]]
 file = "kubejs/data/synota/tags/worldgen/biome/biome_tier_0.json"
@@ -2637,6 +3661,18 @@ file = "kubejs/data/terralith/function/toast.mcfunction"
 hash = "a7bc4778d05953f811ee25e767013580ab48224f29ddffe2d1874d53648c519f"
 
 [[files]]
+file = "kubejs/data/terralith/worldgen/structure_set/mage.json"
+hash = "1d82ec2040b88aca7f6124a7f89fb247db58edf039699baf36b4615e95d2aa2c"
+
+[[files]]
+file = "kubejs/data/terralith/worldgen/structure_set/rubble.json"
+hash = "82116dd8bde3d5003fc8bafcedb8d0882e8162e9f1b496bbaecb8d986883ca98"
+
+[[files]]
+file = "kubejs/data/terralith/worldgen/structure_set/underground.json"
+hash = "6c8c63370f71548abcb875e6bd3a74b765c6d08e68c7d2c952b23d462c0004be"
+
+[[files]]
 file = "kubejs/data/totw_modded/worldgen/structure_set/aether.json"
 hash = "c89a9f466a59deeb2b59158c5ac2077d9ba8e67b4ac9109136098736c1df85a0"
 
@@ -2654,7 +3690,7 @@ hash = "af90f955771322e7ed00630f9e65c89dfa243e4453eb8660017cef62bd917f9c"
 
 [[files]]
 file = "kubejs/data/valhelsia_structures/worldgen/structure_set/big_trees.json"
-hash = "b0ce16af481edd52be88b068a6c6afb43c2dee18415cefd68281ac5842c28178"
+hash = "242b27bfac7838434c7efb0617095dc045ec21d5ec07416e11bb8698f440bda7"
 
 [[files]]
 file = "kubejs/data/valhelsia_structures/worldgen/structure_set/castle_ruins.json"
@@ -2666,7 +3702,7 @@ hash = "8a1636007d3bc000063540904886a2579111e2c232e2c680b7ca8394c9a7eb90"
 
 [[files]]
 file = "kubejs/data/valhelsia_structures/worldgen/structure_set/deep_spawner_rooms.json"
-hash = "a1b8027783879d66caf9336ba9b0ea4da289198d23afc0bf02fd1612d44845ca"
+hash = "cab64c7336daf2d64e101b66c7d0a0fd9c3afb8f0366a865d71bf36786519874"
 
 [[files]]
 file = "kubejs/data/valhelsia_structures/worldgen/structure_set/desert_houses.json"
@@ -2686,7 +3722,7 @@ hash = "7a4bcf953f1da4918c8e6ae7ac6aa1c80eb9a28018a2193d650f07e74414e4cc"
 
 [[files]]
 file = "kubejs/data/valhelsia_structures/worldgen/structure_set/spawner_rooms.json"
-hash = "7e4cfd41246873cb15a80bab12364ddffcd5d656dc69443898810c8fa30fa363"
+hash = "05b2802d08e0c0784aa0726b90565f60b28e7588d514d6428f035c4b0ef42c56"
 
 [[files]]
 file = "kubejs/data/valhelsia_structures/worldgen/structure_set/tower_ruins.json"
@@ -2702,27 +3738,27 @@ hash = "048cd1d384d882a31b22f2fed2671add777f37f308c7a00857eb1dac9481422c"
 
 [[files]]
 file = "kubejs/server_scripts/01_welcome_and_stages.js"
-hash = "b990111d84a0535c26d8df8891d21dd0964b67105cb9613ed686a78c8bea2d8c"
+hash = "944d3f485d18dae1382e4fad65d36ad5df4b6a9499810e087afcdc7253ce0657"
 
 [[files]]
 file = "kubejs/server_scripts/02_astages_gating.js"
-hash = "6c45f020ba6a9558bc6069b23a9c2d265e09aa6cc0793fb56eba58f9e6c593df"
+hash = "5e879d95f9611af1dd2df660b19a5993d035001750c98c4b264360546fc680c4"
 
 [[files]]
 file = "kubejs/server_scripts/02b_gating_tier2.js"
-hash = "b88023fa655266066f952ac53136a6f3711ee75f1bcdca58f49f928a8a31220e"
+hash = "cb5bc00f003ba399e34ae11efd26faaa9e78710ef98fba8ed1d588eba8a1c264"
 
 [[files]]
 file = "kubejs/server_scripts/02c_gating_tier3.js"
-hash = "a2e179936482af5478677c9f8f7ec2bbbc76613181ac1d054bbd8e34e2b983a2"
+hash = "6110a786e0ae7309186c7f27df01b10b0a316e3b348cba68d020070f1bc48cee"
 
 [[files]]
 file = "kubejs/server_scripts/02d_gating_tier4_5.js"
-hash = "66f5703e2213018ff2c673c4e2ab5662e9c426c4e28a9f1c276419f7f36769f8"
+hash = "c39f8cb678044f72adbd62b2020298e72c9b31e20f698839f7a27391ee4bd849"
 
 [[files]]
 file = "kubejs/server_scripts/02e_gear_tier_gating.js"
-hash = "f782b2816fae78f581afd49c35cab3d57307298b29b1f11f00a43eab8a6e0ebf"
+hash = "1b3b8903aa25dd0bd1d3977d216872227b8601f351cfb077c2f7e75c862c0ce2"
 
 [[files]]
 file = "kubejs/server_scripts/03_recipes_and_unification.js"
@@ -2777,20 +3813,24 @@ file = "kubejs/server_scripts/05_compat_wave2_additions.js"
 hash = "4837782c19bef73787ce65d55cfa6d2bea4292ee346d0cd02a317b5103862ce1"
 
 [[files]]
+file = "kubejs/server_scripts/05_compat_wave4_additions.js"
+hash = "432ebe6a9a6b96ce10ef08fead924d1471c3d4e1e155bc4b354f5db854c870c9"
+
+[[files]]
 file = "kubejs/server_scripts/05_compat_wave9_mods.js"
 hash = "078c32672a3bdfefe8f3670bc26ddfe8debbded313dd35ff7cd74487dff08fef"
 
 [[files]]
 file = "kubejs/server_scripts/06_loot_balance.js"
-hash = "42f0d2a353f1156a3b151cbe025b4d579ea435559eeb410e48f43c93e3e2e308"
+hash = "c47bc8aa9f577c8380cf0ab37e7167921dab6e59be1b5c4accedc1bcb49f560a"
 
 [[files]]
 file = "kubejs/server_scripts/07_balance_hardening.js"
-hash = "f2a32084ac39661ac6c5836fce181cc116cb6130195671b73740c7611518d421"
+hash = "dae541ceb7dc2104bf9194582cb6641e9aaebd2c6870a108a6253344b41851e6"
 
 [[files]]
 file = "kubejs/server_scripts/08_perk_subcategory_tags.js"
-hash = "2e9cc789c975866a7a27e31d55b317eccda2b83c899cb1c4182159bd826747a1"
+hash = "9c10f1be4fd79e3ca10e30615249e552f0f1f3b86547f79d8e9e2c8f73a5191f"
 
 [[files]]
 file = "kubejs/startup_scripts/00_synota_items.js"
@@ -2799,6 +3839,11 @@ hash = "413a177ef47d47c3637169742e267c496e464b7173d245180b5d55e341444fd8"
 [[files]]
 file = "mods/absolute-afk-cinema.pw.toml"
 hash = "ffd7b8c926032bd7e33b8f53de33489fad8cf2776e2d018aabcad403b38ae0ec"
+metafile = true
+
+[[files]]
+file = "mods/aces-spell-utils.pw.toml"
+hash = "e576823631e7a0fe6b8891ce4a5f0aa8a6f365ec56f0227bd5cca457f38d4a21"
 metafile = true
 
 [[files]]
@@ -2842,6 +3887,21 @@ hash = "bba2f2d2721fdd3065d9234691a613c566b7032678e7babfb6075158eac09741"
 metafile = true
 
 [[files]]
+file = "mods/another-furniture.pw.toml"
+hash = "ef3367cda8d69ad8e3732bfd4bb6ba437017fda1e2697ce9717bee2055b41234"
+metafile = true
+
+[[files]]
+file = "mods/apothic-attributes.pw.toml"
+hash = "39c77ded3382f9ccd9c93e3953f7426c27cd9f16e93224125f061ea7b519e087"
+metafile = true
+
+[[files]]
+file = "mods/apothic-enchanting.pw.toml"
+hash = "47573d3f6e2392e8a720aacfd9b48f4a7be9c5e24f3200eff25de021aac75cc3"
+metafile = true
+
+[[files]]
 file = "mods/appleskin.pw.toml"
 hash = "d7059efc26b419ddfc43aeef8a3ceddf098edafe0cfbcde611f30bf3e2973de8"
 metafile = true
@@ -2852,6 +3912,11 @@ hash = "9412ae80a3b8633c4b8507402610c4d8ad3e27809a27a9a76263d16fa7347b2e"
 metafile = true
 
 [[files]]
+file = "mods/ars-additions.pw.toml"
+hash = "8cebdadc3a9e2c630d702e4b8e8147685a232eb9c24bf772fe4eb97caf4c932d"
+metafile = true
+
+[[files]]
 file = "mods/ars-elemental.pw.toml"
 hash = "729ebaec520981cb02bbf75011d7ad8ff4112b0252eb60bfb206e65e4ee10552"
 metafile = true
@@ -2859,6 +3924,11 @@ metafile = true
 [[files]]
 file = "mods/ars-nouveau.pw.toml"
 hash = "9e488ed9c3c342d69f985178c7a88c7f91468d2d9c67b10a2b24263f3fab05a7"
+metafile = true
+
+[[files]]
+file = "mods/ars-ocultas.pw.toml"
+hash = "8f26fb64848cd06f1da4842762f7271af6337e9fda2d53f3ef10e9c27dd31c1a"
 metafile = true
 
 [[files]]
@@ -2882,13 +3952,33 @@ hash = "38bddea8d550568799dd7f208c0bbe10280de3e456016a0d59aa20de112a2345"
 metafile = true
 
 [[files]]
+file = "mods/atlas-api.pw.toml"
+hash = "4d611e688a4c09c69c90b5070e54e9dc13510d26e156b8bd12907ccd10048537"
+metafile = true
+
+[[files]]
 file = "mods/atmospherics.pw.toml"
 hash = "c7f715f63d3105346bf3fe78d5a5e362c918adaafd908fe5115410eae545aba3"
 metafile = true
 
 [[files]]
+file = "mods/attributefix.pw.toml"
+hash = "a445471ac6843bcf9fb76eabb4357de0357dfa7782be536a7827a26764fe45c1"
+metafile = true
+
+[[files]]
+file = "mods/azurelib.pw.toml"
+hash = "ad926326053731c22004294442c76940f31c27c8af845daaa3a5c758b9171c0a"
+metafile = true
+
+[[files]]
 file = "mods/badoptimizations.pw.toml"
 hash = "4176c419874b5d471e15ae6ee3d0aab279cf3825bb35e82d821c4678cbfd7890"
+metafile = true
+
+[[files]]
+file = "mods/baguettelib.pw.toml"
+hash = "1b05fef3e281c8c9bdaa86a4e1b21ced7b363424df48c34a9494ec723c618d1f"
 metafile = true
 
 [[files]]
@@ -2909,6 +3999,11 @@ metafile = true
 [[files]]
 file = "mods/blur-plus.pw.toml"
 hash = "a73d8679c4bfd8fcb09b3c1397ee437fe22486db2a5819fad0a5a09fb281d952"
+metafile = true
+
+[[files]]
+file = "mods/bookshelf.pw.toml"
+hash = "cf914684c4151076b726116a66f7bc81a6116655551bcce70a9e64e34e5aa308"
 metafile = true
 
 [[files]]
@@ -2949,6 +4044,16 @@ metafile = true
 [[files]]
 file = "mods/carry-on.pw.toml"
 hash = "98250d952145b18c452883997e7e675d445bfce33e9afb35bf372040c429a179"
+metafile = true
+
+[[files]]
+file = "mods/cataclysm-spellbooks.pw.toml"
+hash = "558838f99840f1662e6129098e60dd86280de953767a571ede0c57b8f487e432"
+metafile = true
+
+[[files]]
+file = "mods/cataclysm-x-yungs-better-nether-fortress.pw.toml"
+hash = "a17774a86eb81c3c71c6aa0eebffd60d037cae6c33d0ce1838e45b589edf265f"
 metafile = true
 
 [[files]]
@@ -3002,11 +4107,6 @@ hash = "fbc6a2a8e4c8f47ba30cf986eb52f9b06f567ff628bd1b09e6f55b248061459c"
 metafile = true
 
 [[files]]
-file = "mods/citadel.pw.toml"
-hash = "74e817fb0fa9e1ff1ef2aa0e742bdd2504a40c02ab72dc1d5c671d20444cb037"
-metafile = true
-
-[[files]]
 file = "mods/clientsort.pw.toml"
 hash = "7a1c8d88867e66de2a48f386193502685162d951d6ea4b518030ee0d709a3398"
 metafile = true
@@ -3027,6 +4127,16 @@ hash = "19fc27f5e757666f1941531d84a6413be032367a34e795adba6b67a792a9557f"
 metafile = true
 
 [[files]]
+file = "mods/common-network.pw.toml"
+hash = "9aaa2d8792ac98cb832a021ca3919e2ddc14cb23682869c5c83ca45a27dde4a7"
+metafile = true
+
+[[files]]
+file = "mods/compact-machines.pw.toml"
+hash = "a1673aee93d354f1e45ff9f0594e24a2440b1daa9a88039707c4a89eca94d420"
+metafile = true
+
+[[files]]
 file = "mods/configured.pw.toml"
 hash = "e1652216456cb6c5026b3e6b48d98b1509457eb6d974e18002af4ec3bf040ffa"
 metafile = true
@@ -3044,6 +4154,11 @@ metafile = true
 [[files]]
 file = "mods/corgilib.pw.toml"
 hash = "88b8e547b137f1435b0e383b933062ef0085454561f6adecff585b2fb9b50dd6"
+metafile = true
+
+[[files]]
+file = "mods/corpse-x-curios-api-compat.pw.toml"
+hash = "7bd17d9aa0bd953d9848aef1ef9b3a08e49466de718acde9f020f8f495242f14"
 metafile = true
 
 [[files]]
@@ -3112,6 +4227,11 @@ hash = "8bc57beb0d3d0c34a2ac8c50d70490623dd350ce62d0ccde9a16a1b000a514b1"
 metafile = true
 
 [[files]]
+file = "mods/easy-magic.pw.toml"
+hash = "efce6a511bf4a60c64fe082fd183c9cd693861fb79413ba540cb1053ff562191"
+metafile = true
+
+[[files]]
 file = "mods/edivadlib.pw.toml"
 hash = "e2271f01117b2e3469832199b0830aacd678be821b4a4121fadd1805e0256195"
 metafile = true
@@ -3147,8 +4267,33 @@ hash = "5b4cf86b180698a378f64acb7a95cdb1c119b8486a8b9f280232b48cb4e5f294"
 metafile = true
 
 [[files]]
+file = "mods/epic-fight-edp.pw.toml"
+hash = "f3a41bed57fc86f5606a85c7c1b0cbb6242ad4a654deb90d19626dc7b31a5004"
+metafile = true
+
+[[files]]
 file = "mods/epic-fight-mod.pw.toml"
 hash = "1aa2e2f15057fd26009d094fe21aba13ca2523b1a75c8583e544883f90b44e3e"
+metafile = true
+
+[[files]]
+file = "mods/epic-fight-resurrection-fork.pw.toml"
+hash = "0f75c9d1d9cde61a1a4055f548da171e6cdddaa96f2d7f5b749acdb302ab1266"
+metafile = true
+
+[[files]]
+file = "mods/epic-fight-weapons-compat.pw.toml"
+hash = "c9e4d07449aa9a7feba0ecbe707b04a997e9f2480478efd57ecbd0059453328b"
+metafile = true
+
+[[files]]
+file = "mods/epic-fight-weapons-of-miracles-expansion-wom-plus.pw.toml"
+hash = "3800865fc27f9c246c7939218f54c4685bb333872112fc89f5c921a560a1b33c"
+metafile = true
+
+[[files]]
+file = "mods/equipment-compare.pw.toml"
+hash = "ac0d0fc7911a3d2531c9d729f2bc728e9c9e31bb9a2296793462d39297c44c42"
 metafile = true
 
 [[files]]
@@ -3212,6 +4357,11 @@ hash = "dff824171060c79b327a4880c2f0546c727a041a489ef3af643ec2dcd9cd0c48"
 metafile = true
 
 [[files]]
+file = "mods/flux-networks.pw.toml"
+hash = "ad8209e472d463c9fcd19ca708fcd9c1a4a1bc69c9f0ca22efeacb414e9ab7a8"
+metafile = true
+
+[[files]]
 file = "mods/forbidden-arcanus.pw.toml"
 hash = "4e6eb9b5e34ed5512d1230ef650a451669689f7702f0b20264c58ec54bb75d02"
 metafile = true
@@ -3219,6 +4369,16 @@ metafile = true
 [[files]]
 file = "mods/forgified-fabric-api.pw.toml"
 hash = "f47dd1d4183be4788913c741f48620094c89bc8b556852d15ca48818a9f0a17d"
+metafile = true
+
+[[files]]
+file = "mods/framedblocks.pw.toml"
+hash = "be4d309355c854d8b20aa36276f134270a5c4c1abe6cac955b41deabf83cecb3"
+metafile = true
+
+[[files]]
+file = "mods/framework.pw.toml"
+hash = "dd0153bc05a3ffc8592dfaf35b4e8014127e6e1b352d7c18462d49a1ed7a5035"
 metafile = true
 
 [[files]]
@@ -3252,8 +4412,13 @@ hash = "2cfad52dbc5bd12df95bf3b3f8de574bb7d185a90caaf32829a9b19bc98aebe8"
 metafile = true
 
 [[files]]
+file = "mods/functional-storage.pw.toml"
+hash = "55c21e0159f5509b84d1e1fa42c2e478a3600c43007ede829cad5839aaa1b8da"
+metafile = true
+
+[[files]]
 file = "mods/fzzy-config.pw.toml"
-hash = "0431771ba664f762587b1d876b0cd0ef4ca0751aed1a5604dfb5f4190f29d409"
+hash = "48bebfeddb6f40706b00671a8759ce73a4078e7d644e0ee85d522674c9a396b1"
 metafile = true
 
 [[files]]
@@ -3279,6 +4444,11 @@ metafile = true
 [[files]]
 file = "mods/hexerei.pw.toml"
 hash = "0ec6dad41e0e0619a06158ebc08109caa64812673e918ae8999a8946500588c1"
+metafile = true
+
+[[files]]
+file = "mods/horseman.pw.toml"
+hash = "8dcae38d7d1a55377d5ac64c3974f0255d6b3b243bb23297c4a8f2ffc0fd5368"
 metafile = true
 
 [[files]]
@@ -3317,6 +4487,11 @@ hash = "bc0ed43619af3b5e453ccb36412d72aef8d066594946a927155d2fbd440e4b40"
 metafile = true
 
 [[files]]
+file = "mods/irons-jewelry.pw.toml"
+hash = "42fc720ae8e49004d59c46ee3bfd0579b65048c06a51aa65883b114f71560dde"
+metafile = true
+
+[[files]]
 file = "mods/irons-lib.pw.toml"
 hash = "01e7bccb2e9592d445afa073b52ef4d83c3dc02f1d9269a0b7e937a16245023c"
 metafile = true
@@ -3324,6 +4499,11 @@ metafile = true
 [[files]]
 file = "mods/irons-spells-n-spellbooks.pw.toml"
 hash = "8c586053dc2be56d21d52aa9c8c7b33bdf17b5e3f65216a6f18be258d06d7944"
+metafile = true
+
+[[files]]
+file = "mods/jade-addons.pw.toml"
+hash = "6fb17e32ab3d80cac0fce250a55c6b5314c1330c1689b22f2ed3a84e5263220c"
 metafile = true
 
 [[files]]
@@ -3339,6 +4519,16 @@ metafile = true
 [[files]]
 file = "mods/just-dire-things.pw.toml"
 hash = "fd6d935a0145a7992c3ba365c66f655c65587c9c812db55adab264144e11ce3f"
+metafile = true
+
+[[files]]
+file = "mods/just-enough-effect-descriptions-jeed.pw.toml"
+hash = "7e75a49edd17c732f7fb8853a60792f2ee1c88e9ec7da3019d7f704873b20727"
+metafile = true
+
+[[files]]
+file = "mods/just-enough-professions-jep.pw.toml"
+hash = "5831aa23204273af1ce6aeb9e3615425271689105ea9035fdb7d6ea871d08a3c"
 metafile = true
 
 [[files]]
@@ -3369,6 +4559,11 @@ metafile = true
 [[files]]
 file = "mods/laserio.pw.toml"
 hash = "0d7ce37fd00f170025118f0e3fbeef7f4e7147c332b1a5a4e924950eb5e36bc0"
+metafile = true
+
+[[files]]
+file = "mods/leaves-be-gone.pw.toml"
+hash = "76806236c79f5437953100c618c15aaba2c4e349e29d83113286bb808c687683"
 metafile = true
 
 [[files]]
@@ -3409,6 +4604,11 @@ metafile = true
 [[files]]
 file = "mods/lodestone.pw.toml"
 hash = "8590e77951c4fb7c1ac4a52f8e1e0fa0103518b8c64ef3ae55ae654bfd6d2594"
+metafile = true
+
+[[files]]
+file = "mods/loot-beams-refork.pw.toml"
+hash = "1b34889e90b34f17a5a4ab0370d805b04947893b377a14fc36fc7578a735729a"
 metafile = true
 
 [[files]]
@@ -3477,8 +4677,18 @@ hash = "1a6c70d7193f1503ca006deac7e5fbd3a0958f78acc8a0a2b9442d2c6bdde4eb"
 metafile = true
 
 [[files]]
+file = "mods/more-overlays-updated.pw.toml"
+hash = "91bef37cefad981c5c6752a3e62f6244be932efce77e4027dd3075accd2dd8ac"
+metafile = true
+
+[[files]]
 file = "mods/moreculling.pw.toml"
 hash = "61974c03ba4044e3f04ab10f7640ec132de9d3a7f6ef83d1931021d49f47ecf1"
+metafile = true
+
+[[files]]
+file = "mods/mouse-tweaks.pw.toml"
+hash = "057044d2179d9e10b616ef8fa4cc870ad350842fc5c325ce0b3766160852cd13"
 metafile = true
 
 [[files]]
@@ -3489,6 +4699,11 @@ metafile = true
 [[files]]
 file = "mods/my-nethers-delight.pw.toml"
 hash = "622f66a4a2c21655005b1b56af83361e7daae270d375d0d5bf38c8a1f78d40cf"
+metafile = true
+
+[[files]]
+file = "mods/naturalist-lag-fix.pw.toml"
+hash = "5e893351f0d7824b099f5dad35e24da0afaa7cdde748402b765ad362d2be756c"
 metafile = true
 
 [[files]]
@@ -3507,13 +4722,23 @@ hash = "2e9a8daaa0e0cc9cdfb67422e0f928f2db6a1f2984b8636eb2b5091c5fb23e29"
 metafile = true
 
 [[files]]
-file = "mods/nullscape.pw.toml"
-hash = "c183fb8843a6c04da0417e5d51c62b2def40b994f0e9f1176243877b104d88a8"
+file = "mods/netherportalfix.pw.toml"
+hash = "78cf82fda4c8a7ea9556cf4481b43f38762151bcac0a09fd412f82d5f0883cc7"
 metafile = true
 
 [[files]]
-file = "mods/nyfs-spiders.pw.toml"
-hash = "67a7e295f73786d7aac4adad50228eff8dcbad4d425aa2ca4f4c2ddcc558bcc3"
+file = "mods/nirvana-library.pw.toml"
+hash = "d9a157350e2df25a7204b223585e26de6abcb02874837f6f475fa482b69c3c32"
+metafile = true
+
+[[files]]
+file = "mods/not-enough-trials.pw.toml"
+hash = "dd5f609b21c44691e9dcd1a072223e2cd0990b9f07ec80b37516640bfe6426c5"
+metafile = true
+
+[[files]]
+file = "mods/nullscape.pw.toml"
+hash = "c183fb8843a6c04da0417e5d51c62b2def40b994f0e9f1176243877b104d88a8"
 metafile = true
 
 [[files]]
@@ -3532,6 +4757,11 @@ hash = "081009808225dc55d5503bdcdcef7b96b66571f16b421693bad126ca0d21ada2"
 metafile = true
 
 [[files]]
+file = "mods/openblocks-elevator.pw.toml"
+hash = "bc3e79ec7c82f0e4b752ba7f41709e1e87e25169cf96b7c38dafefeaf876a80f"
+metafile = true
+
+[[files]]
 file = "mods/orbital-railgun-renewed.pw.toml"
 hash = "8a05865a6ff5c753b51098d918401939e8db69ac57ac413e502fb47196f8f423"
 metafile = true
@@ -3539,6 +4769,11 @@ metafile = true
 [[files]]
 file = "mods/oritech.pw.toml"
 hash = "3a31ee3d66c53c3c7de39e4338f647642e66fa6eb1223deaa511c0c421737951"
+metafile = true
+
+[[files]]
+file = "mods/overflowing-bars.pw.toml"
+hash = "5f217056eed94ecf5037f7bfb1555b26a76815cb8930fe5b4207799a1c6a69fa"
 metafile = true
 
 [[files]]
@@ -3557,6 +4792,11 @@ hash = "ce57a9b5f8484ebf56010cee47470a5c8363c2f8cf1450d5ac0208a7b2969584"
 metafile = true
 
 [[files]]
+file = "mods/passable-foliage.pw.toml"
+hash = "0d3c3a803fde541f1ca8b01e223ee463b8f9d570fe323a921f5706579b5d11a7"
+metafile = true
+
+[[files]]
 file = "mods/patchouli.pw.toml"
 hash = "3718e8a37d0dc2939cc350cce74bcb9c36b59f48baf4560e62804f7ca6478185"
 metafile = true
@@ -3564,6 +4804,11 @@ metafile = true
 [[files]]
 file = "mods/pick-up-notifier.pw.toml"
 hash = "985e76bc7102ebb55572abd9dd5a2e69ca0ea967cb8abcfa159ff2fdecb0d8e0"
+metafile = true
+
+[[files]]
+file = "mods/ping-wheel.pw.toml"
+hash = "fc58a3e283c0769d6861b3d07c0a919ba8a35dbca9fa040fbb574a1f5d7bad1a"
 metafile = true
 
 [[files]]
@@ -3597,8 +4842,18 @@ hash = "ec98bd519c07f2e9dd3b69dcdb21fda191553219fce56fff6ebde2a237ce907a"
 metafile = true
 
 [[files]]
+file = "mods/powah-rearchitected.pw.toml"
+hash = "a6f8726db6be3d6efc3a3561166db9d30d48dc2feef5e5d7e0ecbff86b3a2f82"
+metafile = true
+
+[[files]]
 file = "mods/presence-footsteps-neoforge.pw.toml"
 hash = "f90a8a7a49423acc35b69a88a1628a3717f3563e02d2256894b13b7aaf9831c8"
+metafile = true
+
+[[files]]
+file = "mods/prickle.pw.toml"
+hash = "eab2f56ff9135b3b7253ea5a73deae2f887e2876f5f0432936044a6e926937b4"
 metafile = true
 
 [[files]]
@@ -3667,6 +4922,16 @@ hash = "172fe59575e57fff2ffaf461532c74b6bb7b7ce499adefd72b4f4038cc6ac555"
 metafile = true
 
 [[files]]
+file = "mods/reliquary-reincarnations.pw.toml"
+hash = "6cb57ab624a26699b49d85c28bdc895176ee8f6825c5a3c0328811cb3c888809"
+metafile = true
+
+[[files]]
+file = "mods/reliquified-artifacts.pw.toml"
+hash = "2e73f2341a22c41bf6f536663fee383515c26ba2e64fd94265ee0886a93e90b5"
+metafile = true
+
+[[files]]
 file = "mods/resourceful-lib.pw.toml"
 hash = "aa83553db30adc47f86010f6443340251323a62ee3f9415a0c4332cb6d502419"
 metafile = true
@@ -3689,6 +4954,11 @@ metafile = true
 [[files]]
 file = "mods/scalablelux.pw.toml"
 hash = "92d775fa3e0a9ffddbe066706ab18ee111216547b446e29a273d0131c2c95cdc"
+metafile = true
+
+[[files]]
+file = "mods/scorched-guns-neoforged.pw.toml"
+hash = "46ccb3613d536a36b42f37c8ed3f28eff20a63f44bdd6b733e3bd6b75978fdad"
 metafile = true
 
 [[files]]
@@ -3717,6 +4987,11 @@ hash = "5691277b7aa4bab78deecdc749f59e862d7e4519a10f3ea121a20fc54103ce37"
 metafile = true
 
 [[files]]
+file = "mods/silent-gear-metalworks.pw.toml"
+hash = "07ef9dc9aaec17f47b839b3a1063744b89a7a859177e8fc208c4e2b3223c718a"
+metafile = true
+
+[[files]]
 file = "mods/silent-gear.pw.toml"
 hash = "755810e71ed93c8c9b992a6163b5c3fe8fe27c5b46d075123e892f2d69a8b46c"
 metafile = true
@@ -3727,6 +5002,41 @@ hash = "c69dcffbc7e5fd5a78a8292d696d589be53e9a6c3edbb8317d9fc441b54589f9"
 metafile = true
 
 [[files]]
+file = "mods/simple-voice-chat.pw.toml"
+hash = "6f9502735fcac7a35468358e2aa0fd9333b12df885db3325c472d298ce315a72"
+metafile = true
+
+[[files]]
+file = "mods/simply-swords-epicfied-reforged.pw.toml"
+hash = "116dd2010e39cd3261d7c0fe5b1777e0b3c87bb534c49659ec7ccfa70f53cda0"
+metafile = true
+
+[[files]]
+file = "mods/simply-swords.pw.toml"
+hash = "e963d7f0df4c955e8a96cd9fe716257dd7d6d5ca20a29d52c16fba9ead943f5b"
+metafile = true
+
+[[files]]
+file = "mods/simply-tooltips.pw.toml"
+hash = "891ad3905947e6742a1bf10fbe098457f6cd487641eff26f6da322600fcf1dcd"
+metafile = true
+
+[[files]]
+file = "mods/sl-library.pw.toml"
+hash = "201ebeeb60f9fbe268de50f146fd6f9c9a8843d5b604cb8cb2649c4fb5ef81d1"
+metafile = true
+
+[[files]]
+file = "mods/slm-epic-fight.pw.toml"
+hash = "e7ce507daed3cfb1360a6f61aaf2eeb6fd3ea52ed5d8d6fe05bf6cb4c3d4943e"
+metafile = true
+
+[[files]]
+file = "mods/slm-shader.pw.toml"
+hash = "770647c139c0cc617c802f1acc97b5c180650f9507faac84effd130f1a903d59"
+metafile = true
+
+[[files]]
 file = "mods/smartbrainlib.pw.toml"
 hash = "1a610a4a75169fbebeece88a8e611fa0ad432b8661754a519166b23a6d643e36"
 metafile = true
@@ -3734,6 +5044,11 @@ metafile = true
 [[files]]
 file = "mods/snow-real-magic.pw.toml"
 hash = "c7285624980392f4719a76819691250ecec027be873ee29023d9209bf3b67dc7"
+metafile = true
+
+[[files]]
+file = "mods/snow-under-trees.pw.toml"
+hash = "154762f6c15b811a588cfd8da49a3621f8cca2a5fd5964486e3f43feef7ed713"
 metafile = true
 
 [[files]]
@@ -3803,7 +5118,17 @@ metafile = true
 
 [[files]]
 file = "mods/subtle-effects.pw.toml"
-hash = "868ea5ff4c616d964ddedd3a87a5449f05cce45d7294e63bb42be1e41e9d6100"
+hash = "eed18172fd7e3a80e6c46432601fcc647ba5520375e1364a82cb49e80e57ea3e"
+metafile = true
+
+[[files]]
+file = "mods/supermartijn642s-config-lib.pw.toml"
+hash = "2e42245826ce70d4ad673addb0e5244da388841f1484f03ee5a9426ee33b2229"
+metafile = true
+
+[[files]]
+file = "mods/supermartijn642s-core-lib.pw.toml"
+hash = "df752d88048bb5b75993938c0465fe881b830d924bf6427d8a03ced27be81b34"
 metafile = true
 
 [[files]]
@@ -3813,11 +5138,11 @@ metafile = true
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "27a94792b134cab375a6d1a19bb8845f2313c4aca2caf868b1c142a08b1429ca"
+hash = "3c0c24857b4e689057eb4578bcc2eb69451cf70d546e6c603e0602b9528e62c4"
 
 [[files]]
 file = "mods/synota_oracle-2.0.0.jar"
-hash = "2a80ad2173a4af1734ed23c709061e21d434226b1ec4fe27b2dac8227cec242a"
+hash = "434375afb5300429657bdd431695ba65bc665a26567c24944d09795dc6d5db91"
 
 [[files]]
 file = "mods/tectonic.pw.toml"
@@ -3850,8 +5175,28 @@ hash = "fdf9bff65f31ef5756146b0043bddca021e62fa973e1db1d4e2b722d2e8c4b68"
 metafile = true
 
 [[files]]
+file = "mods/torchmaster.pw.toml"
+hash = "de4baeea541da736247e11bb8a90c66cee56e29e0b999af5ecb9fd82391c166f"
+metafile = true
+
+[[files]]
 file = "mods/towers-of-the-wild-modded.pw.toml"
 hash = "aa0462e7d2e6b0e71e777362178a488577d2d0f2d4ab61ed705718fbb7b41607"
+metafile = true
+
+[[files]]
+file = "mods/trading-post.pw.toml"
+hash = "3f4ccf8820921a043753e0023173cc7eb225e19fef2ceaeeb0ebd8b2fb7a0c5d"
+metafile = true
+
+[[files]]
+file = "mods/trash-cans.pw.toml"
+hash = "d7c58f2875722afafadd5770053534f232786b6527bd1c67003a611907e05ee8"
+metafile = true
+
+[[files]]
+file = "mods/trashslot.pw.toml"
+hash = "b1908d3251d722ec5c18f2483b8c56743d7cae91f644caa6d82e1b3b5b64f604"
 metafile = true
 
 [[files]]
@@ -3870,8 +5215,8 @@ hash = "24483b3a3f6161c72a7aa9e9e91033660866dfdf77a86b37bd18fbd2c5a9230d"
 metafile = true
 
 [[files]]
-file = "mods/visuality-reforged.pw.toml"
-hash = "6c16cc2db95f2d965494434a2548125de5b7c89b91ba7bcea6ad97192380b5a9"
+file = "mods/visual-workbench.pw.toml"
+hash = "204bfb2f2c871461138e2526e0ee521985ddfbb01eab388f998cc806a124559b"
 metafile = true
 
 [[files]]

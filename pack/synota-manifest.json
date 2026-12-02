@@ -116,7 +116,7 @@
     },
     {
       "path": "config/almostunified/unification/materials.json",
-      "sha256": "248f27a3bb07b249ca50ec8d7881518b0a39f78a0ad52e15455805e45f319d2f"
+      "sha256": "1dca0b4a676060d5cdb9153d54fd3b009d63627b01f068e8c3712c5a5cdf10c0"
     },
     {
       "path": "config/ambientfog/biome_fog.json",
@@ -140,7 +140,7 @@
     },
     {
       "path": "config/ars_nouveau-common.toml",
-      "sha256": "16ca8cabf6dea3387581879a2930c5ff2f4925142ab230c2c2c85d6aceb50c52"
+      "sha256": "89fff3530bd65c5de39faf175e8d785252bbf998d5bb3ac20fc7976f38e592f6"
     },
     {
       "path": "config/ars_nouveau/glyph_flare.toml",
@@ -153,6 +153,10 @@
     {
       "path": "config/badoptimizations.txt",
       "sha256": "48e943609b1d9f8eae7ead14bf2abb538d6729076575b65027bc9582210519ec"
+    },
+    {
+      "path": "config/biomeswevegone/world_generation.json",
+      "sha256": "97d01989e27ec7d6efd8e87653128991454eb24ff81762d493ca659827f33413"
     },
     {
       "path": "config/blur.json",
@@ -168,7 +172,7 @@
     },
     {
       "path": "config/defaultoptions/keybindings.txt",
-      "sha256": "cfebd660511f7b980765477181b3efe8816b2bb7844f37020ccba49b50ab4b51"
+      "sha256": "3aac028791416a8eda309c2111e465edc008bf9e326909b35b713fc846edfc2a"
     },
     {
       "path": "config/defaultoptions/options.txt",
@@ -184,7 +188,7 @@
     },
     {
       "path": "config/entityculling.json",
-      "sha256": "436b9d056a078fa5222ea73596c4cba51ae5b11dc56b75404b89e30e535d9d88"
+      "sha256": "45604aa1693bee7adc4a9c934027ca3d595b3f03cf01aac68db720ba77574796"
     },
     {
       "path": "config/epicfight-client.toml",
@@ -193,6 +197,10 @@
     {
       "path": "config/epicfight-common.toml",
       "sha256": "4f870a135bd36e23c5125f571f243d58e25423ec77ff5598f6cfd3a559a1a829"
+    },
+    {
+      "path": "config/equipmentcompare-client.toml",
+      "sha256": "b5d0c107d444ed041ca2927de3e96e6a8f4bb6ec560e4319e6447828a19ea54a"
     },
     {
       "path": "config/fml.toml",
@@ -212,7 +220,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/guild_handbook.snbt",
-      "sha256": "599244bce4ff3b75168afc6c9d9da9381b89f7686be9f22112ac133d217957c3"
+      "sha256": "6d32467f83f80a061fd5b98732f809609f6ffabf903fad39f6e598f0587098e2"
     },
     {
       "path": "config/ftbquests/quests/chapters/market_combat_manuals.snbt",
@@ -224,11 +232,11 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/side_armors_compendium.snbt",
-      "sha256": "9dc0fd558e301786bae61a3b290b54c25af7a0d085e15ece3cd6093e730c49a0"
+      "sha256": "91643d4418c1f7ab0ba43de2caf1e767a67cf339462be99ab6f34f38f55b793d"
     },
     {
       "path": "config/ftbquests/quests/chapters/side_boss_bestiary.snbt",
-      "sha256": "a9d95dfef40a3b79243d05908a84c887d932f9f76d8cc524be7033d52c762c08"
+      "sha256": "4696672feae0c3480fa177b0306bf59e3c319866f13c4fae10a7e5e9c7aa3b07"
     },
     {
       "path": "config/ftbquests/quests/chapters/side_combat_and_relics.snbt",
@@ -240,15 +248,15 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/side_homestead_and_utilities.snbt",
-      "sha256": "04b62d74bfd1cde5d4f4d21713349b0020a747cc0e14465aad05976797765d99"
+      "sha256": "30521d3fbd1950611ade7c1f11fc9bc245d078e8942672a9ac0e121f29c88fab"
     },
     {
       "path": "config/ftbquests/quests/chapters/side_starlight_and_bosses.snbt",
-      "sha256": "9d2f2d9fd95b0561c5a340824ac72594525a2a996f1a46eea1712ac0ae58ff79"
+      "sha256": "edb215129795b467eb33873f7ca9b701b800d8f8ed67352c775e79b8fba5bb5c"
     },
     {
       "path": "config/ftbquests/quests/chapters/side_weapons_compendium.snbt",
-      "sha256": "7b8d9f3798d0f4c053a0856a21d547e1caf7ec639e5604fabf38e9bccb273fe2"
+      "sha256": "f6bec1132f91a693550323f186bc4be6495dcbf72c15a60c3339798c2f51082e"
     },
     {
       "path": "config/ftbquests/quests/chapters/tier_0_homestead.snbt",
@@ -256,19 +264,19 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/tier_1_frontier.snbt",
-      "sha256": "5c0df6076a6a16594a133358a70f13d9d79a8f295e2857a37012efe8007ea983"
+      "sha256": "1b7972ad8049931a4ee2021a504af062138b83078ccd0a39c49c53d30298f6c0"
     },
     {
       "path": "config/ftbquests/quests/chapters/tier_2_sky_and_steel.snbt",
-      "sha256": "7206e7210eab1c48224f1adf8a2b82603d6b786e08e6e5e12d7a232a000a419f"
+      "sha256": "8ea0b7a968714062fe3fe7bf92d6fe783944de01684e2d3dbcea3f923a704ff4"
     },
     {
       "path": "config/ftbquests/quests/chapters/tier_3_scorched_depths.snbt",
-      "sha256": "772ffe3b9dfef1f84f4e93b37b74d252594e878cfbd9dffe2bdc1f971a217f09"
+      "sha256": "decc216ff29c8344535d0eb0452c989f246d38eac977504201ceeaf4ac715ab3"
     },
     {
       "path": "config/ftbquests/quests/chapters/tier_4_void_mastery.snbt",
-      "sha256": "9d6c6792cf5d84a1231789d8c10288fcb192ce8f05e959bb12d101f5bd2b35d2"
+      "sha256": "3fa87544ed6b7477e35a07efad42388fa2a64ced0977e8b50c03ba2e69ffd33f"
     },
     {
       "path": "config/ftbquests/quests/chapters/tier_5_magitech_convergence.snbt",
@@ -311,6 +319,18 @@
       "sha256": "aabd2b3b6e80cdc4d0cd1a67ee658b2e51c1bb5260de4025978c14cef2bd3f01"
     },
     {
+      "path": "config/lootbeams/light_config.toml",
+      "sha256": "28502b00856f76a7bbe2c95017268a472cbd5281dff9a0886867812281e2e0b8"
+    },
+    {
+      "path": "config/lootbeams/loot_information_config.toml",
+      "sha256": "a486b58470eb7459c1303f399047cf525fd3c4cdbddce17068546e252748da2b"
+    },
+    {
+      "path": "config/lootr-common.toml",
+      "sha256": "e35d6a9f9db75dd5155b87092f07854e1e3bc58004931ecfef1fa45581e78161"
+    },
+    {
       "path": "config/modern_industrialization-server.toml",
       "sha256": "9dd972d6d54219b9e69a6f2fa0417840ba1ee22870e0901c1dffddf0f43be5ee"
     },
@@ -319,20 +339,20 @@
       "sha256": "f4f3cd45d9f5c9255a881df03be59baf34665bb915487eb97ce75b4797ca4e54"
     },
     {
-      "path": "config/nyfsspiders-common.toml",
-      "sha256": "4a5c6ebcee81070c2e8794ce20416b11c8543c3c764bbefeb60030f7b14285bf"
-    },
-    {
       "path": "config/orbital_railgun-common.toml",
       "sha256": "d5927907dface37ebc21cc889b5115faf282a027239e09174cb0e5b256286272"
     },
     {
       "path": "config/particular-common.toml",
-      "sha256": "fb00f723cb66d9ea65dc9831ae64c2e2e8bb54d3964b685e499fd82fa2f2b6ff"
+      "sha256": "abbb03ebe5c64969db9d6cf718292618a0a6bc89bb2685263454a23208fed2da"
     },
     {
       "path": "config/playerrevive.json",
       "sha256": "999ff2faf5e67b3a9d9190b9ff53c8f8cbdd129694a2d2983182f30183536e91"
+    },
+    {
+      "path": "config/powah.json5",
+      "sha256": "d040b8ef48650d1421dcbbebd9284b92429242f4f6abfc4c41a8636fbaaf1979"
     },
     {
       "path": "config/puffish_skills/categories/exploration/category.json",
@@ -399,8 +419,12 @@
       "sha256": "27c4d29366067fffd3449196b5ba95ef04038a3fc39e503bd0354021600bf758"
     },
     {
+      "path": "config/scguns-common.toml",
+      "sha256": "1e9a5b960ceeea87fa2c13bbb214700fb7ad42e4489a1e7926ab07efba4d433e"
+    },
+    {
       "path": "config/servercore/config.yml",
-      "sha256": "ae2a3b5633b460a6fce5a1bd3548b4ebb2c4a2840b566c79aa87524432be4c47"
+      "sha256": "b371c9bec33b9559b03fe67b55cd73b9975637423020ca857532030759bc80bd"
     },
     {
       "path": "config/servercore/optimizations.yml",
@@ -408,7 +432,7 @@
     },
     {
       "path": "config/snowrealmagic-common.yaml",
-      "sha256": "2966e02eed1283b7cb6bf5584214df1255f3131466755f6ea8b701f0c71f8eba"
+      "sha256": "27fefdb5f8a323051cf61ad0ce84b60b9ead96836321df92430c01e8f3a87403"
     },
     {
       "path": "config/sodium-mixins.properties",
@@ -431,16 +455,24 @@
       "sha256": "db848b623572447d0582fb408b61c7952f40ead5fb1b1c87b98071331deb69f9"
     },
     {
+      "path": "config/subtle_effects/blocks.toml",
+      "sha256": "4f77f5f9e2295a0f30c3e4554743861148d0327a91736a4e72234cb470a55ebb"
+    },
+    {
       "path": "config/subtle_effects/entities.toml",
-      "sha256": "be570b6353dae61bd04dc66da7d4acdda3bdc6754e6c4cd341d57428ec5b9e58"
+      "sha256": "e74bcf16521f8a7739dfcfac2668936f6a65c327e4f19ed5ae0f43418873f78a"
     },
     {
       "path": "config/subtle_effects/environment.toml",
-      "sha256": "8773596f8b7c2c55922115b62549598711a4ebe7700619fd18381c95acda1917"
+      "sha256": "f0f8da429046c45288ee9454260abce81951cf4a711f684971bc561937f5bf35"
     },
     {
       "path": "config/subtle_effects/general.toml",
-      "sha256": "cf77202f237d838316d9606d3fc8fb9c527fbd82d9c7136a02882268eb574e6c"
+      "sha256": "85ce1afae0ada134a45a0042bf2001470d9bae97f12088374946d24366c93574"
+    },
+    {
+      "path": "config/subtle_effects/items.toml",
+      "sha256": "70667d0a11161e1ba23590f16d828a01264d0d21675f0d373c18f7ca141b8f7e"
     },
     {
       "path": "config/supplementaries-client.toml",
@@ -448,7 +480,7 @@
     },
     {
       "path": "config/tectonic.json",
-      "sha256": "ccd51e3999d6d12cb9f81150e654349e65b5ddce6f1d6f5237e1766c69a26186"
+      "sha256": "ba33a4ff9d11daf7c31808f22261bf5d0e0e43bca03ffd2a7d7039cbef5cde54"
     },
     {
       "path": "config/terrablender.toml",
@@ -459,8 +491,12 @@
       "sha256": "00e5df246c281ea5633ccd845847786be61e09b0ba19c796ab5aa5249520d692"
     },
     {
+      "path": "config/waystones-common.toml",
+      "sha256": "c24370435f62997bfd985c849c5f3dc9eceb04721ac7b356e4de7f1bbd30afd2"
+    },
+    {
       "path": "config/weatherglass.properties",
-      "sha256": "1b9b468cf2bfcc237feef80addd19aa19728fb824367bf1608c4138d21328773"
+      "sha256": "599e173e5baab4b279bf339e254442250f0c07244d2d92a5be9ee6d7c8967636"
     },
     {
       "path": "defaultconfigs/aether-server.toml",
@@ -497,10 +533,6 @@
     {
       "path": "defaultconfigs/rsinfinitybooster-server.toml",
       "sha256": "a19dc81ab3479708df0515464a56df168a3616a37a2a14c9cc6e5d3de68e3e8b"
-    },
-    {
-      "path": "defaultconfigs/solapplepie-server.toml",
-      "sha256": "66f4ae450b846a8814871cb05c8e6696274c220382dc4f780b0f9d9628c88f5f"
     },
     {
       "path": "defaultconfigs/sophisticatedbackpacks-server.toml",
@@ -676,11 +708,19 @@
     },
     {
       "path": "kubejs/client_scripts/00_synota_tooltips.js",
-      "sha256": "fc1bc665f8b667ec65045564c33a86919b2f0cea0c592c5e5a32db1cddc7879a"
+      "sha256": "951a295f2a1c9f2efe5ccbc107c4b30500ec2752e1e547417f3063fa6fed9e5f"
     },
     {
       "path": "kubejs/client_scripts/01_jei_cleanup.js",
-      "sha256": "b794f7b07996b28d837c3b164d8a63a7f8330f15b27e8036cc2bc1bccd304051"
+      "sha256": "28378ce0955718b0ff0a488b279e983618785bbc7a365b0191ecaa476718e610"
+    },
+    {
+      "path": "kubejs/data/betterdungeons/worldgen/structure_set/small_dungeons.json",
+      "sha256": "8da9ab5e270fda916a8f2b13969503f26be3f3ce85b1ef6f8cfa815ba6953624"
+    },
+    {
+      "path": "kubejs/data/biomeswevegone/worldgen/structure_set/lush_arch.json",
+      "sha256": "618a4299456eaa855839d99ba21225d08b5ee15d21198468a9d240d8125092ae"
     },
     {
       "path": "kubejs/data/block_factorys_bosses/tags/worldgen/biome/dragon_tower.json",
@@ -700,7 +740,11 @@
     },
     {
       "path": "kubejs/data/block_factorys_bosses/tags/worldgen/biome/yeti_hideout.json",
-      "sha256": "4c7d5465a2681b86c32b0d4e519318b71d5bcf0f4bfb7019e58f2fac1a0b0ecb"
+      "sha256": "6834a965e1be8b1dfd7e94dfabf48e461ea11635ce5ca9fc3dc3410a7c538705"
+    },
+    {
+      "path": "kubejs/data/block_factorys_bosses/worldgen/structure_set/dragon_tower.json",
+      "sha256": "282db6a1eb44c8edca8a0deeb4ae811ab72be60fb2b4c8d0c4a3e46129fe3c33"
     },
     {
       "path": "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/baby_skeleton_biome_modifier.json",
@@ -872,11 +916,15 @@
     },
     {
       "path": "kubejs/data/bosses_of_mass_destruction/tags/worldgen/biome/collections/cold.json",
-      "sha256": "42e8eef9720741a01c21b091e14d928881b49ecce9649f26f4758cb3804b1e47"
+      "sha256": "4dbd62a63396840f234cce4ba95be93cdef7d782e7a9493de15cba52ab8a1587"
     },
     {
       "path": "kubejs/data/bosses_of_mass_destruction/tags/worldgen/biome/collections/in_end.json",
       "sha256": "9623a7da05b19645a55f092da8376118983112a3c39c62874bc9558620fdbeed"
+    },
+    {
+      "path": "kubejs/data/bosses_of_mass_destruction/worldgen/structure_set/lich_tower.json",
+      "sha256": "25dfe0bf40dc0a0847c056b8d8826658026ee61ef432e7b7e38ccbe0aaa91123"
     },
     {
       "path": "kubejs/data/bountiful/bounty_decrees/bountiful/frontier_convergence.json",
@@ -908,7 +956,7 @@
     },
     {
       "path": "kubejs/data/bountiful/bounty_pools/bountiful/frontier_guild_objs.json",
-      "sha256": "e783f11e9b0c8ca5c001e9f792cf68a16cfaf53b6258b8d34d38a22fbe63ca88"
+      "sha256": "0458741ef806e7f2d42f7087b01591d761ad0ab9d3a1c7fc0bec8f0852d5544a"
     },
     {
       "path": "kubejs/data/bountiful/bounty_pools/bountiful/frontier_guild_rews.json",
@@ -916,7 +964,7 @@
     },
     {
       "path": "kubejs/data/bountiful/bounty_pools/bountiful/synota_t2_objs.json",
-      "sha256": "a8e12c88577f6c5aac317bdb96fd784b8a6acde55c51300f114aa974d69ff106"
+      "sha256": "1baa0edba4813ebbb35111aa37ce17a3b184d2007f8a1138b488f3c1f5051dd4"
     },
     {
       "path": "kubejs/data/bountiful/bounty_pools/bountiful/synota_t2_rews.json",
@@ -924,7 +972,7 @@
     },
     {
       "path": "kubejs/data/bountiful/bounty_pools/bountiful/synota_t3_objs.json",
-      "sha256": "3eeeb9c8f24d33a559cf0f98b08feab7b183f87f711ad022f34abfde90a27c7c"
+      "sha256": "c42b242c9fcfeb3fbb721a30d4a0c3701defe5e83d9980f44c99c6793056c3bb"
     },
     {
       "path": "kubejs/data/bountiful/bounty_pools/bountiful/synota_t3_rews.json",
@@ -932,7 +980,7 @@
     },
     {
       "path": "kubejs/data/bountiful/bounty_pools/bountiful/synota_t4_objs.json",
-      "sha256": "7bc4a0033980ffea1f37c186eafc9a0ba12a01523fec84a00fbbc51bd5d283d9"
+      "sha256": "1b1b23efa38095af496b5081e2061b42cf44556c93bcf8df5f5c7a3acb60db49"
     },
     {
       "path": "kubejs/data/bountiful/bounty_pools/bountiful/synota_t4_rews.json",
@@ -940,7 +988,7 @@
     },
     {
       "path": "kubejs/data/bountiful/bounty_pools/bountiful/synota_t5_objs.json",
-      "sha256": "cea99c30b2a0fa6e1c36106f36799449f6d74e591ac93859c00f25b6a50f7530"
+      "sha256": "326c5e1cec31173a23512cafda84b7cdb5ac41a5c1099df8f01eb595e72ca881"
     },
     {
       "path": "kubejs/data/bountiful/bounty_pools/bountiful/synota_t5_rews.json",
@@ -951,24 +999,44 @@
       "sha256": "e12515df96448144173109213d81677fe750dd582e0701b2a7089301bd9a8e1d"
     },
     {
+      "path": "kubejs/data/cataclysm/tags/worldgen/biome/has_structure/acropolis_biomes.json",
+      "sha256": "e9447f89a611e0d8374bf55d89bed6662f44271546246ab7761a212e10206179"
+    },
+    {
       "path": "kubejs/data/cataclysm/tags/worldgen/biome/has_structure/burning_arena_biomes.json",
       "sha256": "c9d7f126a9c231c7e971e159f52408ba028e37219e1a6e8cdd9c0276136526ba"
     },
     {
       "path": "kubejs/data/cataclysm/tags/worldgen/biome/has_structure/cursed_pyramid_biomes.json",
-      "sha256": "46e4b606577f2db02d3464612dff8449d6a10c22bdb921040d6d627ee28170c0"
+      "sha256": "75b614498f6c283ff99166cb3e6abfe3a1c43a54b5d73101c4853284da0abd37"
     },
     {
       "path": "kubejs/data/cataclysm/tags/worldgen/biome/has_structure/frosted_prison_biomes.json",
-      "sha256": "42e8eef9720741a01c21b091e14d928881b49ecce9649f26f4758cb3804b1e47"
+      "sha256": "4dbd62a63396840f234cce4ba95be93cdef7d782e7a9493de15cba52ab8a1587"
     },
     {
       "path": "kubejs/data/cataclysm/tags/worldgen/biome/has_structure/ruined_citadel_biomes.json",
       "sha256": "9623a7da05b19645a55f092da8376118983112a3c39c62874bc9558620fdbeed"
     },
     {
+      "path": "kubejs/data/cataclysm/tags/worldgen/biome/has_structure/soul_black_smith_biomes.json",
+      "sha256": "12462d81f04714d4de5b5720898194fad820ce9968eb2e3519bd74b452071dfb"
+    },
+    {
       "path": "kubejs/data/cataclysm/tags/worldgen/biome/koboleton_spawn.json",
-      "sha256": "46e4b606577f2db02d3464612dff8449d6a10c22bdb921040d6d627ee28170c0"
+      "sha256": "75b614498f6c283ff99166cb3e6abfe3a1c43a54b5d73101c4853284da0abd37"
+    },
+    {
+      "path": "kubejs/data/caverns_and_chasms/tags/worldgen/biome/has_structure/mineshaft_lush.json",
+      "sha256": "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+    },
+    {
+      "path": "kubejs/data/caverns_and_chasms/worldgen/structure_set/forges.json",
+      "sha256": "5e6f98f265f7d55adf0d41fe61f9ccce646e6b3ae9313933ae055ebb5c8b7cdd"
+    },
+    {
+      "path": "kubejs/data/caverns_and_chasms/worldgen/structure_set/vaults.json",
+      "sha256": "c6b299f51ed8db7879d721273e631069eff6a41c2e0f19fc5dd161bea761615f"
     },
     {
       "path": "kubejs/data/dungeons_arise/tags/worldgen/biome/has_structure/bandit_towers_biomes.json",
@@ -1035,6 +1103,26 @@
       "sha256": "a1989a923dede1894095df16000ee16455f800fd5312afcbd0af0b089f21efc1"
     },
     {
+      "path": "kubejs/data/eternal_starlight/worldgen/structure_set/portal_ruins_cold.json",
+      "sha256": "f6f5aac3a2df35cb106f84535c64fd236749763cda3c59bfbdafe3b92c2a90ab"
+    },
+    {
+      "path": "kubejs/data/eternal_starlight/worldgen/structure_set/portal_ruins_common.json",
+      "sha256": "0e13649350a6d9724d7ad146e03fc749aa01e98b6e3b2a1539b2a8e623d1447a"
+    },
+    {
+      "path": "kubejs/data/eternal_starlight/worldgen/structure_set/portal_ruins_desert.json",
+      "sha256": "5b870a56fdb1b1f3dc51cfe5b316982d9026f42cffcff730d88b086befdc620a"
+    },
+    {
+      "path": "kubejs/data/eternal_starlight/worldgen/structure_set/portal_ruins_forest.json",
+      "sha256": "0ad6dbad137757effdcb91063b3677167f6c984b4075995b5ee9bb530b9496cb"
+    },
+    {
+      "path": "kubejs/data/eternal_starlight/worldgen/structure_set/portal_ruins_jungle.json",
+      "sha256": "e6e6c63fef827b2892719f5f39de23cf6b4088f44d474a8c48d31269953e52fa"
+    },
+    {
       "path": "kubejs/data/explorify/worldgen/structure_set/badlands_pyramids.json",
       "sha256": "b51606b4f5e2363058c9e2516714efa70a1e667ccc02828ffc4363de57c826c0"
     },
@@ -1091,12 +1179,32 @@
       "sha256": "22aaf44bf29e72d2ec608d583d7e78efb712bd5892672c7d84e13be37635c631"
     },
     {
+      "path": "kubejs/data/hexerei/tags/worldgen/biome/has_structure/baba_yaga_hut_biomes.json",
+      "sha256": "86ed090108133e1643e7192e97205a5e01eb4c68b71ef84fa2c11dee642ff6ce"
+    },
+    {
       "path": "kubejs/data/hexerei/tags/worldgen/biome/has_structure/dark_coven_biomes.json",
-      "sha256": "b812397e8e0705f66940116d903229e0660b5196e30be9088f4e77447e61cd14"
+      "sha256": "24bd447e207c7cdd5f88de9107d0fb123a27ec462e706453c80f1199d9761c44"
     },
     {
       "path": "kubejs/data/hexerei/tags/worldgen/biome/has_structure/witch_hut_biomes.json",
-      "sha256": "b812397e8e0705f66940116d903229e0660b5196e30be9088f4e77447e61cd14"
+      "sha256": "24bd447e207c7cdd5f88de9107d0fb123a27ec462e706453c80f1199d9761c44"
+    },
+    {
+      "path": "kubejs/data/hexerei/worldgen/structure/baba_yaga_hut.json",
+      "sha256": "3985cd5bbacbb3b4c65b60a9f12d88f17b425c44e83a2b26845743db4dc75669"
+    },
+    {
+      "path": "kubejs/data/hexerei/worldgen/structure/dark_coven.json",
+      "sha256": "aede2b95614e251bcfeeffb391d0353150b299a0b5b359b204b41dc64f10c063"
+    },
+    {
+      "path": "kubejs/data/hexerei/worldgen/structure/witch_hut.json",
+      "sha256": "db6902703c4895a50d5e3fb1153ade34470652ce92ead84598f93d3b904caa2f"
+    },
+    {
+      "path": "kubejs/data/hexerei/worldgen/structure_set/baba_yaga_hut.json",
+      "sha256": "e6ef95772ddabc7eb2517b0c741078f4a1191a12850fa41ffcd8c6e33469890f"
     },
     {
       "path": "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/cone_of_cold.json",
@@ -1153,6 +1261,14 @@
     {
       "path": "kubejs/data/irons_spellbooks/neoforge/biome_modifier/necromancer_spawns.json",
       "sha256": "280de4a58f7183788b32a55db49204ce879c83448c090da37fa5522f6ebb87f9"
+    },
+    {
+      "path": "kubejs/data/irons_spellbooks/tags/worldgen/biome/has_structure/impaled_icebreaker.json",
+      "sha256": "089d6a270281f576259834f10eddd07574e220746b8ce6971e39e820972e9668"
+    },
+    {
+      "path": "kubejs/data/irons_spellbooks/tags/worldgen/biome/has_structure/mountain_tower.json",
+      "sha256": "dd0e4b1996c949f187beafbef79487cb2eb05b68c43b951f6c4819b3dbbc3b00"
     },
     {
       "path": "kubejs/data/lightmanscurrency/loot_table/loot_addons/boss/tier1.json",
@@ -1359,20 +1475,28 @@
       "sha256": "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
     },
     {
+      "path": "kubejs/data/mowziesmobs/tags/worldgen/biome/has_structure/has_mowzie_structure.json",
+      "sha256": "0ee75ac9e4f5bbcd3fa6ce4f54e081f57590cc6c8831cefcd1870afa88d32ba2"
+    },
+    {
+      "path": "kubejs/data/mowziesmobs/worldgen/structure_set/wrought_chambers.json",
+      "sha256": "9db909c997745b5a33dd27a3e18613708e75844300f3fe9e8ab0be40a2983312"
+    },
+    {
       "path": "kubejs/data/naturalist/tags/worldgen/biome/blacklist_capybara.json",
-      "sha256": "b4655dc42f3b4cb8c6ac11a5ecef34132f2ce618f43fa5999c976554ff75debc"
+      "sha256": "c25dc5c55837f120b697fa4f6fb2b6263088889fe9f8c6b662231fb436b8bbe1"
     },
     {
       "path": "kubejs/data/naturalist/tags/worldgen/biome/blacklist_great_white_shark.json",
-      "sha256": "457c86baec5bd342bebe4defa957398d686cc12eb11174b6331f21304b65b9bf"
+      "sha256": "ede51d546289faf2fcccf729dc48837eaaa9b4c43e77300acb996087df87d775"
     },
     {
       "path": "kubejs/data/naturalist/tags/worldgen/biome/has_capybara.json",
-      "sha256": "07698056ef40497b29308b52d8a2e1e8e54a8f448ae30866873a69454186b32d"
+      "sha256": "9d534fbe4896bd105c9014dbe4f53c0cd53ec419145f380f491e76c86817df18"
     },
     {
       "path": "kubejs/data/naturalist/tags/worldgen/biome/has_desert_scorpion.json",
-      "sha256": "46e4b606577f2db02d3464612dff8449d6a10c22bdb921040d6d627ee28170c0"
+      "sha256": "75b614498f6c283ff99166cb3e6abfe3a1c43a54b5d73101c4853284da0abd37"
     },
     {
       "path": "kubejs/data/naturalist/tags/worldgen/biome/has_great_white_shark.json",
@@ -1380,19 +1504,55 @@
     },
     {
       "path": "kubejs/data/naturalist/tags/worldgen/biome/has_hedgehog.json",
-      "sha256": "eaed7066f9fd5e6b6df0583ddb1f81379d30df2d088f8ac9fb55e77d448866fb"
+      "sha256": "ee584779835e28d4816368a899fdd9db7888a9240f0a982b6d73ff56c0a5ab5d"
     },
     {
       "path": "kubejs/data/naturalist/tags/worldgen/biome/has_mammoth.json",
-      "sha256": "b4655dc42f3b4cb8c6ac11a5ecef34132f2ce618f43fa5999c976554ff75debc"
+      "sha256": "16fc5855e6c6af86237e353e2e264252e6bd7acb6cc32ec0a2a5473e7ce8dc83"
     },
     {
       "path": "kubejs/data/naturalist/tags/worldgen/biome/has_turkey.json",
-      "sha256": "fea4712905307d4ca82132bf31912deb83ac5ce2e60c65b6983fa223d65e9969"
+      "sha256": "6e7d63681da7e478daa7c41dfd7fc6fea559deefaab827e31c57d9c889bdb579"
     },
     {
       "path": "kubejs/data/naturalist/tags/worldgen/biome/variant/tiger/white_tiger.json",
-      "sha256": "b4655dc42f3b4cb8c6ac11a5ecef34132f2ce618f43fa5999c976554ff75debc"
+      "sha256": "16fc5855e6c6af86237e353e2e264252e6bd7acb6cc32ec0a2a5473e7ce8dc83"
+    },
+    {
+      "path": "kubejs/data/nova_structures/worldgen/structure_set/illager_camp.json",
+      "sha256": "fce93390e08425f604311ff305a2e1289b3cf455f20c8eb7e132e48bc5d1ede4"
+    },
+    {
+      "path": "kubejs/data/nova_structures/worldgen/structure_set/taverns.json",
+      "sha256": "c9d439a2abc6060a496cde20801722273bcf4fa07e9c8a831b61497b58f17f5f"
+    },
+    {
+      "path": "kubejs/data/nova_structures/worldgen/structure_set/underground_house.json",
+      "sha256": "ea5a8f572ba47c684cfdd85fb97225838a8f5ae04394e693bbcd8d73169c56d1"
+    },
+    {
+      "path": "kubejs/data/nova_structures/worldgen/structure_set/villages_jungle.json",
+      "sha256": "aaeea2ee37f017fafd80de4e40074c2293d2bef72a36287966ed97f8ee3540db"
+    },
+    {
+      "path": "kubejs/data/nova_structures/worldgen/structure_set/villages_swamp.json",
+      "sha256": "c8885776c561f46da6c160a2b43aac7a163b81186cb4d53c6c6a8f90c1fe9ff1"
+    },
+    {
+      "path": "kubejs/data/nova_structures/worldgen/structure_set/wild_ruin.json",
+      "sha256": "fd3dc76b5469240674cc005de3add9114befc83fd8ef6c7b6330011f0b44af02"
+    },
+    {
+      "path": "kubejs/data/powah/neoforge/biome_modifier/uraninite_ore.json",
+      "sha256": "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+    },
+    {
+      "path": "kubejs/data/powah/neoforge/biome_modifier/uraninite_ore_dense.json",
+      "sha256": "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+    },
+    {
+      "path": "kubejs/data/powah/neoforge/biome_modifier/uraninite_ore_poor.json",
+      "sha256": "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
     },
     {
       "path": "kubejs/data/shippingbin/trades/amethyst.json",
@@ -1731,6 +1891,50 @@
       "sha256": "736db9269541b489694d8178e1d4b7c9d96e8c583ec1e38c7eedd30c76a947bd"
     },
     {
+      "path": "kubejs/data/shippingbin/trades/tier1_jewelry_garnet.json",
+      "sha256": "7de504b7df9c9e045161e6eeb80cce5cc29ffe04db5672beab6ef7df8d960d95"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier1_jewelry_peridot.json",
+      "sha256": "78fedda1a762318e6dc9b2f68b540d5956742f822dce2550cae01a24c63eda6f"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier1_jewelry_topaz.json",
+      "sha256": "6e32e55aca0982a847df5d4e2a1319ca933d6113528e820c08a3518d086f6448"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier1_reliquary_catalyzing_gland.json",
+      "sha256": "67ad342aeb9bd1ee48038a480e99fc2dd2b327048c273603e5f4a2b9edb68626"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier1_reliquary_chelicerae.json",
+      "sha256": "de37bde14e362efc805d519f361a8d6339ddb94b776d5ba9c1538e10bf5e4adc"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier1_reliquary_rib_bone.json",
+      "sha256": "58a310e23bd6b2026f965f5d29f9a58aacced39e2a49f8587701e574e6f08dba"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier1_reliquary_slime_pearl.json",
+      "sha256": "08aaf71d1d843da282da0fe0c94e6e9f5ef0e15e1ce2ced72ace437eb63286f7"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier1_reliquary_zombie_heart.json",
+      "sha256": "e93f91a76c12529298f04703600a3ad5050a7059ccb30f2691b4f6a69392f3e2"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier1_scguns_anthralite.json",
+      "sha256": "3c40705e4f57d86e25e01a812e399db207d04042a1aa9c5410088459444ad76a"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier1_scguns_copper_round.json",
+      "sha256": "57c0d4a9103eb03a8412cdc36b53e74d03083e61a7b99348d787db69aa6bd215"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier1_scguns_treated_iron.json",
+      "sha256": "23e5eae858b44275ef70448d2741e02361942d5bfc6cb0523890a4704b61ca2d"
+    },
+    {
       "path": "kubejs/data/shippingbin/trades/tier1_silentgear_bort.json",
       "sha256": "391f94e8d4b60c57280cdab513edb90aaf58aeeb2079c5ad55bb1deb86db661c"
     },
@@ -1779,6 +1983,14 @@
       "sha256": "474f7efd3b37aa5a441ba34f99818f4e5428bf200ed06807bf8c03aa7fde17e1"
     },
     {
+      "path": "kubejs/data/shippingbin/trades/tier2_apothic_hellshelf.json",
+      "sha256": "3f42d842b26349eb3f0c5430415eb9df90fcdcb5ed905ac5047409f64ff45f47"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier2_apothic_seashelf.json",
+      "sha256": "0181c44b7d7a56cbdb5ff0e2caeb60e939f40db642026c1416e2ef9c2c6e4881"
+    },
+    {
       "path": "kubejs/data/shippingbin/trades/tier2_boss_sun_spirit_trophy.json",
       "sha256": "61f8022e119de1ced4959b940775bdeb85d69c19186216037e2d80cc7e5f5c5d"
     },
@@ -1817,6 +2029,18 @@
     {
       "path": "kubejs/data/shippingbin/trades/tier2_jdt_ferricore.json",
       "sha256": "797e9b6808a008b857c45489a35475b62c374150dc8fdc203e6bf52cd3c02ee9"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier2_jewelry_moonstone.json",
+      "sha256": "5d14dc272b07c6b168322af772b1798da93f42db58533cde22ee65a794690d93"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier2_jewelry_ruby.json",
+      "sha256": "0ebe8ac308de3b92714bff7c0930b6fcdeee9897c3ebea11002b9385d926b1c3"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier2_jewelry_sapphire.json",
+      "sha256": "a8e09e1d0f25619aaa80844de0eea43389935e0e891b3977b1fa279e79c2a9eb"
     },
     {
       "path": "kubejs/data/shippingbin/trades/tier2_mi_aluminum.json",
@@ -1863,8 +2087,44 @@
       "sha256": "cf6c551a5814131ce666e67128ab477e677ae28683deeb09456c357df09002a1"
     },
     {
+      "path": "kubejs/data/shippingbin/trades/tier2_powah_blazing_crystal.json",
+      "sha256": "6e9dcc10d36506e68ba74c85eb0d47634d6a12b34eace67f6f9d1af87c46f302"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier2_powah_energized_steel.json",
+      "sha256": "c2f44c7d96466c8eecfb0be79c677f25a455572199905d16cd9dffd9e0c8c71c"
+    },
+    {
       "path": "kubejs/data/shippingbin/trades/tier2_rare_ink.json",
       "sha256": "fba9888549d682e33bad0aa46bcc0f7d5ada09f6167c8ddbd4931db13196ca1f"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier2_reliquary_frozen_core.json",
+      "sha256": "88d75d5f660fcd342b88db577438d26330df860680c7d98a1d07bfaa08d0e550"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier2_reliquary_guardian_spike.json",
+      "sha256": "dfc3d8cd34f66f62389a2eb1b55ce035630eb4f2e1180865506ad4b6d78d847c"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier2_reliquary_nebulous_heart.json",
+      "sha256": "7f1b79650671cd9b858ce276e5aba56aee44635c2256f7e4cec88a43e5bb393d"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier2_scguns_advanced_round.json",
+      "sha256": "96a37f144f383de0e643760c7c6015d6347d4130db8141e0529899657cb4eb8e"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier2_scguns_ancient_brass.json",
+      "sha256": "d34c75fd62c7db9e58e3db30652857ce7abe172af8dc204b065b7e06ee904e7b"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier2_scguns_shotgun_shell.json",
+      "sha256": "621ddbc0404aa36e3163928ac5329ec00b2b6ce6a99a06776eb92fe3dc38a503"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier2_scguns_treated_brass.json",
+      "sha256": "1ce796f208d8262ccebf3f7b863954191b897da4b4dc2a491165c85417857785"
     },
     {
       "path": "kubejs/data/shippingbin/trades/tier2_silentgear_blaze_gold.json",
@@ -1889,6 +2149,18 @@
     {
       "path": "kubejs/data/shippingbin/trades/tier2_vanilla_trial_key.json",
       "sha256": "c27d861977c4b59cc158b538c191fc6c3f245b9fffd69a4982941254cd299db8"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier3_apothic_deepshelf.json",
+      "sha256": "ea3c37309bf5db7a02ef0b5b844c0654173cb264f2a00e959a773634e3de3a0b"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier3_apothic_extraction_tome.json",
+      "sha256": "f287ccc3398ed7f664e8a238baea0f324cac8fc218de2219e0a220807a5a2674"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier3_apothic_warden_tendril.json",
+      "sha256": "71ba30c0aa8b5420dd037a95e198a9086841c7d581c03513d9abd3b062825e13"
     },
     {
       "path": "kubejs/data/shippingbin/trades/tier3_blaze_rod.json",
@@ -1957,6 +2229,10 @@
     {
       "path": "kubejs/data/shippingbin/trades/tier3_jdt_celestigem.json",
       "sha256": "a6638170118276bf3d01074bda490849386fe3a99a2bea56c8401221574d69b8"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier3_jewelry_onyx.json",
+      "sha256": "91316f26da66419c63b559c54bd8cd3606731dbb58d1ac18cd29bb2392ea4b2a"
     },
     {
       "path": "kubejs/data/shippingbin/trades/tier3_legendary_ink.json",
@@ -2039,6 +2315,26 @@
       "sha256": "c150f3e0434dcba2bc7cc79107f33f2211f7c84b5e574f6372ec8001d82c7511"
     },
     {
+      "path": "kubejs/data/shippingbin/trades/tier3_powah_niotic_crystal.json",
+      "sha256": "3b50e2c072fdac8b0c2138259a8eae46053c194883cb45f45b8fea729ee38a73"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier3_powah_spirited_crystal.json",
+      "sha256": "4ed9ec3b3ad0ec7be6d2d24bf381b600ffded09e34c018a6976596dba147c7e9"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier3_reliquary_eye_of_storm.json",
+      "sha256": "ef7ef57c97b646413b2f3a78e8760888c46388e5bdb2b838f126c0a2fb60148f"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier3_reliquary_molten_core.json",
+      "sha256": "efab512bda73611056be6e330a7853a339a1d56af4fe25f1d060dd0b9c6df8a0"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier3_reliquary_withered_rib.json",
+      "sha256": "dfd1e6107ebf5d46fabc3c4e664bed34f955450d3a31bc60217d81fcfb122fa4"
+    },
+    {
       "path": "kubejs/data/shippingbin/trades/tier3_rs2_quartz_enriched_copper.json",
       "sha256": "fb09d67ba5147f635dab947b772026c3049befda3433ed0ee2313f13b749457a"
     },
@@ -2055,6 +2351,22 @@
       "sha256": "aaa351506a0b52e0baacd5a3a7afda9e537b893d48f8fa27fab91064c17e87f3"
     },
     {
+      "path": "kubejs/data/shippingbin/trades/tier3_scguns_diamond_steel.json",
+      "sha256": "c3b0b128c1ecf88f79238cc22b661636268130edfb73f4859611f094c3902488"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier3_scguns_energy_cell.json",
+      "sha256": "8be7ae23e8aad21a0e0e0724d12fb74d5c631e86a2f6cdb41eb30c0687ef9a76"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier3_scguns_nitro_powder.json",
+      "sha256": "b64ba11076c14b69f8514d733a95adc2e4bbd36c1c95a864b430baaf3b3e1935"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier3_scguns_scorched_ingot.json",
+      "sha256": "49fda068cf0f35e775e311e542beb498c67d77ad6d44a136886c48d84a6ec4c1"
+    },
+    {
       "path": "kubejs/data/shippingbin/trades/tier3_silentgear_crimson_steel.json",
       "sha256": "d2a59f14d1a6341405f639696471105ea3eb5ab5b7d0a59779fa8e878b40ad73"
     },
@@ -2065,6 +2377,14 @@
     {
       "path": "kubejs/data/shippingbin/trades/tier3_starlight_golem_steel.json",
       "sha256": "b4ab274aa0629840392f921910fbd9d36fd85d1096c9952fad51104c8217c74a"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier4_apothic_endshelf.json",
+      "sha256": "1e44c3e29afaf9104a26e92e75a9e56a2a8745aeee83a66e77eaf6a8ed20a53a"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier4_apothic_infused_breath.json",
+      "sha256": "53edcd9b438533e6427e37fef505c3f1ab4db9d0bb662f1bc5b85d3952299338"
     },
     {
       "path": "kubejs/data/shippingbin/trades/tier4_boss_void_guardian_trophy.json",
@@ -2219,6 +2539,22 @@
       "sha256": "6211c6442c48e54eee4b87ec32d09e4a06d3e862756cbdc42543349b66513340"
     },
     {
+      "path": "kubejs/data/shippingbin/trades/tier4_powah_nitro_crystal.json",
+      "sha256": "ff2c770b57516a2c023738c5909885493a0dfc9202a329174bae46d149eb71b7"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier4_powah_uraninite.json",
+      "sha256": "c609512d0feaf6168171b9bb226f8ef63d57821d30a3fd2db83b4bfc6ba7d5f4"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier4_scguns_plasma_core.json",
+      "sha256": "ce281f855a4e796aaf4325b7904b5551a7c59f98463bb4c97a79d6b73ce59dfa"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier4_scguns_sculk_cell.json",
+      "sha256": "8d98ec399a29ca81d1536f1bf255fbefed51a024bd5ab382efa931a1051b3b0c"
+    },
+    {
       "path": "kubejs/data/shippingbin/trades/tier4_silentgear_azure_electrum.json",
       "sha256": "08ff2fe856bd40793a0f0c5244cfdc53c14b34380f4d6ced40cfc01417b8aac5"
     },
@@ -2253,6 +2589,694 @@
     {
       "path": "kubejs/data/shippingbin/trades/wheat.json",
       "sha256": "476b1c8a69d4a013f45789a21ccb7506fb09c29c54a4ceba656e4a410c0ca147"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/arcanethyst.json",
+      "sha256": "cc81cef386b9b5afa2efd3303c381bc2b3dbfcb183b7eab95c3a1d8bc5528680"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/awakened_lichblade.json",
+      "sha256": "4145c0926631d8a7aaae8a3173b29dc3769377623285771df51077973581345b"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/bloodwake.json",
+      "sha256": "518c6f36acd8f2aab633a3f62b6903baac94fff0e2d0726321c10b8f44dd0a96"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/bramblethorn.json",
+      "sha256": "38889eb53856f6e77963255ce4c25967fdbfc56ef898fe9aa6074558e03d479f"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/brimstone_claymore.json",
+      "sha256": "ed4aa7794827bafbfce4317e30466e8c83a6f075c054d8a1d037aa55a73c47dc"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/caelestis.json",
+      "sha256": "dd4544c2d4ac13ea48f8cb77108115bacf28ef10ff9541fcccf9715f87fcbcc2"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/chompolotl.json",
+      "sha256": "aa0a137717806040df9144295377115deb64a5f5ba1c49c9cbadb7688c9aaf55"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/dawnquiver.json",
+      "sha256": "793e79f6dea7d4f7f596ffc6c56419f8d2373657ab3a5c4ece48dfe40a90c3c8"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/decaying_relic.json",
+      "sha256": "cd38dadfac1963b9981d7ddfc039bdb278455c0d1a0939adba9b7eccee4ea97b"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/diamond_chakram.json",
+      "sha256": "ee32b5bad6eb26143a22c5ed4adb051bbeee9d0f012a63f9b69f73160c42c0ff"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/diamond_claymore.json",
+      "sha256": "91fdf7a22be11f8d669e0328d4a5ba7cac9e10c8232aa1b7d8cf04a534d8f6da"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/diamond_cutlass.json",
+      "sha256": "c975241cb84874b17d64341e3ea477ab76c0e56fe218ca0ee003051ef49e3c24"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/diamond_glaive.json",
+      "sha256": "125c02fac30545a3f330a7eb05d19b5c0590afecfcea770a9ad271180a49175e"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/diamond_greataxe.json",
+      "sha256": "22d83ff86030c5cfb56961645a41f7d5539743dc71e3530eb9da9613267c2183"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/diamond_greathammer.json",
+      "sha256": "c1640a5f62d3e1d1381d46dadb1ceef0e4494f3d69c0ac9001c7df51b4955fe6"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/diamond_halberd.json",
+      "sha256": "e3f09a6da0882c6c4c6c806b044583803c1c1c2b46aa7b5fede19403e868605d"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/diamond_katana.json",
+      "sha256": "584eebcd6c9e9eac798bb926519cf6f92f1f74f2debe3dff9666ebb0b6bf874a"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/diamond_longsword.json",
+      "sha256": "2c43fd1f393f79c6a0f325c874626583cb7b907c829f3e6955f3c9181f5873ed"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/diamond_rapier.json",
+      "sha256": "f27693cd4733e8bab0ecad5cfd752dbb90a8a61c4ad9a9d9d00bf250de8162fc"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/diamond_sai.json",
+      "sha256": "9e8e6463cf5aa2a4aba9078a67e0c73f07c5e45bb5853d0334ae7593b1767ce6"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/diamond_scythe.json",
+      "sha256": "c686efeeb77fded7065c0790a6a4cd7ce4d8f6fed5900d1a38d1e12cf7b01911"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/diamond_spear.json",
+      "sha256": "45e01da4e3d2b76384c038430542475d92306c2533440f735df01e0a275b7942"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/diamond_twinblade.json",
+      "sha256": "31053f0808ac9d5f0d39425bc3303c6e5da0f64bd0520c37ff3fe528409d4710"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/diamond_warglaive.json",
+      "sha256": "14160868e0920aeee0bb93c913c8e80d0d99171346103684cf3f491fb59429cd"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/dormant_relic.json",
+      "sha256": "08740d731a70a528077eed84faefed732421000aabe0b40643ece6761ba24053"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/dreadwhisper.json",
+      "sha256": "749b175b40eb37e62290bfa6e209559a222b36cff0e8ad55536dbaa41d691313"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/emberblade.json",
+      "sha256": "8c9765f37ffde07e89be64b7e4b10809a5c7cc9a40ed14b9826f054a49c3ebea"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/emberlash.json",
+      "sha256": "056e97ab1d2592d000873e9b6a10bb5b2630d8d6be9a7a3fb6a866bec94f3163"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/enigma.json",
+      "sha256": "c1286624f99757be4af75f423893ddcd245bf8ee8f82bca1ace553b665054260"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/flamewind.json",
+      "sha256": "1a17a65bcaf137ac0a404ae8b378b1284dd5c3b392102d185a4fc2fdfd414395"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/frostfall.json",
+      "sha256": "ce28a7d7c18b0e723224037974983c8ed672360dca91c1384b63d7672ef19815"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/gloampiercer.json",
+      "sha256": "aa0a137717806040df9144295377115deb64a5f5ba1c49c9cbadb7688c9aaf55"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/gold_chakram.json",
+      "sha256": "51ab704c5e7e3186adc23cb612fb3cef39fbac5b8e2763e908b50cefa3e59c8c"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/gold_claymore.json",
+      "sha256": "fc19763e41dd00500e5cca8e5b47a72cac59aa0ccc105bc53c8089e9fded5b05"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/gold_cutlass.json",
+      "sha256": "399a2a3e38045f2f8276631e64154b470927eabad3474a3051a876e3e4a387a3"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/gold_glaive.json",
+      "sha256": "4b62545947aa48591765d91bcccc068d5b6b9ea918ad4131d1d828023c6b2861"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/gold_greataxe.json",
+      "sha256": "badc1ff1e83ea5eead0ff01ef48b1f408a2fcdf544ef79d9e37448ff78f773d4"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/gold_greathammer.json",
+      "sha256": "9f2beee071fda54662cb2d21ada1b035e84910f98f11b181531743e75e52bac8"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/gold_halberd.json",
+      "sha256": "e3b47aa55f54a52517ad975fca0097c35f53f630b0bac299945f13398a7c2d67"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/gold_katana.json",
+      "sha256": "b8fbf9d65852fb121b7a65e5ab2ab6e657659cc96bea32ced5e6a66735c56af3"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/gold_longsword.json",
+      "sha256": "e9a1bb2bbc6fab9fa28304dff5761649ea8fbae2d51b77a9051cd254429cec56"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/gold_rapier.json",
+      "sha256": "3e39ee4a348d8a96e9546011f8f946a414f652b01f8457f0682642aa6ca8439c"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/gold_sai.json",
+      "sha256": "7e7c64ee6b9572953438038ccba767d2aa5bb6d3d12c68e3af1a1d8e2e3ee8f5"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/gold_scythe.json",
+      "sha256": "2985f5806bf61a59677d943ca5172900e035cf94e623ebe54229a34e334b471c"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/gold_spear.json",
+      "sha256": "245b3f71bfc3694e89d83299b28802190aed7c2e705406c719238af4fea44f37"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/gold_twinblade.json",
+      "sha256": "b762ded500500760663cfcb86d93ec1fd0da815c31801d7b6b294a655252f307"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/gold_warglaive.json",
+      "sha256": "daa6eaa51e9b6f71a4cc37befa21403266d3ef3ec1448e86c866fe3b352aa00c"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/harbinger.json",
+      "sha256": "73ad440ef02d230bddb5519660e9fc9a14dab6ec4a4dfbaf74a8bba0ee305bad"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/hearthflame.json",
+      "sha256": "bc6ce4bc74aef4ccf4539030b1eaf8b03d8268359d693bb6779292de3a7ede2b"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/hiveheart.json",
+      "sha256": "2a10994f3a95655d7ed7039839be5f21434283ed9a9384415cd6574e21aa989e"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/icewhisper.json",
+      "sha256": "fb727612c6c7520312e0fa91fe94c1c76ac5a1ad65dc2eb7d463e9b3e25e66cc"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/iron_chakram.json",
+      "sha256": "bac999c2491a5abc4e02fbf1b40605c8142bc3cb805ef7a183f965236b844567"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/iron_claymore.json",
+      "sha256": "290433e1d1168a87232fd93c1ae338220a217dcf0cfab3bc2a99ac5ce41ac5a0"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/iron_cutlass.json",
+      "sha256": "57d0fc78b873f9fef12f0499e23d88be97ec62ccfbf3c3e4c4ac340a0fde9407"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/iron_glaive.json",
+      "sha256": "f09ca6ee2c424d45e9f86a6fab163e03c655fc91f8dbc0169733a622f4d7a141"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/iron_greataxe.json",
+      "sha256": "e3154bee85ffd6a24d620346cf796b7e600cf3ba21c6e9d37ce5ed386a57e4d0"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/iron_greathammer.json",
+      "sha256": "e33b75546140b5558480eb7ab652c0ee5273f8deac860f5843932c35637e8827"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/iron_halberd.json",
+      "sha256": "865c7e4cc08143f4e8f3e740d8a30ba4bf470035f48e4aebf724b33c4ed28e00"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/iron_katana.json",
+      "sha256": "0c58e5bf174a67e798f907aaafaf3e8079888d9a70b6e4cabe79cb99f1a1e697"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/iron_longsword.json",
+      "sha256": "2fd4d34bd2fa461b89402e4ef3a12aff07185cb89efcdcf6b3e1811100d5078c"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/iron_rapier.json",
+      "sha256": "8fe4e8869a842b2547cce37359a7b87b644d2fd4d0b6d61de1279eda41e4ca56"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/iron_sai.json",
+      "sha256": "b79dced170864284e4f0768c73d41606a298b1529c3bad20e2b3ac948ff3c446"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/iron_scythe.json",
+      "sha256": "63144286a14e1ae7460aa552421d1a0f067fb55159e03af72b9fbf4fe2515ab3"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/iron_spear.json",
+      "sha256": "62bdc66a57c4b5e9fe8fcae750b1d7f03716e1b5759c3a0eb59358850f5aaf0a"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/iron_twinblade.json",
+      "sha256": "3595253a0119940fa8fe6236c4764e360e91bb7df2e027f99b01493b526b62dd"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/iron_warglaive.json",
+      "sha256": "be3ea8c8cb8e69b403acc6434c33c916726554ab38adb92eb2a542af51a0f38b"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/livyatan.json",
+      "sha256": "6e60429a8676389de2d76f0d09c9b97ffa16c153b9ad735f6351ad279b1ad743"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/magiblade.json",
+      "sha256": "69bc32df26aa45d78ea57bbce6bc41a5e16198f685066d3af1651d6036fc250f"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/magiscythe.json",
+      "sha256": "42a27023284aef400bbfd21f9c0480d55422cea02be88c3d7861d0d435305cb8"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/magispear.json",
+      "sha256": "c12467948481b48bfeef9410950d87699a5afafe06d0398922bf0d412d819c93"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/mjolnir.json",
+      "sha256": "f50cec097a67f7e9ddab0f44114b62eca1fd619478782f7a5c7d8e37d300b9ec"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/molten_edge.json",
+      "sha256": "9ffebe72e99544d406b3f526595a212384a854ca0097b0097272e229f4326250"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/netherite_chakram.json",
+      "sha256": "672979add8bb2e6e3f8bddcef9fee2f5c95d8d5e79499962b2281a1b632cc9bd"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/netherite_claymore.json",
+      "sha256": "f5076cd431126900cbc5d032b8b2af4daff55024582826582a4e6d685edbbb14"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/netherite_cutlass.json",
+      "sha256": "d7f8280060e4f688a13e3ccfd1d7f29bfb31bf6f03c724f8cf56c5517bf39851"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/netherite_glaive.json",
+      "sha256": "2cc64c9984ac045a20d1863530e9da93add11f9ac6dd3bedf56e8192aa6f2223"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/netherite_greataxe.json",
+      "sha256": "2e5102a52e7ff50d236d112847576ad9ba6237fef5a20554720d480fd52c439a"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/netherite_greathammer.json",
+      "sha256": "f645b2954361f746daf07f4a8b0e43349f2b3a859257e9e40cb9dd3c853cc97b"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/netherite_halberd.json",
+      "sha256": "e28c8023d6d8c89b8a94292a3a1e040f5fb05b42b2a829d0db838974175ecc65"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/netherite_katana.json",
+      "sha256": "cc577562817c1c310ce5b86de9e47fad0f5be0ebc6c8b936c127aec19a13e0e8"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/netherite_longsword.json",
+      "sha256": "cf6ed91b08ca7122f79824f978a6419c0d62d0f072e8a17ed6083f8dba4afd01"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/netherite_rapier.json",
+      "sha256": "b627a719e9266eda86f55b428f20eacf0967bdc2b8b567ae55f998cd552e18c5"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/netherite_sai.json",
+      "sha256": "fdac042861eb4d0e1146bf9fb9450e8d581c304f8d6686ebf3e52eb35a2e4fc0"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/netherite_scythe.json",
+      "sha256": "cc0886c8726700ab4d4bb2d4c3a8531750b98d810963fc2926e3a867434eaf2d"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/netherite_spear.json",
+      "sha256": "2e3dcff05bd794998db3397cac3bf5c71f74a173331e2defcd1f7af10fc59a6f"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/netherite_twinblade.json",
+      "sha256": "de6e8a30873aedcdb13db65199b4918404689ded26ee9673cc48ede49e3969ba"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/netherite_warglaive.json",
+      "sha256": "85b270a6bdeaff478270bf0ee7123b44f5673a5c9b1a57238cbe720d78e1418c"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/ribboncleaver.json",
+      "sha256": "2c80cad628df68d87e6dae7f939a9c5d60e4d7ba60a634941462065f8793fe9d"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/riftmane.json",
+      "sha256": "d0d7ed87c1a48e24c0e0f9636d88de8f453b4317605c2796774b4694b6ce9e1a"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/righteous_relic.json",
+      "sha256": "f727b19388db0da58350c60fb0521de5171cd53404ecf1a3ddcfe076e6bb1155"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/runic_chakram.json",
+      "sha256": "d0ecc9044d54fe47b9b28f752392c1a867d799fdb436d08d7986fa552edd4a19"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/runic_claymore.json",
+      "sha256": "e430ca4ad09ab022931c7eb0d1c710137895635963f72ed6fdb5437304a03d8c"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/runic_cutlass.json",
+      "sha256": "1090c1a4b755d31fca827ea92f95955595167df57c99b694108c690c02900368"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/runic_glaive.json",
+      "sha256": "aec318d724a0e5d4afe32d48718238bd419f257e4e00e5541dfeaf9639716925"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/runic_greataxe.json",
+      "sha256": "f7f744997e9c174a46cfe980bbae69631073e083f83ebedd0b9b86ac2b9543e5"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/runic_greathammer.json",
+      "sha256": "b175e0a0c2e04c1fa30274fbdd5e2feed2d64587ab2c52b37a7014781bcc8b60"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/runic_halberd.json",
+      "sha256": "5350f15845b271e2983c5a05c89501445cc8df3ca4e9b7404a6c46a262f317b7"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/runic_katana.json",
+      "sha256": "2cd98c0329955fb5b5691abd09b730764a5baa3445a1e223faf91adec6d8ca0f"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/runic_longsword.json",
+      "sha256": "312db435e0eba4b7a5a5f107261ca5986207da168b4da641fac0885951630aa2"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/runic_rapier.json",
+      "sha256": "32a05e16677e4758bd807ca8e0b5376aef7c9115d6b734da57aedecf87c80262"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/runic_sai.json",
+      "sha256": "eaf3d1b2f9159042140f7d847d9a1746e27ac116071e81fc597ac65b12979cc1"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/runic_scythe.json",
+      "sha256": "71062a3642fad0fddc8bd06514d498ed02341de57ae0048cff04fe7ec2374451"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/runic_spear.json",
+      "sha256": "bfdc2a6bde7e1a037d34223477c20223a5b4ad50d718ba3574d912c8bc3df966"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/runic_twinblade.json",
+      "sha256": "d4f457ef2eaa25f59fdd004a838492250309785b7d3fa263f66e1d2e0b6dd7ff"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/runic_warglaive.json",
+      "sha256": "4d8fc1483d3671e733e7f4888c7625166930e1f8ecbd398b773e15ff719f06af"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/shadowsting.json",
+      "sha256": "f04107b84a2bd93bcab9eee0b1de277d53e9811b05903350e647a69f82c816e2"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/slumbering_lichblade.json",
+      "sha256": "54ff24390c4e0f7f4f33448c54517a56ba0caa92ff82c66d1bff155eb09ec3d7"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/soulkeeper.json",
+      "sha256": "bd5aac9e71fcb0af7a48226ee3f6082e0205791bb36c691035e00f18df815f53"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/soulpyre.json",
+      "sha256": "6f1cdfc1627aa5b21a851fb5a8db21c4f70b359fd56c6921cd6d8d8d5fb61232"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/soulrender.json",
+      "sha256": "1f21fce8fc8cd3ede24ff4807a1248d7b57eee5ef19a359fb9b3ac0be5c1d0af"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/soulstalker.json",
+      "sha256": "aa0a137717806040df9144295377115deb64a5f5ba1c49c9cbadb7688c9aaf55"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/soulstealer.json",
+      "sha256": "3d9c019b947836379b297494c930558b08fc78dcd66254212a5e87ee7d499d1e"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/stars_edge.json",
+      "sha256": "005359084c0367eae4e73cc763e651bb98375b5d3a52fead068517beaa8cb9fd"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/stormbringer.json",
+      "sha256": "fab6d73825096dc0122fba7dbb4ef3673ab134789db4671d7b2019854907e576"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/storms_edge.json",
+      "sha256": "c5715f5f320674b7f8b81103a2ae8b58fdc7d6a7728bca5e8c27c50b15dd95f5"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/stormscale.json",
+      "sha256": "aa0a137717806040df9144295377115deb64a5f5ba1c49c9cbadb7688c9aaf55"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/sunfire.json",
+      "sha256": "7f804ed1949bb0736ada337a1941553064fc064d07e2f31402400e0e464e1da6"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/sword_on_a_stick.json",
+      "sha256": "5ec9d7cd31bcf1f6c6e6be1641df399a3bff228c16f3a593e5925f64d107cd8c"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/tainted_relic.json",
+      "sha256": "779abac466eeb6c17f3e30513fb1976ce181278196837650b0be79754a974768"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/tempest.json",
+      "sha256": "5b1010ed96a9a1b28a6b3a9cbf22cfb7f20a086da4cccb5f618b09a2b1b082f2"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/the_devourer.json",
+      "sha256": "d0d7ed87c1a48e24c0e0f9636d88de8f453b4317605c2796774b4694b6ce9e1a"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/thunderbrand.json",
+      "sha256": "ea5ae8349f047bf3111c2e83637fdf5fdd6486bda233738dbec46a8c4d5e6912"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/toxic_longsword.json",
+      "sha256": "9260eb0b2de8638bdcc14115a69bee432aaa059043407babf796c4fafe4612bd"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/twisted_blade.json",
+      "sha256": "49c06fca08618f7a5327f63eb960f151271d26f966db2108803e98823f4083e2"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/types/arcanethyst.json",
+      "sha256": "aa268a0b23297c293a68dc6e308fbba5c5183de5dcf68e103ff1361df42b2acd"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/types/caelestis.json",
+      "sha256": "7c6432778c1a29ad7fb25e996a8fa3c3e7c43e8a4c2484084e1d4a8c3a0b6c85"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/types/chakram.json",
+      "sha256": "cc13ba9f921537355ceaeb0075d253d2c4e534077ece6e5594aa72db2f502dec"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/types/greataxe.json",
+      "sha256": "4c6133c49f040e9b6766c66c5b1abb1a6e0f17c13a39d4117948d0a9d2182aeb"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/types/greathammer.json",
+      "sha256": "aecb2f7cbc93f48b55f76a9b20da5989c262829556adb76558d8e22c4417abe4"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/types/halberd.json",
+      "sha256": "c8a8c42a9922b95bf8a4d30cd24f0301572d1df7730d99f7aefd678c7b1b088a"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/types/hammer.json",
+      "sha256": "771488926041b41e0c03475e1929ff568f88902c2ea058eb0a9de3a3b50f05f1"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/types/katana.json",
+      "sha256": "be055538ea6a22f31502adb44f22a302a8b45212acdd857d30288dad023f6054"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/types/longsword.json",
+      "sha256": "5b9d04bce0a1c27673333437c76dd43062f92edb65da863e34745cb0e8216e4a"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/types/magispear.json",
+      "sha256": "b1723e5da568135960421bdad6c0fc5a81d0690dd435939adaf5b395fe838746"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/types/netherite_twinblade.json",
+      "sha256": "ad5f4fb5edc52542700fc1937cfc53c37572e8208819d82783ef67292cfd6ce9"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/types/netherite_warglaive.json",
+      "sha256": "fb1ab09b4475abfe0aea624db09a0323d41b53673e4153f5097d75e54d40f889"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/types/runic_twinblade.json",
+      "sha256": "d4c7eb5b6d2ceaa7d938c27823d04be5f7954f590c343eecc2f7a179384b5285"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/types/runic_warglaiveve.json",
+      "sha256": "703a1b16bc95669a9cb79d8aa0e642d0cf24a9789cd5b4beb239b78cb39f760b"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/types/scythe.json",
+      "sha256": "88e6b7d145d705f58ff31682fe908cd496526bf415c1a43cb40df8c87600c4dc"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/types/soulkeeper.json",
+      "sha256": "385d2ddcafe7f172a2f509e1d258cbdffa9f9327f01a96d9b92ccd683fd2596f"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/types/twinblade.json",
+      "sha256": "64a386a5e8e19c86269d560faa9c663277a0bbd98b9de7d8276e3fe2d4e434c5"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/types/twisted_blade.json",
+      "sha256": "8050b125c0eebe31f39e75a5b782174c3f5b240d70a54106fafad21494791ada"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/types/warglaive.json",
+      "sha256": "44b89d9dbf5f9184f70bb66bddf633c727dc61253a051df596bf221ffa369919"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/types/watching_warglaive.json",
+      "sha256": "57e4f44b4c49f73753ca6204b74982a82fcb7b92f0f5c1d7f5e93f3ad473e0da"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/types/wickpiercer.json",
+      "sha256": "4f5a0601bad9a4600cecb8f28f67e5245270048aad1a3a4cde1345cbb265020e"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/waking_lichblade.json",
+      "sha256": "18940d8c429948a7c998ced2ed92a644c731992121fad28fbf71953a6e012ede"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/watcher_claymore.json",
+      "sha256": "1c8274712384bdce44043e43c235ae773680b21a71fe1384e68caab2b3523189"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/watching_warglaive.json",
+      "sha256": "ac24cdb2d954c23466228a9dff9a166b006b3ff65be4af69e771de93a37d427f"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/waxweaver.json",
+      "sha256": "ad9a2380323db27d9bc5c0981676155e05ffeb8334d82e240fdaeda664b725a5"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/whisperwind.json",
+      "sha256": "70365530a21c84d8f9ddc740af78f577806361e4900bc80404fbb539da2dd51f"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/wickpiercer.json",
+      "sha256": "b9c933d5843c400107a0a683ebf662c18a80ac574bf61a7cdfc02b70c46d706c"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/wraithfang.json",
+      "sha256": "518c6f36acd8f2aab633a3f62b6903baac94fff0e2d0726321c10b8f44dd0a96"
+    },
+    {
+      "path": "kubejs/data/simplyswords/capabilities/weapons/wraithmaw.json",
+      "sha256": "518c6f36acd8f2aab633a3f62b6903baac94fff0e2d0726321c10b8f44dd0a96"
+    },
+    {
+      "path": "kubejs/data/simplyswords/renderable_codex/arcanethyst.json",
+      "sha256": "44e17ea478b8a66f57fd51007a6a78dd539ad2c6b6b730b77778ee387bb03afa"
+    },
+    {
+      "path": "kubejs/data/simplyswords/renderable_codex/bramblethorn.json",
+      "sha256": "642b7aa78dd2969bc8b4e9ffaa6867eb6ebaa18a2594150d8dd6ddfa3a76cd16"
+    },
+    {
+      "path": "kubejs/data/simplyswords/renderable_codex/brimstone_claymore.json",
+      "sha256": "6e3ad0abe6551a52ac00db6c5ba03c754255389a95281cb6736bdd2b6b01b5e6"
+    },
+    {
+      "path": "kubejs/data/simplyswords/renderable_codex/dormant_relic.json",
+      "sha256": "3a25926384f5a0010c8fdc1d4c3eb5b1937d53f203fda3cb4f3dfaf160aeddc7"
+    },
+    {
+      "path": "kubejs/data/simplyswords/renderable_codex/emberblade.json",
+      "sha256": "b13550cfb73ca1a8ce1080b0f841db7f4dc29edb9da31baeb17e02b63eedd097"
+    },
+    {
+      "path": "kubejs/data/simplyswords/renderable_codex/slumbering_lichblade.json",
+      "sha256": "b3416763add92dad7e54c2cde4673169900a344256912bf25cc4556078c171cf"
+    },
+    {
+      "path": "kubejs/data/simplyswords/renderable_codex/stormbringer.json",
+      "sha256": "2b1531729a3a97f0d65f1f581a6a2188f50958622e3446f0b5e7d2b4c0a25c40"
+    },
+    {
+      "path": "kubejs/data/simplyswords/renderable_codex/storms_edge.json",
+      "sha256": "cb573c49e37755a38fa7d169cd4ccfcd20d5c06196947a24fbaf6319d27cbddb"
+    },
+    {
+      "path": "kubejs/data/simplyswords/renderable_codex/template.json",
+      "sha256": "13d773979dbc20e27caf880f7bbd2b63bd8891ae0fd4e40ac330db9b574b426d"
+    },
+    {
+      "path": "kubejs/data/simplyswords/renderable_codex/toxic_longsword.json",
+      "sha256": "5aa10954286e1ef83fa7d238d3a531a434ec130d6f67ceeab80988ed93f74e63"
+    },
+    {
+      "path": "kubejs/data/simplyswords/renderable_codex/waking_lichblade.json",
+      "sha256": "7f5e3e5939403957be80ed095f13ff9b4f99abbf6a978268f736e83f92351ac6"
+    },
+    {
+      "path": "kubejs/data/simplyswords/renderable_codex/watcher_claymore.json",
+      "sha256": "0466af70ad08d51157032210a9582b7cc2148c37d1ad42fe6f6cf69e5c57b182"
+    },
+    {
+      "path": "kubejs/data/simplyswords/renderable_codex/watching_warglaive.json",
+      "sha256": "0466af70ad08d51157032210a9582b7cc2148c37d1ad42fe6f6cf69e5c57b182"
+    },
+    {
+      "path": "kubejs/data/simplyswords/weapon_item_properties/slumbering_lichblade.json",
+      "sha256": "290e1d7dc34a1860e2020ac6c8020920be4578dd481637ad5f95a554c694a58f"
+    },
+    {
+      "path": "kubejs/data/simplyswords/wom_configs/awakened_lichblade.json",
+      "sha256": "ffd500b3578be671c17e7b58ea85fb0ac42230405dd372bb0fa036abe989ddea"
+    },
+    {
+      "path": "kubejs/data/simplyswords/wom_configs/brimstone_claymore.json",
+      "sha256": "490bca8171c659802ad2db541de95f263a51a4a7cfba2ea0d140f1222d2c2ad4"
+    },
+    {
+      "path": "kubejs/data/simplyswords/wom_configs/slumbering_lichblade.json",
+      "sha256": "490bca8171c659802ad2db541de95f263a51a4a7cfba2ea0d140f1222d2c2ad4"
+    },
+    {
+      "path": "kubejs/data/simplyswords/wom_configs/soulrender.json",
+      "sha256": "8cebada20f7ad0eef4c395a0e68e4f77d7af4c087f32906a88f65a36a2e9257e"
+    },
+    {
+      "path": "kubejs/data/simplyswords/wom_configs/waking_lichblade.json",
+      "sha256": "490bca8171c659802ad2db541de95f263a51a4a7cfba2ea0d140f1222d2c2ad4"
     },
     {
       "path": "kubejs/data/structory/worldgen/structure_set/mid_rare_ruin.json",
@@ -2376,7 +3400,7 @@
     },
     {
       "path": "kubejs/data/synota/tags/block/mining_xp_ores.json",
-      "sha256": "3ca13d2258810c9e9568ce5c553a0d4dfd5ad5191387f817363b05bd135b052b"
+      "sha256": "adef32ad40c2a7fa9d26d967e86f04f0f5dd4f66f53ce972953c133076f9a508"
     },
     {
       "path": "kubejs/data/synota/tags/item/hearty_meals.json",
@@ -2384,7 +3408,7 @@
     },
     {
       "path": "kubejs/data/synota/tags/item/mining_xp_smeltables.json",
-      "sha256": "687bed7975c8a5923ae0bddd0cf79461309ac9b60e473a5ac0af78036b117e53"
+      "sha256": "6cb5f767dbd8829df9ac82f636d638324153be0fd2543ea6a8da4313af22dd28"
     },
     {
       "path": "kubejs/data/synota/tags/worldgen/biome/biome_tier_0.json",
@@ -2671,6 +3695,18 @@
       "sha256": "a7bc4778d05953f811ee25e767013580ab48224f29ddffe2d1874d53648c519f"
     },
     {
+      "path": "kubejs/data/terralith/worldgen/structure_set/mage.json",
+      "sha256": "1d82ec2040b88aca7f6124a7f89fb247db58edf039699baf36b4615e95d2aa2c"
+    },
+    {
+      "path": "kubejs/data/terralith/worldgen/structure_set/rubble.json",
+      "sha256": "82116dd8bde3d5003fc8bafcedb8d0882e8162e9f1b496bbaecb8d986883ca98"
+    },
+    {
+      "path": "kubejs/data/terralith/worldgen/structure_set/underground.json",
+      "sha256": "6c8c63370f71548abcb875e6bd3a74b765c6d08e68c7d2c952b23d462c0004be"
+    },
+    {
       "path": "kubejs/data/totw_modded/worldgen/structure_set/aether.json",
       "sha256": "c89a9f466a59deeb2b59158c5ac2077d9ba8e67b4ac9109136098736c1df85a0"
     },
@@ -2688,7 +3724,7 @@
     },
     {
       "path": "kubejs/data/valhelsia_structures/worldgen/structure_set/big_trees.json",
-      "sha256": "b0ce16af481edd52be88b068a6c6afb43c2dee18415cefd68281ac5842c28178"
+      "sha256": "242b27bfac7838434c7efb0617095dc045ec21d5ec07416e11bb8698f440bda7"
     },
     {
       "path": "kubejs/data/valhelsia_structures/worldgen/structure_set/castle_ruins.json",
@@ -2700,7 +3736,7 @@
     },
     {
       "path": "kubejs/data/valhelsia_structures/worldgen/structure_set/deep_spawner_rooms.json",
-      "sha256": "a1b8027783879d66caf9336ba9b0ea4da289198d23afc0bf02fd1612d44845ca"
+      "sha256": "cab64c7336daf2d64e101b66c7d0a0fd9c3afb8f0366a865d71bf36786519874"
     },
     {
       "path": "kubejs/data/valhelsia_structures/worldgen/structure_set/desert_houses.json",
@@ -2720,7 +3756,7 @@
     },
     {
       "path": "kubejs/data/valhelsia_structures/worldgen/structure_set/spawner_rooms.json",
-      "sha256": "7e4cfd41246873cb15a80bab12364ddffcd5d656dc69443898810c8fa30fa363"
+      "sha256": "05b2802d08e0c0784aa0726b90565f60b28e7588d514d6428f035c4b0ef42c56"
     },
     {
       "path": "kubejs/data/valhelsia_structures/worldgen/structure_set/tower_ruins.json",
@@ -2736,27 +3772,27 @@
     },
     {
       "path": "kubejs/server_scripts/01_welcome_and_stages.js",
-      "sha256": "b990111d84a0535c26d8df8891d21dd0964b67105cb9613ed686a78c8bea2d8c"
+      "sha256": "944d3f485d18dae1382e4fad65d36ad5df4b6a9499810e087afcdc7253ce0657"
     },
     {
       "path": "kubejs/server_scripts/02_astages_gating.js",
-      "sha256": "6c45f020ba6a9558bc6069b23a9c2d265e09aa6cc0793fb56eba58f9e6c593df"
+      "sha256": "5e879d95f9611af1dd2df660b19a5993d035001750c98c4b264360546fc680c4"
     },
     {
       "path": "kubejs/server_scripts/02b_gating_tier2.js",
-      "sha256": "b88023fa655266066f952ac53136a6f3711ee75f1bcdca58f49f928a8a31220e"
+      "sha256": "cb5bc00f003ba399e34ae11efd26faaa9e78710ef98fba8ed1d588eba8a1c264"
     },
     {
       "path": "kubejs/server_scripts/02c_gating_tier3.js",
-      "sha256": "a2e179936482af5478677c9f8f7ec2bbbc76613181ac1d054bbd8e34e2b983a2"
+      "sha256": "6110a786e0ae7309186c7f27df01b10b0a316e3b348cba68d020070f1bc48cee"
     },
     {
       "path": "kubejs/server_scripts/02d_gating_tier4_5.js",
-      "sha256": "66f5703e2213018ff2c673c4e2ab5662e9c426c4e28a9f1c276419f7f36769f8"
+      "sha256": "c39f8cb678044f72adbd62b2020298e72c9b31e20f698839f7a27391ee4bd849"
     },
     {
       "path": "kubejs/server_scripts/02e_gear_tier_gating.js",
-      "sha256": "f782b2816fae78f581afd49c35cab3d57307298b29b1f11f00a43eab8a6e0ebf"
+      "sha256": "1b3b8903aa25dd0bd1d3977d216872227b8601f351cfb077c2f7e75c862c0ce2"
     },
     {
       "path": "kubejs/server_scripts/03_recipes_and_unification.js",
@@ -2811,20 +3847,24 @@
       "sha256": "4837782c19bef73787ce65d55cfa6d2bea4292ee346d0cd02a317b5103862ce1"
     },
     {
+      "path": "kubejs/server_scripts/05_compat_wave4_additions.js",
+      "sha256": "432ebe6a9a6b96ce10ef08fead924d1471c3d4e1e155bc4b354f5db854c870c9"
+    },
+    {
       "path": "kubejs/server_scripts/05_compat_wave9_mods.js",
       "sha256": "078c32672a3bdfefe8f3670bc26ddfe8debbded313dd35ff7cd74487dff08fef"
     },
     {
       "path": "kubejs/server_scripts/06_loot_balance.js",
-      "sha256": "42f0d2a353f1156a3b151cbe025b4d579ea435559eeb410e48f43c93e3e2e308"
+      "sha256": "c47bc8aa9f577c8380cf0ab37e7167921dab6e59be1b5c4accedc1bcb49f560a"
     },
     {
       "path": "kubejs/server_scripts/07_balance_hardening.js",
-      "sha256": "f2a32084ac39661ac6c5836fce181cc116cb6130195671b73740c7611518d421"
+      "sha256": "dae541ceb7dc2104bf9194582cb6641e9aaebd2c6870a108a6253344b41851e6"
     },
     {
       "path": "kubejs/server_scripts/08_perk_subcategory_tags.js",
-      "sha256": "2e9cc789c975866a7a27e31d55b317eccda2b83c899cb1c4182159bd826747a1"
+      "sha256": "9c10f1be4fd79e3ca10e30615249e552f0f1f3b86547f79d8e9e2c8f73a5191f"
     },
     {
       "path": "kubejs/startup_scripts/00_synota_items.js",
@@ -2832,11 +3872,11 @@
     },
     {
       "path": "mods/synota_core-1.0.0.jar",
-      "sha256": "27a94792b134cab375a6d1a19bb8845f2313c4aca2caf868b1c142a08b1429ca"
+      "sha256": "3c0c24857b4e689057eb4578bcc2eb69451cf70d546e6c603e0602b9528e62c4"
     },
     {
       "path": "mods/synota_oracle-2.0.0.jar",
-      "sha256": "2a80ad2173a4af1734ed23c709061e21d434226b1ec4fe27b2dac8227cec242a"
+      "sha256": "434375afb5300429657bdd431695ba65bc665a26567c24944d09795dc6d5db91"
     },
     {
       "path": "shaderpacks/Bliss-Shader-Unstable-5609760a.zip.txt",
@@ -2864,6 +3904,26 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/9254/776/AmbientSounds_NEOFORGE_v6.3.11_mc1.21.1.jar",
         "https://edge.forgecdn.net/files/9254/776/AmbientSounds_NEOFORGE_v6.3.11_mc1.21.1.jar"
+      ]
+    },
+    {
+      "name": "Apothic Attributes",
+      "target": "mods/ApothicAttributes-1.21.1-2.11.0.jar",
+      "hash": "7ff0e452e10cb582c188626a413037e63db9ca04",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/9006/294/ApothicAttributes-1.21.1-2.11.0.jar",
+        "https://edge.forgecdn.net/files/9006/294/ApothicAttributes-1.21.1-2.11.0.jar"
+      ]
+    },
+    {
+      "name": "Apothic Enchanting",
+      "target": "mods/ApothicEnchanting-1.21.1-1.6.4.jar",
+      "hash": "d88e75b60e97dae8054ee10f3a92aa2bb812b8b9",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/9095/862/ApothicEnchanting-1.21.1-1.6.4.jar",
+        "https://edge.forgecdn.net/files/9095/862/ApothicEnchanting-1.21.1-1.6.4.jar"
       ]
     },
     {
@@ -2987,6 +4047,26 @@
       ]
     },
     {
+      "name": "Epic Fight - EDP (Extended Datapacks)",
+      "target": "mods/EF-ExtendedDatapacks-2.5.6-1.21.1-NeoForge.jar",
+      "hash": "84dfc9d8e1069584eb4429f919859e388e3cf5a8",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/9380/572/EF-ExtendedDatapacks-2.5.6-1.21.1-NeoForge.jar",
+        "https://edge.forgecdn.net/files/9380/572/EF-ExtendedDatapacks-2.5.6-1.21.1-NeoForge.jar"
+      ]
+    },
+    {
+      "name": "Easy Magic",
+      "target": "mods/EasyMagic-v21.1.4-1.21.1-NeoForge.jar",
+      "hash": "bbd1d7afd2b803f6c8055b5342d581ea542e132e",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/7151/100/EasyMagic-v21.1.4-1.21.1-NeoForge.jar",
+        "https://edge.forgecdn.net/files/7151/100/EasyMagic-v21.1.4-1.21.1-NeoForge.jar"
+      ]
+    },
+    {
       "name": "EdivadLib",
       "target": "mods/EdivadLib-1.21-3.0.0.jar",
       "hash": "99de3c473aa0120514a27d5a959a81c058e3fbb9",
@@ -2994,6 +4074,16 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/5491/721/EdivadLib-1.21-3.0.0.jar",
         "https://edge.forgecdn.net/files/5491/721/EdivadLib-1.21-3.0.0.jar"
+      ]
+    },
+    {
+      "name": "Equipment Compare [Neo/Forge]",
+      "target": "mods/EquipmentCompare-1.21.1-neoforge-1.3.13.jar",
+      "hash": "fff2c71ff62d7c74bf9e73754536706cdf4893d1",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/6375/501/EquipmentCompare-1.21.1-neoforge-1.3.13.jar",
+        "https://edge.forgecdn.net/files/6375/501/EquipmentCompare-1.21.1-neoforge-1.3.13.jar"
       ]
     },
     {
@@ -3066,6 +4156,26 @@
       ]
     },
     {
+      "name": "Flux Networks",
+      "target": "mods/FluxNetworks-1.21.1-8.0.0.jar",
+      "hash": "183342f454428084748f2784c8efd748664a9f9c",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/6089/446/FluxNetworks-1.21.1-8.0.0.jar",
+        "https://edge.forgecdn.net/files/6089/446/FluxNetworks-1.21.1-8.0.0.jar"
+      ]
+    },
+    {
+      "name": "FramedBlocks",
+      "target": "mods/FramedBlocks-10.6.3.jar",
+      "hash": "4e3d28804fdc2c0be4d71d444f18b85d2c863b01",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/9137/677/FramedBlocks-10.6.3.jar",
+        "https://edge.forgecdn.net/files/9137/677/FramedBlocks-10.6.3.jar"
+      ]
+    },
+    {
       "name": "Geophilic \u2013 Vanilla Biome Overhauls",
       "target": "mods/Geophilic v3.7.mod.jar",
       "hash": "4d668978e18b450c030ed4be096fce52d3a9ceca",
@@ -3126,6 +4236,26 @@
       ]
     },
     {
+      "name": "Jade Addons (Neo/Forge)",
+      "target": "mods/JadeAddons-1.21.1-NeoForge-6.1.2.jar",
+      "hash": "479b327078f8f0091e2413675d1236c931f68cf4",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/9056/575/JadeAddons-1.21.1-NeoForge-6.1.2.jar",
+        "https://edge.forgecdn.net/files/9056/575/JadeAddons-1.21.1-NeoForge-6.1.2.jar"
+      ]
+    },
+    {
+      "name": "Just Enough Professions (JEP)",
+      "target": "mods/JustEnoughProfessions-neoforge-1.21.1-4.0.5.jar",
+      "hash": "439ea1baa5e3065e36e0e57422f22403918bb59f",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/7966/681/JustEnoughProfessions-neoforge-1.21.1-4.0.5.jar",
+        "https://edge.forgecdn.net/files/7966/681/JustEnoughProfessions-neoforge-1.21.1-4.0.5.jar"
+      ]
+    },
+    {
       "name": "Kiwi \ud83e\udd5d",
       "target": "mods/Kiwi-1.21.1-NeoForge-15.8.8.jar",
       "hash": "5ae3155f2be316affa21a3e79a426914872ffbafea0fe31561c7112754833bb474353e89ebaba05a71dac5c2e2766ef53c274bda6c01fc4cee401416f9ffe6b4",
@@ -3145,6 +4275,16 @@
       ]
     },
     {
+      "name": "Leaves Be Gone",
+      "target": "mods/LeavesBeGone-v21.1.1-1.21.1-NeoForge.jar",
+      "hash": "1d8eec39ed44414af14d14c0dfb5abd097e77491",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/8036/398/LeavesBeGone-v21.1.1-1.21.1-NeoForge.jar",
+        "https://edge.forgecdn.net/files/8036/398/LeavesBeGone-v21.1.1-1.21.1-NeoForge.jar"
+      ]
+    },
+    {
       "name": "Legendary Tooltips [Neo/Forge]",
       "target": "mods/LegendaryTooltips-1.21.1-neoforge-1.5.5.jar",
       "hash": "e7d3b66f3afe115c709749739f26f807ca8e827b",
@@ -3152,6 +4292,16 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/6400/660/LegendaryTooltips-1.21.1-neoforge-1.5.5.jar",
         "https://edge.forgecdn.net/files/6400/660/LegendaryTooltips-1.21.1-neoforge-1.5.5.jar"
+      ]
+    },
+    {
+      "name": "Loot Beams: Refork",
+      "target": "mods/Loot Beams Refork-neoforge-1.21.1-3.4.7.jar",
+      "hash": "38012122e012278c22e40321f85aaa8ccdaffce4",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/8358/509/Loot%20Beams%20Refork-neoforge-1.21.1-3.4.7.jar",
+        "https://edge.forgecdn.net/files/8358/509/Loot%20Beams%20Refork-neoforge-1.21.1-3.4.7.jar"
       ]
     },
     {
@@ -3195,6 +4345,16 @@
       ]
     },
     {
+      "name": "Mouse Tweaks",
+      "target": "mods/MouseTweaks-neoforge-mc1.21-2.26.1.jar",
+      "hash": "6dae57f4f50f7808d2ed9a18f6cd1c0d4640c6bc",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/5637/846/MouseTweaks-neoforge-mc1.21-2.26.1.jar",
+        "https://edge.forgecdn.net/files/5637/846/MouseTweaks-neoforge-mc1.21-2.26.1.jar"
+      ]
+    },
+    {
       "name": "My Nether's Delight",
       "target": "mods/MyNethersDelight-1.21.1-1.10.4.1.jar",
       "hash": "9c54439d65e77c7b4b711831138f81f3a849ff35",
@@ -3222,6 +4382,25 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/7892/954/NaturesCompass-1.21.1-3.4.0-neoforge.jar",
         "https://edge.forgecdn.net/files/7892/954/NaturesCompass-1.21.1-3.4.0-neoforge.jar"
+      ]
+    },
+    {
+      "name": "Nirvana Library",
+      "target": "mods/Nirvana Lib-neoforge-1.21.1-2.2.0.jar",
+      "hash": "fa44604cb163447561611909e1221a96bf3286f6",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/7986/4/Nirvana%20Lib-neoforge-1.21.1-2.2.0.jar",
+        "https://edge.forgecdn.net/files/7986/4/Nirvana%20Lib-neoforge-1.21.1-2.2.0.jar"
+      ]
+    },
+    {
+      "name": "Not Enough Trials",
+      "target": "mods/NotEnoughTrials-1.21-v6.4-Neoforge.jar",
+      "hash": "227b9805fcbd0fdd0f320c762acdaacf20378a18b29e163178bf3f7d7a5288a27bd9f2988dd30c33ed65cede81dac4b1882da177c32f00fa87f01050dffc76a0",
+      "algo": "sha512",
+      "urls": [
+        "https://cdn.modrinth.com/data/1W5PhsYU/versions/8k3cwiQv/NotEnoughTrials-1.21-v6.4-Neoforge.jar"
       ]
     },
     {
@@ -3265,6 +4444,26 @@
       ]
     },
     {
+      "name": "Overflowing Bars",
+      "target": "mods/OverflowingBars-v21.1.1-1.21.1-NeoForge.jar",
+      "hash": "a9dea4b9ef893fc955512ff2dee75c9c82e09a52",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/5770/623/OverflowingBars-v21.1.1-1.21.1-NeoForge.jar",
+        "https://edge.forgecdn.net/files/5770/623/OverflowingBars-v21.1.1-1.21.1-NeoForge.jar"
+      ]
+    },
+    {
+      "name": "Passable Foliage \ud83c\udf33 (Neo/Forge)",
+      "target": "mods/PassableFoliage-1.21.1-NeoForge-9.3.2.jar",
+      "hash": "f2a140b11b67695d8c31ba118f23b19a845bb162",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/8966/277/PassableFoliage-1.21.1-NeoForge-9.3.2.jar",
+        "https://edge.forgecdn.net/files/8966/277/PassableFoliage-1.21.1-NeoForge-9.3.2.jar"
+      ]
+    },
+    {
       "name": "Patchouli",
       "target": "mods/Patchouli-1.21.1-93-NEOFORGE.jar",
       "hash": "5413bb9b8fc35ebe46b06b48bf9afafbd8471140",
@@ -3282,6 +4481,16 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/6409/785/PickUpNotifier-v21.1.1-1.21.1-NeoForge.jar",
         "https://edge.forgecdn.net/files/6409/785/PickUpNotifier-v21.1.1-1.21.1-NeoForge.jar"
+      ]
+    },
+    {
+      "name": "Ping Wheel",
+      "target": "mods/Ping-Wheel-1.12.2-neoforge-1.21.1.jar",
+      "hash": "bfc416a7bc2edde6ff98672a7df43a3d9930a396",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/7996/932/Ping-Wheel-1.12.2-neoforge-1.21.1.jar",
+        "https://edge.forgecdn.net/files/7996/932/Ping-Wheel-1.12.2-neoforge-1.21.1.jar"
       ]
     },
     {
@@ -3305,6 +4514,16 @@
       ]
     },
     {
+      "name": "Powah! (Rearchitected)",
+      "target": "mods/Powah-6.2.10.jar",
+      "hash": "f134ab3e0ace3793abf93129e318eb817898a4e1",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/8011/715/Powah-6.2.10.jar",
+        "https://edge.forgecdn.net/files/8011/715/Powah-6.2.10.jar"
+      ]
+    },
+    {
       "name": "Presence Footsteps (NeoForge)",
       "target": "mods/PresenceFootsteps-1.21.1-1.12.0-beta.1-1.21NeoForge.jar",
       "hash": "71bd6de2b01441d92be1e109879b76b7750bd787",
@@ -3325,6 +4544,36 @@
       ]
     },
     {
+      "name": "SL Library",
+      "target": "mods/SL-Library-PRE-2.0-1.21.1-NeoForge.jar",
+      "hash": "62d3790d8aa7d64c7032c9a066a857398743e822",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/9380/292/SL-Library-PRE-2.0-1.21.1-NeoForge.jar",
+        "https://edge.forgecdn.net/files/9380/292/SL-Library-PRE-2.0-1.21.1-NeoForge.jar"
+      ]
+    },
+    {
+      "name": "SLM: Epic Fight",
+      "target": "mods/SLM-EpicFight-1.4.1-1.21.1-NeoForge.jar",
+      "hash": "d526578967e808b3a3bc4b0c9a63a861cbf70a92",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/9380/294/SLM-EpicFight-1.4.1-1.21.1-NeoForge.jar",
+        "https://edge.forgecdn.net/files/9380/294/SLM-EpicFight-1.4.1-1.21.1-NeoForge.jar"
+      ]
+    },
+    {
+      "name": "SLM: Shader",
+      "target": "mods/SLM-Shaders-3.0.1-1.21.1+[NeoForge]-api.jar",
+      "hash": "15ba741255f07eb0489fe9b73c235595df9825f9",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/9202/394/SLM-Shaders-3.0.1-1.21.1%2B%5BNeoForge%5D-api.jar",
+        "https://edge.forgecdn.net/files/9202/394/SLM-Shaders-3.0.1-1.21.1%2B%5BNeoForge%5D-api.jar"
+      ]
+    },
+    {
       "name": "ScalableLux",
       "target": "mods/ScalableLux-neoforge-0.3.0-alpha.0.8-all.jar",
       "hash": "27d602b2aa6b371ceeb6af9b967f95bafb7d51a9",
@@ -3335,6 +4584,16 @@
       ]
     },
     {
+      "name": "Scorched Guns Neoforged",
+      "target": "mods/ScorchedGuns-1.5.jar",
+      "hash": "d9b2678b014c3ee4ad2599877dbb3e017675dd6b",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/8299/74/ScorchedGuns-1.5.jar",
+        "https://edge.forgecdn.net/files/8299/74/ScorchedGuns-1.5.jar"
+      ]
+    },
+    {
       "name": "Searchables",
       "target": "mods/Searchables-neoforge-1.21.1-1.0.2.jar",
       "hash": "5b8a0b43a474c066371b2e16f9bfb88622552a74",
@@ -3342,6 +4601,16 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/5831/692/Searchables-neoforge-1.21.1-1.0.2.jar",
         "https://edge.forgecdn.net/files/5831/692/Searchables-neoforge-1.21.1-1.0.2.jar"
+      ]
+    },
+    {
+      "name": "Simply Tooltips",
+      "target": "mods/SimplyTooltips-neoforge-0.1.5.jar",
+      "hash": "6227453d5b628b1009d6ec516a0da5b588849744",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/8715/141/SimplyTooltips-neoforge-0.1.5.jar",
+        "https://edge.forgecdn.net/files/8715/141/SimplyTooltips-neoforge-0.1.5.jar"
       ]
     },
     {
@@ -3441,6 +4710,26 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/6158/601/Terraphilic%20v1.2.0.jar",
         "https://edge.forgecdn.net/files/6158/601/Terraphilic%20v1.2.0.jar"
+      ]
+    },
+    {
+      "name": "Trading Post",
+      "target": "mods/TradingPost-v21.1.1-1.21.1-NeoForge.jar",
+      "hash": "030a4f9fb5be80db3f982ded814fbc36e5101a7e",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/7143/451/TradingPost-v21.1.1-1.21.1-NeoForge.jar",
+        "https://edge.forgecdn.net/files/7143/451/TradingPost-v21.1.1-1.21.1-NeoForge.jar"
+      ]
+    },
+    {
+      "name": "Visual Workbench",
+      "target": "mods/VisualWorkbench-v21.1.2-1.21.1-NeoForge.jar",
+      "hash": "dd5b71bff42ce3f845afc9c3640d4f4f63ccdb1b",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/8793/655/VisualWorkbench-v21.1.2-1.21.1-NeoForge.jar",
+        "https://edge.forgecdn.net/files/8793/655/VisualWorkbench-v21.1.2-1.21.1-NeoForge.jar"
       ]
     },
     {
@@ -3584,6 +4873,16 @@
       ]
     },
     {
+      "name": "Ace's Spell Utils",
+      "target": "mods/aces_spell_utils-1.2.7.5-1.21.1.jar",
+      "hash": "1890b948a0e4456b8d4df6c501170be03130759a",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/9300/944/aces_spell_utils-1.2.7.5-1.21.1.jar",
+        "https://edge.forgecdn.net/files/9300/944/aces_spell_utils-1.2.7.5-1.21.1.jar"
+      ]
+    },
+    {
       "name": "The Aether",
       "target": "mods/aether-1.21.1-1.5.10-neoforge.jar",
       "hash": "4b004daed6d09362646e204f068dee28e80523e705e862778036c492775672071ca9cc95f9574a842f34d2e058b46138c6154c6a2f251dcdad7a8803907dad46",
@@ -3662,6 +4961,16 @@
       ]
     },
     {
+      "name": "Another Furniture",
+      "target": "mods/another_furniture-neoforge-4.0.3.jar",
+      "hash": "36e2b147d86c31262bf8f7c571aeea683d71173d",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/8955/672/another_furniture-neoforge-4.0.3.jar",
+        "https://edge.forgecdn.net/files/8955/672/another_furniture-neoforge-4.0.3.jar"
+      ]
+    },
+    {
       "name": "AppleSkin",
       "target": "mods/appleskin-neoforge-mc1.21-3.0.9.jar",
       "hash": "81cf0e668f991f83ac8820c386fbd6c9c3602246",
@@ -3682,6 +4991,16 @@
       ]
     },
     {
+      "name": "Ars Additions",
+      "target": "mods/ars_additions-1.21.1-21.3.0.jar",
+      "hash": "ce2440b606acb20b79a42bf7c6c24d163c93241f",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/7646/325/ars_additions-1.21.1-21.3.0.jar",
+        "https://edge.forgecdn.net/files/7646/325/ars_additions-1.21.1-21.3.0.jar"
+      ]
+    },
+    {
       "name": "Ars Elemental",
       "target": "mods/ars_elemental-1.21.1-0.7.11.3.jar",
       "hash": "7757f06e39eb976172e813ff4899411636b4943b",
@@ -3699,6 +5018,16 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/9924/713/ars_nouveau-1.21.1-5.14.0.jar",
         "https://edge.forgecdn.net/files/9924/713/ars_nouveau-1.21.1-5.14.0.jar"
+      ]
+    },
+    {
+      "name": "Ars Ocultas",
+      "target": "mods/ars_ocultas-1.21.1-2.6.2.jar",
+      "hash": "de39ec2ee0503e3f938bb167565414d16314d26c",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/9305/372/ars_ocultas-1.21.1-2.6.2.jar",
+        "https://edge.forgecdn.net/files/9305/372/ars_ocultas-1.21.1-2.6.2.jar"
       ]
     },
     {
@@ -3742,6 +5071,15 @@
       ]
     },
     {
+      "name": "Atlas Api",
+      "target": "mods/atlas_api-1.21.1-1.2.0.jar",
+      "hash": "90a9946a544bf97932bb48bc1cc757ad698b71008da780ee0113a1896c19cb2811d0fb705756c8df5d8a792f31ba97f00e3988ac04bb71c70b8837a0baa275a3",
+      "algo": "sha512",
+      "urls": [
+        "https://cdn.modrinth.com/data/7e9kzq9t/versions/IkS0pyUg/atlas_api-1.21.1-1.2.0.jar"
+      ]
+    },
+    {
       "name": "ATMOSPHERICS",
       "target": "mods/atmospherics-2.6.5-mc-1.21.1.jar",
       "hash": "470c3cdd4b9ac836f83bc57342e460abf370a78a",
@@ -3749,6 +5087,36 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/8412/83/atmospherics-2.6.5-mc-1.21.1.jar",
         "https://edge.forgecdn.net/files/8412/83/atmospherics-2.6.5-mc-1.21.1.jar"
+      ]
+    },
+    {
+      "name": "AttributeFix",
+      "target": "mods/attributefix-neoforge-1.21.1-21.1.3.jar",
+      "hash": "7aae849f6d2a6cb1368227407ea5deb552e100ba",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/7115/922/attributefix-neoforge-1.21.1-21.1.3.jar",
+        "https://edge.forgecdn.net/files/7115/922/attributefix-neoforge-1.21.1-21.1.3.jar"
+      ]
+    },
+    {
+      "name": "AzureLib",
+      "target": "mods/azurelib-neo-1.21.1-3.2.10.jar",
+      "hash": "c534a49c4f66f363157cbe1a26b343aea3106461",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/9880/523/azurelib-neo-1.21.1-3.2.10.jar",
+        "https://edge.forgecdn.net/files/9880/523/azurelib-neo-1.21.1-3.2.10.jar"
+      ]
+    },
+    {
+      "name": "BaguetteLib",
+      "target": "mods/baguettelib-1.21.1-NeoForge-2.0.7.jar",
+      "hash": "3f4d8f7548a71a93ac60feefad0722d92a42d4bd",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/8887/463/baguettelib-1.21.1-NeoForge-2.0.7.jar",
+        "https://edge.forgecdn.net/files/8887/463/baguettelib-1.21.1-NeoForge-2.0.7.jar"
       ]
     },
     {
@@ -3798,6 +5166,16 @@
       "algo": "sha512",
       "urls": [
         "https://cdn.modrinth.com/data/NK39zBp2/versions/xONakKZi/blur-neoforge-6.3.1%2B1.21.1.jar"
+      ]
+    },
+    {
+      "name": "Bookshelf",
+      "target": "mods/bookshelf-neoforge-1.21.1-21.1.81.jar",
+      "hash": "efc4cda6da4dd879f24d057ed0a6413764c9ba40",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/7606/240/bookshelf-neoforge-1.21.1-21.1.81.jar",
+        "https://edge.forgecdn.net/files/7606/240/bookshelf-neoforge-1.21.1-21.1.81.jar"
       ]
     },
     {
@@ -3861,6 +5239,25 @@
       ]
     },
     {
+      "name": "Cataclysm x YUNG's Better Nether Fortress",
+      "target": "mods/cataclysm_betterfortresses-1.0.0.jar",
+      "hash": "84d8d44ce6071a22a873a0741a2467026c2061859e904a44fb55ed033577c08a340796a078b066b3ae1dcc0f13ebf9cc49fd449cc0b4f9390988ce041d43ff73",
+      "algo": "sha512",
+      "urls": [
+        "https://cdn.modrinth.com/data/hllwjqw0/versions/uyStlDNm/cataclysm_betterfortresses-1.0.0.jar"
+      ]
+    },
+    {
+      "name": "Cataclysm: Spellbooks",
+      "target": "mods/cataclysm_spellbooks-1.1.15-1.21.jar",
+      "hash": "2083d49ebb1d222b682f5082e315277a17365342",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/9332/55/cataclysm_spellbooks-1.1.15-1.21.jar",
+        "https://edge.forgecdn.net/files/9332/55/cataclysm_spellbooks-1.1.15-1.21.jar"
+      ]
+    },
+    {
       "name": "Cave Dust Rethinking",
       "target": "mods/cave_dust_rethinking-3.4.0+1.21.1-neoforge.jar",
       "hash": "26f3f75844267d64e0ca94482bd4762ff045b001",
@@ -3878,6 +5275,16 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/8891/838/caverns_and_chasms-1.21.1-3.0.1.jar",
         "https://edge.forgecdn.net/files/8891/838/caverns_and_chasms-1.21.1-3.0.1.jar"
+      ]
+    },
+    {
+      "name": "Epic Fight: Resurrection",
+      "target": "mods/cdmoveset-2.0-neoforge1.21.1.jar",
+      "hash": "0c0609b51c94a95cb260c4198b655d132f6b60de",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/7927/181/cdmoveset-2.0-neoforge1.21.1.jar",
+        "https://edge.forgecdn.net/files/7927/181/cdmoveset-2.0-neoforge1.21.1.jar"
       ]
     },
     {
@@ -3921,16 +5328,6 @@
       ]
     },
     {
-      "name": "Citadel",
-      "target": "mods/citadel-2.7.1-1.21.1.jar",
-      "hash": "9d7873f74b418f4f83adf2ae41af75d2e8217cd6",
-      "algo": "sha1",
-      "urls": [
-        "https://mediafilez.forgecdn.net/files/8458/935/citadel-2.7.1-1.21.1.jar",
-        "https://edge.forgecdn.net/files/8458/935/citadel-2.7.1-1.21.1.jar"
-      ]
-    },
-    {
       "name": "Client Sort",
       "target": "mods/clientsort-neoforge-3.89.2+1.21.1.jar",
       "hash": "5a7308a40e59ea44916a9f680c027303dc5993df",
@@ -3961,6 +5358,26 @@
       ]
     },
     {
+      "name": "Common Network",
+      "target": "mods/common-networking-neoforge-1.0.18-1.21.1.jar",
+      "hash": "999915a83f64fb3fef476ae0fdc20bbd9a8496ef",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/6056/553/common-networking-neoforge-1.0.18-1.21.1.jar",
+        "https://edge.forgecdn.net/files/6056/553/common-networking-neoforge-1.0.18-1.21.1.jar"
+      ]
+    },
+    {
+      "name": "Compact Machines",
+      "target": "mods/compactmachines-neoforge-7.0.89.jar",
+      "hash": "9ceac65bc5c5b3dfbbca2380e83e7125dff54fa7",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/9805/199/compactmachines-neoforge-7.0.89.jar",
+        "https://edge.forgecdn.net/files/9805/199/compactmachines-neoforge-7.0.89.jar"
+      ]
+    },
+    {
       "name": "Configured",
       "target": "mods/configured-neoforge-1.21.1-2.6.3.jar",
       "hash": "e977d86eec39d49295df4e2c4265d6710ae065e8",
@@ -3988,6 +5405,16 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/9289/316/corpse-neoforge-1.21.1-1.1.22.jar",
         "https://edge.forgecdn.net/files/9289/316/corpse-neoforge-1.21.1-1.1.22.jar"
+      ]
+    },
+    {
+      "name": "Corpse x Curios API Compat",
+      "target": "mods/corpsecurioscompat-1.21.1-NeoForge-4.2.1.jar",
+      "hash": "2461e8df65eb46810ed15ca0771e8fcdaa28edef",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/9541/624/corpsecurioscompat-1.21.1-NeoForge-4.2.1.jar",
+        "https://edge.forgecdn.net/files/9541/624/corpsecurioscompat-1.21.1-NeoForge-4.2.1.jar"
       ]
     },
     {
@@ -4088,6 +5515,26 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/7546/938/dynamic-fps-3.11.4%2Bminecraft-1.21.0-neoforge.jar",
         "https://edge.forgecdn.net/files/7546/938/dynamic-fps-3.11.4%2Bminecraft-1.21.0-neoforge.jar"
+      ]
+    },
+    {
+      "name": "Epic Fight Weapons Compat",
+      "target": "mods/efweaponscompat-1.0.0.jar",
+      "hash": "827cc5a77d7065b39f8a3b66c3ca1c195b0653de",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/8407/591/efweaponscompat-1.0.0.jar",
+        "https://edge.forgecdn.net/files/8407/591/efweaponscompat-1.0.0.jar"
+      ]
+    },
+    {
+      "name": "OpenBlocks Elevator",
+      "target": "mods/elevatorid-neoforge-1.21.1-1.11.4.jar",
+      "hash": "87a5504efcd51de55cd4215a103cbfcf717fa022",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/6199/696/elevatorid-neoforge-1.21.1-1.11.4.jar",
+        "https://edge.forgecdn.net/files/6199/696/elevatorid-neoforge-1.21.1-1.11.4.jar"
       ]
     },
     {
@@ -4231,6 +5678,16 @@
       ]
     },
     {
+      "name": "Framework",
+      "target": "mods/framework-neoforge-1.21.1-0.13.11.jar",
+      "hash": "e46eb138fbb13a12f37154fb4ec407d64b326475",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/7530/361/framework-neoforge-1.21.1-0.13.11.jar",
+        "https://edge.forgecdn.net/files/7530/361/framework-neoforge-1.21.1-0.13.11.jar"
+      ]
+    },
+    {
       "name": "FTB Chunks (NeoForge)",
       "target": "mods/ftb-chunks-neoforge-2101.1.24.jar",
       "hash": "f0d48143cc80918cf632a4c14c3ca3e974ed0457",
@@ -4291,6 +5748,16 @@
       ]
     },
     {
+      "name": "Functional Storage",
+      "target": "mods/functionalstorage-1.21.1-1.5.8.jar",
+      "hash": "f5978bb49b71e94d7063502c0fad0202ebbefbcc",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/8459/97/functionalstorage-1.21.1-1.5.8.jar",
+        "https://edge.forgecdn.net/files/8459/97/functionalstorage-1.21.1-1.5.8.jar"
+      ]
+    },
+    {
       "name": "Fzzy Config",
       "target": "mods/fzzy_config-0.7.7+fix1+1.21+neoforge.jar",
       "hash": "aa04a2ddbce2f50b21d667d2f3e589f9e043e472",
@@ -4340,6 +5807,16 @@
       ]
     },
     {
+      "name": "Horseman",
+      "target": "mods/horseman-neoforge-1.21.1-1.5.13.jar",
+      "hash": "e0a9fc419e471dce480000c3e663d6ccca13edc4",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/8734/97/horseman-neoforge-1.21.1-1.5.13.jar",
+        "https://edge.forgecdn.net/files/8734/97/horseman-neoforge-1.21.1-1.5.13.jar"
+      ]
+    },
+    {
       "name": "Improved Inventory Tabs",
       "target": "mods/improved-inventory-tabs-neoforge-1.21.1-1.5.0.jar",
       "hash": "46b879820131a81e2cdece689431f8bd5d6e2e0b",
@@ -4370,6 +5847,15 @@
       ]
     },
     {
+      "name": "Iron's Gems 'n Jewelry",
+      "target": "mods/irons_jewelry-1.21.1-2.0.2.jar",
+      "hash": "d77f5b1e8c72ce7bba7fdf48b3e9de980bdde01db852527f316c0c2800ebe3fd99728cd0ffe86521e7997199cb7db5405856dadd8ca779ddd66b46f9bf1ff9eb",
+      "algo": "sha512",
+      "urls": [
+        "https://cdn.modrinth.com/data/cTagjDuu/versions/MCWj9fXj/irons_jewelry-1.21.1-2.0.2.jar"
+      ]
+    },
+    {
       "name": "Iron's Lib",
       "target": "mods/irons_lib-1.21.1-2.4.0.jar",
       "hash": "de1eda4fd210ac622ef8df8e3245366ca0da5491",
@@ -4387,6 +5873,16 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/9702/219/irons_spellbooks-1.21.1-3.16.4.jar",
         "https://edge.forgecdn.net/files/9702/219/irons_spellbooks-1.21.1-3.16.4.jar"
+      ]
+    },
+    {
+      "name": "Just Enough Effect Descriptions (JEED)",
+      "target": "mods/jeed-1.21-2.3.6-neoforge.jar",
+      "hash": "a5a6e195cc71db8ebf8c5f29deef35e050edff88",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/9587/512/jeed-1.21-2.3.6-neoforge.jar",
+        "https://edge.forgecdn.net/files/9587/512/jeed-1.21-2.3.6-neoforge.jar"
       ]
     },
     {
@@ -4630,6 +6126,16 @@
       ]
     },
     {
+      "name": "More Overlays Updated",
+      "target": "mods/moreoverlays-1.24.2-mc1.21.1-neoforge.jar",
+      "hash": "21e8bd61c5e146a9574266015d3f64621c2d9e18",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/6981/252/moreoverlays-1.24.2-mc1.21.1-neoforge.jar",
+        "https://edge.forgecdn.net/files/6981/252/moreoverlays-1.24.2-mc1.21.1-neoforge.jar"
+      ]
+    },
+    {
       "name": "Mowzie's Mobs",
       "target": "mods/mowziesmobs-1.21.1-1.8.2.jar",
       "hash": "d64475cd77444b056ece6472c79d40293dc63c6c",
@@ -4650,6 +6156,16 @@
       ]
     },
     {
+      "name": "Naturalist Lag Fix",
+      "target": "mods/naturalistfix-1.0.1.jar",
+      "hash": "65ae9c2383b4df0488e7e95ac731791200e1abba",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/9282/225/naturalistfix-1.0.1.jar",
+        "https://edge.forgecdn.net/files/9282/225/naturalistfix-1.0.1.jar"
+      ]
+    },
+    {
       "name": "ChoiceTheorem's Overhauled Village",
       "target": "mods/neoforge-ctov-1.21.1-3.6.4.jar",
       "hash": "753b631f6cb258a448ac12b858e9a1cacbfefb6b",
@@ -4660,13 +6176,13 @@
       ]
     },
     {
-      "name": "Nyf's Spiders",
-      "target": "mods/nyfsspiders-neoforge-1.21.1-3.0.2.jar",
-      "hash": "61990355ca856be2b7179fc4abbd8ff8c963e7f9",
+      "name": "NetherPortalFix",
+      "target": "mods/netherportalfix-neoforge-1.21.1-21.1.1.jar",
+      "hash": "7cf40ec774392823e709da7659a6d4a5a04c8c9d",
       "algo": "sha1",
       "urls": [
-        "https://mediafilez.forgecdn.net/files/9013/702/nyfsspiders-neoforge-1.21.1-3.0.2.jar",
-        "https://edge.forgecdn.net/files/9013/702/nyfsspiders-neoforge-1.21.1-3.0.2.jar"
+        "https://mediafilez.forgecdn.net/files/5623/547/netherportalfix-neoforge-1.21.1-21.1.1.jar",
+        "https://edge.forgecdn.net/files/5623/547/netherportalfix-neoforge-1.21.1-21.1.1.jar"
       ]
     },
     {
@@ -4766,6 +6282,16 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/9751/932/pooltable-1.8.0.jar",
         "https://edge.forgecdn.net/files/9751/932/pooltable-1.8.0.jar"
+      ]
+    },
+    {
+      "name": "Prickle",
+      "target": "mods/prickle-neoforge-1.21.1-21.1.11.jar",
+      "hash": "5174059ecf97340a0de5ef211b938de26c4eaa36",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/6961/457/prickle-neoforge-1.21.1-21.1.11.jar",
+        "https://edge.forgecdn.net/files/6961/457/prickle-neoforge-1.21.1-21.1.11.jar"
       ]
     },
     {
@@ -4889,6 +6415,26 @@
       ]
     },
     {
+      "name": "Reliquary Reincarnations",
+      "target": "mods/reliquary-1.21.1-2.0.87.1606.jar",
+      "hash": "a139981221407413d4ff4687dc193134c7b4ca42",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/9806/968/reliquary-1.21.1-2.0.87.1606.jar",
+        "https://edge.forgecdn.net/files/9806/968/reliquary-1.21.1-2.0.87.1606.jar"
+      ]
+    },
+    {
+      "name": "Reliquified Artifacts",
+      "target": "mods/reliquified_artifacts-1.21.1-1.0.13.jar",
+      "hash": "6d274b92961be45fb389bd0379a654e50bb8754d",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/9961/632/reliquified_artifacts-1.21.1-1.0.13.jar",
+        "https://edge.forgecdn.net/files/9961/632/reliquified_artifacts-1.21.1-1.0.13.jar"
+      ]
+    },
+    {
       "name": "Resourceful Lib",
       "target": "mods/resourcefullib-neoforge-1.21-3.0.12.jar",
       "hash": "24389c8e48ff0e8594e4686b750c494c66a5f8df",
@@ -4939,6 +6485,16 @@
       ]
     },
     {
+      "name": "Silent Gear Metalworks",
+      "target": "mods/sgearmetalworks-1.21.1-1.5.0.jar",
+      "hash": "9685bfa855032fe52b06f992a1070fae94487e76",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/7897/500/sgearmetalworks-1.21.1-1.5.0.jar",
+        "https://edge.forgecdn.net/files/7897/500/sgearmetalworks-1.21.1-1.5.0.jar"
+      ]
+    },
+    {
       "name": "Shipping Bin",
       "target": "mods/shippingbin-neoforge-1.21.1-1.jar",
       "hash": "e885df3ff4c9ee7662bbe259b87526006483acfd",
@@ -4966,6 +6522,36 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/7935/618/silent-lib-1.21.1-neoforge-10.6.0.jar",
         "https://edge.forgecdn.net/files/7935/618/silent-lib-1.21.1-neoforge-10.6.0.jar"
+      ]
+    },
+    {
+      "name": "Simply Swords Epicfied: Reforged",
+      "target": "mods/simply-swords-epicfied-reforged-0.6.jar",
+      "hash": "9d5aa99cf583ac74e656598d7d9ca7190ca531f4",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/9361/731/simply-swords-epicfied-reforged-0.6.jar",
+        "https://edge.forgecdn.net/files/9361/731/simply-swords-epicfied-reforged-0.6.jar"
+      ]
+    },
+    {
+      "name": "Simply Swords [Fabric & Forge]",
+      "target": "mods/simplyswords-neoforge-1.70.2-1.21.1.jar",
+      "hash": "05b074ff774467f1fe9fb5592151b7845c321cbc",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/8746/1/simplyswords-neoforge-1.70.2-1.21.1.jar",
+        "https://edge.forgecdn.net/files/8746/1/simplyswords-neoforge-1.70.2-1.21.1.jar"
+      ]
+    },
+    {
+      "name": "Snow Under Trees",
+      "target": "mods/snowundertrees-1.21.1-1.7.jar",
+      "hash": "6efae152672029a2347943e7d38850b07aa0e27e",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/9635/608/snowundertrees-1.21.1-1.7.jar",
+        "https://edge.forgecdn.net/files/9635/608/snowundertrees-1.21.1-1.7.jar"
       ]
     },
     {
@@ -5059,6 +6645,26 @@
       ]
     },
     {
+      "name": "SuperMartijn642's Config Lib",
+      "target": "mods/supermartijn642configlib-1.1.8-neoforge-mc1.21.jar",
+      "hash": "07452242e389975e8a88b97066f4bae6a4ebe574",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/5546/996/supermartijn642configlib-1.1.8-neoforge-mc1.21.jar",
+        "https://edge.forgecdn.net/files/5546/996/supermartijn642configlib-1.1.8-neoforge-mc1.21.jar"
+      ]
+    },
+    {
+      "name": "SuperMartijn642's Core Lib",
+      "target": "mods/supermartijn642corelib-1.1.26b-neoforge-mc1.21.jar",
+      "hash": "ae2644cd4836e17b5ce8270d111b69e3c30c6035",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/9689/805/supermartijn642corelib-1.1.26b-neoforge-mc1.21.jar",
+        "https://edge.forgecdn.net/files/9689/805/supermartijn642corelib-1.1.26b-neoforge-mc1.21.jar"
+      ]
+    },
+    {
       "name": "Supplementaries",
       "target": "mods/supplementaries-1.21.1-4.1.4-neoforge.jar",
       "hash": "61932662ec2d95634a7685543a58b2cc99125e11",
@@ -5089,6 +6695,16 @@
       ]
     },
     {
+      "name": "Torchmaster",
+      "target": "mods/torchmaster-neoforge-1.21.1-21.1.13.jar",
+      "hash": "b139713195dc65bbe66dcdbde87a0d84aa407b5a",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/8949/981/torchmaster-neoforge-1.21.1-21.1.13.jar",
+        "https://edge.forgecdn.net/files/8949/981/torchmaster-neoforge-1.21.1-21.1.13.jar"
+      ]
+    },
+    {
       "name": "Towers of the Wild Modded",
       "target": "mods/totw_modded-neoforge-1.21-1.0.9.jar",
       "hash": "c7b03934cce6eb7a8253ee0a8c416f137710f6ee",
@@ -5096,6 +6712,26 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/7370/269/totw_modded-neoforge-1.21-1.0.9.jar",
         "https://edge.forgecdn.net/files/7370/269/totw_modded-neoforge-1.21-1.0.9.jar"
+      ]
+    },
+    {
+      "name": "Trash Cans",
+      "target": "mods/trashcans-1.1.2-neoforge-mc1.21.jar",
+      "hash": "f165900a2a9de539da47ea0609a5c303e4625679",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/9289/326/trashcans-1.1.2-neoforge-mc1.21.jar",
+        "https://edge.forgecdn.net/files/9289/326/trashcans-1.1.2-neoforge-mc1.21.jar"
+      ]
+    },
+    {
+      "name": "TrashSlot",
+      "target": "mods/trashslot-neoforge-1.21.1-21.1.11.jar",
+      "hash": "7343e4b563feb79122c8373a0d5416182ca436a8",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/8163/135/trashslot-neoforge-1.21.1-21.1.11.jar",
+        "https://edge.forgecdn.net/files/8163/135/trashslot-neoforge-1.21.1-21.1.11.jar"
       ]
     },
     {
@@ -5129,13 +6765,12 @@
       ]
     },
     {
-      "name": "Visuality: Reforged",
-      "target": "mods/visuality-forge-3.0.0.jar",
-      "hash": "9786f023733a302b582b7349336e1ab47e93823e",
-      "algo": "sha1",
+      "name": "Simple Voice Chat",
+      "target": "mods/voicechat-neoforge-1.21.1-2.6.27.jar",
+      "hash": "35a9411d71de86071501f6b42088585a1be6e90b03cafe75d89b53e913a5af9d5cdfa40a098d95908af63237577e58f6263ce4f676deec58aca2de0758eba9dd",
+      "algo": "sha512",
       "urls": [
-        "https://mediafilez.forgecdn.net/files/8559/477/visuality-forge-3.0.0.jar",
-        "https://edge.forgecdn.net/files/8559/477/visuality-forge-3.0.0.jar"
+        "https://cdn.modrinth.com/data/9eGKb6K1/versions/iR08ksVF/voicechat-neoforge-1.21.1-2.6.27.jar"
       ]
     },
     {
@@ -5165,6 +6800,16 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/9613/334/weatherglass-0.6.2-1.21.1-neoforge.jar",
         "https://edge.forgecdn.net/files/9613/334/weatherglass-0.6.2-1.21.1-neoforge.jar"
+      ]
+    },
+    {
+      "name": "Epic Fight: Weapons of Miracles Expansion (wom plus)",
+      "target": "mods/womplus-21.17-1.0.1.jar",
+      "hash": "950a2c544421abd47e4dbbf70c5abcb21c89c8a8",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/9364/758/womplus-21.17-1.0.1.jar",
+        "https://edge.forgecdn.net/files/9364/758/womplus-21.17-1.0.1.jar"
       ]
     },
     {
