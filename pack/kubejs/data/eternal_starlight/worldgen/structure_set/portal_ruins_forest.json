@@ -1,0 +1,18 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 789224182,
+    "separation": 36,
+    "spacing": 56,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 8
+    }
+  },
+  "structures": [
+    {
+      "structure": "eternal_starlight:portal_ruins_forest",
+      "weight": 1
+    }
+  ]
+}

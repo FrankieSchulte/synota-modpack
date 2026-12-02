@@ -1,0 +1,49 @@
+{
+	"nameKey": "item.simplyswords.weapon",
+	"descriptionKey": "item.simplyswords_epicfied.weapon.desc",
+	"scale": [5, 5, 5],
+	"translate": [0, -10, 0],
+	"rotation": "up",
+	"itemType": "weapon",
+	"transfer Innate": false,
+	"overwritteTooltip": false,
+	"activeSkills": [
+		{
+			"title": "title.simplyswords_epicfied.combo_guide",
+			"description": "description.simplyswords_epicfied.combo_guide_simple",
+			"additional": "additional.simplyswords_epicfied.weapon_combo"
+		},
+		{
+			"title": "title.simplyswords_epicfied.weapon_skill_1",
+			"description": "description.simplyswords_epicfied.weapon_skill_1",
+			"additional": "additional.simplyswords_epicfied.weapon_skill_1"
+		},
+		{
+			"title": "title.simplyswords_epicfied.weapon_skill_2",
+			"description": "description.simplyswords_epicfied.weapon_skill_2",
+			"additional": "additional.simplyswords_epicfied.weapon_skill_2"
+		},
+		{
+			"title": "title.simplyswords_epicfied.weapon_skill_3",
+			"description": "description.simplyswords_epicfied.weapon_skill_3",
+			"additional": "additional.simplyswords_epicfied.weapon_skill_3"
+		}
+	 ],
+	"passiveSkills": [
+		{
+			"title": "title.simplyswords_epicfied.weapon_passive_1",
+			"description": "description.simplyswords_epicfied.weapon_passive_1",
+			"additional": "additional.simplyswords_epicfied.weapon_passive_1"
+		},
+		{
+			"title": "title.simplyswords_epicfied.weapon_passive_2",
+			"description": "description.simplyswords_epicfied.weapon_passive_2",
+			"additional": "additional.simplyswords_epicfied.weapon_passive_2"
+		},
+		{
+			"title": "title.simplyswords_epicfied.weapon_passive_3",
+			"description": "description.simplyswords_epicfied.weapon_passive_3",
+			"additional": "additional.simplyswords_epicfied.weapon_passive_3"
+		}
+	 ]
+}

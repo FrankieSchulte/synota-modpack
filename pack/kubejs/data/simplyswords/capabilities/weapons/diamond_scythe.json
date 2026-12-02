@@ -1,0 +1,25 @@
+{
+  "collider": {
+    "number": 3,
+    "size": [
+      0.25,
+      0.65,
+      0.9
+    ],
+    "center": [
+      0.0,
+      -0.25,
+      -0.5
+    ]
+  },
+  "attributes": {
+    "two_hand": {
+      "impact": 2.1,
+      "max_strikes": 3,
+      "armor_negation": 14.4,
+      "damage_bonus": -0.7,
+      "speed_bonus": -0.05
+    }
+  },
+  "type": "simplyswords:scythe"
+}

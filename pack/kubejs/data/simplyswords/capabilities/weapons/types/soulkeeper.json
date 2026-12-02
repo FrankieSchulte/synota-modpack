@@ -1,0 +1,51 @@
+{
+  "collider": {
+    "number": 3,
+    "size": [
+      0.3,
+      0.35,
+      0.9
+    ],
+    "center": [
+      0.0,
+      0.0,
+      -0.5
+    ]
+  },
+  "hit_particle": "epicfight:hit_blunt",
+  "hit_sound": "simplyswords:elemental_sword_earth_attack_03",
+  "livingmotion_modifier": {
+    "two_hand": {
+      "idle": "wom:biped/living/torment_idle",
+      "run": "reimportrob:biped/roberton_polearm_run",
+      "block": "wom:biped/skill/solar_guard",
+      "float": "wom:biped/living/staff_idle",
+      "sneak": "reimportrob:biped/asanginxst_hold_spear",
+      "walk": "wom:biped/living/solar_walk",
+      "kneel": "reimportrob:biped/asanginxst_hold_spear",
+      "swim": "reimportrob:biped/asanginxst_hold_spear"
+    }
+  },
+  "swing_sound": "epicfight:entity.weapon.whoosh_hard",
+  "styles": {
+    "default": "two_hand",
+    "cases": []
+  },
+  "combos": {
+    "two_hand": [
+      "wom:biped/combat/solar_auto_1",
+      "wom:biped/combat/solar_auto_3",
+      "reimportrob:biped/asanginxst_greatsword_auto1",
+      "wom:biped/combat/torment_auto_3",
+      "wom:biped/combat/solar_auto_2",
+      "wom:biped/skill/solar_auto_2_polvora",
+      "wom:biped/combat/solar_obscuridad_auto_2",
+      "wom:biped/combat/solar_horno"
+    ]
+  },
+  "category": "greatsword",
+  "innate_skills": {
+    "two_hand": "s_epicfied:charged_slam"
+  },
+  "usable_in_offhand": false
+}

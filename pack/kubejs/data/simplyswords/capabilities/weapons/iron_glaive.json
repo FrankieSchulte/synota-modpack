@@ -1,0 +1,25 @@
+{
+  "collider": {
+    "number": 3,
+    "size": [
+      0.25,
+      0.4,
+      1.2
+    ],
+    "center": [
+      0.0,
+      0.0,
+      -0.65
+    ]
+  },
+  "attributes": {
+    "two_hand": {
+      "impact": 1.9,
+      "max_strikes": 3,
+      "armor_negation": 15.5,
+      "damage_bonus": -0.04,
+      "speed_bonus": -0.18
+    }
+  },
+  "type": "epicfight:spear"
+}

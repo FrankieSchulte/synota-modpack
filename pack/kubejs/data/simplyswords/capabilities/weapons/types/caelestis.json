@@ -1,0 +1,95 @@
+{
+  "collider": {
+    "number": 3,
+    "size": [
+      0.25,
+      0.4,
+      0.8
+    ],
+    "center": [
+      0.0,
+      0.0,
+      -0.75
+    ]
+  },
+  "hit_particle": "wom:antitheus_hit",
+  "hit_sound": "simplyswords:elemental_bow_sci-fi_shoot_impact_03",
+  "livingmotion_modifier": {
+    "two_hand": {
+      "fall": "reimportrob:biped/roberton_cosmicidle",
+      "idle": "reimportrob:biped/roberton_cosmicidle",
+      "run": "reimportrob:biped/roberton_cosmicrun",
+      "block": "reimportrob:biped/roberton_cosmicguard_new",
+      "sneak": "reimportrob:biped/roberton_cosmicidle",
+      "swim": "reimportrob:biped/roberton_cosmicidle",
+      "kneel": "reimportrob:biped/roberton_cosmicidle",
+      "walk": "reimportrob:biped/roberton_cosmicwalk",
+      "sit": "reimportrob:biped/roberton_cosmicidle"
+    },
+    "one_hand": {
+      "fall": "wom:biped/living/solar_obscuridad_idle",
+      "idle": "wom:biped/living/solar_obscuridad_idle",
+      "run": "wom:biped/living/solar_obscuridad_run",
+      "block": "reimportrob:biped/reascer_ruine_block",
+      "sneak": "wom:biped/living/solar_obscuridad_idle",
+      "swim": "epicfight:biped/living/hold_tachi",
+      "kneel": "wom:biped/living/staff_idle",
+      "walk": "wom:biped/living/solar_obscuridad_walk",
+      "sit": "wom:biped/living/staff_idle"
+    }
+  },
+  "offhand_item_compatible_predicate": [
+    {
+      "predicate": "epicfight:offhand_item_category",
+      "category": "fist"
+    }
+  ],
+  "swing_sound": "simplyswords:dark_sword_whoosh_03",
+  "combos": {
+    "two_hand": [
+      "reimportrob:biped/roberton_cosmic_auto1",
+      "reimportrob:biped/roberton_cosmic_auto2",
+      "wom:biped/skill/napoleon_shoot_2",
+	  "wom:biped/combat/agony_auto_3",
+	  "s_epicfied:biped/agony_air_follow_up",
+	  "wom:biped/skill/nova_buster_release",
+      "wom:biped/skill/napoleon_austerlitz_shoot",
+      "reimportrob:biped/reascer_antitheus_ascended_deathfall"
+    ],
+    "one_hand": [
+      "wom:biped/combat/solar_obscuridad_auto_2",
+      "wom:biped/combat/herrscher_auto_3",
+      "wom:biped/combat/moonless_auto_1_verso",
+      "wom:biped/combat/solar_obscuridad_impacto",
+      "wom:biped/combat/solar_auto_1",
+      "wom:biped/skill/solar_auto_1_polvora",
+      "wom:biped/skill/solar_auto_3_polvora",
+      "wom:biped/combat/solar_obscuridad_dinamita",
+      "wom:biped/skill/solar_brasero_obscuridad",
+      "wom:biped/skill/napoleon_austerlitz_shoot",
+      "wom:biped/combat/orbit_mad_reach"
+    ]
+  },
+  "styles": {
+    "default": "one_hand",
+    "cases": [
+      {
+        "style": "two_hand",
+        "conditions": [
+          {
+            "predicate": "epicfight:offhand_item_category",
+            "category": "dagger"
+          }
+        ]
+      }
+    ]
+  },
+  "zoom_in_type": "custom",
+  "passive_skill": "wom:demon_mark_passive",
+  "category": "greatsword",
+  "innate_skills": {
+    "two_hand": "s_epicfied:cosmic_wrath",
+    "one_hand": "s_epicfied:void_slash"
+  },
+  "usable_in_offhand": false
+}

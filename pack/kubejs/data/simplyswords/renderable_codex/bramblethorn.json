@@ -1,0 +1,29 @@
+{
+	"nameKey": "item.simplyswords.bramblethorn",
+	"nameColorKey": "gold",
+	"scale": [5, 5, 5],
+	"translate": [0, -10, 0],
+	"rotation": "up",
+	"itemType": "weapon",
+	"transferInnate": false,
+	"overwritteTooltip": false,
+	"passiveSkills": [
+		{
+			"title": "simplyswords_epicfied.bramblethorn.title.passives",
+			"description": "simplyswords_epicfied.bramblethorn.description.passives",
+			"additional": "simplyswords_epicfied.bramblethorn.aditional.passive",
+			"dynamicArgsAdditional": [
+				{
+					"argTargetType": "scripted_text",
+					"translatableKey": "simplyswords_epicfied.bramblethorn.values.probability",
+					"colorKey": "red"
+				},
+				{
+					"argTargetType": "scripted_text",
+					"translatableKey": "simplyswords_epicfied.bramblethorn.values.time",
+					"colorKey": "aqua"
+				}
+			]
+		}
+	 ]
+}

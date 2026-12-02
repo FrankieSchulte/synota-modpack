@@ -1,0 +1,16 @@
+# ScrubNub Synota's Suite — Lootr 1.11.38 (NeoForge 1.21.1) Common Config
+# Explicitly exclude Not Enough Trials / Trial Chamber Vault loot tables (vaults are already per-player natively).
+# Regular Trial Chamber supply/end chests still convert cleanly to Lootr chests for co-op parties.
+
+[whitelist]
+	loot_table_blacklist = [
+		"minecraft:chests/trial_chambers/vault/armor",
+		"minecraft:chests/trial_chambers/vault/weapons",
+		"minecraft:chests/trial_chambers/vault/valuables",
+		"minecraft:chests/trial_chambers/vault/ominous",
+		"minecraft:chests/trial_chambers/vault/luck_potion",
+		"minecraft:chests/trial_chambers/vault/luck_potion_double",
+		"minecraft:chests/trial_chambers/vault/tutorial/armor",
+		"minecraft:chests/trial_chambers/vault/tutorial/weapons",
+		"minecraft:chests/trial_chambers/vault/tutorial/valuables"
+	]

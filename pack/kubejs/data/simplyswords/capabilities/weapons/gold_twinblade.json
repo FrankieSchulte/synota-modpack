@@ -1,0 +1,25 @@
+{
+  "collider": {
+    "number": 3,
+    "size": [
+      0.2,
+      0.3,
+      1.1
+    ],
+    "center": [
+      0.0,
+      0.1,
+      0.0
+    ]
+  },
+  "attributes": {
+    "two_hand": {
+      "impact": 1.0,
+      "max_strikes": 2,
+      "armor_negation": 2.0,
+      "damage_bonus": 0.7,
+      "speed_bonus": -0.38
+    }
+  },
+  "type": "epicfight:longsword"
+}

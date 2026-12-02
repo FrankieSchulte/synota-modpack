@@ -1,0 +1,13 @@
+name = "SLM: Epic Fight"
+filename = "SLM-EpicFight-1.4.1-1.21.1-NeoForge.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "d526578967e808b3a3bc4b0c9a63a861cbf70a92"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9380294
+project-id = 1499933

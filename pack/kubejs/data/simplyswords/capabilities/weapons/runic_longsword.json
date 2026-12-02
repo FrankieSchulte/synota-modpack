@@ -1,0 +1,25 @@
+{
+  "collider": {
+    "number": 3,
+    "size": [
+      0.2,
+      0.3,
+      0.6
+    ],
+    "center": [
+      0.0,
+      0.05,
+      -0.65
+    ]
+  },
+  "attributes": {
+    "common": {
+      "impact": 1.7,
+      "max_strikes": 3,
+      "armor_negation": 9.6,
+      "damage_bonus": -1.4,
+      "speed_bonus": -0.15
+    }
+  },
+  "type": "simplyswords_epicfied_reforged:dual_longsword"
+}

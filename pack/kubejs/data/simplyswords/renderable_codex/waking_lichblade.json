@@ -1,0 +1,56 @@
+{
+	"nameKey": "item.simplyswords.waking_lichblade",
+	"nameColorKey": "gold",
+	"scale": [5, 5, 5],
+	"translate": [0, -10, 0],
+	"rotation": "up",
+	"itemType": "weapon",
+    "transferInnate": false,
+	"overwritteTooltip": false,
+	"activeSkills": [
+		{
+			"title": "simplyswords_epicfied.walking.lichblade.title.active",
+			"description": "simplyswords_epicfied.walking.lichblade.description.active",
+			"additional": "simplyswords_epicfied.walking.lichblade.aditional.active",
+			"dynamicArgsDescription": [
+				{
+					"argTargetType": "key_binding",
+					"translatableKey": "key.mouse.right",
+					"colorKey": "aqua"
+				}
+			],
+			"dynamicArgsAdditional": [
+				{
+					"argTargetType": "damage_operation",
+					"operation": "multiplication",
+					"baseValue": 4.0,
+					"modifier": 1,
+					"colorKey": "dark_purple",
+					"format": "%.1f"
+				}
+			]
+		}
+	 ],
+	"passiveSkills": [
+		{
+			"title": "simplyswords_epicfied.lichblade.title.passive",
+			"description": "simplyswords_epicfied.lichblade.description.passive",
+			"additional": "simplyswords_epicfied.lichblade.aditional.passive",
+			"dynamicArgsAdditional": [
+				{
+					"argTargetType": "damage_operation",
+					"operation": "multiplication",
+					"baseValue": 4.0,
+					"modifier": 1,
+					"colorKey": "dark_purple",
+					"format": "%.1f"
+				},
+				{
+					"argTargetType": "scripted_text",
+					"translatableKey": "simplyswords_epicfied.lichblade.values.seconds",
+					"colorKey": "red"
+				}
+			]
+		}
+	 ]
+}

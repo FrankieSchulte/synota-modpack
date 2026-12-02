@@ -1,0 +1,25 @@
+{
+  "collider": {
+    "number": 3,
+    "size": [
+      0.25,
+      0.3,
+      0.7
+    ],
+    "center": [
+      0.0,
+      0.0,
+      -0.55
+    ]
+  },
+  "attributes": {
+    "common": {
+      "impact": 1.8,
+      "max_strikes": 2,
+      "armor_negation": 56.6,
+      "damage_bonus": -0.91,
+      "speed_bonus": -0.57
+    }
+  },
+  "type": "epicfight:sword"
+}

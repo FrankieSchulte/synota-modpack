@@ -1,7 +1,10 @@
 {
   "replace": false,
   "values": [
-    { "id": "#forge:is_snowy", "required": false },
+    {
+      "id": "#c:is_snowy",
+      "required": false
+    },
     "minecraft:frozen_ocean",
     "minecraft:deep_frozen_ocean",
     "minecraft:cold_ocean",

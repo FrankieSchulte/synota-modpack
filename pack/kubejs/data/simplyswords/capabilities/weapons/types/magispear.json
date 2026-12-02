@@ -1,0 +1,59 @@
+{
+  "collider": {
+    "number": 3,
+    "size": [
+      0.25,
+      0.4,
+      0.8
+    ],
+    "center": [
+      0.0,
+      0.0,
+      -0.75
+    ]
+  },
+  "hit_particle": "epicfight:hit_blade",
+  "hit_sound": "epicfight:entity.hit.blade",
+  "livingmotion_modifier": {
+    "two_hand": {
+      "idle": "reimportrob:biped/reascer_old_sowrd_onehand_idle",
+      "run": "reimportrob:biped/asanginxst_run_holding_weapon",
+      "block": "epicfight:biped/skill/guard_spear",
+      "sneak": "epicfight:biped/living/hold_spear",
+      "swim": "epicfight:biped/living/hold_spear",
+      "kneel": "epicfight:biped/living/hold_spear",
+      "walk": "reimportrob:biped/reascer_old_sowrd_onehand_walk_forward"
+    }
+  },
+  "swing_sound": "simplyswords:elemental_sword_holy_attack_03",
+  "styles": {
+    "default": "two_hand",
+    "cases": [
+      {
+        "style": "two_hand",
+        "conditions": [
+          {
+            "predicate": "epicfight:skill_active",
+            "skill": "wom:plunder_perdition"
+          }
+        ]
+      }
+    ]
+  },
+  "combos": {
+    "two_hand": [
+      "cdmoveset:biped/new/spear/spear_onehand_auto",
+      "wom:biped/combat/agony_counter",
+      "wom:biped/skill/napoleon_shoot_2",
+      "wom:biped/combat/agony_auto_1",
+      "wom:biped/combat/agony_auto_4",
+      "cdmoveset:biped/new/spear/spear_dash",
+      "reimportrob:biped/asanginxst_spear_onehand_airslash"
+    ]
+  },
+  "category": "spear",
+  "innate_skills": {
+    "two_hand": "wom:orbital_beam"
+  },
+  "usable_in_offhand": false
+}

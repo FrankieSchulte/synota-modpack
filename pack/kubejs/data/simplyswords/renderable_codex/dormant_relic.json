@@ -1,0 +1,23 @@
+{
+	"nameKey": "item.simplyswords.dormant_relic",
+	"descriptionKey": "item.simplyswords_epicfied.dormant_relic.desc",
+	"scale": [5, 5, 5],
+	"translate": [0, -10, 0],
+	"rotation": "up",
+	"itemType": "weapon",
+	"transfer Innate": false,
+	"overwritteTooltip": false,
+	"activeSkills": [
+		{
+			"title": "title.simplyswords_epicfied.combo_guide",
+			"description": "description.simplyswords_epicfied.combo_guide_simple",
+			"additional": "additional.simplyswords_epicfied.dormant_relic_combo"
+		}
+	 ],
+	"passiveSkills": [
+		{
+			"title": "title.simplyswords_epicfied.dormant_relic_passive_1",
+			"description": "description.simplyswords_epicfied.dormant_relic_passive_1"
+		}
+	]
+}

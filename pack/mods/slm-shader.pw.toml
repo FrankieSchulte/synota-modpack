@@ -1,0 +1,13 @@
+name = "SLM: Shader"
+filename = "SLM-Shaders-3.0.1-1.21.1+[NeoForge]-api.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "15ba741255f07eb0489fe9b73c235595df9825f9"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9202394
+project-id = 1497920

@@ -17,9 +17,15 @@
     "naturesaura",
     "productivebees",
     "caverns_and_chasms",
-    "eternal_starlight"
+    "eternal_starlight",
+    "powah",
+    "scguns",
+    "sgearmetalworks",
+    "irons_jewelry",
+    "functionalstorage"
   ],
   "priority_overrides": {
+    "c:dusts/sulfur": "mekanism",
     "c:ingots/steel": "mekanism",
     "c:nuggets/steel": "mekanism",
     "c:dusts/steel": "mekanism",

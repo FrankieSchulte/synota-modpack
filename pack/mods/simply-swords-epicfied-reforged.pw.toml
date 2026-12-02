@@ -1,0 +1,13 @@
+name = "Simply Swords Epicfied: Reforged"
+filename = "simply-swords-epicfied-reforged-0.6.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "9d5aa99cf583ac74e656598d7d9ca7190ca531f4"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9361731
+project-id = 1770325

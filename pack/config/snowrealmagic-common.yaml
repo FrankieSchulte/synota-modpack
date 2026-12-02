@@ -1,4 +1,4 @@
-snowGravity: true
+snowGravity: false
 snowMakingIce: true
 snowAlwaysReplaceable: true
 thinnerBoundingBox: true
@@ -18,7 +18,7 @@ snow-cover:
 accumulation:
   accumulatesDuringSnowfall: true
   accumulatesDuringSnowstorm: true
-  maxLayers: 5
+  maxLayers: 3
   snowAndIceMeltInWarmBiomes: true
   naturalMelting: true
 integration:

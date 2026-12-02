@@ -1,0 +1,25 @@
+{
+  "collider": {
+    "number": 3,
+    "size": [
+      0.25,
+      0.4,
+      1.1
+    ],
+    "center": [
+      0.0,
+      0.0,
+      -0.85
+    ]
+  },
+  "attributes": {
+    "two_hand": {
+      "impact": 3.7,
+      "max_strikes": 7,
+      "armor_negation": 30.0,
+      "damage_bonus": -2.9,
+      "speed_bonus": 0.22
+    }
+  },
+  "type": "epicfight:greatsword"
+}

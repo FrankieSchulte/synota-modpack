@@ -1,0 +1,32 @@
+{
+  "collider": {
+    "number": 3,
+    "size": [
+      0.25,
+      0.35,
+      0.9
+    ],
+    "center": [
+      0.0,
+      0.0,
+      -0.7
+    ]
+  },
+  "attributes": {
+    "common": {
+      "impact": 1.7,
+      "max_strikes": 6,
+      "armor_negation": 20.0,
+      "damage_bonus": -2.66,
+      "speed_bonus": -0.27
+    },
+    "one_hand": {
+      "impact": 1.5,
+      "max_strikes": 6,
+      "armor_negation": 20.5,
+      "damage_bonus": -2.75,
+      "speed_bonus": -0.27
+    }
+  },
+  "type": "wom:satsujin"
+}

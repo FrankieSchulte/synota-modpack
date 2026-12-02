@@ -1,0 +1,41 @@
+{
+	"nameKey": "item.simplyswords.emberblade",
+	"nameColorKey": "gold",
+	"scale": [5, 5, 5],
+	"translate": [0, -10, 0],
+	"rotation": "up",
+	"itemType": "weapon",
+	"transferInnate": false,
+	"overwritteTooltip": false,
+		"activeSkills": [
+		{
+			"title": "simplyswords_epicfied.emberblade.title.active",
+			"description": "simplyswords_epicfied.emberblade.description.active",
+			"additional": "simplyswords_epicfied.emberblade.aditional.active",
+			"dynamicArgsDescription": [
+				{
+					"argTargetType": "key_binding",
+					"translatableKey": "key.mouse.right",
+					"colorKey": "aqua"
+				}
+			],
+            "dynamicArgsAdditional": [
+				{
+					"argTargetType": "scripted_text",
+					"translatableKey": "simplyswords_epicfied.emberblade.values.chance",
+					"colorKey": "aqua"
+				},
+								{
+					"argTargetType": "scripted_text",
+					"translatableKey": "simplyswords_epicfied.emberblade.values.imbue",
+					"colorKey": "dark_purple"
+				},
+				{
+					"argTargetType": "scripted_text",
+					"translatableKey": "simplyswords_epicfied.emberblade.values.cooldown",
+					"colorKey": "red"
+				}
+			]
+		}
+	 ]
+}

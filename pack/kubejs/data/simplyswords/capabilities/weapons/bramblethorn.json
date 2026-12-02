@@ -1,0 +1,32 @@
+{
+  "collider": {
+    "number": 3,
+    "size": [
+      0.25,
+      0.3,
+      0.82
+    ],
+    "center": [
+      0.0,
+      0.0,
+      -0.3
+    ]
+  },
+  "attributes": {
+    "two_hand": {
+      "impact": 1.0,
+      "max_strikes": 1,
+      "armor_negation": 15.0,
+      "damage_bonus": -2.9,
+      "speed_bonus": -0.5
+    },
+    "ochs": {
+      "impact": 0.9,
+      "max_strikes": 3,
+      "armor_negation": 18.0,
+      "damage_bonus": -3.2,
+      "speed_bonus": -0.53
+    }
+  },
+  "type": "epicfight:sword"
+}
