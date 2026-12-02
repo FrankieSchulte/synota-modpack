@@ -10,7 +10,7 @@
 #   - config/blur-client.toml, config/aether-client.toml, config/cumulus_menus-client.toml
 #   - config/supplementaries-client.toml, config/streamsreflowing-client.properties
 #   - config/lightmanscurrency-client.txt, config/particular-common.toml
-#   - config/weatherglass.properties, config/ambientfog/**, config/auroras/**
+#   - config/weatherglass.properties, config/ambientfog/**
 #   - diorama/config.json, shaderpacks/*.txt
 #   - mods/baserom.us.z64, and any extra mods you added yourself
 #

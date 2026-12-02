@@ -55,6 +55,9 @@ public final class EmbeddiumSynotaTab {
                     EmbeddiumSynotaTab.class.getClassLoader(),
                     new Class<?>[]{handlerIface},
                     (proxy, method, args) -> {
+                        if (method.getDeclaringClass() == Object.class) {
+                            return handleObjectMethod(proxy, method, args, "SynotaOptionGuiHandlerProxy");
+                        }
                         if ("acceptEvent".equals(method.getName()) && args != null && args.length == 1) {
                             onOptionGuiConstruction(args[0]);
                         }
@@ -119,6 +122,9 @@ public final class EmbeddiumSynotaTab {
                 EmbeddiumSynotaTab.class.getClassLoader(),
                 new Class<?>[]{optionStorageIface},
                 (proxy, method, args) -> {
+                    if (method.getDeclaringClass() == Object.class) {
+                        return handleObjectMethod(proxy, method, args, "SynotaOptionStorageProxy");
+                    }
                     String name = method.getName();
                     if ("getData".equals(name)) {
                         return state;
@@ -192,8 +198,17 @@ public final class EmbeddiumSynotaTab {
                         + "Recommended: " + rec.displayName + " (" + gpu + ")\n\n"
                         + "- Low: Shaders OFF, Distant Horizons 96 (Low), fewer particles\n"
                         + "- Medium: MakeUp Ultra Fast shaders, Distant Horizons 128 (Medium)\n"
-                        + "- High: Bliss Shaders v2.1.2, Distant Horizons 256 (High), full effects\n\n"
+                        + "- High: Bliss Shaders v2.1.2, Distant Horizons 144 (Medium), full effects\n\n"
                         + "Click Apply to reload shaders and Distant Horizons live."
         );
+    }
+
+    private static Object handleObjectMethod(Object proxy, Method method, Object[] args, String label) {
+        return switch (method.getName()) {
+            case "hashCode" -> System.identityHashCode(proxy);
+            case "equals" -> args != null && args.length == 1 && proxy == args[0];
+            case "toString" -> label + "@" + Integer.toHexString(System.identityHashCode(proxy));
+            default -> null;
+        };
     }
 }

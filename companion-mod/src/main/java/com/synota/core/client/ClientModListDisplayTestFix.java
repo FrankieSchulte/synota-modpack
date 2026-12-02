@@ -13,7 +13,6 @@ import java.util.List;
  */
 public final class ClientModListDisplayTestFix {
     private static final List<String> CLIENT_ONLY_MOD_IDS = List.of(
-            "auroras",
             "searchables",
             "fabric_api_base",
             "undertale_death_screen",

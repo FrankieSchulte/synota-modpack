@@ -1,5 +1,5 @@
 # Pre-tuned Bliss v2.1.2 defaults for ScrubNub Synota's Suite
-# Tailored for Distant Horizons 3.3.3 + Tectonic/Terralith + Auroras + Cool Rain + Particular
+# Tailored for Distant Horizons 3.3.3 + Tectonic/Terralith + Cool Rain + Particular
 DISTANT_HORIZONS_SUPPORT=true
 DH_OVERDRAW_PREVENTION=true
 OVERDRAW_MAX_DISTANCE=0
@@ -33,4 +33,8 @@ CLOUDS_SHADOWS=true
 VL_CLOUDS_SHADOWS=true
 PARTICLE_RENDERING_FIX=true
 WATER_ON_CAMERA_EFFECT=false
+Dirt_Amount=0.04
+Water_Absorb_R=0.13
+Water_Absorb_G=0.0275
+Water_Absorb_B=0.005
 RESOURCEPACK_SKY=0

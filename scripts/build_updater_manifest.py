@@ -43,7 +43,6 @@ DEFAULT_PROTECTED_PATHS = [
     "config/particular-common.toml",
     "config/weatherglass.properties",
     "config/ambientfog/**",
-    "config/auroras/**",
     "config/absoluteafkcinema-client.json",
     "diorama/config.json",
 ]

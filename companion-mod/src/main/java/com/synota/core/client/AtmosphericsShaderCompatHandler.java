@@ -28,6 +28,8 @@ public final class AtmosphericsShaderCompatHandler {
     private int tickCounter = 0;
 
     private Method isShaderPackActiveMethod;
+    private Method irisGetInstanceMethod;
+    private Method irisIsShaderPackInUseMethod;
     private Method getConfigMethod;
     private Field starsField;
     private Field cometsField;
@@ -112,16 +114,22 @@ public final class AtmosphericsShaderCompatHandler {
     }
 
     private boolean isShaderPackActive() {
+        // Check Oculus/Iris API first — Atmospherics 2.6.8.1's own isShaderPackActive()
+        // returns false under Oculus 1.8.0 (net.irisshaders.iris package), which previously
+        // left its star/sky passes running behind Bliss Shaders.
         try {
-            if (isShaderPackActiveMethod != null) {
-                return Boolean.TRUE.equals(isShaderPackActiveMethod.invoke(null));
+            if (irisGetInstanceMethod != null && irisIsShaderPackInUseMethod != null) {
+                Object inst = irisGetInstanceMethod.invoke(null);
+                if (inst != null && Boolean.TRUE.equals(irisIsShaderPackInUseMethod.invoke(inst))) {
+                    return true;
+                }
             }
         } catch (Throwable ignored) {
         }
         try {
-            Class<?> irisApi = Class.forName("net.irisshaders.iris.api.v0.IrisApi");
-            Object inst = irisApi.getMethod("getInstance").invoke(null);
-            return Boolean.TRUE.equals(irisApi.getMethod("isShaderPackInUse").invoke(inst));
+            if (isShaderPackActiveMethod != null) {
+                return Boolean.TRUE.equals(isShaderPackActiveMethod.invoke(null));
+            }
         } catch (Throwable ignored) {
         }
         return false;
@@ -159,6 +167,18 @@ public final class AtmosphericsShaderCompatHandler {
                 isShaderPackActiveMethod = clientCls.getMethod("isShaderPackActive");
             } catch (NoSuchMethodException ignored) {
                 isShaderPackActiveMethod = null;
+            }
+            for (String irisApiName : new String[]{
+                    "net.irisshaders.iris.api.v0.IrisApi",
+                    "net.coderbot.iris.api.v0.IrisApi"
+            }) {
+                try {
+                    Class<?> irisApiCls = Class.forName(irisApiName);
+                    irisGetInstanceMethod = irisApiCls.getMethod("getInstance");
+                    irisIsShaderPackInUseMethod = irisApiCls.getMethod("isShaderPackInUse");
+                    break;
+                } catch (Throwable ignored) {
+                }
             }
             starsField = cfgCls.getField("stars");
             cometsField = cfgCls.getField("comets");

@@ -90,11 +90,11 @@ hash = "dd13074e121e6b8dcd06117424a6023ee167a36fcb2710f2917295210e669bbf"
 
 [[files]]
 file = "config/ambientfog/biome_fog.json"
-hash = "1e8237811ec1481ec39321e329e082f58129a6331cd126d4ea6046e60156dc01"
+hash = "ac6bc3bd4868ffca68629aca2604fa667911c05350c82b59ad3b2d5c6e8bcf07"
 
 [[files]]
 file = "config/ambientfog/presets/Synota Frontier.json"
-hash = "1e8237811ec1481ec39321e329e082f58129a6331cd126d4ea6046e60156dc01"
+hash = "ac6bc3bd4868ffca68629aca2604fa667911c05350c82b59ad3b2d5c6e8bcf07"
 
 [[files]]
 file = "config/ars_nouveau-common.toml"
@@ -105,20 +105,8 @@ file = "config/artifacts/common.json5"
 hash = "110a502ec69c98e6e4af88d6cc84a555a2d379aa1e6d1ee6f373790dfe24825e"
 
 [[files]]
-file = "config/auroras-common.toml"
-hash = "a775cd318a4d436da55d5d722849e109c771337e1703ab91bc995990ec51ac53"
-
-[[files]]
-file = "config/auroras/overworld.json"
-hash = "36dad98c8ffb4f3b2193cf5286ecaffa67f022ecb35c2c9d267bd37faa70a3af"
-
-[[files]]
-file = "config/auroras/overworld_temperate_rare.json"
-hash = "af052fd6052a87190d7803c1b2449700586e819a0f815524a203a820924b7b54"
-
-[[files]]
 file = "config/badoptimizations.txt"
-hash = "f99cbc677c171875edacd9cc310af8bc34dbb4a1750ebb1598e2f13090111f06"
+hash = "d491cf0ad703e1aff32d6206fe1992158b1faec16393b668b9112e9f61c6b63e"
 
 [[files]]
 file = "config/blur-client.toml"
@@ -382,7 +370,7 @@ hash = "20d67bfad02733825b7b0655d2fbc341921e897f67c749f582fc9c21c047caf6"
 
 [[files]]
 file = "config/sereneseasons/seasons.toml"
-hash = "f4489f4324d37f18aad502b1c7d23e01217d95cdf43c4f121e74ebaa8032625b"
+hash = "e57db9582022dbd543cdf2cba4a46b4442cef7ba6108dd85ae2da1ccd81b3c55"
 
 [[files]]
 file = "config/servercore/config.yml"
@@ -1271,6 +1259,18 @@ hash = "a75d5d611e58e3c80bbf0244f82a8a8351c4e8c4aa0f3a1c56da5343aa6d5ae5"
 [[files]]
 file = "kubejs/data/occultism/forge/biome_modifier/add_ore_silver_deepslate.json"
 hash = "a75d5d611e58e3c80bbf0244f82a8a8351c4e8c4aa0f3a1c56da5343aa6d5ae5"
+
+[[files]]
+file = "kubejs/data/sereneseasons/tags/worldgen/biome/blacklisted_biomes.json"
+hash = "061406a425678739a228a18d48612f0d0ece8a72e030c34a4375ef5a4f76bbd2"
+
+[[files]]
+file = "kubejs/data/sereneseasons/tags/worldgen/biome/lesser_color_change_biomes.json"
+hash = "929898b81fda151fa8b46bb311d1c90154fd3c28e518401953c169f44bc5fd45"
+
+[[files]]
+file = "kubejs/data/sereneseasons/tags/worldgen/biome/tropical_biomes.json"
+hash = "bc96f5c1e2d106848f3cd6766fb699e724c001289df6cf2e77b31a759e389d42"
 
 [[files]]
 file = "kubejs/data/shippingbin/trades/amethyst.json"
@@ -2801,6 +2801,34 @@ file = "kubejs/data/valhelsia_structures/worldgen/structure_set/witch_huts.json"
 hash = "d1b3b1d545c7a1db97f0d918e3abd26d031942683f2ca90caa4428802bcef9af"
 
 [[files]]
+file = "kubejs/data/watching/functions/main/ticks/torch_check.mcfunction"
+hash = "cfb1d3440dee36384f78fae7fb7e52276aa285ba39d12b8abf45545d87c5ffbb"
+
+[[files]]
+file = "kubejs/data/watching/tags/worldgen/biome/structure_spawns/torch_cave.json"
+hash = "4f2867ee5191cf3cb76eeab888768ae17e5fd3e3d608a12c0956e2464154a724"
+
+[[files]]
+file = "kubejs/data/watching/tags/worldgen/biome/structure_spawns/torch_tunnels.json"
+hash = "4f2867ee5191cf3cb76eeab888768ae17e5fd3e3d608a12c0956e2464154a724"
+
+[[files]]
+file = "kubejs/data/watching/worldgen/structure/torch_cave.json"
+hash = "7b9524ab3e8a354bd13050ca8ebe9cc3911cb515e493ba00bae9e8d8aff50758"
+
+[[files]]
+file = "kubejs/data/watching/worldgen/structure/torch_tunnel/1x2/torchless_tunnel.json"
+hash = "6d4694923d6572e53ba76d12a6ed67939249a1ce42606386177f8871877ecaeb"
+
+[[files]]
+file = "kubejs/data/watching/worldgen/structure/torch_tunnel/1x2/tunnel.json"
+hash = "366f4f391e145b737a4226c141557147946493da9a84055e1e4f22dbbade1c68"
+
+[[files]]
+file = "kubejs/data/watching/worldgen/structure/torch_tunnel/2x2_tunnel.json"
+hash = "118a556a4ef6b6b5dcc6ae9c454403ad323b8b502d3a6b200b4f9de17cac6f8e"
+
+[[files]]
 file = "kubejs/server_scripts/00_stage_constants.js"
 hash = "a70a413841d0ee43319add966ed56b78df680585f9bca0431c4cc64345546126"
 
@@ -2984,11 +3012,6 @@ metafile = true
 [[files]]
 file = "mods/atmospherics.pw.toml"
 hash = "accca91718f2ad7d5cdc43175ccdd7cc83b4a5f25d2a33345ac309f4800b3273"
-metafile = true
-
-[[files]]
-file = "mods/auroras.pw.toml"
-hash = "db633cf7f2797928319ad5908ecdd3f6af8de5b7058d909b582675e28bf86dcf"
 metafile = true
 
 [[files]]
@@ -3876,7 +3899,7 @@ metafile = true
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "6b3685f050e3c1d328755eb3fffbe6be2ba24430a542bb5cf8ea545d4d7ec670"
+hash = "227a1a3af4cf0e9b7ff4535bda9c25b33566e4958103729e1c3c26a74ac16a45"
 
 [[files]]
 file = "mods/synota_oracle-1.0.0.jar"
@@ -4064,7 +4087,7 @@ metafile = true
 
 [[files]]
 file = "shaderpacks/Bliss_v2.1.2_(Chocapic13_Shaders_edit).zip.txt"
-hash = "c8bfb7acfc6f06129c8147c0e862457e90a062d2e8285ad4e9437e4e5ab3a8f2"
+hash = "f583afb80211d6ae7016bb5a1a110910aae97cc15ad1ebeb9cdf0632e931dbf5"
 
 [[files]]
 file = "shaderpacks/bliss-shader.pw.toml"
@@ -4078,7 +4101,7 @@ metafile = true
 
 [[files]]
 file = "synota-keep.txt"
-hash = "fc6fa861abe6fb5e3e78be8fea508d3e46e711346aec3756e027673f241f7035"
+hash = "287a361e9cc96d6c77b7ea1991edf8bc929abf6607358957412381e5cae1f684"
 
 [[files]]
 file = "synota-prism-updater.jar"

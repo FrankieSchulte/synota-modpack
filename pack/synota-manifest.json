@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "pack_name": "ScrubNub Synota's Super Slimy Scientifically Sanctimonious Suite of Mods",
-  "version": "0.9.32",
+  "version": "0.9.33",
   "minecraft": "1.20.1",
   "forge": "47.4.29",
   "protected_paths": [
@@ -23,7 +23,6 @@
     "config/particular-common.toml",
     "config/weatherglass.properties",
     "config/ambientfog/**",
-    "config/auroras/**",
     "config/absoluteafkcinema-client.json",
     "diorama/config.json"
   ],
@@ -118,11 +117,11 @@
     },
     {
       "path": "config/ambientfog/biome_fog.json",
-      "sha256": "1e8237811ec1481ec39321e329e082f58129a6331cd126d4ea6046e60156dc01"
+      "sha256": "ac6bc3bd4868ffca68629aca2604fa667911c05350c82b59ad3b2d5c6e8bcf07"
     },
     {
       "path": "config/ambientfog/presets/Synota Frontier.json",
-      "sha256": "1e8237811ec1481ec39321e329e082f58129a6331cd126d4ea6046e60156dc01"
+      "sha256": "ac6bc3bd4868ffca68629aca2604fa667911c05350c82b59ad3b2d5c6e8bcf07"
     },
     {
       "path": "config/ars_nouveau-common.toml",
@@ -133,20 +132,8 @@
       "sha256": "110a502ec69c98e6e4af88d6cc84a555a2d379aa1e6d1ee6f373790dfe24825e"
     },
     {
-      "path": "config/auroras-common.toml",
-      "sha256": "a775cd318a4d436da55d5d722849e109c771337e1703ab91bc995990ec51ac53"
-    },
-    {
-      "path": "config/auroras/overworld.json",
-      "sha256": "36dad98c8ffb4f3b2193cf5286ecaffa67f022ecb35c2c9d267bd37faa70a3af"
-    },
-    {
-      "path": "config/auroras/overworld_temperate_rare.json",
-      "sha256": "af052fd6052a87190d7803c1b2449700586e819a0f815524a203a820924b7b54"
-    },
-    {
       "path": "config/badoptimizations.txt",
-      "sha256": "f99cbc677c171875edacd9cc310af8bc34dbb4a1750ebb1598e2f13090111f06"
+      "sha256": "d491cf0ad703e1aff32d6206fe1992158b1faec16393b668b9112e9f61c6b63e"
     },
     {
       "path": "config/blur-client.toml",
@@ -410,7 +397,7 @@
     },
     {
       "path": "config/sereneseasons/seasons.toml",
-      "sha256": "f4489f4324d37f18aad502b1c7d23e01217d95cdf43c4f121e74ebaa8032625b"
+      "sha256": "e57db9582022dbd543cdf2cba4a46b4442cef7ba6108dd85ae2da1ccd81b3c55"
     },
     {
       "path": "config/servercore/config.yml",
@@ -1299,6 +1286,18 @@
     {
       "path": "kubejs/data/occultism/forge/biome_modifier/add_ore_silver_deepslate.json",
       "sha256": "a75d5d611e58e3c80bbf0244f82a8a8351c4e8c4aa0f3a1c56da5343aa6d5ae5"
+    },
+    {
+      "path": "kubejs/data/sereneseasons/tags/worldgen/biome/blacklisted_biomes.json",
+      "sha256": "061406a425678739a228a18d48612f0d0ece8a72e030c34a4375ef5a4f76bbd2"
+    },
+    {
+      "path": "kubejs/data/sereneseasons/tags/worldgen/biome/lesser_color_change_biomes.json",
+      "sha256": "929898b81fda151fa8b46bb311d1c90154fd3c28e518401953c169f44bc5fd45"
+    },
+    {
+      "path": "kubejs/data/sereneseasons/tags/worldgen/biome/tropical_biomes.json",
+      "sha256": "bc96f5c1e2d106848f3cd6766fb699e724c001289df6cf2e77b31a759e389d42"
     },
     {
       "path": "kubejs/data/shippingbin/trades/amethyst.json",
@@ -2829,6 +2828,34 @@
       "sha256": "d1b3b1d545c7a1db97f0d918e3abd26d031942683f2ca90caa4428802bcef9af"
     },
     {
+      "path": "kubejs/data/watching/functions/main/ticks/torch_check.mcfunction",
+      "sha256": "cfb1d3440dee36384f78fae7fb7e52276aa285ba39d12b8abf45545d87c5ffbb"
+    },
+    {
+      "path": "kubejs/data/watching/tags/worldgen/biome/structure_spawns/torch_cave.json",
+      "sha256": "4f2867ee5191cf3cb76eeab888768ae17e5fd3e3d608a12c0956e2464154a724"
+    },
+    {
+      "path": "kubejs/data/watching/tags/worldgen/biome/structure_spawns/torch_tunnels.json",
+      "sha256": "4f2867ee5191cf3cb76eeab888768ae17e5fd3e3d608a12c0956e2464154a724"
+    },
+    {
+      "path": "kubejs/data/watching/worldgen/structure/torch_cave.json",
+      "sha256": "7b9524ab3e8a354bd13050ca8ebe9cc3911cb515e493ba00bae9e8d8aff50758"
+    },
+    {
+      "path": "kubejs/data/watching/worldgen/structure/torch_tunnel/1x2/torchless_tunnel.json",
+      "sha256": "6d4694923d6572e53ba76d12a6ed67939249a1ce42606386177f8871877ecaeb"
+    },
+    {
+      "path": "kubejs/data/watching/worldgen/structure/torch_tunnel/1x2/tunnel.json",
+      "sha256": "366f4f391e145b737a4226c141557147946493da9a84055e1e4f22dbbade1c68"
+    },
+    {
+      "path": "kubejs/data/watching/worldgen/structure/torch_tunnel/2x2_tunnel.json",
+      "sha256": "118a556a4ef6b6b5dcc6ae9c454403ad323b8b502d3a6b200b4f9de17cac6f8e"
+    },
+    {
       "path": "kubejs/server_scripts/00_stage_constants.js",
       "sha256": "a70a413841d0ee43319add966ed56b78df680585f9bca0431c4cc64345546126"
     },
@@ -2934,7 +2961,7 @@
     },
     {
       "path": "mods/synota_core-1.0.0.jar",
-      "sha256": "6b3685f050e3c1d328755eb3fffbe6be2ba24430a542bb5cf8ea545d4d7ec670"
+      "sha256": "227a1a3af4cf0e9b7ff4535bda9c25b33566e4958103729e1c3c26a74ac16a45"
     },
     {
       "path": "mods/synota_oracle-1.0.0.jar",
@@ -2942,11 +2969,11 @@
     },
     {
       "path": "shaderpacks/Bliss_v2.1.2_(Chocapic13_Shaders_edit).zip.txt",
-      "sha256": "c8bfb7acfc6f06129c8147c0e862457e90a062d2e8285ad4e9437e4e5ab3a8f2"
+      "sha256": "f583afb80211d6ae7016bb5a1a110910aae97cc15ad1ebeb9cdf0632e931dbf5"
     },
     {
       "path": "synota-keep.txt",
-      "sha256": "fc6fa861abe6fb5e3e78be8fea508d3e46e711346aec3756e027673f241f7035"
+      "sha256": "287a361e9cc96d6c77b7ea1991edf8bc929abf6607358957412381e5cae1f684"
     },
     {
       "path": "synota-prism-updater.jar",
@@ -2966,15 +2993,6 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/9254/806/AmbientSounds_FORGE_v6.3.11_mc1.20.1.jar",
         "https://edge.forgecdn.net/files/9254/806/AmbientSounds_FORGE_v6.3.11_mc1.20.1.jar"
-      ]
-    },
-    {
-      "name": "Auroras",
-      "target": "mods/Auroras-1.20.1-1.6.2.jar",
-      "hash": "41a678484369764a2acbd98ae153b0eb104a8e201cd5600dd1cd5b31ec4d94d72266044102c2d82273ddbd8c089cd854a18d6b1366ffa1e2aa403b58ecf5cfce",
-      "algo": "sha512",
-      "urls": [
-        "https://cdn.modrinth.com/data/Q7VPWopC/versions/Y1QQeYYi/Auroras-1.20.1-1.6.2.jar"
       ]
     },
     {

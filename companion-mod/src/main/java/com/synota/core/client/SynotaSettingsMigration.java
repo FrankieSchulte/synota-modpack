@@ -22,7 +22,7 @@ import java.util.regex.Pattern;
  *
  * <p>When a modpack update adjusts specific performance or bugfix settings inside
  * protected user config files (such as {@code options.txt}, {@code oculus.properties},
- * {@code DistantHorizons.toml}, Bliss shader settings, Auroras, Streams Reflowing, or
+ * {@code DistantHorizons.toml}, Bliss shader settings, Streams Reflowing, or
  * Absolute AFK Cinema), bumping {@link #CURRENT_MIGRATION_VERSION} force-updates ONLY
  * those targeted keys once per version while preserving all unrelated player tweaks.
  *
@@ -30,7 +30,7 @@ import java.util.regex.Pattern;
  * remain free to customize their settings manually.
  */
 public final class SynotaSettingsMigration {
-    public static final int CURRENT_MIGRATION_VERSION = 1; // v0.9.32 performance + bugfix tuning
+    public static final int CURRENT_MIGRATION_VERSION = 2; // v0.9.33 2x underwater visibility (Bliss + AmbientFog)
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final String STAMP_FILENAME = "synota-migrations.json";
@@ -44,7 +44,7 @@ public final class SynotaSettingsMigration {
 
     /**
      * Phase 1: Called early during client mod construction (before most mods read their
-     * config files from disk) so Auroras, Streams Reflowing, AFK Cinema, Oculus, and DH
+     * config files from disk) so Streams Reflowing, AFK Cinema, Oculus, and DH
      * immediately pick up migrated values on the very first launch after an update.
      */
     public static void runEarlyFileMigrations() {
@@ -65,6 +65,9 @@ public final class SynotaSettingsMigration {
         if (current < 1) {
             migrateV1Files(gameDir, cfgDir);
         }
+        if (current < 2) {
+            migrateV2Files(gameDir, cfgDir);
+        }
     }
 
     /**
@@ -81,6 +84,9 @@ public final class SynotaSettingsMigration {
         try {
             if (appliedFromVersion < 1) {
                 migrateV1Live();
+            }
+            if (blissUpdatedThisLaunch) {
+                reloadBlissIfActive();
             }
             writeMigrationVersion(CURRENT_MIGRATION_VERSION);
             SynotaCore.LOGGER.info("[Synota] Client settings migration v{} complete.", CURRENT_MIGRATION_VERSION);
@@ -116,21 +122,52 @@ public final class SynotaSettingsMigration {
         // 4. Distant Horizons zoom quality + sensible HIGH radius/quality cap
         migrateDhTomlV1(cfgDir.resolve("DistantHorizons.toml"));
 
-        // 5. Auroras smooth non-pixelated ribbons at 320 detail
-        updateAuroraJson(cfgDir.resolve("auroras").resolve("overworld.json"));
-        updateAuroraJson(cfgDir.resolve("auroras").resolve("overworld_temperate_rare.json"));
-        updateTomlKey(cfgDir.resolve("auroras-common.toml"), "auroraDetail", "320");
-
-        // 6. Streams Reflowing bubbles re-enabled
+        // 5. Streams Reflowing bubbles re-enabled
         updateEqualsProperties(cfgDir.resolve("streamsreflowing-client.properties"), new String[][]{
                 {"streamBubbles", "2"},
         }, false);
 
-        // 7. Absolute AFK Cinema safer defaults (regex-safe for JSONC files with // comments)
+        // 6. Absolute AFK Cinema safer defaults (regex-safe for JSONC files with // comments)
         migrateAfkCinemaV1(cfgDir.resolve("absoluteafkcinema-client.json"));
 
-        // 8. Local PlayerRevive client/SP config if present
+        // 7. Local PlayerRevive client/SP config if present
         migratePlayerReviveV1(cfgDir.resolve("playerrevive.json"));
+    }
+
+    private static void migrateV2Files(Path gameDir, Path cfgDir) {
+        // 1. Bliss shader ~2x underwater visibility (preserves blue-green R:G:B ratio, clears murky dirt scatter)
+        boolean updatedBliss = updateEqualsProperties(
+                gameDir.resolve("shaderpacks").resolve("Bliss_v2.1.2_(Chocapic13_Shaders_edit).zip.txt"),
+                new String[][]{
+                        {"Dirt_Amount", "0.04"},
+                        {"Water_Absorb_R", "0.13"},
+                        {"Water_Absorb_G", "0.0275"},
+                        {"Water_Absorb_B", "0.005"},
+                },
+                false
+        );
+        if (updatedBliss) {
+            blissUpdatedThisLaunch = true;
+        }
+
+        // 2. AmbientFog ~2x underwater visibility for players with shaders off
+        migrateAmbientFogUnderwaterV2(cfgDir.resolve("ambientfog").resolve("biome_fog.json"));
+        migrateAmbientFogUnderwaterV2(cfgDir.resolve("ambientfog").resolve("presets").resolve("Synota Frontier.json"));
+    }
+
+    private static void migrateAmbientFogUnderwaterV2(Path path) {
+        if (!Files.exists(path)) return;
+        try {
+            String content = Files.readString(path, StandardCharsets.UTF_8);
+            String updated = content
+                    .replace("\"underwaterFogDensity\": 1.0,", "\"underwaterFogDensity\": 0.5,")
+                    .replace("\"underwaterFogEndDistance\": 96.0,", "\"underwaterFogEndDistance\": 192.0,");
+            if (!updated.equals(content)) {
+                Files.writeString(path, updated, StandardCharsets.UTF_8);
+            }
+        } catch (Throwable t) {
+            SynotaCore.LOGGER.warn("[Synota] Failed migrating {}: {}", path.getFileName(), t.getMessage());
+        }
     }
 
     private static void migrateV1Live() {
@@ -162,7 +199,7 @@ public final class SynotaSettingsMigration {
                     "verticalQuality", "MEDIUM");
         }
 
-        // Sync live Oculus maxShadowRenderDistance = 8 (and reload only if Bliss active & changed)
+        // Sync live Oculus maxShadowRenderDistance = 8
         syncOculusLiveV1();
     }
 
@@ -181,18 +218,33 @@ public final class SynotaSettingsMigration {
                         irisCfg.getClass().getMethod("save").invoke(irisCfg);
                     } catch (NoSuchMethodException ignored) {
                     }
-                    if (blissUpdatedThisLaunch) {
-                        Object enabled = irisCfg.getClass().getMethod("areShadersEnabled").invoke(irisCfg);
-                        Object packOpt = irisCfg.getClass().getMethod("getShaderPackName").invoke(irisCfg);
-                        if (Boolean.TRUE.equals(enabled) && packOpt != null && packOpt.toString().contains("Bliss")) {
-                            irisCls.getMethod("reload").invoke(null);
-                        }
-                    }
                 }
                 return;
             } catch (ClassNotFoundException ignored) {
             } catch (Throwable t) {
                 SynotaCore.LOGGER.debug("[Synota] Live Oculus migration sync skipped: {}", t.toString());
+                return;
+            }
+        }
+    }
+
+    private static void reloadBlissIfActive() {
+        String[] irisClasses = {"net.irisshaders.iris.Iris", "net.coderbot.iris.Iris"};
+        for (String clsName : irisClasses) {
+            try {
+                Class<?> irisCls = Class.forName(clsName);
+                Object irisCfg = irisCls.getMethod("getIrisConfig").invoke(null);
+                if (irisCfg != null) {
+                    Object enabled = irisCfg.getClass().getMethod("areShadersEnabled").invoke(irisCfg);
+                    Object packOpt = irisCfg.getClass().getMethod("getShaderPackName").invoke(irisCfg);
+                    if (Boolean.TRUE.equals(enabled) && packOpt != null && packOpt.toString().contains("Bliss")) {
+                        irisCls.getMethod("reload").invoke(null);
+                    }
+                }
+                return;
+            } catch (ClassNotFoundException ignored) {
+            } catch (Throwable t) {
+                SynotaCore.LOGGER.debug("[Synota] Live Bliss shader reload skipped: {}", t.toString());
                 return;
             }
         }
@@ -220,18 +272,6 @@ public final class SynotaSettingsMigration {
             }
         } catch (Throwable t) {
             SynotaCore.LOGGER.warn("[Synota] Failed migrating DistantHorizons.toml: {}", t.getMessage());
-        }
-    }
-
-    private static void updateAuroraJson(Path path) {
-        if (!Files.exists(path)) return;
-        try {
-            JsonObject obj = JsonParser.parseString(Files.readString(path, StandardCharsets.UTF_8)).getAsJsonObject();
-            obj.addProperty("pixelStyle", false);
-            obj.addProperty("auroraDetail", 320);
-            Files.writeString(path, GSON.toJson(obj) + "\n", StandardCharsets.UTF_8);
-        } catch (Throwable t) {
-            SynotaCore.LOGGER.warn("[Synota] Failed migrating {}: {}", path.getFileName(), t.getMessage());
         }
     }
 
@@ -317,19 +357,6 @@ public final class SynotaSettingsMigration {
             SynotaCore.LOGGER.warn("[Synota] Failed migrating {}: {}", path.getFileName(), t.getMessage());
         }
         return false;
-    }
-
-    private static void updateTomlKey(Path path, String key, String value) {
-        if (!Files.exists(path)) return;
-        try {
-            String content = Files.readString(path, StandardCharsets.UTF_8);
-            String updated = replaceTomlValue(content, key, value);
-            if (!updated.equals(content)) {
-                Files.writeString(path, updated, StandardCharsets.UTF_8);
-            }
-        } catch (Throwable t) {
-            SynotaCore.LOGGER.warn("[Synota] Failed migrating {}: {}", path.getFileName(), t.getMessage());
-        }
     }
 
     private static String replaceTomlValue(String content, String key, String value) {

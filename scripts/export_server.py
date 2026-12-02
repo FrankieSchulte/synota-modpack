@@ -32,7 +32,6 @@ LOCAL_CFG = ROOT / ".synota-local.json"
 CLIENT_ONLY_CONFIG_PREFIXES = (
     "aether-client",
     "ambientfog",
-    "auroras",
     "badoptimizations",
     "blur-client",
     "cumulus_menus-client",

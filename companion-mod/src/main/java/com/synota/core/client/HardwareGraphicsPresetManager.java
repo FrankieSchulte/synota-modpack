@@ -189,7 +189,13 @@ public final class HardwareGraphicsPresetManager {
 
         // Live-reload DH & Oculus so players see the change immediately without restarting
         applyDistantHorizonsLive(preset);
-        applyOculusLive(preset);
+        Minecraft mc = Minecraft.getInstance();
+        if (userTriggered && mc != null) {
+            // Defer shader pipeline reload until Embeddium's applyChanges() click handler returns cleanly
+            mc.execute(() -> applyOculusLive(preset));
+        } else {
+            applyOculusLive(preset);
+        }
 
         SynotaCore.LOGGER.info("[Synota] Applied graphics preset: {} (userTriggered={})",
                 preset.displayName, userTriggered);

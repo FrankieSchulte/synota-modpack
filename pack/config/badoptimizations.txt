@@ -3,7 +3,8 @@
 # *All* of these require restarts.
 
 # Whether we should cancel updating the lightmap if not needed.
-enable_lightmap_caching: true
+# DISABLED: Prevents lightmap/framebuffer desyncs and screen flicker alongside Oculus 1.8.0 + Bliss Shaders + Distant Horizons.
+enable_lightmap_caching: false
 lightmap_time_change_needed_for_update: 80
 
 # Whether the sky's color should be cached unless you're on a biome border.
