@@ -48,10 +48,10 @@ def check_pack_toml() -> list[str]:
         errors.append("Missing pack/pack.toml (run packwiz init first).")
         return errors
     content = pack_toml.read_text(encoding="utf-8")
-    if 'minecraft = "1.20.1"' not in content:
-        errors.append("pack/pack.toml does not target Minecraft 1.20.1.")
-    if "forge =" not in content:
-        errors.append("pack/pack.toml does not configure Forge loader.")
+    if 'minecraft = "1.21.1"' not in content:
+        errors.append("pack/pack.toml does not target Minecraft 1.21.1.")
+    if "neoforge =" not in content:
+        errors.append("pack/pack.toml does not configure NeoForge loader.")
     return errors
 
 
