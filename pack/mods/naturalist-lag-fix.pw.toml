@@ -1,0 +1,13 @@
+name = "Naturalist Lag Fix"
+filename = "naturalistfix-1.0.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "65ae9c2383b4df0488e7e95ac731791200e1abba"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9282225
+project-id = 1741174

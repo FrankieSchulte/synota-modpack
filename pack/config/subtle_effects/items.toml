@@ -1,0 +1,5 @@
+# ScrubNub Synota's Suite (NeoForge 1.21.1) — Subtle Effects Items Config
+# Ground item rarity highlights are owned by Loot Beams: Refork (also reinforced by its mixin).
+
+[itemRarity]
+particlesDisplayType = "OFF"

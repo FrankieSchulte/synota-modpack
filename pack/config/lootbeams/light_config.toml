@@ -1,0 +1,49 @@
+# ScrubNub Synota's Suite (NeoForge 1.21.1) — Loot Beams: Refork Light Config
+# Bliss Shaders-friendly beams + native #synota:tier_1..5 tag color overrides via Fzzy Config.
+# Common junk & blocks are excluded; rare items, equipment, and Synota progression tiers show clean beams.
+
+[beam]
+enable_beam = true
+beam_fade_in_time = 20
+beam_fade_in_distance = 16.0
+beam_radius = 0.45
+beam_height = 1.35
+beam_y_offset = 0.5
+beam_alpha = 0.7
+common_shorter_beam = true
+solid_beam = false
+require_on_ground = true
+allow_use_name_color_as_beam_color = true
+
+[glow]
+enable_glow = true
+glow_effect_radius = 0.45
+
+[customColorSetting]
+enable_custom_color = true
+color_override_by_tag = [
+	["#synota:tier_1", { r = 85, g = 255, b = 85, a = 255 }],
+	["#synota:tier_2", { r = 85, g = 204, b = 255, a = 255 }],
+	["#synota:tier_3", { r = 255, g = 107, b = 43, a = 255 }],
+	["#synota:tier_4", { r = 184, g = 85, b = 255, a = 255 }],
+	["#synota:tier_5", { r = 255, g = 215, b = 0, a = 255 }]
+]
+
+[lightEffectFilter]
+all_item = false
+only_rare = true
+only_equipment = true
+whitelist_by_name = [
+	"minecraft:totem_of_undying",
+	"minecraft:end_crystal",
+	"minecraft:nether_star",
+	"minecraft:wither_skeleton_skull",
+	"minecraft:diamond"
+]
+whitelist_by_tag = [
+	"#synota:tier_1",
+	"#synota:tier_2",
+	"#synota:tier_3",
+	"#synota:tier_4",
+	"#synota:tier_5"
+]

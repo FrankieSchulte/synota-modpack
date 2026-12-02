@@ -1,6 +1,6 @@
 # Performance & Visual Tuning Guide (NeoForge 1.21.1)
 
-*ScrubNub Synota's Super Slimy Scientifically Sanctimonious Suite of Mods* (**Minecraft `1.21.1` · NeoForge `21.1.262+` · Java 21**) pairs native **Sodium 0.8 + Iris 1.8 + Voxy (via Roxy)** with **Bliss Shaders (Voxy Dev Build)**, **Lithium**, **C2ME**, and **ScalableLux** — delivering ultra-smooth high-distance vistas on flagship hardware (**RTX 3090 24 GB**) while staying fast and stable on mid/low-end friend PCs via automatic hardware presets.
+*ScrubNub Synota's Super Slimy Scientifically Sanctimonious Suite of Mods* (**Minecraft `1.21.1` · NeoForge `21.1.268` · Java 21**) pairs native **Sodium 0.8 + Iris 1.8 + Voxy (via Roxy)** with **Bliss Shaders (Voxy Dev Build)**, **Lithium**, **C2ME**, and **ScalableLux** — delivering ultra-smooth high-distance vistas on flagship hardware (**RTX 3090 24 GB**) while staying fast and stable on mid/low-end friend PCs via automatic hardware presets.
 
 ---
 
@@ -16,7 +16,7 @@ On first boot, `synota_core` auto-detects your GPU, OpenGL capabilities (`4.5+`/
 | **Voxy LODs (`Roxy + Voxy`)** | `enabled=true`, `sectionRenderDistance=16` (`512` blocks), `subDivisionSize=96`, `ssaoMode="basic"`, `serviceThreads=2` *(or OFF on pre-GL 4.5)* | `sectionRenderDistance=24` (`768` blocks), `subDivisionSize=64`, `ssaoMode="auto"`, `serviceThreads=3` | **`sectionRenderDistance=32`** (`1,024` blocks; RTX 3090 handles `48–64` easily!), `subDivisionSize=64`, `ssaoMode="auto"`, `serviceThreads=4` | `config/voxy-config.json` |
 | **Voxy Environmental Fog** | `true` *(when shaders OFF)* | `false` *(shader handles volumetric fog)* | **`false`** *(Bliss volumetric fog + atmospheric scattering)* | `config/voxy-config.json` |
 | **Sodium Staging Buffers** | `false` *(safe default)* | `true` *(Windows/Linux discrete GPU)* | **`true`** *(Windows/Linux RTX 3090; always `false` on macOS)* | `config/sodium-options.json` |
-| **Particular / Visuality / Weather Glass** | Trimmed ambient effects (`fireflies`/`fallingLeaves`/`rainRipples` OFF) | Full effects ON | Full effects ON | `config/particular-common.toml` |
+| **Particular / Subtle Effects / Weather Glass** | Trimmed ambient effects (`fireflies`/`fallingLeaves`/`rainRipples` OFF) | Full deduplicated effects ON + Particle Culling | Full deduplicated effects ON + Particle Culling | `config/particular-common.toml` + `config/subtle_effects/*.toml` |
 | **Sound Physics Remastered** | Tuned (`16` rays × `2` bounces, `96` block cap) or OFF | Tuned (`16` rays × `2` bounces) | Tuned (`16`–`32` rays) | `config/sound_physics_remastered/soundphysics.properties` |
 | **ATMOSPHERICS** | **ON** *(261-biome preset + Story Mode Clouds when shaders OFF)* | Auto-paused behind shaders by `synota_core` | Auto-paused behind Bliss Shaders by `synota_core` | `config/ambientfog/biome_fog.json` |
 | **3D / Mob Resource Packs** | Optional (*Crops 3D* only if CPU-bound) | *Fresh Animations* + *Crops 3D* + *Better Leaves* | All 3 enabled | Options → **Resource Packs** |
@@ -41,6 +41,7 @@ Allocate **10 GB** to the JVM (leaving **2 GB** for Linux page cache, NVMe I/O, 
 ```
 
 - **`server.properties` Recommendations:** `view-distance=10`, `simulation-distance=8`, `network-compression-threshold=256`.
+- **Pelican Panel / Firewall Ports:** Expose **TCP `25565`** for Minecraft gameplay AND **UDP `24454`** for **Simple Voice Chat** (`voicechat-server.properties` default port — must be mapped as a UDP allocation in Pelican + Proxmox firewall so proximity voice works cleanly!).
 - **Fallback G1GC Flags (if a host restricts ZGC or allocates `< 8 GB`):**
   ```text
   -Xms8G -Xmx8G -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=50 -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -XX:G1NewSizePercent=30 -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20 -XX:G1HeapWastePercent=5 -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=15 -XX:G1MixedGCLiveThresholdPercent=90 -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem -XX:MaxTenuringThreshold=1
@@ -62,15 +63,47 @@ Allocate **8–10 GB** in Prism Launcher / CurseForge profile settings (Java 21)
 
 Because **Voxy is client-side** (storing its compressed LMDB/ZSTD voxel octree locally under `.minecraft/.voxy/saves/<server_id>/`), friends joining a freshly pre-generated multiplayer server will normally only see Voxy LODs for chunks they visit — **unless** you pre-generate once on `LXC 133` and import that world snapshot into Voxy!
 
-### Step-by-Step Workflow (Recommended Before Season Launch)
-1. **Pre-generate on Proxmox Server (`LXC 133`) with Chunky + C2ME + ScalableLux:**
+> [!NOTE]
+> The 1.20.1 Forge startup crash between **Chunky + Distant Horizons** (`IllegalStateException: Chunky is not loaded`) does **not** affect NeoForge 1.21.1 — 1.21.1 drops Distant Horizons completely and uses server-side **Chunky** + client-side **Voxy (Roxy)** with zero cross-mod dependency between them.
+
+### Mandatory Pre-Flight Bloat Check (`CorgiLib 5.0.0.10 + OTYG 5.3.6`)
+Before launching a multi-hour full pre-gen, **always run a small 500-block Overworld smoke test first** to verify that `CorgiLib` / `Oh The Trees You'll Grow` (`ohthetreesyoullgrow`) is **not** exhibiting the 1.20.1 `scheduled_random_ticks_v2` exponential duplication bug (which bloated `c.-150.50.mcc` to **`314.67 MB` decompressed** across 54 chunks on our 1.20.1 LXC 133 world!):
+
+1. Start the fresh 1.21.1 world and run a short smoke pre-gen:
    ```text
    /chunky world minecraft:overworld
    /chunky center 0 0
-   /chunky radius 3000
+   /chunky radius 500
    /chunky start
    ```
-   *(With C2ME + ScalableLux + NVMe on i5-14400 cores 8–15, a 3,000-block radius generates dramatically faster than 1.20.1 Forge. Repeat with smaller radii such as `1500` for `aether:the_aether` and `minecraft:the_nether` if desired.)*
+2. Wait for the `r = 500` pass to finish, run `/save-all flush`, then inspect `world/region/` on `LXC 133`:
+   ```bash
+   ls -lhS world/region/ | head -n 20
+   find world/region/ -name "*.mcc" -ls
+   ```
+   - **Pass criteria:** Zero oversized `.mcc` overflow files and all `.mca` region files remain normal size (typically `2–12 MB` each). Optionally sample 1–2 chunks with an NBT inspector to confirm `scheduled_random_ticks_v2` has no duplicated entries.
+   - **If `.mcc` bloat appears:** Pause full pre-gen immediately and check for a newer CorgiLib / OTYG hotfix before generating `r = 5,000–6,000`.
+
+### Recommended Pre-Gen Radii (Tectonic `temperature_scale: 0.25`)
+Keeping Tectonic's **`temperature_scale: 0.25`** (with TerraBlender `overworld_region_size = 5`) preserves geographically cohesive climate belts across long Voxy horizons (no deserts bordering glaciers), which means players travel further to experience every biome zone. On 1.20.1, `LXC 133` only pre-generated the Overworld — on 1.21.1, pre-generate **all five primary exploration dimensions** before season launch so Nether/End/Aether/Starlight exploration never stalls TPS:
+
+| Dimension | World ID | Recommended Radius | Notes |
+| :--- | :--- | :---: | :--- |
+| **Overworld** | `minecraft:overworld` | **`5,000–6,000`** | Covers full `temperature_scale: 0.25` climate arcs + wide Voxy mountain vistas. |
+| **The Nether** | `minecraft:the_nether` | **`1,000–1,500`** | Equivalent to `8,000–12,000` Overworld blocks via portal linking. |
+| **The End** | `minecraft:the_end` | **`1,500–2,000`** | Covers outer End islands, End cities, and boss structures. |
+| **The Aether** | `aether:the_aether` | **`1,000`** | Pre-generates floating islands + Deep Aether dungeons without sky-island lag. |
+| **Eternal Starlight** | `eternal_starlight:starlight` | **`1,000`** | Prevents first-entry dimension chunk-gen freezes. |
+
+### Step-by-Step Workflow (Recommended Before Season Launch)
+1. **Pre-generate on Proxmox Server (`LXC 133`) with Chunky + C2ME + ScalableLux** *(after passing the `r = 500` CorgiLib/OTYG check above)*:
+   ```text
+   /chunky world minecraft:overworld
+   /chunky center 0 0
+   /chunky radius 5500
+   /chunky start
+   ```
+   *(With C2ME + ScalableLux + NVMe on i5-14400 cores 8–15, chunk generation runs dramatically faster than 1.20.1 Forge. Queue the remaining dimensions afterwards using the table radii above: `minecraft:the_nether` `1000–1500`, `minecraft:the_end` `1500–2000`, `aether:the_aether` `1000`, `eternal_starlight:starlight` `1000`.)*
 2. **Export a lightweight region snapshot for clients:**
    - Stop the server briefly (or run `/save-off` + `/save-all flush` → copy → `/save-on`).
    - Archive ONLY `world/region/` (and optionally `world/level.dat` + `world/dimensions/aether/the_aether/region/`) into e.g. `synota-overworld-regions.zip` (skipping `entities/`, `poi/`, and `playerdata/` keeps the archive lean).
@@ -81,7 +114,7 @@ Because **Voxy is client-side** (storing its compressed LMDB/ZSTD voxel octree l
      - **From an extracted `region/` folder:** `/voxy import raw <path_to_region_dir>`
      - **From a local singleplayer world copy in `saves/`:** `/voxy import world <world_name>`
      - **From an existing Distant Horizons SQLite DB:** `/voxy import dh <path_to_dh_sqlite>`
-   - Voxy ingests thousands of chunks per second in the background using `serviceThreads`. Once complete, every mountain range, Tectonic cliff, and landmark out to 1,000–2,000+ blocks is immediately visible!
+   - Voxy ingests thousands of chunks per second in the background using `serviceThreads`. Once complete, every mountain range, Tectonic `y640` cliff, and landmark out to 1,000–2,000+ blocks is immediately visible!
 4. **Even Easier Distribution for Friends:** After importing once on `VM 115`, you can zip your generated `.minecraft/.voxy/saves/<server_id>/` folder (Voxy's ZSTD-compressed LMDB database is *much* smaller than raw `.mca` region files!) and share it so friends simply drop it into `.minecraft/.voxy/saves/` with zero import wait time.
    - *(Optional Future Enhancement: Roxy `0.4.2.1` also supports optional server-side LOD streaming addons like `voxy-server-side` or `voxy-worldgen` if you ever want live server-to-client LOD streaming without manual imports.)*
 
@@ -120,12 +153,12 @@ Because **Voxy is client-side** (storing its compressed LMDB/ZSTD voxel octree l
 - **ServerCore `1.5.19+1.21.1`**: Dynamic MSPT scaling (`target-mspt: 35`), spawn-chunk disabling, villager lobotomization, and boss-safe entity activation ranges.
 - **Chunky `1.4.23`** + **Chunk Sending `4.1`** *(+ `Cupboard 4.2`)* + **Packet Fixer `3.3.1`**.
 - **FastSuite `6.0.7`** + **FastWorkbench `9.1.3`** + **FastFurnace `9.0.1`**.
-- **Alternate Current `1.9.0`**, **Let Me Despawn `1.26.11.1`** *(+ `Almanac Lib 1.26.11.1` + `Dungeon Config 1.26.11.2`)*, **Clumps `19.0.0.1`**, and **spark `1.10.124`**.
+- **Alternate Current `1.9.0`**, **Let Me Despawn `1.26.11.1`** *(+ `Almanac Lib 1.26.11.1` + `Dungeon Config 1.26.11.2`)*, **Naturalist Lag Fix `1.0.1`** *(prunes leaked `naturalist$mobParts` whale/shark parts on chunk unload)*, **Clumps `19.0.0.1`**, and **spark `1.10.124`**.
 
 ### Visual, Audio, UI & Resource Packs (`side = "client"` except `Celestia: Shooting Stars` `side = "both"`)
 - **Audio:** **AmbientSounds 6** (`6.3.11`), **Cool Rain Reforged** (`1.0.2`), **Sound Physics Remastered** (`1.5.2`), **Presence Footsteps (NeoForge)** (`1.12.0-beta.1`).
-- **Atmosphere & Particles:** **ATMOSPHERICS** (`2.6.5`, 261-biome preset + Story Mode Clouds via `sodium-mixins.properties`), **Celestia: Shooting Stars** (`1.2.4`, `side = "both"` due to multiplayer sync payload), **Particular Reforged** (`1.6.1`), **Visuality: Reforged** (`3.0.0`), **Explosive Enhancement: Reforged** (`1.2.0`, NeoForge optional payload → `side = "client"` safe!), **Weather Glass** (`0.6.2`, 23 modded glass mods pre-enabled).
-- **Entities, Camera & UI:** **`[ETF]` `7.2.8`** + **`[EMF]` `3.3.15`** + **Fresh Animations `1.11.2`** *(vanilla mobs only)*, **Blur+ `6.3.1`** *(bundles MidnightLib JiJ; excludes Iris/ATMOSPHERICS/Celestia screens in `config/blur.json`)*, **Diorama `0.12.0`**, **Improved Inventory Tabs `1.5.0`**, **Undertale Death Screen `1.3.3`**, **Cinematic Zoom `1.3.8`**, **Absolute Afk Cinema `1.8.6`**, **Legendary Tooltips `1.5.5`** *(+ `Iceberg 1.3.2` & `Prism 1.0.11`)*, **Chat Heads `0.15.7`**.
+- **Atmosphere & Deduplicated 4-Mod Particle Stack:** **ATMOSPHERICS** (`2.6.5`, 261-biome preset + Story Mode Clouds via `sodium-mixins.properties`), **Celestia: Shooting Stars** (`1.2.4`, `side = "both"` due to multiplayer sync payload), **Particular Reforged** (`1.6.1`), **Subtle Effects** (`1.15.3`, `side = "client"` + Particle Culling enabled, via `Fzzy Config 0.7.7+fix1`), **Cave Dust Rethinking** (`3.4.0`), **Make Bubbles Pop** (`0.4.0-beta.2`), **Explosive Enhancement: Reforged** (`1.2.0`, NeoForge optional payload → `side = "client"` safe!), **Weather Glass** (`0.6.2`, 22 modded glass mods pre-enabled). *(Removed `Visuality: Reforged` — cleanly superseded by the deduplicated Particular + Subtle Effects stack.)*
+- **Entities, Camera, Loot & HUD/UI:** **`[ETF]` `7.2.8`** + **`[EMF]` `3.3.15`** + **Fresh Animations `1.11.2`** *(vanilla mobs only)*, **Loot Beams: Refork `3.4.7`** *(+ `Nirvana Library 2.2.0` + `Common Network 1.0.18`; native `#synota:tier_1..5` color beams)*, **Overflowing Bars `21.1.1`**, **Equipment Compare `1.3.13`** *(Shift-toggle `default_on=false`, `max_comparisons=1`)*, **Mouse Tweaks `2.26.1`**, **More Overlays Updated `1.24.2`**, **Blur+ `6.3.1`** *(bundles MidnightLib JiJ; excludes Iris/ATMOSPHERICS/Celestia screens in `config/blur.json`)*, **Diorama `0.12.0`**, **Improved Inventory Tabs `1.5.0`**, **Undertale Death Screen `1.3.3`**, **Cinematic Zoom `1.3.8`**, **Absolute Afk Cinema `1.8.6`**, **Legendary Tooltips `1.5.5`** *(+ `Iceberg 1.3.2` & `Prism 1.0.11`)*, **Chat Heads `0.15.7`**.
 - **Resource Packs:** **Fresh Animations `1.11.2`**, **Crops 3D Reforged `1.21.1`**, **Motschen's Better Leaves `9.6`**.
 
 ---

@@ -1,0 +1,17 @@
+# ScrubNub Synota's Suite (NeoForge 1.21.1) — Equipment Compare Client Config
+# Configured to stay clean alongside Legendary Tooltips & Better Advanced Tooltips:
+# comparison tooltips toggle on demand via the bound key (default: Shift) and cap at 1 comparison
+# so tall enchanted / component-rich tooltips never clip off-screen.
+
+[client]
+	[client.visual_options]
+		# The maximum number of comparison tooltips to show onscreen at once.
+		max_comparisons = 1
+
+	[client.control_options]
+		# If the comparison tooltip should show by default (pressing bound key hides).
+		default_on = false
+		# If tool comparisons should compare only the same types of tools (can't compare a sword to an axe, for example).
+		strict = true
+		# If accessories should be compared. If false, only held items and armor will be compared.
+		compare_accessories = true

@@ -1,6 +1,6 @@
 # Handoff From Agent 5 (NeoForge 1.21.1 Visual Overhaul & Performance — `nf21/visuals-and-perf`)
 
-> **Target Platform:** Minecraft `1.21.1` · **NeoForge `>= 21.1.262`** *(hard floor required by `letmedespawn 1.26.11.1`; `atmospherics 2.6.5` requires `>= 21.1.233`; `roxy 0.4.2.1` requires `>= 21.1.224`)* · **Java 21 (Generational ZGC)**
+> **Target Platform:** Minecraft `1.21.1` · **NeoForge `21.1.268`** *(hard floor `>= 21.1.262` for Agent 5 mods; `21.1.268` pinned on `neoforge-1.21.1` @ `9e1fde3`)* · **Java 21 (Generational ZGC)**
 > **Prepared For:** **Agent 1 (`synota_core`)**, **Agent 4 (`nf21/mod-integration`)**, and **Main / Integrator (`neoforge-1.21.1`)**
 > **Boundary Compliance:** Strictly touched Agent 5 visual/audio/perf `.pw.toml` files, shaderpacks, resourcepacks, rendering/perf configs, and `docs/PERFORMANCE_GUIDE.md`. Did **not** touch `pack/pack.toml`, `pack/index.toml`, gameplay mods, `companion-mod/**`, `oracle-mod/**`, `kubejs/server_scripts/**`, `ftbquests/**`, or `puffish_skills/**`. Did **not** run `./scripts/sync.sh`.
 
@@ -94,4 +94,96 @@ Sodium `0.8.x` replaces Embeddium's `OptionGUIConstructionEvent` with a clean bu
    - **Epic Fight + Fresh Animations:** `FreshAnimations_v1.11.2_1.20.zip` contains **0 player model files** (vanilla mobs only) — safe alongside Epic Fight on 1.21.1; keep `immediatelyfast.json` `experimental_screen_batching=false` and `badoptimizations.txt` `enable_entity_flag_caching: false`.
    - **Malum / Lodestone + Iris + Voxy:** Test Lodestone translucent particles/totems under Iris `1.8.14` + Bliss Unstable during the first 1.21.1 boot test (if Lodestone particles clip behind Voxy depth, toggle `PARTICLE_RENDERING_FIX` or check Iris translucent sorting).
    - **Keybinds:** `key_key.atmospherics.open` (default `B`) and Iris (`F8`/`F9`/`F10`) should stay mapped in Agent 4's `pack/config/defaultoptions/keybindings.txt`; `Blur+`, `MoreCulling`, `LambDynamicLights`, `Roxy`, and `Voxy` introduce no conflicting gameplay hotkeys.
-   - **Main / Integrator Checklist:** Set `pack/pack.toml` to `minecraft = "1.21.1"` and `neoforge = "21.1.262"` (or latest `21.1.x >= 21.1.262`), update `scripts/validate_pack.py` to check `minecraft = "1.21.1"` + `neoforge =`, run `packwiz refresh` after merging all `nf21/*` branches, and run `audit_jars.py` + `export_prism.py --verify-urls`.
+   - **Main / Integrator Checklist:** Set `pack/pack.toml` to `minecraft = "1.21.1"` and `neoforge = "21.1.268"`, run `packwiz refresh` after merging all `nf21/*` branches, and run `audit_jars.py` + `export_prism.py --verify-urls`.
+
+---
+
+## 4. Wave 4 Update — World Audit Polish, Approved Visual/HUD/Perf Mods & 4-Mod Particle Deduplication
+
+### 4.1 World Audit Voxy/Fog Verification & Agent 4 Recommendations
+- **Pre-Gen Runbook & CorgiLib/OTYG Guardrail (`docs/PERFORMANCE_GUIDE.md` §3):**
+  - Updated with empirical 1.20.1→1.21.1 pre-gen radii for Tectonic `temperature_scale: 0.25` (**Overworld `5,000–6,000`**, **Nether `1,000–1,500`**, **End `1,500–2,000`**, **The Aether `1,000`**, **Eternal Starlight `1,000`**), a mandatory **`r = 500` pre-flight `.mca`/`.mcc` bloat check** for `CorgiLib 5.0.0.10 + OTYG 5.3.6` (`scheduled_random_ticks_v2` duplication), confirmation that 1.20.1 Chunky+DH startup crashes do not apply to 1.21.1, and the **Pelican UDP `24454`** firewall/allocation note for Simple Voice Chat.
+- **ATMOSPHERICS `biome_fog.json` Verification (`y640` / `vertical_scale: 1.5` / `overworld_region_size = 5`):**
+  - Audited all 7 dominant OTBWG/Terralith biomes in `pack/config/ambientfog/biome_fog.json` — all 7 have clean, non-claustrophobic fog distances (`endDistance` `245–360` blocks, well beyond `10`-chunk vanilla render distance) and clean sky/haze palettes:
+    - `biomeswevegone:coconino_meadow` (`start: 24`, `end: 355`, `#7FD5FF`)
+    - `biomeswevegone:allium_shrubland` (`start: 16`, `end: 340`, `#C2A6FF`)
+    - `biomeswevegone:aspen_boreal` (`start: 22`, `end: 345`, `#82C1FF`)
+    - `biomeswevegone:skyris_vale` (`start: 22`, `end: 360`, `#9CD6FF`)
+    - `terralith:forested_highlands` (`start: 24`, `end: 355`, `#7FD5FF`)
+    - `terralith:yellowstone` (`start: 5`, `end: 245`, geothermal mist `#9EDFD6`)
+    - `terralith:alpine_highlands` (`start: 18`, `end: 345`, `#7FBFFF`)
+  - `pack/config/voxy-config.json` (`sectionRenderDistance: 32.0` = 1,024-block radius, `useEnvironmentalFog: false`) and `pack/config/streamsreflowing-client.properties` (`partnerParticles=true`, `waterfallFoam=1`, `particlesOnVanillaWater=false`) already align cleanly with Tectonic `y640` + Particular cascades.
+- **Recommendations for Agent 4 (`nf21/mod-integration`):**
+  1. **Disable Visually Jarring OTBWG Outliers (`biomeswevegone:rainbow_beach`, `biomeswevegone:pumpkin_valley`):** **Strongly recommend setting weight `0` / disabling both** in OTBWG's biome config. Under TerraBlender `overworld_region_size = 5` and wide Voxy vistas, `rainbow_beach`'s neon multi-colored terracotta bands clash harshly with Tectonic `y640` coastal cliffs and Bliss atmospheric scattering, and `pumpkin_valley`'s saturated Halloween orange breaks visual cohesion across adjacent temperate regions.
+  2. **`pack/config/streamsreflowing.properties` → `terrainAccuracyLevel=MEDIUM`:** **Recommend bumping from `LOW` → `MEDIUM`** for Tectonic `y640` / `vertical_scale: 1.5` banks. On steep 1.5× slopes, `LOW` can produce blocky step-cuts along riverbanks; because `LXC 133` pre-generates Overworld `r = 5,000–6,000` ahead of time with `C2ME` + `fastChunkLoading=true` + `adaptiveGridRead=true`, the one-time region-planning overhead of `MEDIUM` is fully amortized during pre-gen with zero live-gameplay TPS cost and noticeably smoother stream banks in Voxy vistas.
+
+### 4.2 Wave 4 Approved Mods, Transitive Deps & Side Audit (All JAR-Verified)
+
+| Action | Slug | Verified 1.21.1 JAR Filename | CF Project / File ID | Side | Audit Notes |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| **ADD** | `overflowing-bars` | `OverflowingBars-v21.1.1-1.21.1-NeoForge.jar` | `852662` / `5770623` | `client` | Reuses installed `puzzles-lib 21.1.66` (`>= 21.1.15`); `IGNORE_ALL_VERSION`, zero server payloads. |
+| **ADD** | `equipment-compare` | `EquipmentCompare-1.21.1-neoforge-1.3.13.jar` | `502561` / `6375501` | `client` | Reuses `iceberg 1.3.2` (`>= 1.3.0`), optional `legendarytooltips` & `curios`. Shipped `config/equipmentcompare-client.toml` (`default_on = false`, `max_comparisons = 1`, `strict = true`) for clean Shift-toggle alongside Legendary Tooltips & Better Advanced Tooltips. |
+| **ADD** | `loot-beams-refork` | `Loot Beams Refork-neoforge-1.21.1-3.4.7.jar` | `1150640` / `8358509` | `client` | Reuses `fzzy-config 0.7.7+fix1`; **requires `nirvana_lib >= 2.1.6` (`CLIENT`)**. Ships built-in `IrisCompatModule` + `SubtleEffectItemRarityDisabler` mixin. |
+| **ADD (Dep)** | `nirvana-library` | `Nirvana Lib-neoforge-1.21.1-2.2.0.jar` | `1164411` / `7986004` | `client` | Mandatory client dep of `loot-beams-refork 3.4.7`; requires `fzzy_config >= 0.7.6` + `commonnetworking 1.0.18-1.21.1`. Zero payloads of its own. |
+| **ADD (Dep)** | `common-network` | `common-networking-neoforge-1.0.18-1.21.1.jar` | `806044` / `6056553` | `client` | Mandatory dep of `nirvana-library 2.2.0`. Audited `NeoForgeNetworkHandler`: calls `PayloadRegistrar.optional()` and only registers caller-provided channels. |
+| **ADD** | `mouse-tweaks` | `MouseTweaks-neoforge-mc1.21-2.26.1.jar` | `60089` / `5637846` | `client` | Zero deps, client-only mixins. |
+| **ADD** | `more-overlays-updated` | `moreoverlays-1.24.2-mc1.21.1-neoforge.jar` | `391382` / `6981252` | `client` | Client-only `MixinDebugRenderer`, zero server payloads. **See §4.5 for `F7`/`F9` keybind rebind request!** |
+| **ADD** | `naturalist-lag-fix` | `naturalistfix-1.0.1.jar` | `1741174` / `9282225` | `both` | Bytecode-verified against installed `naturalist-2.0.7-neoforge-1.21.1.jar`: reflects `LevelMixin.naturalist$mobParts` and `MobPart.getParent()` (exact match!) on `EntityLeaveLevelEvent` + `LevelTickEvent.Post` on **both** server & client levels; zero network payloads. |
+| **SIDE→CLIENT** | `subtle-effects` | `SubtleEffects-neoforge-1.21.1-1.15.3.jar` | `1023913` / `9671909` | `client` | Bytecode-audited `ModPayloads`: all 20 S2C payloads use `NetworkApi.registerLenientS2C` → `PayloadRegistrar.optional()`. Safe client-only! |
+| **SIDE→CLIENT** | `fzzy-config` | `fzzy_config-0.7.7+fix1+1.21+neoforge.jar` | `1005914` / `9326327` | `client` | Bytecode-audited `NetworkEvents` & `NetworkApiImpl`: both call `PayloadRegistrar.optional()`, and zero `side = "both"` mods depend on `fzzy_config`. |
+| **REMOVE** | `visuality-reforged` | *(removed `pack/mods/visuality-reforged.pw.toml`)* | — | — | Removed per Wave 4 decision; cleanly superseded by deduplicated `Particular` + `Subtle Effects`. |
+
+### 4.3 Loot Beams: Refork (`3.4.7`) — Native `#synota:tier_1..5` Support + Optional Agent 1 Hook
+- **NATIVE TAG COLOR OVERRIDES CONFIRMED IN BYTECODE (`ConfigColorOverride.class` + `LightConfig$CustomColorSetting.class`)!**
+  - Loot Beams Refork natively evaluates `ItemStack.getTags()` against `color_override_by_tag` (`ValidatedMap<ValidatedString, ValidatedColor>`), and `pack/config/lootbeams/light_config.toml` is already pre-tuned and shipped using Fzzy Config's exact `ValidatedMap` array-of-pairs + `{ r, g, b, a }` `ColorHolder` schema:
+    - `#synota:tier_1` → `#55FF55` (`{ r = 85, g = 255, b = 85, a = 255 }`)
+    - `#synota:tier_2` → `#55CCFF` (`{ r = 85, g = 204, b = 255, a = 255 }`)
+    - `#synota:tier_3` → `#FF6B2B` (`{ r = 255, g = 107, b = 43, a = 255 }`)
+    - `#synota:tier_4` → `#B855FF` (`{ r = 184, g = 85, b = 255, a = 255 }`)
+    - `#synota:tier_5` → `#FFD700` (`{ r = 255, g = 215, b = 0, a = 255 }`)
+  - `[lightEffectFilter]` sets `all_item = false`, `only_rare = true`, `only_equipment = true`, and `whitelist_by_tag = ["#synota:tier_1" .. "#synota:tier_5"]` (+ vanilla valuable items), disabling noisy beams on common blocks/junk while guaranteeing beams on all Synota progression-tiered items.
+  - Bliss-friendly beam sizing (`beam_radius = 0.45`, `beam_height = 1.35`, `beam_alpha = 0.7`, `require_on_ground = true`) + `pack/config/lootbeams/loot_information_config.toml` (`render_name_tag_on_look = true`, `render_tooltips_on_crouch = true`).
+- **Optional Client Hook for Agent 1 (`synota_core`) — Wave 4B Reference:**
+  - Because native `color_override_by_tag` already handles all static `#synota:tier_1..5` items without mutating NBT, Agent 1 does **not** need custom Java code for basic tier coloring.
+  - If Agent 1 ever wants dynamic tier-name labels (`"Tier 3"`, etc.) or runtime-computed items (e.g., via `LockedContentHandler.getDisplayTierForItem(ItemStack)`), Loot Beams Refork exposes a dedicated client event bus at **`me.clefal.lootbeams.LootBeamsConstants.EVENT_BUS`** (Nirvana relocated NeoForge bus):
+    - `me.clefal.lootbeams.events.RegisterLBRarityEvent.Pre.register(ILBRarityApplier)` — returns custom `LBRarity.of(Component name, LBColor.of(argb), int absoluteOrdinal)` per `ItemEntity` / `ItemStack`.
+    - `me.clefal.lootbeams.events.RegisterConfigConditionEvent.RegisterWhitelistEvent` — adds dynamic `Predicate<LBItemEntity>` whitelist conditions.
+    - `me.clefal.lootbeams.events.EntityRenderDispatcherHookEvent.RenderLootBeamEvent` — cancellable pre-render hook (also carries `isShaderOn` set by `IrisCompatModule`).
+
+### 4.4 4-Mod Particle Ownership & Deduplication Matrix (Strictly 1 Owner Per Effect)
+
+Subtle Effects Particle Culling remains **ON** (`enableParticleCulling = true`, `cullParticlesInUnloadedChunks = true` in `pack/config/subtle_effects/general.toml`), and every overlapping visual effect has **strictly one owner**:
+
+| Effect Category | Sole Owner | Exact Config Enforcement |
+| :--- | :--- | :--- |
+| **`caveDust`** | **Cave Dust Rethinking** (`3.4.0`) | `particular-common.toml`: `caveDust = false` |
+| **`poppingBubbles` / `chestBubbles` / `barrelBubbles`** | **Make Bubbles Pop** (`0.4.0-beta.2`) | `particular-common.toml`: `poppingBubbles = false`, `chestBubbles = false`, `barrelBubbles = false` · `subtle_effects/general.toml`: `poppingBubbles = false` · `subtle_effects/blocks.toml`: `openingChestsSpawnsBubbles = false`, `openingBarrelsSpawnsBubbles = false` |
+| **`fallingLeaves`** | **Particular Reforged** (`1.6.1`) | `particular-common.toml`: `fallingLeaves = true` · `subtle_effects/general.toml`: `leavesLandOnGround = false`, `leavesLandOnWater = false` |
+| **`coldBreath`** | **Particular Reforged** (`1.6.1`) | `particular-common.toml`: `coldBreath = true` · `subtle_effects/entities.toml`: `[humanoids.frostyBreath] displayType = "OFF"` |
+| **`waterSplash` / `lavaSplash` (`splashes`)** | **Particular Reforged** (`1.6.1`) | `particular-common.toml`: `waterSplash = true`, `lavaSplash = true` · `subtle_effects/entities.toml`: `[splashes] splashEffects = false` |
+| **`waterfalls` (`cascades` / `cascadeMist`)** | **Particular Reforged** (`1.6.1`) *(+ Streams `partnerParticles=true`)* | `particular-common.toml`: `cascades = true`, `cascadeMist = true` · `subtle_effects/environment.toml`: `[waterfalls] waterfallsEnabled = false` |
+| **`fireflies`** | **Particular Reforged** (`1.6.1`) | `particular-common.toml`: `fireflies = true` · `subtle_effects/environment.toml`: `[fireflies] firefliesEnabled = false` |
+| **`spores` & `pollen`** | **Particular Reforged** (`1.6.1`) | `particular-common.toml`: `spores = true`, `pollen = true` · `subtle_effects/environment.toml`: `[biomes] mushroomSporeDensity = 0.0`, `pollenDensity = 0.0` |
+| **`rainRipples` & `waterDripRipples`** | **Particular Reforged** (`1.6.1`) | `particular-common.toml`: `rainRipples = true`, `waterDripRipples = true` · `subtle_effects/blocks.toml`: `rainWaterRipples = false` · `subtle_effects/general.toml`: `dropLandInFluidRipples = false` |
+| **`emissiveLavaDrips`** | **Particular Reforged** (`1.6.1`) | `particular-common.toml`: `emissiveLavaDrips = true` · `subtle_effects/general.toml`: `glowingLavaDrops = false` |
+| **`footstepDust`** | **Particular Reforged** (`1.6.1`) | `particular-common.toml`: `footstepDust = true` · `subtle_effects/entities.toml`: `[dustClouds] playerRunning/mobRunning/playerFell/mobFell = false` |
+| **`embers` / heat-source `sparks`** | **Subtle Effects** (`1.15.3`) | `particular-common.toml`: `embers = false` · `subtle_effects/blocks.toml`: `[sparks] campfireSparks = true`, `furnaceSparks = true` *(unified with torch/candle/fire/lantern sparks)* |
+| **`cakeEatingParticles`** | **Subtle Effects** (`1.15.3`) | `particular-common.toml`: `cakeEatingParticles = false` · `subtle_effects/blocks.toml`: `cakeEatParticles = true`, `cakeEatSounds = true` |
+| **Ground item rarity highlights** | **Loot Beams: Refork** (`3.4.7`) | `subtle_effects/items.toml`: `[itemRarity] particlesDisplayType = "OFF"` *(+ Loot Beams' `SubtleEffectItemRarityDisabler` mixin)* |
+
+### 4.5 Keybind & Tooltip Notes (For Agent 4 `keybindings.txt`)
+- **`More Overlays Updated` (`moreoverlays-1.24.2`):**
+  - `key.moreoverlays.lightoverlay.desc` defaults to **`F7`**, which collides with **Corpse's `F7`** death-history screen! **Action for Agent 4:** Rebind `key_key.moreoverlays.lightoverlay.desc` off `F7` (e.g., to `key.keyboard.f12` or `key.keyboard.unknown`) in `pack/config/defaultoptions/keybindings.txt`.
+  - Also review `key_key.moreoverlays.chunkbounds.desc` (defaults to `F9`, which can clash with Iris/debug keys — recommend rebinding or setting `key.keyboard.unknown` since vanilla `F3+G` already shows chunk borders).
+- **`Equipment Compare` (`equipmentcompare-1.3.13`):**
+  - Registers `equipmentcompare.key.showTooltips` (inventory-context only, default `Left Shift`). Pre-configured with `default_on = false` & `max_comparisons = 1` in `pack/config/equipmentcompare-client.toml` so holding Shift compares cleanly without overflowing `Legendary Tooltips` + `Better Advanced Tooltips`.
+- **`Cave Dust Rethinking` (`cavedust 3.4.0`):** Registers `key.cavedust.toggle` and `key.cavedust.reload` (unbound by default; no conflict).
+
+### 4.6 Performance Config Hygiene & Post-Wave-4A Follow-Ups
+- **Cleaned Dropped 1.20.1 IDs:**
+  - Stripped all 10 `terramity:*` and 9 `skarrier_mobs:*` entries from `pack/config/entityculling.json` (`entityWhitelist` + `tickCullingWhitelist`) and `pack/config/servercore/config.yml` (`excluded-entity-types`), and stripped `terramity` from `pack/config/weatherglass.properties` (`deeperdarker` was already clean).
+- **Post-Wave-4A Checklist (Once Agent 4 Installs Wave 4A Gameplay Mods):**
+  - **`Not Enough Trials`:** Append verified boss/miniboss entity IDs to `entityWhitelist` & `tickCullingWhitelist` in `pack/config/entityculling.json` and `excluded-entity-types` in `pack/config/servercore/config.yml`.
+  - **`Powah!` / `Compact Machines` / `Functional Storage` / `FramedBlocks`:**
+    - Append verified large multiblock / rendered-content BlockEntity IDs (e.g., `powah:reactor`, `powah:energizing_orb`, `compactmachines:machine`, `functionalstorage:*` drawer controllers/drawers if culling flickers item labels, `framedblocks:framed_tile`) to `blockEntityWhitelist` in `pack/config/entityculling.json`.
+    - Append glass-bearing mod IDs (`powah`, `compactmachines`, `framedblocks` — and verify `functionalstorage` if glass blocks exist) to `glass_mods_auto` in `pack/config/weatherglass.properties` (keeping `glass_mods_off=` empty) to prevent first-join Weather Glass chat nags.
