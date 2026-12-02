@@ -303,3 +303,176 @@ global.synotaRestrictArmorSoftLoot('synota/t2_ars_elemental_armor', T2_STAGE, T2
   'ars_elemental:earth_leggings',
   'ars_elemental:earth_boots',
 ])
+
+// 13. WAVE 4 TIER 2 ADDITIONS: Simply Swords (Diamond + Runic), Scorched Guns T2,
+//     Powah! (Starter/Basic/Hardened), Reliquary Mid Charms, Ars Additions,
+//     Apothic Enchanting Mid Shelves & Not Enough Trials Secret Keys.
+var t2SimplySwords = global.synotaCollectModItemIds('simplyswords', function (path) {
+  if (path == 'runic_forge') return true
+  if (path.indexOf('/') !== -1) return false
+  if (path == 'runic_tablet') return false
+  return path.indexOf('diamond_') === 0 || path.indexOf('runic_') === 0
+})
+global.synotaRestrictItemsSoftLoot('synota/t2_simplyswords', T2_STAGE, T2_DESC, t2SimplySwords)
+
+var t2PowahItems = global.synotaCollectModItemIds('powah', function (path) {
+  if (path == 'energizing_orb' || path == 'wrench') return true
+  return (
+    path.endsWith('_starter') ||
+    path.endsWith('_basic') ||
+    path.endsWith('_hardened')
+  )
+})
+global.synotaRestrictItemsSoftLoot('synota/t2_powah_early', T2_STAGE, T2_DESC, t2PowahItems)
+
+global.synotaRestrictItemsSoftLoot('synota/t2_scguns_ballistics', T2_STAGE, T2_DESC, [
+  'scguns:powered_macerator',
+  'scguns:powered_mechanical_press',
+  'scguns:basic_turret',
+  // Iron Blueprint firearms (excluding ultra_knight_hawk -> T3)
+  'scguns:auvtomag',
+  'scguns:brawler',
+  'scguns:combat_shotgun',
+  'scguns:crusader',
+  'scguns:defender_pistol',
+  'scguns:greaser_smg',
+  'scguns:gyrojet_pistol',
+  'scguns:iron_javelin',
+  'scguns:iron_spear',
+  'scguns:m3_carabine',
+  'scguns:m3_marksman',
+  'scguns:mk43_rifle',
+  'scguns:pulsar',
+  'scguns:rocket_rifle',
+  'scguns:trenchur',
+  'scguns:triquetra',
+  'scguns:venturi',
+  // Wrecker Blueprint firearms (excluding whizzbanger -> T3)
+  'scguns:basker',
+  'scguns:homemaker',
+  'scguns:kalaskah',
+  'scguns:killer_23',
+  'scguns:mak_mkii',
+  'scguns:mokova',
+  'scguns:railworker',
+  'scguns:stigg',
+  'scguns:stiletto',
+  'scguns:tl_runner',
+  'scguns:turnpike',
+  // Treated Brass Blueprint firearms (excluding dozier_rl, hammer_gl, gauss_rifle -> T3)
+  'scguns:cogloader',
+  'scguns:cr4k_mining_laser',
+  'scguns:gale',
+  'scguns:gattaler',
+  'scguns:grandle',
+  'scguns:grandle_og',
+  'scguns:howler',
+  'scguns:howler_conversion',
+  'scguns:jackhammer',
+  'scguns:jr_wristbreaker',
+  'scguns:libertas',
+  'scguns:m22_waltz',
+  'scguns:niami',
+  'scguns:osgood_50',
+  'scguns:scratches',
+  'scguns:spitfire',
+  'scguns:thunderhead',
+  'scguns:waltz_conversion',
+  // Ocean Blueprint & Mid Energy Rifles
+  'scguns:bomb_lance',
+  'scguns:floundergat',
+  'scguns:hullbreaker',
+  'scguns:hyperbaria',
+  'scguns:marlin',
+  'scguns:sequoia',
+  'scguns:spirulida',
+  'scguns:teslock_rifle',
+])
+
+global.synotaRestrictArmorSoftLoot('synota/t2_scguns_armor', T2_STAGE, T2_DESC, [
+  'scguns:treated_brass_helmet',
+  'scguns:treated_brass_chestplate',
+  'scguns:treated_brass_leggings',
+  'scguns:treated_brass_boots',
+  'scguns:cog_knight_helmet',
+  'scguns:cog_knight_chestplate',
+  'scguns:cog_knight_leggings',
+  'scguns:cog_knight_boots',
+  'scguns:adrien_chestplate',
+  'scguns:adrien_leggings',
+  'scguns:adrien_boots',
+])
+
+global.synotaRestrictItemsSoftLoot('synota/t2_reliquary_mid', T2_STAGE, T2_DESC, [
+  'reliquary:fortune_coin',
+  'reliquary:lantern_of_paranoia',
+  'reliquary:emperor_chalice',
+  'reliquary:harvest_rod',
+  'reliquary:hero_medallion',
+  'reliquary:mob_charm',
+  'reliquary:mob_charm_belt',
+  'reliquary:mercy_cross',
+  'reliquary:sojourner_staff',
+  'reliquary:shears_of_winter',
+  'reliquary:salamander_eye',
+  'reliquary:ice_magus_rod',
+  'reliquary:glacial_staff',
+  'reliquary:pyromancer_staff',
+  'reliquary:serpent_staff',
+  'reliquary:magicbane',
+  'reliquary:handgun',
+  'reliquary:fertile_lily_pad',
+  'reliquary:interdiction_torch',
+  'reliquary:apothecary_cauldron',
+  'reliquary:apothecary_mortar',
+])
+
+global.synotaRestrictItemsSoftLoot('synota/t2_ars_additions_apothic_net', T2_STAGE, T2_DESC, [
+  // Ars Additions
+  'ars_additions:warp_index',
+  'ars_additions:stabilized_warp_index',
+  'ars_additions:warp_nexus',
+  'ars_additions:ender_source_jar',
+  'ars_additions:ritual_chunk_loading',
+  'ars_additions:ritual_locate_structure',
+  'ars_additions:advanced_dominion_wand',
+  'ars_additions:enchanting_wixie_cauldron',
+  'ars_additions:handy_haversack',
+  'ars_additions:xp_jar',
+  'ars_additions:wayfinder',
+  'ars_additions:bound_wayfinder',
+  'ars_additions:source_spawner',
+  'ars_additions:unstable_reliquary',
+  'ars_additions:fall_prevention_charm',
+  'ars_additions:fire_resistance_charm',
+  'ars_additions:night_vision_charm',
+  'ars_additions:water_breathing_charm',
+  'ars_additions:powdered_snow_walk_charm',
+  'ars_additions:ender_mask_charm',
+  'ars_additions:golden_charm',
+  'ars_additions:dispel_protection_charm',
+  'ars_additions:wither_protection_charm',
+  'ars_additions:sonic_boom_protection_charm',
+  'ars_additions:void_protection_charm',
+  'ars_additions:undying_charm',
+  // Apothic Enchanting Mid Shelves & Tomes
+  'apothic_enchanting:seashelf',
+  'apothic_enchanting:infused_seashelf',
+  'apothic_enchanting:crystal_seashelf',
+  'apothic_enchanting:heart_seashelf',
+  'apothic_enchanting:beeshelf',
+  'apothic_enchanting:sightshelf_t2',
+  'apothic_enchanting:treasure_shelf',
+  'apothic_enchanting:scrap_tome',
+  'apothic_enchanting:improved_scrap_tome',
+  'apothic_enchanting:extraction_tome',
+  // Functional Storage Tier 2 Upgrades
+  'functionalstorage:gold_upgrade',
+  'functionalstorage:diamond_upgrade',
+  'functionalstorage:ender_drawer',
+  // Not Enough Trials Secret Keys
+  'notenoughtrials:secret_key_single',
+  'notenoughtrials:secret_key_multiple',
+  'notenoughtrials:ominous_secret_key_single',
+  'notenoughtrials:ominous_secret_key_multiple',
+])

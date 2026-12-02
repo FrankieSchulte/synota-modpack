@@ -106,11 +106,11 @@
 			icon: "block_factorys_bosses:ice_gauntlet"
 			dependencies: ["2D64A9E15C83B7F0"]
 			description: [
-				"Bosses' Rise scatters handcrafted boss arenas across frozen peaks, deserts, oceans, and the Nether.",
+				"Bosses' Rise scatters handcrafted boss arenas across frozen peaks, deserts, oceans, and the Nether. On Tectonic's wide climate scale, arctic and desert regions can sit 2,500-5,000+ blocks from spawn, so bring a Nature's Compass and Explorer's Compass.",
 				"",
-				"1. Track a Yeti Hideout in icy peaks to battle Skor, The Yeti for the Skor Gauntlet and the Precise Roll WoM manual.",
+				"1. Track a Yeti Hideout in icy peaks and frozen tundra to battle Skor, The Yeti for the Skor Gauntlet and the Precise Roll WoM manual.",
 				"",
-				"2. Track a Sandworm Nest in desert dunes to defeat Sirok, The Sandworm for the Sirok Gauntlet and Shadow Step."
+				"2. Track a Sandworm Nest in desert dunes and badlands to defeat Sirok, The Sandworm for the Sirok Gauntlet and Shadow Step."
 			]
 			tasks: [
 				{
@@ -154,11 +154,11 @@
 			icon: "block_factorys_bosses:kraken_trident"
 			dependencies: ["4E91C2B68D04F7A5"]
 			description: [
-				"Once Tier 3 unlocks, take on two high-mobility Bosses' Rise spectacles.",
+				"Once Tier 3 unlocks, take on two high-mobility Bosses' Rise spectacles. Pair a Nature's Compass and Explorer's Compass to plot long-range continental voyages.",
 				"",
 				"1. Board haunted pirate armadas over deep oceans to challenge Nerakyss, The Kraken for the Kraken Trident and Aqua Maneuvre.",
 				"",
-				"2. Assault a volcanic Dragon fortress to bring down Ashlord, The Infernal Dragon for Dragon Bones armor, Dragon Guard Shield, and Demonic Ascension."
+				"2. Assault a volcanic Dragon Tower across jagged peaks to bring down Ashlord, The Infernal Dragon for Dragon Bones armor, Dragon Guard Shield, and Demonic Ascension."
 			]
 			tasks: [
 				{
@@ -209,7 +209,7 @@
 			icon: "block_factorys_bosses:knight_sword"
 			dependencies: ["6A27F5D19E48B3C0"]
 			description: [
-				"Helvar, The Underworld Knight is Bosses' Rise's pinnacle duel, guarding an ominous Nether Underworld Arena.",
+				"Helvar, The Underworld Knight is Bosses' Rise's pinnacle duel, guarding an ominous Underworld Arena across vanilla and Incendium Nether biomes (track with an Explorer's Compass).",
 				"",
 				"Watch for sweeping rift waves and melee gap-closers. Victory yields Helvar's Knight Armor, Helvar's Sword, 15 Gold, and the Vengeful Parry WoM manual."
 			]
@@ -469,6 +469,50 @@
 					id: "7E64C1B83D92A5F0"
 					type: "xp"
 					xp: 360
+				}
+			]
+		}
+		{
+			id: "6EC9219D27F09A20"
+			title: "Not Enough Trials: Vertical \\& Boss Chambers"
+			subtitle: "Tier 2 · Raid mountain Vertical Trials and scrape Chiseled Copper"
+			x: 0.0d
+			y: -2.4d
+			shape: "rsquare"
+			icon: "notenoughtrials:secret_key_single"
+			dependencies: ["3B1E48C92A70F5D1"]
+			description: [
+				"Not Enough Trials expands 1.21 Trial Chambers with 7-room layouts, dedicated Boss Chambers, secret mechanisms, and towering Vertical Trial Chambers carved beneath mountain ranges.",
+				"",
+				"1. Use an Axe to scrape any Chiseled Copper blocks you spot inside a chamber to trigger hidden redstone rooms, Luck Potions, and Secret Keys (Secret Key A and B unlock hidden Vaults).",
+				"",
+				"2. Clear a Boss Chamber for a guaranteed Trident on standard difficulty or a Heavy Core on Ominous difficulty, and watch Vault loot for custom enchantments (Daredevil, Equity, Storm Front). All Trial Vaults stay per-player while supply chests convert to Lootr."
+			]
+			tasks: [
+				{
+					id: "469234326F7A8D43"
+					type: "gamestage"
+					stage: "tier_2_sky_and_steel"
+					title: "Requires Tier 2: Sky \\& Steel"
+					icon: "synota:frontier_boss_trophy"
+				}
+				{
+					id: "6D0F618D31120DA7"
+					type: "item"
+					item: "minecraft:ominous_trial_key"
+				}
+			]
+			rewards: [
+				{
+					id: "37333A8159144213"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 35
+				}
+				{
+					id: "4F8A91E8A844A7BE"
+					type: "xp"
+					xp: 180
 				}
 			]
 		}

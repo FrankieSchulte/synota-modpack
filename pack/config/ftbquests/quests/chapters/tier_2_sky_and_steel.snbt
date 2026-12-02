@@ -1330,7 +1330,7 @@
 			description: [
 				"An optional Tier 2 Overworld boss bounty from Bosses' Rise.",
 				"",
-				"1. Search Tier 2 glacial and frozen peak biomes (or use an Explorer's Compass for Yeti Hideout) to find Skor's lair.",
+				"1. On Tectonic's wide climate scale, arctic tundra and glacial peaks can sit 2,500-5,000+ blocks from spawn — pair a Nature's Compass with an Explorer's Compass (Yeti Hideout) to reach Skor's lair.",
 				"",
 				"2. Watch for Skor's freezing ice-spike waves and slam-leaps. Defeating Skor rewards the Skor Gauntlet, which freezes targets, fires ice spikes, and blocks like a shield."
 			]
@@ -1371,7 +1371,7 @@
 			description: [
 				"An optional Tier 2 Overworld boss bounty from Bosses' Rise.",
 				"",
-				"1. Track down a Sandworm Nest across desert and canyon biomes (an Explorer's Compass helps pinpoint the structure).",
+				"1. Hot deserts and badlands can lie 2,500-5,000+ blocks away on Tectonic continents — use a Nature's Compass to reach arid biomes and an Explorer's Compass to pinpoint a Sandworm Nest.",
 				"",
 				"2. Stay mobile to avoid burrowing ambushes and poison bursts. Slaying Sirok drops the Sirok Gauntlet, allowing you to channel streams of poison on right-click."
 			]
@@ -1432,6 +1432,141 @@
 				}
 				{
 					id: "1D95A2F7C608E4B3"
+					type: "xp"
+					xp: 160
+				}
+			]
+		}
+		{
+			id: "70EFD2E2805C1F9D"
+			title: "Powah: Early Power \\& Energizing Orb"
+			subtitle: "Optional: Starter, Basic, and Hardened RF generation"
+			x: 2.2d
+			y: -5.4d
+			shape: "rsquare"
+			optional: true
+			icon: "powah:energizing_orb"
+			dependencies: ["10C1B81DAE466906"]
+			description: [
+				"Powah provides compact, clean RF generation and wireless charging across Starter, Basic, and Hardened tiers in Tier 2.",
+				"",
+				"1. Craft Dielectric Paste (or use the Oritech Carbon Fibre recipe in JEI), place an Energizing Orb surrounded by Starter or Basic Energizing Rods, and energize Iron and Gold into Energized Steel.",
+				"",
+				"2. Build Starter-to-Hardened Thermo Generators (over lava or blazing blocks), Solar Panels, Furnators, or Magmators. When you reach higher tiers, craft Uraninite directly from Mekanism Uranium in your Energizing Orb or starter blend."
+			]
+			tasks: [
+				{
+					id: "3233E1E6B0774EE9"
+					type: "item"
+					item: "powah:energizing_orb"
+				}
+				{
+					id: "3DB97EBF3B757E0D"
+					type: "item"
+					item: "powah:energizing_rod_starter"
+				}
+				{
+					id: "17C7151BC8432E56"
+					type: "item"
+					item: "powah:steel_energized"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "713C26A863652C02"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 35
+				}
+				{
+					id: "635A5C0E38C2F3A9"
+					type: "xp"
+					xp: 160
+				}
+			]
+		}
+		{
+			id: "12578E60C40FA927"
+			title: "Combat Showcase: Simply Swords \\& Scorched Guns"
+			subtitle: "Optional: Awaken Runic blades and forge Tier 2 firearms"
+			x: 10.2d
+			y: 1.8d
+			shape: "rsquare"
+			optional: true
+			icon: "simplyswords:runic_forge"
+			dependencies: ["6D5EEEAD40CB0917"]
+			description: [
+				"Expand your Tier 2 arsenal with Epic Fight-integrated Simply Swords melee archetypes and Scorched Guns ballistics.",
+				"",
+				"1. Simply Swords adds 15 melee archetypes (Claymores, Twinblades, Warglaives, Katanas, Chakrams, Scythes, and more). Craft Diamond weapons or build a Runic Forge to awaken looted weapons and socket gems.",
+				"",
+				"2. Scorched Guns unlocks Iron, Wrecker, Treated Brass, and Ocean Blueprint firearms at your Gun Bench (block destruction is disabled for co-op safety). Check Options -> Controls -> Key Binds for Scorched Guns Reload and Modify Attachments."
+			]
+			tasks: [
+				{
+					id: "2949A9ECDB5DAD6F"
+					type: "item"
+					item: "simplyswords:diamond_claymore"
+				}
+				{
+					id: "206D29BF63BD25EB"
+					type: "item"
+					item: "scguns:gun_bench"
+				}
+			]
+			rewards: [
+				{
+					id: "32F2FEA28C7BBA53"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 35
+				}
+				{
+					id: "21FAC2A1BBB2777E"
+					type: "xp"
+					xp: 160
+				}
+			]
+		}
+		{
+			id: "70F283C7C3163D53"
+			title: "Ars Additions: Warp Index \\& Charms"
+			subtitle: "Optional: Remote lectern access, Ender Source Jars, and rituals"
+			x: 8.8d
+			y: 5.4d
+			shape: "rsquare"
+			optional: true
+			icon: "ars_additions:warp_index"
+			dependencies: ["5E47C04956D60184"]
+			description: [
+				"Ars Additions supercharges your Ars Nouveau workshop with remote storage access, wireless Source, and protective charms.",
+				"",
+				"1. Bind a Warp Index (or Stabilized Warp Index for cross-dimensional reach) to your Ars Storage Lectern so you can access your magical storage from the field.",
+				"",
+				"2. Link Ender Source Jars to share Source across your base, explore Arcane Libraries and Nexus Towers for lost Codex Entries, and craft utility charms such as Fall Prevention or Fire Resistance."
+			]
+			tasks: [
+				{
+					id: "65F5C0DB318D012F"
+					type: "item"
+					item: "ars_additions:warp_index"
+				}
+				{
+					id: "224278934CEF0E97"
+					type: "item"
+					item: "ars_additions:ender_source_jar"
+				}
+			]
+			rewards: [
+				{
+					id: "522D9E921FB90693"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 35
+				}
+				{
+					id: "51E6C92D202C585B"
 					type: "xp"
 					xp: 160
 				}

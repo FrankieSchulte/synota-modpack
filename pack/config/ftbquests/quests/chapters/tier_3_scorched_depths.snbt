@@ -869,7 +869,7 @@
 				"",
 				"1. Alloy Obsidiansteel Ingots (Forbidden \\& Arcanus) or Crimson Steel (Silent Gear) to upgrade your weapons and armor before facing Cataclysm citadels.",
 				"",
-				"2. Craft (or purchase in Market: Materials \\& Trackers) an Eye of Monstrous to find the Soul Blacksmith, or an Eye of Flame to locate the Burning Arena."
+				"2. Craft (or purchase in Market: Materials \\& Trackers) an Eye of Monstrous to find the Soul Blacksmith, or an Eye of Flame to locate the Burning Arena across vanilla and Incendium Nether biomes (including Quartz Flats, Weeping Valley, and Withered Forest). Pairing Cataclysm Eyes with an Explorer's Compass makes long-range routing quick."
 			]
 			tasks: [
 				{
@@ -947,9 +947,9 @@
 			description: [
 				"Track and defeat either Tier 3 Cataclysm Nether Lord:",
 				"",
-				"• Netherite Monstrosity (Soul Blacksmith via Eye of Monstrous): Dodge wide during magma shockwaves and punish its recovery.",
+				"• Netherite Monstrosity (Soul Blacksmith across Nether and Incendium biomes via Eye of Monstrous or Explorer's Compass): Dodge wide during magma shockwaves and punish its recovery.",
 				"",
-				"• Ignis (Burning Arena via Eye of Flame — use Burning Ashes on the Altar of Fire): Parry or dodge flame sweeps and break through its shield phase.",
+				"• Ignis (Burning Arena across Nether and Incendium biomes via Eye of Flame or Explorer's Compass — use Burning Ashes on the Altar of Fire): Parry or dodge flame sweeps and break through its shield phase.",
 				"",
 				"Submitting the Soulbound Nether Lord Trophy here unlocks Tier 4: Void \\& Mastery (unsealing the Nullscape End Portal) for your FTB Team, plus 1 Grand Mastery Tome and 20 Gold."
 			]
@@ -1520,7 +1520,7 @@
 			description: [
 				"An optional Tier 3 boss bounty from Bosses' Rise.",
 				"",
-				"1. Sail across deep ocean biomes (or track Kraken Ship with an Explorer's Compass) to discover the haunted flagship.",
+				"1. Pair a Nature's Compass (deep oceans) with an Explorer's Compass (Kraken Ship) across wide Tectonic oceans to discover the haunted flagship.",
 				"",
 				"2. Clear the pirate crew and defeat Nerakyss, The Kraken while dodging its sweeping tentacles to earn Kraken Teeth and the Kraken Trident."
 			]
@@ -1561,7 +1561,7 @@
 			description: [
 				"An optional Tier 3 boss bounty from Bosses' Rise.",
 				"",
-				"1. Locate a towering Dragon Tower perched atop volcanic or jagged peaks (an Explorer's Compass helps find it).",
+				"1. Use a Nature's Compass to locate volcanic or jagged peaks (which can sit 2,500-5,000+ blocks out on Tectonic continents) and an Explorer's Compass to pinpoint a Dragon Tower.",
 				"",
 				"2. Bring fire resistance and ranged options to battle Ashlord, The Infernal Dragon above its fiery arena for dragon trophies and rare loot."
 			]
@@ -1673,6 +1673,258 @@
 					id: "0A92D4E61C78F3B5"
 					type: "xp"
 					xp: 190
+				}
+			]
+		}
+		{
+			id: "11E6637850DF88CB"
+			title: "Flux Networks: Wireless Energy Grid"
+			subtitle: "Optional: Lag-free cross-dimensional RF distribution"
+			x: 15.4d
+			y: -5.8d
+			shape: "rsquare"
+			optional: true
+			icon: "fluxnetworks:flux_plug"
+			dependencies: ["09BFBF21908F56A2"]
+			description: [
+				"Eliminate miles of power cabling across dimensions with Flux Networks.",
+				"",
+				"1. Crush Redstone against Obsidian beneath Bedrock (or check the Ender IO Pulsating Alloy Flux Core recipe in JEI) to craft Flux Cores, Flux Plugs, and Flux Points.",
+				"",
+				"2. Attach a Flux Plug to your generators, create a named network, and place Flux Points wherever machines need instant power — add a Flux Controller to wirelessly recharge armor and tools in your inventory."
+			]
+			tasks: [
+				{
+					id: "1E56ED5F5FED5899"
+					type: "item"
+					item: "fluxnetworks:flux_core"
+					count: 4L
+				}
+				{
+					id: "5E717BA139ECB37B"
+					type: "item"
+					item: "fluxnetworks:flux_plug"
+				}
+				{
+					id: "55EB0A14AEF27382"
+					type: "item"
+					item: "fluxnetworks:flux_point"
+				}
+			]
+			rewards: [
+				{
+					id: "27AC72E10DCCD7C6"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "41B0A2256775DAE6"
+					type: "xp"
+					xp: 220
+				}
+			]
+		}
+		{
+			id: "48E89627BFE8C876"
+			title: "Compact Machines: Pocket Factory Rooms"
+			subtitle: "Optional: Tuck bulky automation inside single-block dimensions"
+			x: 6.6d
+			y: -7.6d
+			shape: "rsquare"
+			optional: true
+			icon: "compactmachines:personal_shrinking_device"
+			dependencies: ["5D29A6E83C41B7F0"]
+			description: [
+				"Keep your Overworld homestead clean and FPS-friendly by building mob farms, ore lines, and power plants inside pocket rooms.",
+				"",
+				"1. Craft a Personal Shrinking Device (also craftable via the Oritech/Ender IO recipe in JEI) and Compact Machine Walls to assemble a Compact Machine room.",
+				"",
+				"2. Right-click a placed Compact Machine with your Personal Shrinking Device to step inside, and route power or items cleanly through tunnels or Flux Networks."
+			]
+			tasks: [
+				{
+					id: "1E72CBE8CC01CC1E"
+					type: "item"
+					item: "compactmachines:personal_shrinking_device"
+				}
+				{
+					id: "6C128D94F68F94D8"
+					type: "item"
+					item: "compactmachines:wall"
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "634BFC7A1F493466"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "4EB26F3BA3E17164"
+					type: "xp"
+					xp: 220
+				}
+			]
+		}
+		{
+			id: "77726E9D57E5D8B2"
+			title: "Scorched Guns: Diamond Steel \\& Turrets"
+			subtitle: "Optional: Heavy Tier 3 firearms, Piglin blueprints, and automated turrets"
+			x: 3.2d
+			y: -1.9d
+			shape: "rsquare"
+			optional: true
+			icon: "scguns:auto_turret"
+			dependencies: ["29A3491DA848A472"]
+			description: [
+				"Tier 3 unlocks Scorched Guns' Nether Sulfur and Vehement Coal veins alongside Diamond Steel, Piglin, and Deep Dark Blueprint weaponry.",
+				"",
+				"1. Refine Diamond Steel Ingots to forge Diamond Steel Armor and heavy Tier 3 rifles, plasma guns, and launchers.",
+				"",
+				"2. Defend your base perimeter with Auto, Shotgun, or Sniper Turrets paired with Hostile Targeting Modules."
+			]
+			tasks: [
+				{
+					id: "23546BF773CDBF84"
+					type: "item"
+					item: "scguns:diamond_steel_ingot"
+					count: 4L
+				}
+				{
+					id: "6C3AC29623D876E9"
+					type: "item"
+					item: "scguns:auto_turret"
+				}
+			]
+			rewards: [
+				{
+					id: "74C894E1E587B786"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "1F40AE7650D0CB70"
+					type: "xp"
+					xp: 220
+				}
+			]
+		}
+		{
+			id: "60044461883B595C"
+			title: "Ars Ocultas: Source-Powered Spirit Rituals"
+			subtitle: "Optional: Bridge Ars Nouveau Source with Occultism pentacles"
+			x: 8.8d
+			y: 5.8d
+			shape: "rsquare"
+			optional: true
+			icon: "ars_ocultas:altar"
+			dependencies: ["032B54BA152C28B2"]
+			description: [
+				"Ars Ocultas links your Ars Nouveau Source jars directly into Occultism ritual circles.",
+				"",
+				"Craft the Ars Ocultas Altar (check JEI for exact materials) to channel Source into Occultism rituals, automating spirit crafting cleanly alongside your pentacles."
+			]
+			tasks: [
+				{
+					id: "217F16834B7B5864"
+					type: "item"
+					item: "ars_ocultas:altar"
+				}
+			]
+			rewards: [
+				{
+					id: "39B897C24735DDC8"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "3E258ADEF43BFFA6"
+					type: "xp"
+					xp: 220
+				}
+			]
+		}
+		{
+			id: "1022792361BF7E29"
+			title: "Cataclysm: Spellbooks — Nether Grimoires"
+			subtitle: "Optional: Forge Ignis and Monstrosity caster gear"
+			x: 13.2d
+			y: 5.8d
+			shape: "rsquare"
+			optional: true
+			icon: "cataclysm_spellbooks:ignis_spell_book"
+			dependencies: ["33CFBBFA788E31D3"]
+			description: [
+				"Cataclysm: Spellbooks weaves Iron's Spells directly into Cataclysm's boss progression with boss-themed spellbooks, staves, and caster armor.",
+				"",
+				"After conquering Ignis or the Netherite Monstrosity, forge the Ignis Spellbook, Ignis Mage Robes, Monstrous Flamberge, or Bloom Stone caster gear in JEI."
+			]
+			tasks: [
+				{
+					id: "690CDDF3CC9F64B6"
+					type: "item"
+					item: "cataclysm_spellbooks:ignis_spell_book"
+				}
+			]
+			rewards: [
+				{
+					id: "18272C4A5BA366BD"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 4
+				}
+				{
+					id: "19516DC9BDA1ADD5"
+					type: "xp"
+					xp: 250
+				}
+			]
+		}
+		{
+			id: "71A5D05A0F94CF9A"
+			title: "Reliquary: Charms \\& Alkahestry"
+			subtitle: "Optional: Craft Alkahestry Tomes, Mob Charms, and utility relics"
+			x: 15.4d
+			y: 5.8d
+			shape: "rsquare"
+			optional: true
+			icon: "reliquary:alkahestry_tome"
+			dependencies: ["561517EF8574B844"]
+			description: [
+				"Reliquary Reincarnations turns rare mob drops into timeless magical utilities and transmutation relics.",
+				"",
+				"1. Craft everyday Tier 2-3 aids such as the Fortune Coin (item magnet), Lantern of Paranoia (auto-torch placement), Mob Charm Belt, and Harvest Rod.",
+				"",
+				"2. In Tier 3, unlock high-tier relics including the Tome of Alkahestry (resource transmutation charged by Redstone or Glowstone), Phoenix Down, Angelheart Vials, and the Ender Staff."
+			]
+			tasks: [
+				{
+					id: "544BB4C76275C5EF"
+					type: "item"
+					item: "reliquary:fortune_coin"
+				}
+				{
+					id: "3A61B4835042D65C"
+					type: "item"
+					item: "reliquary:alkahestry_tome"
+				}
+			]
+			rewards: [
+				{
+					id: "52B12896B3E65189"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 4
+				}
+				{
+					id: "7010093AEC539A0B"
+					type: "xp"
+					xp: 240
 				}
 			]
 		}

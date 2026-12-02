@@ -2,7 +2,7 @@
 
 - **Branch:** `nf21/quests-and-gating`
 - **Target Platform:** Minecraft `1.21.1` · NeoForge `21.1.268` · Java 21
-- **Status:** Complete & Verified (`python3 scripts/validate_pack.py` PASSED, `node --check` 11/11 clean, 230-JAR audit 0 errors & 0 warnings across 11 JS scripts + 19 FTB Quests `.snbt` files / 469 quests / 1,905 unique hex IDs).
+- **Status:** Complete & Verified (Wave 4B updated: `python3 scripts/validate_pack.py` PASSED, `node --check` 11/11 clean, 288-JAR audit **0 errors** across 11 JS scripts + 19 FTB Quests `.snbt` files / **508 quests** / **2,041 unique positive hex IDs**).
 
 ---
 
@@ -94,3 +94,49 @@ All coin prices and Tier brackets in the Frontier Guild Market were preserved 1:
 ### For Agent 5 (`art-audio-ux`)
 - Zero new `synota:` item IDs were created — all 23 existing item textures/models under `assets/synota/` remain 1:1 unchanged (`guild_charter`, `guild_initiation_seal`, `perk_reroll_token`, `skill_tome_minor`, `skill_tome_major`, `guild_catchup_t1..t4`, `tech_proof_t1..t4`, `magic_proof_t1..t4`, `frontier_boss_trophy`, `sun_spirit_trophy`, `nether_lord_trophy`, `void_guardian_trophy`, `apex_guild_trophy`, `convergence_catalyst`).
 - If any lang key tooltips mention `Tinkers` or `Botania`, align them with `Productive Metalworks` & `Nature's Aura`.
+
+---
+
+## 4. Wave 4B Addendum — World Audit Quest Guidance & Wave 4 Mod Integration
+
+- **Baseline:** `neoforge-1.21.1` @ `9e1fde3`, verified directly against all **288 NeoForge 1.21.1 JARs** (including all 56 Wave 4A additions on `nf21/mod-integration` @ `87efc8f`).
+- **Verification:** `python3 scripts/validate_pack.py` PASSED · `node --check` 11/11 clean · 288-JAR audit **0 errors** across 11 JS scripts + 19 `.snbt` files (**508 quests**, **2,041 globally unique positive 16-char uppercase hex IDs**, **0 overlaps**, **0 legacy NBT**, **0 unescaped `& `**, **141/141** Scorched Guns firearms covered).
+
+### 4.1 Part A — World Audit Quest & Exploration Guidance
+- **Continental Tectonic Travel (`2,500–5,000+` blocks):** Updated `side_boss_bestiary.snbt`, `side_starlight_and_bosses.snbt`, `tier_1_frontier.snbt`, `tier_2_sky_and_steel.snbt`, `tier_3_scorched_depths.snbt`, and `tier_4_void_mastery.snbt` so all 11 continental boss hunts (`Ancient Remnant / Cursed Pyramid`, `Maledictus / Frosted Prison`, `Scylla / Acropolis`, `Leviathan / Sunken City`, `Yeti`, `Sandworm`, `Infernal Dragon`, `Night Lich`, `Frostmaw`, `Umvuthi`, `Sculptor`) explicitly advise combining **Nature's Compass**, **Explorer's Compass**, and **Cataclysm Eyes**.
+- **Expanded Biome Hints Applied:**
+  - **Cataclysm Acropolis (Scylla):** Warm Oceans, Lukewarm Oceans, and **Lush Stacks**.
+  - **Hexerei Dark Coven & Witch Huts:** Swamps, **Willow Swamps**, and **Weeping Witch Forests**.
+  - **Cataclysm Soul Blacksmith / Burning Arena & Bosses' Rise Underworld Arena:** Vanilla & **Incendium** Nether biomes (`Quartz Flats`, `Weeping Valley`, `Withered Forest`).
+  - **Ruined Citadel & Obsidilith:** **Nullscape** outer End biomes.
+- **Sparser Wild Waystones (`chunksBetweenWildWaystones = 32` / 512 blocks):** Updated `side_homestead_and_utilities.snbt` and `tier_1_frontier.snbt` Waystones quests to emphasize village Waystones, crafting, and Frontier Market permits.
+- **Disabled / Pruned References Removed:** Removed the `"Lush Mineshafts"` mention from `tier_1_frontier.snbt` (`Caverns & Chasms: Deep Silver & Spinel`); verified **0 references** to `caverns_and_chasms:mineshaft_lush`, `nyfsspiders`, or any dropped 1.20.1 mod across all JS scripts and `.snbt` chapters. Also fixed a Tier 4 Guardian manual label mismatch in `tier_4_void_mastery.snbt` (`Leviathan` → *True Berserk*, `Scylla` → *Charybdis*, matching `04c_bosses_tier4_5.js`).
+
+### 4.2 Part B — Wave 4 AStages Gating, Starter Book Sweeps & Boss Audit
+- **First-Join Starter Book Sweep (`01_welcome_and_stages.js`):** Added `'powah:book'` and `'irons_jewelry:jewelcrafting_guide'` to `SYNOTA_STARTER_SWEEP_IDS` (`patchouli:guide_book` already sweeps `apothic_attributes:apoth_chronicle` and `productivemetalworks:guide` / `sgearmetalworks` Patchouli books on first join only).
+- **Tier 1 (`02_astages_gating.js`):**
+  - Disguised Ores: `scguns:{,deepslate_}anthralite_ore`, `scguns:{,deepslate_}sulfur_ore`.
+  - Soft-Loot Stations & Gear: `sgearmetalworks:*_cast`, `simplyswords:{iron,gold}_*` (all 15 archetypes + `sword_on_a_stick`), `scguns:{gun_bench,macerator,mechanical_press}` + 32 Tier 1 Antique/Copper/Scrap firearms + Scrap/Anthralite/Mask/Redcoat armor, `irons_jewelry:{jewelcrafting_station,ring,necklace}`, `functionalstorage` base drawers/controllers/tools/copper & utility upgrades, `torchmaster:{megatorch,dreadlamp,feral_flare_lantern}`, `apothic_enchanting:{apothic_enchanting_table,basic_bookshelf,stoneshelf,geode_shelf,melonshelf,filtering_shelf,sightshelf}`.
+- **Tier 2 (`02b_gating_tier2.js`):**
+  - `simplyswords:{diamond,runic}_*` + `simplyswords:runic_forge`, `scguns:{powered_macerator,powered_mechanical_press,basic_turret}` + 55 Iron/Wrecker/Treated Brass/Ocean firearms + Treated Brass/Cog Knight/Adrien armor, `powah:{energizing_orb,wrench}` + all `powah:*_{starter,basic,hardened}`, `reliquary` mid charms & utility gear (21 items), `ars_additions` (Warp Index/Nexus, Ender Source Jar, rituals, charms), `apothic_enchanting` Seashelf/Beeshelf/Treasure/Tomes, `functionalstorage:{gold_upgrade,diamond_upgrade,ender_drawer}`, and `notenoughtrials:{,ominous_}secret_key_{single,multiple}`.
+- **Tier 3 (`02c_gating_tier3.js`):**
+  - Disguised Ores: `scguns:nether_sulfur_ore`, `scguns:vehement_coal_ore`.
+  - `simplyswords:netherite_*` + `netherfused_gem`/`runefused_gem` + 36 rare uniques, `scguns` Diamond Steel Armor + 42 Diamond Steel/Piglin/Deep Dark/heavy artillery firearms + `auto/shotgun/sniper_turret`, `cataclysm_spellbooks` Nether/Mid gear (`ignis_spell_book`, `monstrous_flamberge`, `the_combuster`, `bloom_stone/coral/amber_staff`, `hellfire_forge`, Ignis/Bloom Stone/Monstrous armor), `ars_ocultas:altar`, `fluxnetworks` core/plug/point/controller/storages, `compactmachines:{personal_shrinking_device,new_machine,wall,enlarging_module,shrinking_module}`, `powah:*_{blazing,niotic}` + Blazing/Niotic crystals, `apothic_enchanting` Hellshelf/Deepshelf/Sculkshelf/Library, `reliquary` high-tier charms & Alkahestry (18 items), `functionalstorage:netherite_upgrade`.
+- **Tier 4 (`02d_gating_tier4_5.js`):**
+  - `simplyswords` 22 Apex Awakened Uniques (`awakened_lichblade`, `mjolnir`, `caelestis`, `stars_edge`, `sunfire`, `harbinger`, `the_devourer`, `watcher_claymore`, etc.), `scguns` ExoSuit Armor/Cores/Blueprint + 16 End & Scorched Blueprint superweapons, `cataclysm_spellbooks` Guardian endgame spellbooks/staves/armors (`abyss_spell_book`, `codex_of_malice_spell_book`, `desert_spell_book`, `disc_driver`, `murasama_blade`, `void_staff`, Abyssal Warlock/Cursium Mage/Pharaoh/Engineer/Excelsius sets), `powah:*_{spirited,nitro}` + Spirited/Nitro crystals + `binding_card_dim`, `apothic_enchanting:{endshelf,infused_endshelf,pearl_endshelf,draconic_endshelf,ender_library}`.
+- **Not Enough Trials v6.4 Boss Audit (`04*.js`):** Verified directly against `NotEnoughTrials-1.21-v6.4-Neoforge.jar` that the mod contains **0 `.class` files and 0 custom entity types** — it is a pure datapack mod whose Boss Chambers spawn enhanced vanilla Trial Spawner encounters (awarding a Trident on standard or Heavy Core on Ominous) alongside secret vaults and `notenoughtrials:vertical_trial_chambers`. Accordingly, no redundant boss entries were added to `04b_bosses_tier2_3.js` (preserving zero coin overlap with Agent 3's `06_loot_balance.js` Trial Chamber/Vault/Breeze/Bogged hooks).
+
+### 4.3 Part B — Wave 4 FTB Quests, Compendiums & Guild Handbook (+39 Total Quests)
+- **Tier 1 (`tier_1_frontier.snbt`, +5):** *Reliquified Artifacts: Leveling Curios*, *Silent Gear Metalworks: Foundry Casts*, *Functional Storage & Torchmaster*, *Iron's Gems 'n Jewelry: Socketed Rings*, *Apothic Enchanting: Shelves & Stats*.
+- **Tier 2 (`tier_2_sky_and_steel.snbt`, +3 & `side_starlight_and_bosses.snbt`, +1):** *Powah: Early Power & Energizing Orb*, *Combat Showcase: Simply Swords & Scorched Guns*, *Ars Additions: Warp Index & Charms*, and *Not Enough Trials: Vertical & Boss Chambers* (in `side_starlight_and_bosses.snbt`).
+- **Tier 3 (`tier_3_scorched_depths.snbt`, +6):** *Flux Networks: Wireless Energy Grid*, *Compact Machines: Pocket Factory Rooms*, *Scorched Guns: Diamond Steel & Turrets*, *Ars Ocultas: Source-Powered Spirit Rituals*, *Cataclysm: Spellbooks — Nether Grimoires*, *Reliquary: Charms & Alkahestry*.
+- **Tier 4 (`tier_4_void_mastery.snbt`, +4):** *Powah: Nitro Power & Dimensional Cells*, *Scorched Guns: ExoSuits & Endgame Artillery*, *Apothic Enchanting: Library of Alexandria*, *Cataclysm: Spellbooks — Guardian Mastery*.
+- **Compendiums (+18 standalone cards, `default_hide_dependency_lines: true`, 0 dependencies):**
+  - `side_armors_compendium.snbt`: **67** standalone cards (+8 Wave 4 highlights for `Scorched Guns`, `Iron's Gems 'n Jewelry`, and `Cataclysm: Spellbooks`).
+  - `side_weapons_compendium.snbt`: **74** standalone cards (+10 Wave 4 highlights for `Simply Swords`, `Scorched Guns`, and `Cataclysm: Spellbooks`).
+- **Guild Handbook (`guild_handbook.snbt`, +2):** *Co-op Comms: Ping Wheel & Voice Chat* and *Travel, Trading & Corpse Curios* (Horseman, Trading Post, and Corpse Curios protection — zero hardcoded keybinds).
+
+### 4.4 Tag Sync Checklist for Agent 1 (`synota_core` Wave 4B)
+- **`#synota:tier_1_ores`:** Add `scguns:anthralite_ore`, `scguns:deepslate_anthralite_ore`, `scguns:sulfur_ore`, `scguns:deepslate_sulfur_ore`.
+- **`#synota:tier_3_ores`:** Add `scguns:nether_sulfur_ore`, `scguns:vehement_coal_ore`.
+- **`#synota:tier_{1..4}_locked`:** Add representative held-item badges for `sgearmetalworks`, `simplyswords`, `scguns`, `irons_jewelry`, `functionalstorage`, `torchmaster`, `apothic_enchanting`, `powah`, `reliquary`, `ars_additions`, `ars_ocultas`, `notenoughtrials`, `cataclysm_spellbooks`, `fluxnetworks`, and `compactmachines` matching §4.2 above.

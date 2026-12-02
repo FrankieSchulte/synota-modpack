@@ -152,6 +152,130 @@ global.synotaRestrictArmorSoftLoot('synota/t4_cataclysm_armor', T4_STAGE, T4_DES
   'cataclysm:cursium_boots',
 ])
 
+// Wave 4 Tier 4 Additions: Simply Swords Apex Uniques, Scorched Guns ExoSuits & Endgame Artillery,
+// Cataclysm: Spellbooks Guardian Abyssal/Technomancy Gear, Powah! (Spirited/Nitro) & Apothic Ender/Alexandria.
+global.synotaRestrictItemsSoftLoot('synota/t4_simplyswords_apex', T4_STAGE, T4_DESC, [
+  'simplyswords:awakened_lichblade',
+  'simplyswords:waking_lichblade',
+  'simplyswords:sunfire',
+  'simplyswords:harbinger',
+  'simplyswords:righteous_relic',
+  'simplyswords:tainted_relic',
+  'simplyswords:the_devourer',
+  'simplyswords:caelestis',
+  'simplyswords:stars_edge',
+  'simplyswords:mjolnir',
+  'simplyswords:watcher_claymore',
+  'simplyswords:watching_warglaive',
+  'simplyswords:ionbound_stormscale',
+  'simplyswords:gloampiercer',
+  'simplyswords:soulstalker',
+  'simplyswords:dreadwhisper',
+  'simplyswords:wraithmaw',
+  'simplyswords:enigma',
+  'simplyswords:dreadtide',
+  'simplyswords:magiblade',
+  'simplyswords:magiscythe',
+  'simplyswords:magispear',
+])
+
+global.synotaRestrictItemsSoftLoot('synota/t4_scguns_endgame', T4_STAGE, T4_DESC, [
+  'scguns:exo_suit_core',
+  'scguns:advanced_exo_suit_core',
+  'scguns:exo_suit_blueprint',
+  // End Blueprint firearms
+  'scguns:carapice',
+  'scguns:dark_matter',
+  'scguns:lone_wonder',
+  'scguns:raygun',
+  'scguns:shellurker',
+  'scguns:weevil',
+  // Scorched Blueprint top-tier artillery
+  'scguns:astella',
+  'scguns:earths_corpse',
+  'scguns:flayed_god',
+  'scguns:locust',
+  'scguns:nervepinch',
+  'scguns:newborn_cyst',
+  'scguns:prima_materia',
+  'scguns:rat_king_and_queen',
+  'scguns:sterilizer',
+  'scguns:terra_incognita',
+])
+
+global.synotaRestrictArmorSoftLoot('synota/t4_scguns_exosuit', T4_STAGE, T4_DESC, [
+  'scguns:exo_suit_helmet',
+  'scguns:exo_suit_chestplate',
+  'scguns:exo_suit_leggings',
+  'scguns:exo_suit_boots',
+])
+
+global.synotaRestrictItemsSoftLoot('synota/t4_cataclysm_spellbooks_gear', T4_STAGE, T4_DESC, [
+  'cataclysm_spellbooks:abyss_spell_book',
+  'cataclysm_spellbooks:codex_of_malice_spell_book',
+  'cataclysm_spellbooks:desert_spell_book',
+  'cataclysm_spellbooks:disc_driver',
+  'cataclysm_spellbooks:murasama_blade',
+  'cataclysm_spellbooks:void_staff',
+  'cataclysm_spellbooks:spellstealer',
+  'cataclysm_spellbooks:spirit_sunderer',
+  'cataclysm_spellbooks:the_berserker',
+  'cataclysm_spellbooks:the_nightstalker',
+  'cataclysm_spellbooks:gauntlet_of_power',
+  'cataclysm_spellbooks:gauntlet_of_gattling',
+  'cataclysm_spellbooks:engineers_power_glove',
+  'cataclysm_spellbooks:soul_brazier',
+  'cataclysm_spellbooks:burst_sheath',
+  'cataclysm_spellbooks:leviathans_blessing',
+  'cataclysm_spellbooks:necklace_of_the_past',
+  'cataclysm_spellbooks:necklace_of_thoth',
+  'cataclysm_spellbooks:abyssal_upgrade_orb',
+  'cataclysm_spellbooks:technomancy_upgrade_orb',
+])
+
+global.synotaRestrictArmorSoftLoot('synota/t4_cataclysm_spellbooks_armor', T4_STAGE, T4_DESC, [
+  'cataclysm_spellbooks:abyssal_warlock_helmet',
+  'cataclysm_spellbooks:abyssal_warlock_mask',
+  'cataclysm_spellbooks:abyssal_warlock_chestplate',
+  'cataclysm_spellbooks:abyssal_warlock_leggings',
+  'cataclysm_spellbooks:abyssal_warlock_boots',
+  'cataclysm_spellbooks:cursium_mage_circlet',
+  'cataclysm_spellbooks:cursium_mage_chestplate',
+  'cataclysm_spellbooks:cursium_mage_elytra',
+  'cataclysm_spellbooks:cursium_mage_skirt',
+  'cataclysm_spellbooks:cursium_mage_boots',
+  'cataclysm_spellbooks:pharaoh_helmet',
+  'cataclysm_spellbooks:pharaoh_chestplate',
+  'cataclysm_spellbooks:pharaoh_leggings',
+  'cataclysm_spellbooks:pharaoh_greaves',
+  'cataclysm_spellbooks:engineer_hood',
+  'cataclysm_spellbooks:engineer_suit',
+  'cataclysm_spellbooks:engineer_leggings',
+  'cataclysm_spellbooks:engineer_boots',
+  'cataclysm_spellbooks:excelsius_power_visors',
+  'cataclysm_spellbooks:excelsius_power_chestplate',
+  'cataclysm_spellbooks:excelsius_resist_visors',
+  'cataclysm_spellbooks:excelsius_resist_chestplate',
+  'cataclysm_spellbooks:excelsius_speed_visors',
+  'cataclysm_spellbooks:excelsius_speed_chestplate',
+  'cataclysm_spellbooks:excelsius_leggings',
+  'cataclysm_spellbooks:excelsius_greaves',
+])
+
+var t4PowahItems = global.synotaCollectModItemIds('powah', function (path) {
+  if (path == 'crystal_spirited' || path == 'crystal_nitro' || path == 'binding_card_dim') return true
+  return path.endsWith('_spirited') || path.endsWith('_nitro')
+})
+global.synotaRestrictItemsSoftLoot('synota/t4_powah_endgame', T4_STAGE, T4_DESC, t4PowahItems)
+
+global.synotaRestrictItemsSoftLoot('synota/t4_apothic_endgame', T4_STAGE, T4_DESC, [
+  'apothic_enchanting:endshelf',
+  'apothic_enchanting:infused_endshelf',
+  'apothic_enchanting:pearl_endshelf',
+  'apothic_enchanting:draconic_endshelf',
+  'apothic_enchanting:ender_library',
+])
+
 // =========================================================================
 // 3. MEKANISM 10.7 CORE MACHINES, GENERATORS, MEKASUIT & TOOLS (TIER 4)
 // =========================================================================
