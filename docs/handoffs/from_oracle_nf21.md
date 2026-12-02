@@ -2,7 +2,7 @@
 
 > **In-Game Companion:** **Verity** — 100% original 50cm (~0.55 block) floating bright-yellow 3D sphere companion (`synota_oracle:verity`) + pocketable `synota_oracle:verity_orb` item.
 > **Artifact / Version:** `synota_oracle` **`2.0.0`** → `pack/mods/synota_oracle-2.0.0.jar`
-> **Target Platform:** Minecraft **`1.21.1`** · NeoForge **`21.1.215`** (`versionRange = [21.1,)`) · Java **21** · ModDevGradle **`2.0.149`** (`net.neoforged.moddev`) · Gradle **`8.11.1`**
+> **Target Platform:** Minecraft **`1.21.1`** · NeoForge **`21.1.268`** (`versionRange = [21.1,)`) · Java **21** · ModDevGradle **`2.0.149`** (`net.neoforged.moddev`) · Gradle **`8.11.1`**
 > **Build Command:** `./scripts/build_oracle_mod.sh` (auto-detects JDK 21 on macOS; compiles with **0 errors and 0 warnings** under `-Xlint:deprecation -Xlint:unchecked`).
 > **Keybinds (for Agent 4):** **0 keybinds** registered — no `pack/config/defaultoptions/keybindings.txt` edits required.
 > **Rendering & Shader Safety:** **Zero mixins**, standard `EntityRenderer` using `RenderType.entityCutoutNoCull` + `LightTexture.FULL_BRIGHT` (100% **Sodium + Iris + Voxy + Bliss Shaders** safe).
@@ -12,7 +12,7 @@
 ## 1. NeoForge 1.21.1 & Java 21 Migration Summary
 
 ### Build System & Metadata
-- Migrated `oracle-mod/build.gradle` from ForgeGradle 6 + Java 17 to **NeoForge ModDevGradle (`net.neoforged.moddev` `2.0.149`)** targeting MC `1.21.1`, NeoForge `21.1.215`, and Java 21; removed `reobfJar` and `fg.deobf(...)`.
+- Migrated `oracle-mod/build.gradle` from ForgeGradle 6 + Java 17 to **NeoForge ModDevGradle (`net.neoforged.moddev` `2.0.149`)** targeting MC `1.21.1`, NeoForge `21.1.268`, and Java 21; removed `reobfJar` and `fg.deobf(...)`.
 - Replaced `META-INF/mods.toml` with `META-INF/neoforge.mods.toml` (`type="required"` dependencies for `neoforge` and `minecraft`) and bumped `pack.mcmeta` `pack_format` to **`34`**.
 - Updated `scripts/build_oracle_mod.sh` to auto-detect **JDK 21** on macOS (`/usr/libexec/java_home -v 21`, Homebrew `openjdk@21`, `JavaVirtualMachines/*21*`, `~/.gradle/jdks/*21*`, CurseForge `java-runtime-delta`, PrismLauncher Java 21), with a Gradle foojay bootstrap fallback if JDK 21 hasn't been cached yet.
 
@@ -118,3 +118,42 @@ SYNOTA_ORACLE_SIDECAR_URL=http://<LXC-133-IP>:8787
 # Only if SIDECAR_AUTH_TOKEN is set in LXC 133 oracle-service/.env:
 SYNOTA_ORACLE_API_KEY=<same-as-SIDECAR_AUTH_TOKEN>
 ```
+
+---
+
+## 6. Wave 4 Update — World Audit Knowledge, RAG Indexing Hygiene & Live Diagnostics
+
+### 6.1 World Audit Worldgen & Boss-Location Rules (`OracleSystemPrompt.java` & `oracle-service/app/llm.py`)
+Both the local fallback prompt (`OracleSystemPrompt.java`) and RAG sidecar prompt (`oracle-service/app/llm.py`) are synchronized 1:1 with the finalized 1.21.1 World Audit rules:
+- **Continental Climate Scale (`temperature_scale: 0.25`):** Verity warns players exploring within `1,500–2,500` blocks of spawn that they may still be inside a single temperate/cool continental band and should **not** assume deserts, badlands, jungles, or snowy tundra are missing — advising **Nature's Compass**, **Explorer's Compass**, wild **Waystones** (`512`-block spacing), and **Cataclysm Boss Eyes** for multi-thousand-block expeditions.
+- **Verified 1.21.1 Boss & Structure Biomes:**
+  - **Cataclysm Acropolis (Scylla):** Warm Oceans, Lukewarm Oceans, Deep Lukewarm Oceans, and OTBWG Lush Stacks.
+  - **Cataclysm Sunken City (Leviathan) & Bosses' Rise Kraken Ship:** Deep Oceans (preserved by Tectonic `ocean_offset: -0.55`).
+  - **Cataclysm** (Cursed Pyramid, Burning Arena, Soul Blacksmith, Ruined Citadel, Frosted Prison), **Bosses' Rise** (`Yeti Hideout`, `Sandworm Nest`, `Underworld Arena`, `Dragon Tower`), **BOMD** (`Night Lich`, `Obsidilith`), **Mowzie's Mobs** (`Frostmaw`, `Umvuthi`, `Sculptor`), and **Hexerei** (`Dark Coven`, `Witch Hut` in Swamps / Willow Swamps / Weeping Witch Forests): confirmed biome-tagged for Terralith, OTBWG, Incendium, and Nullscape.
+
+### 6.2 RAG Indexing Hygiene (`oracle-service/app/indexer.py`)
+- Added explicit `EXCLUDED_DOC_NAMES` + `is_excluded_doc(path)` guard enforced in both `build_knowledge_chunks(...)` and `_index_markdown_file(...)`:
+  - **`docs/handoffs/world_audit_1201_to_1211.md`** (and any `*world_audit*` document) is **strictly excluded** from player-facing RAG chunks so raw 1.20.1 audit tables and dropped 1.20.1 mod identifiers can never pollute Verity's answers.
+  - Legacy 1.20.1 handoffs (`from_mod_integration.md`, `from_quests_gating.md`, `from_skills_economy.md`, `from_synota_core.md`, `from_visuals_perf.md`, `from_oracle.md`, `from_mario64.md`) are also excluded; `CURATED_DOC_GLOBS` now indexes all clean 1.21.1 `from_*_nf21.md` handoffs (`from_mod_integration_nf21.md`, `from_synota_core_nf21.md`, `from_quests_gating_nf21.md`, `from_skills_economy_nf21.md`, `from_visuals_perf_nf21.md`, `from_oracle_nf21.md`).
+
+### 6.3 Finalized Wave 4 Mod Roster Awareness
+- **Combat & Magic:** `Simply Swords` (Epic Fight movesets), `Scorched Guns Neoforged` (co-op safe, `Left Arrow` reload, `F9` attachments), `Cataclysm: Spellbooks`, `Ars Nouveau` + `Ars Elemental` + `Ars Additions` + `Ars Ocultas`, `Apothic Enchanting` (standalone Eterna/Quanta/Arcana bookshelf ladder & Enchantment Library — explicitly clarifying full Apotheosis affix loot & bosses are **NOT** installed), `Iron's Spells 'n Spellbooks` + `Iron's Gems 'n Jewelry`, `Reliquified Artifacts`, `Reliquary Reincarnations`, `Silent Gear` + `Silent Gear Metalworks`, `Not Enough Trials`, `Nature's Aura`, `EvilCraft`, `Enigmatic Legacy+`, `Occultism`, `Malum`, `Forbidden & Arcanus`, `Hexerei`, `The Aether` + `Deep Aether` + `Aether's Delight` + `Aether: Treasure Reforging`, `Eternal Starlight`, `Cataclysm`, `Bosses' Rise`, `BOMD`, `Mowzie's Mobs`, and `Orbital Railgun: Renewed`.
+- **Tech & Co-op QoL:** `Productive Metalworks`, `Powah!` (Synota-balanced up to `64,000 FE/t` Nitro Reactor; `powah:uraninite` crafted via Energizing Orb from Mekanism Uranium), `Functional Storage` (Drawers + RS2 External Storage), `Flux Networks`, `Compact Machines`, `Oritech`, `Modern Industrialization`, `Just Dire Things`, `Refined Storage 2` (+ Quartz Arsenal, ExtraStorage, Cable Tiers, RSInfinityBooster), `Ender IO`, `Industrial Foregoing`, `Pipez`, `LaserIO`, `Hostile Neural Networks`, `Productive Bees`, `Mekanism`, `Torchmaster`, `Trading Post`, `Visual Workbench`, `Easy Magic`, `Ping Wheel` (`Right Arrow`), `Horseman`, `Simple Voice Chat` (PTT `Caps Lock`), `Corpse x Curios API Compat`, `Waystones`, `Lootr`, `Farmer's Delight` + `Spice of Life: Onion`, and `Loot Beams: Refork`.
+- **Explicitly Excluded (Never Recommended):** `Create` / `Flywheel` / `Create: Sky`, `AE2`, full `Apotheosis` affix loot, `Nyf's Spiders`, `Visuality`, `Citadel`, `ThreadTweak`, Christmas mods, `Serene Seasons`, `Deeper & Darker`, `Retro64 / Mario 64` (deferred), `Tinkers' Construct`, `Thermal Series`, `Botania`, `Blood Magic`, `Terramity`, `Skarrier Mobs`, `Aether Redux`, and `From the Fog`.
+
+### 6.4 Live Diagnostics Coverage Upgrade (`DiagnosticEngine.java`, `CuriosInspector.java`, `WorldContextCollector.java`)
+All checks are zero-token, deterministic, zero-mixin, and powered by MC 1.21.1 Data Components + NeoForge `BlockCapability` APIs:
+1. **`Productive Metalworks` (`productivemetalworks:*`) + `Silent Gear` / `Silent Gear Metalworks` (`silentgear:*`, `sgearmetalworks:*`):** Checks Foundry Controller formation (`attached`/`in_structure`), Fuel Tank presence + fluid level, Foundry Drain + Casting Table/Basin tap adjacency, `sgearmetalworks:*_cast` casting hints, and broken/critically low Silent Gear durability reminders.
+2. **`Powah!` (`powah:*`):** Reactor 3×4×3 (`36`-block) assembly check, liquid coolant & Uraninite fuel checks (noting Synota's Energizing Orb recipe), Energizing Orb ↔ Energizing Rod 4-block range & FE checks, Thermo Generator heat-block + Water coolant checks, Magmator fluid check, Solar Panel sky-visibility check, Furnator fuel check, and Ender Cell / Ender Gate channel/capacity status.
+3. **`Flux Networks` (`fluxnetworks:*`):** Flags unbound blocks (`networkID <= 0`), checks Flux Plug/Point adjacency against live NeoForge `IEnergyStorage` neighbors, surfaces Flux Controller wireless-charging tips, and reports Flux Storage FE.
+4. **`Functional Storage` (`functionalstorage:*`):** Reads live `IItemHandler` slot counts vs `getSlotLimit(i)` and `IFluidHandler` tank fill %, reports Locked state & Void Upgrade status, warns at `>= 95%` fill without a Void Upgrade, and surfaces Storage Controller linked drawer counts + RS2 External Storage integration tips.
+5. **`Compact Machines` (`compactmachines:*`):** Reports machine cube room code, checks whether the player carries a `compactmachines:personal_shrinking_device`, surfaces Tunnel routing guidance, and detects when the player stands inside `compactmachines:compact_world` with FTB Chunks force-load & exit reminders.
+6. **`Apothic Enchanting` (`minecraft:enchanting_table`, `apothic_enchanting:*`):** Scans the 5×2×5 bookshelf ring for vanilla and categorized Apothic shelves (`seashelf`, `hellshelf`, `deepshelf`, `sculkshelf`, `endshelf`, `draconic_endshelf`), flags obstructing blocks (torches/carpets/snow) in the inner 3×2×3 air gap that cancel bookshelf power, supports `library`/`ender_library`, and explains Eterna/Quanta/Arcana without Apotheosis affix loot.
+7. **`Scorched Guns Neoforged` (`scguns:*`):** Reads 1.21.1 Data Components on held firearms to warn on `0` loaded ammo (reminding `Left Arrow` reload / `F9` attachments), flags empty `scguns:*turret*` ammo slots, and recognizes Gun Bench / Macerator / Press workstations.
+8. **`Reliquified Artifacts` / `Relics` / `Reliquary` (`artifacts:*`, `relics:*`, `reliquified_artifacts:*`, `reliquary:*`) & `Enigmatic Legacy+` (`enigmaticlegacyplus:cursed_ring`):** `CuriosInspector` captures compact 1.21.1 Data Component summaries for equipped Artifacts/Relics/Reliquary/Iron's Jewelry Curios; `DiagnosticEngine` checks both `enigmaticlegacyplus:cursed_ring` and `enigmaticlegacy:cursed_ring`, surfaces Reliquified Artifacts/Relics leveling/research notes, and flags toggled-OFF Reliquary items (`enabled=false`) or empty Alkahestry Tomes (`charge=0`).
+9. **Rendering & Shader Safety Preserved:** `VerityEntity` / `VeritySphereRenderer` remains 100% zero-mixin and Sodium + Iris + Voxy + Bliss safe.
+
+### 6.5 Verification & Proxmox `LXC 133` Reindex Reminder
+- **Java Build:** `./scripts/build_oracle_mod.sh` against NeoForge **`21.1.268`** / JDK **`21.0.13.1`** → `BUILD SUCCESSFUL` (**0 errors, 0 warnings** under `-Xlint:deprecation -Xlint:unchecked`) → `pack/mods/synota_oracle-2.0.0.jar`.
+- **Sidecar Tests:** `pytest oracle-service/tests/test_oracle_service.py -v` → **26/26 passed** (including live Synota 2.0 RAG checks, synthetic + live `world_audit_1201_to_1211.md` exclusion tests, and full Wave 4 prompt assertions).
+- **Proxmox `LXC 133:8787` Action Required After Wave 4 Merge:** Pull `neoforge-1.21.1` on `LXC 133`, rebuild the container (`docker compose up -d --build`) to pick up the updated `llm.py` prompt and `indexer.py` `world_audit_1201_to_1211.md` exclusion, and verify via `POST http://127.0.0.1:8787/v1/reindex` + `GET http://127.0.0.1:8787/health`.

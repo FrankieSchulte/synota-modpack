@@ -104,6 +104,7 @@ public final class WorldContextCollector {
             "mowziesmobs:ferrous_wroughtnaut",
             "mowziesmobs:frostmaw",
             "mowziesmobs:umvuthi",
+            "mowziesmobs:sculptor",
             "bosses_of_mass_destruction:void_blossom",
             "bosses_of_mass_destruction:lich",
             "bosses_of_mass_destruction:gauntlet",
@@ -111,6 +112,12 @@ public final class WorldContextCollector {
             "aether:sun_spirit",
             "aether:slider",
             "aether:valkyrie_queen",
+            "deep_aether:eots_controller",
+            "deep_aether:eots_segment",
+            "eternal_starlight:the_gatekeeper",
+            "eternal_starlight:starlight_golem",
+            "eternal_starlight:lunar_monstrosity",
+            "eternal_starlight:solar_creeper",
             "cataclysm:netherite_monstrosity",
             "cataclysm:ignis",
             "cataclysm:ender_guardian",
@@ -119,28 +126,9 @@ public final class WorldContextCollector {
             "cataclysm:ancient_remnant",
             "cataclysm:maledictus",
             "cataclysm:scylla",
-            "botania:doppleganger",
-            "terramity:gob",
-            "terramity:super_sniffer",
-            "terramity:ultra_sniffer",
-            "terramity:trial_guardian",
-            "terramity:virtue",
-            "terramity:enchanter_merlin",
-            "terramity:sorceress_circe",
-            "terramity:gundalf",
-            "terramity:duskrok",
-            "terramity:hellrok",
-            "skarrier_mobs:endorah_body",
-            "skarrier_mobs:endorah_head_main",
-            "skarrier_mobs:endorah_head_main_flying",
-            "skarrier_mobs:grave_construct",
-            "skarrier_mobs:grave_construct_phase_melee",
-            "skarrier_mobs:grave_construct_phase_ranged",
-            "skarrier_mobs:slither_matriarch",
-            "skarrier_mobs:colossadon",
-            "skarrier_mobs:tunnel_gore",
-            "deep_aether:eots_controller",
-            "deep_aether:eots_segment",
+            "irons_spellbooks:dead_king",
+            "irons_spellbooks:fire_boss",
+            "born_in_chaos_v1:lord_pumpkinhead",
             "mario64_dimension:king_bob_omb",
             "mario64_dimension:chain_chomp"
     );
@@ -374,6 +362,8 @@ public final class WorldContextCollector {
                         stages,
                         mainhandStack,
                         offhandStack,
+                        mainhand,
+                        offhand,
                         curios,
                         activeEffects,
                         hotbarAndKeyItems,
@@ -472,7 +462,11 @@ public final class WorldContextCollector {
                     || id.contains("trophy")
                     || id.contains("spell_book")
                     || id.contains("wallet")
-                    || id.contains("bloodorb")) {
+                    || id.equals("compactmachines:personal_shrinking_device")
+                    || id.equals("functionalstorage:linking_tool")
+                    || id.equals("functionalstorage:configuration_tool")
+                    || id.equals("fluxnetworks:flux_configurator")
+                    || id.equals("reliquary:alkahestry_tome")) {
                 out.add("inv:" + id + (st.getCount() > 1 ? " x" + st.getCount() : ""));
                 if (out.size() >= 16) {
                     break;
@@ -703,7 +697,10 @@ public final class WorldContextCollector {
             return true;
         }
         String lower = entityId.toLowerCase(Locale.ROOT);
-        if (lower.contains("boss") || lower.contains("guardian") || lower.contains("monstrosity")) {
+        if (lower.startsWith("block_factorys_bosses:")
+                || lower.contains("boss")
+                || lower.contains("guardian")
+                || lower.contains("monstrosity")) {
             return true;
         }
         return entity.getMaxHealth() >= 100.0f && !entity.canChangeDimensions(entity.level(), entity.level());
@@ -801,6 +798,26 @@ public final class WorldContextCollector {
                 || id.contains("sps_")
                 || id.contains("supercharged_coil")
                 || id.contains("fusion_reactor")
+                || id.contains("reactor")
+                || id.contains("energizing")
+                || id.contains("thermo_generator")
+                || id.contains("magmator")
+                || id.contains("furnator")
+                || id.contains("solar_panel")
+                || id.contains("ender_cell")
+                || id.contains("ender_gate")
+                || id.contains("flux_")
+                || id.contains("drawer")
+                || id.contains("compact")
+                || id.contains("shelf")
+                || id.contains("enchanting_table")
+                || id.contains("library")
+                || id.contains("foundry")
+                || id.contains("casting_")
+                || id.contains("gun_bench")
+                || id.contains("macerator")
+                || id.contains("turret")
+                || id.contains("jewelcrafting")
                 || id.contains("rune")
                 || id.contains("cauldron")
                 || id.contains("soulforge")
@@ -846,21 +863,19 @@ public final class WorldContextCollector {
         }
         if (rawId.startsWith("aether:")
                 || rawId.startsWith("deep_aether:")
-                || rawId.startsWith("aether_redux:")) {
+                || rawId.startsWith("aethersdelight:")) {
             return "aether:holystone";
         }
-        if (rawId.contains("deepslate") || rawId.contains("black_matter_ore") || rawId.equals("terramity:gaianite_cluster_ore") || rawId.equals("malum:cthonic_gold_ore")) {
+        if (rawId.contains("deepslate") || rawId.equals("malum:cthonic_gold_ore")) {
             return "minecraft:deepslate";
         }
-        if (rawId.contains("end_") || rawId.equals("terramity:cosmic_ore") || rawId.equals("terramity:profaned_ore")) {
+        if (rawId.contains("end_") || rawId.contains("endstone") || rawId.equals("silentgear:azure_silver_ore")) {
             return "minecraft:end_stone";
         }
         if (rawId.equals("minecraft:ancient_debris")
-                || rawId.equals("tconstruct:cobalt_ore")
                 || rawId.equals("occultism:iesnium_ore")
                 || rawId.equals("malum:blazing_quartz_ore")
-                || rawId.equals("terramity:igneo_ruby_ore")
-                || rawId.equals("terramity:daemonium_ore")
+                || rawId.equals("silentgear:crimson_iron_ore")
                 || rawId.contains("nether")) {
             return "minecraft:netherrack";
         }

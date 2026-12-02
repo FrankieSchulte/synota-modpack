@@ -25,7 +25,7 @@ from app.config import (  # noqa: E402
     is_key_mismatched_for_provider,
     load_settings,
 )
-from app.indexer import build_knowledge_chunks  # noqa: E402
+from app.indexer import build_knowledge_chunks, is_excluded_doc  # noqa: E402
 from app.llm import build_rag_system_prompt, is_mushroom_kingdom_context, parse_verity_reply  # noqa: E402
 from app.retriever import HybridRagRetriever  # noqa: E402
 from app.tts import (  # noqa: E402
@@ -84,39 +84,41 @@ class TestPackIndexerAndRetriever(unittest.TestCase):
         self.assertTrue(hits)
         combined = "\n".join(h.chunk.text for h in hits[:4])
         self.assertIn("magic_proof_t2", combined)
-        self.assertIn("terrasteel_ingot", combined)
+        self.assertIn("naturesaura:infused_iron", combined)
+        self.assertIn("naturesaura:sky_ingot", combined)
 
-    def test_retrieves_shipping_bin_invar_payout(self) -> None:
-        hits = self.retriever.search("How much does thermal:invar_ingot sell for in the shipping bin?")
+    def test_retrieves_shipping_bin_oritech_biosteel_payout(self) -> None:
+        hits = self.retriever.search("How much does oritech:biosteel_ingot sell for in the shipping bin?")
         self.assertTrue(hits)
         combined = "\n".join(h.chunk.text for h in hits[:4])
-        self.assertIn("thermal:invar_ingot", combined)
+        self.assertIn("oritech:biosteel_ingot", combined)
         self.assertIn("Silver Coin", combined)
 
     def test_retrieves_tier4_and_tier5_shipping_bin_payouts(self) -> None:
-        hits_t4 = self.retriever.search("How much does botania:gaia_ingot sell for in the shipping bin?")
+        hits_t4 = self.retriever.search("How much does mekanism:pellet_polonium sell for in the shipping bin?")
         self.assertTrue(hits_t4)
         combined_t4 = "\n".join(h.chunk.text for h in hits_t4[:4])
-        self.assertIn("botania:gaia_ingot", combined_t4)
+        self.assertIn("mekanism:pellet_polonium", combined_t4)
         self.assertIn("Gold Coin", combined_t4)
 
-        hits_t5 = self.retriever.search("How much does terramity:black_matter sell for in the shipping bin?")
+        hits_t5 = self.retriever.search("How much does mekanism:pellet_antimatter sell for in the shipping bin?")
         self.assertTrue(hits_t5)
         combined_t5 = "\n".join(h.chunk.text for h in hits_t5[:4])
-        self.assertIn("terramity:black_matter", combined_t5)
+        self.assertIn("mekanism:pellet_antimatter", combined_t5)
+        self.assertIn("Gold Coin", combined_t5)
 
-    def test_retrieves_mekanism_cardboard_and_miner_blacklists(self) -> None:
+    def test_retrieves_mekanism_steel_casing_and_oritech_bridges(self) -> None:
         hits = self.retriever.search(
-            "Why can't I use a Mekanism Cardboard Box or Digital Miner on spawners or black matter?",
+            "How do I craft mekanism:steel_casing and mekanism:alloy_atomic in Synota 2.0?",
             world_context={
-                "target_block": {"id": "mekanism:digital_miner", "name": "Digital Miner"},
-                "diagnostics": [{"category": "mekanism_digital_miner", "message": "mekanism:miner_blacklist"}],
+                "target_block": {"id": "mekanism:metallurgic_infuser", "name": "Metallurgic Infuser"},
             },
         )
         self.assertTrue(hits)
         combined = "\n".join(h.chunk.text for h in hits[:5])
-        self.assertIn("cardboard_blacklist", combined)
-        self.assertIn("miner_blacklist", combined)
+        self.assertIn("mekanism:steel_casing", combined)
+        self.assertIn("enderio:dark_steel_ingot", combined)
+        self.assertIn("oritech:prometheum_ingot", combined)
 
     def test_retrieves_tier5_convergence_catalyst_quest_and_recipe(self) -> None:
         hits = self.retriever.search("How do I craft synota:convergence_catalyst in Tier 5?")
@@ -181,39 +183,160 @@ class TestPackIndexerAndRetriever(unittest.TestCase):
             "Expected split market_combat_manuals.snbt to be indexed",
         )
 
-    def test_retrieves_blood_magic_ars_elemental_alt_magic_proof_t4(self) -> None:
-        hits = self.retriever.search("How do I craft synota:magic_proof_t4 using Blood Magic and Ars Elemental?")
+    def test_retrieves_synota_2_0_magic_proof_t4_with_evilcraft_and_natures_aura(self) -> None:
+        hits = self.retriever.search("How do I craft synota:magic_proof_t4 using EvilCraft, Nature's Aura, and Ars Elemental?")
         self.assertTrue(hits)
         combined = "\n".join(h.chunk.text for h in hits[:5])
-        self.assertIn("bloodmagic:etherealslate", combined)
+        self.assertIn("evilcraft:bowl_of_promises_tier3", combined)
         self.assertIn("ars_elemental:mark_of_mastery", combined)
-        self.assertIn("bloodmagic:ingot_hellforged", combined)
+        self.assertIn("naturesaura:depth_ingot", combined)
 
-    def test_retrieves_wave4b_blood_altar_and_hexerei_blacklist(self) -> None:
-        hits = self.retriever.search(
-            "Can I move a bloodmagic:altar or hexerei:mixing_cauldron with a Teleposer or Cardboard Box?",
-            world_context={
-                "target_block": {"id": "bloodmagic:altar", "name": "Blood Altar"},
-            },
-        )
+    def test_retrieves_nf21_handoff_flagships_and_enigmatic_legacy_plus(self) -> None:
+        hits = self.retriever.search("What is the 1.21.1 modId for Enigmatic Legacy+ Cursed Ring and Eternal Starlight bosses?")
         self.assertTrue(hits)
         combined = "\n".join(h.chunk.text for h in hits[:5])
-        self.assertIn("telepose_blacklist", combined)
-        self.assertIn("bloodmagic:altar", combined)
-        self.assertIn("hexerei:mixing_cauldron", combined)
+        self.assertIn("enigmaticlegacyplus", combined)
+        self.assertIn("eternal_starlight", combined)
 
-    def test_retrieves_balanced_explorers_compass_and_wave4b_expansion_docs(self) -> None:
-        hits_compass = self.retriever.search("How do I craft explorerscompass:explorerscompass?")
-        self.assertTrue(hits_compass)
-        combined_compass = "\n".join(h.chunk.text for h in hits_compass[:4])
-        self.assertIn("explorerscompass:explorerscompass", combined_compass)
-        self.assertIn("amethyst_shard", combined_compass)
+    def test_world_audit_1201_to_1211_and_legacy_handoffs_excluded_from_rag(self) -> None:
+        # 1. Exclusion predicate strictly rejects raw 1.20.1->1.21.1 audit docs and legacy 1.20.1 handoffs
+        self.assertTrue(is_excluded_doc(Path("docs/handoffs/world_audit_1201_to_1211.md")))
+        self.assertTrue(is_excluded_doc(Path("docs/handoffs/WORLD_AUDIT_draft.md")))
+        self.assertTrue(is_excluded_doc(Path("docs/handoffs/from_mod_integration.md")))
+        self.assertTrue(is_excluded_doc(Path("docs/handoffs/from_oracle.md")))
+        self.assertFalse(is_excluded_doc(Path("docs/handoffs/from_mod_integration_nf21.md")))
+        self.assertFalse(is_excluded_doc(Path("docs/handoffs/from_oracle_nf21.md")))
 
-        hits_otherside = self.retriever.search("What is in Deeper and Darker The Otherside dimension and Deep Aether?")
-        self.assertTrue(hits_otherside)
-        combined_otherside = "\n".join(h.chunk.text for h in hits_otherside[:5])
-        self.assertIn("deeperdarker:otherside", combined_otherside)
-        self.assertIn("deep_aether", combined_otherside)
+        # 2. Live repo index must contain ZERO chunks from world_audit or legacy 1.20.1 handoffs
+        for chunk in self.report.chunks:
+            src_lower = chunk.source.lower()
+            self.assertNotIn("world_audit", src_lower)
+            self.assertNotIn("from_mod_integration.md", src_lower)
+            self.assertNotIn("from_quests_gating.md", src_lower)
+            self.assertNotIn("from_skills_economy.md", src_lower)
+            self.assertNotIn("from_synota_core.md", src_lower)
+            self.assertNotIn("from_oracle.md", src_lower)
+
+        # 3. Synthetic temp repo containing world_audit_1201_to_1211.md with dropped-mod tables produces 0 chunks from it
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            handoffs = root / "docs" / "handoffs"
+            handoffs.mkdir(parents=True, exist_ok=True)
+            (handoffs / "world_audit_1201_to_1211.md").write_text(
+                "# World Audit 1.20.1 to 1.21.1\n\n"
+                "Dropped 1.20.1 mods: terramity, skarrier_mobs, fromthefog, deeperdarker, "
+                "aether_redux, tconstruct, thermal, botania, bloodmagic.\n" * 4,
+                encoding="utf-8",
+            )
+            (handoffs / "from_mod_integration.md").write_text(
+                "# Legacy 1.20.1 Handoff\n\nContains thermal, botania, and terramity tables.\n" * 4,
+                encoding="utf-8",
+            )
+            (handoffs / "from_mod_integration_nf21.md").write_text(
+                "# Synota 2.0 NeoForge 1.21.1 Integration\n\n"
+                "Cataclysm Acropolis generates in Warm Oceans, Lukewarm Oceans, and OTBWG Lush Stacks.\n",
+                encoding="utf-8",
+            )
+            synth_report = build_knowledge_chunks(root)
+            self.assertEqual(synth_report.counts_by_category.get("docs", 0), 1)
+            combined = "\n".join(c.text for c in synth_report.chunks)
+            self.assertIn("Cataclysm Acropolis", combined)
+            for dropped in (
+                "terramity",
+                "skarrier_mobs",
+                "fromthefog",
+                "deeperdarker",
+                "aether_redux",
+                "tconstruct",
+                "thermal",
+                "botania",
+                "bloodmagic",
+            ):
+                self.assertNotIn(dropped, combined)
+
+    def test_wave4_world_audit_climate_boss_biomes_and_active_mod_roster_in_prompt(self) -> None:
+        clean_env = {
+            k: v
+            for k, v in os.environ.items()
+            if k not in {"UPSTREAM_MODEL", "SYNOTA_ORACLE_MODEL"}
+        }
+        with mock.patch.dict(os.environ, clean_env, clear=True):
+            settings = load_settings()
+        prompt = build_rag_system_prompt(settings, [])
+
+        # Part A — World Audit climate scale & verified 1.21.1 boss biomes
+        for term in (
+            "temperature_scale: 0.25",
+            "1,500-2,500",
+            "Nature's Compass",
+            "Explorer's Compass",
+            "512-block",
+            "Cataclysm Boss Eyes",
+            "Cataclysm Acropolis (Scylla)",
+            "Warm Oceans",
+            "Lukewarm Oceans",
+            "Deep Lukewarm Oceans",
+            "OTBWG Lush Stacks",
+            "Sunken City (Leviathan)",
+            "Kraken Ship",
+            "ocean_offset -0.55",
+            "Cursed Pyramid",
+            "Burning Arena",
+            "Soul Blacksmith",
+            "Ruined Citadel",
+            "Frosted Prison",
+            "Yeti Hideout",
+            "Sandworm Nest",
+            "Underworld Arena",
+            "Dragon Tower",
+            "Night Lich",
+            "Obsidilith",
+            "Frostmaw",
+            "Umvuthi",
+            "Sculptor",
+            "Dark Coven",
+            "Willow Swamps",
+            "Weeping Witch Forests",
+        ):
+            self.assertIn(term, prompt, f"Missing World Audit knowledge term in prompt: {term}")
+
+        # Part B — Wave 4 active Combat, Magic, Tech & Co-op QoL roster + exclusions
+        for mod_term in (
+            "Simply Swords",
+            "Scorched Guns Neoforged",
+            "Cataclysm: Spellbooks",
+            "Ars Additions",
+            "Ars Ocultas",
+            "Apothic Enchanting",
+            "NO Apotheosis affix loot",
+            "Iron's Gems 'n Jewelry",
+            "Reliquified Artifacts",
+            "Reliquary Reincarnations",
+            "Silent Gear Metalworks",
+            "Not Enough Trials",
+            "Powah!",
+            "Functional Storage",
+            "Flux Networks",
+            "Compact Machines",
+            "Torchmaster",
+            "Trading Post",
+            "Visual Workbench",
+            "Easy Magic",
+            "Ping Wheel",
+            "Horseman",
+            "Simple Voice Chat",
+            "Corpse x Curios API Compat",
+            "Nature's Aura",
+            "EvilCraft",
+            "Enigmatic Legacy+",
+            "Nyf's Spiders",
+            "Visuality",
+            "Citadel",
+            "ThreadTweak",
+            "Create: Sky",
+            "Christmas mods",
+        ):
+            self.assertIn(mod_term, prompt, f"Missing Wave 4 roster/exclusion term in prompt: {mod_term}")
 
     def test_default_model_is_gemini_35_flash_lite_and_prompt_includes_synota_2_0(self) -> None:
         clean_env = {

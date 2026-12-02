@@ -1,5 +1,7 @@
 package com.synota.oracle.context;
 
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import com.synota.oracle.context.WorldContextSnapshot.DiagnosticFinding;
 import com.synota.oracle.context.WorldContextSnapshot.Severity;
 import net.minecraft.core.BlockPos;
@@ -35,12 +37,13 @@ import java.util.Set;
 
 /**
  * Lightweight deterministic pre-checks run server-side before invoking the AI backend.
- * Flags concrete issues across Tinkers' Construct, Synota stage locks, Botania (Terra Plate,
- * Runic Altar, Alfheim Portal), Occultism (Pentacle/Chalk/Bowls), Malum (Spirit Altar/Pedestals),
- * Forbidden & Arcanus (Hephaestus Forge), Refined Storage (Controller FE/Disk Drive/Cables),
- * Ender IO (Capacitor/Soul), Mekanism (Infuser/Reactor/Turbine/SPS/Miner/Cardboard Box),
- * Blood Magic (Blood Altar tier/runes/LP), Hexerei (Mixing Cauldron heat/fluid),
- * Ars Nouveau, and generic FE/fluid machines.
+ * Flags concrete issues across Synota 2.0 (NeoForge 1.21.1) stage locks, Productive Metalworks
+ * (Foundry/Fuel/Drain/Casting), Silent Gear & Silent Gear Metalworks, Powah! (Reactor, Energizing Orb,
+ * Thermo/Magmator/Solar/Furnator/Ender Cell), Flux Networks, Functional Storage (Drawers/Void/Controller),
+ * Compact Machines, Apothic Enchanting (Eterna/Quanta/Arcana & bookshelf obstructions), Scorched Guns,
+ * Reliquified Artifacts / Relics / Reliquary, Enigmatic Legacy+ Cursed Ring, Occultism, Malum,
+ * Forbidden & Arcanus (Hephaestus Forge), Refined Storage 2, Ender IO, Mekanism, Hexerei, Ars Nouveau,
+ * and generic NeoForge BlockCapability FE/fluid machines.
  */
 public final class DiagnosticEngine {
     public static final TagKey<Item> TIER_1_LOCKED_ITEMS = ItemTags.create(ResourceLocation.fromNamespaceAndPath("synota", "tier_1_locked"));
@@ -54,32 +57,37 @@ public final class DiagnosticEngine {
     public static final TagKey<Block> TIER_4_ORES = BlockTags.create(ResourceLocation.fromNamespaceAndPath("synota", "tier_4_ores"));
 
     /**
-     * Non-X-ray fallback ore tier table (supplements #synota:tier_*_ores data tags so standalone
-     * worlds and newly added Wave 2 Terramity / Skarrier Mobs ores are always protected).
+     * Non-X-ray fallback ore tier table (supplements #synota:tier_*_ores data tags for Synota 2.0
+     * NeoForge 1.21.1 worlds).
      */
     private static final Map<String, Integer> FALLBACK_ORE_TIERS = Map.ofEntries(
             // Tier 1 Overworld
             Map.entry("minecraft:iron_ore", 1),
             Map.entry("minecraft:deepslate_iron_ore", 1),
-            Map.entry("thermal:tin_ore", 1),
-            Map.entry("thermal:deepslate_tin_ore", 1),
-            Map.entry("thermal:silver_ore", 1),
-            Map.entry("thermal:deepslate_silver_ore", 1),
-            Map.entry("thermal:lead_ore", 1),
-            Map.entry("thermal:deepslate_lead_ore", 1),
+            Map.entry("scguns:anthralite_ore", 1),
+            Map.entry("scguns:deepslate_anthralite_ore", 1),
+            Map.entry("scguns:sulfur_ore", 1),
+            Map.entry("scguns:deepslate_sulfur_ore", 1),
+            Map.entry("scguns:phosphorite", 1),
             // Tier 2 Overworld & Aether
             Map.entry("minecraft:diamond_ore", 2),
             Map.entry("minecraft:deepslate_diamond_ore", 2),
             Map.entry("minecraft:emerald_ore", 2),
             Map.entry("minecraft:deepslate_emerald_ore", 2),
-            Map.entry("thermal:nickel_ore", 2),
-            Map.entry("thermal:deepslate_nickel_ore", 2),
+            Map.entry("oritech:nickel_ore", 2),
+            Map.entry("oritech:deepslate_nickel_ore", 2),
             Map.entry("aether:ambrosium_ore", 2),
             Map.entry("aether:zanite_ore", 2),
             Map.entry("aether:gravitite_ore", 2),
-            // Tier 3 Nether & Phase 3 Magic Ores
+            Map.entry("deep_aether:skyjade_ore", 2),
+            Map.entry("aethersdelight:arkenium_ore", 2),
+            // Tier 3 Nether, Eternal Starlight & Magic Ores
             Map.entry("minecraft:ancient_debris", 3),
-            Map.entry("tconstruct:cobalt_ore", 3),
+            Map.entry("silentgear:crimson_iron_ore", 3),
+            Map.entry("scguns:nether_sulfur_ore", 3),
+            Map.entry("scguns:vehement_coal_ore", 3),
+            Map.entry("evilcraft:dark_ore", 3),
+            Map.entry("evilcraft:dark_ore_deepslate", 3),
             Map.entry("occultism:iesnium_ore", 3),
             Map.entry("malum:soulstone_ore", 3),
             Map.entry("malum:deepslate_soulstone_ore", 3),
@@ -93,45 +101,17 @@ public final class DiagnosticEngine {
             Map.entry("forbidden_arcanus:deepslate_arcane_crystal_ore", 3),
             Map.entry("forbidden_arcanus:xpetrified_ore", 3),
             Map.entry("forbidden_arcanus:stella_arcanum", 3),
-            // Wave 2 — Terramity (all 18 JAR-verified ores, Tiers 2–4)
-            Map.entry("terramity:sapphire_ore", 2),
-            Map.entry("terramity:deepslate_sapphire_ore", 2),
-            Map.entry("terramity:topaz_ore", 2),
-            Map.entry("terramity:deepslate_topaz_ore", 2),
-            Map.entry("terramity:deepslate_dimlite_ore", 2),
-            Map.entry("terramity:deepslate_iridescent_ore", 3),
-            Map.entry("terramity:deepslate_iridium_ore", 3),
-            Map.entry("terramity:gaianite_cluster_ore", 3),
-            Map.entry("terramity:nether_ruby_ore", 3),
-            Map.entry("terramity:igneo_ruby_ore", 3),
-            Map.entry("terramity:nether_iridium_ore", 3),
-            Map.entry("terramity:daemonium_ore", 3),
-            Map.entry("terramity:end_onyx_ore", 4),
-            Map.entry("terramity:end_iridium_ore", 4),
-            Map.entry("terramity:cosmic_ore", 4),
-            Map.entry("terramity:profaned_ore", 4),
-            Map.entry("terramity:bedrock_black_matter_ore", 5),
-            Map.entry("terramity:decayed_black_matter_ore", 5),
-            // Wave 2 — Skarrier Mobs (all 8 JAR-verified wrong_deepslate_ore_* blocks)
-            Map.entry("skarrier_mobs:wrong_deepslate_ore_gold", 2),
-            Map.entry("skarrier_mobs:tangled_wrong_deepslate_ore_gold", 2),
-            Map.entry("skarrier_mobs:wrong_deepslate_ore_diamond", 2),
-            Map.entry("skarrier_mobs:tangled_wrong_deepslate_ore_diamond", 2),
-            Map.entry("skarrier_mobs:wrong_deepslate_ore_emerald", 2),
-            Map.entry("skarrier_mobs:tangled_wrong_deepslate_ore_emerald", 2),
-            Map.entry("skarrier_mobs:wrong_deepslate_ore_invulnerite", 3),
-            Map.entry("skarrier_mobs:tangled_wrong_deepslate_ore_invulnerite", 3),
-            // Phase 4 — Mekanism Preview Ores
+            // Tier 4 Endgame & End Ores
             Map.entry("mekanism:osmium_ore", 4),
             Map.entry("mekanism:deepslate_osmium_ore", 4),
             Map.entry("mekanism:uranium_ore", 4),
             Map.entry("mekanism:deepslate_uranium_ore", 4),
             Map.entry("mekanism:fluorite_ore", 4),
             Map.entry("mekanism:deepslate_fluorite_ore", 4),
-            // Wave 4b — Deep Aether, Aether Redux & Blood Magic Dungeon Ores
-            Map.entry("deep_aether:skyjade_ore", 2),
-            Map.entry("aether_redux:veridium_ore", 2),
-            Map.entry("bloodmagic:dungeon_ore", 4)
+            Map.entry("oritech:platinum_ore", 4),
+            Map.entry("oritech:deepslate_platinum_ore", 4),
+            Map.entry("oritech:endstone_platinum_ore", 4),
+            Map.entry("silentgear:azure_silver_ore", 4)
     );
 
     private static final Set<String> ENDERIO_CAPACITOR_MACHINES = Set.of(
@@ -156,8 +136,9 @@ public final class DiagnosticEngine {
 
     private static final Set<String> MEKANISM_CARDBOARD_BLACKLIST_BLOCKS = Set.of(
             "minecraft:spawner",
+            "minecraft:trial_spawner",
+            "minecraft:vault",
             "aether:sun_altar",
-            "bloodmagic:altar",
             "hexerei:mixing_cauldron",
             "forbidden_arcanus:hephaestus_forge",
             "malum:spirit_altar",
@@ -197,6 +178,8 @@ public final class DiagnosticEngine {
             StageInspector.StageProfile stages,
             ItemStack mainhand,
             ItemStack offhand,
+            NbtSanitizer.ItemInspection mainhandInspection,
+            NbtSanitizer.ItemInspection offhandInspection,
             List<CuriosInspector.EquippedCurio> curios,
             List<WorldContextSnapshot.StatusEffectSummary> activeEffects,
             List<String> hotbarAndKeyItems,
@@ -207,12 +190,30 @@ public final class DiagnosticEngine {
     ) {
         List<DiagnosticFinding> findings = new ArrayList<>();
 
-        // 1. Stage-lock checks on held items, player Curios/effects/trophies & target block
+        // 1. Stage-lock checks on held items, player Curios/Data Components/effects/trophies & target block
         checkHeldItemGate(stages, mainhand, "mainhand", findings);
         checkHeldItemGate(stages, offhand, "offhand", findings);
-        checkPlayerGearAndStatusDiagnostics(stages, curios, activeEffects, hotbarAndKeyItems, findings);
+        checkPlayerGearAndStatusDiagnostics(
+                level,
+                stages,
+                mainhand,
+                offhand,
+                mainhandInspection,
+                offhandInspection,
+                curios,
+                activeEffects,
+                hotbarAndKeyItems,
+                findings
+        );
         if (targetPos != null && targetState != null && targetBlockId != null) {
             checkTargetBlockGate(stages, targetBlockId, findings);
+            checkProductiveMetalworksDiagnostics(level, targetPos, targetState, targetBlockId, targetBe, findings);
+            checkPowahDiagnostics(level, targetPos, targetState, targetBlockId, targetBe, findings);
+            checkFluxNetworksDiagnostics(level, targetPos, targetBlockId, targetBe, findings);
+            checkFunctionalStorageDiagnostics(level, targetPos, targetBlockId, targetBe, findings);
+            checkCompactMachinesDiagnostics(level, targetPos, targetBlockId, targetBe, mainhand, offhand, hotbarAndKeyItems, findings);
+            checkApothicEnchantingDiagnostics(level, targetPos, targetBlockId, findings);
+            checkScorchedGunsBlockDiagnostics(targetBlockId, targetBe, findings);
             checkTinkersDiagnostics(level, targetPos, targetState, targetBlockId, findings);
             checkArsNouveauDiagnostics(level, targetPos, targetBlockId, findings);
             checkBotaniaDiagnostics(level, targetPos, targetState, targetBlockId, findings);
@@ -233,25 +234,72 @@ public final class DiagnosticEngine {
     }
 
     private static void checkPlayerGearAndStatusDiagnostics(
+            ServerLevel level,
             StageInspector.StageProfile stages,
+            ItemStack mainhand,
+            ItemStack offhand,
+            NbtSanitizer.ItemInspection mainhandInspection,
+            NbtSanitizer.ItemInspection offhandInspection,
             List<CuriosInspector.EquippedCurio> curios,
             List<WorldContextSnapshot.StatusEffectSummary> activeEffects,
             List<String> hotbarAndKeyItems,
             List<DiagnosticFinding> out
     ) {
-        // Curios checks (e.g., Enigmatic Legacy Ring of the Seven Curses!)
+        // Curios checks: Enigmatic Legacy+ Ring of the Seven Curses + Reliquified Artifacts / Relics / Reliquary
+        List<String> relicArtifacts = new ArrayList<>();
         if (curios != null) {
             for (CuriosInspector.EquippedCurio curio : curios) {
-                if ("enigmaticlegacy:cursed_ring".equals(curio.itemId())) {
+                String cid = curio.itemId();
+                if ("enigmaticlegacyplus:cursed_ring".equals(cid) || "enigmaticlegacy:cursed_ring".equals(cid)) {
                     out.add(new DiagnosticFinding(
                             Severity.INFO,
                             "curios_cursed_ring",
-                            "Player has Enigmatic Legacy's Ring of the Seven Curses equipped (doubles incoming damage, makes neutral mobs hostile, fire burns endlessly, etc.).",
-                            "Keep in mind the Ring of the Seven Curses is permanent unless removed with a Curse-cleansing method or admin command."
+                            "Player has Enigmatic Legacy+'s Ring of the Seven Curses equipped (" + cid
+                                    + ": doubles incoming damage, makes neutral mobs hostile, fire burns endlessly, etc.).",
+                            "Keep in mind the Ring of the Seven Curses is opt-in and permanent unless removed with a Curse-cleansing method or admin command."
                     ));
-                    break;
+                } else if (cid.startsWith("artifacts:") || cid.startsWith("relics:") || cid.startsWith("reliquified_artifacts:")) {
+                    String entry = curio.displayName() + " (" + cid + ")";
+                    if (curio.componentSummary() != null && !curio.componentSummary().isBlank()) {
+                        entry = entry + " [" + curio.componentSummary() + "]";
+                    }
+                    relicArtifacts.add(entry);
+                } else if (cid.startsWith("reliquary:") && curio.componentSummary() != null
+                        && curio.componentSummary().toLowerCase(Locale.ROOT).contains("\"enabled\":false")) {
+                    out.add(new DiagnosticFinding(
+                            Severity.INFO,
+                            "reliquary_curio",
+                            "Equipped Reliquary accessory " + curio.displayName() + " (" + cid + ") is currently toggled OFF (enabled=false).",
+                            "Sneak-right-click or toggle the item in your inventory/hand to re-enable its effect."
+                    ));
                 }
             }
+        }
+
+        // Held item 1.21.1 Data Component checks: Scorched Guns, Silent Gear / Metalworks, Reliquified Artifacts / Relics / Reliquary
+        checkHeldSpecialItem(mainhand, mainhandInspection, "mainhand", relicArtifacts, out);
+        checkHeldSpecialItem(offhand, offhandInspection, "offhand", relicArtifacts, out);
+
+        if (!relicArtifacts.isEmpty()) {
+            int shown = Math.min(relicArtifacts.size(), 4);
+            String preview = String.join(", ", relicArtifacts.subList(0, shown))
+                    + (relicArtifacts.size() > shown ? " (+" + (relicArtifacts.size() - shown) + " more)" : "");
+            out.add(new DiagnosticFinding(
+                    Severity.INFO,
+                    "reliquified_artifacts",
+                    "Detected " + relicArtifacts.size() + " Reliquified Artifact/Relic item(s): " + preview + ".",
+                    "Reliquified Artifacts adds Relics-style XP leveling and ability upgrades to Artifacts curios — actively trigger their effects to gain XP and spend ability points in the Relic Research/Upgrade UI."
+            ));
+        }
+
+        // Compact Machines pocket dimension reminder
+        if (level != null && "compactmachines:compact_world".equals(level.dimension().location().toString())) {
+            out.add(new DiagnosticFinding(
+                    Severity.INFO,
+                    "compact_machines",
+                    "Player is currently inside a Compact Machines pocket room (compactmachines:compact_world).",
+                    "Sneak + Right-Click with a Personal Shrinking Device to exit back to the machine block, use Tunnels to route FE/items/fluids/RS2 cables through walls, and claim + force-load this room chunk with FTB Chunks if automation must stay active."
+            ));
         }
 
         // Active harmful status effects (e.g., Mekanism Radiation!)
@@ -300,6 +348,106 @@ public final class DiagnosticEngine {
                         "Player is carrying synota:nether_lord_trophy while still at Party Tier 3!",
                         "Right-click the Nether Lord Trophy (requires Tech III or Magic III Proof) to unlock Tier 4: Void & Mastery and unseal The End."
                 ));
+            }
+        }
+    }
+
+    private static void checkHeldSpecialItem(
+            ItemStack stack,
+            NbtSanitizer.ItemInspection inspection,
+            String handLabel,
+            List<String> relicArtifactsOut,
+            List<DiagnosticFinding> out
+    ) {
+        if (stack == null || stack.isEmpty()) {
+            return;
+        }
+        String itemId = itemIdOf(stack);
+        JsonObject comps = inspection != null ? inspection.sanitizedNbt() : null;
+
+        // 1. Scorched Guns Neoforged (scguns:*)
+        if (itemId.startsWith("scguns:")) {
+            Integer ammo = findIntInJson(comps, "AmmoCount", "ammo", "scguns:ammo", "Ammo");
+            Boolean ignoreAmmo = findBoolInJson(comps, "IgnoreAmmo", "ignore_ammo");
+            if (ammo != null && !Boolean.TRUE.equals(ignoreAmmo)) {
+                if (ammo <= 0) {
+                    out.add(new DiagnosticFinding(
+                            Severity.WARN,
+                            "scguns_ammo",
+                            "Scorched Guns weapon in " + handLabel + " (" + itemId + ") has 0 ammo loaded!",
+                            "Keep matching cartridges or shells in your inventory and press Left Arrow (Synota reload key) to reload; press F9 to modify attachments."
+                    ));
+                } else {
+                    out.add(new DiagnosticFinding(
+                            Severity.INFO,
+                            "scguns_ammo",
+                            "Scorched Guns weapon in " + handLabel + " (" + itemId + ") has " + ammo + " round(s) loaded.",
+                            "Reload with Left Arrow and open attachment modification with F9 (block-griefing explosions are disabled in Synota 2.0)."
+                    ));
+                }
+            }
+            return;
+        }
+
+        // 2. Silent Gear Metalworks casts (sgearmetalworks:*) & Silent Gear tools/weapons/armor (silentgear:*)
+        if (itemId.startsWith("sgearmetalworks:")) {
+            if (itemId.contains("cast")) {
+                out.add(new DiagnosticFinding(
+                        Severity.INFO,
+                        "sgearmetalworks",
+                        "Holding Silent Gear Metalworks cast (" + itemId + ") in " + handLabel + ".",
+                        "Place this cast on a Productive Metalworks Casting Table beneath a Foundry Drain to pour molten Silent Gear alloys (Crimson Iron, Crimson Steel, Azure Silver, Azure Electrum, Blaze Gold) directly into tool or armor parts."
+                ));
+            }
+            return;
+        }
+        if (itemId.startsWith("silentgear:")) {
+            if (stack.isDamageableItem() && stack.getMaxDamage() > 0) {
+                int remaining = stack.getMaxDamage() - stack.getDamageValue();
+                if (remaining <= 1 || remaining <= Math.max(1, stack.getMaxDamage() / 10)) {
+                    out.add(new DiagnosticFinding(
+                            Severity.WARN,
+                            "silent_gear",
+                            "Silent Gear item in " + handLabel + " (" + itemId + ") is broken or critically low (" + remaining + "/" + stack.getMaxDamage() + " durability).",
+                            "Silent Gear equipment never disappears when broken — repair it using a Silent Gear Repair Kit or matching main material in a crafting grid (or open Silent Gear item info with Keypad 4)."
+                    ));
+                }
+            }
+            return;
+        }
+
+        // 3. Reliquified Artifacts / Relics held in hand
+        if (itemId.startsWith("artifacts:") || itemId.startsWith("relics:") || itemId.startsWith("reliquified_artifacts:")) {
+            String summary = stack.getHoverName().getString() + " (" + itemId + " in " + handLabel + ")";
+            if (comps != null && comps.size() > 0) {
+                String raw = comps.toString();
+                summary = summary + " [" + (raw.length() > 110 ? raw.substring(0, 110) + "..." : raw) + "]";
+            }
+            relicArtifactsOut.add(summary);
+            return;
+        }
+
+        // 4. Reliquary Reincarnations (reliquary:*)
+        if (itemId.startsWith("reliquary:")) {
+            Boolean enabled = findBoolInJson(comps, "enabled", "reliquary:enabled");
+            if (Boolean.FALSE.equals(enabled)) {
+                out.add(new DiagnosticFinding(
+                        Severity.INFO,
+                        "reliquary",
+                        "Reliquary item in " + handLabel + " (" + itemId + ") is currently toggled OFF (enabled=false).",
+                        "Sneak + Right-Click while holding it to toggle its effect back ON."
+                ));
+            }
+            if (itemId.equals("reliquary:alkahestry_tome")) {
+                Integer charge = findIntInJson(comps, "charge", "reliquary:charge");
+                if (charge != null && charge <= 0) {
+                    out.add(new DiagnosticFinding(
+                            Severity.WARN,
+                            "reliquary",
+                            "Alkahestry Tome in " + handLabel + " has 0 charge!",
+                            "Combine the Alkahestry Tome with Redstone, Redstone Blocks, or Glowstone in a crafting grid to recharge it."
+                    ));
+                }
             }
         }
     }
@@ -373,7 +521,786 @@ public final class DiagnosticEngine {
     }
 
     // -------------------------------------------------------------------------
-    // Tinkers' Construct: Seared Melter, Smeltery & Foundry
+    // Synota 2.0 — Productive Metalworks Foundry (+ Silent Gear Metalworks Casts)
+    // -------------------------------------------------------------------------
+    private static void checkProductiveMetalworksDiagnostics(
+            ServerLevel level,
+            BlockPos targetPos,
+            BlockState targetState,
+            String targetBlockId,
+            NbtSanitizer.BlockEntityInspection targetBe,
+            List<DiagnosticFinding> out
+    ) {
+        if (!targetBlockId.startsWith("productivemetalworks:")) {
+            return;
+        }
+
+        if (targetBlockId.contains("casting_table") || targetBlockId.contains("casting_basin")) {
+            boolean hasDrainAboveOrBeside = false;
+            for (Direction dir : Direction.values()) {
+                String nId = blockIdOf(level.getBlockState(targetPos.relative(dir)));
+                if (nId.startsWith("productivemetalworks:") && (nId.contains("tap") || nId.contains("drain"))) {
+                    hasDrainAboveOrBeside = true;
+                    break;
+                }
+            }
+            if (!hasDrainAboveOrBeside) {
+                String above2 = blockIdOf(level.getBlockState(targetPos.above(2)));
+                if (above2.startsWith("productivemetalworks:") && (above2.contains("tap") || above2.contains("drain"))) {
+                    hasDrainAboveOrBeside = true;
+                }
+            }
+            if (!hasDrainAboveOrBeside) {
+                out.add(new DiagnosticFinding(
+                        Severity.WARN,
+                        "productivemetalworks_casting",
+                        "No Productive Metalworks Foundry Tap or Drain detected adjacent to/above this " + targetBlockId + ".",
+                        "Place a Foundry Tap on a Foundry Drain directly above the Casting Table/Basin (and place a Silent Gear Metalworks cast on the Casting Table to pour Silent Gear tool/armor parts)."
+                ));
+            }
+            return;
+        }
+
+        boolean isFoundryBlock = targetBlockId.contains("foundry")
+                || targetBlockId.contains("fire_brick")
+                || targetBlockId.contains("tank")
+                || targetBlockId.contains("window");
+        if (!isFoundryBlock) {
+            return;
+        }
+
+        BlockPos controllerPos = targetBlockId.contains("foundry_controller")
+                ? targetPos
+                : findNearestBlockByPrefix(level, targetPos, 4, 3, "productivemetalworks:", "foundry_controller");
+        if (controllerPos == null) {
+            if (targetBlockId.contains("drain") || targetBlockId.contains("tank")) {
+                out.add(new DiagnosticFinding(
+                        Severity.WARN,
+                        "productivemetalworks_foundry",
+                        "No Productive Metalworks Foundry Controller detected within 4 blocks of " + targetBlockId + ".",
+                        "Place a Foundry Controller on a flat exterior wall face of your Fire Brick Foundry multiblock."
+                ));
+            }
+            return;
+        }
+
+        BlockState ctrlState = level.getBlockState(controllerPos);
+        String attachedProp = getPropertyValue(ctrlState, "attached");
+        if (attachedProp == null) {
+            attachedProp = getPropertyValue(ctrlState, "in_structure");
+        }
+        boolean unformed = "false".equalsIgnoreCase(attachedProp);
+        if (unformed) {
+            out.add(new DiagnosticFinding(
+                    Severity.ERROR,
+                    "productivemetalworks_foundry",
+                    "Productive Metalworks Foundry Controller reports unformed state (" + attachedProp + ").",
+                    "Build a hollow rectangular Fire Brick shell with a solid Fire Brick floor, walls at least 1 block high, Foundry Controller on a flat wall face, plus a Foundry Tank and Foundry Drain."
+            ));
+        }
+
+        List<BlockPos> fuelTanks = new ArrayList<>();
+        boolean hasDrain = false;
+        for (int dx = -4; dx <= 4; dx++) {
+            for (int dy = -2; dy <= 4; dy++) {
+                for (int dz = -4; dz <= 4; dz++) {
+                    BlockPos p = controllerPos.offset(dx, dy, dz);
+                    String id = blockIdOf(level.getBlockState(p));
+                    if (!id.startsWith("productivemetalworks:")) {
+                        continue;
+                    }
+                    if (id.contains("tank")) {
+                        fuelTanks.add(p);
+                    }
+                    if (id.contains("drain")) {
+                        hasDrain = true;
+                    }
+                }
+            }
+        }
+
+        if (fuelTanks.isEmpty()) {
+            out.add(new DiagnosticFinding(
+                    Severity.ERROR,
+                    "productivemetalworks_foundry",
+                    "No Productive Metalworks Foundry Tank detected in the Foundry walls!",
+                    "Place a Foundry Tank in the Foundry wall and fill it with Lava (or another hot fuel) so the Foundry can melt ores and Silent Gear metals."
+            ));
+        } else {
+            boolean anyFuel = false;
+            for (BlockPos tankPos : fuelTanks) {
+                if (hasFluidInBlockEntity(level, tankPos)) {
+                    anyFuel = true;
+                    break;
+                }
+            }
+            if (!anyFuel) {
+                out.add(new DiagnosticFinding(
+                        Severity.WARN,
+                        "productivemetalworks_foundry",
+                        "Foundry Tank(s) detected, but they are currently EMPTY (0 mB fuel)!",
+                        "Right-click the Foundry Tank with a Lava Bucket to supply melting heat."
+                ));
+            }
+        }
+
+        if (!hasDrain) {
+            out.add(new DiagnosticFinding(
+                    Severity.WARN,
+                    "productivemetalworks_foundry",
+                    "No Productive Metalworks Foundry Drain detected in the Foundry walls.",
+                    "Place a Foundry Drain with a Foundry Tap above a Casting Table/Basin to cast ingots, blocks, or Silent Gear Metalworks parts."
+            ));
+        }
+    }
+
+    // -------------------------------------------------------------------------
+    // Wave 4 — Powah! (Rearchitected): Reactor, Energizing Orb/Rods, Thermo, Magmator, Solar, Furnator, Ender Cell
+    // -------------------------------------------------------------------------
+    private static void checkPowahDiagnostics(
+            ServerLevel level,
+            BlockPos targetPos,
+            BlockState targetState,
+            String blockId,
+            NbtSanitizer.BlockEntityInspection targetBe,
+            List<DiagnosticFinding> out
+    ) {
+        if (!blockId.startsWith("powah:")) {
+            return;
+        }
+
+        BlockEntity be = level.getBlockEntity(targetPos);
+        CompoundTag tag = safeSaveNbt(be);
+        int storedFe = targetBe != null && targetBe.energy() != null ? targetBe.energy().stored() : -1;
+        int capFe = targetBe != null && targetBe.energy() != null ? targetBe.energy().capacity() : -1;
+
+        // 1. Powah! Reactor multiblock (3x4x3 = 36 blocks)
+        if (blockId.startsWith("powah:reactor_")) {
+            int reactorBlocks = 0;
+            for (int dx = -3; dx <= 3; dx++) {
+                for (int dy = -3; dy <= 3; dy++) {
+                    for (int dz = -3; dz <= 3; dz++) {
+                        if (blockIdOf(level.getBlockState(targetPos.offset(dx, dy, dz))).startsWith("powah:reactor_")) {
+                            reactorBlocks++;
+                        }
+                    }
+                }
+            }
+            String nbtLower = tag.toString().toLowerCase(Locale.ROOT);
+            boolean built = tag.getBoolean("built") || nbtLower.contains("built:1b") || reactorBlocks >= 36;
+            if (!built) {
+                out.add(new DiagnosticFinding(
+                        Severity.ERROR,
+                        "powah_reactor",
+                        "Powah! Reactor multiblock is incomplete (" + reactorBlocks + "/36 reactor blocks detected nearby).",
+                        "Hold 36 matching-tier Powah! Reactor blocks and place one on clear 3x4x3 ground to auto-assemble the full reactor."
+                ));
+                return;
+            }
+
+            boolean hasFluidCoolant = false;
+            if (targetBe != null) {
+                for (NbtSanitizer.FluidTankSummary tk : targetBe.fluidTanks()) {
+                    if (tk.amountMb() > 0) {
+                        hasFluidCoolant = true;
+                        break;
+                    }
+                }
+            }
+            if (!hasFluidCoolant) {
+                out.add(new DiagnosticFinding(
+                        Severity.WARN,
+                        "powah_reactor",
+                        "Powah! Reactor liquid coolant tank appears EMPTY (0 mB)!",
+                        "Pipe Water continuously into the Reactor for cooling, and optionally add Dry Ice/Snow/Ice (solid coolant), Coal/Charcoal (carbon), and Redstone to boost efficiency."
+                ));
+            }
+            boolean hasUraninite = nbtLower.contains("uraninite")
+                    || (targetBe != null && targetBe.occupiedSlots() > 0);
+            if (!hasUraninite) {
+                out.add(new DiagnosticFinding(
+                        Severity.WARN,
+                        "powah_reactor",
+                        "Powah! Reactor appears to have no Uraninite fuel loaded.",
+                        "Supply powah:uraninite — in Synota 2.0, Powah uraninite ore is suppressed, so craft Uraninite from Mekanism Uranium in an Energizing Orb (or via the starter recipe in JEI)."
+                ));
+            }
+            if (capFe > 0) {
+                out.add(new DiagnosticFinding(
+                        Severity.INFO,
+                        "powah_reactor",
+                        "Powah! Reactor energy buffer: " + storedFe + " / " + capFe + " FE (Synota balanced output: 600 to 64,000 FE/t from Starter to Nitro).",
+                        ""
+                ));
+            }
+            return;
+        }
+
+        // 2. Energizing Orb & Energizing Rods (4-block default range)
+        if (blockId.equals("powah:energizing_orb")) {
+            int rods = 0;
+            int poweredRods = 0;
+            for (int dx = -4; dx <= 4; dx++) {
+                for (int dy = -4; dy <= 4; dy++) {
+                    for (int dz = -4; dz <= 4; dz++) {
+                        BlockPos p = targetPos.offset(dx, dy, dz);
+                        if (blockIdOf(level.getBlockState(p)).startsWith("powah:energizing_rod_")) {
+                            rods++;
+                            if (readEnergyStored(level, p) > 0) {
+                                poweredRods++;
+                            }
+                        }
+                    }
+                }
+            }
+            if (rods == 0) {
+                out.add(new DiagnosticFinding(
+                        Severity.ERROR,
+                        "powah_energizing",
+                        "No Powah! Energizing Rods detected within 4 blocks of this Energizing Orb!",
+                        "Place one or more Energizing Rods within 4 blocks of the Energizing Orb and supply FE power to the rods (the orb itself does not accept cables)."
+                ));
+            } else if (poweredRods == 0) {
+                out.add(new DiagnosticFinding(
+                        Severity.WARN,
+                        "powah_energizing",
+                        "Detected " + rods + " Energizing Rod(s) nearby, but 0 have FE stored!",
+                        "Connect FE cables or a Flux Point directly to the base of each Energizing Rod."
+                ));
+            } else {
+                out.add(new DiagnosticFinding(
+                        Severity.INFO,
+                        "powah_energizing",
+                        "Energizing Orb has " + poweredRods + "/" + rods + " powered Energizing Rod(s) in range.",
+                        ""
+                ));
+            }
+            return;
+        }
+        if (blockId.startsWith("powah:energizing_rod_")) {
+            BlockPos orb = findNearestBlock(level, targetPos, 4, 4, "powah:energizing_orb");
+            if (orb == null) {
+                out.add(new DiagnosticFinding(
+                        Severity.WARN,
+                        "powah_energizing",
+                        "No Powah! Energizing Orb detected within 4 blocks of this Energizing Rod.",
+                        "Place an Energizing Orb within 4 blocks (and link with a Powah Wrench if needed)."
+                ));
+            }
+            if (storedFe == 0 && capFe > 0) {
+                out.add(new DiagnosticFinding(
+                        Severity.ERROR,
+                        "powah_energizing",
+                        blockId + " has 0 / " + capFe + " FE stored!",
+                        "Connect FE power directly to the base of the Energizing Rod."
+                ));
+            }
+            return;
+        }
+
+        // 3. Thermo Generator (heat source directly underneath + Water coolant)
+        if (blockId.startsWith("powah:thermo_generator_")) {
+            String belowId = blockIdOf(level.getBlockState(targetPos.below()));
+            boolean validHeat = belowId.equals("minecraft:lava")
+                    || belowId.equals("minecraft:magma_block")
+                    || belowId.equals("powah:blazing_crystal_block")
+                    || belowId.contains("lava")
+                    || belowId.contains("magma")
+                    || belowId.contains("blazing_crystal")
+                    || belowId.equals("minecraft:fire")
+                    || belowId.equals("minecraft:soul_fire");
+            if (!validHeat) {
+                out.add(new DiagnosticFinding(
+                        Severity.ERROR,
+                        "powah_thermo",
+                        "Powah! Thermo Generator sits on " + belowId + " instead of a heat source!",
+                        "Place Lava, a Magma Block, or a Blazing Crystal Block (highest passive heat) directly underneath the Thermo Generator."
+                ));
+            }
+            boolean hasCoolant = false;
+            if (targetBe != null) {
+                for (NbtSanitizer.FluidTankSummary tk : targetBe.fluidTanks()) {
+                    if (tk.amountMb() > 0) {
+                        hasCoolant = true;
+                        break;
+                    }
+                }
+            }
+            if (!hasCoolant) {
+                out.add(new DiagnosticFinding(
+                        Severity.ERROR,
+                        "powah_thermo",
+                        "Powah! Thermo Generator coolant tank is EMPTY (0 mB)!",
+                        "Pipe Water into the Thermo Generator (e.g., from an infinite water source or Sink) — it produces 0 FE without coolant."
+                ));
+            }
+            return;
+        }
+
+        // 4. Magmator (fluid lava fuel)
+        if (blockId.startsWith("powah:magmator_")) {
+            boolean hasLava = false;
+            if (targetBe != null) {
+                for (NbtSanitizer.FluidTankSummary tk : targetBe.fluidTanks()) {
+                    if (tk.amountMb() > 0) {
+                        hasLava = true;
+                        break;
+                    }
+                }
+            }
+            if (!hasLava) {
+                out.add(new DiagnosticFinding(
+                        Severity.WARN,
+                        "powah_magmator",
+                        "Powah! Magmator fuel tank is EMPTY (0 mB)!",
+                        "Right-click with a Lava Bucket or pipe Lava into the Magmator to generate FE."
+                ));
+            }
+            return;
+        }
+
+        // 5. Solar Panel (sky visibility)
+        if (blockId.startsWith("powah:solar_panel_")) {
+            if (!level.canSeeSky(targetPos.above())) {
+                out.add(new DiagnosticFinding(
+                        Severity.ERROR,
+                        "powah_solar",
+                        "Powah! Solar Panel is obstructed from the sky!",
+                        "Remove solid blocks above the Solar Panel (or add a Lens of Ender upgrade so it can generate power underground)."
+                ));
+            }
+            return;
+        }
+
+        // 6. Furnator (solid fuel)
+        if (blockId.startsWith("powah:furnator_") && targetBe != null && targetBe.occupiedSlots() == 0 && storedFe <= 0) {
+            out.add(new DiagnosticFinding(
+                    Severity.WARN,
+                    "powah_furnator",
+                    "Powah! Furnator has no solid fuel loaded and 0 FE stored.",
+                    "Insert Coal, Charcoal, or burnable solid fuel into the Furnator."
+            ));
+            return;
+        }
+
+        // 7. Ender Cell / Ender Gate
+        if (blockId.startsWith("powah:ender_cell_") || blockId.startsWith("powah:ender_gate_")) {
+            int channel = tag.contains("channel") ? tag.getInt("channel") : 0;
+            out.add(new DiagnosticFinding(
+                    Severity.INFO,
+                    "powah_ender",
+                    blockId + " active on Ender channel " + (channel + 1)
+                            + (capFe > 0 ? " (" + storedFe + " / " + capFe + " FE)." : "."),
+                    capFe == 0
+                            ? "Shift-click Energy Cells or Batteries into an Ender Cell's GUI on this channel to add storage capacity."
+                            : ""
+            ));
+        }
+    }
+
+    // -------------------------------------------------------------------------
+    // Wave 4 — Flux Networks: Network Binding, Plug/Point Adjacency, Controller & Storage
+    // -------------------------------------------------------------------------
+    private static void checkFluxNetworksDiagnostics(
+            ServerLevel level,
+            BlockPos targetPos,
+            String blockId,
+            NbtSanitizer.BlockEntityInspection targetBe,
+            List<DiagnosticFinding> out
+    ) {
+        if (!blockId.startsWith("fluxnetworks:")) {
+            return;
+        }
+        BlockEntity be = level.getBlockEntity(targetPos);
+        CompoundTag tag = safeSaveNbt(be);
+        int networkId = -1;
+        if (tag.contains("networkID")) {
+            networkId = tag.getInt("networkID");
+        } else if (tag.contains("network_id")) {
+            networkId = tag.getInt("network_id");
+        } else if (tag.contains("NetworkID")) {
+            networkId = tag.getInt("NetworkID");
+        }
+
+        if (networkId <= 0) {
+            out.add(new DiagnosticFinding(
+                    Severity.ERROR,
+                    "fluxnetworks",
+                    blockId + " is NOT connected to any Flux Network (networkID=" + networkId + ")!",
+                    "Right-click it, open Network Selection to create or pick a Flux Network, and ensure the network has both a Flux Plug (input) and Flux Point (output)."
+            ));
+            return;
+        }
+
+        if (blockId.equals("fluxnetworks:flux_plug")) {
+            if (!hasAdjacentEnergyCapability(level, targetPos)) {
+                out.add(new DiagnosticFinding(
+                        Severity.WARN,
+                        "fluxnetworks",
+                        "Flux Plug (network #" + networkId + ") is not touching any FE-capable generator, battery, or energy cable!",
+                        "Place the Flux Plug directly against an FE power source or energy storage block to feed energy into your Flux Network."
+                ));
+            } else {
+                out.add(new DiagnosticFinding(
+                        Severity.INFO,
+                        "fluxnetworks",
+                        "Flux Plug is bound to Flux Network #" + networkId + " and touching an FE block.",
+                        "If transfer seems capped, open the Plug GUI to check Transfer Limit / Bypass Limit and Priority."
+                ));
+            }
+        } else if (blockId.equals("fluxnetworks:flux_point")) {
+            if (!hasAdjacentEnergyCapability(level, targetPos)) {
+                out.add(new DiagnosticFinding(
+                        Severity.WARN,
+                        "fluxnetworks",
+                        "Flux Point (network #" + networkId + ") is not touching any FE-accepting machine, cable, or battery!",
+                        "Place the Flux Point directly against the machine or energy pipe you want to power."
+                ));
+            } else {
+                out.add(new DiagnosticFinding(
+                        Severity.INFO,
+                        "fluxnetworks",
+                        "Flux Point is bound to Flux Network #" + networkId + " and touching an FE block.",
+                        "Verify your Flux Plug side has active FE generation and check Transfer Limit / Bypass Limit if throughput looks low."
+                ));
+            }
+        } else if (blockId.equals("fluxnetworks:flux_controller")) {
+            out.add(new DiagnosticFinding(
+                    Severity.INFO,
+                    "fluxnetworks",
+                    "Flux Controller is active on Flux Network #" + networkId + ".",
+                    "Open the Wireless Charging tab inside the Flux Controller to enable cross-dimension wireless charging for your inventory, armor, and Curios."
+            ));
+        } else if (blockId.contains("flux_storage")) {
+            long energy = tag.contains("energy") ? tag.getLong("energy")
+                    : (targetBe != null && targetBe.energy() != null ? targetBe.energy().stored() : 0L);
+            out.add(new DiagnosticFinding(
+                    Severity.INFO,
+                    "fluxnetworks",
+                    blockId + " on Flux Network #" + networkId + " holds " + energy + " FE.",
+                    ""
+            ));
+        }
+    }
+
+    // -------------------------------------------------------------------------
+    // Wave 4 — Functional Storage: Drawer Fill %, Lock/Void Upgrades & Storage Controller
+    // -------------------------------------------------------------------------
+    private static void checkFunctionalStorageDiagnostics(
+            ServerLevel level,
+            BlockPos targetPos,
+            String blockId,
+            NbtSanitizer.BlockEntityInspection targetBe,
+            List<DiagnosticFinding> out
+    ) {
+        if (!blockId.startsWith("functionalstorage:")) {
+            return;
+        }
+
+        BlockEntity be = level.getBlockEntity(targetPos);
+        CompoundTag tag = safeSaveNbt(be);
+        String nbtLower = tag.toString().toLowerCase(Locale.ROOT);
+
+        // 1. Storage Controller / Controller Extension
+        if (blockId.contains("controller")) {
+            int linkedCount = -1;
+            if (tag.contains("connectedDrawers", Tag.TAG_COMPOUND)) {
+                CompoundTag conn = tag.getCompound("connectedDrawers");
+                if (conn.contains("connectedDrawers", Tag.TAG_LIST)) {
+                    linkedCount = conn.getList("connectedDrawers", Tag.TAG_COMPOUND).size();
+                } else if (conn.contains("drawers", Tag.TAG_LIST)) {
+                    linkedCount = conn.getList("drawers", Tag.TAG_COMPOUND).size();
+                }
+            }
+            out.add(new DiagnosticFinding(
+                    Severity.INFO,
+                    "functionalstorage",
+                    "Functional Storage " + (blockId.contains("extension") ? "Controller Extension" : "Storage Controller")
+                            + (linkedCount >= 0 ? " (" + linkedCount + " linked drawer(s))." : " detected."),
+                    "Use a Linking Tool (right-click Controller, then drawers within range) to connect drawers, and attach a Refined Storage 2 External Storage (high priority) to expose all linked drawers to your RS2 Grid."
+            ));
+            return;
+        }
+
+        // 2. Fluid Drawers
+        if (blockId.contains("fluid_")) {
+            boolean hasVoid = nbtLower.contains("void_upgrade");
+            boolean locked = tag.getBoolean("locked") || nbtLower.contains("locked:1b");
+            int fullTanks = 0;
+            StringBuilder tankDesc = new StringBuilder();
+            if (targetBe != null) {
+                for (NbtSanitizer.FluidTankSummary tk : targetBe.fluidTanks()) {
+                    if (tk.amountMb() > 0 && tk.capacityMb() > 0) {
+                        if (!tankDesc.isEmpty()) tankDesc.append(", ");
+                        int pct = (int) Math.min(100, (tk.amountMb() * 100L) / tk.capacityMb());
+                        tankDesc.append(tk.fluidId()).append(" ").append(tk.amountMb()).append("/").append(tk.capacityMb()).append(" mB (").append(pct).append("%)");
+                        if (pct >= 95) {
+                            fullTanks++;
+                        }
+                    }
+                }
+            }
+            if (fullTanks > 0 && !hasVoid) {
+                out.add(new DiagnosticFinding(
+                        Severity.WARN,
+                        "functionalstorage",
+                        "Fluid Drawer is >=95% full (" + tankDesc + ") with NO Void Upgrade installed!",
+                        "Install a Functional Storage Void Upgrade to void excess fluid safely, or add Copper/Gold/Diamond/Netherite Storage Upgrades."
+                ));
+            } else {
+                out.add(new DiagnosticFinding(
+                        Severity.INFO,
+                        "functionalstorage",
+                        "Fluid Drawer [" + (locked ? "locked" : "unlocked") + ", " + (hasVoid ? "void upgrade ON" : "no void upgrade")
+                                + "]: " + (tankDesc.isEmpty() ? "empty" : tankDesc.toString()) + ".",
+                        ""
+                ));
+            }
+            return;
+        }
+
+        // 3. Item / Compacting / Ender Drawers & Armory Cabinet
+        boolean hasVoid = nbtLower.contains("void_upgrade");
+        boolean locked = tag.getBoolean("locked") || nbtLower.contains("locked:1b");
+        boolean nearFull = false;
+        List<String> slotSummaries = new ArrayList<>();
+
+        if (be != null) {
+            try {
+                IItemHandler handler = level.getCapability(
+                        Capabilities.ItemHandler.BLOCK,
+                        targetPos,
+                        level.getBlockState(targetPos),
+                        be,
+                        null
+                );
+                if (handler != null) {
+                    int slots = Math.min(handler.getSlots(), 8);
+                    for (int i = 0; i < slots; i++) {
+                        ItemStack st = handler.getStackInSlot(i);
+                        int limit = handler.getSlotLimit(i);
+                        if (!st.isEmpty() && limit > 0) {
+                            int pct = (int) Math.min(100, (st.getCount() * 100L) / limit);
+                            if (pct >= 95) {
+                                nearFull = true;
+                            }
+                            if (slotSummaries.size() < 4) {
+                                slotSummaries.add(itemIdOf(st) + " " + st.getCount() + "/" + limit + " (" + pct + "%)");
+                            }
+                        }
+                    }
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+
+        if (nearFull && !hasVoid) {
+            out.add(new DiagnosticFinding(
+                    Severity.WARN,
+                    "functionalstorage",
+                    "Functional Storage drawer is >=95% full (" + String.join(", ", slotSummaries) + ") with NO Void Upgrade installed!",
+                    "Insert a Void Upgrade (functionalstorage:void_upgrade) to prevent farm/pipe backstuffing, or add Storage Upgrades (Copper/Gold/Diamond/Netherite) to expand capacity."
+            ));
+        } else {
+            out.add(new DiagnosticFinding(
+                    Severity.INFO,
+                    "functionalstorage",
+                    "Functional Storage drawer [" + (locked ? "locked" : "unlocked") + ", " + (hasVoid ? "void upgrade ON" : "no void upgrade")
+                            + "]: " + (slotSummaries.isEmpty() ? "empty" : String.join(", ", slotSummaries)) + ".",
+                    locked ? "" : "Use a Configuration Tool to lock the drawer so emptied slots remember their assigned item."
+            ));
+        }
+    }
+
+    // -------------------------------------------------------------------------
+    // Wave 4 — Compact Machines: Machine Cube, Personal Shrinking Device & Tunnels
+    // -------------------------------------------------------------------------
+    private static void checkCompactMachinesDiagnostics(
+            ServerLevel level,
+            BlockPos targetPos,
+            String blockId,
+            NbtSanitizer.BlockEntityInspection targetBe,
+            ItemStack mainhand,
+            ItemStack offhand,
+            List<String> hotbarAndKeyItems,
+            List<DiagnosticFinding> out
+    ) {
+        if (!blockId.startsWith("compactmachines:")) {
+            return;
+        }
+
+        if (blockId.contains("tunnel")) {
+            out.add(new DiagnosticFinding(
+                    Severity.INFO,
+                    "compact_machines",
+                    "Compact Machines Tunnel (" + blockId + ") detected.",
+                    "Match the tunnel wall side with the exterior face of the Compact Machine cube to pipe items, fluids, FE, or Refined Storage 2 cables in and out."
+            ));
+            return;
+        }
+
+        if (blockId.contains("machine")) {
+            BlockEntity be = level.getBlockEntity(targetPos);
+            CompoundTag tag = safeSaveNbt(be);
+            String roomCode = "";
+            if (tag.contains("room_code", Tag.TAG_STRING)) {
+                roomCode = tag.getString("room_code");
+            } else if (tag.contains("room", Tag.TAG_STRING)) {
+                roomCode = tag.getString("room");
+            }
+            boolean hasPsd = isHoldingItem(mainhand, offhand, "compactmachines:personal_shrinking_device")
+                    || (hotbarAndKeyItems != null && String.join(" ", hotbarAndKeyItems).contains("compactmachines:personal_shrinking_device"));
+            if (!hasPsd) {
+                out.add(new DiagnosticFinding(
+                        Severity.INFO,
+                        "compact_machines",
+                        "Compact Machine block" + (roomCode.isBlank() ? "" : " (room: " + roomCode + ")")
+                                + " — player is not carrying a Personal Shrinking Device in hotbar/key inventory.",
+                        "Craft and right-click with a Personal Shrinking Device (compactmachines:personal_shrinking_device) to enter the pocket room; claim + force-load the interior room with FTB Chunks if machines must stay running."
+                ));
+            } else {
+                out.add(new DiagnosticFinding(
+                        Severity.INFO,
+                        "compact_machines",
+                        "Compact Machine block" + (roomCode.isBlank() ? "" : " (room: " + roomCode + ")") + " ready — Personal Shrinking Device detected.",
+                        "Right-click with the Personal Shrinking Device to enter, use Tunnels to route FE/items/fluids through walls, and force-load the interior room with FTB Chunks for always-on farms."
+                ));
+            }
+        }
+    }
+
+    // -------------------------------------------------------------------------
+    // Wave 4 — Apothic Enchanting (Standalone Enchanting Ladder — NO Apotheosis Affix Loot)
+    // -------------------------------------------------------------------------
+    private static void checkApothicEnchantingDiagnostics(
+            ServerLevel level,
+            BlockPos targetPos,
+            String blockId,
+            List<DiagnosticFinding> out
+    ) {
+        boolean isTable = blockId.equals("minecraft:enchanting_table")
+                || blockId.equals("apothic_enchanting:apothic_enchanting_table");
+        boolean isLibrary = blockId.equals("apothic_enchanting:library")
+                || blockId.equals("apothic_enchanting:ender_library");
+        boolean isShelf = blockId.startsWith("apothic_enchanting:") && blockId.contains("shelf");
+
+        if (isLibrary) {
+            out.add(new DiagnosticFinding(
+                    Severity.INFO,
+                    "apothic_enchanting",
+                    "Apothic Enchanting " + (blockId.contains("ender") ? "Library of Alexandria (Ender Library)" : "Enchantment Library") + " detected.",
+                    "Insert enchanted books to store them as enchantment points and extract exact desired levels anytime (note: Synota 2.0 installs standalone Apothic Enchanting only — full Apotheosis affix loot/bosses are NOT installed)."
+            ));
+            return;
+        }
+        if (!isTable && !isShelf) {
+            return;
+        }
+
+        BlockPos tablePos = isTable ? targetPos : findNearestBlock(level, targetPos, 3, 2, "minecraft:enchanting_table");
+        if (tablePos == null && isShelf) {
+            tablePos = findNearestBlock(level, targetPos, 3, 2, "apothic_enchanting:apothic_enchanting_table");
+        }
+        if (tablePos == null) {
+            out.add(new DiagnosticFinding(
+                    Severity.WARN,
+                    "apothic_enchanting",
+                    "No Enchanting Table detected within 3 blocks of " + blockId + ".",
+                    "Place Apothic bookshelves in the standard 5x2x5 ring (1 block gap) around an Enchanting Table to boost Eterna, Quanta, and Arcana."
+            ));
+            return;
+        }
+
+        // Check inner 3x2x3 ring for obstructing blocks (torches, carpets, snow layers block bookshelf power!)
+        int obstructions = 0;
+        Set<String> obstructingIds = new LinkedHashSet<>();
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                if (dx == 0 && dz == 0) continue;
+                for (int dy = 0; dy <= 1; dy++) {
+                    BlockState st = level.getBlockState(tablePos.offset(dx, dy, dz));
+                    if (!st.isAir()) {
+                        obstructions++;
+                        if (obstructingIds.size() < 4) {
+                            obstructingIds.add(blockIdOf(st));
+                        }
+                    }
+                }
+            }
+        }
+
+        // Scan outer 5x2x5 ring for vanilla & Apothic bookshelves
+        int vanillaShelves = 0;
+        int apothicShelves = 0;
+        Map<String, Integer> apothicTypes = new LinkedHashMap<>();
+        for (int dx = -2; dx <= 2; dx++) {
+            for (int dz = -2; dz <= 2; dz++) {
+                if (Math.abs(dx) != 2 && Math.abs(dz) != 2) continue;
+                for (int dy = 0; dy <= 1; dy++) {
+                    String id = blockIdOf(level.getBlockState(tablePos.offset(dx, dy, dz)));
+                    if (id.equals("minecraft:bookshelf")) {
+                        vanillaShelves++;
+                    } else if (id.startsWith("apothic_enchanting:") && id.contains("shelf")) {
+                        apothicShelves++;
+                        String shortName = id.substring("apothic_enchanting:".length());
+                        apothicTypes.merge(shortName, 1, Integer::sum);
+                    }
+                }
+            }
+        }
+
+        if (obstructions > 0) {
+            out.add(new DiagnosticFinding(
+                    Severity.WARN,
+                    "apothic_enchanting",
+                    "Detected " + obstructions + " obstructing block(s) in the 1-block gap around the Enchanting Table: "
+                            + String.join(", ", obstructingIds) + "!",
+                    "Clear ALL blocks (including torches, carpets, and snow) from the inner 3x2x3 air gap between the Enchanting Table and bookshelves or Eterna/Quanta/Arcana stats will be blocked."
+            ));
+        }
+
+        String shelfBreakdown = vanillaShelves + " vanilla bookshelf(s), " + apothicShelves + " Apothic shelf(s)"
+                + (apothicTypes.isEmpty() ? "" : " " + apothicTypes);
+        out.add(new DiagnosticFinding(
+                Severity.INFO,
+                "apothic_enchanting",
+                "Apothic Enchanting setup detected: " + shelfBreakdown + ".",
+                "Progression ladder: Seashelf -> Hellshelf -> Deepshelf/Sculkshelf -> Endshelf/Draconic Endshelf boost Eterna (max level), Quanta (variance/treasure), and Arcana (rarity/extra enchants). Standalone Apothic Enchanting only — full Apotheosis affix loot is NOT installed."
+        ));
+    }
+
+    // -------------------------------------------------------------------------
+    // Wave 4 — Scorched Guns Neoforged Workstations & Turrets
+    // -------------------------------------------------------------------------
+    private static void checkScorchedGunsBlockDiagnostics(
+            String blockId,
+            NbtSanitizer.BlockEntityInspection targetBe,
+            List<DiagnosticFinding> out
+    ) {
+        if (!blockId.startsWith("scguns:")) {
+            return;
+        }
+        if (blockId.contains("turret")) {
+            if (targetBe != null && targetBe.totalSlots() > 0 && targetBe.occupiedSlots() == 0) {
+                out.add(new DiagnosticFinding(
+                        Severity.WARN,
+                        "scguns_turret",
+                        "Scorched Guns turret (" + blockId + ") has NO ammunition loaded!",
+                        "Insert matching cartridges/shells into the turret's ammo slots so it can defend your base."
+                ));
+            }
+        } else if (blockId.contains("gun_bench") || blockId.contains("macerator") || blockId.contains("press")) {
+            out.add(new DiagnosticFinding(
+                    Severity.INFO,
+                    "scguns_workstation",
+                    "Scorched Guns workstation (" + blockId + ") detected.",
+                    "Check JEI for firearm blueprints, Anthralite/Sulfur/Phosphorite ammo recipes, and attachment upgrades (Left Arrow reloads guns, F9 modifies attachments)."
+            ));
+        }
+    }
+
+    // -------------------------------------------------------------------------
+    // Legacy Tinkers' Construct (kept dormant if mod not loaded)
     // -------------------------------------------------------------------------
     private static void checkTinkersDiagnostics(
             ServerLevel level,
@@ -1335,7 +2262,7 @@ public final class DiagnosticEngine {
                             Severity.ERROR,
                             "refined_storage",
                             "Refined Storage Controller at (" + ctrlPos.getX() + ", " + ctrlPos.getY() + ", " + ctrlPos.getZ() + ") has 0 FE stored!",
-                            "Feed FE power directly into the Controller using Thermal Fluxducts, Pipez Energy Pipe, or Ender IO Energy Conduits."
+                            "Feed FE power directly into the Controller using Powah! Energy Cables, Flux Points, Oritech Energy Pipes, Pipez Energy Pipes, or Ender IO Energy Conduits."
                     ));
                 }
             }
@@ -1494,7 +2421,7 @@ public final class DiagnosticEngine {
                         Severity.ERROR,
                         "mekanism_infuser",
                         blockId + " has 0 FE/J energy stored.",
-                        "Connect Universal Cables, Thermal Fluxducts, Pipez Energy Pipes, or Ender IO Energy Conduits (or insert Redstone in the green power slot for emergency startup)."
+                        "Connect Universal Cables, Powah! Energy Cables, Flux Points, Pipez Energy Pipes, or Ender IO Energy Conduits (or insert Redstone in the green power slot for emergency startup)."
                 ));
             }
 
@@ -1543,7 +2470,7 @@ public final class DiagnosticEngine {
                         Severity.ERROR,
                         "mekanism_digital_miner",
                         "Digital Miner has NO mining filters configured!",
-                        "Open Config -> New Filter -> Tag filter (e.g., 'forge:ores') or ItemStack/ModID filter, then click Start."
+                        "Open Config -> New Filter -> Tag filter (e.g., 'c:ores') or ItemStack/ModID filter, then click Start."
                 ));
             }
             int radius = tag.contains("radius") ? tag.getInt("radius") : -1;
@@ -1552,7 +2479,7 @@ public final class DiagnosticEngine {
                     Severity.INFO,
                     "mekanism_digital_miner",
                     "Digital Miner pack settings:" + radiusNote + " Anchor chunkloading is disabled (use FTB Chunks).",
-                    "Note: Spawners, Cataclysm boss altars, and Terramity Bedrock/Decayed Black Matter ores are intentionally blacklisted in mekanism:miner_blacklist."
+                    "Note: Spawners, Trial Spawners, Vaults, and Cataclysm boss altars are intentionally blacklisted in mekanism:miner_blacklist."
             ));
             return;
         }
@@ -2200,6 +3127,9 @@ public final class DiagnosticEngine {
         }
         if (be.energy() != null && be.energy().capacity() > 0 && be.energy().stored() == 0 && be.energy().canReceive()
                 && !blockId.equals("refinedstorage:controller")
+                && !blockId.startsWith("powah:energizing_rod_")
+                && !blockId.startsWith("powah:furnator_")
+                && !blockId.startsWith("fluxnetworks:")
                 && !blockId.equals("mekanism:metallurgic_infuser")
                 && !blockId.contains("infusing_factory")
                 && !blockId.equals("mekanism:digital_miner")
@@ -2208,7 +3138,7 @@ public final class DiagnosticEngine {
                     Severity.WARN,
                     "machine_power",
                     blockId + " has 0 / " + be.energy().capacity() + " FE stored.",
-                    "Connect an RF generator (e.g., Thermal Dynamo, Ender IO Stirling Generator) via Thermal Fluxducts, Pipez Energy Pipe, or Ender IO Energy Conduits."
+                    "Connect an FE generator (e.g., Powah! Thermo/Magmator/Reactor, Oritech generator, or Ender IO Stirling Generator) via Powah! Cables, Flux Networks, Pipez Energy Pipes, or Ender IO Energy Conduits."
             ));
         }
         if (!be.fluidTanks().isEmpty()) {
@@ -2223,6 +3153,11 @@ public final class DiagnosticEngine {
             }
             if (allEmpty && totalCap > 0
                     && !blockId.startsWith("tconstruct:")
+                    && !blockId.startsWith("productivemetalworks:")
+                    && !blockId.startsWith("powah:thermo_generator_")
+                    && !blockId.startsWith("powah:magmator_")
+                    && !blockId.startsWith("powah:reactor_")
+                    && !blockId.startsWith("functionalstorage:")
                     && !blockId.equals("bloodmagic:altar")
                     && !blockId.equals("hexerei:mixing_cauldron")) {
                 out.add(new DiagnosticFinding(
@@ -2249,9 +3184,123 @@ public final class DiagnosticEngine {
     // -------------------------------------------------------------------------
     private static boolean isRefinedStorageBlock(String id) {
         return id.startsWith("refinedstorage:")
+                || id.startsWith("refinedstorage_quartz_arsenal:")
                 || id.startsWith("extrastorage:")
                 || id.startsWith("cabletiers:")
                 || id.startsWith("refinedstorageaddons:");
+    }
+
+    private static boolean hasAdjacentEnergyCapability(ServerLevel level, BlockPos pos) {
+        for (Direction dir : Direction.values()) {
+            BlockPos neighborPos = pos.relative(dir);
+            BlockEntity neighborBe = level.getBlockEntity(neighborPos);
+            if (neighborBe == null) {
+                continue;
+            }
+            BlockState neighborState = level.getBlockState(neighborPos);
+            try {
+                IEnergyStorage cap = level.getCapability(
+                        Capabilities.EnergyStorage.BLOCK,
+                        neighborPos,
+                        neighborState,
+                        neighborBe,
+                        dir.getOpposite()
+                );
+                if (cap == null) {
+                    cap = level.getCapability(
+                            Capabilities.EnergyStorage.BLOCK,
+                            neighborPos,
+                            neighborState,
+                            neighborBe,
+                            null
+                    );
+                }
+                if (cap != null) {
+                    return true;
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        return false;
+    }
+
+    private static BlockPos findNearestBlockByPrefix(
+            ServerLevel level,
+            BlockPos center,
+            int rHoriz,
+            int rVert,
+            String namespacePrefix,
+            String requiredSubstring
+    ) {
+        BlockPos best = null;
+        double bestDist = Double.MAX_VALUE;
+        for (int dx = -rHoriz; dx <= rHoriz; dx++) {
+            for (int dy = -rVert; dy <= rVert; dy++) {
+                for (int dz = -rHoriz; dz <= rHoriz; dz++) {
+                    BlockPos p = center.offset(dx, dy, dz);
+                    String id = blockIdOf(level.getBlockState(p));
+                    if (id.startsWith(namespacePrefix) && id.contains(requiredSubstring)) {
+                        double dist = p.distSqr(center);
+                        if (dist < bestDist) {
+                            bestDist = dist;
+                            best = p;
+                        }
+                    }
+                }
+            }
+        }
+        return best;
+    }
+
+    private static Integer findIntInJson(JsonObject obj, String... keys) {
+        if (obj == null || obj.size() == 0) {
+            return null;
+        }
+        for (String key : keys) {
+            if (obj.has(key) && obj.get(key).isJsonPrimitive()) {
+                try {
+                    return obj.get(key).getAsInt();
+                } catch (Throwable ignored) {
+                }
+            }
+        }
+        for (Map.Entry<String, JsonElement> entry : obj.entrySet()) {
+            if (entry.getValue() instanceof JsonObject child) {
+                Integer nested = findIntInJson(child, keys);
+                if (nested != null) {
+                    return nested;
+                }
+            }
+        }
+        return null;
+    }
+
+    private static Boolean findBoolInJson(JsonObject obj, String... keys) {
+        if (obj == null || obj.size() == 0) {
+            return null;
+        }
+        for (String key : keys) {
+            if (obj.has(key) && obj.get(key).isJsonPrimitive()) {
+                try {
+                    if (obj.get(key).getAsJsonPrimitive().isBoolean()) {
+                        return obj.get(key).getAsBoolean();
+                    }
+                    if (obj.get(key).getAsJsonPrimitive().isNumber()) {
+                        return obj.get(key).getAsInt() != 0;
+                    }
+                } catch (Throwable ignored) {
+                }
+            }
+        }
+        for (Map.Entry<String, JsonElement> entry : obj.entrySet()) {
+            if (entry.getValue() instanceof JsonObject child) {
+                Boolean nested = findBoolInJson(child, keys);
+                if (nested != null) {
+                    return nested;
+                }
+            }
+        }
+        return null;
     }
 
     private static int readEnergyStored(ServerLevel level, BlockPos pos) {
@@ -2422,8 +3471,7 @@ public final class DiagnosticEngine {
         if (id == null || id.isBlank()) {
             return 0;
         }
-        if (id.equals("tconstruct:seared_melter")
-                || id.equals("tconstruct:smeltery_controller")
+        if ((id.startsWith("productivemetalworks:") && id.contains("foundry_controller"))
                 || id.equals("irons_spellbooks:scroll_forge")
                 || id.equals("irons_spellbooks:inscription_table")
                 || id.equals("irons_spellbooks:arcane_anvil")
@@ -2459,22 +3507,18 @@ public final class DiagnosticEngine {
                 || id.equals("ars_nouveau:storage_lectern")
                 || id.equals("irons_spellbooks:gold_spell_book")
                 || id.equals("irons_spellbooks:diamond_spell_book")
-                || id.equals("botania:runic_altar")
-                || id.equals("botania:terra_plate")
-                || id.equals("thermal:machine_frame")
-                || id.startsWith("thermal:machine_")
-                || id.startsWith("thermal:dynamo_")
+                || id.equals("naturesaura:nature_altar")
+                || id.equals("naturesaura:offering_table")
                 || id.equals("mob_grinding_utils:saw")
                 || id.equals("aether:altar")
                 || id.equals("aether:freezer")) {
             return 2;
         }
         if (id.startsWith("minecraft:netherite_")
-                || id.equals("tconstruct:foundry_controller")
-                || id.equals("tconstruct:scorched_alloyer")
                 || id.equals("irons_spellbooks:blaze_spell_book")
                 || id.equals("irons_spellbooks:necronomicon_spell_book")
                 || id.startsWith("refinedstorage:")
+                || id.startsWith("refinedstorage_quartz_arsenal:")
                 || id.startsWith("extrastorage:")
                 || id.equals("enderio:primitive_alloy_smelter")
                 || id.equals("enderio:alloy_smelter")
@@ -2488,7 +3532,7 @@ public final class DiagnosticEngine {
                 || id.equals("occultism:golden_sacrificial_bowl")
                 || id.equals("malum:spirit_altar")
                 || id.equals("forbidden_arcanus:hephaestus_forge")
-                || id.equals("botania:alfheim_portal")) {
+                || id.equals("evilcraft:blood_infuser")) {
             return 3;
         }
         if (id.equals("irons_spellbooks:netherite_spell_book")
