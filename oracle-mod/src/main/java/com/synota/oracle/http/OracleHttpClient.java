@@ -291,7 +291,7 @@ public final class OracleHttpClient {
                 HttpRequest.Builder reqBuilder = HttpRequest.newBuilder(uri)
                         .timeout(Duration.ofSeconds(timeoutSec))
                         .header("Accept", "application/json")
-                        .header("User-Agent", "SynotaVerityOracle/1.0.0 (Minecraft Forge 1.20.1)")
+                        .header("User-Agent", "SynotaVerityOracle/2.0.0 (Minecraft NeoForge 1.21.1)")
                         .GET();
                 if (backend.hasApiKey()) {
                     reqBuilder.header("Authorization", "Bearer " + backend.apiKey());
@@ -358,7 +358,7 @@ public final class OracleHttpClient {
                 .timeout(Duration.ofSeconds(timeoutSec))
                 .header("Content-Type", "application/json")
                 .header("Accept", "application/json")
-                .header("User-Agent", "SynotaVerityOracle/1.0.0 (Minecraft Forge 1.20.1)")
+                .header("User-Agent", "SynotaVerityOracle/2.0.0 (Minecraft NeoForge 1.21.1)")
                 .POST(HttpRequest.BodyPublishers.ofString(GSON.toJson(payload), StandardCharsets.UTF_8));
 
         if (backend.hasApiKey()) {
@@ -440,7 +440,7 @@ public final class OracleHttpClient {
                 .timeout(Duration.ofSeconds(Math.max(timeoutSec, 45)))
                 .header("Content-Type", "application/json")
                 .header("Accept", "application/json")
-                .header("User-Agent", "SynotaVerityOracle/1.0.0 (Minecraft Forge 1.20.1)")
+                .header("User-Agent", "SynotaVerityOracle/2.0.0 (Minecraft NeoForge 1.21.1)")
                 .POST(HttpRequest.BodyPublishers.ofString(GSON.toJson(payload), StandardCharsets.UTF_8));
 
         if (backend.hasApiKey()) {

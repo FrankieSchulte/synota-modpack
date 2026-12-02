@@ -15,6 +15,8 @@ import com.synota.oracle.entity.VerityEntity;
 import com.synota.oracle.memory.VerityPlayerData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -36,7 +38,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -162,12 +163,13 @@ public final class WorldContextCollector {
                 .orElse("unknown");
 
         int maxNbtChars = OracleConfig.SERVER.maxNbtChars.get();
+        HolderLookup.Provider registries = level.registryAccess();
         ItemStack mainhandStack = player.getMainHandItem();
         ItemStack offhandStack = player.getOffhandItem();
-        NbtSanitizer.ItemInspection mainhand = NbtSanitizer.inspectItem(mainhandStack, maxNbtChars);
-        NbtSanitizer.ItemInspection offhand = NbtSanitizer.inspectItem(offhandStack, maxNbtChars);
+        NbtSanitizer.ItemInspection mainhand = NbtSanitizer.inspectItem(mainhandStack, registries, maxNbtChars);
+        NbtSanitizer.ItemInspection offhand = NbtSanitizer.inspectItem(offhandStack, registries, maxNbtChars);
 
-        Map<String, NbtSanitizer.ItemInspection> armor = collectEquippedArmor(player, maxNbtChars);
+        Map<String, NbtSanitizer.ItemInspection> armor = collectEquippedArmor(player, registries, maxNbtChars);
         List<CuriosInspector.EquippedCurio> curios = CuriosInspector.inspect(player);
         List<StatusEffectSummary> activeEffects = collectStatusEffects(player);
         List<String> hotbarAndKeyItems = collectHotbarAndKeyItems(player);
@@ -394,12 +396,16 @@ public final class WorldContextCollector {
         );
     }
 
-    private static Map<String, NbtSanitizer.ItemInspection> collectEquippedArmor(ServerPlayer player, int maxNbtChars) {
+    private static Map<String, NbtSanitizer.ItemInspection> collectEquippedArmor(
+            ServerPlayer player,
+            HolderLookup.Provider registries,
+            int maxNbtChars
+    ) {
         Map<String, NbtSanitizer.ItemInspection> armor = new LinkedHashMap<>();
-        addArmorSlot(armor, "head", player.getItemBySlot(EquipmentSlot.HEAD), maxNbtChars);
-        addArmorSlot(armor, "chest", player.getItemBySlot(EquipmentSlot.CHEST), maxNbtChars);
-        addArmorSlot(armor, "legs", player.getItemBySlot(EquipmentSlot.LEGS), maxNbtChars);
-        addArmorSlot(armor, "feet", player.getItemBySlot(EquipmentSlot.FEET), maxNbtChars);
+        addArmorSlot(armor, "head", player.getItemBySlot(EquipmentSlot.HEAD), registries, maxNbtChars);
+        addArmorSlot(armor, "chest", player.getItemBySlot(EquipmentSlot.CHEST), registries, maxNbtChars);
+        addArmorSlot(armor, "legs", player.getItemBySlot(EquipmentSlot.LEGS), registries, maxNbtChars);
+        addArmorSlot(armor, "feet", player.getItemBySlot(EquipmentSlot.FEET), registries, maxNbtChars);
         return armor;
     }
 
@@ -407,10 +413,11 @@ public final class WorldContextCollector {
             Map<String, NbtSanitizer.ItemInspection> out,
             String slotKey,
             ItemStack stack,
+            HolderLookup.Provider registries,
             int maxNbtChars
     ) {
         if (stack != null && !stack.isEmpty()) {
-            NbtSanitizer.ItemInspection inspected = NbtSanitizer.inspectItem(stack, Math.min(maxNbtChars, 320));
+            NbtSanitizer.ItemInspection inspected = NbtSanitizer.inspectItem(stack, registries, Math.min(maxNbtChars, 320));
             if (inspected != null) {
                 out.put(slotKey, inspected);
             }
@@ -423,14 +430,15 @@ public final class WorldContextCollector {
             if (out.size() >= 12) {
                 break;
             }
-            ResourceLocation key = ForgeRegistries.MOB_EFFECTS.getKey(inst.getEffect());
-            String id = key != null ? key.toString() : "unknown";
+            String id = inst.getEffect().unwrapKey()
+                    .map(k -> k.location().toString())
+                    .orElse("unknown");
             out.add(new StatusEffectSummary(
                     id,
                     inst.getAmplifier() + 1,
                     inst.isInfiniteDuration() ? -1 : Math.max(0, inst.getDuration() / 20),
                     inst.isInfiniteDuration(),
-                    inst.getEffect().isBeneficial()
+                    inst.getEffect().value().isBeneficial()
             ));
         }
         return List.copyOf(out);
@@ -447,7 +455,7 @@ public final class WorldContextCollector {
             if (st.isEmpty()) {
                 continue;
             }
-            ResourceLocation key = ForgeRegistries.ITEMS.getKey(st.getItem());
+            ResourceLocation key = BuiltInRegistries.ITEM.getKey(st.getItem());
             String id = key != null ? key.toString() : "unknown";
             out.add("hotbar[" + i + "]:" + id + (st.getCount() > 1 ? " x" + st.getCount() : ""));
         }
@@ -458,7 +466,7 @@ public final class WorldContextCollector {
             if (st.isEmpty()) {
                 continue;
             }
-            ResourceLocation key = ForgeRegistries.ITEMS.getKey(st.getItem());
+            ResourceLocation key = BuiltInRegistries.ITEM.getKey(st.getItem());
             String id = key != null ? key.toString() : "";
             if (id.startsWith("synota:")
                     || id.contains("trophy")
@@ -475,10 +483,10 @@ public final class WorldContextCollector {
     }
 
     private static TargetEntityContext inspectTargetEntity(Entity entity, double distance, boolean inMushroomKingdom) {
-        ResourceLocation key = ForgeRegistries.ENTITY_TYPES.getKey(entity.getType());
+        ResourceLocation key = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType());
         String entityId = key != null ? key.toString() : "unknown";
         String rawName = entity.getDisplayName().getString();
-        String displayName = (inMushroomKingdom || Sm64ReflectionBridge.isSm64EntityId(entityId))
+        String displayName = (inMushroomKingdom || (Sm64ReflectionBridge.isImmersionEnabled() && Sm64ReflectionBridge.isSm64EntityId(entityId)))
                 ? Sm64ReflectionBridge.friendlyEntityName(entityId, rawName)
                 : rawName;
         BlockPos pos = entity.blockPosition();
@@ -501,7 +509,7 @@ public final class WorldContextCollector {
         } else if (entity instanceof ItemEntity ie) {
             ItemStack st = ie.getItem();
             if (!st.isEmpty()) {
-                ResourceLocation itemKey = ForgeRegistries.ITEMS.getKey(st.getItem());
+                ResourceLocation itemKey = BuiltInRegistries.ITEM.getKey(st.getItem());
                 String itemId = itemKey != null ? itemKey.toString() : "unknown";
                 droppedItem = itemId + " x" + st.getCount() + " (" + st.getHoverName().getString() + ")";
             }
@@ -538,7 +546,7 @@ public final class WorldContextCollector {
         Vec3 playerPos = player.position();
         List<NearbyEntitySummary> summaries = new ArrayList<>(candidates.size());
         for (LivingEntity le : candidates) {
-            ResourceLocation key = ForgeRegistries.ENTITY_TYPES.getKey(le.getType());
+            ResourceLocation key = BuiltInRegistries.ENTITY_TYPE.getKey(le.getType());
             String id = key != null ? key.toString() : "unknown";
             boolean boss = isBossLike(id, le);
             double dist = playerPos.distanceTo(le.position());
@@ -587,7 +595,7 @@ public final class WorldContextCollector {
         double closestBlueDist = Double.MAX_VALUE;
 
         for (Entity e : candidates) {
-            ResourceLocation key = ForgeRegistries.ENTITY_TYPES.getKey(e.getType());
+            ResourceLocation key = BuiltInRegistries.ENTITY_TYPE.getKey(e.getType());
             String id = key != null ? key.toString() : "unknown";
             if (!Sm64ReflectionBridge.isSm64EntityId(id) && !(e instanceof LivingEntity)) {
                 continue;
@@ -698,7 +706,7 @@ public final class WorldContextCollector {
         if (lower.contains("boss") || lower.contains("guardian") || lower.contains("monstrosity")) {
             return true;
         }
-        return entity.getMaxHealth() >= 100.0f && !entity.canChangeDimensions();
+        return entity.getMaxHealth() >= 100.0f && !entity.canChangeDimensions(entity.level(), entity.level());
     }
 
     private static NearbyScanContext scanNeighborhood(
@@ -870,7 +878,7 @@ public final class WorldContextCollector {
     }
 
     private static String blockIdOf(BlockState state) {
-        ResourceLocation key = ForgeRegistries.BLOCKS.getKey(state.getBlock());
+        ResourceLocation key = BuiltInRegistries.BLOCK.getKey(state.getBlock());
         return key != null ? key.toString() : "unknown";
     }
 }

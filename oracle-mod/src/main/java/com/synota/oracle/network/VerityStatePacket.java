@@ -1,17 +1,21 @@
 package com.synota.oracle.network;
 
-import com.synota.oracle.client.VerityClientPacketHandler;
+import com.synota.oracle.SynotaOracle;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.network.NetworkEvent;
-
-import java.util.function.Supplier;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
 
 /**
- * Lightweight S2C state packet controlling Verity's 3D sphere expression, HUD fallback &amp; voice playback state.
+ * Lightweight S2C NeoForge 1.21.1 payload controlling Verity's 3D sphere expression, HUD fallback &amp; voice playback state.
  */
-public final class VerityStatePacket {
+public final class VerityStatePacket implements CustomPacketPayload {
+    public static final CustomPacketPayload.Type<VerityStatePacket> TYPE =
+            new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath(SynotaOracle.MOD_ID, "verity_state"));
+
+    public static final StreamCodec<FriendlyByteBuf, VerityStatePacket> STREAM_CODEC =
+            StreamCodec.ofMember(VerityStatePacket::write, VerityStatePacket::decode);
+
     public enum Action {
         THINKING,
         SPEAKING_TEXT,
@@ -38,6 +42,11 @@ public final class VerityStatePacket {
         this.expression = (expression == null || expression.isBlank()) ? "happy" : expression;
     }
 
+    @Override
+    public Type<? extends CustomPacketPayload> type() {
+        return TYPE;
+    }
+
     public Action action() {
         return action;
     }
@@ -58,12 +67,12 @@ public final class VerityStatePacket {
         return expression;
     }
 
-    public static void encode(VerityStatePacket pkt, FriendlyByteBuf buf) {
-        buf.writeEnum(pkt.action);
-        buf.writeVarInt(pkt.streamId);
-        buf.writeUtf(pkt.subtitle, 340);
-        buf.writeBoolean(pkt.expectsAudio);
-        buf.writeUtf(pkt.expression, 32);
+    private void write(FriendlyByteBuf buf) {
+        buf.writeEnum(this.action);
+        buf.writeVarInt(this.streamId);
+        buf.writeUtf(this.subtitle, 340);
+        buf.writeBoolean(this.expectsAudio);
+        buf.writeUtf(this.expression, 32);
     }
 
     public static VerityStatePacket decode(FriendlyByteBuf buf) {
@@ -73,13 +82,5 @@ public final class VerityStatePacket {
         boolean expectsAudio = buf.readBoolean();
         String expression = buf.isReadable() ? buf.readUtf(32) : "neutral";
         return new VerityStatePacket(action, streamId, subtitle, expectsAudio, expression);
-    }
-
-    public static void handle(VerityStatePacket pkt, Supplier<NetworkEvent.Context> ctxSupplier) {
-        NetworkEvent.Context ctx = ctxSupplier.get();
-        ctx.enqueueWork(() ->
-                DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> VerityClientPacketHandler.handleState(pkt))
-        );
-        ctx.setPacketHandled(true);
     }
 }

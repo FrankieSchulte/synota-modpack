@@ -1,6 +1,6 @@
 package com.synota.oracle.config;
 
-import net.minecraftforge.common.ForgeConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * Pure client-side visual & audio preferences for Verity ({@code config/synota_oracle-client.toml}).
@@ -9,11 +9,11 @@ import net.minecraftforge.common.ForgeConfigSpec;
 public final class OracleClientConfig {
     public static final String CLIENT_CONFIG_FILENAME = "synota_oracle-client.toml";
 
-    public static final ForgeConfigSpec CLIENT_SPEC;
+    public static final ModConfigSpec CLIENT_SPEC;
     public static final Client CLIENT;
 
     static {
-        ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
+        ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
         CLIENT = new Client(builder);
         CLIENT_SPEC = builder.build();
     }
@@ -28,17 +28,17 @@ public final class OracleClientConfig {
     }
 
     public static final class Client {
-        public final ForgeConfigSpec.BooleanValue enableVerityHud;
-        public final ForgeConfigSpec.EnumValue<HudCorner> hudCorner;
-        public final ForgeConfigSpec.IntValue hudXOffset;
-        public final ForgeConfigSpec.IntValue hudYOffset;
-        public final ForgeConfigSpec.IntValue faceSizePx;
-        public final ForgeConfigSpec.BooleanValue showWhenIdle;
-        public final ForgeConfigSpec.BooleanValue showSubtitleBubble;
-        public final ForgeConfigSpec.BooleanValue enableVoice;
-        public final ForgeConfigSpec.DoubleValue voiceVolume;
+        public final ModConfigSpec.BooleanValue enableVerityHud;
+        public final ModConfigSpec.EnumValue<HudCorner> hudCorner;
+        public final ModConfigSpec.IntValue hudXOffset;
+        public final ModConfigSpec.IntValue hudYOffset;
+        public final ModConfigSpec.IntValue faceSizePx;
+        public final ModConfigSpec.BooleanValue showWhenIdle;
+        public final ModConfigSpec.BooleanValue showSubtitleBubble;
+        public final ModConfigSpec.BooleanValue enableVoice;
+        public final ModConfigSpec.DoubleValue voiceVolume;
 
-        Client(ForgeConfigSpec.Builder builder) {
+        Client(ModConfigSpec.Builder builder) {
             builder.comment("Verity (Synota Oracle) client-side HUD & voice playback preferences.");
             builder.push("verity_hud");
             enableVerityHud = builder

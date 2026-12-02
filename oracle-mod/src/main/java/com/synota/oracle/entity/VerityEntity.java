@@ -30,7 +30,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.FluidType;
 
 import java.util.EnumSet;
 import java.util.Locale;
@@ -95,13 +95,13 @@ public final class VerityEntity extends PathfinderMob {
     }
 
     @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        this.entityData.define(DATA_OWNER_UUID, Optional.empty());
-        this.entityData.define(DATA_EXPRESSION, "happy");
-        this.entityData.define(DATA_STAYING, false);
-        this.entityData.define(DATA_TALKING, false);
-        this.entityData.define(DATA_ANNOYED_TICKS, 0);
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_OWNER_UUID, Optional.empty());
+        builder.define(DATA_EXPRESSION, "happy");
+        builder.define(DATA_STAYING, false);
+        builder.define(DATA_TALKING, false);
+        builder.define(DATA_ANNOYED_TICKS, 0);
     }
 
     @Override
@@ -294,11 +294,6 @@ public final class VerityEntity extends PathfinderMob {
     @Override
     public boolean removeWhenFarAway(double distanceToClosestPlayer) {
         return false;
-    }
-
-    @Override
-    protected float getStandingEyeHeight(net.minecraft.world.entity.Pose pose, net.minecraft.world.entity.EntityDimensions dims) {
-        return dims.height * 0.5f;
     }
 
     // -------------------------------------------------------------------------

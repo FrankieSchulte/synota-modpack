@@ -1,6 +1,6 @@
 package com.synota.oracle.config;
 
-import net.minecraftforge.common.ForgeConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec;
 
 import java.net.URI;
 import java.util.Locale;
@@ -10,7 +10,7 @@ import java.util.Locale;
  *
  * <p>Registered as {@code ModConfig.Type.COMMON} under the explicit filename
  * {@code config/synota_oracle-server.toml} rather than {@code ModConfig.Type.SERVER}
- * specifically so Forge's {@code ConfigSync} packet NEVER transmits secrets
+ * specifically so NeoForge's {@code ConfigSync} packet NEVER transmits secrets
  * (such as {@code apiKey}) to connecting clients.
  *
  * <p>For Proxmox / Pelican deployments, environment variables override TOML values:
@@ -47,7 +47,7 @@ public final class OracleConfig {
     public static final String DEFAULT_GEMINI_TTS_VOICE = "Charon";
     public static final String DEFAULT_PERSONALITY_MODE = "verity";
 
-    public static final ForgeConfigSpec SERVER_SPEC;
+    public static final ModConfigSpec SERVER_SPEC;
     public static final Server SERVER;
     /** Alias for {@link #SERVER}, clarifying that this spec is registered as {@code ModConfig.Type.COMMON}. */
     public static final Server COMMON;
@@ -65,7 +65,7 @@ public final class OracleConfig {
     private static volatile String runtimePersonalityModeOverride = null;
 
     static {
-        ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
+        ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
         SERVER = new Server(builder);
         COMMON = SERVER;
         SERVER_SPEC = builder.build();
@@ -683,49 +683,50 @@ public final class OracleConfig {
     }
 
     public static final class Server {
-        public final ForgeConfigSpec.BooleanValue enabled;
-        public final ForgeConfigSpec.ConfigValue<String> sidecarUrl;
-        public final ForgeConfigSpec.ConfigValue<String> baseUrl;
-        public final ForgeConfigSpec.ConfigValue<String> apiKey;
-        public final ForgeConfigSpec.ConfigValue<String> model;
-        public final ForgeConfigSpec.IntValue requestTimeoutSeconds;
-        public final ForgeConfigSpec.IntValue maxOutputTokens;
-        public final ForgeConfigSpec.DoubleValue temperature;
+        public final ModConfigSpec.BooleanValue enabled;
+        public final ModConfigSpec.ConfigValue<String> sidecarUrl;
+        public final ModConfigSpec.ConfigValue<String> baseUrl;
+        public final ModConfigSpec.ConfigValue<String> apiKey;
+        public final ModConfigSpec.ConfigValue<String> model;
+        public final ModConfigSpec.IntValue requestTimeoutSeconds;
+        public final ModConfigSpec.IntValue maxOutputTokens;
+        public final ModConfigSpec.DoubleValue temperature;
 
-        public final ForgeConfigSpec.IntValue cooldownSeconds;
-        public final ForgeConfigSpec.IntValue maxQuestionLength;
-        public final ForgeConfigSpec.IntValue memoryTurns;
-        public final ForgeConfigSpec.IntValue memoryTtlMinutes;
-        public final ForgeConfigSpec.IntValue maxConcurrentRequests;
-        public final ForgeConfigSpec.IntValue permissionLevel;
+        public final ModConfigSpec.IntValue cooldownSeconds;
+        public final ModConfigSpec.IntValue maxQuestionLength;
+        public final ModConfigSpec.IntValue memoryTurns;
+        public final ModConfigSpec.IntValue memoryTtlMinutes;
+        public final ModConfigSpec.IntValue maxConcurrentRequests;
+        public final ModConfigSpec.IntValue permissionLevel;
 
-        public final ForgeConfigSpec.DoubleValue raycastDistance;
-        public final ForgeConfigSpec.DoubleValue entityRaycastDistance;
-        public final ForgeConfigSpec.IntValue scanHorizontalRadius;
-        public final ForgeConfigSpec.IntValue scanVerticalRadius;
-        public final ForgeConfigSpec.IntValue maxNbtChars;
-        public final ForgeConfigSpec.BooleanValue includeNearbyScan;
-        public final ForgeConfigSpec.BooleanValue includeBlockEntityNbt;
-        public final ForgeConfigSpec.BooleanValue includeNearbyEntities;
-        public final ForgeConfigSpec.BooleanValue includeLiveRecipes;
+        public final ModConfigSpec.DoubleValue raycastDistance;
+        public final ModConfigSpec.DoubleValue entityRaycastDistance;
+        public final ModConfigSpec.IntValue scanHorizontalRadius;
+        public final ModConfigSpec.IntValue scanVerticalRadius;
+        public final ModConfigSpec.IntValue maxNbtChars;
+        public final ModConfigSpec.BooleanValue includeNearbyScan;
+        public final ModConfigSpec.BooleanValue includeBlockEntityNbt;
+        public final ModConfigSpec.BooleanValue includeNearbyEntities;
+        public final ModConfigSpec.BooleanValue includeLiveRecipes;
+        public final ModConfigSpec.BooleanValue enableMushroomKingdomImmersion;
 
-        public final ForgeConfigSpec.ConfigValue<String> packName;
-        public final ForgeConfigSpec.ConfigValue<String> personalityMode;
-        public final ForgeConfigSpec.ConfigValue<String> extraSystemInstructions;
+        public final ModConfigSpec.ConfigValue<String> packName;
+        public final ModConfigSpec.ConfigValue<String> personalityMode;
+        public final ModConfigSpec.ConfigValue<String> extraSystemInstructions;
 
-        public final ForgeConfigSpec.BooleanValue ttsEnabled;
-        public final ForgeConfigSpec.ConfigValue<String> ttsProvider;
-        public final ForgeConfigSpec.ConfigValue<String> ttsBaseUrl;
-        public final ForgeConfigSpec.ConfigValue<String> ttsApiKey;
-        public final ForgeConfigSpec.ConfigValue<String> ttsModel;
-        public final ForgeConfigSpec.ConfigValue<String> ttsVoice;
-        public final ForgeConfigSpec.IntValue ttsMaxChars;
-        public final ForgeConfigSpec.IntValue ttsTimeoutSeconds;
+        public final ModConfigSpec.BooleanValue ttsEnabled;
+        public final ModConfigSpec.ConfigValue<String> ttsProvider;
+        public final ModConfigSpec.ConfigValue<String> ttsBaseUrl;
+        public final ModConfigSpec.ConfigValue<String> ttsApiKey;
+        public final ModConfigSpec.ConfigValue<String> ttsModel;
+        public final ModConfigSpec.ConfigValue<String> ttsVoice;
+        public final ModConfigSpec.IntValue ttsMaxChars;
+        public final ModConfigSpec.IntValue ttsTimeoutSeconds;
 
-        Server(ForgeConfigSpec.Builder builder) {
+        Server(ModConfigSpec.Builder builder) {
             builder.comment(
-                    "Synota Frontier Oracle server configuration.",
-                    "SECURITY: Registered as ModConfig.Type.COMMON so Forge ConfigSync NEVER transmits secrets to connecting clients.",
+                    "Synota Frontier Oracle server configuration (NeoForge 1.21.1).",
+                    "SECURITY: Registered as ModConfig.Type.COMMON so NeoForge ConfigSync NEVER transmits secrets to connecting clients.",
                     "NEVER commit or export this file inside pack/config/ with real API keys.",
                     "On Proxmox/Pelican servers, prefer environment variables: SYNOTA_ORACLE_API_KEY, SYNOTA_ORACLE_BASE_URL, SYNOTA_ORACLE_MODEL, SYNOTA_ORACLE_SIDECAR_URL.",
                     "For quick singleplayer/admin testing, OPs can also run /oracle setkey <apiKey>, /oracle setmodel <model>, /oracle seturl <url>, and /oracle clearkey in chat."
@@ -815,6 +816,9 @@ public final class OracleConfig {
             includeLiveRecipes = builder
                     .comment("Include compact live RecipeManager entries (crafting/smelting/smithing) for held items and looked-at blocks.")
                     .define("includeLiveRecipes", true);
+            enableMushroomKingdomImmersion = builder
+                    .comment("Enable optional Super Mario 64 Mushroom Kingdom immersion mode when mario64_dimension is installed (disabled by default in Synota 2.0 NeoForge 1.21.1).")
+                    .define("enableMushroomKingdomImmersion", false);
             builder.pop();
 
             builder.push("prompt");

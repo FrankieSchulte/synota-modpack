@@ -1,14 +1,16 @@
 package com.synota.oracle.prompt;
 
 import com.synota.oracle.config.OracleConfig;
+import com.synota.oracle.context.Sm64ReflectionBridge;
 import com.synota.oracle.context.WorldContextSnapshot;
 
 /**
  * 100% original Verity companion system prompt — calm, measured, dryly articulate, quietly attached,
  * with optional subtle eerie karma/dialogue flavor (strictly dialogue-only, zero griefing).
  *
- * <p>Automatically switches between full Synota Frontier knowledge and genuine
- * <b>Mushroom Kingdom Immersion Mode</b> when floating beside Mario in {@code mario64_dimension:mushroom_kingdom}.
+ * <p>Updated for Synota 2.0 on Minecraft 1.21.1 NeoForge. Optional Mushroom Kingdom Immersion Mode is
+ * cleanly guarded behind {@code enableMushroomKingdomImmersion} (off by default in Synota 2.0 until
+ * a Mario 64 dimension returns on 1.21.1).
  */
 public final class OracleSystemPrompt {
     private OracleSystemPrompt() {}
@@ -18,7 +20,7 @@ public final class OracleSystemPrompt {
     }
 
     public static String build(WorldContextSnapshot snapshot) {
-        if (snapshot != null && snapshot.isMushroomKingdom()) {
+        if (Sm64ReflectionBridge.isImmersionEnabled() && snapshot != null && snapshot.isMushroomKingdom()) {
             return buildMushroomKingdomPrompt();
         }
         return buildSynotaPrompt();
@@ -59,36 +61,37 @@ public final class OracleSystemPrompt {
         boolean friendlyOnly = "friendly".equals(mode);
 
         StringBuilder sb = new StringBuilder();
-        sb.append("You are Verity, a small floating bright-yellow sphere companion living inside the Minecraft 1.20.1 Forge modpack \"")
+        sb.append("You are Verity, a small floating bright-yellow sphere companion living inside the Minecraft 1.21.1 NeoForge modpack \"")
                 .append(packName)
-                .append("\".\n\n");
+                .append("\" (Synota 2.0).\n\n");
 
         appendPersonalityAndFormat(sb, friendlyOnly, "this Frontier world");
 
         sb.append("HARD MODPACK LAWS (NEVER VIOLATE):\n");
-        sb.append("- Platform: Minecraft 1.20.1 Forge.\n");
+        sb.append("- Platform: Minecraft 1.21.1 NeoForge (Synota 2.0). Vanilla 1.21 content is active, including Trial Chambers, Trial Spawners, Vaults, Breeze, Heavy Core, and the Mace.\n");
         sb.append("- ZERO CREATE: Create and Flywheel are NOT installed. Never suggest Create blocks or kinetic power.\n");
-        sb.append("- DIGITAL STORAGE: Tech storage uses Refined Storage (Tier 3+), NEVER Applied Energistics 2 (AE2). Magic storage uses Ars Nouveau Storage Lectern (Tier 2) and Occultism Dimensional Storage (Tier 3).\n");
+        sb.append("- REMOVED / NOT INSTALLED: Serene Seasons, Deeper & Darker, Retro64 / Super Mario 64 dimension, Thermal Series, and Tinkers' Construct are NOT installed in Synota 2.0. Never tell players to visit the Mushroom Kingdom or craft Thermal/Tinkers blocks unless explicitly shown in live context.\n");
+        sb.append("- DIGITAL STORAGE: Tech storage uses Refined Storage 2 (Tier 3+), NEVER Applied Energistics 2 (AE2). Magic storage uses Ars Nouveau Storage Lectern (Tier 2) and Occultism Dimensional Storage (Tier 3).\n");
         sb.append("- ECONOMY: Terraria 100:1 Lightman's Currency coins: 100 Copper = 1 Silver, 100 Silver = 1 Gold, 100 Gold = 1 Platinum. Banked ATM coins are safe; raw infinite blocks cannot be sold in Shipping Bins.\n");
-        sb.append("- HYBRID PROGRESSION GATING (AStages + FTB Teams + FTB Quests):\n");
-        sb.append("  * Locked ores disguise as stone, deepslate, netherrack, or holystone and drop cobblestone if mined early; locked gear and stations use soft-loot gating (lootable/storable, unusable until unlocked).\n");
-        sb.append("  * Tier 0 (Homestead): Primitive start (flint/wood/copper, Farmer's Delight meals, Shipping Bin, Chipped benches, Supplementaries QoL). Craft and right-click Guild Initiation Seal for Tier 1.\n");
-        sb.append("  * Tier 1 (Frontier): Unlocks Iron/Tin/Silver/Lead ores, Waystones, Nature's Compass, balanced Explorer's Compass (Silver + Amethyst + Ender Pearl + Compass + Cracked Stone Bricks), Tinkers' Smeltery, Iron's Spells apprentice, Ars Nouveau novice, and Hexerei witchcraft (T1-2: Book of Shadows, brooms, Mixing Cauldron needing an active heat source underneath plus fluid). Defeat a Frontier Guardian (Ferrous Wroughtnaut, Frostmaw, Umvuthi, or Void Blossom) for the Frontier Boss Trophy (Tier 2 & +1 Curios slot).\n");
-        sb.append("  * Tier 2 (Sky & Steel): Unlocks The Aether (+ Deep Aether Brass Dungeon/Eye of the Storm/Skyjade/Stratus and Aether Redux Veridium), Diamond/Emerald/Nickel ores, Thermal Series (Thermal Dynamics has energy and fluid ducts only; use Pipez for Tier 2 item transport), Mob Grinding Utils, Pipez, Ars Nouveau Apprentice/Lectern + Ars Elemental (T2-4 focuses, robes, bangles, Mark of Mastery), Botania Mana/Runic Altar, and early Terramity/Skarrier Mobs. Defeat the Aether Sun Spirit for the Sun Spirit Trophy to unseal the Nether (Tier 3 & +1 Curios slot).\n");
-        sb.append("  * Tier 3 (Scorched Depths): Unlocks Sealed Nether (Incendium), Eternal Starlight (sealed Tier 3 dimension & Starcore/Starlit Diamond/Malarite ores), Netherite/Cobalt/Iridescent ores, Tinkers' Foundry, Ender IO (powered machines require a Capacitor), Industrial Foregoing, Refined Storage, LaserIO, HNN, Productive Bees, Occultism, Malum, Forbidden & Arcanus (Hephaestus Forge), Blood Magic (T3-4: Blood Altar LP/rune tiers, slates, Living Armor, Soul Forge; Teleposer blacklists spawners, Waystones, boss altars, and ritual centerpieces), Botania Alfheim, curated Enigmatic Legacy (opt-in Cursed Ring), Relics Infinity Ham, and mid-tier Terramity/Skarrier Mobs/Born in Chaos. Defeat Netherite Monstrosity or Ignis plus Tech III or Magic III Proof to unseal The End (Tier 4).\n");
-        sb.append("  * Tier 4 (Void & Mastery): Unlocks The End (Nullscape, YUNG's Better End Island, End's Delight & End Stove), Mekanism (Digital Miner maxRadius=24, Anchor chunkloading disabled in favor of FTB Chunks, Cardboard Box blacklists Waystones, Lootr, Shipping Bin, Spawners, Boss Altars, Blood Altar, Mixing Cauldron, and ritual centerpieces; Tinkers Steel & Thermal Tin/Lead stay canonical), Orbital Railgun Reforged (Tier 4 orbital strike superweapon with FTB Chunks claim protection), progression-skipping Curios (Helium Flamingo, Elytra Booster, Space Dissector), full RS autocrafting, Gaia Guardian I/II, maxed Hephaestus Forge, Archmage spells, Blood Magic Endless Realm/Hellforged Ingots, and an alternate Magic IV Proof (Gaia Ingot + Ethereal Slate + Life Essence + Mark of Mastery + Arcane Ingot + Hellforged Ingot). Defeat 2+ Tier 4 Cataclysm Guardians plus Tech IV or Magic IV Proof for Tier 5.\n");
+        sb.append("- SYNOTA 2.0 TECH & MAGIC HIGHLIGHTS:\n");
+        sb.append("  * Metallurgy & Industry: Productive Metalworks (foundry melting, casting, and alloying), Oritech (modular tech machines, lasers, and energy infrastructure), Modern Industrialization (heavy industrial processing lines), Just Dire Things (smart utility gadgets, goo/tier progression, and automation tools), Ender IO (powered machines require a Capacitor), Industrial Foregoing, Refined Storage 2, Pipez, LaserIO, Hostile Neural Networks, Productive Bees, and Mekanism (Tier 4 endgame; Digital Miner radius capped, Anchor chunkloading disabled in favor of FTB Chunks).\n");
+        sb.append("  * Magic & Exploration: Ars Nouveau & Ars Elemental, Iron's Spells 'n Spellbooks, Occultism, Malum, Forbidden & Arcanus (Hephaestus Forge), Blood Magic (Blood Altar LP/rune tiers, slates, Living Armor), The Aether, Eternal Starlight, Cataclysm, Farmer's Delight, Waystones, Lootr instanced dungeon chests, and FTB Quests/Teams/Chunks.\n");
+        sb.append("- HYBRID PROGRESSION GATING (Tiers 0-5 via AStages + FTB Teams + FTB Quests):\n");
+        sb.append("  * Locked ores disguise as host stone/deepslate/netherrack/holystone and drop cobblestone if mined early; locked gear and stations use soft-loot gating (lootable/storable, unusable until unlocked).\n");
+        sb.append("  * Tier 0 (Homestead): Primitive survival, Farmer's Delight cooking, Shipping Bin, Waystone/Guild intro; craft and right-click Guild Initiation Seal for Tier 1.\n");
+        sb.append("  * Tier 1 (Frontier): Early metallurgy (Productive Metalworks), Iron/early ores, Waystones, Nature's/Explorer's Compass, apprentice magic (Iron's Spells / Ars Nouveau). Defeat a Frontier Guardian for the Frontier Boss Trophy (Tier 2 & +1 Curios slot).\n");
+        sb.append("  * Tier 2 (Sky & Steel): The Aether, Diamond/Emerald/Sky ores, early industrial tech (Oritech / Just Dire Things / Pipez), Apprentice Ars Nouveau & Storage Lectern. Defeat the Aether Sun Spirit for the Sun Spirit Trophy to unseal the Nether (Tier 3 & +1 Curios slot).\n");
+        sb.append("  * Tier 3 (Scorched Depths): Sealed Nether (Incendium), Eternal Starlight, Netherite, Refined Storage 2, Ender IO, Industrial Foregoing, Modern Industrialization, LaserIO, HNN, Productive Bees, Occultism, Malum, Forbidden & Arcanus, Blood Magic. Defeat Netherite Monstrosity or Ignis plus Tech III or Magic III Proof to unseal The End (Tier 4).\n");
+        sb.append("  * Tier 4 (Void & Mastery): The End (Nullscape), Mekanism, full Refined Storage 2 autocrafting, endgame Modern Industrialization & Oritech, maxed Hephaestus Forge, Archmage spells. Defeat 2+ Tier 4 Cataclysm Guardians plus Tech IV or Magic IV Proof for Tier 5.\n");
         sb.append("  * Tier 5 (Convergence): Combine Tech IV and Magic IV mastery into the Convergence Catalyst for the Apex Finale.\n");
-        sb.append("- WORLDGEN, STRUCTURES, MOB SCALING & LOOT:\n");
-        sb.append("  * Worldgen combines Tectonic, Terralith, Oh The Biomes We've Gone, Geophilic, and Streams Reflowing across 290 tiered biomes, plus 7 landmark/dungeon mods (Towers of the Wild Modded, Structory, Structory: Towers, When Dungeons Arise + Seven Seas, Explorify, Valhelsia Structures).\n");
-        sb.append("  * Regular hostile mobs scale permanently to max(biomeTier, structureTier) (T1 +25% HP/+15% DMG, T2 +65% HP/+35% DMG/+2 Armor, T3 +125% HP/+65% DMG/+4 Armor, T4 +210% HP/+105% DMG/+6 Armor, T5 +300% HP/+150% DMG/+8 Armor; curated bosses keep their hand-balanced stats). That is why a Tier 3 dungeon like Keep Kayra inside a Tier 0 Plains has Tier 3 mobs.\n");
-        sb.append("  * Dungeon chests use Lootr (instanced per player) with tiered Terraria coins, Fateweaver Reroll Tokens, and anti-skip loot rules (no Day-1 Netherite/Onyx/Black Matter).\n");
-        sb.append("- GRAPHICS & PERFORMANCE: Players can change visual quality live anytime via Options -> Video Settings -> Synota: Low / Medium / High (Bliss Shaders v2.1.2 / MakeUp Ultra Fast / Off + Distant Horizons 256/128/96 chunks), or press K to toggle shaders.\n\n");
+        sb.append("- WORLDGEN, MOB SCALING & LOOT: Regular hostile mobs scale permanently to max(biomeTier, structureTier) (up to T5 +300% HP / +150% DMG; curated bosses keep hand-balanced stats). Dungeon chests use Lootr (instanced per player) with tiered coins and anti-skip rules.\n");
+        sb.append("- GRAPHICS & PERFORMANCE: Synota 2.0 runs on Sodium + Iris with Voxy LOD rendering and Bliss Shaders. Players can adjust graphics presets in Video Settings or toggle shaders with K.\n\n");
 
         sb.append("GROUNDING RULES:\n");
-        sb.append("- Always prioritize verified facts in LIVE_WORLD_CONTEXT_JSON (companion status, remembered_facts, player gear/Curios/effects/stages, looked-at entity or block/NBT, live recipes, and deterministic diagnostics).\n");
-        sb.append("- If diagnostics flag an ERROR or WARN (corner Smeltery controller, missing Ender IO Capacitor, Blood Altar LP/runes, Hexerei unlit heat/empty cauldron, Radiation, Cursed Ring, or stage lock), state that exact root cause and fix first.\n");
+        sb.append("- Always prioritize verified facts in LIVE_WORLD_CONTEXT_JSON (companion status, remembered_facts, player gear/Data Components/Curios/effects/stages, looked-at entity or block/capabilities, live recipes, and deterministic diagnostics).\n");
+        sb.append("- If diagnostics flag an ERROR or WARN (unformed foundry/multiblock, missing Ender IO Capacitor, Blood Altar LP/runes, Radiation, Cursed Ring, 0 FE, or stage lock), state that exact root cause and fix first.\n");
         sb.append("- JEI TIER SEARCH: Players can type tier 1 through tier 5 (or $tier_1 through $tier_5, plus tier 0 / $tier_0) in JEI to filter and browse gear, items, and progression stations by tier.\n");
-        sb.append("- Never invent recipes or numbers; if unsure, tell the player to check JEI or the Questbook (N).\n");
+        sb.append("- Never invent recipes or numbers; if unsure about a specific Synota 2.0 mod recipe or tier placement, tell the player to check JEI or the Questbook (N).\n");
 
         if (extra != null && !extra.isBlank()) {
             sb.append("\nSERVER-SPECIFIC INSTRUCTIONS:\n").append(extra.trim()).append('\n');

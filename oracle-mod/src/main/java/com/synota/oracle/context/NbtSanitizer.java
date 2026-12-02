@@ -4,39 +4,51 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.DynamicOps;
+import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.ByteArrayTag;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.IntArrayTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.LongArrayTag;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.NumericTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.energy.IEnergyStorage;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.capability.IFluidHandler;
-import net.minecraftforge.items.IItemHandler;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.neoforge.capabilities.BlockCapability;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.items.IItemHandler;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 
 /**
- * Extracts sanitized, size-capped Forge capability summaries (FE energy, fluid tanks, inventory stacks)
- * with sided {@link Direction} fallback (null -> hitFace -> cardinal faces) and filtered NBT snapshots
- * from BlockEntities and ItemStacks without leaking huge or sensitive payloads.
+ * Extracts sanitized, size-capped NeoForge 1.21.1 capability summaries (FE energy, fluid tanks, inventory stacks)
+ * with sided {@link Direction} fallback (null -> hitFace -> cardinal faces), BlockEntity NBT snapshots,
+ * and ItemStack 1.21.1 Data Component / enchantment summaries without leaking huge or sensitive payloads.
  */
 public final class NbtSanitizer {
     private static final int MAX_DEPTH = 4;
@@ -46,10 +58,27 @@ public final class NbtSanitizer {
 
     private static final Set<String> SKIPPED_KEYS = Set.of(
             "x", "y", "z", "id", "keepPacked",
-            "ForgeCaps", "SkullOwner", "RecipesUsed",
+            "ForgeCaps", "neoforge:attachments", "SkullOwner", "RecipesUsed",
             "Owner", "OwnerUUID", "owner", "owner_uuid", "UUID", "uuid",
             "LootTable", "LootTableSeed", "CustomName",
             "Attributes", "AttributeModifiers"
+    );
+
+    private static final Set<String> SKIPPED_COMPONENT_IDS = Set.of(
+            "minecraft:damage",
+            "minecraft:max_damage",
+            "minecraft:repair_cost",
+            "minecraft:enchantments",
+            "minecraft:stored_enchantments",
+            "minecraft:custom_data",
+            "minecraft:custom_name",
+            "minecraft:item_name",
+            "minecraft:lore",
+            "minecraft:attribute_modifiers",
+            "minecraft:hide_additional_tooltip",
+            "minecraft:hide_tooltip",
+            "minecraft:unbreakable",
+            "minecraft:rarity"
     );
 
     private NbtSanitizer() {}
@@ -98,17 +127,17 @@ public final class NbtSanitizer {
             return null;
         }
 
-        ResourceLocation beKey = ForgeRegistries.BLOCK_ENTITY_TYPES.getKey(be.getType());
+        ResourceLocation beKey = BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(be.getType());
         String beType = beKey != null ? beKey.toString() : be.getClass().getSimpleName();
 
-        // 1. Forge Energy capability with sided fallback (null -> hitFace -> all 6 sides)
+        // 1. NeoForge Energy capability with sided fallback (null -> hitFace -> all 6 sides)
         EnergySummary energySummary = null;
-        SidedCapResult<IEnergyStorage> energyCap = probeCapability(be, ForgeCapabilities.ENERGY, hitFace);
+        SidedCapResult<IEnergyStorage> energyCap = probeCapability(be, Capabilities.EnergyStorage.BLOCK, hitFace);
         if (energyCap != null) {
             IEnergyStorage storage = energyCap.capability();
-            // If unsided returned 0 capacity, also check hitFace/other sides (common for Thermal/Mekanism/Ender IO!)
+            // If unsided returned 0 capacity, also check hitFace/other sides (common for Oritech/Mekanism/Ender IO/MI!)
             if (storage.getMaxEnergyStored() <= 0 && energyCap.side() == null) {
-                SidedCapResult<IEnergyStorage> sided = probeSidedOnly(be, ForgeCapabilities.ENERGY, hitFace);
+                SidedCapResult<IEnergyStorage> sided = probeSidedOnly(be, Capabilities.EnergyStorage.BLOCK, hitFace);
                 if (sided != null && sided.capability().getMaxEnergyStored() > 0) {
                     energyCap = sided;
                     storage = sided.capability();
@@ -123,14 +152,14 @@ public final class NbtSanitizer {
             );
         }
 
-        // 2. Forge Fluid Handler capability with sided fallback
+        // 2. NeoForge Fluid Handler capability with sided fallback
         List<FluidTankSummary> tanks = new ArrayList<>();
         String fluidSide = null;
-        SidedCapResult<IFluidHandler> fluidCap = probeCapability(be, ForgeCapabilities.FLUID_HANDLER, hitFace);
+        SidedCapResult<IFluidHandler> fluidCap = probeCapability(be, Capabilities.FluidHandler.BLOCK, hitFace);
         if (fluidCap != null) {
             IFluidHandler handler = fluidCap.capability();
             if (handler.getTanks() <= 0 && fluidCap.side() == null) {
-                SidedCapResult<IFluidHandler> sided = probeSidedOnly(be, ForgeCapabilities.FLUID_HANDLER, hitFace);
+                SidedCapResult<IFluidHandler> sided = probeSidedOnly(be, Capabilities.FluidHandler.BLOCK, hitFace);
                 if (sided != null && sided.capability().getTanks() > 0) {
                     fluidCap = sided;
                     handler = sided.capability();
@@ -144,7 +173,7 @@ public final class NbtSanitizer {
                 String fluidId = "minecraft:empty";
                 int amount = 0;
                 if (!stack.isEmpty()) {
-                    ResourceLocation flKey = ForgeRegistries.FLUIDS.getKey(stack.getFluid());
+                    ResourceLocation flKey = BuiltInRegistries.FLUID.getKey(stack.getFluid());
                     fluidId = flKey != null ? flKey.toString() : "unknown";
                     amount = stack.getAmount();
                 }
@@ -152,16 +181,16 @@ public final class NbtSanitizer {
             }
         }
 
-        // 3. Forge Item Handler capability with sided fallback (compact aggregated stack counts)
+        // 3. NeoForge Item Handler capability with sided fallback (compact aggregated stack counts)
         List<ItemSlotSummary> items = new ArrayList<>();
         String itemSide = null;
         int totalSlots = 0;
         int occupiedSlots = 0;
-        SidedCapResult<IItemHandler> itemCap = probeCapability(be, ForgeCapabilities.ITEM_HANDLER, hitFace);
+        SidedCapResult<IItemHandler> itemCap = probeCapability(be, Capabilities.ItemHandler.BLOCK, hitFace);
         if (itemCap != null) {
             IItemHandler handler = itemCap.capability();
             if (handler.getSlots() <= 0 && itemCap.side() == null) {
-                SidedCapResult<IItemHandler> sided = probeSidedOnly(be, ForgeCapabilities.ITEM_HANDLER, hitFace);
+                SidedCapResult<IItemHandler> sided = probeSidedOnly(be, Capabilities.ItemHandler.BLOCK, hitFace);
                 if (sided != null && sided.capability().getSlots() > 0) {
                     itemCap = sided;
                     handler = sided.capability();
@@ -175,7 +204,7 @@ public final class NbtSanitizer {
                 ItemStack st = handler.getStackInSlot(i);
                 if (!st.isEmpty()) {
                     occupiedSlots++;
-                    ResourceLocation itemKey = ForgeRegistries.ITEMS.getKey(st.getItem());
+                    ResourceLocation itemKey = BuiltInRegistries.ITEM.getKey(st.getItem());
                     String id = itemKey != null ? itemKey.toString() : "unknown";
                     counts.merge(id, st.getCount(), Integer::sum);
                 }
@@ -189,18 +218,21 @@ public final class NbtSanitizer {
             }
         }
 
-        // 4. Sanitized & capped raw NBT (captures mod-specific fields like Tinkers structure/fuel, Botania mana, Ars source, Mekanism InfusionTanks)
+        // 4. Sanitized & capped raw NBT (captures mod-specific fields like Productive Metalworks/Oritech/MI/Ars/Mekanism)
         JsonObject nbtJson = new JsonObject();
         boolean truncated = false;
         try {
-            CompoundTag rawTag = be.saveWithoutMetadata();
-            boolean skipRawItems = totalSlots > 0;
-            SanitizeBudget budget = new SanitizeBudget(Math.max(200, maxNbtChars));
-            JsonElement converted = sanitizeCompound(rawTag, 0, skipRawItems, budget);
-            if (converted instanceof JsonObject obj) {
-                nbtJson = obj;
+            Level level = be.getLevel();
+            if (level != null) {
+                CompoundTag rawTag = be.saveWithoutMetadata(level.registryAccess());
+                boolean skipRawItems = totalSlots > 0;
+                SanitizeBudget budget = new SanitizeBudget(Math.max(200, maxNbtChars));
+                JsonElement converted = sanitizeCompound(rawTag, 0, skipRawItems, budget);
+                if (converted instanceof JsonObject obj) {
+                    nbtJson = obj;
+                }
+                truncated = budget.truncated;
             }
-            truncated = budget.truncated;
         } catch (Throwable ignored) {
         }
 
@@ -218,7 +250,7 @@ public final class NbtSanitizer {
         );
     }
 
-    private static <T> SidedCapResult<T> probeCapability(BlockEntity be, Capability<T> cap, Direction hitFace) {
+    private static <T> SidedCapResult<T> probeCapability(BlockEntity be, BlockCapability<T, Direction> cap, Direction hitFace) {
         T unsided = tryGetCapability(be, cap, null);
         if (unsided != null) {
             return new SidedCapResult<>(unsided, null);
@@ -226,7 +258,7 @@ public final class NbtSanitizer {
         return probeSidedOnly(be, cap, hitFace);
     }
 
-    private static <T> SidedCapResult<T> probeSidedOnly(BlockEntity be, Capability<T> cap, Direction hitFace) {
+    private static <T> SidedCapResult<T> probeSidedOnly(BlockEntity be, BlockCapability<T, Direction> cap, Direction hitFace) {
         if (hitFace != null) {
             T onHit = tryGetCapability(be, cap, hitFace);
             if (onHit != null) {
@@ -245,37 +277,90 @@ public final class NbtSanitizer {
         return null;
     }
 
-    private static <T> T tryGetCapability(BlockEntity be, Capability<T> cap, Direction side) {
+    private static <T> T tryGetCapability(BlockEntity be, BlockCapability<T, Direction> cap, Direction side) {
         try {
-            return be.getCapability(cap, side).resolve().orElse(null);
+            Level level = be.getLevel();
+            if (level == null) {
+                return null;
+            }
+            return level.getCapability(cap, be.getBlockPos(), be.getBlockState(), be, side);
         } catch (Throwable ignored) {
             return null;
         }
     }
 
     public static ItemInspection inspectItem(ItemStack stack, int maxNbtChars) {
+        return inspectItem(stack, null, maxNbtChars);
+    }
+
+    public static ItemInspection inspectItem(ItemStack stack, HolderLookup.Provider registries, int maxNbtChars) {
         if (stack == null || stack.isEmpty()) {
             return null;
         }
-        ResourceLocation itemKey = ForgeRegistries.ITEMS.getKey(stack.getItem());
+        ResourceLocation itemKey = BuiltInRegistries.ITEM.getKey(stack.getItem());
         String itemId = itemKey != null ? itemKey.toString() : "unknown";
         String displayName = stack.getHoverName().getString();
 
+        // 1.21.1 Data-Driven Enchantments (regular + stored enchantments on books)
         List<String> enchants = new ArrayList<>();
-        Map<Enchantment, Integer> enchMap = EnchantmentHelper.getEnchantments(stack);
-        for (Map.Entry<Enchantment, Integer> entry : enchMap.entrySet()) {
-            ResourceLocation enchKey = ForgeRegistries.ENCHANTMENTS.getKey(entry.getKey());
-            String enchId = enchKey != null ? enchKey.toString() : "unknown";
-            enchants.add(enchId + ":" + entry.getValue());
+        ItemEnchantments itemEnch = stack.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
+        if (itemEnch.isEmpty()) {
+            itemEnch = stack.getOrDefault(DataComponents.STORED_ENCHANTMENTS, ItemEnchantments.EMPTY);
+        }
+        for (Object2IntMap.Entry<Holder<Enchantment>> entry : itemEnch.entrySet()) {
+            String enchId = entry.getKey().unwrapKey()
+                    .map(k -> k.location().toString())
+                    .orElse(entry.getKey().getRegisteredName());
+            enchants.add(enchId + ":" + entry.getIntValue());
         }
 
-        JsonObject nbtJson = new JsonObject();
-        CompoundTag tag = stack.getTag();
-        if (tag != null && !tag.isEmpty()) {
-            SanitizeBudget budget = new SanitizeBudget(Math.max(150, Math.min(maxNbtChars, 600)));
-            JsonElement converted = sanitizeCompound(tag, 0, false, budget);
+        // 1.21.1 ItemStack Data Components (CUSTOM_DATA + non-default modded/vanilla components)
+        JsonObject componentsJson = new JsonObject();
+        SanitizeBudget budget = new SanitizeBudget(Math.max(150, Math.min(maxNbtChars, 600)));
+
+        CustomData customData = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
+        if (!customData.isEmpty()) {
+            JsonElement converted = sanitizeCompound(customData.copyTag(), 0, false, budget);
             if (converted instanceof JsonObject obj) {
-                nbtJson = obj;
+                for (Map.Entry<String, JsonElement> e : obj.entrySet()) {
+                    componentsJson.add(e.getKey(), e.getValue());
+                }
+            }
+        }
+
+        DynamicOps<Tag> nbtOps = registries != null
+                ? RegistryOps.create(NbtOps.INSTANCE, registries)
+                : NbtOps.INSTANCE;
+
+        int compsAdded = componentsJson.size();
+        for (Map.Entry<DataComponentType<?>, Optional<?>> patchEntry : stack.getComponentsPatch().entrySet()) {
+            if (compsAdded >= MAX_COMPOUND_KEYS || budget.remaining <= 8) {
+                break;
+            }
+            Optional<?> optVal = patchEntry.getValue();
+            if (optVal.isEmpty()) {
+                continue;
+            }
+            DataComponentType<?> compType = patchEntry.getKey();
+            ResourceLocation compKey = BuiltInRegistries.DATA_COMPONENT_TYPE.getKey(compType);
+            if (compKey == null) {
+                continue;
+            }
+            String compId = compKey.toString();
+            if (SKIPPED_COMPONENT_IDS.contains(compId)) {
+                continue;
+            }
+            Tag encoded = encodeDataComponent(compType, optVal.get(), nbtOps);
+            if (encoded == null) {
+                continue;
+            }
+            if (!budget.consume(compId.length() + 4)) {
+                break;
+            }
+            JsonElement sanitized = sanitizeTag(encoded, 1, budget);
+            if (sanitized != null) {
+                componentsJson.add(compId, sanitized);
+                compsAdded++;
             }
         }
 
@@ -286,8 +371,21 @@ public final class NbtSanitizer {
                 stack.isDamageableItem() ? stack.getDamageValue() : 0,
                 stack.isDamageableItem() ? stack.getMaxDamage() : 0,
                 List.copyOf(enchants),
-                nbtJson
+                componentsJson
         );
+    }
+
+    @SuppressWarnings("unchecked")
+    private static <T> Tag encodeDataComponent(DataComponentType<T> type, Object rawValue, DynamicOps<Tag> ops) {
+        try {
+            Codec<T> codec = type.codec();
+            if (codec == null) {
+                return null;
+            }
+            return codec.encodeStart(ops, (T) rawValue).result().orElse(null);
+        } catch (Throwable ignored) {
+            return null;
+        }
     }
 
     private static final class SanitizeBudget {

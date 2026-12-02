@@ -176,10 +176,10 @@ class HybridRagRetriever:
                 if id_matches > 0:
                     score += 4.5 * min(id_matches, 3)
 
-            # Intent-aware category weighting (keeps live KubeJS recipes & Shipping Bin trades at the top!)
-            if has_recipe_intent and chunk.category == "kubejs":
+            # Intent-aware category weighting (keeps live KubeJS/datapack recipes & Shipping Bin trades at the top!)
+            if has_recipe_intent and chunk.category in {"kubejs", "datapack"}:
                 score *= 1.22
-                if "recipes" in chunk.source or "compat" in chunk.source:
+                if "recipe" in chunk.source or "compat" in chunk.source:
                     score *= 1.12
             elif has_economy_intent and (chunk.category == "shippingbin" or "market" in chunk.source):
                 score *= 1.22

@@ -120,8 +120,8 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
 
     app = FastAPI(
         title="Verity (Synota Frontier Oracle) Sidecar",
-        version="1.0.0",
-        description="Lightweight local BM25/TF-IDF RAG + pluggable Verity TTS voice sidecar for the Synota Forge 1.20.1 modpack.",
+        version="2.0.0",
+        description="Lightweight local BM25/TF-IDF RAG + pluggable Verity TTS voice sidecar for Synota 2.0 (NeoForge 1.21.1).",
         lifespan=lifespan,
     )
     app.state.oracle = state
@@ -141,6 +141,7 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
         return {
             "status": "ok",
             "companion": "Verity",
+            "platform": "neoforge-1.21.1",
             "indexed_files": state.report.file_count,
             "indexed_chunks": len(state.report.chunks),
             "categories": state.report.counts_by_category,
@@ -148,6 +149,7 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
             "upstream_host": state.settings.upstream_host,
             "upstream_model": state.settings.upstream_model,
             "personality_mode": state.settings.personality_mode,
+            "mushroom_kingdom_immersion": state.settings.enable_mushroom_kingdom_immersion,
             "tts_provider": state.settings.tts_provider if state.settings.tts_ready else "off",
             "tts_voice": state.settings.tts_voice,
             "auth_required": bool(state.settings.sidecar_auth_token),
@@ -192,7 +194,10 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
         authorization: str | None = Header(default=None),
     ) -> AskResponse:
         verify_auth(authorization)
-        if is_mushroom_kingdom_context(req.world_context):
+        if is_mushroom_kingdom_context(
+            req.world_context,
+            enabled=state.settings.enable_mushroom_kingdom_immersion,
+        ):
             hits = []
         else:
             hits = state.retriever.search(

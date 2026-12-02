@@ -4,6 +4,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.synota.oracle.SynotaOracle;
 import com.synota.oracle.config.OracleClientConfig;
 import net.minecraft.Util;
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -11,12 +12,11 @@ import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
-import net.minecraftforge.client.gui.overlay.ForgeGui;
-import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
 import java.util.List;
 
@@ -29,10 +29,12 @@ import java.util.List;
  *       yellow orb with live RMS lip-sync and status label.</li>
  * </ul>
  */
-@Mod.EventBusSubscriber(modid = SynotaOracle.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+@EventBusSubscriber(modid = SynotaOracle.MOD_ID, value = Dist.CLIENT)
 public final class VerityHudOverlay {
     private static final ResourceLocation VERITY_SPRITES =
             ResourceLocation.fromNamespaceAndPath(SynotaOracle.MOD_ID, "textures/gui/verity_sprites.png");
+    private static final ResourceLocation LAYER_ID =
+            ResourceLocation.fromNamespaceAndPath(SynotaOracle.MOD_ID, "verity_companion");
     private static final int SHEET_W = 640;
     private static final int SHEET_H = 128;
     private static final int FRAME_SIZE = 128;
@@ -43,11 +45,11 @@ public final class VerityHudOverlay {
     private VerityHudOverlay() {}
 
     @SubscribeEvent
-    public static void onRegisterOverlays(RegisterGuiOverlaysEvent event) {
-        event.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "verity_companion", VerityHudOverlay::renderVerityHud);
+    public static void onRegisterGuiLayers(RegisterGuiLayersEvent event) {
+        event.registerAbove(VanillaGuiLayers.HOTBAR, LAYER_ID, VerityHudOverlay::renderVerityHud);
     }
 
-    private static void renderVerityHud(ForgeGui gui, GuiGraphics gg, float partialTick, int screenW, int screenH) {
+    private static void renderVerityHud(GuiGraphics gg, DeltaTracker deltaTracker) {
         if (!OracleClientConfig.CLIENT.enableVerityHud.get()) {
             return;
         }
@@ -58,6 +60,8 @@ public final class VerityHudOverlay {
         if (mc.screen != null && !(mc.screen instanceof ChatScreen)) {
             return;
         }
+        int screenW = gg.guiWidth();
+        int screenH = gg.guiHeight();
 
         long now = Util.getMillis();
         float dt = lastRenderMs == 0L ? 0.016f : Math.min(0.1f, Math.max(0.001f, (now - lastRenderMs) / 1000.0f));

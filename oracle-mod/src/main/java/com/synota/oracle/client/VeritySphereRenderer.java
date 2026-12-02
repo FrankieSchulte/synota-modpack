@@ -14,11 +14,10 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
 /**
- * 100% original, zero-mixin, Embeddium &amp; Oculus shader-safe 3D sphere renderer for {@link VerityEntity}.
+ * 100% original, zero-mixin, Iris, Sodium, Voxy &amp; Bliss shader-safe 3D sphere renderer for {@link VerityEntity}.
  *
  * <p>Renders an unshaded ~55cm (radius 0.275 blocks) bright-yellow UV sphere with crisp minimalist
  * front-hemisphere facial expressions ({@code happy}, {@code neutral}, {@code serious}, {@code curious},
@@ -87,17 +86,16 @@ public final class VeritySphereRenderer extends EntityRenderer<VerityEntity> {
         poseStack.mulPose(Axis.XP.rotationDegrees(pitch));
         poseStack.scale(scaleXZ, scaleY, scaleXZ);
 
-        // Standard entityCutoutNoCull + FULL_BRIGHT + uniform top normal -> unshaded bright yellow & Oculus/Embeddium safe
+        // Standard entityCutoutNoCull + FULL_BRIGHT + uniform top normal -> unshaded bright yellow & Iris/Sodium/Voxy safe
         VertexConsumer vc = bufferSource.getBuffer(RenderType.entityCutoutNoCull(texture));
         PoseStack.Pose pose = poseStack.last();
         Matrix4f poseMat = pose.pose();
-        Matrix3f normalMat = pose.normal();
 
         for (SphereQuad q : SPHERE_QUADS) {
-            emitVertex(vc, poseMat, normalMat, q.x0, q.y0, q.z0, q.u0, q.v0);
-            emitVertex(vc, poseMat, normalMat, q.x1, q.y1, q.z1, q.u1, q.v1);
-            emitVertex(vc, poseMat, normalMat, q.x2, q.y2, q.z2, q.u2, q.v2);
-            emitVertex(vc, poseMat, normalMat, q.x3, q.y3, q.z3, q.u3, q.v3);
+            emitVertex(vc, pose, poseMat, q.x0, q.y0, q.z0, q.u0, q.v0);
+            emitVertex(vc, pose, poseMat, q.x1, q.y1, q.z1, q.u1, q.v1);
+            emitVertex(vc, pose, poseMat, q.x2, q.y2, q.z2, q.u2, q.v2);
+            emitVertex(vc, pose, poseMat, q.x3, q.y3, q.z3, q.u3, q.v3);
         }
 
         poseStack.popPose();
@@ -106,21 +104,20 @@ public final class VeritySphereRenderer extends EntityRenderer<VerityEntity> {
 
     private static void emitVertex(
             VertexConsumer vc,
+            PoseStack.Pose pose,
             Matrix4f poseMat,
-            Matrix3f normalMat,
             float x,
             float y,
             float z,
             float u,
             float v
     ) {
-        vc.vertex(poseMat, x, y, z)
-                .color(255, 255, 255, 255)
-                .uv(u, v)
-                .overlayCoords(OverlayTexture.NO_OVERLAY)
-                .uv2(LightTexture.FULL_BRIGHT)
-                .normal(normalMat, 0.0f, 1.0f, 0.0f)
-                .endVertex();
+        vc.addVertex(poseMat, x, y, z)
+                .setColor(255, 255, 255, 255)
+                .setUv(u, v)
+                .setOverlay(OverlayTexture.NO_OVERLAY)
+                .setLight(LightTexture.FULL_BRIGHT)
+                .setNormal(pose, 0.0f, 1.0f, 0.0f);
     }
 
     private static ResourceLocation selectTexture(VerityEntity entity, long nowMs) {

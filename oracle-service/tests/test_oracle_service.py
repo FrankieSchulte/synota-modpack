@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import json
 import os
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -213,7 +215,7 @@ class TestPackIndexerAndRetriever(unittest.TestCase):
         self.assertIn("deeperdarker:otherside", combined_otherside)
         self.assertIn("deep_aether", combined_otherside)
 
-    def test_default_model_is_gemini_35_flash_lite_and_prompt_includes_wave4b(self) -> None:
+    def test_default_model_is_gemini_35_flash_lite_and_prompt_includes_synota_2_0(self) -> None:
         clean_env = {
             k: v
             for k, v in os.environ.items()
@@ -223,10 +225,92 @@ class TestPackIndexerAndRetriever(unittest.TestCase):
             settings = load_settings()
         self.assertEqual(DEFAULT_UPSTREAM_MODEL, "gemini-3.5-flash-lite")
         self.assertEqual(settings.upstream_model, "gemini-3.5-flash-lite")
+        self.assertFalse(settings.enable_mushroom_kingdom_immersion)
         prompt = build_rag_system_prompt(settings, [])
         self.assertIn("Verity", prompt)
-        for mod_name in ("Blood Magic", "Ars Elemental", "Hexerei", "Deep Aether", "Aether Redux", "Deeper & Darker", "End's Delight", "Supplementaries", "Chipped", "Explorer's Compass"):
-            self.assertIn(mod_name, prompt)
+        self.assertIn("Minecraft 1.21.1 NeoForge", prompt)
+        for feature in (
+            "Voxy",
+            "Bliss Shaders",
+            "Oritech",
+            "Productive Metalworks",
+            "Refined Storage 2",
+            "Modern Industrialization",
+            "Just Dire Things",
+            "Trial Chambers",
+            "Mace",
+        ):
+            self.assertIn(feature, prompt)
+
+    def test_indexes_mc_1_21_1_singular_datapack_paths(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            recipe_file = root / "pack" / "kubejs" / "data" / "synota" / "recipe" / "oritech_alloy_core.json"
+            recipe_file.parent.mkdir(parents=True, exist_ok=True)
+            recipe_file.write_text(
+                json.dumps(
+                    {
+                        "type": "minecraft:crafting_shaped",
+                        "key": {
+                            "A": {"item": "oritech:adamant_ingot"},
+                            "B": {"tag": "c:ingots/steel"},
+                        },
+                        "result": {"id": "synota:tech_proof_t2", "count": 1},
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            loot_file = root / "pack" / "kubejs" / "data" / "synota" / "loot_table" / "chests" / "trial_vault_bonus.json"
+            loot_file.parent.mkdir(parents=True, exist_ok=True)
+            loot_file.write_text(
+                json.dumps(
+                    {
+                        "pools": [
+                            {
+                                "entries": [
+                                    {"type": "minecraft:item", "name": "minecraft:heavy_core"},
+                                    {"type": "minecraft:item", "name": "justdirethings:ferricore_ingot"},
+                                ]
+                            }
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            tag_file = root / "pack" / "kubejs" / "data" / "synota" / "tags" / "item" / "tier_2_tech.json"
+            tag_file.parent.mkdir(parents=True, exist_ok=True)
+            tag_file.write_text(
+                json.dumps(
+                    {
+                        "replace": False,
+                        "values": [
+                            "productivemetalworks:foundry_controller",
+                            "oritech:pulverizer_block",
+                            "modern_industrialization:steam_blast_furnace",
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            report = build_knowledge_chunks(root)
+            self.assertEqual(report.counts_by_category.get("datapack", 0), 3)
+            retriever = HybridRagRetriever(report.chunks)
+
+            r_hits = retriever.search("How do I craft synota:tech_proof_t2 with oritech:adamant_ingot?")
+            self.assertTrue(r_hits)
+            self.assertIn("oritech:adamant_ingot", r_hits[0].chunk.text)
+            self.assertIn("synota:tech_proof_t2", r_hits[0].chunk.text)
+
+            l_hits = retriever.search("What drops in synota:chests/trial_vault_bonus loot table?")
+            self.assertTrue(l_hits)
+            self.assertIn("minecraft:heavy_core", l_hits[0].chunk.text)
+
+            t_hits = retriever.search("What items are in #synota:tier_2_tech tag?")
+            self.assertTrue(t_hits)
+            self.assertIn("productivemetalworks:foundry_controller", t_hits[0].chunk.text)
 
 
 class TestVerityVoiceCodec(unittest.TestCase):
@@ -355,11 +439,17 @@ class TestVerityVoiceCodec(unittest.TestCase):
         self.assertEqual(s2.tts_api_key, "")
         self.assertFalse(s2.tts_ready)
 
-    def test_wave7_mushroom_kingdom_immersion_prompt(self) -> None:
-        clean_env = {k: v for k, v in os.environ.items() if k not in {"PERSONALITY_MODE", "SYNOTA_ORACLE_PERSONALITY_MODE"}}
-        with mock.patch.dict(os.environ, clean_env, clear=True):
-            settings = load_settings()
-
+    def test_wave7_mushroom_kingdom_immersion_guarded_by_default_and_reenableable(self) -> None:
+        clean_env = {
+            k: v
+            for k, v in os.environ.items()
+            if k not in {
+                "PERSONALITY_MODE",
+                "SYNOTA_ORACLE_PERSONALITY_MODE",
+                "ENABLE_MUSHROOM_KINGDOM_IMMERSION",
+                "SYNOTA_ORACLE_ENABLE_MUSHROOM_KINGDOM_IMMERSION",
+            }
+        }
         sm64_ctx = {
             "world_mode": "mushroom_kingdom",
             "mushroom_kingdom": {
@@ -371,10 +461,24 @@ class TestVerityVoiceCodec(unittest.TestCase):
                 "cannons_unlocked": True,
             },
         }
-        self.assertTrue(is_mushroom_kingdom_context(sm64_ctx))
-        self.assertFalse(is_mushroom_kingdom_context({"player": {"dimension": "minecraft:overworld"}}))
 
-        prompt = build_rag_system_prompt(settings, [], world_context=sm64_ctx)
+        # Disabled by default in Synota 2.0 (NeoForge 1.21.1): never activates Mushroom Kingdom roleplay
+        with mock.patch.dict(os.environ, clean_env, clear=True):
+            default_settings = load_settings()
+        self.assertFalse(default_settings.enable_mushroom_kingdom_immersion)
+        self.assertFalse(is_mushroom_kingdom_context(sm64_ctx, enabled=default_settings.enable_mushroom_kingdom_immersion))
+        default_prompt = build_rag_system_prompt(default_settings, [], world_context=sm64_ctx)
+        self.assertIn("HARD MODPACK LAWS", default_prompt)
+        self.assertIn("Minecraft 1.21.1 NeoForge", default_prompt)
+
+        # Cleanly re-enableable via ENABLE_MUSHROOM_KINGDOM_IMMERSION=true when Mario 64 returns
+        with mock.patch.dict(os.environ, {**clean_env, "ENABLE_MUSHROOM_KINGDOM_IMMERSION": "true"}, clear=True):
+            enabled_settings = load_settings()
+        self.assertTrue(enabled_settings.enable_mushroom_kingdom_immersion)
+        self.assertTrue(is_mushroom_kingdom_context(sm64_ctx, enabled=True))
+        self.assertFalse(is_mushroom_kingdom_context({"player": {"dimension": "minecraft:overworld"}}, enabled=True))
+
+        prompt = build_rag_system_prompt(enabled_settings, [], world_context=sm64_ctx)
         self.assertIn("Mushroom Kingdom", prompt)
         self.assertIn("Peach's Castle Grand Lobby", prompt)
         self.assertIn("Sun Carpet", prompt)
