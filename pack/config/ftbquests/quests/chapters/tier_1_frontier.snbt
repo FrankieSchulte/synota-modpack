@@ -719,9 +719,9 @@
 				"",
 				"• Ferrous Wroughtnaut (Underground Wrought Chamber): Dodge his overhead slam until his axe sticks in the floor, then strike his glowing back.",
 				"",
-				"• Frostmaw (Frozen biomes): Guard or dodge his ice breath and punish during recovery.",
+				"• Frostmaw (Arctic snowy peaks and frozen tundra — use Nature's Compass and Explorer's Compass across wide Tectonic continents): Guard or dodge his ice breath and punish during recovery.",
 				"",
-				"• Umvuthi, the Sunbird (Savanna groves): Clear Barakoa guards and use pillars as cover during the solar beam.",
+				"• Umvuthi, the Sunbird (Savanna groves — track warm savannas with Nature's Compass and Explorer's Compass): Clear Barakoa guards and use pillars as cover during the solar beam.",
 				"",
 				"• Void Blossom (Deep caverns — buy a Void Lily in Market: Materials \\& Trackers to locate it): Dodge root spikes and attack between petal volleys.",
 				"",
@@ -805,11 +805,11 @@
 			icon: "naturescompass:naturescompass"
 			dependencies: ["73B304EF31724121"]
 			description: [
-				"With 264 Terralith and Oh The Biomes We've Gone biomes plus YUNG's Structures, CTOV Villages, and Dungeons \\& Taverns citadels across the Overworld, compasses turn aimless wandering into focused expeditions.",
+				"On Tectonic's realistic continental climate scale, hot Deserts, Badlands, arctic Frozen Tundra, and Warm Oceans can sit 2,500-5,000+ blocks from spawn, so compasses turn aimless wandering into focused expeditions.",
 				"",
-				"1. Craft a Nature's Compass to search for any biome by name — useful for locating Weeping Witch Forests, Swamps, Deserts, or Frozen Peaks.",
+				"1. Craft a Nature's Compass to search for any biome by name — essential for locating Weeping Witch Forests, Swamps, Savannas, Deserts, Warm Oceans, or Frozen Peaks.",
 				"",
-				"2. Craft an Explorer's Compass (Silver, Amethyst, and an Ender Pearl in JEI) to track down YUNG's Dungeons, Better Mineshafts, Better Temples, CTOV Villages, and Wrought Chambers."
+				"2. Craft an Explorer's Compass (Silver, Amethyst, and an Ender Pearl in JEI) to track down YUNG's Dungeons, Better Mineshafts, Better Temples, Hexerei Covens, CTOV Villages, and boss structures."
 			]
 			tasks: [
 				{
@@ -843,11 +843,11 @@
 			icon: "waystones:waystone"
 			dependencies: ["06710FAAA622CA82"]
 			description: [
-				"Waystones connect your growing frontier without tedious multi-thousand-block runs.",
+				"Waystones connect your growing frontier without tedious multi-thousand-block runs across Tectonic continents.",
 				"",
-				"1. Activate wild Waystones inside CTOV Villages and crossroads, or craft your own Waystone using a Warp Stone (also purchasable in Market: Essentials \\& Decrees).",
+				"1. Wild Waystones are deliberately sparse (at least 512 blocks apart), so rely on village Waystones inside CTOV Villages, craft your own Waystones once Iron unlocks, or buy Waystone Permits in Market: Essentials \\& Decrees.",
 				"",
-				"2. Place Waystones at distant Oh The Biomes We've Gone frontier camps (Bayous, Red Rock Valleys, Black Forests) so your whole party can regroup quickly."
+				"2. Place Waystones at distant frontier camps (Deserts, Glaciers, Warm Oceans, and Witch Forests) so your whole party can regroup quickly."
 			]
 			tasks: [
 				{
@@ -963,7 +963,7 @@
 				"",
 				"1. Craft the Book of Shadows (and optionally place it on a Book of Shadows Altar to turn its animated 3D pages in-world).",
 				"",
-				"2. Explore Swamps, Hexerei Willow Swamps, and Oh The Biomes We've Gone Weeping Witch Forests to forage Sage, Belladonna, Mugwort, Yellow Dock, and Willow saplings."
+				"2. Explore Swamps, Hexerei Willow Swamps, and Weeping Witch Forests (use Nature's Compass or Explorer's Compass) to find Hexerei Dark Covens and Witch Huts and forage Sage, Belladonna, Mugwort, Yellow Dock, and Willow saplings."
 			]
 			tasks: [
 				{
@@ -1082,7 +1082,7 @@
 			description: [
 				"Caverns \\& Chasms enriches deep Overworld caves with new ores, hazards, and subterranean structures.",
 				"",
-				"1. Delve below deepslate level to mine Spinel Ore and Silver veins, and watch for Lush Mineshafts, Tin Monoliths, underground Forges, and locked Vaults.",
+				"1. Delve below deepslate level to mine Spinel Ore and Silver veins, and watch for Tin Monoliths, underground Forges, and locked Vaults.",
 				"",
 				"2. Spinel crafts decorative Spinel Bricks, glowing Spinel Lamps, and utility gear — check JEI for Silver, Spinel, and Necromium recipes as you progress."
 			]
@@ -1148,6 +1148,223 @@
 					id: "7D41B8E362C09A5E"
 					type: "xp"
 					xp: 100
+				}
+			]
+		}
+		{
+			id: "5D1881EBC4FE6262"
+			title: "Reliquified Artifacts: Leveling Curios"
+			subtitle: "Optional: Level up Artifacts with Relics-style XP and research"
+			x: 8.8d
+			y: -5.0d
+			shape: "rsquare"
+			optional: true
+			icon: "reliquified_artifacts:mimi_dust"
+			dependencies: ["36F39D51E0641086"]
+			description: [
+				"Reliquified Artifacts upgrades every Artifacts curio into a full Relics-style levelable accessory with unlockable ranks and research.",
+				"",
+				"1. Hover over any equipped Artifact (such as a Cloud in a Bottle, Umbrella, or Snorkel) and inspect its relic description screen to see how it gains experience through normal use.",
+				"",
+				"2. Watch underground campsites for Mimi-Dust, which converts a treasure chest into a Mimic that drops random relics matching the items inside."
+			]
+			tasks: [
+				{
+					id: "17F4087EB1C0527F"
+					type: "checkmark"
+					title: "Review Reliquified Artifacts leveling"
+				}
+			]
+			rewards: [
+				{
+					id: "4EF80692D87888E4"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 5
+				}
+				{
+					id: "2B2A8CACB9255C11"
+					type: "xp"
+					xp: 75
+				}
+			]
+		}
+		{
+			id: "43D82799FFC46AD9"
+			title: "Silent Gear Metalworks: Foundry Casts"
+			subtitle: "Optional: Pour Silent Gear tool and armor parts in your Foundry"
+			x: 11.0d
+			y: -5.0d
+			shape: "rsquare"
+			optional: true
+			icon: "sgearmetalworks:sword_cast"
+			dependencies: ["5B29E6A41D73C8F0"]
+			description: [
+				"Silent Gear Metalworks connects your Productive Metalworks Foundry directly with Silent Gear's modular blades, tools, and armor.",
+				"",
+				"1. Pour molten gold or brass over Silent Gear stone or wooden parts on a Casting Table to form reusable Metalworks Casts (Sword, Pickaxe, Katana, Hammer, and Armor Casts).",
+				"",
+				"2. Smelt Iron, Bronze, Silver, and later Crimson Steel or Azure Electrum directly in your Foundry and cast graded parts with zero wasted ingots."
+			]
+			tasks: [
+				{
+					id: "2A16EA9AEE936CED"
+					type: "item"
+					item: "sgearmetalworks:sword_cast"
+				}
+				{
+					id: "7486EFE43C4D3E73"
+					type: "item"
+					item: "sgearmetalworks:pickaxe_cast"
+				}
+			]
+			rewards: [
+				{
+					id: "30C24FF2B6184114"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 8
+				}
+				{
+					id: "4E56ADFE39A1E580"
+					type: "xp"
+					xp: 90
+				}
+			]
+		}
+		{
+			id: "1BC88A3D315C8B6D"
+			title: "Functional Storage \\& Torchmaster"
+			subtitle: "Optional: Bulk item drawers and 64-block mob spawn protection"
+			x: 13.2d
+			y: -5.0d
+			shape: "rsquare"
+			optional: true
+			icon: "functionalstorage:oak_1"
+			dependencies: ["25144C231AD9F128"]
+			description: [
+				"Keep bulk ores, crops, and cobble tidy while securing your homestead perimeter against night raids.",
+				"",
+				"1. Craft Functional Storage Drawers (1x1, 2x2, or Compacting Drawers) and link them to a Storage Controller with a Linking Tool for one-click deposit walls.",
+				"",
+				"2. Craft a Torchmaster Mega Torch to prevent hostile mob spawns within a generous radius around your base without torch-spamming every roof and lawn."
+			]
+			tasks: [
+				{
+					id: "6F5BDDB4FB09F702"
+					type: "item"
+					item: "functionalstorage:oak_1"
+					count: 4L
+				}
+				{
+					id: "28B42BA68A00E249"
+					type: "item"
+					item: "functionalstorage:storage_controller"
+				}
+				{
+					id: "1345E005D9C76F3E"
+					type: "item"
+					item: "torchmaster:megatorch"
+				}
+			]
+			rewards: [
+				{
+					id: "6E744070E54E69D5"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 8
+				}
+				{
+					id: "7D2F7D81DE43B73D"
+					type: "xp"
+					xp: 90
+				}
+			]
+		}
+		{
+			id: "7DAF42DCA593040E"
+			title: "Iron's Gems 'n Jewelry: Socketed Rings"
+			subtitle: "Optional: Craft custom stat-boosting rings and necklaces"
+			x: 8.8d
+			y: 5.0d
+			shape: "rsquare"
+			optional: true
+			icon: "irons_jewelry:jewelcrafting_station"
+			dependencies: ["6876057AAC91AB85"]
+			description: [
+				"Iron's Gems 'n Jewelry lets you forge custom Curios rings and necklaces whose bonuses depend on the metals and gems you socket.",
+				"",
+				"1. Craft a Jewelcrafting Station (and optionally the Jewelcrafting Guide to inspect every material trait) and gather metals plus gems such as Ruby, Sapphire, Topaz, Peridot, Onyx, Garnet, or Moonstone.",
+				"",
+				"2. Forge a Ring at the station, equip it in your Curios Ring slots, and hunt Village Jewelers for rarer jewelry patterns."
+			]
+			tasks: [
+				{
+					id: "5010E99157A94E4B"
+					type: "item"
+					item: "irons_jewelry:jewelcrafting_station"
+				}
+				{
+					id: "1468616ED83DA28D"
+					type: "item"
+					item: "irons_jewelry:ring"
+				}
+			]
+			rewards: [
+				{
+					id: "6BFBE0EB9FDE29C2"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 8
+				}
+				{
+					id: "347EE5D493BD8320"
+					type: "xp"
+					xp: 85
+				}
+			]
+		}
+		{
+			id: "5EEE348D0352AFA0"
+			title: "Apothic Enchanting: Shelves \\& Stats"
+			subtitle: "Optional: Master Eterna, Quanta, and Arcana enchanting stats"
+			x: 11.0d
+			y: 5.0d
+			shape: "rsquare"
+			optional: true
+			icon: "apothic_enchanting:apothic_enchanting_table"
+			dependencies: ["6808BC23843F0E70"]
+			description: [
+				"Standalone Apothic Enchanting overhauls enchanting tables with three clear stats — Eterna (max enchanting level), Quanta (power variance), and Arcana (rarity and extra enchantments).",
+				"",
+				"1. Surround your Enchanting Table with Tier 1 Basic Bookshelves, Stoneshelves, Geode Shelves, or Sightshelves to tune your early stats and preview more clues.",
+				"",
+				"2. As you unlock higher tiers, upgrade to Seashelves and Beeshelves (Tier 2), Hellshelves and Sculkshelves (Tier 3), and End Shelves plus the Library of Alexandria (Tier 4)."
+			]
+			tasks: [
+				{
+					id: "34DD734B97400601"
+					type: "item"
+					item: "apothic_enchanting:basic_bookshelf"
+					count: 4L
+				}
+				{
+					id: "5BC2D6DF048C2517"
+					type: "item"
+					item: "apothic_enchanting:stoneshelf"
+				}
+			]
+			rewards: [
+				{
+					id: "7C02B3683AAA6E39"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 8
+				}
+				{
+					id: "6CDDA0A366B309F1"
+					type: "xp"
+					xp: 90
 				}
 			]
 		}

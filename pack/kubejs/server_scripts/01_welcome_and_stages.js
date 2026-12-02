@@ -285,6 +285,8 @@ var SYNOTA_STARTER_SWEEP_IDS = [
   'modern_industrialization:guidebook',
   'silentgear:guide_book',
   'solonion:food_book',
+  'powah:book',
+  'irons_jewelry:jewelcrafting_guide',
 ]
 
 function synotaSweepStarterBooks(player) {

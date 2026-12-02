@@ -3,7 +3,7 @@
 // NeoForge 1.21.1 / KubeJS 2101.7 / AStages 2.5.3 (strict ES5 var-only discipline)
 // Soft-Loot Rules: players can pick up & store higher-tier loot in chests, but cannot equip or wield until unlocking the Tier.
 // Note: global._synotaGatedItems deduplicates against 02 / 02b / 02c / 02d automatically.
-// Zero unregistered ghost IDs — every single item verified against all 230 NeoForge 1.21.1 JARs.
+// Zero unregistered ghost IDs — every single item verified against all 288 NeoForge 1.21.1 JARs.
 
 var E_T1_STAGE = global.SYNOTA_STAGES.TEAM_TIERS.T1
 var E_T1_DESC = 'Tier 1: The Frontier & Forges'

@@ -858,7 +858,7 @@
 			icon: "cataclysm:void_eye"
 			dependencies: ["69F676D8F8B58D12"]
 			description: [
-				"Throw an Eye of Void in the outer End islands to locate the Ruined Citadel and defeat the Ender Guardian.",
+				"Throw an Eye of Void (or pair with an Explorer's Compass) across Nullscape outer End biomes to locate the Ruined Citadel and defeat the Ender Guardian.",
 				"",
 				"Drops a Void Guardian Trophy, 15 Gold, and the Ender Step manual."
 			]
@@ -934,9 +934,9 @@
 			icon: "cataclysm:abyss_eye"
 			dependencies: ["69F676D8F8B58D12"]
 			description: [
-				"Throw an Eye of Abyss in deep oceans to find the Sunken City and summon The Leviathan at the Altar of Abyss.",
+				"Pair a Nature's Compass (deep oceans), Explorer's Compass, and Eye of Abyss across wide Tectonic oceans to locate the Sunken City and summon The Leviathan at the Altar of Abyss.",
 				"",
-				"Drops a Void Guardian Trophy, 15 Gold, and the Charybdis manual."
+				"Drops a Void Guardian Trophy, 15 Gold, and the True Berserk manual."
 			]
 			tasks: [
 				{
@@ -972,7 +972,7 @@
 			icon: "cataclysm:desert_eye"
 			dependencies: ["69F676D8F8B58D12"]
 			description: [
-				"Throw an Eye of Desert to locate the Cursed Pyramid and awaken the Ancient Remnant with a Necklace of the Desert.",
+				"Hot Deserts and Badlands can sit 2,500-5,000+ blocks from spawn on Tectonic continents — use a Nature's Compass, Explorer's Compass, and Eye of Desert to locate the Cursed Pyramid and awaken the Ancient Remnant with a Necklace of the Desert.",
 				"",
 				"Drops a Void Guardian Trophy, 15 Gold, and the Avatar of Might manual."
 			]
@@ -1010,7 +1010,7 @@
 			icon: "cataclysm:cursed_eye"
 			dependencies: ["69F676D8F8B58D12"]
 			description: [
-				"Throw an Eye of Curse in snowy biomes to locate the Frosted Prison and duel Maledictus.",
+				"Arctic Frozen Tundra and Glacier climates can sit 2,500-5,000+ blocks from spawn — pair a Nature's Compass, Explorer's Compass, and Eye of Curse to locate the Frosted Prison and duel Maledictus.",
 				"",
 				"Drops a Void Guardian Trophy, 15 Gold, and the Soul Protection manual."
 			]
@@ -1049,7 +1049,7 @@
 			icon: "cataclysm:storm_eye"
 			dependencies: ["69F676D8F8B58D12"]
 			description: [
-				"Throw an Eye of Storm over oceans to find the Acropolis and battle Scylla for Ceraunus, Astrape, a Void Guardian Trophy, 18 Gold, and the Wrathful Lighting manual."
+				"Use a Nature's Compass (Warm Oceans, Lukewarm Oceans, or Lush Stacks — often 2,500-5,000+ blocks away), Explorer's Compass, and Eye of Storm to locate the Acropolis and battle Scylla for Ceraunus, Astrape, a Void Guardian Trophy, 18 Gold, and the Charybdis manual."
 			]
 			tasks: [
 				{
@@ -1235,7 +1235,7 @@
 			description: [
 				"Your Tier 4 End features YUNG's Better End Island rework for the Ender Dragon arena plus Nullscape's towering outer End biomes.",
 				"",
-				"1. Venture across the outer islands for End Cities, Cataclysm's Ruined Citadel, End Platinum and Azure Silver veins, and Enigmatic Etherium Ore.",
+				"1. Venture across Nullscape outer End biomes for End Cities, Cataclysm's Ruined Citadel, Obsidilith monoliths, End Platinum and Azure Silver veins, and Enigmatic Etherium Ore.",
 				"",
 				"2. Craft an End Stove (End's Delight) and cook Dragon Meat Stew, Grilled Shulker, or Chorus Flower Tea — all End's Delight feasts count toward Spice of Life: Onion variety."
 			]
@@ -1387,7 +1387,7 @@
 			description: [
 				"An optional Tier 4 endgame boss bounty from Bosses' Rise.",
 				"",
-				"1. Search the Nether for an Underworld Arena (an Explorer's Compass helps pinpoint it) and prepare top-tier armor and mobility.",
+				"1. Search vanilla and Incendium Nether biomes for an Underworld Arena (an Explorer's Compass helps pinpoint it) and prepare top-tier armor and mobility.",
 				"",
 				"2. Watch for Helvar's rift projectiles and heavy melee combos. Defeating Helvar, The Underworld Knight drops Helvar's Sword, which unleashes a ranged slash on right-click."
 			]
@@ -1458,6 +1458,174 @@
 				}
 				{
 					id: "4F13A8E62C79B0D4"
+					type: "xp"
+					xp: 460
+				}
+			]
+		}
+		{
+			id: "3753783571950B14"
+			title: "Powah: Nitro Power \\& Dimensional Cells"
+			subtitle: "Optional: Peak Spirited and Nitro RF generation"
+			x: 14.4d
+			y: -6.0d
+			shape: "rsquare"
+			optional: true
+			icon: "powah:reactor_nitro"
+			dependencies: ["09051A1450F06248"]
+			description: [
+				"Push Powah through Spirited and Nitro tiers for compact high-output RF and cross-dimensional wireless inventory charging.",
+				"",
+				"1. Energize Nether Stars, Redstone Blocks, and Blazing Crystals into Nitro Crystals inside your Energizing Orb.",
+				"",
+				"2. Build a Nitro Ender Cell or a 36-block Nitro Reactor (tuned to 64,000 FE/t alongside Mekanism Fission and Fusion as endgame kings), and bind a Dimensional Binding Card in a Player Transmitter."
+			]
+			tasks: [
+				{
+					id: "2ABC353A63F14BCB"
+					type: "item"
+					item: "powah:crystal_nitro"
+					count: 4L
+				}
+				{
+					id: "41F318984A7F6110"
+					type: "item"
+					item: "powah:ender_cell_nitro"
+				}
+			]
+			rewards: [
+				{
+					id: "5DB5C1E33C597566"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 18
+				}
+				{
+					id: "5E69F740565E2EE2"
+					type: "xp"
+					xp: 440
+				}
+			]
+		}
+		{
+			id: "61750AC66EFA6654"
+			title: "Scorched Guns: ExoSuits \\& Endgame Artillery"
+			subtitle: "Optional: Assemble a modular ExoSuit and End/Scorched weaponry"
+			x: 14.4d
+			y: -4.2d
+			shape: "rsquare"
+			optional: true
+			icon: "scguns:exo_suit_chestplate"
+			dependencies: ["5920E851F7590D18"]
+			description: [
+				"Tier 4 unlocks Scorched Guns' pinnacle ExoSuit armor along with End Blueprint and Scorched Blueprint superweapons.",
+				"",
+				"1. Craft an ExoSuit Core and ExoSuit Armor pieces (upgradable with armor plates, pouches, gas masks, and mobility modules in JEI).",
+				"",
+				"2. Track End and Scorched Blueprints to craft top-tier artillery such as Raygun, Dark Matter, Astella, and Terra Incognita."
+			]
+			tasks: [
+				{
+					id: "765FEDEE6144F25C"
+					type: "item"
+					item: "scguns:exo_suit_core"
+				}
+				{
+					id: "44AF43D877DAA1DA"
+					type: "item"
+					item: "scguns:exo_suit_chestplate"
+				}
+			]
+			rewards: [
+				{
+					id: "3471A41C148218A1"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 18
+				}
+				{
+					id: "1EB03DC423D56C40"
+					type: "xp"
+					xp: 440
+				}
+			]
+		}
+		{
+			id: "6616558A9E6C6181"
+			title: "Apothic Enchanting: Library of Alexandria"
+			subtitle: "Optional: Draconic Endshelves and infinite enchantment storage"
+			x: 12.0d
+			y: 6.0d
+			shape: "rsquare"
+			optional: true
+			icon: "apothic_enchanting:ender_library"
+			dependencies: ["7D863EA745EA47DE"]
+			description: [
+				"Reach peak enchanting power with End-tier Apothic shelves and store every enchanted book in one searchable archive.",
+				"",
+				"1. Upgrade your enchanting room with Endshelves, Pearl Endshelves, and a Draconic Endshelf to reach maximum Eterna and Arcana.",
+				"",
+				"2. Craft the Library of Alexandria (Ender Library) to store unlimited enchanted books and withdraw custom combined books at the highest level you have ever stored."
+			]
+			tasks: [
+				{
+					id: "4A815D4065231D66"
+					type: "item"
+					item: "apothic_enchanting:draconic_endshelf"
+				}
+				{
+					id: "1C67DFE5EFEA7CFC"
+					type: "item"
+					item: "apothic_enchanting:ender_library"
+				}
+			]
+			rewards: [
+				{
+					id: "74E01B7EF29331C6"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 18
+				}
+				{
+					id: "4EC24C978A031060"
+					type: "xp"
+					xp: 440
+				}
+			]
+		}
+		{
+			id: "4D76184CD711B0B3"
+			title: "Cataclysm: Spellbooks — Guardian Mastery"
+			subtitle: "Optional: Forge Abyssal, Cursium, and Technomancy spellbooks"
+			x: 14.4d
+			y: 6.0d
+			shape: "rsquare"
+			optional: true
+			icon: "cataclysm_spellbooks:abyss_spell_book"
+			dependencies: ["191C2088CBE31111"]
+			description: [
+				"Channel the power of Cataclysm's Tier 4 Guardians into Iron's Spells endgame grimoires, armor sets, and spellblades.",
+				"",
+				"1. Conquer The Leviathan, Maledictus, The Harbinger, or Ancient Remnant for Abyssal, Cursium, Witherite, and Ancient Metal drops.",
+				"",
+				"2. Forge the Book o' R'lyeh (Abyss Spellbook), Codex of Malice, Disc Driver, Abyssal Warlock robes, Excelsius Technomancer armor, or the Murasama blade in JEI."
+			]
+			tasks: [
+				{
+					id: "366E207A524D89DE"
+					type: "item"
+					item: "cataclysm_spellbooks:abyss_spell_book"
+				}
+			]
+			rewards: [
+				{
+					id: "405560CE11C62D0C"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 20
+				}
+				{
+					id: "6A524D5C43971221"
 					type: "xp"
 					xp: 460
 				}

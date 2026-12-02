@@ -379,6 +379,52 @@
 			rewards: []
 		}
 		{
+			id: "5A2483A3464F1202"
+			title: "Simply Swords: Iron \\& Gold Archetypes"
+			subtitle: "Tier 1 · 15 Epic Fight Weapon Classes"
+			x: 3.2d
+			y: 4.0d
+			shape: "rsquare"
+			optional: true
+			icon: "simplyswords:iron_claymore"
+			description: [
+				"Weapons: Iron \\& Gold Claymores, Twinblades, Warglaives, Katanas, Chakrams, Glaives, Halberds, Scythes, and more."
+				""
+				"Full Epic Fight moveset compatibility across all 15 Simply Swords weapon styles."
+			]
+			tasks: [
+				{
+					id: "28C6C624922DE5A3"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "3D9B504FDBA605B1"
+			title: "Scorched Guns: Flintlock \\& Scrap Firearms"
+			subtitle: "Tier 1 · Early Black-Powder Arms"
+			x: 4.8d
+			y: 4.0d
+			shape: "rsquare"
+			optional: true
+			icon: "scguns:blunderbuss"
+			description: [
+				"Weapons: Flintlock Pistol, Musket, Blunderbuss, Handcannon, Scrapper, Makeshift Rifle, and Copper Blueprint guns."
+				""
+				"Crafted on the Gun Bench using Sulfur and Anthralite (block destruction disabled for co-op safety)."
+			]
+			tasks: [
+				{
+					id: "1AAA6773202B5DE2"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
 			id: "60AA8499E490CB45"
 			title: "Tier 2: Sky \\& Steel Weapons"
 			subtitle: "Unlocked after Tier 1 Frontier Guardian · Aether \\& Tech II"
@@ -695,6 +741,52 @@
 			tasks: [
 				{
 					id: "4A61CB3B30C44789"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "17291A52CA15E398"
+			title: "Simply Swords: Diamond \\& Runic Blades"
+			subtitle: "Tier 2 · Runic Forge Weaponry"
+			x: 8.0d
+			y: 8.0d
+			shape: "rsquare"
+			optional: true
+			icon: "simplyswords:runic_katana"
+			description: [
+				"Weapons: All 15 Diamond \\& Runic archetypes plus the Runic Forge for awakening and gem socketing."
+				""
+				"Upgrade favorite weapon archetypes into Runic power with Runic Tablets."
+			]
+			tasks: [
+				{
+					id: "1DE4FDB0F59F205F"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "1B364317ED3DFEE4"
+			title: "Scorched Guns: Iron \\& Treated Brass Rifles"
+			subtitle: "Tier 2 · Mid-Tier Ballistics"
+			x: 9.6d
+			y: 8.0d
+			shape: "rsquare"
+			optional: true
+			icon: "scguns:cogloader"
+			description: [
+				"Weapons: Greaser SMG, Combat Shotgun, Cogloader, Spitfire, Thunderhead, CR4K Mining Laser, and Ocean Blueprint arms."
+				""
+				"Fast-firing repeaters, brass rifles, and early automated Basic Turrets."
+			]
+			tasks: [
+				{
+					id: "10305620EFD5B2A8"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1094,11 +1186,80 @@
 			rewards: []
 		}
 		{
+			id: "620C61EC0CFC0FCE"
+			title: "Simply Swords: Netherite \\& Rare Uniques"
+			subtitle: "Tier 3 · Awakening Relic Blades"
+			x: 0.0d
+			y: 13.6d
+			shape: "rsquare"
+			optional: true
+			icon: "simplyswords:brimstone_claymore"
+			description: [
+				"Weapons: All 15 Netherite archetypes plus rare uniques (Brimstone Claymore, Emberblade, Livyatan, Frostfall, Soulkeeper, Stormbringer)."
+				""
+				"Awaken looted uniques up to level 8 in the Runic Forge and socket Runefused or Netherfused Gems."
+			]
+			tasks: [
+				{
+					id: "3CD26A4679B58178"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "74A83D15D569139E"
+			title: "Scorched Guns: Diamond Steel \\& Piglin Arms"
+			subtitle: "Tier 3 · Heavy Tier 3 Firearms"
+			x: 1.6d
+			y: 13.6d
+			shape: "rsquare"
+			optional: true
+			icon: "scguns:plasgun"
+			description: [
+				"Weapons: Plasgun, Cyclone, Gauss Rifle, Dozier RL, Vulcanic Repeater, Sculk Resonator, and Auto/Sniper Turrets."
+				""
+				"High-caliber Diamond Steel, Nether Piglin, and Deep Dark Blueprint weaponry."
+			]
+			tasks: [
+				{
+					id: "6C371452408BA4F1"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "4AAD089D2CF79644"
+			title: "Cataclysm Spellbooks: Nether Spellblades"
+			subtitle: "Tier 3 · Boss-Forged Caster Arms"
+			x: 3.2d
+			y: 13.6d
+			shape: "rsquare"
+			optional: true
+			icon: "cataclysm_spellbooks:monstrous_flamberge"
+			description: [
+				"Weapons: Ignis Spellbook, Monstrous Flamberge, The Combuster, Bloom Stone Staff, Coral Staff, and Amber Staff."
+				""
+				"Combine Cataclysm Nether boss drops with Iron's Spells arcane strikes."
+			]
+			tasks: [
+				{
+					id: "37DA1C1D883FFF76"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
 			id: "33EE971958D625FC"
 			title: "Tier 4: Void \\& Mastery Weapons"
 			subtitle: "Unlocked after Tier 3 Nether Lord + Branch Proof · Endgame Arsenal"
 			x: -2.0d
-			y: 14.4d
+			y: 16.0d
 			shape: "diamond"
 			size: 1.45d
 			optional: true
@@ -1122,7 +1283,7 @@
 			title: "Mekanism: Atomic Disassembler \\& Meka-Tool"
 			subtitle: "Tier 4 · Powered Multi-Weapons"
 			x: 0.0d
-			y: 14.4d
+			y: 16.0d
 			shape: "rsquare"
 			optional: true
 			icon: "mekanism:meka_tool"
@@ -1145,7 +1306,7 @@
 			title: "Oritech: Promethium Axe \\& Portable Laser"
 			subtitle: "Tier 4 · Sci-Fi Endgame Tools"
 			x: 1.6d
-			y: 14.4d
+			y: 16.0d
 			shape: "rsquare"
 			optional: true
 			icon: "oritech:promethium_axe"
@@ -1168,7 +1329,7 @@
 			title: "Just Dire Things: Eclipse Alloy Arsenal"
 			subtitle: "Tier 4 · Apex Tech Weapons"
 			x: 3.2d
-			y: 14.4d
+			y: 16.0d
 			shape: "rsquare"
 			optional: true
 			icon: "justdirethings:eclipsealloy_sword"
@@ -1191,7 +1352,7 @@
 			title: "Industrial Foregoing: Infinity Arsenal"
 			subtitle: "Tier 4 · Chargeable Mega-Weapons"
 			x: 4.8d
-			y: 14.4d
+			y: 16.0d
 			shape: "rsquare"
 			optional: true
 			icon: "industrialforegoing:infinity_hammer"
@@ -1214,7 +1375,7 @@
 			title: "Orbital Railgun: Renewed"
 			subtitle: "Tier 4 · Orbital Strike Superweapon"
 			x: 6.4d
-			y: 14.4d
+			y: 16.0d
 			shape: "rsquare"
 			optional: true
 			icon: "orbital_railgun:orbital_railgun"
@@ -1237,7 +1398,7 @@
 			title: "Cataclysm: Void \\& Harbinger Weapons"
 			subtitle: "Tier 4 · Guardian Arsenal I"
 			x: 8.0d
-			y: 14.4d
+			y: 16.0d
 			shape: "rsquare"
 			optional: true
 			icon: "cataclysm:the_annihilator"
@@ -1260,7 +1421,7 @@
 			title: "Cataclysm: Abyss, Curse \\& Storm Weapons"
 			subtitle: "Tier 4 · Guardian Arsenal II"
 			x: 9.6d
-			y: 14.4d
+			y: 16.0d
 			shape: "rsquare"
 			optional: true
 			icon: "cataclysm:soul_render"
@@ -1283,7 +1444,7 @@
 			title: "Bosses' Rise: Helvar's Sword"
 			subtitle: "Tier 4 · Underworld Knight Relic"
 			x: 11.2d
-			y: 14.4d
+			y: 16.0d
 			shape: "rsquare"
 			optional: true
 			icon: "block_factorys_bosses:knight_sword"
@@ -1306,7 +1467,7 @@
 			title: "Eternal Starlight: Starfire \\& Unrealium"
 			subtitle: "Tier 4 · Apex Starlight Arsenal"
 			x: 0.0d
-			y: 16.0d
+			y: 17.6d
 			shape: "rsquare"
 			optional: true
 			icon: "eternal_starlight:starfire_hammer"
@@ -1329,7 +1490,7 @@
 			title: "Nature's Aura: Depth Sword"
 			subtitle: "Tier 4 · Living Earth Finale"
 			x: 1.6d
-			y: 16.0d
+			y: 17.6d
 			shape: "rsquare"
 			optional: true
 			icon: "naturesaura:depth_sword"
@@ -1352,7 +1513,7 @@
 			title: "EvilCraft: Mace of Destruction"
 			subtitle: "Tier 4 · Cataclysmic Blood Mace"
 			x: 3.2d
-			y: 16.0d
+			y: 17.6d
 			shape: "rsquare"
 			optional: true
 			icon: "evilcraft:mace_of_destruction"
@@ -1375,7 +1536,7 @@
 			title: "Enigmatic Legacy+: Ender Slayer \\& Spears"
 			subtitle: "Tier 4 · Void Relics"
 			x: 4.8d
-			y: 16.0d
+			y: 17.6d
 			shape: "rsquare"
 			optional: true
 			icon: "enigmaticlegacyplus:ender_slayer"
@@ -1398,7 +1559,7 @@
 			title: "Weapons of Miracles: Pinnacle Blades (Tier 4)"
 			subtitle: "Tier 4 · Supreme WoM Arsenal"
 			x: 6.4d
-			y: 16.0d
+			y: 17.6d
 			shape: "rsquare"
 			optional: true
 			icon: "wom:solar"
@@ -1417,11 +1578,80 @@
 			rewards: []
 		}
 		{
+			id: "46F4817BF05B59C5"
+			title: "Simply Swords: Apex Awakened Uniques"
+			subtitle: "Tier 4 · Mythic Endgame Relics"
+			x: 8.0d
+			y: 17.6d
+			shape: "rsquare"
+			optional: true
+			icon: "simplyswords:awakened_lichblade"
+			description: [
+				"Weapons: Awakened Lichblade, Mjolnir, Caelestis, Star's Edge, Sunfire, Harbinger, The Devourer, The Watcher, and Magiblade."
+				""
+				"Fully awakened endgame relics boasting unique Epic Fight innate movesets and active abilities."
+			]
+			tasks: [
+				{
+					id: "5A528B51A813C14A"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "6CF36B0798A9ED4C"
+			title: "Scorched Guns: End \\& Scorched Artillery"
+			subtitle: "Tier 4 · Pinnacle Firearms"
+			x: 9.6d
+			y: 17.6d
+			shape: "rsquare"
+			optional: true
+			icon: "scguns:astella"
+			description: [
+				"Weapons: Raygun, Dark Matter, Lone Wonder, Astella, Terra Incognita, Prima Materia, and Atom Sterilizer."
+				""
+				"Top-tier End Blueprint and Scorched Blueprint artillery crafted for Void Guardians."
+			]
+			tasks: [
+				{
+					id: "4B371995743C1DB2"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "5729766E7E8F4D8D"
+			title: "Cataclysm Spellbooks: Abyssal \\& Murasama"
+			subtitle: "Tier 4 · Endgame Spellblades"
+			x: 11.2d
+			y: 17.6d
+			shape: "rsquare"
+			optional: true
+			icon: "cataclysm_spellbooks:murasama_blade"
+			description: [
+				"Weapons: Book o' R'lyeh, Codex of Malice, Disc Driver, Murasama, Void Staff, Spirit Sunderer, and The Subjugator."
+				""
+				"Guardian-tier Abyssal, Cursium, and Technomancy spellbooks and melee-caster artifacts."
+			]
+			tasks: [
+				{
+					id: "2C0B1D6CDBF718AA"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
 			id: "336EDD051D1D0E80"
 			title: "Tier 5: Magitech Convergence Weapons"
 			subtitle: "Unlocked after Tier 4 Gate · Hall of Fame Apex Weapons"
 			x: -2.0d
-			y: 18.4d
+			y: 20.0d
 			shape: "diamond"
 			size: 1.45d
 			optional: true
@@ -1445,7 +1675,7 @@
 			title: "Modern Industrialization: Quantum Sword"
 			subtitle: "Tier 5 · Apex Industrial Blade"
 			x: 0.0d
-			y: 18.4d
+			y: 20.0d
 			shape: "rsquare"
 			optional: true
 			icon: "modern_industrialization:quantum_sword"
@@ -1468,7 +1698,7 @@
 			title: "Convergence Eternal Loadout"
 			subtitle: "Tier 5 · Unbreakable Apex Synergy"
 			x: 1.6d
-			y: 18.4d
+			y: 20.0d
 			shape: "rsquare"
 			optional: true
 			icon: "synota:convergence_catalyst"

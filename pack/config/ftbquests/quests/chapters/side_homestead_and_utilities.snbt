@@ -178,9 +178,9 @@
 			icon: "waystones:waystone"
 			dependencies: ["53C2C99DB1961D5F"]
 			description: [
-				"Connect your team's homestead, Aether portal, and distant boss hunting camps.",
+				"Connect your team's homestead, Aether portal, and distant continental boss camps across wide Tectonic landscapes.",
 				"",
-				"1. Discover Waystones in villages, craft one once Iron unlocks, or buy a Waystone Permit in Market: Essentials \\& Decrees.",
+				"1. Wild Waystones are deliberately sparse (at least 512 blocks apart), so prioritize activating village Waystones, crafting your own Waystones once Iron unlocks, or purchasing Waystone Permits in Market: Essentials \\& Decrees.",
 				"",
 				"2. Interact with each Waystone to activate it, and craft a Warp Stone to teleport back to any activated Waystone on a cooldown."
 			]

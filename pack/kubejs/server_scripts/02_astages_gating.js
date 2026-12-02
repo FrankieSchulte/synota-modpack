@@ -194,6 +194,10 @@ synotaRestrictOre('synota/ore_mi_lead', T1, 'modern_industrialization:lead_ore',
 synotaRestrictOre('synota/ore_mi_deepslate_lead', T1, 'modern_industrialization:deepslate_lead_ore', 'minecraft:deepslate')
 synotaRestrictOre('synota/ore_cc_spinel', T1, 'caverns_and_chasms:spinel_ore', 'minecraft:stone')
 synotaRestrictOre('synota/ore_cc_deepslate_spinel', T1, 'caverns_and_chasms:deepslate_spinel_ore', 'minecraft:deepslate')
+synotaRestrictOre('synota/ore_scguns_anthralite', T1, 'scguns:anthralite_ore', 'minecraft:stone')
+synotaRestrictOre('synota/ore_scguns_deepslate_anthralite', T1, 'scguns:deepslate_anthralite_ore', 'minecraft:deepslate')
+synotaRestrictOre('synota/ore_scguns_sulfur', T1, 'scguns:sulfur_ore', 'minecraft:stone')
+synotaRestrictOre('synota/ore_scguns_deepslate_sulfur', T1, 'scguns:deepslate_sulfur_ore', 'minecraft:deepslate')
 
 synotaRestrictItemsSoftLoot('synota/t1_iron_tools', T1, T1_LABEL, [
   'minecraft:iron_pickaxe',
@@ -277,6 +281,112 @@ synotaRestrictArmorSoftLoot('synota/t1_hexerei_armor', T1, T1_LABEL, [
   'hexerei:witch_helmet',
   'hexerei:witch_chestplate',
   'hexerei:witch_boots',
+])
+
+// Wave 4 Tier 1 Additions: Silent Gear Metalworks casts, Simply Swords (iron/gold),
+// Scorched Guns Tier 1 workbench/flintlocks/scrap guns, Iron's Gems 'n Jewelry,
+// Functional Storage base drawers, Torchmaster & Apothic Enchanting basic shelves.
+var t1SgearCasts = synotaCollectModItemIds('sgearmetalworks', function (path) {
+  return path.endsWith('_cast')
+})
+synotaRestrictItemsSoftLoot('synota/t1_sgearmetalworks_casts', T1, T1_LABEL, t1SgearCasts)
+
+var t1SimplySwords = synotaCollectModItemIds('simplyswords', function (path) {
+  if (path == 'sword_on_a_stick') return true
+  if (path.indexOf('/') !== -1) return false
+  return path.indexOf('iron_') === 0 || path.indexOf('gold_') === 0
+})
+synotaRestrictItemsSoftLoot('synota/t1_simplyswords', T1, T1_LABEL, t1SimplySwords)
+
+var t1FunctionalStorage = synotaCollectModItemIds('functionalstorage', function (path) {
+  if (
+    path == 'storage_controller' ||
+    path == 'framed_storage_controller' ||
+    path == 'controller_extension' ||
+    path == 'framed_controller_extension' ||
+    path == 'compacting_drawer' ||
+    path == 'compacting_framed_drawer' ||
+    path == 'simple_compacting_drawer' ||
+    path == 'framed_simple_compacting_drawer' ||
+    path == 'armory_cabinet' ||
+    path == 'linking_tool' ||
+    path == 'configuration_tool' ||
+    path == 'copper_upgrade' ||
+    path == 'void_upgrade' ||
+    path == 'collector_upgrade' ||
+    path == 'puller_upgrade' ||
+    path == 'pusher_upgrade'
+  ) {
+    return true
+  }
+  return path.endsWith('_1') || path.endsWith('_2') || path.endsWith('_4')
+})
+synotaRestrictItemsSoftLoot('synota/t1_functionalstorage', T1, T1_LABEL, t1FunctionalStorage)
+
+synotaRestrictItemsSoftLoot('synota/t1_wave4_stations_and_guns', T1, T1_LABEL, [
+  // Iron's Gems 'n Jewelry
+  'irons_jewelry:jewelcrafting_station',
+  'irons_jewelry:ring',
+  'irons_jewelry:necklace',
+  // Torchmaster
+  'torchmaster:megatorch',
+  'torchmaster:dreadlamp',
+  'torchmaster:feral_flare_lantern',
+  // Apothic Enchanting basic shelves & table
+  'apothic_enchanting:apothic_enchanting_table',
+  'apothic_enchanting:basic_bookshelf',
+  'apothic_enchanting:stoneshelf',
+  'apothic_enchanting:geode_shelf',
+  'apothic_enchanting:melonshelf',
+  'apothic_enchanting:filtering_shelf',
+  'apothic_enchanting:sightshelf',
+  // Scorched Guns Tier 1 workbench, press, macerator & flintlock/copper/scrap guns
+  'scguns:gun_bench',
+  'scguns:macerator',
+  'scguns:mechanical_press',
+  'scguns:flintlock_pistol',
+  'scguns:musket',
+  'scguns:blunderbuss',
+  'scguns:handcannon',
+  'scguns:doublet',
+  'scguns:longarm',
+  'scguns:fencer_carabine',
+  'scguns:fencer_thumper',
+  'scguns:repeating_musket',
+  'scguns:saketini',
+  'scguns:saketini_ironport',
+  'scguns:pax',
+  'scguns:winnie',
+  'scguns:winnie_millend',
+  'scguns:callwell',
+  'scguns:callwell_conversion',
+  'scguns:callwell_terminal',
+  'scguns:red_raydar',
+  'scguns:arc_worker',
+  'scguns:birdfeeder',
+  'scguns:blooper',
+  'scguns:boomstick',
+  'scguns:bruiser',
+  'scguns:llr_director',
+  'scguns:makeshift_rifle',
+  'scguns:rusty_gnat',
+  'scguns:scrapper',
+  'scguns:umax_pistol',
+  'scguns:whistler',
+])
+
+synotaRestrictArmorSoftLoot('synota/t1_scguns_armor', T1, T1_LABEL, [
+  'scguns:scrap_helmet',
+  'scguns:scrap_chestplate',
+  'scguns:scrap_leggings',
+  'scguns:scrap_boots',
+  'scguns:anthralite_helmet',
+  'scguns:anthralite_chestplate',
+  'scguns:anthralite_leggings',
+  'scguns:anthralite_boots',
+  'scguns:iron_mask',
+  'scguns:brass_mask',
+  'scguns:redcoat_boots',
 ])
 
 // =========================================================================

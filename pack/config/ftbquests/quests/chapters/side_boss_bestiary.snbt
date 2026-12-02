@@ -54,7 +54,7 @@
 			shape: "rsquare"
 			icon: "minecraft:sunflower"
 			description: [
-				"Found inside tribal Savanna groves surrounded by Umvuthana guards.",
+				"Found inside tribal Savanna groves surrounded by Umvuthana guards. On Tectonic's realistic climate scale, warm savannas can sit 2,500-5,000+ blocks from spawn, so use a Nature's Compass and Explorer's Compass to plot your route.",
 				"",
 				"Tactics: Clear supporting followers first, break line of sight behind pillars during the sweeping solar beam, and punish between casts."
 			]
@@ -91,7 +91,7 @@
 			shape: "rsquare"
 			icon: "minecraft:blue_ice"
 			description: [
-				"Sleeps in snowy mountains and ice plains guarding a glowing Ice Crystal.",
+				"Sleeps in snowy mountains, frozen tundra, and ice plains guarding a glowing Ice Crystal. Arctic climates can lie 2,500-5,000+ blocks from spawn on Tectonic continents, so use a Nature's Compass and Explorer's Compass to locate snowy regions.",
 				"",
 				"Tactics: Strafe wide around its sweeping frost breath and leap slams, and attack while it recovers between lunges."
 			]
@@ -165,7 +165,7 @@
 			shape: "rsquare"
 			icon: "mowziesmobs:sculptor_staff"
 			description: [
-				"Found atop high mountain monasteries where earth-bending monks train.",
+				"Found atop high mountain monasteries where earth-bending monks train. Use a Nature's Compass for mountain ranges and an Explorer's Compass to pinpoint the monastery across wide Tectonic continents.",
 				"",
 				"Tactics: Dodge falling stone pillars and sweeping boulder waves while closing distance between geomagnetic casts."
 			]
@@ -202,7 +202,7 @@
 			shape: "rsquare"
 			icon: "bosses_of_mass_destruction:soul_star"
 			description: [
-				"Throw Soul Stars (available in Market: Materials \\& Trackers) in cold Overworld biomes to locate the Night Lich's Tower, then place 4 Soul Stars on the top altars.",
+				"Use a Nature's Compass to reach cold or arctic Overworld biomes (often 2,500-5,000+ blocks from spawn), then throw Soul Stars (or pair with an Explorer's Compass) to locate the Night Lich's Tower and place 4 Soul Stars on the top altars.",
 				"",
 				"Tactics: Bring ranged weapons or mobility to dodge homing comets and shatter the Lich's orbiting shields."
 			]
@@ -394,7 +394,7 @@
 			shape: "rsquare"
 			icon: "cataclysm:monstrous_eye"
 			description: [
-				"Track the Soul Blacksmith in the Nether with an Eye of Monstrous.",
+				"Track the Soul Blacksmith across vanilla and Incendium Nether biomes (including Quartz Flats, Weeping Valley, and Withered Forest) using an Eye of Monstrous or Explorer's Compass.",
 				"",
 				"Tactics: Stay mobile to avoid magma fissures and hammer shockwaves. When it pauses to inhale lava, reposition and punish after its follow-up slam."
 			]
@@ -431,7 +431,7 @@
 			shape: "rsquare"
 			icon: "cataclysm:flame_eye"
 			description: [
-				"Locate the Burning Arena in the Nether with an Eye of Flame, then use Burning Ashes (dropped by Ignited Revenants) on the Altar of Fire.",
+				"Locate the Burning Arena across Nether and Incendium biomes using an Eye of Flame or Explorer's Compass, then use Burning Ashes (dropped by Ignited Revenants) on the Altar of Fire.",
 				"",
 				"Tactics: Dodge or parry blazing sword arcs, avoid getting cornered by blue-flame strikes in phase two, and shatter its shield when raised."
 			]
@@ -595,9 +595,9 @@
 			shape: "rsquare"
 			icon: "block_factorys_bosses:knight_sword"
 			description: [
-				"Obsidilith guards floating purple-obsidian monolith towers in the outer End — shatter its protective runes between waves of Void spikes.",
+				"Obsidilith guards floating purple-obsidian monolith towers across Nullscape outer End biomes (track with an Explorer's Compass) — shatter its protective runes between waves of Void spikes.",
 				"",
-				"Helvar, The Underworld Knight awaits inside Nether Underworld Arenas with sweeping rift slashes and heavy melee combos."
+				"Helvar, The Underworld Knight awaits inside Nether and Incendium Underworld Arenas (track with an Explorer's Compass) with sweeping rift slashes and heavy melee combos."
 			]
 			tasks: [
 				{
@@ -640,9 +640,9 @@
 			shape: "rsquare"
 			icon: "cataclysm:void_eye"
 			description: [
-				"Ender Guardian (Eye of Void in the outer End): Dodge shockwave slams and burst windows after its gravity pulls.",
+				"Ender Guardian (Eye of Void or Explorer's Compass across Nullscape outer End biomes): Dodge shockwave slams and burst windows after its gravity pulls.",
 				"",
-				"The Harbinger (Eye of Mech underground, awaken with a Nether Star): Take cover behind factory pillars during laser barrages and watch for homing missiles."
+				"The Harbinger (Eye of Mech or Explorer's Compass underground, awaken with a Nether Star): Take cover behind factory pillars during laser barrages and watch for homing missiles."
 			]
 			tasks: [
 				{
@@ -685,9 +685,9 @@
 			shape: "rsquare"
 			icon: "cataclysm:abyss_eye"
 			description: [
-				"The Leviathan (Eye of Abyss in deep oceans, summon at Altar of Abyss): Bring Water Breathing and Depth Strider; watch for dimensional rifts and abyssal beams.",
+				"The Leviathan (Sunken City in deep oceans — travel via Nature's Compass, Explorer's Compass, and Eye of Abyss, then summon at the Altar of Abyss): Bring Water Breathing and Depth Strider; watch for dimensional rifts and abyssal beams.",
 				"",
-				"Ancient Remnant (Eye of Desert, awaken with Necklace of the Desert): Evade sandstorm lunges and jaw grabs during its enraged phase."
+				"Ancient Remnant (Cursed Pyramid in deserts — hot climates can lie 2,500-5,000+ blocks from spawn, so pair a Nature's Compass with an Eye of Desert and Explorer's Compass, then awaken with Necklace of the Desert): Evade sandstorm lunges and jaw grabs during its enraged phase."
 			]
 			tasks: [
 				{
@@ -730,9 +730,9 @@
 			shape: "rsquare"
 			icon: "cataclysm:storm_eye"
 			description: [
-				"Maledictus (Eye of Curse in snowy biomes): Time parries or dodges against its sweeping halberd combos and leap slams.",
+				"Maledictus (Frosted Prison in arctic tundra and glacial biomes — often 2,500-5,000+ blocks away, so pair Nature's Compass, Explorer's Compass, and Eye of Curse): Time parries or dodges against its sweeping halberd combos and leap slams.",
 				"",
-				"Scylla (Eye of Storm over oceans): Watch for lightning pillars, sweeping anchors, and tempest surges around the Acropolis arena."
+				"Scylla (Acropolis over Warm Oceans, Lukewarm Oceans, and Lush Stacks — use Nature's Compass, Explorer's Compass, and Eye of Storm): Watch for lightning pillars, sweeping anchors, and tempest surges around the arena."
 			]
 			tasks: [
 				{

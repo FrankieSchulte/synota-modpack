@@ -274,5 +274,69 @@
 				}
 			]
 		}
+		{
+			id: "10A20A0D5E480542"
+			title: "Co-op Comms: Ping Wheel \\& Voice Chat"
+			subtitle: "Call out loot, hazards, and talk in proximity voice"
+			x: 0.0d
+			y: 4.4d
+			shape: "rsquare"
+			icon: "minecraft:bell"
+			dependencies: ["160B16734ACF12A3"]
+			description: [
+				"Coordinate dungeon dives, boss telegraphs, and ore finds effortlessly with built-in multiplayer communication tools.",
+				"",
+				"1. Ping Wheel: Mark blocks, chests, structures, or enemies in-world so teammates see a clear directional ping. Check Options -> Controls -> Key Binds under Ping Wheel to view or rebind your ping key.",
+				"",
+				"2. Simple Voice Chat: Talk with nearby players in proximity voice chat or private party groups. Configure your microphone, Push-to-Talk, Voice Menu, and Mute bindings anytime under Options -> Controls -> Key Binds."
+			]
+			tasks: [
+				{
+					id: "1F3ACC181B8F0572"
+					type: "checkmark"
+					title: "Review Ping Wheel \\& Voice Chat tips"
+				}
+			]
+			rewards: [
+				{
+					id: "680E56F909F7AA0B"
+					type: "xp"
+					xp: 25
+				}
+			]
+		}
+		{
+			id: "7F52476621D60F65"
+			title: "Travel, Trading \\& Corpse Curios"
+			subtitle: "Horseman mounts, Trading Post, and full Curios death safety"
+			x: 2.2d
+			y: 4.4d
+			shape: "rsquare"
+			icon: "tradingpost:trading_post"
+			dependencies: ["72861E5DE4FF18ED"]
+			description: [
+				"Three quality-of-life companions smooth out exploration, villager trading, and death recovery across the Frontier.",
+				"",
+				"1. Horseman: Riding horses feels far smoother over Tectonic terrain — horses swim with riders, fit comfortably through tighter paths, and step cleanly over uneven hills.",
+				"",
+				"2. Trading Post: Craft a Trading Post block and place it in a village or trading hall to browse and trade with every nearby villager from one shared screen.",
+				"",
+				"3. Corpse Curios Protection: Equipped Curios accessories, rings, charms, Relics, Artifacts, and your worn Backpack are safely preserved inside your Corpse on death and automatically restored when you retrieve your gear."
+			]
+			tasks: [
+				{
+					id: "3C0EE83ACE424815"
+					type: "checkmark"
+					title: "Review travel, trading \\& Corpse tips"
+				}
+			]
+			rewards: [
+				{
+					id: "2A2BA514B1D11DA9"
+					type: "xp"
+					xp: 25
+				}
+			]
+		}
 	]
 }
