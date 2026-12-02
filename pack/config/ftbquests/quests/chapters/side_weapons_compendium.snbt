@@ -4,12 +4,12 @@
 	order_index: 5
 	filename: "side_weapons_compendium"
 	title: "Weapons Compendium"
-	icon: "terramity:excalibur"
+	icon: "cataclysm:the_annihilator"
 	default_quest_shape: "rsquare"
 	default_hide_dependency_lines: true
 	quests: [
 		{
-			id: "34956803D1E62559"
+			id: "1692148572CD87E1"
 			title: "Tier 0: Primitive Homestead Weapons"
 			subtitle: "Tier 0 Overview · Hover any icon to check JEI"
 			x: -2.0d
@@ -19,13 +19,13 @@
 			optional: true
 			icon: "minecraft:stone_sword"
 			description: [
-				"Unlocked immediately on spawn.",
-				"",
-				"Hover any weapon icon across these six rows to browse its recipe in JEI."
+				"Unlocked immediately on spawn."
+				""
+				"Hover any weapon icon across these six rows to check its recipe and stats in JEI."
 			]
 			tasks: [
 				{
-					id: "096DF1F4DAFA8DB4"
+					id: "0B2D90054BC7D2F9"
 					type: "checkmark"
 					title: "Browse Tier 0 catalog"
 				}
@@ -33,22 +33,22 @@
 			rewards: []
 		}
 		{
-			id: "23CC5F9A166CDFE0"
-			title: "Vanilla: Wood \\& Stone Arms"
-			subtitle: "Tier 0 · Swords \\& Axes"
+			id: "714E1A4AE4E98A38"
+			title: "Vanilla: Stone, Wood \\& Bow"
+			subtitle: "Tier 0 · Primitive Arms"
 			x: 0.0d
 			y: 0.0d
 			shape: "rsquare"
 			optional: true
 			icon: "minecraft:stone_sword"
 			description: [
-				"Includes: Wooden Sword/Axe and Stone Sword/Axe.",
-				"",
-				"Dependable starter melee tools before Iron veins unseal."
+				"Weapons: Wooden and Stone Swords, Axes, and Vanilla Bow."
+				""
+				"Basic homestead defense while Iron veins remain sealed."
 			]
 			tasks: [
 				{
-					id: "4D394BE936777AD4"
+					id: "11A4D03E362381AE"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -56,22 +56,22 @@
 			rewards: []
 		}
 		{
-			id: "226FFF8A1B4160DC"
-			title: "Vanilla: Bow, Crossbow \\& Shield"
-			subtitle: "Tier 0 · Early Ranged \\& Block"
+			id: "4F25D1CB135D366D"
+			title: "Caverns \\& Chasms: Copper Sword"
+			subtitle: "Tier 0 · Early Metal Blade"
 			x: 1.6d
 			y: 0.0d
 			shape: "rsquare"
 			optional: true
-			icon: "minecraft:bow"
+			icon: "caverns_and_chasms:copper_sword"
 			description: [
-				"Includes: Bow, Crossbow, and Shield.",
-				"",
-				"Essential ranged hunting and blocking tools for early exploration."
+				"Weapons: Copper Sword and Copper Axe."
+				""
+				"Step up from stone immediately using abundant Tier 0 copper."
 			]
 			tasks: [
 				{
-					id: "2103AC7F13F2E6E6"
+					id: "3EAC51B0FEFF5CE3"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -79,22 +79,22 @@
 			rewards: []
 		}
 		{
-			id: "31B3685CD6B7EB0F"
-			title: "Epic Fight: Wood \\& Stone Blades"
-			subtitle: "Tier 0 · 5 Weapon Classes"
+			id: "25F3433D7D3974AF"
+			title: "Farmer's Delight: Flint Knife"
+			subtitle: "Tier 0 · Kitchen \\& Utility Blade"
 			x: 3.2d
 			y: 0.0d
 			shape: "rsquare"
 			optional: true
-			icon: "epicfight:stone_greatsword"
+			icon: "farmersdelight:flint_knife"
 			description: [
-				"Includes: Wooden and Stone Daggers, Greatswords, Longswords, Spears, and Tachis.",
-				"",
-				"Try different Epic Fight movesets and innate weapon arts right from day one."
+				"Weapon: Flint Knife."
+				""
+				"Quick early utility blade that also harvests straw and extra mob cuts."
 			]
 			tasks: [
 				{
-					id: "37D0614D3536E85A"
+					id: "14E0C464E6F63A59"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -102,22 +102,22 @@
 			rewards: []
 		}
 		{
-			id: "41B525C7E99E8B6E"
-			title: "WoM: Wood \\& Stone Staves"
-			subtitle: "Tier 0 · Agile Melee Staves"
+			id: "15B702E4497E2497"
+			title: "Weapons of Miracles: Wooden \\& Stone Staves"
+			subtitle: "Tier 0 · Starter Polearms"
 			x: 4.8d
 			y: 0.0d
 			shape: "rsquare"
 			optional: true
 			icon: "wom:stone_staff"
 			description: [
-				"Includes: Wooden Staff and Stone Staff.",
-				"",
-				"Fast sweeping Weapons of Miracles starter staves."
+				"Weapons: Wooden Staff and Stone Staff."
+				""
+				"Early sweeping polearms introducing Epic Fight combat stance."
 			]
 			tasks: [
 				{
-					id: "2D32850408F40F12"
+					id: "609D830E8BD4A05E"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -125,113 +125,23 @@
 			rewards: []
 		}
 		{
-			id: "2264CBCF70384C35"
-			title: "Farmer's Delight: Flint Knife"
-			subtitle: "Tier 0 · Kitchen \\& Utility Blade"
-			x: 6.4d
-			y: 0.0d
-			shape: "rsquare"
-			optional: true
-			icon: "farmersdelight:flint_knife"
-			description: [
-				"Includes: Flint Knife.",
-				"",
-				"Quick early blade that doubles as a grass-straw and Cutting Board prep tool."
-			]
-			tasks: [
-				{
-					id: "003CA85E96ED33B3"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "78229C32E68845DB"
-			title: "Mekanism Tools: Stone Paxel"
-			subtitle: "Tier 0 · All-in-One Starter Tool"
-			x: 8.0d
-			y: 0.0d
-			shape: "rsquare"
-			optional: true
-			icon: "mekanismtools:stone_paxel"
-			description: [
-				"Includes: Stone Paxel.",
-				"",
-				"Combines pickaxe, axe, and shovel into one compact Tier 0 slot."
-			]
-			tasks: [
-				{
-					id: "4F2BC6A176362861"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "32222E62FFE9937F"
-			title: "Tinkers' \\& F&A: Early Tools"
-			subtitle: "Tier 0 · Shurikens \\& Gavels"
-			x: 9.6d
-			y: 0.0d
-			shape: "rsquare"
-			optional: true
-			icon: "tconstruct:flint_shuriken"
-			description: [
-				"Includes: Tinkers' Flint Shuriken and Hand Axe, plus Forbidden \\& Arcanus Wooden and Stone Blacksmith Gavels."
-			]
-			tasks: [
-				{
-					id: "7A0B780EB3DEB428"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "09FD203C6B9464C1"
-			title: "Mowzie's Mobs: Spear \\& Blowgun"
-			subtitle: "Tier 0 · Tribal Early Drops"
-			x: 11.2d
-			y: 0.0d
-			shape: "rsquare"
-			optional: true
-			icon: "mowziesmobs:spear"
-			description: [
-				"Includes: Mowzie's Spear and Blowgun.",
-				"",
-				"Early wild drops offering quick thrust range and poison darts."
-			]
-			tasks: [
-				{
-					id: "2EEE6750C8945D3C"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "60A3DE1AD6B91B71"
+			id: "4F4FE67D150F8B26"
 			title: "Tier 1: The Frontier \\& Forges Weapons"
-			subtitle: "Tier 1 Overview · Hover any icon to check JEI"
+			subtitle: "Unlocked after Tier 0 Capstone · Guild Initiation Seal"
 			x: -2.0d
-			y: 2.5d
+			y: 2.4d
 			shape: "diamond"
 			size: 1.45d
 			optional: true
 			icon: "epicfight:iron_greatsword"
 			description: [
-				"Unlocks after crafting your Guild Initiation Seal (Tier 1).",
-				"",
-				"Covers Iron/Gold/Bronze arms, Tinkers' heavy tools, Ars \\& Iron's Spells weapons, Mowzie's Boss drops, and starter Terramity pistols."
+				"Unlocks alongside Iron, Tin, Silver, Lead, Silent Gear, and Apprentice Magic."
+				""
+				"Epic Fight weapon classes, modular Silent Gear blades, and Frontier Boss drops."
 			]
 			tasks: [
 				{
-					id: "55FA64CE0BC91092"
+					id: "4A4772EC2E29563D"
 					type: "checkmark"
 					title: "Browse Tier 1 catalog"
 				}
@@ -239,45 +149,22 @@
 			rewards: []
 		}
 		{
-			id: "6ED8B15286A7B410"
-			title: "Vanilla: Iron, Gold \\& Trident"
-			subtitle: "Tier 1 · Core Metals \\& Trident"
+			id: "35C1ACCC383D73F1"
+			title: "Vanilla \\& Epic Fight: Iron \\& Gold Arsenal"
+			subtitle: "Tier 1 · Full Melee Weapon Classes"
 			x: 0.0d
-			y: 2.5d
-			shape: "rsquare"
-			optional: true
-			icon: "minecraft:iron_sword"
-			description: [
-				"Includes: Iron Sword/Axe, Golden Sword/Axe, and Trident.",
-				"",
-				"Baseline Tier 1 melee and ranged throwing weapons."
-			]
-			tasks: [
-				{
-					id: "21A0D0651F63E358"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "6456944B93528D28"
-			title: "Epic Fight: Iron \\& Gold Blades"
-			subtitle: "Tier 1 · 5 Weapon Classes"
-			x: 1.6d
-			y: 2.5d
+			y: 2.4d
 			shape: "rsquare"
 			optional: true
 			icon: "epicfight:iron_greatsword"
 			description: [
-				"Includes: Iron and Golden Daggers, Greatswords, Longswords, Spears, and Tachis.",
-				"",
-				"Pair with Tier 1 Combat Manuals from Market: Combat Manuals."
+				"Weapons: Iron \\& Gold Swords, Greatswords, Longswords, Tachi, Spears, Daggers, and Trident."
+				""
+				"Each Epic Fight class carries distinct combos and a charged Innate Skill."
 			]
 			tasks: [
 				{
-					id: "22FE5183795DC969"
+					id: "6D7A65C0D5A287F3"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -285,22 +172,114 @@
 			rewards: []
 		}
 		{
-			id: "1EE8DB02641E0F30"
-			title: "WoM: Iron/Gold Greataxes \\& Staves"
-			subtitle: "Tier 1 · Heavy \\& Agile WoM Arms"
+			id: "7FF2FAF8C133AA95"
+			title: "Mekanism Tools: Bronze \\& Lapis Weapons"
+			subtitle: "Tier 1 · Foundry Blades \\& Paxels"
+			x: 1.6d
+			y: 2.4d
+			shape: "rsquare"
+			optional: true
+			icon: "mekanismtools:bronze_sword"
+			description: [
+				"Weapons: Bronze \\& Lapis Swords, Axes, Paxels, and Iron/Gold Paxels."
+				""
+				"Alloyed Bronze offers reliable Tier 1 damage with strong durability."
+			]
+			tasks: [
+				{
+					id: "48BC1E911D993C10"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "0ADECA5748F0A926"
+			title: "Silent Gear: Modular Blades"
+			subtitle: "Tier 1+ · Custom Blueprint Weapons"
 			x: 3.2d
-			y: 2.5d
+			y: 2.4d
+			shape: "rsquare"
+			optional: true
+			icon: "silentgear:katana"
+			description: [
+				"Weapons: Sword, Katana, Machete, Dagger, Bow, and Crossbow crafted via Blueprints."
+				""
+				"Swap materials, grips, and coatings as you unlock higher-tier ingots."
+			]
+			tasks: [
+				{
+					id: "5578B2EDC9980491"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "444C5DB8B92CCE8A"
+			title: "Caverns \\& Chasms: Silver \\& Kunai"
+			subtitle: "Tier 1 · Nimble Cavern Arms"
+			x: 4.8d
+			y: 2.4d
+			shape: "rsquare"
+			optional: true
+			icon: "caverns_and_chasms:kunai"
+			description: [
+				"Weapons: Silver Sword, Silver Axe, and throwable Kunai."
+				""
+				"Fast frontier arms excelling in tight underground fights."
+			]
+			tasks: [
+				{
+					id: "6932E233098E899F"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "2182715E18F86895"
+			title: "Just Dire Things: Ferricore Weapons"
+			subtitle: "Tier 1 · Upgradable Tech Blade"
+			x: 6.4d
+			y: 2.4d
+			shape: "rsquare"
+			optional: true
+			icon: "justdirethings:ferricore_sword"
+			description: [
+				"Weapons: Ferricore Sword, Axe, and Ferricore Bow."
+				""
+				"Transmuted with Primogel Goo; accepts utility combat modules."
+			]
+			tasks: [
+				{
+					id: "2094B9CE42D58966"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "57209160FEBB001E"
+			title: "Weapons of Miracles: Iron \\& Hollow Arms"
+			subtitle: "Tier 1 · Early WoM Arsenal"
+			x: 8.0d
+			y: 2.4d
 			shape: "rsquare"
 			optional: true
 			icon: "wom:iron_greataxe"
 			description: [
-				"Includes: Iron and Golden Greataxes and Staves.",
-				"",
-				"Signature Weapons of Miracles classes with bespoke Epic Fight animations."
+				"Weapons: Iron \\& Golden Greataxes, Staves, and Hollow Longsword."
+				""
+				"Heavy sweeping polearms and stylish early martial blades."
 			]
 			tasks: [
 				{
-					id: "74113E6582AB4BFE"
+					id: "65F9BF45CA7043D5"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -308,112 +287,22 @@
 			rewards: []
 		}
 		{
-			id: "07FBF6D471123C99"
-			title: "WoM: Hollow Longsword"
-			subtitle: "Tier 1 · Signature Blade"
-			x: 4.8d
-			y: 2.5d
-			shape: "rsquare"
-			optional: true
-			icon: "wom:hollow_longsword"
-			description: [
-				"Includes: Hollow Longsword.",
-				"",
-				"Early Weapons of Miracles longsword with crisp duelist reach."
-			]
-			tasks: [
-				{
-					id: "1A2A45C2320066DE"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "070BA09A73BDABA9"
-			title: "Mekanism Tools: Bronze, Lapis \\& Paxels"
-			subtitle: "Tier 1 · Alloys \\& Multi-Tools"
-			x: 6.4d
-			y: 2.5d
-			shape: "rsquare"
-			optional: true
-			icon: "mekanismtools:bronze_paxel"
-			description: [
-				"Includes: Iron/Gold Paxels and Bronze \\& Lapis Lazuli Swords, Axes, and Paxels."
-			]
-			tasks: [
-				{
-					id: "73AF8186C331F63C"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "3337A2D5D7079470"
-			title: "Farmer's Delight: Iron \\& Gold Knives"
-			subtitle: "Tier 1 · Culinary Blades"
-			x: 8.0d
-			y: 2.5d
-			shape: "rsquare"
-			optional: true
-			icon: "farmersdelight:iron_knife"
-			description: [
-				"Includes: Iron Knife and Golden Knife.",
-				"",
-				"Higher durability knives for combat looting and Cutting Board prep."
-			]
-			tasks: [
-				{
-					id: "65780D42CB637E79"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "2BD78C0E3BCF588B"
-			title: "Tinkers': Broad Axes, Hammers \\& Staves"
-			subtitle: "Tier 1 · Modular Cast Weapons"
-			x: 9.6d
-			y: 2.5d
-			shape: "rsquare"
-			optional: true
-			icon: "tconstruct:broad_axe"
-			description: [
-				"Includes: Broad Axe, Sledge Hammer, Vein Hammer, Throwing Axe, Quartz Shuriken, Seared Fluid Cannon, Earth Staff, and Sky Staff.",
-				"",
-				"Cast metal heads in your Smeltery and tailor modifiers to your build."
-			]
-			tasks: [
-				{
-					id: "15C321583B90B2F0"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "24CBCA9757645639"
+			id: "6FF1D5576B5D50F2"
 			title: "Ars Nouveau: Enchanter's Arsenal"
 			subtitle: "Tier 1 · Spell-Bound Weapons"
-			x: 11.2d
-			y: 2.5d
+			x: 9.6d
+			y: 2.4d
 			shape: "rsquare"
 			optional: true
 			icon: "ars_nouveau:enchanters_sword"
 			description: [
-				"Includes: Enchanter's Sword, Enchanter's Shield, Spell Bow, Spell Crossbow, Casting Wand, and Dominion Wand.",
-				"",
-				"Inscribe custom Ars Nouveau spells directly onto swords, bows, and wands."
+				"Weapons: Enchanter's Sword, Spell Bow, Spell Crossbow, and Casting Wand."
+				""
+				"Inscribe custom Ars Nouveau spells directly onto swords and bows at a Scribe's Table."
 			]
 			tasks: [
 				{
-					id: "4DEF28B008F6C8EA"
+					id: "00128DCB01C25C49"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -421,45 +310,22 @@
 			rewards: []
 		}
 		{
-			id: "77EAF8AABD7D2F52"
-			title: "Iron's Spells: Tier 1 Staves"
-			subtitle: "Tier 1 · Spellcasting Foci"
-			x: 12.8d
-			y: 2.5d
-			shape: "rsquare"
-			optional: true
-			icon: "irons_spellbooks:graybeard_staff"
-			description: [
-				"Includes: Graybeard Staff, Artificer Cane, and Blood Staff.",
-				"",
-				"Boost spell power and cast rate when held alongside your Spell Book."
-			]
-			tasks: [
-				{
-					id: "6EF0CEF86F36E511"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "2061C34BF219EB6A"
-			title: "Iron's Spells: Rapier \\& Crossbow"
-			subtitle: "Tier 1 · Spellblade Arms"
-			x: 14.4d
-			y: 2.5d
+			id: "5490ADC23EC951DB"
+			title: "Iron's Spells: Staves \\& Rapier"
+			subtitle: "Tier 1 · Apprentice Arcane Arms"
+			x: 11.2d
+			y: 2.4d
 			shape: "rsquare"
 			optional: true
 			icon: "irons_spellbooks:amethyst_rapier"
 			description: [
-				"Includes: Amethyst Rapier and Autoloader Crossbow.",
-				"",
-				"Melee and ranged spellblade weapons that pair with Iron's Spells schools."
+				"Weapons: Graybeard Staff, Artificer Cane, Blood Staff, Amethyst Rapier, and Autoloader Crossbow."
+				""
+				"Blend melee strikes with spellcasting power and cooldown bonuses."
 			]
 			tasks: [
 				{
-					id: "1F3B004B3FDE5D1C"
+					id: "19BED4BAC35C8109"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -467,22 +333,22 @@
 			rewards: []
 		}
 		{
-			id: "4A99AFCD0C97847D"
-			title: "Mowzie's: Wrought Axe \\& Ice Crystal"
-			subtitle: "Tier 1 · Boss Relics"
-			x: 16.0d
-			y: 2.5d
+			id: "0315039B53943EC6"
+			title: "Mowzie's Mobs: Frontier Boss Drops"
+			subtitle: "Tier 1 · Guardian Trophy Weapons"
+			x: 0.0d
+			y: 4.0d
 			shape: "rsquare"
 			optional: true
 			icon: "mowziesmobs:wrought_axe"
 			description: [
-				"Includes: Wrought Axe (unbreakable shockwave slam) and Ice Crystal (frost beam).",
-				"",
-				"Dropped by Tier 1 Frontier Guardians Ferrous Wroughtnaut and Frostmaw."
+				"Weapons: Axe of a Thousand Metals, Ice Crystal, Naga Fang Dagger, Sculptor's Staff, and Earthrend Gauntlet."
+				""
+				"Signature unbreakable and elemental drops from Mowzie's Frontier Guardians."
 			]
 			tasks: [
 				{
-					id: "1A33421E40D43EF9"
+					id: "52788A47E618D67F"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -490,20 +356,22 @@
 			rewards: []
 		}
 		{
-			id: "422259EE158BBF4D"
-			title: "Mowzie's: Sculptor \\& Naga Relics"
-			subtitle: "Tier 1 · Unique Utility Arms"
-			x: 17.6d
-			y: 2.5d
+			id: "568099ED90FC64F4"
+			title: "Born in Chaos: Early Chaos Weapons"
+			subtitle: "Tier 1 · Haunted Night Drops"
+			x: 1.6d
+			y: 4.0d
 			shape: "rsquare"
 			optional: true
-			icon: "mowziesmobs:sculptor_staff"
+			icon: "born_in_chaos_v1:shell_mace"
 			description: [
-				"Includes: Sculptor Staff, Earthrend Gauntlet, and Naga Fang Dagger."
+				"Weapons: Shell Mace, Dark Ritual Dagger, Spider Bite Sword, Intoxicating Dagger, and Hayfork."
+				""
+				"Colorful nocturnal mob drops with poison and bleed utility."
 			]
 			tasks: [
 				{
-					id: "6D1350AFB4EA5F0E"
+					id: "400115EA39EE7E36"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -511,88 +379,23 @@
 			rewards: []
 		}
 		{
-			id: "680B4E1DACAA01DF"
-			title: "F&A: Mystical Dagger \\& Gavels"
-			subtitle: "Tier 1 · Ritual \\& Smithing Arms"
-			x: 19.2d
-			y: 2.5d
-			shape: "rsquare"
-			optional: true
-			icon: "forbidden_arcanus:mystical_dagger"
-			description: [
-				"Includes: Mystical Dagger plus Iron and Golden Blacksmith Gavels."
-			]
-			tasks: [
-				{
-					id: "3A74A814819667D3"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "0E4085B2EDD79800"
-			title: "Terramity: Starter Firearms"
-			subtitle: "Tier 1 · Black-Powder Guns"
-			x: 20.8d
-			y: 2.5d
-			shape: "rsquare"
-			optional: true
-			icon: "terramity:flintlock_pistol"
-			description: [
-				"Includes: Basic Pistol, Flintlock Pistol, Blunderbuss, and Flare Gun.",
-				"",
-				"Entry-level Terramity ranged firearms."
-			]
-			tasks: [
-				{
-					id: "7602FF3E9D69316F"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "6C076BECDDC0745D"
-			title: "Terramity \\& Cataclysm: Early Blades"
-			subtitle: "Tier 1 · Dungeon \\& Craft Arms"
-			x: 22.4d
-			y: 2.5d
-			shape: "rsquare"
-			optional: true
-			icon: "terramity:embedded_sword"
-			description: [
-				"Includes: Terramity Embedded Sword, plus Cataclysm Chitin Claw and Athame."
-			]
-			tasks: [
-				{
-					id: "2A697E1D052E22AA"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "375A54C74CBEB31B"
+			id: "60AA8499E490CB45"
 			title: "Tier 2: Sky \\& Steel Weapons"
-			subtitle: "Tier 2 Overview · Hover any icon to check JEI"
+			subtitle: "Unlocked after Tier 1 Frontier Guardian · Aether \\& Tech II"
 			x: -2.0d
-			y: 5.0d
+			y: 6.4d
 			shape: "diamond"
 			size: 1.45d
 			optional: true
-			icon: "aether:valkyrie_lance"
+			icon: "minecraft:mace"
 			description: [
-				"Unlocks after defeating a Tier 1 Frontier Guardian (Tier 2).",
-				"",
-				"Covers Diamond/Steel, Uchigatana, Aether/Deep Aether/Aether Redux, Botania, Iron's Spells Tier 2, Terramity Tier 2 alloys/firearms, and Skarrier Resisteel."
+				"Unlocks alongside The Aether, Diamonds, Trial Chamber Mace, Oritech, and Nature's Aura."
+				""
+				"Aerial smash weapons, sky dungeon blades, and mid-tier elemental arms."
 			]
 			tasks: [
 				{
-					id: "2A122A726ED2BB9C"
+					id: "45B24E780A6B0778"
 					type: "checkmark"
 					title: "Browse Tier 2 catalog"
 				}
@@ -600,20 +403,22 @@
 			rewards: []
 		}
 		{
-			id: "77622393DE088ED4"
-			title: "Vanilla \\& Mekanism Tools: Diamond \\& Steel"
-			subtitle: "Tier 2 · Core Metal Arms"
+			id: "6928B5446995DD8E"
+			title: "Vanilla 1.21: The Mace"
+			subtitle: "Tier 2 · Ominous Trial Smash Weapon"
 			x: 0.0d
-			y: 5.0d
+			y: 6.4d
 			shape: "rsquare"
 			optional: true
-			icon: "minecraft:diamond_sword"
+			icon: "minecraft:mace"
 			description: [
-				"Includes: Diamond Sword/Axe, Diamond Paxel, Steel Sword/Axe/Paxel, and Farmer's Delight Diamond Knife."
+				"Weapon: Mace (Heavy Core + Breeze Rod)."
+				""
+				"Converts falling height into devastating smash bursts — pairs brilliantly with Wind Charges."
 			]
 			tasks: [
 				{
-					id: "2D3CE258D6F0CF80"
+					id: "09E4D714DA13D516"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -621,20 +426,22 @@
 			rewards: []
 		}
 		{
-			id: "33C07BF568DFCD83"
-			title: "Epic Fight: Diamond Blades \\& Uchigatana"
-			subtitle: "Tier 2 · 6 Weapon Classes"
+			id: "358C24C1676A99E4"
+			title: "Vanilla \\& Epic Fight: Diamond \\& Uchigatana"
+			subtitle: "Tier 2 · Precision Melee Line"
 			x: 1.6d
-			y: 5.0d
+			y: 6.4d
 			shape: "rsquare"
 			optional: true
 			icon: "epicfight:uchigatana"
 			description: [
-				"Includes: Diamond Dagger, Greatsword, Longsword, Spear, Tachi, and the signature Uchigatana."
+				"Weapons: Diamond Sword, Greatsword, Longsword, Tachi, Spear, Dagger, and Uchigatana."
+				""
+				"Classic high-tier melee weapons plus the iconic sheathed-draw Uchigatana."
 			]
 			tasks: [
 				{
-					id: "4759E1642A62BADE"
+					id: "027164CAC5E09573"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -642,20 +449,22 @@
 			rewards: []
 		}
 		{
-			id: "408F337D4EB1CA30"
-			title: "WoM: Diamond Greataxe \\& Staff"
-			subtitle: "Tier 2 · Diamond WoM Arms"
+			id: "0163169645AE2237"
+			title: "Mekanism Tools: Steel Weapons"
+			subtitle: "Tier 2 · Industrial Steel Arms"
 			x: 3.2d
-			y: 5.0d
+			y: 6.4d
 			shape: "rsquare"
 			optional: true
-			icon: "wom:diamond_greataxe"
+			icon: "mekanismtools:steel_sword"
 			description: [
-				"Includes: Diamond Greataxe and Diamond Staff."
+				"Weapons: Steel Sword, Steel Axe, Steel Paxel, and Diamond Paxel."
+				""
+				"Heavy industrial steel weapons bridged from Oritech or MI."
 			]
 			tasks: [
 				{
-					id: "737AF6F2BE2F5AFB"
+					id: "57648F5A2F83FC48"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -663,22 +472,22 @@
 			rewards: []
 		}
 		{
-			id: "4F1824C9685DA984"
-			title: "WoM: Herrscher \\& Gesetz"
-			subtitle: "Tier 2 · Signature WoM Weapons"
+			id: "12CF67446EC2ABBF"
+			title: "Just Dire Things: Blazegold Arsenal"
+			subtitle: "Tier 2 · Fiery Modular Weapons"
 			x: 4.8d
-			y: 5.0d
+			y: 6.4d
 			shape: "rsquare"
 			optional: true
-			icon: "wom:herrscher"
+			icon: "justdirethings:blazegold_sword"
 			description: [
-				"Includes: Herrscher and Gesetz.",
-				"",
-				"Mid-tier Weapons of Miracles signature weapons with unique combat arts."
+				"Weapons: Blazegold Sword, Axe, Blazegold Bow, and Blazejet Wand."
+				""
+				"Self-repairing in lava with built-in Tier 2 upgrade slots."
 			]
 			tasks: [
 				{
-					id: "287D70875AB0AF2C"
+					id: "1AE1ADF2A542161F"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -686,20 +495,22 @@
 			rewards: []
 		}
 		{
-			id: "261D2588AD9D82EC"
-			title: "Aether: Core Metals \\& Aether Knives"
-			subtitle: "Tier 2 · Sky Metal Weapons"
+			id: "78EB7B0FCF5F02AF"
+			title: "Nature's Aura: Infused \\& Sky Blades"
+			subtitle: "Tier 2 · Living Aura Weapons"
 			x: 6.4d
-			y: 5.0d
+			y: 6.4d
 			shape: "rsquare"
 			optional: true
-			icon: "aether:gravitite_sword"
+			icon: "naturesaura:sky_sword"
 			description: [
-				"Includes: Skyroot, Holystone, Zanite, and Gravitite Swords/Axes plus all 6 Aether Delight knives."
+				"Weapons: Botanist's (Infused Iron) Sword and Skyseeker's (Sky Ingot) Sword."
+				""
+				"Infused blades applying slowness or levitation bursts on strike."
 			]
 			tasks: [
 				{
-					id: "2EBB1717FCBC7952"
+					id: "5030C5DA57EC2031"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -707,20 +518,22 @@
 			rewards: []
 		}
 		{
-			id: "779A54A9C49B55C3"
-			title: "Aether: Valkyrie Lance \\& Phoenix Bow"
-			subtitle: "Tier 2 · Silver \\& Gold Dungeon Arms"
+			id: "55B3AAD95D66B0C3"
+			title: "Aether: Sky Blades \\& Valkyrie Lance"
+			subtitle: "Tier 2 · Sky Dungeon Arsenal"
 			x: 8.0d
-			y: 5.0d
+			y: 6.4d
 			shape: "rsquare"
 			optional: true
 			icon: "aether:valkyrie_lance"
 			description: [
-				"Includes: Valkyrie Lance (extended reach), Valkyrie Axe, and Phoenix Bow (flaming arrows)."
+				"Weapons: Zanite, Gravitite, Valkyrie Lance, Phoenix Bow, Flaming/Lightning/Holy Swords, and Hammer of Kingbdogz."
+				""
+				"Extended-reach lances and elemental sky swords earned in Aether dungeons."
 			]
 			tasks: [
 				{
-					id: "497BDED3226400D0"
+					id: "161B81FF4F94A33B"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -728,62 +541,22 @@
 			rewards: []
 		}
 		{
-			id: "77B02E9F2675D2BD"
-			title: "Aether: Elemental Dungeon Blades"
-			subtitle: "Tier 2 · Boss Treasure Weapons"
-			x: 9.6d
-			y: 5.0d
-			shape: "rsquare"
-			optional: true
-			icon: "aether:lightning_sword"
-			description: [
-				"Includes: Lightning Sword, Flaming Sword, Holy Sword, Vampire Blade, Pig Slayer, Candy Cane Sword, and Hammer of Kingbdogz."
-			]
-			tasks: [
-				{
-					id: "0DBC6D7C5B2DB12C"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "3F888EF51E606F72"
-			title: "Aether: Dart Shooters \\& Staves"
-			subtitle: "Tier 2 · Sky Ranged \\& Utility"
-			x: 11.2d
-			y: 5.0d
-			shape: "rsquare"
-			optional: true
-			icon: "aether:enchanted_dart_shooter"
-			description: [
-				"Includes: Golden/Enchanted/Poison Dart Shooters, Lightning Knife, Cloud Staff, and Nature Staff."
-			]
-			tasks: [
-				{
-					id: "3C1134E713D860B2"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "4E0D73C01CFF97A3"
+			id: "1BF1EFB229C079A2"
 			title: "Deep Aether: Skyjade, Stratus \\& Storm"
-			subtitle: "Tier 2 · Deep Aether Arsenal"
-			x: 12.8d
-			y: 5.0d
+			subtitle: "Tier 2 · Brass Dungeon Weapons"
+			x: 9.6d
+			y: 6.4d
 			shape: "rsquare"
 			optional: true
 			icon: "deep_aether:storm_sword"
 			description: [
-				"Includes: Skyjade Sword/Axe, Stratus Sword/Axe, Storm Sword, and Storm Bow."
+				"Weapons: Skyjade, Stratus, Storm Sword, and Storm Bow."
+				""
+				"Wind-charged weapons earned across Deep Aether and the Brass Dungeon."
 			]
 			tasks: [
 				{
-					id: "73281056E36D7B83"
+					id: "1128162BBD7EFE25"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -791,20 +564,22 @@
 			rewards: []
 		}
 		{
-			id: "5B0D719B8A264C91"
-			title: "Aether Redux: Infused Veridium \\& Crossbow"
-			subtitle: "Tier 2 · Ambrosium-Charged Arms"
-			x: 14.4d
-			y: 5.0d
+			id: "2EB7A32E3E94205E"
+			title: "The Aether's Delight: Arkenium \\& Gravitite Knives"
+			subtitle: "Tier 2 · Sky Culinary Blades"
+			x: 11.2d
+			y: 6.4d
 			shape: "rsquare"
 			optional: true
-			icon: "aether_redux:infused_veridium_sword"
+			icon: "aethersdelight:arkenium_knife"
 			description: [
-				"Includes: Veridium and Infused Veridium Swords, Axes, Dart Shooters, and the Subzero Crossbow."
+				"Weapons: Holystone, Zanite, Gravitite, and Arkenium Knives."
+				""
+				"Fast dual-purpose Aether knives for dungeon prep and combat."
 			]
 			tasks: [
 				{
-					id: "3029A8CD151DDF3E"
+					id: "2E23E8641FCEB58C"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -812,20 +587,22 @@
 			rewards: []
 		}
 		{
-			id: "4AC28075D5462998"
-			title: "Botania: Manasteel, Bow \\& Mana Gun"
-			subtitle: "Tier 2 · Mana-Powered Arsenal"
-			x: 16.0d
-			y: 5.0d
+			id: "6D232B61FC2EED1E"
+			title: "Bosses' Rise: Skor \\& Sirok Gauntlets"
+			subtitle: "Tier 2 · Overworld Bounty Weapons"
+			x: 0.0d
+			y: 8.0d
 			shape: "rsquare"
 			optional: true
-			icon: "botania:manasteel_sword"
+			icon: "block_factorys_bosses:ice_gauntlet"
 			description: [
-				"Includes: Manasteel Sword/Axe, Livingwood Bow, Mana Blaster (Mana Gun), and Livingwood/Dreamwood Wands."
+				"Weapons: Skor Gauntlet, Sirok Gauntlet, Pirate Saber, and Warrior Sword."
+				""
+				"Elemental boss gauntlets launching ice spikes or streams of poison."
 			]
 			tasks: [
 				{
-					id: "2D051197BB94177A"
+					id: "10358619567921E5"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -833,20 +610,22 @@
 			rewards: []
 		}
 		{
-			id: "7648B8E5BF5C6561"
-			title: "Ars, Tinkers' \\& F&A: Utility Arms"
-			subtitle: "Tier 2 · Hybrid Utility Arms"
-			x: 17.6d
-			y: 5.0d
+			id: "409E4C6F0E455769"
+			title: "Born in Chaos: Dark Metal \\& Soul Cutlass"
+			subtitle: "Tier 2 · Chaos Hunter Arsenal"
+			x: 1.6d
+			y: 8.0d
 			shape: "rsquare"
 			optional: true
-			icon: "ars_nouveau:splash_flask_cannon"
+			icon: "born_in_chaos_v1:soul_cutlass"
 			description: [
-				"Includes: Ars Splash/Lingering Flask Cannons, Tinkers' Ichor Staff, and F&A Diamond Blacksmith Gavel."
+				"Weapons: Sharpened Dark Metal Sword, Soul Cutlass, Frostbitten Blade, Skullbreaker Hammer, and Great Reaper Axe."
+				""
+				"Hard-hitting gothic weapons forged from Dark Metal and undead hunts."
 			]
 			tasks: [
 				{
-					id: "4ACF4CFEFCF92D6C"
+					id: "0F15591805880FCF"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -854,41 +633,22 @@
 			rewards: []
 		}
 		{
-			id: "52C65E760FCF96AD"
-			title: "Iron's Spells: Ice Staff \\& Elemental Blades"
-			subtitle: "Tier 2 · Frost \\& Arcane Arms"
-			x: 19.2d
-			y: 5.0d
-			shape: "rsquare"
-			optional: true
-			icon: "irons_spellbooks:ice_staff"
-			description: [
-				"Includes: Ice Staff, Boreal Blade, and Hither-Thither Wand."
-			]
-			tasks: [
-				{
-					id: "58D982FA141E4DCE"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "3AA31B9295A1AD51"
-			title: "Iron's Spells: Flamberges \\& Decrepit Scythe"
-			subtitle: "Tier 2 · Heavy Caster Blades"
-			x: 20.8d
-			y: 5.0d
+			id: "759B8070998BCEC1"
+			title: "Iron's Spells: Flamberges \\& Ice Staff"
+			subtitle: "Tier 2 · Spellblade Weapons"
+			x: 3.2d
+			y: 8.0d
 			shape: "rsquare"
 			optional: true
 			icon: "irons_spellbooks:keeper_flamberge"
 			description: [
-				"Includes: Keeper Flamberge, Legionnaire Flamberge, and Decrepit Scythe."
+				"Weapons: Ice Staff, Boreal Blade, Keeper \\& Legionnaire Flamberges, Decrepit Scythe, and Hither-Thither Wand."
+				""
+				"High-reach melee spellblades and mobility wands for hybrid fighters."
 			]
 			tasks: [
 				{
-					id: "47E9895F8C18C24E"
+					id: "7EAA6CC8D5AA6CF0"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -896,20 +656,45 @@
 			rewards: []
 		}
 		{
-			id: "4E7EF1FD3EE7E5BD"
+			id: "54F93E6ABCECD54F"
+			title: "Weapons of Miracles: Herrscher \\& Gesetz"
+			subtitle: "Tier 2 · Specialized Martial Arms"
+			x: 4.8d
+			y: 8.0d
+			shape: "rsquare"
+			optional: true
+			icon: "wom:herrscher"
+			description: [
+				"Weapons: Diamond Greataxe, Diamond Staff, Herrscher, and Gesetz."
+				""
+				"Distinct Epic Fight weapon movesets unlocked upon entering Tier 2."
+			]
+			tasks: [
+				{
+					id: "35FC7D9AA7E2EA47"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "76560ABD6FA73A5E"
 			title: "Cataclysm: Black Steel \\& Coral Arms"
-			subtitle: "Tier 2 · Pre-Nether Cataclysm Gear"
-			x: 22.4d
-			y: 5.0d
+			subtitle: "Tier 2 · Early Cataclysm Loot"
+			x: 6.4d
+			y: 8.0d
 			shape: "rsquare"
 			optional: true
 			icon: "cataclysm:coral_bardiche"
 			description: [
-				"Includes: Black Steel Sword/Axe, Coral Spear, Coral Bardiche, and Khopesh."
+				"Weapons: Black Steel Sword \\& Axe, Coral Spear, Coral Bardiche, and Khopesh."
+				""
+				"Heavy dungeon arms foreshadowing Cataclysm's boss citadels."
 			]
 			tasks: [
 				{
-					id: "3248E2F451632382"
+					id: "4A61CB3B30C44789"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -917,172 +702,23 @@
 			rewards: []
 		}
 		{
-			id: "708CBF576C054C9A"
-			title: "Terramity: Dimlite, Virentium \\& Cosmilite"
-			subtitle: "Tier 2 · Alloy Swords \\& Axes"
-			x: 24.0d
-			y: 5.0d
-			shape: "rsquare"
-			optional: true
-			icon: "terramity:dimlite_sword"
-			description: [
-				"Includes: Dimlite, Virentium, and Cosmilite Swords and Axes."
-			]
-			tasks: [
-				{
-					id: "72153FC08717BB2D"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "771A78F4A7B5E572"
-			title: "Terramity: Sapphire \\& Topaz Blades"
-			subtitle: "Tier 2 · Gem Swords \\& Axes"
-			x: 25.6d
-			y: 5.0d
-			shape: "rsquare"
-			optional: true
-			icon: "terramity:sapphire_sword"
-			description: [
-				"Includes: Sapphire and Topaz Swords and Axes."
-			]
-			tasks: [
-				{
-					id: "280086C12AEDBA2D"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "69A5359CAC448BC1"
-			title: "Terramity: Gob's Claymore \\& Icebrand"
-			subtitle: "Tier 2 · Signature Tier 2 Blades"
-			x: 27.2d
-			y: 5.0d
-			shape: "rsquare"
-			optional: true
-			icon: "terramity:gobs_claymore"
-			description: [
-				"Includes: Gob's Claymore, Icebrand, Crescent Moonblade, and Lightning Staff."
-			]
-			tasks: [
-				{
-					id: "4FBD1C950BCD2398"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "19977ED34330C5C9"
-			title: "Terramity: Tier 2 Gauntlets"
-			subtitle: "Tier 2 · Melee Fist Weapons"
-			x: 28.8d
-			y: 5.0d
-			shape: "rsquare"
-			optional: true
-			icon: "terramity:gravity_gauntlet"
-			description: [
-				"Includes: Diamond, Experience-Sapping, Famine, and Gravity Gauntlets."
-			]
-			tasks: [
-				{
-					id: "20E42FC0897A0A2F"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "5A65C79E1A7F7299"
-			title: "Terramity: Shotguns, Rifle \\& Handcannon"
-			subtitle: "Tier 2 · Mid-Caliber Firearms"
-			x: 30.4d
-			y: 5.0d
-			shape: "rsquare"
-			optional: true
-			icon: "terramity:pump_action_shotgun"
-			description: [
-				"Includes: Basic Rifle, Plague Pistol, Pump-Action Shotgun, Sawed-Off Shotgun, and Handcannon."
-			]
-			tasks: [
-				{
-					id: "4159C7ECE891A701"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "7173A93CAA396727"
-			title: "Skarrier: Resisteel, Blitzblade \\& Serraxe"
-			subtitle: "Tier 2 · Skarrier Melee Arsenal"
-			x: 32.0d
-			y: 5.0d
-			shape: "rsquare"
-			optional: true
-			icon: "skarrier_mobs:resisteel_sword"
-			description: [
-				"Includes: Resisteel Sword/Axe, Blitzblade, and Serraxe."
-			]
-			tasks: [
-				{
-					id: "1DF19F89D5757911"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "0AA85DDC27FB6D71"
-			title: "Terramity: Excalibur"
-			subtitle: "Tier 2 · Sword Shrine Relic Blade"
-			x: 33.6d
-			y: 5.0d
-			shape: "rsquare"
-			optional: true
-			icon: "terramity:excalibur"
-			description: [
-				"Includes: Excalibur.",
-				"",
-				"Iconic radiant blade pulled from Overworld Sword Shrines once you reach 13 hearts."
-			]
-			tasks: [
-				{
-					id: "1F69D0D12285939B"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "3CF7207CD5F18BCA"
+			id: "157539CCC6E01D21"
 			title: "Tier 3: Scorched Depths Weapons"
-			subtitle: "Tier 3 Overview · Hover any icon to check JEI"
+			subtitle: "Unlocked after Aether Sun Spirit · Nether \\& Eternal Starlight"
 			x: -2.0d
-			y: 7.5d
+			y: 10.4d
 			shape: "diamond"
 			size: 1.45d
 			optional: true
 			icon: "cataclysm:the_incinerator"
 			description: [
-				"Unlocks after defeating the Aether Sun Spirit (Tier 3).",
-				"",
-				"Covers Netherite, Dark Steel, WoM Tier 3 Legendaries, Elementium, Malum Scythes, Blood Magic Sentient Arms, Cataclysm Nether Lords, Enigmatic Legacy, Terramity Tier 3, and Skarrier Tier 3."
+				"Unlocks alongside The Nether, Eternal Starlight, EvilCraft, Malum, and Cataclysm Nether Lords."
+				""
+				"Netherite weapons, legendary WoM blades, Starlight greatswords, and blood maces."
 			]
 			tasks: [
 				{
-					id: "17682A9260611EF1"
+					id: "5D8C6A2DE0422B25"
 					type: "checkmark"
 					title: "Browse Tier 3 catalog"
 				}
@@ -1090,41 +726,22 @@
 			rewards: []
 		}
 		{
-			id: "162D1AF2DCC1093D"
-			title: "Netherite, Dark Steel \\& Powder Cannon"
-			subtitle: "Tier 3 · Core Tech \\& Culinary Arms"
+			id: "55CE9D45563CA818"
+			title: "Vanilla \\& Epic Fight: Netherite Line"
+			subtitle: "Tier 3 · Fireproof Heavy Arms"
 			x: 0.0d
-			y: 7.5d
-			shape: "rsquare"
-			optional: true
-			icon: "minecraft:netherite_sword"
-			description: [
-				"Includes: Netherite Sword/Axe/Paxel/Knife, Ender IO Dark Steel Sword, Tinkers' Scorched Fluid Cannon, and My Nether's Delight Powder Cannon."
-			]
-			tasks: [
-				{
-					id: "06DCC24D2AA1C6BA"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "21B4814F43D0EAFC"
-			title: "Epic Fight: Netherite Blades"
-			subtitle: "Tier 3 · 5 Weapon Classes"
-			x: 1.6d
-			y: 7.5d
+			y: 10.4d
 			shape: "rsquare"
 			optional: true
 			icon: "epicfight:netherite_greatsword"
 			description: [
-				"Includes: Netherite Dagger, Greatsword, Longsword, Spear, and Tachi."
+				"Weapons: Netherite Sword, Greatsword, Longsword, Tachi, Spear, and Dagger."
+				""
+				"Top-tier base melee damage across every core Epic Fight weapon class."
 			]
 			tasks: [
 				{
-					id: "3E4338B58C477E5A"
+					id: "6DF3DAC48A7CCE79"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1132,20 +749,45 @@
 			rewards: []
 		}
 		{
-			id: "634B159EFC6BE931"
-			title: "WoM: Agony, Ruine \\& Netherite Arms"
-			subtitle: "Tier 3 · Signature WoM Weapons"
+			id: "6838FA5651D41D83"
+			title: "Just Dire Things: Celestigem Arsenal"
+			subtitle: "Tier 3 · Powered Tech Weapons"
+			x: 1.6d
+			y: 10.4d
+			shape: "rsquare"
+			optional: true
+			icon: "justdirethings:celestigem_sword"
+			description: [
+				"Weapons: Celestigem Sword, Axe, Paxel, Bow, and Voidshift Wand."
+				""
+				"FE-powered tools and weapons with phase-blink utility."
+			]
+			tasks: [
+				{
+					id: "02B8FA0BD1FADD28"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "652BE7F7446ACBEC"
+			title: "Oritech: Electric Mace"
+			subtitle: "Tier 3 · Charged Sci-Fi Striker"
 			x: 3.2d
-			y: 7.5d
+			y: 10.4d
 			shape: "rsquare"
 			optional: true
-			icon: "wom:agony"
+			icon: "oritech:electric_mace"
 			description: [
-				"Includes: Netherite Greataxe, Netherite Staff, Agony (spear), and Ruine (katana)."
+				"Weapon: Electric Mace."
+				""
+				"Oritech's powered melee smasher built for heavy armor-breaking hits."
 			]
 			tasks: [
 				{
-					id: "54A1D95D302459EB"
+					id: "1FD74F558387483E"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1153,20 +795,22 @@
 			rewards: []
 		}
 		{
-			id: "51959E480777EAA9"
-			title: "WoM: Satsujin, Evil Tachi \\& Demon Seal"
-			subtitle: "Tier 3 · Signature WoM Blades"
+			id: "1810A26ACB3A6DA1"
+			title: "Caverns \\& Chasms: Necromium Arms"
+			subtitle: "Tier 3 · Soul-Tempered Blades"
 			x: 4.8d
-			y: 7.5d
+			y: 10.4d
 			shape: "rsquare"
 			optional: true
-			icon: "wom:satsujin"
+			icon: "caverns_and_chasms:necromium_sword"
 			description: [
-				"Includes: Satsujin, Evil Tachi, and Demon Seal."
+				"Weapons: Necromium Sword and Necromium Axe."
+				""
+				"Soul-infused Netherite alternative forged with Nether Soul Silver."
 			]
 			tasks: [
 				{
-					id: "077AF951E08E919A"
+					id: "4442696D13345F2E"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1174,20 +818,22 @@
 			rewards: []
 		}
 		{
-			id: "44D26D45D70056F4"
-			title: "Botania: Starcaller \\& Thundercaller"
-			subtitle: "Tier 3 · Elven \\& Relic Arms"
+			id: "12C5FDC8CED556C5"
+			title: "Ender IO: Dark Steel Sword"
+			subtitle: "Tier 3 · Empowerable Tech Blade"
 			x: 6.4d
-			y: 7.5d
+			y: 10.4d
 			shape: "rsquare"
 			optional: true
-			icon: "botania:star_sword"
+			icon: "enderio:dark_steel_sword"
 			description: [
-				"Includes: Elementium Sword/Axe, Crystal Bow, Ender Dagger, Flare Chakram, Starcaller (Star Sword), and Thundercaller (Thunder Sword)."
+				"Weapon: Dark Steel Sword (plus Staff of Travelling)."
+				""
+				"Classic Alloy Smelter blade paired with short-range blink travel."
 			]
 			tasks: [
 				{
-					id: "415AE30AEBDAD19A"
+					id: "4DFDBC415E54A2D4"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1195,148 +841,22 @@
 			rewards: []
 		}
 		{
-			id: "39717A2172B83211"
-			title: "Malum: Scythes \\& Soul Stained Steel"
-			subtitle: "Tier 3 · Spirit Reaping Blades"
+			id: "47759E6FCF993E32"
+			title: "Cataclysm: The Incinerator \\& Infernal Forge"
+			subtitle: "Tier 3 · Nether Lord Relics"
 			x: 8.0d
-			y: 7.5d
-			shape: "rsquare"
-			optional: true
-			icon: "malum:soul_stained_steel_scythe"
-			description: [
-				"Includes: Crude Scythe, Soul Stained Steel Sword/Axe/Knife/Scythe, and Soul of a Scythe."
-			]
-			tasks: [
-				{
-					id: "675A9CAFE067AA2C"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "6D8D413E873E46A3"
-			title: "Malum \\& Occultism: Scepters \\& Knives"
-			subtitle: "Tier 3 · Arcane Focus Arms"
-			x: 9.6d
-			y: 7.5d
-			shape: "rsquare"
-			optional: true
-			icon: "malum:erosion_scepter"
-			description: [
-				"Includes: Malum Totemic Staff, Erosion Scepter, Mnemonic Hex Staff, and Occultism Butcher Knife."
-			]
-			tasks: [
-				{
-					id: "2FA6DAEA64BF7340"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "41448361163AA8BB"
-			title: "F&A: Draco Arcanus \\& Deorum"
-			subtitle: "Tier 3 · Dragon-Forged Arms"
-			x: 11.2d
-			y: 7.5d
-			shape: "rsquare"
-			optional: true
-			icon: "forbidden_arcanus:draco_arcanus_sword"
-			description: [
-				"Includes: Draco Arcanus Sword/Axe/Staff/Scepter, Reinforced Deorum Sword/Axe/Gavel, and Netherite Blacksmith Gavel."
-			]
-			tasks: [
-				{
-					id: "72524163691879C7"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "36363BA1CF30A399"
-			title: "Blood Magic: Sentient Weapons"
-			subtitle: "Tier 3 · Demon Will Arsenal"
-			x: 12.8d
-			y: 7.5d
-			shape: "rsquare"
-			optional: true
-			icon: "bloodmagic:soulsword"
-			description: [
-				"Includes: Sentient Sword, Axe, Scythe, Pickaxe, Shovel, and Throwing Daggers.",
-				"",
-				"Scale damage and special effects dynamically with the Demon Will inside your Tartaric Gem."
-			]
-			tasks: [
-				{
-					id: "477EB18D0327BE63"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "6797AD82A07BA388"
-			title: "Terramity: Hero Sword"
-			subtitle: "Tier 3 · High-DPS Legendary Blade"
-			x: 14.4d
-			y: 7.5d
-			shape: "rsquare"
-			optional: true
-			icon: "terramity:hero_sword"
-			description: [
-				"Includes: Hero Sword — fast, hard-hitting Terramity Tier 3 blade."
-			]
-			tasks: [
-				{
-					id: "64A95DC7840033B8"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "430322A571E2B04A"
-			title: "Iron's Spells: Pyrium Staff \\& Spellbreaker"
-			subtitle: "Tier 3 · High-Tier Spellblades"
-			x: 16.0d
-			y: 7.5d
-			shape: "rsquare"
-			optional: true
-			icon: "irons_spellbooks:spellbreaker"
-			description: [
-				"Includes: Pyrium Staff and Spellbreaker."
-			]
-			tasks: [
-				{
-					id: "010510FC40C12107"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "4B98765C90B2C35F"
-			title: "Cataclysm: The Incinerator \\& Bulwark"
-			subtitle: "Tier 3 · Ignis Boss Weapons"
-			x: 17.6d
-			y: 7.5d
+			y: 10.4d
 			shape: "rsquare"
 			optional: true
 			icon: "cataclysm:the_incinerator"
 			description: [
-				"Includes: The Incinerator (flaming greatsword wave) and Bulwark of the Flame (dash shield)."
+				"Weapons: The Incinerator, Bulwark of the Flame, Infernal Forge, Brontes, and Cursed Bow."
+				""
+				"Iconic Nether Lord boss drops unleashing flame pillars and molten slams."
 			]
 			tasks: [
 				{
-					id: "67209B1E87002A92"
+					id: "1077E46C303EBDD0"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1344,20 +864,22 @@
 			rewards: []
 		}
 		{
-			id: "7660BCDC0066D830"
-			title: "Cataclysm: Infernal Forge \\& Desert Arms"
-			subtitle: "Tier 3 · Monstrosity \\& Relic Arms"
-			x: 19.2d
-			y: 7.5d
+			id: "0800DEB533EBCE8D"
+			title: "Bosses' Rise: Kraken Trident \\& Large Sword"
+			subtitle: "Tier 3 · Bounty Boss Relics"
+			x: 9.6d
+			y: 10.4d
 			shape: "rsquare"
 			optional: true
-			icon: "cataclysm:infernal_forge"
+			icon: "block_factorys_bosses:kraken_trident"
 			description: [
-				"Includes: Infernal Forge, Brontes, Cursed Bow, Ancient Spear, and Wrath of the Desert."
+				"Weapons: Kraken Trident, Large Sword, and Dragon Guard Shield."
+				""
+				"Earned from Nerakyss, The Kraken and Ashlord, The Infernal Dragon."
 			]
 			tasks: [
 				{
-					id: "2745A2F6F2D8BC86"
+					id: "2023E62E354F2208"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1365,22 +887,22 @@
 			rewards: []
 		}
 		{
-			id: "55B6ECDDD4765567"
-			title: "BoMD: Earthdive Spear"
-			subtitle: "Tier 3 · Nether Boss Weapon"
-			x: 20.8d
-			y: 7.5d
+			id: "6FC5FB64D3A5E1CF"
+			title: "Eternal Starlight: Golem Steel \\& Petal Scythe"
+			subtitle: "Tier 3 · Starlight Boss Weapons"
+			x: 11.2d
+			y: 10.4d
 			shape: "rsquare"
 			optional: true
-			icon: "bosses_of_mass_destruction:earthdive_spear"
+			icon: "eternal_starlight:golem_steel_greatsword"
 			description: [
-				"Includes: Earthdive Spear.",
-				"",
-				"Allows players to phase directly through solid walls and ground on throw."
+				"Weapons: Golem Steel Greatsword, Petal Scythe, Moonring Greatsword \\& Bow, Energy Sword, and Starfall Longbow."
+				""
+				"Signature sweeping blades and twilight bows from the Eternal Starlight realm."
 			]
 			tasks: [
 				{
-					id: "78718FD18410136F"
+					id: "6A1409B30117A6AE"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1388,20 +910,22 @@
 			rewards: []
 		}
 		{
-			id: "1F2706855C63B9CF"
-			title: "Enigmatic Legacy: Forbidden Axe \\& Eldritch Pan"
-			subtitle: "Tier 3 · Curated Legacy Arms"
-			x: 22.4d
-			y: 7.5d
+			id: "00505A13AEA09654"
+			title: "Eternal Starlight: Deepsilver, Glacite \\& Springstone"
+			subtitle: "Tier 3 · Starlight Alloy Arms"
+			x: 0.0d
+			y: 12.0d
 			shape: "rsquare"
 			optional: true
-			icon: "enigmaticlegacy:forbidden_axe"
+			icon: "eternal_starlight:thermal_springstone_hammer"
 			description: [
-				"Includes: Forbidden Axe (beheading cleaver) and Eldritch Pan."
+				"Weapons: Deepsilver, Amaramber, Glacite, Thermal Springstone, Flowglaze, and Starlit Diamond weapons."
+				""
+				"Full frost, flame, and crystal arsenal forged across Starlight biomes."
 			]
 			tasks: [
 				{
-					id: "425C483B8C70C2CD"
+					id: "6E9D8FA4CDCDE901"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1409,20 +933,22 @@
 			rewards: []
 		}
 		{
-			id: "58C3FB65766DEC29"
-			title: "Terramity: Ruby, Iridium, Hellspec \\& Conductite"
-			subtitle: "Tier 3 · Nether \\& Deep Blades"
-			x: 24.0d
-			y: 7.5d
+			id: "71F518177BF9B7B1"
+			title: "EvilCraft: Mace of Distortion \\& Vein Sword"
+			subtitle: "Tier 3 · Sanguine Combat Relics"
+			x: 1.6d
+			y: 12.0d
 			shape: "rsquare"
 			optional: true
-			icon: "terramity:hellspec_sword"
+			icon: "evilcraft:mace_of_distortion"
 			description: [
-				"Includes: Ruby, Iridium, Hellspec, and Conductite Swords and Axes."
+				"Weapons: Mace of Distortion, Vein Sword, Spikey Claws, and Necromancer Staff."
+				""
+				"Blood-fueled weapons unleashing area shockwaves and lifesteal strikes."
 			]
 			tasks: [
 				{
-					id: "34D5F99943E0C7E6"
+					id: "58799F0EC6F93E3E"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1430,20 +956,22 @@
 			rewards: []
 		}
 		{
-			id: "7E3F969A46EA562C"
-			title: "Terramity: Duskrok, Hellrok \\& Storm Ruler"
-			subtitle: "Tier 3 · Heavy Boss Weapons"
-			x: 25.6d
-			y: 7.5d
+			id: "5A81EC23356A68AF"
+			title: "Malum: Soul Stained Steel \\& Tyrving"
+			subtitle: "Tier 3 · Spirit-Harvesting Arms"
+			x: 3.2d
+			y: 12.0d
 			shape: "rsquare"
 			optional: true
-			icon: "terramity:duskrok_greatsword"
+			icon: "malum:tyrving"
 			description: [
-				"Includes: Duskrok Greatsword, Hellrok Gigaton Hammer, Hellrok/Lava Gauntlets, Stratus Storm Ruler, and Perish Staff."
+				"Weapons: Crude \\& Soul Stained Steel Scythes, Tyrving, Spellweaving Axe, and Mnemonic Hex Staff."
+				""
+				"Harvest elemental spirits on kill and deal bonus soul-scaled magic damage."
 			]
 			tasks: [
 				{
-					id: "53C4EA83BBFAEC03"
+					id: "5A58119AE45DBB49"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1451,20 +979,22 @@
 			rewards: []
 		}
 		{
-			id: "16D5720AF63F1A93"
-			title: "Terramity: Tier 3 Pistols \\& Rifles"
-			subtitle: "Tier 3 · Tactical Firearms"
-			x: 27.2d
-			y: 7.5d
+			id: "005F46E07662DA56"
+			title: "Forbidden \\& Arcanus: Draco Arcanus Arms"
+			subtitle: "Tier 3 · Dragon-Forged Weapons"
+			x: 4.8d
+			y: 12.0d
 			shape: "rsquare"
 			optional: true
-			icon: "terramity:advanced_automatic_rifle"
+			icon: "forbidden_arcanus:draco_arcanus_sword"
 			description: [
-				"Includes: Advanced Pistol, Suppressed Advanced Pistol, Automatic Rifle, Burst Rifle, and Elite Rifle."
+				"Weapons: Draco Arcanus Sword, Staff, Scepter, and Reinforced Deorum Gavel."
+				""
+				"High-impact arcane weapons forged through Hephaestus rituals."
 			]
 			tasks: [
 				{
-					id: "122906D03E654BC5"
+					id: "719977F66B21D2AE"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1472,20 +1002,22 @@
 			rewards: []
 		}
 		{
-			id: "12B083A6D5D391F7"
-			title: "Terramity: Railgun, Laser \\& AMR"
-			subtitle: "Tier 3 · High-Caliber Energy \\& Snipers"
-			x: 28.8d
-			y: 7.5d
+			id: "604DE2BAF2E52AAC"
+			title: "Born in Chaos: Nightmare Scythe \\& Darkwarblade"
+			subtitle: "Tier 3 · Apex Chaos Blades"
+			x: 6.4d
+			y: 12.0d
 			shape: "rsquare"
 			optional: true
-			icon: "terramity:anti_material_rifle"
+			icon: "born_in_chaos_v1:nightmare_scythe"
 			description: [
-				"Includes: Conductite Laser Rifle, Anti-Material Rifle, and Railgun."
+				"Weapons: Nightmare Scythe and Darkwarblade."
+				""
+				"Wicked two-handed dark blades dropped by top Born in Chaos threats."
 			]
 			tasks: [
 				{
-					id: "2B0E78ABAF9D617B"
+					id: "79BFFF5FE92A4E4B"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1493,20 +1025,22 @@
 			rewards: []
 		}
 		{
-			id: "34068B404909E738"
-			title: "Terramity: Rocket, Meteor \\& Moondrill"
-			subtitle: "Tier 3 · Heavy Ordnance"
-			x: 30.4d
-			y: 7.5d
+			id: "470730671687C4C6"
+			title: "Enigmatic Legacy+: Execution Axe \\& Spellstone"
+			subtitle: "Tier 3 · Curated Forbidden Arms"
+			x: 8.0d
+			y: 12.0d
 			shape: "rsquare"
 			optional: true
-			icon: "terramity:rocket_launcher"
+			icon: "enigmaticlegacyplus:execution_axe"
 			description: [
-				"Includes: Rocket Launcher, Meteor Cannon, and Moondrill Cannon."
+				"Weapons: Execution Axe, Spellstone Sword, and The Twist."
+				""
+				"High-risk melee weapons unlocked alongside Enigmatic Legacy+ curios."
 			]
 			tasks: [
 				{
-					id: "4B00E34799E91571"
+					id: "4D0F84F6A5FC2F08"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1514,20 +1048,22 @@
 			rewards: []
 		}
 		{
-			id: "418A5D1C2252DCFB"
-			title: "Skarrier: Decayerite, Deep Alloy \\& Invulnerite"
-			subtitle: "Tier 3 · Tiered Skarrier Blades"
-			x: 32.0d
-			y: 7.5d
+			id: "7A26A9A022BAD124"
+			title: "Iron's Spells: Pyrium Staff \\& Spellbreaker"
+			subtitle: "Tier 3 · Scorched Spellblades"
+			x: 9.6d
+			y: 12.0d
 			shape: "rsquare"
 			optional: true
-			icon: "skarrier_mobs:decayerite_sword"
+			icon: "irons_spellbooks:pyrium_staff"
 			description: [
-				"Includes: Decayerite, Deep Alloy, and Invulnerite Swords and Axes."
+				"Weapons: Pyrium Staff, Improved Blood Staff, and Spellbreaker."
+				""
+				"Nether-forged caster weapons boosting flame and anti-magic combat."
 			]
 			tasks: [
 				{
-					id: "362A8A948057B316"
+					id: "138B3F4CAF2595C9"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1535,20 +1071,22 @@
 			rewards: []
 		}
 		{
-			id: "164F2DB7F3EEF94B"
-			title: "Skarrier: Behemoth \\& Voracious Blades"
-			subtitle: "Tier 3 · Signature Skarrier Weapons"
-			x: 33.6d
-			y: 7.5d
+			id: "2CCDE1059F7F2253"
+			title: "Weapons of Miracles: Legendary Blades (Tier 3)"
+			subtitle: "Tier 3 · Iconic WoM Arsenal"
+			x: 11.2d
+			y: 12.0d
 			shape: "rsquare"
 			optional: true
-			icon: "skarrier_mobs:behemoth_blade"
+			icon: "wom:agony"
 			description: [
-				"Includes: Behemoth Blade and Voracious Blade."
+				"Weapons: Netherite Greataxe \\& Staff, Agony, Blackstar, Ruine, Satsujin, Napoleon, Nova, Orbit, and Jabberwocky."
+				""
+				"Transformative Epic Fight weapon arts with multi-stage innate combos."
 			]
 			tasks: [
 				{
-					id: "471FF7F37ABA01D5"
+					id: "77DEA0A670178090"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1556,23 +1094,23 @@
 			rewards: []
 		}
 		{
-			id: "058DFDA516D493D3"
+			id: "33EE971958D625FC"
 			title: "Tier 4: Void \\& Mastery Weapons"
-			subtitle: "Tier 4 Overview · Hover any icon to check JEI"
+			subtitle: "Unlocked after Tier 3 Nether Lord + Branch Proof · Endgame Arsenal"
 			x: -2.0d
-			y: 10.0d
+			y: 14.4d
 			shape: "diamond"
 			size: 1.45d
 			optional: true
-			icon: "terramity:murasama"
+			icon: "cataclysm:the_annihilator"
 			description: [
-				"Unlocks after conquering a Tier 3 Nether Lord and Tier 3 Branch Mastery (Tier 4).",
-				"",
-				"Covers Meka-Tool, Terra Blade, Orbital Railgun, Infinity Weapons, all 6 Cataclysm Guardians, Apex WoM, Etherium, Terramity Endgame Signatures, and Skarrier Apex blades."
+				"Unlocks alongside The End, Mekanism 10.7, Oritech Prometheum, Eclipse Alloy, and Cataclysm Guardians."
+				""
+				"Guardian super-weapons, powered multi-tools, and orbital strikes."
 			]
 			tasks: [
 				{
-					id: "56F683396AB85A29"
+					id: "4A9989999580F265"
 					type: "checkmark"
 					title: "Browse Tier 4 catalog"
 				}
@@ -1580,20 +1118,22 @@
 			rewards: []
 		}
 		{
-			id: "1FCDDBFB17D5E393"
-			title: "Mekanism: Meka-Tool \\& Disassembler"
-			subtitle: "Tier 4 · Modular FE Supertools"
+			id: "725D077AE6335B47"
+			title: "Mekanism: Atomic Disassembler \\& Meka-Tool"
+			subtitle: "Tier 4 · Powered Multi-Weapons"
 			x: 0.0d
-			y: 10.0d
+			y: 14.4d
 			shape: "rsquare"
 			optional: true
 			icon: "mekanism:meka_tool"
 			description: [
-				"Includes: Meka-Tool (modular weapon/omni-tool), Atomic Disassembler, and Electric Bow."
+				"Weapons: Meka-Tool, Atomic Disassembler, Electric Bow, and Refined Obsidian / Osmium Arms."
+				""
+				"Install Attack Amplification modules in your Meka-Tool for customizable endgame strikes."
 			]
 			tasks: [
 				{
-					id: "4EA6EEDB483440D7"
+					id: "32E78E554D881D0E"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1601,20 +1141,22 @@
 			rewards: []
 		}
 		{
-			id: "46CEB671152646B0"
-			title: "Mekanism Tools: Osmium, Glowstone \\& Obsidian"
-			subtitle: "Tier 4 · High-Tier Paxels \\& Swords"
+			id: "3DAE653EEE970413"
+			title: "Oritech: Promethium Axe \\& Portable Laser"
+			subtitle: "Tier 4 · Sci-Fi Endgame Tools"
 			x: 1.6d
-			y: 10.0d
+			y: 14.4d
 			shape: "rsquare"
 			optional: true
-			icon: "mekanismtools:refined_obsidian_paxel"
+			icon: "oritech:promethium_axe"
 			description: [
-				"Includes: Osmium, Refined Glowstone, and Refined Obsidian Swords, Axes, and Paxels."
+				"Weapons: Promethium Axe, Chainsaw, and Portable Laser."
+				""
+				"Atomic-forged Oritech weapons slicing cleanly through endgame threats."
 			]
 			tasks: [
 				{
-					id: "066CE4619A22E91E"
+					id: "6CAAE8F8DF102672"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1622,20 +1164,22 @@
 			rewards: []
 		}
 		{
-			id: "600C09175979A302"
-			title: "Botania: Terra Blade \\& Truncator"
-			subtitle: "Tier 4 · Mana-Beam Blade"
+			id: "031D7689506663C9"
+			title: "Just Dire Things: Eclipse Alloy Arsenal"
+			subtitle: "Tier 4 · Apex Tech Weapons"
 			x: 3.2d
-			y: 10.0d
+			y: 14.4d
 			shape: "rsquare"
 			optional: true
-			icon: "botania:terra_sword"
+			icon: "justdirethings:eclipsealloy_sword"
 			description: [
-				"Includes: Terra Blade (fires ranged green mana beams) and Terra Truncator."
+				"Weapons: Eclipse Alloy Sword, Axe, Paxel, Bow, and Eclipsegate Wand."
+				""
+				"Top Just Dire Things weapons with full endgame combat upgrades."
 			]
 			tasks: [
 				{
-					id: "27732AD74CA5F4D6"
+					id: "064AEB669AB59737"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1643,64 +1187,22 @@
 			rewards: []
 		}
 		{
-			id: "63D51B243661012E"
-			title: "Orbital Railgun Reforged"
-			subtitle: "Tier 4 · Orbital Strike Superweapon"
+			id: "13AF354A040B6CE9"
+			title: "Industrial Foregoing: Infinity Arsenal"
+			subtitle: "Tier 4 · Chargeable Mega-Weapons"
 			x: 4.8d
-			y: 10.0d
-			shape: "rsquare"
-			optional: true
-			icon: "orbital_railgun:orbital_railgun"
-			description: [
-				"Includes: Orbital Railgun — lock onto a target to call down a devastating orbital beam (respects FTB Chunks claims and supports Oculus shaders)."
-			]
-			tasks: [
-				{
-					id: "113468A6A476D968"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "0C95930180184F07"
-			title: "End's Delight \\& Tinkers': End Arsenal"
-			subtitle: "Tier 4 · Dragon Knives \\& Ender Staves"
-			x: 6.4d
-			y: 10.0d
-			shape: "rsquare"
-			optional: true
-			icon: "ends_delight:dragon_tooth_knife"
-			description: [
-				"Includes: End Stone, Purpur, and Dragon Tooth Knives plus Tinkers' End Fluid Cannon and Ender Staff."
-			]
-			tasks: [
-				{
-					id: "2B1EDA36AA3C8707"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "305E9734A963AF6C"
-			title: "Industrial Foregoing: Infinity Arms"
-			subtitle: "Tier 4 · RF-Scaling Weapons"
-			x: 8.0d
-			y: 10.0d
+			y: 14.4d
 			shape: "rsquare"
 			optional: true
 			icon: "industrialforegoing:infinity_hammer"
 			description: [
-				"Includes: Infinity Hammer, Infinity Launcher, and Infinity Trident.",
-				"",
-				"Charge with massive RF to scale damage and area-of-effect tiers."
+				"Weapons: Infinity Hammer, Infinity Trident, Infinity Saw, and Infinity Launcher."
+				""
+				"Scale up through Artifact tier via FE charging for sweeping AoE cleaves."
 			]
 			tasks: [
 				{
-					id: "3254AB1E65DF853A"
+					id: "24B11832554D2AB1"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1708,20 +1210,45 @@
 			rewards: []
 		}
 		{
-			id: "6D6290B0E39551E6"
-			title: "Cataclysm: Annihilator \\& Immolator"
-			subtitle: "Tier 4 · Dual-Wield Heavy Hammers"
-			x: 9.6d
-			y: 10.0d
+			id: "10398C1B28955697"
+			title: "Orbital Railgun: Renewed"
+			subtitle: "Tier 4 · Orbital Strike Superweapon"
+			x: 6.4d
+			y: 14.4d
+			shape: "rsquare"
+			optional: true
+			icon: "orbital_railgun:orbital_railgun"
+			description: [
+				"Weapon: Orbital Railgun."
+				""
+				"Call down a devastating sky-to-ground railgun beam on open-air arenas."
+			]
+			tasks: [
+				{
+					id: "3BFD260D30B7B58F"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "5E728CE3E2F71D89"
+			title: "Cataclysm: Void \\& Harbinger Weapons"
+			subtitle: "Tier 4 · Guardian Arsenal I"
+			x: 8.0d
+			y: 14.4d
 			shape: "rsquare"
 			optional: true
 			icon: "cataclysm:the_annihilator"
 			description: [
-				"Includes: The Annihilator (Maledictus) and The Immolator (Ignis/Guardian upgrade)."
+				"Weapons: The Annihilator, The Immolator, Void Forge, Gauntlet of Guard/Bulwark/Maelstrom, Meat Shredder, and Laser Gatling."
+				""
+				"Signature heavy arms from Ender Guardian, Harbinger, and Ancient Remnant."
 			]
 			tasks: [
 				{
-					id: "32EBFC9CE59177DC"
+					id: "7EAE3BC45CCAB68E"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1729,62 +1256,22 @@
 			rewards: []
 		}
 		{
-			id: "1973D2737BD57C0F"
-			title: "Cataclysm: Void Forge \\& Gauntlets"
-			subtitle: "Tier 4 · Ender Guardian \\& Harbinger"
-			x: 11.2d
-			y: 10.0d
-			shape: "rsquare"
-			optional: true
-			icon: "cataclysm:void_forge"
-			description: [
-				"Includes: Void Forge plus Gauntlet of Guard, Bulwark, and Maelstrom."
-			]
-			tasks: [
-				{
-					id: "3B4156220D1BD887"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "531E6E94B976D070"
-			title: "Cataclysm: Laser Gatling \\& Shredder"
-			subtitle: "Tier 4 · Harbinger Heavy Tech"
-			x: 12.8d
-			y: 10.0d
-			shape: "rsquare"
-			optional: true
-			icon: "cataclysm:laser_gatling"
-			description: [
-				"Includes: Meat Shredder, Laser Gatling, Wither Assault Shoulder Weapon, and Void Assault Shoulder Weapon."
-			]
-			tasks: [
-				{
-					id: "6E50BC779D0609BE"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "7AB71666F51DBC46"
-			title: "Cataclysm: Soul Render \\& Tidal Claws"
-			subtitle: "Tier 4 · Maledictus \\& Leviathan"
-			x: 14.4d
-			y: 10.0d
+			id: "4311FE2CA3AB0F84"
+			title: "Cataclysm: Abyss, Curse \\& Storm Weapons"
+			subtitle: "Tier 4 · Guardian Arsenal II"
+			x: 9.6d
+			y: 14.4d
 			shape: "rsquare"
 			optional: true
 			icon: "cataclysm:soul_render"
 			description: [
-				"Includes: Soul Render (halberd) and Tidal Claws (abyssal grapple hooks)."
+				"Weapons: Tidal Claws, Soul Render, Ceraunus, Astrape, Wither \\& Void Assault Shoulder Weapons."
+				""
+				"Signature weapons from Leviathan, Maledictus, and Scylla."
 			]
 			tasks: [
 				{
-					id: "73645FA59A73D3A2"
+					id: "1A77D7C6F921F0F6"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1792,20 +1279,22 @@
 			rewards: []
 		}
 		{
-			id: "597C91A49EAAD3B4"
-			title: "Cataclysm: Ceraunus \\& Astrape"
-			subtitle: "Tier 4 · Scylla Storm Relics"
-			x: 16.0d
-			y: 10.0d
+			id: "1FECB40943EC386C"
+			title: "Bosses' Rise: Helvar's Sword"
+			subtitle: "Tier 4 · Underworld Knight Relic"
+			x: 11.2d
+			y: 14.4d
 			shape: "rsquare"
 			optional: true
-			icon: "cataclysm:ceraunus"
+			icon: "block_factorys_bosses:knight_sword"
 			description: [
-				"Includes: Ceraunus (storm anchor) and Astrape (lightning spear) from Scylla's Acropolis."
+				"Weapon: Helvar's Sword."
+				""
+				"Unleashes sweeping ranged rift slashes on right-click."
 			]
 			tasks: [
 				{
-					id: "7C9E404C5095FD20"
+					id: "6D4DA4B9D49E14A4"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1813,22 +1302,114 @@
 			rewards: []
 		}
 		{
-			id: "522E4ACC8DEA8583"
-			title: "WoM: Solar \\& Moonless"
-			subtitle: "Tier 4 · Apex Celestial Blades"
-			x: 17.6d
-			y: 10.0d
+			id: "64F8C57F9ABC95D8"
+			title: "Eternal Starlight: Starfire \\& Unrealium"
+			subtitle: "Tier 4 · Apex Starlight Arsenal"
+			x: 0.0d
+			y: 16.0d
+			shape: "rsquare"
+			optional: true
+			icon: "eternal_starlight:starfire_hammer"
+			description: [
+				"Weapons: Starfire Hammer, Scythe, Sword, Crossbow, and Unrealium Sword \\& Crossbow."
+				""
+				"Pinnacle Eternal Starlight weapons forged from endgame realm drops."
+			]
+			tasks: [
+				{
+					id: "41868AF5B4D646D7"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "5EC45F1258A7425D"
+			title: "Nature's Aura: Depth Sword"
+			subtitle: "Tier 4 · Living Earth Finale"
+			x: 1.6d
+			y: 16.0d
+			shape: "rsquare"
+			optional: true
+			icon: "naturesaura:depth_sword"
+			description: [
+				"Weapon: Depth Sword."
+				""
+				"Nature's Aura's apex melee weapon forged from Depth Ingots."
+			]
+			tasks: [
+				{
+					id: "041B429E0179EEDE"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "2E68E379B4EA6752"
+			title: "EvilCraft: Mace of Destruction"
+			subtitle: "Tier 4 · Cataclysmic Blood Mace"
+			x: 3.2d
+			y: 16.0d
+			shape: "rsquare"
+			optional: true
+			icon: "evilcraft:mace_of_destruction"
+			description: [
+				"Weapon: Mace of Destruction."
+				""
+				"Channels massive Blood reserves into earth-shattering explosive impacts."
+			]
+			tasks: [
+				{
+					id: "16CAF05D87786784"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "0A083F14B32D5868"
+			title: "Enigmatic Legacy+: Ender Slayer \\& Spears"
+			subtitle: "Tier 4 · Void Relics"
+			x: 4.8d
+			y: 16.0d
+			shape: "rsquare"
+			optional: true
+			icon: "enigmaticlegacyplus:ender_slayer"
+			description: [
+				"Weapons: Ender Slayer, Annihilating Sword, Ichor Spear, Infernal Spear, and Dragon Breath Bow."
+				""
+				"Curated Tier 4 relics tuned for End and Cataclysm Guardian hunts."
+			]
+			tasks: [
+				{
+					id: "24976F816BBE8EAC"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "7FB2C45643335CDE"
+			title: "Weapons of Miracles: Pinnacle Blades (Tier 4)"
+			subtitle: "Tier 4 · Supreme WoM Arsenal"
+			x: 6.4d
+			y: 16.0d
 			shape: "rsquare"
 			optional: true
 			icon: "wom:solar"
 			description: [
-				"Includes: Solar and Moonless.",
-				"",
-				"Endgame Weapons of Miracles blades pairing seamlessly with Lunar Eclipse and Solar Arcano."
+				"Weapons: Solar, Moonless, Antitheus, Ender Blaster, and Tormented Mind."
+				""
+				"Weapons of Miracles' strongest combat arts, pairing seamlessly with Tier 5 Identity books."
 			]
 			tasks: [
 				{
-					id: "51FEA70C502E3B1C"
+					id: "3143172D0F1568C5"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1836,216 +1417,23 @@
 			rewards: []
 		}
 		{
-			id: "6DC989E73312C3BC"
-			title: "WoM: Antitheus, Ender Blaster \\& Tormented Mind"
-			subtitle: "Tier 4 · Apex WoM Arsenal"
-			x: 19.2d
-			y: 10.0d
-			shape: "rsquare"
-			optional: true
-			icon: "wom:antitheus"
-			description: [
-				"Includes: Antitheus (scythe), Ender Blaster, and Tormented Mind (greataxe)."
-			]
-			tasks: [
-				{
-					id: "5BDBEF285C1333BD"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "1B3019EA646F819D"
-			title: "Enigmatic Legacy: Etherium \\& Infinitum"
-			subtitle: "Tier 4 · Endgame Legacy Weapons"
-			x: 20.8d
-			y: 10.0d
-			shape: "rsquare"
-			optional: true
-			icon: "enigmaticlegacy:etherium_scythe"
-			description: [
-				"Includes: Etherium Sword/Axe/Scythe, Ender Slayer, Astral Breaker, and The Infinitum."
-			]
-			tasks: [
-				{
-					id: "15C98737931A7B14"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "5446DDF748B90C62"
-			title: "Terramity: Onyx, Void, Nyxium \\& Reverium"
-			subtitle: "Tier 4 · End Alloy Blades"
-			x: 22.4d
-			y: 10.0d
-			shape: "rsquare"
-			optional: true
-			icon: "terramity:nyxium_greatsword"
-			description: [
-				"Includes: Onyx, Void, and Reverium Swords/Axes plus Nyxium Greatsword and Axe."
-			]
-			tasks: [
-				{
-					id: "4B84E7376C47D99D"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "7CBDA7C8AC4954B1"
-			title: "Terramity: Exodium Sword \\& Waraxe"
-			subtitle: "Tier 4 · Superalloy Weapons"
-			x: 24.0d
-			y: 10.0d
-			shape: "rsquare"
-			optional: true
-			icon: "terramity:exodium_waraxe"
-			description: [
-				"Includes: Exodium Sword and Exodium Waraxe."
-			]
-			tasks: [
-				{
-					id: "672C5E5C7EA8CDDB"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "1E66CB7FFF24E057"
-			title: "Terramity: Antimatter Rifle"
-			subtitle: "Tier 4 · Apex Energy Sniper"
-			x: 25.6d
-			y: 10.0d
-			shape: "rsquare"
-			optional: true
-			icon: "terramity:antimatter_rifle"
-			description: [
-				"Includes: Antimatter Rifle.",
-				"",
-				"Devastating Tier 4 precision firearm."
-			]
-			tasks: [
-				{
-					id: "2966F69A8340D9BF"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "5A6E5E1D8F25ED07"
-			title: "Terramity: Murasama"
-			subtitle: "Tier 4 · High-Frequency Blade"
-			x: 28.8d
-			y: 10.0d
-			shape: "rsquare"
-			optional: true
-			icon: "terramity:murasama"
-			description: [
-				"Includes: Murasama.",
-				"",
-				"Ultra-fast crimson katana for aggressive endgame melee builds."
-			]
-			tasks: [
-				{
-					id: "2BB7CA9C97009206"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "2118F7E2DF40FC46"
-			title: "Terramity: Guiding Moonlight \\& Devastation"
-			subtitle: "Tier 4 · Arcane \\& Heavy Relics"
-			x: 30.4d
-			y: 10.0d
-			shape: "rsquare"
-			optional: true
-			icon: "terramity:guiding_moonlight"
-			description: [
-				"Includes: Guiding Moonlight and Devastation."
-			]
-			tasks: [
-				{
-					id: "2FDCBF845BE7FAA3"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "35E3BEFF8ED339C7"
-			title: "Terramity: Unholy Lance \\& Imprisoned Sword"
-			subtitle: "Tier 4 · Dark Apex Relics"
-			x: 32.0d
-			y: 10.0d
-			shape: "rsquare"
-			optional: true
-			icon: "terramity:unholy_lance"
-			description: [
-				"Includes: Unholy Lance, Sword of the Imprisoned, and Axe of Unholy Divinity."
-			]
-			tasks: [
-				{
-					id: "22EE6740649DCD6D"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "44B7DC911B1FBD21"
-			title: "Skarrier: Wretched Claymore \\& Ban Sword"
-			subtitle: "Tier 4 · Endgame Skarrier Blades"
-			x: 33.6d
-			y: 10.0d
-			shape: "rsquare"
-			optional: true
-			icon: "skarrier_mobs:wretched_claymore"
-			description: [
-				"Includes: Wretched Claymore and Ban Sword."
-			]
-			tasks: [
-				{
-					id: "7BA638434448D300"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "4ECE554CFA5BF2E9"
+			id: "336EDD051D1D0E80"
 			title: "Tier 5: Magitech Convergence Weapons"
-			subtitle: "Tier 5 Overview · Hover any icon to check JEI"
+			subtitle: "Unlocked after Tier 4 Gate · Hall of Fame Apex Weapons"
 			x: -2.0d
-			y: 12.5d
+			y: 18.4d
 			shape: "diamond"
 			size: 1.45d
 			optional: true
-			icon: "terramity:prismatic_gauntlet"
+			icon: "modern_industrialization:quantum_sword"
 			description: [
-				"Unlocks after conquering 2+ Tier 4 Guardians and Tier 4 Branch Mastery (Tier 5).",
-				"",
-				"Home to Terramity's post-convergence Prismatic \\& Black Matter superweapons and Eternal Stella-infused apex relics."
+				"Unlocks alongside Tier 5: Magitech Convergence."
+				""
+				"Absolute pinnacle weapons earned at the summit of the pack."
 			]
 			tasks: [
 				{
-					id: "02E4637B0E956066"
+					id: "2CCA80638940BEB8"
 					type: "checkmark"
 					title: "Browse Tier 5 catalog"
 				}
@@ -2053,22 +1441,22 @@
 			rewards: []
 		}
 		{
-			id: "7725B5528E257393"
-			title: "Terramity: Prismatic Gauntlet"
-			subtitle: "Tier 5 · Pinnacle Gauntlet"
+			id: "0D8B63507C711C65"
+			title: "Modern Industrialization: Quantum Sword"
+			subtitle: "Tier 5 · Apex Industrial Blade"
 			x: 0.0d
-			y: 12.5d
+			y: 18.4d
 			shape: "rsquare"
 			optional: true
-			icon: "terramity:prismatic_gauntlet"
+			icon: "modern_industrialization:quantum_sword"
 			description: [
-				"Includes: Prismatic Gauntlet.",
-				"",
-				"Post-convergence Terramity gauntlet infused with Antiprism and prismatic power."
+				"Weapon: Quantum Sword."
+				""
+				"The ultimate Modern Industrialization superweapon — forged at the peak of Tier 5."
 			]
 			tasks: [
 				{
-					id: "3E5CE86D10746F92"
+					id: "5D455B6AEF26745D"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -2076,64 +1464,22 @@
 			rewards: []
 		}
 		{
-			id: "22171B8816762D78"
-			title: "Terramity: Divergency Gauntlet"
-			subtitle: "Tier 5 · Pinnacle Gauntlet"
+			id: "479E536BBB22213D"
+			title: "Convergence Eternal Loadout"
+			subtitle: "Tier 5 · Unbreakable Apex Synergy"
 			x: 1.6d
-			y: 12.5d
-			shape: "rsquare"
-			optional: true
-			icon: "terramity:divergency_gauntlet"
-			description: [
-				"Includes: Divergency Gauntlet.",
-				"",
-				"Endgame Terramity reality-warping melee gauntlet."
-			]
-			tasks: [
-				{
-					id: "01C27C3518EA9F2C"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "4378686ED62C075D"
-			title: "Terramity: Black Hole Bomb \\& Profanum"
-			subtitle: "Tier 5 · Endgame Superweapons"
-			x: 3.2d
-			y: 12.5d
-			shape: "rsquare"
-			optional: true
-			icon: "terramity:black_hole_bomb"
-			description: [
-				"Includes: Black Hole Bomb plus Black Matter, Profanum, and Antiprism apex gear."
-			]
-			tasks: [
-				{
-					id: "72A64E147492A2FA"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "794943CD6C1CCBDA"
-			title: "Convergence: Eternal Stella \\& Apex Arts"
-			subtitle: "Tier 5 · Final Synthesis"
-			x: 4.8d
-			y: 12.5d
+			y: 18.4d
 			shape: "rsquare"
 			optional: true
 			icon: "synota:convergence_catalyst"
 			description: [
-				"Apply Eternal Stella to make your chosen Tier 4-5 signature weapon unbreakable, pair with Tier 5 Weapons of Miracles Identity manuals, and finish the pack finale."
+				"Synergy: Pair Eternal Stella, Tier 5 WoM Identity Manuals, and maxed Relics with your signature Tier 4-5 weapon."
+				""
+				"Celebrate Hall of Fame mastery with a fully unbreakable endgame arsenal."
 			]
 			tasks: [
 				{
-					id: "5C53137C918B7632"
+					id: "640C3C280CA433B7"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}

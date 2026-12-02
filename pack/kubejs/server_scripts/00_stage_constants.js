@@ -1,5 +1,6 @@
 // priority: 1000
 // Canonical stage IDs matching docs/stages_and_tiers.md
+// NeoForge 1.21.1 / KubeJS 2101.7
 
 global.SYNOTA_STAGES = {
   TEAM_TIERS: {
@@ -47,10 +48,24 @@ global.SYNOTA_STAGE_LABELS = {
   tier_3_scorched_depths: 'Tier 3: Scorched Depths',
   tier_4_void_mastery: 'Tier 4: Void & Mastery',
   tier_5_convergence: 'Tier 5: Magitech Convergence',
-  tech_t1_foundry: 'Tech I: Foundry & Flux',
+  tech_t1_foundry: 'Tech I: Metalworks & Silent Gear',
+  tech_t2_industrial: 'Tech II: Oritech, Dire Things & Steam',
+  tech_t3_logistics: 'Tech III: Conduits, RS2 & Foregoing',
+  tech_t4_quantum: 'Tech IV: Mekanism, Quantum & Autocrafting',
   magic_t1_initiate: 'Magic I: Apprentice Arcana',
+  magic_t2_botanical: 'Magic II: Nature\'s Aura & Source',
+  magic_t3_occult: 'Magic III: Spirits, Blood & Soul Alchemy',
+  magic_t4_archmage: 'Magic IV: Depth, Evil & Hephaestus Mastery',
+  magitech_synergy_early: 'Early Magitech Synergy',
+  magitech_synergy_apex: 'Apex Magitech Convergence',
   boss_t1_frontier_slain: 'Frontier Guardian Conquered',
+  boss_t2_sun_spirit_slain: 'Aether Sun Spirit Conquered',
+  boss_t3_nether_lord_slain: 'Nether Lord Conquered',
+  boss_t4_guardians_slain: 'Void Guardians Conquered',
+  boss_t5_apex_conquered: 'Apex Convergence Conquered',
   curios_slot_t1: '+1 Curios Accessory Slot (Tier I)',
+  curios_slot_t2: '+1 Curios Accessory Slot (Tier II)',
+  curios_slot_t4: '+1 Curios Accessory Slot (Tier IV)',
 }
 
 global.SYNOTA_PARTY_STAGES = [

@@ -189,7 +189,7 @@
 			description: [
 				"Hands-On Delight brings tactile, in-world food preparation to Farmer's Delight stations.",
 				"",
-				"1. Crack eggs, pour liquids (including Aether Delight drinks and Swet Syrup), and toss salads directly in the world alongside your kitchen blocks.",
+				"1. Crack eggs, pour liquids (including Aether's Delight drinks and broths), and toss salads directly in the world alongside your kitchen blocks.",
 				"",
 				"2. Standard crafting-grid recipes remain enabled so both manual crafting and Refined Storage autocrafting work seamlessly."
 			]
@@ -224,11 +224,11 @@
 			icon: "farmersdelight:beef_stew"
 			dependencies: ["1BD869A7D2D310B9"]
 			description: [
-				"Spice of Life: Apple Pie Edition tracks the variety of foods you have eaten recently.",
+				"Spice of Life: Onion tracks the variety of foods you have eaten recently.",
 				"",
-				"1. Search JEI for Spice of Life to craft the Food Book and view your current diversity score and upcoming buff thresholds.",
+				"1. Search JEI for Spice of Life: Onion to craft the Food Book, Lunchbag, and Lunchbox to monitor your diversity score and automatically eat your highest-variety dish.",
 				"",
-				"2. Eating a rotating mix of Farmer's Delight, Aether Delight, My Nether's Delight, and Naturalist dishes grants stacking Max Health, Armor, and movement bonuses."
+				"2. Eating a rotating mix of Farmer's Delight, Aether's Delight, My Nether's Delight, End's Delight, and Naturalist dishes grants stacking Max Health, Armor, and movement bonuses."
 			]
 			tasks: [
 				{
@@ -263,19 +263,19 @@
 		}
 		{
 			id: "0CD8973912E3AD73"
-			title: "Tier 2: Aether Delight Kitchen"
-			subtitle: "Brew Aetherflower Tea and cook Quail Stew in the sky"
+			title: "Tier 2: The Aether's Delight Kitchen"
+			subtitle: "Build a Holystone Stove and cook Flying Beef Stew in the sky"
 			x: 2.2d
 			y: 2.4d
 			shape: "rsquare"
-			icon: "aetherdelight:quail_stew"
+			icon: "aethersdelight:flying_beef_stew"
 			dependencies: ["4029CB08354C30F0"]
 			description: [
-				"Once Tier 2 opens The Aether, Aether Delight introduces sky-island ingredients and high-saturation dishes.",
+				"Once Tier 2 opens The Aether, The Aether's Delight introduces sky-island ingredients, Holystone Stoves, and high-saturation dishes.",
 				"",
-				"1. Harvest Aether berries, goldenleaf, wild herbs, and Swet drops across floating islands.",
+				"1. Craft a Holystone Stove and harvest wild Ginger, Leek, Parsnip, Peppermint, and Blue Berries across floating islands.",
 				"",
-				"2. Brew Aetherflower Tea, refine Swet Syrup, and simmer Quail Stew in your Cooking Pot — all count toward Food Diversity and sell cleanly in the Shipping Bin."
+				"2. Simmer Flying Beef Stew and Swet Soup in your Cooking Pot — all count toward Food Diversity and sell cleanly in the Shipping Bin."
 			]
 			tasks: [
 				{
@@ -288,17 +288,17 @@
 				{
 					id: "368A5EAF84CE57E1"
 					type: "item"
-					item: "aetherdelight:quail_stew"
+					item: "aethersdelight:holystone_stove"
 				}
 				{
 					id: "206F12043A4B9F87"
 					type: "item"
-					item: "aetherdelight:aetherflower_tea"
+					item: "aethersdelight:flying_beef_stew"
 				}
 				{
 					id: "73B4F04BF0DEC0A7"
 					type: "item"
-					item: "aetherdelight:swet_syrup"
+					item: "aethersdelight:swet_soup"
 				}
 			]
 			rewards: [
@@ -317,35 +317,35 @@
 		}
 		{
 			id: "6FBE80817CEFD3B6"
-			title: "Tier 2: Aether Salads \\& Pastries"
-			subtitle: "Prepare Ambrosia Glazed Apples, Aerfillets, and Pies"
+			title: "Tier 2: Aether Pastries \\& Roasts"
+			subtitle: "Prepare White Apple Pie, Aechor Ice Cream, and Moa Stew"
 			x: 4.4d
 			y: 2.4d
 			shape: "rsquare"
-			icon: "aetherdelight:ambrosia_glazed_apple"
+			icon: "aethersdelight:white_apple_pie"
 			dependencies: ["0CD8973912E3AD73"]
 			description: [
 				"Expand your sky cookbook with high-tier Aether expedition rations.",
 				"",
-				"1. Combine Ambrosium and Aether produce to prepare Ambrosia Glazed Apples, Goldenleaf Salad, and Cooked Aerfillet.",
+				"1. Bake White Apple Pie and Blue Berry Muffins, chill Aechor Ice Cream, and cook Moa Stew or Fried Moa Eggs.",
 				"",
-				"2. Bake Blueberry or Enchanted Pies and slice them on your Cutting Board for quick dungeon snacks."
+				"2. Slice pies and roasts on your Cutting Board for quick dungeon snacks, and smelt Arkenium Ore for Arkenium Knives and Blast Furnaces."
 			]
 			tasks: [
 				{
 					id: "208F1363356BB6F1"
 					type: "item"
-					item: "aetherdelight:ambrosia_glazed_apple"
+					item: "aethersdelight:white_apple_pie"
 				}
 				{
 					id: "4FAA572286FD7E7E"
 					type: "item"
-					item: "aetherdelight:cooked_aerfillet"
+					item: "aethersdelight:aechor_ice_cream"
 				}
 				{
 					id: "07F73619B5181192"
 					type: "item"
-					item: "aetherdelight:goldenleaf_salad"
+					item: "aethersdelight:moa_stew"
 				}
 			]
 			rewards: [
@@ -611,37 +611,30 @@
 		}
 		{
 			id: "371D4B50888F39D0"
-			title: "Domestication Innovation: Pet Care"
-			subtitle: "Respawn pets with Pet Beds and enchant Collar Tags"
+			title: "Spice of Life: Onion Lunchboxes"
+			subtitle: "Carry rotating meals automatically in a Lunchbag or Lunchbox"
 			x: 4.4d
 			y: 4.8d
 			shape: "rsquare"
-			icon: "domesticationinnovation:collar_tag"
+			icon: "solonion:lunchbox"
 			dependencies: ["6F243B0F70FC3AF8"]
 			description: [
-				"Protect and upgrade tamed wolves, cats, and companions with Domestication Innovation.",
+				"Keep your Food Diversity bonuses capped on long expeditions without juggling hotbar slots.",
 				"",
-				"1. Place a Pet Bed (any color) and guide your tamed pet onto it. If the pet falls in battle, it respawns safely at its bed the next morning.",
+				"1. Craft a Lunchbag or Lunchbox (and later a Golden Lunchbox) and fill it with a variety of cooked Farmer's Delight and dimension dishes.",
 				"",
-				"2. Enchant a Collar Tag on an Enchanting Table or Anvil (such as Health Boost, Fireproof, Deflection, or Tethered Teleport) and apply it to your pet. Friendly-fire swings pass cleanly through pets.",
-				"",
-				"3. Craft a Wayward Lantern to recall lost wandering pets, or a Command Drum to coordinate nearby companions."
+				"2. Whenever you eat from your Lunchbox, Spice of Life: Onion automatically chooses the dish that boosts your diversity score most."
 			]
 			tasks: [
 				{
 					id: "11840846A3AD4084"
 					type: "item"
-					item: "domesticationinnovation:collar_tag"
+					item: "solonion:food_book"
 				}
 				{
 					id: "0D36CCE89D65CC75"
 					type: "item"
-					item: "domesticationinnovation:pet_bed_red"
-				}
-				{
-					id: "0F70ECF28887CC15"
-					type: "item"
-					item: "domesticationinnovation:wayward_lantern"
+					item: "solonion:lunchbox"
 				}
 			]
 			rewards: [
@@ -660,19 +653,19 @@
 		}
 		{
 			id: "3B636E2540074554"
-			title: "Tier 2: Phytogenic Insolator"
-			subtitle: "Automate crops, flowers, and trees with RF and Water"
+			title: "Tier 2: Just Dire Things Goo Soil"
+			subtitle: "Grow accelerated, auto-harvested crops on Goo Soil"
 			x: 6.6d
 			y: 4.8d
 			shape: "rsquare"
-			icon: "thermal:machine_insolator"
+			icon: "justdirethings:goosoil_tier2"
 			dependencies: ["371D4B50888F39D0"]
 			description: [
-				"Thermal Cultivation lets you grow crops, Mystical Flowers, and trees inside a single compact machine.",
+				"Just Dire Things turns upgraded hoes into supercharged farming soil that accelerates growth and teleports harvested crops straight into chests.",
 				"",
-				"1. Craft a Phytogenic Insolator, supply it with Water and RF, and insert a seed or sapling.",
+				"1. Craft a Ferricore or Blazegold Hoe and till Dirt into Goo Soil (Tier 1 or Tier 2) — it never dries out and rapidly accelerates crop growth.",
 				"",
-				"2. Feed Phyto-Gro (fertilizer) into the catalyst slot to boost output speed and multiply yields cleanly without large outdoor fields."
+				"2. Right-click a Chest with your Blazegold Hoe and link it to your Goo Soil plot so mature crops harvest and deposit automatically."
 			]
 			tasks: [
 				{
@@ -685,7 +678,7 @@
 				{
 					id: "38EF729B96079A14"
 					type: "item"
-					item: "thermal:machine_insolator"
+					item: "justdirethings:blazegold_hoe"
 				}
 			]
 			rewards: [
@@ -769,7 +762,7 @@
 			x: 11.0d
 			y: 4.8d
 			shape: "rsquare"
-			icon: "productivebees:upgrade_simulator"
+			icon: "productivelib:upgrade_simulator"
 			dependencies: ["392C1B0372BC4F9D"]
 			description: [
 				"Keep your apiary fast and server-friendly while breeding top stats.",
@@ -782,7 +775,7 @@
 				{
 					id: "74E92B071B21D3ED"
 					type: "item"
-					item: "productivebees:upgrade_simulator"
+					item: "productivelib:upgrade_simulator"
 				}
 				{
 					id: "39B5584C7C1F54B9"

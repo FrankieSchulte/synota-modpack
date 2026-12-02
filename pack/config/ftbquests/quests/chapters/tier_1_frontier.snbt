@@ -4,7 +4,7 @@
 	order_index: 1
 	filename: "tier_1_frontier"
 	title: "Tier 1: The Frontier \\& Forges"
-	icon: "tconstruct:smeltery_controller"
+	icon: "productivemetalworks:black_foundry_controller"
 	default_quest_shape: "rsquare"
 	default_hide_dependency_lines: false
 	quests: [
@@ -20,11 +20,11 @@
 			description: [
 				"Iron, Tin, Silver, and Lead ores are now revealed underground, along with foundational Tech and Magic stations.",
 				"",
-				"• Top Lane (Tech I): Tinkers' Construct Smeltery and alloy metallurgy leading to the Foundry Seal.",
+				"• Top Lane (Tech I): Productive Metalworks Foundry, Silent Gear blueprints, and Just Dire Things Primogel Goo leading to the Foundry Seal.",
 				"",
 				"• Bottom Lane (Magic I): Ars Nouveau spellcraft and Iron's Spells leading to the Arcane Seal.",
 				"",
-				"• Center Spine: Prepare your combat loadout and defeat a Tier 1 Frontier Guardian to unseal Tier 2.",
+				"• Center Spine: Prepare your combat loadout, explore Trial Chambers or deep caverns, and defeat a Tier 1 Frontier Guardian to unseal Tier 2.",
 				"",
 				"Optional side mods such as Backpacks, Sophisticated Storage, Waystones, and Relics have dedicated walkthroughs in the Side Guides section."
 			]
@@ -48,38 +48,39 @@
 		}
 		{
 			id: "3A94D1E62C70B5F8"
-			title: "Tech I: Tinkers' Tables \\& Patterns"
-			subtitle: "Build your Part Builder and Tinker Station"
+			title: "Tech I: Silent Gear Blueprints"
+			subtitle: "Craft Template Boards and modular tool Blueprints"
 			x: 2.2d
 			y: -3.0d
 			shape: "rsquare"
-			icon: "tconstruct:tinker_station"
+			icon: "silentgear:pickaxe_blueprint"
 			dependencies: ["73B304EF31724121"]
 			description: [
-				"Tinkers' Construct lets you craft modular tools that never permanently vanish and can be repaired or upgraded with modifiers.",
+				"Silent Gear lets you forge modular tools, weapons, and armor that can be repaired, graded, and upgraded with custom alloys.",
 				"",
-				"1. Craft Blank Patterns (Planks and Sticks), then craft a Part Builder and a Tinker Station.",
+				"1. Craft Template Boards and Blueprint Paper, then assemble a Pickaxe Blueprint (and later Sword, Katana, or Armor Blueprints).",
 				"",
-				"2. Place Blank Patterns plus stone, wood, or bone into the Part Builder to shape a Pickaxe Head, Binding, and Tool Rod.",
+				"2. Combine a Blueprint with ingots or gems in a crafting grid to shape modular tool heads, grips, and bindings.",
 				"",
-				"3. Assemble the parts in your Tinker Station. When durability runs low, combine the tool with its head material to repair it."
+				"3. Keep your Blueprints in a Blueprint Book so you can reuse them indefinitely and repair tools cleanly with a Repair Kit."
 			]
 			tasks: [
 				{
 					id: "3552097AAA5034A9"
 					type: "item"
-					item: "tconstruct:pattern"
+					item: "silentgear:template_board"
 					count: 4L
 				}
 				{
 					id: "774E239A565539C5"
 					type: "item"
-					item: "tconstruct:part_builder"
+					item: "silentgear:blueprint_paper"
+					count: 8L
 				}
 				{
 					id: "749A00E1232362BC"
 					type: "item"
-					item: "tconstruct:tinker_station"
+					item: "silentgear:pickaxe_blueprint"
 				}
 			]
 			rewards: [
@@ -98,21 +99,21 @@
 		}
 		{
 			id: "25144C231AD9F128"
-			title: "Tech I: Frontier Metals \\& Grout"
-			subtitle: "Mine Iron and Tin, and mix Grout for Seared Bricks"
+			title: "Tech I: Frontier Metals \\& Fire Clay"
+			subtitle: "Mine Iron and Tin, and fire refractory Fire Bricks"
 			x: 4.4d
 			y: -3.0d
 			shape: "rsquare"
-			icon: "tconstruct:grout"
+			icon: "productivemetalworks:fire_brick"
 			dependencies: ["3A94D1E62C70B5F8"]
 			description: [
-				"Gather your first Tier 1 metals and prepare refractory stone for melting ores.",
+				"Gather your first Tier 1 metals and prepare heatproof Fire Bricks for your Foundry.",
 				"",
 				"1. Mine newly revealed Iron and Tin veins underground and smelt ingots.",
 				"",
-				"2. Combine Sand, Gravel, and Clay into Grout, then smelt Grout in a furnace to obtain Seared Bricks.",
+				"2. Mix Clay, Brick, and Coal or Charcoal Dust (check JEI) into Fire Clay, then smelt Fire Clay into Fire Bricks.",
 				"",
-				"3. Keep extra Seared Bricks on hand — you will need them for both your starter Melter and your full Smeltery."
+				"3. Craft Fire Bricks into colored Fire Brick blocks (Black Fire Bricks are the standard choice) to build your Productive Metalworks Foundry."
 			]
 			tasks: [
 				{
@@ -124,13 +125,13 @@
 				{
 					id: "223898D310D8AC38"
 					type: "item"
-					item: "thermal:tin_ingot"
+					item: "mekanism:ingot_tin"
 					count: 4L
 				}
 				{
 					id: "6DE5E82BA22CA6BF"
 					type: "item"
-					item: "tconstruct:grout"
+					item: "productivemetalworks:fire_brick"
 					count: 16L
 				}
 			]
@@ -150,47 +151,42 @@
 		}
 		{
 			id: "2001E38B9C16C7B0"
-			title: "Tech I: Seared Melter \\& Casting"
-			subtitle: "Melt your first ingots and pour metal casts"
+			title: "Tech I: Casting Table, Basin \\& Tap"
+			subtitle: "Prepare molds and casting hardware for molten metals"
 			x: 6.6d
 			y: -3.0d
 			shape: "rsquare"
-			icon: "tconstruct:seared_melter"
+			icon: "productivemetalworks:casting_table"
 			dependencies: ["25144C231AD9F128"]
 			description: [
-				"Use the Seared Melter as a stepping stone to pour your Smeltery Controller and reusable Gold Casts.",
+				"Productive Metalworks casts molten metals cleanly into ingots, blocks, gears, rods, and plates.",
 				"",
-				"1. Place a Seared Heater on the ground, put a Seared Melter directly on top, and fuel the Heater with coal or charcoal.",
+				"1. Craft a Casting Table, a Casting Basin, and a Foundry Tap.",
 				"",
-				"2. Attach a Seared Faucet to the side of the Melter with a Casting Table or Casting Basin directly underneath.",
+				"2. Craft reusable Ingot, Plate, Rod, or Gear Casts (check JEI for exact cast recipes) and place an Ingot Cast onto your Casting Table.",
 				"",
-				"3. Melt Copper and Tin (or Gold) and pour molten metal over a stone tool part on the Casting Table to form permanent reusable Gold Casts, or over Seared Bricks in a Basin to cast a Smeltery Controller."
+				"3. Attach your Foundry Tap to a Foundry Drain above the Table or Basin, then interact with the Tap to pour."
 			]
 			tasks: [
 				{
 					id: "72E1938E9ECBDFE3"
 					type: "item"
-					item: "tconstruct:seared_heater"
+					item: "productivemetalworks:casting_table"
 				}
 				{
 					id: "207A0729A879863A"
 					type: "item"
-					item: "tconstruct:seared_melter"
+					item: "productivemetalworks:casting_basin"
 				}
 				{
 					id: "22FEE781B76901B3"
 					type: "item"
-					item: "tconstruct:seared_faucet"
+					item: "productivemetalworks:foundry_tap"
 				}
 				{
 					id: "5BA9BA55B247A960"
 					type: "item"
-					item: "tconstruct:seared_table"
-				}
-				{
-					id: "4A2864BC0898487C"
-					type: "item"
-					item: "tconstruct:seared_basin"
+					item: "productivemetalworks:ingot_cast"
 				}
 			]
 			rewards: [
@@ -209,42 +205,42 @@
 		}
 		{
 			id: "5B29E6A41D73C8F0"
-			title: "Tech I: Multi-Block Smeltery"
-			subtitle: "Construct a lava-powered Smeltery for bulk alloying"
+			title: "Tech I: Productive Metalworks Foundry"
+			subtitle: "Build a multi-block Foundry for ore doubling and alloying"
 			x: 8.8d
 			y: -3.0d
 			shape: "rsquare"
-			icon: "tconstruct:smeltery_controller"
+			icon: "productivemetalworks:black_foundry_controller"
 			dependencies: ["2001E38B9C16C7B0"]
 			description: [
-				"Upgrade from the compact Melter to a full multi-block Smeltery that yields bonus nuggets per raw ore and blends alloys automatically.",
+				"Construct your multi-block Productive Metalworks Foundry to melt raw ores with bonus yield and blend molten alloys automatically.",
 				"",
-				"1. Lay a flat floor of Seared Bricks (3x3 interior works nicely), then build walls at least 1 block high around the edge (corners can stay empty).",
+				"1. Lay a flat floor of Fire Bricks (such as a 3x3 interior), place Liquid Heating Coils inside the floor, and raise Fire Brick walls around the perimeter.",
 				"",
-				"2. Place your Smeltery Controller, Seared Fuel Tank (fill with Lava), and at least one Seared Drain in the walls, with Faucets and Casting Tables or Basins outside the Drain.",
+				"2. Place your Foundry Controller, Foundry Tank (filled with Lava), and at least one Foundry Drain into the walls (all matching the same brick color).",
 				"",
-				"3. When the Controller lights up, drop ores inside to melt them in bulk."
+				"3. Mount Foundry Taps on the Drain over your Casting Table and Basin. When the Controller lights up, insert ores to melt and alloy them in bulk."
 			]
 			tasks: [
 				{
 					id: "70B03FACA1B4C98C"
 					type: "item"
-					item: "tconstruct:smeltery_controller"
+					item: "productivemetalworks:black_foundry_controller"
 				}
 				{
 					id: "347276664F89D9F6"
 					type: "item"
-					item: "tconstruct:seared_fuel_tank"
+					item: "productivemetalworks:black_foundry_tank"
 				}
 				{
 					id: "738252778C04AE60"
 					type: "item"
-					item: "tconstruct:seared_drain"
+					item: "productivemetalworks:black_foundry_drain"
 				}
 				{
 					id: "0565E3B806281C7B"
 					type: "item"
-					item: "tconstruct:seared_bricks"
+					item: "productivemetalworks:black_fire_bricks"
 					count: 24L
 				}
 			]
@@ -264,40 +260,45 @@
 		}
 		{
 			id: "0DDB348CBEF91FF1"
-			title: "Tech I: Bronze \\& Frontier Alloys"
-			subtitle: "Alloy Bronze and process Silver and Lead"
+			title: "Tech I: Bronze, Silver \\& Primogel Goo"
+			subtitle: "Alloy Bronze, refine Silver and Lead, and brew Tier 1 Goo"
 			x: 11.0d
 			y: -3.0d
 			shape: "rsquare"
-			icon: "thermal:bronze_ingot"
+			icon: "mekanism:ingot_bronze"
 			dependencies: ["5B29E6A41D73C8F0"]
 			description: [
-				"Put your Smeltery to work alloying Tier 1 metals and upgrading your tools.",
+				"Put your Foundry to work alloying Tier 1 metals and preparing for Just Dire Things.",
 				"",
-				"1. Melt 3 Copper with 1 Tin inside your Smeltery to form molten Bronze, then cast Bronze ingots or metal tool heads.",
+				"1. Melt 3 Copper with 1 Tin inside your Foundry to form molten Bronze, then cast Bronze ingots.",
 				"",
-				"2. Smelt Silver and Lead veins as well — both are core ingredients for Tier 1 proofs and Tier 2 Thermal machinery.",
+				"2. Smelt Silver and Lead veins as well — both are essential for Tech proofs, Silent Gear alloys, and Tier 2 machinery.",
 				"",
-				"3. Check JEI and Mighty Smelting to add Redstone (Haste), Lapis (Luck), or Quartz (Sharpness) modifiers to your Tinker tools."
+				"3. Craft Primogel Goo (Just Dire Things Tier 1 Goo) and place it next to an Iron Block to begin transmuting Raw Ferricore Ore for Tier 2 automation."
 			]
 			tasks: [
 				{
 					id: "24E36DD61D36D085"
 					type: "item"
-					item: "thermal:bronze_ingot"
+					item: "mekanism:ingot_bronze"
 					count: 8L
 				}
 				{
 					id: "723DB93992596605"
 					type: "item"
-					item: "thermal:silver_ingot"
+					item: "occultism:silver_ingot"
 					count: 4L
 				}
 				{
 					id: "405D842A81F68542"
 					type: "item"
-					item: "thermal:lead_ingot"
+					item: "mekanism:ingot_lead"
 					count: 4L
+				}
+				{
+					id: "1A4F8E2C7B905D31"
+					type: "item"
+					item: "justdirethings:gooblock_tier1"
 				}
 			]
 			rewards: [
@@ -325,9 +326,9 @@
 			icon: "synota:tech_proof_t1"
 			dependencies: ["0DDB348CBEF91FF1"]
 			description: [
-				"Craft your Tier 1 Tech proof: the Foundry Seal (check JEI for the exact recipe).",
+				"Craft your Tier 1 Tech proof: the Foundry Seal (Fire Bricks, Bronze, Copper, Silent Gear Template Board, and Iron Block — check JEI for exact layout).",
 				"",
-				"Claiming this unlocks personal stage Tech I: Foundry \\& Metallurgy, qualifying you for Tier 2 Thermal Tech progression and granting a Mastery Tome."
+				"Claiming this unlocks personal stage Tech I: Metalworks \\& Silent Gear, qualifying you for Tier 2 Oritech, Just Dire Things, and Modern Industrialization progression."
 			]
 			tasks: [
 				{
@@ -617,7 +618,7 @@
 			description: [
 				"Craft your Tier 1 Magic proof: the Arcane Seal (check JEI for the exact recipe).",
 				"",
-				"Claiming this unlocks personal stage Magic I: Arcane Foundations, qualifying you for Tier 2 Botania progression and granting a Mastery Tome."
+				"Claiming this unlocks personal stage Magic I: Arcane Foundations, qualifying you for Tier 2 Nature's Aura and Hexerei progression and granting a Mastery Tome."
 			]
 			tasks: [
 				{
@@ -669,7 +670,7 @@
 			icon: "minecraft:iron_chestplate"
 			dependencies: ["73B304EF31724121"]
 			description: [
-				"Before challenging a Tier 1 boss, outfit yourself with Iron armor (or Tinkers/Mage gear) and a defensive Epic Fight skill.",
+				"Before challenging a Tier 1 boss, outfit yourself with Iron armor (or Silent Gear and Mage armor) and a defensive Epic Fight skill.",
 				"",
 				"1. Toggle Epic Fight Combat Mode when fighting melee enemies so you can dodge, guard, and use weapon innate arts.",
 				"",
@@ -1103,6 +1104,50 @@
 					id: "29D1EA064FD76A69"
 					type: "xp"
 					xp: 60
+				}
+			]
+		}
+		{
+			id: "4B82C1E950A3F712"
+			title: "Trial Chambers: Breeze \\& Vaults"
+			subtitle: "Optional: Raid an underground 1.21 Trial Chamber"
+			x: 8.8d
+			y: -1.5d
+			shape: "rsquare"
+			optional: true
+			icon: "minecraft:breeze_rod"
+			dependencies: ["0EF15741D01935DB"]
+			description: [
+				"Minecraft 1.21 Trial Chambers hide deep underground inside oxidized copper and tuff complexes.",
+				"",
+				"1. Locate a Trial Chamber using a Cartographer's Trial Explorer Map or your Explorer's Compass, and clear Trial Spawners to earn Trial Keys.",
+				"",
+				"2. Defeat agile Breeze guardians for Breeze Rods (craftable into Wind Charges) and unlock Trial Vaults. Drinking an Ominous Bottle triggers Ominous Trials for a rare Heavy Core used to forge the Tier 2 Mace."
+			]
+			tasks: [
+				{
+					id: "5E19A4D82F70B3C6"
+					type: "item"
+					item: "minecraft:breeze_rod"
+					count: 2L
+				}
+				{
+					id: "6A37F2C019D4E8B5"
+					type: "item"
+					item: "minecraft:trial_key"
+				}
+			]
+			rewards: [
+				{
+					id: "2C94E7B108F5A3D2"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 10
+				}
+				{
+					id: "7D41B8E362C09A5E"
+					type: "xp"
+					xp: 100
 				}
 			]
 		}

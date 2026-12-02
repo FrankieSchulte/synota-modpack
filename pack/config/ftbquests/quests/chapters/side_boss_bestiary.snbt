@@ -54,9 +54,9 @@
 			shape: "rsquare"
 			icon: "minecraft:sunflower"
 			description: [
-				"Found inside tribal Savanna groves surrounded by Barakoa guards.",
+				"Found inside tribal Savanna groves surrounded by Umvuthana guards.",
 				"",
-				"Tactics: Clear supporting Barakoa first, break line of sight behind pillars during the sweeping solar beam, and punish between casts."
+				"Tactics: Clear supporting followers first, break line of sight behind pillars during the sweeping solar beam, and punish between casts."
 			]
 			tasks: [
 				{
@@ -157,6 +157,43 @@
 			]
 		}
 		{
+			id: "5B18D4E29C73A6F1"
+			title: "Tier 1: Tongbi, The Sculptor"
+			subtitle: "Mowzie's Mobs · Mountain Monastery"
+			x: 9.6d
+			y: 0.0d
+			shape: "rsquare"
+			icon: "mowziesmobs:sculptor_staff"
+			description: [
+				"Found atop high mountain monasteries where earth-bending monks train.",
+				"",
+				"Tactics: Dodge falling stone pillars and sweeping boulder waves while closing distance between geomagnetic casts."
+			]
+			tasks: [
+				{
+					id: "6A42E8C13F95D7B0"
+					type: "kill"
+					entity: "mowziesmobs:sculptor"
+					value: 1L
+					title: "Defeat Tongbi, The Sculptor"
+					icon: "mowziesmobs:sculptor_staff"
+				}
+			]
+			rewards: [
+				{
+					id: "3C97B1D48E25F6A3"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 12
+				}
+				{
+					id: "2F61A8E35C40D9B7"
+					type: "xp"
+					xp: 120
+				}
+			]
+		}
+		{
 			id: "7F616B213B6C2643"
 			title: "Tier 2: The Night Lich"
 			subtitle: "Bosses of Mass Destruction · Cold-Biome Lich Tower"
@@ -167,7 +204,7 @@
 			description: [
 				"Throw Soul Stars (available in Market: Materials \\& Trackers) in cold Overworld biomes to locate the Night Lich's Tower, then place 4 Soul Stars on the top altars.",
 				"",
-				"Tactics: Bring ranged weapons or flight/mobility to dodge homing comets and shatter the Lich's orbiting shields."
+				"Tactics: Bring ranged weapons or mobility to dodge homing comets and shatter the Lich's orbiting shields."
 			]
 			tasks: [
 				{
@@ -304,6 +341,51 @@
 			]
 		}
 		{
+			id: "4C72F9B38A15E0D6"
+			title: "Tier 2: Eye of the Storm \\& Lord Pumpkinhead"
+			subtitle: "Deep Aether Brass Dungeon \\& Born in Chaos"
+			x: 9.6d
+			y: 2.2d
+			shape: "rsquare"
+			icon: "deep_aether:storm_sword"
+			description: [
+				"Eye of the Storm (Deep Aether Brass Dungeon): Stay grounded against gale knockback and strike between wind-burst volleys.",
+				"",
+				"Lord Pumpkinhead (Born in Chaos): Dodge pumpkin bombs and mounted charges through each phase."
+			]
+			tasks: [
+				{
+					id: "1E93C5A72B48F6D2"
+					type: "kill"
+					entity: "deep_aether:eots_controller"
+					value: 1L
+					title: "Defeat Eye of the Storm"
+					icon: "deep_aether:storm_sword"
+				}
+				{
+					id: "7B24D8E19C50A3F6"
+					type: "kill"
+					entity: "born_in_chaos_v1:lord_pumpkinhead"
+					value: 1L
+					title: "Defeat Lord Pumpkinhead"
+					icon: "born_in_chaos_v1:lord_pumpkinheads_hat_helmet"
+				}
+			]
+			rewards: [
+				{
+					id: "5A81F4C36E29B7D0"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2
+				}
+				{
+					id: "0E53B7D92C16A4F8"
+					type: "xp"
+					xp: 220
+				}
+			]
+		}
+		{
 			id: "7CE3C617E5DDA617"
 			title: "Tier 3: Netherite Monstrosity"
 			subtitle: "Cataclysm · Soul Blacksmith (Eye of Monstrous)"
@@ -415,26 +497,124 @@
 			]
 		}
 		{
+			id: "3E19A7C54B82D6F0"
+			title: "Tier 3: Dead King \\& Tyros"
+			subtitle: "Iron's Spells 'n Spellbooks · Catacombs \\& Ancient Citadel"
+			x: 7.2d
+			y: 4.4d
+			shape: "rsquare"
+			icon: "irons_spellbooks:blood_staff"
+			description: [
+				"The Dead King waits beneath deep Overworld Catacombs; Tyros, First Flamebearer rules molten Nether Citadels.",
+				"",
+				"Tactics: Keep magic resistance, healing potions, and strong interrupt or dodge timing ready against chain-cast arcane barrages."
+			]
+			tasks: [
+				{
+					id: "6F42B9E18C73A5D1"
+					type: "kill"
+					entity: "irons_spellbooks:dead_king"
+					value: 1L
+					title: "Defeat the Dead King"
+					icon: "irons_spellbooks:blood_staff"
+				}
+				{
+					id: "1A85D3C94E26F7B2"
+					type: "kill"
+					entity: "irons_spellbooks:fire_boss"
+					value: 1L
+					title: "Defeat Tyros, First Flamebearer"
+					icon: "irons_spellbooks:pyrium_staff"
+				}
+			]
+			rewards: [
+				{
+					id: "4B73E2A95D18C6F0"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 5
+				}
+				{
+					id: "7C29F6B14A85E3D2"
+					type: "xp"
+					xp: 280
+				}
+			]
+		}
+		{
+			id: "2B68E4D19A53C7F2"
+			title: "Tier 3: Starlight Golem \\& Lunar Monstrosity"
+			subtitle: "Eternal Starlight · Golem Forge \\& Cursed Garden"
+			x: 9.6d
+			y: 4.4d
+			shape: "rsquare"
+			icon: "eternal_starlight:golem_steel_greatsword"
+			description: [
+				"Track both major Eternal Starlight bosses using a Seeking Eye inside the Starlight Realm.",
+				"",
+				"Tactics: Dodge the Golem's sweeping beam bursts and keep clear of the Lunar Monstrosity's venomous spore fields."
+			]
+			tasks: [
+				{
+					id: "5D94A2F76B18E3C1"
+					type: "kill"
+					entity: "eternal_starlight:starlight_golem"
+					value: 1L
+					title: "Defeat the Starlight Golem"
+					icon: "eternal_starlight:golem_steel_greatsword"
+				}
+				{
+					id: "0C71F5E83A94B2D6"
+					type: "kill"
+					entity: "eternal_starlight:lunar_monstrosity"
+					value: 1L
+					title: "Defeat the Lunar Monstrosity"
+					icon: "eternal_starlight:petal_scythe"
+				}
+			]
+			rewards: [
+				{
+					id: "6E35B8C29D47A1F3"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 5
+				}
+				{
+					id: "3A82D6F14C79B5E0"
+					type: "xp"
+					xp: 280
+				}
+			]
+		}
+		{
 			id: "69063038B30CF844"
-			title: "Tier 4: Guardian of Gaia"
-			subtitle: "Botania · Powered Beacon + 4 Gaia Pylons"
+			title: "Tier 4: Obsidilith \\& Underworld Knight"
+			subtitle: "BoMD End Monolith \\& Bosses' Rise Underworld Arena"
 			x: 0.0d
 			y: 6.6d
 			shape: "rsquare"
-			icon: "botania:gaia_pylon"
+			icon: "block_factorys_bosses:knight_sword"
 			description: [
-				"Build a powered Beacon ringed by 4 diagonal Gaia Pylons and shift-use a Terrasteel Ingot (Gaia I) or Gaia Spirit Ingot (Gaia II) on the Beacon.",
+				"Obsidilith guards floating purple-obsidian monolith towers in the outer End — shatter its protective runes between waves of Void spikes.",
 				"",
-				"Tactics: Clear purple miasma zones, bring Wither protection, and stay inside the arena perimeter during the mob wave phase."
+				"Helvar, The Underworld Knight awaits inside Nether Underworld Arenas with sweeping rift slashes and heavy melee combos."
 			]
 			tasks: [
 				{
 					id: "00F195C8F5A6F938"
 					type: "kill"
-					entity: "botania:doppleganger"
+					entity: "bosses_of_mass_destruction:obsidilith"
 					value: 1L
-					title: "Defeat the Guardian of Gaia"
-					icon: "botania:life_essence"
+					title: "Defeat the Obsidilith"
+					icon: "minecraft:crying_obsidian"
+				}
+				{
+					id: "5C91A4E72B38D6F0"
+					type: "kill"
+					entity: "block_factorys_bosses:underworld_knight"
+					value: 1L
+					title: "Defeat Helvar, The Underworld Knight"
+					icon: "block_factorys_bosses:knight_sword"
 				}
 			]
 			rewards: [
@@ -442,12 +622,12 @@
 					id: "14665C0F53D6DDDC"
 					type: "item"
 					item: "lightmanscurrency:coin_gold"
-					count: 6
+					count: 10
 				}
 				{
 					id: "1D361CCA84E6E775"
 					type: "xp"
-					xp: 360
+					xp: 380
 				}
 			]
 		}

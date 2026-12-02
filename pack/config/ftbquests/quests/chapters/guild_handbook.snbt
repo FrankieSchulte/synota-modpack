@@ -90,11 +90,11 @@
 			description: [
 				"Your character grows through two complementary progression systems: Roguelike Combat Mastery and Life Skills.",
 				"",
-				"1. Roguelike Combat Mastery (K): Fight with your favorite weapons, spells, or shields to level combat styles and draft 3-card perks at each milestone. Boss milestones and Guild Scholarships also award Mastery Tomes.",
+				"1. Roguelike Combat Mastery: Fight with your favorite weapons, spells, or shields to level combat styles and draft 3-card perks at each milestone. Boss milestones and Guild Scholarships also award Mastery Tomes.",
 				"",
-				"2. Life Skills (P): Level Mining, Farming, and Exploration naturally as you mine, smelt, harvest, cook, trade, and travel across the Frontier.",
+				"2. Life Skills: Level Mining, Farming, and Exploration naturally as you mine, smelt, harvest, cook, trade, and travel across the Frontier.",
 				"",
-				"3. Want to revise an earlier combat perk? Find rare Fateweaver Reroll Tokens inside dungeon \\& treasure chests, use them to gain Reroll Points, and open Combat Mastery (K) to reroll any past combat level's perk into three fresh choices."
+				"3. Want to revise an earlier combat perk? Find rare Fateweaver Reroll Tokens inside dungeon \\& treasure chests, use them to gain Reroll Points, and open Combat Mastery to reroll any past combat level's perk into three fresh choices."
 			]
 			tasks: [
 				{
@@ -220,9 +220,9 @@
 			icon: "minecraft:writable_book"
 			dependencies: ["160B16734ACF12A3"]
 			description: [
-				"If a Smeltery, Botania altar, Hephaestus Forge, Occultism pentacle, Refined Storage grid, or Mekanism reactor refuses to work, Synota Oracle can help diagnose it.",
+				"If a Productive Metalworks Foundry, Oritech multiblock, Nature's Aura altar, Hephaestus Forge, Occultism pentacle, Refined Storage 2 grid, or Mekanism reactor refuses to work, Synota Oracle can help diagnose it.",
 				"",
-				"1. Check JEI first for exact recipes and structure blocks, and consult mod guidebooks such as Lexica Botania, Dictionary of Spirits, and Encyclopedia Arcana.",
+				"1. Check JEI first for exact recipes and structure blocks, and consult mod guidebooks such as Book of Natural Aura, Origins of Darkness, Dictionary of Spirits, Modern Industrialization Guidebook, and Encyclopedia Arcana.",
 				"",
 				"2. Use the in-game Oracle command or inspect your multiblock with the Oracle diagnostics to see missing blocks, power gaps, or stage requirements."
 			]
@@ -255,7 +255,7 @@
 				"",
 				"• Progression Chapters: Focused core Tech, Magic, and Boss routes for Tiers 0 through 5.",
 				"",
-				"• Side Guides \\& Expeditions: Dedicated walkthroughs for Culinary Arts, Storage \\& Utilities, Combat \\& Relics, Terramity \\& Skarrier Mobs, Armor Compendium, Weapons Compendium, and the Boss Bestiary.",
+				"• Side Guides \\& Expeditions: Dedicated walkthroughs for Culinary Arts, Storage \\& Utilities, Combat \\& Relics, Eternal Starlight \\& Bosses' Rise, Armor Compendium, Weapons Compendium, and the Boss Bestiary.",
 				"",
 				"• Frontier Guild Economy: Three clean Market tabs covering Essentials \\& Decrees, Combat Manuals, and Cross-Branch Materials \\& Boss Trackers."
 			]

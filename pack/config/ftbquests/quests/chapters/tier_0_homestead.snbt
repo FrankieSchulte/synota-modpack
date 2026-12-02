@@ -147,7 +147,7 @@
 				"",
 				"1. Open your heated Cooking Pot, add raw meat and vegetables to the six top slots (check JEI for Beef Stew, Chicken Soup, Vegetable Soup, Fried Rice, or Mushroom Rice), and place Wooden Bowls in the container slot.",
 				"",
-				"2. Spice of Life: Apple Pie Edition rewards eating varied meals with permanent Max Health, Armor, and Speed bonuses.",
+				"2. Spice of Life: Onion rewards eating varied meals with permanent Max Health, Armor, and Speed bonuses.",
 				"",
 				"3. Keep at least one hearty meal to craft your Guild Initiation Seal. See the Culinary Arts \\& Ranching tab for deeper recipes and dimension kitchens."
 			]
@@ -156,7 +156,7 @@
 					id: "226D992A43E98BC4"
 					type: "item"
 					title: "Any Hearty Meal"
-					item: { id: "ftbfiltersystem:smart_filter", Count: 1b, tag: { "ftbfiltersystem:filter": "ftbfiltersystem:item_tag(synota:hearty_meals)" } }
+					item: { id: "ftbfiltersystem:smart_filter", count: 1, components: { "ftbfiltersystem:filter": "ftbfiltersystem:item_tag(synota:hearty_meals)" } }
 				}
 			]
 			rewards: [
@@ -273,7 +273,7 @@
 				"",
 				"• Reveals Iron, Tin, Silver, and Lead ores underground.",
 				"",
-				"• Unlocks Tech I (Tinkers' Construct) and Magic I (Ars Nouveau and Iron's Spells).",
+				"• Unlocks Tech I (Productive Metalworks and Silent Gear) and Magic I (Ars Nouveau and Iron's Spells).",
 				"",
 				"• Opens Tier 1 Frontier Boss hunts and Tier 1 Market trades.",
 				"",
@@ -405,10 +405,10 @@
 			y: -3.4d
 			shape: "rsquare"
 			optional: true
-			icon: "solapplepie:food_book"
+			icon: "solonion:food_book"
 			dependencies: ["5FE99C78AF6E1C9A"]
 			description: [
-				"Spice of Life: Apple Pie Edition rewards rotating different Farmer's Delight meals instead of eating the same bread forever.",
+				"Spice of Life: Onion rewards rotating different Farmer's Delight meals instead of eating the same bread forever.",
 				"",
 				"1. Craft a Food Book (and later a Lunchbag or Lunchbox) to monitor your rolling diversity score and active heart bonuses.",
 				"",
@@ -418,7 +418,7 @@
 				{
 					id: "4D455C21DBD0F3BF"
 					type: "item"
-					item: "solapplepie:food_book"
+					item: "solonion:food_book"
 				}
 			]
 			rewards: [

@@ -1,14 +1,16 @@
 // priority: 790
-// Phase 3 — Tier 2: Sky & Steel (tier_2_sky_and_steel) AStages Anti-Skip Gating
-// Covers: The Aether dimension/ores/gear, Thermal Expansion/Dynamics/Cultivation,
-//         Mob Grinding Utils, Pipez T2, Botania T2, and Weapons of Miracles T2.
-// NOTE: Strictly uses `var` (KubeJS 2001.6.5 / Rhino rule — never `const`/`let`).
+// Tier 2: Sky & Steel (tier_2_sky_and_steel) AStages Anti-Skip Gating
+// NeoForge 1.21.1 / KubeJS 2101.7 / AStages 2.5.3 (strict ES5 var-only discipline)
+// Covers: The Aether + Deep Aether + Aether's Delight + Aether Treasure Reforging,
+//         Oritech early/mid tech, Just Dire Things T2, Modern Industrialization Steam,
+//         Nature's Aura T2, Silent Gear Bort, Hexerei Brooms, Ars Elemental,
+//         Mob Grinding Utils, Pipez T2, Mekanism Tools Steel, and Weapons of Miracles T2.
 
 var T2_STAGE = global.SYNOTA_STAGES.TEAM_TIERS.T2
 var T2_DESC = 'Tier 2: Sky & Steel (Defeat a Frontier Guardian Boss)'
 
 // 1. SEALED AETHER DIMENSION GATE
-// Message includes "Portal is sealed" so synota_core promotes it to the Danger Portal Banner!
+// Message includes "Portal is sealed" so synota_core promotes it to the Danger Portal Banner.
 global.synotaSafe('synota/dim_aether', function () {
   AStages.addRestrictionForDimension('synota/dim_aether', T2_STAGE, 'aether:the_aether')
     .enterMessage(function () {
@@ -16,10 +18,18 @@ global.synotaSafe('synota/dim_aether', function () {
     })
 })
 
-// 2. AETHER DISGUISED ORES (defense-in-depth; drop holystone/cobble if mined before Tier 2)
+// 2. TIER 2 DISGUISED ORES (Aether, Deep Aether, Aether's Delight, Silent Gear, Modern Industrialization)
 global.synotaRestrictOre('synota/ore_aether_ambrosium', T2_STAGE, 'aether:ambrosium_ore', 'aether:holystone')
 global.synotaRestrictOre('synota/ore_aether_zanite', T2_STAGE, 'aether:zanite_ore', 'aether:holystone')
 global.synotaRestrictOre('synota/ore_aether_gravitite', T2_STAGE, 'aether:gravitite_ore', 'aether:holystone')
+global.synotaRestrictOre('synota/ore_deep_aether_skyjade', T2_STAGE, 'deep_aether:skyjade_ore', 'aether:holystone')
+global.synotaRestrictOre('synota/ore_aethersdelight_arkenium', T2_STAGE, 'aethersdelight:arkenium_ore', 'aether:holystone')
+global.synotaRestrictOre('synota/ore_silentgear_bort', T2_STAGE, 'silentgear:bort_ore', 'minecraft:stone')
+global.synotaRestrictOre('synota/ore_silentgear_deepslate_bort', T2_STAGE, 'silentgear:deepslate_bort_ore', 'minecraft:deepslate')
+global.synotaRestrictOre('synota/ore_mi_bauxite', T2_STAGE, 'modern_industrialization:bauxite_ore', 'minecraft:stone')
+global.synotaRestrictOre('synota/ore_mi_deepslate_bauxite', T2_STAGE, 'modern_industrialization:deepslate_bauxite_ore', 'minecraft:deepslate')
+global.synotaRestrictOre('synota/ore_mi_antimony', T2_STAGE, 'modern_industrialization:antimony_ore', 'minecraft:stone')
+global.synotaRestrictOre('synota/ore_mi_deepslate_antimony', T2_STAGE, 'modern_industrialization:deepslate_antimony_ore', 'minecraft:deepslate')
 
 // 3. AETHER STATIONS, TOOLS, WEAPONS & ACCESSORIES (Soft-Loot)
 global.synotaRestrictItemsSoftLoot('synota/t2_aether_gear', T2_STAGE, T2_DESC, [
@@ -49,6 +59,15 @@ global.synotaRestrictItemsSoftLoot('synota/t2_aether_gear', T2_STAGE, T2_DESC, [
   'aether:neptune_gloves',
   'aether:phoenix_gloves',
   'aether:phoenix_bow',
+  'aethersdelight:holystone_stove',
+  'aethersdelight:arkenium_blast_furnace',
+  'aethersdelight:holystone_knife',
+  'aethersdelight:zanite_knife',
+  'aethersdelight:gravitite_knife',
+  'aethersdelight:arkenium_knife',
+  'aether_treasure_reforging:valkyrie_upgrade_smithing_template',
+  'aether_treasure_reforging:neptune_upgrade_smithing_template',
+  'aether_treasure_reforging:phoenix_upgrade_smithing_template',
 ])
 
 global.synotaRestrictArmorSoftLoot('synota/t2_aether_armor', T2_STAGE, T2_DESC, [
@@ -74,199 +93,14 @@ global.synotaRestrictArmorSoftLoot('synota/t2_aether_armor', T2_STAGE, T2_DESC, 
   'aether:phoenix_boots',
 ])
 
-// 4. WEAPONS OF MIRACLES TIER 2 (Diamond & Emerald Gear)
-global.synotaRestrictItemsSoftLoot('synota/t2_wom_weapons', T2_STAGE, T2_DESC, [
-  'wom:diamond_greataxe',
-  'wom:diamond_staff',
-])
-
-global.synotaRestrictArmorSoftLoot('synota/t2_wom_armor', T2_STAGE, T2_DESC, [
-  'wom:diamond_armbracelet',
-  'wom:diamond_crown',
-  'wom:diamond_legbottomseal',
-  'wom:diamond_legtopseal',
-  'wom:emerald_anklebracelet',
-  'wom:emerald_chakra',
-  'wom:emerald_earrings',
-  'wom:emerald_tasset',
-])
-
-// 5. THERMAL SERIES (Expansion, Dynamics, Cultivation)
-global.synotaRestrictItemsSoftLoot('synota/t2_thermal_machines', T2_STAGE, T2_DESC, [
-  'thermal:machine_frame',
-  'thermal:dynamo_stirling',
-  'thermal:dynamo_magmatic',
-  'thermal:dynamo_compression',
-  'thermal:dynamo_gourmand',
-  'thermal:dynamo_lapidary',
-  'thermal:dynamo_numismatic',
-  'thermal:machine_pulverizer',
-  'thermal:machine_furnace',
-  'thermal:machine_smelter',
-  'thermal:machine_press',
-  'thermal:machine_centrifuge',
-  'thermal:machine_crucible',
-  'thermal:machine_chiller',
-  'thermal:machine_insolator',
-  'thermal:machine_sawmill',
-  'thermal:machine_crafter',
-  'thermal:machine_pyrolyzer',
-  'thermal:machine_refinery',
-  'thermal:energy_duct',
-  'thermal:fluid_duct',
-  'thermal:fluid_duct_windowed',
-])
-
-// 6. MOB GRINDING UTILS & PIPEZ (Tier 2 Automation)
-global.synotaRestrictItemsSoftLoot('synota/t2_mgu_and_pipez', T2_STAGE, T2_DESC, [
-  'mob_grinding_utils:saw',
-  'mob_grinding_utils:fan',
-  'mob_grinding_utils:absorption_hopper',
-  'mob_grinding_utils:dreadful_dirt',
-  'mob_grinding_utils:delightful_dirt',
-  'mob_grinding_utils:entity_spawner',
-  'pipez:basic_upgrade',
-  'pipez:improved_upgrade',
-])
-
-// 7. BOTANIA TIER 2 CORE STATIONS & GEAR
-global.synotaRestrictItemsSoftLoot('synota/t2_botania_core', T2_STAGE, T2_DESC, [
-  'botania:apothecary_default',
-  'botania:mana_pool',
-  'botania:diluted_pool',
-  'botania:mana_spreader',
-  'botania:runic_altar',
-  'botania:terra_plate',
-  'botania:manasteel_pick',
-  'botania:manasteel_axe',
-  'botania:manasteel_shovel',
-  'botania:manasteel_sword',
-  'botania:manasteel_shears',
-  'botania:terra_pick',
-  'botania:terra_axe',
-  'botania:terra_sword',
-])
-
-global.synotaRestrictArmorSoftLoot('synota/t2_botania_armor', T2_STAGE, T2_DESC, [
-  'botania:manasteel_helmet',
-  'botania:manasteel_chestplate',
-  'botania:manasteel_leggings',
-  'botania:manasteel_boots',
-  'botania:terrasteel_helmet',
-  'botania:terrasteel_chestplate',
-  'botania:terrasteel_leggings',
-  'botania:terrasteel_boots',
-])
-
-// 8. WAVE 2 — TERRAMITY TIER 2 ORES, GADGETS, EARLY FIREARMS & ALLOY GEAR
-global.synotaRestrictOre('synota/ore_terramity_sapphire', T2_STAGE, 'terramity:sapphire_ore', 'minecraft:stone')
-global.synotaRestrictOre('synota/ore_terramity_deepslate_sapphire', T2_STAGE, 'terramity:deepslate_sapphire_ore', 'minecraft:deepslate')
-global.synotaRestrictOre('synota/ore_terramity_topaz', T2_STAGE, 'terramity:topaz_ore', 'minecraft:stone')
-global.synotaRestrictOre('synota/ore_terramity_deepslate_topaz', T2_STAGE, 'terramity:deepslate_topaz_ore', 'minecraft:deepslate')
-global.synotaRestrictOre('synota/ore_terramity_deepslate_dimlite', T2_STAGE, 'terramity:deepslate_dimlite_ore', 'minecraft:deepslate')
-global.synotaRestrictOre('synota/ore_terramity_gaianite', T2_STAGE, 'terramity:gaianite_cluster_ore', 'minecraft:deepslate')
-
-var t2TerramityItems = global.synotaCollectModItemIds('terramity', function (path) {
-  return global.synotaClassifyTerramityTier(path) == 't2' && !global.synotaIsArmorPath(path)
-})
-global.synotaRestrictItemsSoftLoot('synota/t2_terramity_gear', T2_STAGE, T2_DESC, t2TerramityItems)
-
-var t2TerramityArmor = global.synotaCollectModItemIds('terramity', function (path) {
-  return global.synotaClassifyTerramityTier(path) == 't2' && global.synotaIsArmorPath(path)
-})
-global.synotaRestrictArmorSoftLoot('synota/t2_terramity_armor', T2_STAGE, T2_DESC, t2TerramityArmor)
-
-// 9. WAVE 2 — SKARRIER MOBS TIER 2 ORES, RESISTEEL & SEMI-LIVING FLESH GEAR
-global.synotaRestrictOre('synota/ore_skarrier_diamond', T2_STAGE, 'skarrier_mobs:wrong_deepslate_ore_diamond', 'minecraft:deepslate')
-global.synotaRestrictOre('synota/ore_skarrier_tangled_diamond', T2_STAGE, 'skarrier_mobs:tangled_wrong_deepslate_ore_diamond', 'minecraft:deepslate')
-global.synotaRestrictOre('synota/ore_skarrier_emerald', T2_STAGE, 'skarrier_mobs:wrong_deepslate_ore_emerald', 'minecraft:deepslate')
-global.synotaRestrictOre('synota/ore_skarrier_tangled_emerald', T2_STAGE, 'skarrier_mobs:tangled_wrong_deepslate_ore_emerald', 'minecraft:deepslate')
-global.synotaRestrictOre('synota/ore_skarrier_gold', T2_STAGE, 'skarrier_mobs:wrong_deepslate_ore_gold', 'minecraft:deepslate')
-global.synotaRestrictOre('synota/ore_skarrier_tangled_gold', T2_STAGE, 'skarrier_mobs:tangled_wrong_deepslate_ore_gold', 'minecraft:deepslate')
-
-global.synotaRestrictItemsSoftLoot('synota/t2_skarrier_tools', T2_STAGE, T2_DESC, [
-  'skarrier_mobs:resisteel_sword',
-  'skarrier_mobs:resisteel_pickaxe',
-  'skarrier_mobs:resisteel_axe',
-  'skarrier_mobs:resisteel_shovel',
-  'skarrier_mobs:resisteel_hoe',
-])
-
-global.synotaRestrictArmorSoftLoot('synota/t2_skarrier_armor', T2_STAGE, T2_DESC, [
-  'skarrier_mobs:resisteel_helmet',
-  'skarrier_mobs:resisteel_chestplate',
-  'skarrier_mobs:resisteel_leggings',
-  'skarrier_mobs:resisteel_boots',
-  'skarrier_mobs:semi_living_flesh_armor_helmet',
-  'skarrier_mobs:semi_living_flesh_armor_chestplate',
-  'skarrier_mobs:semi_living_flesh_armor_leggings',
-  'skarrier_mobs:semi_living_flesh_armor_boots',
-])
-
-// 10. WAVE 4 — MEKANISM TOOLS TIER 2 (Diamond Paxel & Steel Tools/Armor)
-var t2MekToolsItems = global.synotaCollectModItemIds('mekanismtools', function (path) {
-  if (path == 'diamond_paxel') return true
-  return path.indexOf('steel_') === 0 && !global.synotaIsArmorPath(path)
-})
-global.synotaRestrictItemsSoftLoot('synota/t2_mekanism_tools', T2_STAGE, T2_DESC, t2MekToolsItems)
-
-var t2MekToolsArmor = global.synotaCollectModItemIds('mekanismtools', function (path) {
-  return path.indexOf('steel_') === 0 && global.synotaIsArmorPath(path)
-})
-global.synotaRestrictArmorSoftLoot('synota/t2_mekanism_tools_armor', T2_STAGE, T2_DESC, t2MekToolsArmor)
-
-// 11. WAVE 5 — HEXEREI BROOMS, ARS ELEMENTAL, DEEP AETHER & AETHER REDUX (TIER 2)
-global.synotaRestrictItemsSoftLoot('synota/t2_hexerei_brooms', T2_STAGE, T2_DESC, [
-  'hexerei:mahogany_broom',
-  'hexerei:willow_broom',
-  'hexerei:witch_hazel_broom',
-])
-
-global.synotaRestrictItemsSoftLoot('synota/t2_ars_elemental_gear', T2_STAGE, T2_DESC, [
-  'ars_elemental:fire_focus',
-  'ars_elemental:water_focus',
-  'ars_elemental:air_focus',
-  'ars_elemental:earth_focus',
-  'ars_elemental:necrotic_focus',
-  'ars_elemental:fire_bangle',
-  'ars_elemental:water_bangle',
-  'ars_elemental:air_bangle',
-  'ars_elemental:earth_bangle',
-  'ars_elemental:anima_bangle',
-  'ars_elemental:summon_bangle',
-  'ars_elemental:caster_bag',
-  'ars_elemental:siren_charm',
-  'ars_elemental:firenando_charm',
-])
-
-global.synotaRestrictArmorSoftLoot('synota/t2_ars_elemental_armor', T2_STAGE, T2_DESC, [
-  'ars_elemental:fire_hat',
-  'ars_elemental:fire_robes',
-  'ars_elemental:fire_leggings',
-  'ars_elemental:fire_boots',
-  'ars_elemental:aqua_hat',
-  'ars_elemental:aqua_robes',
-  'ars_elemental:aqua_leggings',
-  'ars_elemental:aqua_boots',
-  'ars_elemental:air_hat',
-  'ars_elemental:air_robes',
-  'ars_elemental:air_leggings',
-  'ars_elemental:air_boots',
-  'ars_elemental:earth_hat',
-  'ars_elemental:earth_robes',
-  'ars_elemental:earth_leggings',
-  'ars_elemental:earth_boots',
-])
-
-global.synotaRestrictOre('synota/ore_deep_aether_skyjade', T2_STAGE, 'deep_aether:skyjade_ore', 'aether:holystone')
-global.synotaRestrictOre('synota/ore_aether_redux_veridium', T2_STAGE, 'aether_redux:veridium_ore', 'aether:holystone')
-
+// 4. DEEP AETHER (TIER 2)
 global.synotaRestrictItemsSoftLoot('synota/t2_deep_aether_gear', T2_STAGE, T2_DESC, [
   'deep_aether:combiner',
   'deep_aether:aerwhale_saddle',
   'deep_aether:slider_eye',
   'deep_aether:sun_core',
   'deep_aether:storm_sword',
+  'deep_aether:storm_bow',
   'deep_aether:skyjade_sword',
   'deep_aether:skyjade_pickaxe',
   'deep_aether:skyjade_axe',
@@ -301,21 +135,171 @@ global.synotaRestrictArmorSoftLoot('synota/t2_deep_aether_armor', T2_STAGE, T2_D
   'deep_aether:stormforged_boots',
 ])
 
-global.synotaRestrictItemsSoftLoot('synota/t2_aether_redux_gear', T2_STAGE, T2_DESC, [
-  'aether_redux:veridium_sword',
-  'aether_redux:veridium_pickaxe',
-  'aether_redux:veridium_axe',
-  'aether_redux:veridium_shovel',
-  'aether_redux:veridium_hoe',
-  'aether_redux:veridium_dart_shooter',
-  'aether_redux:infused_veridium_sword',
-  'aether_redux:infused_veridium_pickaxe',
-  'aether_redux:infused_veridium_axe',
-  'aether_redux:infused_veridium_shovel',
-  'aether_redux:infused_veridium_hoe',
-  'aether_redux:infused_veridium_dart_shooter',
-  'aether_redux:subzero_crossbow',
-  'aether_redux:solar_emblem',
-  'aether_redux:vampire_amulet',
-  'aether_redux:sentry_ring',
+// 5. ORITECH (Tier 2 Early/Mid Industrial Multiblocks)
+global.synotaRestrictItemsSoftLoot('synota/t2_oritech_machines', T2_STAGE, T2_DESC, [
+  'oritech:basic_generator_block',
+  'oritech:bio_generator_block',
+  'oritech:lava_generator_block',
+  'oritech:fuel_generator_block',
+  'oritech:pulverizer_block',
+  'oritech:foundry_block',
+  'oritech:assembler_block',
+  'oritech:centrifuge_block',
+  'oritech:basic_battery',
+])
+
+// 6. JUST DIRE THINGS (Tier 2 Blazegold Gear, Goo & Automation)
+global.synotaRestrictItemsSoftLoot('synota/t2_justdirethings', T2_STAGE, T2_DESC, [
+  'justdirethings:gooblock_tier2',
+  'justdirethings:blockbreakert1',
+  'justdirethings:blockplacert1',
+  'justdirethings:clickert1',
+  'justdirethings:itemcollector',
+  'justdirethings:generatort1',
+  'justdirethings:generatorfluidt1',
+  'justdirethings:pocket_generator',
+  'justdirethings:blazegold_sword',
+  'justdirethings:blazegold_pickaxe',
+  'justdirethings:blazegold_axe',
+  'justdirethings:blazegold_shovel',
+  'justdirethings:blazegold_hoe',
+  'justdirethings:bow_blazegold',
+  'justdirethings:blazejet_wand',
+])
+
+global.synotaRestrictArmorSoftLoot('synota/t2_justdirethings_armor', T2_STAGE, T2_DESC, [
+  'justdirethings:blazegold_helmet',
+  'justdirethings:blazegold_chestplate',
+  'justdirethings:blazegold_leggings',
+  'justdirethings:blazegold_boots',
+])
+
+// 7. MODERN INDUSTRIALIZATION (Tier 2 Steam Age)
+global.synotaRestrictItemsSoftLoot('synota/t2_modern_industrialization_steam', T2_STAGE, T2_DESC, [
+  'modern_industrialization:forge_hammer',
+  'modern_industrialization:bronze_boiler',
+  'modern_industrialization:bronze_compressor',
+  'modern_industrialization:bronze_macerator',
+  'modern_industrialization:bronze_mixer',
+  'modern_industrialization:bronze_machine_casing',
+  'modern_industrialization:coke_oven',
+  'modern_industrialization:steel_boiler',
+  'modern_industrialization:steel_compressor',
+  'modern_industrialization:steel_macerator',
+  'modern_industrialization:steel_mixer',
+  'modern_industrialization:steam_blast_furnace',
+  'modern_industrialization:steam_quarry',
+])
+
+// 8. NATURE'S AURA (Tier 2 Verdant Magic Core & Gear)
+global.synotaRestrictItemsSoftLoot('synota/t2_naturesaura_core', T2_STAGE, T2_DESC, [
+  'naturesaura:nature_altar',
+  'naturesaura:offering_table',
+  'naturesaura:eye',
+  'naturesaura:eye_improved',
+  'naturesaura:infused_iron_sword',
+  'naturesaura:infused_iron_pickaxe',
+  'naturesaura:infused_iron_axe',
+  'naturesaura:infused_iron_shovel',
+  'naturesaura:infused_iron_hoe',
+  'naturesaura:sky_sword',
+  'naturesaura:sky_pickaxe',
+  'naturesaura:sky_axe',
+  'naturesaura:sky_shovel',
+  'naturesaura:sky_hoe',
+])
+
+global.synotaRestrictArmorSoftLoot('synota/t2_naturesaura_armor', T2_STAGE, T2_DESC, [
+  'naturesaura:infused_iron_helmet',
+  'naturesaura:infused_iron_chest',
+  'naturesaura:infused_iron_pants',
+  'naturesaura:infused_iron_shoes',
+  'naturesaura:sky_helmet',
+  'naturesaura:sky_chest',
+  'naturesaura:sky_pants',
+  'naturesaura:sky_shoes',
+])
+
+// 9. MOB GRINDING UTILS & PIPEZ (Tier 2 Automation)
+global.synotaRestrictItemsSoftLoot('synota/t2_mgu_and_pipez', T2_STAGE, T2_DESC, [
+  'mob_grinding_utils:saw',
+  'mob_grinding_utils:fan',
+  'mob_grinding_utils:absorption_hopper',
+  'mob_grinding_utils:dreadful_dirt',
+  'mob_grinding_utils:delightful_dirt',
+  'mob_grinding_utils:entity_spawner',
+  'pipez:basic_upgrade',
+  'pipez:improved_upgrade',
+])
+
+// 10. WEAPONS OF MIRACLES TIER 2 (Diamond & Emerald Gear)
+global.synotaRestrictItemsSoftLoot('synota/t2_wom_weapons', T2_STAGE, T2_DESC, [
+  'wom:diamond_greataxe',
+  'wom:diamond_staff',
+])
+
+global.synotaRestrictArmorSoftLoot('synota/t2_wom_armor', T2_STAGE, T2_DESC, [
+  'wom:diamond_armbracelet',
+  'wom:diamond_crown',
+  'wom:diamond_legbottomseal',
+  'wom:diamond_legtopseal',
+  'wom:emerald_anklebracelet',
+  'wom:emerald_chakra',
+  'wom:emerald_earrings',
+  'wom:emerald_tasset',
+])
+
+// 11. MEKANISM TOOLS TIER 2 (Diamond Paxel & Steel Tools/Armor)
+var t2MekToolsItems = global.synotaCollectModItemIds('mekanismtools', function (path) {
+  if (path == 'diamond_paxel') return true
+  return path.indexOf('steel_') === 0 && !global.synotaIsArmorPath(path)
+})
+global.synotaRestrictItemsSoftLoot('synota/t2_mekanism_tools', T2_STAGE, T2_DESC, t2MekToolsItems)
+
+var t2MekToolsArmor = global.synotaCollectModItemIds('mekanismtools', function (path) {
+  return path.indexOf('steel_') === 0 && global.synotaIsArmorPath(path)
+})
+global.synotaRestrictArmorSoftLoot('synota/t2_mekanism_tools_armor', T2_STAGE, T2_DESC, t2MekToolsArmor)
+
+// 12. HEXEREI BROOMS & ARS ELEMENTAL (TIER 2)
+global.synotaRestrictItemsSoftLoot('synota/t2_hexerei_brooms', T2_STAGE, T2_DESC, [
+  'hexerei:mahogany_broom',
+  'hexerei:willow_broom',
+  'hexerei:witch_hazel_broom',
+])
+
+global.synotaRestrictItemsSoftLoot('synota/t2_ars_elemental_gear', T2_STAGE, T2_DESC, [
+  'ars_elemental:fire_focus',
+  'ars_elemental:water_focus',
+  'ars_elemental:air_focus',
+  'ars_elemental:earth_focus',
+  'ars_elemental:necrotic_focus',
+  'ars_elemental:fire_bangle',
+  'ars_elemental:water_bangle',
+  'ars_elemental:air_bangle',
+  'ars_elemental:earth_bangle',
+  'ars_elemental:anima_bangle',
+  'ars_elemental:summon_bangle',
+  'ars_elemental:siren_charm',
+  'ars_elemental:firenando_charm',
+  'ars_elemental:flashjack_charm',
+])
+
+global.synotaRestrictArmorSoftLoot('synota/t2_ars_elemental_armor', T2_STAGE, T2_DESC, [
+  'ars_elemental:fire_hat',
+  'ars_elemental:fire_robes',
+  'ars_elemental:fire_leggings',
+  'ars_elemental:fire_boots',
+  'ars_elemental:aqua_hat',
+  'ars_elemental:aqua_robes',
+  'ars_elemental:aqua_leggings',
+  'ars_elemental:aqua_boots',
+  'ars_elemental:air_hat',
+  'ars_elemental:air_robes',
+  'ars_elemental:air_leggings',
+  'ars_elemental:air_boots',
+  'ars_elemental:earth_hat',
+  'ars_elemental:earth_robes',
+  'ars_elemental:earth_leggings',
+  'ars_elemental:earth_boots',
 ])

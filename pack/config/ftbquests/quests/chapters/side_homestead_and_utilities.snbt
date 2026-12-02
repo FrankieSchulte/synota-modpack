@@ -415,7 +415,7 @@
 			description: [
 				"Create targeted RF-powered spawners for specific non-boss mobs.",
 				"",
-				"1. Capture a mob inside an Empty Soul Vial (bosses are blacklisted).",
+				"1. Capture a mob inside a Soul Vial (bosses are blacklisted).",
 				"",
 				"2. Combine the filled Soul Vial with a Broken Spawner inside a Soul Binder (powered by RF and XP), then craft it into a Powered Spawner.",
 				"",
@@ -432,7 +432,7 @@
 				{
 					id: "096A7700898B9BD2"
 					type: "item"
-					item: "enderio:empty_soul_vial"
+					item: "enderio:soul_vial"
 				}
 				{
 					id: "3638378D356FA75B"

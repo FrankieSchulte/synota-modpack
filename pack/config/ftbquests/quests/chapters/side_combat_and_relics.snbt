@@ -299,19 +299,19 @@
 		}
 		{
 			id: "002157462728CDBF"
-			title: "Tier 2: Botania Utility Flora \\& Baubles"
-			subtitle: "Automate pickups with Hopperhocks and dash with Soujourner's Sash"
+			title: "Tier 2: Nature's Aura \\& Trial Relics"
+			subtitle: "Equip the Environmental Eye and forge the 1.21 Mace"
 			x: 7.2d
 			y: 2.4d
 			shape: "rsquare"
-			icon: "botania:super_travel_belt"
+			icon: "minecraft:mace"
 			dependencies: ["772DFF43E17C602D"]
 			description: [
-				"Botania offers strong utility accessories and base-helper flowers alongside its core progression.",
+				"Pair ambient Nature's Aura curios with Minecraft 1.21's Trial Chamber combat arsenal.",
 				"",
-				"1. Plant a Hopperhock next to any chest to vacuum nearby dropped items into storage without needing Mana (supply Mana to extend its range).",
+				"1. Equip a Nature's Aura Environmental Eye (or Ring of Last Chance) in your Curios slots to monitor ambient Aura and cheat lethal blows.",
 				"",
-				"2. Craft a Globetrotter's Sash (upgraded from Soujourner's Sash) for boosted movement speed, step-assist, and jump height in your Curios Belt slot."
+				"2. Combine a Heavy Core from an Ominous Trial Vault with a Breeze Rod to forge the Mace, then pair it with Wind Charges for devastating aerial smash attacks."
 			]
 			tasks: [
 				{
@@ -324,12 +324,12 @@
 				{
 					id: "6D71BA9DF99CA925"
 					type: "item"
-					item: "botania:hopperhock"
+					item: "naturesaura:eye"
 				}
 				{
 					id: "635621F43CA0FA63"
 					type: "item"
-					item: "botania:super_travel_belt"
+					item: "minecraft:mace"
 				}
 			]
 			rewards: [
@@ -348,19 +348,19 @@
 		}
 		{
 			id: "315AB88B2F372785"
-			title: "Tier 3: Enigmatic Legacy Curios"
+			title: "Tier 3: Enigmatic Legacy+ Curios"
 			subtitle: "Consult The Acknowledgment and forge Tier 3 charms"
 			x: 9.6d
 			y: 2.4d
 			shape: "rsquare"
-			icon: "enigmaticlegacy:the_acknowledgment"
+			icon: "enigmaticlegacyplus:the_acknowledgment"
 			dependencies: ["002157462728CDBF"]
 			description: [
-				"Enigmatic Legacy provides curated high-tier rings, charms, and utility artifacts starting in Tier 3.",
+				"Enigmatic Legacy+ provides curated high-tier rings, charms, and utility artifacts starting in Tier 3.",
 				"",
-				"1. Read The Acknowledgment to browse every active Enigmatic Legacy relic and recipe.",
+				"1. Read The Acknowledgment to browse every active Enigmatic Legacy+ relic and recipe.",
 				"",
-				"2. Craft the Magnet Ring (or Dislocation Ring) and Golem Heart for strong Tier 3 dungeon survivability. Grief-prone items like the Ring of the Seven Curses remain disabled for balanced co-op play."
+				"2. Craft the Magnet Ring (or Ring of Dislocation) and Golem Heart for strong Tier 3 dungeon survivability. Over-tuned creative-tier scrolls remain disabled for balanced co-op play."
 			]
 			tasks: [
 				{
@@ -373,17 +373,17 @@
 				{
 					id: "66B329D4459C0B55"
 					type: "item"
-					item: "enigmaticlegacy:the_acknowledgment"
+					item: "enigmaticlegacyplus:the_acknowledgment"
 				}
 				{
 					id: "27B9CD0227625B54"
 					type: "item"
-					item: "enigmaticlegacy:magnet_ring"
+					item: "enigmaticlegacyplus:magnet_ring"
 				}
 				{
 					id: "62323377223DED07"
 					type: "item"
-					item: "enigmaticlegacy:golem_heart"
+					item: "enigmaticlegacyplus:golem_heart"
 				}
 			]
 			rewards: [
@@ -403,16 +403,16 @@
 		{
 			id: "4B11311E84F1EA2C"
 			title: "Tier 4: Enigmatic Void Relics"
-			subtitle: "Unlock Eye of Nebula, Void Pearl, and Angel's Blessing"
+			subtitle: "Unlock Eye of Nebula and Void Pearl"
 			x: 12.0d
 			y: 2.4d
 			shape: "rsquare"
-			icon: "enigmaticlegacy:eye_of_nebula"
+			icon: "enigmaticlegacyplus:eye_of_nebula"
 			dependencies: ["315AB88B2F372785"]
 			description: [
-				"In Tier 4, Enigmatic Legacy's apex relics open up for Nullscape End and Cataclysm Citadel expeditions.",
+				"In Tier 4, Enigmatic Legacy+'s apex relics open up for Nullscape End and Cataclysm Citadel expeditions.",
 				"",
-				"Craft or recover the Eye of Nebula, Void Pearl, and Angel's Blessing (use the Enigmatic Legacy Spellstone Ability key in Controls when equipping spellstones)."
+				"Craft or recover the Eye of Nebula and Void Pearl (use the Enigmatic Legacy Spellstone Ability key in Controls when equipping spellstones)."
 			]
 			tasks: [
 				{
@@ -425,12 +425,12 @@
 				{
 					id: "66FC5D3B47430C77"
 					type: "item"
-					item: "enigmaticlegacy:eye_of_nebula"
+					item: "enigmaticlegacyplus:eye_of_nebula"
 				}
 				{
 					id: "6983E77BC6ECAEF8"
 					type: "item"
-					item: "enigmaticlegacy:void_pearl"
+					item: "enigmaticlegacyplus:void_pearl"
 				}
 			]
 			rewards: [

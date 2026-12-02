@@ -105,7 +105,7 @@
 			icon: "lightmanscurrency:atm"
 			can_repeat: true
 			description: [
-				"Place an ATM at base to deposit coins into Personal or Team Bank Accounts (100% protected from Death Stakes.)."
+				"Place an ATM at base to deposit coins into Personal or Team Bank Accounts (100% protected from Death Stakes)."
 			]
 			tasks: [
 				{
@@ -163,14 +163,14 @@
 		{
 			id: "05567C90DBD6CED8"
 			title: "Buy: Tier II Expedition Feast (x4)"
-			subtitle: "20 Silver · Aether Quail Stew"
+			subtitle: "20 Silver · Flying Beef Stew"
 			x: 8.0d
 			y: 0.0d
 			shape: "circle"
-			icon: "aetherdelight:quail_stew"
+			icon: "aethersdelight:flying_beef_stew"
 			can_repeat: true
 			description: [
-				"High-saturation Aether Delight gourmet feast for sky dungeon delves and boss hunts."
+				"High-saturation Aether's Delight gourmet feast for sky dungeon delves and boss hunts."
 			]
 			tasks: [
 				{
@@ -192,7 +192,7 @@
 				{
 					id: "064788F552EC2C11"
 					type: "item"
-					item: "aetherdelight:quail_stew"
+					item: "aethersdelight:flying_beef_stew"
 					count: 4
 				}
 			]
@@ -429,7 +429,7 @@
 			icon: "bountiful:decree"
 			can_repeat: true
 			description: [
-				"Guaranteed Tier 2 Bountiful Decree (insert into your Bounty Board for 10-40 Silver contracts.)."
+				"Guaranteed Tier 2 Bountiful Decree (insert into your Bounty Board for 10-40 Silver contracts)."
 			]
 			tasks: [
 				{
@@ -451,7 +451,7 @@
 				{
 					id: "6937DCFA4BE04C4B"
 					type: "item"
-					item: { id: "bountiful:decree", Count: 1b, tag: { "bountiful:decree_data": "{\"ids\":[\"frontier_sky_and_steel\"]}" } }
+					item: { id: "bountiful:decree", count: 1, components: { "bountiful:decree_data": { ids: ["frontier_sky_and_steel"], rank: 0 } } }
 				}
 			]
 		}
@@ -465,7 +465,7 @@
 			icon: "bountiful:decree"
 			can_repeat: true
 			description: [
-				"Guaranteed Tier 3 Bountiful Decree (insert into your Bounty Board for 40 Silver - 3 Gold contracts.)."
+				"Guaranteed Tier 3 Bountiful Decree (insert into your Bounty Board for 40 Silver - 3 Gold contracts)."
 			]
 			tasks: [
 				{
@@ -487,7 +487,7 @@
 				{
 					id: "4EC84CAB4C9DBF03"
 					type: "item"
-					item: { id: "bountiful:decree", Count: 1b, tag: { "bountiful:decree_data": "{\"ids\":[\"frontier_scorched_depths\"]}" } }
+					item: { id: "bountiful:decree", count: 1, components: { "bountiful:decree_data": { ids: ["frontier_scorched_depths"], rank: 0 } } }
 				}
 			]
 		}
@@ -501,7 +501,7 @@
 			icon: "bountiful:decree"
 			can_repeat: true
 			description: [
-				"Guaranteed Tier 4 Bountiful Decree (insert into your Bounty Board for 5-25 Gold contracts.)."
+				"Guaranteed Tier 4 Bountiful Decree (insert into your Bounty Board for 5-25 Gold contracts)."
 			]
 			tasks: [
 				{
@@ -523,7 +523,7 @@
 				{
 					id: "05651D325B4122F3"
 					type: "item"
-					item: { id: "bountiful:decree", Count: 1b, tag: { "bountiful:decree_data": "{\"ids\":[\"frontier_void_mastery\"]}" } }
+					item: { id: "bountiful:decree", count: 1, components: { "bountiful:decree_data": { ids: ["frontier_void_mastery"], rank: 0 } } }
 				}
 			]
 		}
@@ -537,7 +537,7 @@
 			icon: "bountiful:decree"
 			can_repeat: true
 			description: [
-				"Guaranteed Tier 5 Bountiful Decree (insert into your Bounty Board for 25-75 Gold \\& Platinum contracts.)."
+				"Guaranteed Tier 5 Bountiful Decree (insert into your Bounty Board for 25-75 Gold \\& Platinum contracts)."
 			]
 			tasks: [
 				{
@@ -558,7 +558,7 @@
 				{
 					id: "5F449AB68BE6A5BF"
 					type: "item"
-					item: { id: "bountiful:decree", Count: 1b, tag: { "bountiful:decree_data": "{\"ids\":[\"frontier_convergence\"]}" } }
+					item: { id: "bountiful:decree", count: 1, components: { "bountiful:decree_data": { ids: ["frontier_convergence"], rank: 0 } } }
 				}
 			]
 		}

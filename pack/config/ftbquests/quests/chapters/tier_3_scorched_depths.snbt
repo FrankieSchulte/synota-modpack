@@ -18,13 +18,13 @@
 			size: 1.30d
 			icon: "synota:sun_spirit_trophy"
 			description: [
-				"The Nether Portal is unsealed, and Ancient Debris, Cobalt, and Tier 3 arcane ores are now harvestable.",
+				"The Nether Portal and Eternal Starlight are unsealed, and Ancient Debris, Crimson Iron, Dark Ore, and Tier 3 arcane ores are now harvestable.",
 				"",
-				"• Top Lane (Tech III): Refined Storage digital networks, Ender IO conduits \\& alloys, and Industrial Foregoing plastic \\& pink slime leading to the Logistics Core Seal.",
+				"• Top Lane (Tech III): Refined Storage 2 digital networks, Ender IO unified conduits \\& alloys, Oritech Processing Units, and Industrial Foregoing leading to the Logistics Core Seal.",
 				"",
-				"• Bottom Lane (Magic III): Occultism rituals \\& dimensional storage, Malum spirit alchemy, Botania Alfheim, and Forbidden \\& Arcanus leading to the Spirit Conduit Seal.",
+				"• Bottom Lane (Magic III): Occultism rituals \\& dimensional storage, Malum spirit alchemy, EvilCraft blood infusion, and Forbidden \\& Arcanus leading to the Spirit Conduit Seal.",
 				"",
-				"• Center Spine: Enter the Nether, forge Netherite \\& Scorched Foundry alloys, and defeat a Cataclysm Nether Lord alongside Tech III or Magic III mastery to unseal The End."
+				"• Center Spine: Enter the Nether and Eternal Starlight, forge Netherite \\& Obsidiansteel, and defeat a Cataclysm Nether Lord alongside Tech III or Magic III mastery to unseal The End."
 			]
 			tasks: [
 				{
@@ -219,7 +219,7 @@
 				"",
 				"1. In your Alloy Smelter, forge Dark Steel (Iron + Coal Powder + Obsidian), Energetic Alloy (Gold + Redstone + Glowstone), and Vibrant Alloy (Energetic Alloy + Ender Pearl).",
 				"",
-				"2. Craft Conduit Binder (smelt Binder Composite) to make Item Conduits and Energy Conduits.",
+				"2. Craft Conduit Binder (smelt Conduit Binder Composite) to make unified Ender IO Conduits for items, energy, fluids, and redstone.",
 				"",
 				"3. Use a Yeta Wrench on a conduit connector face to toggle Insert, Extract, Redstone mode, and color channels."
 			]
@@ -239,13 +239,13 @@
 				{
 					id: "70F6DD00AD253F44"
 					type: "item"
-					item: "enderio:item_conduit"
-					count: 8L
+					item: "enderio:conduit_binder"
+					count: 16L
 				}
 				{
 					id: "66E065558F75CE62"
 					type: "item"
-					item: "enderio:energy_conduit"
+					item: "enderio:conduit"
 					count: 8L
 				}
 			]
@@ -384,9 +384,9 @@
 			icon: "synota:tech_proof_t3"
 			dependencies: ["7B5096BCA4E00452"]
 			description: [
-				"Forge your Tier 3 Tech proof: the Logistics Core Seal (check JEI for exact ingredients).",
+				"Forge your Tier 3 Tech proof: the Logistics Core Seal (Vibrant Alloy, Oritech Processing Unit, RS2 Advanced Processor, RS2 Machine Casing, Ender IO Void Chassis, and IF Advanced Machine Frame — check JEI for exact layout).",
 				"",
-				"Claiming this unlocks personal stage Tech III: Conduits \\& Digital Storage, qualifying you for the Tier 3 Boss Gate and Tier 4 Mekanism progression."
+				"Claiming this unlocks personal stage Tech III: Conduits, RS2 \\& Foregoing, qualifying you for the Tier 3 Boss Gate and Tier 4 Mekanism progression."
 			]
 			tasks: [
 				{
@@ -703,17 +703,17 @@
 		}
 		{
 			id: "187CE41E3607B771"
-			title: "Magic III: Alfheim \\& Hephaestus Forge"
-			subtitle: "Open the Portal to Alfheim and awaken a Hephaestus Forge"
+			title: "Magic III: EvilCraft \\& Hephaestus Forge"
+			subtitle: "Infuse Blood Cores and awaken a Hephaestus Forge"
 			x: 13.2d
 			y: 3.8d
 			shape: "rsquare"
 			icon: "forbidden_arcanus:hephaestus_forge"
 			dependencies: ["3C74F43479B84BDB"]
 			description: [
-				"Combine Botania's Elven trade with Forbidden \\& Arcanus ritual smithing.",
+				"Combine EvilCraft's sanguine infusion with Forbidden \\& Arcanus ritual smithing.",
 				"",
-				"1. Build the Portal to Alfheim using an Elven Gateway Core, Livingwood, Glimmering Livingwood, and 2 Natura Pylons over Mana Pools (preview in Lexica Botania). Toss Lexica Botania through first, then trade Manasteel for Elementium Ingots.",
+				"1. Mine EvilCraft Dark Ore underground, craft Dark Power Gems, and assemble a Blood Infuser with a Blood Infusion Core (check the Origins of Darkness guidebook or the optional EvilCraft chain below).",
 				"",
 				"2. Mine Arcane Crystal and Darkstone underground, lay out the 9x9 Hephaestus Forge floor (Polished Darkstone + Chiseled Arcane Polished Darkstone + Smithing Table center), and apply Mundabitur Dust to the Smithing Table to awaken the Hephaestus Forge."
 			]
@@ -721,14 +721,13 @@
 				{
 					id: "5954A4E8464FE912"
 					type: "item"
-					item: "botania:natura_pylon"
+					item: "evilcraft:dark_power_gem"
 					count: 2L
 				}
 				{
 					id: "7356746DA3085F53"
 					type: "item"
-					item: "botania:elementium_ingot"
-					count: 4L
+					item: "evilcraft:blood_infusion_core"
 				}
 				{
 					id: "0A0AA377895F76AB"
@@ -767,9 +766,9 @@
 			icon: "synota:magic_proof_t3"
 			dependencies: ["187CE41E3607B771"]
 			description: [
-				"Craft your Tier 3 Magic proof: the Spirit Conduit Seal (check JEI for exact ingredients).",
+				"Craft your Tier 3 Magic proof: the Spirit Conduit Seal (Dark Power Gem, Mundabitur Dust, Iesnium Ingot, Blood Infusion Core, Arcane Crystal, Hallowed Gold, and Refined Soulstone — check JEI for exact layout).",
 				"",
-				"Claiming this unlocks personal stage Magic III: Spirits \\& Soul Alchemy, qualifying you for the Tier 3 Boss Gate and Tier 4 Gaia \\& Archmage progression."
+				"Claiming this unlocks personal stage Magic III: Spirits, Blood \\& Soul Alchemy, qualifying you for the Tier 3 Boss Gate and Tier 4 Archmage progression."
 			]
 			tasks: [
 				{
@@ -809,7 +808,7 @@
 		{
 			id: "29A3491DA848A472"
 			title: "Breach the Scorched Depths"
-			subtitle: "Enter the Incendium Nether and smelt Cobalt and Netherite"
+			subtitle: "Enter the Incendium Nether and smelt Crimson Iron and Netherite"
 			x: 2.2d
 			y: 0.0d
 			shape: "rsquare"
@@ -818,7 +817,7 @@
 			description: [
 				"Step through your Nether Portal into the overhauled Incendium Nether.",
 				"",
-				"1. Mine newly revealed Cobalt Ore and Ancient Debris, and harvest Blaze Rods, Soul Sand, and Nether Quartz.",
+				"1. Mine newly revealed Crimson Iron Ore and Ancient Debris, and harvest Blaze Rods, Soul Sand, and Nether Quartz.",
 				"",
 				"2. Forge your first Netherite Ingots and stock up on fire resistance before tracking Cataclysm citadels."
 			]
@@ -833,7 +832,7 @@
 				{
 					id: "33F42C5A6C14B605"
 					type: "item"
-					item: "tconstruct:cobalt_ingot"
+					item: "silentgear:crimson_iron_ingot"
 					count: 4L
 				}
 				{
@@ -858,17 +857,17 @@
 		}
 		{
 			id: "33CFBBFA788E31D3"
-			title: "Scorched Foundry \\& Boss Trackers"
-			subtitle: "Craft a Scorched Foundry and Cataclysm Nether Eyes"
+			title: "Nether Citadels \\& Boss Trackers"
+			subtitle: "Craft Obsidiansteel and Cataclysm Nether Eyes"
 			x: 5.4d
 			y: 0.0d
 			shape: "rsquare"
-			icon: "tconstruct:foundry_controller"
+			icon: "cataclysm:flame_eye"
 			dependencies: ["29A3491DA848A472"]
 			description: [
-				"Upgrade your metallurgy and locate the Tier 3 Nether Lords.",
+				"Strengthen your gear and locate the Tier 3 Nether Lords.",
 				"",
-				"1. Craft a Tinkers' Foundry Controller (using Nether Grout / Scorched Bricks) for high-yield byproduct melting without unintended alloying, or use a Scorched Alloyer for Manyullyn and Hepatizon.",
+				"1. Alloy Obsidiansteel Ingots (Forbidden \\& Arcanus) or Crimson Steel (Silent Gear) to upgrade your weapons and armor before facing Cataclysm citadels.",
 				"",
 				"2. Craft (or purchase in Market: Materials \\& Trackers) an Eye of Monstrous to find the Soul Blacksmith, or an Eye of Flame to locate the Burning Arena."
 			]
@@ -876,7 +875,8 @@
 				{
 					id: "2C8841F2780CBF0F"
 					type: "item"
-					item: "tconstruct:foundry_controller"
+					item: "forbidden_arcanus:obsidiansteel_ingot"
+					count: 4L
 				}
 				{
 					id: "30C59BB50431A427"
@@ -1063,16 +1063,16 @@
 		}
 		{
 			id: "764BD05201D44D6F"
-			title: "Refined Storage Addons: Wireless Crafting Grid"
+			title: "RS2 Quartz Arsenal: Wireless Crafting Grid"
 			subtitle: "Optional: Craft straight from digital storage anywhere in base"
 			x: 4.4d
 			y: -5.8d
 			shape: "rsquare"
 			optional: true
-			icon: "refinedstorageaddons:wireless_crafting_grid"
+			icon: "refinedstorage_quartz_arsenal:wireless_crafting_grid"
 			dependencies: ["2D474617EE6C8F4E"]
 			description: [
-				"Once your Refined Storage Controller and Crafting Grid are running, cut the cord around your workshop.",
+				"Once your Refined Storage 2 Controller and Crafting Grid are running, cut the cord around your workshop.",
 				"",
 				"1. Attach a Wireless Transmitter to your Refined Storage network and slot Range Upgrades into it.",
 				"",
@@ -1082,7 +1082,7 @@
 				{
 					id: "29FD1F08A2BC1CA0"
 					type: "item"
-					item: "refinedstorageaddons:wireless_crafting_grid"
+					item: "refinedstorage_quartz_arsenal:wireless_crafting_grid"
 				}
 			]
 			rewards: [
@@ -1220,31 +1220,31 @@
 		}
 		{
 			id: "2C2BD8DF8E646495"
-			title: "Blood Magic: Blood Altar \\& Sacrificial Knife"
-			subtitle: "Optional: Channel Life Essence and transmute Blank Slates"
+			title: "EvilCraft: Origins \\& Blood Extractor"
+			subtitle: "Optional: Mine Dark Ore and harvest Blood from mobs"
 			x: 2.2d
 			y: 5.8d
 			shape: "rsquare"
 			optional: true
-			icon: "bloodmagic:altar"
+			icon: "evilcraft:blood_extractor"
 			dependencies: ["3464C13E8F446999"]
 			description: [
-				"Blood Magic opens an independent dark-alchemy path that scales all the way to Tier 4 Magic Mastery.",
+				"EvilCraft opens a dark sanguine alchemy path that feeds both Tier 3 and Tier 4 Magic Mastery.",
 				"",
-				"1. Craft a Blood Altar and a Sacrificial Knife (or Dagger of Sacrifice to harvest Life Essence from mobs instead of yourself).",
+				"1. Craft the Origins of Darkness guidebook, mine Dark Ore underground for Dark Gems, and craft a Blood Extractor.",
 				"",
-				"2. Fill the Altar with LP, imbue a Diamond into a Weak Blood Orb (right-click once to bind it to your Soul Network), and transmute Stone into Blank Slates."
+				"2. Keep the Blood Extractor in your inventory while slaying hostile mobs to fill it with Blood, then store excess Blood inside Dark Tanks."
 			]
 			tasks: [
 				{
 					id: "59B575C1D0B1F439"
 					type: "item"
-					item: "bloodmagic:altar"
+					item: "evilcraft:origins_of_darkness"
 				}
 				{
 					id: "7842D4D364F26E60"
 					type: "item"
-					item: "bloodmagic:sacrificialdagger"
+					item: "evilcraft:blood_extractor"
 				}
 			]
 			rewards: [
@@ -1263,31 +1263,31 @@
 		}
 		{
 			id: "26ED2A8F4800A883"
-			title: "Blood Magic: Reinforced Slates \\& Hellfire Forge"
-			subtitle: "Optional: Upgrade your Altar and harness Demon Will"
+			title: "EvilCraft: Blood Infuser \\& Accumulator"
+			subtitle: "Optional: Infuse Blood Cores and harness Dark Temples"
 			x: 4.4d
 			y: 5.8d
 			shape: "rsquare"
 			optional: true
-			icon: "bloodmagic:reinforcedslate"
+			icon: "evilcraft:blood_infuser"
 			dependencies: ["2C2BD8DF8E646495"]
 			description: [
-				"Expand your Blood Altar into a multi-tier structure while unlocking Demon Will weaponry.",
+				"Turn harvested Blood into dark machinery, weather rituals, and Tier 3 proof reagents.",
 				"",
-				"1. Surround the Altar base with 8 Blood Runes (Tier 2 Altar) to upgrade Blank Slates into Reinforced Slates and craft an Apprentice Blood Orb.",
+				"1. Craft a Blood Infusion Core and a Blood Infuser, fill it with Blood, and infuse Dark Gems into Dark Power Gems and Promise Bowls.",
 				"",
-				"2. Build a Hellfire Forge (Soul Forge) and toss Soul Snares at hostile mobs before slaying them to gather Demon Will for Tartaric Gems and scaling Sentient Weapons."
+				"2. Locate a Dark Temple with an Environmental Accumulator (or craft a Sanguinary Environmental Accumulator) to channel storm rituals and craft Biome Extract."
 			]
 			tasks: [
 				{
 					id: "2736D57B8CF5F591"
 					type: "item"
-					item: "bloodmagic:reinforcedslate"
+					item: "evilcraft:blood_infuser"
 				}
 				{
 					id: "0485E9B766E937D6"
 					type: "item"
-					item: "bloodmagic:soulforge"
+					item: "evilcraft:blood_infusion_core"
 				}
 			]
 			rewards: [
@@ -1306,26 +1306,26 @@
 		}
 		{
 			id: "00BD64A948CCDD4E"
-			title: "Blood Magic: Living Armor \\& Alchemy Table"
-			subtitle: "Optional: Wear evolving armor that learns from your playstyle"
+			title: "EvilCraft: Broom \\& Mace of Distortion"
+			subtitle: "Optional: Assemble a customizable Broom and Blood Mace"
 			x: 6.6d
 			y: 5.8d
 			shape: "rsquare"
 			optional: true
-			icon: "bloodmagic:livingplate"
+			icon: "evilcraft:mace_of_distortion"
 			dependencies: ["26ED2A8F4800A883"]
 			description: [
-				"Living Armor dynamically levels up perks tailored to how you actually play.",
+				"EvilCraft's utility arsenal pairs agile blood-fueled flight with area-of-effect combat relics.",
 				"",
-				"1. Craft an Alchemy Table and a Binding Reagent to forge Living Armor (Helmet, Chestplate, Leggings, and Boots).",
+				"1. Assemble a customizable EvilCraft Broom from cap, rod, and brush parts (check Origins of Darkness for speed and efficiency modifiers).",
 				"",
-				"2. Wear the full set while sprinting, fighting, mining, or tanking hits to earn Upgrade Points automatically — check Blood Magic's Sanguine Scientiem or JEI for Training Bracelets to focus specific perks."
+				"2. Forge the Mace of Distortion inside your Blood Infuser to unleash shockwave slams powered by stored Blood."
 			]
 			tasks: [
 				{
 					id: "1BD53B652D18010C"
 					type: "item"
-					item: "bloodmagic:livingplate"
+					item: "evilcraft:mace_of_distortion"
 				}
 			]
 			rewards: [
@@ -1344,18 +1344,18 @@
 		}
 		{
 			id: "561517EF8574B844"
-			title: "Enigmatic Legacy: Relics \\& Forbidden Curios"
+			title: "Enigmatic Legacy+: Relics \\& Forbidden Curios"
 			subtitle: "Optional: Craft curated curios or accept the Seven Curses"
 			x: 11.0d
 			y: 5.8d
 			shape: "rsquare"
 			optional: true
-			icon: "enigmaticlegacy:the_acknowledgment"
+			icon: "enigmaticlegacyplus:the_acknowledgment"
 			dependencies: ["3C74F43479B84BDB"]
 			description: [
-				"Enigmatic Legacy introduces high-impact curios, scrolls, and optional hard-mode relics.",
+				"Enigmatic Legacy+ introduces high-impact curios, scrolls, and optional hard-mode relics.",
 				"",
-				"1. Craft The Acknowledgment guidebook to explore curated Tier 3 curios such as the Ring of Magnetism, Heart of the Golem, Blazing Core, Grace of the Creator, Scroll of a Thousand Curses, and Forbidden Axe.",
+				"1. Craft The Acknowledgment guidebook to explore curated Tier 3 curios such as the Ring of Magnetism, Ring of Dislocation, Heart of the Golem, Twisted Mirror, and Execution Axe.",
 				"",
 				"2. Optional challenge: The Ring of the Seven Curses is enabled for players who want permanent combat handicaps in exchange for access to exclusive cursed relics."
 			]
@@ -1363,7 +1363,7 @@
 				{
 					id: "15541809D769ACCC"
 					type: "item"
-					item: "enigmaticlegacy:the_acknowledgment"
+					item: "enigmaticlegacyplus:the_acknowledgment"
 				}
 			]
 			rewards: [
@@ -1586,6 +1586,93 @@
 					id: "6FD045CF991A5386"
 					type: "xp"
 					xp: 260
+				}
+			]
+		}
+		{
+			id: "3E8A14D69F2C5B71"
+			title: "Modern Industrialization: LV \\& Electric Blast"
+			subtitle: "Optional: Transition from Steam into LV/MV electrical lines"
+			x: 2.2d
+			y: -5.8d
+			shape: "rsquare"
+			optional: true
+			icon: "modern_industrialization:electric_blast_furnace"
+			dependencies: ["3771460B758D6122"]
+			description: [
+				"Step Modern Industrialization into the Electrical Age during Tier 3.",
+				"",
+				"1. Craft a Basic Machine Hull and build an Electric Blast Furnace (EBF) with Cupronickel Coils to smelt Aluminum and Stainless Steel.",
+				"",
+				"2. Power your LV and MV machines with Steam Turbines or Diesel Generators as you build toward Digital Circuits in Tier 4."
+			]
+			tasks: [
+				{
+					id: "4C72B9A5E103D8F4"
+					type: "item"
+					item: "modern_industrialization:basic_machine_hull"
+				}
+				{
+					id: "6A19E3F8C472B0D2"
+					type: "item"
+					item: "modern_industrialization:electric_blast_furnace"
+				}
+			]
+			rewards: [
+				{
+					id: "1F48D2B79E06C3A5"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "7B30C5E14A82D9F1"
+					type: "xp"
+					xp: 190
+				}
+			]
+		}
+		{
+			id: "5D29A6E83C41B7F0"
+			title: "Just Dire Things: Celestigem \\& Oritech Core"
+			subtitle: "Optional: Transmute Celestigem and craft Oritech Processing Units"
+			x: 6.6d
+			y: -5.8d
+			shape: "rsquare"
+			optional: true
+			icon: "justdirethings:celestigem"
+			dependencies: ["5D9D29F54626715E"]
+			description: [
+				"Push both Just Dire Things and Oritech into Tier 3 alloys and processors.",
+				"",
+				"1. Craft Voidshimmer Goo (Tier 3) and place Diamond Blocks adjacent to it to transmute Raw Celestigem Ore for Celestigem tools, armor, and Tier 2 automated breakers.",
+				"",
+				"2. Assemble an Oritech Processing Unit in your Assembler — a required core component of the Tier 3 Logistics Core Seal."
+			]
+			tasks: [
+				{
+					id: "2B84F1E37D90A5C2"
+					type: "item"
+					item: "justdirethings:celestigem"
+					count: 4L
+				}
+				{
+					id: "4E15C8A92F63B7D4"
+					type: "item"
+					item: "oritech:processing_unit"
+				}
+			]
+			rewards: [
+				{
+					id: "6F31A7C25B84E9D0"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "0A92D4E61C78F3B5"
+					type: "xp"
+					xp: 190
 				}
 			]
 		}

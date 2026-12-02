@@ -1,5 +1,6 @@
 // priority: 800
-// Valheim / Terraria-style Hybrid Hard Gating powered by AStages 2.5.3
+// Valheim / Terraria-style Hybrid Hard Gating powered by AStages 2.5.3-1.21.1
+// NeoForge 1.21.1 / KubeJS 2101.7 (strict ES5 var-only discipline)
 // Players can freely explore biomes and pick up/store locked loot in chests,
 // but must clear Tier/Boss gates to harvest higher ores, wield gated gear, or enter sealed dimensions.
 
@@ -60,10 +61,10 @@ function synotaRestrictItemsSoftLoot(id, stage, tierLabel, itemIds) {
       .setCanItemBeLeftClicked(false)
       .setCanItemBeRightClicked(false)
       .setCanBeEquipped(false)
-      .useMessage(function () { return Text.red('✖ Locked: Requires ' + tierLabel + ' to use!') })
-      .attackMessage(function () { return Text.red('✖ Locked: Requires ' + tierLabel + ' to wield!') })
-      .placeMessage(function () { return Text.red('✖ Locked: Requires ' + tierLabel + ' to place!') })
-      .breakMessage(function () { return Text.red('✖ Locked: Requires ' + tierLabel + ' to mine with this!') })
+      .useMessage(function () { return Text.red('✖ Locked: Requires ' + tierLabel + ' to use.') })
+      .attackMessage(function () { return Text.red('✖ Locked: Requires ' + tierLabel + ' to wield.') })
+      .placeMessage(function () { return Text.red('✖ Locked: Requires ' + tierLabel + ' to place.') })
+      .breakMessage(function () { return Text.red('✖ Locked: Requires ' + tierLabel + ' to mine with this.') })
   })
 }
 
@@ -83,26 +84,25 @@ function synotaRestrictArmorSoftLoot(id, stage, tierLabel, armorIds) {
       .showTooltip()
       .setCanBeEquipped(false)
       .setCanItemBeRightClicked(false)
-      .useMessage(function () { return Text.red('✖ Locked: Requires ' + tierLabel + ' to equip!') })
+      .useMessage(function () { return Text.red('✖ Locked: Requires ' + tierLabel + ' to equip.') })
   })
 }
 
-// Export reusable helpers for modular gating scripts (02b, 02c, 02d)
-var $ForgeRegistries = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
-
+// KubeJS 2101.7 native registry scan (Item.getTypeList() returns List<String>)
 function synotaCollectModItemIds(namespace, filterFn) {
   var matches = []
   try {
-    var keys = $ForgeRegistries.ITEMS.getKeys()
-    keys.forEach(function (rl) {
-      if (rl.getNamespace() == namespace) {
-        var path = rl.getPath()
-        var fullId = rl.toString()
+    var prefix = namespace + ':'
+    var keys = Item.getTypeList()
+    for (var i = 0; i < keys.size(); i++) {
+      var fullId = '' + keys.get(i)
+      if (fullId.indexOf(prefix) === 0) {
+        var path = fullId.substring(prefix.length)
         if (filterFn(path, fullId)) {
           matches.push(fullId)
         }
       }
-    })
+    }
   } catch (err) {
     console.warn('[Synota AStages] Registry scan skipped for ' + namespace + ': ' + err)
   }
@@ -125,17 +125,17 @@ function synotaHasAnySubstr(path, parts) {
 
 var SYNOTA_ARMOR_SUFFIXES = [
   '_helmet', '_chestplate', '_leggings', '_boots',
-  '_scouter', '_hood', '_mask', '_crown',
+  '_chest', '_pants', '_shoes',
+  '_hood', '_cape', '_bottoms', '_mask', '_crown',
+  '_robe', '_robes', '_cloak', '_bodyarmor',
 ]
 
 var SYNOTA_GEAR_SUFFIXES = [
   '_sword', '_pickaxe', '_axe', '_shovel', '_hoe',
   '_greatsword', '_katana', '_spear', '_lance', '_hammer',
   '_dagger', '_scythe', '_claymore', '_bow', '_crossbow',
-  '_staff', '_wand', '_gun', '_pistol', '_rifle', '_shotgun',
-  '_revolver', '_smg', '_carbine', '_launcher', '_cannon',
-  '_blunderbuss', '_flintlock', '_minigun', '_sniper', '_railgun',
-  '_bomb', '_grenade', '_blade', '_claws', '_gauntlet', '_saw',
+  '_staff', '_wand', '_blade', '_claws', '_gauntlet',
+  '_paxel', '_mace', '_knife', '_sickle', '_saw',
 ]
 
 function synotaIsArmorPath(path) {
@@ -146,34 +146,19 @@ function synotaIsGearPath(path) {
   return synotaHasAnySuffix(path, SYNOTA_GEAR_SUFFIXES)
 }
 
-// Mutually exclusive Terramity Tier classifier aligned with docs/GEAR_TIER_BALANCE.md (zero duplicates across T1-T5)
-function synotaClassifyTerramityTier(path) {
-  if (path == 'black_hole_bomb' || path == 'divergency_gauntlet' || path == 'prismatic_gauntlet') return 't5'
-  if (path == 'ocarina_of_power' || path == 'antimatter_bomb' || path == 'antimatter_rifle') return 't4'
-  if (path == 'warp_whistle' || path == 'advanced_pistol' || path == 'suppressed_advanced_pistol' || path == 'anti_material_rifle') return 't3'
-  if (path == 'slot_machine' || path == 'basic_rifle' || path == 'handcannon') return 't2'
-  // Tier 1 Terramity starter firearms/blades handled by 02e_gear_tier_gating.js
-  if (path == 'basic_pistol' || path == 'flintlock_pistol' || path == 'blunderbuss' || path == 'flare_gun' || path == 'hero_sword' || path == 'embedded_sword') return null
-
-  if (!synotaIsArmorPath(path) && !synotaIsGearPath(path)) return null
-
-  if (synotaHasAnySubstr(path, ['profan', 'black_matter', 'black_hole', 'antiprism', 'prismatic'])) return 't5'
-  if (synotaHasAnySubstr(path, ['void', 'nyxium', 'reverium', 'exodium', 'onyx', 'cosmic', 'antimatter'])) return 't4'
-  if (synotaHasAnySubstr(path, ['hellspec', 'conductite', 'daemonium', 'ruby', 'iridium', 'iridescent', 'anti_material', 'rifle', 'sniper', 'railgun', 'launcher', 'minigun', 'cannon', 'smg', 'carbine'])) return 't3'
-  if (synotaHasAnySubstr(path, ['dimlite', 'virentium', 'cosmilite', 'sapphire', 'topaz', 'gaianite', 'pistol', 'shotgun', 'revolver', 'blunderbuss', 'flintlock', 'gun', 'bomb', 'grenade'])) return 't2'
-  return null
-}
-
 global.synotaSafe = synotaSafe
 global.synotaRestrictOre = synotaRestrictOre
 global.synotaRestrictItemsSoftLoot = synotaRestrictItemsSoftLoot
 global.synotaRestrictArmorSoftLoot = synotaRestrictArmorSoftLoot
 global.synotaCollectModItemIds = synotaCollectModItemIds
+global.synotaHasAnySuffix = synotaHasAnySuffix
+global.synotaHasAnySubstr = synotaHasAnySubstr
 global.synotaIsArmorPath = synotaIsArmorPath
 global.synotaIsGearPath = synotaIsGearPath
-global.synotaClassifyTerramityTier = synotaClassifyTerramityTier
 
+// =========================================================================
 // 1. SEALED DIMENSION GATES
+// =========================================================================
 synotaSafe('synota/dim_nether', function () {
   AStages.addRestrictionForDimension('synota/dim_nether', global.SYNOTA_STAGES.TEAM_TIERS.T3, 'minecraft:the_nether')
     .enterMessage(function () { return Text.red('✖ The Nether Portal is sealed! Defeat the Aether Sun Spirit (Tier 3: Scorched Depths) to enter.') })
@@ -184,18 +169,31 @@ synotaSafe('synota/dim_end', function () {
     .enterMessage(function () { return Text.darkPurple('✖ The End Portal is sealed! Conquer Tier 3 Nether Bosses (Tier 4: Void & Mastery) to enter.') })
 })
 
+// =========================================================================
 // 2. TIER 0 -> TIER 1 HARD GATES (tier_1_frontier)
+// =========================================================================
 var T1 = global.SYNOTA_STAGES.TEAM_TIERS.T1
 var T1_LABEL = 'Tier 1: The Frontier & Forges'
 
+// Canonical Tier 1 Ores (Iron, Tin, Silver, Lead, Spinel)
 synotaRestrictOre('synota/ore_iron', T1, 'minecraft:iron_ore', 'minecraft:stone')
 synotaRestrictOre('synota/ore_deepslate_iron', T1, 'minecraft:deepslate_iron_ore', 'minecraft:deepslate')
-synotaRestrictOre('synota/ore_tin', T1, 'thermal:tin_ore', 'minecraft:stone')
-synotaRestrictOre('synota/ore_deepslate_tin', T1, 'thermal:deepslate_tin_ore', 'minecraft:deepslate')
-synotaRestrictOre('synota/ore_silver', T1, 'thermal:silver_ore', 'minecraft:stone')
-synotaRestrictOre('synota/ore_deepslate_silver', T1, 'thermal:deepslate_silver_ore', 'minecraft:deepslate')
-synotaRestrictOre('synota/ore_lead', T1, 'thermal:lead_ore', 'minecraft:stone')
-synotaRestrictOre('synota/ore_deepslate_lead', T1, 'thermal:deepslate_lead_ore', 'minecraft:deepslate')
+synotaRestrictOre('synota/ore_tin', T1, 'mekanism:tin_ore', 'minecraft:stone')
+synotaRestrictOre('synota/ore_deepslate_tin', T1, 'mekanism:deepslate_tin_ore', 'minecraft:deepslate')
+synotaRestrictOre('synota/ore_mi_tin', T1, 'modern_industrialization:tin_ore', 'minecraft:stone')
+synotaRestrictOre('synota/ore_mi_deepslate_tin', T1, 'modern_industrialization:deepslate_tin_ore', 'minecraft:deepslate')
+synotaRestrictOre('synota/ore_cc_tin', T1, 'caverns_and_chasms:tin_ore', 'minecraft:stone')
+synotaRestrictOre('synota/ore_cc_deepslate_tin', T1, 'caverns_and_chasms:deepslate_tin_ore', 'minecraft:deepslate')
+synotaRestrictOre('synota/ore_silver', T1, 'occultism:silver_ore', 'minecraft:stone')
+synotaRestrictOre('synota/ore_deepslate_silver', T1, 'occultism:silver_ore_deepslate', 'minecraft:deepslate')
+synotaRestrictOre('synota/ore_cc_silver', T1, 'caverns_and_chasms:silver_ore', 'minecraft:stone')
+synotaRestrictOre('synota/ore_cc_deepslate_silver', T1, 'caverns_and_chasms:deepslate_silver_ore', 'minecraft:deepslate')
+synotaRestrictOre('synota/ore_lead', T1, 'mekanism:lead_ore', 'minecraft:stone')
+synotaRestrictOre('synota/ore_deepslate_lead', T1, 'mekanism:deepslate_lead_ore', 'minecraft:deepslate')
+synotaRestrictOre('synota/ore_mi_lead', T1, 'modern_industrialization:lead_ore', 'minecraft:stone')
+synotaRestrictOre('synota/ore_mi_deepslate_lead', T1, 'modern_industrialization:deepslate_lead_ore', 'minecraft:deepslate')
+synotaRestrictOre('synota/ore_cc_spinel', T1, 'caverns_and_chasms:spinel_ore', 'minecraft:stone')
+synotaRestrictOre('synota/ore_cc_deepslate_spinel', T1, 'caverns_and_chasms:deepslate_spinel_ore', 'minecraft:deepslate')
 
 synotaRestrictItemsSoftLoot('synota/t1_iron_tools', T1, T1_LABEL, [
   'minecraft:iron_pickaxe',
@@ -236,9 +234,21 @@ var t1MekToolsArmor = synotaCollectModItemIds('mekanismtools', function (path) {
 })
 synotaRestrictArmorSoftLoot('synota/t1_mekanism_tools_armor', T1, T1_LABEL, t1MekToolsArmor)
 
+// Productive Metalworks Foundry controllers (all colors), Silent Gear & Just Dire Things T1
+var t1FoundryControllers = synotaCollectModItemIds('productivemetalworks', function (path) {
+  return path.endsWith('_foundry_controller')
+})
+synotaRestrictItemsSoftLoot('synota/t1_foundry_controllers', T1, T1_LABEL, t1FoundryControllers)
+
 synotaRestrictItemsSoftLoot('synota/t1_stations', T1, T1_LABEL, [
-  'tconstruct:seared_melter',
-  'tconstruct:smeltery_controller',
+  'productivemetalworks:casting_table',
+  'productivemetalworks:casting_basin',
+  'productivemetalworks:foundry_tap',
+  'silentgear:alloy_forge',
+  'silentgear:material_grader',
+  'silentgear:salvager',
+  'silentgear:recrystallizer',
+  'justdirethings:gooblock_tier1',
   'irons_spellbooks:scroll_forge',
   'irons_spellbooks:inscription_table',
   'irons_spellbooks:arcane_anvil',
@@ -269,7 +279,9 @@ synotaRestrictArmorSoftLoot('synota/t1_hexerei_armor', T1, T1_LABEL, [
   'hexerei:witch_boots',
 ])
 
+// =========================================================================
 // 3. TIER 1 -> TIER 2 HARD GATES (tier_2_sky_and_steel)
+// =========================================================================
 var T2 = global.SYNOTA_STAGES.TEAM_TIERS.T2
 var T2_LABEL = 'Tier 2: Sky & Steel (Defeat a Frontier Guardian Boss)'
 
@@ -277,8 +289,12 @@ synotaRestrictOre('synota/ore_diamond', T2, 'minecraft:diamond_ore', 'minecraft:
 synotaRestrictOre('synota/ore_deepslate_diamond', T2, 'minecraft:deepslate_diamond_ore', 'minecraft:deepslate')
 synotaRestrictOre('synota/ore_emerald', T2, 'minecraft:emerald_ore', 'minecraft:stone')
 synotaRestrictOre('synota/ore_deepslate_emerald', T2, 'minecraft:deepslate_emerald_ore', 'minecraft:deepslate')
-synotaRestrictOre('synota/ore_nickel', T2, 'thermal:nickel_ore', 'minecraft:stone')
-synotaRestrictOre('synota/ore_deepslate_nickel', T2, 'thermal:deepslate_nickel_ore', 'minecraft:deepslate')
+synotaRestrictOre('synota/ore_oritech_nickel', T2, 'oritech:nickel_ore', 'minecraft:stone')
+synotaRestrictOre('synota/ore_oritech_deepslate_nickel', T2, 'oritech:deepslate_nickel_ore', 'minecraft:deepslate')
+synotaRestrictOre('synota/ore_mi_nickel', T2, 'modern_industrialization:nickel_ore', 'minecraft:stone')
+synotaRestrictOre('synota/ore_mi_deepslate_nickel', T2, 'modern_industrialization:deepslate_nickel_ore', 'minecraft:deepslate')
+synotaRestrictOre('synota/ore_bic_diamond', T2, 'born_in_chaos_v1:infected_diamond_ore', 'minecraft:stone')
+synotaRestrictOre('synota/ore_bic_deepslate_diamond', T2, 'born_in_chaos_v1:infected_deepslate_diamond_ore', 'minecraft:deepslate')
 
 synotaRestrictItemsSoftLoot('synota/t2_diamond_tools', T2, T2_LABEL, [
   'minecraft:diamond_pickaxe',
@@ -286,6 +302,7 @@ synotaRestrictItemsSoftLoot('synota/t2_diamond_tools', T2, T2_LABEL, [
   'minecraft:diamond_shovel',
   'minecraft:diamond_hoe',
   'minecraft:diamond_sword',
+  'minecraft:mace',
   'epicfight:diamond_greatsword',
   'epicfight:diamond_spear',
   'epicfight:diamond_tachi',
@@ -311,12 +328,16 @@ synotaRestrictItemsSoftLoot('synota/t2_magic_gear', T2, T2_LABEL, [
   'ars_nouveau:storage_lectern',
 ])
 
+// =========================================================================
 // 4. TIER 3 NETHER & SCORCHED DEPTHS GATES (tier_3_scorched_depths)
+// =========================================================================
 var T3 = global.SYNOTA_STAGES.TEAM_TIERS.T3
 var T3_LABEL = 'Tier 3: Scorched Depths (Defeat the Aether Sun Spirit)'
 
 synotaRestrictOre('synota/ore_ancient_debris', T3, 'minecraft:ancient_debris', 'minecraft:netherrack')
-synotaRestrictOre('synota/ore_cobalt', T3, 'tconstruct:cobalt_ore', 'minecraft:netherrack')
+synotaRestrictOre('synota/ore_crimson_iron', T3, 'silentgear:crimson_iron_ore', 'minecraft:netherrack')
+synotaRestrictOre('synota/ore_blackstone_crimson_iron', T3, 'silentgear:blackstone_crimson_iron_ore', 'minecraft:blackstone')
+synotaRestrictOre('synota/ore_cc_soul_silver', T3, 'caverns_and_chasms:soul_silver_ore', 'minecraft:soul_soil')
 
 synotaRestrictItemsSoftLoot('synota/t3_netherite_tools', T3, T3_LABEL, [
   'minecraft:netherite_pickaxe',
@@ -338,14 +359,14 @@ synotaRestrictArmorSoftLoot('synota/t3_netherite_armor', T3, T3_LABEL, [
   'minecraft:netherite_boots',
 ])
 
-synotaRestrictItemsSoftLoot('synota/t3_foundry_and_magic', T3, T3_LABEL, [
-  'tconstruct:foundry_controller',
-  'tconstruct:scorched_alloyer',
+synotaRestrictItemsSoftLoot('synota/t3_magic_books', T3, T3_LABEL, [
   'irons_spellbooks:blaze_spell_book',
   'irons_spellbooks:necronomicon_spell_book',
 ])
 
+// =========================================================================
 // 5. TIER 4 ENDGAME SPELLBOOK ANTI-SKIP GATES (tier_4_void_mastery)
+// =========================================================================
 var T4 = global.SYNOTA_STAGES.TEAM_TIERS.T4
 var T4_LABEL = 'Tier 4: Void & Mastery (Conquer a Tier 3 Nether Lord)'
 

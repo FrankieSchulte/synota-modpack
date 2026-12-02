@@ -1,10 +1,11 @@
 // priority: 770
-// Phase 4 — Tier 4: Void & Mastery (tier_4_void_mastery) & Tier 5: Magitech Convergence (tier_5_convergence)
-// Covers: Terramity T4-T5 ores/bombs/ocarina/alloy gear, Skarrier Mobs T4 Tyrant armor,
-//         Cataclysm T4 Guardians boss gear, Botania Gaia, Forbidden & Arcanus endgame,
-//         Industrial Foregoing Supreme/Infinity, RSInfinityBooster Dimension Card,
-//         Enigmatic Legacy T4 relics, and Mekanism 10.4.16 (core, generators & tools).
-// NOTE: Strictly uses `var` (KubeJS 2001.6.5 / Rhino rule — never `const`/`let`).
+// Tier 4: Void & Mastery (tier_4_void_mastery) & Tier 5: Magitech Convergence (tier_5_convergence)
+// NeoForge 1.21.1 / KubeJS 2101.7 / AStages 2.5.3 (strict ES5 var-only discipline)
+// Covers: Mekanism 10.7 (core, generators & tools), RS2 Autocrafting & Cable Tiers / ExtraStorage,
+//         Oritech T4 Prometheum/Reactors/Exo, Just Dire Things T4 Eclipse Alloy/Time Wand/Portal Gun,
+//         Modern Industrialization HV/EV (T4) & Quantum (T5), EvilCraft T4, Nature's Aura Depth T4,
+//         Enigmatic Legacy+ T4, Eternal Starlight Aethersent/Unrealium T4, Cataclysm T4 Guardians,
+//         Forbidden & Arcanus Tyr, Industrial Foregoing Supreme/Infinity, and Orbital Railgun: Renewed.
 
 var T4_STAGE = global.SYNOTA_STAGES.TEAM_TIERS.T4
 var T4_DESC = 'Tier 4: Void & Mastery (Conquer a Tier 3 Nether Lord + T3 Branch Proof)'
@@ -13,14 +14,8 @@ var T5_STAGE = global.SYNOTA_STAGES.TEAM_TIERS.T5
 var T5_DESC = 'Tier 5: Magitech Convergence (Conquer 2+ Tier 4 Guardians + T4 Branch Proof)'
 
 // =========================================================================
-// 1. TIER 4 DISGUISED ORES (Terramity End/Void + Mekanism future-proof)
+// 1. TIER 4 DISGUISED ORES (Mekanism, Oritech End, Silent Gear End, MI Endgame, Enigmatic Legacy+)
 // =========================================================================
-global.synotaRestrictOre('synota/ore_terramity_end_onyx', T4_STAGE, 'terramity:end_onyx_ore', 'minecraft:end_stone')
-global.synotaRestrictOre('synota/ore_terramity_end_iridium', T4_STAGE, 'terramity:end_iridium_ore', 'minecraft:end_stone')
-global.synotaRestrictOre('synota/ore_terramity_cosmic', T4_STAGE, 'terramity:cosmic_ore', 'minecraft:end_stone')
-global.synotaRestrictOre('synota/ore_terramity_profaned', T4_STAGE, 'terramity:profaned_ore', 'minecraft:end_stone')
-
-// Mekanism 10.4.16 Tier 4 disguised ores (Tin/Lead worldgen disabled by Agent 4)
 global.synotaRestrictOre('synota/ore_mekanism_osmium', T4_STAGE, 'mekanism:osmium_ore', 'minecraft:stone')
 global.synotaRestrictOre('synota/ore_mekanism_deepslate_osmium', T4_STAGE, 'mekanism:deepslate_osmium_ore', 'minecraft:deepslate')
 global.synotaRestrictOre('synota/ore_mekanism_uranium', T4_STAGE, 'mekanism:uranium_ore', 'minecraft:stone')
@@ -28,47 +23,109 @@ global.synotaRestrictOre('synota/ore_mekanism_deepslate_uranium', T4_STAGE, 'mek
 global.synotaRestrictOre('synota/ore_mekanism_fluorite', T4_STAGE, 'mekanism:fluorite_ore', 'minecraft:stone')
 global.synotaRestrictOre('synota/ore_mekanism_deepslate_fluorite', T4_STAGE, 'mekanism:deepslate_fluorite_ore', 'minecraft:deepslate')
 
+global.synotaRestrictOre('synota/ore_oritech_deepslate_uranium', T4_STAGE, 'oritech:deepslate_uranium_ore', 'minecraft:deepslate')
+global.synotaRestrictOre('synota/ore_oritech_endstone_platinum', T4_STAGE, 'oritech:endstone_platinum_ore', 'minecraft:end_stone')
+global.synotaRestrictOre('synota/ore_silentgear_azure_silver', T4_STAGE, 'silentgear:azure_silver_ore', 'minecraft:end_stone')
+global.synotaRestrictOre('synota/ore_mi_uranium', T4_STAGE, 'modern_industrialization:uranium_ore', 'minecraft:stone')
+global.synotaRestrictOre('synota/ore_mi_deepslate_uranium', T4_STAGE, 'modern_industrialization:deepslate_uranium_ore', 'minecraft:deepslate')
+global.synotaRestrictOre('synota/ore_mi_platinum', T4_STAGE, 'modern_industrialization:platinum_ore', 'minecraft:deepslate')
+global.synotaRestrictOre('synota/ore_mi_titanium', T4_STAGE, 'modern_industrialization:titanium_ore', 'minecraft:deepslate')
+global.synotaRestrictOre('synota/ore_mi_iridium', T4_STAGE, 'modern_industrialization:iridium_ore', 'minecraft:deepslate')
+global.synotaRestrictOre('synota/ore_enigmatic_etherium', T4_STAGE, 'enigmaticlegacyplus:etherium_ore', 'minecraft:end_stone')
+
 // =========================================================================
-// 2. TIER 4 ENDGAME STATIONS, RELICS & BOSS GEAR (Soft-Loot)
+// 2. TIER 4 ENDGAME STATIONS, AUTOCRAFTING, RELICS & SUPER-WEAPONS (Soft-Loot)
 // =========================================================================
 global.synotaRestrictItemsSoftLoot('synota/t4_endgame_stations_and_relics', T4_STAGE, T4_DESC, [
-  'botania:gaia_pylon',
-  'botania:gaia_ingot',
-  'forbidden_arcanus:eternal_stella',
-  'forbidden_arcanus:dark_nether_star',
+  // Refined Storage 2 Autocrafting & Interdimensional Links
+  'refinedstorage:autocrafter',
+  'refinedstorage:autocrafter_manager',
+  'extrastorage:iron_crafter',
+  'extrastorage:gold_crafter',
+  'extrastorage:diamond_crafter',
+  'extrastorage:netherite_crafter',
+  'cabletiers:elite_autocrafter',
+  'cabletiers:ultra_autocrafter',
+  'cabletiers:mega_autocrafter',
+  'rsinfinitybooster:dimension_card',
+  // Industrial Foregoing Supreme & Infinity
   'industrialforegoing:machine_frame_supreme',
   'industrialforegoing:infinity_drill',
   'industrialforegoing:infinity_hammer',
+  'industrialforegoing:infinity_saw',
+  'industrialforegoing:infinity_trident',
+  'industrialforegoing:infinity_launcher',
   'industrialforegoing:infinity_backpack',
-  'rsinfinitybooster:dimension_card',
+  // Oritech Tier 4 Reactors & Powered Tools
+  'oritech:reactor_controller',
+  'oritech:chainsaw',
+  'oritech:portable_laser',
+  // Just Dire Things Tier 4 Eclipse Alloy, Time Wand & Portal Guns
+  'justdirethings:gooblock_tier4',
+  'justdirethings:eclipsealloy_sword',
+  'justdirethings:eclipsealloy_pickaxe',
+  'justdirethings:eclipsealloy_axe',
+  'justdirethings:eclipsealloy_shovel',
+  'justdirethings:eclipsealloy_hoe',
+  'justdirethings:eclipsealloy_paxel',
+  'justdirethings:bow_eclipsealloy',
+  'justdirethings:eclipsegate_wand',
+  'justdirethings:time_wand',
+  'justdirethings:portalgun',
+  'justdirethings:portalgun_v2',
+  // Modern Industrialization HV / EV
+  'modern_industrialization:highly_advanced_machine_hull',
+  'modern_industrialization:electric_quarry',
+  'modern_industrialization:implosion_compressor',
+  'modern_industrialization:hv_diesel_generator',
+  'modern_industrialization:large_diesel_generator',
+  'modern_industrialization:titanium_drill',
+  // Magic IV Relics & Tools (EvilCraft, Nature's Aura Depth, F&A, Occultism, Ars Elemental, Enigmatic Legacy+)
+  'evilcraft:bowl_of_promises_tier3',
+  'evilcraft:mace_of_destruction',
+  'naturesaura:depth_sword',
+  'naturesaura:depth_pickaxe',
+  'naturesaura:depth_axe',
+  'naturesaura:depth_shovel',
+  'naturesaura:depth_hoe',
+  'forbidden_arcanus:eternal_stella',
+  'forbidden_arcanus:dark_nether_star',
   'occultism:miner_marid_master',
-  'enigmaticlegacy:eye_of_nebula',
-  'enigmaticlegacy:void_pearl',
-  'enigmaticlegacy:angel_blessing',
   'ars_elemental:mark_of_mastery',
-  'bloodmagic:archmagebloodorb',
-  'bloodmagic:etherealslate',
-  'bloodmagic:ingot_hellforged',
-  'bloodmagic:hellforgedparts',
+  'enigmaticlegacyplus:eye_of_nebula',
+  'enigmaticlegacyplus:void_pearl',
+  'enigmaticlegacyplus:ender_slayer',
+  'enigmaticlegacyplus:annihilating_sword',
+  // End's Delight
   'ends_delight:end_stove',
   'ends_delight:dragon_egg_shell_knife',
   'ends_delight:dragon_tooth_knife',
+  // Orbital Railgun: Renewed
+  'orbital_railgun:orbital_railgun',
 ])
 
-// Wave 5 — Blood Magic Endless Realm & Demonite Ore (Tier 4)
-global.synotaSafe('synota/dim_bloodmagic_dungeon', function () {
-  AStages.addRestrictionForDimension('synota/dim_bloodmagic_dungeon', T4_STAGE, 'bloodmagic:dungeon')
-    .enterMessage(function () {
-      return Text.darkRed('✖ The Endless Realm Portal is sealed! Conquer a Tier 3 Nether Lord (Tier 4: Void & Mastery) to enter.')
-    })
-})
-global.synotaRestrictOre('synota/ore_bloodmagic_dungeon', T4_STAGE, 'bloodmagic:dungeon_ore', 'minecraft:deepslate')
-
-global.synotaRestrictArmorSoftLoot('synota/t4_fa_tyr_armor', T4_STAGE, T4_DESC, [
+// Tier 4 Endgame Armors (F&A Tyr, Oritech Exo/Jetpack, JDT Eclipse Alloy, Nature's Aura Depth)
+global.synotaRestrictArmorSoftLoot('synota/t4_endgame_armor', T4_STAGE, T4_DESC, [
   'forbidden_arcanus:tyr_helmet',
   'forbidden_arcanus:tyr_chestplate',
   'forbidden_arcanus:tyr_leggings',
   'forbidden_arcanus:tyr_boots',
+  'oritech:exo_helmet',
+  'oritech:exo_chestplate',
+  'oritech:exo_leggings',
+  'oritech:exo_boots',
+  'oritech:jetpack',
+  'oritech:exo_jetpack',
+  'oritech:jetpack_elytra',
+  'oritech:jetpack_exo_elytra',
+  'justdirethings:eclipsealloy_helmet',
+  'justdirethings:eclipsealloy_chestplate',
+  'justdirethings:eclipsealloy_leggings',
+  'justdirethings:eclipsealloy_boots',
+  'naturesaura:depth_helmet',
+  'naturesaura:depth_chest',
+  'naturesaura:depth_pants',
+  'naturesaura:depth_shoes',
 ])
 
 // Cataclysm Tier 4 Guardians Signature Weapons & Cursium Armor
@@ -95,26 +152,9 @@ global.synotaRestrictArmorSoftLoot('synota/t4_cataclysm_armor', T4_STAGE, T4_DES
   'cataclysm:cursium_boots',
 ])
 
-// Skarrier Mobs Tier 4 Endorah / Tyrant Armor
-global.synotaRestrictArmorSoftLoot('synota/t4_skarrier_tyrant_armor', T4_STAGE, T4_DESC, [
-  'skarrier_mobs:tyrant_armor_helmet',
-  'skarrier_mobs:tyrant_armor_chestplate',
-  'skarrier_mobs:tyrant_armor_leggings',
-  'skarrier_mobs:tyrant_armor_boots',
-])
-
-// Terramity Tier 4 Void / Nyxium / Reverium / Exodium / Antimatter / Ocarina
-var t4TerramityItems = global.synotaCollectModItemIds('terramity', function (path) {
-  return global.synotaClassifyTerramityTier(path) == 't4' && !global.synotaIsArmorPath(path)
-})
-global.synotaRestrictItemsSoftLoot('synota/t4_terramity_gear', T4_STAGE, T4_DESC, t4TerramityItems)
-
-var t4TerramityArmor = global.synotaCollectModItemIds('terramity', function (path) {
-  return global.synotaClassifyTerramityTier(path) == 't4' && global.synotaIsArmorPath(path)
-})
-global.synotaRestrictArmorSoftLoot('synota/t4_terramity_armor', T4_STAGE, T4_DESC, t4TerramityArmor)
-
-// Mekanism 10.4.16 Core Machines, Logistics, Reactors, MekaSuit & Mekanism Tools
+// =========================================================================
+// 3. MEKANISM 10.7 CORE MACHINES, GENERATORS, MEKASUIT & TOOLS (TIER 4)
+// =========================================================================
 var t4MekanismMachines = global.synotaCollectModItemIds('mekanism', function (path) {
   if (
     path.indexOf('mekasuit_') === 0 ||
@@ -187,17 +227,18 @@ var t4MekToolsArmor = global.synotaCollectModItemIds('mekanismtools', function (
 global.synotaRestrictArmorSoftLoot('synota/t4_mekanism_tools_armor', T4_STAGE, T4_DESC, t4MekToolsArmor)
 
 // =========================================================================
-// 3. TIER 5: MAGITECH CONVERGENCE APEX LOCKS (tier_5_convergence)
+// 4. TIER 5: MAGITECH CONVERGENCE APEX LOCKS (tier_5_convergence)
 // =========================================================================
-global.synotaRestrictOre('synota/ore_terramity_bedrock_black_matter', T5_STAGE, 'terramity:bedrock_black_matter_ore', 'minecraft:deepslate')
-global.synotaRestrictOre('synota/ore_terramity_decayed_black_matter', T5_STAGE, 'terramity:decayed_black_matter_ore', 'minecraft:deepslate')
+global.synotaRestrictItemsSoftLoot('synota/t5_quantum_apex_gear', T5_STAGE, T5_DESC, [
+  'modern_industrialization:quantum_machine_hull',
+  'modern_industrialization:quantum_machine_casing',
+  'modern_industrialization:quantum_sword',
+  'modern_industrialization:quantum_upgrade',
+])
 
-var t5TerramityItems = global.synotaCollectModItemIds('terramity', function (path) {
-  return global.synotaClassifyTerramityTier(path) == 't5' && !global.synotaIsArmorPath(path)
-})
-global.synotaRestrictItemsSoftLoot('synota/t5_terramity_apex_gear', T5_STAGE, T5_DESC, t5TerramityItems)
-
-var t5TerramityArmor = global.synotaCollectModItemIds('terramity', function (path) {
-  return global.synotaClassifyTerramityTier(path) == 't5' && global.synotaIsArmorPath(path)
-})
-global.synotaRestrictArmorSoftLoot('synota/t5_terramity_apex_armor', T5_STAGE, T5_DESC, t5TerramityArmor)
+global.synotaRestrictArmorSoftLoot('synota/t5_quantum_apex_armor', T5_STAGE, T5_DESC, [
+  'modern_industrialization:quantum_helmet',
+  'modern_industrialization:quantum_chestplate',
+  'modern_industrialization:quantum_leggings',
+  'modern_industrialization:quantum_boots',
+])

@@ -164,7 +164,7 @@
 				{
 					id: "156ABAB07E620381"
 					type: "item"
-					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"epicfight:roll"} }
+					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "epicfight:roll" } }
 				}
 			]
 		}
@@ -204,7 +204,7 @@
 				{
 					id: "26CAEEEDD403DC1C"
 					type: "item"
-					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"epicfight:step"} }
+					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "epicfight:step" } }
 				}
 			]
 		}
@@ -244,7 +244,7 @@
 				{
 					id: "510BE88442E80ACF"
 					type: "item"
-					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"epicfight:guard"} }
+					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "epicfight:guard" } }
 				}
 			]
 		}
@@ -284,7 +284,7 @@
 				{
 					id: "617AC0EAB993E224"
 					type: "item"
-					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"epicfight:parrying"} }
+					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "epicfight:parrying" } }
 				}
 			]
 		}
@@ -324,7 +324,7 @@
 				{
 					id: "7A386BABA10384CF"
 					type: "item"
-					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"epicfight:technician"} }
+					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "epicfight:technician" } }
 				}
 			]
 		}
@@ -364,7 +364,7 @@
 				{
 					id: "6AE4B71C14932CE8"
 					type: "item"
-					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"epicfight:swordmaster"} }
+					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "epicfight:swordmaster" } }
 				}
 			]
 		}
@@ -404,7 +404,7 @@
 				{
 					id: "39D44F32ADC4A4ED"
 					type: "item"
-					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"epicfight:stamina_pillager"} }
+					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "epicfight:stamina_pillager" } }
 				}
 			]
 		}
@@ -444,7 +444,7 @@
 				{
 					id: "2DD5618A0629435B"
 					type: "item"
-					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"epicfight:endurance"} }
+					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "epicfight:endurance" } }
 				}
 			]
 		}
@@ -484,7 +484,7 @@
 				{
 					id: "3D6CE85C50CA0DBC"
 					type: "item"
-					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"epicfight:berserker"} }
+					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "epicfight:berserker" } }
 				}
 			]
 		}
@@ -524,7 +524,7 @@
 				{
 					id: "4F144DD3F4AFCCFE"
 					type: "item"
-					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"epicfight:impact_guard"} }
+					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "epicfight:impact_guard" } }
 				}
 			]
 		}
@@ -563,7 +563,7 @@
 				{
 					id: "49E6786757AAF281"
 					type: "item"
-					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"epicfight:phantom_ascent"} }
+					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "epicfight:phantom_ascent" } }
 				}
 			]
 		}
@@ -602,7 +602,7 @@
 				{
 					id: "0E5FC683FE0E4182"
 					type: "item"
-					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"epicfight:hypervitality"} }
+					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "epicfight:hypervitality" } }
 				}
 			]
 		}
@@ -642,7 +642,7 @@
 				{
 					id: "58F18564014A918A"
 					type: "item"
-					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"epicfight:forbidden_strength"} }
+					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "epicfight:forbidden_strength" } }
 				}
 			]
 		}
@@ -682,7 +682,7 @@
 				{
 					id: "704D204703088529"
 					type: "item"
-					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"epicfight:emergency_escape"} }
+					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "epicfight:emergency_escape" } }
 				}
 			]
 		}
@@ -722,7 +722,7 @@
 				{
 					id: "3932D3AA594E4E7C"
 					type: "item"
-					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"epicfight:demolition_leap"} }
+					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "epicfight:demolition_leap" } }
 				}
 			]
 		}
@@ -762,7 +762,7 @@
 				{
 					id: "6DDE857F5AEA0AE6"
 					type: "item"
-					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"epicfight:death_harvest"} }
+					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "epicfight:death_harvest" } }
 				}
 			]
 		}
@@ -802,7 +802,7 @@
 				{
 					id: "34DFA6203B34E647"
 					type: "item"
-					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"wom:counter_attack"} }
+					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "wom:counter_attack" } }
 				}
 			]
 		}
@@ -842,7 +842,7 @@
 				{
 					id: "2B6FFDA656DBF4E6"
 					type: "item"
-					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"wom:vengeful_parry"} }
+					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "wom:vengeful_parry" } }
 				}
 			]
 		}
@@ -882,7 +882,7 @@
 				{
 					id: "5BC5A0ACFFAF7741"
 					type: "item"
-					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"wom:shadow_step"} }
+					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "wom:shadow_step" } }
 				}
 			]
 		}
@@ -922,7 +922,7 @@
 				{
 					id: "215A96540FC65914"
 					type: "item"
-					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"wom:mindset"} }
+					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "wom:mindset" } }
 				}
 			]
 		}
@@ -962,7 +962,7 @@
 				{
 					id: "365DE520DFA75368"
 					type: "item"
-					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"epicfight:revelation"} }
+					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "epicfight:revelation" } }
 				}
 			]
 		}
@@ -1002,7 +1002,7 @@
 				{
 					id: "3E6073A678890331"
 					type: "item"
-					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"epicfight:meteor_slam"} }
+					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "epicfight:meteor_slam" } }
 				}
 			]
 		}
@@ -1042,7 +1042,7 @@
 				{
 					id: "2DD9C96CCAC90DB1"
 					type: "item"
-					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"wom:perfect_bulwark"} }
+					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "wom:perfect_bulwark" } }
 				}
 			]
 		}
@@ -1082,7 +1082,7 @@
 				{
 					id: "16C41CCBFBCB0A87"
 					type: "item"
-					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"wom:dodge_master"} }
+					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "wom:dodge_master" } }
 				}
 			]
 		}
@@ -1122,7 +1122,7 @@
 				{
 					id: "483AECDCEBD54120"
 					type: "item"
-					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"wom:ender_step"} }
+					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "wom:ender_step" } }
 				}
 			]
 		}
@@ -1162,7 +1162,7 @@
 				{
 					id: "2F920539613C166F"
 					type: "item"
-					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"wom:true_berserk"} }
+					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "wom:true_berserk" } }
 				}
 			]
 		}
@@ -1202,7 +1202,7 @@
 				{
 					id: "437BE6CFB6834C8A"
 					type: "item"
-					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"wom:vampirize"} }
+					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "wom:vampirize" } }
 				}
 			]
 		}
@@ -1242,7 +1242,7 @@
 				{
 					id: "255188511B2DCC3E"
 					type: "item"
-					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"wom:soul_protection"} }
+					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "wom:soul_protection" } }
 				}
 			]
 		}
@@ -1281,7 +1281,7 @@
 				{
 					id: "2AE2F42FB0C6DB0E"
 					type: "item"
-					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"wom:lunar_eclipse"} }
+					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "wom:lunar_eclipse" } }
 				}
 			]
 		}
@@ -1320,7 +1320,7 @@
 				{
 					id: "375E19ED013EA73A"
 					type: "item"
-					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"wom:solar_arcano"} }
+					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "wom:solar_arcano" } }
 				}
 			]
 		}
@@ -1360,7 +1360,7 @@
 				{
 					id: "739DA9360142D212"
 					type: "item"
-					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"wom:demonic_ascension"} }
+					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "wom:demonic_ascension" } }
 				}
 			]
 		}
@@ -1400,7 +1400,7 @@
 				{
 					id: "3F6AF27118E323E8"
 					type: "item"
-					item: { id: "epicfight:skillbook", Count: 1b, tag: {skill:"wom:time_travel"} }
+					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "wom:time_travel" } }
 				}
 			]
 		}
