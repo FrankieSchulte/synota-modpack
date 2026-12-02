@@ -11,14 +11,14 @@
 		{
 			id: "5EBD8C35964C0917"
 			title: "Cross-Branch: Bronze Ingots (x8)"
-			subtitle: "6 Silver · Tier 1 Tech Material"
+			subtitle: "6 Silver · Tier 1 Foundry Alloy"
 			x: 0.0d
 			y: 0.0d
 			shape: "circle"
-			icon: "thermal:bronze_ingot"
+			icon: "mekanism:ingot_bronze"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (6 Silver · Tier 1 Tech Material)"
+				"Frontier Guild Market trade. (6 Silver · Tier 1 Foundry Alloy)"
 			]
 			tasks: [
 				{
@@ -40,22 +40,22 @@
 				{
 					id: "3C016C3F5044D9AD"
 					type: "item"
-					item: "thermal:bronze_ingot"
+					item: "mekanism:ingot_bronze"
 					count: 8
 				}
 			]
 		}
 		{
 			id: "12A5675DA7FE139F"
-			title: "Cross-Branch: Seared Bricks (x32)"
-			subtitle: "5 Silver · Tier 1 Tech Material"
+			title: "Cross-Branch: Black Fire Bricks (x32)"
+			subtitle: "5 Silver · Productive Metalworks Brick"
 			x: 1.6d
 			y: 0.0d
 			shape: "circle"
-			icon: "tconstruct:seared_bricks"
+			icon: "productivemetalworks:black_fire_bricks"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (5 Silver · Tier 1 Tech Material)"
+				"Frontier Guild Market trade. (5 Silver · Productive Metalworks Brick)"
 			]
 			tasks: [
 				{
@@ -77,7 +77,7 @@
 				{
 					id: "4A8BE8B65D14E974"
 					type: "item"
-					item: "tconstruct:seared_bricks"
+					item: "productivemetalworks:black_fire_bricks"
 					count: 32
 				}
 			]
@@ -302,15 +302,15 @@
 		}
 		{
 			id: "5C2DB0382A5EC962"
-			title: "Tech T2: Invar Ingots (x8)"
-			subtitle: "35 Silver · Thermal Alloy"
+			title: "Tech T2: Biosteel Ingots (x8)"
+			subtitle: "35 Silver · Oritech Alloy"
 			x: 0.0d
 			y: 1.8d
 			shape: "circle"
-			icon: "thermal:invar_ingot"
+			icon: "oritech:biosteel_ingot"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (35 Silver · Thermal Alloy)"
+				"Frontier Guild Market trade. (35 Silver · Oritech Alloy)"
 			]
 			tasks: [
 				{
@@ -332,7 +332,7 @@
 				{
 					id: "4367F080F3C04D76"
 					type: "item"
-					item: "thermal:invar_ingot"
+					item: "oritech:biosteel_ingot"
 					count: 8
 				}
 			]
@@ -340,14 +340,14 @@
 		{
 			id: "47F8DE21D2CB87BD"
 			title: "Tech T2: Electrum Ingots (x8)"
-			subtitle: "40 Silver · Thermal Alloy"
+			subtitle: "40 Silver · Oritech Alloy"
 			x: 1.6d
 			y: 1.8d
 			shape: "circle"
-			icon: "thermal:electrum_ingot"
+			icon: "oritech:electrum_ingot"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (40 Silver · Thermal Alloy)"
+				"Frontier Guild Market trade. (40 Silver · Oritech Alloy)"
 			]
 			tasks: [
 				{
@@ -369,22 +369,22 @@
 				{
 					id: "5E95740C0DD27947"
 					type: "item"
-					item: "thermal:electrum_ingot"
+					item: "oritech:electrum_ingot"
 					count: 8
 				}
 			]
 		}
 		{
 			id: "5F3612E1C9928B70"
-			title: "Tech T2: Signalum Ingots (x4)"
-			subtitle: "45 Silver · Advanced Thermal Alloy"
+			title: "Tech T2: Ferricore Ingots (x4)"
+			subtitle: "45 Silver · Just Dire Things Alloy"
 			x: 3.2d
 			y: 1.8d
 			shape: "circle"
-			icon: "thermal:signalum_ingot"
+			icon: "justdirethings:ferricore_ingot"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (45 Silver · Advanced Thermal Alloy)"
+				"Frontier Guild Market trade. (45 Silver · Just Dire Things Alloy)"
 			]
 			tasks: [
 				{
@@ -406,22 +406,22 @@
 				{
 					id: "31F1602F0D976FE7"
 					type: "item"
-					item: "thermal:signalum_ingot"
+					item: "justdirethings:ferricore_ingot"
 					count: 4
 				}
 			]
 		}
 		{
 			id: "7A7C43A3DBAA8741"
-			title: "Tech T2: Lumium Ingots (x4)"
-			subtitle: "50 Silver · Advanced Thermal Alloy"
+			title: "Tech T2: Blazegold Ingots (x4)"
+			subtitle: "50 Silver · Just Dire Things Alloy"
 			x: 4.8d
 			y: 1.8d
 			shape: "circle"
-			icon: "thermal:lumium_ingot"
+			icon: "justdirethings:blazegold_ingot"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (50 Silver · Advanced Thermal Alloy)"
+				"Frontier Guild Market trade. (50 Silver · Just Dire Things Alloy)"
 			]
 			tasks: [
 				{
@@ -443,22 +443,22 @@
 				{
 					id: "1AE25466D905A6B9"
 					type: "item"
-					item: "thermal:lumium_ingot"
+					item: "justdirethings:blazegold_ingot"
 					count: 4
 				}
 			]
 		}
 		{
 			id: "56293BCF08573516"
-			title: "Tech T2: Machine Frame"
-			subtitle: "1 Gold · Thermal Expansion Chassis"
+			title: "Tech T2: MI Bronze Machine Casing"
+			subtitle: "1 Gold · Modern Industrialization Frame"
 			x: 6.4d
 			y: 1.8d
 			shape: "circle"
-			icon: "thermal:machine_frame"
+			icon: "modern_industrialization:bronze_machine_casing"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (1 Gold · Thermal Expansion Chassis)"
+				"Frontier Guild Market trade. (1 Gold · Modern Industrialization Frame)"
 			]
 			tasks: [
 				{
@@ -479,7 +479,7 @@
 				{
 					id: "190BD8141B58394E"
 					type: "item"
-					item: "thermal:machine_frame"
+					item: "modern_industrialization:bronze_machine_casing"
 				}
 			]
 		}
@@ -559,15 +559,15 @@
 		}
 		{
 			id: "49D9D2728D443017"
-			title: "Magic T2: Manasteel Ingots (x8)"
-			subtitle: "35 Silver · Botania Alloy"
+			title: "Magic T2: Infused Iron (x8)"
+			subtitle: "35 Silver · Nature's Aura Metal"
 			x: 11.2d
 			y: 1.8d
 			shape: "circle"
-			icon: "botania:manasteel_ingot"
+			icon: "naturesaura:infused_iron"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (35 Silver · Botania Alloy)"
+				"Frontier Guild Market trade. (35 Silver · Nature's Aura Metal)"
 			]
 			tasks: [
 				{
@@ -589,22 +589,22 @@
 				{
 					id: "4F9A9D1298415BFA"
 					type: "item"
-					item: "botania:manasteel_ingot"
+					item: "naturesaura:infused_iron"
 					count: 8
 				}
 			]
 		}
 		{
 			id: "6A1CFAB138C2CE35"
-			title: "Magic T2: Mana Pearls (x4)"
-			subtitle: "45 Silver · Botania Pearl"
+			title: "Magic T2: Calling Spirits (x4)"
+			subtitle: "45 Silver · Nature's Aura Offering"
 			x: 12.8d
 			y: 1.8d
 			shape: "circle"
-			icon: "botania:mana_pearl"
+			icon: "naturesaura:calling_spirit"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (45 Silver · Botania Pearl)"
+				"Frontier Guild Market trade. (45 Silver · Nature's Aura Offering)"
 			]
 			tasks: [
 				{
@@ -626,22 +626,22 @@
 				{
 					id: "1FB4ECB14E9572F4"
 					type: "item"
-					item: "botania:mana_pearl"
+					item: "naturesaura:calling_spirit"
 					count: 4
 				}
 			]
 		}
 		{
 			id: "5D3D137947D909E3"
-			title: "Magic T2: Mana Diamonds (x4)"
-			subtitle: "60 Silver · Botania Gem"
+			title: "Magic T2: Tokens of Joy (x2)"
+			subtitle: "60 Silver · Nature's Aura Catalyst"
 			x: 14.4d
 			y: 1.8d
 			shape: "circle"
-			icon: "botania:mana_diamond"
+			icon: "naturesaura:token_joy"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (60 Silver · Botania Gem)"
+				"Frontier Guild Market trade. (60 Silver · Nature's Aura Catalyst)"
 			]
 			tasks: [
 				{
@@ -663,22 +663,22 @@
 				{
 					id: "44F350824D8D0D58"
 					type: "item"
-					item: "botania:mana_diamond"
-					count: 4
+					item: "naturesaura:token_joy"
+					count: 2
 				}
 			]
 		}
 		{
 			id: "501871C139811689"
-			title: "Magic T2: Terrasteel Ingots (x2)"
-			subtitle: "2 Gold · Master Botania Alloy"
+			title: "Magic T2: Sky Ingots (x4)"
+			subtitle: "2 Gold · Nature's Aura Sky Alloy"
 			x: 16.0d
 			y: 1.8d
 			shape: "circle"
-			icon: "botania:terrasteel_ingot"
+			icon: "naturesaura:sky_ingot"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (2 Gold · Master Botania Alloy)"
+				"Frontier Guild Market trade. (2 Gold · Nature's Aura Sky Alloy)"
 			]
 			tasks: [
 				{
@@ -700,8 +700,8 @@
 				{
 					id: "7979834A2E5550FD"
 					type: "item"
-					item: "botania:terrasteel_ingot"
-					count: 2
+					item: "naturesaura:sky_ingot"
+					count: 4
 				}
 			]
 		}
@@ -1033,15 +1033,15 @@
 		}
 		{
 			id: "6AD2057FCBA7E0E4"
-			title: "Tech T3: Enderium Ingots (x4)"
-			subtitle: "2 Gold · High-Tier Thermal Alloy"
+			title: "Tech T3: Oritech Processing Units (x2)"
+			subtitle: "2 Gold · Oritech Core Component"
 			x: 0.0d
 			y: 5.4d
 			shape: "circle"
-			icon: "thermal:enderium_ingot"
+			icon: "oritech:processing_unit"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (2 Gold · High-Tier Thermal Alloy)"
+				"Frontier Guild Market trade. (2 Gold · Oritech Core Component)"
 			]
 			tasks: [
 				{
@@ -1063,22 +1063,22 @@
 				{
 					id: "4DBEC9BF3EF41140"
 					type: "item"
-					item: "thermal:enderium_ingot"
-					count: 4
+					item: "oritech:processing_unit"
+					count: 2
 				}
 			]
 		}
 		{
 			id: "7834022D795B87CA"
-			title: "Tech T3: Cobalt Ingots (x8)"
-			subtitle: "1 Gold · Nether Tinkers' Metal"
+			title: "Tech T3: Crimson Iron Ingots (x8)"
+			subtitle: "1 Gold · Nether Silent Gear Metal"
 			x: 1.6d
 			y: 5.4d
 			shape: "circle"
-			icon: "tconstruct:cobalt_ingot"
+			icon: "silentgear:crimson_iron_ingot"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (1 Gold · Nether Tinkers' Metal)"
+				"Frontier Guild Market trade. (1 Gold · Nether Silent Gear Metal)"
 			]
 			tasks: [
 				{
@@ -1099,7 +1099,7 @@
 				{
 					id: "6FBE1C5CFDB79728"
 					type: "item"
-					item: "tconstruct:cobalt_ingot"
+					item: "silentgear:crimson_iron_ingot"
 					count: 8
 				}
 			]
@@ -1326,15 +1326,15 @@
 		}
 		{
 			id: "3CD04CF163B3AD90"
-			title: "Terramity T3: Hellspec Alloy (x2)"
-			subtitle: "2 Gold · Nether Terramity Alloy"
+			title: "Tech T3: Celestigem (x4)"
+			subtitle: "2 Gold · Just Dire Things Gem"
 			x: 12.8d
 			y: 5.4d
 			shape: "circle"
-			icon: "terramity:hellspec_alloy"
+			icon: "justdirethings:celestigem"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (2 Gold · Nether Terramity Alloy)"
+				"Frontier Guild Market trade. (2 Gold · Just Dire Things Gem)"
 			]
 			tasks: [
 				{
@@ -1356,22 +1356,22 @@
 				{
 					id: "0B47E984405C78AF"
 					type: "item"
-					item: "terramity:hellspec_alloy"
-					count: 2
+					item: "justdirethings:celestigem"
+					count: 4
 				}
 			]
 		}
 		{
 			id: "221F82F81DA2F016"
-			title: "Skarrier T3: Deep Alloy Ingots (x4)"
-			subtitle: "2 Gold · Skarrier Deep Metal"
+			title: "Starlight T3: Golem Steel Ingots (x4)"
+			subtitle: "2 Gold · Eternal Starlight Metal"
 			x: 14.4d
 			y: 5.4d
 			shape: "circle"
-			icon: "skarrier_mobs:deep_alloy_ingot"
+			icon: "eternal_starlight:golem_steel_ingot"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (2 Gold · Skarrier Deep Metal)"
+				"Frontier Guild Market trade. (2 Gold · Eternal Starlight Metal)"
 			]
 			tasks: [
 				{
@@ -1393,7 +1393,7 @@
 				{
 					id: "61098E15E2DB529E"
 					type: "item"
-					item: "skarrier_mobs:deep_alloy_ingot"
+					item: "eternal_starlight:golem_steel_ingot"
 					count: 4
 				}
 			]
@@ -1547,15 +1547,15 @@
 		}
 		{
 			id: "5842FD46E8BE17CA"
-			title: "Magic T3: Elementium Ingots (x4)"
-			subtitle: "2 Gold · Botania Elven Metal"
+			title: "Magic T3: Dark Power Gems (x4)"
+			subtitle: "2 Gold · EvilCraft Sanguine Gem"
 			x: 6.4d
 			y: 7.2d
 			shape: "circle"
-			icon: "botania:elementium_ingot"
+			icon: "evilcraft:dark_power_gem"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (2 Gold · Botania Elven Metal)"
+				"Frontier Guild Market trade. (2 Gold · EvilCraft Sanguine Gem)"
 			]
 			tasks: [
 				{
@@ -1577,7 +1577,7 @@
 				{
 					id: "70385C3D9B4751BE"
 					type: "item"
-					item: "botania:elementium_ingot"
+					item: "evilcraft:dark_power_gem"
 					count: 4
 				}
 			]
@@ -1842,15 +1842,15 @@
 		}
 		{
 			id: "7F031165C2C7982A"
-			title: "Magic T4: Gaia Spirits (x4)"
-			subtitle: "12 Gold · Botania Gaia Essence"
+			title: "Magic T4: Depth Ingots (x4)"
+			subtitle: "12 Gold · Nature's Aura Endgame Metal"
 			x: 8.0d
 			y: 9.0d
 			shape: "circle"
-			icon: "botania:life_essence"
+			icon: "naturesaura:depth_ingot"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (12 Gold · Botania Gaia Essence)"
+				"Frontier Guild Market trade. (12 Gold · Nature's Aura Endgame Metal)"
 			]
 			tasks: [
 				{
@@ -1872,22 +1872,22 @@
 				{
 					id: "0A066E722597DA12"
 					type: "item"
-					item: "botania:life_essence"
+					item: "naturesaura:depth_ingot"
 					count: 4
 				}
 			]
 		}
 		{
 			id: "7BF8A76FC82B072A"
-			title: "Magic T4: Gaia Spirit Ingot (x1)"
-			subtitle: "16 Gold · Botania Guardian Catalyst"
+			title: "Magic T4: Bowl of Promises Tier 3"
+			subtitle: "16 Gold · EvilCraft Endgame Catalyst"
 			x: 9.6d
 			y: 9.0d
 			shape: "circle"
-			icon: "botania:gaia_ingot"
+			icon: "evilcraft:bowl_of_promises_tier3"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (16 Gold · Botania Guardian Catalyst)"
+				"Frontier Guild Market trade. (16 Gold · EvilCraft Endgame Catalyst)"
 			]
 			tasks: [
 				{
@@ -1909,7 +1909,7 @@
 				{
 					id: "1E451A644E34C899"
 					type: "item"
-					item: "botania:gaia_ingot"
+					item: "evilcraft:bowl_of_promises_tier3"
 				}
 			]
 		}
@@ -2025,15 +2025,15 @@
 		}
 		{
 			id: "391985149637822D"
-			title: "Terramity T4: Void Alloy (x2)"
-			subtitle: "16 Gold · Void Metallurgy"
+			title: "Tech T4: Prometheum Ingots (x2)"
+			subtitle: "16 Gold · Oritech Atomic Alloy"
 			x: 0.0d
 			y: 10.8d
 			shape: "circle"
-			icon: "terramity:void_alloy"
+			icon: "oritech:prometheum_ingot"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (16 Gold · Void Metallurgy)"
+				"Frontier Guild Market trade. (16 Gold · Oritech Atomic Alloy)"
 			]
 			tasks: [
 				{
@@ -2055,22 +2055,22 @@
 				{
 					id: "2E6BA3BB8CE19DB6"
 					type: "item"
-					item: "terramity:void_alloy"
+					item: "oritech:prometheum_ingot"
 					count: 2
 				}
 			]
 		}
 		{
 			id: "73C9E7518E815CD8"
-			title: "Terramity T4: Exodium Superalloy (x1)"
-			subtitle: "16 Gold · Endgame Terramity Alloy"
+			title: "Tech T4: Eclipse Alloy Ingots (x2)"
+			subtitle: "16 Gold · Just Dire Things Endgame Alloy"
 			x: 1.6d
 			y: 10.8d
 			shape: "circle"
-			icon: "terramity:exodium_superalloy"
+			icon: "justdirethings:eclipsealloy_ingot"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (16 Gold · Endgame Terramity Alloy)"
+				"Frontier Guild Market trade. (16 Gold · Just Dire Things Endgame Alloy)"
 			]
 			tasks: [
 				{
@@ -2092,21 +2092,22 @@
 				{
 					id: "0F26E8AC8673E820"
 					type: "item"
-					item: "terramity:exodium_superalloy"
+					item: "justdirethings:eclipsealloy_ingot"
+					count: 2
 				}
 			]
 		}
 		{
 			id: "21A2BE6D56AB698C"
-			title: "Skarrier T4: Ascendant Ingots (x2)"
-			subtitle: "30 Gold · Skarrier Endgame Metal"
+			title: "Tech T4: MI Digital Circuits (x2)"
+			subtitle: "30 Gold · Modern Industrialization HV Tech"
 			x: 3.2d
 			y: 10.8d
 			shape: "circle"
-			icon: "skarrier_mobs:ascendant_ingot"
+			icon: "modern_industrialization:digital_circuit"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (30 Gold · Skarrier Endgame Metal)"
+				"Frontier Guild Market trade. (30 Gold · Modern Industrialization HV Tech)"
 			]
 			tasks: [
 				{
@@ -2128,7 +2129,7 @@
 				{
 					id: "719FD2C4FBF7A97A"
 					type: "item"
-					item: "skarrier_mobs:ascendant_ingot"
+					item: "modern_industrialization:digital_circuit"
 					count: 2
 				}
 			]
@@ -2351,15 +2352,15 @@
 		}
 		{
 			id: "695EBC028F117F41"
-			title: "Endgame Terramity: Black Matter (x2)"
-			subtitle: "1 Platinum · Apex Void Material"
+			title: "Endgame Tech: MI Quantum Circuit (x1)"
+			subtitle: "1 Platinum · Apex Convergence Circuit"
 			x: 14.4d
 			y: 10.8d
 			shape: "circle"
-			icon: "terramity:black_matter"
+			icon: "modern_industrialization:quantum_circuit"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (1 Platinum · Apex Void Material)"
+				"Frontier Guild Market trade. (1 Platinum · Apex Convergence Circuit)"
 			]
 			tasks: [
 				{
@@ -2380,22 +2381,21 @@
 				{
 					id: "7F0CE59017EC48B1"
 					type: "item"
-					item: "terramity:black_matter"
-					count: 2
+					item: "modern_industrialization:quantum_circuit"
 				}
 			]
 		}
 		{
 			id: "62347A53A8CFAF50"
-			title: "Endgame Terramity: Antiprism (x1)"
-			subtitle: "1 Platinum · Apex Prism Relic"
+			title: "Endgame Starlight: Aethersent Ingots (x4)"
+			subtitle: "1 Platinum · Apex Starlight Metal"
 			x: 16.0d
 			y: 10.8d
 			shape: "circle"
-			icon: "terramity:antiprism"
+			icon: "eternal_starlight:aethersent_ingot"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (1 Platinum · Apex Prism Relic)"
+				"Frontier Guild Market trade. (1 Platinum · Apex Starlight Metal)"
 			]
 			tasks: [
 				{
@@ -2416,7 +2416,8 @@
 				{
 					id: "1327274F89D6399F"
 					type: "item"
-					item: "terramity:antiprism"
+					item: "eternal_starlight:aethersent_ingot"
+					count: 4
 				}
 			]
 		}

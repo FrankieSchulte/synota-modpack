@@ -9,7 +9,7 @@
 	default_hide_dependency_lines: true
 	quests: [
 		{
-			id: "33B187C7DE9AF5AD"
+			id: "5CA9E526200644CB"
 			title: "Tier 0: Primitive Homestead Armors"
 			subtitle: "Tier 0 Overview · Hover any icon to check JEI"
 			x: -2.0d
@@ -19,13 +19,13 @@
 			optional: true
 			icon: "minecraft:leather_chestplate"
 			description: [
-				"Unlocked immediately on spawn.",
-				"",
+				"Unlocked immediately on spawn."
+				""
 				"Hover any armor icon across these six rows to look up its recipe and set pieces in JEI."
 			]
 			tasks: [
 				{
-					id: "3DCD01FBB54840C7"
+					id: "6F879682963C8F87"
 					type: "checkmark"
 					title: "Browse Tier 0 catalog"
 				}
@@ -33,7 +33,7 @@
 			rewards: []
 		}
 		{
-			id: "0637171AE2F69AF1"
+			id: "62C1B2562E561B1A"
 			title: "Vanilla: Leather \\& Turtle Armor"
 			subtitle: "Tier 0 · Starter Defense \\& Water Breathing"
 			x: 0.0d
@@ -42,13 +42,13 @@
 			optional: true
 			icon: "minecraft:leather_chestplate"
 			description: [
-				"Pieces: Leather Helmet, Tunic, Pants, Boots, plus Turtle Shell Helmet.",
-				"",
+				"Pieces: Leather Helmet, Tunic, Pants, Boots, plus Turtle Shell Helmet."
+				""
 				"Simple early protection before Iron veins unseal in Tier 1."
 			]
 			tasks: [
 				{
-					id: "7C27F36C0907DE3D"
+					id: "538D47EEECF56180"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -56,22 +56,22 @@
 			rewards: []
 		}
 		{
-			id: "56A3DF01C40B40E0"
-			title: "Tinkers': Traveler's Gear"
-			subtitle: "Tier 0 · Modular Utility Set"
+			id: "23B784E5CCAE0A96"
+			title: "Caverns \\& Chasms: Copper Armor"
+			subtitle: "Tier 0 · Starter Metal Set"
 			x: 1.6d
 			y: 0.0d
 			shape: "rsquare"
 			optional: true
-			icon: "tconstruct:travelers_chestplate"
+			icon: "caverns_and_chasms:copper_chestplate"
 			description: [
-				"Pieces: Traveler's Goggles, Vest, Pants, and Boots.",
-				"",
-				"Low base armor with generous upgrade slots for mobility and utility modifiers."
+				"Pieces: Copper Helmet, Chestplate, Leggings, and Boots."
+				""
+				"Craftable right from Tier 0 surface copper before Iron veins unseal."
 			]
 			tasks: [
 				{
-					id: "148016E04B626CF2"
+					id: "6DFFE3C10F2FE756"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -79,7 +79,7 @@
 			rewards: []
 		}
 		{
-			id: "1EF535FD8D59D674"
+			id: "7FD607FF86C08073"
 			title: "Epic Fight: Stray Set"
 			subtitle: "Tier 0 · Rare Mob Drop Utility Set"
 			x: 3.2d
@@ -88,13 +88,13 @@
 			optional: true
 			icon: "epicfight:stray_robe"
 			description: [
-				"Pieces: Stray Hat, Stray Robe, and Stray Pants.",
-				"",
+				"Pieces: Stray Hat, Stray Robe, and Stray Pants."
+				""
 				"Lightweight cold-biome drop with distinctive layered cloak styling."
 			]
 			tasks: [
 				{
-					id: "1CCEEA996F4B2E77"
+					id: "02901DEA2D77C162"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -102,7 +102,7 @@
 			rewards: []
 		}
 		{
-			id: "71ECDF957229B32F"
+			id: "22F32E3CD5A20184"
 			title: "Hexerei: Mushroom Witch Hat"
 			subtitle: "Tier 0 · Early Utility Hat"
 			x: 4.8d
@@ -111,13 +111,13 @@
 			optional: true
 			icon: "hexerei:mushroom_witch_hat"
 			description: [
-				"Piece: Mushroom Witch Hat.",
-				"",
+				"Piece: Mushroom Witch Hat."
+				""
 				"Allowed right from Tier 0 as an early wilderness headwear option."
 			]
 			tasks: [
 				{
-					id: "34F516421361FBF0"
+					id: "7146E0B530B1820B"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -125,46 +125,23 @@
 			rewards: []
 		}
 		{
-			id: "41D54A51D6ED1A38"
-			title: "Terramity: Gnome Hats \\& Stone Mask"
-			subtitle: "Tier 0 · Early Explorer Headwear"
-			x: 6.4d
-			y: 0.0d
-			shape: "rsquare"
-			optional: true
-			icon: "terramity:blue_gnome_hat_helmet"
-			description: [
-				"Pieces: Blue Gnome Hat, Red Gnome Hat, and Ancient Stone Mask.",
-				"",
-				"Light starter headwear found while exploring early Overworld structures."
-			]
-			tasks: [
-				{
-					id: "11DA1534BD86361B"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "2FAD25BFBD6C8C1E"
+			id: "727C9AD8BDBB88E2"
 			title: "Tier 1: The Frontier \\& Forges Armors"
-			subtitle: "Tier 1 Overview · Hover any icon to check JEI"
+			subtitle: "Unlocked after Tier 0 Capstone · Guild Initiation Seal"
 			x: -2.0d
-			y: 2.5d
+			y: 2.4d
 			shape: "diamond"
 			size: 1.45d
 			optional: true
 			icon: "minecraft:iron_chestplate"
 			description: [
-				"Unlocks after crafting your Guild Initiation Seal (Tier 1).",
-				"",
-				"Covers Iron, Gold, Bronze, Lapis, Tinkers' Plate, early Mage Robes, Hexerei Witchcraft, and Frontier Boss drops."
+				"Unlocks alongside Iron, Tin, Silver, Lead, Productive Metalworks, and Apprentice Magic."
+				""
+				"Craftable frontier plates, mage robes, and early boss headgear."
 			]
 			tasks: [
 				{
-					id: "59DA304DF841685C"
+					id: "3C2280F4A3396CF5"
 					type: "checkmark"
 					title: "Browse Tier 1 catalog"
 				}
@@ -172,45 +149,22 @@
 			rewards: []
 		}
 		{
-			id: "79A3BC21F47DD50E"
-			title: "Vanilla: Chainmail Armor"
-			subtitle: "Tier 1 · Full 4-Piece Set"
+			id: "7D15F6DAD82E969D"
+			title: "Vanilla: Iron, Chain \\& Gold Armor"
+			subtitle: "Tier 1 · Core Frontier Metals"
 			x: 0.0d
-			y: 2.5d
-			shape: "rsquare"
-			optional: true
-			icon: "minecraft:chainmail_chestplate"
-			description: [
-				"Pieces: Chainmail Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Lightweight Tier 1 melee armor acquired from dungeon chests, mobs, or armorer trades."
-			]
-			tasks: [
-				{
-					id: "464A660F19064915"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "4EFB4CE5C80E633F"
-			title: "Vanilla: Iron Armor"
-			subtitle: "Tier 1 · Full 4-Piece Set"
-			x: 1.6d
-			y: 2.5d
+			y: 2.4d
 			shape: "rsquare"
 			optional: true
 			icon: "minecraft:iron_chestplate"
 			description: [
-				"Pieces: Iron Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Reliable Tier 1 baseline protection once Overworld Iron veins unseal."
+				"Pieces: Iron, Chainmail, and Golden full armor sets."
+				""
+				"Reliable Tier 1 physical defense for caves and early Frontier Guardians."
 			]
 			tasks: [
 				{
-					id: "532C6EC8BF674D0F"
+					id: "00C17B445E006658"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -218,45 +172,22 @@
 			rewards: []
 		}
 		{
-			id: "1E88E7415F778F2C"
-			title: "Vanilla: Golden Armor"
-			subtitle: "Tier 1 · Full 4-Piece Set"
-			x: 3.2d
-			y: 2.5d
-			shape: "rsquare"
-			optional: true
-			icon: "minecraft:golden_chestplate"
-			description: [
-				"Pieces: Golden Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"High enchantability and Piglin-safe wear for later Nether visits."
-			]
-			tasks: [
-				{
-					id: "6063B1FFCB5DAF1A"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "6ABF2D15E72C336A"
-			title: "Mekanism Tools: Bronze Armor"
-			subtitle: "Tier 1 · Full 4-Piece Set"
-			x: 4.8d
-			y: 2.5d
+			id: "402F82756FC85CAD"
+			title: "Mekanism Tools: Bronze \\& Lapis Armor"
+			subtitle: "Tier 1 · Foundry Alloys"
+			x: 1.6d
+			y: 2.4d
 			shape: "rsquare"
 			optional: true
 			icon: "mekanismtools:bronze_chestplate"
 			description: [
-				"Pieces: Bronze Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Alloyed from Copper and Tin — tougher durability and armor than standard Iron."
+				"Pieces: Bronze and Lapis Lazuli Helmets, Chestplates, Leggings, and Boots."
+				""
+				"Bronze alloys forged in your Productive Metalworks Foundry offer durable Tier 1 plate."
 			]
 			tasks: [
 				{
-					id: "619995D166558327"
+					id: "3ACA205BD58330EE"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -264,22 +195,22 @@
 			rewards: []
 		}
 		{
-			id: "2224C3B0EAC9285F"
-			title: "Mekanism Tools: Lapis Lazuli Armor"
-			subtitle: "Tier 1 · Full 4-Piece Set"
-			x: 6.4d
-			y: 2.5d
+			id: "6A55FC420547D826"
+			title: "Caverns \\& Chasms: Silver Armor"
+			subtitle: "Tier 1 · Anti-Undead Metal Set"
+			x: 3.2d
+			y: 2.4d
 			shape: "rsquare"
 			optional: true
-			icon: "mekanismtools:lapis_lazuli_chestplate"
+			icon: "caverns_and_chasms:silver_chestplate"
 			description: [
-				"Pieces: Lapis Lazuli Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"High enchantability Tier 1 set crafted from Lapis Lazuli."
+				"Pieces: Silver Helmet, Chestplate, Leggings, and Boots."
+				""
+				"Forged from Tier 1 Silver veins; nimble early protection for deep caverns."
 			]
 			tasks: [
 				{
-					id: "72F52E13B2D6C252"
+					id: "26EE421008AC27EA"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -287,22 +218,22 @@
 			rewards: []
 		}
 		{
-			id: "22034B7E4746984F"
-			title: "Tinkers': Plate Armor"
-			subtitle: "Tier 1 · Modular 4-Piece Set"
-			x: 8.0d
-			y: 2.5d
+			id: "2B17457DE6E20F2A"
+			title: "Just Dire Things: Ferricore Armor"
+			subtitle: "Tier 1 · Upgradable Tech Armor"
+			x: 4.8d
+			y: 2.4d
 			shape: "rsquare"
 			optional: true
-			icon: "tconstruct:plate_chestplate"
+			icon: "justdirethings:ferricore_chestplate"
 			description: [
-				"Pieces: Plate Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Cast metal plating in your Smeltery and customize with defense, resistance, and mobility modifiers."
+				"Pieces: Ferricore Helmet, Chestplate, Leggings, and Boots."
+				""
+				"Transmuted with Primogel Goo; accepts modular Just Dire Things upgrades as you advance."
 			]
 			tasks: [
 				{
-					id: "0274299DA58A327B"
+					id: "4C0D106D5A61A095"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -310,22 +241,22 @@
 			rewards: []
 		}
 		{
-			id: "6A16634D392D99D6"
+			id: "5FC14FE2B6F25B4C"
 			title: "Ars Nouveau: Sorcerer Robes"
-			subtitle: "Tier 1 · Mage Set \\& Wixie Hat"
-			x: 9.6d
-			y: 2.5d
+			subtitle: "Tier 1 · Apprentice Mana Set"
+			x: 6.4d
+			y: 2.4d
 			shape: "rsquare"
 			optional: true
 			icon: "ars_nouveau:sorcerer_robes"
 			description: [
-				"Pieces: Sorcerer Hood, Robes, Leggings, Boots, plus Wixie Hat.",
-				"",
-				"Boosts Max Mana and Mana Regeneration, and accepts custom spell threads at an Alteration Table."
+				"Pieces: Sorcerer Hood, Robes, Leggings, Boots, plus Wixie Hat."
+				""
+				"Boosts Max Mana and Mana Regeneration for early Ars Nouveau casters."
 			]
 			tasks: [
 				{
-					id: "50DFEF6B0864ADC9"
+					id: "5CA35A5F4B7966E7"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -333,22 +264,22 @@
 			rewards: []
 		}
 		{
-			id: "07B3AC3C89F9256C"
+			id: "12633026119D9B16"
 			title: "Iron's Spells: Wandering Magician"
 			subtitle: "Tier 1 · Starter Spellcaster Set"
-			x: 11.2d
-			y: 2.5d
+			x: 8.0d
+			y: 2.4d
 			shape: "rsquare"
 			optional: true
 			icon: "irons_spellbooks:wandering_magician_chestplate"
 			description: [
-				"Pieces: Wandering Magician Hat, Robes, Leggings, and Boots.",
-				"",
-				"Accessible early Iron's Spells set for Mana capacity and spell casting."
+				"Pieces: Wandering Magician Hat, Robes, Leggings, and Boots."
+				""
+				"Entry-level spell power and mana capacity for Iron's Spells initiates."
 			]
 			tasks: [
 				{
-					id: "039041932316F859"
+					id: "490CDB02B509F8ED"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -356,22 +287,22 @@
 			rewards: []
 		}
 		{
-			id: "251C37C432AB4FF5"
+			id: "1AF3F556C6258B77"
 			title: "Iron's Spells: Wizard \\& Pumpkin Sets"
-			subtitle: "Tier 1 · Mage Sets \\& Early Pieces"
-			x: 12.8d
-			y: 2.5d
+			subtitle: "Tier 1 · Early Mage Armor"
+			x: 9.6d
+			y: 2.4d
 			shape: "rsquare"
 			optional: true
 			icon: "irons_spellbooks:wizard_chestplate"
 			description: [
-				"Includes: Wizard set, Pumpkin set, Tarnished Helmet, Gold Crown, and Speed Boots.",
-				"",
-				"Early magic and utility pieces crafted with Arcane Cloth or discovered in structures."
+				"Pieces: Wizard Hat/Helmet, Robes, Leggings, Boots, plus Pumpkin Armor."
+				""
+				"Well-rounded caster armor bridging Tier 1 scrolls into Tier 2 school sets."
 			]
 			tasks: [
 				{
-					id: "63EE56C2930387C3"
+					id: "6C4B1A4F058501BE"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -379,22 +310,22 @@
 			rewards: []
 		}
 		{
-			id: "6CEB00024D0CE15D"
-			title: "Hexerei: Witch Armor"
-			subtitle: "Tier 1 · 3-Piece Witchcraft Set"
-			x: 14.4d
-			y: 2.5d
+			id: "6ED8E546B71D7ADC"
+			title: "Hexerei: Witch, Druid \\& Orc Sets"
+			subtitle: "Tier 1 · Coven \\& Wild Attire"
+			x: 11.2d
+			y: 2.4d
 			shape: "rsquare"
 			optional: true
 			icon: "hexerei:witch_chestplate"
 			description: [
-				"Pieces: Witch Hat, Witch Robes, and Witch Boots.",
-				"",
-				"Signature Hexerei caster attire crafted via the Mixing Cauldron."
+				"Pieces: Witch Hat, Robes, Boots; plus Druid and Orc Armor sets."
+				""
+				"Brewed in the Mixing Cauldron for witchy utility and early frontier defense."
 			]
 			tasks: [
 				{
-					id: "35C6A57469C33440"
+					id: "7A39656FBBEA7BCF"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -402,45 +333,22 @@
 			rewards: []
 		}
 		{
-			id: "3CE27F498BF456B6"
-			title: "WoM: Golden Set"
-			subtitle: "Tier 1 · 4-Piece Agile Set"
-			x: 16.0d
-			y: 2.5d
-			shape: "rsquare"
-			optional: true
-			icon: "wom:golden_kit"
-			description: [
-				"Pieces: Golden Monocle, Golden Suspenders (Kit), Golden Pocket Watch (Chrono), and Golden Moccasins.",
-				"",
-				"Weapons of Miracles lightweight golden armor set built for Epic Fight mobility."
-			]
-			tasks: [
-				{
-					id: "68EDC2DD8FEAB3E0"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "13593E39ABAED3AC"
-			title: "Mowzie's Mobs: Boss Drops"
-			subtitle: "Tier 1 · Frontier Guardian Relics"
-			x: 17.6d
-			y: 2.5d
+			id: "2DA82C77A14317DA"
+			title: "Mowzie's Mobs: Wrought \\& Geomancer"
+			subtitle: "Tier 1 · Frontier Boss Gear"
+			x: 0.0d
+			y: 4.0d
 			shape: "rsquare"
 			optional: true
 			icon: "mowziesmobs:wrought_helmet"
 			description: [
-				"Pieces: Wrought Helmet (unbreakable) and Geomancer Robe.",
-				"",
-				"Claimed by defeating Tier 1 Frontier Guardians and elite Mowzie's Mobs encounters."
+				"Pieces: Wrought Helmet (Ferrous Wroughtnaut) and Geomancer Robe."
+				""
+				"Unbreakable boss trophy headwear and mountain monastery caster garb."
 			]
 			tasks: [
 				{
-					id: "556E70C441C4F081"
+					id: "0744C208702A68CD"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -448,23 +356,69 @@
 			rewards: []
 		}
 		{
-			id: "37F78A44327F4BD5"
-			title: "Tier 2: Sky \\& Steel Armors"
-			subtitle: "Tier 2 Overview · Hover any icon to check JEI"
-			x: -2.0d
-			y: 5.0d
-			shape: "diamond"
-			size: 1.45d
+			id: "38ADDE0425692523"
+			title: "Born in Chaos: Spiny Shell \\& Hats"
+			subtitle: "Tier 1 · Nocturnal Hunter Drops"
+			x: 1.6d
+			y: 4.0d
+			shape: "rsquare"
 			optional: true
-			icon: "minecraft:diamond_chestplate"
+			icon: "born_in_chaos_v1:spiny_shell_armor_chestplate"
 			description: [
-				"Unlocks after defeating a Tier 1 Frontier Guardian (Tier 2).",
-				"",
-				"Covers Diamond, Steel, Aether, Deep Aether, Botania Manasteel, Ars Elemental, Iron's Spells School Robes, Terramity Tier 2, and Skarrier Resisteel."
+				"Pieces: Spiny Shell Helmet \\& Chestplate, plus rare Born in Chaos headgear."
+				""
+				"Looted from overworld nocturnal mobs during Tier 1 expeditions."
 			]
 			tasks: [
 				{
-					id: "20DAE77D4A068E43"
+					id: "6083373DE056CD4A"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "3B5D1C7B1775AA90"
+			title: "Weapons of Miracles: Golden Set"
+			subtitle: "Tier 1 · Martial Arts Accents"
+			x: 3.2d
+			y: 4.0d
+			shape: "rsquare"
+			optional: true
+			icon: "wom:golden_kit"
+			description: [
+				"Pieces: Golden Chrono, Kit, Mokassin, and Monocle."
+				""
+				"Lightweight Epic Fight martial attire with generous stamina weight."
+			]
+			tasks: [
+				{
+					id: "3BD9B31671E5B062"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "73DE29996E85BE17"
+			title: "Tier 2: Sky \\& Steel Armors"
+			subtitle: "Unlocked after Tier 1 Frontier Guardian · Sky \\& Tech II"
+			x: -2.0d
+			y: 6.4d
+			shape: "diamond"
+			size: 1.45d
+			optional: true
+			icon: "aether:gravitite_chestplate"
+			description: [
+				"Unlocks alongside The Aether, Diamond veins, Oritech, Just Dire Things, and Nature's Aura."
+				""
+				"High-mobility sky plate, elemental mage robes, and Aether dungeon treasures."
+			]
+			tasks: [
+				{
+					id: "47919919F48ACDA6"
 					type: "checkmark"
 					title: "Browse Tier 2 catalog"
 				}
@@ -472,22 +426,22 @@
 			rewards: []
 		}
 		{
-			id: "52444621758CE6A5"
+			id: "57692DB4DCE5D362"
 			title: "Vanilla: Diamond Armor"
-			subtitle: "Tier 2 · Full 4-Piece Set"
+			subtitle: "Tier 2 · Classic Heavy Defense"
 			x: 0.0d
-			y: 5.0d
+			y: 6.4d
 			shape: "rsquare"
 			optional: true
 			icon: "minecraft:diamond_chestplate"
 			description: [
-				"Pieces: Diamond Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Core Tier 2 protection once Diamond veins unseal underground."
+				"Pieces: Diamond Helmet, Chestplate, Leggings, and Boots."
+				""
+				"Baseline Tier 2 durability ready for Aether dungeons and Overworld bounties."
 			]
 			tasks: [
 				{
-					id: "5F47E1066750903A"
+					id: "2CB505ECD2092964"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -495,22 +449,22 @@
 			rewards: []
 		}
 		{
-			id: "47A65E17A755BC33"
+			id: "4B972DCB5FD9C5F7"
 			title: "Mekanism Tools: Steel Armor"
-			subtitle: "Tier 2 · Full 4-Piece Set"
+			subtitle: "Tier 2 · Industrial Plate"
 			x: 1.6d
-			y: 5.0d
+			y: 6.4d
 			shape: "rsquare"
 			optional: true
 			icon: "mekanismtools:steel_chestplate"
 			description: [
-				"Pieces: Steel Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"High-durability armor forged from Tinkers' or Thermal Steel Ingots."
+				"Pieces: Steel Helmet, Chestplate, Leggings, and Boots."
+				""
+				"Tough steel plating forged in Oritech Foundries or Modern Industrialization ovens."
 			]
 			tasks: [
 				{
-					id: "442035D4290D91DC"
+					id: "707F2F8805809F23"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -518,22 +472,22 @@
 			rewards: []
 		}
 		{
-			id: "29F9BBD144D550C5"
-			title: "Aether: Zanite Armor"
-			subtitle: "Tier 2 · Full 4-Piece Set"
+			id: "7BD9DAEDABAACC83"
+			title: "Just Dire Things: Blazegold Armor"
+			subtitle: "Tier 2 · Fiery Modular Set"
 			x: 3.2d
-			y: 5.0d
+			y: 6.4d
 			shape: "rsquare"
 			optional: true
-			icon: "aether:zanite_chestplate"
+			icon: "justdirethings:blazegold_chestplate"
 			description: [
-				"Pieces: Zanite Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Gains stronger protection as its durability decreases while exploring The Aether."
+				"Pieces: Blazegold Helmet, Chestplate, Leggings, and Boots."
+				""
+				"Transmuted via Blazebloom Goo; supports expanded Tier 2 armor upgrade modules."
 			]
 			tasks: [
 				{
-					id: "0E23FD5D0E147AD2"
+					id: "69DD5B7342BA9FDA"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -541,22 +495,45 @@
 			rewards: []
 		}
 		{
-			id: "138C0C6E554BE7C5"
-			title: "Aether: Gravitite Armor"
-			subtitle: "Tier 2 · Full 4-Piece Set"
+			id: "7DFF8A4E87AEF601"
+			title: "Nature's Aura: Infused Iron \\& Sky Armor"
+			subtitle: "Tier 2 · Living Aura Plate"
 			x: 4.8d
-			y: 5.0d
+			y: 6.4d
+			shape: "rsquare"
+			optional: true
+			icon: "naturesaura:sky_chest"
+			description: [
+				"Pieces: Botanist's (Infused Iron) and Skyseeker's (Sky Ingot) full armor sets."
+				""
+				"Natural Altar and Offering Table armor offering speed and passive aura perks."
+			]
+			tasks: [
+				{
+					id: "0759A0A6A32C56A7"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "0EBAD37189A8183F"
+			title: "Aether: Zanite \\& Gravitite Armor"
+			subtitle: "Tier 2 · Core Aether Metals"
+			x: 6.4d
+			y: 6.4d
 			shape: "rsquare"
 			optional: true
 			icon: "aether:gravitite_chestplate"
 			description: [
-				"Pieces: Gravitite Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Full set grants boosted jump height across floating Aether islands."
+				"Pieces: Zanite and Gravitite full sets plus matching Gloves."
+				""
+				"Zanite grows sturdier as durability drops; full Gravitite grants super-jumps."
 			]
 			tasks: [
 				{
-					id: "3C6F868C44330B0E"
+					id: "1EADA1800788D35D"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -564,22 +541,22 @@
 			rewards: []
 		}
 		{
-			id: "18BBF32F814F2B47"
-			title: "Aether: Valkyrie Armor"
-			subtitle: "Tier 2 · Silver Dungeon Set"
-			x: 6.4d
-			y: 5.0d
+			id: "5FD3F946CFA2BD5C"
+			title: "Aether: Valkyrie, Neptune \\& Phoenix"
+			subtitle: "Tier 2 · Reforgeable Dungeon Sets"
+			x: 8.0d
+			y: 6.4d
 			shape: "rsquare"
 			optional: true
 			icon: "aether:valkyrie_chestplate"
 			description: [
-				"Pieces: Valkyrie Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Looted from Silver Dungeons — full set grants brief sustained flight."
+				"Pieces: Valkyrie (flight), Neptune (aquatic), Phoenix (fire immunity), and Obsidian sets."
+				""
+				"Found in Aether dungeons or reforged cleanly via Aether: Treasure Reforging."
 			]
 			tasks: [
 				{
-					id: "1410417601AC9B5F"
+					id: "160FEF8795D2824F"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -587,114 +564,22 @@
 			rewards: []
 		}
 		{
-			id: "05E435452BAD27AD"
-			title: "Aether: Neptune Armor"
-			subtitle: "Tier 2 · Dungeon Water Set"
-			x: 8.0d
-			y: 5.0d
-			shape: "rsquare"
-			optional: true
-			icon: "aether:neptune_chestplate"
-			description: [
-				"Pieces: Neptune Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Allows swift underwater movement without drag."
-			]
-			tasks: [
-				{
-					id: "2D35270A02FC3992"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "515F472CF50C57BB"
-			title: "Aether: Phoenix Armor"
-			subtitle: "Tier 2 · Gold Dungeon Fire Set"
+			id: "4FE7EE1633487A05"
+			title: "Deep Aether: Skyjade, Stratus \\& Stormforged"
+			subtitle: "Tier 2 · Brass Dungeon Gear"
 			x: 9.6d
-			y: 5.0d
-			shape: "rsquare"
-			optional: true
-			icon: "aether:phoenix_chestplate"
-			description: [
-				"Pieces: Phoenix Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Provides strong fire resistance — turns to Obsidian Armor if quenched in water."
-			]
-			tasks: [
-				{
-					id: "5C7920967E9315B2"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "5FCD9217C7874D32"
-			title: "Aether: Obsidian \\& Sentry Boots"
-			subtitle: "Tier 2 · Heavy Aether Set"
-			x: 11.2d
-			y: 5.0d
-			shape: "rsquare"
-			optional: true
-			icon: "aether:obsidian_chestplate"
-			description: [
-				"Pieces: Obsidian Helmet, Chestplate, Leggings, Boots, plus Sentry Boots (fall damage immunity).",
-				"",
-				"Heavy-duty Aether dungeon armor line."
-			]
-			tasks: [
-				{
-					id: "21F4762435C88DC7"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "564F7012516D8D34"
-			title: "Deep Aether: Skyjade Armor"
-			subtitle: "Tier 2 · Full 4-Piece Set"
-			x: 12.8d
-			y: 5.0d
-			shape: "rsquare"
-			optional: true
-			icon: "deep_aether:skyjade_chestplate"
-			description: [
-				"Pieces: Skyjade Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Crafted from Skyjade Ore across Deep Aether sky biomes."
-			]
-			tasks: [
-				{
-					id: "3CE656BC708A294F"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "59E2601DFDEC51F6"
-			title: "Deep Aether: Stratus Armor"
-			subtitle: "Tier 2 · Full 4-Piece Dash Set"
-			x: 14.4d
-			y: 5.0d
+			y: 6.4d
 			shape: "rsquare"
 			optional: true
 			icon: "deep_aether:stratus_chestplate"
 			description: [
-				"Pieces: Stratus Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Upgraded Gravitite-tier Deep Aether set featuring a skyward dash ability."
+				"Pieces: Skyjade, Stratus (dash-capable), and Stormforged full armor sets."
+				""
+				"Top Aether progression earned across Deep Aether biomes and the Brass Dungeon."
 			]
 			tasks: [
 				{
-					id: "509E266E16C24680"
+					id: "62A710E109065EC3"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -702,22 +587,22 @@
 			rewards: []
 		}
 		{
-			id: "4ED0C9D9BDB40757"
-			title: "Deep Aether: Stormforged Armor"
-			subtitle: "Tier 2 · Brass Dungeon Set"
-			x: 16.0d
-			y: 5.0d
+			id: "3B4CC0F9C3F73D08"
+			title: "Caverns \\& Chasms: Sanguine Armor"
+			subtitle: "Tier 2 · Deep Cavern Set"
+			x: 11.2d
+			y: 6.4d
 			shape: "rsquare"
 			optional: true
-			icon: "deep_aether:stormforged_chestplate"
+			icon: "caverns_and_chasms:sanguine_chestplate"
 			description: [
-				"Pieces: Stormforged Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Claimed from the Brass Dungeon and Eye of the Storm boss."
+				"Pieces: Sanguine Helmet, Chestplate, Leggings, and Boots."
+				""
+				"Crimson cavern armor pairing strong defense with sustain perks."
 			]
 			tasks: [
 				{
-					id: "69F449544CBAE1C1"
+					id: "06B7BA348074CC90"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -725,22 +610,22 @@
 			rewards: []
 		}
 		{
-			id: "11E07712B6ECE009"
-			title: "Botania: Manaweave Robes"
-			subtitle: "Tier 2 · Mana Discount Set"
-			x: 17.6d
-			y: 5.0d
+			id: "4838496522D949C6"
+			title: "Born in Chaos: Dark Metal Armor"
+			subtitle: "Tier 2 · Cursed Knight Plate"
+			x: 0.0d
+			y: 8.0d
 			shape: "rsquare"
 			optional: true
-			icon: "botania:manaweave_chestplate"
+			icon: "born_in_chaos_v1:dark_metal_armor_chestplate"
 			description: [
-				"Pieces: Manaweave Cowl, Robe Top, Robe Bottom, and Boots.",
-				"",
-				"Reduces Mana cost for Botania rods and tools while self-repairing with Mana."
+				"Pieces: Dark Metal Helmet, Chestplate, Leggings, Boots, plus Lord Pumpkinhead's Hat."
+				""
+				"Heavy dark-forged plate earned by hunting Born in Chaos undead knights."
 			]
 			tasks: [
 				{
-					id: "78A5CFEFB41D8DAC"
+					id: "176D745A00AFDF89"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -748,68 +633,22 @@
 			rewards: []
 		}
 		{
-			id: "640E3B6361AB5ED0"
-			title: "Botania: Manasteel Armor"
-			subtitle: "Tier 2 · Self-Repairing Set"
-			x: 19.2d
-			y: 5.0d
-			shape: "rsquare"
-			optional: true
-			icon: "botania:manasteel_chestplate"
-			description: [
-				"Pieces: Manasteel Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Repairs automatically using Mana carried in a Mana Tablet or Band of Mana."
-			]
-			tasks: [
-				{
-					id: "4FB83094385CF3E7"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "591B4648CE5F0E7B"
-			title: "Ars Nouveau: Arcanist Robes"
-			subtitle: "Tier 2 · Balanced Mage Set"
-			x: 20.8d
-			y: 5.0d
-			shape: "rsquare"
-			optional: true
-			icon: "ars_nouveau:arcanist_robes"
-			description: [
-				"Pieces: Arcanist Hood, Robes, Leggings, Boots, plus Alchemist's Crown.",
-				"",
-				"Balanced mid-tier Ars Nouveau armor with extra Thread slots and Mana Regen."
-			]
-			tasks: [
-				{
-					id: "3D20E963E1BF23FA"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "7C1483E9BA336F6C"
-			title: "Ars Elemental: Fire Robes"
-			subtitle: "Tier 2 · Pyromancy Mage Set"
-			x: 22.4d
-			y: 5.0d
+			id: "61AAD6F07222406A"
+			title: "Ars Nouveau: Arcanist \\& Elemental Robes"
+			subtitle: "Tier 2 · Upgraded Spellwear"
+			x: 1.6d
+			y: 8.0d
 			shape: "rsquare"
 			optional: true
 			icon: "ars_elemental:fire_robes"
 			description: [
-				"Pieces: Pyromancer Hat, Robes, Leggings, and Boots.",
-				"",
-				"Reduces Fire glyph costs, grants fire mitigation, and empowers Fire spells."
+				"Pieces: Arcanist Robes plus Ars Elemental Fire, Aqua, Air, and Earth sets."
+				""
+				"Specialize in an elemental school for reduced spell cost and school bonuses."
 			]
 			tasks: [
 				{
-					id: "25BCA0004F3AB4B1"
+					id: "43BF9C083FB9F215"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -817,91 +656,22 @@
 			rewards: []
 		}
 		{
-			id: "7B3511FF99163F2B"
-			title: "Ars Elemental: Aqua Robes"
-			subtitle: "Tier 2 · Hydromancy Mage Set"
-			x: 24.0d
-			y: 5.0d
-			shape: "rsquare"
-			optional: true
-			icon: "ars_elemental:aqua_robes"
-			description: [
-				"Pieces: Aquamancer Hat, Robes, Leggings, and Boots.",
-				"",
-				"Reduces Water glyph costs and improves aquatic mobility and Water magic."
-			]
-			tasks: [
-				{
-					id: "39B912F666E06EA7"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "51B4F250D8E90EEA"
-			title: "Ars Elemental: Air Robes"
-			subtitle: "Tier 2 · Aeromancy Mage Set"
-			x: 25.6d
-			y: 5.0d
-			shape: "rsquare"
-			optional: true
-			icon: "ars_elemental:air_robes"
-			description: [
-				"Pieces: Aeromancer Hat, Robes, Leggings, and Boots.",
-				"",
-				"Reduces Air glyph costs and boosts mobility and Wind/Lightning spells."
-			]
-			tasks: [
-				{
-					id: "2FE49D19DE83C153"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "0D23E378C99A24EB"
-			title: "Ars Elemental: Earth Robes"
-			subtitle: "Tier 2 · Geomancy Mage Set"
-			x: 27.2d
-			y: 5.0d
-			shape: "rsquare"
-			optional: true
-			icon: "ars_elemental:earth_robes"
-			description: [
-				"Pieces: Geomancer Hat, Robes, Leggings, and Boots.",
-				"",
-				"Reduces Earth glyph costs and adds sturdy defensive resistance."
-			]
-			tasks: [
-				{
-					id: "6B81BF366E13150F"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "647CBA64B68C0E06"
-			title: "Iron's Spells: Pyromancer"
-			subtitle: "Tier 2 · Fire School Set"
-			x: 28.8d
-			y: 5.0d
+			id: "32CF686EC7947EB7"
+			title: "Iron's Spells: School Master Robes"
+			subtitle: "Tier 2 · Pyromancer to Shadowwalker"
+			x: 3.2d
+			y: 8.0d
 			shape: "rsquare"
 			optional: true
 			icon: "irons_spellbooks:pyromancer_chestplate"
 			description: [
-				"Pieces: Pyromancer Hat, Chestplate, Leggings, and Boots.",
-				"",
-				"Boosts Fire Spell Power and Max Mana for dedicated Fire casters."
+				"Pieces: Pyromancer, Cryomancer, Electromancer, Archevoker, Cultist, Priest, Plagued, Shadowwalker, and Paladin sets."
+				""
+				"Dedicated school armor multiplying spell power for your chosen magic discipline."
 			]
 			tasks: [
 				{
-					id: "22469A82F736B944"
+					id: "54AF621964171921"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -909,22 +679,22 @@
 			rewards: []
 		}
 		{
-			id: "05D4528502049253"
-			title: "Iron's Spells: Cryomancer"
-			subtitle: "Tier 2 · Ice School Set"
-			x: 30.4d
-			y: 5.0d
+			id: "7A70742318F997BB"
+			title: "Weapons of Miracles: Diamond \\& Emerald"
+			subtitle: "Tier 2 · Agile Martial Sets"
+			x: 4.8d
+			y: 8.0d
 			shape: "rsquare"
 			optional: true
-			icon: "irons_spellbooks:cryomancer_chestplate"
+			icon: "wom:diamond_crown"
 			description: [
-				"Pieces: Cryomancer Hat, Chestplate, Leggings, and Boots.",
-				"",
-				"Boosts Ice Spell Power and Max Mana for frost control builds."
+				"Pieces: Diamond Armbracelet/Crown/Seals and Emerald Chakra/Tasset/Earrings."
+				""
+				"Low-weight Epic Fight armor tuned for high-mobility dodging and combos."
 			]
 			tasks: [
 				{
-					id: "7E5E2BB8A4E05CE1"
+					id: "02C7B51BB09F874B"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -932,414 +702,23 @@
 			rewards: []
 		}
 		{
-			id: "1EB2A3B5E85D3371"
-			title: "Iron's Spells: Electromancer"
-			subtitle: "Tier 2 · Lightning School Set"
-			x: 32.0d
-			y: 5.0d
-			shape: "rsquare"
-			optional: true
-			icon: "irons_spellbooks:electromancer_chestplate"
-			description: [
-				"Pieces: Electromancer Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Boosts Lightning Spell Power and Max Mana for burst storm spells."
-			]
-			tasks: [
-				{
-					id: "1DEDAC342E1A0F4A"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "0CEDEE08CCA21516"
-			title: "Iron's Spells: Archevoker"
-			subtitle: "Tier 2 · Evocation School Set"
-			x: 33.6d
-			y: 5.0d
-			shape: "rsquare"
-			optional: true
-			icon: "irons_spellbooks:archevoker_chestplate"
-			description: [
-				"Pieces: Archevoker Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Boosts Evocation Spell Power for fang, arrow, and summon casts."
-			]
-			tasks: [
-				{
-					id: "1648B97ED30171E0"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "08BDA84DBB275E9B"
-			title: "Iron's Spells: Cultist"
-			subtitle: "Tier 2 · Blood School Set"
-			x: 35.2d
-			y: 5.0d
-			shape: "rsquare"
-			optional: true
-			icon: "irons_spellbooks:cultist_chestplate"
-			description: [
-				"Pieces: Cultist Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Boosts Blood Spell Power for life-drain and crimson needle builds."
-			]
-			tasks: [
-				{
-					id: "11BE8420C0C6404C"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "54D55472910DD6D6"
-			title: "Iron's Spells: Priest \\& Paladin"
-			subtitle: "Tier 2 · Holy School Set"
-			x: 36.8d
-			y: 5.0d
-			shape: "rsquare"
-			optional: true
-			icon: "irons_spellbooks:priest_chestplate"
-			description: [
-				"Pieces: Priest Helmet, Chestplate, Leggings, Boots, plus Paladin Chestplate.",
-				"",
-				"Boosts Holy Spell Power for healing, smiting, and party support."
-			]
-			tasks: [
-				{
-					id: "5050991A9247E86F"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "29123BC6A1A895E3"
-			title: "Iron's Spells: Plagued"
-			subtitle: "Tier 2 · Nature School Set"
-			x: 38.4d
-			y: 5.0d
-			shape: "rsquare"
-			optional: true
-			icon: "irons_spellbooks:plagued_chestplate"
-			description: [
-				"Pieces: Plagued Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Boosts Nature Spell Power for poison, root, and acid magic."
-			]
-			tasks: [
-				{
-					id: "6A29555CABF21C02"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "28886DF350223079"
-			title: "Iron's Spells: Shadowwalker"
-			subtitle: "Tier 2 · Ender School Set"
-			x: 40.0d
-			y: 5.0d
-			shape: "rsquare"
-			optional: true
-			icon: "irons_spellbooks:shadowwalker_chestplate"
-			description: [
-				"Pieces: Shadowwalker Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Boosts Ender Spell Power for teleportation and arcane beam magic."
-			]
-			tasks: [
-				{
-					id: "2D492C4C8FEA4BC3"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "1EA6E59967572003"
-			title: "Tinkers': Slimesuit"
-			subtitle: "Tier 2 · Modular Slime Armor"
-			x: 41.6d
-			y: 5.0d
-			shape: "rsquare"
-			optional: true
-			icon: "tconstruct:slimy_chestplate"
-			description: [
-				"Pieces: Slime Helmet, Slimy Chestplate, Slime Leggings, and Slime Boots.",
-				"",
-				"Ultra-customizable Tinkers' set focused on utility modifiers, bounce, and gliding."
-			]
-			tasks: [
-				{
-					id: "3A7E907BCD84C9C3"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "76E7A18DE641B494"
-			title: "WoM: Diamond Set"
-			subtitle: "Tier 2 · 4-Piece Combat Set"
-			x: 43.2d
-			y: 5.0d
-			shape: "rsquare"
-			optional: true
-			icon: "wom:diamond_armbracelet"
-			description: [
-				"Pieces: Diamond Crown, Armlet, Thigh Strap, and Calf Strap.",
-				"",
-				"Weapons of Miracles Diamond-tier armor styled for Epic Fight duelists."
-			]
-			tasks: [
-				{
-					id: "7299AB175531283E"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "035984255AD603F0"
-			title: "WoM: Emerald Set"
-			subtitle: "Tier 2 · 4-Piece Agile Set"
-			x: 44.8d
-			y: 5.0d
-			shape: "rsquare"
-			optional: true
-			icon: "wom:emerald_tasset"
-			description: [
-				"Pieces: Emerald Chakra, Earrings, Tasset, and Ankle Bracelet.",
-				"",
-				"Weapons of Miracles Emerald-tier agile combat armor."
-			]
-			tasks: [
-				{
-					id: "0DE399A977FE42E6"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "0837B2B84652035B"
-			title: "Terramity: Dimlite Armor"
-			subtitle: "Tier 2 · Full 4-Piece Set"
-			x: 46.4d
-			y: 5.0d
-			shape: "rsquare"
-			optional: true
-			icon: "terramity:dimlite_chestplate"
-			description: [
-				"Pieces: Dimlite Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Entry Terramity alloy armor forged from Deepslate Dimlite Ore."
-			]
-			tasks: [
-				{
-					id: "4A9A2E9B1D9F1674"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "6C3D3380D2A323B7"
-			title: "Terramity: Virentium Armor"
-			subtitle: "Tier 2 · Full 4-Piece Set"
-			x: 48.0d
-			y: 5.0d
-			shape: "rsquare"
-			optional: true
-			icon: "terramity:virentium_armor_chestplate"
-			description: [
-				"Pieces: Virentium Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Agile Terramity alloy armor with mobility-focused set bonuses."
-			]
-			tasks: [
-				{
-					id: "118ECBECB915FD22"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "41C80781179BADA7"
-			title: "Terramity: Cosmilite Armor"
-			subtitle: "Tier 2 · Full 4-Piece Set"
-			x: 49.6d
-			y: 5.0d
-			shape: "rsquare"
-			optional: true
-			icon: "terramity:cosmilite_armor_chestplate"
-			description: [
-				"Pieces: Cosmilite Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Low-gravity Terramity alloy set well suited for Aether exploration."
-			]
-			tasks: [
-				{
-					id: "622DBDEFFAED066B"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "4F7B7F9B1BAEA898"
-			title: "Terramity: Sapphire Armor"
-			subtitle: "Tier 2 · Gem 4-Piece Set"
-			x: 51.2d
-			y: 5.0d
-			shape: "rsquare"
-			optional: true
-			icon: "terramity:sapphire_armor_chestplate"
-			description: [
-				"Pieces: Sapphire Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Crafted from newly unsealed Tier 2 Terramity Sapphire gems."
-			]
-			tasks: [
-				{
-					id: "600CCACF3B4C1921"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "71D89B0B20EB330F"
-			title: "Terramity: Topaz Armor"
-			subtitle: "Tier 2 · Gem 4-Piece Set"
-			x: 52.8d
-			y: 5.0d
-			shape: "rsquare"
-			optional: true
-			icon: "terramity:topaz_armor_chestplate"
-			description: [
-				"Pieces: Topaz Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Crafted from newly unsealed Tier 2 Terramity Topaz gems."
-			]
-			tasks: [
-				{
-					id: "3674C5BD41C40C01"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "5F43E18ABDD471A7"
-			title: "Terramity: Conjuror \\& Gob's Hat"
-			subtitle: "Tier 2 · Caster \\& Boss Drops"
-			x: 54.4d
-			y: 5.0d
-			shape: "rsquare"
-			optional: true
-			icon: "terramity:conjuror_chestplate"
-			description: [
-				"Pieces: Conjuror Helmet, Chestplate, Leggings, Boots, plus Gob's Gilded Hat.",
-				"",
-				"Terramity Tier 2 magical set and Court of Gnomes trophy headwear."
-			]
-			tasks: [
-				{
-					id: "71A2E5E9980B99AE"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "60F926E56020571B"
-			title: "Skarrier: Resisteel Armor"
-			subtitle: "Tier 2 · Heavy 4-Piece Set"
-			x: 56.0d
-			y: 5.0d
-			shape: "rsquare"
-			optional: true
-			icon: "skarrier_mobs:resisteel_chestplate"
-			description: [
-				"Pieces: Resisteel Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Sturdy deep-cave armor forged from Skarrier Mobs Resisteel Ingots."
-			]
-			tasks: [
-				{
-					id: "024B06F59B7D4953"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "2DA03F34AD2F518D"
-			title: "Skarrier: Semi-Living Flesh"
-			subtitle: "Tier 2 · Dash-Boot Set \\& Quake Boots"
-			x: 57.6d
-			y: 5.0d
-			shape: "rsquare"
-			optional: true
-			icon: "skarrier_mobs:semi_living_flesh_armor_chestplate"
-			description: [
-				"Pieces: Semi-Living Flesh Helmet, Chestplate, Leggings, Boots (dash ability), plus Quake Boots.",
-				"",
-				"Distinctive organic Skarrier Mobs armor with active boot mobility."
-			]
-			tasks: [
-				{
-					id: "7C5DD2791AA857D8"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "16B05C7B292037AB"
+			id: "01AB5D94A70D64C4"
 			title: "Tier 3: Scorched Depths Armors"
-			subtitle: "Tier 3 Overview · Hover any icon to check JEI"
+			subtitle: "Unlocked after Aether Sun Spirit · Nether \\& Eternal Starlight"
 			x: -2.0d
-			y: 7.5d
+			y: 10.4d
 			shape: "diamond"
 			size: 1.45d
 			optional: true
-			icon: "minecraft:netherite_chestplate"
+			icon: "cataclysm:ignitium_chestplate"
 			description: [
-				"Unlocks after defeating the Aether Sun Spirit (Tier 3).",
-				"",
-				"Covers Netherite, Elementium, Malum, Occultism, Forbidden \\& Arcanus, Blood Magic Living Armor, Ignitium, Battlemage, Terramity Tier 3, and Skarrier Tier 3."
+				"Unlocks alongside The Nether, Eternal Starlight, Occultism, Malum, Forbidden \\& Arcanus, and EvilCraft."
+				""
+				"Netherite, Starlight alloys, spirit-forged plate, and Nether Lord boss armor."
 			]
 			tasks: [
 				{
-					id: "5254CFEFAB370D5B"
+					id: "7D32F238C0610A85"
 					type: "checkmark"
 					title: "Browse Tier 3 catalog"
 				}
@@ -1347,22 +726,22 @@
 			rewards: []
 		}
 		{
-			id: "1D79310916AD42BE"
+			id: "31747E0069E36756"
 			title: "Vanilla: Netherite Armor"
-			subtitle: "Tier 3 · Full 4-Piece Set"
+			subtitle: "Tier 3 · Fireproof Bastion Plate"
 			x: 0.0d
-			y: 7.5d
+			y: 10.4d
 			shape: "rsquare"
 			optional: true
 			icon: "minecraft:netherite_chestplate"
 			description: [
-				"Pieces: Netherite Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Fireproof, knockback-resistant foundation for Nether and endgame armor upgrades."
+				"Pieces: Netherite Helmet, Chestplate, Leggings, and Boots."
+				""
+				"Knockback-resistant, lava-proof foundation for Incendium Nether exploration."
 			]
 			tasks: [
 				{
-					id: "35CD7F7F04202012"
+					id: "39FEFCF482DB52DC"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1370,22 +749,22 @@
 			rewards: []
 		}
 		{
-			id: "5FA21B044C003335"
-			title: "Botania: Elementium Armor"
-			subtitle: "Tier 3 · Elven 4-Piece Set"
+			id: "30E44B651D6C908A"
+			title: "Just Dire Things: Celestigem Armor"
+			subtitle: "Tier 3 · High-Tech Modular Set"
 			x: 1.6d
-			y: 7.5d
+			y: 10.4d
 			shape: "rsquare"
 			optional: true
-			icon: "botania:elementium_chestplate"
+			icon: "justdirethings:celestigem_chestplate"
 			description: [
-				"Pieces: Elementium Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Traded through the Alfheim Portal — spawns defending pixies when you take damage."
+				"Pieces: Celestigem Helmet, Chestplate, Leggings, and Boots."
+				""
+				"Powered via FE with rich Tier 3 utility upgrades and mobility modules."
 			]
 			tasks: [
 				{
-					id: "27CF72AB4F4615D5"
+					id: "5223BFF37ABB14EC"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1393,22 +772,22 @@
 			rewards: []
 		}
 		{
-			id: "5B874F839F6B3C0E"
-			title: "Malum: Soul Hunter Cloak"
-			subtitle: "Tier 3 · Spirit Harvester Set"
+			id: "6CB436A43E1FB04B"
+			title: "Modern Industrialization: Diesel Jetpack"
+			subtitle: "Tier 3 · Industrial Flight Pack"
 			x: 3.2d
-			y: 7.5d
+			y: 10.4d
 			shape: "rsquare"
 			optional: true
-			icon: "malum:soul_hunter_robe"
+			icon: "modern_industrialization:diesel_jetpack"
 			description: [
-				"Pieces: Soul Hunter Cloak/Robe, Leggings, and Boots.",
-				"",
-				"Boosts Soul Ward capacity and Spirit Magic effectiveness."
+				"Piece: Diesel Jetpack (plus Rubber Helmet \\& Boots)."
+				""
+				"Fuel-driven vertical flight powered by refined MI Diesel or Boosted Diesel."
 			]
 			tasks: [
 				{
-					id: "294191F37C5D4AC0"
+					id: "0E42FE4452484358"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1416,22 +795,22 @@
 			rewards: []
 		}
 		{
-			id: "5566FF69664E311F"
-			title: "Malum: Soul Stained Steel"
-			subtitle: "Tier 3 · Heavy Spirit Armor"
+			id: "15FF911748CC85DD"
+			title: "Caverns \\& Chasms: Necromium Armor"
+			subtitle: "Tier 3 · Soul-Forged Netherite"
 			x: 4.8d
-			y: 7.5d
+			y: 10.4d
 			shape: "rsquare"
 			optional: true
-			icon: "malum:soul_stained_steel_chestplate"
+			icon: "caverns_and_chasms:necromium_chestplate"
 			description: [
-				"Pieces: Soul Stained Steel Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Frontline Malum armor combining heavy defense with regenerative Soul Ward."
+				"Pieces: Necromium Helmet, Chestplate, Leggings, and Boots."
+				""
+				"Forged from Netherite and Soul Silver for high-tier cavern resilience."
 			]
 			tasks: [
 				{
-					id: "57B992E3BE1D01A1"
+					id: "74A882D2ECFB9D8C"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1439,137 +818,22 @@
 			rewards: []
 		}
 		{
-			id: "267272856FFBE615"
-			title: "Occultism: Otherworld Goggles"
-			subtitle: "Tier 3 · Spirit Vision Headwear"
+			id: "3245EC404FC3A04B"
+			title: "Cataclysm: Ignitium \\& Bone Reptile"
+			subtitle: "Tier 3 · Nether Lord Boss Armor"
 			x: 6.4d
-			y: 7.5d
-			shape: "rsquare"
-			optional: true
-			icon: "occultism:otherworld_goggles"
-			description: [
-				"Piece: Otherworld Goggles.",
-				"",
-				"Grants permanent Third Eye vision to reveal hidden Otherworld trees and Nether Iesnium Ore."
-			]
-			tasks: [
-				{
-					id: "3A288F064ED653FC"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "0B15FB03F1EA5BB2"
-			title: "F&A: Mortem Armor"
-			subtitle: "Tier 3 · Full 4-Piece Set"
-			x: 8.0d
-			y: 7.5d
-			shape: "rsquare"
-			optional: true
-			icon: "forbidden_arcanus:mortem_chestplate"
-			description: [
-				"Pieces: Mortem Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Forbidden \\& Arcanus dark-relic armor forged from Nether and soul reagents."
-			]
-			tasks: [
-				{
-					id: "3D197807DE661518"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "276FFBB6F313F2E9"
-			title: "F&A: Draco Arcanus Armor"
-			subtitle: "Tier 3 · Full 4-Piece Set"
-			x: 9.6d
-			y: 7.5d
-			shape: "rsquare"
-			optional: true
-			icon: "forbidden_arcanus:draco_arcanus_chestplate"
-			description: [
-				"Pieces: Draco Arcanus Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"High-tier Forbidden \\& Arcanus dragon-scale armor."
-			]
-			tasks: [
-				{
-					id: "300F48B113EC5909"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "4A32347606BA6E0C"
-			title: "Blood Magic: Living Armor"
-			subtitle: "Tier 3 · Evolving 4-Piece Set"
-			x: 11.2d
-			y: 7.5d
-			shape: "rsquare"
-			optional: true
-			icon: "bloodmagic:livingplate"
-			description: [
-				"Pieces: Living Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Earns Upgrade Points dynamically from combat, sprinting, mining, and archery to customize your own perks."
-			]
-			tasks: [
-				{
-					id: "6EE94AED6CF7DAAB"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "2D4981B5E36AD6F4"
-			title: "Cataclysm: Bone Reptile \\& Relics"
-			subtitle: "Tier 3 · Nether Elite Pieces"
-			x: 14.4d
-			y: 7.5d
-			shape: "rsquare"
-			optional: true
-			icon: "cataclysm:bone_reptile_chestplate"
-			description: [
-				"Pieces: Bone Reptile Helmet \\& Chestplate, Bloom Stone Pauldrons, and Sturdy Boots.",
-				"",
-				"Specialized defensive pieces crafted from Cataclysm elite drops."
-			]
-			tasks: [
-				{
-					id: "1B7E04D19356ED83"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "5A4C5B377A0628D5"
-			title: "Cataclysm: Ignitium Armor"
-			subtitle: "Tier 3 · Ignis Boss Set"
-			x: 16.0d
-			y: 7.5d
+			y: 10.4d
 			shape: "rsquare"
 			optional: true
 			icon: "cataclysm:ignitium_chestplate"
 			description: [
-				"Pieces: Ignitium Helmet, Chestplate (or Ignitium Elytra Chestplate), Leggings, and Boots.",
-				"",
-				"Forged from Ignis's Ignitium Ingots — top-tier fire immunity, lava striding, and chestplate elytra fusion."
+				"Pieces: Ignitium (and Ignitium Elytra) Armor, plus Bone Reptile \\& Bloom Stone pieces."
+				""
+				"Forged from Ignis's Ignitium Ingots — top Tier 3 defensive and lava-striding plate."
 			]
 			tasks: [
 				{
-					id: "2EEAF956190617E4"
+					id: "22E3DF70D275D270"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1577,22 +841,22 @@
 			rewards: []
 		}
 		{
-			id: "152CB588DC6D71B8"
-			title: "Iron's Spells: Infernal Sorcerer"
-			subtitle: "Tier 3 · Nether Caster Chest"
-			x: 17.6d
-			y: 7.5d
+			id: "325A102249C1D47D"
+			title: "Bosses' Rise: Dragon Bones Armor"
+			subtitle: "Tier 3 · Ashlord Boss Gear"
+			x: 8.0d
+			y: 10.4d
 			shape: "rsquare"
 			optional: true
-			icon: "irons_spellbooks:infernal_sorcerer_chestplate"
+			icon: "block_factorys_bosses:dragon_bones_chestplate"
 			description: [
-				"Piece: Infernal Sorcerer Chestplate.",
-				"",
-				"High-tier Nether pyromancy armor from Iron's Spells."
+				"Pieces: Dragon Bones Chestplate, Leggings, and Boots."
+				""
+				"Trophy armor crafted from Ashlord, The Infernal Dragon's bone drops."
 			]
 			tasks: [
 				{
-					id: "66F953AF3173ED49"
+					id: "761DDD4FBADD7DD0"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1600,22 +864,114 @@
 			rewards: []
 		}
 		{
-			id: "24588C2A0E69C42E"
+			id: "126BDB3D88423C44"
+			title: "Eternal Starlight: Deepsilver \\& Amaramber"
+			subtitle: "Tier 3 · Early Starlight Sets"
+			x: 9.6d
+			y: 10.4d
+			shape: "rsquare"
+			optional: true
+			icon: "eternal_starlight:deepsilver_chestplate"
+			description: [
+				"Pieces: Deepsilver, Amaramber, Alchemist, and Air Sac armor sets."
+				""
+				"Forged from Starlight Realm ores and native twilight biome materials."
+			]
+			tasks: [
+				{
+					id: "0779A06E61B26735"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "2C5014C9EF507540"
+			title: "Eternal Starlight: Glacite \\& Springstone"
+			subtitle: "Tier 3 · Elemental Starlight Plate"
+			x: 11.2d
+			y: 10.4d
+			shape: "rsquare"
+			optional: true
+			icon: "eternal_starlight:thermal_springstone_chestplate"
+			description: [
+				"Pieces: Glacite, Thermal Springstone, and Starlit Diamond full armor sets."
+				""
+				"Frost-infused and magma-tempered realm armor built for Starlight citadels."
+			]
+			tasks: [
+				{
+					id: "35E74DEAB02125A3"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "08860EF9279DB91F"
+			title: "Malum: Soul Hunter \\& Soul Stained Steel"
+			subtitle: "Tier 3 · Spirit-Infused Gear"
+			x: 0.0d
+			y: 12.0d
+			shape: "rsquare"
+			optional: true
+			icon: "malum:soul_stained_steel_chestplate"
+			description: [
+				"Pieces: Soul Hunter Cloak/Robe/Leggings/Boots and Soul Stained Steel full plate."
+				""
+				"Spirit-forged armor boosting Soul Ward shielding and Scythe synergy."
+			]
+			tasks: [
+				{
+					id: "0C5ED2CE1897091B"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "323557644D8FF9EA"
+			title: "Forbidden \\& Arcanus: Draco Arcanus \\& Mortem"
+			subtitle: "Tier 3 · Hephaestus Ritual Armor"
+			x: 1.6d
+			y: 12.0d
+			shape: "rsquare"
+			optional: true
+			icon: "forbidden_arcanus:draco_arcanus_chestplate"
+			description: [
+				"Pieces: Draco Arcanus and Mortem full armor sets."
+				""
+				"Ritual-crafted armor offering high protection and arcane aesthetic."
+			]
+			tasks: [
+				{
+					id: "570A943772A92965"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "741C749DE7E736E2"
 			title: "Ars Nouveau: Battlemage Robes"
-			subtitle: "Tier 3 · Armored Mage Set"
-			x: 19.2d
-			y: 7.5d
+			subtitle: "Tier 3 · Armored Spellcaster Set"
+			x: 3.2d
+			y: 12.0d
 			shape: "rsquare"
 			optional: true
 			icon: "ars_nouveau:battlemage_robes"
 			description: [
-				"Pieces: Battlemage Hood, Robes, Leggings, and Boots.",
-				"",
-				"Heaviest Ars Nouveau robe tier with maximum Thread capacity for frontline spellcasters."
+				"Pieces: Battlemage Hood, Robes, Leggings, and Boots."
+				""
+				"High-armor spellcaster gear with perk thread slots for frontline mages."
 			]
 			tasks: [
 				{
-					id: "74A2C08060B99991"
+					id: "7C813C546F9209B7"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1623,22 +979,22 @@
 			rewards: []
 		}
 		{
-			id: "0263C31B55915AD9"
-			title: "WoM: Netherite Set"
-			subtitle: "Tier 3 · 3-Piece Warrior Set"
-			x: 20.8d
-			y: 7.5d
+			id: "6271B78A63315091"
+			title: "Born in Chaos: Nightmare Mantle"
+			subtitle: "Tier 3 · Shadow Stealth Armor"
+			x: 4.8d
+			y: 12.0d
 			shape: "rsquare"
 			optional: true
-			icon: "wom:netherite_manicle"
+			icon: "born_in_chaos_v1:nightmare_mantleofthe_night_chestplate"
 			description: [
-				"Pieces: Netherite Mask, Netherite Manicle, and Netherite Belt.",
-				"",
-				"Weapons of Miracles Netherite-tier melee pieces."
+				"Pieces: Nightmare Mantle of the Night Helmet, Chestplate, Leggings, and Boots."
+				""
+				"Dark endgame chaos set crafted from Nightmare Stalker essence."
 			]
 			tasks: [
 				{
-					id: "7A5C2501FAEFA00D"
+					id: "50974EA3994AEC85"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1646,22 +1002,22 @@
 			rewards: []
 		}
 		{
-			id: "7273E1791329F719"
-			title: "Terramity: Ruby Armor"
-			subtitle: "Tier 3 · Nether Gem Set"
-			x: 22.4d
-			y: 7.5d
+			id: "6A2A7B959245D30A"
+			title: "Weapons of Miracles: Netherite Set"
+			subtitle: "Tier 3 · Heavy Martial Accessories"
+			x: 6.4d
+			y: 12.0d
 			shape: "rsquare"
 			optional: true
-			icon: "terramity:ruby_armor_chestplate"
+			icon: "wom:netherite_mask"
 			description: [
-				"Pieces: Ruby Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Forged from Nether Ruby and Igneo Ruby veins."
+				"Pieces: Netherite Belt, Chains, Manicle, and Mask."
+				""
+				"High-defense Epic Fight gear built for Nether boss encounters."
 			]
 			tasks: [
 				{
-					id: "7DDB03E26111A485"
+					id: "4D3855B91262D6A5"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1669,161 +1025,23 @@
 			rewards: []
 		}
 		{
-			id: "0365D3292CB4CAF0"
-			title: "Terramity: Iridium Armor"
-			subtitle: "Tier 3 · Full 4-Piece Set"
-			x: 24.0d
-			y: 7.5d
-			shape: "rsquare"
-			optional: true
-			icon: "terramity:iridium_armor_chestplate"
-			description: [
-				"Pieces: Iridium Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Dense heavy-metal Terramity set from Deepslate and Nether Iridium."
-			]
-			tasks: [
-				{
-					id: "6967E8712C045238"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "1746E9CE34360608"
-			title: "Terramity: Hellspec Armor"
-			subtitle: "Tier 3 · Nether Alloy Set"
-			x: 25.6d
-			y: 7.5d
-			shape: "rsquare"
-			optional: true
-			icon: "terramity:hellspec_chestplate"
-			description: [
-				"Pieces: Hellspec Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Fiery Tier 3 Terramity alloy set forged from Daemonium and Hellspec Alloy."
-			]
-			tasks: [
-				{
-					id: "2150884CC7B6CC49"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "1059162A328F725A"
-			title: "Terramity: Conductite \\& Scouter"
-			subtitle: "Tier 3 · Tech-Alloy Set"
-			x: 27.2d
-			y: 7.5d
-			shape: "rsquare"
-			optional: true
-			icon: "terramity:conductite_armor_chestplate"
-			description: [
-				"Pieces: Conductite Scouter Helmet plus Conductite Armor Chestplate, Leggings, and Boots.",
-				"",
-				"High-energy Terramity set pairing well with Conductite Laser Rifles."
-			]
-			tasks: [
-				{
-					id: "7B52D971D7C49F94"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "5EB480CCC87191F4"
-			title: "Terramity: Evil King Armor"
-			subtitle: "Tier 3 · Boss Trophy Set"
-			x: 28.8d
-			y: 7.5d
-			shape: "rsquare"
-			optional: true
-			icon: "terramity:evil_king_armor_chestplate"
-			description: [
-				"Pieces: Evil King Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Aggressive Tier 3 Terramity combat set."
-			]
-			tasks: [
-				{
-					id: "6EABB330BE8CC962"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "3DB4E68DEB73DEB6"
-			title: "Skarrier: Deep Alloy Armor"
-			subtitle: "Tier 3 · Full 4-Piece Set"
-			x: 30.4d
-			y: 7.5d
-			shape: "rsquare"
-			optional: true
-			icon: "skarrier_mobs:deep_alloy_armor_chestplate"
-			description: [
-				"Pieces: Deep Alloy Helmet, Chestplate, Leggings, Boots, plus Crushing Pauldron.",
-				"",
-				"Tier 3 Skarrier Mobs heavy combat set."
-			]
-			tasks: [
-				{
-					id: "625D7338F3DF1B4D"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "1E222CD180928EDB"
-			title: "Skarrier: Invulnerite Armor"
-			subtitle: "Tier 3 · Heavy 4-Piece Set"
-			x: 32.0d
-			y: 7.5d
-			shape: "rsquare"
-			optional: true
-			icon: "skarrier_mobs:invulnerite_armor_chestplate"
-			description: [
-				"Pieces: Invulnerite Helmet, Chestplate, Leggings, Boots, plus Infernal Crown.",
-				"",
-				"High-defense Skarrier Mobs armor mined from deep Wrong Invulnerite veins."
-			]
-			tasks: [
-				{
-					id: "643C528D9BA4AA3F"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "0337749F5AE2F818"
+			id: "037AEF7B558E4EC0"
 			title: "Tier 4: Void \\& Mastery Armors"
-			subtitle: "Tier 4 Overview · Hover any icon to check JEI"
+			subtitle: "Unlocked after Tier 3 Nether Lord + Branch Proof · Endgame Sets"
 			x: -2.0d
-			y: 10.0d
+			y: 14.4d
 			shape: "diamond"
 			size: 1.45d
 			optional: true
 			icon: "mekanism:mekasuit_bodyarmor"
 			description: [
-				"Unlocks after conquering a Tier 3 Nether Lord and Tier 3 Branch Mastery (Tier 4).",
-				"",
-				"Covers MekaSuit, Mekanism Tools, Terrasteel, Malignant Stronghold, Tyr, Cursium, Netherite Mage, Etherium, Terramity Void/Endgame sets, and Tyrant Armor."
+				"Unlocks alongside The End, Mekanism 10.7, Oritech Prometheum, Eclipse Alloy, and Cataclysm Guardians."
+				""
+				"Powered exosuits, Archmage Netherite robes, and apex dungeon plate."
 			]
 			tasks: [
 				{
-					id: "73849D5AC74F8BC6"
+					id: "45C8477E3EE64DD9"
 					type: "checkmark"
 					title: "Browse Tier 4 catalog"
 				}
@@ -1831,22 +1049,22 @@
 			rewards: []
 		}
 		{
-			id: "4AC0549FC7079677"
+			id: "568CB190548A7BE0"
 			title: "Mekanism: MekaSuit \\& HDPE Elytra"
-			subtitle: "Tier 4 · Modular FE-Powered Armor"
+			subtitle: "Tier 4 · Modular Powered Exosuit"
 			x: 0.0d
-			y: 10.0d
+			y: 14.4d
 			shape: "rsquare"
 			optional: true
 			icon: "mekanism:mekasuit_bodyarmor"
 			description: [
-				"Pieces: MekaSuit Helmet, Bodyarmor, Pants, Boots, plus HDPE Elytra.",
-				"",
-				"Absorbs incoming damage using stored FE and supports custom Modules configured in the Module Tweaker."
+				"Pieces: MekaSuit Helmet, Bodyarmor, Pants, Boots, Jetpacks, Free Runners, and HDPE Elytra."
+				""
+				"Custom-modded at a Modification Station for flight, energy shielding, and radiation immunity."
 			]
 			tasks: [
 				{
-					id: "430F0CB8997CEEB3"
+					id: "32C2DD1170CCE8EB"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1854,91 +1072,22 @@
 			rewards: []
 		}
 		{
-			id: "27E79EE4297B94A7"
-			title: "Mekanism: Hazmat \\& Scuba Gear"
-			subtitle: "Tier 4 · Radiation \\& Diving Protection"
+			id: "244A6B47917E341C"
+			title: "Mekanism Tools: Osmium \\& Refined Obsidian"
+			subtitle: "Tier 4 · High-Toughness Plate"
 			x: 1.6d
-			y: 10.0d
-			shape: "rsquare"
-			optional: true
-			icon: "mekanism:hazmat_mask"
-			description: [
-				"Pieces: Hazmat Mask, Pants, Boots, and Scuba Mask.",
-				"",
-				"Protects engineers working around Fission Reactors and Nuclear Waste."
-			]
-			tasks: [
-				{
-					id: "03A1625A926C140E"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "640700E877AAEB8C"
-			title: "Mekanism Tools: Osmium Armor"
-			subtitle: "Tier 4 · Full 4-Piece Set"
-			x: 3.2d
-			y: 10.0d
-			shape: "rsquare"
-			optional: true
-			icon: "mekanismtools:osmium_chestplate"
-			description: [
-				"Pieces: Osmium Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Sturdy Tier 4 entry armor crafted from Overworld Osmium Ingots."
-			]
-			tasks: [
-				{
-					id: "1AD6463B995A0A95"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "4EF07B4FC7579146"
-			title: "Mekanism Tools: Refined Glowstone"
-			subtitle: "Tier 4 · Full 4-Piece Set"
-			x: 4.8d
-			y: 10.0d
-			shape: "rsquare"
-			optional: true
-			icon: "mekanismtools:refined_glowstone_chestplate"
-			description: [
-				"Pieces: Refined Glowstone Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Compressed Osmium-Glowstone armor with strong durability."
-			]
-			tasks: [
-				{
-					id: "25D36348E0146805"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "275F55E10DA75F1D"
-			title: "Mekanism Tools: Refined Obsidian"
-			subtitle: "Tier 4 · Heavy 4-Piece Set"
-			x: 6.4d
-			y: 10.0d
+			y: 14.4d
 			shape: "rsquare"
 			optional: true
 			icon: "mekanismtools:refined_obsidian_chestplate"
 			description: [
-				"Pieces: Refined Obsidian Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Top-tier Mekanism Tools metal armor crafted in the Osmium Compressor."
+				"Pieces: Osmium, Refined Glowstone, and Refined Obsidian full armor sets."
+				""
+				"Refined Obsidian ranks among the highest raw armor-toughness sets before powered suits."
 			]
 			tasks: [
 				{
-					id: "59CD34FAB78E63E0"
+					id: "0D3A09C5F3C74826"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1946,22 +1095,22 @@
 			rewards: []
 		}
 		{
-			id: "7342AEBA4C3E3BEE"
-			title: "Botania: Terrasteel Armor"
-			subtitle: "Tier 4 · Gaia-Tier Magic Set"
-			x: 8.0d
-			y: 10.0d
+			id: "689B127440D8084C"
+			title: "Oritech: Exo Armor \\& Exo Jetpacks"
+			subtitle: "Tier 4 · Sci-Fi Powered Flight"
+			x: 3.2d
+			y: 14.4d
 			shape: "rsquare"
 			optional: true
-			icon: "botania:terrasteel_chestplate"
+			icon: "oritech:exo_chestplate"
 			description: [
-				"Pieces: Terrasteel Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Generates passive Mana, grants knockback resistance, and accepts Ancient Will upgrades from Gaia Guardian II."
+				"Pieces: Exo Helmet, Chestplate, Leggings, Boots, Jetpack, and Exo Elytra Jetpack."
+				""
+				"High-mobility powered armor forged from Oritech's Atomic Forge line."
 			]
 			tasks: [
 				{
-					id: "0F0AED53A2D51E54"
+					id: "13FC3A89CEA23A85"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1969,22 +1118,22 @@
 			rewards: []
 		}
 		{
-			id: "20C834F3F9D8F505"
-			title: "Malum: Malignant Stronghold"
-			subtitle: "Tier 4 · Apex Spirit Armor"
-			x: 9.6d
-			y: 10.0d
+			id: "1E7CC7B88B8715D3"
+			title: "Just Dire Things: Eclipse Alloy Armor"
+			subtitle: "Tier 4 · Apex Modular Tech Set"
+			x: 4.8d
+			y: 14.4d
 			shape: "rsquare"
 			optional: true
-			icon: "malum:malignant_stronghold_chestplate"
+			icon: "justdirethings:eclipsealloy_chestplate"
 			description: [
-				"Pieces: Malignant Stronghold Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Malum's pinnacle Malignant Pewter armor set."
+				"Pieces: Eclipse Alloy Helmet, Chestplate, Leggings, and Boots."
+				""
+				"Top Just Dire Things armor supporting flight, phase, and full endgame upgrade modules."
 			]
 			tasks: [
 				{
-					id: "1026AF0B2092F46F"
+					id: "3EB66E0B7A915C7C"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1992,22 +1141,22 @@
 			rewards: []
 		}
 		{
-			id: "1879861F11B14914"
-			title: "F&A: Tyr Armor"
-			subtitle: "Tier 4 · Hephaestus Apex Set"
-			x: 11.2d
-			y: 10.0d
+			id: "7CAFEF81C4D50AB8"
+			title: "Nature's Aura: Armor of the Depths"
+			subtitle: "Tier 4 · Pinnacle Aura Plate"
+			x: 6.4d
+			y: 14.4d
 			shape: "rsquare"
 			optional: true
-			icon: "forbidden_arcanus:tyr_chestplate"
+			icon: "naturesaura:depth_chest"
 			description: [
-				"Pieces: Tyr Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Forbidden \\& Arcanus endgame armor forged with Dark Nether Stars and Stellarite."
+				"Pieces: Depth Helmet, Chest, Pants, and Shoes."
+				""
+				"Forged from Depth Ingots — pinnacle natural magic armor with passive resilience."
 			]
 			tasks: [
 				{
-					id: "5D66BA0251E3C997"
+					id: "4C861EACB1AE2FDD"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -2015,22 +1164,22 @@
 			rewards: []
 		}
 		{
-			id: "16F1075A6875371A"
+			id: "1A21578ACD70C4E6"
 			title: "Cataclysm: Cursium Armor"
-			subtitle: "Tier 4 · Maledictus Boss Set"
-			x: 14.4d
-			y: 10.0d
+			subtitle: "Tier 4 · Maledictus Boss Plate"
+			x: 8.0d
+			y: 14.4d
 			shape: "rsquare"
 			optional: true
 			icon: "cataclysm:cursium_chestplate"
 			description: [
-				"Pieces: Cursium Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Forged from Maledictus's Cursium Ingots with active helmet and chestplate abilities."
+				"Pieces: Cursium Helmet, Chestplate, Leggings, and Boots."
+				""
+				"Forged from Maledictus's Cursium Ingots; grants phantom mobility and lethal-blow cheats."
 			]
 			tasks: [
 				{
-					id: "400792BE97C172FB"
+					id: "28E2A2B7FFD15169"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -2038,22 +1187,114 @@
 			rewards: []
 		}
 		{
-			id: "1233EDBF239B435D"
-			title: "Iron's Spells: Netherite Mage"
-			subtitle: "Tier 4 · Apex Caster Armor"
-			x: 16.0d
-			y: 10.0d
+			id: "44B8EA27244EB4DE"
+			title: "Bosses' Rise: Helvar's Knight Armor"
+			subtitle: "Tier 4 · Underworld Arena Set"
+			x: 9.6d
+			y: 14.4d
+			shape: "rsquare"
+			optional: true
+			icon: "block_factorys_bosses:knight_chestplate"
+			description: [
+				"Pieces: Knight Helmet, Chestplate, Leggings, and Boots."
+				""
+				"Earned from Helvar, The Underworld Knight inside Nether Underworld Arenas."
+			]
+			tasks: [
+				{
+					id: "17F49F4146D19AE0"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "511522C8869638EA"
+			title: "Eternal Starlight: Aethersent \\& Unrealium"
+			subtitle: "Tier 4 · Meteoric Starlight Sets"
+			x: 11.2d
+			y: 14.4d
+			shape: "rsquare"
+			optional: true
+			icon: "eternal_starlight:aethersent_cape"
+			description: [
+				"Pieces: Aethersent Hood/Cape/Bottoms/Boots and Unrealium full armor set."
+				""
+				"Forged from falling Aethersent meteors and top-tier Starlight crystal alloys."
+			]
+			tasks: [
+				{
+					id: "7F012E67E491F333"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "2E7DB98181286E94"
+			title: "Malum: Malignant Stronghold Armor"
+			subtitle: "Tier 4 · Eldritch Bastion Plate"
+			x: 0.0d
+			y: 16.0d
+			shape: "rsquare"
+			optional: true
+			icon: "malum:malignant_stronghold_chestplate"
+			description: [
+				"Pieces: Malignant Stronghold Helmet, Chestplate, Leggings, and Boots."
+				""
+				"Peak Malum soul-forged plate maximizing Soul Ward capacity and eldritch strength."
+			]
+			tasks: [
+				{
+					id: "7C8298250E3FE015"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "67DAC13253327A07"
+			title: "Forbidden \\& Arcanus: Tyr Armor"
+			subtitle: "Tier 4 · Hephaestus Pinnacle Plate"
+			x: 1.6d
+			y: 16.0d
+			shape: "rsquare"
+			optional: true
+			icon: "forbidden_arcanus:tyr_chestplate"
+			description: [
+				"Pieces: Tyr Helmet, Chestplate, Leggings, and Boots."
+				""
+				"Endgame golden-emerald plate forged through high-tier Hephaestus Forge rituals."
+			]
+			tasks: [
+				{
+					id: "0D70D158F6BFB120"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "51FCE59B1E02B320"
+			title: "Iron's Spells: Netherite Mage Armor"
+			subtitle: "Tier 4 · Archmage Battleplate"
+			x: 3.2d
+			y: 16.0d
 			shape: "rsquare"
 			optional: true
 			icon: "irons_spellbooks:netherite_mage_chestplate"
 			description: [
-				"Pieces: Netherite Battlemage Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Combines Netherite survivability with massive Max Mana and Spell Power."
+				"Pieces: Netherite Mage Helmet, Chestplate, Leggings, and Boots."
+				""
+				"Combines full Netherite armor protection with top-tier Max Mana and Spell Power."
 			]
 			tasks: [
 				{
-					id: "446D0C778A76AE5B"
+					id: "659C0618985F2870"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -2061,184 +1302,23 @@
 			rewards: []
 		}
 		{
-			id: "33EA0B21DE05F6FF"
-			title: "Enigmatic Legacy: Etherium"
-			subtitle: "Tier 4 · Void Alloy \\& Elytra"
-			x: 17.6d
-			y: 10.0d
-			shape: "rsquare"
-			optional: true
-			icon: "enigmaticlegacy:etherium_chestplate"
-			description: [
-				"Pieces: Etherium Helmet, Chestplate, Leggings, Boots, plus Enigmatic Elytra.",
-				"",
-				"Endgame Enigmatic Legacy armor featuring an emergency shield barrier at low health."
-			]
-			tasks: [
-				{
-					id: "25DF8C09380C3617"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "4F6080BF2D2C345B"
-			title: "Terramity: Onyx Armor"
-			subtitle: "Tier 4 · End Ore Set"
-			x: 19.2d
-			y: 10.0d
-			shape: "rsquare"
-			optional: true
-			icon: "terramity:onyx_armor_chestplate"
-			description: [
-				"Pieces: Onyx Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Crafted from End Onyx Ore in the Nullscape End."
-			]
-			tasks: [
-				{
-					id: "256FA3C9851ED162"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "3FC09020080E1B97"
-			title: "Terramity: Void Mage Armor"
-			subtitle: "Tier 4 · Void Caster Set"
-			x: 20.8d
-			y: 10.0d
-			shape: "rsquare"
-			optional: true
-			icon: "terramity:void_mage_chestplate"
-			description: [
-				"Pieces: Void Mage Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Forged from Void Alloy for spell-focused Void combat."
-			]
-			tasks: [
-				{
-					id: "55762282BC2F68C5"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "652B1CB49215F26E"
-			title: "Terramity: Nyxium Knight"
-			subtitle: "Tier 4 · Heavy Void Set"
-			x: 22.4d
-			y: 10.0d
-			shape: "rsquare"
-			optional: true
-			icon: "terramity:nyxium_knight_chestplate"
-			description: [
-				"Pieces: Nyxium Knight Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Endgame melee-oriented Nyxium armor set."
-			]
-			tasks: [
-				{
-					id: "4A0086BAC46ECD23"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "41D9D5B02652FFD9"
-			title: "Terramity: Reverium Paladin"
-			subtitle: "Tier 4 · Tank / Sustain Set"
-			x: 24.0d
-			y: 10.0d
-			shape: "rsquare"
-			optional: true
-			icon: "terramity:reverium_paladin_chestplate"
-			description: [
-				"Pieces: Reverium Paladin Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Defensive Tier 4 Terramity set designed for sustained boss encounters."
-			]
-			tasks: [
-				{
-					id: "6E6B248898C33189"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "6B833E88CFFD41B2"
-			title: "Terramity: Exodium Warlock"
-			subtitle: "Tier 4 · Superalloy Set \\& Gundalf's Hat"
-			x: 25.6d
-			y: 10.0d
-			shape: "rsquare"
-			optional: true
-			icon: "terramity:exodium_warlock_chestplate"
-			description: [
-				"Pieces: Exodium Warlock Helmet, Chestplate, Leggings, Boots, plus Gundalf's Hat.",
-				"",
-				"Peak Tier 4 Terramity superalloy armor."
-			]
-			tasks: [
-				{
-					id: "1C75DB1702287F6F"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "63053C291992246E"
-			title: "Skarrier: Tyrant Armor"
-			subtitle: "Tier 4 · Endorah Boss Set"
-			x: 27.2d
-			y: 10.0d
-			shape: "rsquare"
-			optional: true
-			icon: "skarrier_mobs:tyrant_armor_chestplate"
-			description: [
-				"Pieces: Tyrant Helmet, Chestplate, Leggings, and Boots.",
-				"",
-				"Forged from Tyrant Scales dropped by Endorah in the Nullscape End."
-			]
-			tasks: [
-				{
-					id: "78DF02FDC3B15C9A"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "12BF881552C735E9"
+			id: "249DA6B74CCCEC0E"
 			title: "Tier 5: Magitech Convergence Armors"
-			subtitle: "Tier 5 Overview · Hover any icon to check JEI"
+			subtitle: "Unlocked after Tier 4 Gate · Peak Prestige Gear"
 			x: -2.0d
-			y: 12.5d
+			y: 18.4d
 			shape: "diamond"
 			size: 1.45d
 			optional: true
-			icon: "synota:convergence_catalyst"
+			icon: "modern_industrialization:quantum_chestplate"
 			description: [
-				"Unlocks after conquering 2+ Tier 4 Guardians and Tier 4 Branch Mastery (Tier 5).",
-				"",
-				"Tier 5 represents the pinnacle synthesis of fully moduled Tier 4 MekaSuit, Cataclysm, Botania Terrasteel, Tyr, Warden, Etherium, and Terramity Void/Exodium builds."
+				"Unlocks alongside Tier 5: Magitech Convergence."
+				""
+				"Absolute pinnacle prestige armor representing total mastery of the pack."
 			]
 			tasks: [
 				{
-					id: "6FCC951B249F6A38"
+					id: "293824346BC9A216"
 					type: "checkmark"
 					title: "Browse Tier 5 catalog"
 				}
@@ -2246,62 +1326,45 @@
 			rewards: []
 		}
 		{
-			id: "6C9510D9D2C4D5CB"
-			title: "Tier 5: Convergence Synthesis Builds"
-			subtitle: "Tier 5 · Cross-Mod Endgame Defense"
+			id: "14EB88F28583ADF9"
+			title: "Modern Industrialization: Quantum Armor"
+			subtitle: "Tier 5 · Apex Industrial Exosuit"
 			x: 0.0d
-			y: 12.5d
+			y: 18.4d
+			shape: "rsquare"
+			optional: true
+			icon: "modern_industrialization:quantum_chestplate"
+			description: [
+				"Pieces: Quantum Helmet, Chestplate, Leggings, and Boots."
+				""
+				"The ultimate Modern Industrialization achievement — impervious prestige armor for the Hall of Fame."
+			]
+			tasks: [
+				{
+					id: "3B88FBF7EC17AE5B"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "21777320722F1A45"
+			title: "Eternal Stella Unbreakable Loadout"
+			subtitle: "Tier 5 · Forged for Eternity"
+			x: 1.6d
+			y: 18.4d
 			shape: "rsquare"
 			optional: true
 			icon: "forbidden_arcanus:eternal_stella"
 			description: [
-				"Pair fully upgraded MekaSuit, Warden, Cursium, Tyr, or Exodium Warlock armor with Forbidden \\& Arcanus Eternal Stella, all +3 boss Curios Charm slots, and leveled Relics."
+				"Upgrade: Apply Eternal Stella to any Tier 4-5 signature armor in a Smithing Table."
+				""
+				"Seals your favorite Magitech Convergence armor set with permanent indestructibility."
 			]
 			tasks: [
 				{
-					id: "2718764A2106B077"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "381FEAF8D18E6659"
-			title: "Tier 5: Black Matter \\& Prismatic"
-			subtitle: "Tier 5 · Apex Terramity Synergy"
-			x: 1.6d
-			y: 12.5d
-			shape: "rsquare"
-			optional: true
-			icon: "terramity:black_matter"
-			description: [
-				"Combine Tier 4 Void/Exodium/Nyxium sets with newly unlocked Black Matter, Profanum, and Antiprism curios and gauntlets."
-			]
-			tasks: [
-				{
-					id: "28DC2E36038B9860"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "2082467F681CBC1B"
-			title: "Tier 5: Hall of Fame Defense"
-			subtitle: "Tier 5 · Final Gauntlet Readiness"
-			x: 3.2d
-			y: 12.5d
-			shape: "rsquare"
-			optional: true
-			icon: "synota:apex_guild_trophy"
-			description: [
-				"Test your finalized armor build against Terramity's Ultra Sniffer and Virtue or the Cataclysm 6-Guardian Gauntlet to claim the Hall of Fame Trophy."
-			]
-			tasks: [
-				{
-					id: "085ED32C49DCC8ED"
+					id: "1BE6BA1CB38C73FF"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}

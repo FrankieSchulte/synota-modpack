@@ -11,18 +11,18 @@
 		{
 			id: "7623BF98DF795424"
 			title: "Enter Tier 4: Void \\& Mastery"
-			subtitle: "The Nullscape End, Mekanism, Gaia, and Cataclysm Citadels open"
+			subtitle: "The Nullscape End, Mekanism, Oritech Endgame, and Archmage rituals open"
 			x: 0.0d
 			y: 0.0d
 			shape: "hexagon"
 			size: 1.30d
 			icon: "synota:nether_lord_trophy"
 			description: [
-				"The End Portal is unsealed, and Osmium, Uranium, Fluorite, and Void ores are now harvestable.",
+				"The End Portal is unsealed, and Osmium, Uranium, Fluorite, End Platinum, Azure Silver, and Etherium ores are now harvestable.",
 				"",
-				"• Top Lane (Tech IV): Refined Storage autocrafting and full Mekanism 10.4.16 (Infuser -> Alloys \\& HDPE -> Fission \\& Polonium -> SPS Antimatter) leading to the Quantum Singularity Seal.",
+				"• Top Lane (Tech IV): Refined Storage 2 autocrafting, Mekanism 10.7 (Infuser -> Alloys \\& HDPE -> Fission \\& Polonium -> SPS Antimatter), Oritech Prometheum, Eclipse Alloy, and MI Digital Circuits leading to the Quantum Singularity Seal.",
 				"",
-				"• Bottom Lane (Magic IV): Botania Guardian of Gaia, Archmage \\& Netherite Grimoires, Dark Nether Star, and Marid Master Miner leading to the Archmage Astral Seal.",
+				"• Bottom Lane (Magic IV): Nature's Aura Depth Ingots, EvilCraft Tier 3 Promises, Archmage Grimoires, Dark Nether Star, and Marid Master Miner leading to the Archmage Astral Seal.",
 				"",
 				"• Center Spine: Conquer the Nullscape End Dragon and any 2 Cataclysm Void Guardians to open Tier 5: Magitech Convergence and earn your final Curios slot."
 			]
@@ -52,8 +52,8 @@
 		}
 		{
 			id: "446513C0505198E7"
-			title: "Tech IV: RS Pattern Autocrafting"
-			subtitle: "Automate complex crafts with Pattern Grid and Crafters"
+			title: "Tech IV: RS2 Pattern Autocrafting"
+			subtitle: "Automate complex crafts with Pattern Grid and Autocrafters"
 			x: 2.4d
 			y: -4.2d
 			shape: "rsquare"
@@ -62,11 +62,11 @@
 			description: [
 				"Set up on-demand autocrafting before scaling into Mekanism. Requires personal Tech III mastery.",
 				"",
-				"1. Attach a Pattern Grid, Crafter, and Crafter Manager to your Refined Storage network.",
+				"1. Attach a Pattern Grid, Autocrafter, and Autocrafter Manager to your Refined Storage 2 network.",
 				"",
 				"2. Place Blank Patterns in the Pattern Grid, click a JEI recipe plus icon (toggle Processing mode for furnace or machine recipes), and create the encoded pattern.",
 				"",
-				"3. Load crafting patterns into any Crafter on the network, or point a Crafter's arrow directly into a processing machine with an Importer pulling finished goods back."
+				"3. Load crafting patterns into any Autocrafter on the network, or point an Autocrafter directly into a processing machine with an Importer pulling finished goods back."
 			]
 			tasks: [
 				{
@@ -84,12 +84,12 @@
 				{
 					id: "260D03109E10C091"
 					type: "item"
-					item: "refinedstorage:crafter"
+					item: "refinedstorage:autocrafter"
 				}
 				{
 					id: "042C0A3218E61909"
 					type: "item"
-					item: "refinedstorage:crafter_manager"
+					item: "refinedstorage:autocrafter_manager"
 				}
 			]
 			rewards: [
@@ -120,7 +120,7 @@
 				"",
 				"1. Mine newly revealed Osmium, Uranium, and Fluorite veins in Overworld caves and smelt Raw Osmium into ingots.",
 				"",
-				"2. Craft a Metallurgic Infuser and an Enrichment Chamber, powering them via Thermal Dynamos, Ender IO Conduits, or Mekanism Universal Cables.",
+				"2. Craft a Metallurgic Infuser and an Enrichment Chamber, powering them via Oritech generators, Ender IO Conduits, or Mekanism Universal Cables.",
 				"",
 				"3. Run Redstone through your Enrichment Chamber first for Enriched Redstone (8x more efficient), load it into the Infuser's yellow left slot, and infuse Iron into Infused Alloy and Osmium into Basic Control Circuits."
 			]
@@ -295,9 +295,9 @@
 			description: [
 				"Forge your pinnacle Tier 4 Tech proof: the Quantum Singularity Seal.",
 				"",
-				"Ingredients (check JEI): Atomic Alloy, Ultimate Control Circuit, Polonium Pellet, HDPE Sheet, End Steel Ingot (Ender IO Alloy Smelter), and RS Advanced Processor.",
+				"Ingredients (check JEI): Mekanism Atomic Alloy, Ultimate Control Circuit, Polonium Pellet, Oritech Prometheum Ingot, Just Dire Things Eclipse Alloy Ingot, and Modern Industrialization Digital Circuit.",
 				"",
-				"Claiming this unlocks personal stage Tech IV: Mekanism \\& Autocrafting, qualifying you for Tier 5 and serving as the Science Pillar of the Convergence Catalyst."
+				"Claiming this unlocks personal stage Tech IV: Mekanism, Quantum \\& Autocrafting, qualifying you for Tier 5 and serving as the Science Pillar of the Convergence Catalyst."
 			]
 			tasks: [
 				{
@@ -451,7 +451,7 @@
 				"",
 				"1. Craft an Atomic Disassembler (or modular Meka-Tool) and MekaSuit armor pieces. Install upgrades at a Modification Station and open Mekanism's Module Tweaker from Controls to configure them.",
 				"",
-				"2. Place a Digital Miner (up to 24-block radius; boss altars, spawners, and Bedrock Black Matter stay protected) with Tag Filters such as forge:ores/osmium, and force-load its chunk via FTB Chunks."
+				"2. Place a Digital Miner (up to 24-block radius; boss altars and spawners stay protected) with Tag Filters such as c:ores/osmium, and force-load its chunk via FTB Chunks."
 			]
 			tasks: [
 				{
@@ -537,21 +537,19 @@
 		}
 		{
 			id: "568AD1EF1D6D3763"
-			title: "Magic IV: Guardian of Gaia"
-			subtitle: "Build the Gaia Arena and harvest Gaia Spirits"
+			title: "Magic IV: Depth Ingots \\& Tier 3 Promises"
+			subtitle: "Forge Nature's Aura Depth Ingots and EvilCraft Tier 3 Bowls"
 			x: 2.4d
 			y: 4.2d
 			shape: "rsquare"
-			icon: "botania:gaia_pylon"
+			icon: "naturesaura:depth_ingot"
 			dependencies: ["7623BF98DF795424"]
 			description: [
-				"Summon and defeat Botania's signature boss. Requires personal Magic III mastery.",
+				"Step Nature's Aura and EvilCraft into their pinnacle Tier 4 forms. Requires personal Magic III mastery.",
 				"",
-				"1. Build a powered Beacon in a flat open area (preview the exact arena layout in Lexica Botania) and place 4 Gaia Pylons diagonally around it (3 blocks out on X and Z, 1 block above the Beacon).",
+				"1. Combine Sky Ingots, Tainted Gold, and Void/Nether reagents (check the Book of Natural Aura or JEI) to forge Depth Ingots for Nature's Aura endgame tools and armor.",
 				"",
-				"2. Shift-use a Terrasteel Ingot on the Beacon to summon Gaia Guardian I, or a Gaia Spirit Ingot for Gaia Guardian II and Dice of Fate relics.",
-				"",
-				"3. Collect Gaia Spirits (life_essence) and craft a Gaia Spirit Ingot."
+				"2. Upgrade an EvilCraft Bowl of Promises all the way to Tier 3 inside your Blood Infuser — both Depth Ingots and the Tier 3 Bowl are core components of your Archmage Astral Seal."
 			]
 			tasks: [
 				{
@@ -564,22 +562,13 @@
 				{
 					id: "59637A763BBA2511"
 					type: "item"
-					item: "botania:gaia_pylon"
+					item: "naturesaura:depth_ingot"
 					count: 4L
-				}
-				{
-					id: "0AEE66274EE0D316"
-					type: "kill"
-					entity: "botania:doppleganger"
-					value: 1L
-					title: "Defeat the Guardian of Gaia"
-					icon: "botania:life_essence"
 				}
 				{
 					id: "52D57445EFF759CF"
 					type: "item"
-					item: "botania:life_essence"
-					count: 4L
+					item: "evilcraft:bowl_of_promises_tier3"
 				}
 			]
 			rewards: [
@@ -741,9 +730,9 @@
 			description: [
 				"Forge your pinnacle Tier 4 Magic proof: the Archmage Astral Seal.",
 				"",
-				"Primary recipe (check JEI): Gaia Spirit Ingot, Dark Nether Star, Gaia Spirits (life_essence), Stellarite Piece, Arcane Ingot, and Afrit Essence. An alternate Blood Magic and Ars Elemental recipe (Ethereal Slate, Mark of Mastery, and Hellforged Ingot) is also available in JEI.",
+				"Ingredients (check JEI): Forbidden \\& Arcanus Eternal Stella, Ars Elemental Mark of Mastery, Nature's Aura Depth Ingot, EvilCraft Bowl of Promises Tier 3, Malum Soul Stained Steel Ingot, and Iron's Spells Arcane Ingot.",
 				"",
-				"Claiming this unlocks personal stage Magic IV: Gaia \\& Hephaestus Mastery, qualifying you for Tier 5 and serving as the Arcana Pillar of the Convergence Catalyst."
+				"Claiming this unlocks personal stage Magic IV: Depth, Evil \\& Hephaestus Mastery, qualifying you for Tier 5 and serving as the Arcana Pillar of the Convergence Catalyst."
 			]
 			tasks: [
 				{
@@ -1246,9 +1235,9 @@
 			description: [
 				"Your Tier 4 End features YUNG's Better End Island rework for the Ender Dragon arena plus Nullscape's towering outer End biomes.",
 				"",
-				"1. Venture across the outer islands for End Cities, Cataclysm's Ruined Citadel, and Skarrier Mobs' Endorah encounters.",
+				"1. Venture across the outer islands for End Cities, Cataclysm's Ruined Citadel, End Platinum and Azure Silver veins, and Enigmatic Etherium Ore.",
 				"",
-				"2. Craft an End Stove (End's Delight) and cook Dragon Meat Stew, Grilled Shulker, or Chorus Flower Tea — all End's Delight feasts count toward Spice of Life variety and Hands-On Delight cooking."
+				"2. Craft an End Stove (End's Delight) and cook Dragon Meat Stew, Grilled Shulker, or Chorus Flower Tea — all End's Delight feasts count toward Spice of Life: Onion variety."
 			]
 			tasks: [
 				{
@@ -1274,7 +1263,7 @@
 		{
 			id: "608E268340A9AACC"
 			title: "Ars Elemental: Mark of Mastery"
-			subtitle: "Optional: Unite all four elements for alternate Magic IV Proof"
+			subtitle: "Optional: Unite all four elements for Magic IV mastery"
 			x: 2.4d
 			y: 6.0d
 			shape: "rsquare"
@@ -1286,7 +1275,7 @@
 				"",
 				"1. Gather Fire, Water, Air, Earth, Manipulation, and Abjuration essences and fuse them into the Mark of Mastery in your Enchanting Apparatus.",
 				"",
-				"2. Archmages following Blood Magic and Ars Elemental can combine Mark of Mastery with an Ethereal Slate and Hellforged Ingot to craft the Archmage Astral Seal (Magic IV Proof) via the alternate recipe in JEI."
+				"2. Combine your Mark of Mastery with Eternal Stella, Depth Ingots, and a Tier 3 Bowl of Promises to forge the Archmage Astral Seal (Magic IV Proof)."
 			]
 			tasks: [
 				{
@@ -1311,26 +1300,26 @@
 		}
 		{
 			id: "1923AA99EAA632B0"
-			title: "Blood Magic Endgame: Ethereal Slates \\& Endless Realm"
-			subtitle: "Optional: Reach Tier 5 Altar and mine Demonite in the Dungeon"
+			title: "EvilCraft Endgame: Mace of Destruction"
+			subtitle: "Optional: Trap Vengeance Spirits and forge EvilCraft's apex mace"
 			x: 7.2d
 			y: 6.0d
 			shape: "rsquare"
 			optional: true
-			icon: "bloodmagic:etherealslate"
+			icon: "evilcraft:mace_of_destruction"
 			dependencies: ["06FEA6F90339D01D"]
 			description: [
-				"Push your Blood Altar to Tier 5 and open Blood Magic's Endless Realm dungeon dimension.",
+				"Harness Vengeance Spirits and massive blood reserves for EvilCraft's strongest weapon.",
 				"",
-				"1. Upgrade your Blood Altar with Demon Blood Shards and Beacons to craft an Archmage Blood Orb and Ethereal Slates.",
+				"1. Use a Vengeance Ring and Piercing Vengeance Focus to subdue Vengeance Spirits, trapping them inside a Box of Eternal Closure to fuel a Spirit Furnace.",
 				"",
-				"2. Perform the Edge of the Hidden Realm ritual (using a Ritual Diviner) to enter the Endless Realm (bloodmagic:dungeon), explore its sealed rooms, and smelt Demonite Ore into Hellforged Ingots."
+				"2. Infuse a Mace of Destruction inside your Tier 3 Blood Infuser to unleash devastating area explosions powered by Blood."
 			]
 			tasks: [
 				{
 					id: "51881DBAC200C999"
 					type: "item"
-					item: "bloodmagic:etherealslate"
+					item: "evilcraft:mace_of_destruction"
 				}
 			]
 			rewards: [
@@ -1349,26 +1338,26 @@
 		}
 		{
 			id: "71C9055FE1A96628"
-			title: "Enigmatic Legacy: Etherium \\& Eye of the Nebula"
+			title: "Enigmatic Legacy+: Etherium \\& Eye of the Nebula"
 			subtitle: "Optional: Refine End Etherium for endgame curios"
 			x: 9.6d
 			y: 6.0d
 			shape: "rsquare"
 			optional: true
-			icon: "enigmaticlegacy:eye_of_nebula"
+			icon: "enigmaticlegacyplus:eye_of_nebula"
 			dependencies: ["3D4A269A5B72789C"]
 			description: [
-				"Nullscape's outer End hides Etherium Ore — the core material for Enigmatic Legacy's Tier 4 relics.",
+				"Nullscape's outer End hides Etherium Ore — a required Tier 5 Convergence reagent and the heart of Enigmatic Legacy+'s Tier 4 curios.",
 				"",
-				"1. Mine Etherium Ore in the End and refine Etherium Scraps into Etherium Ingots.",
+				"1. Mine Etherium Ore in the End and refine Raw Etherium into Etherium Ingots.",
 				"",
-				"2. Check JEI for craftable Tier 4 relics such as Eye of the Nebula (magic power, resistance, and attack phase-dodge), Enigmatic Elytra, and Ender Slayer."
+				"2. Check JEI for active Tier 4 curios and weapons such as Eye of the Nebula, Void Pearl, and Ender Slayer (note: over-tuned creative-tier scrolls and Etherium Armor remain intentionally disabled for pack balance)."
 			]
 			tasks: [
 				{
 					id: "16DCC38558AFE80C"
 					type: "item"
-					item: "enigmaticlegacy:etherium_ingot"
+					item: "enigmaticlegacyplus:etherium_ingot"
 				}
 			]
 			rewards: [
@@ -1423,6 +1412,54 @@
 					id: "63AF287726CFD82C"
 					type: "xp"
 					xp: 320
+				}
+			]
+		}
+		{
+			id: "6E29C4A18B70F3D5"
+			title: "Oritech, Eclipse Alloy \\& MI Digital (Optional)"
+			subtitle: "Forge Prometheum, Eclipse Alloy, and MI Digital Circuits for Tech IV"
+			x: 4.8d
+			y: -6.0d
+			shape: "rsquare"
+			optional: true
+			icon: "oritech:prometheum_ingot"
+			dependencies: ["719E09D964BD8A7A"]
+			description: [
+				"Combine your three modern Tier 4 tech trees to assemble the Quantum Singularity Seal and unlock endgame orbital firepower.",
+				"",
+				"1. Mine End Platinum Ore and run Oritech's Atomic Forge to produce Prometheum Ingots (plus Oritech Exo Armor and Enderic Lenses).",
+				"",
+				"2. Craft Shadowpulse Goo (Tier 4 Just Dire Things) to transmute Netherite Blocks into Eclipse Alloy Ingots (and unlock the Time Wand and Portal Gun), and finish Modern Industrialization's Digital Circuit line."
+			]
+			tasks: [
+				{
+					id: "1C84B5D27E09A6F3"
+					type: "item"
+					item: "oritech:prometheum_ingot"
+				}
+				{
+					id: "5A30E7F19C48B2D6"
+					type: "item"
+					item: "justdirethings:eclipsealloy_ingot"
+				}
+				{
+					id: "7D91F2C43A65E8B0"
+					type: "item"
+					item: "modern_industrialization:digital_circuit"
+				}
+			]
+			rewards: [
+				{
+					id: "2B67D9A41F30E5C8"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 20
+				}
+				{
+					id: "4F13A8E62C79B0D4"
+					type: "xp"
+					xp: 460
 				}
 			]
 		}

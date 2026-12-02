@@ -24,7 +24,7 @@
 				"",
 				"2. Forge and channel the Magitech Convergence Catalyst in the open air to perform the Convergence Ritual.",
 				"",
-				"3. Complete either Apex Finale (Terramity's Ultra Sniffer/Virtue or the Cataclysm 6-Guardian Gauntlet) to claim the Hall of Fame Trophy and 5 Platinum."
+				"3. Complete either Apex Finale (the Quantum \\& Realm Titans Gauntlet or the Cataclysm 6-Guardian Gauntlet) to claim the Hall of Fame Trophy and 5 Platinum."
 			]
 			tasks: [
 				{
@@ -114,7 +114,7 @@
 			description: [
 				"Forge the centerpiece relic of the pack and perform the in-world ritual.",
 				"",
-				"1. Combine Quantum Singularity Seal, Archmage Astral Seal, Antimatter Pellet, Dark Nether Star, Gaia Spirit Ingot, and Tier 4 Cataclysm Guardian drops (check JEI) to craft the Soulbound Magitech Convergence Catalyst.",
+				"1. Combine Quantum Singularity Seal, Archmage Astral Seal, Modern Industrialization Quantum Circuit, Mekanism Antimatter Pellet, Oritech Enderic Lens, Enigmatic Legacy+ Etherium Ingot, Cataclysm Ignitium Ingot, Eternal Starlight Aethersent Ingot, and a Nether Star (check JEI) to craft the Soulbound Magitech Convergence Catalyst.",
 				"",
 				"2. Stand in an open area with your party and use the Convergence Catalyst to trigger the in-world helix and burst ritual.",
 				"",
@@ -149,28 +149,56 @@
 		}
 		{
 			id: "06FD9F631E3C7DE3"
-			title: "Apex Path A: Terramity Ultra Sniffer \\& Virtue"
-			subtitle: "Optional: Defeat Terramity's Apex Titans"
+			title: "Apex Path A: Quantum \\& Realm Titans"
+			subtitle: "Optional: Forge Quantum Tech and conquer Realm Apex Bosses"
 			x: 9.0d
 			y: -2.2d
 			shape: "rsquare"
 			optional: true
-			icon: "terramity:black_matter"
+			icon: "modern_industrialization:quantum_machine_hull"
 			dependencies: ["45E3D8F305BEAA70"]
 			description: [
-				"Black Matter and Profanum gear are now unlocked.",
+				"Modern Industrialization Quantum technology is now unlocked.",
 				"",
-				"Defeat Terramity's Ultra Sniffer or Virtue — either titan drops the Soulbound Frontier Guild Hall of Fame Trophy directly alongside 50 Gold and an apex Combat Manual."
+				"Assemble a Quantum Machine Hull and conquer three cross-realm titans (Helvar the Underworld Knight, the Lunar Monstrosity, and the Ancient Fire King) to claim the Soulbound Frontier Guild Hall of Fame Trophy directly."
 			]
 			tasks: [
 				{
 					id: "1618C25E1F7E011B"
 					type: "item"
-					item: "terramity:black_matter"
-					count: 2L
+					item: "modern_industrialization:quantum_machine_hull"
+				}
+				{
+					id: "3E51C7A2B908D4F1"
+					type: "kill"
+					entity: "block_factorys_bosses:underworld_knight"
+					value: 1L
+					title: "Defeat Helvar, The Underworld Knight"
+					icon: "block_factorys_bosses:knight_sword"
+				}
+				{
+					id: "4C82B9D1E053A7F6"
+					type: "kill"
+					entity: "eternal_starlight:lunar_monstrosity"
+					value: 1L
+					title: "Defeat Lunar Monstrosity"
+					icon: "eternal_starlight:petal_scythe"
+				}
+				{
+					id: "6D14F8E3C290B5A2"
+					type: "kill"
+					entity: "irons_spellbooks:fire_boss"
+					value: 1L
+					title: "Defeat Tyros, First Flamebearer"
+					icon: "irons_spellbooks:pyrium_staff"
 				}
 			]
 			rewards: [
+				{
+					id: "5B73A1D4E892C0F5"
+					type: "item"
+					item: "synota:apex_guild_trophy"
+				}
 				{
 					id: "6BEDBEDEDD960C8B"
 					type: "item"
@@ -279,7 +307,7 @@
 			description: [
 				"From primitive Flint and Copper to Sky \\& Steel, Scorched Depths, Void Citadels, and finally uniting high science with deep arcana, your party has conquered ScrubNub Synota's Super Slimy Scientifically Sanctimonious Suite of Mods.",
 				"",
-				"Submit your Soulbound Frontier Guild Hall of Fame Trophy (earned from Terramity's Ultra Sniffer/Virtue or the Cataclysm 6-Guardian Gauntlet) to enshrine your party in the Hall of Fame and claim 5 Platinum Coins and 2 Grand Mastery Tomes."
+				"Submit your Soulbound Frontier Guild Hall of Fame Trophy (earned from either Apex Path A or Apex Path B) to enshrine your party in the Hall of Fame and claim 5 Platinum Coins and 2 Grand Mastery Tomes."
 			]
 			tasks: [
 				{
@@ -343,12 +371,12 @@
 			y: -3.2d
 			shape: "rsquare"
 			optional: true
-			icon: "relics:infinity_ham"
+			icon: "artifacts:eternal_steak"
 			dependencies: ["45E3D8F305BEAA70"]
 			description: [
 				"With all three permanent boss Curios Charm slots unlocked and your Convergence build online, polish every slot to perfection.",
 				"",
-				"1. Max out the skill trees on your favorite Relics curios and fill remaining Charm slots with Artifacts, Terramity, or Enigmatic Legacy relics.",
+				"1. Max out the skill trees on your favorite Relics curios and fill remaining Charm slots with Artifacts, Nature's Aura, or Enigmatic Legacy+ relics.",
 				"",
 				"2. Apply Forbidden \\& Arcanus Eternal Stella in a Smithing Table to make your signature endgame armor and weapons permanently unbreakable."
 			]
@@ -375,24 +403,29 @@
 		}
 		{
 			id: "71A1DA4D281DAA6B"
-			title: "Apex Mastery: Black Matter \\& Prismatic Relics"
-			subtitle: "Optional: Forge Terramity's post-convergence superweapons"
+			title: "Apex Mastery: Quantum Armor \\& Orbital Railgun"
+			subtitle: "Optional: Assemble post-convergence Quantum gear and superweapons"
 			x: 12.4d
 			y: -2.6d
 			shape: "rsquare"
 			optional: true
-			icon: "terramity:prismatic_gauntlet"
+			icon: "modern_industrialization:quantum_chestplate"
 			dependencies: ["06FD9F631E3C7DE3"]
 			description: [
-				"Challenge Terramity's superbosses again to complete your Black Matter, Profanum, and Antiprism trophy arsenal.",
+				"Push your endgame factories to the absolute peak by forging Modern Industrialization Quantum Armor, the Quantum Sword, and the Orbital Railgun.",
 				"",
-				"Check JEI and the Weapons Compendium for endgame showpieces including the Prismatic Gauntlet, Divergency Gauntlet, and Black Hole Bomb."
+				"Check JEI and the Armor and Weapons Compendiums to inspect your full Tier 5 showcase collection."
 			]
 			tasks: [
 				{
 					id: "0DF7CB546A332669"
-					type: "checkmark"
-					title: "Explore Terramity Tier 5 superweapons"
+					type: "item"
+					item: "modern_industrialization:quantum_chestplate"
+				}
+				{
+					id: "1F94E2C58A70B3D1"
+					type: "item"
+					item: "orbital_railgun:orbital_railgun"
 				}
 			]
 			rewards: [
@@ -442,48 +475,6 @@
 					id: "3404A520491F92C9"
 					type: "xp"
 					xp: 450
-				}
-			]
-		}
-		{
-			id: "1236D964CE37E573"
-			title: "Secret Realm: The Mushroom Kingdom"
-			subtitle: "Optional Easter Egg: Seek Peach's Castle and 6 Power Stars"
-			x: 15.4d
-			y: 0.0d
-			shape: "hexagon"
-			size: 1.30d
-			optional: true
-			icon: "mario64_dimension:power_star_trophy"
-			dependencies: ["3346170A57B979AD"]
-			description: [
-				"Whispered guild rumors describe an impossible relic hidden somewhere in the Overworld: a glossy Suspicious Green Warp Pipe or a rippling Mysterious Castle Painting.",
-				"",
-				"1. Sneak atop a Suspicious Green Warp Pipe or leap straight through a liquid Mysterious Castle Painting to arrive in Peach's Castle Courtyard.",
-				"",
-				"2. Cross the bridge into the Grand Lobby, dive into the Bob-omb Battlefield painting, and track all 6 Power Stars using /sm64 stars (climb Bob-omb Mountain to topple King Bob-omb for the wearable Red Plumber's Cap).",
-				"",
-				"3. Fall damage is disabled inside the Mushroom Kingdom, and sneaking on the gold Return Warp Pipe brings you straight back to your exact Overworld spot with all gear intact."
-			]
-			tasks: [
-				{
-					id: "79D4E88F01969F64"
-					type: "dimension"
-					dimension: "mario64_dimension:mushroom_kingdom"
-					title: "Discover the Mushroom Kingdom"
-					icon: "mario64_dimension:power_star_trophy"
-				}
-			]
-			rewards: [
-				{
-					id: "5D3704F9BA94E4A6"
-					type: "item"
-					item: "lightmanscurrency:coin_emerald"
-				}
-				{
-					id: "633A2F3607470811"
-					type: "xp"
-					xp: 640
 				}
 			]
 		}

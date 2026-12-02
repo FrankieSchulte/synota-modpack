@@ -11,20 +11,20 @@
 		{
 			id: "6D5EEEAD40CB0917"
 			title: "Enter Tier 2: Sky \\& Steel"
-			subtitle: "The Aether portal, Diamonds, Thermal, and Botania open"
+			subtitle: "The Aether portal, Diamonds, Oritech, MI Steam, and Nature's Aura open"
 			x: 0.0d
 			y: 0.0d
 			shape: "hexagon"
 			size: 1.30d
 			icon: "synota:frontier_boss_trophy"
 			description: [
-				"Diamond, Emerald, and Nickel veins are now harvestable, and the Aether sky dimension is unsealed.",
+				"Diamond, Emerald, Nickel, Bort, Bauxite, and Antimony veins are now harvestable, and the Aether sky dimension is unsealed.",
 				"",
-				"• Top Lane (Tech II): Thermal Expansion power, ore doubling, and advanced alloys leading to the Industrial Alloy Seal.",
+				"• Top Lane (Tech II): Oritech multiblock machines, Just Dire Things alloys, and Modern Industrialization Steam leading to the Industrial Alloy Seal.",
 				"",
-				"• Bottom Lane (Magic II): Botania mana production, Runic Altar, Terrasteel, and Apprentice Ars leading to the Verdant Mana Seal.",
+				"• Bottom Lane (Magic II): Nature's Aura natural rituals, Sky Ingots, Hexerei cloth, and Apprentice Ars leading to the Verdant Aura Seal.",
 				"",
-				"• Center Spine: Ascend to The Aether, explore its sky dungeons, and conquer the Sun Spirit to unseal The Nether."
+				"• Center Spine: Ascend to The Aether, explore its sky dungeons, and conquer the Sun Spirit to unseal The Nether and Eternal Starlight."
 			]
 			tasks: [
 				{
@@ -46,21 +46,19 @@
 		}
 		{
 			id: "10C1B81DAE466906"
-			title: "Tech II: Machine Frame \\& First RF"
-			subtitle: "Craft a Machine Frame and Stirling Dynamo"
+			title: "Tech II: Oritech Power \\& Pulverizer"
+			subtitle: "Generate RF with Oritech and process Nickel veins"
 			x: 2.2d
 			y: -3.4d
 			shape: "rsquare"
-			icon: "thermal:dynamo_stirling"
+			icon: "oritech:basic_generator_block"
 			dependencies: ["6D5EEEAD40CB0917"]
 			description: [
-				"Thermal Expansion introduces RF power and clean, upgradable machines. Requires personal Tech I mastery.",
+				"Oritech introduces expandable sci-fi multiblock machines powered by RF. Requires personal Tech I mastery.",
 				"",
-				"1. Craft a Redstone Flux Coil (Gold + Redstone) and a Machine Frame (Iron + Glass + Tin Gear).",
+				"1. Mine newly revealed Nickel veins and build a Basic Generator fed with coal, charcoal, or biofuel to start producing RF.",
 				"",
-				"2. Craft a Stirling Dynamo and feed it coal, charcoal, or wood to begin generating RF.",
-				"",
-				"3. Rotate the dynamo's red output coil with a Crescent Hammer (Thermal Wrench) so it faces your cables or machines."
+				"2. Build a Pulverizer (place Machine Cores around it to form its multiblock frame — check JEI or the machine ghost preview) to crush raw ores for bonus metal dusts."
 			]
 			tasks: [
 				{
@@ -73,17 +71,18 @@
 				{
 					id: "2E6FF54C673E317C"
 					type: "item"
-					item: "thermal:rf_coil"
+					item: "oritech:basic_generator_block"
 				}
 				{
 					id: "2D552AA07D826287"
 					type: "item"
-					item: "thermal:machine_frame"
+					item: "oritech:pulverizer_block"
 				}
 				{
 					id: "119F7FEA73D3F837"
 					type: "item"
-					item: "thermal:dynamo_stirling"
+					item: "oritech:nickel_ingot"
+					count: 4L
 				}
 			]
 			rewards: [
@@ -102,31 +101,36 @@
 		}
 		{
 			id: "453304510B8AF638"
-			title: "Tech II: Fluxducts \\& Redstone Furnace"
-			subtitle: "Wire RF power into your first electric furnace"
+			title: "Tech II: Oritech Foundry \\& Assembler"
+			subtitle: "Forge Biosteel and craft Motors in the Assembler"
 			x: 4.4d
 			y: -3.4d
 			shape: "rsquare"
-			icon: "thermal:machine_furnace"
+			icon: "oritech:assembler_block"
 			dependencies: ["10C1B81DAE466906"]
 			description: [
-				"Connect your power generator to electric processing machines.",
+				"Expand your Oritech workshop with automated alloying and component assembly.",
 				"",
-				"1. Craft Fluxducts (Thermal Dynamics) and run them from the red coil of your Stirling Dynamo into a Redstone Furnace.",
+				"1. Build an Oritech Foundry to alloy Biosteel, Steel, and Electrum cleanly without manual casting.",
 				"",
-				"2. Open the Redstone Furnace's Configuration tab (right side) to assign blue Input and orange Output faces, and toggle Auto-Input/Output to connect directly with adjacent chests."
+				"2. Build an Assembler to press coils, Motors, and advanced machine parts at far lower raw-material cost."
 			]
 			tasks: [
 				{
 					id: "641221B20104CA90"
 					type: "item"
-					item: "thermal:energy_duct"
-					count: 6L
+					item: "oritech:foundry_block"
 				}
 				{
 					id: "2A6839C7FAD9A9D0"
 					type: "item"
-					item: "thermal:machine_furnace"
+					item: "oritech:assembler_block"
+				}
+				{
+					id: "1C8B94E25F0A7D63"
+					type: "item"
+					item: "oritech:motor"
+					count: 2L
 				}
 			]
 			rewards: [
@@ -145,32 +149,36 @@
 		}
 		{
 			id: "43F3628E7FD359F9"
-			title: "Tech II: Pulverizer \\& Ore Doubling"
-			subtitle: "Crush raw ores into dusts for bonus metal yield"
+			title: "Tech II: Oritech Battery \\& Steel"
+			subtitle: "Store RF in a Basic Battery and stockpile Steel"
 			x: 6.6d
 			y: -3.4d
 			shape: "rsquare"
-			icon: "thermal:machine_pulverizer"
+			icon: "oritech:basic_battery"
 			dependencies: ["453304510B8AF638"]
 			description: [
-				"Set up your first automated ore-processing line.",
+				"Buffer your RF output and forge Tier 2's core structural alloys.",
 				"",
-				"1. Craft a Pulverizer and connect it to your Fluxduct power line beside your Redstone Furnace.",
+				"1. Craft a Basic Battery to stabilize power delivery across your Oritech machines.",
 				"",
-				"2. Feed Raw Iron, Copper, Gold, Tin, Silver, Lead, or newly unlocked Nickel into the Pulverizer to produce bonus metal dusts plus secondary byproducts (such as Gold dust from Copper).",
-				"",
-				"3. Set the Pulverizer's facing side to orange Output and the Redstone Furnace's matching side to blue Input so dusts smelt automatically."
+				"2. Alloy Electrum (Gold + Silver) and Steel (Iron + Coal/Carbon) in your Oritech Foundry — both feed directly into your Tier 2 Industrial Alloy Seal."
 			]
 			tasks: [
 				{
 					id: "5824203E1DB5088D"
 					type: "item"
-					item: "thermal:machine_pulverizer"
+					item: "oritech:basic_battery"
 				}
 				{
 					id: "1A4FA5D43824CF13"
 					type: "item"
-					item: "thermal:nickel_ingot"
+					item: "oritech:steel_ingot"
+					count: 4L
+				}
+				{
+					id: "5B82C0E4A71D39F2"
+					type: "item"
+					item: "oritech:electrum_ingot"
 					count: 4L
 				}
 			]
@@ -190,38 +198,36 @@
 		}
 		{
 			id: "372D17B200B0561A"
-			title: "Tech II: Induction Smelter \\& Core Alloys"
-			subtitle: "Blend Invar and Electrum directly in an Induction Smelter"
+			title: "Tech II: Just Dire Things Alloys"
+			subtitle: "Transmute Ferricore and Blazegold with Tier 1-2 Goo"
 			x: 8.8d
 			y: -3.4d
 			shape: "rsquare"
-			icon: "thermal:machine_smelter"
+			icon: "justdirethings:ferricore_ingot"
 			dependencies: ["43F3628E7FD359F9"]
 			description: [
-				"The Induction Smelter alloys metals cleanly without needing a Smeltery.",
+				"Just Dire Things turns world-placed Goo blocks into high-utility alloys, upgradable tools, and compact automation.",
 				"",
-				"1. Craft and power an Induction Smelter.",
+				"1. Place Iron Blocks touching your Primogel Goo (Tier 1) and mine the converted Raw Ferricore Ore to smelt Ferricore Ingots.",
 				"",
-				"2. Combine 2 Iron + 1 Nickel for Invar Ingots, and 1 Gold + 1 Silver for Electrum Ingots.",
-				"",
-				"3. Invar and Electrum unlock Integral Components and higher Thermal machines."
+				"2. Craft Blazebloom Goo (Tier 2) — feed it in-world as shown in JEI and place Gold Blocks adjacent to it to produce Blazegold Ingots."
 			]
 			tasks: [
 				{
 					id: "1BD70DF33FA6A48A"
 					type: "item"
-					item: "thermal:machine_smelter"
+					item: "justdirethings:ferricore_ingot"
+					count: 4L
 				}
 				{
 					id: "4501C70D122729F0"
 					type: "item"
-					item: "thermal:invar_ingot"
-					count: 4L
+					item: "justdirethings:gooblock_tier2"
 				}
 				{
 					id: "5426A9AFA4EEC5C0"
 					type: "item"
-					item: "thermal:electrum_ingot"
+					item: "justdirethings:blazegold_ingot"
 					count: 4L
 				}
 			]
@@ -241,44 +247,40 @@
 		}
 		{
 			id: "482EB4A289BA0D9A"
-			title: "Tech II: Augments, Press \\& Signalum"
-			subtitle: "Upgrade machines and forge Signalum and Lumium"
+			title: "Tech II: Modern Industrialization Steam"
+			subtitle: "Build a Forge Hammer, Bronze Boiler, and Coke Oven"
 			x: 11.0d
 			y: -3.4d
 			shape: "rsquare"
-			icon: "thermal:signalum_ingot"
+			icon: "modern_industrialization:bronze_machine_casing"
 			dependencies: ["372D17B200B0561A"]
 			description: [
-				"Speed up your workshop and forge Tier 2's top alloys.",
+				"Modern Industrialization launches your Steam Age factory, scaling from Bronze Steam all the way to Tier 5 Quantum tech.",
 				"",
-				"1. Craft a Hardened Integral Component and slot it into any Thermal machine's Augments tab to raise speed and energy capacity.",
+				"1. Craft the Modern Industrialization Guidebook and a Forge Hammer (slot a Hammer tool inside) to stamp Bronze Plates, Rods, and Curved Plates cleanly.",
 				"",
-				"2. Build a Multiservo Press (with Gear and Plate dies) to stamp plates and gears efficiently.",
-				"",
-				"3. Alloy Signalum (Copper + Silver + Redstone) and Lumium (Tin + Silver + Glowstone) in your Induction Smelter."
+				"2. Assemble a Bronze Boiler (supply Water and coal) to power Bronze Macerators and Compressors, craft a Bronze Machine Casing, and construct a Coke Oven for industrial Steel production."
 			]
 			tasks: [
 				{
 					id: "5A8DF46CDA09445B"
 					type: "item"
-					item: "thermal:upgrade_augment_1"
+					item: "modern_industrialization:forge_hammer"
 				}
 				{
 					id: "676C7392078363AD"
 					type: "item"
-					item: "thermal:machine_press"
+					item: "modern_industrialization:bronze_boiler"
 				}
 				{
 					id: "2AA52CDD8E39DB42"
 					type: "item"
-					item: "thermal:signalum_ingot"
-					count: 4L
+					item: "modern_industrialization:bronze_machine_casing"
 				}
 				{
 					id: "28E46C473111D5D1"
 					type: "item"
-					item: "thermal:lumium_ingot"
-					count: 4L
+					item: "modern_industrialization:coke_oven"
 				}
 			]
 			rewards: [
@@ -306,9 +308,9 @@
 			icon: "synota:tech_proof_t2"
 			dependencies: ["482EB4A289BA0D9A"]
 			description: [
-				"Forge your Tier 2 Tech proof: the Industrial Alloy Seal (check JEI for exact ingredients).",
+				"Forge your Tier 2 Tech proof: the Industrial Alloy Seal (Steel, Oritech Motor, Ferricore Ingot, Oritech Basic Battery, and MI Bronze Machine Casing — check JEI for exact layout).",
 				"",
-				"Claiming this unlocks personal stage Tech II: Thermal Automation, qualifying you for Tier 3 Refined Storage, Ender IO, and Industrial Foregoing progression."
+				"Claiming this unlocks personal stage Tech II: Oritech, Dire Things \\& Steam, qualifying you for Tier 3 Refined Storage 2, Ender IO, and Industrial Foregoing progression."
 			]
 			tasks: [
 				{
@@ -346,21 +348,19 @@
 		}
 		{
 			id: "3383042A9E0D1AC7"
-			title: "Magic II: Botania \\& Pure Daisy"
-			subtitle: "Craft Lexica Botania, Petal Apothecary, and Pure Daisy"
+			title: "Magic II: Nature's Aura \\& Brilliant Fiber"
+			subtitle: "Infuse tree leaves with Brilliant Fiber to harvest Gold Leaf"
 			x: 2.2d
 			y: 3.4d
 			shape: "rsquare"
-			icon: "botania:pure_daisy"
+			icon: "naturesaura:gold_leaf"
 			dependencies: ["6D5EEEAD40CB0917"]
 			description: [
-				"Botania is a flower-driven natural magic system powered by Mana. Requires personal Magic I mastery.",
+				"Nature's Aura is a world-ambient natural magic system where living ecosystems fuel altars, rituals, and sky-forged tools. Requires personal Magic I mastery.",
 				"",
-				"1. Craft a Lexica Botania (Book + Sapling) — it documents every flower, ritual, and multiblock in detail.",
+				"1. Craft Brilliant Fiber and place it onto leaves of any living tree. Watch the golden shimmer spread across the canopy, then break the golden leaves for Gold Leaf.",
 				"",
-				"2. Place a Petal Apothecary, fill it with a Water Bucket, toss in 4 White Mystical Petals, and finish by tossing in Wheat Seeds to create a Pure Daisy.",
-				"",
-				"3. Plant the Pure Daisy on grass and ring it with 8 Wood Logs or 8 Stone blocks. After a minute, they transmute into Livingwood and Livingrock."
+				"2. Craft Gold Leaf into Gold Powder and consult the Book of Natural Aura (Patchouli book in JEI) for exact multiblock previews."
 			]
 			tasks: [
 				{
@@ -373,17 +373,20 @@
 				{
 					id: "2E972462DAE008BB"
 					type: "item"
-					item: "botania:lexicon"
+					item: "naturesaura:gold_fiber"
+					count: 4L
 				}
 				{
 					id: "5D0A769DC5E27968"
 					type: "item"
-					item: "botania:apothecary_default"
+					item: "naturesaura:gold_leaf"
+					count: 8L
 				}
 				{
 					id: "5840814365F1BAB5"
 					type: "item"
-					item: "botania:pure_daisy"
+					item: "naturesaura:gold_powder"
+					count: 4L
 				}
 			]
 			rewards: [
@@ -402,50 +405,31 @@
 		}
 		{
 			id: "0EFFA7D10D1838CA"
-			title: "Magic II: Endoflames \\& Mana Pool"
-			subtitle: "Generate Mana and store it inside a Mana Pool"
+			title: "Magic II: Natural Altar \\& Infused Iron"
+			subtitle: "Build the Natural Altar and infuse ambient Aura into Iron"
 			x: 4.4d
 			y: 3.4d
 			shape: "rsquare"
-			icon: "botania:mana_pool"
+			icon: "naturesaura:nature_altar"
 			dependencies: ["3383042A9E0D1AC7"]
 			description: [
-				"Set up your first automated Mana loop.",
+				"Channel surrounding Overworld Aura directly into mundane materials.",
 				"",
-				"1. Craft a Wand of the Forest, a Mana Spreader (Livingwood), a Mana Pool (Livingrock), and 2 or more Endoflames in your Petal Apothecary.",
+				"1. Craft a Natural Altar via a Ritual of the Forest (ring an Oak Sapling with Gold Powder and Wooden Stands as shown in the Book of Natural Aura).",
 				"",
-				"2. Plant the Endoflames near the Mana Spreader, then shift-use the Wand of the Forest on the Spreader and on the Mana Pool to link them.",
-				"",
-				"3. Drop burnable fuel (Coal, Charcoal, or Coal Blocks) onto the ground near the Endoflames. They absorb the fuel and fire green Mana bursts into your Pool."
+				"2. Build the Natural Altar stone-and-brick pedestal multiblock around it, then place Iron Ingots on top to infuse them into Infused Iron."
 			]
 			tasks: [
 				{
 					id: "6DAAEE90C2148B88"
 					type: "item"
-					item: "botania:livingwood_log"
-					count: 8L
+					item: "naturesaura:nature_altar"
 				}
 				{
 					id: "56E0FCADDFAB5327"
 					type: "item"
-					item: "botania:livingrock"
+					item: "naturesaura:infused_iron"
 					count: 8L
-				}
-				{
-					id: "53845CFC70656ACF"
-					type: "item"
-					item: "botania:endoflame"
-					count: 2L
-				}
-				{
-					id: "135F4FF50193110A"
-					type: "item"
-					item: "botania:mana_spreader"
-				}
-				{
-					id: "4E1CD8F30A4B3E75"
-					type: "item"
-					item: "botania:mana_pool"
 				}
 			]
 			rewards: [
@@ -464,39 +448,30 @@
 		}
 		{
 			id: "55A2E9BEB7842023"
-			title: "Magic II: Manasteel \\& Mana Gems"
-			subtitle: "Infuse Iron, Ender Pearls, and Diamonds in your Mana Pool"
+			title: "Magic II: Environmental Eye \\& Tokens"
+			subtitle: "Measure local Aura balance and craft Emotion Tokens"
 			x: 6.6d
 			y: 3.4d
 			shape: "rsquare"
-			icon: "botania:manasteel_ingot"
+			icon: "naturesaura:token_joy"
 			dependencies: ["0EFFA7D10D1838CA"]
 			description: [
-				"Once your Mana Pool holds Mana, toss base materials directly into the pool to transmute them.",
+				"Keep your region's Aura healthy as you draw power from the landscape.",
 				"",
-				"1. Drop Iron Ingots into the Mana Pool to create Manasteel Ingots.",
+				"1. Craft an Environmental Eye and equip it in a Curios slot to see the live Aura gauge on your HUD (replenish drained Aura using a Canopy Diminisher or Swamp Homi).",
 				"",
-				"2. Drop Ender Pearls for Mana Pearls and Diamonds for Mana Diamonds.",
-				"",
-				"3. These three infused materials are required for Runes, Sparks, and Terrasteel."
+				"2. Perform the Ritual of the Forest to craft Tokens of Joy — key catalysts for both Aura devices and your Tier 2 Magic Proof."
 			]
 			tasks: [
 				{
 					id: "1025ADB434A43686"
 					type: "item"
-					item: "botania:manasteel_ingot"
-					count: 8L
+					item: "naturesaura:eye"
 				}
 				{
 					id: "41A2B5BA73E4B407"
 					type: "item"
-					item: "botania:mana_pearl"
-					count: 2L
-				}
-				{
-					id: "1E62D496D99B9935"
-					type: "item"
-					item: "botania:mana_diamond"
+					item: "naturesaura:token_joy"
 					count: 2L
 				}
 			]
@@ -516,37 +491,36 @@
 		}
 		{
 			id: "6EFC47ECF4B14582"
-			title: "Magic II: Runic Altar \\& Runes"
-			subtitle: "Craft elemental Runes for advanced Botania rituals"
+			title: "Magic II: Offering Table \\& Sky Ingots"
+			subtitle: "Send offerings skyward to claim Ingots of the Skies"
 			x: 8.8d
 			y: 3.4d
 			shape: "rsquare"
-			icon: "botania:runic_altar"
+			icon: "naturesaura:sky_ingot"
 			dependencies: ["55A2E9BEB7842023"]
 			description: [
-				"Runes unlock advanced flowers, baubles, and Terrasteel crafting.",
+				"The Offering Table calls spirits down from the sky to transmute rare metals.",
 				"",
-				"1. Place a Runic Altar and point a Mana Spreader at it from a filled Mana Pool.",
+				"1. Place an Offering Table surrounded by flowers in open sky (check the Book of Natural Aura for the flower ring).",
 				"",
-				"2. Place or drop the ingredients for a Rune (check JEI or Lexica Botania) onto the altar and wait until the blue circle fills and sparks appear.",
-				"",
-				"3. Drop 1 Livingrock onto the altar and tap it with your Wand of the Forest to complete the Rune."
+				"2. Place Infused Iron onto the table and drop a Spirit of Calling beside it. A bolt from the heavens converts your offering into Sky Ingots."
 			]
 			tasks: [
 				{
 					id: "73C14F9A0F02CD16"
 					type: "item"
-					item: "botania:runic_altar"
+					item: "naturesaura:offering_table"
 				}
 				{
 					id: "30FED23D9A993C30"
 					type: "item"
-					item: "botania:rune_fire"
+					item: "naturesaura:calling_spirit"
 				}
 				{
 					id: "2FE7982B04135DEE"
 					type: "item"
-					item: "botania:rune_mana"
+					item: "naturesaura:sky_ingot"
+					count: 4L
 				}
 			]
 			rewards: [
@@ -565,38 +539,32 @@
 		}
 		{
 			id: "5E47C04956D60184"
-			title: "Magic II: Terrasteel \\& Apprentice Ars"
-			subtitle: "Forge Terrasteel and upgrade your Ars Spell Book"
+			title: "Magic II: Hexerei Cloth \\& Apprentice Ars"
+			subtitle: "Weave Infused Fabric and upgrade your Ars Spell Book"
 			x: 11.0d
 			y: 3.4d
 			shape: "rsquare"
-			icon: "botania:terrasteel_ingot"
+			icon: "ars_nouveau:apprentice_spell_book"
 			dependencies: ["6EFC47ECF4B14582"]
 			description: [
-				"Reach the peak of Tier 2 magic across Botania and Ars Nouveau.",
+				"Combine your Hexerei witchcraft and Ars Nouveau studies to reach the peak of Tier 2 magic.",
 				"",
-				"1. Build the 3x3 checkerboard of 5 Livingrock and 4 Lapis Blocks with a Terrestrial Agglomeration Plate on the center block (preview in Lexica Botania).",
+				"1. Brew Infused Fabric inside your Hexerei Mixing Cauldron and condense Source Gem Blocks.",
 				"",
-				"2. Place a Spark on the Plate and Sparks on nearby filled Mana Pools (half a full pool is needed per ingot), then drop 1 Manasteel, 1 Mana Pearl, and 1 Mana Diamond onto the Plate to forge Terrasteel.",
-				"",
-				"3. Upgrade your Novice Spell Book into an Apprentice Spell Book (unlocking Tier 2 Ars glyphs — pre-Nether bridge recipes are enabled in JEI)."
+				"2. Upgrade your Novice Spell Book into an Apprentice Spell Book (unlocking Tier 2 Ars glyphs — pre-Nether bridge recipes are enabled in JEI)."
 			]
 			tasks: [
 				{
 					id: "06625392B6FD39EB"
 					type: "item"
-					item: "botania:terra_plate"
+					item: "hexerei:infused_fabric"
+					count: 4L
 				}
 				{
 					id: "54CE8BA959A97E4A"
 					type: "item"
-					item: "botania:spark"
+					item: "ars_nouveau:source_gem_block"
 					count: 2L
-				}
-				{
-					id: "48C9ECBAE007763D"
-					type: "item"
-					item: "botania:terrasteel_ingot"
 				}
 				{
 					id: "5260D553ED507803"
@@ -620,8 +588,8 @@
 		}
 		{
 			id: "72B566383B16F151"
-			title: "Magic II Mastery: Verdant Mana Seal"
-			subtitle: "Imbue the Verdant Mana Seal to unlock Magic II mastery"
+			title: "Magic II Mastery: Verdant Aura Seal"
+			subtitle: "Imbue the Verdant Aura Seal to unlock Magic II mastery"
 			x: 13.2d
 			y: 3.4d
 			shape: "diamond"
@@ -629,9 +597,9 @@
 			icon: "synota:magic_proof_t2"
 			dependencies: ["5E47C04956D60184"]
 			description: [
-				"Craft your Tier 2 Magic proof: the Verdant Mana Seal (check JEI for exact ingredients).",
+				"Craft your Tier 2 Magic proof: the Verdant Aura Seal (Infused Iron, Sky Ingot, Hexerei Infused Fabric, Token of Joy, and Source Gem Block — check JEI for exact layout).",
 				"",
-				"Claiming this unlocks personal stage Magic II: Source \\& Mana Automation, qualifying you for Tier 3 Occultism, Malum, and Forbidden \\& Arcanus progression."
+				"Claiming this unlocks personal stage Magic II: Nature's Aura \\& Source, qualifying you for Tier 3 EvilCraft, Occultism, Malum, and Forbidden \\& Arcanus progression."
 			]
 			tasks: [
 				{
@@ -681,7 +649,7 @@
 			description: [
 				"Mastered both Tech II and Magic II (or pooled proofs with a teammate)?",
 				"",
-				"Unlocking Early Magitech Synergy rewards hybrid players who blend Thermal automation with Botania and Ars Nouveau early."
+				"Unlocking Early Magitech Synergy rewards hybrid players who blend Oritech and Steam automation with Nature's Aura and Ars Nouveau early."
 			]
 			tasks: [
 				{
@@ -995,7 +963,7 @@
 		}
 		{
 			id: "4B0567240EA94D3C"
-			title: "Pipez \\& Thermal Dynamics Logistics"
+			title: "Pipez Logistics \\& Upgrades"
 			subtitle: "Optional: Automate item, fluid, and RF piping"
 			x: 4.4d
 			y: -5.4d
@@ -1004,11 +972,11 @@
 			icon: "pipez:item_pipe"
 			dependencies: ["453304510B8AF638"]
 			description: [
-				"Once your Thermal workshop grows past two machines, automated piping eliminates manual hauling.",
+				"Once your Oritech and Steam workshop grows past two machines, automated piping eliminates manual hauling.",
 				"",
 				"1. Craft Pipez Item Pipes, Fluid Pipes, or Energy Pipes and right-click the extracting side with a Pipez Wrench to pull items out of chests and machines.",
 				"",
-				"2. Insert a Basic Upgrade (or higher) into an extracting pipe connection to unlock item filtering, faster transfer rates, and round-robin routing alongside Thermal Dynamics ducts."
+				"2. Insert a Basic Upgrade (or higher) into an extracting pipe connection to unlock item filtering, faster transfer rates, and round-robin routing."
 			]
 			tasks: [
 				{
@@ -1038,26 +1006,31 @@
 		}
 		{
 			id: "551305BE8B706AC5"
-			title: "Thermal Cultivation: Phytogenic Insolator"
-			subtitle: "Optional: Compact automated crop, flower, and wood growth"
+			title: "Just Dire Things: Smart Automation"
+			subtitle: "Optional: Compact block breakers, collectors, and pocket power"
 			x: 6.6d
 			y: -5.4d
 			shape: "rsquare"
 			optional: true
-			icon: "thermal:machine_insolator"
+			icon: "justdirethings:itemcollector"
 			dependencies: ["43F3628E7FD359F9"]
 			description: [
-				"The Phytogenic Insolator replaces sprawling manual farms with a single RF-powered machine.",
+				"Just Dire Things gives you clean, low-lag utility blocks for automating Goo transmutation and base chores.",
 				"",
-				"1. Pipe in Water and RF, then insert any crop seed, Farmer's Delight ingredient, Archwood sapling, or Botania Mystical Flower.",
+				"1. Craft a Simple Block Breaker and an Item Collector to harvest transmuted Ferricore and Blazegold ores automatically.",
 				"",
-				"2. Add Phyto-Gro fertilizer to multiply yield and keep your kitchen, Mana generation, and industrial fuel running hands-free."
+				"2. Keep a Pocket Generator in your inventory to recharge powered tools and gadgets on the road."
 			]
 			tasks: [
 				{
 					id: "26E011E7322D59E2"
 					type: "item"
-					item: "thermal:machine_insolator"
+					item: "justdirethings:blockbreakert1"
+				}
+				{
+					id: "4F82A1D39C07E5B4"
+					type: "item"
+					item: "justdirethings:itemcollector"
 				}
 			]
 			rewards: [
@@ -1195,26 +1168,26 @@
 		}
 		{
 			id: "1CC7F27DBC64D50B"
-			title: "The Aether: Redux — Veridium \\& Blight"
-			subtitle: "Optional: Mine Veridium and infuse sky gear with Ambrosium"
+			title: "Aether: Treasure Reforging"
+			subtitle: "Optional: Reforge Neptune, Valkyrie, and Phoenix dungeon treasures"
 			x: 4.8d
 			y: 1.6d
 			shape: "rsquare"
 			optional: true
-			icon: "aether_redux:veridium_ingot"
+			icon: "aether_treasure_reforging:valkyrum_ingot"
 			dependencies: ["4ACB243794E70469"]
 			description: [
-				"The Aether: Redux adds eight atmospheric biomes — from Gilded Groves and Cloudcaps to the hazardous Blight — along with Veridium metallurgy.",
+				"Aether: Treasure Reforging lets you craft and upgrade coveted Aether dungeon sets reliably instead of depending on chest RNG alone.",
 				"",
-				"1. Smelt Veridium Ore into Veridium Ingots to craft Veridium weapons and tools.",
+				"1. Collect Valkyrum Ingots, Pyral Ingots, and Neptune Mesh from Aether dungeon exploration and Altar refining.",
 				"",
-				"2. Right-click Veridium gear with Ambrosium Shards to charge it into Infused Veridium for extra damage, mining speed, and special projectile effects."
+				"2. Combine them with Valkyrie, Neptune, or Phoenix Upgrade Smithing Templates at a Smithing Table to reforge complete Aether treasure gear."
 			]
 			tasks: [
 				{
 					id: "7F50B80D5DA18945"
 					type: "item"
-					item: "aether_redux:veridium_ingot"
+					item: "aether_treasure_reforging:valkyrum_ingot"
 				}
 			]
 			rewards: [
@@ -1421,6 +1394,44 @@
 				}
 				{
 					id: "7040B64C89523397"
+					type: "xp"
+					xp: 160
+				}
+			]
+		}
+		{
+			id: "5A3C8E19F402B7D6"
+			title: "Heavy Core \\& The 1.21 Mace"
+			subtitle: "Optional: Forge a smash-attack Mace from Ominous Trial loot"
+			x: 10.2d
+			y: -1.8d
+			shape: "rsquare"
+			optional: true
+			icon: "minecraft:mace"
+			dependencies: ["4ACB243794E70469"]
+			description: [
+				"With Tier 2 unlocked, you can wield Minecraft 1.21's signature aerial smash weapon: the Mace.",
+				"",
+				"1. Drink an Ominous Bottle inside an Overworld Trial Chamber to unlock Ominous Vaults and recover a rare Heavy Core.",
+				"",
+				"2. Combine a Heavy Core with a Breeze Rod to forge the Mace, then launch off Wind Charges or Aether ledges to land crushing fall-damage smash attacks."
+			]
+			tasks: [
+				{
+					id: "6E21F8C49B07A3D5"
+					type: "item"
+					item: "minecraft:mace"
+				}
+			]
+			rewards: [
+				{
+					id: "3B70D5E2A149F8C1"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2
+				}
+				{
+					id: "1D95A2F7C608E4B3"
 					type: "xp"
 					xp: 160
 				}
