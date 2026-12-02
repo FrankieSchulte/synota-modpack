@@ -21,7 +21,6 @@ public final class SynotaCoreClient {
         modBus.addListener(orbitalCompat::onRegisterReloadListeners);
         NeoForge.EVENT_BUS.register(orbitalCompat);
 
-        NeoForge.EVENT_BUS.register(new DistantHorizonsBiomeColorHandler());
         NeoForge.EVENT_BUS.register(new AtmosphericsShaderCompatHandler());
         NeoForge.EVENT_BUS.register(new PlayerReviveClientFixes());
         // Retro64 / Mario 64 dimension hooks are cleanly dormant until retro64 is present on 1.21.1

@@ -63,7 +63,7 @@ public final class GraphicsPresetScreenButton {
         var rec = HardwareGraphicsPresetManager.getRecommendedPreset();
         return Tooltip.create(Component.literal(
                 "Synota Graphics Preset: " + active.displayName + "\n"
-                        + active.summary + "\n"
+                        + HardwareGraphicsPresetManager.describePreset(active) + "\n"
                         + "Detected GPU: " + HardwareGraphicsPresetManager.getDetectedGpu()
                         + " (Recommended: " + shortName(rec) + ")\n"
                         + "Click to cycle Low / Medium / High."

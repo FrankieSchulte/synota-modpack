@@ -1,15 +1,14 @@
 package com.synota.core.client;
 
 import com.synota.core.SynotaCore;
+import com.synota.core.client.graphics.VoxyConfigAdapter;
 import net.neoforged.fml.ModList;
 
 /**
- * Hooks Synota's Graphics Preset selector cleanly into Sodium 0.6+ / NeoForge 1.21.1 Video Settings.
- *
- * <p>On NeoForge 1.21.1, Sodium 0.6+ replaces Embeddium's custom page-registration event.
- * {@link GraphicsPresetScreenButton} renders a non-intrusive Synota Preset button directly onto
- * both Sodium's {@code SodiumOptionsGUI} and Vanilla's {@code VideoSettingsScreen} (auto-skipping
- * if a dedicated native Sodium Options API tab is ever registered in the future).
+ * Coordinates Synota's Graphics Preset UI between Sodium 0.8.13's native Config API
+ * ({@link SodiumSynotaTab}, registered via {@code "sodium:config_api_user"} in
+ * {@code META-INF/neoforge.mods.toml}) and the fallback {@link GraphicsPresetScreenButton}
+ * on vanilla {@code VideoSettingsScreen}.
  */
 public final class VideoSettingsSynotaTab {
     private static volatile boolean nativeTabRegistered = false;
@@ -20,14 +19,17 @@ public final class VideoSettingsSynotaTab {
         return nativeTabRegistered;
     }
 
+    public static void markNativeTabRegistered() {
+        nativeTabRegistered = true;
+    }
+
     public static void register() {
         boolean hasSodium = ModList.get().isLoaded("sodium");
         boolean hasIris = ModList.get().isLoaded("iris");
-        boolean hasVoxy = ModList.get().isLoaded("voxy");
-        nativeTabRegistered = false;
+        boolean hasVoxy = ModList.get().isLoaded("voxy") && VoxyConfigAdapter.isVoxyRuntimeAvailable();
         SynotaCore.LOGGER.info(
-                "[Synota] Video Settings Graphics Preset UI active (Sodium={}, Iris={}, Voxy={}).",
-                hasSodium, hasIris, hasVoxy
+                "[Synota] Video Settings Graphics Preset UI active (Sodium={}, NativeTab={}, Iris={}, VoxyAvailable={}).",
+                hasSodium, nativeTabRegistered, hasIris, hasVoxy
         );
     }
 }

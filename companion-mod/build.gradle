@@ -41,6 +41,15 @@ neoForge {
 
 repositories {
     mavenCentral()
+    maven {
+        name = "CaffeineMC"
+        url = "https://maven.caffeinemc.net/releases"
+    }
+}
+
+dependencies {
+    // Optional compile-only Sodium 0.8.13 Config API for native Video Settings tab (zero hard runtime dep)
+    compileOnly "net.caffeinemc:sodium-neoforge-api:0.8.13+mc1.21.1"
 }
 
 tasks.named('processResources', ProcessResources).configure {

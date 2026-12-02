@@ -5,7 +5,6 @@ import com.synota.core.network.ShowToastPacket;
 import com.synota.core.network.SynotaNetwork;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
@@ -47,7 +46,6 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 
-import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -90,7 +88,7 @@ public final class LockedContentHandler {
 
     public static int getRequiredTierForItem(ItemStack stack) {
         if (stack == null || stack.isEmpty()) return 0;
-        if (stack.is(TIER_5_LOCKED_ITEMS) || isTerramityTier5Pinnacle(stack)) return 5;
+        if (stack.is(TIER_5_LOCKED_ITEMS)) return 5;
         if (stack.is(TIER_4_LOCKED_ITEMS)) return 4;
         if (stack.is(TIER_3_LOCKED_ITEMS)) return 3;
         if (stack.is(TIER_2_LOCKED_ITEMS)) return 2;
@@ -100,7 +98,7 @@ public final class LockedContentHandler {
 
     /**
      * Resolves the progression display tier (0..5) for JEI-searchable tooltip badges,
-     * covering #synota:tier_0..5, #synota:tier_1..5_locked, and dynamic Terramity Tier 5 pinnacle gear.
+     * covering #synota:tier_0..5 and #synota:tier_1..5_locked.
      * Returns -1 if the item is not assigned to any Synota tier tag.
      */
     public static int getDisplayTierForItem(ItemStack stack) {
@@ -123,18 +121,6 @@ public final class LockedContentHandler {
         if (state.is(TIER_2_ORES)) return 2;
         if (state.is(TIER_1_ORES)) return 1;
         return 0;
-    }
-
-    private static boolean isTerramityTier5Pinnacle(ItemStack stack) {
-        ResourceLocation key = BuiltInRegistries.ITEM.getKey(stack.getItem());
-        if (!"terramity".equals(key.getNamespace())) return false;
-        String path = key.getPath().toLowerCase(Locale.ROOT);
-        if (path.endsWith("_ore")) return false;
-        return path.contains("profan")
-                || path.contains("black_matter")
-                || path.contains("black_hole")
-                || path.contains("antiprism")
-                || path.contains("prismatic");
     }
 
     // ------------------------------------------------------------------------

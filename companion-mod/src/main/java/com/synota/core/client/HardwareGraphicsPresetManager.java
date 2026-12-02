@@ -30,25 +30,28 @@ import java.util.Properties;
 
 /**
  * First-launch Hardware Graphics Auto-Tuner &amp; Live Preset Manager for NeoForge 1.21.1
- * (Sodium 0.6+ / Iris + Bliss Shaders / Voxy LODs / Optional Particular).
+ * (Sodium 0.8.13 / Iris 1.8.14 / Voxy 0.2.16 via Roxy / Particular).
  *
  * <p>On first client launch, probes the real OpenGL GPU renderer string, OS/architecture
- * (including Apple Silicon detection), CPU thread count, and JVM heap to pick the ideal
- * Low / Medium / High preset automatically. Persists user overrides cleanly in
+ * (including Apple Silicon detection), and JVM heap to pick the ideal Low / Medium / High
+ * preset automatically. Persists user overrides cleanly in
  * {@code config/synota_graphics_profile.properties} so manual changes are never overwritten.
  */
 @EventBusSubscriber(modid = SynotaCore.MOD_ID, value = Dist.CLIENT)
 public final class HardwareGraphicsPresetManager {
     private static final String PROFILE_FILE = "config/synota_graphics_profile.properties";
-    private static final int PROFILE_SCHEMA_VERSION = 2; // v2 = NeoForge 1.21.1 (Sodium 0.6+ / Iris / Voxy)
+    private static final int PROFILE_SCHEMA_VERSION = 3; // v3 = NeoForge 1.21.1 verified Sodium 0.8 / Iris 1.8 / Voxy 0.2.16 stack
 
     public enum Preset {
         LOW("Low (Performance)", 8, 6, 0.75, GraphicsStatus.FAST, CloudStatus.OFF, ParticleStatus.DECREASED, false, 0,
-                "Shaders OFF · Voxy OFF · Fast Graphics (8ch)"),
+                "Shaders OFF · Voxy 16ch · Fast Graphics (8ch)",
+                "Shaders OFF · Vanilla 8 chunks · Fast Graphics"),
         MEDIUM("Medium (Balanced)", 12, 8, 1.00, GraphicsStatus.FANCY, CloudStatus.FANCY, ParticleStatus.ALL, true, 2,
-                "Balanced Shaders · Voxy LODs 16ch · Fancy Graphics (12ch)"),
+                "Solas Shaders · Voxy 24ch · Fancy Graphics (12ch)",
+                "Solas Shaders · Vanilla 12 chunks · Fancy Graphics"),
         HIGH("High (Bliss + Voxy)", 14, 10, 1.25, GraphicsStatus.FANCY, CloudStatus.FANCY, ParticleStatus.ALL, true, 4,
-                "Bliss Shaders · Voxy LODs 32ch · Max Visuals (14ch)");
+                "Bliss Shaders · Voxy 32ch · Max Visuals (14ch)",
+                "Bliss Shaders · Vanilla 14 chunks · Max Visuals");
 
         public final String displayName;
         public final int renderDistance;
@@ -60,10 +63,11 @@ public final class HardwareGraphicsPresetManager {
         public final boolean entityShadows;
         public final int mipmapLevels;
         public final String summary;
+        public final String noVoxySummary;
 
         Preset(String displayName, int renderDistance, int simulationDistance, double entityDistanceScaling,
                GraphicsStatus graphicsMode, CloudStatus cloudStatus, ParticleStatus particles,
-               boolean entityShadows, int mipmapLevels, String summary) {
+               boolean entityShadows, int mipmapLevels, String summary, String noVoxySummary) {
             this.displayName = displayName;
             this.renderDistance = renderDistance;
             this.simulationDistance = simulationDistance;
@@ -74,6 +78,7 @@ public final class HardwareGraphicsPresetManager {
             this.entityShadows = entityShadows;
             this.mipmapLevels = mipmapLevels;
             this.summary = summary;
+            this.noVoxySummary = noVoxySummary;
         }
 
         public Preset next() {
@@ -109,6 +114,11 @@ public final class HardwareGraphicsPresetManager {
 
     public static String getDetectedGpu() {
         return detectedGpu;
+    }
+
+    public static String describePreset(Preset preset) {
+        if (preset == null) return "";
+        return VoxyConfigAdapter.isVoxyRuntimeAvailable() ? preset.summary : preset.noVoxySummary;
     }
 
     public static List<GraphicsBackendAdapter> getAdapters() {
@@ -151,14 +161,14 @@ public final class HardwareGraphicsPresetManager {
             return;
         }
 
-        // First launch on NeoForge 1.21.1 (or upgrade from 1.20.1 v1 profile): apply auto-detected preset once
+        // First launch on NeoForge 1.21.1 v3 stack (or schema upgrade): apply preset once while preserving user lock
         Preset toApply = userLocked ? parsePreset(savedPresetName, recommendedPreset) : recommendedPreset;
         applyPreset(toApply, userLocked, !userLocked);
     }
 
     /**
      * Applies the chosen graphics preset to Vanilla options.txt + all active 1.21.1 backend adapters
-     * (Sodium 0.6+, Iris + Bliss, Voxy LODs, Particular) and persists the user's choice.
+     * (Sodium 0.8.13, Iris 1.8.14, Voxy 0.2.16, Particular) and persists the user's choice.
      */
     public static void applyPreset(Preset preset, boolean userSelected, boolean showToast) {
         if (preset == null) return;
@@ -198,7 +208,7 @@ public final class HardwareGraphicsPresetManager {
                     mc,
                     SystemToast.SystemToastId.PERIODIC_NOTIFICATION,
                     Component.literal("Synota Graphics: " + preset.displayName),
-                    Component.literal(preset.summary)
+                    Component.literal(describePreset(preset))
             ));
         }
     }
@@ -255,7 +265,7 @@ public final class HardwareGraphicsPresetManager {
             return Preset.MEDIUM;
         }
 
-        return macOs ? Preset.MEDIUM : Preset.MEDIUM;
+        return Preset.MEDIUM;
     }
 
     private static Properties loadProfile(Path path) {

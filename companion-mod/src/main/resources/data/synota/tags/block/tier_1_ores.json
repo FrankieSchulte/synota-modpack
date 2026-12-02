@@ -3,11 +3,21 @@
   "values": [
     { "id": "minecraft:iron_ore", "required": false },
     { "id": "minecraft:deepslate_iron_ore", "required": false },
-    { "id": "thermal:tin_ore", "required": false },
-    { "id": "thermal:deepslate_tin_ore", "required": false },
-    { "id": "thermal:silver_ore", "required": false },
-    { "id": "thermal:deepslate_silver_ore", "required": false },
-    { "id": "thermal:lead_ore", "required": false },
-    { "id": "thermal:deepslate_lead_ore", "required": false }
+    { "id": "mekanism:tin_ore", "required": false },
+    { "id": "mekanism:deepslate_tin_ore", "required": false },
+    { "id": "mekanism:lead_ore", "required": false },
+    { "id": "mekanism:deepslate_lead_ore", "required": false },
+    { "id": "modern_industrialization:tin_ore", "required": false },
+    { "id": "modern_industrialization:deepslate_tin_ore", "required": false },
+    { "id": "modern_industrialization:lead_ore", "required": false },
+    { "id": "modern_industrialization:deepslate_lead_ore", "required": false },
+    { "id": "caverns_and_chasms:tin_ore", "required": false },
+    { "id": "caverns_and_chasms:deepslate_tin_ore", "required": false },
+    { "id": "caverns_and_chasms:silver_ore", "required": false },
+    { "id": "caverns_and_chasms:deepslate_silver_ore", "required": false },
+    { "id": "caverns_and_chasms:spinel_ore", "required": false },
+    { "id": "caverns_and_chasms:deepslate_spinel_ore", "required": false },
+    { "id": "occultism:silver_ore", "required": false },
+    { "id": "occultism:silver_ore_deepslate", "required": false }
   ]
 }
