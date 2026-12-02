@@ -9,6 +9,8 @@
     { "id": "cataclysm:sunken_city", "required": false },
     { "id": "cataclysm:cursed_pyramid", "required": false },
     { "id": "cataclysm:frosted_prison", "required": false },
-    { "id": "cataclysm:acropolis", "required": false }
+    { "id": "cataclysm:acropolis", "required": false },
+    { "id": "block_factorys_bosses:dragon_tower", "required": false },
+    { "id": "bosses_of_mass_destruction:obsidilith_arena", "required": false }
   ]
 }

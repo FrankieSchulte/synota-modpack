@@ -1,5 +1,6 @@
 package com.synota.core.combat;
 
+import com.synota.core.progression.LockedContentHandler;
 import com.synota.core.skills.PerkSubcategory;
 import com.synota.core.skills.WeaponClassifier;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
@@ -23,6 +24,7 @@ import net.minecraft.world.item.TridentItem;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 
+import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedHashMap;
@@ -32,10 +34,24 @@ import java.util.Map;
 
 /**
  * Computes unified expected DPS, damage track, ammo info, and perk subcategory metadata
- * for every melee weapon, ranged weapon (bows, crossbows, lasers, cannons, thrown),
- * magic implement, shield, and arrow/dart across all installed NeoForge 1.21.1 mods.
+ * for every melee weapon, ranged weapon (bows, crossbows, Scorched Guns firearms, lasers, cannons, thrown),
+ * magic implement, shield, and arrow/dart/bullet across all installed NeoForge 1.21.1 mods.
  */
 public final class WeaponDpsCalculator {
+    private static volatile boolean scgunsReflectResolved = false;
+    private static volatile Method scgunsGetModifiedGun = null;
+    private static volatile Method scgunsGetGeneral = null;
+    private static volatile Method scgunsGetProjectile = null;
+    private static volatile Method scgunsGetReloads = null;
+    private static volatile Method scgunsGenGetRate = null;
+    private static volatile Method scgunsGenGetProjAmt = null;
+    private static volatile Method scgunsProjGetDamage = null;
+    private static volatile Method scgunsProjGetItem = null;
+    private static volatile Method scgunsRelGetMaxAmmo = null;
+    private static volatile Method scgunsRelGetReloadTimer = null;
+    private static volatile Method scgunsRelGetReloadType = null;
+    private static volatile Method scgunsRelGetReloadAmount = null;
+
     private WeaponDpsCalculator() {}
 
     public enum DamageTrack {
@@ -99,10 +115,14 @@ public final class WeaponDpsCalculator {
             return empty();
         }
 
-        // 1. Check Ammunition (arrows, darts)
+        // 1. Check Ammunition (arrows, darts, Scorched Guns rounds/shells/cells, Reliquary bullets)
         CombatBalanceTable.AmmoProfile ammo = CombatBalanceTable.AMMO_PROFILES.get(id);
-        if (ammo == null && (item instanceof ArrowItem || path.endsWith("_dart"))) {
-            ammo = new CombatBalanceTable.AmmoProfile(0.0, 0.0, "Ammunition (damage determined by launcher)", "Compatible Ranged Weapons");
+        if (ammo == null && (item instanceof ArrowItem || path.endsWith("_dart")
+                || ("scguns".equals(ns) && isScorchedGunAmmoPath(path))
+                || ("reliquary".equals(ns) && (path.endsWith("_bullet") || path.endsWith("_magazine"))))) {
+            String compat = "scguns".equals(ns) ? "Scorched Guns Firearms"
+                    : ("reliquary".equals(ns) ? "Reliquary Hunter's Handgun" : "Compatible Ranged Weapons");
+            ammo = new CombatBalanceTable.AmmoProfile(0.0, 0.0, "Ammunition (damage determined by firearm/launcher)", compat);
         }
         if (ammo != null) {
             return new WeaponAnalysis(DamageTrack.AMMO, PerkSubcategory.RANGED_GENERAL,
@@ -115,8 +135,11 @@ public final class WeaponDpsCalculator {
                     0, 0, 0, 0, 0, "", null, 0, 0, 0, null);
         }
 
-        // 3. Check Ranged Weapons (explicit profile OR generic Bow/Crossbow fallback)
+        // 3. Check Ranged Weapons (explicit profile, live Scorched Guns reflection profile, OR generic Bow/Crossbow fallback)
         CombatBalanceTable.RangedProfile rangedProfile = CombatBalanceTable.RANGED_PROFILES.get(id);
+        if (rangedProfile == null && WeaponClassifier.isScorchedGun(item)) {
+            rangedProfile = resolveScorchedGunProfile(stack);
+        }
         PerkSubcategory rangedSub = WeaponClassifier.classifyRangedWeapon(stack);
         boolean isExplicitRanged = rangedProfile != null;
         if (rangedProfile == null) {
@@ -233,8 +256,9 @@ public final class WeaponDpsCalculator {
 
         // Decide primary DamageTrack & PerkSubcategory
         if (rangedProfile != null && (isExplicitRanged || rangedSub != PerkSubcategory.RANGED_GENERAL)) {
-            boolean dualThrown = (item instanceof TridentItem || path.contains("spear") || path.contains("bardiche")
-                    || path.contains("ceraunus") || path.contains("astrape") || path.contains("trident")) && isCombatMelee;
+            boolean dualThrown = !"scguns".equals(ns) && (item instanceof TridentItem || path.contains("spear")
+                    || path.contains("bardiche") || path.contains("ceraunus") || path.contains("astrape")
+                    || path.contains("trident")) && isCombatMelee;
             if (dualThrown) {
                 PerkSubcategory sub = WeaponClassifier.classifyMeleeWeapon(stack);
                 return new WeaponAnalysis(DamageTrack.MELEE, sub,
@@ -264,6 +288,119 @@ public final class WeaponDpsCalculator {
         }
 
         return empty();
+    }
+
+    /**
+     * Reads live modified gun stats from Scorched Guns Neoforged ({@code top.ribs.scguns.item.GunItem})
+     * via cached reflection and applies {@link CombatBalanceTable#computeScorchedGunScale(int, double, double)}
+     * so live combat damage and tooltips remain 100% synchronized across all 141 firearms.
+     */
+    public static CombatBalanceTable.RangedProfile resolveScorchedGunProfile(ItemStack stack) {
+        if (stack == null || stack.isEmpty() || !WeaponClassifier.isScorchedGun(stack.getItem())) {
+            return null;
+        }
+        initScorchedGunReflection();
+        if (scgunsGetModifiedGun == null || scgunsGetGeneral == null || scgunsGetProjectile == null || scgunsGetReloads == null) {
+            return null;
+        }
+        try {
+            Object gun = scgunsGetModifiedGun.invoke(stack.getItem(), stack);
+            if (gun == null) return null;
+            Object general = scgunsGetGeneral.invoke(gun);
+            Object proj = scgunsGetProjectile.invoke(gun);
+            Object reloads = scgunsGetReloads.invoke(gun);
+            if (general == null || proj == null || reloads == null) return null;
+
+            double rawTotalShotDmg = ((Number) scgunsProjGetDamage.invoke(proj)).doubleValue();
+            if (rawTotalShotDmg <= 0.0) return null;
+
+            int pellets = Math.max(1, ((Number) scgunsGenGetProjAmt.invoke(general)).intValue());
+            int rateTicks = Math.max(1, ((Number) scgunsGenGetRate.invoke(general)).intValue());
+            double shotsPerSec = 20.0 / rateTicks;
+
+            int magSize = Math.max(1, ((Number) scgunsRelGetMaxAmmo.invoke(reloads)).intValue());
+            int reloadTicks = Math.max(1, ((Number) scgunsRelGetReloadTimer.invoke(reloads)).intValue());
+            int reloadAmt = Math.max(1, ((Number) scgunsRelGetReloadAmount.invoke(reloads)).intValue());
+            Object reloadTypeObj = scgunsRelGetReloadType.invoke(reloads);
+            String reloadType = reloadTypeObj != null ? reloadTypeObj.toString().toLowerCase(Locale.ROOT) : "";
+            double reloadSec = reloadType.contains("manual")
+                    ? (reloadTicks / 20.0) * ((double) magSize / reloadAmt)
+                    : (reloadTicks / 20.0);
+
+            double fireCycle = magSize / shotsPerSec;
+            double rawSustainedDps = (rawTotalShotDmg * magSize) / Math.max(0.05, fireCycle + reloadSec);
+
+            int tier = LockedContentHandler.getDisplayTierForItem(stack);
+            if (tier <= 0) {
+                tier = rawSustainedDps >= 40.0 ? 4 : (rawSustainedDps >= 22.0 ? 3 : (rawSustainedDps >= 14.0 ? 2 : 1));
+            }
+            double scale = CombatBalanceTable.computeScorchedGunScale(tier, rawTotalShotDmg, rawSustainedDps);
+
+            String ammoLabel = "Firearm Ammo";
+            Object ammoItemObj = scgunsProjGetItem.invoke(proj);
+            if (ammoItemObj instanceof Item ammoItem) {
+                String translated = ammoItem.getDescription().getString();
+                if (translated != null && !translated.isBlank()) {
+                    ammoLabel = translated;
+                }
+            }
+            String note = scale < 0.99
+                    ? String.format(Locale.ROOT, "Tier %d balanced (%.0f%%)", tier, scale * 100.0)
+                    : "Scorched Guns firearm";
+
+            // Scorched Guns divides projectile.damage across projectileAmount pellets
+            double dmgPerPellet = rawTotalShotDmg / pellets;
+            return new CombatBalanceTable.RangedProfile(
+                    dmgPerPellet,
+                    pellets,
+                    shotsPerSec,
+                    magSize,
+                    reloadSec,
+                    0.0,
+                    scale,
+                    ammoLabel,
+                    note
+            );
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
+    private static void initScorchedGunReflection() {
+        if (scgunsReflectResolved) return;
+        scgunsReflectResolved = true;
+        try {
+            Class<?> gunItemCls = Class.forName("top.ribs.scguns.item.GunItem");
+            Class<?> gunCls = Class.forName("top.ribs.scguns.common.Gun");
+            Class<?> genCls = Class.forName("top.ribs.scguns.common.Gun$General");
+            Class<?> projCls = Class.forName("top.ribs.scguns.common.Gun$Projectile");
+            Class<?> relCls = Class.forName("top.ribs.scguns.common.Gun$Reloads");
+            scgunsGetModifiedGun = gunItemCls.getMethod("getModifiedGun", ItemStack.class);
+            scgunsGetGeneral = gunCls.getMethod("getGeneral");
+            scgunsGetProjectile = gunCls.getMethod("getProjectile");
+            scgunsGetReloads = gunCls.getMethod("getReloads");
+            scgunsGenGetRate = genCls.getMethod("getRate");
+            scgunsGenGetProjAmt = genCls.getMethod("getProjectileAmount");
+            scgunsProjGetDamage = projCls.getMethod("getDamage");
+            scgunsProjGetItem = projCls.getMethod("getItem");
+            scgunsRelGetMaxAmmo = relCls.getMethod("getMaxAmmo");
+            scgunsRelGetReloadTimer = relCls.getMethod("getReloadTimer");
+            scgunsRelGetReloadType = relCls.getMethod("getReloadType");
+            scgunsRelGetReloadAmount = relCls.getMethod("getReloadAmount");
+        } catch (Throwable ignored) {
+            scgunsGetModifiedGun = null;
+        }
+    }
+
+    private static boolean isScorchedGunAmmoPath(String path) {
+        if (path.contains("unfinished_") || path.contains("mold") || path.contains("casing") || path.contains("box")) {
+            return false;
+        }
+        return path.endsWith("_round") || path.endsWith("_bullet") || path.endsWith("_shell")
+                || path.endsWith("_cell") || path.endsWith("_slug") || path.endsWith("buckshot")
+                || path.equals("grapeshot") || path.equals("powder_and_ball") || path.equals("shotball")
+                || path.equals("shulkshot") || path.equals("microjet") || path.equals("rocket")
+                || path.equals("energy_core") || path.equals("blaze_fuel");
     }
 
     private static WeaponAnalysis empty() {
@@ -301,16 +438,18 @@ public final class WeaponDpsCalculator {
 
     private static boolean isPureUtilityTool(Item item, String path) {
         if (item instanceof SwordItem || item instanceof MaceItem) return false;
-        if (path.contains("paxel") || path.contains("waraxe") || path.contains("greataxe")
-                || path.contains("battleaxe") || path.contains("hammer") || path.contains("scythe")
-                || path.contains("gavel") || path.contains("knife") || path.contains("dagger")
-                || path.contains("claw") || path.contains("spear") || path.contains("lance")
-                || path.contains("halberd") || path.contains("bardiche") || path.contains("glaive")
-                || path.contains("blade") || path.contains("sword") || path.contains("claymore")
-                || path.contains("katana") || path.contains("tachi") || path.contains("rapier")
-                || path.contains("saber") || path.contains("cutlass") || path.contains("machete")
-                || path.contains("gauntlet") || path.contains("mace") || path.contains("maul")
-                || path.contains("cleaver") || path.contains("chainsaw") || path.contains("axe")) {
+        if (path.contains("paxel") || path.contains("waraxe") || path.contains("war_axe")
+                || path.contains("greataxe") || path.contains("battleaxe") || path.contains("hammer")
+                || path.contains("scythe") || path.contains("gavel") || path.contains("knife")
+                || path.contains("dagger") || path.contains("claw") || path.contains("spear")
+                || path.contains("lance") || path.contains("halberd") || path.contains("bardiche")
+                || path.contains("glaive") || path.contains("blade") || path.contains("sword")
+                || path.contains("claymore") || path.contains("katana") || path.contains("tachi")
+                || path.contains("rapier") || path.contains("saber") || path.contains("cutlass")
+                || path.contains("machete") || path.contains("gauntlet") || path.contains("mace")
+                || path.contains("maul") || path.contains("cleaver") || path.contains("chainsaw")
+                || path.contains("chakram") || path.contains("twinblade") || path.endsWith("_sai")
+                || path.contains("flamberge") || path.contains("bayonet") || path.contains("axe")) {
             if (path.contains("pickaxe") || path.contains("mattock")) return true;
             return false;
         }
@@ -331,25 +470,35 @@ public final class WeaponDpsCalculator {
                 || path.contains("wand") || path.contains("scepter") || path.contains("sceptre")
                 || path.contains("artificer_cane") || path.contains("ice_crystal")
                 || path.contains("flask_cannon") || path.contains("caster_tome")
+                || path.contains("disc_driver")
                 || (path.contains("staff") && !ns.equals("wom") && !path.contains("bo_staff"))) {
             return true;
         }
-        if (ns.equals("irons_spellbooks") && !hasAttackDmgMod) {
-            return path.contains("book") || path.contains("staff") || path.contains("orb");
+        if ((ns.equals("irons_spellbooks") || ns.equals("cataclysm_spellbooks")) && !hasAttackDmgMod) {
+            return path.contains("book") || path.contains("staff") || path.contains("orb") || path.contains("disc_driver");
         }
         return false;
     }
 
     private static boolean isHybridSpellblade(String ns, String path, Map<Holder<Attribute>, List<AttributeModifier>> mods) {
         if (ns.equals("ars_nouveau") && path.contains("enchanters_sword")) return true;
-        if (ns.equals("irons_spellbooks") && (path.contains("sword") || path.contains("blade")
+        if ((ns.equals("irons_spellbooks") || ns.equals("cataclysm_spellbooks"))
+                && (path.contains("sword") || path.contains("blade")
                 || path.contains("rapier") || path.contains("flamberge") || path.contains("scythe")
-                || path.contains("spellbreaker"))) {
+                || path.contains("spellbreaker") || path.contains("spellstealer") || path.contains("spirit_sunderer")
+                || path.contains("hellfire_forge") || path.contains("the_berserker") || path.contains("the_combuster")
+                || path.contains("the_nightstalker") || path.contains("burst_sheath")
+                || path.contains("gauntlet") || path.contains("power_glove") || path.contains("soul_brazier"))) {
+            return true;
+        }
+        if (ns.equals("simplyswords") && (path.startsWith("magi") || path.equals("arcanethyst") || path.equals("caelestis"))) {
             return true;
         }
         for (Holder<Attribute> attr : mods.keySet()) {
             ResourceLocation k = BuiltInRegistries.ATTRIBUTE.getKey(attr.value());
-            if (k != null && (k.getNamespace().equals("irons_spellbooks") || k.getPath().contains("spell_power"))) {
+            if (k != null && (k.getNamespace().equals("irons_spellbooks")
+                    || k.getNamespace().equals("cataclysm_spellbooks")
+                    || k.getPath().contains("spell_power"))) {
                 return true;
             }
         }

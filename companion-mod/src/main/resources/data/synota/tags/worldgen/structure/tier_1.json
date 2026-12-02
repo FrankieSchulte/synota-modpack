@@ -6,6 +6,14 @@
     { "id": "minecraft:mansion", "required": false },
     { "id": "nova_structures:undead_crypt", "required": false },
     { "id": "nova_structures:witch_villa", "required": false },
-    { "id": "nova_structures:ruin_town", "required": false }
+    { "id": "nova_structures:ruin_town", "required": false },
+    { "id": "mowziesmobs:wrought_chamber", "required": false },
+    { "id": "hexerei:dark_coven", "required": false },
+    { "id": "irons_spellbooks:evoker_fort", "required": false },
+    { "id": "irons_spellbooks:pyromancer_tower", "required": false },
+    { "id": "bosses_of_mass_destruction:void_blossom", "required": false },
+    { "id": "ars_additions:arcane_library", "required": false },
+    { "id": "scguns:trench", "required": false },
+    { "id": "scguns:osgood_lab_outpost", "required": false }
   ]
 }

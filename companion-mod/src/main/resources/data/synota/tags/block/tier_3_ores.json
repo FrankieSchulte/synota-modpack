@@ -25,6 +25,8 @@
     { "id": "modern_industrialization:monazite_ore", "required": false },
     { "id": "modern_industrialization:deepslate_monazite_ore", "required": false },
     { "id": "irons_spellbooks:mithril_ore", "required": false },
-    { "id": "irons_spellbooks:deepslate_mithril_ore", "required": false }
+    { "id": "irons_spellbooks:deepslate_mithril_ore", "required": false },
+    { "id": "scguns:nether_sulfur_ore", "required": false },
+    { "id": "scguns:vehement_coal_ore", "required": false }
   ]
 }

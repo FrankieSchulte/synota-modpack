@@ -43,11 +43,13 @@ public final class StructureDiscoveryHandler {
         EXACT_LANDMARKS.put("aether:gold_dungeon", new LandmarkMeta("Gold Dungeon", "The Aether · Sun Spirit's Vault", 2));
         EXACT_LANDMARKS.put("deep_aether:brass_dungeon", new LandmarkMeta("Brass Dungeon", "Deep Aether · Eye of the Storm", 2));
 
-        // Hexerei & Ars Elemental Arcane Landmarks (Tiers I–II)
-        EXACT_LANDMARKS.put("hexerei:baba_yaga_hut", new LandmarkMeta("Baba Yaga's Hut", "Hexerei · Witchwood Sanctuary", 1));
-        EXACT_LANDMARKS.put("hexerei:dark_coven", new LandmarkMeta("Dark Coven", "Hexerei · Occult Enclave", 2));
+        // Hexerei, Ars Elemental & Ars Additions Arcane Landmarks (Tiers I–II)
+        EXACT_LANDMARKS.put("hexerei:dark_coven", new LandmarkMeta("Dark Coven", "Hexerei · Occult Enclave", 1));
         EXACT_LANDMARKS.put("hexerei:nature_coven", new LandmarkMeta("Nature Coven", "Hexerei · Druidic Enclave", 1));
+        EXACT_LANDMARKS.put("hexerei:baba_yaga_hut", new LandmarkMeta("Baba Yaga's Hut", "Hexerei · Witchwood Sanctuary", 2));
         EXACT_LANDMARKS.put("ars_elemental:starbuncle_shrine", new LandmarkMeta("Starbuncle Shrine", "Ars Elemental · Arcane Grove", 1));
+        EXACT_LANDMARKS.put("ars_additions:arcane_library", new LandmarkMeta("Arcane Library", "Ars Additions · Forgotten Archives", 1));
+        EXACT_LANDMARKS.put("ars_additions:nexus_tower", new LandmarkMeta("Arcane Nexus Tower", "Ars Additions · Wayfarer Spire", 2));
 
         // Dungeons and Taverns Major Landmarks (Tiers I–II)
         EXACT_LANDMARKS.put("nova_structures:illager_manor", new LandmarkMeta("Illager Manor", "Frontier Citadel · Pillager Stronghold", 2));
@@ -58,13 +60,39 @@ public final class StructureDiscoveryHandler {
         EXACT_LANDMARKS.put("nova_structures:donjon", new LandmarkMeta("Stone Donjon", "Frontier Keep · Fortified Dungeon", 2));
         EXACT_LANDMARKS.put("nova_structures:conduit_ruin", new LandmarkMeta("Conduit Ruin", "Sunken Sanctum · Abyssal Relic", 2));
 
-        // Mowzie's Mobs & Bosses of Mass Destruction (Tiers I–IV)
+        // Iron's Spells 'n Spellbooks Arcane Sanctums (Tiers I–III)
+        EXACT_LANDMARKS.put("irons_spellbooks:evoker_fort", new LandmarkMeta("Evoker Fort", "Iron's Spells · Illager Bastion", 1));
+        EXACT_LANDMARKS.put("irons_spellbooks:pyromancer_tower", new LandmarkMeta("Pyromancer Tower", "Iron's Spells · Ember Spire", 1));
+        EXACT_LANDMARKS.put("irons_spellbooks:catacombs", new LandmarkMeta("Ancient Catacombs", "Iron's Spells · Dead King's Crypt", 2));
+        EXACT_LANDMARKS.put("irons_spellbooks:ice_spider_den", new LandmarkMeta("Ice Spider Den", "Iron's Spells · Glacial Cavern", 2));
+        EXACT_LANDMARKS.put("irons_spellbooks:impaled_icebreaker", new LandmarkMeta("Impaled Icebreaker", "Iron's Spells · Frozen Wreck", 2));
+        EXACT_LANDMARKS.put("irons_spellbooks:citadel", new LandmarkMeta("Ancient Citadel", "Iron's Spells · Nether Sanctum", 3));
+        EXACT_LANDMARKS.put("irons_spellbooks:ancient_battleground", new LandmarkMeta("Ancient Battleground", "Iron's Spells · Scorched Wastes", 3));
+
+        // Mowzie's Mobs, Bosses' Rise & Bosses of Mass Destruction (Tiers I–IV)
         EXACT_LANDMARKS.put("mowziesmobs:wrought_chamber", new LandmarkMeta("Wrought Chamber", "Frontier Boss Lair · Ferrous Wroughtnaut", 1));
-        EXACT_LANDMARKS.put("mowziesmobs:umvuthana_grove", new LandmarkMeta("Umvuthana Grove", "Frontier Boss Lair · Umvuthi's Domain", 1));
-        EXACT_LANDMARKS.put("bosses_of_mass_destruction:lich_tower", new LandmarkMeta("Lich Tower", "Arcane Spire · Night Lich", 2));
+        EXACT_LANDMARKS.put("mowziesmobs:frostmaw_spawn", new LandmarkMeta("Frostmaw's Den", "Frozen Boss Lair · Frostmaw", 2));
+        EXACT_LANDMARKS.put("mowziesmobs:umvuthana_grove", new LandmarkMeta("Umvuthana Grove", "Frontier Boss Lair · Umvuthi's Domain", 2));
+        EXACT_LANDMARKS.put("mowziesmobs:monastery", new LandmarkMeta("Sculptor's Monastery", "Mountain Boss Lair · Tongbi the Sculptor", 2));
+        EXACT_LANDMARKS.put("block_factorys_bosses:yeti_hideout", new LandmarkMeta("Yeti Hideout", "Frozen Boss Lair · Yeti", 2));
+        EXACT_LANDMARKS.put("block_factorys_bosses:sandworm_nest", new LandmarkMeta("Sandworm Nest", "Arid Boss Lair · Sandworm", 2));
+        EXACT_LANDMARKS.put("block_factorys_bosses:kraken_ship", new LandmarkMeta("Kraken's Wreck", "Abyssal Boss Lair · Kraken", 3));
+        EXACT_LANDMARKS.put("block_factorys_bosses:underworld_arena", new LandmarkMeta("Underworld Arena", "Scorched Boss Sanctum · Underworld Knight", 3));
+        EXACT_LANDMARKS.put("block_factorys_bosses:dragon_tower", new LandmarkMeta("Dragon Tower", "Highland Boss Citadel · Infernal Dragon", 4));
         EXACT_LANDMARKS.put("bosses_of_mass_destruction:void_blossom", new LandmarkMeta("Void Blossom Cavern", "Frontier Boss Lair · Void Blossom", 1));
-        EXACT_LANDMARKS.put("bosses_of_mass_destruction:gauntlet_arena", new LandmarkMeta("Gauntlet Arena", "Nether Boss Sanctum", 3));
-        EXACT_LANDMARKS.put("bosses_of_mass_destruction:obsidilith_arena", new LandmarkMeta("Obsidilith Arena", "End Boss Sanctum", 4));
+        EXACT_LANDMARKS.put("bosses_of_mass_destruction:lich_tower", new LandmarkMeta("Lich Tower", "Arcane Spire · Night Lich", 2));
+        EXACT_LANDMARKS.put("bosses_of_mass_destruction:gauntlet_arena", new LandmarkMeta("Gauntlet Arena", "Nether Boss Sanctum · Nether Gauntlet", 3));
+        EXACT_LANDMARKS.put("bosses_of_mass_destruction:obsidilith_arena", new LandmarkMeta("Obsidilith Arena", "End Boss Sanctum · Obsidilith", 4));
+
+        // Eternal Starlight Boss Landmarks (Tier III)
+        EXACT_LANDMARKS.put("eternal_starlight:cursed_garden", new LandmarkMeta("Cursed Garden", "Eternal Starlight · Lunar Monstrosity", 3));
+        EXACT_LANDMARKS.put("eternal_starlight:golem_forge", new LandmarkMeta("Golem Forge", "Eternal Starlight · Starlight Golem", 3));
+
+        // Scorched Guns Strongholds & Research Vaults (Tiers II–III)
+        EXACT_LANDMARKS.put("scguns:cog_chambers", new LandmarkMeta("Cog Chambers", "Scorched Guns · Clockwork Vault", 2));
+        EXACT_LANDMARKS.put("scguns:osgood_lab", new LandmarkMeta("Osgood Laboratory", "Scorched Guns · Brass Research Vault", 2));
+        EXACT_LANDMARKS.put("scguns:asgharian_tower", new LandmarkMeta("Asgharian Tower", "Scorched Guns · Watchtower Garrison", 2));
+        EXACT_LANDMARKS.put("scguns:asgharian_citadel", new LandmarkMeta("Asgharian Citadel", "Scorched Guns · Armored Stronghold", 3));
 
         // L_Ender's Cataclysm Citadels (Tiers III–IV)
         EXACT_LANDMARKS.put("cataclysm:soul_black_smith", new LandmarkMeta("Soul Blacksmith", "Cataclysm Citadel · Netherite Monstrosity", 3));
@@ -81,29 +109,12 @@ public final class StructureDiscoveryHandler {
         EXACT_LANDMARKS.put("incendium:sanctum", new LandmarkMeta("Piglin Sanctum", "Incendium · Scorched Bastion", 3));
         EXACT_LANDMARKS.put("incendium:infernal_altar", new LandmarkMeta("Infernal Altar", "Incendium · Cursed Shrine", 3));
         EXACT_LANDMARKS.put("incendium:pipeline", new LandmarkMeta("Nether Pipeline", "Incendium · Industrial Ruins", 3));
-        EXACT_LANDMARKS.put("incendium:reactor", new LandmarkMeta("Nether Reactor", "Incendium · Molten Core", 3));
+        EXACT_LANDMARKS.put("incendium:nether_reactor", new LandmarkMeta("Nether Reactor", "Incendium · Molten Core", 3));
 
-        // Terramity Major Dungeons & Boss Citadels (Tiers II–III)
-        EXACT_LANDMARKS.put("terramity:court_of_gnomes", new LandmarkMeta("Court of Gnomes", "Terramity · Gnome King's Domain", 2));
-        EXACT_LANDMARKS.put("terramity:trial_spire", new LandmarkMeta("Trial Spire", "Terramity · Trial Guardian's Tower", 3));
-        EXACT_LANDMARKS.put("terramity:chthonic_cathedral", new LandmarkMeta("Chthonic Cathedral", "Terramity · Shadow Sanctum", 3));
-        EXACT_LANDMARKS.put("terramity:chthonic_dungeon", new LandmarkMeta("Chthonic Dungeon", "Terramity · Subterranean Vault", 3));
-        EXACT_LANDMARKS.put("terramity:chthonian_breach", new LandmarkMeta("Chthonian Breach", "Terramity · Abyssal Rift", 3));
-        EXACT_LANDMARKS.put("terramity:infested_laboratory", new LandmarkMeta("Infested Laboratory", "Terramity · Overgrown Complex", 2));
-        EXACT_LANDMARKS.put("terramity:overgrown_facility", new LandmarkMeta("Overgrown Facility", "Terramity · Forgotten Ruins", 2));
-        EXACT_LANDMARKS.put("terramity:mausoleum", new LandmarkMeta("Ancient Mausoleum", "Terramity · Cursed Crypt", 2));
-        EXACT_LANDMARKS.put("terramity:subterranean_shrine", new LandmarkMeta("Subterranean Shrine", "Terramity · Deep Sanctum", 2));
-        EXACT_LANDMARKS.put("terramity:sword_shrine", new LandmarkMeta("Sword Shrine", "Terramity · Relic Monument", 2));
-        EXACT_LANDMARKS.put("terramity:prismatic_pond", new LandmarkMeta("Prismatic Pond", "Terramity · Iridescent Spring", 2));
-        EXACT_LANDMARKS.put("terramity:fairy_fountain", new LandmarkMeta("Fairy Fountain", "Terramity · Arcane Spring", 2));
-
-        // Skarrier Mobs Major Boss Lairs (Tiers II–III)
-        EXACT_LANDMARKS.put("skarrier_mobs:tunnel_gore_lair_x", new LandmarkMeta("Tunnel Gore Lair", "Skarrier Mobs · Predator Den", 3));
-        EXACT_LANDMARKS.put("skarrier_mobs:stone_golem_circle", new LandmarkMeta("Stone Golem Circle", "Skarrier Mobs · Ancient Monolith Ring", 2));
-
-        // Iconic Vanilla 1.21 & YUNG's Landmarks
+        // Iconic Vanilla 1.21, Not Enough Trials & YUNG's Landmarks
         EXACT_LANDMARKS.put("minecraft:trial_chambers", new LandmarkMeta("Trial Chambers", "Overworld · Copper Vaults", 2));
-        EXACT_LANDMARKS.put("minecraft:ancient_city", new LandmarkMeta("Ancient City", "Deep Dark · Sculk Ruins", 2));
+        EXACT_LANDMARKS.put("notenoughtrials:vertical_trial_chambers", new LandmarkMeta("Vertical Trial Chambers", "Mountain Vaults · Ominous Trials", 2));
+        EXACT_LANDMARKS.put("minecraft:ancient_city", new LandmarkMeta("Ancient City", "Deep Dark · Sculk Ruins", 3));
         EXACT_LANDMARKS.put("minecraft:stronghold", new LandmarkMeta("Ancient Stronghold", "End Portal Vault", 4));
         EXACT_LANDMARKS.put("betterstrongholds:stronghold", new LandmarkMeta("Ancient Stronghold", "End Portal Vault", 4));
         EXACT_LANDMARKS.put("minecraft:monument", new LandmarkMeta("Ocean Monument", "Abyssal Temple", 1));
@@ -164,7 +175,7 @@ public final class StructureDiscoveryHandler {
         String ns = structId.getNamespace().toLowerCase(Locale.ROOT);
         String path = structId.getPath().toLowerCase(Locale.ROOT);
         if ("mowziesmobs".equals(ns) && path.contains("frostmaw")) {
-            return new LandmarkMeta("Frostmaw's Den", "Frontier Boss Lair · Frostmaw", 1);
+            return new LandmarkMeta("Frostmaw's Den", "Frozen Boss Lair · Frostmaw", 2);
         }
         if ("cataclysm".equals(ns)) {
             if (path.contains("soul_black_smith")) return EXACT_LANDMARKS.get("cataclysm:soul_black_smith");

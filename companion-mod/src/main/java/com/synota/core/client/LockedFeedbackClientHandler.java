@@ -13,15 +13,21 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.Event;
 import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientChatReceivedEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
+import java.lang.reflect.Method;
 import java.util.Locale;
+import java.util.function.Consumer;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -30,9 +36,9 @@ import java.util.regex.Pattern;
  * 1. Promotes AStages / Synota lock system messages ("✖ Locked: ...", "✖ The ... Portal is sealed!")
  *    into animated Frontier HUD Toasts & Danger Banners (optionally suppressing duplicate chat spam).
  * 2. Stamps color-coded JEI-searchable Tier badges ("Tier 0 · Homestead" .. "Tier 5 · Convergence")
- *    onto every item in #synota:tier_0..5 (plus dynamic Terramity Tier 5 pinnacle gear), appending
- *    "(Locked)" when hovered by an under-tiered survival player and avoiding duplicates with KubeJS.
- * 3. Pulses the hotbar Lock Pill whenever an under-tiered player attempts to swing or use a locked item.
+ *    onto every item in #synota:tier_0..5, appending "(Locked)" when hovered by an under-tiered
+ *    survival player and avoiding duplicates with KubeJS.
+ * 3. Pulses the hotbar Lock Pill whenever an under-tiered player attempts to swing, use, or fire a locked item.
  */
 @EventBusSubscriber(modid = SynotaCore.MOD_ID, value = Dist.CLIENT)
 public final class LockedFeedbackClientHandler {
@@ -93,10 +99,10 @@ public final class LockedFeedbackClientHandler {
     }
 
     /**
-     * Stamps a clean, color-coded Tier badge on every #synota:tier_0..5 item (including dynamic
-     * Terramity Tier 5 pinnacle gear). Runs at LOW priority after KubeJS 00_synota_tooltips.js
-     * and works even when {@code event.getEntity() == null} so JEI's tooltip search index picks
-     * up plain "tier 0" .. "tier 5" searches across the entire pack.
+     * Stamps a clean, color-coded Tier badge on every #synota:tier_0..5 item.
+     * Runs at LOW priority after KubeJS 00_synota_tooltips.js and works even when
+     * {@code event.getEntity() == null} so JEI's tooltip search index picks up
+     * plain "tier 0" .. "tier 5" searches across the entire pack.
      */
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onItemTooltip(ItemTooltipEvent event) {
@@ -163,6 +169,44 @@ public final class LockedFeedbackClientHandler {
         if (event.getEntity() == null || !event.getEntity().level().isClientSide()) return;
         var main = event.getEntity().getMainHandItem();
         pulseIfLocked(main.isEmpty() ? event.getEntity().getOffhandItem() : main);
+    }
+
+    /**
+     * Optional client-side hook on Scorched Guns' {@code GunFireEvent.Pre} so trying to fire
+     * a tier-locked firearm immediately pulses the hotbar Lock Pill and prevents client recoil/sound desync.
+     */
+    public static void registerDynamicClientListeners() {
+        if (!ModList.get().isLoaded("scguns")) return;
+        try {
+            Class<? extends Event> gunFirePreClass =
+                    Class.forName("top.ribs.scguns.event.GunFireEvent$Pre").asSubclass(Event.class);
+            Method getStack = gunFirePreClass.getMethod("getStack");
+            Method isClient = gunFirePreClass.getMethod("isClient");
+            addClientListener(gunFirePreClass, evt -> {
+                try {
+                    if (!Boolean.TRUE.equals(isClient.invoke(evt))) return;
+                    Minecraft mc = Minecraft.getInstance();
+                    if (mc.player == null || mc.player.isCreative() || mc.player.isSpectator()) return;
+                    Object stackObj = getStack.invoke(evt);
+                    ItemStack stack = (stackObj instanceof ItemStack is && !is.isEmpty())
+                            ? is
+                            : mc.player.getMainHandItem();
+                    int reqTier = LockedContentHandler.getRequiredTierForItem(stack);
+                    if (reqTier > 0 && ClientProgressState.getPartyTier() < reqTier) {
+                        if (evt instanceof ICancellableEvent cancellable) {
+                            cancellable.setCanceled(true);
+                        }
+                        if (SynotaConfig.CLIENT.enableLockedItemHud.get()) {
+                            ClientProgressState.triggerLockPulse();
+                        }
+                    }
+                } catch (Throwable ignored) {}
+            });
+        } catch (Throwable ignored) {}
+    }
+
+    private static <T extends Event> void addClientListener(Class<T> eventClass, Consumer<T> handler) {
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, false, eventClass, handler);
     }
 
     private static void pulseIfLocked(ItemStack stack) {

@@ -122,14 +122,22 @@ public final class StructureTierRegistry {
                 "valhelsia_structures:spawner_room",
                 "valhelsia_structures:tower_ruin"
         );
-        // Existing Tier 1 Dungeons
+        // Existing Tier 1 Dungeons & Boss Lairs
         reg(1,
                 "minecraft:monument",
                 "betteroceanmonuments:ocean_monument",
                 "minecraft:mansion",
                 "nova_structures:undead_crypt",
                 "nova_structures:witch_villa",
-                "nova_structures:ruin_town"
+                "nova_structures:ruin_town",
+                "mowziesmobs:wrought_chamber",
+                "hexerei:dark_coven",
+                "irons_spellbooks:evoker_fort",
+                "irons_spellbooks:pyromancer_tower",
+                "bosses_of_mass_destruction:void_blossom",
+                "ars_additions:arcane_library",
+                "scguns:trench",
+                "scguns:osgood_lab_outpost"
         );
 
         // =====================================================================
@@ -202,10 +210,10 @@ public final class StructureTierRegistry {
                 "valhelsia_structures:spawner_dungeon",
                 "valhelsia_structures:witch_hut"
         );
-        // Existing Tier 2 Dungeons (including Vanilla 1.21 Trial Chambers)
+        // Existing Tier 2 Dungeons & Boss Lairs (including Vanilla 1.21 Trial Chambers + Not Enough Trials)
         reg(2,
                 "minecraft:trial_chambers",
-                "minecraft:ancient_city",
+                "notenoughtrials:vertical_trial_chambers",
                 "aether:bronze_dungeon",
                 "aether:silver_dungeon",
                 "aether:gold_dungeon",
@@ -215,9 +223,19 @@ public final class StructureTierRegistry {
                 "nova_structures:donjon",
                 "nova_structures:conduit_ruin",
                 "bosses_of_mass_destruction:lich_tower",
-                "terramity:infested_laboratory",
-                "terramity:overgrown_facility",
-                "terramity:mausoleum"
+                "block_factorys_bosses:yeti_hideout",
+                "block_factorys_bosses:sandworm_nest",
+                "irons_spellbooks:catacombs",
+                "irons_spellbooks:ice_spider_den",
+                "irons_spellbooks:impaled_icebreaker",
+                "mowziesmobs:frostmaw_spawn",
+                "mowziesmobs:umvuthana_grove",
+                "mowziesmobs:monastery",
+                "hexerei:baba_yaga_hut",
+                "ars_additions:nexus_tower",
+                "scguns:cog_chambers",
+                "scguns:osgood_lab",
+                "scguns:asgharian_tower"
         );
 
         // =====================================================================
@@ -258,8 +276,9 @@ public final class StructureTierRegistry {
         reg(3,
                 "explorify:black_spiral"
         );
-        // Existing Tier 3 Dungeons
+        // Existing Tier 3 Dungeons & Boss Sanctums (including Ancient City to match Deep Dark biome_tier_3)
         reg(3,
+                "minecraft:ancient_city",
                 "minecraft:fortress",
                 "betterfortresses:fortress",
                 "minecraft:bastion_remnant",
@@ -267,13 +286,17 @@ public final class StructureTierRegistry {
                 "incendium:sanctum",
                 "incendium:infernal_altar",
                 "incendium:pipeline",
-                "incendium:reactor",
+                "incendium:nether_reactor",
                 "cataclysm:soul_black_smith",
                 "cataclysm:burning_arena",
-                "terramity:trial_spire",
-                "terramity:chthonic_cathedral",
-                "terramity:chthonic_dungeon",
-                "terramity:chthonian_breach"
+                "block_factorys_bosses:kraken_ship",
+                "block_factorys_bosses:underworld_arena",
+                "bosses_of_mass_destruction:gauntlet_arena",
+                "irons_spellbooks:citadel",
+                "irons_spellbooks:ancient_battleground",
+                "eternal_starlight:cursed_garden",
+                "eternal_starlight:golem_forge",
+                "scguns:asgharian_citadel"
         );
 
         // =====================================================================
@@ -297,7 +320,7 @@ public final class StructureTierRegistry {
         reg(4,
                 "explorify:end_shipwreck"
         );
-        // Existing Tier 4 Dungeons
+        // Existing Tier 4 Dungeons & Apex Citadels
         reg(4,
                 "minecraft:stronghold",
                 "betterstrongholds:stronghold",
@@ -307,7 +330,9 @@ public final class StructureTierRegistry {
                 "cataclysm:sunken_city",
                 "cataclysm:cursed_pyramid",
                 "cataclysm:frosted_prison",
-                "cataclysm:acropolis"
+                "cataclysm:acropolis",
+                "block_factorys_bosses:dragon_tower",
+                "bosses_of_mass_destruction:obsidilith_arena"
         );
     }
 

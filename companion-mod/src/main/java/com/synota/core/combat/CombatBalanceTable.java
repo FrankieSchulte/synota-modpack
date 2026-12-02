@@ -97,6 +97,13 @@ public final class CombatBalanceTable {
         melee.put("block_factorys_bosses:large_sword", new MeleeOverride(14.5, 1.05));        // 15.2 raw + 2.5 cleave = 17.7 DPS
         melee.put("born_in_chaos_v1:darkwarblade", new MeleeOverride(12.0, 1.30));            // 15.6 raw + 2.0 dark slash = 17.6 DPS
         melee.put("born_in_chaos_v1:nightmare_scythe", new MeleeOverride(11.5, 1.35));        // 15.5 raw + 2.2 reap = 17.7 DPS
+        // Simply Swords Tier 3 unique DPS ceiling trims (keeps T3 uniques in 17.0-20.0 DPS band below T4)
+        melee.put("simplyswords:bramblethorn", new MeleeOverride(8.0, Double.NaN));           // 17.6 raw + 1.8 poison = 19.4 DPS (was 21.6)
+        melee.put("simplyswords:molten_edge", new MeleeOverride(9.0, Double.NaN));            // 17.1 raw + 2.0 burn = 19.1 DPS (was 21.0)
+        melee.put("simplyswords:wickpiercer", new MeleeOverride(9.0, Double.NaN));            // 17.1 raw + 1.8 pierce = 18.9 DPS (was 20.8)
+        melee.put("simplyswords:dreadtide", new MeleeOverride(8.5, Double.NaN));              // 17.0 raw + 2.0 tide = 19.0 DPS (was 20.0)
+        melee.put("simplyswords:whisperwind", new MeleeOverride(8.5, Double.NaN));            // 17.0 raw + 1.8 gale = 18.8 DPS (was 19.8)
+        melee.put("simplyswords:magiblade", new MeleeOverride(8.5, Double.NaN));              // 17.0 raw + 2.0 arcane = 19.0 DPS (was 20.0)
 
         // --- Tier 4 Melee Alignment (target ~20.0-27.5 Est. DPS) ---
         melee.put("mekanismtools:osmium_sword", new MeleeOverride(12.5, Double.NaN));         // 20.0 DPS
@@ -165,6 +172,41 @@ public final class CombatBalanceTable {
         ab.put("eternal_starlight:starfire_sword", new AbilityBonus(3.5, 15.0, "Starfire burn wave"));
         ab.put("eternal_starlight:starfire_hammer", new AbilityBonus(3.8, 20.0, "Starfire crater smash"));
         ab.put("eternal_starlight:energy_sword", new AbilityBonus(2.8, 15.0, "Starlight plasma slash"));
+        // Simply Swords Uniques
+        ab.put("simplyswords:bramblethorn", new AbilityBonus(1.8, 8.0, "Venomous thorn procs"));
+        ab.put("simplyswords:emberblade", new AbilityBonus(1.8, 0.0, "Wildfire ignition strikes"));
+        ab.put("simplyswords:emberlash", new AbilityBonus(1.6, 0.0, "Rapid scorching flurry"));
+        ab.put("simplyswords:molten_edge", new AbilityBonus(2.0, 10.0, "Superheated molten edge"));
+        ab.put("simplyswords:wickpiercer", new AbilityBonus(1.8, 12.0, "Armor-piercing sear"));
+        ab.put("simplyswords:frostfall", new AbilityBonus(2.0, 0.0, "Freezing frostburst"));
+        ab.put("simplyswords:icewhisper", new AbilityBonus(2.2, 8.0, "Glacial halberd chill"));
+        ab.put("simplyswords:whisperwind", new AbilityBonus(1.8, 0.0, "Gale dash strike"));
+        ab.put("simplyswords:flamewind", new AbilityBonus(2.0, 8.0, "Blazing wind sweep"));
+        ab.put("simplyswords:dreadtide", new AbilityBonus(2.0, 8.0, "Abyssal undertow slash"));
+        ab.put("simplyswords:magiblade", new AbilityBonus(2.0, 8.0, "Arcane spell-infused edge"));
+        ab.put("simplyswords:magiscythe", new AbilityBonus(2.2, 10.0, "Arcane reap sweep"));
+        ab.put("simplyswords:magispear", new AbilityBonus(2.0, 10.0, "Arcane lance thrust"));
+        ab.put("simplyswords:brimstone_claymore", new AbilityBonus(3.2, 15.0, "Brimstone fissure cleave"));
+        ab.put("simplyswords:watcher_claymore", new AbilityBonus(3.0, 15.0, "Eldritch watcher pulse"));
+        ab.put("simplyswords:mjolnir", new AbilityBonus(3.5, 18.0, "Chain lightning hammer slam"));
+        ab.put("simplyswords:hearthflame", new AbilityBonus(3.5, 18.0, "Molten eruption smash"));
+        ab.put("simplyswords:soulkeeper", new AbilityBonus(3.5, 18.0, "Soul harvest cleave"));
+        ab.put("simplyswords:livyatan", new AbilityBonus(3.0, 15.0, "Abyssal freeze cleave"));
+        ab.put("simplyswords:arcanethyst", new AbilityBonus(3.2, 15.0, "Amethyst arcane nova"));
+        ab.put("simplyswords:thunderbrand", new AbilityBonus(3.2, 15.0, "Stormcaller bolt proc"));
+        ab.put("simplyswords:sunfire", new AbilityBonus(3.2, 15.0, "Solar flare slash"));
+        ab.put("simplyswords:harbinger", new AbilityBonus(3.0, 15.0, "Crimson omen rend"));
+        ab.put("simplyswords:stars_edge", new AbilityBonus(2.8, 12.0, "Starlight flurry combo"));
+        ab.put("simplyswords:storms_edge", new AbilityBonus(2.8, 12.0, "Tempest chain strikes"));
+        ab.put("simplyswords:caelestis", new AbilityBonus(3.5, 18.0, "Celestial beam cleave"));
+        ab.put("simplyswords:awakened_lichblade", new AbilityBonus(3.8, 18.0, "Awakened frostfire rend"));
+        ab.put("simplyswords:the_devourer", new AbilityBonus(3.8, 20.0, "Void devourer slam"));
+        // Cataclysm: Spellbooks Hybrid Weapons
+        ab.put("cataclysm_spellbooks:monstrous_flamberge", new AbilityBonus(3.0, 15.0, "Magmatic spellblade cleave"));
+        ab.put("cataclysm_spellbooks:hellfire_forge", new AbilityBonus(3.2, 15.0, "Hellfire shockwave slam"));
+        ab.put("cataclysm_spellbooks:murasama_blade", new AbilityBonus(4.0, 20.0, "High-frequency arcane slash"));
+        ab.put("cataclysm_spellbooks:spirit_sunderer", new AbilityBonus(3.8, 18.0, "Spectral halberd cleave"));
+        ab.put("cataclysm_spellbooks:spellstealer", new AbilityBonus(3.2, 15.0, "Mana-siphoning blade"));
         ab.put("modern_industrialization:quantum_sword", new AbilityBonus(0.0, 100.0, "Tier V Quantum Apex · Infinite Convergence"));
         MELEE_ABILITIES = Collections.unmodifiableMap(ab);
 
@@ -207,6 +249,7 @@ public final class CombatBalanceTable {
         ranged.put("cataclysm:astrape", new RangedProfile(16.5, 1, 1.10, 0, 0.0, 4.5, 1.0, "Self (Thrown)", "Scylla lightning spear"));
         ranged.put("block_factorys_bosses:kraken_trident", new RangedProfile(13.0, 1, 1.15, 0, 0.0, 2.0, 1.0, "Self (Thrown)", "Melee + Abyssal Trident"));
         ranged.put("born_in_chaos_v1:pumpkinhandgun", new RangedProfile(14.0, 1, 0.95, 0, 0.0, 2.0, 1.0, "Pumpkin Bullets", "Explosive pumpkin slug"));
+        ranged.put("reliquary:handgun", new RangedProfile(8.0, 1, 1.80, 8, 2.0, 0.0, 1.0, "Reliquary Magazine", "Alchemical sidearm"));
         ranged.put("wom:ender_blaster", new RangedProfile(11.0, 1, 2.00, 0, 0.0, 2.0, 1.0, "Energy", "Rapid void blaster"));
         ranged.put("mowziesmobs:blowgun", new RangedProfile(4.0, 1, 1.80, 0, 0.0, 1.8, 1.0, "Blow Dart", "Poison dart"));
         ranged.put("mowziesmobs:spear", new RangedProfile(7.0, 1, 1.20, 0, 0.0, 0.0, 1.0, "Self (Melee/Thrown)", "Early reach spear"));
@@ -298,6 +341,41 @@ public final class CombatBalanceTable {
         bosses.put("bosses_of_mass_destruction:lich", 380.0);                          // Was 300 HP (T3)
         bosses.put("bosses_of_mass_destruction:obsidilith", 480.0);                    // Was 300 HP (T4 End)
         BOSS_TARGET_MAX_HP = Collections.unmodifiableMap(bosses);
+    }
+
+    /**
+     * Computes a smooth damage scale multiplier (<= 1.0) for Scorched Guns Neoforged firearms so
+     * extreme sustained-DPS / alpha outliers (e.g., 100-160 DPS automatic rifles or 65-88 alpha slugs
+     * that bypass vanilla i-frames) stay aligned with Synota's Tier 1-4 combat progression curve
+     * while leaving balanced firearms completely untouched (1.0).
+     */
+    public static double computeScorchedGunScale(int tier, double rawShotDamage, double rawSustainedDps) {
+        if (rawShotDamage <= 0.0 || rawSustainedDps <= 0.0) return 1.0;
+        double maxSustainedDps;
+        double maxShotAlpha;
+        switch (tier) {
+            case 0, 1 -> {
+                maxSustainedDps = 12.0;
+                maxShotAlpha = 18.0;
+            }
+            case 2 -> {
+                maxSustainedDps = 16.0;
+                maxShotAlpha = 24.0;
+            }
+            case 3 -> {
+                maxSustainedDps = 21.5;
+                maxShotAlpha = 32.0;
+            }
+            default -> { // Tier 4+
+                maxSustainedDps = 28.0;
+                maxShotAlpha = 42.0;
+            }
+        }
+        double dpsScale = rawSustainedDps > maxSustainedDps ? (maxSustainedDps / rawSustainedDps) : 1.0;
+        double alphaScale = rawShotDamage > maxShotAlpha ? (maxShotAlpha / rawShotDamage) : 1.0;
+        double scale = Math.min(dpsScale, alphaScale);
+        if (scale >= 0.99) return 1.0;
+        return Math.max(0.12, scale);
     }
 
     private static void addSet(Map<String, ArmorPieceTarget> map, String prefix,

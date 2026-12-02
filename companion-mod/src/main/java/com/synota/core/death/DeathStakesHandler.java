@@ -43,13 +43,19 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Selective Death Stakes harmonized with PlayerRevive, Corpse, Curios, and Lightman's Currency:
+ * Selective Death Stakes harmonized with PlayerRevive, Corpse, Curios, Aether Accessories,
+ * Scorched Guns ExoSuit, and Lightman's Currency:
  * - Persists soulbound items (including Lightman's Currency wallets, equipped or carried!) in the
  *   NeoForge Data Attachment {@code synota_core:death_stakes} (with {@code copyOnDeath()}) so
  *   disconnects or server restarts before clicking Respawn never lose items.
  * - Aggregates ALL unbanked carried wealth (loose coins, coin piles/blocks, and wallet coins) into a single
  *   Terraria 100:1 copper total so single high-tier coins make proper change instead of suffering 100% loss.
  * - Respects Lightman's Currency's keepWallet / coinDropPercent gamerules so players are never double-taxed.
+ * - Runs a late {@link EventPriority#LOW} pass on {@link LivingDropsEvent} strictly AFTER The Aether 1.5.10's
+ *   embedded Accessories ({@code AccessoriesForge.onEntityDeath} @ {@code NORMAL}) and Curios ({@code NORMAL})
+ *   and strictly BEFORE Corpse ({@code LOWEST}) so soulbound accessories/curios respawn directly with the player
+ *   while normal Aether accessories and Scorched Guns ExoSuit armor (whose upgrades/pouches live in
+ *   {@code DataComponents.CUSTOM_DATA} on the worn armor stacks) flow cleanly into Corpse.
  */
 public final class DeathStakesHandler {
     public static final TagKey<Item> SOULBOUND_TAG = ItemTags.create(ResourceLocation.fromNamespaceAndPath("synota", "soulbound"));
@@ -284,6 +290,44 @@ public final class DeathStakesHandler {
         }
     }
 
+    /**
+     * Late drop pass running strictly AFTER {@code Accessories} (The Aether 1.5.10) and {@code Curios}
+     * append their dropped equipment at {@link EventPriority#NORMAL}, and strictly BEFORE {@code Corpse}
+     * sweeps all remaining {@link LivingDropsEvent#getDrops()} into the corpse at {@link EventPriority#LOWEST}.
+     * Rescues any late-dropped Soulbound accessory/curio or Lightman's wallet into {@code DEATH_STAKES},
+     * while leaving normal Aether accessories untouched so Corpse stores them safely in {@code additionalItems}.
+     */
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public void onPlayerDropsLate(LivingDropsEvent event) {
+        if (!SynotaConfig.SERVER.enableSelectiveDeathStakes.get()) return;
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        if (player.level().getGameRules().getBoolean(GameRules.RULE_KEEPINVENTORY)) return;
+
+        boolean protectSoulbound = SynotaConfig.SERVER.protectSoulboundItems.get();
+        boolean keepWallets = SynotaConfig.SERVER.keepWalletsSoulbound.get();
+        if (!protectSoulbound && !keepWallets) return;
+
+        List<ItemStack> lateRescued = new ArrayList<>();
+        Iterator<ItemEntity> it = event.getDrops().iterator();
+        while (it.hasNext()) {
+            ItemEntity dropEntity = it.next();
+            ItemStack stack = dropEntity.getItem();
+            if (stack.isEmpty()) continue;
+
+            if (keepWallets && TerrariaCoinHelper.isLightmansWallet(stack)) {
+                lateRescued.add(stack.copy());
+                it.remove();
+            } else if (protectSoulbound && isSoulbound(stack)) {
+                lateRescued.add(stack.copy());
+                it.remove();
+            }
+        }
+
+        if (!lateRescued.isEmpty()) {
+            appendLateSoulboundItems(player, lateRescued);
+        }
+    }
+
     @SubscribeEvent
     public void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
         if (event.isEndConquered()) return;
@@ -299,6 +343,11 @@ public final class DeathStakesHandler {
         if (!getOrMigrateStakes(player).isEmpty()) {
             restorePendingStakes(player);
         }
+    }
+
+    @SubscribeEvent
+    public void onPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
+        equippedWalletBeforeDeath.remove(event.getEntity().getUUID());
     }
 
     @SubscribeEvent
@@ -354,6 +403,31 @@ public final class DeathStakesHandler {
             root.putLong(KEY_REPORT_SCATTERED, scatteredCopper);
             root.putLong(KEY_REPORT_TOLLED, tolledCopper);
             root.putBoolean(KEY_REPORT_VOID, diedInVoid);
+        }
+
+        player.setData(SynotaAttachments.DEATH_STAKES, root);
+    }
+
+    private static void appendLateSoulboundItems(ServerPlayer player, List<ItemStack> extraStacks) {
+        HolderLookup.Provider provider = player.registryAccess();
+        CompoundTag root = getOrMigrateStakes(player);
+        ListTag list = root.contains(KEY_SOULBOUND_LIST, Tag.TAG_LIST)
+                ? root.getList(KEY_SOULBOUND_LIST, Tag.TAG_COMPOUND)
+                : new ListTag();
+
+        int added = 0;
+        for (ItemStack stack : extraStacks) {
+            if (!stack.isEmpty()) {
+                list.add(stack.save(provider));
+                added++;
+            }
+        }
+        if (added <= 0) return;
+
+        root.put(KEY_SOULBOUND_LIST, list);
+        if (SynotaConfig.SERVER.sendRespawnStakesReport.get()) {
+            root.putBoolean(KEY_HAS_REPORT, true);
+            root.putInt(KEY_REPORT_SOULBOUND, root.getInt(KEY_REPORT_SOULBOUND) + added);
         }
 
         player.setData(SynotaAttachments.DEATH_STAKES, root);

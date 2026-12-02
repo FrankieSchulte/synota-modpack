@@ -18,6 +18,10 @@
     { "id": "caverns_and_chasms:spinel_ore", "required": false },
     { "id": "caverns_and_chasms:deepslate_spinel_ore", "required": false },
     { "id": "occultism:silver_ore", "required": false },
-    { "id": "occultism:silver_ore_deepslate", "required": false }
+    { "id": "occultism:silver_ore_deepslate", "required": false },
+    { "id": "scguns:sulfur_ore", "required": false },
+    { "id": "scguns:deepslate_sulfur_ore", "required": false },
+    { "id": "scguns:phosphorite", "required": false },
+    { "id": "scguns:rich_phosphorite", "required": false }
   ]
 }

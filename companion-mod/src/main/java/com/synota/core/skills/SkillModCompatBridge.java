@@ -514,8 +514,10 @@ public final class SkillModCompatBridge {
         ResourceLocation rl = BuiltInRegistries.ITEM.getKey(stack.getItem());
         String path = rl.getPath().toLowerCase(Locale.ROOT);
 
-        // Never hijack melee or ranged weapons (e.g. Malum scythes, Blood Magic sentient swords/axes, Ars swords/bows)
-        if (stack.getItem() instanceof SwordItem
+        // Never hijack melee or ranged weapons (e.g. Simply Swords, Scorched Guns, Malum scythes, Ars swords/bows, Cataclysm Spellbooks melee blades)
+        if (WeaponClassifier.isScorchedGun(stack)
+                || "simplyswords".equals(rl.getNamespace())
+                || stack.getItem() instanceof SwordItem
                 || stack.getItem() instanceof AxeItem
                 || path.contains("sword")
                 || path.contains("scythe")
@@ -530,7 +532,18 @@ public final class SkillModCompatBridge {
                 || path.contains("blade")
                 || path.contains("cleaver")
                 || path.contains("mace")
-                || path.contains("bow")) {
+                || path.contains("bow")
+                || path.contains("flamberge")
+                || path.contains("gauntlet")
+                || path.contains("glove")
+                || path.contains("forge")
+                || path.contains("spellstealer")
+                || path.contains("spirit_sunderer")
+                || path.contains("the_berserker")
+                || path.contains("the_combuster")
+                || path.contains("the_nightstalker")
+                || path.contains("burst_sheath")
+                || path.contains("soul_brazier")) {
             return false;
         }
 
@@ -544,7 +557,8 @@ public final class SkillModCompatBridge {
                 || path.contains("music_sheet")
                 || path.contains("caster")
                 || path.contains("tome")
-                || path.contains("codex");
+                || path.contains("codex")
+                || path.contains("disc_driver");
     }
 
     public static void cleanupPlayer(UUID uuid) {

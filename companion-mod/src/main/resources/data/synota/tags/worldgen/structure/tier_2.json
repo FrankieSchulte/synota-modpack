@@ -2,7 +2,7 @@
   "replace": false,
   "values": [
     { "id": "minecraft:trial_chambers", "required": false },
-    { "id": "minecraft:ancient_city", "required": false },
+    { "id": "notenoughtrials:vertical_trial_chambers", "required": false },
     { "id": "aether:bronze_dungeon", "required": false },
     { "id": "aether:silver_dungeon", "required": false },
     { "id": "aether:gold_dungeon", "required": false },
@@ -11,6 +11,19 @@
     { "id": "nova_structures:stray_fort", "required": false },
     { "id": "nova_structures:donjon", "required": false },
     { "id": "nova_structures:conduit_ruin", "required": false },
-    { "id": "bosses_of_mass_destruction:lich_tower", "required": false }
+    { "id": "bosses_of_mass_destruction:lich_tower", "required": false },
+    { "id": "block_factorys_bosses:yeti_hideout", "required": false },
+    { "id": "block_factorys_bosses:sandworm_nest", "required": false },
+    { "id": "irons_spellbooks:catacombs", "required": false },
+    { "id": "irons_spellbooks:ice_spider_den", "required": false },
+    { "id": "irons_spellbooks:impaled_icebreaker", "required": false },
+    { "id": "mowziesmobs:frostmaw_spawn", "required": false },
+    { "id": "mowziesmobs:umvuthana_grove", "required": false },
+    { "id": "mowziesmobs:monastery", "required": false },
+    { "id": "hexerei:baba_yaga_hut", "required": false },
+    { "id": "ars_additions:nexus_tower", "required": false },
+    { "id": "scguns:cog_chambers", "required": false },
+    { "id": "scguns:osgood_lab", "required": false },
+    { "id": "scguns:asgharian_tower", "required": false }
   ]
 }

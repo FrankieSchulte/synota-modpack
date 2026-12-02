@@ -1,5 +1,6 @@
 package com.synota.core.progression;
 
+import com.synota.core.SynotaCore;
 import com.synota.core.config.SynotaConfig;
 import com.synota.core.network.ShowToastPacket;
 import com.synota.core.network.SynotaNetwork;
@@ -35,8 +36,12 @@ import net.minecraft.world.level.block.SmithingTableBlock;
 import net.minecraft.world.level.block.StonecutterBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.bus.api.Event;
 import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.TriState;
 import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
@@ -46,9 +51,11 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 
+import java.lang.reflect.Method;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Consumer;
 
 /**
  * Canonical data-driven Tier lock tags (#synota:tier_1..5_locked items, #synota:tier_1..4_ores blocks),
@@ -85,6 +92,57 @@ public final class LockedContentHandler {
 
     private final Map<String, Long> lastOreHintByPlayerTier = new ConcurrentHashMap<>();
     private final Map<String, Long> lastLockFeedbackByKey = new ConcurrentHashMap<>();
+
+    /**
+     * Registers reflection-safe mod-specific weapon fire lock listeners (e.g., Scorched Guns Neoforged
+     * {@code GunFireEvent.Pre}, which fires via custom network packet rather than vanilla {@code RightClickItem}).
+     */
+    public void registerDynamicModListeners() {
+        if (ModList.get().isLoaded("scguns")) {
+            initScorchedGunsFireLock();
+        }
+    }
+
+    private <T extends Event> void addHighPriorityListener(Class<T> eventClass, Consumer<T> handler) {
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, false, eventClass, handler);
+    }
+
+    private void initScorchedGunsFireLock() {
+        try {
+            Class<? extends Event> gunFirePreClass =
+                    Class.forName("top.ribs.scguns.event.GunFireEvent$Pre").asSubclass(Event.class);
+            Method getEntity = gunFirePreClass.getMethod("getEntity");
+            Method getStack = gunFirePreClass.getMethod("getStack");
+
+            addHighPriorityListener(gunFirePreClass, evt -> {
+                try {
+                    Object entityObj = getEntity.invoke(evt);
+                    if (!(entityObj instanceof ServerPlayer player)) return;
+                    if (player.isCreative() || player.isSpectator()) return;
+
+                    Object stackObj = getStack.invoke(evt);
+                    ItemStack stack = (stackObj instanceof ItemStack is && !is.isEmpty())
+                            ? is
+                            : player.getMainHandItem();
+                    int reqTier = getRequiredTierForItem(stack);
+                    if (reqTier <= 0) return;
+
+                    int partyTier = ProgressionSyncHandler.getPartyTier(player);
+                    if (partyTier >= reqTier) return;
+
+                    if (evt instanceof ICancellableEvent cancellable) {
+                        cancellable.setCanceled(true);
+                    }
+                    sendLockedToast(player, "firearm", reqTier, "to fire");
+                } catch (Throwable t) {
+                    SynotaCore.LOGGER.debug("Error checking Scorched Guns tier lock: {}", t.toString());
+                }
+            });
+            SynotaCore.LOGGER.info("Synota LockedContentHandler hooked Scorched Guns GunFireEvent.Pre for tier firearm locks.");
+        } catch (Throwable t) {
+            SynotaCore.LOGGER.warn("Could not initialize Scorched Guns fire lock hook: {}", t.toString());
+        }
+    }
 
     public static int getRequiredTierForItem(ItemStack stack) {
         if (stack == null || stack.isEmpty()) return 0;
