@@ -818,6 +818,8 @@ public final class WorldContextCollector {
                 || id.contains("macerator")
                 || id.contains("turret")
                 || id.contains("jewelcrafting")
+                || id.contains("keg")
+                || id.contains("feeding_trough")
                 || id.contains("rune")
                 || id.contains("cauldron")
                 || id.contains("soulforge")

@@ -59,6 +59,16 @@ public final class OracleChatFormatter {
         );
     }
 
+    public static void sendVoiceTranscriptEcho(ServerPlayer player, String transcript) {
+        if (player == null || transcript == null || transcript.isBlank()) {
+            return;
+        }
+        player.sendSystemMessage(
+                Component.literal("[You → Verity] ").withStyle(ChatFormatting.AQUA)
+                        .append(Component.literal(transcript.trim()).withStyle(ChatFormatting.GRAY))
+        );
+    }
+
     public static void sendPrivateSuccess(CommandSourceStack source, String message) {
         source.sendSystemMessage(
                 prefix().append(Component.literal(" " + message).withStyle(ChatFormatting.GREEN))
@@ -504,6 +514,7 @@ public final class OracleChatFormatter {
                         .append(Component.literal("Companion Commands").withStyle(ChatFormatting.GOLD))
         );
         source.sendSystemMessage(helpRow("/verity <question> (or /ask <question>)", "Talk to Verity about what you're looking at, holding, or building."));
+        source.sendSystemMessage(helpRow("Hold ] (Right Bracket)", "Push-to-Talk voice query via Simple Voice Chat (rebindable under Verity controls)."));
         source.sendSystemMessage(helpRow("/verity summon · /verity pocket", "Summon Verity beside you or tuck into inventory as a Verity Orb (Shift+Right-Click works too)."));
         source.sendSystemMessage(helpRow("/verity follow · /verity stay", "Tell Verity to follow your shoulder or stay hovering in place."));
         source.sendSystemMessage(helpRow("/verity remember <fact> · /verity forget <key>", "Store or clear persistent memories (e.g. /verity remember base=120, 68, -340). Use /verity memory to list."));

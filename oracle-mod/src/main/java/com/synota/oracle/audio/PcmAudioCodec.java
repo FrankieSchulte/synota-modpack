@@ -215,6 +215,57 @@ public final class PcmAudioCodec {
         return bytes;
     }
 
+    /**
+     * Downsamples mono 16-bit PCM (e.g. Simple Voice Chat 48 kHz frames) to a compact 16 kHz 16-bit
+     * little-endian mono RIFF WAV byte array (~32 KB/sec) suitable for C2S voice-query streaming.
+     */
+    public static byte[] pcmToWav16k(short[] monoSamples, int sourceSampleRate) {
+        if (monoSamples == null || monoSamples.length == 0) {
+            return new byte[0];
+        }
+        int srcRate = sourceSampleRate > 0 ? sourceSampleRate : TARGET_SAMPLE_RATE;
+        short[] resampled = (srcRate == TARGET_SAMPLE_RATE)
+                ? monoSamples
+                : resampleLinear(monoSamples, srcRate, TARGET_SAMPLE_RATE);
+        byte[] pcmBytes = shortsToLeBytes(resampled);
+        int dataSize = pcmBytes.length;
+        int fileSizeMinus8 = 36 + dataSize;
+        int byteRate = TARGET_SAMPLE_RATE * 2; // 16 kHz * 1 ch * 2 bytes/sample
+
+        ByteBuffer buf = ByteBuffer.allocate(44 + dataSize).order(ByteOrder.LITTLE_ENDIAN);
+        buf.put((byte) 'R').put((byte) 'I').put((byte) 'F').put((byte) 'F');
+        buf.putInt(fileSizeMinus8);
+        buf.put((byte) 'W').put((byte) 'A').put((byte) 'V').put((byte) 'E');
+        buf.put((byte) 'f').put((byte) 'm').put((byte) 't').put((byte) ' ');
+        buf.putInt(16);                // PCM fmt chunk size
+        buf.putShort((short) 1);       // audioFormat = PCM
+        buf.putShort((short) 1);       // mono
+        buf.putInt(TARGET_SAMPLE_RATE);
+        buf.putInt(byteRate);
+        buf.putShort((short) 2);       // blockAlign
+        buf.putShort((short) 16);      // bitsPerSample
+        buf.put((byte) 'd').put((byte) 'a').put((byte) 't').put((byte) 'a');
+        buf.putInt(dataSize);
+        buf.put(pcmBytes);
+        return buf.array();
+    }
+
+    /**
+     * Computes a perceptually scaled 0..1 normalized RMS loudness level from signed 16-bit PCM samples.
+     */
+    public static float computeNormalizedRms(short[] samples) {
+        if (samples == null || samples.length == 0) {
+            return 0.0f;
+        }
+        double sumSq = 0.0;
+        for (short s : samples) {
+            double v = s / 32768.0;
+            sumSq += v * v;
+        }
+        double rms = Math.sqrt(sumSq / samples.length);
+        return (float) Math.max(0.0, Math.min(1.0, rms * 4.5));
+    }
+
     public static int parseSampleRateFromMime(String mimeType, int fallback) {
         if (mimeType == null || mimeType.isBlank()) {
             return fallback;

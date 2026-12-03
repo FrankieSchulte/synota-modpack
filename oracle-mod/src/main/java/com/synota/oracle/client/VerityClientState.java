@@ -18,6 +18,7 @@ public final class VerityClientState {
     public enum Mood {
         HIDDEN,
         IDLE,
+        LISTENING,
         THINKING,
         SPEAKING,
         LINGER
@@ -46,6 +47,9 @@ public final class VerityClientState {
     private static volatile String activeSubtitle = "";
     private static volatile boolean sessionMuted = false;
     private static volatile SpatialAudioState spatialState = SpatialAudioState.CENTER_CLEAR;
+    private static volatile float listeningElapsedSec = 0.0f;
+    private static volatile int listeningMaxSec = 15;
+    private static volatile float listeningMicLevel = 0.0f;
 
     private static final Object CHUNK_LOCK = new Object();
     private static int assemblingStreamId = -1;
@@ -87,11 +91,46 @@ public final class VerityClientState {
         return sessionMuted;
     }
 
+    public static void onListening(float elapsedSec, int maxSec, float micLevel) {
+        mood = Mood.LISTENING;
+        activeExpression = "curious";
+        stateChangedAtMs = Util.getMillis();
+        simulatedTalkUntilMs = 0L;
+        listeningElapsedSec = Math.max(0.0f, elapsedSec);
+        listeningMaxSec = Math.max(3, maxSec);
+        listeningMicLevel = Math.max(0.0f, Math.min(1.0f, micLevel));
+        activeSubtitle = "Listening to Verity...";
+    }
+
+    public static void onCancelListening() {
+        listeningElapsedSec = 0.0f;
+        listeningMicLevel = 0.0f;
+        if (mood == Mood.LISTENING) {
+            mood = Mood.HIDDEN;
+            activeSubtitle = "";
+            stateChangedAtMs = Util.getMillis();
+        }
+    }
+
+    public static float getListeningElapsedSec() {
+        return listeningElapsedSec;
+    }
+
+    public static int getListeningMaxSec() {
+        return listeningMaxSec;
+    }
+
+    public static float getListeningMicLevel() {
+        return listeningMicLevel;
+    }
+
     public static void onThinking(int streamId, String subtitle) {
         VerityAudioPlayer.stop();
         clearChunks();
         mood = Mood.THINKING;
         activeExpression = "curious";
+        listeningElapsedSec = 0.0f;
+        listeningMicLevel = 0.0f;
         stateChangedAtMs = Util.getMillis();
         simulatedTalkUntilMs = 0L;
         activeSubtitle = (subtitle == null || subtitle.isBlank()) ? "Thinking..." : subtitle;
@@ -176,6 +215,8 @@ public final class VerityClientState {
         mood = Mood.HIDDEN;
         activeExpression = "happy";
         activeSubtitle = "";
+        listeningElapsedSec = 0.0f;
+        listeningMicLevel = 0.0f;
         simulatedTalkUntilMs = 0L;
         stateChangedAtMs = 0L;
         spatialState = SpatialAudioState.CENTER_CLEAR;
@@ -242,8 +283,11 @@ public final class VerityClientState {
     }
 
     public static boolean isThinkingForEntity(VerityEntity entity, long nowMs) {
-        if (isOwnedByLocalPlayer(entity) && getEffectiveMood(nowMs) == Mood.THINKING) {
-            return true;
+        if (isOwnedByLocalPlayer(entity)) {
+            Mood m = getEffectiveMood(nowMs);
+            if (m == Mood.THINKING || m == Mood.LISTENING) {
+                return true;
+            }
         }
         return "curious".equals(entity.getExpression());
     }

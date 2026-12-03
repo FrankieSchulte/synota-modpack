@@ -19,6 +19,7 @@ import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Verity HUD overlay:
@@ -85,6 +86,13 @@ public final class VerityHudOverlay {
 
         // Auto-hide 2D bottom-right face whenever the physical 3D Verity sphere is present nearby!
         if (VerityClientState.is3dVerityNearby()) {
+            if (mood == VerityClientState.Mood.LISTENING) {
+                RenderSystem.enableBlend();
+                RenderSystem.defaultBlendFunc();
+                renderListeningMicPill(gg, font, screenW, screenH, now, smoothedVisibility);
+                RenderSystem.disableBlend();
+                return;
+            }
             if (OracleClientConfig.CLIENT.showSubtitleBubble.get()
                     && (mood == VerityClientState.Mood.SPEAKING || mood == VerityClientState.Mood.THINKING)) {
                 String sub = VerityClientState.getActiveSubtitle();
@@ -111,8 +119,10 @@ public final class VerityHudOverlay {
         baseY += OracleClientConfig.CLIENT.hudYOffset.get();
 
         float tSec = now / 1000.0f;
-        float amplitude = (mood == VerityClientState.Mood.SPEAKING) ? VerityClientState.getMouthOpenness(now) : 0.0f;
-        float bobPx = (float) Math.sin(tSec * (mood == VerityClientState.Mood.THINKING ? 5.0 : 2.6)) * 2.2f;
+        float amplitude = (mood == VerityClientState.Mood.SPEAKING)
+                ? VerityClientState.getMouthOpenness(now)
+                : (mood == VerityClientState.Mood.LISTENING ? VerityClientState.getListeningMicLevel() * 0.45f : 0.0f);
+        float bobPx = (float) Math.sin(tSec * ((mood == VerityClientState.Mood.THINKING || mood == VerityClientState.Mood.LISTENING) ? 5.0 : 2.6)) * 2.2f;
         float slideOffset = (1.0f - smoothedVisibility) * (onRight ? 18.0f : -18.0f);
         float popScale = 0.82f + 0.18f * smoothedVisibility + (amplitude * 0.055f);
 
@@ -124,13 +134,16 @@ public final class VerityHudOverlay {
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
 
-        if (mood == VerityClientState.Mood.SPEAKING || mood == VerityClientState.Mood.THINKING) {
+        if (mood == VerityClientState.Mood.SPEAKING || mood == VerityClientState.Mood.THINKING || mood == VerityClientState.Mood.LISTENING) {
             float pulse = mood == VerityClientState.Mood.SPEAKING
                     ? (0.28f + amplitude * 0.45f)
-                    : (0.20f + 0.14f * (float) (0.5 + 0.5 * Math.sin(tSec * 6.0)));
+                    : (mood == VerityClientState.Mood.LISTENING
+                            ? (0.25f + VerityClientState.getListeningMicLevel() * 0.40f)
+                            : (0.20f + 0.14f * (float) (0.5 + 0.5 * Math.sin(tSec * 6.0))));
             int auraAlpha = clampByte((int) (pulse * smoothedVisibility * 255));
             int auraRadius = Math.round((size * 0.5f) * popScale) + 3 + Math.round(amplitude * 4.0f);
-            drawSoftAuraRing(gg, Math.round(cx), Math.round(cy), auraRadius, (auraAlpha << 24) | 0xFFE548);
+            int auraColor = (mood == VerityClientState.Mood.LISTENING) ? 0xFF9F43 : 0xFFE548;
+            drawSoftAuraRing(gg, Math.round(cx), Math.round(cy), auraRadius, (auraAlpha << 24) | auraColor);
         }
 
         gg.pose().pushPose();
@@ -164,7 +177,9 @@ public final class VerityHudOverlay {
         gg.fill(pillX, pillY + pillH - 1, pillX + pillW, pillY + pillH, (borderAlpha << 24) | 0xA16207);
         gg.drawString(font, label, pillX + 5, pillY + 2, (textAlpha << 24) | 0xFEF08A, true);
 
-        if (OracleClientConfig.CLIENT.showSubtitleBubble.get()
+        if (mood == VerityClientState.Mood.LISTENING) {
+            renderListeningMicPill(gg, font, screenW, screenH, now, smoothedVisibility);
+        } else if (OracleClientConfig.CLIENT.showSubtitleBubble.get()
                 && (mood == VerityClientState.Mood.SPEAKING || mood == VerityClientState.Mood.THINKING)) {
             String sub = VerityClientState.getActiveSubtitle();
             if (sub != null && !sub.isBlank()) {
@@ -173,6 +188,55 @@ public final class VerityHudOverlay {
         }
 
         RenderSystem.disableBlend();
+    }
+
+    private static void renderListeningMicPill(
+            GuiGraphics gg,
+            Font font,
+            int screenW,
+            int screenH,
+            long nowMs,
+            float alpha
+    ) {
+        float elapsed = VerityClientState.getListeningElapsedSec();
+        int maxSec = VerityClientState.getListeningMaxSec();
+        float micLevel = VerityClientState.getListeningMicLevel();
+
+        String timer = String.format(Locale.ROOT, "%.1fs/%ds", Math.min(elapsed, (float) maxSec), maxSec);
+        String label = "Listening to Verity... " + timer;
+        int textW = font.width(label);
+        int dotSpace = 12;
+        int meterW = 28;
+        int boxW = dotSpace + textW + meterW + 18;
+        int boxH = 18;
+        int boxX = (screenW - boxW) / 2;
+        int boxY = screenH - 58 - boxH;
+
+        int bgA = clampByte((int) (185 * alpha));
+        int borderA = clampByte((int) (220 * alpha));
+        int txtA = clampByte((int) (250 * alpha));
+
+        gg.fill(boxX, boxY, boxX + boxW, boxY + boxH, (bgA << 24) | 0x11151E);
+        gg.fill(boxX, boxY, boxX + boxW, boxY + 1, (borderA << 24) | 0xFACC15);
+        gg.fill(boxX, boxY + boxH - 1, boxX + boxW, boxY + boxH, (borderA << 24) | 0xA16207);
+
+        // Pulsing warm red/amber recording dot
+        float blink = 0.55f + 0.45f * (float) Math.sin((nowMs / 1000.0) * 8.0);
+        int dotA = clampByte((int) (blink * alpha * 255));
+        int dotX = boxX + 6;
+        int dotY = boxY + 6;
+        gg.fill(dotX, dotY, dotX + 6, dotY + 6, (dotA << 24) | 0xEF4444);
+
+        gg.drawString(font, label, boxX + 6 + dotSpace, boxY + 5, (txtA << 24) | 0xFEF08A, true);
+
+        // Compact live mic RMS meter bar
+        int barX = boxX + 6 + dotSpace + textW + 6;
+        int barY = boxY + 6;
+        int barH = 6;
+        gg.fill(barX, barY, barX + meterW, barY + barH, (clampByte((int) (130 * alpha)) << 24) | 0x1E293B);
+        int filled = Math.max(2, Math.min(meterW, Math.round(micLevel * meterW)));
+        int barColor = micLevel > 0.65f ? 0xFACC15 : 0x4ADE80;
+        gg.fill(barX, barY, barX + filled, barY + barH, (txtA << 24) | barColor);
     }
 
     private static void renderBottomCaptionPill(
@@ -211,7 +275,7 @@ public final class VerityHudOverlay {
     }
 
     private static int pickFrameIndex(VerityClientState.Mood mood, float amplitude, long nowMs) {
-        if (mood == VerityClientState.Mood.THINKING) {
+        if (mood == VerityClientState.Mood.THINKING || mood == VerityClientState.Mood.LISTENING) {
             return 4;
         }
         if (mood == VerityClientState.Mood.SPEAKING) {
@@ -232,6 +296,9 @@ public final class VerityHudOverlay {
     }
 
     private static String buildStatusLabel(VerityClientState.Mood mood, long nowMs) {
+        if (mood == VerityClientState.Mood.LISTENING) {
+            return "Listening...";
+        }
         if (mood == VerityClientState.Mood.THINKING) {
             int dots = (int) ((nowMs / 350L) % 4L);
             return "Verity" + ".".repeat(dots);

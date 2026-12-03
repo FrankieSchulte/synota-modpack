@@ -9,6 +9,7 @@ import com.synota.oracle.http.OracleHttpClient;
 import com.synota.oracle.memory.ConversationMemory;
 import com.synota.oracle.memory.VerityPlayerData;
 import com.synota.oracle.network.OracleNetwork;
+import com.synota.oracle.network.VerityVoiceQueryHandler;
 import com.synota.oracle.registry.VerityRegistry;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.IEventBus;
@@ -45,6 +46,9 @@ public final class SynotaOracle {
         // NEVER transmits apiKey or endpoint settings to connecting clients.
         modContainer.registerConfig(ModConfig.Type.COMMON, OracleConfig.SERVER_SPEC, OracleConfig.CONFIG_FILENAME);
         modContainer.registerConfig(ModConfig.Type.CLIENT, OracleClientConfig.CLIENT_SPEC, OracleClientConfig.CLIENT_CONFIG_FILENAME);
+
+        // Wire shared server-side memory & HTTP client for optional C2S Push-to-Talk voice queries
+        VerityVoiceQueryHandler.init(memory, httpClient);
 
         modBus.addListener(OracleNetwork::onRegisterPayloads);
 
@@ -88,12 +92,14 @@ public final class SynotaOracle {
 
     private void onServerStopping(final ServerStoppingEvent event) {
         memory.clearAll();
+        VerityVoiceQueryHandler.clearAll();
         VerityCompanionManager.clearCache();
         httpClient.shutdown();
     }
 
     private void onPlayerLoggedOut(final PlayerEvent.PlayerLoggedOutEvent event) {
         memory.onPlayerLogout(event.getEntity().getUUID());
+        VerityVoiceQueryHandler.onPlayerLogout(event.getEntity().getUUID());
     }
 
     private void onPlayerClone(final PlayerEvent.Clone event) {

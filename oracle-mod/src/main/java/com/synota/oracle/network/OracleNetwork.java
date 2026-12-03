@@ -14,7 +14,7 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
  * {@code synota_oracle} installed.
  */
 public final class OracleNetwork {
-    private static final String PROTOCOL_VERSION = "2";
+    private static final String PROTOCOL_VERSION = "3";
     public static final int AUDIO_CHUNK_SIZE = 20_000;
 
     private OracleNetwork() {}
@@ -31,6 +31,19 @@ public final class OracleNetwork {
                 VerityAudioChunkPacket.STREAM_CODEC,
                 (payload, context) -> context.enqueueWork(() -> VerityClientPacketHandler.handleAudioChunk(payload))
         );
+        registrar.playToServer(
+                VerityVoiceQueryPacket.TYPE,
+                VerityVoiceQueryPacket.STREAM_CODEC,
+                (payload, context) -> context.enqueueWork(() -> {
+                    if (context.player() instanceof ServerPlayer sp) {
+                        VerityVoiceQueryHandler.handleChunk(sp, payload);
+                    }
+                })
+        );
+    }
+
+    public static boolean sendVoiceQueryToServer(int queryId, byte[] wav16k, int sampleRate) {
+        return VerityClientPacketHandler.sendVoiceQueryChunks(queryId, wav16k, sampleRate);
     }
 
     public static boolean hasClientMod(ServerPlayer player) {
