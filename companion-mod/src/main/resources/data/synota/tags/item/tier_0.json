@@ -1,102 +1,465 @@
 {
   "replace": false,
   "values": [
-    { "id": "minecraft:leather_helmet", "required": false },
-    { "id": "minecraft:leather_chestplate", "required": false },
-    { "id": "minecraft:leather_leggings", "required": false },
-    { "id": "minecraft:leather_boots", "required": false },
-    { "id": "minecraft:turtle_helmet", "required": false },
-    { "id": "epicfight:stray_hat", "required": false },
-    { "id": "epicfight:stray_robe", "required": false },
-    { "id": "epicfight:stray_pants", "required": false },
-    { "id": "hexerei:mushroom_witch_hat", "required": false },
-    { "id": "minecraft:wooden_sword", "required": false },
-    { "id": "minecraft:wooden_axe", "required": false },
-    { "id": "minecraft:stone_sword", "required": false },
-    { "id": "minecraft:stone_axe", "required": false },
-    { "id": "minecraft:bow", "required": false },
-    { "id": "minecraft:crossbow", "required": false },
-    { "id": "minecraft:shield", "required": false },
-    { "id": "epicfight:wooden_dagger", "required": false },
-    { "id": "epicfight:wooden_greatsword", "required": false },
-    { "id": "epicfight:wooden_longsword", "required": false },
-    { "id": "epicfight:wooden_spear", "required": false },
-    { "id": "epicfight:wooden_tachi", "required": false },
-    { "id": "epicfight:stone_dagger", "required": false },
-    { "id": "epicfight:stone_greatsword", "required": false },
-    { "id": "epicfight:stone_longsword", "required": false },
-    { "id": "epicfight:stone_spear", "required": false },
-    { "id": "epicfight:stone_tachi", "required": false },
-    { "id": "wom:wooden_staff", "required": false },
-    { "id": "wom:stone_staff", "required": false },
-    { "id": "farmersdelight:flint_knife", "required": false },
-    { "id": "mekanismtools:stone_paxel", "required": false },
-    { "id": "forbidden_arcanus:wooden_blacksmith_gavel", "required": false },
-    { "id": "forbidden_arcanus:stone_blacksmith_gavel", "required": false },
-    { "id": "mowziesmobs:spear", "required": false },
-    { "id": "mowziesmobs:blowgun", "required": false },
-    { "id": "minecraft:wooden_pickaxe", "required": false },
-    { "id": "minecraft:wooden_shovel", "required": false },
-    { "id": "minecraft:wooden_hoe", "required": false },
-    { "id": "minecraft:stone_pickaxe", "required": false },
-    { "id": "minecraft:stone_shovel", "required": false },
-    { "id": "minecraft:stone_hoe", "required": false },
-    { "id": "minecraft:fishing_rod", "required": false },
-    { "id": "minecraft:flint_and_steel", "required": false },
-    { "id": "minecraft:spyglass", "required": false },
-    { "id": "minecraft:brush", "required": false },
-    { "id": "minecraft:crafting_table", "required": false },
-    { "id": "minecraft:furnace", "required": false },
-    { "id": "minecraft:smoker", "required": false },
-    { "id": "minecraft:blast_furnace", "required": false },
-    { "id": "minecraft:campfire", "required": false },
-    { "id": "minecraft:chest", "required": false },
-    { "id": "minecraft:barrel", "required": false },
-    { "id": "minecraft:stonecutter", "required": false },
-    { "id": "minecraft:loom", "required": false },
-    { "id": "minecraft:cartography_table", "required": false },
-    { "id": "minecraft:grindstone", "required": false },
-    { "id": "minecraft:composter", "required": false },
-    { "id": "farmersdelight:stove", "required": false },
-    { "id": "farmersdelight:cooking_pot", "required": false },
-    { "id": "farmersdelight:cutting_board", "required": false },
-    { "id": "farmersdelight:organic_compost", "required": false },
-    { "id": "shippingbin:shipping_bin", "required": false },
-    { "id": "bountiful:bountyboard", "required": false },
-    { "id": "bountiful:decree", "required": false },
-    { "id": "lightmanscurrency:wallet_leather", "required": false },
-    { "id": "lightmanscurrency:wallet_copper", "required": false },
-    { "id": "lightmanscurrency:atm", "required": false },
-    { "id": "synota:guild_charter", "required": false },
-    { "id": "synota:guild_initiation_seal", "required": false },
-    { "id": "solonion:food_book", "required": false },
-    { "id": "silentgear:guide_book", "required": false },
-    { "id": "animalweights:magnifying_glass", "required": false },
-    { "id": "sophisticatedbackpacks:backpack", "required": false },
-    { "id": "sophisticatedstorage:controller", "required": false },
-    { "id": "sophisticatedstorage:basic_tier_upgrade", "required": false },
-    { "id": "chipped:botanist_workbench", "required": false },
-    { "id": "chipped:glassblower", "required": false },
-    { "id": "chipped:carpenters_table", "required": false },
-    { "id": "chipped:loom_table", "required": false },
-    { "id": "chipped:mason_table", "required": false },
-    { "id": "chipped:alchemy_bench", "required": false },
-    { "id": "chipped:tinkering_table", "required": false },
-    { "id": "supplementaries:sack", "required": false },
-    { "id": "supplementaries:sign_post_oak", "required": false },
-    { "id": "supplementaries:notice_board", "required": false },
-    { "id": "supplementaries:globe", "required": false },
-    { "id": "supplementaries:hourglass", "required": false },
-    { "id": "supplementaries:quiver", "required": false },
-    { "id": "supplementaries:slingshot", "required": false },
-    { "id": "supplementaries:rope", "required": false },
-    { "id": "supplementaries:pulley_block", "required": false },
-    { "id": "supplementaries:sconce", "required": false },
-    { "id": "supplementaries:jar", "required": false },
-    { "id": "supplementaries:bellows", "required": false },
-    { "id": "supplementaries:urn", "required": false },
-    { "id": "supplementaries:cage", "required": false },
-    { "id": "supplementaries:safe", "required": false },
-    { "id": "supplementaries:wrench", "required": false }
+    {
+      "id": "minecraft:leather_helmet",
+      "required": false
+    },
+    {
+      "id": "minecraft:leather_chestplate",
+      "required": false
+    },
+    {
+      "id": "minecraft:leather_leggings",
+      "required": false
+    },
+    {
+      "id": "minecraft:leather_boots",
+      "required": false
+    },
+    {
+      "id": "minecraft:turtle_helmet",
+      "required": false
+    },
+    {
+      "id": "epicfight:stray_hat",
+      "required": false
+    },
+    {
+      "id": "epicfight:stray_robe",
+      "required": false
+    },
+    {
+      "id": "epicfight:stray_pants",
+      "required": false
+    },
+    {
+      "id": "hexerei:mushroom_witch_hat",
+      "required": false
+    },
+    {
+      "id": "minecraft:wooden_sword",
+      "required": false
+    },
+    {
+      "id": "minecraft:wooden_axe",
+      "required": false
+    },
+    {
+      "id": "minecraft:stone_sword",
+      "required": false
+    },
+    {
+      "id": "minecraft:stone_axe",
+      "required": false
+    },
+    {
+      "id": "minecraft:bow",
+      "required": false
+    },
+    {
+      "id": "minecraft:crossbow",
+      "required": false
+    },
+    {
+      "id": "minecraft:shield",
+      "required": false
+    },
+    {
+      "id": "epicfight:wooden_dagger",
+      "required": false
+    },
+    {
+      "id": "epicfight:wooden_greatsword",
+      "required": false
+    },
+    {
+      "id": "epicfight:wooden_longsword",
+      "required": false
+    },
+    {
+      "id": "epicfight:wooden_spear",
+      "required": false
+    },
+    {
+      "id": "epicfight:wooden_tachi",
+      "required": false
+    },
+    {
+      "id": "epicfight:stone_dagger",
+      "required": false
+    },
+    {
+      "id": "epicfight:stone_greatsword",
+      "required": false
+    },
+    {
+      "id": "epicfight:stone_longsword",
+      "required": false
+    },
+    {
+      "id": "epicfight:stone_spear",
+      "required": false
+    },
+    {
+      "id": "epicfight:stone_tachi",
+      "required": false
+    },
+    {
+      "id": "wom:wooden_staff",
+      "required": false
+    },
+    {
+      "id": "wom:stone_staff",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:flint_knife",
+      "required": false
+    },
+    {
+      "id": "mekanismtools:stone_paxel",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:wooden_blacksmith_gavel",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:stone_blacksmith_gavel",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:spear",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:blowgun",
+      "required": false
+    },
+    {
+      "id": "minecraft:wooden_pickaxe",
+      "required": false
+    },
+    {
+      "id": "minecraft:wooden_shovel",
+      "required": false
+    },
+    {
+      "id": "minecraft:wooden_hoe",
+      "required": false
+    },
+    {
+      "id": "minecraft:stone_pickaxe",
+      "required": false
+    },
+    {
+      "id": "minecraft:stone_shovel",
+      "required": false
+    },
+    {
+      "id": "minecraft:stone_hoe",
+      "required": false
+    },
+    {
+      "id": "minecraft:fishing_rod",
+      "required": false
+    },
+    {
+      "id": "minecraft:flint_and_steel",
+      "required": false
+    },
+    {
+      "id": "minecraft:spyglass",
+      "required": false
+    },
+    {
+      "id": "minecraft:brush",
+      "required": false
+    },
+    {
+      "id": "minecraft:crafting_table",
+      "required": false
+    },
+    {
+      "id": "minecraft:furnace",
+      "required": false
+    },
+    {
+      "id": "minecraft:smoker",
+      "required": false
+    },
+    {
+      "id": "minecraft:blast_furnace",
+      "required": false
+    },
+    {
+      "id": "minecraft:campfire",
+      "required": false
+    },
+    {
+      "id": "minecraft:chest",
+      "required": false
+    },
+    {
+      "id": "minecraft:barrel",
+      "required": false
+    },
+    {
+      "id": "minecraft:stonecutter",
+      "required": false
+    },
+    {
+      "id": "minecraft:loom",
+      "required": false
+    },
+    {
+      "id": "minecraft:cartography_table",
+      "required": false
+    },
+    {
+      "id": "minecraft:grindstone",
+      "required": false
+    },
+    {
+      "id": "minecraft:composter",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:stove",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:cooking_pot",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:cutting_board",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:organic_compost",
+      "required": false
+    },
+    {
+      "id": "shippingbin:shipping_bin",
+      "required": false
+    },
+    {
+      "id": "bountiful:bountyboard",
+      "required": false
+    },
+    {
+      "id": "bountiful:decree",
+      "required": false
+    },
+    {
+      "id": "lightmanscurrency:wallet_leather",
+      "required": false
+    },
+    {
+      "id": "lightmanscurrency:wallet_copper",
+      "required": false
+    },
+    {
+      "id": "lightmanscurrency:atm",
+      "required": false
+    },
+    {
+      "id": "synota:guild_charter",
+      "required": false
+    },
+    {
+      "id": "synota:guild_initiation_seal",
+      "required": false
+    },
+    {
+      "id": "solonion:food_book",
+      "required": false
+    },
+    {
+      "id": "silentgear:guide_book",
+      "required": false
+    },
+    {
+      "id": "animalweights:magnifying_glass",
+      "required": false
+    },
+    {
+      "id": "sophisticatedbackpacks:backpack",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:controller",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:basic_tier_upgrade",
+      "required": false
+    },
+    {
+      "id": "chipped:botanist_workbench",
+      "required": false
+    },
+    {
+      "id": "chipped:glassblower",
+      "required": false
+    },
+    {
+      "id": "chipped:carpenters_table",
+      "required": false
+    },
+    {
+      "id": "chipped:loom_table",
+      "required": false
+    },
+    {
+      "id": "chipped:mason_table",
+      "required": false
+    },
+    {
+      "id": "chipped:alchemy_bench",
+      "required": false
+    },
+    {
+      "id": "chipped:tinkering_table",
+      "required": false
+    },
+    {
+      "id": "supplementaries:sack",
+      "required": false
+    },
+    {
+      "id": "supplementaries:sign_post_oak",
+      "required": false
+    },
+    {
+      "id": "supplementaries:notice_board",
+      "required": false
+    },
+    {
+      "id": "supplementaries:globe",
+      "required": false
+    },
+    {
+      "id": "supplementaries:hourglass",
+      "required": false
+    },
+    {
+      "id": "supplementaries:quiver",
+      "required": false
+    },
+    {
+      "id": "supplementaries:slingshot",
+      "required": false
+    },
+    {
+      "id": "supplementaries:rope",
+      "required": false
+    },
+    {
+      "id": "supplementaries:pulley_block",
+      "required": false
+    },
+    {
+      "id": "supplementaries:sconce",
+      "required": false
+    },
+    {
+      "id": "supplementaries:jar",
+      "required": false
+    },
+    {
+      "id": "supplementaries:bellows",
+      "required": false
+    },
+    {
+      "id": "supplementaries:urn",
+      "required": false
+    },
+    {
+      "id": "supplementaries:cage",
+      "required": false
+    },
+    {
+      "id": "supplementaries:safe",
+      "required": false
+    },
+    {
+      "id": "supplementaries:wrench",
+      "required": false
+    },
+    {
+      "id": "silentgear:axe",
+      "required": false
+    },
+    {
+      "id": "silentgear:bow",
+      "required": false
+    },
+    {
+      "id": "silentgear:crossbow",
+      "required": false
+    },
+    {
+      "id": "silentgear:dagger",
+      "required": false
+    },
+    {
+      "id": "silentgear:hammer",
+      "required": false
+    },
+    {
+      "id": "silentgear:katana",
+      "required": false
+    },
+    {
+      "id": "silentgear:knife",
+      "required": false
+    },
+    {
+      "id": "silentgear:mace",
+      "required": false
+    },
+    {
+      "id": "silentgear:machete",
+      "required": false
+    },
+    {
+      "id": "silentgear:prospector_hammer",
+      "required": false
+    },
+    {
+      "id": "silentgear:slingshot",
+      "required": false
+    },
+    {
+      "id": "silentgear:spear",
+      "required": false
+    },
+    {
+      "id": "silentgear:sword",
+      "required": false
+    },
+    {
+      "id": "silentgear:trident",
+      "required": false
+    },
+    {
+      "id": "silentgear:helmet",
+      "required": false
+    },
+    {
+      "id": "silentgear:chestplate",
+      "required": false
+    },
+    {
+      "id": "silentgear:leggings",
+      "required": false
+    },
+    {
+      "id": "silentgear:boots",
+      "required": false
+    }
   ]
 }

@@ -97,6 +97,7 @@ public final class CombatBalanceTable {
         melee.put("block_factorys_bosses:large_sword", new MeleeOverride(14.5, 1.05));        // 15.2 raw + 2.5 cleave = 17.7 DPS
         melee.put("born_in_chaos_v1:darkwarblade", new MeleeOverride(12.0, 1.30));            // 15.6 raw + 2.0 dark slash = 17.6 DPS
         melee.put("born_in_chaos_v1:nightmare_scythe", new MeleeOverride(11.5, 1.35));        // 15.5 raw + 2.2 reap = 17.7 DPS
+        melee.put("born_in_chaos_v1:soulbane", new MeleeOverride(11.5, 1.40));                // 16.1 raw + 2.2 soulfire = 18.3 DPS
         // Simply Swords Tier 3 unique DPS ceiling trims (keeps T3 uniques in 17.0-20.0 DPS band below T4)
         melee.put("simplyswords:bramblethorn", new MeleeOverride(8.0, Double.NaN));           // 17.6 raw + 1.8 poison = 19.4 DPS (was 21.6)
         melee.put("simplyswords:molten_edge", new MeleeOverride(9.0, Double.NaN));            // 17.1 raw + 2.0 burn = 19.1 DPS (was 21.0)
@@ -141,6 +142,17 @@ public final class CombatBalanceTable {
         ab.put("block_factorys_bosses:knight_sword", new AbilityBonus(3.5, 20.0, "Underworld soul slash"));
         ab.put("born_in_chaos_v1:darkwarblade", new AbilityBonus(2.0, 12.0, "Wither-infused cleave"));
         ab.put("born_in_chaos_v1:nightmare_scythe", new AbilityBonus(2.2, 15.0, "Nightmare reap arc"));
+        ab.put("born_in_chaos_v1:soulbane", new AbilityBonus(2.2, 12.0, "Soul stratification + infernal fire"));
+        ab.put("wom:blackstar", new AbilityBonus(4.0, 20.0, "Void gravity crush"));
+        ab.put("malum:weight_of_worlds", new AbilityBonus(3.2, 18.0, "Guaranteed critical cleave on kill"));
+        ab.put("malum:edge_of_deliverance", new AbilityBonus(2.8, 15.0, "Alternating critical scythe sweep"));
+        ab.put("malum:sundering_anchor", new AbilityBonus(2.6, 15.0, "Homing hatred soul slashes"));
+        ab.put("irons_spellbooks:hellrazor", new AbilityBonus(2.4, 12.0, "Infernal spellblade rend"));
+        ab.put("irons_spellbooks:magehunter", new AbilityBonus(1.8, 10.0, "Anti-mage rapid strike"));
+        ab.put("irons_spellbooks:misery", new AbilityBonus(2.0, 10.0, "Curse-amplified blade"));
+        ab.put("irons_spellbooks:twilight_gale", new AbilityBonus(1.8, 8.0, "Gale-infused swift strikes"));
+        ab.put("eternal_starlight:rage_of_stars", new AbilityBonus(2.6, 12.0, "Starfall blade burst"));
+        ab.put("eternal_starlight:glistering_morning_star", new AbilityBonus(2.5, 15.0, "Radiant flail impact"));
         ab.put("cataclysm:the_incinerator", new AbilityBonus(4.5, 20.0, "Blazing flamewave + burn"));
         ab.put("cataclysm:infernal_forge", new AbilityBonus(3.2, 15.0, "Earthquake slam"));
         ab.put("cataclysm:void_forge", new AbilityBonus(4.0, 18.0, "Void rune eruption"));
@@ -273,6 +285,8 @@ public final class CombatBalanceTable {
         ranged.put("eternal_starlight:chakram", new RangedProfile(10.0, 1, 1.30, 0, 0.0, 0.0, 1.0, "Self (Returning)", "Returning thrown blade"));
         ranged.put("eternal_starlight:glacite_boomerang", new RangedProfile(11.0, 1, 1.25, 0, 0.0, 1.2, 1.0, "Self (Returning)", "Chilling boomerang"));
         ranged.put("eternal_starlight:thermal_springstone_boomerang", new RangedProfile(11.5, 1, 1.25, 0, 0.0, 1.5, 1.0, "Self (Returning)", "Burning boomerang"));
+        ranged.put("eternal_starlight:energy_boomerang", new RangedProfile(12.0, 1, 1.30, 0, 0.0, 1.8, 1.0, "Self (Returning)", "Starlight energy boomerang"));
+        ranged.put("malum:sundering_anchor", new RangedProfile(11.5, 1, 1.20, 0, 0.0, 2.6, 1.0, "Self (Homing Thrown)", "Homing soul-cutting anchor"));
         RANGED_PROFILES = Collections.unmodifiableMap(ranged);
 
         // --- Arrows & Darts ---
