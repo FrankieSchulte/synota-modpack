@@ -37,6 +37,8 @@ public final class OracleClientConfig {
         public final ModConfigSpec.BooleanValue showSubtitleBubble;
         public final ModConfigSpec.BooleanValue enableVoice;
         public final ModConfigSpec.DoubleValue voiceVolume;
+        public final ModConfigSpec.BooleanValue muteNormalVoiceWhileTalkingToVerity;
+        public final ModConfigSpec.IntValue voiceQueryMaxSeconds;
 
         Client(ModConfigSpec.Builder builder) {
             builder.comment("Verity (Synota Oracle) client-side HUD & voice playback preferences.");
@@ -71,6 +73,12 @@ public final class OracleClientConfig {
             voiceVolume = builder
                     .comment("Local volume multiplier for Verity's voice (0.0 = mute, 1.0 = full; also respects Minecraft's Master & Voice volume sliders).")
                     .defineInRange("voiceVolume", 0.90, 0.0, 2.0);
+            muteNormalVoiceWhileTalkingToVerity = builder
+                    .comment("When true (default), holding the Talk to Verity push-to-talk key suppresses Simple Voice Chat proximity transmission so talking to Verity does not broadcast to nearby players or trigger Voice Chat Interaction Sculk/Warden alerts.")
+                    .define("muteNormalVoiceWhileTalkingToVerity", true);
+            voiceQueryMaxSeconds = builder
+                    .comment("Maximum push-to-talk recording duration in seconds when asking Verity aloud.")
+                    .defineInRange("voiceQueryMaxSeconds", 15, 3, 20);
             builder.pop();
         }
     }

@@ -50,11 +50,20 @@ repositories {
             includeGroup 'maven.modrinth'
         }
     }
+    maven {
+        name = 'Henkelmax'
+        url = 'https://maven.maxhenkel.de/repository/public'
+        content {
+            includeGroup 'de.maxhenkel.voicechat'
+        }
+    }
 }
 
 dependencies {
     // Optional Jade 1.21.1 NeoForge integration (soft dependency; VerityJadePlugin is only loaded when Jade is installed)
     compileOnly "maven.modrinth:jade:${jade_version}"
+    // Optional Simple Voice Chat API (soft dependency; VerityVoicechatPlugin is only loaded when voicechat is installed)
+    compileOnly "de.maxhenkel.voicechat:voicechat-api:${voicechat_api_version}"
 }
 
 tasks.named('processResources', ProcessResources).configure {

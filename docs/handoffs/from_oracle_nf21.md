@@ -4,7 +4,7 @@
 > **Artifact / Version:** `synota_oracle` **`2.0.0`** → `pack/mods/synota_oracle-2.0.0.jar`
 > **Target Platform:** Minecraft **`1.21.1`** · NeoForge **`21.1.268`** (`versionRange = [21.1,)`) · Java **21** · ModDevGradle **`2.0.149`** (`net.neoforged.moddev`) · Gradle **`8.11.1`**
 > **Build Command:** `./scripts/build_oracle_mod.sh` (auto-detects JDK 21 on macOS; compiles with **0 errors and 0 warnings** under `-Xlint:deprecation -Xlint:unchecked`).
-> **Keybinds (for Agent 4):** **0 keybinds** registered — no `pack/config/defaultoptions/keybindings.txt` edits required.
+> **Keybinds (for Agent 4):** **1 keybind** registered — **`key.synota_oracle.talk_to_verity`** (category `key.categories.synota_oracle`, default **`Right Bracket`** / `key.keyboard.right.bracket`, matching Agent 4's Wave 5 reservation).
 > **Rendering & Shader Safety:** **Zero mixins**, standard `EntityRenderer` using `RenderType.entityCutoutNoCull` + `LightTexture.FULL_BRIGHT` (100% **Sodium + Iris + Voxy + Bliss Shaders** safe).
 
 ---
@@ -157,3 +157,60 @@ All checks are zero-token, deterministic, zero-mixin, and powered by MC 1.21.1 D
 - **Java Build:** `./scripts/build_oracle_mod.sh` against NeoForge **`21.1.268`** / JDK **`21.0.13.1`** → `BUILD SUCCESSFUL` (**0 errors, 0 warnings** under `-Xlint:deprecation -Xlint:unchecked`) → `pack/mods/synota_oracle-2.0.0.jar`.
 - **Sidecar Tests:** `pytest oracle-service/tests/test_oracle_service.py -v` → **26/26 passed** (including live Synota 2.0 RAG checks, synthetic + live `world_audit_1201_to_1211.md` exclusion tests, and full Wave 4 prompt assertions).
 - **Proxmox `LXC 133:8787` Action Required After Wave 4 Merge:** Pull `neoforge-1.21.1` on `LXC 133`, rebuild the container (`docker compose up -d --build`) to pick up the updated `llm.py` prompt and `indexer.py` `world_audit_1201_to_1211.md` exclusion, and verify via `POST http://127.0.0.1:8787/v1/reindex` + `GET http://127.0.0.1:8787/health`.
+
+---
+
+## 7. Wave 5 Update — Push-to-Talk "Ask Verity" (Simple Voice Chat + Sidecar STT) & Wave 5 Refresh
+
+### 7.1 Push-to-Talk Voice Questioning (`oracle-mod/`)
+- **Optional Simple Voice Chat API Integration:**
+  - Added `compileOnly "de.maxhenkel.voicechat:voicechat-api:2.6.0"` (matching installed `voicechat-neoforge-1.21.1-2.6.27.jar`) from `https://maven.maxhenkel.de/repository/public`.
+  - All `de.maxhenkel.voicechat.*` imports live exclusively inside `com.synota.oracle.compat.voicechat.VerityVoicechatPlugin` (`@ForgeVoicechatPlugin`) and its client-only helper `VerityVoicechatClientBridge` (guarded behind `FMLEnvironment.dist == Dist.CLIENT` for dedicated-server safety and `ModList.get().isLoaded("voicechat")` on the client). `synota_oracle` loads and functions 100% cleanly even if Simple Voice Chat is absent.
+- **Dedicated Keybind (For Agent 4 `keybindings.txt`):**
+  - Exact keybind ID: **`key.synota_oracle.talk_to_verity`**
+  - Keybind category: **`key.categories.synota_oracle`** (`"Verity (Synota Oracle)"`)
+  - Default binding: **`InputConstants.KEY_RBRACKET`** (`key.keyboard.right.bracket` / `Right Bracket`, `KeyConflictContext.IN_GAME`)
+- **Client Capture, Proximity Mute & HUD (`VerityVoiceRecorder`, `OracleClientConfig`, `VerityHudOverlay`, `VerityClientState`):**
+  - Captures 48 kHz 16-bit mono PCM microphone frames via Simple Voice Chat's `ClientSoundEvent` (priority `100`), with a seamless automatic 16 kHz `TargetDataLine` fallback when a player uses Simple Voice Chat in Push-to-Talk mode (`Caps Lock`) so they only need to hold `]` without chording two keys.
+  - Added `muteNormalVoiceWhileTalkingToVerity = true` (default `true`) and `voiceQueryMaxSeconds = 15` (`3..20`) in `config/synota_oracle-client.toml` (`[verity_voice]`): holding `]` cancels SVC proximity transmission so talking to Verity never broadcasts to nearby players or triggers **Voice Chat Interaction** Sculk/Warden alerts.
+  - Enforces a `0.35s` minimum hold (ignores accidental taps silently) and `15s` max clip length, shows a crisp **"Listening to Verity..."** mic indicator with live RMS meter & timer on `VerityHudOverlay`, and switches 3D Verity's sphere face to `curious` while listening and thinking.
+  - Downsamples 48 kHz PCM → 16 kHz 16-bit mono RIFF WAV (`PcmAudioCodec.pcmToWav16k`, ~32 KB/sec) and streams over a new **optional** chunked C2S payload `synota_oracle:verity_voice_query` (`VerityVoiceQueryPacket`, `PayloadRegistrar.optional()`, protocol `"3"` — vanilla/non-oracle clients still connect cleanly).
+- **Server Relay (`VerityVoiceQueryHandler`, `OracleHttpClient`, `OracleChatFormatter`):**
+  - Reassembles chunked WAV uploads with strict caps (`30` chunks / `540 KB`, `12s` TTL, logout cleanup), enforces `OracleConfig.SERVER.enabled`, permission level, and `ConversationMemory` per-player cooldown/in-flight locks, captures live `WorldContextSnapshot`, and POSTs audio + snapshot to `POST <sidecarUrl>/v1/ask-audio` over `HttpClient.Version.HTTP_1_1` (with native Gemini multimodal fallback if running in Direct Gemini mode without a sidecar).
+  - On reply: echoes non-bold **`[You → Verity] <transcribed_text>`** to the player, runs Verity Karma evaluation & companion actions, displays Verity's reply, and streams spatial/muffled TTS audio back as usual.
+
+### 7.2 Sidecar Speech-to-Text Endpoints & `oracle-service/.env` Config (`oracle-service/`)
+- Added `oracle-service/app/stt.py` + `POST /v1/ask-audio` and helper `POST /v1/transcribe` in `oracle-service/app/main.py` (plus STT status fields in `GET /health`).
+- Rejects malformed, too-short (`< 0.25s`), oversized (`> STT_MAX_SECONDS`), silent (low RMS/peak), or blank-marker transcripts (`[silence]`, `[BLANK_AUDIO]`, `[inaudible]`) with HTTP `422` **before** burning LLM tokens.
+- **New `oracle-service/.env` STT Variables (zero extra paid keys needed when using Gemini or OpenAI):**
+  ```bash
+  STT_ENABLED=true
+  # auto (default): Gemini native audio input when UPSTREAM_BASE_URL/model is Gemini,
+  # or OpenAI/Groq Whisper /audio/transcriptions otherwise (inherits UPSTREAM_API_KEY).
+  STT_PROVIDER=auto          # auto | gemini | openai | groq | none
+  STT_MODEL=                 # blank = auto (gemini -> UPSTREAM_MODEL, groq -> whisper-large-v3-turbo, openai -> whisper-1)
+  STT_BASE_URL=              # blank = auto for provider
+  STT_API_KEY=               # blank = inherits UPSTREAM_API_KEY (or Groq TTS_API_KEY for groq)
+  STT_MAX_SECONDS=15
+  STT_TIMEOUT_SECONDS=25
+  ```
+
+### 7.3 Wave 5 Knowledge & Diagnostics Refresh
+- Synchronized `OracleSystemPrompt.java` & `oracle-service/app/llm.py` with Wave 5 additions: **Brewin' and Chewin'** (Keg fermentation + **Hands-On Delight** support), **Easy Anvils**, **Voice Chat Interaction** (Sculk/Warden mic alerts + Verity PTT proximity mute), **Universal Bone Meal**, **Animal Feeding Trough**, **Comfortable Campfires**, **Item Descriptions**, and **Push-to-Talk Voice Queries** (`Right Bracket` default key).
+- Added zero-token Wave 5 live diagnostics in `DiagnosticEngine.java` for `brewinandchewin:keg` (surrounding heat/cold block temperature check) and `feeding_trough` (empty feed alert).
+- Verified `VerityEntity` / `VeritySphereRenderer` remains 100% zero-mixin and Sodium + Iris + Voxy + Bliss safe.
+
+### 7.4 Verification & Proxmox `LXC 133:8787` Rebuild Steps
+- **Java Build:** Clean `./scripts/build_oracle_mod.sh` against NeoForge **`21.1.268`** / JDK **`21.0.13.1`** → `BUILD SUCCESSFUL` (**0 errors, 0 warnings** under `-Xlint:deprecation -Xlint:unchecked`) → `pack/mods/synota_oracle-2.0.0.jar`.
+- **Sidecar Tests:** `pytest oracle-service/tests/test_oracle_service.py -v` → **30/30 passed** (covering Gemini + OpenAI STT transcription, silent/short/oversized/blank-transcript guards, STT auto-key inheritance, World Audit RAG exclusion, and Wave 4–5 prompts).
+- **Proxmox `LXC 133:8787` Rebuild After Wave 5 Merge:**
+  ```bash
+  cd /path/to/synota-modpack
+  git fetch origin && git checkout neoforge-1.21.1 && git pull --ff-only
+  cd oracle-service
+  # Optional: add STT_ENABLED=true / STT_PROVIDER=auto to .env (these are already the defaults!)
+  docker compose up -d --build
+  curl -s http://127.0.0.1:8787/health | python3 -m json.tool
+  # Confirm "stt_enabled": true, "stt_ready": true, and run /v1/reindex whenever docs/quests update:
+  curl -s -X POST http://127.0.0.1:8787/v1/reindex | python3 -m json.tool
+  ```

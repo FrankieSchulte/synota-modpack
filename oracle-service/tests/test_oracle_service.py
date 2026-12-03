@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+import asyncio
+import base64
 import json
+import math
 import os
 import sys
 import tempfile
@@ -28,6 +31,12 @@ from app.config import (  # noqa: E402
 from app.indexer import build_knowledge_chunks, is_excluded_doc  # noqa: E402
 from app.llm import build_rag_system_prompt, is_mushroom_kingdom_context, parse_verity_reply  # noqa: E402
 from app.retriever import HybridRagRetriever  # noqa: E402
+from app.stt import (  # noqa: E402
+    SttValidationError,
+    clean_transcript,
+    transcribe_wav_audio,
+    validate_and_measure_wav,
+)
 from app.tts import (  # noqa: E402
     GROQ_ORPHEUS_VOICES,
     TARGET_SAMPLE_RATE,
@@ -632,6 +641,166 @@ class TestVerityVoiceCodec(unittest.TestCase):
         self.assertIn("JEI TIER SEARCH", overworld_prompt)
         self.assertIn("tier 1 through tier 5", overworld_prompt)
         self.assertIn("$tier_1 through $tier_5", overworld_prompt)
+
+    def test_wave5_prompt_includes_brewin_voice_chat_and_ptt_voice_queries(self) -> None:
+        clean_env = {k: v for k, v in os.environ.items() if k not in {"PERSONALITY_MODE", "SYNOTA_ORACLE_PERSONALITY_MODE"}}
+        with mock.patch.dict(os.environ, clean_env, clear=True):
+            settings = load_settings()
+        prompt = build_rag_system_prompt(settings, [])
+        for term in (
+            "Brewin' and Chewin'",
+            "Hands-On Delight",
+            "Easy Anvils",
+            "Voice Chat Interaction",
+            "Sculk Sensors",
+            "Universal Bone Meal",
+            "Animal Feeding Trough",
+            "Comfortable Campfires",
+            "Item Descriptions",
+            "PUSH-TO-TALK VOICE QUERIES",
+            "Right Bracket",
+        ):
+            self.assertIn(term, prompt, f"Missing Wave 5 term in system prompt: {term}")
+
+
+class _FakeHttpResponse:
+    def __init__(self, status_code: int, payload: dict) -> None:
+        self.status_code = status_code
+        self._payload = payload
+        self.text = json.dumps(payload)
+        self.request = None
+
+    def json(self) -> dict:
+        return self._payload
+
+
+class _RecordingAsyncClient:
+    def __init__(self, response: _FakeHttpResponse) -> None:
+        self.response = response
+        self.calls: list[dict] = []
+
+    async def post(self, url: str, **kwargs) -> _FakeHttpResponse:
+        self.calls.append({"url": url, **kwargs})
+        return self.response
+
+
+class TestPushToTalkSpeechToText(unittest.TestCase):
+    @staticmethod
+    def _make_tone_wav(duration_sec: float = 1.0, amplitude: int = 8000, sample_rate: int = 16000) -> bytes:
+        count = max(1, int(round(duration_sec * sample_rate)))
+        samples = [
+            int(amplitude * math.sin(2.0 * math.pi * 440.0 * i / sample_rate))
+            for i in range(count)
+        ]
+        return samples_to_wav16k(samples, sample_rate)
+
+    def test_stt_config_auto_inherits_gemini_openai_and_groq_keys(self) -> None:
+        # 1. Default Gemini brain -> STT_PROVIDER=auto resolves to gemini and inherits UPSTREAM_API_KEY
+        env_gemini = {
+            "UPSTREAM_BASE_URL": "https://generativelanguage.googleapis.com/v1beta/openai",
+            "UPSTREAM_MODEL": "gemini-3.5-flash-lite",
+            "UPSTREAM_API_KEY": "AQ.A_dummy",
+        }
+        with mock.patch.dict(os.environ, env_gemini, clear=True):
+            s = load_settings()
+        self.assertTrue(s.stt_enabled)
+        self.assertEqual(s.stt_provider, "gemini")
+        self.assertEqual(s.stt_model, "gemini-3.5-flash-lite")
+        self.assertEqual(s.stt_api_key, "AQ.A_dummy")
+        self.assertEqual(s.stt_max_seconds, 15)
+        self.assertTrue(s.stt_ready)
+
+        # 2. OpenAI brain -> STT_PROVIDER=auto resolves to openai whisper-1 and inherits UPSTREAM_API_KEY
+        env_openai = {
+            "UPSTREAM_BASE_URL": "https://api.openai.com/v1",
+            "UPSTREAM_MODEL": "gpt-4o-mini",
+            "UPSTREAM_API_KEY": "sk-dummy",
+        }
+        with mock.patch.dict(os.environ, env_openai, clear=True):
+            s2 = load_settings()
+        self.assertEqual(s2.stt_provider, "openai")
+        self.assertEqual(s2.stt_model, "whisper-1")
+        self.assertTrue(s2.stt_base_url.endswith("/audio/transcriptions"))
+        self.assertEqual(s2.stt_api_key, "sk-dummy")
+        self.assertTrue(s2.stt_ready)
+
+        # 3. Explicitly disabling STT sets stt_ready=False
+        with mock.patch.dict(os.environ, {**env_gemini, "STT_ENABLED": "false"}, clear=True):
+            s3 = load_settings()
+        self.assertFalse(s3.stt_enabled)
+        self.assertFalse(s3.stt_ready)
+
+    def test_empty_silent_too_short_and_oversized_audio_rejected_before_api_call(self) -> None:
+        # Too short (< 0.25s)
+        short_wav = self._make_tone_wav(duration_sec=0.1, amplitude=6000)
+        with self.assertRaises(SttValidationError):
+            validate_and_measure_wav(short_wav, max_seconds=15)
+
+        # Silent audio (all zeros for 1s)
+        silent_wav = samples_to_wav16k([0] * 16000, 16000)
+        with self.assertRaises(SttValidationError):
+            validate_and_measure_wav(silent_wav, max_seconds=15)
+
+        # Too long (> max_seconds + 1s)
+        long_wav = self._make_tone_wav(duration_sec=17.0, amplitude=4000)
+        with self.assertRaises(SttValidationError):
+            validate_and_measure_wav(long_wav, max_seconds=15)
+
+        # Silence / blank transcript markers clean to empty string
+        for marker in ("", "   ", "[silence]", "(BLANK AUDIO)", "[inaudible]", '""'):
+            self.assertEqual(clean_transcript(marker), "")
+
+    def test_gemini_and_openai_stt_transcription_and_empty_transcript_guard(self) -> None:
+        tone_wav = self._make_tone_wav(duration_sec=0.8, amplitude=9000)
+
+        # 1. Gemini multimodal audio transcription
+        env_gemini = {
+            "UPSTREAM_BASE_URL": "https://generativelanguage.googleapis.com/v1beta/openai",
+            "UPSTREAM_MODEL": "gemini-3.5-flash-lite",
+            "UPSTREAM_API_KEY": "AQ.A_dummy",
+        }
+        with mock.patch.dict(os.environ, env_gemini, clear=True):
+            s_gem = load_settings()
+
+        gem_client = _RecordingAsyncClient(
+            _FakeHttpResponse(
+                200,
+                {"candidates": [{"content": {"parts": [{"text": "Why isn't my Powah reactor running?"}]}}]},
+            )
+        )
+        res = asyncio.run(transcribe_wav_audio(gem_client, s_gem, tone_wav))
+        self.assertEqual(res.transcript, "Why isn't my Powah reactor running?")
+        self.assertEqual(res.provider, "gemini")
+        self.assertEqual(len(gem_client.calls), 1)
+        sent = gem_client.calls[0]
+        self.assertIn(":generateContent", sent["url"])
+        self.assertEqual(sent["headers"]["x-goog-api-key"], "AQ.A_dummy")
+        inline = sent["json"]["contents"][0]["parts"][1]["inlineData"]
+        self.assertEqual(inline["mimeType"], "audio/wav")
+        self.assertEqual(base64.b64decode(inline["data"]), tone_wav)
+
+        # 2. Gemini returning silence marker rejects gracefully without burning LLM tokens
+        silent_resp_client = _RecordingAsyncClient(
+            _FakeHttpResponse(200, {"candidates": [{"content": {"parts": [{"text": "[silence]"}]}}]})
+        )
+        with self.assertRaises(SttValidationError):
+            asyncio.run(transcribe_wav_audio(silent_resp_client, s_gem, tone_wav))
+
+        # 3. OpenAI Whisper multipart /audio/transcriptions
+        env_openai = {
+            "UPSTREAM_BASE_URL": "https://api.openai.com/v1",
+            "UPSTREAM_MODEL": "gpt-4o-mini",
+            "UPSTREAM_API_KEY": "sk-dummy",
+        }
+        with mock.patch.dict(os.environ, env_openai, clear=True):
+            s_oai = load_settings()
+        oai_client = _RecordingAsyncClient(_FakeHttpResponse(200, {"text": "How do I cool a Brewin and Chewin keg?"}))
+        res_oai = asyncio.run(transcribe_wav_audio(oai_client, s_oai, tone_wav))
+        self.assertEqual(res_oai.transcript, "How do I cool a Brewin and Chewin keg?")
+        self.assertEqual(res_oai.provider, "openai")
+        self.assertTrue(oai_client.calls[0]["url"].endswith("/audio/transcriptions"))
+        self.assertEqual(oai_client.calls[0]["data"]["model"], "whisper-1")
+        self.assertEqual(oai_client.calls[0]["files"]["file"][1], tone_wav)
 
 
 if __name__ == "__main__":

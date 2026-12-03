@@ -965,7 +965,7 @@ public final class OracleCommands {
         return 1;
     }
 
-    private static List<String> applyCompanionActions(ServerPlayer player, List<VerityReplyParser.CompanionAction> actions) {
+    public static List<String> applyCompanionActions(ServerPlayer player, List<VerityReplyParser.CompanionAction> actions) {
         if (actions == null || actions.isEmpty()) {
             return List.of();
         }

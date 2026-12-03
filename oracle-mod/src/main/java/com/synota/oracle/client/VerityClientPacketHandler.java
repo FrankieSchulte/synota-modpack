@@ -2,12 +2,15 @@ package com.synota.oracle.client;
 
 import com.synota.oracle.SynotaOracle;
 import com.synota.oracle.entity.VerityEntity;
+import com.synota.oracle.network.OracleNetwork;
 import com.synota.oracle.network.VerityAudioChunkPacket;
 import com.synota.oracle.network.VerityStatePacket;
+import com.synota.oracle.network.VerityVoiceQueryPacket;
 import com.synota.oracle.registry.VerityRegistry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
@@ -18,6 +21,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
 import org.joml.Vector3f;
 
 import java.util.List;
@@ -67,9 +71,44 @@ public final class VerityClientPacketHandler {
         );
     }
 
+    /**
+     * Client-side chunked sender for optional C2S Push-to-Talk WAV queries.
+     */
+    public static boolean sendVoiceQueryChunks(int queryId, byte[] wav16k, int sampleRate) {
+        Minecraft mc = Minecraft.getInstance();
+        ClientPacketListener conn = mc.getConnection();
+        if (conn == null || wav16k == null || wav16k.length == 0) {
+            return false;
+        }
+        try {
+            if (!conn.hasChannel(VerityVoiceQueryPacket.TYPE)) {
+                return false;
+            }
+        } catch (Throwable ignored) {
+            return false;
+        }
+
+        int chunkSize = OracleNetwork.AUDIO_CHUNK_SIZE;
+        int totalChunks = (wav16k.length + chunkSize - 1) / chunkSize;
+        if (totalChunks <= 0 || totalChunks > 30) {
+            return false;
+        }
+        for (int idx = 0; idx < totalChunks; idx++) {
+            int offset = idx * chunkSize;
+            int len = Math.min(chunkSize, wav16k.length - offset);
+            byte[] slice = new byte[len];
+            System.arraycopy(wav16k, offset, slice, 0, len);
+            PacketDistributor.sendToServer(
+                    new VerityVoiceQueryPacket(queryId, idx, totalChunks, sampleRate, slice)
+            );
+        }
+        return true;
+    }
+
     @SubscribeEvent
     public static void onClientTick(ClientTickEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
+        VerityVoiceRecorder.tick(mc);
         Player player = mc.player;
         if (player == null || mc.level == null) {
             VerityClientState.updateSpatialAudioState(VerityClientState.SpatialAudioState.CENTER_CLEAR);
@@ -157,6 +196,7 @@ public final class VerityClientPacketHandler {
 
     @SubscribeEvent
     public static void onClientLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
+        VerityVoiceRecorder.resetOnDisconnect();
         VerityClientState.resetOnDisconnect();
     }
 }

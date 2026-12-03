@@ -1,8 +1,11 @@
 {
   "entity.synota_oracle.verity": "Verity",
   "item.synota_oracle.verity_orb": "Verity Orb",
+  "key.categories.synota_oracle": "Verity (Synota Oracle)",
+  "key.synota_oracle.talk_to_verity": "Talk to Verity (Push-to-Talk)",
   "synota_oracle.prefix": "[Verity]",
   "synota_oracle.thinking": "Thinking...",
+  "synota_oracle.listening": "Listening to Verity...",
   "synota_oracle.disabled": "Verity is currently disabled by server config.",
   "synota_oracle.memory_cleared": "Cleared your conversation memory with Verity."
 }

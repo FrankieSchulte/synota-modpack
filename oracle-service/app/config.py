@@ -18,6 +18,11 @@ DEFAULT_GROQ_TTS_MODEL = "canopylabs/orpheus-v1-english"
 DEFAULT_GROQ_TTS_VOICE = "daniel"
 DEFAULT_KOKORO_TTS_VOICE = "am_fenrir"
 DEFAULT_CARTESIA_TTS_MODEL = "sonic-3.5"
+DEFAULT_STT_ENABLED = True
+DEFAULT_STT_PROVIDER = "auto"
+DEFAULT_STT_MAX_SECONDS = 15
+DEFAULT_OPENAI_STT_MODEL = "whisper-1"
+DEFAULT_GROQ_STT_MODEL = "whisper-large-v3-turbo"
 
 
 def _env_str(name: str, default: str = "") -> str:
@@ -76,6 +81,21 @@ def _normalize_personality_mode(raw: str) -> str:
     return "verity"
 
 
+def _normalize_stt_provider(raw: str) -> str:
+    s = raw.strip().lower()
+    if s in {"", "auto"}:
+        return "auto"
+    if s in {"gemini", "google"}:
+        return "gemini"
+    if s in {"groq", "groq_whisper"}:
+        return "groq"
+    if s in {"openai", "whisper", "local"}:
+        return "openai"
+    if s in {"none", "off", "disabled"}:
+        return "none"
+    return s
+
+
 def is_key_mismatched_for_provider(provider: str, base_url: str, candidate_key: str) -> bool:
     if not candidate_key or not provider:
         return False
@@ -132,6 +152,14 @@ class Settings:
     tts_voice: str
     tts_max_chars: int
     tts_timeout_seconds: float
+    # Push-to-Talk Speech-to-Text (STT) settings
+    stt_enabled: bool = DEFAULT_STT_ENABLED
+    stt_provider: str = "gemini"
+    stt_base_url: str = "https://generativelanguage.googleapis.com/v1beta"
+    stt_api_key: str = ""
+    stt_model: str = DEFAULT_UPSTREAM_MODEL
+    stt_max_seconds: int = DEFAULT_STT_MAX_SECONDS
+    stt_timeout_seconds: float = 25.0
 
     @property
     def upstream_host(self) -> str:
@@ -166,6 +194,20 @@ class Settings:
         if not self.tts_base_url:
             return False
         if not self.tts_is_local and not self.tts_api_key:
+            return False
+        return True
+
+    @property
+    def stt_is_local(self) -> bool:
+        return _is_local_host(self.stt_base_url)
+
+    @property
+    def stt_ready(self) -> bool:
+        if not self.stt_enabled or self.stt_provider in {"", "none"}:
+            return False
+        if not self.stt_base_url or not self.stt_model:
+            return False
+        if not self.stt_is_local and not self.stt_api_key:
             return False
         return True
 
@@ -258,6 +300,73 @@ def load_settings() -> Settings:
         _env_str("PERSONALITY_MODE") or _env_str("SYNOTA_ORACLE_PERSONALITY_MODE") or DEFAULT_PERSONALITY_MODE
     )
 
+    stt_enabled = _env_bool(
+        "STT_ENABLED",
+        _env_bool("SYNOTA_ORACLE_STT_ENABLED", DEFAULT_STT_ENABLED),
+    )
+    raw_stt_provider = _normalize_stt_provider(
+        _env_str("STT_PROVIDER") or _env_str("SYNOTA_ORACLE_STT_PROVIDER") or DEFAULT_STT_PROVIDER
+    )
+    explicit_stt_base = (_env_str("STT_BASE_URL") or _env_str("SYNOTA_ORACLE_STT_BASE_URL")).rstrip("/")
+
+    if raw_stt_provider == "auto":
+        if (
+            "generativelanguage.googleapis.com" in (explicit_stt_base or base_url)
+            or model.lower().startswith("gemini-")
+            or model.lower().startswith("models/gemini-")
+        ):
+            stt_provider = "gemini"
+        elif "api.groq.com" in (explicit_stt_base or base_url):
+            stt_provider = "groq"
+        else:
+            stt_provider = "openai"
+    else:
+        stt_provider = raw_stt_provider
+
+    if stt_provider == "none":
+        stt_enabled = False
+
+    if stt_provider == "gemini":
+        default_stt_url = "https://generativelanguage.googleapis.com/v1beta"
+        norm_model = model.removeprefix("models/")
+        default_stt_model = norm_model if norm_model.lower().startswith("gemini-") else DEFAULT_UPSTREAM_MODEL
+    elif stt_provider == "groq":
+        default_stt_url = "https://api.groq.com/openai/v1/audio/transcriptions"
+        default_stt_model = DEFAULT_GROQ_STT_MODEL
+    elif stt_provider == "openai":
+        clean_up = base_url.rstrip("/")
+        if clean_up.endswith("/chat/completions"):
+            clean_up = clean_up[: -len("/chat/completions")]
+        default_stt_url = (
+            f"{clean_up}/audio/transcriptions"
+            if clean_up and "generativelanguage.googleapis.com" not in clean_up
+            else "https://api.openai.com/v1/audio/transcriptions"
+        )
+        default_stt_model = DEFAULT_OPENAI_STT_MODEL
+    else:
+        default_stt_url = ""
+        default_stt_model = ""
+
+    stt_base_url = (explicit_stt_base or default_stt_url).rstrip("/")
+    stt_model = _env_str("STT_MODEL") or _env_str("SYNOTA_ORACLE_STT_MODEL") or default_stt_model
+
+    raw_stt_key = _env_str("STT_API_KEY") or _env_str("SYNOTA_ORACLE_STT_API_KEY")
+    stt_api_key = "" if is_key_mismatched_for_provider(stt_provider, stt_base_url, raw_stt_key) else raw_stt_key
+    if not stt_api_key and api_key and not is_key_mismatched_for_provider(stt_provider, stt_base_url, api_key):
+        # Seamless single-key inheritance from UPSTREAM_API_KEY
+        stt_api_key = api_key
+    elif (
+        not stt_api_key
+        and stt_provider == "groq"
+        and tts_provider == "groq"
+        and tts_api_key
+        and not is_key_mismatched_for_provider("groq", stt_base_url, tts_api_key)
+    ):
+        stt_api_key = tts_api_key
+
+    stt_max_seconds = max(3, min(30, _env_int("STT_MAX_SECONDS", DEFAULT_STT_MAX_SECONDS)))
+    stt_timeout_seconds = max(5.0, _env_float("STT_TIMEOUT_SECONDS", 25.0))
+
     return Settings(
         pack_root=pack_root,
         upstream_base_url=base_url.rstrip("/"),
@@ -287,4 +396,11 @@ def load_settings() -> Settings:
         tts_voice=tts_voice,
         tts_max_chars=max(120, min(1200, _env_int("TTS_MAX_CHARS", 480))),
         tts_timeout_seconds=max(5.0, _env_float("TTS_TIMEOUT_SECONDS", 25.0)),
+        stt_enabled=stt_enabled,
+        stt_provider=stt_provider,
+        stt_base_url=stt_base_url,
+        stt_api_key=stt_api_key,
+        stt_model=stt_model,
+        stt_max_seconds=stt_max_seconds,
+        stt_timeout_seconds=stt_timeout_seconds,
     )

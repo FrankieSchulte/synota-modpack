@@ -137,6 +137,12 @@ public final class OracleHttpClient {
         }
     }
 
+    public record AudioOracleResponse(String transcript, OracleResponse response) {
+        public static AudioOracleResponse fail(String errorMessage, long latencyMs, boolean refundCooldown) {
+            return new AudioOracleResponse("", OracleResponse.fail(errorMessage, latencyMs, refundCooldown));
+        }
+    }
+
     public OracleHttpClient() {
         // Force HTTP/1.1 so Java 17's HttpClient never sends cleartext HTTP/2 (h2c) Upgrade headers
         // to plain-HTTP sidecars (FastAPI/uvicorn rejects h2c upgrades and drops the POST body -> HTTP 422).
@@ -262,6 +268,144 @@ public final class OracleHttpClient {
                 String safeDetail = sanitizeErrorMessage(ex.getClass().getSimpleName() + ": " + ex.getMessage(), backend.apiKey());
                 SynotaOracle.LOGGER.warn("[Verity] Request to {} failed after {}ms: {}", backend.endpointHost(), ms, safeDetail);
                 return OracleResponse.fail(friendlyNetworkError(ex, backend), ms, true);
+            }
+        }, pool);
+    }
+
+    /**
+     * Runs a Push-to-Talk voice query asynchronously:
+     * <ul>
+     *   <li>In SIDECAR mode: posts 16 kHz WAV + live {@link WorldContextSnapshot} to {@code POST <sidecarUrl>/v1/ask-audio} over HTTP/1.1.</li>
+     *   <li>In DIRECT Gemini mode: transcribes natively via Gemini multimodal {@code generateContent} and then runs the normal chat + TTS pipeline.</li>
+     * </ul>
+     */
+    public CompletableFuture<AudioOracleResponse> askAudioAsync(
+            OracleConfig.ResolvedBackend backend,
+            OracleConfig.ResolvedTts tts,
+            boolean clientCanPlayAudio,
+            byte[] wav16kBytes,
+            WorldContextSnapshot snapshot,
+            List<ConversationMemory.Turn> history
+    ) {
+        ExecutorService pool = ensureExecutor();
+        int timeoutSec = OracleConfig.SERVER.requestTimeoutSeconds.get();
+        int maxTokens = OracleConfig.SERVER.maxOutputTokens.get();
+        double temperature = OracleConfig.SERVER.temperature.get();
+        String systemPrompt = OracleSystemPrompt.build(snapshot);
+        boolean wantAudio = clientCanPlayAudio && OracleConfig.SERVER.ttsEnabled.get();
+
+        return CompletableFuture.supplyAsync(() -> {
+            long startNs = System.nanoTime();
+            try {
+                if (backend.mode() == OracleConfig.BackendMode.SIDECAR) {
+                    AudioOracleResponse sidecarResp = sendSidecarAudioRequest(
+                            backend, wav16kBytes, snapshot, history, maxTokens, temperature, timeoutSec, wantAudio, startNs
+                    );
+                    OracleResponse inner = sidecarResp.response();
+                    if (inner.success() && wantAudio && !inner.hasAudio() && tts != null && tts.enabled() && !"none".equals(tts.provider())) {
+                        if (tts.isReadyForDirectSynthesis()) {
+                            TtsHttpClient.TtsAudioResult synth = ttsClient.synthesizeBlocking(tts, inner.answer());
+                            if (synth.success()) {
+                                return new AudioOracleResponse(
+                                        sidecarResp.transcript(),
+                                        OracleResponse.ok(
+                                                inner.answer(),
+                                                synth.spokenText(),
+                                                inner.expression(),
+                                                inner.actions(),
+                                                inner.modelUsed(),
+                                                inner.sources(),
+                                                elapsedMs(startNs),
+                                                synth.ulaw16k(),
+                                                synth.sampleRate()
+                                        )
+                                );
+                            }
+                            return new AudioOracleResponse(
+                                    sidecarResp.transcript(),
+                                    OracleResponse.ok(
+                                            inner.answer(),
+                                            inner.spokenText(),
+                                            inner.expression(),
+                                            inner.actions(),
+                                            inner.modelUsed(),
+                                            inner.sources(),
+                                            elapsedMs(startNs),
+                                            new byte[0],
+                                            PcmAudioCodec.TARGET_SAMPLE_RATE,
+                                            synth.errorDetail()
+                                    )
+                            );
+                        }
+                    }
+                    return sidecarResp;
+                }
+
+                // Direct mode: support native Gemini multimodal STT when using Google Gemini API
+                if (backend.baseUrl() == null || !backend.baseUrl().toLowerCase(Locale.ROOT).contains("generativelanguage.googleapis.com")) {
+                    return AudioOracleResponse.fail(
+                            "Push-to-Talk voice queries require either the Verity RAG sidecar (SYNOTA_ORACLE_SIDECAR_URL with STT_ENABLED=true) or a Gemini API key.",
+                            elapsedMs(startNs),
+                            true
+                    );
+                }
+
+                String transcript = transcribeDirectGeminiBlocking(backend, wav16kBytes, timeoutSec);
+                if (transcript.isBlank()) {
+                    return AudioOracleResponse.fail(
+                            "Didn't catch a clear question — hold the Talk to Verity key while speaking clearly into your mic.",
+                            elapsedMs(startNs),
+                            true
+                    );
+                }
+
+                OracleResponse directResp = sendDirectOpenAiRequest(
+                        backend, systemPrompt, transcript, snapshot, history, maxTokens, temperature, timeoutSec, startNs
+                );
+                if (directResp.success() && wantAudio && tts != null && tts.enabled() && !"none".equals(tts.provider())
+                        && tts.isReadyForDirectSynthesis()) {
+                    TtsHttpClient.TtsAudioResult synth = ttsClient.synthesizeBlocking(tts, directResp.answer());
+                    if (synth.success()) {
+                        return new AudioOracleResponse(
+                                transcript,
+                                OracleResponse.ok(
+                                        directResp.answer(),
+                                        synth.spokenText(),
+                                        directResp.expression(),
+                                        directResp.actions(),
+                                        directResp.modelUsed(),
+                                        directResp.sources(),
+                                        elapsedMs(startNs),
+                                        synth.ulaw16k(),
+                                        synth.sampleRate()
+                                )
+                        );
+                    }
+                    return new AudioOracleResponse(
+                            transcript,
+                            OracleResponse.ok(
+                                    directResp.answer(),
+                                    directResp.spokenText(),
+                                    directResp.expression(),
+                                    directResp.actions(),
+                                    directResp.modelUsed(),
+                                    directResp.sources(),
+                                    elapsedMs(startNs),
+                                    new byte[0],
+                                    PcmAudioCodec.TARGET_SAMPLE_RATE,
+                                    synth.errorDetail()
+                            )
+                    );
+                }
+                return new AudioOracleResponse(transcript, directResp);
+            } catch (InterruptedException ie) {
+                Thread.currentThread().interrupt();
+                return AudioOracleResponse.fail("Verity's voice query was interrupted.", elapsedMs(startNs), true);
+            } catch (Exception ex) {
+                long ms = elapsedMs(startNs);
+                String safeDetail = sanitizeErrorMessage(ex.getClass().getSimpleName() + ": " + ex.getMessage(), backend.apiKey());
+                SynotaOracle.LOGGER.warn("[Verity PTT] Voice request to {} failed after {}ms: {}", backend.endpointHost(), ms, safeDetail);
+                return AudioOracleResponse.fail(friendlyNetworkError(ex, backend), ms, true);
             }
         }, pool);
     }
@@ -530,6 +674,237 @@ public final class OracleHttpClient {
         return OracleResponse.ok(cleanAnswer, spokenText, expression, actions, modelUsed, List.copyOf(sources), ms, ulawAudio, sampleRate);
     }
 
+    private AudioOracleResponse sendSidecarAudioRequest(
+            OracleConfig.ResolvedBackend backend,
+            byte[] wav16kBytes,
+            WorldContextSnapshot snapshot,
+            List<ConversationMemory.Turn> history,
+            int maxTokens,
+            double temperature,
+            int timeoutSec,
+            boolean includeAudio,
+            long startNs
+    ) throws Exception {
+        String endpoint = buildSidecarAskAudioUrl(backend.sidecarUrl());
+        URI uri = URI.create(endpoint);
+
+        JsonObject payload = new JsonObject();
+        payload.addProperty("player", snapshot.player().username());
+        payload.addProperty("audio_b64", Base64.getEncoder().encodeToString(wav16kBytes));
+        payload.addProperty("audio_format", "wav");
+        payload.add("world_context", snapshot.toJson());
+        payload.addProperty("model", backend.model());
+        payload.addProperty("max_tokens", maxTokens);
+        payload.addProperty("temperature", temperature);
+        payload.addProperty("include_audio", includeAudio);
+        payload.addProperty("audio_container", "ulaw");
+        payload.addProperty("personality_mode", OracleConfig.resolvePersonalityMode());
+
+        JsonArray histArr = new JsonArray();
+        for (ConversationMemory.Turn turn : history) {
+            histArr.add(chatMessage(turn.role(), turn.content()));
+        }
+        payload.add("history", histArr);
+
+        HttpRequest.Builder reqBuilder = HttpRequest.newBuilder(uri)
+                .version(HttpClient.Version.HTTP_1_1)
+                .timeout(Duration.ofSeconds(Math.max(timeoutSec, 55)))
+                .header("Content-Type", "application/json")
+                .header("Accept", "application/json")
+                .header("User-Agent", "SynotaVerityOracle/2.0.0 (Minecraft NeoForge 1.21.1)")
+                .POST(HttpRequest.BodyPublishers.ofString(GSON.toJson(payload), StandardCharsets.UTF_8));
+
+        if (backend.hasApiKey()) {
+            reqBuilder.header("Authorization", "Bearer " + backend.apiKey());
+        }
+
+        HttpResponse<String> response = httpClient.send(reqBuilder.build(), HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
+        long ms = elapsedMs(startNs);
+
+        if (response.statusCode() < 200 || response.statusCode() >= 300) {
+            String apiErr = extractApiError(response.body(), backend.apiKey());
+            SynotaOracle.LOGGER.warn("[Verity PTT] Sidecar /v1/ask-audio HTTP {} from {} ({}ms): {}",
+                    response.statusCode(), backend.endpointHost(), ms, apiErr);
+            if (response.statusCode() == 422 || response.statusCode() == 503 || response.statusCode() == 400) {
+                return AudioOracleResponse.fail(apiErr, ms, true);
+            }
+            if (response.statusCode() == 404) {
+                return AudioOracleResponse.fail(
+                        "Sidecar does not expose /v1/ask-audio yet — rebuild oracle-service on LXC 133 to enable Push-to-Talk.",
+                        ms,
+                        true
+                );
+            }
+            return AudioOracleResponse.fail(friendlyHttpError(response.statusCode(), apiErr, backend), ms, true);
+        }
+
+        JsonObject root = JsonParser.parseString(response.body()).getAsJsonObject();
+        String transcript = root.has("transcript") && root.get("transcript").isJsonPrimitive()
+                ? root.get("transcript").getAsString().trim()
+                : "";
+        String answer = root.has("reply") && root.get("reply").isJsonPrimitive()
+                ? root.get("reply").getAsString()
+                : (root.has("answer") && root.get("answer").isJsonPrimitive()
+                        ? root.get("answer").getAsString()
+                        : extractOpenAiContent(root));
+        if (answer == null || answer.isBlank()) {
+            return AudioOracleResponse.fail("The sidecar returned an empty answer.", ms, true);
+        }
+
+        VerityReplyParser.ParsedReply parsed = VerityReplyParser.parse(answer);
+        String cleanAnswer = parsed.cleanText().isBlank() ? answer.trim() : parsed.cleanText();
+
+        String expression = root.has("expression") && root.get("expression").isJsonPrimitive()
+                ? root.get("expression").getAsString()
+                : parsed.expression();
+
+        List<VerityReplyParser.CompanionAction> actions = new ArrayList<>(parsed.actions());
+        if (root.has("actions") && root.get("actions").isJsonArray()) {
+            for (JsonElement elem : root.getAsJsonArray("actions")) {
+                if (elem.isJsonPrimitive()) {
+                    VerityReplyParser.CompanionAction act = VerityReplyParser.parseSingleAction(elem.getAsString());
+                    if (act != null && !actions.contains(act)) {
+                        actions.add(act);
+                    }
+                }
+            }
+        }
+
+        String spokenText = root.has("spoken_text") && root.get("spoken_text").isJsonPrimitive()
+                ? root.get("spoken_text").getAsString()
+                : PcmAudioCodec.prepareForSpeech(cleanAnswer, OracleConfig.SERVER.ttsMaxChars.get());
+
+        String modelUsed = root.has("model") && root.get("model").isJsonPrimitive()
+                ? root.get("model").getAsString()
+                : backend.model();
+
+        List<String> sources = new ArrayList<>();
+        if (root.has("sources") && root.get("sources").isJsonArray()) {
+            for (JsonElement elem : root.getAsJsonArray("sources")) {
+                if (elem.isJsonPrimitive()) {
+                    sources.add(elem.getAsString());
+                }
+            }
+        }
+
+        byte[] ulawAudio = new byte[0];
+        int sampleRate = PcmAudioCodec.TARGET_SAMPLE_RATE;
+        if (includeAudio && root.has("audio_b64") && root.get("audio_b64").isJsonPrimitive()) {
+            try {
+                byte[] decoded = Base64.getDecoder().decode(root.get("audio_b64").getAsString());
+                String encoding = root.has("audio_encoding") && root.get("audio_encoding").isJsonPrimitive()
+                        ? root.get("audio_encoding").getAsString()
+                        : "ulaw";
+                int srcRate = root.has("audio_sample_rate") && root.get("audio_sample_rate").isJsonPrimitive()
+                        ? root.get("audio_sample_rate").getAsInt()
+                        : PcmAudioCodec.TARGET_SAMPLE_RATE;
+                if ("ulaw".equalsIgnoreCase(encoding)) {
+                    ulawAudio = decoded;
+                    sampleRate = srcRate;
+                } else if ("wav".equalsIgnoreCase(encoding)) {
+                    ulawAudio = PcmAudioCodec.wavToUlaw16k(decoded);
+                    sampleRate = PcmAudioCodec.TARGET_SAMPLE_RATE;
+                } else if ("pcm_s16le".equalsIgnoreCase(encoding)) {
+                    ulawAudio = PcmAudioCodec.rawPcm16LeToUlaw16k(decoded, srcRate);
+                    sampleRate = PcmAudioCodec.TARGET_SAMPLE_RATE;
+                }
+            } catch (Exception ex) {
+                SynotaOracle.LOGGER.warn("[Verity PTT] Failed decoding sidecar audio payload: {}", ex.getMessage());
+            }
+        }
+
+        return new AudioOracleResponse(
+                transcript,
+                OracleResponse.ok(cleanAnswer, spokenText, expression, actions, modelUsed, List.copyOf(sources), ms, ulawAudio, sampleRate)
+        );
+    }
+
+    private String transcribeDirectGeminiBlocking(
+            OracleConfig.ResolvedBackend backend,
+            byte[] wav16kBytes,
+            int timeoutSec
+    ) throws Exception {
+        String model = stripModelsPrefix(backend.model());
+        if (model.isBlank()) {
+            model = OracleConfig.DEFAULT_MODEL;
+        }
+        String url = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent";
+
+        JsonObject textPart = new JsonObject();
+        textPart.addProperty("text",
+                "Transcribe this spoken Minecraft player question verbatim into clean plain text. "
+                        + "Return ONLY the transcript with no quotes or extra commentary. "
+                        + "If the audio is silent or unintelligible noise with no spoken words, return an empty string.");
+
+        JsonObject inlineData = new JsonObject();
+        inlineData.addProperty("mimeType", "audio/wav");
+        inlineData.addProperty("data", Base64.getEncoder().encodeToString(wav16kBytes));
+        JsonObject audioPart = new JsonObject();
+        audioPart.add("inlineData", inlineData);
+
+        JsonArray parts = new JsonArray();
+        parts.add(textPart);
+        parts.add(audioPart);
+        JsonObject contentObj = new JsonObject();
+        contentObj.add("parts", parts);
+        JsonArray contents = new JsonArray();
+        contents.add(contentObj);
+
+        JsonObject genCfg = new JsonObject();
+        genCfg.addProperty("temperature", 0.0);
+        genCfg.addProperty("maxOutputTokens", 256);
+
+        JsonObject payload = new JsonObject();
+        payload.add("contents", contents);
+        payload.add("generationConfig", genCfg);
+
+        HttpRequest.Builder req = HttpRequest.newBuilder(URI.create(url))
+                .version(HttpClient.Version.HTTP_1_1)
+                .timeout(Duration.ofSeconds(Math.max(20, timeoutSec)))
+                .header("Content-Type", "application/json")
+                .header("Accept", "application/json")
+                .header("User-Agent", "SynotaVerityOracle/2.0.0 (Minecraft NeoForge 1.21.1)")
+                .POST(HttpRequest.BodyPublishers.ofString(GSON.toJson(payload), StandardCharsets.UTF_8));
+        if (backend.hasApiKey()) {
+            req.header("x-goog-api-key", backend.apiKey());
+        }
+
+        HttpResponse<String> resp = httpClient.send(req.build(), HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
+        if (resp.statusCode() < 200 || resp.statusCode() >= 300) {
+            throw new IllegalStateException("Gemini STT HTTP " + resp.statusCode() + ": " + extractApiError(resp.body(), backend.apiKey()));
+        }
+
+        JsonObject root = JsonParser.parseString(resp.body()).getAsJsonObject();
+        if (!root.has("candidates") || !root.get("candidates").isJsonArray()) {
+            return "";
+        }
+        JsonArray cands = root.getAsJsonArray("candidates");
+        if (cands.isEmpty() || !cands.get(0).isJsonObject()) {
+            return "";
+        }
+        JsonObject cand0 = cands.get(0).getAsJsonObject();
+        if (!cand0.has("content") || !cand0.get("content").isJsonObject()) {
+            return "";
+        }
+        JsonObject cObj = cand0.getAsJsonObject("content");
+        if (!cObj.has("parts") || !cObj.get("parts").isJsonArray()) {
+            return "";
+        }
+        StringBuilder sb = new StringBuilder();
+        for (JsonElement elem : cObj.getAsJsonArray("parts")) {
+            if (elem.isJsonObject() && elem.getAsJsonObject().has("text")) {
+                if (!sb.isEmpty()) sb.append(' ');
+                sb.append(elem.getAsJsonObject().get("text").getAsString());
+            }
+        }
+        String cleaned = sb.toString().replaceAll("\\s+", " ").trim();
+        String low = cleaned.toLowerCase(Locale.ROOT);
+        if (low.equals("[silence]") || low.equals("(silence)") || low.equals("[inaudible]") || low.equals("(blank audio)")) {
+            return "";
+        }
+        return cleaned;
+    }
+
     public void shutdown() {
         ExecutorService pool = this.executor;
         if (pool != null && !pool.isShutdown()) {
@@ -712,6 +1087,20 @@ public final class OracleHttpClient {
             return trimmed;
         }
         return trimmed + "/v1/ask";
+    }
+
+    private static String buildSidecarAskAudioUrl(String sidecarUrl) {
+        String trimmed = sidecarUrl.trim();
+        while (trimmed.endsWith("/")) {
+            trimmed = trimmed.substring(0, trimmed.length() - 1);
+        }
+        if (trimmed.endsWith("/v1/ask-audio")) {
+            return trimmed;
+        }
+        if (trimmed.endsWith("/v1/ask")) {
+            return trimmed + "-audio";
+        }
+        return trimmed + "/v1/ask-audio";
     }
 
     private static String extractOpenAiContent(JsonObject root) {

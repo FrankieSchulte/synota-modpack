@@ -214,6 +214,7 @@ public final class DiagnosticEngine {
             checkCompactMachinesDiagnostics(level, targetPos, targetBlockId, targetBe, mainhand, offhand, hotbarAndKeyItems, findings);
             checkApothicEnchantingDiagnostics(level, targetPos, targetBlockId, findings);
             checkScorchedGunsBlockDiagnostics(targetBlockId, targetBe, findings);
+            checkWave5HomesteadDiagnostics(level, targetPos, targetBlockId, targetBe, findings);
             checkTinkersDiagnostics(level, targetPos, targetState, targetBlockId, findings);
             checkArsNouveauDiagnostics(level, targetPos, targetBlockId, findings);
             checkBotaniaDiagnostics(level, targetPos, targetState, targetBlockId, findings);
@@ -1296,6 +1297,58 @@ public final class DiagnosticEngine {
                     "Scorched Guns workstation (" + blockId + ") detected.",
                     "Check JEI for firearm blueprints, Anthralite/Sulfur/Phosphorite ammo recipes, and attachment upgrades (Left Arrow reloads guns, F9 modifies attachments)."
             ));
+        }
+    }
+
+    // -------------------------------------------------------------------------
+    // Wave 5 — Brewin' and Chewin' Keg & Animal Feeding Trough
+    // -------------------------------------------------------------------------
+    private static void checkWave5HomesteadDiagnostics(
+            ServerLevel level,
+            BlockPos targetPos,
+            String blockId,
+            NbtSanitizer.BlockEntityInspection targetBe,
+            List<DiagnosticFinding> out
+    ) {
+        if (blockId.equals("brewinandchewin:keg")) {
+            int heatBlocks = 0;
+            int coldBlocks = 0;
+            for (int dx = -1; dx <= 1; dx++) {
+                for (int dy = -1; dy <= 1; dy++) {
+                    for (int dz = -1; dz <= 1; dz++) {
+                        if (dx == 0 && dy == 0 && dz == 0) continue;
+                        String nId = blockIdOf(level.getBlockState(targetPos.offset(dx, dy, dz)));
+                        if (isHexereiHeatBlock(nId)) {
+                            heatBlocks++;
+                        } else if (nId.contains("ice") || nId.equals("minecraft:snow_block") || nId.equals("minecraft:powder_snow")) {
+                            coldBlocks++;
+                        }
+                    }
+                }
+            }
+            String tempState = (heatBlocks > coldBlocks)
+                    ? ("Warm/Hot (" + heatBlocks + " heat vs " + coldBlocks + " cold blocks nearby)")
+                    : (coldBlocks > heatBlocks
+                            ? ("Chilly/Cold (" + coldBlocks + " cold vs " + heatBlocks + " heat blocks nearby)")
+                            : "Normal (balanced temperature)");
+            out.add(new DiagnosticFinding(
+                    Severity.INFO,
+                    "brewinandchewin_keg",
+                    "Brewin' and Chewin' Keg temperature environment: " + tempState + ".",
+                    "Fermenting recipes require specific Keg temperatures (place Ice/Packed Ice/Snow nearby for Cold/Chilly, or Campfire/Magma/Stove/Lava for Warm/Hot; works with Hands-On Delight)."
+            ));
+            return;
+        }
+
+        if (blockId.contains("feeding_trough")) {
+            if (targetBe != null && targetBe.totalSlots() > 0 && targetBe.occupiedSlots() == 0) {
+                out.add(new DiagnosticFinding(
+                        Severity.INFO,
+                        "animal_feeding_trough",
+                        "Animal Feeding Trough is currently empty.",
+                        "Add wheat, carrots, seeds, or matching animal feed so nearby livestock automatically eat and breed."
+                ));
+            }
         }
     }
 
