@@ -220,11 +220,11 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/frontier_guild_market.snbt",
-      "sha256": "7af3d90d3189a86c873a1174c67b2f52da21a9732bbbda4983cb0a64dd8a8c06"
+      "sha256": "0adb3a93a18685361983fffe7985991df5f3354a0d64b8315ec33a31b01ca972"
     },
     {
       "path": "config/ftbquests/quests/chapters/guild_handbook.snbt",
-      "sha256": "6d32467f83f80a061fd5b98732f809609f6ffabf903fad39f6e598f0587098e2"
+      "sha256": "4d78eac595e21100082fecddc8248df1dc7cbbceb9ce8bd4497a159357d5920e"
     },
     {
       "path": "config/ftbquests/quests/chapters/market_combat_manuals.snbt",
@@ -232,7 +232,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/market_materials_and_trackers.snbt",
-      "sha256": "575808d9bdef769af6a088b8208d117dda08e7ac9a7fea9d32938fba7cbde87d"
+      "sha256": "922bd78c88992a45c790d7826ae412664939ff8723d77c5ed305d06a5c4456e6"
     },
     {
       "path": "config/ftbquests/quests/chapters/side_armors_compendium.snbt",
@@ -248,7 +248,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/side_culinary_and_ranching.snbt",
-      "sha256": "d8fac02ae068c0269defe03cb5acc91d2cdac9e26c954f5faa60409c7ca92209"
+      "sha256": "b8010df2c7f5d708cb6289cda19286979cb5080e5c955e319c7db4e6bea192b9"
     },
     {
       "path": "config/ftbquests/quests/chapters/side_homestead_and_utilities.snbt",
@@ -268,7 +268,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/tier_1_frontier.snbt",
-      "sha256": "1b7972ad8049931a4ee2021a504af062138b83078ccd0a39c49c53d30298f6c0"
+      "sha256": "ae3ea5b5adb70e4b85b7f5158c01e5639095814159fa2f0869a2ac0645656073"
     },
     {
       "path": "config/ftbquests/quests/chapters/tier_2_sky_and_steel.snbt",
@@ -735,6 +735,10 @@
       "sha256": "6d9fba1433edd014d8911a5913a48b922667200564ba625bd8330d9fd41299af"
     },
     {
+      "path": "kubejs/assets/synota_item_descriptions/lang/en_us.json",
+      "sha256": "e6f890b688cfcc4b44f61059b8646e4be4266944a6677464d52960c776ed71aa"
+    },
+    {
       "path": "kubejs/client_scripts/00_synota_tooltips.js",
       "sha256": "951a295f2a1c9f2efe5ccbc107c4b30500ec2752e1e547417f3063fa6fed9e5f"
     },
@@ -984,7 +988,7 @@
     },
     {
       "path": "kubejs/data/bountiful/bounty_pools/bountiful/frontier_guild_objs.json",
-      "sha256": "0458741ef806e7f2d42f7087b01591d761ad0ab9d3a1c7fc0bec8f0852d5544a"
+      "sha256": "fe92b1412268cd7e4dc1f432c2167c7d864f31408ca3b3c3bd57f2588fff7f3c"
     },
     {
       "path": "kubejs/data/bountiful/bounty_pools/bountiful/frontier_guild_rews.json",
@@ -992,7 +996,7 @@
     },
     {
       "path": "kubejs/data/bountiful/bounty_pools/bountiful/synota_t2_objs.json",
-      "sha256": "1baa0edba4813ebbb35111aa37ce17a3b184d2007f8a1138b488f3c1f5051dd4"
+      "sha256": "6253fb76c30d460d69e480f8208fb5ebb737e7f4ba613a84d8ed91ed72a0551e"
     },
     {
       "path": "kubejs/data/bountiful/bounty_pools/bountiful/synota_t2_rews.json",
@@ -1895,6 +1899,38 @@
       "sha256": "f776c4d58b758e6d73170d00cddb4b9a6c6270dce7cd5dd2590fcb6675a6af5a"
     },
     {
+      "path": "kubejs/data/shippingbin/trades/tier1_brewin_beer.json",
+      "sha256": "ed76a4c8400ed56541b0532ff35a686117f52ceca26e69fe5bb35eaccd8f19c8"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier1_brewin_cheesy_pasta.json",
+      "sha256": "45c2c8ed64112ea2056c309721eab6fe3f018502f76d06669f3f2d4992a6e540"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier1_brewin_creamy_onion_soup.json",
+      "sha256": "2392a6c948baf61c2f47cfcbd5d9e66f0ddd6030ecf17161d1c21abe813519ad"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier1_brewin_flaxen_cheese_wheel.json",
+      "sha256": "feaeb07fb3269c83e9acca341e31476c6c46fe6c85657478e71e85397905aef8"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier1_brewin_ham_cheese_sandwich.json",
+      "sha256": "4912f7223857445f8007f48e1b2ab2a7ca4b33172670a2487dc710a523e2b62f"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier1_brewin_kombucha.json",
+      "sha256": "ab2855e4e39f02f7cbc55377d1cba8252d6675fa5421ada52e38cd9ae878fec2"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier1_brewin_mead.json",
+      "sha256": "45f31d8857652682f4109551f57473b8814556d8bec137664f075456e4cd0728"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier1_brewin_rice_wine.json",
+      "sha256": "f54169947e9853171185ef6bcbf52c02e35a24b930cba07bf7f939df1f64d627"
+    },
+    {
       "path": "kubejs/data/shippingbin/trades/tier1_caverns_spinel.json",
       "sha256": "ec15160faa040cba3936f8753bacbe81b02a76a3f0019e93c9dd88ee27af973b"
     },
@@ -2021,6 +2057,42 @@
     {
       "path": "kubejs/data/shippingbin/trades/tier2_boss_sun_spirit_trophy.json",
       "sha256": "61f8022e119de1ced4959b940775bdeb85d69c19186216037e2d80cc7e5f5c5d"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier2_brewin_bloody_mary.json",
+      "sha256": "90502f09ad7c7855f40e5542d17b698a1e8a31cc46002ce406168643b2620778"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier2_brewin_dread_nog.json",
+      "sha256": "b4379460f7751ac4a6d6daaeab8f5bdbd247948ec0a3444f86c46e6e4735c377"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier2_brewin_fiery_fondue.json",
+      "sha256": "2ad3a3ca4b3e181adfbecd417fe82d4ee3f8c0c8897eb0b75e0b202eb281a619"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier2_brewin_horror_lasagna.json",
+      "sha256": "4221a8af0dc9554384b624c5694e91c9b1a60b95945f385fba9c7c85da5e0ae3"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier2_brewin_red_rum.json",
+      "sha256": "fbd1da95432375e62bc70116e9d34ae17f719fd1bf35b7d1a932226445129fb0"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier2_brewin_scarlet_cheese_wheel.json",
+      "sha256": "cf1d734832ff1cda49ee7242a0065db87f71752001d3fe7609c4f72ef18ff590"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier2_brewin_scarlet_pierogi.json",
+      "sha256": "7a3610002858ade22e7e9c2a05a1970c6a35d20d923266a249d7cd6ba4a06bd7"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier2_brewin_steel_toe_stout.json",
+      "sha256": "36f4fe9da0c31e51a06e04d5b755b6fb0fb2cc0810e209d1191586488b4b7935"
+    },
+    {
+      "path": "kubejs/data/shippingbin/trades/tier2_brewin_strongroot_ale.json",
+      "sha256": "3038d72efc1867b3bd658c5607a70b53b166de7d219f78995f236cfdc7943318"
     },
     {
       "path": "kubejs/data/shippingbin/trades/tier2_deep_aether_cooked_aerglow.json",
@@ -3432,7 +3504,7 @@
     },
     {
       "path": "kubejs/data/synota/tags/item/hearty_meals.json",
-      "sha256": "548efc7e23ad9ced7a714f3be21141e70274f0ce20fd3c300986e64b3cdb5989"
+      "sha256": "7978235cbd1631c39b1fa9fb9144f1eb68bd2d98c8987156cb84c526b49002be"
     },
     {
       "path": "kubejs/data/synota/tags/item/mining_xp_smeltables.json",
@@ -3904,7 +3976,7 @@
     },
     {
       "path": "mods/synota_core-1.0.0.jar",
-      "sha256": "3c0c24857b4e689057eb4578bcc2eb69451cf70d546e6c603e0602b9528e62c4"
+      "sha256": "9983fd6064009fef2cc929bb4549ff6802b56a54519fa29706747ba1b937d30f"
     },
     {
       "path": "mods/synota_oracle-2.0.0.jar",
