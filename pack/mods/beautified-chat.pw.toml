@@ -1,0 +1,13 @@
+name = "Beautified Chat [Client]"
+filename = "beautifiedchatclient-1.21.1-4.0.jar"
+side = "client"
+
+[download]
+hash-format = "sha1"
+hash = "598f629a6b6da243ab19a26c3c0609d75f2291d7"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9411898
+project-id = 514797

@@ -185,5 +185,90 @@ Subtle Effects Particle Culling remains **ON** (`enableParticleCulling = true`, 
 - **Post-Wave-4A Checklist (Once Agent 4 Installs Wave 4A Gameplay Mods):**
   - **`Not Enough Trials`:** Append verified boss/miniboss entity IDs to `entityWhitelist` & `tickCullingWhitelist` in `pack/config/entityculling.json` and `excluded-entity-types` in `pack/config/servercore/config.yml`.
   - **`Powah!` / `Compact Machines` / `Functional Storage` / `FramedBlocks`:**
-    - Append verified large multiblock / rendered-content BlockEntity IDs (e.g., `powah:reactor`, `powah:energizing_orb`, `compactmachines:machine`, `functionalstorage:*` drawer controllers/drawers if culling flickers item labels, `framedblocks:framed_tile`) to `blockEntityWhitelist` in `pack/config/entityculling.json`.
-    - Append glass-bearing mod IDs (`powah`, `compactmachines`, `framedblocks` — and verify `functionalstorage` if glass blocks exist) to `glass_mods_auto` in `pack/config/weatherglass.properties` (keeping `glass_mods_off=` empty) to prevent first-join Weather Glass chat nags.
+    - *(Completed in Wave 5 §5.5 below!)*
+
+---
+
+## 5. Wave 5 Update — 14 Client UI/Polish Mods, `InvMove` Blacklist, `Item Descriptions` Schema & Post-Wave-4A Perf Configs
+
+### 5.1 Wave 5 Added Mods & JAR-Verified Transitive Dependencies (16 `.pw.toml` Entries)
+
+Every JAR below was directly downloaded and bytecode-audited (`META-INF/neoforge.mods.toml`, `.mixins.json`, and network payload hooks):
+
+| Slug | Display Name | Verified 1.21.1 JAR Filename | Source / IDs | Side | Compatibility & Audit Notes |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| `attack-through-grass` | Attack Through Grass | `atg-2.0.3+1.21.3.jar` | MR `OKM2WWl3` / `4I1fYbSs` | `client` | `v2.0.3` (`>= 2.0.2+`, `minecraft [1.20.5,)`). Uses client `GameRendererMixin` to raycast entities behind non-colliding blocks. **Watchpoint:** Test melee swing through tall grass while in **Epic Fight `21.17` Battle Mode** (Epic Fight's own combat raycast is independent, so standard mining/vanilla attack mode benefits directly without interfering with Battle Mode). |
+| `yeetus-experimentus` | Yeetus Experimentus | `yeetusexperimentus-neoforge-87.0.0.jar` | CF `635427` / `5444189` | `client` | Client-only world-creation/open mixins (`CreateWorldScreenMixin`, `WorldOpenFlowsMixin`, `PrimaryLevelDataMixinNeo`). Zero server payloads. |
+| `food-effect-tooltips` | Food Effect Tooltips | `foodeffecttooltips+neoforge-1.21.1-1.6.0.jar` | CF `776426` / `8328486` | `client` | Client `ItemStackMixin`. Natively blacklists `farmersdelight` (and Delight addons) so food effect lines never duplicate Farmer's Delight or AppleSkin/Legendary Tooltips. |
+| `status-effect-bars-reforged` | Status Effect Bars Reforged | `statuseffectbars-1.21.1-NeoForge-1.0.2.jar` | CF `1284599` / `6707544` | `client` | Zero network payloads. Renders subtle duration bars inside vanilla top-right status effect boxes — completely separate HUD area from `Overflowing Bars` (bottom-center health/armor). |
+| `item-highlighter` | Item Highlighter | `Highlighter-1.21-neoforge-1.1.11.jar` | CF `521590` / `5591015` | `client` | Reuses installed `iceberg 1.3.2` (`>= 1.2.0`). Client mixins only. |
+| `chat-animation` | Chat Animation | `chatanimation-neoforge-1.3.5+mc1.21.jar` | CF `892086` / `9206398` | `client` | Client `ChatComponentMixin`/`ChatScreenMixin`/`GuiMessageLineMixin`. Zero server payloads; slides chat rows cleanly with `Chat Heads` icons intact. |
+| `beautified-chat` | Beautified Chat `[Client]` | `beautifiedchatclient-1.21.1-4.0.jar` | CF `514797` / `9411898` | `client` | Reuses installed `collective 8.88` (`>= 8.74`). Client `ClientChatReceivedEvent` only. **See §5.2 for Verity & FTB Teams protection config.** |
+| `suggestion-tweaker` | Suggestion Tweaker | `suggestion-tweaker-1.20.6-1.5.2-neoforge.jar` | CF `615242` / `5341789` | `client` | Reuses installed `cloth_config 15.0.140` (`>= 14.0.126`); `neoforge [20.5.0-beta,)`, `minecraft [1.20.5,)`. Audited mixins (`ChatInputSuggestorMixin`, `ClientCommandSourceMixin`, `CommandSourceMixin`) — pure Brigadier/EditBox filtering, zero 1.20.6→1.21.1 breaking calls. |
+| `tiny-item-animations` | Tiny Item Animations | `tia-neoforge-1.21-1.2.1.jar` | MR `wMkevcSR` / `mSJPeo1D` | `client` | Zero deps, client-only container/slot mixins. |
+| `smooth-scrolling-reforged` | Smooth Scrolling Reforged | `smoothscrolling-1.21.1-NeoForge-1.1.0.jar` | CF `1364975` / `9052663` | `client` | Reuses installed `baguettelib 2.0.7` (`>= 2.0.7`); **requires `yet_another_config_lib_v3 >= 3.8.1` (`CLIENT`)**. Client-only mixins. |
+| `yet-another-config-lib` *(Dep)* | YetAnotherConfigLib | `yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar` | CF `667299` / `7437845` | `client` | Mandatory client dep of `smooth-scrolling-reforged 1.1.0` (also unlocks YACL config UI for `Make Bubbles Pop` & `Item Descriptions`). Audited zero network payloads. |
+| `minecraft-cursor` | Cursors Extended (`Minecraft Cursor`) | `minecraft-cursor-neoforge-3.11.3+1.21.1.jar` | CF `1184736` / `7963827` | `client` | `clientSideOnly = true`, bundles common API JiJ, built-in compat mixins for `ftblibrary` & `owo`. |
+| `immersive-ui` | Immersive UI | `ImmersiveUI-NEOFORGE-0.3.3+1.21.1.jar` | CF `1021685` / `6886575` | `client` | **Requires `octolib >= 0.6.0.3`**. Client-only mixins (`AbstractContainerScreenMixin`, `ScreenMixin`, `InGameHudMixin`, `StorageScreenBaseMixin`); pairs cleanly with `Improved Inventory Tabs` & `Blur+` (non-overlapping render layers). |
+| `octolib` *(Dep)* | OctoLib | `OctoLib-NEOFORGE-0.6.3.3-1.21.jar` | CF `916747` / `9809320` | **`both`** | Mandatory dep of `immersive-ui 0.3.3` (reuses `architectury 13.0.12 >= 13.0.2`). **Flagged `side = "both"`** because `OctolibNetwork` registers 4 S2C `CustomPacketPayload` channels via Architectury (`config_sync`, `chromatic_aberration`, `test_screen`, `no_just_no`); all mixins in `octolib-common.mixins.json` are strictly `"client"`, making server loading completely safe while preventing multiplayer handshake rejection. |
+| `invmove` | InvMove | `InvMove-0.9.3+1.21.1-NeoForge.jar` | MR `REfW2AEX` / `C7ePwvWW` | `client` | Reuses installed `cloth_config 15.0.140` (`>= 15`). `IGNORE_ALL_VERSION`, client-only mixins. **See §5.3 for full JAR-verified blacklist.** |
+| `item-descriptions` | Item Descriptions | `item_descriptions-2.8.0+1.21.1-neoforge.jar` | CF `1101501` / `8228839` | `client` | Bundles `kaleido-config 0.3.3` JiJ; client-only mixins & Jade plugins. **See §5.4 for exact Wave 5B lang-key schema & config.** |
+
+### 5.2 `Beautified Chat` Verity & FTB Teams Protection (`pack/config/beautifiedchatclient.json`)
+- Bytecode audit of `Collective 8.88` (`DuskConfigMod.class`) confirmed NeoForge 1.21.1 reads standard JSON at **`pack/config/beautifiedchatclient.json`**.
+- Shipped **`pack/config/beautifiedchatclient.json`** with **`"overwriteServerChatStyle": false`** (explicitly pinned):
+  - `BeautifulChatEvent.onClientChat` only reformats vanilla `<PlayerName> message` player chat (adding subtle `HH:mm` dark-gray timestamps and bright-green/aqua usernames).
+  - **Verity (`OracleChatFormatter`)** sends `Component.literal("[Verity] ").withStyle(ChatFormatting.YELLOW).append(...)` as a non-`<player>` system/formatted component, and **FTB Teams** sends prefixed team chat — with `overwriteServerChatStyle: false`, **neither is ever touched, stripped, or recolored**.
+
+### 5.3 `InvMove` Pre-Configured Typing/Search Screen Blacklist (`pack/config/invmove*`)
+- Bytecode audit of `InvMoveConfig.readUnrecognizedConfig` confirmed `pack/config/invmove/unrecognized.json` resolves every key via `Class.forName(key, false, ...)` + `Screen.class.isAssignableFrom(cls)` — every class name in our blacklist was extracted directly from the installed 1.21.1 JARs:
+  - **`pack/config/invmove.json`:** Global **`"textFieldDisables": true`** (automatically halts `WASD` whenever any `EditBox` / JEI search bar / Sophisticated Backpack or Storage search box is focused!), `sneak: "Maintain"`, `dismount: false`, `background.hideOnPause: "Show"`.
+  - **`pack/config/invmove/vanilla.json`:** Disables movement in `anvil`, `book`, `advancements`, and `recipeBook` (`Chat` & `SignEdit` are hardcoded disabled inside `VanillaModule`), while keeping chests, inventory, crafting, furnace, smithing, and brewing smoothly movable.
+  - **`pack/config/invmove/unrecognized.json` (97 JAR-verified `Screen` classes set to `false`):**
+    - **JEI:** `mezz.jei.gui.recipes.RecipesGui` *(+ `textFieldDisables: true` protects JEI's `GuiTextFieldFilter` on all container screens)*.
+    - **FTB Quests / FTB Teams / FTB Chunks:** `dev.ftb.mods.ftblibrary.ui.ScreenWrapper` *(wraps every FTB `BaseScreen`, including `QuestScreen` & `MultilineTextEditorScreen`)*.
+    - **Refined Storage 2 (17 screens):** `GridScreen`, `CraftingGridScreen`, `PatternGridScreen`, `PortableGridScreen`, `AutocrafterScreen`, `AutocrafterManagerScreen`, `AutocraftingMonitorScreen`, `AutocraftingPreviewScreen`, `FullscreenTreePreviewScreen`, `AlternativesScreen`, `DetectorScreen`, `PriorityScreen`, `ResourceAmountScreen`, `RegulatorUpgradeScreen`, `SecurityCardScreen`, `FallbackSecurityCardScreen`, `SecurityManagerScreen`.
+    - **Trading Post:** `fuzs.tradingpost.client.gui.screens.inventory.TradingPostScreen`.
+    - **Waystones (8 screens):** `WaystoneSelectionScreen`, `SharestoneSelectionScreen`, `ManageWaystonesScreen`, `ManageWaystoneGroupsScreen`, `WaystoneEditScreen`, `WaystoneGroupEditScreen`, `PersonalWaystoneSettingsScreen`, `AdminSelectionScreen`.
+    - **Compact Machines (2 screens):** `MachineRoomScreen`, `RoomUpgradeScreen`.
+    - **Flux Networks (10 screens):** `GuiFluxAdminHome`, `GuiFluxDeviceHome`, `GuiTabConnections`, `GuiTabCreate`, `GuiTabDetailedSelection`, `GuiTabMembers`, `GuiTabSelection`, `GuiTabSettings`, `GuiTabStatistics`, `GuiTabWireless`.
+    - **Lightman's Currency (20 screens):** `NetworkTerminalScreen`, `TeamManagerScreen`, `ATMCardScreen`, `NotificationScreen`, `ATMScreen`, `TraderScreen`, `TraderStorageScreen`, `TraderInterfaceScreen`, `ItemFilterScreen`, `PlayerTradeScreen`, `TaxCollectorScreen`, `TicketStationScreen`, `TransactionRegisterScreen`, `WalletScreen`, `WalletBankScreen`, `MintScreen`, `CoinChestScreen`, `GachaMachineScreen`, `SlotMachineScreen`, `EjectionRecoveryScreen`.
+    - **Sophisticated Backpacks & Storage (3 settings screens):** `BackpackSettingsScreen`, `StorageSettingsScreen`, `LimitedBarrelSettingsScreen` *(keeping main `BackpackScreen`/`StorageScreen` movable while walking, with `textFieldDisables: true` stopping `WASD` the instant the search box is focused)*.
+    - **ATMOSPHERICS (17 screens):** `FogConfigScreen`, `BiomeListScreen`, `PresetLibraryScreen`, `SkyConfigScreen`, `HazeConfigScreen`, `AirHazeScreen`, `NightFogScreen`, `NightHazeScreen`, `StarsConfigScreen`, `CometsConfigScreen`, `WeatherConfigScreen`, `AdditionalMenuScreen`, `CelestialMenuScreen`, `ExtraSettingsScreen`, `TwilightColorsScreen`, `SandstormWeatherScreen`, `WindStreaksScreen`.
+    - **Diorama (17 screens):** `MapScreen`, `MapsScreen`, `MapNameScreen`, `SettingsScreen`, `NewWaypointsScreen`, `DimensionsScreen`, `ExportScreen`, `TeleportCommandScreen`, `MinimapPositionScreen`, `RadarCategoriesScreen`, `RadarCategoryScreen`, `RadarMobsScreen`, `WaypointEditScreen`, `WaypointFolderScreen`, `WaypointIconScreen`, `WaypointListScreen`, `XaeroWorldScreen`.
+
+### 5.4 CRITICAL Handoff for Wave 5B — `Item Descriptions 2.8.0` Exact Lang-Key Schema & Config
+Shipped **`pack/config/item_descriptions.toml`** (Kaleido Config TOML) tuned for clean multi-tooltip stacking:
+- **Modifier Separation:** `displayAlways = false`, `[keybinds] displayWhenCtrlIsHeld = true`, `displayWhenShiftIsHeld = false`, `displayWhenAltIsHeld = false` — **`Ctrl`** expands Item Descriptions, **`Shift`** toggles `Equipment Compare`, and normal hover stays crisp with `Legendary Tooltips`, `AppleSkin`, `Food Effect Tooltips`, and Synota Tier badges!
+- **Compact Wrapping & De-Duplication:** `[style] length = 42`, `showModName = false` (JEI already shows mod name), `[hint] enabled = true, showKeybinds = true`, `addToRecipeViewers = false`, `[effectDescriptions] displayAlways = false` (yields to `JEED` & `Food Effect Tooltips` until `Ctrl` is held).
+
+**Exact 1.21.1 Lang-Key Formats (Bytecode-Verified in `DescriptionKey.class` & `assets/item_descriptions/lang/en_us.json`):**
+Put generated descriptions in a standard resource pack under `assets/<namespace>/lang/en_us.json` (or `assets/item_descriptions/lang/en_us.json` / `assets/synota_item_descriptions/lang/en_us.json` — any loaded client resource pack `assets/*/lang/en_us.json` merges into Minecraft's `Language` map!):
+
+| Content Type | Primary Preferred Lang Key | Supported Alternate / Fallback Keys | Built-In 2.8.0 Coverage (`1,572` total keys) |
+| :--- | :--- | :--- | :--- |
+| **Items & Blocks** | **`lore.<namespace>.<path>`** *(e.g. `lore.oritech.atomic_forge`, `lore.synota.convergence_catalyst`)* | `item.<namespace>.<path>.description`, `block.<namespace>.<path>.description`, `item.<namespace>.<path>.desc`, `block.<namespace>.<path>.desc` | **`866`** vanilla `lore.minecraft.*` entries (**0** third-party modded item lore entries bundled — Wave 5B covers modded items!). |
+| **Item / Block Tags** *(fallback when no exact item key exists)* | **`tag.<namespace>.<tag_path>.description`** *(replace `/` in nested tags with `.`, e.g. `tag.c.ingots.steel.description`)* | `tag.<namespace>.<tag_path>.desc` | **`236`** `tag.c.*`, **`66`** `tag.minecraft.*`, **`48`** `tag.forge.*` generic fallbacks already bundled! |
+| **Enchantments** | **`enchantment.<namespace>.<path>.description`** | `enchantment.<namespace>.<path>.desc`, `lore.<namespace>.<path>` | **`44`** vanilla `enchantment.minecraft.*` entries. |
+| **Status Effects** | **`effect.<namespace>.<path>.description`** | `effect.<namespace>.<path>.desc` | **`40`** vanilla `effect.minecraft.*` entries. |
+| **Entities & Spawn Eggs** | **`entity.<namespace>.<path>.description`** *(also shown on spawn eggs when `spawnEggsShowEntity = true`)* | `entity.<namespace>.<path>.desc`, `lore.<namespace>.<path>` | **`157`** vanilla `entity.minecraft.*` entries. |
+| **CustomModelData / Player Profiles** *(optional)* | `lore.<namespace>.<path>.custommodeldata.<int>` | `entity.minecraft.player.<name>.description` | Supported natively by `ItemDescriptions.class`. |
+
+> [!TIP]
+> **Tip for Wave 5B Item Descriptions Audit Agent:**
+> - Use **`lore.<namespace>.<path>`** for items/blocks (shortest, matches cassiancc's canonical 2.8.0 convention and avoids colliding with mods that define their own `.desc` keys!), **`enchantment.<ns>.<path>.description`** for modded enchantments (`apothic_enchanting`, `ars_nouveau`, `irons_spellbooks`, `malum`, etc.), **`effect.<ns>.<path>.description`** for modded effects, and **`entity.<ns>.<path>.description`** for modded mobs/bosses (also covers Jade entity tooltips & spawn eggs!).
+> - Keep descriptions concise (**1–2 short sentences, ~80–130 chars** — wraps cleanly into 2–3 lines at `style.length = 42`!).
+> - `Item Descriptions` already bundles 350 generic `tag.c.*` / `tag.minecraft.*` / `tag.forge.*` fallbacks, so Wave 5B can prioritize unique machines, weapons, artifacts, bosses, enchantments, and custom `synota:*` progression items without needing repetitive boilerplate for every wood slab/ingot variant!
+
+### 5.5 Task 2 — Post-Wave-4A Performance Config Updates (`entityculling.json` & `weatherglass.properties`)
+- **`pack/config/entityculling.json` (`blockEntityWhitelist`):** Appended **29 JAR-verified Wave 4A BlockEntity IDs**:
+  - **Powah! (`7`):** `powah:reactor`, `powah:reactor_part`, `powah:energizing_orb`, `powah:energizing_rod`, `powah:ender_cell`, `powah:ender_gate`, `powah:player_transmitter`.
+  - **Compact Machines (`2`):** `compactmachines:machine`, `compactmachines:new_machine`.
+  - **Functional Storage (`15`):** `functionalstorage:storage_controller`, `framed_storage_controller`, `controller_extension`, `framed_controller_extension`, `compacting_drawer`, `compacting_framed_drawer`, `simple_compacting_drawer`, `framed_simple_compacting_drawer`, `ender_drawer`, `fluid_1`, `fluid_2`, `fluid_4`, `framed_fluid_1`, `framed_fluid_2`, `framed_fluid_4`.
+  - **FramedBlocks (`5`):** `framedblocks:framed_tile`, `framed_double_tile`, `framed_chest`, `framed_double_chest`, `powered_framing_saw`.
+- **`pack/config/weatherglass.properties` (`glass_mods_auto`):** Appended `compactmachines,framedblocks,functionalstorage,powah` (`26` mods pre-enabled, `glass_mods_off=` empty) to prevent first-join Weather Glass chat nags.
+
+### 5.6 New Keybinds Note (For Agent 4 `keybindings.txt`)
+- **`InvMove` (`0.9.3`):** Registers `keybind.invmove.toggleMove` (unbound by default; zero conflict).
+- **`Item Descriptions` (`2.8.0`):** Uses modifier key **`Ctrl`** (not a registered `KeyMapping`; zero conflict with `Equipment Compare`'s `Shift`).
+- None of the other 12 Wave 5 mods register conflicting gameplay keybinds.

@@ -1,0 +1,28 @@
+{
+  "movement": {
+    "recipeBook": false,
+    "inventory": true,
+    "horseInventory": true,
+    "creative": false,
+    "crafting": true,
+    "chest": true,
+    "shulker": true,
+    "dispenser": true,
+    "hopper": true,
+    "enchantment": true,
+    "anvil": false,
+    "beacon": true,
+    "brewing": true,
+    "furnace": true,
+    "blastFurnace": true,
+    "smoker": true,
+    "loom": true,
+    "cartography": true,
+    "grindstone": true,
+    "stonecutter": true,
+    "smithing": true,
+    "villager": true,
+    "book": false,
+    "advancements": false
+  }
+}

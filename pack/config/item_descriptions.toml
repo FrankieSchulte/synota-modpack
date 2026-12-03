@@ -1,0 +1,56 @@
+# ScrubNub Synota's Suite (NeoForge 1.21.1) — Item Descriptions (2.8.0) Config
+# Hold [Ctrl] to expand item/block/enchantment/effect descriptions (Shift stays dedicated to
+# Equipment Compare) so tooltips stay compact alongside Legendary Tooltips, Better Advanced
+# Tooltips, Food Effect Tooltips, and AppleSkin with zero vertical screen overflow.
+
+itemDescriptions = true
+displayAlways = false
+spawnEggsShowEntity = true
+showModName = false
+addToRecipeViewers = false
+
+[hint]
+enabled = true
+showKeybinds = true
+colour = 11184810
+italics = true
+uppercase = false
+
+[style]
+colour = 11184810
+italics = false
+bold = false
+length = 42
+modNameColour = 5592575
+modNameItalics = true
+
+[keybinds]
+displayWhenCtrlIsHeld = true
+displayWhenShiftIsHeld = false
+displayWhenAltIsHeld = false
+invert = false
+
+[blockDescriptions]
+enable = true
+showAlways = false
+
+[entityDescriptions]
+enable = true
+showAlways = false
+
+[enchantmentDescriptions]
+enable = true
+displayAlways = false
+onlyShowOnBooks = false
+onlyEnchantmentDescriptionsOnBooks = true
+enchantingTable = true
+colour = 5592405
+italics = false
+addToRecipeViewers = false
+
+[effectDescriptions]
+enable = true
+displayAlways = false
+colour = 5592405
+onlyShowEffectDescriptions = false
+addToRecipeViewers = false
