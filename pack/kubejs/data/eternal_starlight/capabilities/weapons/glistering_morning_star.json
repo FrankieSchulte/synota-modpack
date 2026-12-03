@@ -1,0 +1,10 @@
+{
+  "type": "simplyswords:greathammer",
+  "attributes": {
+    "common": {
+      "armor_negation": 34.0,
+      "impact": 3.8,
+      "max_strikes": 3
+    }
+  }
+}

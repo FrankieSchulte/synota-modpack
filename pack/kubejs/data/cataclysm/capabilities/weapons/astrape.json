@@ -1,0 +1,10 @@
+{
+  "type": "epicfight:trident",
+  "attributes": {
+    "common": {
+      "armor_negation": 26.8,
+      "impact": 2.4,
+      "max_strikes": 3
+    }
+  }
+}

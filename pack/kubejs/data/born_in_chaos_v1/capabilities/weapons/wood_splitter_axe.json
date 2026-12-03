@@ -1,0 +1,10 @@
+{
+  "type": "simplyswords:greataxe",
+  "attributes": {
+    "common": {
+      "armor_negation": 29.6,
+      "impact": 3.3,
+      "max_strikes": 3
+    }
+  }
+}

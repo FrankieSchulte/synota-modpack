@@ -1,0 +1,13 @@
+name = "ClearDespawn Reborn"
+filename = "cleardespawn-reborn-1.2.0+mc1.21.1-neoforge.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/y5PXdGkM/versions/IFOUpgMy/cleardespawn-reborn-1.2.0%2Bmc1.21.1-neoforge.jar"
+hash-format = "sha512"
+hash = "a50f94d90e2d6aa2e29abc36547e61dd7fd9bcd308296484a435aa7e0f3bb64ca552c22c5ab3388b5e324c825714547e36a8b1a6d48caecdd365416eda6e0b47"
+
+[update]
+[update.modrinth]
+mod-id = "y5PXdGkM"
+version = "IFOUpgMy"
