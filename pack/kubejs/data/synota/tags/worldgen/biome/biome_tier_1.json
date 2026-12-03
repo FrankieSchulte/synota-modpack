@@ -72,10 +72,6 @@
       "required": false
     },
     {
-      "id": "terralith:mountain_steppe",
-      "required": false
-    },
-    {
       "id": "terralith:orchid_swamp",
       "required": false
     },
@@ -169,54 +165,6 @@
     },
     {
       "id": "terralith:cave/tuff_caves",
-      "required": false
-    },
-    {
-      "id": "tectonic:badlands_spires",
-      "required": false
-    },
-    {
-      "id": "tectonic:cold_beach",
-      "required": false
-    },
-    {
-      "id": "tectonic:cold_cliffs",
-      "required": false
-    },
-    {
-      "id": "tectonic:cold_plains",
-      "required": false
-    },
-    {
-      "id": "tectonic:cold_river",
-      "required": false
-    },
-    {
-      "id": "tectonic:desert_dunes",
-      "required": false
-    },
-    {
-      "id": "tectonic:dripstone_river",
-      "required": false
-    },
-    {
-      "id": "tectonic:icy_river",
-      "required": false
-    },
-    {
-      "id": "tectonic:old_growth_evergreen_forest",
-      "required": false
-    },
-    {
-      "id": "tectonic:red_desert",
-      "required": false
-    },
-    {
-      "id": "tectonic:red_desert_dunes",
-      "required": false
-    },
-    {
-      "id": "tectonic:sandstone_cliffs",
       "required": false
     },
     {
@@ -325,6 +273,14 @@
     },
     {
       "id": "biomeswevegone:windswept_desert",
+      "required": false
+    },
+    {
+      "id": "ars_elemental:vexing_caves",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:pale_bog",
       "required": false
     }
   ]

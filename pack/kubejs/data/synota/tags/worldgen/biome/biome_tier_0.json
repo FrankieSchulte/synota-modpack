@@ -149,58 +149,6 @@
       "required": false
     },
     {
-      "id": "tectonic:alpine_meadow",
-      "required": false
-    },
-    {
-      "id": "tectonic:autumn_birch_forest",
-      "required": false
-    },
-    {
-      "id": "tectonic:autumn_forest",
-      "required": false
-    },
-    {
-      "id": "tectonic:coral_river",
-      "required": false
-    },
-    {
-      "id": "tectonic:evergreen_forest",
-      "required": false
-    },
-    {
-      "id": "tectonic:island",
-      "required": false
-    },
-    {
-      "id": "tectonic:lagoon",
-      "required": false
-    },
-    {
-      "id": "tectonic:lantern_river",
-      "required": false
-    },
-    {
-      "id": "tectonic:lukewarm_beach",
-      "required": false
-    },
-    {
-      "id": "tectonic:lukewarm_cliffs",
-      "required": false
-    },
-    {
-      "id": "tectonic:lush_river",
-      "required": false
-    },
-    {
-      "id": "tectonic:warm_river",
-      "required": false
-    },
-    {
-      "id": "tectonic:white_cliffs",
-      "required": false
-    },
-    {
       "id": "ars_nouveau:archwood_forest",
       "required": false
     },
@@ -298,6 +246,14 @@
     },
     {
       "id": "biomeswevegone:zelkova_forest",
+      "required": false
+    },
+    {
+      "id": "terralith:deep_warm_ocean",
+      "required": false
+    },
+    {
+      "id": "compactmachines:machine",
       "required": false
     }
   ]

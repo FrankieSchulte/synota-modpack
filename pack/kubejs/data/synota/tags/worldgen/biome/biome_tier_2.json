@@ -70,10 +70,6 @@
       "required": false
     },
     {
-      "id": "terralith:skylands",
-      "required": false
-    },
-    {
       "id": "terralith:skylands_autumn",
       "required": false
     },
@@ -98,10 +94,6 @@
       "required": false
     },
     {
-      "id": "terralith:cave/crystal_caves",
-      "required": false
-    },
-    {
       "id": "terralith:cave/deep_caves",
       "required": false
     },
@@ -110,15 +102,7 @@
       "required": false
     },
     {
-      "id": "terralith:cave/ice_caves",
-      "required": false
-    },
-    {
       "id": "terralith:cave/thermal_caves",
-      "required": false
-    },
-    {
-      "id": "tectonic:icy_cliff",
       "required": false
     },
     {
@@ -211,6 +195,14 @@
     },
     {
       "id": "biomeswevegone:skyris_vale",
+      "required": false
+    },
+    {
+      "id": "deep_aether:overgrown_cloud",
+      "required": false
+    },
+    {
+      "id": "deep_aether:sacred_lands",
       "required": false
     }
   ]
