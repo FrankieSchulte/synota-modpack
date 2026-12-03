@@ -7264,11 +7264,11 @@
     },
     {
       "path": "kubejs/data/synota/worldgen/placed_feature/geophilic_compat/cherry_grove/fallen_logs.json",
-      "sha256": "64fb5cdbd296ca8ad63f3648709c9e7756ba26e8a3cf289e3df152e5fe918343"
+      "sha256": "fab9a462322a6020f1ae0d42f3f27f377b652c12a175404be6bce08183e094f5"
     },
     {
       "path": "kubejs/data/synota/worldgen/placed_feature/geophilic_compat/cherry_grove/rocks.json",
-      "sha256": "b4c8a68c0bd1fbfcf0efa7e46b78ea080d1a125dc4cbd3f0bee14201b19e3537"
+      "sha256": "f708e70820da5c9c8928a9ba19443efe4455e33f0cbf13913b37cec8e27db9e0"
     },
     {
       "path": "kubejs/data/synota/worldgen/placed_feature/geophilic_compat/common/moss.json",
@@ -7308,7 +7308,7 @@
     },
     {
       "path": "kubejs/data/synota/worldgen/placed_feature/geophilic_compat/savanna/logs.json",
-      "sha256": "7aef3967d624d79023404f41d5f4b8e650f9c1a14700356dd672842fec7ad605"
+      "sha256": "88d56ff62105a010298a9dbf73167e99c34a607e0df6c41d8e734281c3af0e68"
     },
     {
       "path": "kubejs/data/synota/worldgen/placed_feature/geophilic_compat/swamp/logs.json",
@@ -7504,31 +7504,31 @@
     },
     {
       "path": "kubejs/server_scripts/00_stage_constants.js",
-      "sha256": "048cd1d384d882a31b22f2fed2671add777f37f308c7a00857eb1dac9481422c"
+      "sha256": "fc43897c8ca5bc0726e58e36af249885b0d7dc0a754bc0ffb0b986efbb499358"
     },
     {
       "path": "kubejs/server_scripts/01_welcome_and_stages.js",
-      "sha256": "d9790d6fad1d3b309663402cfa70c293517aeea282726b17eaff80fb51fa1cd0"
+      "sha256": "c84b42f7ecbcf85c56f9735c07948339d41a478b81458f7f417f7afb1679d873"
     },
     {
       "path": "kubejs/server_scripts/02_astages_gating.js",
-      "sha256": "5759663771127a1eb01bbeec26742dac91eb067442d34bd663b628a62593dec4"
+      "sha256": "f053d660cfddcbc2bec2c534c1702b23c4467c0339daf92c828d0c2eb78708f4"
     },
     {
       "path": "kubejs/server_scripts/02b_gating_tier2.js",
-      "sha256": "cb4e2a229ce77597089d77b5388b902b7285d07d730020430599ba5dc252f8b6"
+      "sha256": "9c1332716d109e7535f2a218ca1d4c82a5a18a60611da976e88b5de2b838b1f0"
     },
     {
       "path": "kubejs/server_scripts/02c_gating_tier3.js",
-      "sha256": "c158edf0aab1da0ab6cb323cb4d1ef6734a9bb61eb7ac7f84307a1bd029ef6bc"
+      "sha256": "f5cb892523b2cb0259f9383ce730ae74f9cb6b8d5f2d90a5df346debd93a134b"
     },
     {
       "path": "kubejs/server_scripts/02d_gating_tier4_5.js",
-      "sha256": "c448e5f3e3492bb9577dd2edd2161d4b8b1f0bfd998e785f076c14fe3c1c12a0"
+      "sha256": "12688204c47ad49dbba671c136acc56f37bf9a0823bb65c08750ed3c1ff2839a"
     },
     {
       "path": "kubejs/server_scripts/02e_gear_tier_gating.js",
-      "sha256": "4364d08ec1ef6472fc5a710f4cd157414c62dd96c851f39a45d1ba4ecabaabc8"
+      "sha256": "745d22bf24505faf9ee60a2572aee9be7f3dd074a65498b92683d8282cf4626e"
     },
     {
       "path": "kubejs/server_scripts/03_recipes_and_unification.js",
@@ -7536,15 +7536,15 @@
     },
     {
       "path": "kubejs/server_scripts/04_loot_and_bosses.js",
-      "sha256": "e4bd9c443cb9cbdd83e75f868ed27e95b5bc0a7b6838fa8734e5dbc1c645c1e8"
+      "sha256": "b4a6bd874be00f9bacd18ab4c138c2cd4aaf4132527a0fa9e81cb5ff38623e5c"
     },
     {
       "path": "kubejs/server_scripts/04b_bosses_tier2_3.js",
-      "sha256": "f015815edc64fe962a3bb843413a108f52f5db6358675846c441c99bce99f0a5"
+      "sha256": "20747622f58ec5daa3f494555cc8a422d7fe349789feda962ed6b9d6b7b7610e"
     },
     {
       "path": "kubejs/server_scripts/04c_bosses_tier4_5.js",
-      "sha256": "cb80d4f3970befc533f1a264eef86ab662046ee8ee9087ed276de5dc565856c0"
+      "sha256": "bc72e3e4c73529a74b5d5c9a60ce064c8fb1e833b23890e4aa10ed6e150aa432"
     },
     {
       "path": "kubejs/server_scripts/05_compat_boss_anti_cheese.js",
@@ -7600,7 +7600,7 @@
     },
     {
       "path": "kubejs/server_scripts/07_balance_hardening.js",
-      "sha256": "791ca73881e40311af5fd8422896738fc3486e4158a8defc7403e689edffd481"
+      "sha256": "cf59de4be9dd12cd9184dcfd35b4c132be5808a87e7df87aac9c4bd87914673f"
     },
     {
       "path": "kubejs/server_scripts/08_perk_subcategory_tags.js",
@@ -7609,6 +7609,10 @@
     {
       "path": "kubejs/startup_scripts/00_synota_items.js",
       "sha256": "413a177ef47d47c3637169742e267c496e464b7173d245180b5d55e341444fd8"
+    },
+    {
+      "path": "kubejs/startup_scripts/00_synota_shared.js",
+      "sha256": "c6ee5317f66ae3e238f52be7c23f7f9c6fb3d0fe40c3cdf01fc3b2402f634d71"
     },
     {
       "path": "mods/synota_core-1.0.0.jar",
@@ -7628,7 +7632,7 @@
     },
     {
       "path": "synota-prism-updater.jar",
-      "sha256": "c53ffcfbd3c03ef15a3eef0dc8c1763e92c8e75515f3f2219c44e2abaa5a216f"
+      "sha256": "871c1aac48c28aca5cc54683a9bbb5d12c59979de9f44a156a9be8b2709f5fdd"
     },
     {
       "path": "synota-updater.ps1",
@@ -8482,12 +8486,12 @@
     },
     {
       "name": "Structory: Towers",
-      "target": "mods/Structory_Towers_26.2_v1.0.17.jar",
-      "hash": "fa40253068726262f9db9fa048c41b96750fd4b7",
+      "target": "mods/Structory_Towers_26.1_v1.0.16.jar",
+      "hash": "ed22fe659cb3020f2e86b7619ce721714b9546be",
       "algo": "sha1",
       "urls": [
-        "https://mediafilez.forgecdn.net/files/8396/885/Structory_Towers_26.2_v1.0.17.jar",
-        "https://edge.forgecdn.net/files/8396/885/Structory_Towers_26.2_v1.0.17.jar"
+        "https://mediafilez.forgecdn.net/files/7842/394/Structory_Towers_26.1_v1.0.16.jar",
+        "https://edge.forgecdn.net/files/7842/394/Structory_Towers_26.1_v1.0.16.jar"
       ]
     },
     {

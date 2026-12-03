@@ -305,13 +305,19 @@ public final class SynotaPrismUpdater {
 
         String latestVersion = strOrEmpty(manifest.get("version"));
         String mcVersion = strOrEmpty(manifest.get("minecraft"));
-        String forgeVersion = strOrEmpty(manifest.get("forge"));
+        String loader = strOrEmpty(manifest.get("loader")).toLowerCase(Locale.ROOT);
+        boolean isNeoForge = "neoforge".equals(loader) || !strOrEmpty(manifest.get("neoforge")).isEmpty();
+        String loaderName = isNeoForge ? "NeoForge" : "Forge";
+        String loaderUid = isNeoForge ? "net.neoforged" : "net.minecraftforge";
+        String loaderVersion = isNeoForge
+                ? (!strOrEmpty(manifest.get("neoforge")).isEmpty() ? strOrEmpty(manifest.get("neoforge")) : strOrEmpty(manifest.get("forge")))
+                : strOrEmpty(manifest.get("forge"));
 
         System.out.println("Installed version: " + prevVersion);
-        System.out.println("Latest version:    " + latestVersion + " (MC " + mcVersion + " / Forge " + forgeVersion + ")");
+        System.out.println("Latest version:    " + latestVersion + " (MC " + mcVersion + " / " + loaderName + " " + loaderVersion + ")");
 
-        // Check Prism's mmc-pack.json Forge version if present
-        checkPrismForgeVersion(cfg.instanceDir, forgeVersion);
+        // Check Prism's mmc-pack.json Minecraft & loader versions if present
+        checkPrismLoaderVersion(cfg.instanceDir, mcVersion, loaderUid, loaderName, loaderVersion);
 
         // Build protected patterns
         List<String> patterns = new ArrayList<>();
@@ -636,8 +642,8 @@ public final class SynotaPrismUpdater {
         return Paths.get("").toAbsolutePath().normalize();
     }
 
-    private static void checkPrismForgeVersion(Path mcDir, String expectedForge) {
-        if (expectedForge.isEmpty() || mcDir.getParent() == null) {
+    private static void checkPrismLoaderVersion(Path mcDir, String expectedMc, String expectedLoaderUid, String loaderName, String expectedLoaderVersion) {
+        if ((expectedMc.isEmpty() && expectedLoaderVersion.isEmpty()) || mcDir.getParent() == null) {
             return;
         }
         Path mmcPack = mcDir.getParent().resolve("mmc-pack.json");
@@ -653,22 +659,36 @@ public final class SynotaPrismUpdater {
             if (!(compsObj instanceof List<?> comps)) {
                 return;
             }
+            String installedMc = "";
+            String installedLoader = "";
+            boolean foundExpectedLoader = false;
             for (Object c : comps) {
                 if (c instanceof Map<?, ?> cm) {
-                    if ("net.minecraftforge".equals(String.valueOf(cm.get("uid")))) {
-                        String installedForge = strOrEmpty(cm.get("version"));
-                        if (!installedForge.isEmpty() && !installedForge.equals(expectedForge)) {
-                            System.out.println();
-                            System.out.println("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
-                            System.out.println("  [ACTION NEEDED] Forge version changed!");
-                            System.out.println("  Prism instance has Forge " + installedForge + ", pack expects " + expectedForge);
-                            System.out.println("  In Prism: Edit Instance -> Version -> Forge -> Change Version -> " + expectedForge);
-                            System.out.println("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
-                            System.out.println();
-                        }
-                        break;
+                    String uid = String.valueOf(cm.get("uid"));
+                    if ("net.minecraft".equals(uid)) {
+                        installedMc = strOrEmpty(cm.get("version"));
+                    } else if (expectedLoaderUid.equals(uid)) {
+                        installedLoader = strOrEmpty(cm.get("version"));
+                        foundExpectedLoader = true;
                     }
                 }
+            }
+            if (!expectedMc.isEmpty() && !installedMc.isEmpty() && !installedMc.equals(expectedMc)) {
+                System.out.println();
+                System.out.println("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
+                System.out.println("  [ACTION NEEDED] Minecraft version changed!");
+                System.out.println("  Prism instance has Minecraft " + installedMc + ", pack expects " + expectedMc + " (" + loaderName + " " + expectedLoaderVersion + ")");
+                System.out.println("  Import the new Prism Launcher .zip from GitHub Releases!");
+                System.out.println("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
+                System.out.println();
+            } else if (!expectedLoaderVersion.isEmpty() && (!foundExpectedLoader || !installedLoader.equals(expectedLoaderVersion))) {
+                System.out.println();
+                System.out.println("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
+                System.out.println("  [ACTION NEEDED] " + loaderName + " version changed!");
+                System.out.println("  Prism instance has " + (foundExpectedLoader ? loaderName + " " + installedLoader : "a different mod loader") + ", pack expects " + loaderName + " " + expectedLoaderVersion);
+                System.out.println("  In Prism: Edit Instance -> Version -> " + loaderName + " -> Change Version -> " + expectedLoaderVersion);
+                System.out.println("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
+                System.out.println();
             }
         } catch (Exception ignored) {
         }
