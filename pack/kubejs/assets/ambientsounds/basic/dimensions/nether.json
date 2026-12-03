@@ -1,0 +1,64 @@
+{
+  "name": "nether",
+  "dimension-names": [
+    "nether"
+  ],
+  "rain": false,
+  "storm": false,
+  "biome-selector": {
+    "always": false
+  },
+  "regions": [
+    {
+      "name": "suspense",
+      "sounds": [
+        {
+          "name": "nether",
+          "files": [
+            "ambientsounds:suspense.nether"
+          ],
+          "volume": 0.14
+        }
+      ]
+    },
+    {
+      "name": "incendium_ash_winds",
+      "biomes": [
+        "ash_barrens",
+        "infernal_dunes",
+        "volcanic_deltas",
+        "weeping_valley",
+        "quartz_flats"
+      ],
+      "sounds": [
+        {
+          "name": "nether-ash-wind",
+          "category": "wind",
+          "files": [
+            "ambientsounds:wind.mesa",
+            "ambientsounds:wind.howling-wind"
+          ],
+          "volume": 0.26
+        }
+      ]
+    },
+    {
+      "name": "incendium_toxic_withered",
+      "biomes": [
+        "toxic_heap",
+        "withered_forest",
+        "inverted_midlands"
+      ],
+      "sounds": [
+        {
+          "name": "nether-deep-hum",
+          "category": "suspense",
+          "files": [
+            "ambientsounds:cave.underworld"
+          ],
+          "volume": 0.22
+        }
+      ]
+    }
+  ]
+}

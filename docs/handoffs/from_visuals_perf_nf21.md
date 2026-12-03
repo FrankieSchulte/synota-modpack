@@ -272,3 +272,80 @@ Put generated descriptions in a standard resource pack under `assets/<namespace>
 - **`InvMove` (`0.9.3`):** Registers `keybind.invmove.toggleMove` (unbound by default; zero conflict).
 - **`Item Descriptions` (`2.8.0`):** Uses modifier key **`Ctrl`** (not a registered `KeyMapping`; zero conflict with `Equipment Compare`'s `Shift`).
 - None of the other 12 Wave 5 mods register conflicting gameplay keybinds.
+
+---
+
+## 6. Wave 6 Update — 5-Dimension Fog & Acoustics, FancyMenu + 115 Synota Tips, `16×16` Resource Pack Stack & 7 Polish Mods
+
+### 6.1 Duplicate Manifest Cleanup (`wave6_qa_audit.md §6.4`)
+- Removed duplicate `pack/mods/octolib.pw.toml` — `pack/mods/shatterbyte-lib.pw.toml` already pins the exact same `OctoLib-NEOFORGE-0.6.3.3-1.21.jar` (`CF 916747 / 9809320`, `side = "both"`). *(Main/Integrator will refresh `pack/index.toml` on merge.)*
+
+### 6.2 Task 1 — Complete 5-Dimension `ATMOSPHERICS` Fog, `Sound Physics` Acoustics & `AmbientSounds 6` Polish
+- **`pack/config/ambientfog/biome_fog.json` + `pack/config/ambientfog/presets/Synota Frontier.json` (`261 → 307` biomes, `0` gaps):**
+  - Added bespoke, Voxy-harmonized entries for all **45 missing biomes** flagged in `wave6_qa_audit.md §3.4` (`ars_elemental` [5], `ars_nouveau:archwood_forest`, `biomeswevegone:pale_bog`, `deep_aether` [11], `eternal_starlight` [23], `evilcraft:degraded`, `hexerei:willow_swamp`, `streamsreflowing:stream`, `terralith:deep_warm_ocean`) plus `compactmachines:machine` (`46` new entries total), pulling native biome fog/sky palettes directly from the installed 1.21.1 JARs.
+- **`pack/config/sound_physics_remastered/reflectivity.properties` & `occlusion.properties`:**
+  - Bytecode-verified `BlockSoundConfigBase.class` escaping (`\#namespace\:tag=val` and `namespace\:block_id=val`) and mapped **`155` JAR-verified modded material tags & block IDs** across **The Aether + Deep Aether** (Holystone, Dungeon Stones, Skyroot/Roseroot/Yagroot/Conberry/Sunroot woods, soft Aerclouds, Aether Moss), **Eternal Starlight** (Grimstone, Voidstone, Abysslate, Starlight Crystals, Glacite/Eternal Ice, Dusk Glass, Yeti Fur absorption, Starlight woods), **L_Ender's Cataclysm** (Blackstone Pillars, Obsidian Bricks, Purpur, Azure Seastone, Ancient Metal/Cursium/Ignitium/Witherite), **OTBWG** (Dacite, colored sandstones, Black/Borealis Ice, 24 modded wood log tags), **Chipped** (36 stone/crystal/metal/wood/wool/carpet/glass tags), **FramedBlocks** (`#framedblocks:group/full`, `framed_cube`, `framed_chest`), **Another Furniture** (wooden furniture vs plush sofas & curtains), and **Caverns & Chasms** (Cassiterite/Cylindrite bricks, Silver/Spinel/Tin/Necromium/Turquoise storage blocks, Azalea wood, Copper Chains).
+- **`AmbientSounds 6` (`pack/config/ambientsounds-client.json` + `pack/kubejs/assets/ambientsounds/basic/`):**
+  - Added dedicated 5-dimension & biome audio definitions (100% verified against `AmbientSounds_NEOFORGE_v6.3.11_mc1.21.1.jar`'s `sounds.json`):
+    - `dimensions/aether.json` (Aether + Deep Aether high-altitude breezes, meadow birds, and `yagroot_swamp` night ambience)
+    - `dimensions/eternal_starlight.json` (all 23 Eternal Starlight biomes: starlit crickets/owls, permafrost howling winds, dark swamp/abyss suspense, crystallized desert cicadas, starlit shores)
+    - `dimensions/nether.json` (Incendium volcanic ash winds & toxic/withered underworld hum)
+    - `dimensions/end.json` (Nullscape crystalline high-altitude wind & void suspense)
+    - `regions/rain.json` (**Cool Rain Reforged Harmony:** keeps `mute: 0.8` to hush sunny birds during storms while dropping AmbientSounds' duplicate rain audio volume to `0.0` so `Cool Rain Reforged` owns rain acoustics cleanly; `soundphysics.properties` keeps `evaluate_ambient_sounds=false`)
+    - `regions/synota_overworld_biomes.json` (OTBWG, Terralith, Hexerei, Ars Nouveau/Elemental, and EvilCraft Overworld biome ambience).
+
+### 6.3 Task 2 — `FancyMenu` Clean Native Title Screen, Panorama Drop-In & `115` Real Synota Tips
+- **FancyMenu Configs (`pack/config/fancymenu/`, ZERO AI Art):**
+  - `options.txt`: `show_customization_overlay = 'false'`, `advanced_customization_mode = 'false'`, `modpack_mode = 'true'` (hides layout editor for normal players).
+  - `customization/synota_title_screen.txt`: Native Minecraft title screen with a prominent `200×20` **`Join Synota's Server`** button anchored cleanly right above Singleplayer (`anchor_point_element = mc_titlescreen_singleplayer_button`, `y = -24`) wired via `joinserver` → **`synota.frankieschulte.com`**, plus hides Realms notification icons so there are zero clashes with `Blur+`, `Catalogue`, `Configured`, or NeoForge's `Mods` button.
+  - **Custom Panorama Drop-In Path (`pack/config/fancymenu/panoramas/synota_vista/`):**
+    - Drop your 6 square in-game cubemap screenshots (`panorama_0.png` through `panorama_5.png`) captured during Boot Test #1 directly into:
+      **`pack/config/fancymenu/panoramas/synota_vista/panorama/`** (or live in `.minecraft/config/fancymenu/panoramas/synota_vista/panorama/`).
+    - `customization/synota_title_panorama.txt` uses FancyMenu's native **`fancymenu_loading_requirement_file_exists`** checking `config/fancymenu/panoramas/synota_vista/panorama/panorama_0.png` — so it falls back 100% gracefully to vanilla panorama until your screenshots exist (zero purple/black checkerboard!), and activates **`synota_vista`** automatically the moment you drop them in!
+- **Darkhax `Tips` (`21.1.3`) — `115` Curated Synota 2.0 Loading Tips:**
+  - `pack/config/tipsmod.json`: Disables all 80 vanilla generic tips (`"ignored_namespaces": ["tipsmod"]`), `default_cycle_time: 6000`, `tip_render_width_percentage: 0.48`.
+  - `pack/kubejs/assets/tipsmod/lang/en_us.json`: Titles banner `"Synota Frontier Tip"`.
+  - `pack/kubejs/assets/synota/tips/*.json` (`115` JSON tip files) + `pack/kubejs/assets/synota/lang/en_us.json` (`115` `tip.synota.*.text` entries) teaching real bound keybinds verified from `keybindings.txt`, all Synota custom systems, and modded tech/magic/combat/QoL pro tips.
+
+### 6.4 Task 3 — Pinned Default `16×16` Resource Pack Stack & Optional Disabled LabPBR
+All 4 newly added `pack/resourcepacks/*.pw.toml` entries are `side = "client"` (Modrinth CDN with clean ASCII filenames so `options.txt` and cross-OS sync never hit Unicode `§` issues; `Continuity` intentionally skipped to keep `Sodium 0.8.13 + Roxy/Voxy` rock-solid):
+
+| Priority (Bottom → Top in `options.txt`) | Resource Pack | `.pw.toml` Filename | Modrinth / CF ID | Default State |
+| :---: | :--- | :--- | :---: | :---: |
+| 1–2 | `vanilla`, `mod_resources` | *(built-in)* | — | Enabled |
+| 3 | **Reimagined (`16×16`)** by Reijvi | `Reimagined_v1.63.7.zip` | MR `ta5dy0aA` / `3tFrhmJ5` | **Enabled** |
+| 4 | **Aether: Regenerated (`16×16`)** | `Aether_Regenerated_v1.3.1.zip` | MR `uudmIrRl` / `recdanwG` | **Enabled** |
+| 5 | **Fresh Animations `1.11.2`** | `FreshAnimations_v1.11.2_1.20.zip` | CF `453763` / `9394023` | **Enabled** |
+| 6 | **Reimagined \| Fresh Animations Patch `v1.10a`** *(by Reijvi & FreshXL)* | `Reimagined_FA_Patch_v1.10a.zip` | MR `Lf5l2Z41` / `AQeeSHj5` | **Enabled** *(required above both Reimagined & Fresh Animations because Reimagined ships `85` `.jem` mob models)* |
+| 7 | **Crops 3D Reforged** | `crops3d1.21.1.zip` | CF `1153593` / `7215691` | **Enabled** |
+| 8 | **Motschen's Better Leaves `9.6`** | `Better-Leaves-9.6.zip` | CF `380969` / `8882877` | **Enabled** *(above Reimagined so bushy leaves win)* |
+| *(Opt-in)* | **SPBR (`16×16` LabPBR)** | `SPBR_Legacy-261030.zip` | MR `aNcOVoD7` / `nrXIQFze` | **DISABLED by default** *(omitted from `options.txt`; players on Medium/High Bliss/Solas shaders toggle ON **below** `Reimagined_v1.63.7.zip` to A/B test wet/metallic reflections with `POM=false` pinned in Bliss!)* |
+
+- **Farmer's Delight `16×16` Compat Pack:** Audited Modrinth for MC `1.21.1` — no clean Reimagined / Vanilla+ `16×16` Farmer's Delight compat pack exists (only stylized packs like Excalibur, Mizuno's, Bare Bones, Ashen, and Pixel Perfection). Skipped cleanly; Farmer's Delight's native JAPPA-style `16×16` textures already pair harmoniously with Reimagined.
+- **Boot Test #1 Spot-Checks (Reimagined GUI Audit):**
+  - `Reimagined_v1.63.7.zip` ships **`0` cursor overrides** (zero clash with `Minecraft Cursor` / Cursors Extended) and **`367` HUD/widget/container textures** (`assets/minecraft/textures/gui/`). During Boot Test #1, spot-check:
+    1. `Immersive UI` hover animations on Reimagined's container/widget borders.
+    2. `Status Effect Bars Reforged` bar alignment inside Reimagined's top-right status effect boxes.
+    3. `FancyMenu`'s native `Join Synota's Server` button rendering with Reimagined's `widget/button` sprites (looks cohesive out-of-the-box!).
+
+### 6.5 Task 4 — Wave 6 Client Polish & Audio Mods (`12` New `side = "client"` `.pw.toml` Files)
+Every JAR below was downloaded and bytecode-audited (`neoforge.mods.toml`, mixins, network payloads, keybinds). **`Remove Reloading Screen` was explicitly SKIPPED** due to its hard incompatibility with `FancyMenu`.
+
+| Slug | Display Name | Verified 1.21.1 JAR | CF IDs | Side | Audit & Config Notes |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| `fancymenu` | FancyMenu | `fancymenu_neoforge_3.11.0_MC_1.21.1.jar` | `367706` / `9764735` | `client` | `PacketsNeoForge` uses `.optional()` (`OptionalPayloadSender`); requires `konkrete >= 1.9.4` & `melody >= 1.0.6`. |
+| `konkrete` | Konkrete | `konkrete_neoforge_1.9.9_MC_1.21.jar` | `410295` / `5453385` | `client` | Mandatory dep of `fancymenu`. Client-only mixins, zero payloads. |
+| `melody` | Melody | `melody_neoforge_1.0.10_MC_1.21.jar` | `938643` / `5453382` | `client` | Mandatory dep of `fancymenu`. Client-only mixins, zero payloads. |
+| `tips` | Tips | `tipsmod-neoforge-1.21.1-21.1.3.jar` | `306549` / `7126358` | `client` | Reuses installed `bookshelf 21.1.81` & `prickle`. Client-only mixins, zero payloads. |
+| `bad-wither-no-cookie-reloaded` | Bad Wither No Cookie - Reloaded | `bwncr-neoforge-1.21.1-3.20.4.jar` | `261251` / `8135209` | `client` | Zero extra deps, zero payloads. Localizes Wither/Dragon/thunder sounds. |
+| `catalogue` | Catalogue | `catalogue-neoforge-1.21.1-1.11.2.jar` | `459701` / `6926815` | `client` | MrCrayfish's searchable Mods menu wired into installed `Configured`. Zero payloads. |
+| `better-advancements` | Better Advancements | `BetterAdvancements-NeoForge-1.21.1-0.4.3.21.jar` | `272515` / `5850587` | `client` | Zero extra deps, zero payloads. |
+| `ding` | Ding | `Ding-1.21-NeoForge-1.5.0.jar` | `231275` / `5478493` | `client` | Requires `ichunutil >= 1.0.0`. Configured in `pack/config/ding.toml` (`volume = 0.35` on load & world join, reload OFF). |
+| `ichunutil` *(Dep)* | iChunUtil | `iChunUtil-1.21-NeoForge-1.0.3.jar` | `229060` / `6000439` | `client` | Mandatory dep of `ding 1.5.0`. Audited: registers zero network payloads on its own. |
+| `yungs-menu-tweaks` | YUNG's Menu Tweaks | `YungsMenuTweaks-1.21.1-NeoForge-2.1.2.jar` | `1015152` / `6158374` | `client` | Reuses installed `yungsapi 5.1.9`. Shipped `pack/config/yungsmenutweaks-neoforge-1_21.toml` with `"Enable Custom Background Texture" = false` so it never fights with FancyMenu or Blur+. |
+| `screenshot-viewer` | Screenshot Viewer | `screenshot_viewer-1.3.4-neoforge-mc1.21.1.jar` | `693961` / `6743822` | `client` | Zero extra deps, zero payloads. Shipped `pack/config/screenshot_viewer-client.toml` (`showButtonOnTitleScreen = false`, `showButtonInGamePauseMenu = true`, `redirectScreenshotChatLinks = true`). |
+| `seamless` | Seamless | `seamless-2.3.3-neoforge-1.21.1.jar` | `855593` / `8154926` | `client` | Verified connected double-block outlines mod (by LarsMans — **NOT** Serverless Multiplayer!). Reuses installed `architectury 13.0.12`; zero payloads. |
+
+### 6.6 New Keybinds Note (For Agent 4 `keybindings.txt`)
+- **`Screenshot Viewer` (`1.3.4`):** Registers `key.screenshot_viewer.open_screenshots_screen` (`key.categories.misc`, unbound by default; zero conflict — players can also open it via Pause Menu or clicking `F2` chat links).
+- None of the other 11 Wave 6 mods register any gameplay keybinds.

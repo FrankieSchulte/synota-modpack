@@ -1,0 +1,100 @@
+{
+  "name": "aether",
+  "dimension-names": [
+    "the_aether",
+    "aether"
+  ],
+  "rain": false,
+  "storm": false,
+  "average-height": 70,
+  "surface-selector": {
+    "regions": [
+      "surface"
+    ]
+  },
+  "biome-selector": {
+    "always": false
+  },
+  "regions": [
+    {
+      "name": "aether_sky_breeze",
+      "sounds": [
+        {
+          "name": "aether-wind",
+          "category": "wind",
+          "files": [
+            "ambientsounds:wind.light-wind",
+            "ambientsounds:wind.light-wind2"
+          ],
+          "volume": 0.32
+        },
+        {
+          "name": "aether-leaves",
+          "category": "wind",
+          "files": [
+            "ambientsounds:wind.wind-in-leaves"
+          ],
+          "volume": 0.25
+        }
+      ]
+    },
+    {
+      "name": "aether_meadow_birds",
+      "biomes": [
+        "skyroot",
+        "aerglow",
+        "aerlavender",
+        "golden_grove",
+        "golden_heights",
+        "luminescent_forest",
+        "sacred_lands",
+        "overgrown_cloud"
+      ],
+      "sounds": [
+        {
+          "name": "aether-birds",
+          "category": "bird_day",
+          "files": [
+            "ambientsounds:animals.bird-ambience1",
+            "ambientsounds:animals.bird-ambience3",
+            "ambientsounds:animals.bird-ambience7"
+          ],
+          "volume": 0.35,
+          "pause": {
+            "min": 160,
+            "max": 900
+          }
+        }
+      ]
+    },
+    {
+      "name": "aether_yagroot_swamp",
+      "biomes": [
+        "yagroot_swamp"
+      ],
+      "sounds": [
+        {
+          "name": "yagroot-crickets",
+          "category": "cricket",
+          "files": [
+            "ambientsounds:animals.cricket-swamp",
+            "ambientsounds:animals.cricket-night"
+          ],
+          "volume": 0.3
+        },
+        {
+          "name": "yagroot-owl",
+          "category": "bird_night",
+          "files": [
+            "ambientsounds:animals.owl"
+          ],
+          "volume": 0.28,
+          "pause": {
+            "min": 400,
+            "max": 3200
+          }
+        }
+      ]
+    }
+  ]
+}

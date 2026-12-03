@@ -1,0 +1,13 @@
+name = "Reimagined | Fresh Animations Patch"
+filename = "Reimagined_FA_Patch_v1.10a.zip"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/Lf5l2Z41/versions/AQeeSHj5/%C2%A7aReimagined%C2%A78-%C2%A7aFA-PATCH%C2%A70.zip"
+hash-format = "sha512"
+hash = "975c714f479759138eef05765a767f733708163e25e4ecf2465ce24c2403017ddb6c947ca85bb13cb313e389481be32a5fe3271cf0300560e12048505e7bedb7"
+
+[update]
+[update.modrinth]
+mod-id = "Lf5l2Z41"
+version = "AQeeSHj5"
