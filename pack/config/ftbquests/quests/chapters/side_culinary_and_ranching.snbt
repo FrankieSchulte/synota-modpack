@@ -802,5 +802,52 @@
 				}
 			]
 		}
+		{
+			id: "58E09804EEB3BA66"
+			title: "Brewin' and Chewin': Kegs, Cheese \\& Brews"
+			subtitle: "Ferment tavern drinks, age cheese wheels, and cook fondue"
+			x: 0.0d
+			y: 2.4d
+			shape: "rsquare"
+			icon: "brewinandchewin:keg"
+			dependencies: ["4029CB08354C30F0"]
+			description: [
+				"Brewin' and Chewin' expands your Farmer's Delight kitchen with barrel fermentation, aged cheeses, and shareable tavern plates.",
+				"",
+				"1. Craft a Keg and tune its temperature with nearby heat sources (Campfires, Stoves, Heating Casks) or cold blocks (Ice, Ice Crates) to match each recipe in JEI. Hands-On Delight lets you pour and fill directly in-world.",
+				"",
+				"2. Ferment milk into an Unripe Flaxen Cheese Wheel and place it down to ripen into a Flaxen Cheese Wheel (slice into wedges for Pizza, Cheesy Pasta, or Fiery Fondue), and fill Tankards with cozy brews such as Beer, Mead, Kombucha, or Steel Toe Stout."
+			]
+			tasks: [
+				{
+					id: "5FAEF362502FD538"
+					type: "item"
+					item: "brewinandchewin:keg"
+				}
+				{
+					id: "6792A7E49AF3E609"
+					type: "item"
+					item: "brewinandchewin:tankard"
+				}
+				{
+					id: "6AC5CB2748C9FC28"
+					type: "item"
+					item: "brewinandchewin:flaxen_cheese_wheel"
+				}
+			]
+			rewards: [
+				{
+					id: "1C6797ABB7CB081A"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 6
+				}
+				{
+					id: "2B45A2ABE7EFD9A2"
+					type: "xp"
+					xp: 80
+				}
+			]
+		}
 	]
 }

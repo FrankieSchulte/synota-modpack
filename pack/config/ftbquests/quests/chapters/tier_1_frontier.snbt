@@ -1368,5 +1368,48 @@
 				}
 			]
 		}
+		{
+			id: "17F443437000ADBE"
+			title: "Homestead Craft: Tavern Kegs \\& Troughs"
+			subtitle: "Optional: Brewin' and Chewin' fermentation and Animal Feeding Troughs"
+			x: 13.2d
+			y: 5.0d
+			shape: "rsquare"
+			optional: true
+			icon: "brewinandchewin:keg"
+			dependencies: ["73B304EF31724121"]
+			description: [
+				"Settle into Tier 1 with cozy tavern brewing and low-maintenance ranching around your homestead.",
+				"",
+				"1. Build a Brewin' and Chewin' Keg to ferment Tankards of Beer, Mead, and Kombucha or age Flaxen Cheese Wheels into wedges for Pizza and Fiery Fondue (check Culinary Arts \\& Ranching for the full brewing guide).",
+				"",
+				"2. Place an Animal Feeding Trough stocked with wheat, carrots, or seeds inside your barn so nearby livestock breed automatically without hand-feeding every animal."
+			]
+			tasks: [
+				{
+					id: "7EF9DE48D31F32F1"
+					type: "item"
+					item: "brewinandchewin:keg"
+				}
+				{
+					id: "7B5DB26166D8F038"
+					type: "item"
+					item: "animal_feeding_trough:feeding_trough"
+				}
+			]
+			rewards: [
+				{
+					id: "765BD6E0FE37BAA1"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 6
+				}
+				{
+					id: "11A1D01756EF3B69"
+					type: "xp"
+					xp: 75
+				}
+			]
+		}
 	]
 }

@@ -127,14 +127,14 @@
 		{
 			id: "6B76F02331DE74A3"
 			title: "Permit: Waystone"
-			subtitle: "20 Silver · Fast Travel Beacon"
+			subtitle: "12 Silver · Fast Travel Beacon"
 			x: 6.4d
 			y: 0.0d
 			shape: "circle"
 			icon: "waystones:waystone"
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (20 Silver · Fast Travel Beacon)"
+				"Frontier Guild Market trade. (12 Silver · Fast Travel Beacon)"
 			]
 			tasks: [
 				{
@@ -148,7 +148,7 @@
 					id: "76B5C2BABD87CA5C"
 					type: "item"
 					item: "lightmanscurrency:coin_iron"
-					count: 20L
+					count: 12L
 					consume_items: true
 				}
 			]
@@ -772,6 +772,42 @@
 					id: "21B30CCF72B2B991"
 					type: "item"
 					item: "synota:apex_guild_trophy"
+				}
+			]
+		}
+		{
+			id: "686A83529443CD51"
+			title: "Buy: Warp Stone"
+			subtitle: "25 Silver · Reusable Waystone Home-Link"
+			x: 12.8d
+			y: 0.0d
+			shape: "circle"
+			icon: "waystones:warp_stone"
+			can_repeat: true
+			description: [
+				"Reusable Warp Stone for returning to any activated Waystone across wide Tectonic continents."
+			]
+			tasks: [
+				{
+					id: "72BE31A739D6B795"
+					type: "gamestage"
+					stage: "tier_1_frontier"
+					title: "Requires Tier 1: Frontier"
+					icon: "synota:guild_initiation_seal"
+				}
+				{
+					id: "735A68CE405BBF50"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 25L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "2DF79C645B2F2EC5"
+					type: "item"
+					item: "waystones:warp_stone"
 				}
 			]
 		}

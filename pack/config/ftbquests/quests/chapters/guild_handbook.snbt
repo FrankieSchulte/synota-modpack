@@ -338,5 +338,67 @@
 				}
 			]
 		}
+		{
+			id: "3F3747D8C4D3C8B0"
+			title: "Talk to Verity \\& Voice Stealth"
+			subtitle: "Push-to-Talk Oracle questions and Deep Dark Sculk voice alerts"
+			x: 4.4d
+			y: 4.4d
+			shape: "rsquare"
+			icon: "minecraft:sculk_sensor"
+			dependencies: ["10A20A0D5E480542"]
+			description: [
+				"Your microphone interacts directly with both Verity and the world around you.",
+				"",
+				"1. Talk to Verity Push-to-Talk: Hold your Talk to Verity key (view or rebind anytime under Options -> Controls -> Key Binds in the Verity category) to ask Verity questions aloud about recipes, multiblocks, or progression. Holding it automatically mutes proximity voice so you will not broadcast to nearby players or monsters.",
+				"",
+				"2. Voice Chat Interaction: Speaking in normal Simple Voice Chat emits sound vibrations that alert nearby Sculk Sensors and Wardens. Keep your voice low or mute your mic when sneaking through Ancient Cities and the Deep Dark."
+			]
+			tasks: [
+				{
+					id: "6710FFB0C1DF80CA"
+					type: "checkmark"
+					title: "Review Verity Push-to-Talk \\& Sculk tips"
+				}
+			]
+			rewards: [
+				{
+					id: "69C6D247409D99D4"
+					type: "xp"
+					xp: 25
+				}
+			]
+		}
+		{
+			id: "1577F3381316E29B"
+			title: "Homestead Comfort: Anvils \\& Campfires"
+			subtitle: "Easy Anvils upgrades and Comfortable Campfires healing"
+			x: 6.6d
+			y: 4.4d
+			shape: "rsquare"
+			icon: "minecraft:campfire"
+			dependencies: ["7F52476621D60F65"]
+			description: [
+				"Small homestead upgrades make enchanting, repairing, and resting between expeditions much smoother.",
+				"",
+				"1. Easy Anvils: Removes the vanilla Too Expensive level cap, halves enchanted book combining costs, makes item renaming free, and keeps items resting visibly on top of the anvil when you close the screen.",
+				"",
+				"2. Comfortable Campfires: Taking a breather beside a lit Campfire or Soul Campfire grants gentle Regeneration, turning your hearth or expedition camp into a cozy recovery spot."
+			]
+			tasks: [
+				{
+					id: "6AD6E8AF0CBA6061"
+					type: "checkmark"
+					title: "Review Easy Anvils \\& Campfires tips"
+				}
+			]
+			rewards: [
+				{
+					id: "72246E1A638E705C"
+					type: "xp"
+					xp: 25
+				}
+			]
+		}
 	]
 }
