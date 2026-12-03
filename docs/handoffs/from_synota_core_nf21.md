@@ -190,3 +190,22 @@ All Wave 4 mod item/block/structure/gun/accessory IDs and event hooks were audit
   - **Scorched Guns ExoSuit:** All ExoSuit upgrades, cores, and pouch inventories live inside `DataComponents.CUSTOM_DATA` directly on the 4 worn armor `ItemStack`s → 100% preserved by both `Corpse` (normal death) and `DeathStakesHandler` (if Soulbound).
   - **The Aether 1.5.10 Embedded `Accessories` + `Corpse`:** `AccessoriesForge.onEntityDeath` runs at `EventPriority.NORMAL` and appends dropped Aether accessories (gloves, pendants, capes, rings, misc) into `LivingDropsEvent.getDrops()` (while `DropRule.KEEP` / `keepAccessoryInventory` accessories stay equipped via `HOLDER_ATTACHMENT_TYPE` `.copyOnDeath()`). `Corpse` runs at `EventPriority.LOWEST` and sweeps all remaining `getDrops()` into `Death.additionalItems`.
 - **Gap Fixed in `DeathStakesHandler.java`:** Added **`onPlayerDropsLate(LivingDropsEvent)` at `EventPriority.LOW`** (strictly AFTER `Accessories`/`Curios` at `NORMAL`, strictly BEFORE `Corpse` at `LOWEST`). Any Soulbound Aether accessory/Curio or late-dropped Lightman's wallet is rescued into `SynotaAttachments.DEATH_STAKES` via `appendLateSoulboundItems` (preserving `HIGH`-pass coin scatter/toll report counters), while non-soulbound Aether accessories flow untouched into `Corpse`'s `additionalItems`. Also cleared `equippedWalletBeforeDeath` on `PlayerLoggedOutEvent`.
+
+---
+
+## 10. Wave 5 Verification Update — HUD/Event Audit & Brewing Workstation Tag Polish
+
+### 10.1 Client HUD & Event Compatibility Audit
+- **HUD Anchor Audit vs. `Status Effect Bars Reforged` (`1.0.2`) & `Immersive UI` (`0.3.3`):**
+  - `Status Effect Bars Reforged` renders duration bars strictly inside vanilla's **top-right** status effect boxes. All `synota_core` HUD layers occupy disjoint regions: Tier Crest & Coin HUD (`TOP_LEFT`, `x = 8`), Toasts (left edge below Crest/Coin), Lock Pill (bottom-center above hotbar, dynamically clearing `max(mc.gui.leftHeight, mc.gui.rightHeight) + 16`), Roguelike Skills Draft Pill (bottom-right of hotbar, `screenW/2 + 98, screenH - 22`), and Biome/Milestone Banners (top-center). **Zero screen-anchor overlap.**
+  - `Immersive UI`: `SynotaHudOverlays` registers cleanly above `VanillaGuiLayers.HOTBAR` and suppresses Crest/Coin/Lock/Skills layers whenever a non-chat `Screen` is open; `GuildDrawerScreenOverlay` draws in `ScreenEvent.Render.Post` at `x = 8, y >= 66` clamped strictly left of `getGuiLeft() - 14` with isolated `pushPose()/popPose()`; `WalletScreenButtons` registers standard `Button` widgets via `ScreenEvent.Init.Post` above `guiTop - 22`. **Zero mixin or render-layer conflict.**
+- **Server Event Audit (`LockedContentHandler` & `DeathStakesHandler`) vs. Wave 5 Gameplay Mods:**
+  - **`Easy Anvils` (`21.1.0`):** `LockedContentHandler.isInteractiveBlock` allows `AnvilBlock`, `getBlockEntity != null`, and `getMenuProvider != null`, so right-clicking Easy Anvils while holding locked loot opens the anvil cleanly while still blocking locked item use. Zero conflict with `DeathStakesHandler`.
+  - **`Better Safe Bed` (`16`):** `isInteractiveBlock` explicitly permits `BedBlock`, and `DeathStakesHandler` restores soulbound items on `PlayerRespawnEvent` independent of spawn point. Zero conflict.
+  - **`Comfortable Campfires` (`2.0.1`):** Campfires have a `BlockEntity` (`isInteractiveBlock == true`) and passive regeneration ticks do not interact with lock or death-stakes listeners. Zero conflict.
+  - **`Brewin' and Chewin'` (`4.5.0`):** `KegBlock` (`KegBlockEntity` + menu provider) passes `isInteractiveBlock` cleanly; fermented drinks and status effects (`tipsy`, `intoxication`, `raging`, `sweet_heart`) have zero conflicts with `LockedContentHandler` or `DeathStakesHandler`.
+
+### 10.2 Tier 1 JEI & Loot Beams Tag Polish
+- Added 6 JAR-verified `Brewin' and Chewin'` workstations & vessel entries (`"required": false`) to `companion-mod/src/main/resources/data/synota/tags/item/tier_1.json` (total `20` entries) for JEI `"tier 1"` searchability and `#55FF55` Tier 1 Loot Beams without hard-locking early brewing:
+  - `brewinandchewin:keg`, `brewinandchewin:heating_cask`, `brewinandchewin:ice_crate`, `brewinandchewin:coaster`, `brewinandchewin:fiery_fondue_pot`, `brewinandchewin:tankard`.
+- Rebuilt `pack/mods/synota_core-1.0.0.jar` via `./scripts/build_companion_mod.sh` (**0 errors, 0 warnings**) and passed `python3 scripts/validate_pack.py` (`317` CurseForge mods + `2` local mods, `24` canonical stages).

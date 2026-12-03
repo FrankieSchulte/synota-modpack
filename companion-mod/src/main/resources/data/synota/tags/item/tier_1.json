@@ -14,6 +14,12 @@
     { "id": "irons_jewelry:moonstone", "required": false },
     { "id": "irons_jewelry:peridot", "required": false },
     { "id": "irons_jewelry:onyx", "required": false },
-    { "id": "irons_jewelry:garnet", "required": false }
+    { "id": "irons_jewelry:garnet", "required": false },
+    { "id": "brewinandchewin:keg", "required": false },
+    { "id": "brewinandchewin:heating_cask", "required": false },
+    { "id": "brewinandchewin:ice_crate", "required": false },
+    { "id": "brewinandchewin:coaster", "required": false },
+    { "id": "brewinandchewin:fiery_fondue_pot", "required": false },
+    { "id": "brewinandchewin:tankard", "required": false }
   ]
 }
