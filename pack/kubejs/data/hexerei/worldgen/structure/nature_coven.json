@@ -1,0 +1,14 @@
+{
+  "type": "hexerei:nature_coven",
+  "start_pool": "hexerei:coven/nature_coven/town_centers",
+  "size": 10,
+  "max_distance_from_center": 64,
+  "biomes": "#hexerei:has_structure/coven_forest_biomes",
+  "step": "surface_structures",
+  "start_height": {
+    "absolute": 4
+  },
+  "adapt_noise": true,
+  "project_start_to_heightmap": "WORLD_SURFACE_WG",
+  "spawn_overrides": {}
+}

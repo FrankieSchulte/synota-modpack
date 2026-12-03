@@ -1,0 +1,10 @@
+{
+  "type": "simplyswords:scythe",
+  "attributes": {
+    "common": {
+      "armor_negation": 15.2,
+      "impact": 2.3,
+      "max_strikes": 3
+    }
+  }
+}

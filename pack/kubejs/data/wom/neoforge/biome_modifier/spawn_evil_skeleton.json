@@ -1,0 +1,15 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:soul_sand_valley",
+    "incendium:weeping_valley",
+    "incendium:withered_forest",
+    "incendium:ash_barrens"
+  ],
+  "spawners": {
+    "type": "wom:evil_skeleton",
+    "weight": 1,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

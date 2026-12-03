@@ -1,0 +1,111 @@
+# Synota Wave 6 — Akashic Tome Common Config
+# Combines all major modded guidebooks cleanly into one shelf item (craftable anytime; starter inventory stays clean).
+# Blacklists progression/combat tomes & spellbooks so players never accidentally fold active gear into their guidebook tome.
+
+# Allow all items to be added
+allItems = false
+
+# Whitelisted Items (explicitly covers every installed Synota guidebook)
+whitelistedItems = [
+	"patchouli:guide_book",
+	"guideme:guide",
+	"ars_nouveau:worn_notebook",
+	"ars_nouveau:annotated_codex",
+	"irons_spellbooks:chronicle",
+	"irons_spellbooks:patchouli_book",
+	"irons_jewelry:jewelcrafting_guide",
+	"malum:encyclopedia_arcana",
+	"malum:encyclopedia_esoterica",
+	"hexerei:book_of_shadows",
+	"hexerei:notebook",
+	"evilcraft:origins_of_darkness",
+	"occultism:dictionary_of_spirits",
+	"aether:book_of_lore",
+	"eternal_starlight:book",
+	"productivemetalworks:book",
+	"silentgear:guide_book",
+	"silentgear:material_book",
+	"powah:book",
+	"modern_industrialization:guidebook",
+	"naturesaura:book",
+	"industrialforegoing:book_manual",
+	"solonion:food_book"
+]
+
+# Whitelisted Names (substring matches on registry path for future/addon guidebooks)
+whitelistedNames = [
+	"book",
+	"tome",
+	"lexicon",
+	"nomicon",
+	"manual",
+	"knowledge",
+	"pedia",
+	"compendium",
+	"guide",
+	"codex",
+	"dictionary",
+	"journal",
+	"grimoire",
+	"bestiary",
+	"notebook",
+	"chronicle"
+]
+
+# Blacklisted Mods (prevent combat/enchanting/progression mods from being absorbed by name-match)
+blacklistedMods = [
+	"synota",
+	"apothic_enchanting",
+	"simplyswords",
+	"scguns",
+	"reliquary",
+	"epicfight",
+	"wom",
+	"cataclysm",
+	"cataclysm_spellbooks"
+]
+
+# Blacklisted Items (non-guidebook functional books, spellbooks & tablets)
+blacklistedItems = [
+	"minecraft:book",
+	"minecraft:writable_book",
+	"minecraft:written_book",
+	"minecraft:enchanted_book",
+	"minecraft:knowledge_book",
+	"ars_nouveau:novice_spell_book",
+	"ars_nouveau:apprentice_spell_book",
+	"ars_nouveau:archmage_spell_book",
+	"ars_nouveau:creative_spell_book",
+	"ars_nouveau:caster_tome",
+	"occultism:knowledge_tablet",
+	"occultism:taboo_book",
+	"occultism:book_of_binding_empty",
+	"occultism:book_of_binding_foliot",
+	"occultism:book_of_binding_djinni",
+	"occultism:book_of_binding_afrit",
+	"occultism:book_of_binding_marid",
+	"occultism:book_of_binding_bound_foliot",
+	"occultism:book_of_binding_bound_djinni",
+	"occultism:book_of_binding_bound_afrit",
+	"occultism:book_of_binding_bound_marid",
+	"occultism:book_of_calling_foliot_lumberjack",
+	"occultism:book_of_calling_foliot_transport_items",
+	"occultism:book_of_calling_foliot_cleaner",
+	"occultism:book_of_calling_foliot_farmer",
+	"occultism:book_of_calling_djinni_manage_machine",
+	"silentgear:blueprint_book"
+]
+
+# Mod Aliases (maps addon guidebooks to their parent mod)
+aliases = [
+	"mekanismgenerators=mekanism",
+	"mekanismtools=mekanism",
+	"ars_elemental=ars_nouveau",
+	"ars_additions=ars_nouveau",
+	"ars_ocultas=ars_nouveau",
+	"deep_aether=aether",
+	"aethersdelight=aether",
+	"brewinandchewin=farmersdelight",
+	"mynethersdelight=farmersdelight",
+	"ends_delight=farmersdelight"
+]

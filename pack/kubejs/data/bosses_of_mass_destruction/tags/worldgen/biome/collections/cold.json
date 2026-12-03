@@ -46,10 +46,6 @@
     {
       "id": "biomeswevegone:howling_peaks",
       "required": false
-    },
-    {
-      "id": "tectonic:icy_cliff",
-      "required": false
     }
   ]
 }

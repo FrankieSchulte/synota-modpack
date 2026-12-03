@@ -1,0 +1,10 @@
+{
+  "type": "wom:clawed_gauntle",
+  "attributes": {
+    "common": {
+      "armor_negation": 18.4,
+      "impact": 2.3,
+      "max_strikes": 2
+    }
+  }
+}

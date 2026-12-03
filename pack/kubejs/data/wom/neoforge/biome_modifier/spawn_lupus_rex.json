@@ -1,0 +1,20 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:old_growth_spruce_taiga",
+    "terralith:siberian_taiga",
+    "terralith:shield",
+    "terralith:forested_highlands",
+    "biomeswevegone:coniferous_forest",
+    "biomeswevegone:redwood_thicket",
+    "biomeswevegone:canadian_shield",
+    "biomeswevegone:dacite_ridges"
+  ],
+  "spawners": {
+    "type": "wom:lupus_rex",
+    "weight": 2,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

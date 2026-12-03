@@ -1,0 +1,10 @@
+{
+  "type": "simplyswords:hammer",
+  "attributes": {
+    "common": {
+      "armor_negation": 12.0,
+      "impact": 2.0,
+      "max_strikes": 2
+    }
+  }
+}

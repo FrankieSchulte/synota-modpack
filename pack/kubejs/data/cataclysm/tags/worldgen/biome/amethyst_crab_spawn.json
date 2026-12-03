@@ -2,10 +2,6 @@
   "replace": false,
   "values": [
     {
-      "id": "terralith:cave/crystal_caves",
-      "required": false
-    },
-    {
       "id": "terralith:amethyst_canyon",
       "required": false
     },

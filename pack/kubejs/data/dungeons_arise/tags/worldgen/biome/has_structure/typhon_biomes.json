@@ -4,6 +4,14 @@
     "minecraft:deep_ocean",
     "minecraft:deep_cold_ocean",
     "minecraft:deep_frozen_ocean",
-    "minecraft:frozen_ocean"
+    "minecraft:frozen_ocean",
+    {
+      "id": "terralith:deep_warm_ocean",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:dead_sea",
+      "required": false
+    }
   ]
 }

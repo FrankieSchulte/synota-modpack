@@ -7,10 +7,6 @@
     "minecraft:frozen_peaks",
     "minecraft:stony_peaks",
     {
-      "id": "terralith:skylands",
-      "required": false
-    },
-    {
       "id": "terralith:skylands_autumn",
       "required": false
     },

@@ -542,3 +542,53 @@ Added 9 strict ES5 `var`-only recipes (verified 0 duplicates across all installe
 - **Reserved for Agent 6 ("Talk to Verity" Push-to-Talk):** `key_key.synota_oracle.talk_to_verity:key.keyboard.right.bracket` (`]`).
 - **Conflict Resolution:** `key.keyboard.right.bracket` was previously held by `key_key.sophisticatedcore.transfer_to_inventory` (paired with `[` for `transfer_to_storage`). Unbound both optional Sophisticated GUI shortcut keys to `key.keyboard.unknown` (Sophisticated Storage/Backpacks provides on-screen transfer buttons directly in the GUI), leaving `]` cleanly owned by Verity PTT and `[` free for future use.
 - **Wave 5 Mod Keybind Audit:** **0 new keybinds** registered across all 8 Wave 5 mods; **0 active keybinding conflicts** across the entire file.
+
+---
+
+## 9. Wave 6 Static QA Fix Pass, Epic Fight Capabilities & Stability/QoL Update (MC 1.21.1 / NeoForge 21.1.268)
+
+### 9.1 100% Modded Epic Fight 21.17 Weapon & Armor Capability Coverage
+
+Generated **`733`** new Epic Fight `21.17.3.1` capability JSONs under `pack/kubejs/data/<modid>/capabilities/{weapons,armors}/` (dropping `missing_ef_melee` from `237` → **`0`**, lifting loaded weapon capabilities to **`960`** and armor capabilities to **`523`**, while leaving all `172` `Simply Swords Epicfied: Reforged` overrides completely untouched):
+
+- **Melee & Hybrid Weapons (`237` new JSONs across `32` namespaces):**
+  - `eternal_starlight` (`40`), `mekanismtools` (`24`), `aether` (`18`), `born_in_chaos_v1` (`16`), `malum` (`13`), `silentgear` (`13`), `caverns_and_chasms` (`12`), `enigmaticlegacyplus` (`11`), `irons_spellbooks` (`11`), `justdirethings` (`10`), `block_factorys_bosses` (`7`), `deep_aether` (`6`), `modern_industrialization` (`6`), `naturesaura` (`6`), `farmersdelight` (`5`), `scguns` (`5`), `aethersdelight` (`4`), `evilcraft` (`4`), `mowziesmobs` (`4`), `ends_delight` (`3`), `reliquary` (`3`), `ars_nouveau` (`2`), `cataclysm` (`2`: `astrape` → `epicfight:trident`, `brontes` → `simplyswords:greathammer`), `industrialforegoing` (`2`), `occultism` (`2`), `oritech` (`2`), `bosses_of_mass_destruction` (`1`), `cataclysm_spellbooks` (`1`), `enderio` (`1`), `forbidden_arcanus` (`1`), `hexerei` (`1`), `simplyswords` (`1`: `ionbound_stormscale`).
+  - Uses only bytecode-verified registered preset types (`epicfight:sword/longsword/greatsword/tachi/uchigatana/spear/dagger/axe/trident/bow`, `wom:clawed_gauntle`, `simplyswords:scythe/hammer/greathammer/greataxe`), with `armor_negation`, `impact`, and `max_strikes` scaled by progression tier (`T0..T4`).
+- **Modded Armors (`496` new JSONs across `27` namespaces):**
+  - Covers `irons_spellbooks` (`56`), `ars_elemental` (`48`), `caverns_and_chasms` (`46`), `cataclysm_spellbooks` (`40`), `scguns` (`37`), `eternal_starlight` (`30`), `aether` (`25`), `mekanismtools` (`24`), `wom` (`18`), `hexerei` (`16`), `ars_nouveau` (`15`), `cataclysm` (`14`), `born_in_chaos_v1` (`13`), `mowziesmobs` (`13`), `deep_aether` (`12`), `forbidden_arcanus` (`12`), `justdirethings` (`12`), `malum` (`12`), `naturesaura` (`12`), `mekanism` (`9`), `block_factorys_bosses` (`8`), `oritech` (`8`), `modern_industrialization` (`6`), `enigmaticlegacyplus` (`4`), `silentgear` (`4`), `occultism` (`1`), `reliquary` (`1`).
+  - Slot- and tier-scaled `weight` & `stun_armor` calibrated against Epic Fight's vanilla Leather/Iron/Diamond/Netherite curve (lightweight mage robes, medium battlemage/alloy armor, heavy plate, and mobility-engineered T4–5 tech/apex suits).
+
+### 9.2 `Carry On` Anti-Dupe Hardening & Reliquary `Alkahestry Tome` Guard
+
+- **`pack/config/carryon-common.toml`:**
+  - Migrated legacy 1.20.1 `#forge:immovable`, `#forge:relocation_not_supported`, `#forge:bosses` → NeoForge 1.21.1 `#c:immovable`, `#c:relocation_not_supported`, `#c:bosses`.
+  - Removed all `12` dropped 1.20.1 entries (`tconstruct:*`, `botania:*`, `bloodmagic:*`, `terramity:*`, `skarrier_mobs:*`).
+  - Blacklisted stateful vanilla anvils (`minecraft:anvil`, `minecraft:chipped_anvil`, `minecraft:damaged_anvil` — `easyanvils` persistent BlockEntity inventory protection).
+  - Blacklisted all `19` missing Wave 4–5/tech/magic namespaces (`apothic_enchanting:*`, `ars_additions:*`, `ars_ocultas:*`, `brewinandchewin:*`, `compactmachines:*`, `evilcraft:*`, `fluxnetworks:*`, `forbidden_arcanus:*`, `functionalstorage:*`, `irons_jewelry:*`, `justdirethings:*`, `malum:*`, `modern_industrialization:*`, `naturesaura:*`, `oritech:*`, `productivemetalworks:*`, `reliquary:*`, `scguns:*`, `tradingpost:*`).
+  - Added missing boss entity `irons_spellbooks:fire_boss` to `forbiddenEntities`.
+- **`pack/kubejs/server_scripts/05_compat_reliquary.js`:**
+  - Disabled all `24` `reliquary:alkahestry_crafting` duplication recipes (`event.remove({ type: 'reliquary:alkahestry_crafting' })`) to prevent cheap Redstone/Glowstone duplication of Diamonds, Emeralds, Gold, Steel, Silver, and Nether Stars. All Reliquary charms, staffs, chalices, pedestals, Mercy Cross, Fortune Coin, and Alkahestry Altar remain intact.
+
+### 9.3 Non-Vanilla Biome Spawn Mapping & Dead ID Cleanup (All 5 Dimensions)
+
+- **Real `#forge:` Remnant Fixed (`1` → `0`):** Overrode `pack/kubejs/data/nova_structures/tags/worldgen/biome/collections/icy.json` replacing `#forge:is_icy` with `#c:is_icy` + Terralith/OTBWG icy biomes.
+- **Vanilla-Only Modded Mob Spawns Expanded (`6` → `0`):**
+  - `caverns_and_chasms:glare` → Terralith lush/fungal caves & OTBWG `lush_stacks`.
+  - `scguns:hornlin` & `zombified_hornlin`, `wom:evil_skeleton` → Incendium Nether biomes (`infernal_dunes`, `weeping_valley`, `inverted_forest`, `ash_barrens`, `withered_forest`, `toxic_heap`).
+  - `wom:lupus_rex` → Terralith & OTBWG old-growth/coniferous taigas; `wom:saulomonk` → `#c:is_desert`.
+- **Vanilla-Only Modded Structures Expanded (`33` → `0`):**
+  - Expanded all `24` tag-based structure tags (`bettermineshafts`, `block_factorys_bosses:kraken_ship`, `cataclysm:sunken_city`, `dungeons_arise:aviary` → Nullscape / `giant_mushroom` / `typhon`, `explorify` 11 tags, `scguns:asgharian_tower`, `structory_towers` 3 tags, `totw_modded:ocean_warm`, `valhelsia_structures:witch_hut`) plus all `8` inline-biome structures (`cataclysm:amethyst_nest`, `ctov:{small,medium,large}/village_mushroom` → `#c:is_mushroom`, `hexerei:nature_coven` & `owl_post_office` → `#hexerei:has_structure/coven_forest_biomes`, `nova_structures:nether_skeleton_tower_waste` & `skeleton_camp_waste` → Incendium wastes).
+- **Stale Optional Biome IDs Pruned (`10` owned non-`synota/` KubeJS tags):** Removed removed Tectonic 2.x `tectonic:icy_cliff` & `terralith:cave/crystal_caves`, and replaced legacy `terralith:skylands` with `terralith:skylands_{spring,summer,autumn,winter}` across `block_factorys_bosses`, `bosses_of_mass_destruction`, `cataclysm`, `dungeons_arise`, and `naturalist` tags. *(Left `pack/kubejs/data/synota/tags/**` untouched for Agent 3.)*
+
+### 9.4 Added Wave 6 Stability & Gameplay QoL Mods (5 Mods + 1 Required Dep — All JAR-Verified)
+
+| Slug (`.pw.toml`) | Display Name | JAR Filename | Mod ID | Side | Notes |
+| --- | --- | --- | --- | --- | --- |
+| `neruina` | Neruina - Ticking Entity Fixer | `neruina-3.3.5+1.21.1-neoforge.jar` | `neruina` | `both` | Ticking entity / block-entity crash protection for Pelican server; requires `configurable` |
+| `configurable` | Configurable | `configurable-3.5.3+1.21.1-neoforge.jar` | `configurable` | `both` | Required runtime dependency of `neruina 3.3.5` (not Jar-in-Jar) |
+| `notenoughrecipebook` | Not Enough Recipe Book [NERB] | `nerb-neoforge-0.6.2+1.21.1.jar` | `nerb` | `both` | Reuses installed `octolib 0.6.3.3`; cuts login recipe-book packet bloat & RAM. **Boot Test #1 spot-check:** verify cleanly alongside `Polymorph`, `JEI`, and `ModernFix` |
+| `cleardespawn-reborn` | ClearDespawn Reborn | `cleardespawn-reborn-1.2.0+mc1.21.1-neoforge.jar` | `cleardespawnreborn` | `client` | Bytecode-verified pure client renderer (`side = "CLIENT"`, 2 classes); flashes items before 5-min despawn |
+| `reap-mod` | Reap Mod | `reap-neoforge-1.21.1-1.1.2.jar` | `reap` | `both` | Configured via `pack/defaultconfigs/reap-server.toml`: **right-click crop harvest & replant ONLY** (`tree_harvesting.enabled = false`, empty `log_types`/`ground_types`/`allowed_tree_tools`, covers vanilla + FD/Aether's Delight/Ars/Hexerei/OTBWG crops) |
+| `akashic-tome` | Akashic Tome *(substituted for Eccentric Tome)* | `AkashicTome-1.8-30.jar` | `akashictome` | `both` | **CRITICAL JAR AUDIT CATCH:** Both CurseForge `eccentric-tome` (`7042141`) and `eccentric-tome-updated` (`7045757`) ship `eccentrictome-1.21.1-1.2.0.jar` with broken `minecraft` `versionRange = "[1.21,1.21.1)"` (exclusive `< 1.21.1`, hard-crashes NeoForge 1.21.1 at FML boot!). Substituted official `AkashicTome-1.8-30.jar` (`neoforge [21.1.0,)`, `minecraft [1.21,)`, 0 extra deps) + `pack/config/akashictome-common.toml` covering all 23 Synota guidebooks (`akashictome:tome`) while blacklisting spellbooks/progression tomes |
+
+- **Wave 6 Keybindings Check:** **0 new keybinds** registered across all 6 new JARs; **`pack/config/defaultoptions/keybindings.txt`** stays at **`203` entries, `65` active keys, `0` conflicts** (`[` remains free for future FancyMenu/Screenshot Viewer binds if needed).

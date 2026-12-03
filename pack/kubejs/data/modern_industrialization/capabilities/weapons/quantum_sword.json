@@ -1,0 +1,10 @@
+{
+  "type": "epicfight:tachi",
+  "attributes": {
+    "common": {
+      "armor_negation": 22.8,
+      "impact": 2.9,
+      "max_strikes": 2
+    }
+  }
+}

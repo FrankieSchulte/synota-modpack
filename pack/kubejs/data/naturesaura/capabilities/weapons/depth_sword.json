@@ -1,0 +1,10 @@
+{
+  "type": "epicfight:sword",
+  "attributes": {
+    "common": {
+      "armor_negation": 11.2,
+      "impact": 1.44,
+      "max_strikes": 1
+    }
+  }
+}
