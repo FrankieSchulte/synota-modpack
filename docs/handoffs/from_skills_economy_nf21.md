@@ -287,3 +287,44 @@ All Wave 5 additions use **100% JAR-verified** `brewinandchewin` 4.5.0 item IDs 
 | Tavern T2: Red Rum (x4) | T2 | `24 Silver` | `4x brewinandchewin:red_rum` | `8 S` | `3.0×` |
 | Tavern T2: Scarlet Cheese Wheels (x4) | T2 | `30 Silver` | `4x brewinandchewin:scarlet_cheese_wheel` | `10 S` | `3.0×` |
 | Tavern T2: Fiery Fondue (x4) | T2 | `24 Silver` | `4x brewinandchewin:fiery_fondue` | `8 S` | `3.0×` |
+
+---
+
+## 7. Wave 6 Update — Full-Pack QA Audit Fixes, 100% Culinary Tagging, Loot/Mob Hardening & Perk Tag Parity
+
+Executed against `docs/handoffs/wave6_qa_audit.md` (`neoforge-1.21.1` @ `0611ae8`, 318 JARs audited).
+
+### 7.1 Critical Tag Fix & Biome Tier Completeness (`pack/kubejs/data/synota/tags/**`)
+- **[CRITICAL FIXED] `pack/kubejs/data/synota/tags/block/mining_xp_ores.json`:** Removed invalid bare-string IDs `caverns_and_chasms:copper_ore` and `caverns_and_chasms:deepslate_copper_ore` (§6.2A) that caused `#synota:mining_xp_ores` to fail loading at boot.
+- **Biome Tier Mapping (§3.3 — 6/6 missing biomes mapped):**
+  - `biome_tier_0.json`: added `terralith:deep_warm_ocean`, `compactmachines:machine`.
+  - `biome_tier_1.json`: added `ars_elemental:vexing_caves`, `biomeswevegone:pale_bog`.
+  - `biome_tier_2.json`: added `deep_aether:overgrown_cloud`, `deep_aether:sacred_lands`.
+- **Dead Biome ID Cleanup (§6.2B):** Pruned `41` stale optional dead biome IDs (`tectonic:*`, `terralith:mountain_steppe`, `terralith:skylands`, `terralith:cave/crystal_caves`, `terralith:cave/ice_caves`) across `biome_tier_{0,1,2}.json` and `geophilic_*.json` inside `pack/kubejs/data/synota/tags/worldgen/biome/`.
+
+### 7.2 100% Culinary `#synota:hearty_meals` Unification (§5.1)
+- **`pack/kubejs/data/synota/tags/item/hearty_meals.json`** (`147` → **`227`** entries, **0** missing prepared meals):
+  - Added all **80** missing prepared meals, pies/slices, stews, sandwiches, jams, cheeses, sausages, cakes, and fermented drinks from §5.1 across `18` mods (`aether`, `aethersdelight`, `ars_nouveau`, `artifacts`, `born_in_chaos_v1`, `brewinandchewin`, `dustydecorations`, `ends_delight`, `enigmaticlegacyplus`, `eternal_starlight`, `farmersdelight`, `forbidden_arcanus`, `malum`, `minecraft`, `mowziesmobs`, `mynethersdelight`, `relics`, `supplementaries`).
+  - All optional modded additions use `{"id": "...", "required": false}` (vanilla `minecraft:*` remain bare strings); single-ingredient roasted meats/produce and raw crops/snacks remain cleanly excluded.
+
+### 7.3 Structure Loot Mapping, Leak Sanitization & Mob/Boss Anti-Exploit Hardening (`06_loot_balance.js` & `07_balance_hardening.js`)
+- **All 15 Standalone Structure Chest Namespaces Mapped (`synotaGetStructureLootTier` — `16` → `31` namespaces):**
+  - Added `aether` (T2), `deep_aether` (T2), `artifacts` (T1), `betterdeserttemples` (T1), `betterdungeons` (T1 / Nether T3), `betterfortresses` (T3), `betterjungletemples` (T1), `betterstrongholds` (T2), `biomeswevegone` (T1), `bosses_of_mass_destruction` (T2–T4), `incendium` (T3), `irons_spellbooks` (T1–T3: `citadel`/`battleground` T3, `catacombs`/`evoker_fort`/`pyromancer_tower`/`mountain_tower`/`impaled_icebreaker` T2, others T1), `supplementaries` (T1), `terralith` (T1 / `spire` T2), `yungsextras` (T1), plus complete `nova_structures` (`end_*` T4, `nether_*`/`piglin_*`/`hamlet` T3, `lone_citadel`/`trident_trial_monument`/`creeping_crypt`/`illager_hideout`/`combat_treasure_4..5` T2, remaining `chests/*` T1) and vanilla `minecraft` dungeon/temple/mineshaft/ruined_portal/mansion/stronghold/trial tables (leaving `minecraft:chests/village/*` at `0` so Tier 0 villages remain Tier 0).
+- **Full Runtime Leak Sanitization (closes all 43 un-sanitized early tables in §4.2):**
+  - Expanded `synotaSanitizeWave14StructureLoot` from 7 namespaces to ALL `LootType.CHEST` tables plus `minecraft:pots/trial_chambers/*` and `nova_structures:(pots|spawners)/*`, and added Tier 2 `minecraft:gold_block` → `3–5x gold_ingot` downgrade.
+  - Expanded `earlyBlockedHighTierLoot` (Tier 0–1 Overworld chests) with Tier 3–4 Iron's Spellbooks (`legendary_spell_book`, `ice_spell_book`, `cursed_doll_spell_book`, `hellrazor`, `misery`, `magehunter`, `obsidian_katana`, `spellbreaker`, `twilight_gale`), Cataclysm: Spellbooks weapons/staves, and Simply Swords relics (`decaying_relic`, `righteous_relic`, `tainted_relic`, `magic_estoc`, `twilight`), mirrored in `07_balance_hardening.js` soft-loot gating & `#synota:tier_3_locked`.
+- **Canonical Boss Coin Coverage (§4 — 0 uncovered `#c:bosses`):**
+  - Added `eternal_starlight:solar_creeper` (`4 Gold` on player kill in `curatedExtraBossCoins`, plus exclusion in `SYNOTA_CURATED_BOSS_EXCLUSIONS` — matches Eternal Starlight T3 side bosses with zero overlap with `04*`).
+- **Anti-AFK & Anti-Grinder Mob Coin Hardening:**
+  - Added a `LootType.ENTITY` FakePlayer coin-strip modifier so automated grinders (`Mob Masher`, `Mob Crusher`, `JDT Clicker`) never print Lightman's Currency coins.
+  - Added a per-player **6-second (`120` tick)** spawn-tier coin-pouch cooldown (`synota_last_tier_coin_tick`) and tuned Tier 1–4 pouch averages (`T1`: `40%` `6–12 C`, `T2`: `40%` `35–65 C`, `T3`: `35%` `1–2 S`, `T4`: `40%` `2–4 S`) on `EntityEvents.death`, shutting down sweeping-sword Enderman/Blaze coin-printing farms while preserving full bonus XP and rewarding real exploration.
+
+### 7.4 Economy & Duplication Audit + Cross-Agent Coordination (§2 & §1.6)
+- **Full Economy Audit:** `276` Shipping Bin trades (`0` duplicates, `100%` `2 <= output.count <= 42`), `88/88` Market trades `>= 2.5×` bin (`0` violations), and `113/113` overlapping Bountiful objectives across all 5 tiers `<= 1.7×` bin (`0` violations).
+- **For Agent 4 (`Reliquary` Alkahestry Tome Duplication Guard):** `minecraft:diamond` (`2 → 5 S`), `gold_ingot`, `iron_ingot`, and `copper_ingot` are sellable in the Shipping Bin. Agent 3 keeps `reliquary:alkahestry_tome` Tier 4 soft-loot gated (`07_balance_hardening.js`) and stripped from early chests (`06_loot_balance.js`); Agent 4's `event.remove({ type: 'reliquary:alkahestry_crafting' })` in `05_compat_wave4_additions.js` completes the zero-dupe economy guarantee.
+- **For Agent 1 (`WeaponClassifier.java` 1:1 Parity with `08_perk_subcategory_tags.js`):**
+  - `08_perk_subcategory_tags.js` now aligns 1:1 with `WeaponClassifier.java` (Simply Swords Reach/Heavy/Fast sets, `cataclysm_spellbooks:spirit_sunderer` → Reach, `targe` in shields, `sword_on_a_stick`/`soul_brazier`/`bayonet`/`glove`/`fist`) AND explicitly maps all **28** §1.6 unclassified weapons via `SYNOTA_EXACT_WEAPON_PERKS`:
+    - **Reach:** `born_in_chaos_v1:birch_branches`, `malum:edge_of_deliverance`, `wom:blackstar`
+    - **Heavy:** `born_in_chaos_v1:{icy_sweetness,supreme_measure}`, `cataclysm:meat_shredder`, `enigmaticlegacyplus:ender_slayer`, `eternal_starlight:glistering_morning_star`, `irons_spellbooks:{hellrazor,spellbreaker}`, `malum:{sundering_anchor,unwinding_chaos,weight_of_worlds}`, `reliquary:mercy_cross`, `simplyswords:{decaying_relic,dormant_relic,righteous_relic,tainted_relic}` *(plus `malum:sundering_anchor` in Thrown)*
+    - **Fast:** `aether:pig_slayer`, `born_in_chaos_v1:soulbane`, `cataclysm:khopesh`, `epicfight:bokken`, `eternal_starlight:rage_of_stars`, `irons_spellbooks:{magehunter,misery,twilight_gale}`
+    - **Archery:** `cataclysm:wrath_of_the_desert` · **Shield:** `cataclysm:black_steel_targe` (`targe`).

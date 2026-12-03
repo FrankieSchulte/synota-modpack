@@ -147,6 +147,317 @@
     "brewinandchewin:red_rum",
     "brewinandchewin:withering_dross",
     "brewinandchewin:kombucha",
-    "brewinandchewin:dread_nog"
+    "brewinandchewin:dread_nog",
+    {
+      "id": "aether:gingerbread_man",
+      "required": false
+    },
+    {
+      "id": "aethersdelight:blue_berry_jam",
+      "required": false
+    },
+    {
+      "id": "aethersdelight:enchanted_berry_jam",
+      "required": false
+    },
+    {
+      "id": "aethersdelight:gingerbread",
+      "required": false
+    },
+    {
+      "id": "aethersdelight:gingerbread_moa",
+      "required": false
+    },
+    {
+      "id": "aethersdelight:gingerbread_star",
+      "required": false
+    },
+    {
+      "id": "aethersdelight:white_apple_pie_slice",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:source_berry_pie",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:source_berry_roll",
+      "required": false
+    },
+    {
+      "id": "artifacts:eternal_steak",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:spiritual_gingerbread",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:transforming_easter_cake",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:apple_jelly",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:glow_berry_marmalade",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:jerky",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:pickled_pickles",
+      "required": false
+    },
+    {
+      "id": "brewinandchewin:sweet_berry_jam",
+      "required": false
+    },
+    {
+      "id": "dustydecorations:smoked_bratwurst_sausage",
+      "required": false
+    },
+    {
+      "id": "ends_delight:chorus_cookie",
+      "required": false
+    },
+    {
+      "id": "ends_delight:chorus_fruit_pie_slice",
+      "required": false
+    },
+    {
+      "id": "ends_delight:chorus_sauce",
+      "required": false
+    },
+    {
+      "id": "ends_delight:ender_sausage",
+      "required": false
+    },
+    {
+      "id": "ends_delight:fried_dragon_egg",
+      "required": false
+    },
+    {
+      "id": "ends_delight:smoked_dragon_leg",
+      "required": false
+    },
+    {
+      "id": "enigmaticlegacyplus:cosmic_cake",
+      "required": false
+    },
+    {
+      "id": "enigmaticlegacyplus:divine_fruit_pie",
+      "required": false
+    },
+    {
+      "id": "enigmaticlegacyplus:forbidden_juice",
+      "required": false
+    },
+    {
+      "id": "eternal_starlight:crinoa_porridge",
+      "required": false
+    },
+    {
+      "id": "eternal_starlight:jinglestem_crisp",
+      "required": false
+    },
+    {
+      "id": "eternal_starlight:jinglestem_sandwich",
+      "required": false
+    },
+    {
+      "id": "eternal_starlight:pungency_stew",
+      "required": false
+    },
+    {
+      "id": "eternal_starlight:rookfish_skewer",
+      "required": false
+    },
+    {
+      "id": "eternal_starlight:shadow_snail_pie",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:apple_pie_slice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:bacon_and_eggs",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:bone_broth",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:cabbage_rolls",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:cake_slice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:chocolate_pie_slice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:cooked_rice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:egg_sandwich",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:gleaming_salad",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:glow_berry_custard",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:honey_cookie",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:hot_cocoa",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:kelp_roll_slice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:peanut_butter_cookie",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:pumpkin_pie_slice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:steak_and_potatoes",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:stuffed_potato",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:sweet_berry_cheesecake_slice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:sweet_berry_cookie",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:tomato_sauce",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:bat_soup",
+      "required": false
+    },
+    {
+      "id": "malum:primordial_soup",
+      "required": false
+    },
+    "minecraft:baked_potato",
+    "minecraft:cookie",
+    "minecraft:suspicious_stew",
+    {
+      "id": "mowziesmobs:glowing_jelly",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:bread_loaf",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:burnt_roll",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:deviled_egg",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:egg_soup",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:ghast_sourdough",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:giant_takoyaki",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:hoglin_sausage",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:hot_cream",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:hot_cream_cone",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:hot_wings",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:hotdog",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:magma_cake_slice",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:roast_ear",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:roasted_sausage",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:sausage_and_potatoes",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:scotch_eggs",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:tear_popsicle",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:toasts",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:twisted_ghasta",
+      "required": false
+    },
+    {
+      "id": "relics:cooked_meatball",
+      "required": false
+    },
+    {
+      "id": "supplementaries:pancake",
+      "required": false
+    }
   ]
 }

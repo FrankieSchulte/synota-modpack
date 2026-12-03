@@ -26,10 +26,6 @@
       "required": false
     },
     {
-      "id": "terralith:mountain_steppe",
-      "required": false
-    },
-    {
       "id": "terralith:temperate_highlands",
       "required": false
     }

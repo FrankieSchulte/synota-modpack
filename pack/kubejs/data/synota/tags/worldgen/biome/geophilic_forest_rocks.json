@@ -56,14 +56,6 @@
     {
       "id": "terralith:lush_valley",
       "required": false
-    },
-    {
-      "id": "tectonic:autumn_forest",
-      "required": false
-    },
-    {
-      "id": "tectonic:autumn_birch_forest",
-      "required": false
     }
   ]
 }

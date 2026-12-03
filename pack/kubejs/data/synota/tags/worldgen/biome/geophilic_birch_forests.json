@@ -12,10 +12,6 @@
     {
       "id": "terralith:lavender_forest",
       "required": false
-    },
-    {
-      "id": "tectonic:autumn_birch_forest",
-      "required": false
     }
   ]
 }

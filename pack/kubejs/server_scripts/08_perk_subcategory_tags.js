@@ -40,29 +40,62 @@ var SYNOTA_SCGUNS_FIREARMS = {
   zilk_45: true,
 }
 
-// Simply Swords uniques whose names don't contain standard weapon-type keywords
+// Simply Swords uniques aligned 1:1 with WeaponClassifier.java
 var SYNOTA_SIMPLYSWORDS_REACH = {
   magispear: true, magiscythe: true, watching_warglaive: true, soulrender: true,
-  soulpyre: true, icewhisper: true, arcanethyst: true, emberlash: true,
-  waxweaver: true, ribboncleaver: true, wickpiercer: true, gloampiercer: true,
-  dreadtide: true,
+  soulpyre: true, icewhisper: true, arcanethyst: true, thunderbrand: true,
+  livyatan: true, wickpiercer: true, frostfall: true, flamewind: true,
+  tempest: true, dreadtide: true, caelestis: true, dawnquiver: true,
+  riftmane: true, ribboncleaver: true,
 }
 
 var SYNOTA_SIMPLYSWORDS_HEAVY = {
-  mjolnir: true, hearthflame: true, frostfall: true, livyatan: true,
-  soulkeeper: true, harbinger: true, hiveheart: true, flamewind: true,
-  awakened_lichblade: true, waking_lichblade: true, slumbering_lichblade: true,
-  the_devourer: true, wraithmaw: true, chompolotl: true, bloodwake: true,
-  caelestis: true,
+  mjolnir: true, hearthflame: true, soulkeeper: true, enigma: true,
+  hiveheart: true, awakened_lichblade: true, waking_lichblade: true,
+  slumbering_lichblade: true, the_devourer: true, sword_on_a_stick: true,
+  waxweaver: true, sunfire: true, harbinger: true, stormbringer: true,
+  decaying_relic: true, dormant_relic: true, righteous_relic: true, tainted_relic: true,
 }
 
 var SYNOTA_SIMPLYSWORDS_FAST = {
-  storms_edge: true, stormbringer: true, stormscale: true, ionbound_stormscale: true,
-  emberblade: true, molten_edge: true, thunderbrand: true, sunfire: true,
-  whisperwind: true, stars_edge: true, tempest: true, shadowsting: true,
-  bramblethorn: true, twisted_blade: true, soulstealer: true, soulstalker: true,
-  enigma: true, twilight: true, riftmane: true, dawnquiver: true,
-  dreadwhisper: true, wraithfang: true, magiblade: true, magic_estoc: true,
+  emberblade: true, emberlash: true, bramblethorn: true, molten_edge: true,
+  storms_edge: true, stars_edge: true, shadowsting: true, soulstealer: true,
+  soulstalker: true, whisperwind: true, bloodwake: true, chompolotl: true,
+  dreadwhisper: true, gloampiercer: true, stormscale: true, ionbound_stormscale: true,
+  wraithfang: true, wraithmaw: true, magiblade: true, magic_estoc: true,
+  twisted_blade: true, twilight: true,
+}
+
+// Exact full-ID weapon overrides (Wave 6 QA Audit §1.6 — closes all 28 unclassified weapons!)
+var SYNOTA_EXACT_WEAPON_PERKS = {
+  'aether:pig_slayer': 'fast',
+  'born_in_chaos_v1:birch_branches': 'reach',
+  'born_in_chaos_v1:icy_sweetness': 'heavy',
+  'born_in_chaos_v1:soulbane': 'fast',
+  'born_in_chaos_v1:supreme_measure': 'heavy',
+  'cataclysm:black_steel_targe': 'shield',
+  'cataclysm:khopesh': 'fast',
+  'cataclysm:meat_shredder': 'heavy',
+  'cataclysm:wrath_of_the_desert': 'archery',
+  'enigmaticlegacyplus:ender_slayer': 'heavy',
+  'epicfight:bokken': 'fast',
+  'eternal_starlight:glistering_morning_star': 'heavy',
+  'eternal_starlight:rage_of_stars': 'fast',
+  'irons_spellbooks:hellrazor': 'heavy',
+  'irons_spellbooks:magehunter': 'fast',
+  'irons_spellbooks:misery': 'fast',
+  'irons_spellbooks:spellbreaker': 'heavy',
+  'irons_spellbooks:twilight_gale': 'fast',
+  'malum:edge_of_deliverance': 'reach',
+  'malum:sundering_anchor': 'heavy_thrown',
+  'malum:unwinding_chaos': 'heavy',
+  'malum:weight_of_worlds': 'heavy',
+  'reliquary:mercy_cross': 'heavy',
+  'simplyswords:decaying_relic': 'heavy',
+  'simplyswords:dormant_relic': 'heavy',
+  'simplyswords:righteous_relic': 'heavy',
+  'simplyswords:tainted_relic': 'heavy',
+  'wom:blackstar': 'reach',
 }
 
 ServerEvents.tags('item', function (event) {
@@ -100,6 +133,21 @@ ServerEvents.tags('item', function (event) {
     var ns = parts[0].toLowerCase()
     var p = parts[1].toLowerCase()
 
+    // Exact full-ID overrides (checked first before skipTokens so unique relics & named weapons always match)
+    var exactKind = SYNOTA_EXACT_WEAPON_PERKS[id]
+    if (exactKind) {
+      if (exactKind === 'reach') longReach.push(id)
+      else if (exactKind === 'heavy') heavyWeapon.push(id)
+      else if (exactKind === 'heavy_thrown') {
+        heavyWeapon.push(id)
+        thrown.push(id)
+      }
+      else if (exactKind === 'fast') fastBlade.push(id)
+      else if (exactKind === 'archery') archery.push(id)
+      else if (exactKind === 'shield') shields.push(id)
+      return
+    }
+
     // Direct exact-ID handlers for Scorched Guns firearms, Cataclysm: Spellbooks, and Reliquary
     if (ns === 'scguns') {
       if (SYNOTA_SCGUNS_FIREARMS[p] === true) {
@@ -121,11 +169,11 @@ ServerEvents.tags('item', function (event) {
     }
 
     if (ns === 'cataclysm_spellbooks') {
-      if (p === 'amber_staff' || p === 'bloom_stone_staff' || p === 'coral_staff' || p === 'void_staff') {
+      if (p === 'amber_staff' || p === 'bloom_stone_staff' || p === 'coral_staff' || p === 'void_staff' || p === 'spirit_sunderer') {
         longReach.push(id)
         return
       }
-      if (p === 'monstrous_flamberge' || p === 'hellfire_forge' || p === 'spirit_sunderer' || p === 'the_berserker' || p === 'the_combuster') {
+      if (p === 'monstrous_flamberge' || p === 'hellfire_forge' || p === 'the_berserker' || p === 'the_combuster') {
         heavyWeapon.push(id)
         return
       }
@@ -201,7 +249,7 @@ ServerEvents.tags('item', function (event) {
       if (p.indexOf(skipTokens[s]) !== -1) return
     }
 
-    if (p.indexOf('shield') !== -1 || p.indexOf('bulwark') !== -1 || p.indexOf('aegis') !== -1) {
+    if (p.indexOf('shield') !== -1 || p.indexOf('bulwark') !== -1 || p.indexOf('aegis') !== -1 || p.indexOf('targe') !== -1) {
       shields.push(id)
     }
 
@@ -266,6 +314,7 @@ ServerEvents.tags('item', function (event) {
       p.indexOf('tyrving') !== -1 || p.indexOf('the_twist') !== -1 || p.indexOf('annihilating_sword') !== -1 ||
       p.indexOf('storm_ruler') !== -1 || p.indexOf('astral_breaker') !== -1 ||
       p.indexOf('devastation') !== -1 || p.indexOf('wretched_claymore') !== -1 ||
+      p.indexOf('sword_on_a_stick') !== -1 || p.indexOf('soul_brazier') !== -1 ||
       p.endsWith('_axe') || id === 'mowziesmobs:wrought_axe' || id === 'modern_industrialization:quantum_sword'
     ) {
       heavyWeapon.push(id)
@@ -281,7 +330,8 @@ ServerEvents.tags('item', function (event) {
       isSai || p.indexOf('sickle') !== -1 || p.indexOf('satsujin') !== -1 ||
       p.indexOf('murasama') !== -1 || p.indexOf('gauntlet') !== -1 || p.indexOf('claw') !== -1 ||
       p.indexOf('knuckle') !== -1 || p.indexOf('kama') !== -1 || p.indexOf('jabberwocky') !== -1 ||
-      p.indexOf('herrscher') !== -1
+      p.indexOf('herrscher') !== -1 || p.indexOf('bayonet') !== -1 || p.indexOf('glove') !== -1 ||
+      p.indexOf('fist') !== -1
     ) {
       fastBlade.push(id)
     }

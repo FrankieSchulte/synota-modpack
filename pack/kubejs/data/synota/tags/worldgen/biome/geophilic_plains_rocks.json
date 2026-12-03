@@ -56,14 +56,6 @@
     {
       "id": "terralith:valley_clearing",
       "required": false
-    },
-    {
-      "id": "tectonic:alpine_meadow",
-      "required": false
-    },
-    {
-      "id": "tectonic:cold_plains",
-      "required": false
     }
   ]
 }

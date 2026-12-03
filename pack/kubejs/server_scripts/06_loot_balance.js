@@ -394,7 +394,39 @@ function synotaGetStructureLootTier(tableId) {
   var path = tableId.substring(colon + 1)
 
   if (ns === 'minecraft') {
-    if (path.indexOf('chests/trial_chambers/') === 0) return 2
+    if (path === 'chests/end_city_treasure') return 4
+    if (
+      path.indexOf('chests/bastion_') === 0 ||
+      path === 'chests/nether_bridge' ||
+      path.indexOf('chests/ancient_city') === 0
+    ) {
+      return 3
+    }
+    if (
+      path.indexOf('chests/trial_chambers/') === 0 ||
+      path.indexOf('pots/trial_chambers/') === 0 ||
+      path === 'chests/woodland_mansion' ||
+      path.indexOf('chests/illager_mansion/') === 0 ||
+      path.indexOf('chests/stronghold_') === 0 ||
+      path === 'chests/chest_level_3'
+    ) {
+      return 2
+    }
+    if (
+      path === 'chests/abandoned_mineshaft' ||
+      path === 'chests/simple_dungeon' ||
+      path === 'chests/desert_pyramid' ||
+      path === 'chests/jungle_temple' ||
+      path === 'chests/ruined_portal' ||
+      path === 'chests/buried_treasure' ||
+      path.indexOf('chests/shipwreck_') === 0 ||
+      path.indexOf('chests/underwater_ruin_') === 0 ||
+      path === 'chests/pillager_outpost' ||
+      path === 'chests/igloo_chest' ||
+      path === 'chests/chest_level_2'
+    ) {
+      return 1
+    }
     return 0
   }
   if (ns === 'cataclysm') {
@@ -410,6 +442,71 @@ function synotaGetStructureLootTier(tableId) {
   }
   if (ns === 'eternal_starlight') {
     if (path.indexOf('chests/') === 0) return 3
+    return 0
+  }
+  if (ns === 'aether' || ns === 'deep_aether') {
+    if (path.indexOf('chests/') === 0) return 2
+    return 0
+  }
+  if (ns === 'incendium') {
+    return 3
+  }
+  if (ns === 'betterfortresses') {
+    if (path.indexOf('chests/') === 0) return 3
+    return 0
+  }
+  if (ns === 'betterstrongholds') {
+    if (path.indexOf('chests/') === 0) return 2
+    return 0
+  }
+  if (ns === 'betterdungeons') {
+    if (path.indexOf('small_nether_dungeon/') === 0) return 3
+    if (path.indexOf('chests/') !== -1) return 1
+    return 0
+  }
+  if (ns === 'betterdeserttemples' || ns === 'betterjungletemples' || ns === 'artifacts' || ns === 'biomeswevegone') {
+    if (path.indexOf('chests/') === 0) return 1
+    return 0
+  }
+  if (ns === 'yungsextras') {
+    if (path.indexOf('desert/') === 0 || path.indexOf('chests/') === 0) return 1
+    return 0
+  }
+  if (ns === 'supplementaries') {
+    if (path.indexOf('loot/galleon/') === 0 || path.indexOf('chests/') === 0) return 1
+    return 0
+  }
+  if (ns === 'bosses_of_mass_destruction') {
+    if (path === 'chests/obsidilith') return 4
+    if (path === 'chests/gauntlet') return 3
+    if (path.indexOf('chests/') === 0) return 2
+    return 0
+  }
+  if (ns === 'irons_spellbooks') {
+    if (path.indexOf('chests/citadel/') === 0 || path.indexOf('chests/battleground/') === 0) return 3
+    if (
+      path.indexOf('chests/catacombs/') === 0 ||
+      path.indexOf('chests/evoker_fort') === 0 ||
+      path.indexOf('chests/pyromancer_tower') === 0 ||
+      path.indexOf('chests/mountain_tower') === 0 ||
+      path.indexOf('chests/impaled_icebreaker') === 0
+    ) {
+      return 2
+    }
+    if (path.indexOf('chests/') === 0) return 1
+    return 0
+  }
+  if (ns === 'terralith') {
+    if (path.indexOf('spire/') === 0) return 2
+    if (
+      path.indexOf('village/') === 0 ||
+      path === 'desert_outpost' ||
+      path.indexOf('ruin/') === 0 ||
+      path.indexOf('underground/') === 0 ||
+      path.indexOf('chests/') === 0
+    ) {
+      return 1
+    }
     return 0
   }
   if (ns === 'block_factorys_bosses') {
@@ -444,15 +541,33 @@ function synotaGetStructureLootTier(tableId) {
     return 0
   }
   if (ns === 'nova_structures') {
-    if (path.indexOf('chests/end_') === 0) return 4
     if (
-      path.indexOf('chests/nether_keep/') === 0 ||
-      path.indexOf('chests/piglin_donjon/') === 0 ||
-      path.indexOf('chests/piglin_outstation/') === 0
+      path.indexOf('chests/end_') === 0 ||
+      path.indexOf('pots/end_') === 0 ||
+      path.indexOf('spawners/end_') === 0
+    ) {
+      return 4
+    }
+    if (
+      path.indexOf('chests/nether_') === 0 ||
+      path.indexOf('chests/piglin_') === 0 ||
+      path.indexOf('chests/hamlet/') === 0
     ) {
       return 3
     }
-    if (path.indexOf('chests/dungeon_') === 0) return 1
+    if (
+      path.indexOf('chests/lone_citadel/') === 0 ||
+      path.indexOf('spawners/lone_citadel/') === 0 ||
+      path.indexOf('chests/trident_trial_monument/') === 0 ||
+      path.indexOf('spawners/trident_trial_monument/') === 0 ||
+      path.indexOf('chests/creeping_crypt/') === 0 ||
+      path.indexOf('chests/illager_hideout') === 0 ||
+      path === 'chests/shrine/combat_treasure_4' ||
+      path === 'chests/shrine/combat_treasure_5'
+    ) {
+      return 2
+    }
+    if (path.indexOf('chests/') === 0) return 1
     return 0
   }
   if (ns === 'totw_modded') {
@@ -569,6 +684,9 @@ function synotaSanitizeWave14StructureLoot(context, loot) {
         } else if (id === 'minecraft:emerald_block') {
           toRemove[id] = true
           toAdd.push(Item.of('minecraft:emerald', synotaRandInt(3, 4)))
+        } else if (id === 'minecraft:gold_block') {
+          toRemove[id] = true
+          toAdd.push(Item.of('minecraft:gold_ingot', synotaRandInt(3, 5)))
         } else if (id === 'minecraft:totem_of_undying' || id === 'minecraft:enchanted_golden_apple') {
           toRemove[id] = true
           toAdd.push(Item.of('minecraft:golden_apple', 1))
@@ -813,6 +931,11 @@ LootJS.modifiers(function (event) {
     'simplyswords:slumbering_lichblade',
     'simplyswords:shadowsting',
     'simplyswords:dormant_relic',
+    'simplyswords:decaying_relic',
+    'simplyswords:righteous_relic',
+    'simplyswords:tainted_relic',
+    'simplyswords:magic_estoc',
+    'simplyswords:twilight',
     'simplyswords:whisperwind',
     'simplyswords:emberlash',
     'simplyswords:waxweaver',
@@ -913,12 +1036,30 @@ LootJS.modifiers(function (event) {
     'caverns_and_chasms:necromium_chestplate',
     'caverns_and_chasms:necromium_leggings',
     'caverns_and_chasms:necromium_boots',
-    // Iron's Spellbooks Tier 3-4 inks & endgame books
+    // Iron's Spellbooks & Cataclysm: Spellbooks Tier 3-4 inks, spellbooks & endgame weapons
     'irons_spellbooks:epic_ink',
     'irons_spellbooks:legendary_ink',
     'irons_spellbooks:dragonskin_spell_book',
     'irons_spellbooks:netherite_spell_book',
     'irons_spellbooks:blaze_spell_book',
+    'irons_spellbooks:legendary_spell_book',
+    'irons_spellbooks:ice_spell_book',
+    'irons_spellbooks:cursed_doll_spell_book',
+    'irons_spellbooks:hellrazor',
+    'irons_spellbooks:misery',
+    'irons_spellbooks:magehunter',
+    'irons_spellbooks:obsidian_katana',
+    'irons_spellbooks:spellbreaker',
+    'irons_spellbooks:twilight_gale',
+    'cataclysm_spellbooks:monstrous_flamberge',
+    'cataclysm_spellbooks:hellfire_forge',
+    'cataclysm_spellbooks:spirit_sunderer',
+    'cataclysm_spellbooks:the_berserker',
+    'cataclysm_spellbooks:the_combuster',
+    'cataclysm_spellbooks:murasama_blade',
+    'cataclysm_spellbooks:gauntlet_of_power',
+    'cataclysm_spellbooks:gauntlet_of_gattling',
+    'cataclysm_spellbooks:disc_driver',
     // Relics progression-skipping curios in Day-1 chests
     'relics:elytra_booster',
     'relics:space_dissector',
@@ -973,10 +1114,17 @@ LootJS.modifiers(function (event) {
     })
   })
 
-  // Landmark & Structure Mods (TotW Modded, Structory, Structory Towers, WDA, Seven Seas,
-  // Explorify, Valhelsia Structures): tier-matched anti-skip & mineral-block flood sanitizer!
+  // Full-pack Structure Tier Anti-Skip & Mineral-Block Flood Sanitizer:
+  // Runs on EVERY mapped CHEST table (plus Trial Chamber / Nova Structures pots & spawners)
+  // whenever synotaGetStructureLootTier(tableId) > 0, closing all early T3-4 leaks across all mods!
   event
-    .addTableModifier(/^(totw_modded|structory|structory_towers|dungeons_arise|dungeons_arise_seven_seas|explorify|valhelsia_structures):.*/)
+    .addTypeModifier(LootType.CHEST)
+    .customAction(function (context, loot) {
+      synotaSanitizeWave14StructureLoot(context, loot)
+    })
+
+  event
+    .addTableModifier(/^(minecraft:pots\/trial_chambers\/.*|nova_structures:(pots|spawners)\/.*)/)
     .customAction(function (context, loot) {
       synotaSanitizeWave14StructureLoot(context, loot)
     })
@@ -1503,6 +1651,7 @@ LootJS.modifiers(function (event) {
     // Tier 3 Nether, Eternal Starlight & Born in Chaos Variant Bosses
     { entity: 'minecraft:wither', coin: 'lightmanscurrency:coin_gold', count: 3 },
     { entity: 'eternal_starlight:permafrost', coin: 'lightmanscurrency:coin_gold', count: 3 },
+    { entity: 'eternal_starlight:solar_creeper', coin: 'lightmanscurrency:coin_gold', count: 4 },
     { entity: 'born_in_chaos_v1:lord_pumpkinhead_head', coin: 'lightmanscurrency:coin_gold', count: 3 },
     // Tier 4 Vanilla End Boss
     { entity: 'minecraft:ender_dragon', coin: 'lightmanscurrency:coin_gold', count: 10 },
@@ -1514,6 +1663,25 @@ LootJS.modifiers(function (event) {
       .killedByPlayer()
       .addLoot(synotaEntry(entry.coin, entry.count))
   })
+
+  // Anti-AFK Mob-Grinder Guard: strip Lightman's Currency coins when killed by a FakePlayer
+  // (Mob Grinding Utils Mob Masher, Industrial Foregoing Mob Crusher, Just Dire Things Clicker)
+  // so automated farms stay useful for materials/XP without infinite AFK coin printing!
+  event
+    .addTypeModifier(LootType.ENTITY)
+    .customAction(function (context, loot) {
+      try {
+        var killer = context.getKillerPlayer ? context.getKillerPlayer() : null
+        if (killer && killer.fake) {
+          loot.remove('lightmanscurrency:coin_copper')
+          loot.remove('lightmanscurrency:coin_iron')
+          loot.remove('lightmanscurrency:coin_gold')
+          loot.remove('lightmanscurrency:coin_emerald')
+        }
+      } catch (err) {
+        // Safe no-op if killer context is absent
+      }
+    })
 })
 
 // =========================================================================
@@ -1560,6 +1728,7 @@ var SYNOTA_CURATED_BOSS_EXCLUSIONS = [
   'eternal_starlight:permafrost',
   'eternal_starlight:starlight_golem',
   'eternal_starlight:lunar_monstrosity',
+  'eternal_starlight:solar_creeper',
   'born_in_chaos_v1:lord_pumpkinhead',
   'born_in_chaos_v1:lord_pumpkinhead_head',
   'born_in_chaos_v1:lord_pumpkinhead_withouta_horse',
@@ -1594,25 +1763,36 @@ EntityEvents.death(function (event) {
     var etype = String(entity.type)
     if (SYNOTA_CURATED_BOSS_EXCLUSIONS.indexOf(etype) !== -1) return
 
-    // Grant spawn-tier scaled coin pouch & bonus XP (capped to prevent Enderman/Nether mob-farm inflation)
+    // Grant spawn-tier scaled coin pouch & bonus XP.
+    // Anti-mob-farm rate limit: at most 1 spawn-tier coin pouch per 6 seconds (120 ticks)
+    // per player so sweeping-sword Enderman/Blaze grinders cannot print Gold/Platinum,
+    // while active dungeon & biome exploration stays fully rewarding!
+    var nowTick = entity.level.time
+    var lastCoinTick = player.persistentData.getLong('synota_last_tier_coin_tick')
+    var canDropCoins = !lastCoinTick || (nowTick - lastCoinTick) >= 120 || nowTick < lastCoinTick
+
     if (mobTier === 1) {
-      if (Math.random() < 0.45) {
-        entity.block.popItem(Item.of('lightmanscurrency:coin_copper', synotaRandInt(8, 16)))
+      if (canDropCoins && Math.random() < 0.40) {
+        entity.block.popItem(Item.of('lightmanscurrency:coin_copper', synotaRandInt(6, 12)))
+        player.persistentData.putLong('synota_last_tier_coin_tick', nowTick)
       }
       player.giveExperiencePoints(6)
     } else if (mobTier === 2) {
-      if (Math.random() < 0.50) {
-        entity.block.popItem(Item.of('lightmanscurrency:coin_iron', synotaRandInt(1, 2)))
+      if (canDropCoins && Math.random() < 0.40) {
+        entity.block.popItem(Item.of('lightmanscurrency:coin_copper', synotaRandInt(35, 65)))
+        player.persistentData.putLong('synota_last_tier_coin_tick', nowTick)
       }
       player.giveExperiencePoints(12)
     } else if (mobTier === 3) {
-      if (Math.random() < 0.45) {
-        entity.block.popItem(Item.of('lightmanscurrency:coin_iron', synotaRandInt(2, 5)))
+      if (canDropCoins && Math.random() < 0.35) {
+        entity.block.popItem(Item.of('lightmanscurrency:coin_iron', synotaRandInt(1, 2)))
+        player.persistentData.putLong('synota_last_tier_coin_tick', nowTick)
       }
       player.giveExperiencePoints(22)
     } else if (mobTier >= 4) {
-      if (Math.random() < 0.50) {
-        entity.block.popItem(Item.of('lightmanscurrency:coin_iron', synotaRandInt(4, 8)))
+      if (canDropCoins && Math.random() < 0.40) {
+        entity.block.popItem(Item.of('lightmanscurrency:coin_iron', synotaRandInt(2, 4)))
+        player.persistentData.putLong('synota_last_tier_coin_tick', nowTick)
       }
       player.giveExperiencePoints(32)
     }
