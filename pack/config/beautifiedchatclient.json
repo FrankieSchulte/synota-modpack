@@ -1,0 +1,10 @@
+{
+  "chatMessageFormat": "%timestamp% | %username%: %chatmessage%",
+  "timestampFormat": "HH:mm",
+  "chatTimestampColour": 8,
+  "chatUsernameColour": 10,
+  "chatOtherUsernameColour": 11,
+  "chatMessageColour": 15,
+  "chatOtherSymbolsColour": 7,
+  "overwriteServerChatStyle": false
+}
