@@ -1887,20 +1887,20 @@
 		}
 		{
 			id: "71A5D05A0F94CF9A"
-			title: "Reliquary: Charms \\& Alkahestry"
-			subtitle: "Optional: Craft Alkahestry Tomes, Mob Charms, and utility relics"
+			title: "Reliquary: Charms \\& Utility Relics"
+			subtitle: "Optional: Craft Fortune Coins, Ender Staffs, and survival relics"
 			x: 15.4d
 			y: 5.8d
 			shape: "rsquare"
 			optional: true
-			icon: "reliquary:alkahestry_tome"
+			icon: "reliquary:fortune_coin"
 			dependencies: ["561517EF8574B844"]
 			description: [
-				"Reliquary Reincarnations turns rare mob drops into timeless magical utilities and transmutation relics.",
+				"Reliquary Reincarnations turns rare mob drops into timeless magical utilities and survival relics.",
 				"",
-				"1. Craft everyday Tier 2-3 aids such as the Fortune Coin (item magnet), Lantern of Paranoia (auto-torch placement), Mob Charm Belt, and Harvest Rod.",
+				"1. Craft the Fortune Coin (item magnet), Emperor's Chalice, Hero's Medallion, and Interdiction Torch to streamline dungeon runs and base defense.",
 				"",
-				"2. In Tier 3, unlock high-tier relics including the Tome of Alkahestry (resource transmutation charged by Redstone or Glowstone), Phoenix Down, Angelheart Vials, and the Ender Staff."
+				"2. Unlock Tier 3 survival staples including Phoenix Down, Angelheart Vials, Witherless Rose, and the Ender Staff. Endgame transmutation relics (Tome of Alkahestry, Rending Gale, and Midas Touchstone) unseal in Tier 4."
 			]
 			tasks: [
 				{
@@ -1911,7 +1911,7 @@
 				{
 					id: "3A61B4835042D65C"
 					type: "item"
-					item: "reliquary:alkahestry_tome"
+					item: "reliquary:ender_staff"
 				}
 			]
 			rewards: [

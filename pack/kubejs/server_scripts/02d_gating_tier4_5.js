@@ -152,37 +152,65 @@ global.synotaRestrictArmorSoftLoot('synota/t4_cataclysm_armor', T4_STAGE, T4_DES
   'cataclysm:cursium_boots',
 ])
 
-// Wave 4 Tier 4 Additions: Simply Swords Apex Uniques, Scorched Guns ExoSuits & Endgame Artillery,
-// Cataclysm: Spellbooks Guardian Abyssal/Technomancy Gear, Powah! (Spirited/Nitro) & Apothic Ender/Alexandria.
+// Wave 4+6 Tier 4 Additions: Simply Swords Apex Uniques & Osmium/Prometheum compat,
+// Scorched Guns ExoSuits & Endgame Artillery, Cataclysm: Spellbooks Guardian Abyssal/Technomancy Gear,
+// Powah! (Spirited/Nitro), Apothic Ender/Alexandria, Reliquary Alkahestry & Endgame Tech/Charms.
+var t4SimplySwordsCompat = global.synotaCollectModItemIds('simplyswords', function (path) {
+  if (path.indexOf('/') !== -1) return false
+  return path.indexOf('osmium_') === 0 || path.indexOf('prometheum_') === 0
+})
+global.synotaRestrictItemsSoftLoot('synota/t4_simplyswords_compat', T4_STAGE, T4_DESC, t4SimplySwordsCompat)
+
 global.synotaRestrictItemsSoftLoot('synota/t4_simplyswords_apex', T4_STAGE, T4_DESC, [
+  'simplyswords:arcanethyst',
   'simplyswords:awakened_lichblade',
-  'simplyswords:waking_lichblade',
-  'simplyswords:sunfire',
-  'simplyswords:harbinger',
-  'simplyswords:righteous_relic',
-  'simplyswords:tainted_relic',
-  'simplyswords:the_devourer',
+  'simplyswords:brimstone_claymore',
   'simplyswords:caelestis',
-  'simplyswords:stars_edge',
+  'simplyswords:dawnquiver',
+  'simplyswords:enigma',
+  'simplyswords:harbinger',
+  'simplyswords:hearthflame',
+  'simplyswords:ionbound_stormscale',
+  'simplyswords:livyatan',
   'simplyswords:mjolnir',
+  'simplyswords:ribboncleaver',
+  'simplyswords:riftmane',
+  'simplyswords:soulkeeper',
+  'simplyswords:soulpyre',
+  'simplyswords:soulrender',
+  'simplyswords:soulstalker',
+  'simplyswords:stars_edge',
+  'simplyswords:stormbringer',
+  'simplyswords:storms_edge',
+  'simplyswords:sunfire',
+  'simplyswords:the_devourer',
+  'simplyswords:thunderbrand',
   'simplyswords:watcher_claymore',
   'simplyswords:watching_warglaive',
-  'simplyswords:ionbound_stormscale',
-  'simplyswords:gloampiercer',
-  'simplyswords:soulstalker',
-  'simplyswords:dreadwhisper',
-  'simplyswords:wraithmaw',
-  'simplyswords:enigma',
-  'simplyswords:dreadtide',
-  'simplyswords:magiblade',
-  'simplyswords:magiscythe',
-  'simplyswords:magispear',
 ])
 
 global.synotaRestrictItemsSoftLoot('synota/t4_scguns_endgame', T4_STAGE, T4_DESC, [
   'scguns:exo_suit_core',
   'scguns:advanced_exo_suit_core',
   'scguns:exo_suit_blueprint',
+  'scguns:deep_dark_blueprint',
+  'scguns:end_blueprint',
+  'scguns:jetpack_module',
+  'scguns:gas_mask_module',
+  'scguns:armor_plate',
+  'scguns:heavy_armor_plate',
+  'scguns:armor_pouches',
+  'scguns:heavy_armor_pouches',
+  // Hardened Tier 4 Heavy Artillery, Energy & Explosive Weapons (aligned with 07_balance_hardening.js & synota_core T4)
+  'scguns:rocket_rifle',
+  'scguns:pulsar',
+  'scguns:gauss_rifle',
+  'scguns:dozier_rl',
+  'scguns:cr4k_mining_laser',
+  'scguns:plasgun',
+  'scguns:sculk_resonator',
+  'scguns:super_shotgun',
+  'scguns:whizzbanger',
   // End Blueprint firearms
   'scguns:carapice',
   'scguns:dark_matter',
@@ -213,7 +241,6 @@ global.synotaRestrictArmorSoftLoot('synota/t4_scguns_exosuit', T4_STAGE, T4_DESC
 global.synotaRestrictItemsSoftLoot('synota/t4_cataclysm_spellbooks_gear', T4_STAGE, T4_DESC, [
   'cataclysm_spellbooks:abyss_spell_book',
   'cataclysm_spellbooks:codex_of_malice_spell_book',
-  'cataclysm_spellbooks:desert_spell_book',
   'cataclysm_spellbooks:disc_driver',
   'cataclysm_spellbooks:murasama_blade',
   'cataclysm_spellbooks:void_staff',
@@ -223,14 +250,13 @@ global.synotaRestrictItemsSoftLoot('synota/t4_cataclysm_spellbooks_gear', T4_STA
   'cataclysm_spellbooks:the_nightstalker',
   'cataclysm_spellbooks:gauntlet_of_power',
   'cataclysm_spellbooks:gauntlet_of_gattling',
-  'cataclysm_spellbooks:engineers_power_glove',
-  'cataclysm_spellbooks:soul_brazier',
   'cataclysm_spellbooks:burst_sheath',
   'cataclysm_spellbooks:leviathans_blessing',
-  'cataclysm_spellbooks:necklace_of_the_past',
-  'cataclysm_spellbooks:necklace_of_thoth',
   'cataclysm_spellbooks:abyssal_upgrade_orb',
   'cataclysm_spellbooks:technomancy_upgrade_orb',
+  'cataclysm_spellbooks:excel_upgrade_cooldown',
+  'cataclysm_spellbooks:excel_upgrade_mana',
+  'cataclysm_spellbooks:excel_upgrade_resistence',
 ])
 
 global.synotaRestrictArmorSoftLoot('synota/t4_cataclysm_spellbooks_armor', T4_STAGE, T4_DESC, [
@@ -244,14 +270,6 @@ global.synotaRestrictArmorSoftLoot('synota/t4_cataclysm_spellbooks_armor', T4_ST
   'cataclysm_spellbooks:cursium_mage_elytra',
   'cataclysm_spellbooks:cursium_mage_skirt',
   'cataclysm_spellbooks:cursium_mage_boots',
-  'cataclysm_spellbooks:pharaoh_helmet',
-  'cataclysm_spellbooks:pharaoh_chestplate',
-  'cataclysm_spellbooks:pharaoh_leggings',
-  'cataclysm_spellbooks:pharaoh_greaves',
-  'cataclysm_spellbooks:engineer_hood',
-  'cataclysm_spellbooks:engineer_suit',
-  'cataclysm_spellbooks:engineer_leggings',
-  'cataclysm_spellbooks:engineer_boots',
   'cataclysm_spellbooks:excelsius_power_visors',
   'cataclysm_spellbooks:excelsius_power_chestplate',
   'cataclysm_spellbooks:excelsius_resist_visors',
@@ -274,6 +292,16 @@ global.synotaRestrictItemsSoftLoot('synota/t4_apothic_endgame', T4_STAGE, T4_DES
   'apothic_enchanting:pearl_endshelf',
   'apothic_enchanting:draconic_endshelf',
   'apothic_enchanting:ender_library',
+  'apothic_enchanting:raven_enchanting_table',
+  'ars_additions:void_protection_charm',
+  'fluxnetworks:gargantuan_flux_storage',
+  'compactmachines:enlarging_module',
+  // Reliquary Tier 4 Transmutation & Endgame Relics (aligned with 07_balance_hardening.js & synota_core T4)
+  'reliquary:alkahestry_tome',
+  'reliquary:alkahestry_altar',
+  'reliquary:rending_gale',
+  'reliquary:destruction_catalyst',
+  'reliquary:midas_touchstone',
 ])
 
 // =========================================================================

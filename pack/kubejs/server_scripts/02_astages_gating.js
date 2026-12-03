@@ -294,7 +294,12 @@ synotaRestrictItemsSoftLoot('synota/t1_sgearmetalworks_casts', T1, T1_LABEL, t1S
 var t1SimplySwords = synotaCollectModItemIds('simplyswords', function (path) {
   if (path == 'sword_on_a_stick') return true
   if (path.indexOf('/') !== -1) return false
-  return path.indexOf('iron_') === 0 || path.indexOf('gold_') === 0
+  return (
+    path.indexOf('iron_') === 0 ||
+    path.indexOf('gold_') === 0 ||
+    path.indexOf('bronze_') === 0 ||
+    path.indexOf('copper_') === 0
+  )
 })
 synotaRestrictItemsSoftLoot('synota/t1_simplyswords', T1, T1_LABEL, t1SimplySwords)
 
@@ -319,6 +324,7 @@ var t1FunctionalStorage = synotaCollectModItemIds('functionalstorage', function 
   ) {
     return true
   }
+  if (path.indexOf('crimson_') === 0 || path.indexOf('warped_') === 0) return false
   return path.endsWith('_1') || path.endsWith('_2') || path.endsWith('_4')
 })
 synotaRestrictItemsSoftLoot('synota/t1_functionalstorage', T1, T1_LABEL, t1FunctionalStorage)
@@ -332,18 +338,39 @@ synotaRestrictItemsSoftLoot('synota/t1_wave4_stations_and_guns', T1, T1_LABEL, [
   'torchmaster:megatorch',
   'torchmaster:dreadlamp',
   'torchmaster:feral_flare_lantern',
-  // Apothic Enchanting basic shelves & table
+  'torchmaster:frozen_pearl',
+  // Apothic Enchanting Tier 1 table, basic shelves & seashelf entry (aligned with synota_core)
   'apothic_enchanting:apothic_enchanting_table',
   'apothic_enchanting:basic_bookshelf',
   'apothic_enchanting:stoneshelf',
-  'apothic_enchanting:geode_shelf',
   'apothic_enchanting:melonshelf',
-  'apothic_enchanting:filtering_shelf',
-  'apothic_enchanting:sightshelf',
-  // Scorched Guns Tier 1 workbench, press, macerator & flintlock/copper/scrap guns
+  'apothic_enchanting:seashelf',
+  'apothic_enchanting:infused_seashelf',
+  'apothic_enchanting:scrap_tome',
+  // Ars Additions Tier 1 utility charms & storage (aligned with synota_core)
+  'ars_additions:handy_haversack',
+  'ars_additions:xp_jar',
+  'ars_additions:night_vision_charm',
+  'ars_additions:water_breathing_charm',
+  'ars_additions:powdered_snow_walk_charm',
+  'ars_additions:golden_charm',
+  'ars_additions:codex_entry',
+  // Reliquary Tier 1 entry utilities (aligned with synota_core)
+  'reliquary:apothecary_cauldron',
+  'reliquary:apothecary_mortar',
+  'reliquary:lantern_of_paranoia',
+  'reliquary:sojourner_staff',
+  'reliquary:harvest_rod',
+  'reliquary:mercy_cross',
+  'reliquary:mob_charm',
+  'reliquary:mob_charm_belt',
+  // Scorched Guns Tier 1 workbench, press, macerator, basic turret & flintlock/copper/scrap guns
   'scguns:gun_bench',
   'scguns:macerator',
   'scguns:mechanical_press',
+  'scguns:basic_turret',
+  'scguns:iron_bayonet',
+  'scguns:flare_pistol',
   'scguns:flintlock_pistol',
   'scguns:musket',
   'scguns:blunderbuss',
@@ -353,6 +380,7 @@ synotaRestrictItemsSoftLoot('synota/t1_wave4_stations_and_guns', T1, T1_LABEL, [
   'scguns:fencer_carabine',
   'scguns:fencer_thumper',
   'scguns:repeating_musket',
+  'scguns:teslock_rifle',
   'scguns:saketini',
   'scguns:saketini_ironport',
   'scguns:pax',
@@ -380,13 +408,13 @@ synotaRestrictArmorSoftLoot('synota/t1_scguns_armor', T1, T1_LABEL, [
   'scguns:scrap_chestplate',
   'scguns:scrap_leggings',
   'scguns:scrap_boots',
-  'scguns:anthralite_helmet',
-  'scguns:anthralite_chestplate',
-  'scguns:anthralite_leggings',
-  'scguns:anthralite_boots',
   'scguns:iron_mask',
   'scguns:brass_mask',
+  'scguns:redcoat_hat',
+  'scguns:redcoat_coat',
+  'scguns:redcoat_pants',
   'scguns:redcoat_boots',
+  'scguns:ridgetop',
 ])
 
 // =========================================================================

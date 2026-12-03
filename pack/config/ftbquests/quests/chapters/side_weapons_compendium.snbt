@@ -402,10 +402,56 @@
 			rewards: []
 		}
 		{
-			id: "3D9B504FDBA605B1"
+			id: "02B0DE24AE44E1B7"
+			title: "Hexerei: Warhammer"
+			subtitle: "Tier 1 · Heavy Coven Smasher"
+			x: 4.8d
+			y: 4.0d
+			shape: "rsquare"
+			optional: true
+			icon: "hexerei:warhammer"
+			description: [
+				"Weapon: Warhammer."
+				""
+				"Heavy Tier 1 melee hammer forged for shattering frontline shields."
+			]
+			tasks: [
+				{
+					id: "6870D5E3BE24FD11"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "05EC353FA3A1FBDA"
+			title: "Reliquary: Mercy Cross"
+			subtitle: "Tier 1 · Anti-Undead Relic Blade"
+			x: 6.4d
+			y: 4.0d
+			shape: "rsquare"
+			optional: true
+			icon: "reliquary:mercy_cross"
+			description: [
+				"Weapon: Mercy Cross."
+				""
+				"Deals bonus smiting strikes against undead hordes throughout Frontier caves."
+			]
+			tasks: [
+				{
+					id: "1A4B8267B268E251"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "037F9D87216AC3B8"
 			title: "Scorched Guns: Flintlock \\& Scrap Firearms"
 			subtitle: "Tier 1 · Early Black-Powder Arms"
-			x: 4.8d
+			x: 8.0d
 			y: 4.0d
 			shape: "rsquare"
 			optional: true
@@ -417,7 +463,7 @@
 			]
 			tasks: [
 				{
-					id: "1AAA6773202B5DE2"
+					id: "35F8D9EEEDF4958B"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -748,22 +794,22 @@
 			rewards: []
 		}
 		{
-			id: "17291A52CA15E398"
-			title: "Simply Swords: Diamond \\& Runic Blades"
-			subtitle: "Tier 2 · Runic Forge Weaponry"
+			id: "1C57BA499DE5E1C0"
+			title: "Reliquary: Hunter's Handgun"
+			subtitle: "Tier 2 · Alchemical Sidearm"
 			x: 8.0d
 			y: 8.0d
 			shape: "rsquare"
 			optional: true
-			icon: "simplyswords:runic_katana"
+			icon: "reliquary:handgun"
 			description: [
-				"Weapons: All 15 Diamond \\& Runic archetypes plus the Runic Forge for awakening and gem socketing."
+				"Weapon: Hunter's Handgun with Elemental \\& Seeker Magazines."
 				""
-				"Upgrade favorite weapon archetypes into Runic power with Runic Tablets."
+				"Customizable relic sidearm firing specialized alchemical ammunition."
 			]
 			tasks: [
 				{
-					id: "1DE4FDB0F59F205F"
+					id: "390824AEE585490E"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -771,22 +817,45 @@
 			rewards: []
 		}
 		{
-			id: "1B364317ED3DFEE4"
-			title: "Scorched Guns: Iron \\& Treated Brass Rifles"
-			subtitle: "Tier 2 · Mid-Tier Ballistics"
+			id: "14E5EA3F1FBFE1B1"
+			title: "Simply Swords: Diamond \\& Steel Blades"
+			subtitle: "Tier 2 · High-Tier Archetypes"
 			x: 9.6d
 			y: 8.0d
 			shape: "rsquare"
 			optional: true
-			icon: "scguns:cogloader"
+			icon: "simplyswords:diamond_claymore"
 			description: [
-				"Weapons: Greaser SMG, Combat Shotgun, Cogloader, Spitfire, Thunderhead, CR4K Mining Laser, and Ocean Blueprint arms."
+				"Weapons: All 15 Diamond \\& Steel Simply Swords weapon archetypes."
 				""
-				"Fast-firing repeaters, brass rifles, and early automated Basic Turrets."
+				"Refined mid-tier weapon classes preparing you for Runic Forging in Tier 3."
 			]
 			tasks: [
 				{
-					id: "10305620EFD5B2A8"
+					id: "05E73E85A0A21388"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "75042BD98F569851"
+			title: "Scorched Guns: Iron \\& Anthralite Rifles"
+			subtitle: "Tier 2 · Mid-Tier Ballistics"
+			x: 11.2d
+			y: 8.0d
+			shape: "rsquare"
+			optional: true
+			icon: "scguns:combat_shotgun"
+			description: [
+				"Weapons: Greaser SMG, Combat Shotgun, Anthralite Arms, Cog Mace, Laser Musket, and Plasmabuss."
+				""
+				"Fast-firing repeaters, brass rifles, and reliable Tier 2 ballistic upgrades."
+			]
+			tasks: [
+				{
+					id: "6FE6948961836B66"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1186,22 +1255,22 @@
 			rewards: []
 		}
 		{
-			id: "620C61EC0CFC0FCE"
-			title: "Simply Swords: Netherite \\& Rare Uniques"
-			subtitle: "Tier 3 · Awakening Relic Blades"
+			id: "04709633CB2A1867"
+			title: "Occultism: Iesnium Butcher Knife"
+			subtitle: "Tier 3 · Spirit-Forged Cleaver"
 			x: 0.0d
 			y: 13.6d
 			shape: "rsquare"
 			optional: true
-			icon: "simplyswords:brimstone_claymore"
+			icon: "occultism:iesnium_butcher_knife"
 			description: [
-				"Weapons: All 15 Netherite archetypes plus rare uniques (Brimstone Claymore, Emberblade, Livyatan, Frostfall, Soulkeeper, Stormbringer)."
+				"Weapons: Butcher Knife, Iesnium Butcher Knife, and True Sight Staff."
 				""
-				"Awaken looted uniques up to level 8 in the Runic Forge and socket Runefused or Netherfused Gems."
+				"Harvests tallow and otherworldly materials cleanly with Iesnium durability."
 			]
 			tasks: [
 				{
-					id: "3CD26A4679B58178"
+					id: "47666424262E36FE"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1209,22 +1278,22 @@
 			rewards: []
 		}
 		{
-			id: "74A83D15D569139E"
-			title: "Scorched Guns: Diamond Steel \\& Piglin Arms"
-			subtitle: "Tier 3 · Heavy Tier 3 Firearms"
+			id: "0E004E9F1C54B3C3"
+			title: "Bosses of Mass Destruction: Earthdive Spear"
+			subtitle: "Tier 3 · Tunneling Boss Relic"
 			x: 1.6d
 			y: 13.6d
 			shape: "rsquare"
 			optional: true
-			icon: "scguns:plasgun"
+			icon: "bosses_of_mass_destruction:earthdive_spear"
 			description: [
-				"Weapons: Plasgun, Cyclone, Gauss Rifle, Dozier RL, Vulcanic Repeater, Sculk Resonator, and Auto/Sniper Turrets."
+				"Weapon: Earthdive Spear."
 				""
-				"High-caliber Diamond Steel, Nether Piglin, and Deep Dark Blueprint weaponry."
+				"Forged from Nether Gauntlet drops; lets you lunge straight through solid terrain."
 			]
 			tasks: [
 				{
-					id: "6C371452408BA4F1"
+					id: "04462EFD94CBA3DE"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1232,22 +1301,68 @@
 			rewards: []
 		}
 		{
-			id: "4AAD089D2CF79644"
+			id: "058F2FB83931742F"
+			title: "Simply Swords: Netherite, Runic \\& Uniques"
+			subtitle: "Tier 3 · Awakening Relic Blades"
+			x: 3.2d
+			y: 13.6d
+			shape: "rsquare"
+			optional: true
+			icon: "simplyswords:emberblade"
+			description: [
+				"Weapons: All 15 Netherite \\& Runic archetypes, the Runic Forge, plus Tier 3 uniques (Emberblade, Frostfall, Molten Edge, Shadowsting, Tempest, Wraithfang)."
+				""
+				"Awaken looted uniques in the Runic Forge and socket Runefused or Netherfused Gems."
+			]
+			tasks: [
+				{
+					id: "31FC3C003B3BF497"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "502C70742E0E12F1"
+			title: "Scorched Guns: Treated Brass, Diamond Steel \\& Piglin"
+			subtitle: "Tier 3 · Heavy Tier 3 Firearms"
+			x: 4.8d
+			y: 13.6d
+			shape: "rsquare"
+			optional: true
+			icon: "scguns:cyclone"
+			description: [
+				"Weapons: Cogloader, Spitfire, Thunderhead, Cyclone, Vulcanic Repeater, Echoes 2, and Auto/Sniper Turrets."
+				""
+				"High-caliber Treated Brass, Diamond Steel, and Nether Piglin Blueprint weaponry."
+			]
+			tasks: [
+				{
+					id: "2229EA50D136F9E2"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "333332119A0AEF58"
 			title: "Cataclysm Spellbooks: Nether Spellblades"
 			subtitle: "Tier 3 · Boss-Forged Caster Arms"
-			x: 3.2d
+			x: 6.4d
 			y: 13.6d
 			shape: "rsquare"
 			optional: true
 			icon: "cataclysm_spellbooks:monstrous_flamberge"
 			description: [
-				"Weapons: Ignis Spellbook, Monstrous Flamberge, The Combuster, Bloom Stone Staff, Coral Staff, and Amber Staff."
+				"Weapons: Ignis \\& Desert Spellbooks, Monstrous Flamberge, The Combuster, Bloom Stone Staff, Coral Staff, and Amber Staff."
 				""
 				"Combine Cataclysm Nether boss drops with Iron's Spells arcane strikes."
 			]
 			tasks: [
 				{
-					id: "37DA1C1D883FFF76"
+					id: "639F79F21FDA28BF"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1587,7 +1702,7 @@
 			optional: true
 			icon: "simplyswords:awakened_lichblade"
 			description: [
-				"Weapons: Awakened Lichblade, Mjolnir, Caelestis, Star's Edge, Sunfire, Harbinger, The Devourer, The Watcher, and Magiblade."
+				"Weapons: Awakened Lichblade, Brimstone Claymore, Livyatan, Mjolnir, Caelestis, Star's Edge, Sunfire, Harbinger, The Devourer, and Stormbringer."
 				""
 				"Fully awakened endgame relics boasting unique Epic Fight innate movesets and active abilities."
 			]
@@ -1602,7 +1717,7 @@
 		}
 		{
 			id: "6CF36B0798A9ED4C"
-			title: "Scorched Guns: End \\& Scorched Artillery"
+			title: "Scorched Guns: End, Heavy \\& Scorched Artillery"
 			subtitle: "Tier 4 · Pinnacle Firearms"
 			x: 9.6d
 			y: 17.6d
@@ -1610,9 +1725,9 @@
 			optional: true
 			icon: "scguns:astella"
 			description: [
-				"Weapons: Raygun, Dark Matter, Lone Wonder, Astella, Terra Incognita, Prima Materia, and Atom Sterilizer."
+				"Weapons: Gauss Rifle, Plasgun, Dozier RL, CR4K Mining Laser, Rocket Rifle, Pulsar, Raygun, Dark Matter, Astella, and Prima Materia."
 				""
-				"Top-tier End Blueprint and Scorched Blueprint artillery crafted for Void Guardians."
+				"Top-tier heavy artillery, End Blueprint, and Scorched Blueprint firearms crafted for Void Guardians."
 			]
 			tasks: [
 				{
