@@ -7,36 +7,36 @@
 //         Enigmatic Legacy+ T4, Eternal Starlight Aethersent/Unrealium T4, Cataclysm T4 Guardians,
 //         Forbidden & Arcanus Tyr, Industrial Foregoing Supreme/Infinity, and Orbital Railgun: Renewed.
 
-var T4_STAGE = global.SYNOTA_STAGES.TEAM_TIERS.T4
+var T4_STAGE = global.synota.SYNOTA_STAGES.TEAM_TIERS.T4
 var T4_DESC = 'Tier 4: Void & Mastery (Conquer a Tier 3 Nether Lord + T3 Branch Proof)'
 
-var T5_STAGE = global.SYNOTA_STAGES.TEAM_TIERS.T5
+var T5_STAGE = global.synota.SYNOTA_STAGES.TEAM_TIERS.T5
 var T5_DESC = 'Tier 5: Magitech Convergence (Conquer 2+ Tier 4 Guardians + T4 Branch Proof)'
 
 // =========================================================================
 // 1. TIER 4 DISGUISED ORES (Mekanism, Oritech End, Silent Gear End, MI Endgame, Enigmatic Legacy+)
 // =========================================================================
-global.synotaRestrictOre('synota/ore_mekanism_osmium', T4_STAGE, 'mekanism:osmium_ore', 'minecraft:stone')
-global.synotaRestrictOre('synota/ore_mekanism_deepslate_osmium', T4_STAGE, 'mekanism:deepslate_osmium_ore', 'minecraft:deepslate')
-global.synotaRestrictOre('synota/ore_mekanism_uranium', T4_STAGE, 'mekanism:uranium_ore', 'minecraft:stone')
-global.synotaRestrictOre('synota/ore_mekanism_deepslate_uranium', T4_STAGE, 'mekanism:deepslate_uranium_ore', 'minecraft:deepslate')
-global.synotaRestrictOre('synota/ore_mekanism_fluorite', T4_STAGE, 'mekanism:fluorite_ore', 'minecraft:stone')
-global.synotaRestrictOre('synota/ore_mekanism_deepslate_fluorite', T4_STAGE, 'mekanism:deepslate_fluorite_ore', 'minecraft:deepslate')
+global.synota.synotaRestrictOre('synota/ore_mekanism_osmium', T4_STAGE, 'mekanism:osmium_ore', 'minecraft:stone')
+global.synota.synotaRestrictOre('synota/ore_mekanism_deepslate_osmium', T4_STAGE, 'mekanism:deepslate_osmium_ore', 'minecraft:deepslate')
+global.synota.synotaRestrictOre('synota/ore_mekanism_uranium', T4_STAGE, 'mekanism:uranium_ore', 'minecraft:stone')
+global.synota.synotaRestrictOre('synota/ore_mekanism_deepslate_uranium', T4_STAGE, 'mekanism:deepslate_uranium_ore', 'minecraft:deepslate')
+global.synota.synotaRestrictOre('synota/ore_mekanism_fluorite', T4_STAGE, 'mekanism:fluorite_ore', 'minecraft:stone')
+global.synota.synotaRestrictOre('synota/ore_mekanism_deepslate_fluorite', T4_STAGE, 'mekanism:deepslate_fluorite_ore', 'minecraft:deepslate')
 
-global.synotaRestrictOre('synota/ore_oritech_deepslate_uranium', T4_STAGE, 'oritech:deepslate_uranium_ore', 'minecraft:deepslate')
-global.synotaRestrictOre('synota/ore_oritech_endstone_platinum', T4_STAGE, 'oritech:endstone_platinum_ore', 'minecraft:end_stone')
-global.synotaRestrictOre('synota/ore_silentgear_azure_silver', T4_STAGE, 'silentgear:azure_silver_ore', 'minecraft:end_stone')
-global.synotaRestrictOre('synota/ore_mi_uranium', T4_STAGE, 'modern_industrialization:uranium_ore', 'minecraft:stone')
-global.synotaRestrictOre('synota/ore_mi_deepslate_uranium', T4_STAGE, 'modern_industrialization:deepslate_uranium_ore', 'minecraft:deepslate')
-global.synotaRestrictOre('synota/ore_mi_platinum', T4_STAGE, 'modern_industrialization:platinum_ore', 'minecraft:deepslate')
-global.synotaRestrictOre('synota/ore_mi_titanium', T4_STAGE, 'modern_industrialization:titanium_ore', 'minecraft:deepslate')
-global.synotaRestrictOre('synota/ore_mi_iridium', T4_STAGE, 'modern_industrialization:iridium_ore', 'minecraft:deepslate')
-global.synotaRestrictOre('synota/ore_enigmatic_etherium', T4_STAGE, 'enigmaticlegacyplus:etherium_ore', 'minecraft:end_stone')
+global.synota.synotaRestrictOre('synota/ore_oritech_deepslate_uranium', T4_STAGE, 'oritech:deepslate_uranium_ore', 'minecraft:deepslate')
+global.synota.synotaRestrictOre('synota/ore_oritech_endstone_platinum', T4_STAGE, 'oritech:endstone_platinum_ore', 'minecraft:end_stone')
+global.synota.synotaRestrictOre('synota/ore_silentgear_azure_silver', T4_STAGE, 'silentgear:azure_silver_ore', 'minecraft:end_stone')
+global.synota.synotaRestrictOre('synota/ore_mi_uranium', T4_STAGE, 'modern_industrialization:uranium_ore', 'minecraft:stone')
+global.synota.synotaRestrictOre('synota/ore_mi_deepslate_uranium', T4_STAGE, 'modern_industrialization:deepslate_uranium_ore', 'minecraft:deepslate')
+global.synota.synotaRestrictOre('synota/ore_mi_platinum', T4_STAGE, 'modern_industrialization:platinum_ore', 'minecraft:deepslate')
+global.synota.synotaRestrictOre('synota/ore_mi_titanium', T4_STAGE, 'modern_industrialization:titanium_ore', 'minecraft:deepslate')
+global.synota.synotaRestrictOre('synota/ore_mi_iridium', T4_STAGE, 'modern_industrialization:iridium_ore', 'minecraft:deepslate')
+global.synota.synotaRestrictOre('synota/ore_enigmatic_etherium', T4_STAGE, 'enigmaticlegacyplus:etherium_ore', 'minecraft:end_stone')
 
 // =========================================================================
 // 2. TIER 4 ENDGAME STATIONS, AUTOCRAFTING, RELICS & SUPER-WEAPONS (Soft-Loot)
 // =========================================================================
-global.synotaRestrictItemsSoftLoot('synota/t4_endgame_stations_and_relics', T4_STAGE, T4_DESC, [
+global.synota.synotaRestrictItemsSoftLoot('synota/t4_endgame_stations_and_relics', T4_STAGE, T4_DESC, [
   // Refined Storage 2 Autocrafting & Interdimensional Links
   'refinedstorage:autocrafter',
   'refinedstorage:autocrafter_manager',
@@ -105,7 +105,7 @@ global.synotaRestrictItemsSoftLoot('synota/t4_endgame_stations_and_relics', T4_S
 ])
 
 // Tier 4 Endgame Armors (F&A Tyr, Oritech Exo/Jetpack, JDT Eclipse Alloy, Nature's Aura Depth)
-global.synotaRestrictArmorSoftLoot('synota/t4_endgame_armor', T4_STAGE, T4_DESC, [
+global.synota.synotaRestrictArmorSoftLoot('synota/t4_endgame_armor', T4_STAGE, T4_DESC, [
   'forbidden_arcanus:tyr_helmet',
   'forbidden_arcanus:tyr_chestplate',
   'forbidden_arcanus:tyr_leggings',
@@ -129,7 +129,7 @@ global.synotaRestrictArmorSoftLoot('synota/t4_endgame_armor', T4_STAGE, T4_DESC,
 ])
 
 // Cataclysm Tier 4 Guardians Signature Weapons & Cursium Armor
-global.synotaRestrictItemsSoftLoot('synota/t4_cataclysm_weapons', T4_STAGE, T4_DESC, [
+global.synota.synotaRestrictItemsSoftLoot('synota/t4_cataclysm_weapons', T4_STAGE, T4_DESC, [
   'cataclysm:the_annihilator',
   'cataclysm:the_immolator',
   'cataclysm:void_forge',
@@ -145,7 +145,7 @@ global.synotaRestrictItemsSoftLoot('synota/t4_cataclysm_weapons', T4_STAGE, T4_D
   'cataclysm:astrape',
 ])
 
-global.synotaRestrictArmorSoftLoot('synota/t4_cataclysm_armor', T4_STAGE, T4_DESC, [
+global.synota.synotaRestrictArmorSoftLoot('synota/t4_cataclysm_armor', T4_STAGE, T4_DESC, [
   'cataclysm:cursium_helmet',
   'cataclysm:cursium_chestplate',
   'cataclysm:cursium_leggings',
@@ -155,13 +155,13 @@ global.synotaRestrictArmorSoftLoot('synota/t4_cataclysm_armor', T4_STAGE, T4_DES
 // Wave 4+6 Tier 4 Additions: Simply Swords Apex Uniques & Osmium/Prometheum compat,
 // Scorched Guns ExoSuits & Endgame Artillery, Cataclysm: Spellbooks Guardian Abyssal/Technomancy Gear,
 // Powah! (Spirited/Nitro), Apothic Ender/Alexandria, Reliquary Alkahestry & Endgame Tech/Charms.
-var t4SimplySwordsCompat = global.synotaCollectModItemIds('simplyswords', function (path) {
+var t4SimplySwordsCompat = global.synota.synotaCollectModItemIds('simplyswords', function (path) {
   if (path.indexOf('/') !== -1) return false
   return path.indexOf('osmium_') === 0 || path.indexOf('prometheum_') === 0
 })
-global.synotaRestrictItemsSoftLoot('synota/t4_simplyswords_compat', T4_STAGE, T4_DESC, t4SimplySwordsCompat)
+global.synota.synotaRestrictItemsSoftLoot('synota/t4_simplyswords_compat', T4_STAGE, T4_DESC, t4SimplySwordsCompat)
 
-global.synotaRestrictItemsSoftLoot('synota/t4_simplyswords_apex', T4_STAGE, T4_DESC, [
+global.synota.synotaRestrictItemsSoftLoot('synota/t4_simplyswords_apex', T4_STAGE, T4_DESC, [
   'simplyswords:arcanethyst',
   'simplyswords:awakened_lichblade',
   'simplyswords:brimstone_claymore',
@@ -189,7 +189,7 @@ global.synotaRestrictItemsSoftLoot('synota/t4_simplyswords_apex', T4_STAGE, T4_D
   'simplyswords:watching_warglaive',
 ])
 
-global.synotaRestrictItemsSoftLoot('synota/t4_scguns_endgame', T4_STAGE, T4_DESC, [
+global.synota.synotaRestrictItemsSoftLoot('synota/t4_scguns_endgame', T4_STAGE, T4_DESC, [
   'scguns:exo_suit_core',
   'scguns:advanced_exo_suit_core',
   'scguns:exo_suit_blueprint',
@@ -231,14 +231,14 @@ global.synotaRestrictItemsSoftLoot('synota/t4_scguns_endgame', T4_STAGE, T4_DESC
   'scguns:terra_incognita',
 ])
 
-global.synotaRestrictArmorSoftLoot('synota/t4_scguns_exosuit', T4_STAGE, T4_DESC, [
+global.synota.synotaRestrictArmorSoftLoot('synota/t4_scguns_exosuit', T4_STAGE, T4_DESC, [
   'scguns:exo_suit_helmet',
   'scguns:exo_suit_chestplate',
   'scguns:exo_suit_leggings',
   'scguns:exo_suit_boots',
 ])
 
-global.synotaRestrictItemsSoftLoot('synota/t4_cataclysm_spellbooks_gear', T4_STAGE, T4_DESC, [
+global.synota.synotaRestrictItemsSoftLoot('synota/t4_cataclysm_spellbooks_gear', T4_STAGE, T4_DESC, [
   'cataclysm_spellbooks:abyss_spell_book',
   'cataclysm_spellbooks:codex_of_malice_spell_book',
   'cataclysm_spellbooks:disc_driver',
@@ -259,7 +259,7 @@ global.synotaRestrictItemsSoftLoot('synota/t4_cataclysm_spellbooks_gear', T4_STA
   'cataclysm_spellbooks:excel_upgrade_resistence',
 ])
 
-global.synotaRestrictArmorSoftLoot('synota/t4_cataclysm_spellbooks_armor', T4_STAGE, T4_DESC, [
+global.synota.synotaRestrictArmorSoftLoot('synota/t4_cataclysm_spellbooks_armor', T4_STAGE, T4_DESC, [
   'cataclysm_spellbooks:abyssal_warlock_helmet',
   'cataclysm_spellbooks:abyssal_warlock_mask',
   'cataclysm_spellbooks:abyssal_warlock_chestplate',
@@ -280,13 +280,13 @@ global.synotaRestrictArmorSoftLoot('synota/t4_cataclysm_spellbooks_armor', T4_ST
   'cataclysm_spellbooks:excelsius_greaves',
 ])
 
-var t4PowahItems = global.synotaCollectModItemIds('powah', function (path) {
+var t4PowahItems = global.synota.synotaCollectModItemIds('powah', function (path) {
   if (path == 'crystal_spirited' || path == 'crystal_nitro' || path == 'binding_card_dim') return true
   return path.endsWith('_spirited') || path.endsWith('_nitro')
 })
-global.synotaRestrictItemsSoftLoot('synota/t4_powah_endgame', T4_STAGE, T4_DESC, t4PowahItems)
+global.synota.synotaRestrictItemsSoftLoot('synota/t4_powah_endgame', T4_STAGE, T4_DESC, t4PowahItems)
 
-global.synotaRestrictItemsSoftLoot('synota/t4_apothic_endgame', T4_STAGE, T4_DESC, [
+global.synota.synotaRestrictItemsSoftLoot('synota/t4_apothic_endgame', T4_STAGE, T4_DESC, [
   'apothic_enchanting:endshelf',
   'apothic_enchanting:infused_endshelf',
   'apothic_enchanting:pearl_endshelf',
@@ -307,7 +307,7 @@ global.synotaRestrictItemsSoftLoot('synota/t4_apothic_endgame', T4_STAGE, T4_DES
 // =========================================================================
 // 3. MEKANISM 10.7 CORE MACHINES, GENERATORS, MEKASUIT & TOOLS (TIER 4)
 // =========================================================================
-var t4MekanismMachines = global.synotaCollectModItemIds('mekanism', function (path) {
+var t4MekanismMachines = global.synota.synotaCollectModItemIds('mekanism', function (path) {
   if (
     path.indexOf('mekasuit_') === 0 ||
     path == 'jetpack' ||
@@ -315,7 +315,7 @@ var t4MekanismMachines = global.synotaCollectModItemIds('mekanism', function (pa
     path == 'free_runners' ||
     path == 'free_runners_armored' ||
     path == 'hdpe_elytra' ||
-    global.synotaIsArmorPath(path)
+    global.synota.synotaIsArmorPath(path)
   ) {
     return false
   }
@@ -334,9 +334,9 @@ var t4MekanismMachines = global.synotaCollectModItemIds('mekanism', function (pa
   }
   return false
 })
-global.synotaRestrictItemsSoftLoot('synota/t4_mekanism_machines', T4_STAGE, T4_DESC, t4MekanismMachines)
+global.synota.synotaRestrictItemsSoftLoot('synota/t4_mekanism_machines', T4_STAGE, T4_DESC, t4MekanismMachines)
 
-var t4MekanismArmor = global.synotaCollectModItemIds('mekanism', function (path) {
+var t4MekanismArmor = global.synota.synotaCollectModItemIds('mekanism', function (path) {
   return (
     path.indexOf('mekasuit_') === 0 ||
     path == 'jetpack' ||
@@ -346,9 +346,9 @@ var t4MekanismArmor = global.synotaCollectModItemIds('mekanism', function (path)
     path == 'hdpe_elytra'
   )
 })
-global.synotaRestrictArmorSoftLoot('synota/t4_mekanism_armor', T4_STAGE, T4_DESC, t4MekanismArmor)
+global.synota.synotaRestrictArmorSoftLoot('synota/t4_mekanism_armor', T4_STAGE, T4_DESC, t4MekanismArmor)
 
-var t4MekGenItems = global.synotaCollectModItemIds('mekanismgenerators', function (path) {
+var t4MekGenItems = global.synota.synotaCollectModItemIds('mekanismgenerators', function (path) {
   var genKeywords = [
     'generator', 'reactor', 'turbine', 'fission_', 'fusion_',
     'control_rod_assembly', 'rotational_complex', 'electromagnetic_coil',
@@ -359,36 +359,36 @@ var t4MekGenItems = global.synotaCollectModItemIds('mekanismgenerators', functio
   }
   return false
 })
-global.synotaRestrictItemsSoftLoot('synota/t4_mekanism_generators', T4_STAGE, T4_DESC, t4MekGenItems)
+global.synota.synotaRestrictItemsSoftLoot('synota/t4_mekanism_generators', T4_STAGE, T4_DESC, t4MekGenItems)
 
 var t4MekToolsPrefixes = ['osmium_', 'refined_obsidian_', 'refined_glowstone_']
-var t4MekToolsItems = global.synotaCollectModItemIds('mekanismtools', function (path) {
+var t4MekToolsItems = global.synota.synotaCollectModItemIds('mekanismtools', function (path) {
   for (var i = 0; i < t4MekToolsPrefixes.length; i++) {
-    if (path.indexOf(t4MekToolsPrefixes[i]) === 0) return !global.synotaIsArmorPath(path)
+    if (path.indexOf(t4MekToolsPrefixes[i]) === 0) return !global.synota.synotaIsArmorPath(path)
   }
   return false
 })
-global.synotaRestrictItemsSoftLoot('synota/t4_mekanism_tools', T4_STAGE, T4_DESC, t4MekToolsItems)
+global.synota.synotaRestrictItemsSoftLoot('synota/t4_mekanism_tools', T4_STAGE, T4_DESC, t4MekToolsItems)
 
-var t4MekToolsArmor = global.synotaCollectModItemIds('mekanismtools', function (path) {
+var t4MekToolsArmor = global.synota.synotaCollectModItemIds('mekanismtools', function (path) {
   for (var i = 0; i < t4MekToolsPrefixes.length; i++) {
-    if (path.indexOf(t4MekToolsPrefixes[i]) === 0) return global.synotaIsArmorPath(path)
+    if (path.indexOf(t4MekToolsPrefixes[i]) === 0) return global.synota.synotaIsArmorPath(path)
   }
   return false
 })
-global.synotaRestrictArmorSoftLoot('synota/t4_mekanism_tools_armor', T4_STAGE, T4_DESC, t4MekToolsArmor)
+global.synota.synotaRestrictArmorSoftLoot('synota/t4_mekanism_tools_armor', T4_STAGE, T4_DESC, t4MekToolsArmor)
 
 // =========================================================================
 // 4. TIER 5: MAGITECH CONVERGENCE APEX LOCKS (tier_5_convergence)
 // =========================================================================
-global.synotaRestrictItemsSoftLoot('synota/t5_quantum_apex_gear', T5_STAGE, T5_DESC, [
+global.synota.synotaRestrictItemsSoftLoot('synota/t5_quantum_apex_gear', T5_STAGE, T5_DESC, [
   'modern_industrialization:quantum_machine_hull',
   'modern_industrialization:quantum_machine_casing',
   'modern_industrialization:quantum_sword',
   'modern_industrialization:quantum_upgrade',
 ])
 
-global.synotaRestrictArmorSoftLoot('synota/t5_quantum_apex_armor', T5_STAGE, T5_DESC, [
+global.synota.synotaRestrictArmorSoftLoot('synota/t5_quantum_apex_armor', T5_STAGE, T5_DESC, [
   'modern_industrialization:quantum_helmet',
   'modern_industrialization:quantum_chestplate',
   'modern_industrialization:quantum_leggings',

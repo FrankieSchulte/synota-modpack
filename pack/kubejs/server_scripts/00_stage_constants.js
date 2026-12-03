@@ -2,7 +2,7 @@
 // Canonical stage IDs matching docs/stages_and_tiers.md
 // NeoForge 1.21.1 / KubeJS 2101.7
 
-global.SYNOTA_STAGES = {
+global.synota.SYNOTA_STAGES = {
   TEAM_TIERS: {
     T0: 'tier_0_homestead',
     T1: 'tier_1_frontier',
@@ -41,7 +41,7 @@ global.SYNOTA_STAGES = {
   },
 }
 
-global.SYNOTA_STAGE_LABELS = {
+global.synota.SYNOTA_STAGE_LABELS = {
   tier_0_homestead: 'Tier 0: Primitive Homestead',
   tier_1_frontier: 'Tier 1: The Frontier & Forges',
   tier_2_sky_and_steel: 'Tier 2: Sky & Steel',
@@ -68,7 +68,7 @@ global.SYNOTA_STAGE_LABELS = {
   curios_slot_t4: '+1 Curios Accessory Slot (Tier IV)',
 }
 
-global.SYNOTA_PARTY_STAGES = [
+global.synota.SYNOTA_PARTY_STAGES = [
   'tier_0_homestead',
   'tier_1_frontier',
   'tier_2_sky_and_steel',

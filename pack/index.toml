@@ -7230,11 +7230,11 @@ hash = "f54c89d68bf6f9b1bff80a11d0f008c8092b2b56adfcef744938f3abadc7a07f"
 
 [[files]]
 file = "kubejs/data/synota/worldgen/placed_feature/geophilic_compat/cherry_grove/fallen_logs.json"
-hash = "64fb5cdbd296ca8ad63f3648709c9e7756ba26e8a3cf289e3df152e5fe918343"
+hash = "fab9a462322a6020f1ae0d42f3f27f377b652c12a175404be6bce08183e094f5"
 
 [[files]]
 file = "kubejs/data/synota/worldgen/placed_feature/geophilic_compat/cherry_grove/rocks.json"
-hash = "b4c8a68c0bd1fbfcf0efa7e46b78ea080d1a125dc4cbd3f0bee14201b19e3537"
+hash = "f708e70820da5c9c8928a9ba19443efe4455e33f0cbf13913b37cec8e27db9e0"
 
 [[files]]
 file = "kubejs/data/synota/worldgen/placed_feature/geophilic_compat/common/moss.json"
@@ -7274,7 +7274,7 @@ hash = "76a1f75539df5784ccd78c825480a922bfdeb1f1e070b0d67df2930d0b9e0d2a"
 
 [[files]]
 file = "kubejs/data/synota/worldgen/placed_feature/geophilic_compat/savanna/logs.json"
-hash = "7aef3967d624d79023404f41d5f4b8e650f9c1a14700356dd672842fec7ad605"
+hash = "88d56ff62105a010298a9dbf73167e99c34a607e0df6c41d8e734281c3af0e68"
 
 [[files]]
 file = "kubejs/data/synota/worldgen/placed_feature/geophilic_compat/swamp/logs.json"
@@ -7470,31 +7470,31 @@ hash = "b14af273a845a63866233d0e530ace551be59a970bb114d1bae1c30705129546"
 
 [[files]]
 file = "kubejs/server_scripts/00_stage_constants.js"
-hash = "048cd1d384d882a31b22f2fed2671add777f37f308c7a00857eb1dac9481422c"
+hash = "fc43897c8ca5bc0726e58e36af249885b0d7dc0a754bc0ffb0b986efbb499358"
 
 [[files]]
 file = "kubejs/server_scripts/01_welcome_and_stages.js"
-hash = "d9790d6fad1d3b309663402cfa70c293517aeea282726b17eaff80fb51fa1cd0"
+hash = "c84b42f7ecbcf85c56f9735c07948339d41a478b81458f7f417f7afb1679d873"
 
 [[files]]
 file = "kubejs/server_scripts/02_astages_gating.js"
-hash = "5759663771127a1eb01bbeec26742dac91eb067442d34bd663b628a62593dec4"
+hash = "f053d660cfddcbc2bec2c534c1702b23c4467c0339daf92c828d0c2eb78708f4"
 
 [[files]]
 file = "kubejs/server_scripts/02b_gating_tier2.js"
-hash = "cb4e2a229ce77597089d77b5388b902b7285d07d730020430599ba5dc252f8b6"
+hash = "9c1332716d109e7535f2a218ca1d4c82a5a18a60611da976e88b5de2b838b1f0"
 
 [[files]]
 file = "kubejs/server_scripts/02c_gating_tier3.js"
-hash = "c158edf0aab1da0ab6cb323cb4d1ef6734a9bb61eb7ac7f84307a1bd029ef6bc"
+hash = "f5cb892523b2cb0259f9383ce730ae74f9cb6b8d5f2d90a5df346debd93a134b"
 
 [[files]]
 file = "kubejs/server_scripts/02d_gating_tier4_5.js"
-hash = "c448e5f3e3492bb9577dd2edd2161d4b8b1f0bfd998e785f076c14fe3c1c12a0"
+hash = "12688204c47ad49dbba671c136acc56f37bf9a0823bb65c08750ed3c1ff2839a"
 
 [[files]]
 file = "kubejs/server_scripts/02e_gear_tier_gating.js"
-hash = "4364d08ec1ef6472fc5a710f4cd157414c62dd96c851f39a45d1ba4ecabaabc8"
+hash = "745d22bf24505faf9ee60a2572aee9be7f3dd074a65498b92683d8282cf4626e"
 
 [[files]]
 file = "kubejs/server_scripts/03_recipes_and_unification.js"
@@ -7502,15 +7502,15 @@ hash = "0e8158f359f01669fffb61f483155bce20e8bd6c0e7803732c5843994297c347"
 
 [[files]]
 file = "kubejs/server_scripts/04_loot_and_bosses.js"
-hash = "e4bd9c443cb9cbdd83e75f868ed27e95b5bc0a7b6838fa8734e5dbc1c645c1e8"
+hash = "b4a6bd874be00f9bacd18ab4c138c2cd4aaf4132527a0fa9e81cb5ff38623e5c"
 
 [[files]]
 file = "kubejs/server_scripts/04b_bosses_tier2_3.js"
-hash = "f015815edc64fe962a3bb843413a108f52f5db6358675846c441c99bce99f0a5"
+hash = "20747622f58ec5daa3f494555cc8a422d7fe349789feda962ed6b9d6b7b7610e"
 
 [[files]]
 file = "kubejs/server_scripts/04c_bosses_tier4_5.js"
-hash = "cb80d4f3970befc533f1a264eef86ab662046ee8ee9087ed276de5dc565856c0"
+hash = "bc72e3e4c73529a74b5d5c9a60ce064c8fb1e833b23890e4aa10ed6e150aa432"
 
 [[files]]
 file = "kubejs/server_scripts/05_compat_boss_anti_cheese.js"
@@ -7566,7 +7566,7 @@ hash = "877291e4c51e8b7d27660872af759dc20fbaae8c4590d1f8cb6009f53002c2f5"
 
 [[files]]
 file = "kubejs/server_scripts/07_balance_hardening.js"
-hash = "791ca73881e40311af5fd8422896738fc3486e4158a8defc7403e689edffd481"
+hash = "cf59de4be9dd12cd9184dcfd35b4c132be5808a87e7df87aac9c4bd87914673f"
 
 [[files]]
 file = "kubejs/server_scripts/08_perk_subcategory_tags.js"
@@ -7575,6 +7575,10 @@ hash = "e0ae405978c80cb354b0d2e475b9b8d42c269fde69ab6ba90dca180916b13708"
 [[files]]
 file = "kubejs/startup_scripts/00_synota_items.js"
 hash = "413a177ef47d47c3637169742e267c496e464b7173d245180b5d55e341444fd8"
+
+[[files]]
+file = "kubejs/startup_scripts/00_synota_shared.js"
+hash = "c6ee5317f66ae3e238f52be7c23f7f9c6fb3d0fe40c3cdf01fc3b2402f634d71"
 
 [[files]]
 file = "mods/absolute-afk-cinema.pw.toml"
@@ -8243,7 +8247,7 @@ metafile = true
 
 [[files]]
 file = "mods/fzzy-config.pw.toml"
-hash = "48bebfeddb6f40706b00671a8759ce73a4078e7d644e0ee85d522674c9a396b1"
+hash = "0431771ba664f762587b1d876b0cd0ef4ca0751aed1a5604dfb5f4190f29d409"
 metafile = true
 
 [[files]]
@@ -9018,7 +9022,7 @@ metafile = true
 
 [[files]]
 file = "mods/structory-towers.pw.toml"
-hash = "dd76d8b96a48a10be96526af582d02e9d6eeeab8d925004a613db86c32f6376d"
+hash = "e74548b0dc0bb3633e122f1c36fc8a7978128f15d11cea1a9b54da4991bc1e6f"
 metafile = true
 
 [[files]]

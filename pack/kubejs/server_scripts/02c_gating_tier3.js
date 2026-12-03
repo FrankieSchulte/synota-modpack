@@ -8,11 +8,11 @@
 //         EvilCraft T3, Occultism, Malum, Forbidden & Arcanus, Enigmatic Legacy+,
 //         Weapons of Miracles T3, and Cataclysm Nether Boss gear.
 
-var T3_STAGE = global.SYNOTA_STAGES.TEAM_TIERS.T3
+var T3_STAGE = global.synota.SYNOTA_STAGES.TEAM_TIERS.T3
 var T3_DESC = 'Tier 3: Scorched Depths (Defeat the Aether Sun Spirit)'
 
 // 1. SEALED ETERNAL STARLIGHT DIMENSION GATE
-global.synotaSafe('synota/dim_eternal_starlight', function () {
+global.synota.synotaSafe('synota/dim_eternal_starlight', function () {
   AStages.addRestrictionForDimension('synota/dim_eternal_starlight', T3_STAGE, 'eternal_starlight:starlight')
     .enterMessage(function () {
       return Text.lightPurple('✖ The Starlight Portal is sealed! Defeat the Aether Sun Spirit (Tier 3: Scorched Depths) to enter.')
@@ -20,37 +20,37 @@ global.synotaSafe('synota/dim_eternal_starlight', function () {
 })
 
 // 2. TIER 3 DISGUISED ORES (Overworld anti-skip + Nether defense-in-depth)
-global.synotaRestrictOre('synota/ore_iesnium', T3_STAGE, 'occultism:iesnium_ore', 'minecraft:netherrack')
+global.synota.synotaRestrictOre('synota/ore_iesnium', T3_STAGE, 'occultism:iesnium_ore', 'minecraft:netherrack')
 
-global.synotaRestrictOre('synota/ore_malum_soulstone', T3_STAGE, 'malum:soulstone_ore', 'minecraft:stone')
-global.synotaRestrictOre('synota/ore_malum_deepslate_soulstone', T3_STAGE, 'malum:deepslate_soulstone_ore', 'minecraft:deepslate')
-global.synotaRestrictOre('synota/ore_malum_brilliant', T3_STAGE, 'malum:brilliant_stone', 'minecraft:stone')
-global.synotaRestrictOre('synota/ore_malum_deepslate_brilliant', T3_STAGE, 'malum:brilliant_deepslate', 'minecraft:deepslate')
-global.synotaRestrictOre('synota/ore_malum_cthonic_gold', T3_STAGE, 'malum:cthonic_gold_ore', 'minecraft:deepslate')
-global.synotaRestrictOre('synota/ore_malum_blazing_quartz', T3_STAGE, 'malum:blazing_quartz_ore', 'minecraft:netherrack')
-global.synotaRestrictOre('synota/ore_malum_natural_quartz', T3_STAGE, 'malum:natural_quartz_ore', 'minecraft:stone')
-global.synotaRestrictOre('synota/ore_malum_deepslate_quartz', T3_STAGE, 'malum:deepslate_quartz_ore', 'minecraft:deepslate')
+global.synota.synotaRestrictOre('synota/ore_malum_soulstone', T3_STAGE, 'malum:soulstone_ore', 'minecraft:stone')
+global.synota.synotaRestrictOre('synota/ore_malum_deepslate_soulstone', T3_STAGE, 'malum:deepslate_soulstone_ore', 'minecraft:deepslate')
+global.synota.synotaRestrictOre('synota/ore_malum_brilliant', T3_STAGE, 'malum:brilliant_stone', 'minecraft:stone')
+global.synota.synotaRestrictOre('synota/ore_malum_deepslate_brilliant', T3_STAGE, 'malum:brilliant_deepslate', 'minecraft:deepslate')
+global.synota.synotaRestrictOre('synota/ore_malum_cthonic_gold', T3_STAGE, 'malum:cthonic_gold_ore', 'minecraft:deepslate')
+global.synota.synotaRestrictOre('synota/ore_malum_blazing_quartz', T3_STAGE, 'malum:blazing_quartz_ore', 'minecraft:netherrack')
+global.synota.synotaRestrictOre('synota/ore_malum_natural_quartz', T3_STAGE, 'malum:natural_quartz_ore', 'minecraft:stone')
+global.synota.synotaRestrictOre('synota/ore_malum_deepslate_quartz', T3_STAGE, 'malum:deepslate_quartz_ore', 'minecraft:deepslate')
 
-global.synotaRestrictOre('synota/ore_fa_arcane_crystal', T3_STAGE, 'forbidden_arcanus:arcane_crystal_ore', 'minecraft:stone')
-global.synotaRestrictOre('synota/ore_fa_deepslate_arcane_crystal', T3_STAGE, 'forbidden_arcanus:deepslate_arcane_crystal_ore', 'minecraft:deepslate')
-global.synotaRestrictOre('synota/ore_fa_stella_arcanum', T3_STAGE, 'forbidden_arcanus:stella_arcanum', 'minecraft:stone')
+global.synota.synotaRestrictOre('synota/ore_fa_arcane_crystal', T3_STAGE, 'forbidden_arcanus:arcane_crystal_ore', 'minecraft:stone')
+global.synota.synotaRestrictOre('synota/ore_fa_deepslate_arcane_crystal', T3_STAGE, 'forbidden_arcanus:deepslate_arcane_crystal_ore', 'minecraft:deepslate')
+global.synota.synotaRestrictOre('synota/ore_fa_stella_arcanum', T3_STAGE, 'forbidden_arcanus:stella_arcanum', 'minecraft:stone')
 
-global.synotaRestrictOre('synota/ore_evilcraft_dark', T3_STAGE, 'evilcraft:dark_ore', 'minecraft:stone')
-global.synotaRestrictOre('synota/ore_evilcraft_deepslate_dark', T3_STAGE, 'evilcraft:dark_ore_deepslate', 'minecraft:deepslate')
+global.synota.synotaRestrictOre('synota/ore_evilcraft_dark', T3_STAGE, 'evilcraft:dark_ore', 'minecraft:stone')
+global.synota.synotaRestrictOre('synota/ore_evilcraft_deepslate_dark', T3_STAGE, 'evilcraft:dark_ore_deepslate', 'minecraft:deepslate')
 
-global.synotaRestrictOre('synota/ore_oritech_deepslate_platinum', T3_STAGE, 'oritech:deepslate_platinum_ore', 'minecraft:deepslate')
-global.synotaRestrictOre('synota/ore_mi_tungsten', T3_STAGE, 'modern_industrialization:tungsten_ore', 'minecraft:stone')
-global.synotaRestrictOre('synota/ore_mi_deepslate_tungsten', T3_STAGE, 'modern_industrialization:deepslate_tungsten_ore', 'minecraft:deepslate')
-global.synotaRestrictOre('synota/ore_mi_monazite', T3_STAGE, 'modern_industrialization:monazite_ore', 'minecraft:stone')
-global.synotaRestrictOre('synota/ore_mi_deepslate_monazite', T3_STAGE, 'modern_industrialization:deepslate_monazite_ore', 'minecraft:deepslate')
-global.synotaRestrictOre('synota/ore_irons_mithril', T3_STAGE, 'irons_spellbooks:mithril_ore', 'minecraft:stone')
-global.synotaRestrictOre('synota/ore_irons_deepslate_mithril', T3_STAGE, 'irons_spellbooks:deepslate_mithril_ore', 'minecraft:deepslate')
-global.synotaRestrictOre('synota/ore_scguns_nether_sulfur', T3_STAGE, 'scguns:nether_sulfur_ore', 'minecraft:netherrack')
-global.synotaRestrictOre('synota/ore_scguns_vehement_coal', T3_STAGE, 'scguns:vehement_coal_ore', 'minecraft:netherrack')
+global.synota.synotaRestrictOre('synota/ore_oritech_deepslate_platinum', T3_STAGE, 'oritech:deepslate_platinum_ore', 'minecraft:deepslate')
+global.synota.synotaRestrictOre('synota/ore_mi_tungsten', T3_STAGE, 'modern_industrialization:tungsten_ore', 'minecraft:stone')
+global.synota.synotaRestrictOre('synota/ore_mi_deepslate_tungsten', T3_STAGE, 'modern_industrialization:deepslate_tungsten_ore', 'minecraft:deepslate')
+global.synota.synotaRestrictOre('synota/ore_mi_monazite', T3_STAGE, 'modern_industrialization:monazite_ore', 'minecraft:stone')
+global.synota.synotaRestrictOre('synota/ore_mi_deepslate_monazite', T3_STAGE, 'modern_industrialization:deepslate_monazite_ore', 'minecraft:deepslate')
+global.synota.synotaRestrictOre('synota/ore_irons_mithril', T3_STAGE, 'irons_spellbooks:mithril_ore', 'minecraft:stone')
+global.synota.synotaRestrictOre('synota/ore_irons_deepslate_mithril', T3_STAGE, 'irons_spellbooks:deepslate_mithril_ore', 'minecraft:deepslate')
+global.synota.synotaRestrictOre('synota/ore_scguns_nether_sulfur', T3_STAGE, 'scguns:nether_sulfur_ore', 'minecraft:netherrack')
+global.synota.synotaRestrictOre('synota/ore_scguns_vehement_coal', T3_STAGE, 'scguns:vehement_coal_ore', 'minecraft:netherrack')
 
 // 3. REFINED STORAGE 2 (+ QUARTZ ARSENAL & RSINFINITYBOOSTER)
 // Note: Autocrafting (autocrafter, autocrafter_manager, extrastorage crafters, cabletiers autocrafters) is Tier 4.
-global.synotaRestrictItemsSoftLoot('synota/t3_refined_storage', T3_STAGE, T3_DESC, [
+global.synota.synotaRestrictItemsSoftLoot('synota/t3_refined_storage', T3_STAGE, T3_DESC, [
   'refinedstorage:machine_casing',
   'refinedstorage:controller',
   'refinedstorage:disk_drive',
@@ -70,7 +70,7 @@ global.synotaRestrictItemsSoftLoot('synota/t3_refined_storage', T3_STAGE, T3_DES
 ])
 
 // 4. ENDER IO 8 MACHINES & UNIFIED CONDUITS
-global.synotaRestrictItemsSoftLoot('synota/t3_enderio', T3_STAGE, T3_DESC, [
+global.synota.synotaRestrictItemsSoftLoot('synota/t3_enderio', T3_STAGE, T3_DESC, [
   'enderio:alloy_smelter',
   'enderio:sag_mill',
   'enderio:slice_and_splice',
@@ -89,7 +89,7 @@ global.synotaRestrictItemsSoftLoot('synota/t3_enderio', T3_STAGE, T3_DESC, [
 ])
 
 // 5. INDUSTRIAL FOREGOING (T3 Tier)
-global.synotaRestrictItemsSoftLoot('synota/t3_industrial_foregoing', T3_STAGE, T3_DESC, [
+global.synota.synotaRestrictItemsSoftLoot('synota/t3_industrial_foregoing', T3_STAGE, T3_DESC, [
   'industrialforegoing:machine_frame_pity',
   'industrialforegoing:machine_frame_simple',
   'industrialforegoing:machine_frame_advanced',
@@ -109,7 +109,7 @@ global.synotaRestrictItemsSoftLoot('synota/t3_industrial_foregoing', T3_STAGE, T
 ])
 
 // 6. ORITECH T3, JUST DIRE THINGS T3 & MODERN INDUSTRIALIZATION LV/MV
-global.synotaRestrictItemsSoftLoot('synota/t3_oritech_jdt_mi', T3_STAGE, T3_DESC, [
+global.synota.synotaRestrictItemsSoftLoot('synota/t3_oritech_jdt_mi', T3_STAGE, T3_DESC, [
   'oritech:atomic_forge_block',
   'oritech:laser_arm_block',
   'oritech:advanced_battery',
@@ -138,7 +138,7 @@ global.synotaRestrictItemsSoftLoot('synota/t3_oritech_jdt_mi', T3_STAGE, T3_DESC
   'modern_industrialization:diesel_chainsaw',
 ])
 
-global.synotaRestrictArmorSoftLoot('synota/t3_jdt_mi_armor', T3_STAGE, T3_DESC, [
+global.synota.synotaRestrictArmorSoftLoot('synota/t3_jdt_mi_armor', T3_STAGE, T3_DESC, [
   'justdirethings:celestigem_helmet',
   'justdirethings:celestigem_chestplate',
   'justdirethings:celestigem_leggings',
@@ -147,7 +147,7 @@ global.synotaRestrictArmorSoftLoot('synota/t3_jdt_mi_armor', T3_STAGE, T3_DESC, 
 ])
 
 // 7. LASERIO, HOSTILE NEURAL NETWORKS, PRODUCTIVE BEES & PIPEZ T3
-global.synotaRestrictItemsSoftLoot('synota/t3_logistics_and_resources', T3_STAGE, T3_DESC, [
+global.synota.synotaRestrictItemsSoftLoot('synota/t3_logistics_and_resources', T3_STAGE, T3_DESC, [
   'laserio:laser_node',
   'laserio:laser_connector',
   'laserio:laser_connector_advanced',
@@ -166,7 +166,7 @@ global.synotaRestrictItemsSoftLoot('synota/t3_logistics_and_resources', T3_STAGE
 ])
 
 // 8. TIER 3 MAGIC STATIONS & GEAR (EvilCraft, Occultism, Malum, Forbidden & Arcanus)
-global.synotaRestrictItemsSoftLoot('synota/t3_magic_stations', T3_STAGE, T3_DESC, [
+global.synota.synotaRestrictItemsSoftLoot('synota/t3_magic_stations', T3_STAGE, T3_DESC, [
   'evilcraft:blood_extractor',
   'evilcraft:blood_infuser',
   'evilcraft:blood_chest',
@@ -208,7 +208,7 @@ global.synotaRestrictItemsSoftLoot('synota/t3_magic_stations', T3_STAGE, T3_DESC
   'forbidden_arcanus:draco_arcanus_scepter',
 ])
 
-global.synotaRestrictArmorSoftLoot('synota/t3_magic_armor', T3_STAGE, T3_DESC, [
+global.synota.synotaRestrictArmorSoftLoot('synota/t3_magic_armor', T3_STAGE, T3_DESC, [
   'forbidden_arcanus:draco_arcanus_helmet',
   'forbidden_arcanus:draco_arcanus_chestplate',
   'forbidden_arcanus:draco_arcanus_leggings',
@@ -220,7 +220,7 @@ global.synotaRestrictArmorSoftLoot('synota/t3_magic_armor', T3_STAGE, T3_DESC, [
 ])
 
 // 9. ENIGMATIC LEGACY+ (Curated Tier 3 Opt-In Accessories)
-global.synotaRestrictItemsSoftLoot('synota/t3_enigmatic_legacy', T3_STAGE, T3_DESC, [
+global.synota.synotaRestrictItemsSoftLoot('synota/t3_enigmatic_legacy', T3_STAGE, T3_DESC, [
   'enigmaticlegacyplus:cursed_ring',
   'enigmaticlegacyplus:cursed_scroll',
   'enigmaticlegacyplus:ender_ring',
@@ -234,7 +234,7 @@ global.synotaRestrictItemsSoftLoot('synota/t3_enigmatic_legacy', T3_STAGE, T3_DE
 ])
 
 // 10. WEAPONS OF MIRACLES TIER 3 (Netherite & Tier 3 Legendary Arsenal)
-global.synotaRestrictItemsSoftLoot('synota/t3_wom_weapons', T3_STAGE, T3_DESC, [
+global.synota.synotaRestrictItemsSoftLoot('synota/t3_wom_weapons', T3_STAGE, T3_DESC, [
   'wom:netherite_greataxe',
   'wom:netherite_staff',
   'wom:agony',
@@ -250,7 +250,7 @@ global.synotaRestrictItemsSoftLoot('synota/t3_wom_weapons', T3_STAGE, T3_DESC, [
   'wom:satsujin',
 ])
 
-global.synotaRestrictArmorSoftLoot('synota/t3_wom_armor', T3_STAGE, T3_DESC, [
+global.synota.synotaRestrictArmorSoftLoot('synota/t3_wom_armor', T3_STAGE, T3_DESC, [
   'wom:netherite_belt',
   'wom:netherite_chains',
   'wom:netherite_manicle',
@@ -258,13 +258,13 @@ global.synotaRestrictArmorSoftLoot('synota/t3_wom_armor', T3_STAGE, T3_DESC, [
 ])
 
 // 11. CATACLYSM TIER 3 NETHER BOSS GEAR (Monstrosity & Ignis)
-global.synotaRestrictItemsSoftLoot('synota/t3_cataclysm_weapons', T3_STAGE, T3_DESC, [
+global.synota.synotaRestrictItemsSoftLoot('synota/t3_cataclysm_weapons', T3_STAGE, T3_DESC, [
   'cataclysm:the_incinerator',
   'cataclysm:bulwark_of_the_flame',
   'cataclysm:infernal_forge',
 ])
 
-global.synotaRestrictArmorSoftLoot('synota/t3_cataclysm_armor', T3_STAGE, T3_DESC, [
+global.synota.synotaRestrictArmorSoftLoot('synota/t3_cataclysm_armor', T3_STAGE, T3_DESC, [
   'cataclysm:ignitium_helmet',
   'cataclysm:ignitium_chestplate',
   'cataclysm:ignitium_elytra_chestplate',
@@ -273,21 +273,21 @@ global.synotaRestrictArmorSoftLoot('synota/t3_cataclysm_armor', T3_STAGE, T3_DES
 ])
 
 // 12. MEKANISM TOOLS TIER 3 (Netherite Paxel)
-var t3MekToolsItems = global.synotaCollectModItemIds('mekanismtools', function (path) {
+var t3MekToolsItems = global.synota.synotaCollectModItemIds('mekanismtools', function (path) {
   return path == 'netherite_paxel'
 })
-global.synotaRestrictItemsSoftLoot('synota/t3_mekanism_tools', T3_STAGE, T3_DESC, t3MekToolsItems)
+global.synota.synotaRestrictItemsSoftLoot('synota/t3_mekanism_tools', T3_STAGE, T3_DESC, t3MekToolsItems)
 
 // 13. WAVE 4+6 TIER 3 ADDITIONS: Simply Swords (Netherite + Runic + Mid Uniques), Scorched Guns T3,
 //     Cataclysm: Spellbooks Nether/Mid Gear, Ars Ocultas, Ars Additions T3, Flux Networks, Compact Machines,
 //     Functional Storage T3, Powah! (Blazing/Niotic), Apothic Enchanting (Hellish/Sculk) & Reliquary T3 Relics.
-var t3SimplySwordsNetherite = global.synotaCollectModItemIds('simplyswords', function (path) {
+var t3SimplySwordsNetherite = global.synota.synotaCollectModItemIds('simplyswords', function (path) {
   if (path.indexOf('/') !== -1) return false
   return path.indexOf('netherite_') === 0 || path.indexOf('runic_') === 0 || path == 'runic_forge'
 })
-global.synotaRestrictItemsSoftLoot('synota/t3_simplyswords_netherite', T3_STAGE, T3_DESC, t3SimplySwordsNetherite)
+global.synota.synotaRestrictItemsSoftLoot('synota/t3_simplyswords_netherite', T3_STAGE, T3_DESC, t3SimplySwordsNetherite)
 
-global.synotaRestrictItemsSoftLoot('synota/t3_simplyswords_uniques', T3_STAGE, T3_DESC, [
+global.synota.synotaRestrictItemsSoftLoot('synota/t3_simplyswords_uniques', T3_STAGE, T3_DESC, [
   'simplyswords:runic_tablet',
   'simplyswords:empowered_remnant',
   'simplyswords:contained_remnant',
@@ -329,7 +329,7 @@ global.synotaRestrictItemsSoftLoot('synota/t3_simplyswords_uniques', T3_STAGE, T
   'simplyswords:wraithmaw',
 ])
 
-global.synotaRestrictItemsSoftLoot('synota/t3_scguns_heavy', T3_STAGE, T3_DESC, [
+global.synota.synotaRestrictItemsSoftLoot('synota/t3_scguns_heavy', T3_STAGE, T3_DESC, [
   'scguns:auto_turret',
   'scguns:shotgun_turret',
   'scguns:sniper_turret',
@@ -396,7 +396,7 @@ global.synotaRestrictItemsSoftLoot('synota/t3_scguns_heavy', T3_STAGE, T3_DESC, 
   'scguns:ribs_glory',
 ])
 
-global.synotaRestrictArmorSoftLoot('synota/t3_scguns_armor', T3_STAGE, T3_DESC, [
+global.synota.synotaRestrictArmorSoftLoot('synota/t3_scguns_armor', T3_STAGE, T3_DESC, [
   'scguns:diamond_steel_helmet',
   'scguns:diamond_steel_chestplate',
   'scguns:diamond_steel_leggings',
@@ -404,7 +404,7 @@ global.synotaRestrictArmorSoftLoot('synota/t3_scguns_armor', T3_STAGE, T3_DESC, 
   'scguns:netherite_respirator',
 ])
 
-global.synotaRestrictItemsSoftLoot('synota/t3_cataclysm_spellbooks_gear', T3_STAGE, T3_DESC, [
+global.synota.synotaRestrictItemsSoftLoot('synota/t3_cataclysm_spellbooks_gear', T3_STAGE, T3_DESC, [
   'cataclysm_spellbooks:ignis_spell_book',
   'cataclysm_spellbooks:desert_spell_book',
   'cataclysm_spellbooks:monstrous_flamberge',
@@ -420,7 +420,7 @@ global.synotaRestrictItemsSoftLoot('synota/t3_cataclysm_spellbooks_gear', T3_STA
   'cataclysm_spellbooks:mechanical_brace',
 ])
 
-global.synotaRestrictArmorSoftLoot('synota/t3_cataclysm_spellbooks_armor', T3_STAGE, T3_DESC, [
+global.synota.synotaRestrictArmorSoftLoot('synota/t3_cataclysm_spellbooks_armor', T3_STAGE, T3_DESC, [
   'cataclysm_spellbooks:monstrous_wizard_hat',
   'cataclysm_spellbooks:ignis_helmet',
   'cataclysm_spellbooks:ignis_chestplate',
@@ -441,13 +441,13 @@ global.synotaRestrictArmorSoftLoot('synota/t3_cataclysm_spellbooks_armor', T3_ST
   'cataclysm_spellbooks:engineer_boots',
 ])
 
-var t3PowahItems = global.synotaCollectModItemIds('powah', function (path) {
+var t3PowahItems = global.synota.synotaCollectModItemIds('powah', function (path) {
   if (path == 'crystal_blazing' || path == 'crystal_niotic' || path == 'binding_card') return true
   return path.endsWith('_blazing') || path.endsWith('_niotic')
 })
-global.synotaRestrictItemsSoftLoot('synota/t3_powah_mid', T3_STAGE, T3_DESC, t3PowahItems)
+global.synota.synotaRestrictItemsSoftLoot('synota/t3_powah_mid', T3_STAGE, T3_DESC, t3PowahItems)
 
-global.synotaRestrictItemsSoftLoot('synota/t3_wave4_tech_magic_charms', T3_STAGE, T3_DESC, [
+global.synota.synotaRestrictItemsSoftLoot('synota/t3_wave4_tech_magic_charms', T3_STAGE, T3_DESC, [
   // Ars Ocultas
   'ars_ocultas:altar',
   // Ars Additions (Nether/Chunk-Loading/End-Prep Tier 3)

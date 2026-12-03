@@ -26,15 +26,15 @@ function synotaRestrictOre(id, stage, oreBlockId, disguiseBlockId) {
   })
 }
 
-global._synotaGatedItems = {}
+global.synota._synotaGatedItems = {}
 
 function synotaResolveItems(itemIds) {
   var resolved = []
   itemIds.forEach(function (itemId) {
-    if (global._synotaGatedItems[itemId]) return
+    if (global.synota._synotaGatedItems[itemId]) return
     var stack = Item.of(itemId)
     if (stack && !stack.isEmpty()) {
-      global._synotaGatedItems[itemId] = true
+      global.synota._synotaGatedItems[itemId] = true
       resolved.push(stack.item)
     } else {
       console.warn('[Synota AStages] Skipping unknown item ID: ' + itemId)
@@ -146,33 +146,33 @@ function synotaIsGearPath(path) {
   return synotaHasAnySuffix(path, SYNOTA_GEAR_SUFFIXES)
 }
 
-global.synotaSafe = synotaSafe
-global.synotaRestrictOre = synotaRestrictOre
-global.synotaRestrictItemsSoftLoot = synotaRestrictItemsSoftLoot
-global.synotaRestrictArmorSoftLoot = synotaRestrictArmorSoftLoot
-global.synotaCollectModItemIds = synotaCollectModItemIds
-global.synotaHasAnySuffix = synotaHasAnySuffix
-global.synotaHasAnySubstr = synotaHasAnySubstr
-global.synotaIsArmorPath = synotaIsArmorPath
-global.synotaIsGearPath = synotaIsGearPath
+global.synota.synotaSafe = synotaSafe
+global.synota.synotaRestrictOre = synotaRestrictOre
+global.synota.synotaRestrictItemsSoftLoot = synotaRestrictItemsSoftLoot
+global.synota.synotaRestrictArmorSoftLoot = synotaRestrictArmorSoftLoot
+global.synota.synotaCollectModItemIds = synotaCollectModItemIds
+global.synota.synotaHasAnySuffix = synotaHasAnySuffix
+global.synota.synotaHasAnySubstr = synotaHasAnySubstr
+global.synota.synotaIsArmorPath = synotaIsArmorPath
+global.synota.synotaIsGearPath = synotaIsGearPath
 
 // =========================================================================
 // 1. SEALED DIMENSION GATES
 // =========================================================================
 synotaSafe('synota/dim_nether', function () {
-  AStages.addRestrictionForDimension('synota/dim_nether', global.SYNOTA_STAGES.TEAM_TIERS.T3, 'minecraft:the_nether')
+  AStages.addRestrictionForDimension('synota/dim_nether', global.synota.SYNOTA_STAGES.TEAM_TIERS.T3, 'minecraft:the_nether')
     .enterMessage(function () { return Text.red('✖ The Nether Portal is sealed! Defeat the Aether Sun Spirit (Tier 3: Scorched Depths) to enter.') })
 })
 
 synotaSafe('synota/dim_end', function () {
-  AStages.addRestrictionForDimension('synota/dim_end', global.SYNOTA_STAGES.TEAM_TIERS.T4, 'minecraft:the_end')
+  AStages.addRestrictionForDimension('synota/dim_end', global.synota.SYNOTA_STAGES.TEAM_TIERS.T4, 'minecraft:the_end')
     .enterMessage(function () { return Text.darkPurple('✖ The End Portal is sealed! Conquer Tier 3 Nether Bosses (Tier 4: Void & Mastery) to enter.') })
 })
 
 // =========================================================================
 // 2. TIER 0 -> TIER 1 HARD GATES (tier_1_frontier)
 // =========================================================================
-var T1 = global.SYNOTA_STAGES.TEAM_TIERS.T1
+var T1 = global.synota.SYNOTA_STAGES.TEAM_TIERS.T1
 var T1_LABEL = 'Tier 1: The Frontier & Forges'
 
 // Canonical Tier 1 Ores (Iron, Tin, Silver, Lead, Spinel)
@@ -420,7 +420,7 @@ synotaRestrictArmorSoftLoot('synota/t1_scguns_armor', T1, T1_LABEL, [
 // =========================================================================
 // 3. TIER 1 -> TIER 2 HARD GATES (tier_2_sky_and_steel)
 // =========================================================================
-var T2 = global.SYNOTA_STAGES.TEAM_TIERS.T2
+var T2 = global.synota.SYNOTA_STAGES.TEAM_TIERS.T2
 var T2_LABEL = 'Tier 2: Sky & Steel (Defeat a Frontier Guardian Boss)'
 
 synotaRestrictOre('synota/ore_diamond', T2, 'minecraft:diamond_ore', 'minecraft:stone')
@@ -469,7 +469,7 @@ synotaRestrictItemsSoftLoot('synota/t2_magic_gear', T2, T2_LABEL, [
 // =========================================================================
 // 4. TIER 3 NETHER & SCORCHED DEPTHS GATES (tier_3_scorched_depths)
 // =========================================================================
-var T3 = global.SYNOTA_STAGES.TEAM_TIERS.T3
+var T3 = global.synota.SYNOTA_STAGES.TEAM_TIERS.T3
 var T3_LABEL = 'Tier 3: Scorched Depths (Defeat the Aether Sun Spirit)'
 
 synotaRestrictOre('synota/ore_ancient_debris', T3, 'minecraft:ancient_debris', 'minecraft:netherrack')
@@ -505,7 +505,7 @@ synotaRestrictItemsSoftLoot('synota/t3_magic_books', T3, T3_LABEL, [
 // =========================================================================
 // 5. TIER 4 ENDGAME SPELLBOOK ANTI-SKIP GATES (tier_4_void_mastery)
 // =========================================================================
-var T4 = global.SYNOTA_STAGES.TEAM_TIERS.T4
+var T4 = global.synota.SYNOTA_STAGES.TEAM_TIERS.T4
 var T4_LABEL = 'Tier 4: Void & Mastery (Conquer a Tier 3 Nether Lord)'
 
 synotaRestrictItemsSoftLoot('synota/t4_archmage_books', T4, T4_LABEL, [

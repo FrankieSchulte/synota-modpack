@@ -23,7 +23,7 @@ function synotaAddBossDropPools(event, entityId, stacks) {
   }
 }
 
-global.synotaAddBossDropPools = synotaAddBossDropPools
+global.synota.synotaAddBossDropPools = synotaAddBossDropPools
 
 LootJS.lootTables(function (event) {
   var bossDrops = [

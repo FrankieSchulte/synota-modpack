@@ -10,25 +10,25 @@
 //
 // NOTE: Strictly ES5 `var` and `function (...) {}` (KubeJS 2101.7 / Rhino rule — never `const` or `let`).
 
-var W10_T3_STAGE = global.SYNOTA_STAGES.TEAM_TIERS.T3
+var W10_T3_STAGE = global.synota.SYNOTA_STAGES.TEAM_TIERS.T3
 var W10_T3_DESC = 'Tier 3: Scorched Depths (Defeat the Aether Sun Spirit)'
 
-var W10_T4_STAGE = global.SYNOTA_STAGES.TEAM_TIERS.T4
+var W10_T4_STAGE = global.synota.SYNOTA_STAGES.TEAM_TIERS.T4
 var W10_T4_DESC = 'Tier 4: Void & Mastery (Conquer a Tier 3 Nether Lord + T3 Branch Proof)'
 
 // =========================================================================
 // 1. ORBITAL RAILGUN: RENEWED — FULL TIER 4 ENDGAME GATING
 // =========================================================================
-var w10OrbitalArmor = global.synotaCollectModItemIds('orbital_railgun', function (path) {
-  return global.synotaIsArmorPath(path)
+var w10OrbitalArmor = global.synota.synotaCollectModItemIds('orbital_railgun', function (path) {
+  return global.synota.synotaIsArmorPath(path)
 })
 
-var w10OrbitalItems = global.synotaCollectModItemIds('orbital_railgun', function (path) {
-  return !global.synotaIsArmorPath(path)
+var w10OrbitalItems = global.synota.synotaCollectModItemIds('orbital_railgun', function (path) {
+  return !global.synota.synotaIsArmorPath(path)
 })
 
-global.synotaRestrictArmorSoftLoot('synota/w10_t4_orbital_armor', W10_T4_STAGE, W10_T4_DESC, w10OrbitalArmor)
-global.synotaRestrictItemsSoftLoot('synota/w10_t4_orbital_items', W10_T4_STAGE, W10_T4_DESC, w10OrbitalItems)
+global.synota.synotaRestrictArmorSoftLoot('synota/w10_t4_orbital_armor', W10_T4_STAGE, W10_T4_DESC, w10OrbitalArmor)
+global.synota.synotaRestrictItemsSoftLoot('synota/w10_t4_orbital_items', W10_T4_STAGE, W10_T4_DESC, w10OrbitalItems)
 
 // =========================================================================
 // 2. RELICS, ARTIFACTS (RELIQUIFIED ARTIFACTS COMPAT) & RELIQUARY CURIOS
@@ -62,8 +62,8 @@ var W10_T4_CURIOS = [
   'reliquary:midas_touchstone',
 ]
 
-global.synotaRestrictItemsSoftLoot('synota/w10_t3_curios', W10_T3_STAGE, W10_T3_DESC, W10_T3_CURIOS)
-global.synotaRestrictItemsSoftLoot('synota/w10_t4_curios', W10_T4_STAGE, W10_T4_DESC, W10_T4_CURIOS)
+global.synota.synotaRestrictItemsSoftLoot('synota/w10_t3_curios', W10_T3_STAGE, W10_T3_DESC, W10_T3_CURIOS)
+global.synota.synotaRestrictItemsSoftLoot('synota/w10_t4_curios', W10_T4_STAGE, W10_T4_DESC, W10_T4_CURIOS)
 
 // =========================================================================
 // 3. WAVE 4 WEAPON & BLUEPRINT SOFT-LOOT HARDENING (SIMPLY SWORDS & SCGUNS)
@@ -148,8 +148,8 @@ var W4_T4_SCGUNS_ENDGAME = [
   'scguns:pulsar',
 ]
 
-global.synotaRestrictItemsSoftLoot('synota/w4_t3_weapons_blueprints', W10_T3_STAGE, W10_T3_DESC, W4_T3_WEAPONS_AND_BLUEPRINTS)
-global.synotaRestrictItemsSoftLoot('synota/w4_t4_scguns_endgame', W10_T4_STAGE, W10_T4_DESC, W4_T4_SCGUNS_ENDGAME)
+global.synota.synotaRestrictItemsSoftLoot('synota/w4_t3_weapons_blueprints', W10_T3_STAGE, W10_T3_DESC, W4_T3_WEAPONS_AND_BLUEPRINTS)
+global.synota.synotaRestrictItemsSoftLoot('synota/w4_t4_scguns_endgame', W10_T4_STAGE, W10_T4_DESC, W4_T4_SCGUNS_ENDGAME)
 
 // =========================================================================
 // 4. TAG RECONCILIATION (#synota:tier_X_locked)

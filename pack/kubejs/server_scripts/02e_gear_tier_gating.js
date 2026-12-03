@@ -2,25 +2,25 @@
 // Complete 100% Armor & Weapon Tier Gating (aligned with NeoForge 1.21.1 modpack & docs/GEAR_TIER_BALANCE.md)
 // NeoForge 1.21.1 / KubeJS 2101.7 / AStages 2.5.3 (strict ES5 var-only discipline)
 // Soft-Loot Rules: players can pick up & store higher-tier loot in chests, but cannot equip or wield until unlocking the Tier.
-// Note: global._synotaGatedItems deduplicates against 02 / 02b / 02c / 02d automatically.
+// Note: global.synota._synotaGatedItems deduplicates against 02 / 02b / 02c / 02d automatically.
 // Zero unregistered ghost IDs — every single item verified against all 288 NeoForge 1.21.1 JARs.
 
-var E_T1_STAGE = global.SYNOTA_STAGES.TEAM_TIERS.T1
+var E_T1_STAGE = global.synota.SYNOTA_STAGES.TEAM_TIERS.T1
 var E_T1_DESC = 'Tier 1: The Frontier & Forges'
 
-var E_T2_STAGE = global.SYNOTA_STAGES.TEAM_TIERS.T2
+var E_T2_STAGE = global.synota.SYNOTA_STAGES.TEAM_TIERS.T2
 var E_T2_DESC = 'Tier 2: Sky & Steel (Defeat a Frontier Guardian Boss)'
 
-var E_T3_STAGE = global.SYNOTA_STAGES.TEAM_TIERS.T3
+var E_T3_STAGE = global.synota.SYNOTA_STAGES.TEAM_TIERS.T3
 var E_T3_DESC = 'Tier 3: Scorched Depths (Defeat the Aether Sun Spirit)'
 
-var E_T4_STAGE = global.SYNOTA_STAGES.TEAM_TIERS.T4
+var E_T4_STAGE = global.synota.SYNOTA_STAGES.TEAM_TIERS.T4
 var E_T4_DESC = 'Tier 4: Void & Mastery (Conquer a Tier 3 Nether Lord + T3 Branch Proof)'
 
 // =========================================================================
 // TIER 1: THE FRONTIER & FORGES (tier_1_frontier)
 // =========================================================================
-global.synotaRestrictArmorSoftLoot('synota/t1_gear_balance_armor', E_T1_STAGE, E_T1_DESC, [
+global.synota.synotaRestrictArmorSoftLoot('synota/t1_gear_balance_armor', E_T1_STAGE, E_T1_DESC, [
   'minecraft:chainmail_helmet',
   'minecraft:chainmail_chestplate',
   'minecraft:chainmail_leggings',
@@ -100,7 +100,7 @@ global.synotaRestrictArmorSoftLoot('synota/t1_gear_balance_armor', E_T1_STAGE, E
   'born_in_chaos_v1:spiritual_guide_sombrero_helmet',
 ])
 
-global.synotaRestrictItemsSoftLoot('synota/t1_gear_balance_weapons', E_T1_STAGE, E_T1_DESC, [
+global.synota.synotaRestrictItemsSoftLoot('synota/t1_gear_balance_weapons', E_T1_STAGE, E_T1_DESC, [
   'minecraft:golden_sword',
   'minecraft:golden_axe',
   'minecraft:trident',
@@ -178,7 +178,7 @@ global.synotaRestrictItemsSoftLoot('synota/t1_gear_balance_weapons', E_T1_STAGE,
 // =========================================================================
 // TIER 2: SKY & STEEL (tier_2_sky_and_steel)
 // =========================================================================
-global.synotaRestrictArmorSoftLoot('synota/t2_gear_balance_armor', E_T2_STAGE, E_T2_DESC, [
+global.synota.synotaRestrictArmorSoftLoot('synota/t2_gear_balance_armor', E_T2_STAGE, E_T2_DESC, [
   'aether:obsidian_helmet',
   'aether:obsidian_chestplate',
   'aether:obsidian_leggings',
@@ -237,7 +237,7 @@ global.synotaRestrictArmorSoftLoot('synota/t2_gear_balance_armor', E_T2_STAGE, E
   'wom:cursed_mask',
 ])
 
-global.synotaRestrictItemsSoftLoot('synota/t2_gear_balance_weapons', E_T2_STAGE, E_T2_DESC, [
+global.synota.synotaRestrictItemsSoftLoot('synota/t2_gear_balance_weapons', E_T2_STAGE, E_T2_DESC, [
   'wom:herrscher',
   'wom:gesetz',
   'farmersdelight:diamond_knife',
@@ -309,7 +309,7 @@ global.synotaRestrictItemsSoftLoot('synota/t2_gear_balance_weapons', E_T2_STAGE,
 // =========================================================================
 // TIER 3: SCORCHED DEPTHS (tier_3_scorched_depths)
 // =========================================================================
-global.synotaRestrictArmorSoftLoot('synota/t3_gear_balance_armor', E_T3_STAGE, E_T3_DESC, [
+global.synota.synotaRestrictArmorSoftLoot('synota/t3_gear_balance_armor', E_T3_STAGE, E_T3_DESC, [
   'caverns_and_chasms:necromium_helmet',
   'caverns_and_chasms:necromium_chestplate',
   'caverns_and_chasms:necromium_leggings',
@@ -365,7 +365,7 @@ global.synotaRestrictArmorSoftLoot('synota/t3_gear_balance_armor', E_T3_STAGE, E
   'ars_nouveau:battlemage_boots',
 ])
 
-global.synotaRestrictItemsSoftLoot('synota/t3_gear_balance_weapons', E_T3_STAGE, E_T3_DESC, [
+global.synota.synotaRestrictItemsSoftLoot('synota/t3_gear_balance_weapons', E_T3_STAGE, E_T3_DESC, [
   'farmersdelight:netherite_knife',
   'modern_industrialization:netherite_hammer',
   'caverns_and_chasms:necromium_sword',
@@ -459,7 +459,7 @@ global.synotaRestrictItemsSoftLoot('synota/t3_gear_balance_weapons', E_T3_STAGE,
 // =========================================================================
 // TIER 4: VOID & MASTERY (tier_4_void_mastery)
 // =========================================================================
-global.synotaRestrictArmorSoftLoot('synota/t4_gear_balance_armor', E_T4_STAGE, E_T4_DESC, [
+global.synota.synotaRestrictArmorSoftLoot('synota/t4_gear_balance_armor', E_T4_STAGE, E_T4_DESC, [
   'mekanism:hazmat_mask',
   'mekanism:hazmat_gown',
   'mekanism:hazmat_pants',
@@ -495,7 +495,7 @@ global.synotaRestrictArmorSoftLoot('synota/t4_gear_balance_armor', E_T4_STAGE, E
   'enigmaticlegacyplus:etherium_boots',
 ])
 
-global.synotaRestrictItemsSoftLoot('synota/t4_gear_balance_weapons', E_T4_STAGE, E_T4_DESC, [
+global.synota.synotaRestrictItemsSoftLoot('synota/t4_gear_balance_weapons', E_T4_STAGE, E_T4_DESC, [
   'mekanism:electric_bow',
   'oritech:promethium_axe',
   'block_factorys_bosses:knight_sword',

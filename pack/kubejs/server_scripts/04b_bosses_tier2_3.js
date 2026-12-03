@@ -8,7 +8,7 @@
 // - Questbook / Trophy right-click handles Tier unlock, idempotent Curios Slot, Mastery Tomes & Quest Gold.
 
 LootJS.lootTables(function (event) {
-  var addPools = global.synotaAddBossDropPools
+  var addPools = global.synota.synotaAddBossDropPools
 
   // Tier 2 Primary Gate Boss: Aether Sun Spirit
   addPools(event, 'aether:sun_spirit', [
@@ -111,7 +111,7 @@ EntityEvents.death(function (event) {
   if (!entity || !server) return
 
   var entityType = entity.type
-  var resolveKiller = global.synotaResolveBossKillerName
+  var resolveKiller = global.synota.synotaResolveBossKillerName
   var killerName = resolveKiller ? resolveKiller(entity, source) : 'a Frontier Party'
   var bossName = entity.displayName.string
 

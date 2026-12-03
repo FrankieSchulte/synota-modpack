@@ -7,7 +7,7 @@
 var _synotaConvergenceCooldown = {}
 
 LootJS.lootTables(function (event) {
-  var addPools = global.synotaAddBossDropPools
+  var addPools = global.synota.synotaAddBossDropPools
 
   // Tier 4 Primary Cataclysm Guardians (Defeat 2+ + T4 Branch Proof -> Tier 5)
   // Note: cataclysm:scylla's wom:charybdis skillbook is dropped by 05_compat_wave9_mods.js
@@ -65,7 +65,7 @@ EntityEvents.death(function (event) {
   if (!entity || !server) return
 
   var entityType = entity.type
-  var resolveKiller = global.synotaResolveBossKillerName
+  var resolveKiller = global.synota.synotaResolveBossKillerName
   var killerName = resolveKiller ? resolveKiller(entity, source) : 'a Frontier Party'
   var bossName = entity.displayName.string
 
@@ -95,8 +95,8 @@ ItemEvents.rightClicked('synota:convergence_catalyst', function (event) {
   var server = event.server
   if (player.level.isClientSide()) return
 
-  var hasStage = global.synotaHasStage
-  if (!hasStage || !hasStage(player, global.SYNOTA_STAGES.TEAM_TIERS.T5)) {
+  var hasStage = global.synota.synotaHasStage
+  if (!hasStage || !hasStage(player, global.synota.SYNOTA_STAGES.TEAM_TIERS.T5)) {
     player.tell(Text.red('✖ Locked: Unlock Tier 5: Magitech Convergence before activating the Convergence Catalyst.'))
     return
   }
@@ -115,8 +115,8 @@ ItemEvents.rightClicked('synota:convergence_catalyst', function (event) {
     'synota convergence ' + player.username + ' MAGITECH CONVERGENCE | ' + player.username + ' united Science & Arcana — Apex Finale Awakens'
   )
 
-  if (!hasStage(player, global.SYNOTA_STAGES.HYBRID.APEX)) {
-    global.grantSynotaStage(player, global.SYNOTA_STAGES.HYBRID.APEX, false, false)
+  if (!hasStage(player, global.synota.SYNOTA_STAGES.HYBRID.APEX)) {
+    global.synota.grantSynotaStage(player, global.synota.SYNOTA_STAGES.HYBRID.APEX, false, false)
   }
 
   player.tell(Text.gold('★ Magitech Convergence resonated. Your Soulbound Catalyst remains intact — conquer the Apex Finale in Chapter 5.'))
