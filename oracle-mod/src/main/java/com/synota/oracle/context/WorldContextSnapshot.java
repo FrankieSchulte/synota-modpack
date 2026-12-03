@@ -21,11 +21,34 @@ public record WorldContextSnapshot(
         List<NearbyEntitySummary> nearbyEntities,
         NearbyScanContext nearbyScan,
         List<RecipeLookupHelper.LiveRecipeSummary> liveRecipes,
+        ItemLockDiagnosis heldItemLock,
+        TargetLockDiagnosis targetLock,
         List<DiagnosticFinding> diagnostics
 ) {
     public boolean isMushroomKingdom() {
         return mushroomKingdom != null;
     }
+
+    public record ItemLockDiagnosis(
+            String hand,
+            String itemId,
+            String displayName,
+            int requiredTier,
+            String requiredStage,
+            int currentTier,
+            String source,
+            String howToUnlock
+    ) {}
+
+    public record TargetLockDiagnosis(
+            String blockId,
+            String displayName,
+            int requiredTier,
+            String requiredStage,
+            int currentTier,
+            String source,
+            String howToUnlock
+    ) {}
 
     public record MushroomKingdomContext(
             String area,
@@ -92,6 +115,7 @@ public record WorldContextSnapshot(
             float maxHealth,
             int foodLevel,
             StageInspector.StageProfile stages,
+            FtbQuestsInspector.QuestProgressSummary nextQuests,
             NbtSanitizer.ItemInspection mainhand,
             NbtSanitizer.ItemInspection offhand,
             Map<String, NbtSanitizer.ItemInspection> armor,
@@ -228,6 +252,12 @@ public record WorldContextSnapshot(
             }
             root.add("live_recipes", recArr);
         }
+        if (!inSm64 && heldItemLock != null) {
+            root.add("held_item_lock", serializeHeldItemLock(heldItemLock));
+        }
+        if (!inSm64 && targetLock != null) {
+            root.add("target_lock", serializeTargetLock(targetLock));
+        }
         if (!inSm64 && !diagnostics.isEmpty()) {
             JsonArray diagArr = new JsonArray();
             for (DiagnosticFinding finding : diagnostics) {
@@ -243,6 +273,37 @@ public record WorldContextSnapshot(
             root.add("diagnostics", diagArr);
         }
         return root;
+    }
+
+    private static JsonObject serializeHeldItemLock(ItemLockDiagnosis lock) {
+        JsonObject obj = new JsonObject();
+        obj.addProperty("hand", lock.hand());
+        obj.addProperty("item", lock.itemId());
+        if (lock.displayName() != null && !lock.displayName().isBlank()) {
+            obj.addProperty("display_name", lock.displayName());
+        }
+        if (lock.requiredTier() > 0) {
+            obj.addProperty("required_tier", lock.requiredTier());
+        }
+        obj.addProperty("stage", lock.requiredStage());
+        obj.addProperty("current_tier", lock.currentTier());
+        obj.addProperty("how_to_unlock", lock.howToUnlock());
+        return obj;
+    }
+
+    private static JsonObject serializeTargetLock(TargetLockDiagnosis lock) {
+        JsonObject obj = new JsonObject();
+        obj.addProperty("block", lock.blockId());
+        if (lock.displayName() != null && !lock.displayName().isBlank()) {
+            obj.addProperty("display_name", lock.displayName());
+        }
+        if (lock.requiredTier() > 0) {
+            obj.addProperty("required_tier", lock.requiredTier());
+        }
+        obj.addProperty("stage", lock.requiredStage());
+        obj.addProperty("current_tier", lock.currentTier());
+        obj.addProperty("how_to_unlock", lock.howToUnlock());
+        return obj;
     }
 
     private static JsonObject serializeMushroomKingdom(MushroomKingdomContext mk) {
@@ -349,6 +410,48 @@ public record WorldContextSnapshot(
                 arr.add(st);
             }
             prog.add("stages", arr);
+        }
+        if (p.stages().bossChecklist() != null) {
+            StageInspector.BossChecklist bc = p.stages().bossChecklist();
+            JsonObject bcObj = new JsonObject();
+            JsonArray slainArr = new JsonArray();
+            for (String s : bc.slainMilestones()) {
+                slainArr.add(s);
+            }
+            bcObj.add("slain", slainArr);
+            bcObj.addProperty("next_tier", bc.nextTier());
+            bcObj.addProperty("next_tier_name", bc.nextTierName());
+            bcObj.addProperty("next_stage", bc.nextStage());
+            if (!bc.remainingBosses().isEmpty()) {
+                JsonArray remArr = new JsonArray();
+                for (String b : bc.remainingBosses()) {
+                    remArr.add(b);
+                }
+                bcObj.add("remaining_bosses", remArr);
+            }
+            if (bc.missingProof() != null && !bc.missingProof().isBlank()) {
+                bcObj.addProperty("missing_proof", bc.missingProof());
+            }
+            if (bc.trophiesHeld() != null && !bc.trophiesHeld().isBlank()) {
+                bcObj.addProperty("trophies_held", bc.trophiesHeld());
+            }
+            bcObj.addProperty("unlock_requirement", bc.unlockRequirement());
+            prog.add("boss_checklist", bcObj);
+        }
+        if (p.nextQuests() != null) {
+            FtbQuestsInspector.QuestProgressSummary nq = p.nextQuests();
+            JsonObject nqObj = new JsonObject();
+            nqObj.addProperty("chapter", nq.chapterTitle());
+            nqObj.addProperty("completed", nq.completedInChapter());
+            nqObj.addProperty("total", nq.totalInChapter());
+            if (!nq.nextQuests().isEmpty()) {
+                JsonArray avail = new JsonArray();
+                for (String title : nq.nextQuests()) {
+                    avail.add(title);
+                }
+                nqObj.add("available", avail);
+            }
+            prog.add("next_quests", nqObj);
         }
         obj.add("progression", prog);
 

@@ -162,6 +162,10 @@ public final class WorldContextCollector {
         List<StatusEffectSummary> activeEffects = collectStatusEffects(player);
         List<String> hotbarAndKeyItems = collectHotbarAndKeyItems(player);
 
+        FtbQuestsInspector.QuestProgressSummary nextQuests = inMushroomKingdom
+                ? null
+                : FtbQuestsInspector.inspectNextQuests(player, stages.partyTier());
+
         PlayerContext playerCtx = new PlayerContext(
                 player.getGameProfile().getName(),
                 player.gameMode.getGameModeForPlayer().getName(),
@@ -174,6 +178,7 @@ public final class WorldContextCollector {
                 player.getMaxHealth(),
                 player.getFoodData().getFoodLevel(),
                 stages,
+                nextQuests,
                 mainhand,
                 offhand,
                 armor,
@@ -240,6 +245,7 @@ public final class WorldContextCollector {
         BlockPos targetPos = null;
         BlockState targetState = null;
         String targetBlockId = null;
+        boolean targetIsMaskedOre = false;
         NbtSanitizer.BlockEntityInspection targetBe = null;
         Item targetBlockItem = null;
 
@@ -275,6 +281,7 @@ public final class WorldContextCollector {
                 // Non-X-ray masking for disguised locked ores above the player's current Party Tier
                 String maskedId = maskLockedOreIfNeeded(targetState, rawId, stages.partyTier());
                 boolean isMaskedOre = !maskedId.equals(rawId);
+                targetIsMaskedOre = isMaskedOre;
                 targetBlockId = maskedId;
 
                 double distance = eyePos.distanceTo(Vec3.atCenterOf(targetPos));
@@ -354,10 +361,18 @@ public final class WorldContextCollector {
                 profile.facts()
         );
 
-        // 8. Deterministic pre-checks (omitted inside Mushroom Kingdom — no Synota/Minecraft diagnostics!)
+        // 8. Live held-item / target lock diagnosis & deterministic pre-checks (omitted inside Mushroom Kingdom)
+        WorldContextSnapshot.ItemLockDiagnosis heldItemLock = inMushroomKingdom
+                ? null
+                : DiagnosticEngine.diagnoseHeldItemLock(player, stages, mainhandStack, offhandStack);
+        WorldContextSnapshot.TargetLockDiagnosis targetLock = (inMushroomKingdom || targetPos == null || targetState == null)
+                ? null
+                : DiagnosticEngine.diagnoseTargetBlockLock(player, stages, targetState, targetBlockId, targetIsMaskedOre);
+
         List<DiagnosticFinding> diagnostics = inMushroomKingdom
                 ? List.of()
                 : DiagnosticEngine.runDiagnostics(
+                        player,
                         level,
                         stages,
                         mainhandStack,
@@ -370,6 +385,7 @@ public final class WorldContextCollector {
                         targetPos,
                         targetState,
                         targetBlockId,
+                        targetIsMaskedOre,
                         targetBe
                 );
 
@@ -382,6 +398,8 @@ public final class WorldContextCollector {
                 nearbyEntities,
                 nearbyScan,
                 liveRecipes,
+                heldItemLock,
+                targetLock,
                 diagnostics
         );
     }

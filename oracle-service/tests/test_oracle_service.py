@@ -444,6 +444,141 @@ class TestPackIndexerAndRetriever(unittest.TestCase):
             self.assertTrue(t_hits)
             self.assertIn("productivemetalworks:foundry_controller", t_hits[0].chunk.text)
 
+    def test_wave6b_indexes_modpack_guide_kb_and_excludes_qa_and_world_audits(self) -> None:
+        # 1. Exclusion predicate strictly rejects both wave6_qa_audit.md and world_audit_1201_to_1211.md
+        self.assertTrue(is_excluded_doc(Path("docs/handoffs/wave6_qa_audit.md")))
+        self.assertTrue(is_excluded_doc(Path("docs/handoffs/WAVE7_QA_AUDIT.md")))
+        self.assertTrue(is_excluded_doc(Path("docs/handoffs/wave9_balance_audit.md")))
+        self.assertTrue(is_excluded_doc(Path("docs/handoffs/world_audit_1201_to_1211.md")))
+        self.assertFalse(is_excluded_doc(Path("docs/MODPACK_GUIDE_AND_VERITY_KB.md")))
+
+        # 2. Live repo index MUST contain freshly auto-generated MODPACK_GUIDE_AND_VERITY_KB.md
+        kb_chunks = [c for c in self.report.chunks if "MODPACK_GUIDE_AND_VERITY_KB.md" in c.source]
+        self.assertGreater(len(kb_chunks), 0, "Expected docs/MODPACK_GUIDE_AND_VERITY_KB.md to be indexed")
+        kb_combined = "\n".join(c.text for c in kb_chunks)
+        self.assertIn("NeoForge", kb_combined)
+        self.assertIn("1.21.1", kb_combined)
+        self.assertIn("Synota 2.0", kb_combined)
+
+        # 3. Live repo index MUST contain ZERO chunks from wave6_qa_audit.md or world_audit_1201_to_1211.md
+        for chunk in self.report.chunks:
+            src_lower = chunk.source.lower()
+            self.assertNotIn("wave6_qa_audit", src_lower)
+            self.assertNotIn("qa_audit", src_lower)
+            self.assertNotIn("world_audit", src_lower)
+
+        # 4. Synthetic temp repo verifies MODPACK_GUIDE_AND_VERITY_KB.md is indexed while both audit docs yield 0 chunks
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            docs_dir = root / "docs"
+            handoffs = docs_dir / "handoffs"
+            handoffs.mkdir(parents=True, exist_ok=True)
+            (docs_dir / "MODPACK_GUIDE_AND_VERITY_KB.md").write_text(
+                "# Synota 2.0 Player Guide & Verity KB\n\n"
+                "## Progression\nSoft-Loot Gear Locking uses AStages and synota_core across Tiers 0 to 5.\n",
+                encoding="utf-8",
+            )
+            (handoffs / "wave6_qa_audit.md").write_text(
+                "# Wave 6 QA Audit\n\n"
+                "INTERNAL_QA_EXPLOIT_SENTINEL: raw_dropped_mod_table_xyz and unpatched_carryon_audit_row.\n" * 4,
+                encoding="utf-8",
+            )
+            (handoffs / "world_audit_1201_to_1211.md").write_text(
+                "# World Audit 1.20.1 to 1.21.1\n\n"
+                "INTERNAL_WORLD_AUDIT_SENTINEL: terramity, skarrier_mobs, fromthefog.\n" * 4,
+                encoding="utf-8",
+            )
+            synth = build_knowledge_chunks(root)
+            self.assertGreater(synth.counts_by_category.get("docs", 0), 0)
+            combined = "\n".join(c.text for c in synth.chunks)
+            self.assertIn("Soft-Loot Gear Locking", combined)
+            self.assertNotIn("INTERNAL_QA_EXPLOIT_SENTINEL", combined)
+            self.assertNotIn("INTERNAL_WORLD_AUDIT_SENTINEL", combined)
+            self.assertNotIn("wave6_qa_audit", "\n".join(c.source for c in synth.chunks).lower())
+
+    def test_wave6b_live_progression_boss_checklist_held_lock_and_next_quests(self) -> None:
+        clean_env = {
+            k: v
+            for k, v in os.environ.items()
+            if k not in {"PERSONALITY_MODE", "SYNOTA_ORACLE_PERSONALITY_MODE"}
+        }
+        with mock.patch.dict(os.environ, clean_env, clear=True):
+            settings = load_settings()
+
+        prompt = build_rag_system_prompt(settings, [])
+        for term in (
+            "LIVE PROGRESSION, BOSSES, LOCKS & NEXT QUESTS",
+            "player.progression",
+            "boss_checklist",
+            "next_quests",
+            "held_item_lock",
+            "target_lock",
+            "how_to_unlock",
+            "remaining_bosses",
+        ):
+            self.assertIn(term, prompt, f"Missing Wave 6B progression grounding term in prompt: {term}")
+
+        # 1. Vague voice/chat lock query boosted by structured held_item_lock retrieves Tier 2 / Frontier gate info
+        lock_hits = self.retriever.search(
+            "Why can't I fire this right now?",
+            world_context={
+                "player": {
+                    "progression": {
+                        "party_tier": 1,
+                        "party_tier_name": "Tier 1: The Frontier & Forges",
+                        "tech_tier": 1,
+                        "magic_tier": 0,
+                    },
+                    "mainhand": {"id": "scguns:brass_mask", "name": "Brass Mask"},
+                },
+                "held_item_lock": {
+                    "hand": "mainhand",
+                    "item": "scguns:musket",
+                    "display_name": "Musket",
+                    "required_tier": 2,
+                    "stage": "tier_2_sky_and_steel",
+                    "current_tier": 1,
+                    "how_to_unlock": "Defeat a Tier 1 Frontier Guardian (Ferrous Wroughtnaut, Frostmaw, Umvuthi, or Void Blossom) and claim synota:frontier_boss_trophy.",
+                },
+            },
+        )
+        self.assertTrue(lock_hits)
+        lock_text = "\n".join(h.chunk.text for h in lock_hits[:5])
+        self.assertIn("frontier_boss_trophy", lock_text)
+
+        # 2. Vague "What boss should we fight next?" query boosted by live boss_checklist & next_quests
+        boss_hits = self.retriever.search(
+            "What boss should we fight next to unlock the next tier?",
+            world_context={
+                "player": {
+                    "progression": {
+                        "party_tier": 2,
+                        "party_tier_name": "Tier 2: Sky & Steel",
+                        "tech_tier": 2,
+                        "magic_tier": 1,
+                        "boss_checklist": {
+                            "slain": ["Tier 1 Frontier Guardian (boss_t1_frontier_slain)"],
+                            "next_tier": 3,
+                            "next_tier_name": "Tier 3: Scorched Depths",
+                            "next_stage": "tier_3_scorched_depths",
+                            "remaining_bosses": ["Aether Sun Spirit (Aether Gold Dungeon)"],
+                            "unlock_requirement": "Defeat the Aether Sun Spirit for synota:sun_spirit_trophy.",
+                        },
+                        "next_quests": {
+                            "chapter": "Tier 2: Sky & Steel",
+                            "completed": 10,
+                            "total": 34,
+                            "available": ["Conquer the Aether Sun Spirit", "Tech II: Industrial Alloy Seal"],
+                        },
+                    }
+                }
+            },
+        )
+        self.assertTrue(boss_hits)
+        boss_text = "\n".join(h.chunk.text for h in boss_hits[:5])
+        self.assertIn("sun_spirit_trophy", boss_text)
+        self.assertIn("tier_3_scorched_depths", boss_text)
+
 
 class TestVerityVoiceCodec(unittest.TestCase):
     def test_prepare_for_speech_cleans_markdown_and_ids(self) -> None:

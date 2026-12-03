@@ -28,6 +28,14 @@ ECONOMY_INTENT_WORDS: frozenset[str] = frozenset(
 COMBAT_INTENT_WORDS: frozenset[str] = frozenset(
     {"boss", "bosses", "armor", "weapon", "weapons", "sword", "manual", "skill", "parry", "dodge", "guard", "combat", "trophy"}
 )
+PROGRESSION_INTENT_WORDS: frozenset[str] = frozenset(
+    {
+        "next", "tier", "tiers", "stage", "stages", "unlock", "unlocks", "boss", "bosses",
+        "quest", "quests", "progress", "progression", "locked", "sealed", "cant", "cannot",
+        "shoot", "fire", "equip", "wield", "use", "remaining", "trophy", "trophies",
+    }
+)
+QUEST_NEXT_INTENT_WORDS: frozenset[str] = frozenset({"next", "quest", "quests", "chapter", "step", "steps"})
 
 # Matches `namespace:item_path` as a single exact token AND also standard words/numbers
 ID_TOKEN_RE = re.compile(r"[a-z0-9_]+:[a-z0-9_/]+")
@@ -139,6 +147,7 @@ class HybridRagRetriever:
         has_recipe_intent = bool(raw_q_words & RECIPE_INTENT_WORDS)
         has_economy_intent = bool(raw_q_words & ECONOMY_INTENT_WORDS)
         has_combat_intent = bool(raw_q_words & COMBAT_INTENT_WORDS)
+        has_quest_next_intent = bool(raw_q_words & QUEST_NEXT_INTENT_WORDS)
 
         for idx, chunk in enumerate(self.chunks):
             tf = self._doc_tf[idx]
@@ -190,6 +199,8 @@ class HybridRagRetriever:
                 or "side_boss_bestiary" in chunk.source
             ):
                 score *= 1.15
+            elif has_quest_next_intent and chunk.category == "quests":
+                score *= 1.12
             elif chunk.category == "docs":
                 score *= 1.05
             elif chunk.category == "quests":
@@ -231,6 +242,43 @@ class HybridRagRetriever:
             if tname:
                 parts.append(tname)
 
+        raw_q_words = set(WORD_TOKEN_RE.findall(question.lower()))
+        has_prog_intent = bool(raw_q_words & PROGRESSION_INTENT_WORDS)
+
+        held_lock = world_context.get("held_item_lock")
+        if isinstance(held_lock, dict):
+            lock_item = str(held_lock.get("item") or "").strip()
+            lock_name = str(held_lock.get("display_name") or "").strip()
+            lock_stage = str(held_lock.get("stage") or "").strip()
+            lock_unlock = str(held_lock.get("how_to_unlock") or "").strip()
+            if lock_item:
+                parts.append(lock_item)
+                exact_ids.add(lock_item.lower())
+            if lock_name:
+                parts.append(lock_name)
+            if lock_stage:
+                parts.append(lock_stage)
+            if lock_unlock:
+                parts.append(lock_unlock[:180])
+                exact_ids.update(ID_TOKEN_RE.findall(lock_unlock.lower()))
+
+        target_lock = world_context.get("target_lock")
+        if isinstance(target_lock, dict):
+            tlock_id = str(target_lock.get("block") or "").strip()
+            tlock_name = str(target_lock.get("display_name") or "").strip()
+            tlock_stage = str(target_lock.get("stage") or "").strip()
+            tlock_unlock = str(target_lock.get("how_to_unlock") or "").strip()
+            if tlock_id:
+                parts.append(tlock_id)
+                exact_ids.add(tlock_id.lower())
+            if tlock_name:
+                parts.append(tlock_name)
+            if tlock_stage:
+                parts.append(tlock_stage)
+            if tlock_unlock:
+                parts.append(tlock_unlock[:180])
+                exact_ids.update(ID_TOKEN_RE.findall(tlock_unlock.lower()))
+
         player = world_context.get("player")
         if isinstance(player, dict):
             for hand_key in ("mainhand", "offhand"):
@@ -245,6 +293,33 @@ class HybridRagRetriever:
                 tier_name = str(prog.get("party_tier_name") or "").strip()
                 if tier_name:
                     parts.append(tier_name)
+                if has_prog_intent:
+                    bc = prog.get("boss_checklist")
+                    if isinstance(bc, dict):
+                        for k in ("next_tier_name", "next_stage", "missing_proof"):
+                            val = str(bc.get(k) or "").strip()
+                            if val:
+                                parts.append(val)
+                        rem_bosses = bc.get("remaining_bosses")
+                        if isinstance(rem_bosses, list):
+                            for b in rem_bosses[:4]:
+                                bs = str(b).strip()
+                                if bs:
+                                    parts.append(bs)
+                        req_txt = str(bc.get("unlock_requirement") or "").strip()
+                        if req_txt:
+                            exact_ids.update(ID_TOKEN_RE.findall(req_txt.lower()))
+                    nq = prog.get("next_quests")
+                    if isinstance(nq, dict):
+                        chap = str(nq.get("chapter") or "").strip()
+                        if chap:
+                            parts.append(chap)
+                        avail = nq.get("available")
+                        if isinstance(avail, list):
+                            for qtitle in avail[:4]:
+                                qs = str(qtitle).strip()
+                                if qs:
+                                    parts.append(qs)
             curios = player.get("curios")
             if isinstance(curios, list):
                 for entry in curios[:8]:

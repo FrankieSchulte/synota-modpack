@@ -214,3 +214,46 @@ All checks are zero-token, deterministic, zero-mixin, and powered by MC 1.21.1 D
   # Confirm "stt_enabled": true, "stt_ready": true, and run /v1/reindex whenever docs/quests update:
   curl -s -X POST http://127.0.0.1:8787/v1/reindex | python3 -m json.tool
   ```
+
+---
+
+## 8. Wave 6B Update — Live Party Progression, Boss Checklist, Held-Item Lock & FTB Quests Inspector + RAG Audit Exclusions
+
+### 8.1 Zero-Dependency Live Progression, Boss Checklist, Lock Diagnosis & Next-Quest Inspector (`oracle-mod/`)
+Every `/verity`, `/ask`, and Push-to-Talk voice query now automatically captures a compact, structured live progression snapshot using **100% fail-safe, zero-hard-dependency reflection** (plus standard MC 1.21.1 `TagKey<Item>` checks), so `synota_oracle` continues to load cleanly standalone if any companion mod is absent:
+
+1. **Authoritative Party/Tech/Magic Tiers & Live Stages (`StageInspector.java`):**
+   - Reads live `partyTier` (`0..5`), `techTier` (`0..4`), and `magicTier` (`0..4`) directly from `synota_core`'s NeoForge Data Attachment **`com.synota.core.attachment.SynotaAttachments.PROGRESSION`** (`player.hasData(...)` + `player.getData(...)`), with seamless fallback to legacy `synota_core_progress` persistent NBT.
+   - Reads live unlocked stages across **AStages 2.5.x** (`AStagesUtil` / `AStagesHelper` / `AHolder`), **KubeJS** (`dev.latvian.mods.kubejs.stages.Stages`), and entity scoreboard tags (`tier_0_homestead`..`tier_5_convergence`, `boss_t1_frontier_slain`..`boss_t5_apex_conquered`, `tech_t1_foundry`..`tech_t4_quantum`, `magic_t1_initiate`..`magic_t4_archmage`, `magitech_synergy_early/apex`, `curios_slot_t1/t2/t4`).
+2. **Deterministic Boss Checklist & Unlock Requirements (`StageInspector.BossChecklist`):**
+   - Computes `player.progression.boss_checklist` (`slain`, `next_tier`, `next_tier_name`, `next_stage`, `remaining_bosses`, `unlock_requirement`, plus `missing_proof` when Tech/Magic III–IV proof is still needed and `trophies_held` when the player is already carrying Seals/Trophies — including `N/2` count for `synota:void_guardian_trophy` in Tier 4).
+   - Matches `docs/PROGRESSION_CONTRACT.md` & `01_welcome_and_stages.js` / `04*.js` across all 6 tiers (Tier 0 Guild Initiation Seal → Tier 1 Frontier Guardians → Tier 2 Aether Sun Spirit → Tier 3 Netherite Monstrosity/Ignis + T3 Proof → Tier 4 `2+` Cataclysm Guardians + T4 Proof → Tier 5 Convergence Catalyst & Apex Finale).
+3. **Structured Held-Item & Target-Block Lock Diagnosis (`DiagnosticEngine.java` + `WorldContextSnapshot.java`):**
+   - Added **`TIER_5_LOCKED_ITEMS`** (`#synota:tier_5_locked`) alongside `#synota:tier_1_locked`..`#synota:tier_4_locked` (matching `LockedContentHandler.java`) plus **live AStages `ARestrictionManager.ITEM_INSTANCE` reflection** (`StageInspector.findAStagesItemRestrictionStage(...)`) and Tier 5 fallback items.
+   - Emits structured top-level **`held_item_lock`** (`{ hand, item, display_name, required_tier, stage, current_tier, how_to_unlock }`) whenever mainhand or offhand holds an under-tiered soft-loot item, plus **`target_lock`** for sealed portals or locked stations (strictly preserving non-X-ray ore masking so disguised ores never leak).
+4. **Live Next FTB Quest Steps (`FtbQuestsInspector.java`):**
+   - Fail-safe reflection into **`dev.ftb.mods.ftbquests.quest.ServerQuestFile`** (`ServerQuestFile.INSTANCE.getOrCreateTeamData(player)`).
+   - Locates the player's current-tier chapter (`tier_0_homestead`..`tier_5_magitech_convergence`), counts completed vs total quests, and injects the **top 5 currently unlocked, incomplete quest titles** (prioritizing non-optional mainline quests left-to-right) under `player.progression.next_quests` (`{ chapter, completed, total, available }`).
+5. **Local Zero-Token Debug (`OracleChatFormatter.java`):**
+   - `/verity inspect` now displays `Boss Gate`, `Next Quests`, `Held Lock`, and `Target Lock` lines directly in chat for instant live testing without burning LLM tokens.
+
+### 8.2 System Prompts, Retriever Boosting & RAG Audit Exclusions (`OracleSystemPrompt.java` & `oracle-service/`)
+- **Live Progression Grounding (`OracleSystemPrompt.java` & `oracle-service/app/llm.py`):** Instructs Verity to prioritize `player.progression` (`party_tier`, `tech_tier`, `magic_tier`, `stages`, `boss_checklist`, `next_quests`), `held_item_lock`, and `target_lock` whenever players ask about their tier, remaining bosses, next steps, or why an item/weapon/machine cannot be used/fired/equipped.
+- **Retriever Boosting (`oracle-service/app/retriever.py`):** Incorporates `held_item_lock`, `target_lock`, and progression-intent `boss_checklist` / `next_quests` fields into `_build_enriched_query(...)` so vague voice/chat questions (*"Why can't I fire this?"*, *"What boss is next?"*) pull exact matching KB and quest chunks.
+- **RAG Indexing Hygiene (`oracle-service/app/indexer.py`):**
+  - Confirmed auto-generated **`docs/MODPACK_GUIDE_AND_VERITY_KB.md`** indexes cleanly (`CURATED_DOC_GLOBS`).
+  - Excluded **`wave6_qa_audit.md`** alongside **`world_audit_1201_to_1211.md`** (plus any `*qa_audit*`, `*world_audit*`, or `wave<N>_*audit*` filename) via `EXCLUDED_DOC_NAMES` and `is_excluded_doc(path)` so internal QA/world audit tables and dropped-mod lists can never leak into player-facing RAG chunks.
+
+### 8.3 Verification & Proxmox `LXC 133:8787` Reindex Reminder
+- **Java Build:** `./scripts/build_oracle_mod.sh` against NeoForge **`21.1.268`** / JDK **`21.0.13.1`** → `BUILD SUCCESSFUL` (**0 errors, 0 warnings** under `-Xlint:deprecation -Xlint:unchecked`) → `pack/mods/synota_oracle-2.0.0.jar`.
+- **Pack Validation:** `python3 scripts/validate_pack.py` → `Validation PASSED!` (`317` CurseForge mods + `2` local mods, `24` canonical stages).
+- **Sidecar Unit Tests:** `pytest oracle-service/tests/test_oracle_service.py -v` → **32/32 passed** (including Wave 6B live progression/boss/lock/next-quest prompt & retriever tests, live `MODPACK_GUIDE_AND_VERITY_KB.md` indexing check, and live + synthetic exclusion tests for `wave6_qa_audit.md` and `world_audit_1201_to_1211.md`).
+- **Proxmox `LXC 133:8787` Update & Reindex After Wave 6B Merge:**
+  ```bash
+  cd /path/to/synota-modpack
+  git fetch origin && git checkout neoforge-1.21.1 && git pull --ff-only
+  cd oracle-service
+  docker compose up -d --build
+  curl -s -X POST http://127.0.0.1:8787/v1/reindex | python3 -m json.tool
+  curl -s http://127.0.0.1:8787/health | python3 -m json.tool
+  ```
