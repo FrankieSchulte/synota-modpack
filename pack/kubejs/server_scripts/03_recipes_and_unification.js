@@ -191,4 +191,30 @@ ServerEvents.recipes(function (event) {
 
     // Consistent Silent Gear Bronze <-> Mekanism Bronze interchangeability via #c:ingots/bronze
     event.shapeless('mekanism:ingot_bronze', ['silentgear:bronze_ingot']).id('synota:silentgear_to_mekanism_bronze');
+
+    // =========================================================================
+    // 5. WAVE 5 QOL RECIPES (Blasting Plus, Rotten Flesh -> Leather, Cheaper Maps)
+    // =========================================================================
+
+    // Blasting Plus equivalents (Blast Furnace support for vanilla building materials)
+    event.blasting('minecraft:stone', 'minecraft:cobblestone', 0.1).id('synota:blasting_cobblestone_to_stone');
+    event.blasting('minecraft:smooth_stone', 'minecraft:stone', 0.1).id('synota:blasting_stone_to_smooth_stone');
+    event.blasting('minecraft:glass', '#c:sands', 0.1).id('synota:blasting_sand_to_glass');
+    event.blasting('minecraft:brick', 'minecraft:clay_ball', 0.3).id('synota:blasting_clay_to_brick');
+    event.blasting('minecraft:nether_brick', 'minecraft:netherrack', 0.1).id('synota:blasting_netherrack_to_nether_brick');
+
+    // Rotten Flesh -> Leather (Smoker, Campfire, and Furnace curing)
+    event.smoking('minecraft:leather', 'minecraft:rotten_flesh', 0.35).id('synota:smoking_rotten_flesh_to_leather');
+    event.campfireCooking('minecraft:leather', 'minecraft:rotten_flesh', 0.35).id('synota:campfire_rotten_flesh_to_leather');
+    event.smelting('minecraft:leather', 'minecraft:rotten_flesh', 0.35).id('synota:smelting_rotten_flesh_to_leather');
+
+    // Cheaper Maps: 8x Paper + 1x Ink Sac -> Empty Map (vanilla Compass recipe preserved intact)
+    event.shaped('minecraft:map', [
+        'PPP',
+        'PIP',
+        'PPP'
+    ], {
+        P: 'minecraft:paper',
+        I: 'minecraft:ink_sac'
+    }).id('synota:cheaper_map');
 });

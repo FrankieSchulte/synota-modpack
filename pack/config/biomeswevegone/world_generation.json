@@ -1,5 +1,9 @@
 {
   "region_1_weight": 4,
   "region_2_weight": 4,
-  "region_3_weight": 4
+  "region_3_weight": 4,
+  "biomes": {
+    "biomeswevegone:rainbow_beach": false,
+    "biomeswevegone:pumpkin_valley": false
+  }
 }
