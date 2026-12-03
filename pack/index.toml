@@ -6690,7 +6690,7 @@ hash = "7c6432778c1a29ad7fb25e996a8fa3c3e7c43e8a4c2484084e1d4a8c3a0b6c85"
 
 [[files]]
 file = "kubejs/data/simplyswords/capabilities/weapons/types/chakram.json"
-hash = "cc13ba9f921537355ceaeb0075d253d2c4e534077ece6e5594aa72db2f502dec"
+hash = "c396fc646f82f0a0b35a1295015b309e866893fb94f2abcdc5c2ace46df54157"
 
 [[files]]
 file = "kubejs/data/simplyswords/capabilities/weapons/types/greataxe.json"
