@@ -1,0 +1,7 @@
+{
+  "engines": "basic",
+  "volume": 0.85,
+  "useSoundMasterSource": false,
+  "scanStepAmount": 500,
+  "playSoundWithOffset": true
+}

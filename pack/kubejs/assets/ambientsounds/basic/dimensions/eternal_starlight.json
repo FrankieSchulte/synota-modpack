@@ -1,0 +1,152 @@
+{
+  "name": "eternal_starlight",
+  "dimension-names": [
+    "starlight",
+    "eternal_starlight"
+  ],
+  "surface-selector": {
+    "regions": [
+      "surface"
+    ]
+  },
+  "biome-selector": {
+    "always": false
+  },
+  "regions": [
+    {
+      "name": "starlight_base_breeze",
+      "sounds": [
+        {
+          "name": "starlight-breeze",
+          "category": "wind",
+          "files": [
+            "ambientsounds:wind.light-wind",
+            "ambientsounds:wind.light-wind2"
+          ],
+          "volume": 0.28
+        }
+      ]
+    },
+    {
+      "name": "starlight_forests",
+      "biomes": [
+        "starlight_forest",
+        "starlight_dense_forest",
+        "starlight_taiga",
+        "scarlet_forest",
+        "torreya_forest",
+        "glimmer_scrubland",
+        "umbral_plains",
+        "lucent_mycelium_isle"
+      ],
+      "sounds": [
+        {
+          "name": "starlight-crickets",
+          "category": "cricket_night",
+          "files": [
+            "ambientsounds:animals.cricket-night",
+            "ambientsounds:animals.cricket-night3",
+            "ambientsounds:animals.cricket-night5"
+          ],
+          "volume": 0.32
+        },
+        {
+          "name": "starlight-owl",
+          "category": "bird_night",
+          "files": [
+            "ambientsounds:animals.owl"
+          ],
+          "volume": 0.28,
+          "pause": {
+            "min": 450,
+            "max": 3600
+          }
+        }
+      ]
+    },
+    {
+      "name": "starlight_permafrost",
+      "biomes": [
+        "permafrost_peaks",
+        "starlight_permafrost_forest",
+        "icy_sea"
+      ],
+      "sounds": [
+        {
+          "name": "starlight-arctic-wind",
+          "category": "wind",
+          "files": [
+            "ambientsounds:wind.howling-wind",
+            "ambientsounds:wind.heavy-wind"
+          ],
+          "volume": 0.36
+        }
+      ]
+    },
+    {
+      "name": "starlight_dark_abyss",
+      "biomes": [
+        "dark_swamp",
+        "the_abyss",
+        "grim_shore"
+      ],
+      "sounds": [
+        {
+          "name": "starlight-suspense",
+          "category": "suspense",
+          "files": [
+            "ambientsounds:suspense.pale-garden",
+            "ambientsounds:cave.cave-deep1"
+          ],
+          "volume": 0.25
+        }
+      ]
+    },
+    {
+      "name": "starlight_crystalline_desert",
+      "biomes": [
+        "crystallized_desert",
+        "solaris_isles",
+        "warm_shore"
+      ],
+      "sounds": [
+        {
+          "name": "starlight-mesa-wind",
+          "category": "wind",
+          "files": [
+            "ambientsounds:wind.mesa"
+          ],
+          "volume": 0.3
+        },
+        {
+          "name": "starlight-cicadas",
+          "category": "cicadas",
+          "files": [
+            "ambientsounds:animals.cicadas-night"
+          ],
+          "volume": 0.24
+        }
+      ]
+    },
+    {
+      "name": "starlight_waters",
+      "biomes": [
+        "starlit_sea",
+        "lush_shallow_sea",
+        "spiral_kelp_forest",
+        "ether_river",
+        "shimmer_river"
+      ],
+      "sounds": [
+        {
+          "name": "starlight-shore",
+          "category": "wind",
+          "files": [
+            "ambientsounds:water.beach"
+          ],
+          "volume": 0.26
+        }
+      ]
+    }
+  ]
+}

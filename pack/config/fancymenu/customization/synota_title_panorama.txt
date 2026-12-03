@@ -1,0 +1,24 @@
+type = fancymenu_layout
+
+layout-meta {
+  identifier = title_screen
+  render_custom_elements_behind_vanilla = false
+  last_edited_time = 1796284800001
+  is_enabled = true
+  randommode = false
+  randomgroup = 1
+  randomonlyfirsttime = false
+  layout_index = 1
+  [loading_requirement_container_meta:2e9b4a10-1c82-4d30-a119-synotapano00] = [groups:][instances:3f0c5b21-2d93-4e41-b220-synotapano01;]
+  [loading_requirement:fancymenu_loading_requirement_file_exists][requirement_mode:if][req_id:3f0c5b21-2d93-4e41-b220-synotapano01] = config/fancymenu/panoramas/synota_vista/panorama/panorama_0.png
+}
+
+menu_background {
+  panorama_name = synota_vista
+  background_type = panorama
+}
+
+customization {
+  action = backgroundoptions
+  keepaspectratio = false
+}

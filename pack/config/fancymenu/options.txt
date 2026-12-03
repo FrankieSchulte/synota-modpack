@@ -1,0 +1,10 @@
+##[general]
+
+B:play_vanilla_menu_music = 'true';
+B:show_custom_window_icon = 'false';
+
+##[customization]
+
+B:advanced_customization_mode = 'false';
+B:show_customization_overlay = 'false';
+B:modpack_mode = 'true';

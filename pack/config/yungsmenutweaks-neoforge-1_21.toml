@@ -1,0 +1,11 @@
+["YUNG's Menu Tweaks"]
+	# Allows right clicking to cycle backwards through some buttons.
+	# Default: true
+	"Right Click Reverses Cycle Buttons" = true
+	# Allows scrolling the mouse wheel to modify options using a slider
+	# when hovering over the slider.
+	# Default: true
+	"Mouse Scroll Wheel Affects Sliders" = true
+	# Disabled in Synota so YUNG's Menu Tweaks never fights with FancyMenu or Blur+ backgrounds.
+	"Enable Custom Background Texture" = false
+	"Custom Background Texture" = "minecraft:textures/block/dirt.png"

@@ -1,0 +1,118 @@
+{
+  "name": "synota_overworld_biomes",
+  "regions": [
+    "surface"
+  ],
+  "bad-regions": [
+    "rain"
+  ],
+  "variants": [
+    {
+      "biomes": [
+        "pale_bog",
+        "willow_swamp",
+        "cypress_swamplands",
+        "crag_gardens",
+        "bayou"
+      ],
+      "sounds": [
+        {
+          "name": "synota-bog-crickets",
+          "category": "cricket",
+          "files": [
+            "ambientsounds:animals.cricket-swamp",
+            "ambientsounds:animals.frog1"
+          ],
+          "volume": 0.3,
+          "overall-raining": false
+        }
+      ]
+    },
+    {
+      "biomes": [
+        "archwood_forest",
+        "blazing_forest",
+        "cascading_forest",
+        "flashing_forest",
+        "flourishing_forest",
+        "enchanted_tangle",
+        "sakura_grove",
+        "jacaranda_jungle",
+        "sakura_valley",
+        "lavender_forest",
+        "lavender_valley",
+        "moonlight_valley"
+      ],
+      "sounds": [
+        {
+          "name": "synota-grove-birds",
+          "category": "bird_day",
+          "files": [
+            "ambientsounds:animals.bird-ambience2",
+            "ambientsounds:animals.bird-ambience5",
+            "ambientsounds:animals.bird-ambience9"
+          ],
+          "volume": 0.34,
+          "pause": {
+            "min": 150,
+            "max": 850
+          }
+        },
+        {
+          "name": "synota-grove-leaves",
+          "category": "wind",
+          "files": [
+            "ambientsounds:wind.wind-in-leaves"
+          ],
+          "volume": 0.25
+        }
+      ]
+    },
+    {
+      "biomes": [
+        "degraded",
+        "dead_sea",
+        "weeping_witch_forest",
+        "cursed_forest"
+      ],
+      "sounds": [
+        {
+          "name": "synota-blighted-suspense",
+          "category": "suspense",
+          "files": [
+            "ambientsounds:suspense.pale-garden",
+            "ambientsounds:animals.crow"
+          ],
+          "volume": 0.26,
+          "pause": {
+            "min": 300,
+            "max": 2200
+          }
+        }
+      ]
+    },
+    {
+      "biomes": [
+        "scarlet_mountains",
+        "emerald_peaks",
+        "stony_spires",
+        "volcanic_peaks",
+        "howling_peaks",
+        "atacama_desert",
+        "red_rock_valley",
+        "white_mesa"
+      ],
+      "sounds": [
+        {
+          "name": "synota-peak-wind",
+          "category": "wind",
+          "files": [
+            "ambientsounds:wind.howling-wind",
+            "ambientsounds:wind.mesa"
+          ],
+          "volume": 0.32
+        }
+      ]
+    }
+  ]
+}

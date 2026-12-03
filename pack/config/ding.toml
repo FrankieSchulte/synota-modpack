@@ -1,0 +1,18 @@
+[load]
+	# Subtle XP orb chime when Minecraft finishes booting to the main menu
+	playOnLoad = true
+	name = "entity.experience_orb.pickup"
+	volume = 0.35
+	pitch = 1.0
+	category = "master"
+
+[world]
+	# Subtle chime when finished connecting to a world or Synota's server
+	playOnWorld = true
+	nameWorld = "entity.experience_orb.pickup"
+	volumeWorld = 0.35
+	pitchWorld = 1.15
+	categoryWorld = "master"
+
+[resourcesReload]
+	playOnResourcesReload = false

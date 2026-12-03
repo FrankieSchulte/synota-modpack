@@ -1,0 +1,8 @@
+["Screenshot Viewer Hooks"]
+	# Keep Screenshot Viewer cleanly accessible in the Pause Menu and via F2 chat links,
+	# without adding an extra icon button to the FancyMenu title screen.
+	showButtonInGamePauseMenu = true
+	pauseMenuButtonVerticalOffset = 0
+	showButtonOnTitleScreen = false
+	titleScreenButtonHorizontalOffset = 0
+	redirectScreenshotChatLinks = true

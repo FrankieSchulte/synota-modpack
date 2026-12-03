@@ -1,0 +1,40 @@
+{
+  "name": "end",
+  "dimension-names": [
+    "the*end"
+  ],
+  "rain": false,
+  "storm": false,
+  "average-height": 0,
+  "biome-selector": {
+    "always": false
+  },
+  "regions": [
+    {
+      "name": "unknown",
+      "volume": 0.28,
+      "sound-collections": [
+        "suspense"
+      ]
+    },
+    {
+      "name": "nullscape_crystal_winds",
+      "biomes": [
+        "crystal_peaks",
+        "shadowlands",
+        "void_barrens"
+      ],
+      "sounds": [
+        {
+          "name": "end-void-wind",
+          "category": "wind",
+          "files": [
+            "ambientsounds:wind.howling-wind",
+            "ambientsounds:wind.light-wind"
+          ],
+          "volume": 0.24
+        }
+      ]
+    }
+  ]
+}

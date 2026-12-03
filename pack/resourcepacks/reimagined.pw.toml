@@ -1,0 +1,13 @@
+name = "Reimagined (16x)"
+filename = "Reimagined_v1.63.7.zip"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/ta5dy0aA/versions/3tFrhmJ5/%C2%A7aReimagined%C2%A70_%C2%A78%5Bv1.63.7%5D%C2%A70.zip"
+hash-format = "sha512"
+hash = "2bd746f3c2f6c2f804ba69d5238e0effee1425b1d03b90631b2c8cda19a5f470cea9161f228b084b2368e147a4618f8b6e4cec56c5971590e727828958e42f8b"
+
+[update]
+[update.modrinth]
+mod-id = "ta5dy0aA"
+version = "3tFrhmJ5"

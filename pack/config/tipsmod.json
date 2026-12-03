@@ -1,0 +1,8 @@
+{
+  "default_cycle_time": 6000,
+  "ignored_namespaces": [
+    "tipsmod"
+  ],
+  "ignored_tip_ids": [],
+  "tip_render_width_percentage": 0.48
+}
