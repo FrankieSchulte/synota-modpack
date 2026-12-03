@@ -201,6 +201,48 @@ public final class OracleChatFormatter {
                                     + " [" + String.join(", ", p.stages().sources()) + "]")
                                     .withStyle(ChatFormatting.YELLOW))
             );
+
+            if (p.stages().bossChecklist() != null) {
+                var bc = p.stages().bossChecklist();
+                String bossLine = bc.remainingBosses().isEmpty()
+                        ? bc.unlockRequirement()
+                        : ("Next -> " + bc.nextTierName() + " | Remaining: " + String.join(", ", bc.remainingBosses()));
+                player.sendSystemMessage(
+                        Component.literal("  Boss Gate: ").withStyle(ChatFormatting.GRAY)
+                                .append(Component.literal(bossLine).withStyle(ChatFormatting.GOLD))
+                );
+            }
+
+            if (p.nextQuests() != null && !p.nextQuests().nextQuests().isEmpty()) {
+                var nq = p.nextQuests();
+                String qLine = nq.chapterTitle() + " (" + nq.completedInChapter() + "/" + nq.totalInChapter() + "): "
+                        + String.join(" · ", nq.nextQuests());
+                player.sendSystemMessage(
+                        Component.literal("  Next Quests: ").withStyle(ChatFormatting.GRAY)
+                                .append(Component.literal(qLine).withStyle(ChatFormatting.AQUA))
+                );
+            }
+
+            if (snapshot.heldItemLock() != null) {
+                var lock = snapshot.heldItemLock();
+                player.sendSystemMessage(
+                        Component.literal("  Held Lock: ").withStyle(ChatFormatting.GRAY)
+                                .append(Component.literal(lock.hand() + " " + lock.itemId()
+                                        + " requires " + lock.requiredStage()
+                                        + " (source: " + lock.source() + ")")
+                                        .withStyle(ChatFormatting.RED))
+                );
+            }
+            if (snapshot.targetLock() != null) {
+                var tLock = snapshot.targetLock();
+                player.sendSystemMessage(
+                        Component.literal("  Target Lock: ").withStyle(ChatFormatting.GRAY)
+                                .append(Component.literal(tLock.blockId()
+                                        + " requires " + tLock.requiredStage()
+                                        + " (source: " + tLock.source() + ")")
+                                        .withStyle(ChatFormatting.RED))
+                );
+            }
         }
 
         if (p.mainhand() != null) {

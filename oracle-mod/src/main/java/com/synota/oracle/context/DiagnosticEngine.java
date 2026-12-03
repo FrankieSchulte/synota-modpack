@@ -3,7 +3,9 @@ package com.synota.oracle.context;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.synota.oracle.context.WorldContextSnapshot.DiagnosticFinding;
+import com.synota.oracle.context.WorldContextSnapshot.ItemLockDiagnosis;
 import com.synota.oracle.context.WorldContextSnapshot.Severity;
+import com.synota.oracle.context.WorldContextSnapshot.TargetLockDiagnosis;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -11,11 +13,13 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -50,6 +54,7 @@ public final class DiagnosticEngine {
     public static final TagKey<Item> TIER_2_LOCKED_ITEMS = ItemTags.create(ResourceLocation.fromNamespaceAndPath("synota", "tier_2_locked"));
     public static final TagKey<Item> TIER_3_LOCKED_ITEMS = ItemTags.create(ResourceLocation.fromNamespaceAndPath("synota", "tier_3_locked"));
     public static final TagKey<Item> TIER_4_LOCKED_ITEMS = ItemTags.create(ResourceLocation.fromNamespaceAndPath("synota", "tier_4_locked"));
+    public static final TagKey<Item> TIER_5_LOCKED_ITEMS = ItemTags.create(ResourceLocation.fromNamespaceAndPath("synota", "tier_5_locked"));
 
     public static final TagKey<Block> TIER_1_ORES = BlockTags.create(ResourceLocation.fromNamespaceAndPath("synota", "tier_1_ores"));
     public static final TagKey<Block> TIER_2_ORES = BlockTags.create(ResourceLocation.fromNamespaceAndPath("synota", "tier_2_ores"));
@@ -163,17 +168,207 @@ public final class DiagnosticEngine {
         return FALLBACK_ORE_TIERS.getOrDefault(blockId, 0);
     }
 
-    public static int getRequiredTierForItem(ItemStack stack, String itemId) {
+    public static int getTaggedRequiredTierForItem(ItemStack stack) {
         if (stack != null && !stack.isEmpty()) {
+            if (stack.is(TIER_5_LOCKED_ITEMS)) return 5;
             if (stack.is(TIER_4_LOCKED_ITEMS)) return 4;
             if (stack.is(TIER_3_LOCKED_ITEMS)) return 3;
             if (stack.is(TIER_2_LOCKED_ITEMS)) return 2;
             if (stack.is(TIER_1_LOCKED_ITEMS)) return 1;
         }
+        return 0;
+    }
+
+    public static int getRequiredTierForItem(ItemStack stack, String itemId) {
+        int tagged = getTaggedRequiredTierForItem(stack);
+        if (tagged > 0) {
+            return tagged;
+        }
         return inferFallbackItemOrBlockTier(itemId);
     }
 
+    /**
+     * Checks mainhand first (then offhand) against {@code #synota:tier_1_locked..tier_5_locked},
+     * live AStages item restrictions, and conservative fallback tier rules.
+     */
+    public static ItemLockDiagnosis diagnoseHeldItemLock(
+            ServerPlayer player,
+            StageInspector.StageProfile stages,
+            ItemStack mainhand,
+            ItemStack offhand
+    ) {
+        ItemLockDiagnosis mainLock = diagnoseItemLock(player, stages, mainhand, "mainhand");
+        if (mainLock != null) {
+            return mainLock;
+        }
+        return diagnoseItemLock(player, stages, offhand, "offhand");
+    }
+
+    public static ItemLockDiagnosis diagnoseItemLock(
+            ServerPlayer player,
+            StageInspector.StageProfile stages,
+            ItemStack stack,
+            String handLabel
+    ) {
+        if (stages == null || stack == null || stack.isEmpty()) {
+            return null;
+        }
+        String itemId = itemIdOf(stack);
+        String displayName = stack.getHoverName().getString();
+        int currentTier = stages.partyTier();
+
+        // 1. Canonical #synota:tier_1_locked..tier_5_locked item tags
+        int taggedTier = getTaggedRequiredTierForItem(stack);
+        if (taggedTier > 0 && currentTier < taggedTier) {
+            String stage = tierStageId(taggedTier);
+            return new ItemLockDiagnosis(
+                    handLabel,
+                    itemId,
+                    displayName,
+                    taggedTier,
+                    stage,
+                    currentTier,
+                    "synota_tag",
+                    unlockHintForTier(taggedTier)
+            );
+        }
+
+        // 2. Live AStages item/mod/tag restriction reflection (fail-safe)
+        String astagesStage = StageInspector.findAStagesItemRestrictionStage(player, stages, stack);
+        if (astagesStage != null && !astagesStage.isBlank()) {
+            int reqTier = StageInspector.tierForStageId(astagesStage);
+            return new ItemLockDiagnosis(
+                    handLabel,
+                    itemId,
+                    displayName,
+                    reqTier,
+                    astagesStage,
+                    currentTier,
+                    "astages",
+                    unlockHintForStage(astagesStage, reqTier)
+            );
+        }
+
+        // 3. Conservative fallback tier table (works even if tags aren't loaded in standalone dev)
+        int fallbackTier = inferFallbackItemOrBlockTier(itemId);
+        if (fallbackTier > 0 && currentTier < fallbackTier) {
+            String stage = tierStageId(fallbackTier);
+            return new ItemLockDiagnosis(
+                    handLabel,
+                    itemId,
+                    displayName,
+                    fallbackTier,
+                    stage,
+                    currentTier,
+                    "fallback_tier",
+                    unlockHintForTier(fallbackTier)
+            );
+        }
+        return null;
+    }
+
+    /**
+     * Checks a looked-at block/workstation/portal for stage locks while strictly respecting
+     * non-X-ray ore masking (masked ores NEVER leak their hidden block identity).
+     */
+    public static TargetLockDiagnosis diagnoseTargetBlockLock(
+            ServerPlayer player,
+            StageInspector.StageProfile stages,
+            BlockState targetState,
+            String targetBlockId,
+            boolean targetIsMaskedOre
+    ) {
+        if (stages == null || targetIsMaskedOre || targetBlockId == null || targetBlockId.isBlank()) {
+            return null;
+        }
+        int currentTier = stages.partyTier();
+        String displayName = targetState != null
+                ? targetState.getBlock().getName().getString()
+                : targetBlockId;
+
+        if (targetBlockId.equals("minecraft:nether_portal") && currentTier < 3) {
+            return new TargetLockDiagnosis(
+                    targetBlockId,
+                    displayName,
+                    3,
+                    tierStageId(3),
+                    currentTier,
+                    "dimension_gate",
+                    unlockHintForTier(3)
+            );
+        }
+        if ((targetBlockId.equals("minecraft:end_portal_frame") || targetBlockId.equals("minecraft:end_portal")) && currentTier < 4) {
+            return new TargetLockDiagnosis(
+                    targetBlockId,
+                    displayName,
+                    4,
+                    tierStageId(4),
+                    currentTier,
+                    "dimension_gate",
+                    unlockHintForTier(4)
+            );
+        }
+        if (targetBlockId.equals("aether:aether_portal") && currentTier < 2) {
+            return new TargetLockDiagnosis(
+                    targetBlockId,
+                    displayName,
+                    2,
+                    tierStageId(2),
+                    currentTier,
+                    "dimension_gate",
+                    unlockHintForTier(2)
+            );
+        }
+
+        if (targetState != null) {
+            Item asItem = targetState.getBlock().asItem();
+            if (asItem != Items.AIR) {
+                ItemStack blockStack = new ItemStack(asItem);
+                int taggedTier = getTaggedRequiredTierForItem(blockStack);
+                if (taggedTier > 0 && currentTier < taggedTier) {
+                    return new TargetLockDiagnosis(
+                            targetBlockId,
+                            displayName,
+                            taggedTier,
+                            tierStageId(taggedTier),
+                            currentTier,
+                            "synota_tag",
+                            unlockHintForTier(taggedTier)
+                    );
+                }
+                String astagesStage = StageInspector.findAStagesItemRestrictionStage(player, stages, blockStack);
+                if (astagesStage != null && !astagesStage.isBlank()) {
+                    int reqTier = StageInspector.tierForStageId(astagesStage);
+                    return new TargetLockDiagnosis(
+                            targetBlockId,
+                            displayName,
+                            reqTier,
+                            astagesStage,
+                            currentTier,
+                            "astages",
+                            unlockHintForStage(astagesStage, reqTier)
+                    );
+                }
+            }
+        }
+
+        int fallbackTier = inferFallbackItemOrBlockTier(targetBlockId);
+        if (fallbackTier > 0 && currentTier < fallbackTier) {
+            return new TargetLockDiagnosis(
+                    targetBlockId,
+                    displayName,
+                    fallbackTier,
+                    tierStageId(fallbackTier),
+                    currentTier,
+                    "fallback_tier",
+                    unlockHintForTier(fallbackTier)
+            );
+        }
+        return null;
+    }
+
     public static List<DiagnosticFinding> runDiagnostics(
+            ServerPlayer player,
             ServerLevel level,
             StageInspector.StageProfile stages,
             ItemStack mainhand,
@@ -186,13 +381,14 @@ public final class DiagnosticEngine {
             BlockPos targetPos,
             BlockState targetState,
             String targetBlockId,
+            boolean targetIsMaskedOre,
             NbtSanitizer.BlockEntityInspection targetBe
     ) {
         List<DiagnosticFinding> findings = new ArrayList<>();
 
         // 1. Stage-lock checks on held items, player Curios/Data Components/effects/trophies & target block
-        checkHeldItemGate(stages, mainhand, "mainhand", findings);
-        checkHeldItemGate(stages, offhand, "offhand", findings);
+        checkHeldItemGate(player, stages, mainhand, "mainhand", findings);
+        checkHeldItemGate(player, stages, offhand, "offhand", findings);
         checkPlayerGearAndStatusDiagnostics(
                 level,
                 stages,
@@ -206,7 +402,7 @@ public final class DiagnosticEngine {
                 findings
         );
         if (targetPos != null && targetState != null && targetBlockId != null) {
-            checkTargetBlockGate(stages, targetBlockId, findings);
+            checkTargetBlockGate(player, stages, targetState, targetBlockId, targetIsMaskedOre, findings);
             checkProductiveMetalworksDiagnostics(level, targetPos, targetState, targetBlockId, targetBe, findings);
             checkPowahDiagnostics(level, targetPos, targetState, targetBlockId, targetBe, findings);
             checkFluxNetworksDiagnostics(level, targetPos, targetBlockId, targetBe, findings);
@@ -454,69 +650,47 @@ public final class DiagnosticEngine {
     }
 
     private static void checkHeldItemGate(
+            ServerPlayer player,
             StageInspector.StageProfile stages,
             ItemStack stack,
             String handLabel,
             List<DiagnosticFinding> out
     ) {
-        if (stack == null || stack.isEmpty()) {
-            return;
-        }
-        ResourceLocation key = BuiltInRegistries.ITEM.getKey(stack.getItem());
-        String itemId = key != null ? key.toString() : "";
-        int reqTier = getRequiredTierForItem(stack, itemId);
-        if (reqTier > 0 && stages.partyTier() < reqTier) {
+        ItemLockDiagnosis lock = diagnoseItemLock(player, stages, stack, handLabel);
+        if (lock != null) {
+            String tierText = lock.requiredTier() > 0
+                    ? (" (Party Tier " + lock.requiredTier() + ")")
+                    : "";
             out.add(new DiagnosticFinding(
                     Severity.ERROR,
                     "progression_gate",
-                    "Item in " + handLabel + " (" + itemId + ") requires " + tierStageId(reqTier)
-                            + " (Party Tier " + reqTier + "), but player is at Party Tier " + stages.partyTier() + ".",
-                    unlockHintForTier(reqTier)
+                    "Item in " + lock.hand() + " (" + lock.itemId() + ") is soft-loot locked — requires "
+                            + lock.requiredStage() + tierText
+                            + ", while player is at Party Tier " + lock.currentTier() + ".",
+                    lock.howToUnlock()
             ));
         }
     }
 
     private static void checkTargetBlockGate(
+            ServerPlayer player,
             StageInspector.StageProfile stages,
+            BlockState targetState,
             String blockId,
+            boolean targetIsMaskedOre,
             List<DiagnosticFinding> out
     ) {
-        if (blockId.equals("minecraft:nether_portal") && stages.partyTier() < 3) {
+        TargetLockDiagnosis lock = diagnoseTargetBlockLock(player, stages, targetState, blockId, targetIsMaskedOre);
+        if (lock != null) {
+            String tierText = lock.requiredTier() > 0
+                    ? (" (Party Tier " + lock.requiredTier() + ")")
+                    : "";
             out.add(new DiagnosticFinding(
                     Severity.ERROR,
                     "progression_gate",
-                    "The Nether Portal is sealed until tier_3_scorched_depths (Party Tier 3); player is at Party Tier " + stages.partyTier() + ".",
-                    unlockHintForTier(3)
-            ));
-            return;
-        }
-        if ((blockId.equals("minecraft:end_portal_frame") || blockId.equals("minecraft:end_portal")) && stages.partyTier() < 4) {
-            out.add(new DiagnosticFinding(
-                    Severity.ERROR,
-                    "progression_gate",
-                    "The End Portal is sealed until tier_4_void_mastery (Party Tier 4); player is at Party Tier " + stages.partyTier() + ".",
-                    unlockHintForTier(4)
-            ));
-            return;
-        }
-        if (blockId.equals("aether:aether_portal") && stages.partyTier() < 2) {
-            out.add(new DiagnosticFinding(
-                    Severity.ERROR,
-                    "progression_gate",
-                    "The Aether Portal is sealed until tier_2_sky_and_steel (Party Tier 2); player is at Party Tier " + stages.partyTier() + ".",
-                    unlockHintForTier(2)
-            ));
-            return;
-        }
-
-        int reqTier = inferFallbackItemOrBlockTier(blockId);
-        if (reqTier > 0 && stages.partyTier() < reqTier) {
-            out.add(new DiagnosticFinding(
-                    Severity.ERROR,
-                    "progression_gate",
-                    "Target block (" + blockId + ") is gated to " + tierStageId(reqTier)
-                            + " (Party Tier " + reqTier + "), while player is at Party Tier " + stages.partyTier() + ".",
-                    unlockHintForTier(reqTier)
+                    "Target block (" + lock.blockId() + ") is gated to " + lock.requiredStage() + tierText
+                            + ", while player is at Party Tier " + lock.currentTier() + ".",
+                    lock.howToUnlock()
             ));
         }
     }
@@ -3588,10 +3762,21 @@ public final class DiagnosticEngine {
                 || id.equals("evilcraft:blood_infuser")) {
             return 3;
         }
+        if (id.equals("modern_industrialization:quantum_machine_hull")
+                || id.equals("modern_industrialization:quantum_machine_casing")
+                || id.equals("modern_industrialization:quantum_sword")
+                || id.equals("modern_industrialization:quantum_upgrade")
+                || id.equals("modern_industrialization:quantum_helmet")
+                || id.equals("modern_industrialization:quantum_chestplate")
+                || id.equals("modern_industrialization:quantum_leggings")
+                || id.equals("modern_industrialization:quantum_boots")) {
+            return 5;
+        }
         if (id.equals("irons_spellbooks:netherite_spell_book")
                 || id.equals("irons_spellbooks:dragonskin_spell_book")
                 || id.equals("ars_nouveau:archmage_spell_book")
                 || id.equals("rsinfinitybooster:dimension_card")
+                || id.equals("orbital_railgun:orbital_railgun")
                 || id.startsWith("mekanism:")
                 || id.startsWith("mekanismgenerators:")
                 || id.startsWith("mekanismtools:")) {
@@ -3601,14 +3786,45 @@ public final class DiagnosticEngine {
     }
 
     private static String tierStageId(int tier) {
-        return switch (tier) {
-            case 1 -> "tier_1_frontier";
-            case 2 -> "tier_2_sky_and_steel";
-            case 3 -> "tier_3_scorched_depths";
-            case 4 -> "tier_4_void_mastery";
-            case 5 -> "tier_5_convergence";
-            default -> "tier_0_homestead";
-        };
+        return StageInspector.tierStageId(tier);
+    }
+
+    private static String unlockHintForStage(String stageId, int requiredTier) {
+        if (stageId != null) {
+            switch (stageId.trim().toLowerCase(Locale.ROOT)) {
+                case "tech_t1_foundry" -> {
+                    return "Craft and submit the Foundry Seal (synota:tech_proof_t1) in Chapter 1 to unlock Tech I.";
+                }
+                case "tech_t2_industrial" -> {
+                    return "Craft and submit the Industrial Alloy Seal (synota:tech_proof_t2) in Chapter 2 to unlock Tech II.";
+                }
+                case "tech_t3_logistics" -> {
+                    return "Craft and submit the Logistics Core Seal (synota:tech_proof_t3) in Chapter 3 to unlock Tech III.";
+                }
+                case "tech_t4_quantum" -> {
+                    return "Craft and submit the Quantum Singularity Seal (synota:tech_proof_t4) in Chapter 4 to unlock Tech IV.";
+                }
+                case "magic_t1_initiate" -> {
+                    return "Craft and submit the Arcane Initiate Seal (synota:magic_proof_t1) in Chapter 1 to unlock Magic I.";
+                }
+                case "magic_t2_botanical" -> {
+                    return "Craft and submit the Verdant Aura Seal (synota:magic_proof_t2) in Chapter 2 to unlock Magic II.";
+                }
+                case "magic_t3_occult" -> {
+                    return "Craft and submit the Spirit Conduit Seal (synota:magic_proof_t3) in Chapter 3 to unlock Magic III.";
+                }
+                case "magic_t4_archmage" -> {
+                    return "Craft and submit the Archmage Astral Seal (synota:magic_proof_t4) in Chapter 4 to unlock Magic IV.";
+                }
+                default -> {
+                    // Fall through to party tier unlock hint below
+                }
+            }
+        }
+        if (requiredTier > 0) {
+            return unlockHintForTier(requiredTier);
+        }
+        return "Unlock stage '" + stageId + "' in your Questbook (N) to use this item.";
     }
 
     private static String unlockHintForTier(int tier) {

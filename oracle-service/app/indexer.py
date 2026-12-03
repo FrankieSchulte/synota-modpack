@@ -31,13 +31,17 @@ CURATED_DOC_GLOBS: tuple[str, ...] = (
 )
 
 # Explicitly excluded internal/legacy documents that must NEVER enter player-facing RAG chunks.
-# In particular, `world_audit_1201_to_1211.md` contains raw 1.20.1 audit tables and dropped-mod names
-# (terramity, skarrier_mobs, fromthefog, deeperdarker, aether_redux, tconstruct, thermal, botania,
-# bloodmagic) that would pollute Verity's 1.21.1 retrieval; curated 1.21.1 worldgen facts live in
-# `llm.py` / `OracleSystemPrompt.java` and `from_mod_integration_nf21.md`.
+# - `world_audit_1201_to_1211.md` contains raw 1.20.1 audit tables and dropped-mod names
+#   (terramity, skarrier_mobs, fromthefog, deeperdarker, aether_redux, tconstruct, thermal, botania,
+#   bloodmagic) that would pollute Verity's 1.21.1 retrieval.
+# - `wave6_qa_audit.md` (and any `*qa_audit*` / `wave*_audit*` file) contains internal QA triage,
+#   exploit/carry-on checklists, and audit tables that must never leak into player-facing replies.
+# Curated player-facing 1.21.1 knowledge lives in `docs/MODPACK_GUIDE_AND_VERITY_KB.md`,
+# `llm.py` / `OracleSystemPrompt.java`, and `from_*_nf21.md`.
 EXCLUDED_DOC_NAMES: frozenset[str] = frozenset(
     {
         "world_audit_1201_to_1211.md",
+        "wave6_qa_audit.md",
         "from_mod_integration.md",
         "from_quests_gating.md",
         "from_skills_economy.md",
@@ -51,13 +55,17 @@ EXCLUDED_DOC_NAMES: frozenset[str] = frozenset(
     }
 )
 
+_WAVE_AUDIT_NAME_RE = re.compile(r"wave\d+[_-].*audit", re.IGNORECASE)
+
 
 def is_excluded_doc(path: Path) -> bool:
-    """Return True if a doc file is a raw audit or legacy 1.20.1 handoff excluded from RAG."""
+    """Return True if a doc file is an internal QA/world audit or legacy 1.20.1 handoff excluded from RAG."""
     name_lower = path.name.lower()
     if name_lower in EXCLUDED_DOC_NAMES:
         return True
-    if "world_audit" in name_lower:
+    if "world_audit" in name_lower or "qa_audit" in name_lower:
+        return True
+    if _WAVE_AUDIT_NAME_RE.search(name_lower):
         return True
     return False
 
