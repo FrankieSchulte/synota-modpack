@@ -2,7 +2,7 @@
 
 - **Branch:** `nf21/quests-and-gating`
 - **Target Platform:** Minecraft `1.21.1` · NeoForge `21.1.268` · Java 21
-- **Status:** Complete & Verified (Wave 4B updated: `python3 scripts/validate_pack.py` PASSED, `node --check` 11/11 clean, 288-JAR audit **0 errors** across 11 JS scripts + 19 FTB Quests `.snbt` files / **508 quests** / **2,041 unique positive hex IDs**).
+- **Status:** Complete & Verified (Wave 5 updated: `python3 scripts/validate_pack.py` PASSED, `node --check` 11/11 clean, full JAR audit **0 errors** across 11 JS scripts + 19 FTB Quests `.snbt` files / **550 quests** / **2,210 unique positive hex IDs**).
 
 ---
 
@@ -140,3 +140,27 @@ All coin prices and Tier brackets in the Frontier Guild Market were preserved 1:
 - **`#synota:tier_1_ores`:** Add `scguns:anthralite_ore`, `scguns:deepslate_anthralite_ore`, `scguns:sulfur_ore`, `scguns:deepslate_sulfur_ore`.
 - **`#synota:tier_3_ores`:** Add `scguns:nether_sulfur_ore`, `scguns:vehement_coal_ore`.
 - **`#synota:tier_{1..4}_locked`:** Add representative held-item badges for `sgearmetalworks`, `simplyswords`, `scguns`, `irons_jewelry`, `functionalstorage`, `torchmaster`, `apothic_enchanting`, `powah`, `reliquary`, `ars_additions`, `ars_ocultas`, `notenoughtrials`, `cataclysm_spellbooks`, `fluxnetworks`, and `compactmachines` matching §4.2 above.
+
+---
+
+## 5. Wave 5 Addendum — Post-Wave-4 Market Sync, Brewin' and Chewin' & Handbook Polish
+
+- **Baseline:** `neoforge-1.21.1` (MC `1.21.1` · NeoForge `21.1.268` · 317 CurseForge mods + 2 local mods).
+- **Verification:** `python3 scripts/validate_pack.py` PASSED · `node --check` 11/11 clean · full audit **0 errors** across 11 JS scripts + 19 `.snbt` files (**550 quests**, **2,210 globally unique positive 16-char uppercase hex IDs**, **0 overlaps**, **0 unescaped `& `**, **0 legacy NBT**).
+
+### 5.1 Post-Wave-4 Frontier Guild Market Sync (`from_skills_economy_nf21.md` §§5.3–5.4)
+- **`frontier_guild_market.snbt`:**
+  - Reduced `Permit: Waystone` (`20 Silver` → **`12 Silver`**) and added `Buy: Warp Stone` (**`25 Silver`**, Tier 1, `waystones:warp_stone`) at `(12.8, 0.0)`.
+- **`market_materials_and_trackers.snbt` (+37 new cards, 10 tracker price reductions):**
+  - Added `Tracker: Nature's Compass` (**`12 Silver`**, T1) and `Tracker: Explorer's Compass` (**`25 Silver`**, T2) at `(12.8, 0.0)` and `(14.4, 0.0)`.
+  - Reduced Boss Tracker & Cataclysm Eye prices: `Void Lily` (`15 S` → **`12 S`**), `Night Lich Soul Star` (`50 S` → **`35 S`**), `Netherite Monstrosity` & `Ignis` (`6 G` → **`4 G`**), Tier 4 Cataclysm Eyes (`15 G` → **`8 G`**), and `Scylla Storm Eye` (`18 G` → **`10 G`**).
+  - Added all **35 individual Wave 4 material trades** (expanding Agent 3's 32 §5.4 rows across 4 tier-grouped rows at `y: 12.6d..18.0d` covering `Iron's Gems 'n Jewelry`, `Scorched Guns`, `Powah`, `Apothic Enchanting`, and `Reliquary`, using `2 Gold` for `8x scguns:scorched_ingot` and aligning stage locks with `02*` so players never buy a locked item early).
+
+### 5.2 Wave 5 Quests & Guild Handbook Updates (+4 Quests)
+- **`side_culinary_and_ranching.snbt` (`(0.0, 2.4)`):** Added *Brewin' and Chewin': Kegs, Cheese & Brews* (`brewinandchewin:keg`, `tankard`, `flaxen_cheese_wheel`), introducing Keg temperature blocks, Hands-On Delight keg interaction, cheese aging, and tavern brews.
+- **`tier_1_frontier.snbt` (`(13.2, 5.0)`):** Added optional Tier 1 Homestead spotlight *Homestead Craft: Tavern Kegs & Troughs* (`brewinandchewin:keg`, `animal_feeding_trough:feeding_trough`).
+- **`guild_handbook.snbt` (`(4.4, 4.4)` & `(6.6, 4.4)`):** Completed the symmetric 4×3 Handbook grid with *Talk to Verity & Voice Stealth* (Verity Push-to-Talk via Options -> Controls -> Key Binds with auto proximity-mute, plus Voice Chat Interaction Sculk/Warden alerts) and *Homestead Comfort: Anvils & Campfires* (Easy Anvils no Too Expensive cap + persistent items, and Comfortable Campfires gentle Regeneration).
+
+### 5.3 Wave 5 QoL AStages & Starter-Book Sanity Audit (`01*`, `02*.js`)
+- Confirmed **0 references** to any of the 8 Wave 5 QoL mods (`brewinandchewin`, `easyanvils`, `voice_to_sculk`, `bettersafebed`, `universalbonemeal`, `animal_feeding_trough`, `noanimaltemptdelay`, `comfortable_campfires`) in `02*.js` — zero false locks.
+- Confirmed against Agent 4 §8.5 that none of the 8 Wave 5 mods inject starter guidebooks on first join (`01_welcome_and_stages.js` unchanged and clean).
