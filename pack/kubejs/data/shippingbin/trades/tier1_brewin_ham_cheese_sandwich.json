@@ -1,0 +1,13 @@
+{
+  "attribute": "shippingbin:meat_sell_multiplier",
+  "input": {
+    "count": 4,
+    "ingredient": {
+      "item": "brewinandchewin:ham_and_cheese_sandwich"
+    }
+  },
+  "output": {
+    "id": "lightmanscurrency:coin_iron",
+    "count": 3
+  }
+}
