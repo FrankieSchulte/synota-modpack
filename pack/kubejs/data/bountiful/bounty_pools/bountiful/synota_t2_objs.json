@@ -234,6 +234,24 @@
         "max": 12
       },
       "unitWorth": 1600
+    },
+    "t2_obj_brewin_steel_toe_stout": {
+      "type": "item",
+      "content": "brewinandchewin:steel_toe_stout",
+      "amount": {
+        "min": 3,
+        "max": 8
+      },
+      "unitWorth": 2600
+    },
+    "t2_obj_brewin_fiery_fondue": {
+      "type": "item",
+      "content": "brewinandchewin:fiery_fondue",
+      "amount": {
+        "min": 3,
+        "max": 8
+      },
+      "unitWorth": 2600
     }
   }
 }

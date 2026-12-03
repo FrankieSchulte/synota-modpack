@@ -242,3 +242,48 @@ All schemas & item/block/entity IDs were verified directly against **74 cached N
 | Ordnance T4: Plasma Cores (x2) | T4 | `10 Gold` | `2x scguns:plasma_core` | `3 G` | `3.3×` |
 | Magic T4: Apothic Infused Breath (x4) | T4 | `7 Gold` | `4x apothic_enchanting:infused_breath` | `2 G` | `3.5×` |
 | Magic T4: Apothic Endshelves (x4) | T4 | `7 Gold` | `4x apothic_enchanting:endshelf` | `2 G` | `3.5×` |
+
+---
+
+## 6. Wave 5 Update — Brewin' and Chewin' Culinary, Economy, Bountiful & Loot Sanity Check
+
+All Wave 5 additions use **100% JAR-verified** `brewinandchewin` 4.5.0 item IDs from `docs/handoffs/from_mod_integration_nf21.md` §8.5 and preserve the Terraria `100:1` coin curve, Shipping Bin `2 <= output.count <= 42` (`output.id` 1.21.1 schema), and Anti-Arbitrage Law (Bountiful `<= 1.7×` bin; Market `>= 2.5×` bin).
+
+### 6.1 Culinary Progression & Farming Skill Tree XP
+- **`pack/kubejs/data/synota/tags/item/hearty_meals.json`** (`117` → **`147`** entries):
+  - Added **14** aged cheeses & tavern dishes (`flaxen_cheese_wedge`, `scarlet_cheese_wedge`, `cheesy_pasta`, `creamy_onion_soup`, `fiery_fondue`, `ham_and_cheese_sandwich`, `horror_lasagna`, `pizza_slice`, `quiche_slice`, `scarlet_pierogi`, `vegetable_omelet`, `kimchi`, `kippers`, `cocoa_fudge`) and all **16** fermented beverages (`beer`, `vodka`, `mead`, `rice_wine`, `egg_grog`, `strongroot_ale`, `saccharine_rum`, `pale_jane`, `salty_folly`, `steel_toe_stout`, `glittering_grenadine`, `bloody_mary`, `red_rum`, `withering_dross`, `kombucha`, `dread_nog`).
+  - Feeds both **Spice of Life: Onion** heart diversity and **Pufferfish's Skills** Farming Tree XP (`#synota:hearty_meals`).
+
+### 6.2 Curated Tier 1–2 Shipping Bin Trades (`+17` → `276` total)
+- **Tier 1 (`tier1_brewin_*.json`, 8 trades — Basic Keg Ales, Flaxen Cheese & Tavern Staples):**
+  - `beer` (`4x → 2 S`, `0.5 S`/ea), `mead` (`4x → 3 S`), `rice_wine` (`4x → 3 S`), `kombucha` (`4x → 3 S`), `flaxen_cheese_wheel` (`4x → 4 S`, `1.0 S`/wheel), `ham_and_cheese_sandwich` (`4x → 3 S`, meat), `cheesy_pasta` (`4x → 3 S`), `creamy_onion_soup` (`4x → 3 S`).
+- **Tier 2 (`tier2_brewin_*.json`, 9 trades — Double-Fermented Specialty Brews, Scarlet Cheese & Banquet Dishes):**
+  - `strongroot_ale` (`4x → 6 S`), `bloody_mary` (`4x → 6 S`), `steel_toe_stout` (`4x → 8 S`), `red_rum` (`4x → 8 S`), `dread_nog` (`4x → 8 S`), `scarlet_cheese_wheel` (`4x → 10 S`, `2.5 S`/wheel), `fiery_fondue` (`4x → 8 S`, meat), `scarlet_pierogi` (`4x → 8 S`, meat), `horror_lasagna` (`4x → 8 S`, meat).
+- **Zero Cut/Re-sell Arbitrage:** Only ripe whole cheese wheels (`flaxen_cheese_wheel`, `scarlet_cheese_wheel`) are sellable in the Shipping Bin; cut wedges are excluded from Shipping Bin trades so slicing wheels cannot create coin disparity.
+
+### 6.3 Bountiful Tavern & Brewing Objectives (`+4`)
+- **`frontier_guild_objs.json` (Tier 1, `18` → `20` entries):**
+  - `guild_obj_brewin_mead`: `2–6x brewinandchewin:mead`, `unitWorth: 950` (`1.27×` bin base `750`).
+  - `guild_obj_brewin_flaxen_cheese`: `2–4x brewinandchewin:flaxen_cheese_wheel`, `unitWorth: 1300` (`1.30×` bin base `1000`).
+- **`synota_t2_objs.json` (Tier 2, `26` → `28` entries):**
+  - `t2_obj_brewin_steel_toe_stout`: `3–8x brewinandchewin:steel_toe_stout`, `unitWorth: 2600` (`1.30×` bin base `2000`).
+  - `t2_obj_brewin_fiery_fondue`: `3–8x brewinandchewin:fiery_fondue`, `unitWorth: 2600` (`1.30×` bin base `2000`).
+
+### 6.4 LootJS 3.7.0 Sanity Check (`06_loot_balance.js`)
+- Audited all 8 Wave 5 mods (`brewinandchewin`, `easyanvils`, `universalbonemeal`, `animal_feeding_trough`, `voice_to_sculk`, `bettersafebed`, `noanimaltemptdelay`, `comfortable_campfires`) against `pack/kubejs/server_scripts/06_loot_balance.js`.
+- **Result:** Zero conflicts and zero edits required. None of the Wave 5 mods add structure chest tables, boss/mob drop overrides, or conflicting GLMs, and none of `brewinandchewin:*`'s item IDs match `SYNOTA_JUNK_CHEST_EXACT` or `SYNOTA_JUNK_CHEST_SUFFIXES`. `node --check pack/kubejs/server_scripts/06_loot_balance.js` passes cleanly.
+
+### 6.5 Approved Wave 5 Market Price Table (For Agent 2 — All Verified `>= 2.5×` Live Shipping Bin Base)
+
+| Market Entry | Tier | Approved Price | Reward Item & Qty | Live Bin Base (same qty) | Buy/Sell Ratio |
+| :--- | :---: | :--- | :--- | :---: | :---: |
+| Tavern T1: Keg Workstation *(optional)* | T1 | `15 Silver` | `1x brewinandchewin:keg` | *(Not sellable)* | N/A |
+| Tavern T1: Beer Tankards (x4) | T1 | `6 Silver` | `4x brewinandchewin:beer` | `2 S` | `3.0×` |
+| Tavern T1: Honey Mead (x4) | T1 | `9 Silver` | `4x brewinandchewin:mead` | `3 S` | `3.0×` |
+| Tavern T1: Flaxen Cheese Wheels (x4) | T1 | `12 Silver` | `4x brewinandchewin:flaxen_cheese_wheel` | `4 S` | `3.0×` |
+| Tavern T1: Ham & Cheese Sandwiches (x4) | T1 | `9 Silver` | `4x brewinandchewin:ham_and_cheese_sandwich` | `3 S` | `3.0×` |
+| Tavern T2: Strongroot Ale (x4) | T2 | `18 Silver` | `4x brewinandchewin:strongroot_ale` | `6 S` | `3.0×` |
+| Tavern T2: Steel Toe Stout (x4) | T2 | `24 Silver` | `4x brewinandchewin:steel_toe_stout` | `8 S` | `3.0×` |
+| Tavern T2: Red Rum (x4) | T2 | `24 Silver` | `4x brewinandchewin:red_rum` | `8 S` | `3.0×` |
+| Tavern T2: Scarlet Cheese Wheels (x4) | T2 | `30 Silver` | `4x brewinandchewin:scarlet_cheese_wheel` | `10 S` | `3.0×` |
+| Tavern T2: Fiery Fondue (x4) | T2 | `24 Silver` | `4x brewinandchewin:fiery_fondue` | `8 S` | `3.0×` |

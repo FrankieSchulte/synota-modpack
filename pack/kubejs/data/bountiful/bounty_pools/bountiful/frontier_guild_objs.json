@@ -162,6 +162,24 @@
         "max": 16
       },
       "unitWorth": 240
+    },
+    "guild_obj_brewin_mead": {
+      "type": "item",
+      "content": "brewinandchewin:mead",
+      "amount": {
+        "min": 2,
+        "max": 6
+      },
+      "unitWorth": 950
+    },
+    "guild_obj_brewin_flaxen_cheese": {
+      "type": "item",
+      "content": "brewinandchewin:flaxen_cheese_wheel",
+      "amount": {
+        "min": 2,
+        "max": 4
+      },
+      "unitWorth": 1300
     }
   }
 }
