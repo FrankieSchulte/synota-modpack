@@ -13,9 +13,12 @@ VOXY_SCREENSPACE_REFLECTIONS=true
 TERRIBLE_SSR_LOD_FALLBACK=false
 BorderFog=false
 #
-# Shadow Distance matched to 10-chunk vanilla render distance (160 blocks) to avoid hard shadow cutoff:
+# Shadow Distance matched to 10-chunk vanilla render distance (160 blocks) to avoid hard shadow cutoff.
+# Entity shadows disabled to prevent animated Epic Fight / EMF entity shadow-map vertices from projecting
+# dark spikes across terrain/volumetric fog (and reclaims ~5% client Render thread CPU):
 shadowDistance=160.0
 shadowMapResolution=2048
+RENDER_ENTITY_SHADOWS=false
 #
 # Volumetric Fog & Atmospheric Scattering (clean panoramic valley fog, clear midday visibility):
 TOGGLE_VL_FOG=true
@@ -30,6 +33,8 @@ Evening_Cloudy_Fog=0.04
 Night_Uniform_Fog=0.14
 Night_Cloudy_Fog=0.05
 Haze_amount=1.0
+CUSTOM_JUNGLE_PROFILE_UNIFORM_FOG_DENSITY=0.35
+CUSTOM_JUNGLE_PROFILE_CLUMPY_FOG_DENSITY=0.35
 #
 # Particles, Weather & Water Clarity (harmonizes with Particular, Cool Rain, and Weather Glass):
 PARTICLE_RENDERING_FIX=true

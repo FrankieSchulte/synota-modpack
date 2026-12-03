@@ -26,6 +26,7 @@ public final class SynotaCoreClient {
         // Retro64 / Mario 64 dimension hooks are cleanly dormant until retro64 is present on 1.21.1
         NeoForge.EVENT_BUS.register(new Retro64CameraFix());
         NeoForge.EVENT_BUS.register(new WeaponTooltipHandler());
+        NeoForge.EVENT_BUS.register(new SynotaTooltipEnhancer());
 
         modBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(() -> {
             ClientModListDisplayTestFix.apply();

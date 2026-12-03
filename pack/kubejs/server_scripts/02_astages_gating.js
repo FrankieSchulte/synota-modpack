@@ -43,10 +43,16 @@ function synotaResolveItems(itemIds) {
   return resolved
 }
 
+function synotaShortTierLabel(tierLabel) {
+  var m = String(tierLabel || '').match(/Tier\s+\d+/)
+  return m ? m[0] : 'Locked'
+}
+
 function synotaRestrictItemsSoftLoot(id, stage, tierLabel, itemIds) {
   synotaSafe(id, function () {
     var items = synotaResolveItems(itemIds)
     if (items.length === 0) return
+    var shortTier = synotaShortTierLabel(tierLabel)
     var r = AStages.addRestrictionForItem(id, stage, items[0])
     for (var i = 1; i < items.length; i++) {
       r.restrict(items[i])
@@ -55,12 +61,7 @@ function synotaRestrictItemsSoftLoot(id, stage, tierLabel, itemIds) {
       .allowInventoryStorage()
       .allowContainerStorage()
       .showInRecipeViewer()
-      .showName()
-      .showTooltip()
-      .setCanAttack(false)
-      .setCanItemBeLeftClicked(false)
-      .setCanItemBeRightClicked(false)
-      .setCanBeEquipped(false)
+      .globalHiddenMessage(function () { return Text.red('Unfamiliar Item (' + shortTier + ')') })
       .useMessage(function () { return Text.red('✖ Locked: Requires ' + tierLabel + ' to use.') })
       .attackMessage(function () { return Text.red('✖ Locked: Requires ' + tierLabel + ' to wield.') })
       .placeMessage(function () { return Text.red('✖ Locked: Requires ' + tierLabel + ' to place.') })
@@ -72,6 +73,7 @@ function synotaRestrictArmorSoftLoot(id, stage, tierLabel, armorIds) {
   synotaSafe(id, function () {
     var items = synotaResolveItems(armorIds)
     if (items.length === 0) return
+    var shortTier = synotaShortTierLabel(tierLabel)
     var r = AStages.addRestrictionForArmor(id, stage, items[0])
     for (var i = 1; i < items.length; i++) {
       r.restrict(items[i])
@@ -80,10 +82,7 @@ function synotaRestrictArmorSoftLoot(id, stage, tierLabel, armorIds) {
       .allowInventoryStorage()
       .allowContainerStorage()
       .showInRecipeViewer()
-      .showName()
-      .showTooltip()
-      .setCanBeEquipped(false)
-      .setCanItemBeRightClicked(false)
+      .globalHiddenMessage(function () { return Text.red('Unfamiliar Item (' + shortTier + ')') })
       .useMessage(function () { return Text.red('✖ Locked: Requires ' + tierLabel + ' to equip.') })
   })
 }

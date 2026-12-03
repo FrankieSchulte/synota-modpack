@@ -90,11 +90,11 @@ hash = "1dca0b4a676060d5cdb9153d54fd3b009d63627b01f068e8c3712c5a5cdf10c0"
 
 [[files]]
 file = "config/ambientfog/biome_fog.json"
-hash = "1fea682448fd20212b36992bbcedad2bfd622932436e3e7bc0d8357c84ebef6a"
+hash = "4a8c35b8c0f7c4524972473f6793bae5b3ce07c1a164ab595bbc3a9dbab52d30"
 
 [[files]]
 file = "config/ambientfog/presets/Synota Frontier.json"
-hash = "1fea682448fd20212b36992bbcedad2bfd622932436e3e7bc0d8357c84ebef6a"
+hash = "4a8c35b8c0f7c4524972473f6793bae5b3ce07c1a164ab595bbc3a9dbab52d30"
 
 [[files]]
 file = "config/ambientsounds-client.json"
@@ -165,6 +165,10 @@ file = "config/ding.toml"
 hash = "e6291de3d421b575a2cbae6f59c5687accd2463825b964ecb65c06e32e7ab209"
 
 [[files]]
+file = "config/dustydecorations-client.toml"
+hash = "fa9eae50e67fb3a52516b70e034043393756bcf243f29dfb61784336c9f778ae"
+
+[[files]]
 file = "config/dynamic_fps.json"
 hash = "edca6902f09e904ac3062cdaa46fdf7ea57d8012955f4fedd24e3082648e181b"
 
@@ -174,7 +178,7 @@ hash = "c880c400e5f3a91aeb9fb1d9768ecbc99a380485145ed38639a0943c49634c7d"
 
 [[files]]
 file = "config/epicfight-client.toml"
-hash = "3699af315c268e543b16dffff82bbff1d6890f443fa9814d06cf6b9d93a00bc1"
+hash = "dbc095ef495bd5a276e00711770e56d713ad415e83f2a29eaa941ba448f03147"
 
 [[files]]
 file = "config/epicfight-common.toml"
@@ -211,6 +215,10 @@ hash = "95d11f747f7c72c6a94f2bbd9184598868a6221e5d7e5ec142c0cd06bbee54f3"
 [[files]]
 file = "config/forbidden_arcanus-common.toml"
 hash = "0793c1a2b6122756e880678f2254b1f24e4b2a9f00613bfab0d1c09ec25b3617"
+
+[[files]]
+file = "config/ftbchunks-client.snbt"
+hash = "e4819f4197a3f7d6c3ba1c6c1646901b0e3e5fc9048c26f24042be348fa40b0d"
 
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
@@ -318,7 +326,11 @@ hash = "d06c3c49e33b4d8d87e9d3073aefc58c1b713b697197f7fc410562b82f85902a"
 
 [[files]]
 file = "config/item_descriptions.toml"
-hash = "d48c9abaeb83eb1e42c627a6fa478691075474ca8443639ca1e615a9ec696426"
+hash = "5d260a43690075a55692e3e51210e0dbcfdae5c27472c662e7b12b453b7d33ee"
+
+[[files]]
+file = "config/jei/jei-client.ini"
+hash = "b75ce922a1119618a58438989208f35042757ab031d8eb8e7e2cda1baf0626c8"
 
 [[files]]
 file = "config/lightmanscurrency-client.txt"
@@ -370,7 +382,7 @@ hash = "999ff2faf5e67b3a9d9190b9ff53c8f8cbdd129694a2d2983182f30183536e91"
 
 [[files]]
 file = "config/powah.json5"
-hash = "d040b8ef48650d1421dcbbebd9284b92429242f4f6abfc4c41a8636fbaaf1979"
+hash = "338c55a9bee0f1c63c7ffb6afffcb88674ae9d4d57144ab441ac1c3a5e7cfb13"
 
 [[files]]
 file = "config/puffish_skills/categories/exploration/category.json"
@@ -478,7 +490,7 @@ hash = "6019d3906f3ca46f5d05b258761bdd36955154ef58a4c9358e275b0d6cf5f4a5"
 
 [[files]]
 file = "config/streamsreflowing-client.properties"
-hash = "a86e98b31236161f18a523eb92dd971bd5a2300aa2f9156d271409f75a964b55"
+hash = "cbc15fef27b9cde9233261962898bf6da78237c2afbb565ab0fc7bbbec465b54"
 
 [[files]]
 file = "config/streamsreflowing.properties"
@@ -522,7 +534,7 @@ hash = "da3d2324849646c8a6bf8337832596002022aa3da0dbab20cf57cc81b3765f7f"
 
 [[files]]
 file = "config/tipsmod.json"
-hash = "021bb26af9126a26bb1acd43578f8e951dbf450a0c63e401388494e4062b08a2"
+hash = "8351746d1e697f182f8dbadb512ed1308a0f089e5fa3eee43407ff917b9f1373"
 
 [[files]]
 file = "config/voxy-config.json"
@@ -1246,7 +1258,7 @@ hash = "32e058fdf7dd88ad9624bc50fd2f5cce9f2f169586bc4d12744fff0a81a2a9cb"
 
 [[files]]
 file = "kubejs/assets/synota_item_descriptions/lang/en_us.json"
-hash = "e6f890b688cfcc4b44f61059b8646e4be4266944a6677464d52960c776ed71aa"
+hash = "74680c75cc51b5f8aac6a82be87534bffb10f690ea17fe215981c899d5377e7a"
 
 [[files]]
 file = "kubejs/assets/tipsmod/lang/en_us.json"
@@ -7478,7 +7490,7 @@ hash = "c84b42f7ecbcf85c56f9735c07948339d41a478b81458f7f417f7afb1679d873"
 
 [[files]]
 file = "kubejs/server_scripts/02_astages_gating.js"
-hash = "bbde9d66d180ec0779bb705942253f81ad06044ecf6e83e40d2f588256cb5ef4"
+hash = "3c1a750872a9d1d9390a33c044fe41afe0fa39869f196038d8cb9105ea790ed9"
 
 [[files]]
 file = "kubejs/server_scripts/02b_gating_tier2.js"
@@ -7502,7 +7514,7 @@ hash = "0e8158f359f01669fffb61f483155bce20e8bd6c0e7803732c5843994297c347"
 
 [[files]]
 file = "kubejs/server_scripts/04_loot_and_bosses.js"
-hash = "b4a6bd874be00f9bacd18ab4c138c2cd4aaf4132527a0fa9e81cb5ff38623e5c"
+hash = "9fd06134b875542d9b7a5d972e5cdf6a924c242670f6d0e92e099471a91f30f9"
 
 [[files]]
 file = "kubejs/server_scripts/04b_bosses_tier2_3.js"
@@ -8771,6 +8783,11 @@ hash = "611f589f0874ce5db4a2241421ce4453f9efb5bedf57e3f24c039a16a0e604c5"
 metafile = true
 
 [[files]]
+file = "mods/raised.pw.toml"
+hash = "23c73e3682d1c326619a4180d3d242cf96c8fcb8fd1d83cabfa077b962adc0e7"
+metafile = true
+
+[[files]]
 file = "mods/reap-mod.pw.toml"
 hash = "11bd1b1ed0d2f67434bf8cd590ab3eeb9646ad201a6f102874cfed907b240ea8"
 metafile = true
@@ -9067,7 +9084,7 @@ metafile = true
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "d2be4c2b00522dc37546f209a6145a7a0f02df7cc97b1dc34d6e8a1f740f28c1"
+hash = "b1b1bfe0b8076e66698f3a6b5ba001dedaf809a550cb172b2d3fba2b16c492f6"
 
 [[files]]
 file = "mods/synota_oracle-2.0.0.jar"
@@ -9305,7 +9322,7 @@ metafile = true
 
 [[files]]
 file = "shaderpacks/Bliss-Shader-Unstable-5609760a.zip.txt"
-hash = "f3a0b95b7ebf4786951010deff8cb40c13e2cbd4d7380bd3e16ac78585aa5e6e"
+hash = "8134a04a93b3626918c8d2e9812e20e74fc6268c683fcfd3fd1afc0f69050360"
 
 [[files]]
 file = "shaderpacks/bliss-shader.pw.toml"

@@ -1,6 +1,9 @@
 // ScrubNub Synota's Suite — Powah! (Rearchitected) 6.2.10 Balance Config
 // Tuned so Powah complements Oritech, Modern Industrialization, Ender IO 8 & Mekanism
 // instead of outclassing multiblock tech with passive Thermo Generators or 250k FE/t Reactors.
+// NOTE: Powah's AutoConfig Jankson serializer creates a blank GeneratorConfig() whenever a
+// generator object is present, so capacities, transfer_rates, and generation_rates must all
+// be populated to prevent null transfer_rates NPEs during JEI tooltip scanning.
 {
 	general: {
 		player_aerial_pearl: true,
@@ -13,6 +16,24 @@
 	generators: {
 		// Passive zero-fuel generators (~50% of stock so they are base/outpost helpers, not endgame reactors)
 		thermo_generators: {
+			capacities: {
+				starter: 20000,
+				basic: 80000,
+				hardened: 200000,
+				blazing: 800000,
+				niotic: 2000000,
+				spirited: 8000000,
+				nitro: 40000000
+			},
+			transfer_rates: {
+				starter: 80,
+				basic: 320,
+				hardened: 800,
+				blazing: 3200,
+				niotic: 8000,
+				spirited: 32000,
+				nitro: 160000
+			},
 			generation_rates: {
 				starter: 20,
 				basic: 40,
@@ -24,6 +45,24 @@
 			}
 		},
 		solar_panels: {
+			capacities: {
+				starter: 20000,
+				basic: 80000,
+				hardened: 200000,
+				blazing: 800000,
+				niotic: 2000000,
+				spirited: 8000000,
+				nitro: 40000000
+			},
+			transfer_rates: {
+				starter: 80,
+				basic: 320,
+				hardened: 800,
+				blazing: 3200,
+				niotic: 8000,
+				spirited: 32000,
+				nitro: 160000
+			},
 			generation_rates: {
 				starter: 15,
 				basic: 35,
@@ -36,6 +75,24 @@
 		},
 		// Active fluid/solid fuel generators (competitive mid-tier power alongside Oritech & Ender IO)
 		magmators: {
+			capacities: {
+				starter: 20000,
+				basic: 80000,
+				hardened: 200000,
+				blazing: 800000,
+				niotic: 2000000,
+				spirited: 8000000,
+				nitro: 40000000
+			},
+			transfer_rates: {
+				starter: 80,
+				basic: 320,
+				hardened: 800,
+				blazing: 3200,
+				niotic: 8000,
+				spirited: 32000,
+				nitro: 160000
+			},
 			generation_rates: {
 				starter: 40,
 				basic: 100,
@@ -47,6 +104,24 @@
 			}
 		},
 		furnators: {
+			capacities: {
+				starter: 20000,
+				basic: 80000,
+				hardened: 200000,
+				blazing: 800000,
+				niotic: 2000000,
+				spirited: 8000000,
+				nitro: 40000000
+			},
+			transfer_rates: {
+				starter: 80,
+				basic: 320,
+				hardened: 800,
+				blazing: 3200,
+				niotic: 8000,
+				spirited: 32000,
+				nitro: 160000
+			},
 			generation_rates: {
 				starter: 40,
 				basic: 100,
@@ -59,6 +134,24 @@
 		},
 		// Multiblock Uraninite Reactors (capped at 64k FE/t Nitro so Mekanism Fission/Fusion & MI Nuclear remain T4-5 kings)
 		reactors: {
+			capacities: {
+				starter: 250000,
+				basic: 1000000,
+				hardened: 2500000,
+				blazing: 10000000,
+				niotic: 25000000,
+				spirited: 100000000,
+				nitro: 500000000
+			},
+			transfer_rates: {
+				starter: 1000,
+				basic: 4000,
+				hardened: 10000,
+				blazing: 40000,
+				niotic: 100000,
+				spirited: 400000,
+				nitro: 2000000
+			},
 			generation_rates: {
 				starter: 600,
 				basic: 1500,

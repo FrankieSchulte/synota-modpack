@@ -1,0 +1,32 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "lightmanscurrency:item/coin_copper.png",
+      "ascent": 7,
+      "height": 8,
+      "chars": ["\uE001"]
+    },
+    {
+      "type": "bitmap",
+      "file": "lightmanscurrency:item/coin_iron.png",
+      "ascent": 7,
+      "height": 8,
+      "chars": ["\uE002"]
+    },
+    {
+      "type": "bitmap",
+      "file": "lightmanscurrency:item/coin_gold.png",
+      "ascent": 7,
+      "height": 8,
+      "chars": ["\uE003"]
+    },
+    {
+      "type": "bitmap",
+      "file": "lightmanscurrency:item/coin_emerald.png",
+      "ascent": 7,
+      "height": 8,
+      "chars": ["\uE004"]
+    }
+  ]
+}

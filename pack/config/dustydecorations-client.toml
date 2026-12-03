@@ -1,0 +1,4 @@
+# ScrubNub Synota's Suite — Dusty Decorations 2.3.2 Client Config
+# Pre-marks schema version 1 so players do not see the "Updating to Dusty Decorations 2.0" popup on launch.
+# Config schema version. Used to detect when the migration warning screen should be shown.
+configSchemaVersion = 1

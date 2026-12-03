@@ -1,0 +1,9 @@
+# Client-specific configuration for FTB Chunks (NeoForge 1.21.1)
+# Disables the FTB Chunks minimap so Diorama is the sole top-right minimap,
+# while preserving FTB Chunks fullscreen map, chunk claiming, and force-loading.
+
+{
+	minimap: {
+		enabled: false
+	}
+}

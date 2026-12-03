@@ -124,11 +124,11 @@
     },
     {
       "path": "config/ambientfog/biome_fog.json",
-      "sha256": "1fea682448fd20212b36992bbcedad2bfd622932436e3e7bc0d8357c84ebef6a"
+      "sha256": "4a8c35b8c0f7c4524972473f6793bae5b3ce07c1a164ab595bbc3a9dbab52d30"
     },
     {
       "path": "config/ambientfog/presets/Synota Frontier.json",
-      "sha256": "1fea682448fd20212b36992bbcedad2bfd622932436e3e7bc0d8357c84ebef6a"
+      "sha256": "4a8c35b8c0f7c4524972473f6793bae5b3ce07c1a164ab595bbc3a9dbab52d30"
     },
     {
       "path": "config/ambientsounds-client.json",
@@ -199,6 +199,10 @@
       "sha256": "e6291de3d421b575a2cbae6f59c5687accd2463825b964ecb65c06e32e7ab209"
     },
     {
+      "path": "config/dustydecorations-client.toml",
+      "sha256": "fa9eae50e67fb3a52516b70e034043393756bcf243f29dfb61784336c9f778ae"
+    },
+    {
       "path": "config/dynamic_fps.json",
       "sha256": "edca6902f09e904ac3062cdaa46fdf7ea57d8012955f4fedd24e3082648e181b"
     },
@@ -208,7 +212,7 @@
     },
     {
       "path": "config/epicfight-client.toml",
-      "sha256": "3699af315c268e543b16dffff82bbff1d6890f443fa9814d06cf6b9d93a00bc1"
+      "sha256": "dbc095ef495bd5a276e00711770e56d713ad415e83f2a29eaa941ba448f03147"
     },
     {
       "path": "config/epicfight-common.toml",
@@ -245,6 +249,10 @@
     {
       "path": "config/forbidden_arcanus-common.toml",
       "sha256": "0793c1a2b6122756e880678f2254b1f24e4b2a9f00613bfab0d1c09ec25b3617"
+    },
+    {
+      "path": "config/ftbchunks-client.snbt",
+      "sha256": "e4819f4197a3f7d6c3ba1c6c1646901b0e3e5fc9048c26f24042be348fa40b0d"
     },
     {
       "path": "config/ftbquests/quests/chapter_groups.snbt",
@@ -352,7 +360,11 @@
     },
     {
       "path": "config/item_descriptions.toml",
-      "sha256": "d48c9abaeb83eb1e42c627a6fa478691075474ca8443639ca1e615a9ec696426"
+      "sha256": "5d260a43690075a55692e3e51210e0dbcfdae5c27472c662e7b12b453b7d33ee"
+    },
+    {
+      "path": "config/jei/jei-client.ini",
+      "sha256": "b75ce922a1119618a58438989208f35042757ab031d8eb8e7e2cda1baf0626c8"
     },
     {
       "path": "config/lightmanscurrency-client.txt",
@@ -404,7 +416,7 @@
     },
     {
       "path": "config/powah.json5",
-      "sha256": "d040b8ef48650d1421dcbbebd9284b92429242f4f6abfc4c41a8636fbaaf1979"
+      "sha256": "338c55a9bee0f1c63c7ffb6afffcb88674ae9d4d57144ab441ac1c3a5e7cfb13"
     },
     {
       "path": "config/puffish_skills/categories/exploration/category.json",
@@ -512,7 +524,7 @@
     },
     {
       "path": "config/streamsreflowing-client.properties",
-      "sha256": "a86e98b31236161f18a523eb92dd971bd5a2300aa2f9156d271409f75a964b55"
+      "sha256": "cbc15fef27b9cde9233261962898bf6da78237c2afbb565ab0fc7bbbec465b54"
     },
     {
       "path": "config/streamsreflowing.properties",
@@ -556,7 +568,7 @@
     },
     {
       "path": "config/tipsmod.json",
-      "sha256": "021bb26af9126a26bb1acd43578f8e951dbf450a0c63e401388494e4062b08a2"
+      "sha256": "8351746d1e697f182f8dbadb512ed1308a0f089e5fa3eee43407ff917b9f1373"
     },
     {
       "path": "config/voxy-config.json",
@@ -1280,7 +1292,7 @@
     },
     {
       "path": "kubejs/assets/synota_item_descriptions/lang/en_us.json",
-      "sha256": "e6f890b688cfcc4b44f61059b8646e4be4266944a6677464d52960c776ed71aa"
+      "sha256": "74680c75cc51b5f8aac6a82be87534bffb10f690ea17fe215981c899d5377e7a"
     },
     {
       "path": "kubejs/assets/tipsmod/lang/en_us.json",
@@ -7512,7 +7524,7 @@
     },
     {
       "path": "kubejs/server_scripts/02_astages_gating.js",
-      "sha256": "bbde9d66d180ec0779bb705942253f81ad06044ecf6e83e40d2f588256cb5ef4"
+      "sha256": "3c1a750872a9d1d9390a33c044fe41afe0fa39869f196038d8cb9105ea790ed9"
     },
     {
       "path": "kubejs/server_scripts/02b_gating_tier2.js",
@@ -7536,7 +7548,7 @@
     },
     {
       "path": "kubejs/server_scripts/04_loot_and_bosses.js",
-      "sha256": "b4a6bd874be00f9bacd18ab4c138c2cd4aaf4132527a0fa9e81cb5ff38623e5c"
+      "sha256": "9fd06134b875542d9b7a5d972e5cdf6a924c242670f6d0e92e099471a91f30f9"
     },
     {
       "path": "kubejs/server_scripts/04b_bosses_tier2_3.js",
@@ -7616,7 +7628,7 @@
     },
     {
       "path": "mods/synota_core-1.0.0.jar",
-      "sha256": "d2be4c2b00522dc37546f209a6145a7a0f02df7cc97b1dc34d6e8a1f740f28c1"
+      "sha256": "b1b1bfe0b8076e66698f3a6b5ba001dedaf809a550cb172b2d3fba2b16c492f6"
     },
     {
       "path": "mods/synota_oracle-2.0.0.jar",
@@ -7624,7 +7636,7 @@
     },
     {
       "path": "shaderpacks/Bliss-Shader-Unstable-5609760a.zip.txt",
-      "sha256": "f3a0b95b7ebf4786951010deff8cb40c13e2cbd4d7380bd3e16ac78585aa5e6e"
+      "sha256": "8134a04a93b3626918c8d2e9812e20e74fc6268c683fcfd3fd1afc0f69050360"
     },
     {
       "path": "synota-keep.txt",
@@ -10381,6 +10393,15 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/9331/322/puzzleslib-v21.1.66-mc1.21.1%2Bneoforge.jar",
         "https://edge.forgecdn.net/files/9331/322/puzzleslib-v21.1.66-mc1.21.1%2Bneoforge.jar"
+      ]
+    },
+    {
+      "name": "Raised",
+      "target": "mods/raised-neoforge-1.21.1-6.0.2.jar",
+      "hash": "9fd63b902a2da3647c0c7b7a795bc633786dbac830cb1de7f9aeb892b64e23eb3b1b7608dd190585992221a88d69a7ff49c0df6f0b50b2896894f4b01ad09882",
+      "algo": "sha512",
+      "urls": [
+        "https://cdn.modrinth.com/data/nCQRBEiR/versions/utAvUolB/raised-neoforge-1.21.1-6.0.2.jar"
       ]
     },
     {

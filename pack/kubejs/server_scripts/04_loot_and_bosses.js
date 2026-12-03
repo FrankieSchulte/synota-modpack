@@ -13,7 +13,13 @@ LootJS.modifiers(function (event) {
 })
 
 function synotaAddBossDropPools(event, entityId, stacks) {
-  var table = event.getEntityTable(entityId)
+  var table = null
+  try {
+    table = event.getEntityTable(entityId)
+  } catch (err) {
+    // Some modded bosses (e.g. Obsidilith / mounted Lord Pumpkinhead) drop via custom chests or alternate tables
+    return
+  }
   if (!table) return
   for (var i = 0; i < stacks.length; i++) {
     var st = stacks[i]

@@ -36,6 +36,9 @@ public final class AtmosphericsShaderCompatHandler {
     private Field hazeField;
     private Field backHazeField;
     private Field skyField;
+    private Field airHazeEnabledField;
+    private Field sandstormWeatherField;
+    private Field windStreaksField;
 
     private boolean suppressed = false;
     private Boolean savedStarsEnabled = null;
@@ -43,6 +46,9 @@ public final class AtmosphericsShaderCompatHandler {
     private Boolean savedHazeEnabled = null;
     private Boolean savedBackHazeEnabled = null;
     private Boolean savedSkyEnabled = null;
+    private Boolean savedAirHazeEnabled = null;
+    private Boolean savedSandstormParticlesEnabled = null;
+    private Boolean savedWindStreaksEnabled = null;
 
     @SubscribeEvent
     public void onClientTick(ClientTickEvent.Post event) {
@@ -65,9 +71,12 @@ public final class AtmosphericsShaderCompatHandler {
                     savedHazeEnabled = getEnabledFlag(hazeField.get(cfg));
                     savedBackHazeEnabled = getEnabledFlag(backHazeField.get(cfg));
                     savedSkyEnabled = getEnabledFlag(skyField.get(cfg));
+                    savedAirHazeEnabled = getBoolField(cfg, airHazeEnabledField);
+                    savedSandstormParticlesEnabled = getSubBoolField(cfg, sandstormWeatherField, "particlesEnabled");
+                    savedWindStreaksEnabled = getEnabledFlag(getObjField(cfg, windStreaksField));
                     suppressed = true;
                     SynotaCore.LOGGER.info(
-                            "[Synota] Oculus shaders active — paused Atmospherics sky/stars/comets/haze passes to eliminate redundant CPU sky rendering."
+                            "[Synota] Iris shaders active — paused Atmospherics sky/stars/comets/haze/airHaze/desertDust passes for clean shader depth sorting."
                     );
                 }
                 setEnabledFlag(starsField.get(cfg), false);
@@ -75,10 +84,13 @@ public final class AtmosphericsShaderCompatHandler {
                 setEnabledFlag(hazeField.get(cfg), false);
                 setEnabledFlag(backHazeField.get(cfg), false);
                 setEnabledFlag(skyField.get(cfg), false);
+                setBoolField(cfg, airHazeEnabledField, false);
+                setSubBoolField(cfg, sandstormWeatherField, "particlesEnabled", false);
+                setEnabledFlag(getObjField(cfg, windStreaksField), false);
             } else if (suppressed) {
                 restoreSavedFlags(cfg);
                 SynotaCore.LOGGER.info(
-                        "[Synota] Oculus shaders inactive — restored Atmospherics sky/stars/comets/haze passes."
+                        "[Synota] Iris shaders inactive — restored Atmospherics sky/stars/comets/haze/particle passes."
                 );
             }
         } catch (Throwable t) {
@@ -104,12 +116,18 @@ public final class AtmosphericsShaderCompatHandler {
         if (savedHazeEnabled != null) setEnabledFlag(hazeField.get(cfg), savedHazeEnabled);
         if (savedBackHazeEnabled != null) setEnabledFlag(backHazeField.get(cfg), savedBackHazeEnabled);
         if (savedSkyEnabled != null) setEnabledFlag(skyField.get(cfg), savedSkyEnabled);
+        if (savedAirHazeEnabled != null) setBoolField(cfg, airHazeEnabledField, savedAirHazeEnabled);
+        if (savedSandstormParticlesEnabled != null) setSubBoolField(cfg, sandstormWeatherField, "particlesEnabled", savedSandstormParticlesEnabled);
+        if (savedWindStreaksEnabled != null) setEnabledFlag(getObjField(cfg, windStreaksField), savedWindStreaksEnabled);
         suppressed = false;
         savedStarsEnabled = null;
         savedCometsEnabled = null;
         savedHazeEnabled = null;
         savedBackHazeEnabled = null;
         savedSkyEnabled = null;
+        savedAirHazeEnabled = null;
+        savedSandstormParticlesEnabled = null;
+        savedWindStreaksEnabled = null;
     }
 
     private boolean isShaderPackActive() {
@@ -155,6 +173,65 @@ public final class AtmosphericsShaderCompatHandler {
         }
     }
 
+    private static Object getObjField(Object obj, Field f) {
+        if (obj == null || f == null) return null;
+        try {
+            return f.get(obj);
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
+    private static Boolean getBoolField(Object obj, Field f) {
+        if (obj == null || f == null) return null;
+        try {
+            return f.getBoolean(obj);
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
+    private static void setBoolField(Object obj, Field f, boolean value) {
+        if (obj == null || f == null) return;
+        try {
+            if (f.getBoolean(obj) != value) {
+                f.setBoolean(obj, value);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static Boolean getSubBoolField(Object cfg, Field subField, String childName) {
+        Object sub = getObjField(cfg, subField);
+        if (sub == null) return null;
+        try {
+            Field cf = sub.getClass().getField(childName);
+            return cf.getBoolean(sub);
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
+    private static void setSubBoolField(Object cfg, Field subField, String childName, boolean value) {
+        Object sub = getObjField(cfg, subField);
+        if (sub == null) return;
+        try {
+            Field cf = sub.getClass().getField(childName);
+            if (cf.getBoolean(sub) != value) {
+                cf.setBoolean(sub, value);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static Field optionalField(Class<?> cls, String name) {
+        try {
+            return cls.getField(name);
+        } catch (NoSuchFieldException ignored) {
+            return null;
+        }
+    }
+
     private void ensureReflection() {
         if (reflectionChecked) return;
         reflectionChecked = true;
@@ -184,6 +261,9 @@ public final class AtmosphericsShaderCompatHandler {
             hazeField = cfgCls.getField("haze");
             backHazeField = cfgCls.getField("backHaze");
             skyField = cfgCls.getField("sky");
+            airHazeEnabledField = optionalField(cfgCls, "airHazeEnabled");
+            sandstormWeatherField = optionalField(cfgCls, "sandstormWeather");
+            windStreaksField = optionalField(cfgCls, "windStreaks");
             reflectionReady = true;
         } catch (Throwable t) {
             SynotaCore.LOGGER.warn("[Synota] Atmospherics shader compat reflection setup skipped: {}", t.toString());
