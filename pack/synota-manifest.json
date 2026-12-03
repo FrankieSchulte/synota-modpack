@@ -7512,19 +7512,19 @@
     },
     {
       "path": "kubejs/server_scripts/02_astages_gating.js",
-      "sha256": "f053d660cfddcbc2bec2c534c1702b23c4467c0339daf92c828d0c2eb78708f4"
+      "sha256": "bbde9d66d180ec0779bb705942253f81ad06044ecf6e83e40d2f588256cb5ef4"
     },
     {
       "path": "kubejs/server_scripts/02b_gating_tier2.js",
-      "sha256": "9c1332716d109e7535f2a218ca1d4c82a5a18a60611da976e88b5de2b838b1f0"
+      "sha256": "5e9ec34e052ec7d21bfe2be44f8b4c718493f2baba855f77e8fcbd17c0aa1f44"
     },
     {
       "path": "kubejs/server_scripts/02c_gating_tier3.js",
-      "sha256": "f5cb892523b2cb0259f9383ce730ae74f9cb6b8d5f2d90a5df346debd93a134b"
+      "sha256": "60a7da9b72c292323a929aaf030b352b1695ab8c4c216989b6fa84e8ddd67a13"
     },
     {
       "path": "kubejs/server_scripts/02d_gating_tier4_5.js",
-      "sha256": "12688204c47ad49dbba671c136acc56f37bf9a0823bb65c08750ed3c1ff2839a"
+      "sha256": "b1d93a242f384aa358a4d9ad8a98bcf8785645f9ebc95bee97962ae0e1b3aca7"
     },
     {
       "path": "kubejs/server_scripts/02e_gear_tier_gating.js",

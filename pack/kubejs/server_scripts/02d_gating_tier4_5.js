@@ -17,20 +17,20 @@ var T5_DESC = 'Tier 5: Magitech Convergence (Conquer 2+ Tier 4 Guardians + T4 Br
 // 1. TIER 4 DISGUISED ORES (Mekanism, Oritech End, Silent Gear End, MI Endgame, Enigmatic Legacy+)
 // =========================================================================
 global.synota.synotaRestrictOre('synota/ore_mekanism_osmium', T4_STAGE, 'mekanism:osmium_ore', 'minecraft:stone')
-global.synota.synotaRestrictOre('synota/ore_mekanism_deepslate_osmium', T4_STAGE, 'mekanism:deepslate_osmium_ore', 'minecraft:deepslate')
+global.synota.synotaRestrictOre('synota/ore_mekanism_deepslate_osmium', T4_STAGE, 'mekanism:deepslate_osmium_ore', 'minecraft:cobbled_deepslate')
 global.synota.synotaRestrictOre('synota/ore_mekanism_uranium', T4_STAGE, 'mekanism:uranium_ore', 'minecraft:stone')
-global.synota.synotaRestrictOre('synota/ore_mekanism_deepslate_uranium', T4_STAGE, 'mekanism:deepslate_uranium_ore', 'minecraft:deepslate')
+global.synota.synotaRestrictOre('synota/ore_mekanism_deepslate_uranium', T4_STAGE, 'mekanism:deepslate_uranium_ore', 'minecraft:cobbled_deepslate')
 global.synota.synotaRestrictOre('synota/ore_mekanism_fluorite', T4_STAGE, 'mekanism:fluorite_ore', 'minecraft:stone')
-global.synota.synotaRestrictOre('synota/ore_mekanism_deepslate_fluorite', T4_STAGE, 'mekanism:deepslate_fluorite_ore', 'minecraft:deepslate')
+global.synota.synotaRestrictOre('synota/ore_mekanism_deepslate_fluorite', T4_STAGE, 'mekanism:deepslate_fluorite_ore', 'minecraft:cobbled_deepslate')
 
-global.synota.synotaRestrictOre('synota/ore_oritech_deepslate_uranium', T4_STAGE, 'oritech:deepslate_uranium_ore', 'minecraft:deepslate')
+global.synota.synotaRestrictOre('synota/ore_oritech_deepslate_uranium', T4_STAGE, 'oritech:deepslate_uranium_ore', 'minecraft:cobbled_deepslate')
 global.synota.synotaRestrictOre('synota/ore_oritech_endstone_platinum', T4_STAGE, 'oritech:endstone_platinum_ore', 'minecraft:end_stone')
 global.synota.synotaRestrictOre('synota/ore_silentgear_azure_silver', T4_STAGE, 'silentgear:azure_silver_ore', 'minecraft:end_stone')
 global.synota.synotaRestrictOre('synota/ore_mi_uranium', T4_STAGE, 'modern_industrialization:uranium_ore', 'minecraft:stone')
-global.synota.synotaRestrictOre('synota/ore_mi_deepslate_uranium', T4_STAGE, 'modern_industrialization:deepslate_uranium_ore', 'minecraft:deepslate')
-global.synota.synotaRestrictOre('synota/ore_mi_platinum', T4_STAGE, 'modern_industrialization:platinum_ore', 'minecraft:deepslate')
-global.synota.synotaRestrictOre('synota/ore_mi_titanium', T4_STAGE, 'modern_industrialization:titanium_ore', 'minecraft:deepslate')
-global.synota.synotaRestrictOre('synota/ore_mi_iridium', T4_STAGE, 'modern_industrialization:iridium_ore', 'minecraft:deepslate')
+global.synota.synotaRestrictOre('synota/ore_mi_deepslate_uranium', T4_STAGE, 'modern_industrialization:deepslate_uranium_ore', 'minecraft:cobbled_deepslate')
+global.synota.synotaRestrictOre('synota/ore_mi_platinum', T4_STAGE, 'modern_industrialization:platinum_ore', 'minecraft:cobbled_deepslate')
+global.synota.synotaRestrictOre('synota/ore_mi_titanium', T4_STAGE, 'modern_industrialization:titanium_ore', 'minecraft:cobbled_deepslate')
+global.synota.synotaRestrictOre('synota/ore_mi_iridium', T4_STAGE, 'modern_industrialization:iridium_ore', 'minecraft:cobbled_deepslate')
 global.synota.synotaRestrictOre('synota/ore_enigmatic_etherium', T4_STAGE, 'enigmaticlegacyplus:etherium_ore', 'minecraft:end_stone')
 
 // =========================================================================

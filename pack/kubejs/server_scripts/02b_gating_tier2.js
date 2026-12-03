@@ -25,11 +25,11 @@ global.synota.synotaRestrictOre('synota/ore_aether_gravitite', T2_STAGE, 'aether
 global.synota.synotaRestrictOre('synota/ore_deep_aether_skyjade', T2_STAGE, 'deep_aether:skyjade_ore', 'aether:holystone')
 global.synota.synotaRestrictOre('synota/ore_aethersdelight_arkenium', T2_STAGE, 'aethersdelight:arkenium_ore', 'aether:holystone')
 global.synota.synotaRestrictOre('synota/ore_silentgear_bort', T2_STAGE, 'silentgear:bort_ore', 'minecraft:stone')
-global.synota.synotaRestrictOre('synota/ore_silentgear_deepslate_bort', T2_STAGE, 'silentgear:deepslate_bort_ore', 'minecraft:deepslate')
+global.synota.synotaRestrictOre('synota/ore_silentgear_deepslate_bort', T2_STAGE, 'silentgear:deepslate_bort_ore', 'minecraft:cobbled_deepslate')
 global.synota.synotaRestrictOre('synota/ore_mi_bauxite', T2_STAGE, 'modern_industrialization:bauxite_ore', 'minecraft:stone')
-global.synota.synotaRestrictOre('synota/ore_mi_deepslate_bauxite', T2_STAGE, 'modern_industrialization:deepslate_bauxite_ore', 'minecraft:deepslate')
+global.synota.synotaRestrictOre('synota/ore_mi_deepslate_bauxite', T2_STAGE, 'modern_industrialization:deepslate_bauxite_ore', 'minecraft:cobbled_deepslate')
 global.synota.synotaRestrictOre('synota/ore_mi_antimony', T2_STAGE, 'modern_industrialization:antimony_ore', 'minecraft:stone')
-global.synota.synotaRestrictOre('synota/ore_mi_deepslate_antimony', T2_STAGE, 'modern_industrialization:deepslate_antimony_ore', 'minecraft:deepslate')
+global.synota.synotaRestrictOre('synota/ore_mi_deepslate_antimony', T2_STAGE, 'modern_industrialization:deepslate_antimony_ore', 'minecraft:cobbled_deepslate')
 
 // 3. AETHER STATIONS, TOOLS, WEAPONS & ACCESSORIES (Soft-Loot)
 global.synota.synotaRestrictItemsSoftLoot('synota/t2_aether_gear', T2_STAGE, T2_DESC, [
