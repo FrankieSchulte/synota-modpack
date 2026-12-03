@@ -485,6 +485,10 @@ file = "config/streamsreflowing.properties"
 hash = "32e4593cb0235d4cb756ca5d23afdef4b7f76b8ed69c1610798a290c8d9105ef"
 
 [[files]]
+file = "config/structure_layout_optimizer.jsonc"
+hash = "ddbb7f0c24ca705c04c0d9b55a23afce0ad9f4a59cbaa4ee24a59cef4ea7a0d8"
+
+[[files]]
 file = "config/subtle_effects/blocks.toml"
 hash = "4f77f5f9e2295a0f30c3e4554743861148d0327a91736a4e72234cb470a55ebb"
 
@@ -7018,7 +7022,7 @@ hash = "cdb22f2de482389f7ae145103d015b418133291b39dcb594db10cf8483aee666"
 
 [[files]]
 file = "kubejs/data/synota/tags/worldgen/biome/biome_tier_1.json"
-hash = "85502198859a570c16c91c50f78217a8c1c112eea393a8dfed65f15b29fae1fa"
+hash = "227b318fa268039531879c4239d2a8b04f487d67613dab656403a0ccf2af8847"
 
 [[files]]
 file = "kubejs/data/synota/tags/worldgen/biome/biome_tier_2.json"
@@ -7490,7 +7494,7 @@ hash = "c448e5f3e3492bb9577dd2edd2161d4b8b1f0bfd998e785f076c14fe3c1c12a0"
 
 [[files]]
 file = "kubejs/server_scripts/02e_gear_tier_gating.js"
-hash = "e98bc5c8871a11b29d3d6526a1004649178277ddb6fe8a79e29d5991d6adf225"
+hash = "4364d08ec1ef6472fc5a710f4cd157414c62dd96c851f39a45d1ba4ecabaabc8"
 
 [[files]]
 file = "kubejs/server_scripts/03_recipes_and_unification.js"
@@ -8813,6 +8817,11 @@ hash = "2e73f2341a22c41bf6f536663fee383515c26ba2e64fd94265ee0886a93e90b5"
 metafile = true
 
 [[files]]
+file = "mods/resourceful-config.pw.toml"
+hash = "27721caca5a03b743bf25888e1d984142948069dace31453f103f94f7f24d2ce"
+metafile = true
+
+[[files]]
 file = "mods/resourceful-lib.pw.toml"
 hash = "aa83553db30adc47f86010f6443340251323a62ee3f9415a0c4332cb6d502419"
 metafile = true
@@ -9020,6 +9029,11 @@ metafile = true
 [[files]]
 file = "mods/structure-essentials-forge-fabric.pw.toml"
 hash = "7eef3e77e4800e7d58cf79919e67b7f4ed10db8ed66e54aca64340657639168e"
+metafile = true
+
+[[files]]
+file = "mods/structure-layout-optimizer.pw.toml"
+hash = "a84f7b320926970b11a158f1eb734d9b4127188883d20945ed4d33ffe13da7a1"
 metafile = true
 
 [[files]]

@@ -157,7 +157,7 @@ Keeping Tectonic's **`temperature_scale: 0.25`** (with TerraBlender `overworld_r
 - **ScalableLux `0.3.0-alpha.0.8`**: Starlight-derived high-speed lighting engine (C2ME automatically yields its lighting threader to ScalableLux).
 - **ModernFix `5.28.0+mc1.21.1`** + **FerriteCore `7.0.3`** + **AllTheLeaks `1.1.16`**: Memory footprint, deduplication, and leak fixes (`ingredientDedupe: false` in `alltheleaks.json` so ModernFix handles ingredient deduplication cleanly).
 - **ServerCore `1.5.19+1.21.1`**: Dynamic MSPT scaling (`target-mspt: 35`), spawn-chunk disabling, villager lobotomization, and boss-safe entity activation ranges.
-- **Chunky `1.4.23`** + **Chunk Sending `4.1`** *(+ `Cupboard 4.2`)* + **Packet Fixer `3.3.1`**.
+- **Chunky `1.4.23`** + **Structure Layout Optimizer `1.0.13`** *(+ `Resourceful Config 3.0.11`; BoxOctree spatial Jigsaw collision + deduplicated template pools in `config/structure_layout_optimizer.jsonc` — zero mixin conflicts verified across all 336+ JARs)* + **Chunk Sending `4.1`** *(+ `Cupboard 4.2`)* + **Packet Fixer `3.3.1`**.
 - **FastSuite `6.0.7`** + **FastWorkbench `9.1.3`** + **FastFurnace `9.0.1`**.
 - **Alternate Current `1.9.0`**, **Let Me Despawn `1.26.11.1`** *(+ `Almanac Lib 1.26.11.1` + `Dungeon Config 1.26.11.2`)*, **Naturalist Lag Fix `1.0.1`** *(prunes leaked `naturalist$mobParts` whale/shark parts on chunk unload)*, **Clumps `19.0.0.1`**, and **spark `1.10.124`**.
 

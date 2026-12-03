@@ -148,10 +148,6 @@
       "required": false
     },
     {
-      "id": "terralith:cave/desert_caves",
-      "required": false
-    },
-    {
       "id": "terralith:cave/diorite_caves",
       "required": false
     },

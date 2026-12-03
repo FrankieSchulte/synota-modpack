@@ -1,0 +1,6 @@
+{
+  "rconfig:version": 0,
+  // Synota 2.0 (545 modded structures + Tectonic/Terralith/OTBWG):
+  // Deduplicate high-weight Jigsaw template pool element lists for faster Chunky pre-gen and exploration.
+  "config.structure_layout_optimizer.deduplicate_shuffled_template_pool_element_list": true
+}

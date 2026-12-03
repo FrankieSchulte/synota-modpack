@@ -1,8 +1,8 @@
 # Wave 6 Static QA, Exploit & Full-Pack Coverage Audit (`neoforge-1.21.1`)
 
 > **Generated deterministically by:** `python3 scripts/qa_audit.py`
-> **Baseline Commit:** `neoforge-1.21.1` @ `0f69513` · Minecraft `1.21.1` · NeoForge `21.1.268`
-> **JARs Audited:** **`336`** mod JARs (`449` modIds, `30,792` items, `19,140` blocks, `1,623` entities, `272` biomes, `545` structures, `11,830` loot tables)
+> **Baseline Commit:** `neoforge-1.21.1` @ `2f7328d` · Minecraft `1.21.1` · NeoForge `21.1.268`
+> **JARs Audited:** **`338`** mod JARs (`451` modIds, `30,792` items, `19,140` blocks, `1,623` entities, `272` biomes, `545` structures, `11,830` loot tables)
 
 ---
 
@@ -10,12 +10,12 @@
 
 | Audit Area | Status | Key Findings |
 | :--- | :---: | :--- |
-| **1. Weapons & Armor Coverage** | WARN | `694` weapons & `524` armor items scanned · `4` ungated weapons · `10` ungated armors · `0` melee items without Epic Fight JSON · `0` weapons missing BOTH `WeaponClassifier` & `08_perk_subcategory_tags.js` |
+| **1. Weapons & Armor Coverage** | PASS | `694` weapons & `524` armor items scanned · `0` ungated weapons · `0` ungated armors · `0` melee items without Epic Fight JSON · `0` weapons missing BOTH `WeaponClassifier` & `08_perk_subcategory_tags.js` |
 | **2. Economy, Dupe & Carry On** | PASS | Market anti-arbitrage: `88/88` `>= 2.5×` · Reliquary Alkahestry dupe recipes: `24` (**GUARDED in KubeJS**) · Carry On: `0` namespaces unblacklisted, `0` legacy `#forge:` tags, `0` stale 1.20.1 entries |
 | **3. Structures, Mobs & Biomes** | PASS | `253` tagged structures, `253` exact banners (`0` missing) · `0` biomes missing `biome_tier_*` · `0` biomes missing `biome_fog.json` · `0` real `#forge:` remnants |
 | **4. Loot Tables & Leaks** | PASS | `991` chest/vault tables · `0` standalone structure chest namespaces unmapped · `0` **un-sanitized (`sTier=0`)** early chest tables with raw T3–4 items (`52` already runtime-sanitized) · `0` uncovered boss |
 | **5. Culinary `#synota:hearty_meals`** | PASS | `227` currently tagged · **`0`** real prepared meals/cheeses/pies/stews/drinks missing across `0` mods (`48` optional single-ingredient cooked foods · `165` raw/snacks excluded) |
-| **6. Broken IDs & Keybinds** | WARN | **`0` CRITICAL hard broken IDs** (breaks tag load!) · `1` stale optional (`required:false`) dead biome IDs · `0` dropped 1.20.1 refs · `0` keybind conflicts (`65` bound / `203` entries) |
+| **6. Broken IDs & Keybinds** | PASS | **`0` CRITICAL hard broken IDs** (breaks tag load!) · `0` stale optional (`required:false`) dead biome IDs · `0` dropped 1.20.1 refs · `0` keybind conflicts (`65` bound / `203` entries) |
 
 ---
 
@@ -24,14 +24,11 @@
 - **Inventory:** `694` progression weapons (`450` melee), `524` armor items, `960` Epic Fight weapon JSONs loaded (JARs + KubeJS), `523` Epic Fight armor JSONs loaded.
 - **Compendium Mod Gaps:** Weapon mods without Compendium cards: `None` · Armor mods without Compendium cards: `None`.
 
-### 1.1 Progression Weapons Missing Explicit AStages Gate (`02*.js`) (4)
-- **`irons_spellbooks` (4):** `fiery_dagger`, `illusioner_spell_book`, `obsidian_katana`, `stone_scythe`
+### 1.1 Progression Weapons Missing Explicit AStages Gate (`02*.js`) (0)
+- None — 100% covered.
 
-### 1.2 Progression Armors Missing Explicit AStages Gate (`02*.js`) (10)
-- **`cataclysm_spellbooks` (4):** `nameless_sorcerer_boots`, `nameless_sorcerer_chestplate`, `nameless_sorcerer_helmet`, `nameless_sorcerer_leggings`
-- **`hexerei` (4):** `scrap_boots`, `scrap_chestplate`, `scrap_helmet`, `scrap_leggings`
-- **`irons_spellbooks` (1):** `wizard_helmet_hat`
-- **`mowziesmobs` (1):** `umvuthana_mask`
+### 1.2 Progression Armors Missing Explicit AStages Gate (`02*.js`) (0)
+- None — 100% covered.
 
 ### 1.3 Progression Weapons Missing `#synota:tier_0..5` / `tier_1..5_locked` Tag (`synota_core`) (0)
 - None — 100% covered.
@@ -147,9 +144,8 @@
 ### 6.2A CRITICAL — Hard (Non-Optional) Broken Registry IDs (0)
 - **PASS:** Zero hard broken item, block, entity, biome, or structure IDs!
 
-### 6.2B WARN — Stale Optional (`required: false`) Dead Biome IDs (1)
-- *(These entries use `"required": false`, so they do NOT break tag loading, but they reference removed Tectonic 2.x `tectonic:*` biomes — Tectonic `3.0.28` ships 0 custom biomes — or renamed Terralith IDs like `terralith:skylands` → `skylands_{spring,summer,autumn,winter}`, `terralith:mountain_steppe` → `steppe`, `terralith:cave/crystal_caves` / `ice_caves`.)*
-- **`pack/kubejs/data/synota/tags/worldgen/biome/biome_tier_1.json` (1):** `terralith:cave/desert_caves`
+### 6.2B WARN — Stale Optional (`required: false`) Dead Biome IDs (0)
+- **PASS:** Zero stale optional registry IDs.
 
 ### 6.3 Keybind Integrity Check (`pack/config/defaultoptions/keybindings.txt`)
 - Total entries: `203` · Bound (non-unknown): `65` · Actionable gameplay conflicts: **`0`**.
@@ -166,10 +162,10 @@
 - **PASS — 100% resolved:** All `253` structures tiered & bannered (`0` missing), all weapons/armors tagged (`#synota:tier_0..5`), and `0` unclassified perk weapons.
 
 ### Agent 2 — Quests, Bosses & Gating (`nf21/quests-and-gating`)
-- **AStages Gear Gating:** `4` weapons (§1.1) and `10` armors (§1.2) not explicitly matched in `02*.js`.
+- **PASS — 100% resolved:** All progression weapons/armors gated, all bosses covered, Compendiums synced, and Market `>= 2.5×` verified.
 
 ### Agent 3 — Skill Tree, Economy & Loot (`nf21/skills-and-economy`)
-- **PASS — 100% core items resolved:** `0` hard broken tag IDs, `100%` `#synota:hearty_meals` (`227` meals), `0` unmapped biomes, `0` unmapped standalone chest namespaces, and `0` un-sanitized early T3–4 chest leaks (`1` optional `required:false` dead biome ID remaining in §6.2B).
+- **PASS — 100% core items resolved:** `0` hard broken tag IDs, `100%` `#synota:hearty_meals` (`227` meals), `0` unmapped biomes, `0` unmapped standalone chest namespaces, and `0` un-sanitized early T3–4 chest leaks.
 
 ### Agent 4 — Mod Integration & Cross-Mod Polish (`nf21/mod-integration`)
 - **PASS — 100% resolved:** Reliquary Alkahestry Tome duplication disabled (`05_compat_reliquary.js`), `carryon-common.toml` hardened (`0` unblacklisted namespaces / `#forge:` / stale entries / missing bosses), `100%` Epic Fight melee capabilities covered, `0` vanilla-only structure/mob biome traps, `0` `#forge:` biome remnants, and `0` keybind conflicts.
