@@ -155,8 +155,12 @@
       "sha256": "48e943609b1d9f8eae7ead14bf2abb538d6729076575b65027bc9582210519ec"
     },
     {
+      "path": "config/beautifiedchatclient.json",
+      "sha256": "6553967e562056a4bc06f7fa2ae2be00e30b8c3d27084ec1de6181a8b2c54b7d"
+    },
+    {
       "path": "config/biomeswevegone/world_generation.json",
-      "sha256": "97d01989e27ec7d6efd8e87653128991454eb24ff81762d493ca659827f33413"
+      "sha256": "fc47d6a8781235775040ee42c866827eb7a7e8c6180c1525f2eabc017558c340"
     },
     {
       "path": "config/blur.json",
@@ -172,7 +176,7 @@
     },
     {
       "path": "config/defaultoptions/keybindings.txt",
-      "sha256": "3aac028791416a8eda309c2111e465edc008bf9e326909b35b713fc846edfc2a"
+      "sha256": "c3e72f55e2191a7a624d4938ac36423529f70e8e0ae05c33d7e753b23befa739"
     },
     {
       "path": "config/defaultoptions/options.txt",
@@ -188,7 +192,7 @@
     },
     {
       "path": "config/entityculling.json",
-      "sha256": "45604aa1693bee7adc4a9c934027ca3d595b3f03cf01aac68db720ba77574796"
+      "sha256": "c880c400e5f3a91aeb9fb1d9768ecbc99a380485145ed38639a0943c49634c7d"
     },
     {
       "path": "config/epicfight-client.toml",
@@ -299,8 +303,24 @@
       "sha256": "f2b7f219198f0a911d04b09f545f2c1256e8d114951443924878dc10963e16aa"
     },
     {
+      "path": "config/invmove.json",
+      "sha256": "1686738c61c9f53b8e9bfc16f5cdaee6b79262d9dba4dc19270478b2dfaa050e"
+    },
+    {
+      "path": "config/invmove/unrecognized.json",
+      "sha256": "b359dd48fe4e5bcfa907b76d6c07b70d6779ee2acac383cfeac2d1038bd0df02"
+    },
+    {
+      "path": "config/invmove/vanilla.json",
+      "sha256": "6b611124f9ea800ab92fbdea5e2ae4daa072c07ab1bb02977deca111601b580b"
+    },
+    {
       "path": "config/iris.properties",
       "sha256": "d06c3c49e33b4d8d87e9d3073aefc58c1b713b697197f7fc410562b82f85902a"
+    },
+    {
+      "path": "config/item_descriptions.toml",
+      "sha256": "d48c9abaeb83eb1e42c627a6fa478691075474ca8443639ca1e615a9ec696426"
     },
     {
       "path": "config/lightmanscurrency-client.txt",
@@ -452,7 +472,7 @@
     },
     {
       "path": "config/streamsreflowing.properties",
-      "sha256": "db848b623572447d0582fb408b61c7952f40ead5fb1b1c87b98071331deb69f9"
+      "sha256": "32e4593cb0235d4cb756ca5d23afdef4b7f76b8ed69c1610798a290c8d9105ef"
     },
     {
       "path": "config/subtle_effects/blocks.toml",
@@ -496,7 +516,7 @@
     },
     {
       "path": "config/weatherglass.properties",
-      "sha256": "599e173e5baab4b279bf339e254442250f0c07244d2d92a5be9ee6d7c8967636"
+      "sha256": "0bc0b9767f6350c008c4c6fa349973e6a6e51058b2b4e851c4f6a85d04d8766f"
     },
     {
       "path": "defaultconfigs/aether-server.toml",
@@ -505,6 +525,10 @@
     {
       "path": "defaultconfigs/block_factorys_bosses-server.toml",
       "sha256": "4fc5b68bc762d2283e929a4468f3c8d5504fa9e207b79b496e074dc5b746fdff"
+    },
+    {
+      "path": "defaultconfigs/easyanvils-server.toml",
+      "sha256": "73f62c2af7f9d968f3c000ecbcabf005755931d6ef18b0ddf5e4247ddd7e9546"
     },
     {
       "path": "defaultconfigs/ftbchunks/client-config.snbt",
@@ -537,6 +561,10 @@
     {
       "path": "defaultconfigs/sophisticatedbackpacks-server.toml",
       "sha256": "c8411699a848772c7193c8babbcfd291de806fd96eac18f8aca40fdd0d29e5ff"
+    },
+    {
+      "path": "defaultconfigs/voice_to_sculk-server.toml",
+      "sha256": "e7851787acd7d5cfc382a050c54cac8b84a28666c83a8f4a6675bc7960619712"
     },
     {
       "path": "diorama/config.json",
@@ -3723,6 +3751,10 @@
       "sha256": "af90f955771322e7ed00630f9e65c89dfa243e4453eb8660017cef62bd917f9c"
     },
     {
+      "path": "kubejs/data/universalbonemeal/tags/block/fertilizer_resistant_flowers.json",
+      "sha256": "f152fd5f1fe1f8db1a917eb2c95d19ee71f00b726edbea5ae1409685530a0838"
+    },
+    {
       "path": "kubejs/data/valhelsia_structures/worldgen/structure_set/big_trees.json",
       "sha256": "242b27bfac7838434c7efb0617095dc045ec21d5ec07416e11bb8698f440bda7"
     },
@@ -3796,7 +3828,7 @@
     },
     {
       "path": "kubejs/server_scripts/03_recipes_and_unification.js",
-      "sha256": "e78891d64120e694d99819cd595aea6bb20682d67234a18d1a49d492d7398477"
+      "sha256": "0e8158f359f01669fffb61f483155bce20e8bd6c0e7803732c5843994297c347"
     },
     {
       "path": "kubejs/server_scripts/04_loot_and_bosses.js",
@@ -3876,7 +3908,7 @@
     },
     {
       "path": "mods/synota_oracle-2.0.0.jar",
-      "sha256": "434375afb5300429657bdd431695ba65bc665a26567c24944d09795dc6d5db91"
+      "sha256": "ef265a9ff9fb48148f851c755f529cb4db1189c7be0d79a7d7f67b61740e196c"
     },
     {
       "path": "shaderpacks/Bliss-Shader-Unstable-5609760a.zip.txt",
@@ -3944,6 +3976,16 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/9858/852/BadOptimizations-3.0.1-1.20.6-1.21.8.jar",
         "https://edge.forgecdn.net/files/9858/852/BadOptimizations-3.0.1-1.20.6-1.21.8.jar"
+      ]
+    },
+    {
+      "name": "Brewin' And Chewin'",
+      "target": "mods/BrewinAndChewin-neoforge-4.5.0+1.21.1.jar",
+      "hash": "bc86c776779b16dec386f4b667ff46d9e2ecb88d",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/8309/583/BrewinAndChewin-neoforge-4.5.0%2B1.21.1.jar",
+        "https://edge.forgecdn.net/files/8309/583/BrewinAndChewin-neoforge-4.5.0%2B1.21.1.jar"
       ]
     },
     {
@@ -4054,6 +4096,15 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/9380/572/EF-ExtendedDatapacks-2.5.6-1.21.1-NeoForge.jar",
         "https://edge.forgecdn.net/files/9380/572/EF-ExtendedDatapacks-2.5.6-1.21.1-NeoForge.jar"
+      ]
+    },
+    {
+      "name": "Easy Anvils",
+      "target": "mods/EasyAnvils-v21.1.0-1.21.1-NeoForge.jar",
+      "hash": "366eed1f4831e4044566833e07e5f6201ef1d178d0b30938b8a8a34bcac08c904c95ca0afe87bd55ea06b87cce85ee70c95d0cddd0ae053b1302d288252fe98f",
+      "algo": "sha512",
+      "urls": [
+        "https://cdn.modrinth.com/data/OZBR5JT5/versions/fSQSKhdF/EasyAnvils-v21.1.0-1.21.1-NeoForge.jar"
       ]
     },
     {
@@ -4186,6 +4237,16 @@
       ]
     },
     {
+      "name": "Item Highlighter [Neo/Forge]",
+      "target": "mods/Highlighter-1.21-neoforge-1.1.11.jar",
+      "hash": "22d29eba774530b40a540fdf5ce2d14d89bbe036",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/5591/15/Highlighter-1.21-neoforge-1.1.11.jar",
+        "https://edge.forgecdn.net/files/5591/15/Highlighter-1.21-neoforge-1.1.11.jar"
+      ]
+    },
+    {
       "name": "Hostile Neural Networks",
       "target": "mods/HostileNeuralNetworks-1.21.1-6.6.0.jar",
       "hash": "2297da34b6fd7591ecedb2894d38f77558f4538c",
@@ -4216,6 +4277,16 @@
       ]
     },
     {
+      "name": "Immersive UI",
+      "target": "mods/ImmersiveUI-NEOFORGE-0.3.3+1.21.1.jar",
+      "hash": "5e9dda03c6142400b95dc3114675e07c943d554d",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/6886/575/ImmersiveUI-NEOFORGE-0.3.3%2B1.21.1.jar",
+        "https://edge.forgecdn.net/files/6886/575/ImmersiveUI-NEOFORGE-0.3.3%2B1.21.1.jar"
+      ]
+    },
+    {
       "name": "Incendium",
       "target": "mods/Incendium_1.21.x_v5.4.4.jar",
       "hash": "40da6da25ec45c4d88447733255e4281b6f22fef",
@@ -4223,6 +4294,15 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/5962/249/Incendium_1.21.x_v5.4.4.jar",
         "https://edge.forgecdn.net/files/5962/249/Incendium_1.21.x_v5.4.4.jar"
+      ]
+    },
+    {
+      "name": "InvMove",
+      "target": "mods/InvMove-0.9.3+1.21.1-NeoForge.jar",
+      "hash": "54daa1d39fc0319354f54c2e75b1261468e2f0d0bf36ec39a03921dbe07010cc07c73a9e3fdf6e803ce7cb66fe1df3c5a9ba209ec615bb8678163e378d4a7aa5",
+      "algo": "sha512",
+      "urls": [
+        "https://cdn.modrinth.com/data/REfW2AEX/versions/C7ePwvWW/InvMove-0.9.3%2B1.21.1-NeoForge.jar"
       ]
     },
     {
@@ -4411,6 +4491,16 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/7078/265/Nullscape_1.21.x_v1.2.14.jar",
         "https://edge.forgecdn.net/files/7078/265/Nullscape_1.21.x_v1.2.14.jar"
+      ]
+    },
+    {
+      "name": "OctoLib",
+      "target": "mods/OctoLib-NEOFORGE-0.6.3.3-1.21.jar",
+      "hash": "13f9804713b57daf4b1f3a519dabd3225c51ef67",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/9809/320/OctoLib-NEOFORGE-0.6.3.3-1.21.jar",
+        "https://edge.forgecdn.net/files/9809/320/OctoLib-NEOFORGE-0.6.3.3-1.21.jar"
       ]
     },
     {
@@ -4723,6 +4813,16 @@
       ]
     },
     {
+      "name": "Universal Bone Meal",
+      "target": "mods/UniversalBoneMeal-v21.1.0-1.21.1-NeoForge.jar",
+      "hash": "bdf3f78f90b94e7557421421721d1ae5d355f689",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/5731/837/UniversalBoneMeal-v21.1.0-1.21.1-NeoForge.jar",
+        "https://edge.forgecdn.net/files/5731/837/UniversalBoneMeal-v21.1.0-1.21.1-NeoForge.jar"
+      ]
+    },
+    {
       "name": "Visual Workbench",
       "target": "mods/VisualWorkbench-v21.1.2-1.21.1-NeoForge.jar",
       "hash": "dd5b71bff42ce3f845afc9c3640d4f4f63ccdb1b",
@@ -4951,6 +5051,16 @@
       ]
     },
     {
+      "name": "Animal Feeding Trough [Fabric | Forge | Quilt | NeoForge]",
+      "target": "mods/animal_feeding_trough-1.1.2+1.21-neoforge.jar",
+      "hash": "6c29bbeab4b2c174d9f66d6a3e9ef4e136705c5b",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/5617/654/animal_feeding_trough-1.1.2%2B1.21-neoforge.jar",
+        "https://edge.forgecdn.net/files/5617/654/animal_feeding_trough-1.1.2%2B1.21-neoforge.jar"
+      ]
+    },
+    {
       "name": "Animal  Weights",
       "target": "mods/animalweights-1.21.1-NeoForge-1.2.1.jar",
       "hash": "1baa1ff796e21ba5177f5968a926d71c391be963",
@@ -5061,6 +5171,15 @@
       ]
     },
     {
+      "name": "Attack Through Grass",
+      "target": "mods/atg-2.0.3+1.21.3.jar",
+      "hash": "690a761fe2f2239823cda65ffd9ea814cf00c6e6f8f18d0495e083cdc9c4380945c92de3e82d1cdebd2e22e0f235a8430993d682f247cd5012e33233d2854a3a",
+      "algo": "sha512",
+      "urls": [
+        "https://cdn.modrinth.com/data/OKM2WWl3/versions/4I1fYbSs/atg-2.0.3%2B1.21.3.jar"
+      ]
+    },
+    {
       "name": "Athena",
       "target": "mods/athena-neoforge-1.21.1-4.0.6.jar",
       "hash": "4bcbdf388bd5e387beca7c627224aac33584b55b",
@@ -5130,6 +5249,16 @@
       ]
     },
     {
+      "name": "Beautified Chat [Client]",
+      "target": "mods/beautifiedchatclient-1.21.1-4.0.jar",
+      "hash": "598f629a6b6da243ab19a26c3c0609d75f2291d7",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/9411/898/beautifiedchatclient-1.21.1-4.0.jar",
+        "https://edge.forgecdn.net/files/9411/898/beautifiedchatclient-1.21.1-4.0.jar"
+      ]
+    },
+    {
       "name": "Better Advanced Tooltips",
       "target": "mods/better-advanced-tooltips-2101.1.0-build.5.jar",
       "hash": "5b73537b908764f2d3fd593a0f56a8b1b034bc50",
@@ -5137,6 +5266,16 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/8576/77/better-advanced-tooltips-2101.1.0-build.5.jar",
         "https://edge.forgecdn.net/files/8576/77/better-advanced-tooltips-2101.1.0-build.5.jar"
+      ]
+    },
+    {
+      "name": "Better Safe Bed",
+      "target": "mods/bettersafebed-neoforge-1.21-16.jar",
+      "hash": "ae3ba4dd8616dfb235e0764e54f9b0eb2bd69f28",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/5504/769/bettersafebed-neoforge-1.21-16.jar",
+        "https://edge.forgecdn.net/files/5504/769/bettersafebed-neoforge-1.21-16.jar"
       ]
     },
     {
@@ -5308,6 +5447,16 @@
       ]
     },
     {
+      "name": "Chat Animation",
+      "target": "mods/chatanimation-neoforge-1.3.5+mc1.21.jar",
+      "hash": "e647613d3818d4ff74eb7187ea1fe7a95db3b415",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/9206/398/chatanimation-neoforge-1.3.5%2Bmc1.21.jar",
+        "https://edge.forgecdn.net/files/9206/398/chatanimation-neoforge-1.3.5%2Bmc1.21.jar"
+      ]
+    },
+    {
       "name": "Chipped",
       "target": "mods/chipped-neoforge-1.21.1-4.0.2.jar",
       "hash": "6f5395f58139802edfde7cb9170279f92f291971",
@@ -5355,6 +5504,16 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/9754/866/collective-1.21.1-8.88.jar",
         "https://edge.forgecdn.net/files/9754/866/collective-1.21.1-8.88.jar"
+      ]
+    },
+    {
+      "name": "Comfortable Campfires",
+      "target": "mods/comfortable_campfires-2.0.1+1.21.1-neoforge.jar",
+      "hash": "75f8594646ad46e160c0d609ceeb5f8ca1671692",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/7678/521/comfortable_campfires-2.0.1%2B1.21.1-neoforge.jar",
+        "https://edge.forgecdn.net/files/7678/521/comfortable_campfires-2.0.1%2B1.21.1-neoforge.jar"
       ]
     },
     {
@@ -5658,6 +5817,16 @@
       ]
     },
     {
+      "name": "Food Effect Tooltips (Forge)",
+      "target": "mods/foodeffecttooltips+neoforge-1.21.1-1.6.0.jar",
+      "hash": "33b10b6bfbd8af86c6edf298bd1702d5e89249a2",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/8328/486/foodeffecttooltips%2Bneoforge-1.21.1-1.6.0.jar",
+        "https://edge.forgecdn.net/files/8328/486/foodeffecttooltips%2Bneoforge-1.21.1-1.6.0.jar"
+      ]
+    },
+    {
       "name": "Forbidden and Arcanus",
       "target": "mods/forbidden_arcanus-1.21.1-2.6.2.jar",
       "hash": "7abec512fc48cf996f54444a0af6f740ef209856",
@@ -5876,6 +6045,16 @@
       ]
     },
     {
+      "name": "Item Descriptions",
+      "target": "mods/item_descriptions-2.8.0+1.21.1-neoforge.jar",
+      "hash": "fd8df1a7398539d66ecbcf406d22b8408d2d4808",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/8228/839/item_descriptions-2.8.0%2B1.21.1-neoforge.jar",
+        "https://edge.forgecdn.net/files/8228/839/item_descriptions-2.8.0%2B1.21.1-neoforge.jar"
+      ]
+    },
+    {
       "name": "Just Enough Effect Descriptions (JEED)",
       "target": "mods/jeed-1.21-2.3.6-neoforge.jar",
       "hash": "a5a6e195cc71db8ebf8c5f29deef35e050edff88",
@@ -6066,6 +6245,16 @@
       ]
     },
     {
+      "name": "Cursors Extended",
+      "target": "mods/minecraft-cursor-neoforge-3.11.3+1.21.1.jar",
+      "hash": "4bfe5b677b18bc610ff1e381f3abb4f5953b7eba",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/7963/827/minecraft-cursor-neoforge-3.11.3%2B1.21.1.jar",
+        "https://edge.forgecdn.net/files/7963/827/minecraft-cursor-neoforge-3.11.3%2B1.21.1.jar"
+      ]
+    },
+    {
       "name": "Mob Grinding Utils",
       "target": "mods/mob_grinding_utils-1.1.10+mc1.21.1.jar",
       "hash": "3dffde016ec61eb3961453e7142c85d11a4f4127",
@@ -6183,6 +6372,16 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/5623/547/netherportalfix-neoforge-1.21.1-21.1.1.jar",
         "https://edge.forgecdn.net/files/5623/547/netherportalfix-neoforge-1.21.1-21.1.1.jar"
+      ]
+    },
+    {
+      "name": "No Animal Tempt Delay",
+      "target": "mods/noanimaltemptdelay-1.21.1-1.3.jar",
+      "hash": "16edd2eb56a6c69979379c4e7b682ba77ad167a1",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/9033/500/noanimaltemptdelay-1.21.1-1.3.jar",
+        "https://edge.forgecdn.net/files/9033/500/noanimaltemptdelay-1.21.1-1.3.jar"
       ]
     },
     {
@@ -6545,6 +6744,16 @@
       ]
     },
     {
+      "name": "Smooth Scrolling Reforged",
+      "target": "mods/smoothscrolling-1.21.1-NeoForge-1.1.0.jar",
+      "hash": "48edee313d95db75ba73aa855819249dec50c7ea",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/9052/663/smoothscrolling-1.21.1-NeoForge-1.1.0.jar",
+        "https://edge.forgecdn.net/files/9052/663/smoothscrolling-1.21.1-NeoForge-1.1.0.jar"
+      ]
+    },
+    {
       "name": "Snow Under Trees",
       "target": "mods/snowundertrees-1.21.1-1.7.jar",
       "hash": "6efae152672029a2347943e7d38850b07aa0e27e",
@@ -6635,6 +6844,16 @@
       ]
     },
     {
+      "name": "Status Effect Bars Reforged",
+      "target": "mods/statuseffectbars-1.21.1-NeoForge-1.0.2.jar",
+      "hash": "bc2d624a831126bb00032d53ca0211d026e95682",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/6707/544/statuseffectbars-1.21.1-NeoForge-1.0.2.jar",
+        "https://edge.forgecdn.net/files/6707/544/statuseffectbars-1.21.1-NeoForge-1.0.2.jar"
+      ]
+    },
+    {
       "name": "Structure Essentials",
       "target": "mods/structureessentials-1.21.1-5.1.jar",
       "hash": "03ec260f12627af514e0cf4644e03cb1975aab18",
@@ -6642,6 +6861,16 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/9278/578/structureessentials-1.21.1-5.1.jar",
         "https://edge.forgecdn.net/files/9278/578/structureessentials-1.21.1-5.1.jar"
+      ]
+    },
+    {
+      "name": "Suggestion Tweaker",
+      "target": "mods/suggestion-tweaker-1.20.6-1.5.2-neoforge.jar",
+      "hash": "36ebdcb1a4f5e33c445f4c5b9c4085545cb222be",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/5341/789/suggestion-tweaker-1.20.6-1.5.2-neoforge.jar",
+        "https://edge.forgecdn.net/files/5341/789/suggestion-tweaker-1.20.6-1.5.2-neoforge.jar"
       ]
     },
     {
@@ -6682,6 +6911,15 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/8855/43/tectonic-3.0.28-neoforge-21.1.jar",
         "https://edge.forgecdn.net/files/8855/43/tectonic-3.0.28-neoforge-21.1.jar"
+      ]
+    },
+    {
+      "name": "Tiny Item Animations",
+      "target": "mods/tia-neoforge-1.21-1.2.1.jar",
+      "hash": "61fc6c865ab13bb81d3d6f99f89b6ecb777278d9b37054a3b18559f3be86412546f2a7c4a502742b3cf3d9ef6fccdd1995546b5ebaab781cf2d3f768a7a8719f",
+      "algo": "sha512",
+      "urls": [
+        "https://cdn.modrinth.com/data/wMkevcSR/versions/mSJPeo1D/tia-neoforge-1.21-1.2.1.jar"
       ]
     },
     {
@@ -6765,6 +7003,15 @@
       ]
     },
     {
+      "name": "Simple Voice Chat to Scluk",
+      "target": "mods/voice_to_sculk-1.0.0b.jar",
+      "hash": "1590a6c6f4d83d4bc35f6d39863aa5ced079f57c5a81dd1e1aeb32ceed4d35cfaea09d704b1986e0c179dc44ffcfce700861976913f69618fff73e348d7b75a9",
+      "algo": "sha512",
+      "urls": [
+        "https://cdn.modrinth.com/data/o7BAJ9SV/versions/ZQzWZVOv/voice_to_sculk-1.0.0b.jar"
+      ]
+    },
+    {
       "name": "Simple Voice Chat",
       "target": "mods/voicechat-neoforge-1.21.1-2.6.27.jar",
       "hash": "35a9411d71de86071501f6b42088585a1be6e90b03cafe75d89b53e913a5af9d5cdfa40a098d95908af63237577e58f6263ce4f676deec58aca2de0758eba9dd",
@@ -6810,6 +7057,26 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/9364/758/womplus-21.17-1.0.1.jar",
         "https://edge.forgecdn.net/files/9364/758/womplus-21.17-1.0.1.jar"
+      ]
+    },
+    {
+      "name": "Yeetus Experimentus",
+      "target": "mods/yeetusexperimentus-neoforge-87.0.0.jar",
+      "hash": "7132c346103d75a7c84da64b35b92e3a6f1ce3da",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/5444/189/yeetusexperimentus-neoforge-87.0.0.jar",
+        "https://edge.forgecdn.net/files/5444/189/yeetusexperimentus-neoforge-87.0.0.jar"
+      ]
+    },
+    {
+      "name": "YetAnotherConfigLib",
+      "target": "mods/yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar",
+      "hash": "fe270c9f6e0a8142cf316944087f5109cef08bbb",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/7437/845/yet_another_config_lib_v3-3.8.2%2B1.21.1-neoforge.jar",
+        "https://edge.forgecdn.net/files/7437/845/yet_another_config_lib_v3-3.8.2%2B1.21.1-neoforge.jar"
       ]
     },
     {
