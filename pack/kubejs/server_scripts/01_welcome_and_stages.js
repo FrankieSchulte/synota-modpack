@@ -287,6 +287,12 @@ var SYNOTA_STARTER_SWEEP_IDS = [
   'solonion:food_book',
   'powah:book',
   'irons_jewelry:jewelcrafting_guide',
+  'irons_spellbooks:chronicle',
+  'industrialforegoing:book_manual',
+  'malum:encyclopedia_arcana',
+  'eternal_starlight:book',
+  'productivebees:guide_book',
+  'productivemetalworks:book',
 ]
 
 function synotaSweepStarterBooks(player) {

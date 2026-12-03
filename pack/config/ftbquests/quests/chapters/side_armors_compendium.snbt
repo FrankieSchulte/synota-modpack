@@ -402,22 +402,22 @@
 			rewards: []
 		}
 		{
-			id: "4FF0B7223915FD67"
-			title: "Scorched Guns: Scrap \\& Anthralite Armor"
+			id: "188E926F2CA293B9"
+			title: "Scorched Guns: Scrap \\& Redcoat Armor"
 			subtitle: "Tier 1 · Frontier Gunner Plate"
 			x: 4.8d
 			y: 4.0d
 			shape: "rsquare"
 			optional: true
-			icon: "scguns:anthralite_chestplate"
+			icon: "scguns:scrap_chestplate"
 			description: [
-				"Pieces: Scrap Armor, Anthralite Armor, Iron \\& Brass Masks, and Redcoat Boots."
+				"Pieces: Scrap Armor, Redcoat Uniform, Ridgetop Hat, and Iron \\& Brass Masks."
 				""
-				"Early industrial protection forged from Tier 1 Anthralite and Scrap plates."
+				"Early industrial protection forged from Tier 1 Scrap plates and Frontier cloth."
 			]
 			tasks: [
 				{
-					id: "1A1CCF2B82AEE7B7"
+					id: "4B3691075EDD613A"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -425,10 +425,56 @@
 			rewards: []
 		}
 		{
-			id: "7A7976069BBF5BF6"
+			id: "17D3B1C30B283268"
+			title: "Silent Gear: Modular Armor"
+			subtitle: "Tier 1+ · Custom Blueprint Armor"
+			x: 6.4d
+			y: 4.0d
+			shape: "rsquare"
+			optional: true
+			icon: "silentgear:chestplate"
+			description: [
+				"Pieces: Silent Gear Helmet, Chestplate, Leggings, and Boots crafted from Blueprints."
+				""
+				"Swap lining, coatings, and main metals as you unlock stronger Frontier alloys."
+			]
+			tasks: [
+				{
+					id: "632CE812866107D8"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "20F3A6C2FC87F75F"
+			title: "Reliquary: Witch Hat"
+			subtitle: "Tier 1 · Apprentice Relic Headwear"
+			x: 8.0d
+			y: 4.0d
+			shape: "rsquare"
+			optional: true
+			icon: "reliquary:witch_hat"
+			description: [
+				"Piece: Witch Hat."
+				""
+				"Classic relic headwear offering early alchemical flavor alongside Tier 1 Reliquary charms."
+			]
+			tasks: [
+				{
+					id: "46B69E17AA57C35D"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "1DC48E386D01A212"
 			title: "Iron's Gems 'n Jewelry: Socketed Rings"
 			subtitle: "Tier 1+ · Custom Curios Jewelry"
-			x: 6.4d
+			x: 9.6d
 			y: 4.0d
 			shape: "rsquare"
 			optional: true
@@ -440,7 +486,7 @@
 			]
 			tasks: [
 				{
-					id: "74D74434B327D2E8"
+					id: "7ACCD94DDDE2541D"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -749,17 +795,17 @@
 		}
 		{
 			id: "0DD66B477B555726"
-			title: "Scorched Guns: Treated Brass \\& Cog Knight"
-			subtitle: "Tier 2 · Ballistic Brass Plate"
+			title: "Scorched Guns: Anthralite, Brass \\& Cog Knight"
+			subtitle: "Tier 2 · Ballistic Plate"
 			x: 6.4d
 			y: 8.0d
 			shape: "rsquare"
 			optional: true
 			icon: "scguns:treated_brass_chestplate"
 			description: [
-				"Pieces: Treated Brass Armor, Cog Knight Armor, and Adrien pieces."
+				"Pieces: Anthralite Armor \\& Respirator, Treated Brass Armor, Cog Knight Armor, and Adrien Helm."
 				""
-				"Sturdy mid-tier ballistic armor forged alongside Treated Brass firearms."
+				"Sturdy mid-tier ballistic armor forged alongside Iron and Anthralite firearms."
 			]
 			tasks: [
 				{
@@ -1117,22 +1163,45 @@
 			rewards: []
 		}
 		{
-			id: "3459880878E7051E"
-			title: "Cataclysm Spellbooks: Ignis \\& Bloom Stone"
-			subtitle: "Tier 3 · Boss Caster Armor"
+			id: "3100F692A046815C"
+			title: "Occultism: Otherworld Goggles"
+			subtitle: "Tier 3 · Third-Eye Spirit Sight"
 			x: 9.6d
+			y: 12.0d
+			shape: "rsquare"
+			optional: true
+			icon: "occultism:otherworld_goggles"
+			description: [
+				"Piece: Otherworld Goggles."
+				""
+				"Grants permanent Third Eye vision to reveal and harvest hidden Iesnium and Otherstone veins."
+			]
+			tasks: [
+				{
+					id: "485AE488D6BE7676"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "386B82A2F67B34BD"
+			title: "Cataclysm Spellbooks: Ignis, Pharaoh \\& Engineer"
+			subtitle: "Tier 3 · Boss Caster Armor"
+			x: 11.2d
 			y: 12.0d
 			shape: "rsquare"
 			optional: true
 			icon: "cataclysm_spellbooks:ignis_chestplate"
 			description: [
-				"Pieces: Ignis Mage Armor (plus Winged Ignis Robes), Monstrous Wizard Hat, and Bloom Stone caster set."
+				"Pieces: Ignis Mage Armor (plus Winged Ignis Robes), Monstrous Wizard Hat, Bloom Stone, Pharaoh Sacred, and Engineer sets."
 				""
 				"Blends Cataclysm boss alloys with high Max Mana and School Spell Power."
 			]
 			tasks: [
 				{
-					id: "42982C33AD823470"
+					id: "3EA9A4670F436B82"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1440,22 +1509,22 @@
 			rewards: []
 		}
 		{
-			id: "18D376018E94F1B9"
-			title: "Cataclysm Spellbooks: Abyssal \\& Cursium Mage"
-			subtitle: "Tier 4 · Guardian Arcane Sets"
+			id: "01DD1BCA378E9460"
+			title: "Enigmatic Legacy+: Etherium Armor"
+			subtitle: "Tier 4 · Astral Endgame Plate"
 			x: 6.4d
 			y: 16.0d
 			shape: "rsquare"
 			optional: true
-			icon: "cataclysm_spellbooks:abyssal_warlock_chestplate"
+			icon: "enigmaticlegacyplus:etherium_chestplate"
 			description: [
-				"Pieces: Abyssal Warlock (Hood/Mask/Robes), Cursium Mage (plus Winged Breastplate), and Pharaoh Sacred sets."
+				"Pieces: Etherium Helmet, Chestplate, Leggings, and Boots."
 				""
-				"Forged from Leviathan, Maledictus, and Ancient Remnant drops for peak caster builds."
+				"Forged from End Etherium Ore; provides high protection and reactive astral shielding."
 			]
 			tasks: [
 				{
-					id: "05E839AAFC22BCF4"
+					id: "7BA1C3B780B9C03C"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}
@@ -1463,22 +1532,45 @@
 			rewards: []
 		}
 		{
-			id: "6407C9735CEC6DCC"
+			id: "0DED3C3765AAC3B4"
+			title: "Cataclysm Spellbooks: Abyssal \\& Cursium Mage"
+			subtitle: "Tier 4 · Guardian Arcane Sets"
+			x: 8.0d
+			y: 16.0d
+			shape: "rsquare"
+			optional: true
+			icon: "cataclysm_spellbooks:abyssal_warlock_chestplate"
+			description: [
+				"Pieces: Abyssal Warlock (Hood/Mask/Robes) and Cursium Mage (plus Winged Breastplate) sets."
+				""
+				"Forged from Leviathan and Maledictus drops for peak caster builds."
+			]
+			tasks: [
+				{
+					id: "78738F1796F96916"
+					type: "checkmark"
+					title: "Inspect recipe in JEI"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "3CB2A3BFE82A0FB9"
 			title: "Cataclysm Spellbooks: Excelsius Technomancer"
 			subtitle: "Tier 4 · Harbinger Cyber-Mage"
-			x: 8.0d
+			x: 9.6d
 			y: 16.0d
 			shape: "rsquare"
 			optional: true
 			icon: "cataclysm_spellbooks:excelsius_power_chestplate"
 			description: [
-				"Pieces: Engineer Suit plus Excelsius Adversary, Oppressor, and Velocity Visors \\& Chestplates."
+				"Pieces: Excelsius Adversary, Oppressor, and Velocity Visors, Chestplates, Leggings, and Greaves."
 				""
 				"Witherite-infused Harbinger mage armor tuned for Spell Power, Resistance, or Speed."
 			]
 			tasks: [
 				{
-					id: "35B32843EAAEA858"
+					id: "38CCF6ACD23354E0"
 					type: "checkmark"
 					title: "Inspect recipe in JEI"
 				}

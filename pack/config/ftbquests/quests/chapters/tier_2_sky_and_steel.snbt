@@ -1489,19 +1489,19 @@
 		{
 			id: "12578E60C40FA927"
 			title: "Combat Showcase: Simply Swords \\& Scorched Guns"
-			subtitle: "Optional: Awaken Runic blades and forge Tier 2 firearms"
+			subtitle: "Optional: Forge Diamond blades and Tier 2 firearms"
 			x: 10.2d
 			y: 1.8d
 			shape: "rsquare"
 			optional: true
-			icon: "simplyswords:runic_forge"
+			icon: "simplyswords:diamond_claymore"
 			dependencies: ["6D5EEEAD40CB0917"]
 			description: [
 				"Expand your Tier 2 arsenal with Epic Fight-integrated Simply Swords melee archetypes and Scorched Guns ballistics.",
 				"",
-				"1. Simply Swords adds 15 melee archetypes (Claymores, Twinblades, Warglaives, Katanas, Chakrams, Scythes, and more). Craft Diamond weapons or build a Runic Forge to awaken looted weapons and socket gems.",
+				"1. Simply Swords adds 15 melee archetypes (Claymores, Twinblades, Warglaives, Katanas, Chakrams, Scythes, and more). Craft Diamond or Steel blades now, then unlock the Runic Forge in Tier 3 to awaken relics.",
 				"",
-				"2. Scorched Guns unlocks Iron, Wrecker, Treated Brass, and Ocean Blueprint firearms at your Gun Bench (block destruction is disabled for co-op safety). Check Options -> Controls -> Key Binds for Scorched Guns Reload and Modify Attachments."
+				"2. Scorched Guns unlocks Iron, Wrecker, and Anthralite firearms at your Gun Bench (block destruction is disabled for co-op safety). Check Options -> Controls -> Key Binds for Scorched Guns Reload and Modify Attachments."
 			]
 			tasks: [
 				{
@@ -1531,8 +1531,8 @@
 		}
 		{
 			id: "70F283C7C3163D53"
-			title: "Ars Additions: Warp Index \\& Charms"
-			subtitle: "Optional: Remote lectern access, Ender Source Jars, and rituals"
+			title: "Ars Additions: Warp Index \\& Warp Nexus"
+			subtitle: "Optional: Remote lectern access, warp portals, and utility charms"
 			x: 8.8d
 			y: 5.4d
 			shape: "rsquare"
@@ -1540,11 +1540,11 @@
 			icon: "ars_additions:warp_index"
 			dependencies: ["5E47C04956D60184"]
 			description: [
-				"Ars Additions supercharges your Ars Nouveau workshop with remote storage access, wireless Source, and protective charms.",
+				"Ars Additions supercharges your Ars Nouveau workshop with remote storage access, fast travel, and protective charms.",
 				"",
-				"1. Bind a Warp Index (or Stabilized Warp Index for cross-dimensional reach) to your Ars Storage Lectern so you can access your magical storage from the field.",
+				"1. Bind a Warp Index to your Ars Storage Lectern so you can access your magical storage from the field, and pair it with a Warp Nexus for fast homeward travel.",
 				"",
-				"2. Link Ender Source Jars to share Source across your base, explore Arcane Libraries and Nexus Towers for lost Codex Entries, and craft utility charms such as Fall Prevention or Fire Resistance."
+				"2. Explore Arcane Libraries and Nexus Towers for lost Codex Entries, craft utility charms such as Fall Prevention or Fire Resistance, and look ahead to Ender Source Jars and Stabilized Warp Indexes in Tier 3."
 			]
 			tasks: [
 				{
@@ -1555,7 +1555,7 @@
 				{
 					id: "224278934CEF0E97"
 					type: "item"
-					item: "ars_additions:ender_source_jar"
+					item: "ars_additions:warp_nexus"
 				}
 			]
 			rewards: [

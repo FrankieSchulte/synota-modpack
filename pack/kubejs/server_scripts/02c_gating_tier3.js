@@ -278,54 +278,55 @@ var t3MekToolsItems = global.synotaCollectModItemIds('mekanismtools', function (
 })
 global.synotaRestrictItemsSoftLoot('synota/t3_mekanism_tools', T3_STAGE, T3_DESC, t3MekToolsItems)
 
-// 13. WAVE 4 TIER 3 ADDITIONS: Simply Swords (Netherite + Rare Uniques), Scorched Guns T3,
-//     Cataclysm: Spellbooks Nether/Mid Gear, Ars Ocultas, Flux Networks, Compact Machines,
-//     Powah! (Blazing/Niotic), Apothic Enchanting (Hellish/Sculk/Library) & Reliquary High Charms.
+// 13. WAVE 4+6 TIER 3 ADDITIONS: Simply Swords (Netherite + Runic + Mid Uniques), Scorched Guns T3,
+//     Cataclysm: Spellbooks Nether/Mid Gear, Ars Ocultas, Ars Additions T3, Flux Networks, Compact Machines,
+//     Functional Storage T3, Powah! (Blazing/Niotic), Apothic Enchanting (Hellish/Sculk) & Reliquary T3 Relics.
 var t3SimplySwordsNetherite = global.synotaCollectModItemIds('simplyswords', function (path) {
   if (path.indexOf('/') !== -1) return false
-  return path.indexOf('netherite_') === 0
+  return path.indexOf('netherite_') === 0 || path.indexOf('runic_') === 0 || path == 'runic_forge'
 })
 global.synotaRestrictItemsSoftLoot('synota/t3_simplyswords_netherite', T3_STAGE, T3_DESC, t3SimplySwordsNetherite)
 
 global.synotaRestrictItemsSoftLoot('synota/t3_simplyswords_uniques', T3_STAGE, T3_DESC, [
+  'simplyswords:runic_tablet',
+  'simplyswords:empowered_remnant',
+  'simplyswords:contained_remnant',
+  'simplyswords:tampered_remnant',
   'simplyswords:netherfused_gem',
   'simplyswords:runefused_gem',
-  'simplyswords:arcanethyst',
   'simplyswords:bloodwake',
   'simplyswords:bramblethorn',
-  'simplyswords:brimstone_claymore',
   'simplyswords:chompolotl',
-  'simplyswords:dawnquiver',
   'simplyswords:decaying_relic',
   'simplyswords:dormant_relic',
+  'simplyswords:dreadtide',
+  'simplyswords:dreadwhisper',
   'simplyswords:emberblade',
   'simplyswords:emberlash',
   'simplyswords:flamewind',
   'simplyswords:frostfall',
-  'simplyswords:hearthflame',
+  'simplyswords:gloampiercer',
   'simplyswords:hiveheart',
   'simplyswords:icewhisper',
-  'simplyswords:livyatan',
+  'simplyswords:magiblade',
+  'simplyswords:magiscythe',
+  'simplyswords:magispear',
   'simplyswords:molten_edge',
-  'simplyswords:ribboncleaver',
-  'simplyswords:riftmane',
+  'simplyswords:righteous_relic',
   'simplyswords:shadowsting',
   'simplyswords:slumbering_lichblade',
-  'simplyswords:soulkeeper',
-  'simplyswords:soulpyre',
-  'simplyswords:soulrender',
   'simplyswords:soulstealer',
-  'simplyswords:stormbringer',
-  'simplyswords:storms_edge',
   'simplyswords:stormscale',
+  'simplyswords:tainted_relic',
   'simplyswords:tempest',
-  'simplyswords:thunderbrand',
   'simplyswords:toxic_longsword',
   'simplyswords:twisted_blade',
+  'simplyswords:waking_lichblade',
   'simplyswords:waxweaver',
   'simplyswords:whisperwind',
   'simplyswords:wickpiercer',
   'simplyswords:wraithfang',
+  'simplyswords:wraithmaw',
 ])
 
 global.synotaRestrictItemsSoftLoot('synota/t3_scguns_heavy', T3_STAGE, T3_DESC, [
@@ -333,6 +334,30 @@ global.synotaRestrictItemsSoftLoot('synota/t3_scguns_heavy', T3_STAGE, T3_DESC, 
   'scguns:shotgun_turret',
   'scguns:sniper_turret',
   'scguns:turret_platform',
+  'scguns:netherite_bayonet',
+  'scguns:diamond_steel_blueprint',
+  'scguns:piglin_blueprint',
+  'scguns:ocean_blueprint',
+  'scguns:scorched_blueprint',
+  // Treated Brass Blueprint firearms (reconciled with synota_core T3)
+  'scguns:cogloader',
+  'scguns:gale',
+  'scguns:gattaler',
+  'scguns:grandle',
+  'scguns:grandle_og',
+  'scguns:hammer_gl',
+  'scguns:howler',
+  'scguns:howler_conversion',
+  'scguns:jackhammer',
+  'scguns:jr_wristbreaker',
+  'scguns:libertas',
+  'scguns:m22_waltz',
+  'scguns:niami',
+  'scguns:osgood_50',
+  'scguns:scratches',
+  'scguns:spitfire',
+  'scguns:thunderhead',
+  'scguns:waltz_conversion',
   // Diamond Steel Blueprint firearms
   'scguns:cyclone',
   'scguns:drill',
@@ -346,7 +371,6 @@ global.synotaRestrictItemsSoftLoot('synota/t3_scguns_heavy', T3_STAGE, T3_DESC, 
   'scguns:micina',
   'scguns:minksy',
   'scguns:nailer',
-  'scguns:plasgun',
   'scguns:prush_gun',
   'scguns:rg_jigsaw',
   'scguns:shard_culler',
@@ -363,20 +387,12 @@ global.synotaRestrictItemsSoftLoot('synota/t3_scguns_heavy', T3_STAGE, T3_DESC, 
   'scguns:vulcanic_repeater',
   'scguns:echoes_2',
   'scguns:forlorn_hope',
-  'scguns:sculk_resonator',
   'scguns:whispers',
-  // Heavy Artillery, Launchers & Rare Dungeon Firearms
-  'scguns:dozier_rl',
-  'scguns:hammer_gl',
-  'scguns:gauss_rifle',
+  // Heavy / Rare Tier 3 Firearms
   'scguns:big_bore',
   'scguns:ultra_knight_hawk',
-  'scguns:whizzbanger',
-  'scguns:laser_musket',
-  'scguns:plasmabuss',
   'scguns:blasphemy',
   'scguns:kiln_gun',
-  'scguns:super_shotgun',
   'scguns:ribs_glory',
 ])
 
@@ -385,16 +401,23 @@ global.synotaRestrictArmorSoftLoot('synota/t3_scguns_armor', T3_STAGE, T3_DESC, 
   'scguns:diamond_steel_chestplate',
   'scguns:diamond_steel_leggings',
   'scguns:diamond_steel_boots',
+  'scguns:netherite_respirator',
 ])
 
 global.synotaRestrictItemsSoftLoot('synota/t3_cataclysm_spellbooks_gear', T3_STAGE, T3_DESC, [
   'cataclysm_spellbooks:ignis_spell_book',
+  'cataclysm_spellbooks:desert_spell_book',
   'cataclysm_spellbooks:monstrous_flamberge',
   'cataclysm_spellbooks:the_combuster',
   'cataclysm_spellbooks:bloom_stone_staff',
   'cataclysm_spellbooks:coral_staff',
   'cataclysm_spellbooks:amber_staff',
   'cataclysm_spellbooks:hellfire_forge',
+  'cataclysm_spellbooks:soul_brazier',
+  'cataclysm_spellbooks:engineers_power_glove',
+  'cataclysm_spellbooks:necklace_of_the_past',
+  'cataclysm_spellbooks:necklace_of_thoth',
+  'cataclysm_spellbooks:mechanical_brace',
 ])
 
 global.synotaRestrictArmorSoftLoot('synota/t3_cataclysm_spellbooks_armor', T3_STAGE, T3_DESC, [
@@ -408,10 +431,18 @@ global.synotaRestrictArmorSoftLoot('synota/t3_cataclysm_spellbooks_armor', T3_ST
   'cataclysm_spellbooks:bloom_stone_chestplate',
   'cataclysm_spellbooks:bloom_stone_skirt',
   'cataclysm_spellbooks:bloom_stone_greaves',
+  'cataclysm_spellbooks:pharaoh_helmet',
+  'cataclysm_spellbooks:pharaoh_chestplate',
+  'cataclysm_spellbooks:pharaoh_leggings',
+  'cataclysm_spellbooks:pharaoh_greaves',
+  'cataclysm_spellbooks:engineer_hood',
+  'cataclysm_spellbooks:engineer_suit',
+  'cataclysm_spellbooks:engineer_leggings',
+  'cataclysm_spellbooks:engineer_boots',
 ])
 
 var t3PowahItems = global.synotaCollectModItemIds('powah', function (path) {
-  if (path == 'crystal_blazing' || path == 'crystal_niotic') return true
+  if (path == 'crystal_blazing' || path == 'crystal_niotic' || path == 'binding_card') return true
   return path.endsWith('_blazing') || path.endsWith('_niotic')
 })
 global.synotaRestrictItemsSoftLoot('synota/t3_powah_mid', T3_STAGE, T3_DESC, t3PowahItems)
@@ -419,7 +450,18 @@ global.synotaRestrictItemsSoftLoot('synota/t3_powah_mid', T3_STAGE, T3_DESC, t3P
 global.synotaRestrictItemsSoftLoot('synota/t3_wave4_tech_magic_charms', T3_STAGE, T3_DESC, [
   // Ars Ocultas
   'ars_ocultas:altar',
-  // Flux Networks
+  // Ars Additions (Nether/Chunk-Loading/End-Prep Tier 3)
+  'ars_additions:stabilized_warp_index',
+  'ars_additions:ender_source_jar',
+  'ars_additions:source_spawner',
+  'ars_additions:ritual_chunk_loading',
+  'ars_additions:undying_charm',
+  'ars_additions:wither_protection_charm',
+  'ars_additions:sonic_boom_protection_charm',
+  'ars_additions:ender_mask_charm',
+  'ars_additions:dispel_protection_charm',
+  'ars_additions:ancient_codex_entry',
+  // Flux Networks (Gargantuan Storage is Tier 4)
   'fluxnetworks:flux_core',
   'fluxnetworks:flux_block',
   'fluxnetworks:flux_plug',
@@ -428,44 +470,53 @@ global.synotaRestrictItemsSoftLoot('synota/t3_wave4_tech_magic_charms', T3_STAGE
   'fluxnetworks:flux_configurator',
   'fluxnetworks:basic_flux_storage',
   'fluxnetworks:herculean_flux_storage',
-  'fluxnetworks:gargantuan_flux_storage',
-  // Compact Machines
+  // Compact Machines (Enlarging Module is Tier 4)
   'compactmachines:personal_shrinking_device',
   'compactmachines:new_machine',
   'compactmachines:wall',
-  'compactmachines:enlarging_module',
   'compactmachines:shrinking_module',
-  // Functional Storage Netherite Tier
+  // Functional Storage Nether & Ender Tier
   'functionalstorage:netherite_upgrade',
-  // Apothic Enchanting Hellish, Sculk & Enchantment Library
+  'functionalstorage:ender_drawer',
+  'functionalstorage:crimson_1',
+  'functionalstorage:crimson_2',
+  'functionalstorage:crimson_4',
+  'functionalstorage:warped_1',
+  'functionalstorage:warped_2',
+  'functionalstorage:warped_4',
+  'functionalstorage:water_generator_upgrade',
+  'functionalstorage:dripping_upgrade',
+  'functionalstorage:obsidian_upgrade',
+  // Apothic Enchanting Hellish, Sculk & Advanced Utility
   'apothic_enchanting:hellshelf',
   'apothic_enchanting:infused_hellshelf',
   'apothic_enchanting:blazing_hellshelf',
   'apothic_enchanting:glowing_hellshelf',
   'apothic_enchanting:deepshelf',
-  'apothic_enchanting:dormant_deepshelf',
   'apothic_enchanting:echoing_deepshelf',
   'apothic_enchanting:echoing_sculkshelf',
   'apothic_enchanting:soul_touched_deepshelf',
   'apothic_enchanting:soul_touched_sculkshelf',
-  'apothic_enchanting:library',
-  // Reliquary High-Tier Charms & Relics
-  'reliquary:alkahestry_tome',
-  'reliquary:alkahestry_altar',
+  'apothic_enchanting:sightshelf',
+  'apothic_enchanting:sightshelf_t2',
+  'apothic_enchanting:treasure_shelf',
+  'apothic_enchanting:extraction_tome',
+  'apothic_enchanting:ender_lead',
+  'apothic_enchanting:occult_ender_lead',
+  // Reliquary Tier 3 Charms & Relics (aligned with 07_balance_hardening.js & synota_core T3; Alkahestry/Gale/Catalyst/Midas are Tier 4)
+  'reliquary:fortune_coin',
+  'reliquary:emperor_chalice',
+  'reliquary:hero_medallion',
+  'reliquary:interdiction_torch',
   'reliquary:angelheart_vial',
   'reliquary:angelic_feather',
   'reliquary:phoenix_down',
   'reliquary:ender_staff',
-  'reliquary:rending_gale',
-  'reliquary:destruction_catalyst',
-  'reliquary:twilight_cloak',
   'reliquary:witherless_rose',
   'reliquary:infernal_chalice',
   'reliquary:infernal_claws',
   'reliquary:infernal_tear',
   'reliquary:void_tear',
-  'reliquary:midas_touchstone',
-  'reliquary:rod_of_lyssa',
   'reliquary:eye_of_the_storm',
-  'reliquary:kraken_shell',
+  'reliquary:wraith_node',
 ])
