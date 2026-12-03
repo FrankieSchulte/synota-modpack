@@ -1,10 +1,11 @@
-# ScrubNub Synota's Suite — Curated Zero-Conflict Default Keybindings (NeoForge 1.21.1 — Wave 4)
+# ScrubNub Synota's Suite — Curated Zero-Conflict Default Keybindings (NeoForge 1.21.1 — Wave 5)
 # Applied automatically to fresh CurseForge profiles via Default Options,
 # and syncable into existing local instances via `./scripts/sync.sh --apply-keybinds`.
 
-# Progression, Quests & Skill Trees (K = Roguelike Combat Mastery, P = Life Skills)
+# Progression, Quests, Skill Trees & Verity Oracle (K = Combat Mastery, P = Life Skills, ] = Talk to Verity PTT)
 key_key.synota_core.open_skills:key.keyboard.k
 key_key.puffish_skills.open:key.keyboard.p
+key_key.synota_oracle.talk_to_verity:key.keyboard.right.bracket
 key_key.socialInteractions:key.keyboard.unknown
 key_key.ftbquests.quests:key.keyboard.n
 key_key.dungeonconfig.open:key.keyboard.unknown
@@ -83,7 +84,7 @@ key_key.ars_nouveau.head_curio_hotkey:key.keyboard.y
 key_key.ars_elemental.open_pouch:key.keyboard.unknown
 key_key.ars_additions.open_lectern:key.keyboard.unknown
 
-# Curios, Relics, Reliquary & Sophisticated Backpacks / Storage (Owns '[' & ']' GUI transfers cleanly)
+# Curios, Relics, Reliquary & Sophisticated Backpacks / Storage (GUI buttons handle transfers; ']' reserved for Talk to Verity)
 key_key.curios.open.desc:key.keyboard.i
 key_key.relics.active_abilities_list:key.keyboard.grave.accent
 key_key.relics.research_relic:key.keyboard.unknown
@@ -96,8 +97,8 @@ key_key.sophisticatedbackpacks.toggle_upgrade_2:key.keyboard.unknown
 key_key.sophisticatedbackpacks.toggle_upgrade_3:key.keyboard.unknown
 key_key.sophisticatedbackpacks.toggle_upgrade_4:key.keyboard.unknown
 key_key.sophisticatedbackpacks.toggle_upgrade_5:key.keyboard.unknown
-key_key.sophisticatedcore.transfer_to_storage:key.keyboard.left.bracket
-key_key.sophisticatedcore.transfer_to_inventory:key.keyboard.right.bracket
+key_key.sophisticatedcore.transfer_to_storage:key.keyboard.unknown
+key_key.sophisticatedcore.transfer_to_inventory:key.keyboard.unknown
 
 # Economy (Lightman's Currency) & Corpse (F7 owned by Corpse)
 key_key.lightmanscurrency.open_wallet:key.keyboard.apostrophe

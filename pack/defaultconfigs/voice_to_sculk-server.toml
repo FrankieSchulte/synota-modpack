@@ -1,0 +1,19 @@
+# Synota Wave 5 — Simple Voice Chat to Sculk (NeoForge 1.21.1 Voice Chat Interaction)
+# Balanced Sculk Sensor & Warden voice detection thresholds:
+# - Ignores quiet mic background noise while cleanly triggering on normal speech.
+# - 20-tick (1.0s) cooldown prevents continuous speech from spamming vibrations.
+# - Disables auto-creating an unwanted "Global Chat" voice group.
+
+[vibration]
+	# Enable or disable converting voice activity into sculk vibrations.
+	enabled = true
+	# Voice sensitivity from 1 to 10 (1 = loudest voice only, 10 = most sensitive).
+	# Range: 1 ~ 10
+	voiceThreshold = 4
+	# Minimum number of Minecraft ticks between vibrations from the same player.
+	# Range: > 0
+	cooldownTicks = 20
+
+[group]
+	# Automatically create and maintain the Voice To Sculk Simple Voice Chat group.
+	enabled = false

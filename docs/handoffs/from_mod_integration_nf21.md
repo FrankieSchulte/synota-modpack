@@ -481,3 +481,64 @@ For Agents 1, 2, and 3 migrating their own KubeJS scripts:
 - **0 active keybinding conflicts** across all bound keys.
 - Preserved **`F7`** = Corpse Death History, **`G`** = Epic Fight Lock-On, **`M`** = Diorama 3D Map, **`I`** = Curios, **`B`** = Backpack, **`K`/`P`** = Skill Trees, **`N`** = FTB Quests.
 - New Wave 4 binds: **Simple Voice Chat** Push-to-Talk → `Caps Lock`, Voice Menu → `Pause`, Mute Mic → `Scroll Lock`; **Ping Wheel** Ping → `Right Arrow`; **Scorched Guns** Reload → `Left Arrow`, Modify Attachments → `F9`; **More Overlays** Light Overlay → `F4` (Chunk Bounds unbound); **Loot Beams** Config unbound; secondary TrashSlot / Compact Machines / FramedBlocks / Reliquary / Ars Additions / Simply Swords / AzureLib keys cleanly unbound to avoid conflicts.
+
+---
+
+## 8. Wave 5 Gameplay, Co-op & Polish Update (MC 1.21.1 / NeoForge 21.1.268)
+
+### 8.1 Added Wave 5 Gameplay & Co-op Mods (8 New Mods — All JAR-Verified Native NeoForge 1.21.1)
+
+Every `.pw.toml` below has been verified for `META-INF/neoforge.mods.toml`, `side = "both"`, zero missing dependencies, zero Create/Flywheel/AE2 dependencies, and zero new keybinds:
+
+| Slug (`.pw.toml`) | Display Name | JAR Filename | Mod ID | Side | Dependency Notes |
+| --- | --- | --- | --- | --- | --- |
+| `brewin-and-chewin` | Brewin' And Chewin' | `BrewinAndChewin-neoforge-4.5.0+1.21.1.jar` | `brewinandchewin` | `both` | Reuses `farmersdelight 1.3.4`; bundles `greenhouseconfig 2.2.3` + `greenhouseconfig_toml 1.1.0` via Jar-in-Jar |
+| `easy-anvils` | Easy Anvils | `EasyAnvils-v21.1.0-1.21.1-NeoForge.jar` | `easyanvils` | `both` | Reuses `puzzleslib 21.1.66` (Modrinth `OZBR5JT5`) |
+| `simple-voice-chat-to-scluk` | Simple Voice Chat to Scluk *(NeoForge Voice Chat Interaction)* | `voice_to_sculk-1.0.0b.jar` | `voice_to_sculk` | `both` | Reuses `voicechat 2.6.27` (Modrinth `o7BAJ9SV`); official henkelmax `voice-chat-interaction` is Fabric/Quilt-only |
+| `better-safe-bed` | Better Safe Bed | `bettersafebed-neoforge-1.21-16.jar` | `bettersafebed` | `both` | Standalone (2-class `MonsterMixin` on `isPreventingPlayerRest`) |
+| `universal-bone-meal` | Universal Bone Meal | `UniversalBoneMeal-v21.1.0-1.21.1-NeoForge.jar` | `universalbonemeal` | `both` | Reuses `puzzleslib 21.1.66` |
+| `animal-feeding-trough` | Animal Feeding Trough | `animal_feeding_trough-1.1.2+1.21-neoforge.jar` | `animal_feeding_trough` | `both` | Reuses `architectury 13.0.12` |
+| `no-animal-tempt-delay` | No Animal Tempt Delay | `noanimaltemptdelay-1.21.1-1.3.jar` | `noanimaltemptdelay` | `both` | Reuses `collective 8.88` |
+| `comfortable-campfires` | Comfortable Campfires | `comfortable_campfires-2.0.1+1.21.1-neoforge.jar` | `comfortable_campfires` | `both` | Standalone; defaults `minecraft:campfire` & `minecraft:soul_campfire` → `minecraft:regeneration` |
+
+### 8.2 Cross-Mod Verification & Server Config Tuning
+
+- **Brewin' and Chewin' 4.5.0 ↔ Hands-On Delight 1.8.0:** Bytecode-verified that `handson_delight-neoforge-1.21.1-1.8.0.jar`'s `KegMixin` (`umpaz.brewinandchewin.common.block.entity.KegBlockEntity`, `AbstractedItemHandler`, `AbstractedFluidTank`, `AbstractedFluidStack`, `KegPouringRecipe`, `KegFermentingRecipe`, `BnCRecipeTypes`) matches `BrewinAndChewin-neoforge-4.5.0+1.21.1.jar` 100%, and `pack/config/handson_delight.properties` already has `keg=true` enabled!
+- **Easy Anvils 21.1.0 ↔ Apothic Enchanting 1.6.4 (`pack/defaultconfigs/easyanvils-server.toml`):** Bytecode-verified that `ModAnvilMenu` delegates through `BuiltInAnvilMenu` (extending vanilla `AnvilMenu`), preserving Apothic Enchanting's `AnvilUpdateEvent` handlers and `AnvilMenuMixin`. Explicitly pinned `too_expensive_limit = -1` (unlimited, matching Apothic's removed 40-level cap), `free_renames = "ALL_ITEMS"`, `halved_book_costs = true`, `prior_work_penalty = "LIMITED"`, `rename_and_repair_costs = "FIXED"`, and `penalty_free_* = true`.
+- **Voice Chat Interaction → `Simple Voice Chat to Scluk` (`pack/defaultconfigs/voice_to_sculk-server.toml`):** Official `voice-chat-interaction` by henkelmax has no NeoForge 1.21.1 port (Fabric/Quilt only). `voice_to_sculk-1.0.0b.jar` natively targets NeoForge `[21.1.250,)` + Simple Voice Chat `[1.21.1-2.6.24,)`, decodes Opus audio to PCM, computes RMS mic volume against `voiceThreshold`, and emits vanilla `GameEvent.ENTITY_ACTION` safely on the server thread (alerting Sculk Sensors & Wardens on both Singleplayer Integrated Servers and Dedicated Servers). Configured `[vibration] enabled = true`, `voiceThreshold = 4` (1–10 scale; filters quiet mic noise while triggering cleanly on normal speech), `cooldownTicks = 20` (1.0s anti-spam cooldown), and `[group] enabled = false` (prevents auto-creating an unwanted `"Global Chat"` voice group).
+- **No Animal Tempt Delay ↔ Apothic Enchanting:** Bytecode-verified both `TemptGoalMixin` classes touch disjoint targets (`noanimaltemptdelay` injects `TAIL` of `stop()V` to clear `calmDown`; `apothic_enchanting` injects `RETURN` of `shouldFollow` for the `TEMPTING` enchantment). Zero conflict.
+- **Universal Bone Meal 21.1.0 — Modded Flora & Progression Audit (`pack/kubejs/data/universalbonemeal/tags/block/fertilizer_resistant_flowers.json`):**
+  - Inspected all **14** flora mods (`farmersdelight`, `brewinandchewin`, `aether`, `deep_aether`, `aethersdelight`, `mynethersdelight`, `ends_delight`, `hexerei`, `biomeswevegone`, `ars_nouveau`, `naturesaura`, `malum`, `eternal_starlight`, `forbidden_arcanus`):
+    - **Native `BonemealableBlock` coverage verified:** All crops/herbs/bushes in `farmersdelight`, `aethersdelight`, `mynethersdelight`, `hexerei` (`mandrake_plant`, `belladonna_plant`, `mugwort_bush`, `yellow_dock_bush`, `sage_crop`), `ars_nouveau` (`magebloom_crop`, `sourceberry_bush`), and `malum` (blighted plants) already implement `BonemealableBlock` natively.
+    - **Automatic `#minecraft:small_flowers` spreading coverage verified:** Decorative small flowers across `aether` (2), `deep_aether` (9), `biomeswevegone` (50+), `farmersdelight` (6 wild crops), `aethersdelight` (3 wild crops), `mynethersdelight` (`bullet_pepper`), `forbidden_arcanus` (`yellow_orchid`), and `eternal_starlight` (10 decorative species) are already tagged in `#minecraft:small_flowers` and work seamlessly with Universal Bone Meal's `SimpleSpreadBehavior`.
+    - **Progression-gated flowers protected (`fertilizer_resistant_flowers.json`, `"replace": false`):** Blacklisted 8 progression/wither/crystal flowers (alongside vanilla's built-in `wither_rose`, `torchflower`, `pink_petals`) so bone meal cannot infinitely duplicate gated items: `naturesaura:end_flower`, `naturesaura:aura_bloom`, `eternal_starlight:sacred_starlight_flower`, `eternal_starlight:starlight_torchflower`, `eternal_starlight:withered_starlight_flower`, `eternal_starlight:withered_desert_amethysia`, `eternal_starlight:red_crystalfleur`, `eternal_starlight:blue_crystalfleur`.
+
+### 8.3 Wave 5 KubeJS QoL Recipes (`pack/kubejs/server_scripts/03_recipes_and_unification.js`)
+
+Added 9 strict ES5 `var`-only recipes (verified 0 duplicates across all installed mods & AlmostUnified):
+- **Blasting Plus equivalents:** `synota:blasting_cobblestone_to_stone` (`minecraft:cobblestone` → `minecraft:stone`), `synota:blasting_stone_to_smooth_stone` (`minecraft:stone` → `minecraft:smooth_stone`), `synota:blasting_sand_to_glass` (`#c:sands` → `minecraft:glass`), `synota:blasting_clay_to_brick` (`minecraft:clay_ball` → `minecraft:brick`), `synota:blasting_netherrack_to_nether_brick` (`minecraft:netherrack` → `minecraft:nether_brick`).
+- **Rotten Flesh → Leather:** `synota:smoking_rotten_flesh_to_leather`, `synota:campfire_rotten_flesh_to_leather`, `synota:smelting_rotten_flesh_to_leather` (`minecraft:rotten_flesh` → `minecraft:leather`).
+- **Cheaper Maps:** `synota:cheaper_map` (`8x minecraft:paper` surrounding `1x minecraft:ink_sac` → `minecraft:map`, preserving vanilla Compass recipe intact).
+
+### 8.4 Post-Wave-4 Worldgen Cosmetic Follow-Ups
+
+- **`pack/config/biomeswevegone/world_generation.json`:** Added `"biomes": { "biomeswevegone:rainbow_beach": false, "biomeswevegone:pumpkin_valley": false }` alongside `region_1/2/3_weight: 4` (verified against OTBWG 2.6.4 `ConfigLoader.merge()` recursive `JsonObject` merge — all other 52 OTBWG biomes remain enabled).
+- **`pack/config/streamsreflowing.properties`:** Bumped `terrainAccuracyLevel=LOW` → `terrainAccuracyLevel=MEDIUM` for cleaner Tectonic `y640` / `vertical_scale: 1.5` stream banks.
+
+### 8.5 Wave 5 JAR-Verified ID Reference (for Agents 2, 3 & 6)
+
+- **Brewin' and Chewin' (`brewinandchewin` 4.5.0):**
+  - **Workstations & Blocks (11):** `brewinandchewin:keg`, `coaster`, `heating_cask`, `ice_crate`, `fiery_fondue_pot`, `pizza`, `quiche`, `flaxen_cheese_wheel`, `scarlet_cheese_wheel`, `unripe_flaxen_cheese_wheel`, `unripe_scarlet_cheese_wheel`.
+  - **Container:** `brewinandchewin:tankard`.
+  - **Fermented Drinks (16, all in `#brewinandchewin:fermented_drinks`):** `brewinandchewin:beer`, `vodka`, `mead`, `rice_wine`, `egg_grog`, `strongroot_ale`, `saccharine_rum`, `pale_jane`, `salty_folly`, `steel_toe_stout`, `glittering_grenadine`, `bloody_mary`, `red_rum`, `withering_dross`, `kombucha`, `dread_nog`.
+  - **Cheeses, Preserves & Dishes (19):** `brewinandchewin:flaxen_cheese_wedge`, `scarlet_cheese_wedge` (in `#brewinandchewin:foods/cheese_wedge`), `apple_jelly`, `sweet_berry_jam`, `glow_berry_marmalade`, `cocoa_fudge`, `jerky`, `kimchi`, `kippers`, `pickled_pickles`, `cheesy_pasta`, `creamy_onion_soup`, `fiery_fondue`, `ham_and_cheese_sandwich`, `horror_lasagna`, `pizza_slice`, `quiche_slice`, `scarlet_pierogi`, `vegetable_omelet`.
+  - **Status Effects (4):** `brewinandchewin:tipsy`, `intoxication`, `raging`, `sweet_heart`.
+  - **Key Item Tags:** `#brewinandchewin:fermented_drinks`, `#brewinandchewin:cheese_wheels/ripe`, `#brewinandchewin:cheese_wheels/unripe`, `#brewinandchewin:foods/cheese_wedge`, `#brewinandchewin:foods/jerky_meat`, `#brewinandchewin:foods/pizza_topping`, `#brewinandchewin:player_workstations/kegs`.
+- **Animal Feeding Trough (`animal_feeding_trough` 1.1.2):** `animal_feeding_trough:feeding_trough`.
+- **Easy Anvils / Better Safe Bed / Universal Bone Meal / No Animal Tempt Delay / Comfortable Campfires / Simple Voice Chat to Scluk:** Gameplay/mechanic mods (no new craftable quest items beyond vanilla anvils/beds/campfires/bone meal).
+
+### 8.6 Wave 5 Keybindings Reserve (`pack/config/defaultoptions/keybindings.txt`)
+
+- **Reserved for Agent 6 ("Talk to Verity" Push-to-Talk):** `key_key.synota_oracle.talk_to_verity:key.keyboard.right.bracket` (`]`).
+- **Conflict Resolution:** `key.keyboard.right.bracket` was previously held by `key_key.sophisticatedcore.transfer_to_inventory` (paired with `[` for `transfer_to_storage`). Unbound both optional Sophisticated GUI shortcut keys to `key.keyboard.unknown` (Sophisticated Storage/Backpacks provides on-screen transfer buttons directly in the GUI), leaving `]` cleanly owned by Verity PTT and `[` free for future use.
+- **Wave 5 Mod Keybind Audit:** **0 new keybinds** registered across all 8 Wave 5 mods; **0 active keybinding conflicts** across the entire file.

@@ -1,0 +1,37 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "naturesaura:end_flower",
+      "required": false
+    },
+    {
+      "id": "naturesaura:aura_bloom",
+      "required": false
+    },
+    {
+      "id": "eternal_starlight:sacred_starlight_flower",
+      "required": false
+    },
+    {
+      "id": "eternal_starlight:starlight_torchflower",
+      "required": false
+    },
+    {
+      "id": "eternal_starlight:withered_starlight_flower",
+      "required": false
+    },
+    {
+      "id": "eternal_starlight:withered_desert_amethysia",
+      "required": false
+    },
+    {
+      "id": "eternal_starlight:red_crystalfleur",
+      "required": false
+    },
+    {
+      "id": "eternal_starlight:blue_crystalfleur",
+      "required": false
+    }
+  ]
+}

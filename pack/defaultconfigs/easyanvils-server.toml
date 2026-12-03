@@ -1,0 +1,18 @@
+# Synota Wave 5 — Easy Anvils server config
+# Harmonized with Apothic Enchanting (no 40-level "Too Expensive!" cap).
+
+[costs]
+	# Max cost of enchantment level allowed to be spent in an anvil.
+	# '-1' disables the limit cleanly so high-level Apothic Enchanting books work without conflict.
+	too_expensive_limit = -1
+	# Renaming any item in an anvil costs no enchantment levels.
+	free_renames = "ALL_ITEMS"
+	# Costs for applying enchantments from enchanted books are halved.
+	halved_book_costs = true
+
+[prior_work_penalty]
+	# Cap prior work penalty growth so heavily enchanted gear stays maintainable.
+	prior_work_penalty = "LIMITED"
+	rename_and_repair_costs = "FIXED"
+	penalty_free_renames_and_repairs = true
+	penalty_free_enchants_for_books = true
