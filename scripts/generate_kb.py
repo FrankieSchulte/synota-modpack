@@ -456,6 +456,7 @@ def categorize_mods(mods: list[dict[str, str]]) -> dict[str, list[str]]:
                 "supplementaries", "framedblocks", "chipped", "dusty-decorations", "trading-post",
                 "universal-bone-meal", "visual-workbench", "corpse", "simple-voice-chat",
                 "voice-chat", "ping-wheel", "diorama", "ftb-chunks", "ftb-teams",
+                "akashic-tome", "reap-mod", "cleardespawn", "neruina", "notenoughrecipebook",
             ),
         ),
         (
@@ -470,6 +471,8 @@ def categorize_mods(mods: list[dict[str, str]]) -> dict[str, list[str]]:
                 "weather-glass", "ambient-sounds", "sound-physics", "presence-footsteps", "cool-rain",
                 "item-descriptions", "equipment-compare", "legendary-tooltips", "invmove", "blur",
                 "entity-texture-features", "entity-model-features", "status-effect-bars",
+                "fancymenu", "tips", "ding", "catalogue", "better-advancements", "screenshot-viewer",
+                "seamless", "yungs-menu-tweaks", "bad-wither-no-cookie",
             ),
         ),
     ]

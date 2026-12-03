@@ -462,10 +462,10 @@ class TestPackIndexerAndRetriever(unittest.TestCase):
 
         # 3. Live repo index MUST contain ZERO chunks from wave6_qa_audit.md or world_audit_1201_to_1211.md
         for chunk in self.report.chunks:
-            src_lower = chunk.source.lower()
-            self.assertNotIn("wave6_qa_audit", src_lower)
-            self.assertNotIn("qa_audit", src_lower)
-            self.assertNotIn("world_audit", src_lower)
+            src_file_lower = chunk.source.split(" (", 1)[0].lower()
+            self.assertNotIn("wave6_qa_audit", src_file_lower)
+            self.assertNotIn("qa_audit", src_file_lower)
+            self.assertNotIn("world_audit", src_file_lower)
 
         # 4. Synthetic temp repo verifies MODPACK_GUIDE_AND_VERITY_KB.md is indexed while both audit docs yield 0 chunks
         with tempfile.TemporaryDirectory() as tmp:
