@@ -470,7 +470,7 @@ public final class WeaponDpsCalculator {
                 || path.contains("wand") || path.contains("scepter") || path.contains("sceptre")
                 || path.contains("artificer_cane") || path.contains("ice_crystal")
                 || path.contains("flask_cannon") || path.contains("caster_tome")
-                || path.contains("disc_driver")
+                || path.contains("disc_driver") || path.contains("unwinding_chaos")
                 || (path.contains("staff") && !ns.equals("wom") && !path.contains("bo_staff"))) {
             return true;
         }
@@ -485,7 +485,9 @@ public final class WeaponDpsCalculator {
         if ((ns.equals("irons_spellbooks") || ns.equals("cataclysm_spellbooks"))
                 && (path.contains("sword") || path.contains("blade")
                 || path.contains("rapier") || path.contains("flamberge") || path.contains("scythe")
+                || path.contains("katana") || path.contains("dagger")
                 || path.contains("spellbreaker") || path.contains("spellstealer") || path.contains("spirit_sunderer")
+                || path.contains("hellrazor") || path.contains("magehunter") || path.contains("misery") || path.contains("twilight_gale")
                 || path.contains("hellfire_forge") || path.contains("the_berserker") || path.contains("the_combuster")
                 || path.contains("the_nightstalker") || path.contains("burst_sheath")
                 || path.contains("gauntlet") || path.contains("power_glove") || path.contains("soul_brazier"))) {

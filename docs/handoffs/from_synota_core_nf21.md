@@ -1,8 +1,8 @@
 # Agent 1 (`synota_core`) — NeoForge 1.21.1 Migration Handoff
 
-- **Branch:** `nf21/synota-core` (rebased onto `neoforge-1.21.1` / `9e1fde3`)
+- **Branch:** `nf21/synota-core` (rebased onto `neoforge-1.21.1` / `0611ae8`)
 - **Target Stack:** Minecraft `1.21.1` · NeoForge `21.1.268` (`versionRange="[21.1,)"`) · ModDevGradle `2.0.107` · Java `21` (bytecode major `65`)
-- **Artifact:** `pack/mods/synota_core-1.0.0.jar` (309 entries, 144 classes, 54 validated JSON/mcmeta files, **0 errors, 0 warnings** under `-Xlint:deprecation -Xlint:unchecked`, **0 `net/minecraftforge/` references**)
+- **Artifact:** `pack/mods/synota_core-1.0.0.jar` (310 entries, 145 classes, 54 validated JSON/mcmeta files, **0 errors, 0 warnings** under `-Xlint:deprecation -Xlint:unchecked`, **0 `net/minecraftforge/` references**)
 
 ---
 
@@ -209,3 +209,57 @@ All Wave 4 mod item/block/structure/gun/accessory IDs and event hooks were audit
 - Added 6 JAR-verified `Brewin' and Chewin'` workstations & vessel entries (`"required": false`) to `companion-mod/src/main/resources/data/synota/tags/item/tier_1.json` (total `20` entries) for JEI `"tier 1"` searchability and `#55FF55` Tier 1 Loot Beams without hard-locking early brewing:
   - `brewinandchewin:keg`, `brewinandchewin:heating_cask`, `brewinandchewin:ice_crate`, `brewinandchewin:coaster`, `brewinandchewin:fiery_fondue_pot`, `brewinandchewin:tankard`.
 - Rebuilt `pack/mods/synota_core-1.0.0.jar` via `./scripts/build_companion_mod.sh` (**0 errors, 0 warnings**) and passed `python3 scripts/validate_pack.py` (`317` CurseForge mods + `2` local mods, `24` canonical stages).
+
+---
+
+## 11. Wave 6 QA Audit Polish — 100% 5-Dimension Structures/Biomes, Gear/Perk Closure & Verity Reflection API
+
+All 5 Agent 1 QA counters in `scripts/qa_audit.py` across the full **318-JAR** pack were driven down to **`0`**:
+- `untagged_major_structures`: `184` → **`0`**
+- `missing_banner_tagged`: `2` → **`0`** (`253` exact curated landmarks + smart readable fallback)
+- `missing_synota_tag_weapons`: `61` → **`0`**
+- `missing_synota_tag_armors`: `69` → **`0`**
+- `missing_perk_weapons`: `28` → **`0`**
+
+### 11.1 100% 5-Dimension Landmark & Biome Coverage (Zero Raw ID Fallbacks)
+- **Structure Tier Tags (`data/synota/tags/worldgen/structure/tier_1..4.json`) & `StructureTierRegistry.java`:**
+  - Expanded from `68` → **`253`** tagged landmarks across all 5 dimensions (`tier_1: 134`, `tier_2: 61`, `tier_3: 41`, `tier_4: 17`, all `"required": false` for modded entries):
+    - **The Aether + Deep Aether (T2):** added `deep_aether:{altar_camp,campfire,combiner_corridor}`.
+    - **The Nether / Incendium (T3):** added `betterdungeons:small_nether_dungeon`, `incendium:{abandoned_tower,quartz_kitchen,ruined_lab}`, and all `nova_structures:{hamlet,nether_keep,nether_port,piglin_*,nether_skeleton_tower_*,skeleton_camp_*}`.
+    - **The End / Nullscape (T4):** added `nullscape:{dragon_skeleton,rift}`, `nova_structures:{end_castle,end_lighthouse,end_ship}`, and relocated `dungeons_arise:aviary` from T2 → **T4** (spawns in End Midlands/Highlands).
+    - **Eternal Starlight:** added Overworld `portal_ruins_*` (T2) and `eternal_starlight:stranghoul_den` (T3).
+    - **Overworld (T1–T3):** added all YUNG's (`betterdeserttemples`, `betterdungeons`, `betterjungletemples`, `betterwitchhuts`), `ars_nouveau` Wilden Dens, `ars_elemental:starbuncle_shrine`, `biomeswevegone`, `born_in_chaos_v1`, `cataclysm` outposts/nest, `caverns_and_chasms`, `dungeons_arise:{kisegi_sanctuary,mining_complex}`, `enigmaticlegacyplus:spellstone_hut`, `evilcraft:dark_temple`, `hexerei`, `irons_spellbooks:{mangrove_hut,mountain_tower}`, `nova_structures` Overworld ruins/shrines/taverns/towers, `supplementaries:galleon`, and `terralith` spires/mage towers/caverns.
+  - Added `StructureTierRegistry.getTierForStructure(ServerLevel, Structure, ResourceLocation)` so datapack-extended `#synota:tier_1..4` tags resolve seamlessly alongside static entries.
+- **`StructureDiscoveryHandler.java`:**
+  - Populated **`253` exact Valheim-style curated discovery banners** (including previously missing `scguns:trench` & `scguns:osgood_lab_outpost`), organized across all 5 dimensions.
+  - Added `formatReadableName(ResourceLocation)` + `formatNamespaceSubtitle(String, ResourceLocation, int)` fallback so any unmapped tiered structure renders clean Title Case + dimension/mod subtitle — raw `modid:structure_name` strings can **never** render on screen.
+- **`BiomeTierResolver.java` (All 272 Biomes):**
+  - Added explicit tier + poetic palette/subtitle rules for `compactmachines:machine` (`Pocket Dimension · Spatial Chamber`, T3), `evilcraft:degraded` (`Degraded Wastes · Darkened Soil`, T3), `ars_elemental:vexing_caves` (`Vexing Archwood Caverns`, T1), `ars_nouveau:archwood_forest` (`Arcane Wilds`, T1), `deep_aether:{overgrown_cloud,sacred_lands,cloud}` (`Deep Aether`, T2), all 23 `eternal_starlight:*` biomes (T3), `biomeswevegone:pale_bog` + wetlands (`Misty Wetlands`, T1), and all `deep_*_ocean` biomes including `terralith:deep_warm_ocean` (T1).
+  - Added `streamsreflowing:stream` to `isMinorWaterBiome` (prevents creek spam) and hardened `formatBiomeName` (`!candidate.contains(":")`) + stripped dropped 1.20.1 `bloodmagic`/`aether_redux` remnants.
+
+### 11.2 Complete Weapon & Armor Tier Tags, Perk Classification & Combat Balance
+- **Item Tier Tags (`data/synota/tags/item/tier_0..5*.json`):** Added all **`130`** missing gear entries (`61` weapons + `69` armors, `0` cross-tier duplicates, `0` ghost IDs):
+  - `tier_0.json` (`115`, `+18`): modular Day-1 craftable `silentgear` weapons & armor (display badge without locking Tier 0 tools).
+  - `tier_1_locked.json` (`362`, `+32`): `born_in_chaos_v1:{birch_branches,icy_sweetness}`, `hexerei:{warhammer,scrap_*}`, `irons_spellbooks:{fiery_dagger,spell_book,stone_scythe,wimpy_spell_book,wizard_helmet_hat}`, `modern_industrialization:iron_hammer`, `mowziesmobs:{geomancer_*,umvuthana_mask*}`, `caverns_and_chasms:{cowl,toolbelt}`, `ars_nouveau:alakarkinos_hat`, `scguns:{flare_pistol,adrien_helm,redcoat_*,ridgetop}`.
+  - `tier_2_locked.json` (`579`, `+37`): all 16 `ars_elemental` light robes (`*_{hood,tunic,pants,shoes}`), `cataclysm:black_steel_targe`, `deep_aether:{blade_of_luck,magnetic_staff}`, `irons_spellbooks:{cursed_doll/ice/illusioner_spell_book,magehunter,misery,twilight_gale}`, `born_in_chaos_v1:nightmare_claw`, `justdirethings:polymorphic_wand`, `modern_industrialization:{diamond_hammer,steel_hammer,rubber_helmet,rubber_boots}`, `mowziesmobs:sol_visage`, `naturesaura:light_staff`, `scguns:{cog_mace,anthralite_respirator}`, `simplyswords:magic_estoc`, `wom:cursed_mask`.
+  - `tier_3_locked.json` (`611`, `+38`): all 16 `ars_elemental` heavy battle-mage sets (`*_{helmet,chestplate,leggings_heavy,boots_heavy}`), `block_factorys_bosses:dragon_skull`, `cataclysm:monstrous_helm`, `born_in_chaos_v1:soulbane`, `enigmaticlegacyplus:evil_dagger`, `eternal_starlight:{energy_boomerang,glistering_morning_star,pungency_fruit_axe,rage_of_stars}`, `forbidden_arcanus:magic_wand`, `irons_spellbooks:{hellrazor,obsidian_katana}`, `malum:{artificers_claw,edge_of_deliverance,sundering_anchor,unwinding_chaos,weight_of_worlds}`, `modern_industrialization:netherite_hammer`, `occultism:{iesnium_butcher_knife,true_sight_staff}`, `scguns:netherite_respirator`, `simplyswords:twilight`, `wom:unholy_cursed_mask`.
+  - `tier_4_locked.json` (`415`, `+4`): `cataclysm:azure_sea_shield`, `enigmaticlegacyplus:astral_spear`, `irons_spellbooks:legendary_spell_book`, `mekanism:hazmat_gown`.
+  - `tier_5_locked.json` (`9`, `+1`): `born_in_chaos_v1:supreme_measure` (creative-only BiC weapon sealed at T5).
+- **`WeaponClassifier.java`, `SkillModCompatBridge.java`, `WeaponDpsCalculator.java`, `CombatBalanceTable.java`:**
+  - Closed all **28** unclassified weapons: `targe` in `isShield`; `wrath_of_the_desert` → `RANGED_ARCHERY`; `sundering_anchor` → `MELEE_FAST` + `RANGED_THROWN`; `unwinding_chaos` → `MAGIC_OFFENSE` (+ `SkillModCompatBridge.isMagicItem` & `WeaponDpsCalculator.isPureMagicImplement`); `edge_of_deliverance` → `MELEE_REACH`; `meat_shredder`, `glistering_morning_star`, `weight_of_worlds`, `blackstar`, `hellrazor`, `ender_slayer`, `mercy_cross`, `soulbane`, `supreme_measure` → `MELEE_HEAVY`; `khopesh`, `bokken`, `pig_slayer`, `birch_branches`, `icy_sweetness`, `rage_of_stars`, `magehunter`, `misery`, `spellbreaker`, `twilight_gale`, and Simply Swords relics (`decaying/dormant/righteous/tainted_relic`, `twilight`) → `MELEE_FAST`.
+  - Added T3 cap for `born_in_chaos_v1:soulbane` (`18.3` est. DPS), ability DPS metadata for new `malum`, `eternal_starlight`, `irons_spellbooks`, `born_in_chaos_v1`, and `wom:blackstar` uniques, and ranged profiles for `eternal_starlight:energy_boomerang` and `malum:sundering_anchor`.
+
+### 11.3 Clean Public Reflection API for Agent 6 (`synota_oracle` / Verity)
+Added **`com.synota.core.progression.SynotaProgressionApi`** using strictly standard JDK + Minecraft parameter/return types (zero compile-time dependency on `synota_core` required):
+
+| Method Signature | Return Value |
+| :--- | :--- |
+| `SynotaProgressionApi.getPartyTier(ServerPlayer)` | `int` (`0..5`, backed by `SynotaAttachments.PROGRESSION`) |
+| `SynotaProgressionApi.getTechTier(ServerPlayer)` | `int` (`0..4`) |
+| `SynotaProgressionApi.getMagicTier(ServerPlayer)` | `int` (`0..4`) |
+| `SynotaProgressionApi.getRequiredTier(ItemStack)` | `int` (`0..5`, hard lock tier from `#synota:tier_1..5_locked`) |
+| `SynotaProgressionApi.getDisplayTier(ItemStack)` | `int` (`-1..5`, display/JEI tier from `#synota:tier_0..5`) |
+| `SynotaProgressionApi.isItemLockedFor(ServerPlayer, ItemStack)` | `boolean` (`false` in Creative/Spectator or when unlocked) |
+| `SynotaProgressionApi.describeLockReason(ServerPlayer, ItemStack)` | `String` (`""` if unlocked; otherwise exact required tier, current tier & unlock hint) |
+| `SynotaProgressionApi.getProgressionSummary(ServerPlayer)` | `String` (single-line live Party/Tech/Magic/Synergy/Next-Gate + Mainhand/Offhand lock summary for Verity prompt context) |
+| `SynotaProgressionApi.getProgressionSnapshot(ServerPlayer)` | `Map<String, Object>` (unmodifiable map: `partyTier`, `partyTierRoman`, `partyTierName`, `techTier`, `magicTier`, `earlySynergy`, `apexSynergy`, `nextTier`, `nextTierName`, `nextTierHint`, `mainHandLocked`, `mainHandRequiredTier`, `mainHandLockReason`, `offHandLocked`, `offHandRequiredTier`, `offHandLockReason`, `carriedCopper`, `carriedCoinsFormatted`) |

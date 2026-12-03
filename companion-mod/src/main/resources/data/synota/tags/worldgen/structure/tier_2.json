@@ -1,29 +1,249 @@
 {
   "replace": false,
   "values": [
-    { "id": "minecraft:trial_chambers", "required": false },
-    { "id": "notenoughtrials:vertical_trial_chambers", "required": false },
-    { "id": "aether:bronze_dungeon", "required": false },
-    { "id": "aether:silver_dungeon", "required": false },
-    { "id": "aether:gold_dungeon", "required": false },
-    { "id": "deep_aether:brass_dungeon", "required": false },
-    { "id": "nova_structures:illager_manor", "required": false },
-    { "id": "nova_structures:stray_fort", "required": false },
-    { "id": "nova_structures:donjon", "required": false },
-    { "id": "nova_structures:conduit_ruin", "required": false },
-    { "id": "bosses_of_mass_destruction:lich_tower", "required": false },
-    { "id": "block_factorys_bosses:yeti_hideout", "required": false },
-    { "id": "block_factorys_bosses:sandworm_nest", "required": false },
-    { "id": "irons_spellbooks:catacombs", "required": false },
-    { "id": "irons_spellbooks:ice_spider_den", "required": false },
-    { "id": "irons_spellbooks:impaled_icebreaker", "required": false },
-    { "id": "mowziesmobs:frostmaw_spawn", "required": false },
-    { "id": "mowziesmobs:umvuthana_grove", "required": false },
-    { "id": "mowziesmobs:monastery", "required": false },
-    { "id": "hexerei:baba_yaga_hut", "required": false },
-    { "id": "ars_additions:nexus_tower", "required": false },
-    { "id": "scguns:cog_chambers", "required": false },
-    { "id": "scguns:osgood_lab", "required": false },
-    { "id": "scguns:asgharian_tower", "required": false }
+    {
+      "id": "minecraft:trial_chambers",
+      "required": false
+    },
+    {
+      "id": "notenoughtrials:vertical_trial_chambers",
+      "required": false
+    },
+    {
+      "id": "aether:bronze_dungeon",
+      "required": false
+    },
+    {
+      "id": "aether:silver_dungeon",
+      "required": false
+    },
+    {
+      "id": "aether:gold_dungeon",
+      "required": false
+    },
+    {
+      "id": "deep_aether:brass_dungeon",
+      "required": false
+    },
+    {
+      "id": "nova_structures:illager_manor",
+      "required": false
+    },
+    {
+      "id": "nova_structures:stray_fort",
+      "required": false
+    },
+    {
+      "id": "nova_structures:donjon",
+      "required": false
+    },
+    {
+      "id": "nova_structures:conduit_ruin",
+      "required": false
+    },
+    {
+      "id": "bosses_of_mass_destruction:lich_tower",
+      "required": false
+    },
+    {
+      "id": "block_factorys_bosses:yeti_hideout",
+      "required": false
+    },
+    {
+      "id": "block_factorys_bosses:sandworm_nest",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:catacombs",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:ice_spider_den",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:impaled_icebreaker",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:frostmaw_spawn",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:umvuthana_grove",
+      "required": false
+    },
+    {
+      "id": "mowziesmobs:monastery",
+      "required": false
+    },
+    {
+      "id": "hexerei:baba_yaga_hut",
+      "required": false
+    },
+    {
+      "id": "ars_additions:nexus_tower",
+      "required": false
+    },
+    {
+      "id": "scguns:cog_chambers",
+      "required": false
+    },
+    {
+      "id": "scguns:osgood_lab",
+      "required": false
+    },
+    {
+      "id": "scguns:asgharian_tower",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:dark_tower_forest",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:dark_tower_plain",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:dark_tower_taiga",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:infernal_pumpkin",
+      "required": false
+    },
+    {
+      "id": "cataclysm:abandoned_spire",
+      "required": false
+    },
+    {
+      "id": "cataclysm:abandoned_temple",
+      "required": false
+    },
+    {
+      "id": "cataclysm:amethyst_nest",
+      "required": false
+    },
+    {
+      "id": "cataclysm:desert_site",
+      "required": false
+    },
+    {
+      "id": "cataclysm:desert_temple",
+      "required": false
+    },
+    {
+      "id": "caverns_and_chasms:vault",
+      "required": false
+    },
+    {
+      "id": "deep_aether:altar_camp",
+      "required": false
+    },
+    {
+      "id": "deep_aether:campfire",
+      "required": false
+    },
+    {
+      "id": "deep_aether:combiner_corridor",
+      "required": false
+    },
+    {
+      "id": "dungeons_arise:kisegi_sanctuary",
+      "required": false
+    },
+    {
+      "id": "dungeons_arise:mining_complex",
+      "required": false
+    },
+    {
+      "id": "enigmaticlegacyplus:spellstone_hut",
+      "required": false
+    },
+    {
+      "id": "eternal_starlight:portal_ruins_cold",
+      "required": false
+    },
+    {
+      "id": "eternal_starlight:portal_ruins_common",
+      "required": false
+    },
+    {
+      "id": "eternal_starlight:portal_ruins_desert",
+      "required": false
+    },
+    {
+      "id": "eternal_starlight:portal_ruins_forest",
+      "required": false
+    },
+    {
+      "id": "eternal_starlight:portal_ruins_jungle",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:mountain_tower",
+      "required": false
+    },
+    {
+      "id": "nova_structures:illager_hideout",
+      "required": false
+    },
+    {
+      "id": "nova_structures:lone_citadel",
+      "required": false
+    },
+    {
+      "id": "nova_structures:shrine_combat_tier_3",
+      "required": false
+    },
+    {
+      "id": "nova_structures:shrine_tower",
+      "required": false
+    },
+    {
+      "id": "nova_structures:toxic_lair",
+      "required": false
+    },
+    {
+      "id": "nova_structures:trident_trial_monument",
+      "required": false
+    },
+    {
+      "id": "terralith:mage_complex",
+      "required": false
+    },
+    {
+      "id": "terralith:mage_tower",
+      "required": false
+    },
+    {
+      "id": "terralith:mage_tower_autumn",
+      "required": false
+    },
+    {
+      "id": "terralith:mage_tower_spring",
+      "required": false
+    },
+    {
+      "id": "terralith:mage_tower_summer",
+      "required": false
+    },
+    {
+      "id": "terralith:mage_tower_winter",
+      "required": false
+    },
+    {
+      "id": "terralith:spire",
+      "required": false
+    },
+    {
+      "id": "terralith:underground/frosted_dungeon",
+      "required": false
+    },
+    {
+      "id": "terralith:underground/sunken_tower",
+      "required": false
+    }
   ]
 }

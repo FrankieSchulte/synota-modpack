@@ -122,7 +122,7 @@ public final class StructureTierRegistry {
                 "valhelsia_structures:spawner_room",
                 "valhelsia_structures:tower_ruin"
         );
-        // Existing Tier 1 Dungeons & Boss Lairs
+        // Existing & Wave 6 Tier 1 Dungeons, Outposts & Boss Lairs
         reg(1,
                 "minecraft:monument",
                 "betteroceanmonuments:ocean_monument",
@@ -130,14 +130,134 @@ public final class StructureTierRegistry {
                 "nova_structures:undead_crypt",
                 "nova_structures:witch_villa",
                 "nova_structures:ruin_town",
+                "nova_structures:badlands_miner_outpost",
+                "nova_structures:bunker",
+                "nova_structures:creeping_crypt",
+                "nova_structures:deepslate_camp",
+                "nova_structures:desert_ruins",
+                "nova_structures:firewatch_tower_birch",
+                "nova_structures:firewatch_tower_cherry",
+                "nova_structures:firewatch_tower_dark_oak",
+                "nova_structures:firewatch_tower_forest",
+                "nova_structures:firewatch_tower_jungle",
+                "nova_structures:firewatch_tower_mangrove",
+                "nova_structures:firewatch_tower_savanna",
+                "nova_structures:firewatch_tower_swamp",
+                "nova_structures:firewatch_tower_taiga",
+                "nova_structures:illager_camp",
+                "nova_structures:jungle_ruins",
+                "nova_structures:mangrove_witch_hut",
+                "nova_structures:remnant_bee_keeper",
+                "nova_structures:remnant_big_remnant",
+                "nova_structures:remnant_big_remnant_2",
+                "nova_structures:remnant_big_remnant_3",
+                "nova_structures:remnant_birch_graveyard",
+                "nova_structures:remnant_bunny_base",
+                "nova_structures:remnant_desert_remnant",
+                "nova_structures:remnant_forest_smith",
+                "nova_structures:remnant_frog_ranch",
+                "nova_structures:remnant_graveyard",
+                "nova_structures:remnant_medium_remnant",
+                "nova_structures:remnant_medium_remnant_2",
+                "nova_structures:remnant_miner_hut",
+                "nova_structures:remnant_mud_brick_constructor",
+                "nova_structures:remnant_ominous_shop",
+                "nova_structures:remnant_ruin_farmer",
+                "nova_structures:remnant_ruin_smith",
+                "nova_structures:remnant_sawmill",
+                "nova_structures:remnant_school_remnant",
+                "nova_structures:remnant_taiga_castle",
+                "nova_structures:remnant_woodland_hud",
+                "nova_structures:remnant_zombie_horse_ranch",
+                "nova_structures:shrine_combat_tier_1",
+                "nova_structures:shrine_combat_tier_2",
+                "nova_structures:tavern_acacia",
+                "nova_structures:tavern_birch",
+                "nova_structures:tavern_cherry",
+                "nova_structures:tavern_dark_oak",
+                "nova_structures:tavern_desert",
+                "nova_structures:tavern_jungle",
+                "nova_structures:tavern_mangrove",
+                "nova_structures:tavern_oak",
+                "nova_structures:tavern_snowy",
+                "nova_structures:tavern_spruce",
+                "nova_structures:tavern_swamp",
+                "nova_structures:underground_house",
+                "nova_structures:wild_ruin",
                 "mowziesmobs:wrought_chamber",
                 "hexerei:dark_coven",
+                "hexerei:nature_coven",
+                "hexerei:owl_post_office",
+                "hexerei:witch_hut",
+                "ars_elemental:starbuncle_shrine",
+                "ars_nouveau:guardian_wilden_den",
+                "ars_nouveau:hunter_wilden_den",
+                "ars_nouveau:stalker_wilden_den",
+                "betterdeserttemples:desert_temple",
+                "betterdungeons:skeleton_dungeon",
+                "betterdungeons:small_dungeon",
+                "betterdungeons:spider_dungeon",
+                "betterdungeons:zombie_dungeon",
+                "betterjungletemples:jungle_temple",
+                "betterwitchhuts:witch_circle",
+                "betterwitchhuts:witch_hut",
+                "biomeswevegone:abandoned_prairie_house",
+                "biomeswevegone:aspen_manor_1",
+                "biomeswevegone:aspen_manor_2",
+                "biomeswevegone:bog_trial",
+                "biomeswevegone:prairie_house",
+                "born_in_chaos_v1:clown_caravan_plains",
+                "born_in_chaos_v1:clown_caravan_savanna",
+                "born_in_chaos_v1:clown_caravan_taiga",
+                "born_in_chaos_v1:farm",
+                "born_in_chaos_v1:mound_of_hounds",
+                "born_in_chaos_v1:observation_tower_forest",
+                "born_in_chaos_v1:observation_tower_plains",
+                "born_in_chaos_v1:grave_2003wise",
+                "born_in_chaos_v1:grave_2_dling",
+                "born_in_chaos_v1:grave_d_4rk_devil_x",
+                "born_in_chaos_v1:grave_darktitan",
+                "born_in_chaos_v1:grave_derivas",
+                "born_in_chaos_v1:grave_euthymia",
+                "born_in_chaos_v1:grave_feral",
+                "born_in_chaos_v1:grave_fubuki_banzai",
+                "born_in_chaos_v1:grave_memesus",
+                "born_in_chaos_v1:grave_mike_and_rory",
+                "born_in_chaos_v1:grave_nino_4416",
+                "born_in_chaos_v1:grave_orion",
+                "born_in_chaos_v1:grave_petasi",
+                "born_in_chaos_v1:grave_plug",
+                "born_in_chaos_v1:grave_rotborne",
+                "born_in_chaos_v1:grave_somfunambulist",
+                "born_in_chaos_v1:grave_tem_187",
+                "born_in_chaos_v1:grave_the_gentleman_frog",
+                "born_in_chaos_v1:gravecarrionexe",
+                "caverns_and_chasms:forge",
+                "caverns_and_chasms:tin_monolith",
                 "irons_spellbooks:evoker_fort",
                 "irons_spellbooks:pyromancer_tower",
+                "irons_spellbooks:mangrove_hut",
                 "bosses_of_mass_destruction:void_blossom",
                 "ars_additions:arcane_library",
                 "scguns:trench",
-                "scguns:osgood_lab_outpost"
+                "scguns:osgood_lab_outpost",
+                "supplementaries:galleon",
+                "terralith:desert_outpost",
+                "terralith:glacial_hut",
+                "terralith:rubble_desert",
+                "terralith:rubble_forest",
+                "terralith:rubble_jungle",
+                "terralith:rubble_mesa",
+                "terralith:rubble_mountain",
+                "terralith:rubble_taiga",
+                "terralith:underground/giant_bee_hive",
+                "terralith:underground/mining_outpost",
+                "terralith:underground/oak_cabin",
+                "terralith:underground/old_refinery",
+                "terralith:underground/witch_hut",
+                "terralith:underground_cabin",
+                "terralith:valley_lodge",
+                "terralith:witch_hut"
         );
 
         // =====================================================================
@@ -170,7 +290,6 @@ public final class StructureTierRegistry {
         // When Dungeons Arise
         reg(2,
                 "dungeons_arise:abandoned_temple",
-                "dungeons_arise:aviary",
                 "dungeons_arise:bandit_village",
                 "dungeons_arise:bathhouse",
                 "dungeons_arise:giant_mushroom",
@@ -180,7 +299,9 @@ public final class StructureTierRegistry {
                 "dungeons_arise:illager_galley",
                 "dungeons_arise:illager_windmill",
                 "dungeons_arise:infested_temple",
+                "dungeons_arise:kisegi_sanctuary",
                 "dungeons_arise:lighthouse",
+                "dungeons_arise:mining_complex",
                 "dungeons_arise:mushroom_house",
                 "dungeons_arise:mushroom_village",
                 "dungeons_arise:thornborn_towers",
@@ -210,7 +331,7 @@ public final class StructureTierRegistry {
                 "valhelsia_structures:spawner_dungeon",
                 "valhelsia_structures:witch_hut"
         );
-        // Existing Tier 2 Dungeons & Boss Lairs (including Vanilla 1.21 Trial Chambers + Not Enough Trials)
+        // Existing & Wave 6 Tier 2 Dungeons & Boss Lairs (including Vanilla 1.21 Trial Chambers, Deep Aether & Outposts)
         reg(2,
                 "minecraft:trial_chambers",
                 "notenoughtrials:vertical_trial_chambers",
@@ -218,16 +339,42 @@ public final class StructureTierRegistry {
                 "aether:silver_dungeon",
                 "aether:gold_dungeon",
                 "deep_aether:brass_dungeon",
+                "deep_aether:altar_camp",
+                "deep_aether:campfire",
+                "deep_aether:combiner_corridor",
                 "nova_structures:illager_manor",
                 "nova_structures:stray_fort",
                 "nova_structures:donjon",
                 "nova_structures:conduit_ruin",
+                "nova_structures:illager_hideout",
+                "nova_structures:lone_citadel",
+                "nova_structures:shrine_combat_tier_3",
+                "nova_structures:shrine_tower",
+                "nova_structures:toxic_lair",
+                "nova_structures:trident_trial_monument",
                 "bosses_of_mass_destruction:lich_tower",
                 "block_factorys_bosses:yeti_hideout",
                 "block_factorys_bosses:sandworm_nest",
+                "born_in_chaos_v1:dark_tower_forest",
+                "born_in_chaos_v1:dark_tower_plain",
+                "born_in_chaos_v1:dark_tower_taiga",
+                "born_in_chaos_v1:infernal_pumpkin",
+                "cataclysm:abandoned_spire",
+                "cataclysm:abandoned_temple",
+                "cataclysm:amethyst_nest",
+                "cataclysm:desert_site",
+                "cataclysm:desert_temple",
+                "caverns_and_chasms:vault",
+                "enigmaticlegacyplus:spellstone_hut",
+                "eternal_starlight:portal_ruins_cold",
+                "eternal_starlight:portal_ruins_common",
+                "eternal_starlight:portal_ruins_desert",
+                "eternal_starlight:portal_ruins_forest",
+                "eternal_starlight:portal_ruins_jungle",
                 "irons_spellbooks:catacombs",
                 "irons_spellbooks:ice_spider_den",
                 "irons_spellbooks:impaled_icebreaker",
+                "irons_spellbooks:mountain_tower",
                 "mowziesmobs:frostmaw_spawn",
                 "mowziesmobs:umvuthana_grove",
                 "mowziesmobs:monastery",
@@ -235,7 +382,16 @@ public final class StructureTierRegistry {
                 "ars_additions:nexus_tower",
                 "scguns:cog_chambers",
                 "scguns:osgood_lab",
-                "scguns:asgharian_tower"
+                "scguns:asgharian_tower",
+                "terralith:mage_complex",
+                "terralith:mage_tower",
+                "terralith:mage_tower_autumn",
+                "terralith:mage_tower_spring",
+                "terralith:mage_tower_summer",
+                "terralith:mage_tower_winter",
+                "terralith:spire",
+                "terralith:underground/frosted_dungeon",
+                "terralith:underground/sunken_tower"
         );
 
         // =====================================================================
@@ -276,17 +432,38 @@ public final class StructureTierRegistry {
         reg(3,
                 "explorify:black_spiral"
         );
-        // Existing Tier 3 Dungeons & Boss Sanctums (including Ancient City to match Deep Dark biome_tier_3)
+        // Existing & Wave 6 Tier 3 Dungeons, Nether Sanctums & Eternal Starlight Landmarks
         reg(3,
                 "minecraft:ancient_city",
                 "minecraft:fortress",
                 "betterfortresses:fortress",
+                "betterdungeons:small_nether_dungeon",
                 "minecraft:bastion_remnant",
                 "incendium:forbidden_castle",
                 "incendium:sanctum",
                 "incendium:infernal_altar",
                 "incendium:pipeline",
                 "incendium:nether_reactor",
+                "incendium:abandoned_tower",
+                "incendium:quartz_kitchen",
+                "incendium:ruined_lab",
+                "nova_structures:hamlet",
+                "nova_structures:nether_keep",
+                "nova_structures:nether_port",
+                "nova_structures:nether_skeleton_tower_crimson",
+                "nova_structures:nether_skeleton_tower_soul",
+                "nova_structures:nether_skeleton_tower_warped",
+                "nova_structures:nether_skeleton_tower_waste",
+                "nova_structures:piglin_camp",
+                "nova_structures:piglin_donjon",
+                "nova_structures:piglin_outstation",
+                "nova_structures:skeleton_camp_crimson",
+                "nova_structures:skeleton_camp_soul",
+                "nova_structures:skeleton_camp_warped",
+                "nova_structures:skeleton_camp_waste",
+                "nova_structures:shrine_combat_tier_4",
+                "nova_structures:shrine_combat_tier_5",
+                "evilcraft:dark_temple",
                 "cataclysm:soul_black_smith",
                 "cataclysm:burning_arena",
                 "block_factorys_bosses:kraken_ship",
@@ -296,6 +473,7 @@ public final class StructureTierRegistry {
                 "irons_spellbooks:ancient_battleground",
                 "eternal_starlight:cursed_garden",
                 "eternal_starlight:golem_forge",
+                "eternal_starlight:stranghoul_den",
                 "scguns:asgharian_citadel"
         );
 
@@ -310,8 +488,9 @@ public final class StructureTierRegistry {
         reg(4,
                 "structory_towers:end/end_tower"
         );
-        // When Dungeons Arise
+        // When Dungeons Arise (End Dimension)
         reg(4,
+                "dungeons_arise:aviary",
                 "dungeons_arise:heavenly_rider",
                 "dungeons_arise:heavenly_challenger",
                 "dungeons_arise:heavenly_conqueror"
@@ -320,11 +499,16 @@ public final class StructureTierRegistry {
         reg(4,
                 "explorify:end_shipwreck"
         );
-        // Existing Tier 4 Dungeons & Apex Citadels
+        // Existing & Wave 6 Tier 4 End Dungeons, Nullscape & Apex Citadels
         reg(4,
                 "minecraft:stronghold",
                 "betterstrongholds:stronghold",
                 "minecraft:end_city",
+                "nullscape:dragon_skeleton",
+                "nullscape:rift",
+                "nova_structures:end_castle",
+                "nova_structures:end_lighthouse",
+                "nova_structures:end_ship",
                 "cataclysm:ruined_citadel",
                 "cataclysm:ancient_factory",
                 "cataclysm:sunken_city",
@@ -347,6 +531,20 @@ public final class StructureTierRegistry {
     public static int getTierForId(ResourceLocation id) {
         if (id == null) return 0;
         return STRUCTURE_TIERS.getOrDefault(id.toString(), 0);
+    }
+
+    /**
+     * Resolves a structure's tier from both the curated registry AND live datapack tags
+     * ({@code #synota:tier_1}..{@code #synota:tier_4}).
+     */
+    public static int getTierForStructure(ServerLevel level, Structure structure, ResourceLocation id) {
+        if (level != null && structure != null) {
+            Integer cached = resolveStructureCache(level).get(structure);
+            if (cached != null && cached > 0) {
+                return cached;
+            }
+        }
+        return getTierForId(id);
     }
 
     public static void clearCache() {

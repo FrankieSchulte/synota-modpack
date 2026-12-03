@@ -558,7 +558,8 @@ public final class SkillModCompatBridge {
                 || path.contains("caster")
                 || path.contains("tome")
                 || path.contains("codex")
-                || path.contains("disc_driver");
+                || path.contains("disc_driver")
+                || path.contains("unwinding_chaos");
     }
 
     public static void cleanupPlayer(UUID uuid) {
