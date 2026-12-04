@@ -1,13 +1,13 @@
 {
   "attribute": "shippingbin:gem_sell_multiplier",
   "input": {
-    "count": 16,
+    "count": 32,
     "ingredient": {
       "item": "powah:uraninite"
     }
   },
   "output": {
     "id": "lightmanscurrency:coin_gold",
-    "count": 2
+    "count": 1
   }
 }

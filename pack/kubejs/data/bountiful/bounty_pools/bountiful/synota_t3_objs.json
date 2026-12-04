@@ -8,7 +8,7 @@
         "min": 6,
         "max": 18
       },
-      "unitWorth": 2600
+      "unitWorth": 260
     },
     "t3_obj_vibrant_alloy": {
       "type": "item",
@@ -17,34 +17,34 @@
         "min": 4,
         "max": 12
       },
-      "unitWorth": 5200
+      "unitWorth": 520
     },
     "t3_obj_pink_slime_ingot": {
       "type": "item",
       "content": "industrialforegoing:pink_slime_ingot",
       "amount": {
-        "min": 2,
+        "min": 3,
         "max": 8
       },
-      "unitWorth": 5800
+      "unitWorth": 580
     },
     "t3_obj_advanced_processor": {
       "type": "item",
       "content": "refinedstorage:advanced_processor",
       "amount": {
-        "min": 2,
+        "min": 3,
         "max": 8
       },
-      "unitWorth": 7200
+      "unitWorth": 720
     },
     "t3_obj_iesnium": {
       "type": "item",
       "content": "occultism:iesnium_ingot",
       "amount": {
         "min": 2,
-        "max": 8
+        "max": 10
       },
-      "unitWorth": 26000
+      "unitWorth": 2600
     },
     "t3_obj_soul_stained_steel": {
       "type": "item",
@@ -53,7 +53,7 @@
         "min": 6,
         "max": 16
       },
-      "unitWorth": 5200
+      "unitWorth": 520
     },
     "t3_obj_arcane_crystal": {
       "type": "item",
@@ -62,7 +62,7 @@
         "min": 4,
         "max": 14
       },
-      "unitWorth": 17000
+      "unitWorth": 1200
     },
     "t3_obj_deorum": {
       "type": "item",
@@ -71,16 +71,16 @@
         "min": 4,
         "max": 12
       },
-      "unitWorth": 17000
+      "unitWorth": 1200
     },
     "t3_obj_epic_ink": {
       "type": "item",
       "content": "irons_spellbooks:epic_ink",
       "amount": {
         "min": 2,
-        "max": 6
+        "max": 8
       },
-      "unitWorth": 38000
+      "unitWorth": 4200
     },
     "t3_obj_crimson_stroganoff": {
       "type": "item",
@@ -89,7 +89,7 @@
         "min": 6,
         "max": 16
       },
-      "unitWorth": 2600
+      "unitWorth": 260
     },
     "t3_obj_fried_hoglin_chop": {
       "type": "item",
@@ -98,7 +98,7 @@
         "min": 6,
         "max": 16
       },
-      "unitWorth": 2300
+      "unitWorth": 230
     },
     "t3_obj_hunt_blaze": {
       "type": "entity",
@@ -107,7 +107,7 @@
         "min": 8,
         "max": 18
       },
-      "unitWorth": 5500
+      "unitWorth": 550
     },
     "t3_obj_hunt_wither_skeleton": {
       "type": "entity",
@@ -116,7 +116,7 @@
         "min": 6,
         "max": 16
       },
-      "unitWorth": 7500
+      "unitWorth": 750
     },
     "t3_obj_hunt_ghast": {
       "type": "entity",
@@ -125,25 +125,25 @@
         "min": 4,
         "max": 10
       },
-      "unitWorth": 10000
+      "unitWorth": 1000
     },
     "t3_obj_oritech_adamant": {
       "type": "item",
       "content": "oritech:adamant_ingot",
       "amount": {
-        "min": 3,
+        "min": 4,
         "max": 10
       },
-      "unitWorth": 10400
+      "unitWorth": 850
     },
     "t3_obj_oritech_duratium": {
       "type": "item",
       "content": "oritech:duratium_ingot",
       "amount": {
-        "min": 3,
+        "min": 4,
         "max": 10
       },
-      "unitWorth": 11700
+      "unitWorth": 950
     },
     "t3_obj_jdt_celestigem": {
       "type": "item",
@@ -152,16 +152,16 @@
         "min": 3,
         "max": 8
       },
-      "unitWorth": 13000
+      "unitWorth": 1100
     },
     "t3_obj_mi_electronic_circuit": {
       "type": "item",
       "content": "modern_industrialization:electronic_circuit",
       "amount": {
-        "min": 2,
-        "max": 6
+        "min": 3,
+        "max": 10
       },
-      "unitWorth": 24000
+      "unitWorth": 2900
     },
     "t3_obj_silentgear_crimson_steel": {
       "type": "item",
@@ -170,7 +170,7 @@
         "min": 3,
         "max": 10
       },
-      "unitWorth": 11000
+      "unitWorth": 1100
     },
     "t3_obj_evilcraft_dark_power_gem": {
       "type": "item",
@@ -179,16 +179,16 @@
         "min": 4,
         "max": 12
       },
-      "unitWorth": 9750
+      "unitWorth": 900
     },
     "t3_obj_naturesaura_depth_ingot": {
       "type": "item",
       "content": "naturesaura:depth_ingot",
       "amount": {
-        "min": 2,
-        "max": 6
+        "min": 3,
+        "max": 10
       },
-      "unitWorth": 26000
+      "unitWorth": 2700
     },
     "t3_obj_starlight_golem_steel": {
       "type": "item",
@@ -197,7 +197,7 @@
         "min": 3,
         "max": 10
       },
-      "unitWorth": 11700
+      "unitWorth": 1170
     },
     "t3_obj_born_in_chaos_dark_metal": {
       "type": "item",
@@ -206,7 +206,7 @@
         "min": 3,
         "max": 10
       },
-      "unitWorth": 10400
+      "unitWorth": 1040
     },
     "t3_obj_jewelry_onyx": {
       "type": "item",
@@ -215,7 +215,7 @@
         "min": 4,
         "max": 12
       },
-      "unitWorth": 4500
+      "unitWorth": 450
     },
     "t3_obj_scguns_diamond_steel": {
       "type": "item",
@@ -224,7 +224,7 @@
         "min": 3,
         "max": 10
       },
-      "unitWorth": 9100
+      "unitWorth": 910
     },
     "t3_obj_scguns_scorched": {
       "type": "item",
@@ -233,34 +233,34 @@
         "min": 3,
         "max": 10
       },
-      "unitWorth": 11000
+      "unitWorth": 1100
     },
     "t3_obj_powah_niotic": {
       "type": "item",
       "content": "powah:crystal_niotic",
       "amount": {
-        "min": 4,
-        "max": 12
+        "min": 6,
+        "max": 16
       },
-      "unitWorth": 4500
+      "unitWorth": 240
     },
     "t3_obj_reliquary_withered_rib": {
       "type": "item",
       "content": "reliquary:withered_rib",
       "amount": {
-        "min": 4,
-        "max": 12
+        "min": 8,
+        "max": 20
       },
-      "unitWorth": 3250
+      "unitWorth": 160
     },
     "t3_obj_apothic_deepshelf": {
       "type": "item",
       "content": "apothic_enchanting:deepshelf",
       "amount": {
         "min": 2,
-        "max": 6
+        "max": 8
       },
-      "unitWorth": 15600
+      "unitWorth": 1800
     }
   }
 }

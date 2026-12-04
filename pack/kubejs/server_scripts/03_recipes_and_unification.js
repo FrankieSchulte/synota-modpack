@@ -40,6 +40,150 @@ ServerEvents.tags('item', function (event) {
 
 ServerEvents.recipes(function (event) {
     // =========================================================================
+    // 0. TIER 0-2 PROGRESSION & PRE-NETHER/PRE-DIAMOND BRIDGE RECIPES
+    //    (Eliminates every survival softlock without breaking tier gates!)
+    // =========================================================================
+
+    // P0 FIX: Tier 0 Guild Initiation Seal (Copper, Flint, Paper, Leather, Hearty Meal)
+    event.shaped('synota:guild_initiation_seal', [
+        'CFC',
+        'PMP',
+        'CLC'
+    ], {
+        C: '#c:ingots/copper',
+        F: 'minecraft:flint',
+        P: 'minecraft:paper',
+        M: '#synota:hearty_meals',
+        L: 'minecraft:leather'
+    }).id('synota:guild_initiation_seal');
+
+    // P0 FIX: Tier 0 Copper Cooking Pot (matches Tier 0 Homestead quest without requiring Tier 1 Iron!)
+    event.shaped('farmersdelight:cooking_pot', [
+        'BSB',
+        'CWC',
+        'CCC'
+    ], {
+        B: 'minecraft:brick',
+        S: 'minecraft:wooden_shovel',
+        C: '#c:ingots/copper',
+        W: 'minecraft:bowl'
+    }).id('synota:copper_cooking_pot');
+
+    // Tier 0 Chipped Carpenter's Table (wooden axe + copper so optional T0 quest works before T1 Iron Axe)
+    event.shaped('chipped:carpenters_table', [
+        '  A',
+        'PPP',
+        'LCL'
+    ], {
+        A: 'minecraft:wooden_axe',
+        P: '#minecraft:planks',
+        L: '#minecraft:logs',
+        C: '#c:ingots/copper'
+    }).id('synota:t0_carpenters_table');
+
+    // P0 FIX: Tier 1 Pre-Diamond Magic I Stations (Ars Enchanting Apparatus, Iron's Arcane Anvil, Hexerei Pestle)
+    event.shaped('ars_nouveau:enchanting_apparatus', [
+        'GIG',
+        'ISI',
+        'GIG'
+    ], {
+        G: '#c:ingots/gold',
+        I: '#c:ingots/iron',
+        S: 'ars_nouveau:source_gem_block'
+    }).id('synota:t1_enchanting_apparatus_bridge');
+
+    event.shaped('irons_spellbooks:arcane_anvil', [
+        'AAA',
+        ' I ',
+        'SSS'
+    ], {
+        A: 'irons_spellbooks:arcane_essence',
+        I: '#c:ingots/iron',
+        S: 'minecraft:polished_deepslate'
+    }).id('synota:t1_arcane_anvil_bridge');
+
+    event.shaped('hexerei:pestle_and_mortar', [
+        'F F',
+        'S S',
+        'SSS'
+    ], {
+        F: 'minecraft:flint',
+        S: 'minecraft:smooth_stone'
+    }).id('synota:t1_hexerei_pestle_bridge');
+
+    // P0 FIX: Tier 2 Pre-Nether Bridge Recipes (Apprentice Book, JDT Goo T2, Nature's Aura Offering Table / Calling Spirit, Powah Rod Starter)
+    event.shaped('ars_nouveau:apprentice_spell_book', [
+        'GAG',
+        'BNB',
+        'GSG'
+    ], {
+        G: '#c:ingots/gold',
+        A: 'minecraft:amethyst_shard',
+        B: 'aether:zanite_gemstone',
+        N: 'ars_nouveau:novice_spell_book',
+        S: 'ars_nouveau:source_gem_block'
+    }).id('synota:t2_apprentice_spell_book_bridge');
+
+    event.shaped('justdirethings:gooblock_tier2', [
+        'RZR',
+        'AGA',
+        'RZR'
+    ], {
+        R: 'minecraft:redstone',
+        Z: 'aether:zanite_gemstone',
+        A: 'aether:ambrosium_shard',
+        G: 'justdirethings:gooblock_tier1'
+    }).id('synota:t2_gooblock_tier2_bridge');
+
+    event.shaped('naturesaura:offering_table', [
+        'SIS',
+        'LAL',
+        'LLL'
+    ], {
+        S: 'naturesaura:infused_iron',
+        I: 'aether:zanite_gemstone',
+        L: '#minecraft:logs',
+        A: 'naturesaura:token_joy'
+    }).id('synota:t2_offering_table_bridge');
+
+    event.shapeless('4x naturesaura:calling_spirit', [
+        'naturesaura:infused_iron',
+        'naturesaura:gold_leaf',
+        'aether:ambrosium_shard',
+        'minecraft:amethyst_shard'
+    ]).id('synota:t2_calling_spirit_bridge');
+
+    event.shaped('powah:energizing_rod_starter', [
+        ' A ',
+        'DCD',
+        ' B '
+    ], {
+        A: 'minecraft:amethyst_shard',
+        D: 'powah:dielectric_paste',
+        C: 'powah:capacitor_basic_tiny',
+        B: 'powah:dielectric_casing'
+    }).id('synota:t2_powah_energizing_rod_starter_bridge');
+
+    // P0 ANTI-SKIP: Remove Productive Metalworks Tier-1 Foundry alloy bypasses (Uru Metal, Steel, T3/T4 alloys)
+    // Steel belongs in Tier 2 (Oritech / MI Blast Furnace); Refined Obsidian/Glowstone/Enderium/Uru belong in T4+!
+    var removedFoundryRecipes = [
+        'productivemetalworks:alloying/molten_uru_metal',
+        'productivemetalworks:alloying/atm/molten_uru_metal',
+        'sgearmetalworks:pbees/uru_metal_bee',
+        'productivemetalworks:alloying/molten_steel',
+        'productivemetalworks:alloying/molten_signalum',
+        'productivemetalworks:alloying/molten_lumium',
+        'productivemetalworks:alloying/molten_enderium',
+        'productivemetalworks:alloying/molten_refined_obsidian',
+        'productivemetalworks:alloying/molten_refined_glowstone',
+        'productivemetalworks:alloying/molten_tyrian_steel',
+        'productivemetalworks:alloying/molten_azure_electrum'
+    ];
+    for (var rf = 0; rf < removedFoundryRecipes.length; rf++) {
+        event.remove({ id: removedFoundryRecipes[rf] });
+    }
+
+    // =========================================================================
     // 1. SYNOTA TECH BRANCH PROOFS (T1 -> T4) — 100% Verified NeoForge 1.21.1 IDs
     // =========================================================================
 

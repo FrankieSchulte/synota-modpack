@@ -14,6 +14,7 @@
 			subtitle: "1 Silver · Tier 0 Starter Hearth"
 			x: 0.0d
 			y: 0.0d
+			optional: true
 			shape: "circle"
 			icon: { id: "farmersdelight:cooking_pot" }
 			can_repeat: true
@@ -42,6 +43,7 @@
 			subtitle: "2 Silver · Tier 0 Contract Board"
 			x: 1.6d
 			y: 0.0d
+			optional: true
 			shape: "circle"
 			icon: { id: "bountiful:bountyboard" }
 			can_repeat: true
@@ -71,6 +73,7 @@
 			subtitle: "6 Silver · Hearty expedition food"
 			x: 3.2d
 			y: 0.0d
+			optional: true
 			shape: "circle"
 			icon: { id: "farmersdelight:beef_stew" }
 			can_repeat: true
@@ -101,6 +104,7 @@
 			subtitle: "6 Silver · Bank your coins safely"
 			x: 4.8d
 			y: 0.0d
+			optional: true
 			shape: "circle"
 			icon: { id: "lightmanscurrency:atm" }
 			can_repeat: true
@@ -130,6 +134,7 @@
 			subtitle: "12 Silver · Fast Travel Beacon"
 			x: 6.4d
 			y: 0.0d
+			optional: true
 			shape: "circle"
 			icon: { id: "waystones:waystone" }
 			can_repeat: true
@@ -166,6 +171,7 @@
 			subtitle: "20 Silver · Flying Beef Stew"
 			x: 8.0d
 			y: 0.0d
+			optional: true
 			shape: "circle"
 			icon: { id: "aethersdelight:flying_beef_stew" }
 			can_repeat: true
@@ -203,6 +209,7 @@
 			subtitle: "40 Silver · 10 Glowstone + Water Bucket"
 			x: 9.6d
 			y: 0.0d
+			optional: true
 			shape: "circle"
 			icon: { id: "minecraft:glowstone" }
 			can_repeat: true
@@ -242,9 +249,10 @@
 		{
 			id: "10EB024C40CD19DE"
 			title: "Buy: Player Commerce Kit"
-			subtitle: "3 Gold · Vending Machine for Co-op Shops"
+			subtitle: "15 Silver · Vending Machine for Co-op Shops"
 			x: 11.2d
 			y: 0.0d
+			optional: true
 			shape: "circle"
 			icon: { id: "lightmanscurrency:vending_machine" }
 			can_repeat: true
@@ -255,15 +263,15 @@
 				{
 					id: "24FD931DB156A8EE"
 					type: "gamestage"
-					stage: "tier_3_scorched_depths"
-					title: "Requires Tier 3: Scorched Depths"
-					icon: { id: "synota:sun_spirit_trophy" }
+					stage: "tier_1_frontier"
+					title: "Requires Tier 1: Frontier"
+					icon: { id: "synota:guild_initiation_seal" }
 				}
 				{
 					id: "6E0AFEE85EA1899C"
 					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 3L
+					item: "lightmanscurrency:coin_iron"
+					count: 15L
 					consume_items: true
 				}
 			]
@@ -281,6 +289,7 @@
 			subtitle: "4 Silver · Tier 1+ · Gift to late-joining friends"
 			x: 0.0d
 			y: 2.0d
+			optional: true
 			shape: "circle"
 			icon: { id: "synota:guild_catchup_t1" }
 			can_repeat: true
@@ -317,6 +326,7 @@
 			subtitle: "35 Silver · Tier 2+ · Gift to late-joining friends"
 			x: 1.6d
 			y: 2.0d
+			optional: true
 			shape: "circle"
 			icon: { id: "synota:guild_catchup_t2" }
 			can_repeat: true
@@ -353,6 +363,7 @@
 			subtitle: "2 Gold · Tier 3+ · Gift to late-joining friends"
 			x: 3.2d
 			y: 2.0d
+			optional: true
 			shape: "circle"
 			icon: { id: "synota:guild_catchup_t3" }
 			can_repeat: true
@@ -389,6 +400,7 @@
 			subtitle: "10 Gold · Tier 4+ · Gift to late-joining friends"
 			x: 4.8d
 			y: 2.0d
+			optional: true
 			shape: "circle"
 			icon: { id: "synota:guild_catchup_t4" }
 			can_repeat: true
@@ -425,6 +437,7 @@
 			subtitle: "25 Silver · Sky \\& Steel Contracts"
 			x: 6.4d
 			y: 2.0d
+			optional: true
 			shape: "circle"
 			icon: { id: "bountiful:decree" }
 			can_repeat: true
@@ -461,6 +474,7 @@
 			subtitle: "2 Gold · Scorched Depths Contracts"
 			x: 8.0d
 			y: 2.0d
+			optional: true
 			shape: "circle"
 			icon: { id: "bountiful:decree" }
 			can_repeat: true
@@ -497,6 +511,7 @@
 			subtitle: "12 Gold · Void \\& Mastery Contracts"
 			x: 9.6d
 			y: 2.0d
+			optional: true
 			shape: "circle"
 			icon: { id: "bountiful:decree" }
 			can_repeat: true
@@ -533,6 +548,7 @@
 			subtitle: "1 Platinum · Magitech Convergence Contracts"
 			x: 11.2d
 			y: 2.0d
+			optional: true
 			shape: "circle"
 			icon: { id: "bountiful:decree" }
 			can_repeat: true
@@ -565,13 +581,14 @@
 		{
 			id: "222A91F9207711B8"
 			title: "Scholarship I: Mastery Tome"
-			subtitle: "40 Silver · One-Time · +1 Combat Point"
+			subtitle: "40 Silver · One-Time · +1 Held Weapon Level"
 			x: 0.0d
 			y: 4.0d
+			optional: true
 			shape: "diamond"
 			icon: { id: "synota:skill_tome_minor" }
 			description: [
-				"One-time Tier 1 Guild Mastery Scholarship granting 1 Frontier Mastery Tome (+1 Combat Mastery Point)."
+				"One-time Tier 1 Guild Mastery Scholarship granting 1 Frontier Mastery Tome (+1 Combat Mastery Level for your held weapon style)."
 			]
 			tasks: [
 				{
@@ -600,13 +617,14 @@
 		{
 			id: "09E8C4C5956DED6F"
 			title: "Scholarship II: Mastery Tomes (x2)"
-			subtitle: "2 Gold · One-Time · +2 Combat Points"
+			subtitle: "2 Gold · One-Time · +2 Held Weapon Levels"
 			x: 1.6d
 			y: 4.0d
+			optional: true
 			shape: "diamond"
 			icon: { id: "synota:skill_tome_minor" }
 			description: [
-				"One-time Tier 2 Guild Mastery Scholarship granting 2 Frontier Mastery Tomes (+2 Combat Mastery Points)."
+				"One-time Tier 2 Guild Mastery Scholarship granting 2 Frontier Mastery Tomes (+2 Combat Mastery Levels for your held weapon style)."
 			]
 			tasks: [
 				{
@@ -636,13 +654,14 @@
 		{
 			id: "29C05A46EC93AC2B"
 			title: "Scholarship III: Grand Mastery Tome"
-			subtitle: "10 Gold · One-Time · +2 Combat \\& +1 All Utility"
+			subtitle: "10 Gold · One-Time · +1 All Combat \\& Utility"
 			x: 3.2d
 			y: 4.0d
+			optional: true
 			shape: "diamond"
 			icon: { id: "synota:skill_tome_major" }
 			description: [
-				"One-time Tier 3 Guild Mastery Scholarship granting 1 Grand Frontier Mastery Tome (+2 Combat \\& +1 Mining/Farming/Exploration Points)."
+				"One-time Tier 3 Guild Mastery Scholarship granting 1 Grand Frontier Mastery Tome (+1 Level across all Combat Tracks \\& +1 Mining/Farming/Exploration Points)."
 			]
 			tasks: [
 				{
@@ -671,9 +690,10 @@
 		{
 			id: "1E9457F3E1478A7A"
 			title: "Scholarship IV: Grand Tomes (x2)"
-			subtitle: "40 Gold · One-Time · +4 Combat \\& +2 All Utility"
+			subtitle: "40 Gold · One-Time · +2 All Combat \\& Utility"
 			x: 4.8d
 			y: 4.0d
+			optional: true
 			shape: "diamond"
 			icon: { id: "synota:skill_tome_major" }
 			description: [
@@ -707,9 +727,10 @@
 		{
 			id: "480067255DA24867"
 			title: "Scholarship V: Apex Tomes (x3)"
-			subtitle: "1 Platinum · One-Time · +6 Combat \\& +3 All Utility"
+			subtitle: "1 Platinum · One-Time · +3 All Combat \\& Utility"
 			x: 6.4d
 			y: 4.0d
+			optional: true
 			shape: "diamond"
 			icon: { id: "synota:skill_tome_major" }
 			description: [
@@ -745,6 +766,7 @@
 			subtitle: "5 Platinum · Post-Game Trophy Replica"
 			x: 8.0d
 			y: 4.0d
+			optional: true
 			shape: "octagon"
 			icon: { id: "synota:apex_guild_trophy" }
 			can_repeat: true
@@ -781,6 +803,7 @@
 			subtitle: "25 Silver · Reusable Waystone Home-Link"
 			x: 12.8d
 			y: 0.0d
+			optional: true
 			shape: "circle"
 			icon: { id: "waystones:warp_stone" }
 			can_repeat: true

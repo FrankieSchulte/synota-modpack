@@ -1,8 +1,9 @@
 # Wave 6 Static QA, Exploit & Full-Pack Coverage Audit (`neoforge-1.21.1`)
 
 > **Generated deterministically by:** `python3 scripts/qa_audit.py`
-> **Baseline Commit:** `neoforge-1.21.1` @ `2f7328d` · Minecraft `1.21.1` · NeoForge `21.1.268`
-> **JARs Audited:** **`338`** mod JARs (`451` modIds, `30,792` items, `19,140` blocks, `1,623` entities, `272` biomes, `545` structures, `11,830` loot tables)
+> **Baseline Commit:** `neoforge-1.21.1` @ `33a6238` · Minecraft `1.21.1` · NeoForge `21.1.268`
+> **JARs Audited:** **`339`** mod JARs (`452` modIds, `30,706` items, `19,111` blocks, `1,623` entities, `272` biomes, `545` structures, `11,830` loot tables)
+> **WARNING — Missing JARs (2):** drippyloadingscreen-earlywindow_neoforge_3.1.5_MC_1.21.1.jar (https://cdn.modrinth.com/data/k3TlcLvL/versions/12xuEYZB/drippyloadingscreen-earlywindow_neoforge_3.1.5_MC_1.21.1.jar: <urlopen error [Errno 8] nodename nor servname provided, or not known>), drippyloadingscreen_neoforge_3.1.5_MC_1.21.1.jar (https://cdn.modrinth.com/data/v3CYg2V9/versions/MVgsDsSB/drippyloadingscreen_neoforge_3.1.5_MC_1.21.1.jar: <urlopen error [Errno 8] nodename nor servname provided, or not known>)
 
 ---
 
@@ -10,7 +11,7 @@
 
 | Audit Area | Status | Key Findings |
 | :--- | :---: | :--- |
-| **1. Weapons & Armor Coverage** | PASS | `694` weapons & `524` armor items scanned · `0` ungated weapons · `0` ungated armors · `0` melee items without Epic Fight JSON · `0` weapons missing BOTH `WeaponClassifier` & `08_perk_subcategory_tags.js` |
+| **1. Weapons & Armor Coverage** | WARN | `686` weapons & `505` armor items scanned · `3` ungated weapons · `1` ungated armors · `0` melee items without Epic Fight JSON · `0` weapons missing BOTH `WeaponClassifier` & `08_perk_subcategory_tags.js` |
 | **2. Economy, Dupe & Carry On** | PASS | Market anti-arbitrage: `88/88` `>= 2.5×` · Reliquary Alkahestry dupe recipes: `24` (**GUARDED in KubeJS**) · Carry On: `0` namespaces unblacklisted, `0` legacy `#forge:` tags, `0` stale 1.20.1 entries |
 | **3. Structures, Mobs & Biomes** | PASS | `253` tagged structures, `253` exact banners (`0` missing) · `0` biomes missing `biome_tier_*` · `0` biomes missing `biome_fog.json` · `0` real `#forge:` remnants |
 | **4. Loot Tables & Leaks** | PASS | `991` chest/vault tables · `0` standalone structure chest namespaces unmapped · `0` **un-sanitized (`sTier=0`)** early chest tables with raw T3–4 items (`52` already runtime-sanitized) · `0` uncovered boss |
@@ -21,17 +22,21 @@
 
 ## 1. Weapon & Armor Tier / Balance / Epic Fight Coverage
 
-- **Inventory:** `694` progression weapons (`450` melee), `524` armor items, `960` Epic Fight weapon JSONs loaded (JARs + KubeJS), `523` Epic Fight armor JSONs loaded.
+- **Inventory:** `686` progression weapons (`445` melee), `505` armor items, `960` Epic Fight weapon JSONs loaded (JARs + KubeJS), `523` Epic Fight armor JSONs loaded.
 - **Compendium Mod Gaps:** Weapon mods without Compendium cards: `None` · Armor mods without Compendium cards: `None`.
 
-### 1.1 Progression Weapons Missing Explicit AStages Gate (`02*.js`) (0)
-- None — 100% covered.
+### 1.1 Progression Weapons Missing Explicit AStages Gate (`02*.js`) (3)
+- **`deep_aether` (1):** `magnetic_staff`
+- **`reliquary` (1):** `infernal_claws`
+- **`simplyswords` (1):** `dreadtide`
 
-### 1.2 Progression Armors Missing Explicit AStages Gate (`02*.js`) (0)
-- None — 100% covered.
+### 1.2 Progression Armors Missing Explicit AStages Gate (`02*.js`) (1)
+- **`occultism` (1):** `otherworld_goggles`
 
-### 1.3 Progression Weapons Missing `#synota:tier_0..5` / `tier_1..5_locked` Tag (`synota_core`) (0)
-- None — 100% covered.
+### 1.3 Progression Weapons Missing `#synota:tier_0..5` / `tier_1..5_locked` Tag (`synota_core`) (3)
+- **`deep_aether` (1):** `magnetic_staff`
+- **`reliquary` (1):** `infernal_claws`
+- **`simplyswords` (1):** `dreadtide`
 
 ### 1.4 Progression Armors Missing `#synota:tier_0..5` / `tier_1..5_locked` Tag (`synota_core`) (0)
 - None — 100% covered.
@@ -60,7 +65,7 @@
 ### 2.4 `Carry On` Blacklist Audit (`pack/config/carryon-common.toml`)
 - **Legacy 1.20.1 `#forge:` tags in `forbiddenTiles` (0):** None *(Migrate to `#c:relocation_not_supported` / `#c:immovable` for NeoForge 1.21.1!)*
 - **Stale dropped 1.20.1 entries (0):** None
-- **Boss entities missing from `forbiddenEntities` (0):** None
+- **Boss entities missing from `forbiddenEntities` (1):** `forbidden_arcanus:boss_catcher_blacklisted`
 - **`powah:*` status:** Already blacklisted (`powah:*` present in `carryon-common.toml`).
 - **Stateful / Multiblock / Inventory Mod Namespaces Missing `Carry On` Tile Blacklists (0):**
 
@@ -98,7 +103,7 @@
 ## 4. Structure & Mob Loot Table Audit
 
 - **Total Loot Tables Indexed:** `11,830` (`991` chest/vault tables).
-- **Chest Namespaces Mapped in `06_loot_balance.js`:** `aether`, `ars_additions`, `artifacts`, `betterdeserttemples`, `betterdungeons`, `betterfortresses`, `betterjungletemples`, `betterstrongholds`, `biomeswevegone`, `block_factorys_bosses`, `bosses_of_mass_destruction`, `cataclysm`, `caverns_and_chasms`, `deep_aether`, `dungeons_arise`, `dungeons_arise_seven_seas`, `eternal_starlight`, `explorify`, `hexerei`, `incendium`, `irons_spellbooks`, `minecraft`, `nova_structures`, `scguns`, `structory`, `structory_towers`, `supplementaries`, `terralith`, `totw_modded`, `valhelsia_structures`, `yungsextras`.
+- **Chest Namespaces Mapped in `06_loot_balance.js`:** `aether`, `ars_additions`, `artifacts`, `betterdeserttemples`, `betterdungeons`, `betterfortresses`, `betterjungletemples`, `betterstrongholds`, `biomeswevegone`, `block_factorys_bosses`, `bosses_of_mass_destruction`, `cataclysm`, `caverns_and_chasms`, `ctov`, `deep_aether`, `dungeons_arise`, `dungeons_arise_seven_seas`, `eternal_starlight`, `explorify`, `hexerei`, `incendium`, `irons_spellbooks`, `minecraft`, `nova_structures`, `scguns`, `structory`, `structory_towers`, `supplementaries`, `terralith`, `totw_modded`, `valhelsia_structures`, `yungsextras`.
 - **Canonical `#c:bosses` Missing Coin Coverage (`04*` + `06*`):** None — 100% covered!
 
 ### 4.1 Standalone Modded Structure Chest Namespaces Not Mapped in `synotaGetStructureLootTier` (0)
@@ -159,16 +164,16 @@
 ## 7. Remaining Actionable Items Grouped by Agent
 
 ### Agent 1 — `synota_core` (`nf21/synota-core`)
-- **PASS — 100% resolved:** All `253` structures tiered & bannered (`0` missing), all weapons/armors tagged (`#synota:tier_0..5`), and `0` unclassified perk weapons.
+- **Gear Lock / Tier Tags:** `3` weapons (§1.3) · `0` armors (§1.4) missing from `#synota:tier_0..5` / `tier_1..5_locked`.
 
 ### Agent 2 — Quests, Bosses & Gating (`nf21/quests-and-gating`)
-- **PASS — 100% resolved:** All progression weapons/armors gated, all bosses covered, Compendiums synced, and Market `>= 2.5×` verified.
+- **AStages Gear Gating:** `3` weapons (§1.1) and `1` armors (§1.2) not explicitly matched in `02*.js`.
 
 ### Agent 3 — Skill Tree, Economy & Loot (`nf21/skills-and-economy`)
 - **PASS — 100% core items resolved:** `0` hard broken tag IDs, `100%` `#synota:hearty_meals` (`227` meals), `0` unmapped biomes, `0` unmapped standalone chest namespaces, and `0` un-sanitized early T3–4 chest leaks.
 
 ### Agent 4 — Mod Integration & Cross-Mod Polish (`nf21/mod-integration`)
-- **PASS — 100% resolved:** Reliquary Alkahestry Tome duplication disabled (`05_compat_reliquary.js`), `carryon-common.toml` hardened (`0` unblacklisted namespaces / `#forge:` / stale entries / missing bosses), `100%` Epic Fight melee capabilities covered, `0` vanilla-only structure/mob biome traps, `0` `#forge:` biome remnants, and `0` keybind conflicts.
+- **[CRITICAL] `Carry On` Hardening:** `0` `#forge:` tags · `0` stale entries · `1` bosses · `0` namespaces (§2.4).
 
 ### Agent 5 — Visual Overhaul & Performance (`nf21/visuals-and-perf`)
 - **PASS — 100% resolved:** All active biomes across Overworld, Nether, Aether/Deep Aether, and Eternal Starlight have curated ATMOSPHERICS `biome_fog.json` entries (`0` missing) and `0` duplicate `.pw.toml` manifests.

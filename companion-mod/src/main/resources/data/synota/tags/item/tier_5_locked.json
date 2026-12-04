@@ -1,14 +1,45 @@
 {
   "replace": false,
   "values": [
-    { "id": "modern_industrialization:quantum_machine_hull", "required": false },
-    { "id": "modern_industrialization:quantum_machine_casing", "required": false },
-    { "id": "modern_industrialization:quantum_sword", "required": false },
-    { "id": "modern_industrialization:quantum_upgrade", "required": false },
-    { "id": "modern_industrialization:quantum_helmet", "required": false },
-    { "id": "modern_industrialization:quantum_chestplate", "required": false },
-    { "id": "modern_industrialization:quantum_leggings", "required": false },
-    { "id": "modern_industrialization:quantum_boots", "required": false },
-    { "id": "born_in_chaos_v1:supreme_measure", "required": false }
+    {
+      "id": "modern_industrialization:gravichestplate",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:quantum_boots",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:quantum_chestplate",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:quantum_helmet",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:quantum_leggings",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:quantum_machine_casing",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:quantum_machine_hull",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:quantum_sword",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:quantum_upgrade",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:replicator",
+      "required": false
+    }
   ]
 }

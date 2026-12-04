@@ -33,6 +33,116 @@
 			rewards: []
 		}
 		{
+			id: "E9A87C017BDF2750"
+			title: "Tier 1: Apprentice Magic \\& Spellblades"
+			subtitle: "Unlocked after Tier 0 Capstone · Ars Nouveau \\& Iron's Spells"
+			x: -2.0d
+			y: 2.4d
+			shape: "diamond"
+			size: 1.45d
+			optional: true
+			icon: { id: "ars_nouveau:novice_spell_book" }
+			description: [
+				"Unlocks Novice Spell Books, Iron Spell Books, Apprentice Staves, Amethyst Rapier, Simply Swords Magiblade, and early spells."
+			]
+			tasks: [
+				{
+					id: "5EAC096D3131B3C1"
+					type: "checkmark"
+					title: "Browse Tier 1 catalog"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "44C1E5ED8AE8CC85"
+			title: "Tier 2: Verdant, Frost \\& Coven Magic"
+			subtitle: "Unlocked after Tier 1 Frontier Guardian · Apprentice -> Mage"
+			x: -2.0d
+			y: 4.8d
+			shape: "diamond"
+			size: 1.45d
+			optional: true
+			icon: { id: "irons_spellbooks:ice_staff" }
+			description: [
+				"Apprentice Ars Spell Books, Gold/Diamond Spell Books, Ice Staff, Keeper Flamberge, Hexerei Brooms, and Reliquary Staves."
+			]
+			tasks: [
+				{
+					id: "389F59967159F55F"
+					type: "checkmark"
+					title: "Browse Tier 2 catalog"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "151E08DEC834591F"
+			title: "Tier 3: Archmage, Spirit \\& Sanguine Magic"
+			subtitle: "Unlocked after Aether Sun Spirit · Nether \\& Spirit Arts"
+			x: -2.0d
+			y: 7.2d
+			shape: "diamond"
+			size: 1.45d
+			optional: true
+			icon: { id: "irons_spellbooks:pyrium_staff" }
+			description: [
+				"Archmage Spell Book, Netherite/Dragonskin Books, Pyrium Staff, Cataclysm Spellbooks Nether blades, Malum Spirit arms, and EvilCraft/Forbidden magic."
+			]
+			tasks: [
+				{
+					id: "E58CE0CF07806F23"
+					type: "checkmark"
+					title: "Browse Tier 3 catalog"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "5EE68CC806915D9B"
+			title: "Tier 4: Eldritch, Abyssal \\& Elemental Mastery"
+			subtitle: "Unlocked after Tier 3 Nether Lord + Branch Proof · Endgame Magic"
+			x: -2.0d
+			y: 9.6d
+			shape: "diamond"
+			size: 1.45d
+			optional: true
+			icon: { id: "cataclysm_spellbooks:abyss_spell_book" }
+			description: [
+				"Ars Elemental Focuses, Eldritch Spellcraft, Blood Staff, Cataclysm Spellbooks Abyssal/Murasama arsenal, and Simply Swords Arcane Uniques."
+			]
+			tasks: [
+				{
+					id: "9677989DF7FEF0F1"
+					type: "checkmark"
+					title: "Browse Tier 4 catalog"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "F22521CD612207BB"
+			title: "Tier 5: Magitech Archmage Convergence"
+			subtitle: "Unlocked after Tier 4 Gate · Hall of Fame Apex Magic"
+			x: -2.0d
+			y: 12.0d
+			shape: "diamond"
+			size: 1.45d
+			optional: true
+			icon: { id: "synota:convergence_catalyst" }
+			description: [
+				"Reach Level 50 Magic Mastery combining Ars Elemental, Eldritch Iron's Spells, Cataclysm Spellbooks, and Spellblade Overdrive."
+			]
+			tasks: [
+				{
+					id: "D37F603B381DBBDF"
+					type: "checkmark"
+					title: "Browse Tier 5 catalog"
+				}
+			]
+			rewards: []
+		}
+		{
 			id: "4A97EAD7C3C3C46F"
 			title: "Vanilla: Enchanted Tomes"
 			subtitle: "Tier 0 · Enchanting Foundations"
@@ -77,9 +187,9 @@
 		{
 			id: "60937CDD7011DDBF"
 			title: "Iron's Spells: Copper Spell Book"
-			subtitle: "Tier 0 · Starter Grimoire"
-			x: 3.2d
-			y: 0.0d
+			subtitle: "Tier 1 · Starter Grimoire"
+			x: 0.0d
+			y: 2.4d
 			shape: "rsquare"
 			optional: true
 			icon: { id: "irons_spellbooks:copper_spell_book" }
@@ -96,32 +206,10 @@
 			rewards: []
 		}
 		{
-			id: "E9A87C017BDF2750"
-			title: "Tier 1: Apprentice Magic \\& Spellblades"
-			subtitle: "Unlocked after Tier 0 Capstone · Ars Nouveau \\& Iron's Spells"
-			x: -2.0d
-			y: 2.4d
-			shape: "diamond"
-			size: 1.45d
-			optional: true
-			icon: { id: "ars_nouveau:novice_spell_book" }
-			description: [
-				"Unlocks Novice Spell Books, Iron Spell Books, Apprentice Staves, Amethyst Rapier, Simply Swords Magiblade, and early spells."
-			]
-			tasks: [
-				{
-					id: "5EAC096D3131B3C1"
-					type: "checkmark"
-					title: "Browse Tier 1 catalog"
-				}
-			]
-			rewards: []
-		}
-		{
 			id: "0DF3E025F3B81F95"
 			title: "Ars Nouveau: Novice Spell Book"
 			subtitle: "Tier 1 · Custom Glyph Casting"
-			x: 0.0d
+			x: 1.6d
 			y: 2.4d
 			shape: "rsquare"
 			optional: true
@@ -142,7 +230,7 @@
 			id: "A5389BDD14728C0A"
 			title: "Ars Nouveau: Enchanter's Sword"
 			subtitle: "Tier 1 · Spellblade \\& Runic"
-			x: 1.6d
+			x: 3.2d
 			y: 2.4d
 			shape: "rsquare"
 			optional: true
@@ -163,7 +251,7 @@
 			id: "3B5C9FF734DA7254"
 			title: "Iron's Spells: Iron Spell Book"
 			subtitle: "Tier 1 · 6-Slot Grimoire"
-			x: 3.2d
+			x: 4.8d
 			y: 2.4d
 			shape: "rsquare"
 			optional: true
@@ -184,7 +272,7 @@
 			id: "16F06F49C3C20C18"
 			title: "Iron's Spells: Graybeard Staff"
 			subtitle: "Tier 1 · Apprentice Arcane Staff"
-			x: 4.8d
+			x: 6.4d
 			y: 2.4d
 			shape: "rsquare"
 			optional: true
@@ -205,7 +293,7 @@
 			id: "66FD6E6251AB50A2"
 			title: "Iron's Spells: Amethyst Rapier"
 			subtitle: "Tier 1 · Spellblade \\& Runic"
-			x: 6.4d
+			x: 8.0d
 			y: 2.4d
 			shape: "rsquare"
 			optional: true
@@ -226,7 +314,7 @@
 			id: "DDF932D5E56B39EA"
 			title: "Iron's Spells: Elemental Scrolls"
 			subtitle: "Tier 1 · Fire, Ice \\& Lightning"
-			x: 8.0d
+			x: 9.6d
 			y: 2.4d
 			shape: "rsquare"
 			optional: true
@@ -244,21 +332,42 @@
 			rewards: []
 		}
 		{
-			id: "43A19765758FF6D2"
-			title: "Simply Swords: Magiblade"
-			subtitle: "Tier 1 · Arcane Relic Blade"
-			x: 9.6d
+			id: "0B881FD7A44B60C0"
+			title: "Ars Nouveau: Casting Wand"
+			subtitle: "Tier 1 · Quick-Cast Focus"
+			x: 11.2d
 			y: 2.4d
 			shape: "rsquare"
 			optional: true
-			icon: { id: "simplyswords:magiblade" }
+			icon: { id: "ars_nouveau:wand" }
 			description: [
-				"Magiblade, Magiscythe \\& Magispear — Spellblade \\& Runic subclass."
+				"Pre-inscribed quick-cast wand with built-in Projectile + Accelerate."
 			]
 			tasks: [
 				{
-					id: "E556BDFA1864BC98"
-					item: { count: 1, id: "simplyswords:magiblade" }
+					id: "212E767E124A4717"
+					item: { count: 1, id: "ars_nouveau:wand" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "B09DF7E5C449469D"
+			title: "Iron's Spells: Blood Staff \\& Artificer Cane"
+			subtitle: "Tier 1 · Endgame Caster Staves"
+			x: 12.8d
+			y: 2.4d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "irons_spellbooks:blood_staff" }
+			description: [
+				"Blood Staff \\& Artificer Cane — peak Iron's Spells casting implements."
+			]
+			tasks: [
+				{
+					id: "ECCF4066F910EC13"
+					item: { count: 1, id: "irons_spellbooks:blood_staff" }
 					type: "item"
 				}
 			]
@@ -267,9 +376,9 @@
 		{
 			id: "261A1DB827909501"
 			title: "Reliquary: Magicbane"
-			subtitle: "Tier 1 · Enchantment-Scaling Blade"
-			x: 11.2d
-			y: 2.4d
+			subtitle: "Tier 2 · Enchantment-Scaling Blade"
+			x: 0.0d
+			y: 4.8d
 			shape: "rsquare"
 			optional: true
 			icon: { id: "reliquary:magicbane" }
@@ -286,32 +395,10 @@
 			rewards: []
 		}
 		{
-			id: "44C1E5ED8AE8CC85"
-			title: "Tier 2: Verdant, Frost \\& Coven Magic"
-			subtitle: "Unlocked after Tier 1 Frontier Guardian · Apprentice -> Mage"
-			x: -2.0d
-			y: 4.8d
-			shape: "diamond"
-			size: 1.45d
-			optional: true
-			icon: { id: "irons_spellbooks:ice_staff" }
-			description: [
-				"Apprentice Ars Spell Books, Gold/Diamond Spell Books, Ice Staff, Keeper Flamberge, Hexerei Brooms, and Reliquary Staves."
-			]
-			tasks: [
-				{
-					id: "389F59967159F55F"
-					type: "checkmark"
-					title: "Browse Tier 2 catalog"
-				}
-			]
-			rewards: []
-		}
-		{
 			id: "244904AA3F27062A"
 			title: "Ars Nouveau: Apprentice Spell Book"
 			subtitle: "Tier 2 · Tier 2 Glyphs Unlocked"
-			x: 0.0d
+			x: 1.6d
 			y: 4.8d
 			shape: "rsquare"
 			optional: true
@@ -323,27 +410,6 @@
 				{
 					id: "5DB0D351DD23D451"
 					item: { count: 1, id: "ars_nouveau:apprentice_spell_book" }
-					type: "item"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "0B881FD7A44B60C0"
-			title: "Ars Nouveau: Casting Wand"
-			subtitle: "Tier 2 · Quick-Cast Focus"
-			x: 1.6d
-			y: 4.8d
-			shape: "rsquare"
-			optional: true
-			icon: { id: "ars_nouveau:wand" }
-			description: [
-				"Pre-inscribed quick-cast wand with built-in Projectile + Accelerate."
-			]
-			tasks: [
-				{
-					id: "212E767E124A4717"
-					item: { count: 1, id: "ars_nouveau:wand" }
 					type: "item"
 				}
 			]
@@ -476,64 +542,42 @@
 			rewards: []
 		}
 		{
-			id: "151E08DEC834591F"
-			title: "Tier 3: Archmage, Spirit \\& Sanguine Magic"
-			subtitle: "Unlocked after Aether Sun Spirit · Nether \\& Spirit Arts"
-			x: -2.0d
-			y: 7.2d
-			shape: "diamond"
-			size: 1.45d
-			optional: true
-			icon: { id: "irons_spellbooks:pyrium_staff" }
-			description: [
-				"Archmage Spell Book, Netherite/Dragonskin Books, Pyrium Staff, Cataclysm Spellbooks Nether blades, Malum Spirit arms, and EvilCraft/Forbidden magic."
-			]
-			tasks: [
-				{
-					id: "E58CE0CF07806F23"
-					type: "checkmark"
-					title: "Browse Tier 3 catalog"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "648A99128F0AAC7E"
-			title: "Ars Nouveau: Archmage Spell Book"
-			subtitle: "Tier 3 · Tier 3 Apex Glyphs"
-			x: 0.0d
-			y: 7.2d
+			id: "9B60B532877F665C"
+			title: "Ars Elemental: Elemental Focuses"
+			subtitle: "Tier 2 · School Mastery Focuses"
+			x: 12.8d
+			y: 4.8d
 			shape: "rsquare"
 			optional: true
-			icon: { id: "ars_nouveau:archmage_spell_book" }
+			icon: { id: "ars_elemental:fire_focus" }
 			description: [
-				"Unlocks Tier 3 glyphs including Lightning, Hex, Orbit, Burst \\& Lingering."
+				"Fire, Water, Air, Earth \\& Necrotic Focuses — massively boost elemental Ars spells."
 			]
 			tasks: [
 				{
-					id: "659A69A0B7007E59"
-					item: { count: 1, id: "ars_nouveau:archmage_spell_book" }
+					id: "EFACAFA07832D913"
+					item: { count: 1, id: "ars_elemental:fire_focus" }
 					type: "item"
 				}
 			]
 			rewards: []
 		}
 		{
-			id: "2B7D23513DE5AF89"
-			title: "Iron's Spells: Netherite Spell Book"
-			subtitle: "Tier 3 · 12-Slot Grimoire"
-			x: 1.6d
+			id: "43A19765758FF6D2"
+			title: "Simply Swords: Magiblade"
+			subtitle: "Tier 3 · Arcane Relic Blade"
+			x: 0.0d
 			y: 7.2d
 			shape: "rsquare"
 			optional: true
-			icon: { id: "irons_spellbooks:netherite_spell_book" }
+			icon: { id: "simplyswords:magiblade" }
 			description: [
-				"Netherite, Blaze, Evoker \\& Dragonskin Spell Books with huge mana \\& CDR."
+				"Magiblade, Magiscythe \\& Magispear — Spellblade \\& Runic subclass."
 			]
 			tasks: [
 				{
-					id: "5F884C512FA1F078"
-					item: { count: 1, id: "irons_spellbooks:netherite_spell_book" }
+					id: "E556BDFA1864BC98"
+					item: { count: 1, id: "simplyswords:magiblade" }
 					type: "item"
 				}
 			]
@@ -543,7 +587,7 @@
 			id: "1497F48ED4CCF57E"
 			title: "Iron's Spells: Pyrium Staff"
 			subtitle: "Tier 3 · Pyromancy Focus"
-			x: 3.2d
+			x: 1.6d
 			y: 7.2d
 			shape: "rsquare"
 			optional: true
@@ -564,7 +608,7 @@
 			id: "B3485DC250EE0813"
 			title: "Iron's Spells: Spellbreaker \\& Hellrazor"
 			subtitle: "Tier 3 · Tier 3 Spellblades"
-			x: 4.8d
+			x: 3.2d
 			y: 7.2d
 			shape: "rsquare"
 			optional: true
@@ -585,7 +629,7 @@
 			id: "B38B0D18C9CEC0C7"
 			title: "Iron's Spells: Blood \\& Ender Scrolls"
 			subtitle: "Tier 3 · Summoning \\& Sanguine"
-			x: 6.4d
+			x: 4.8d
 			y: 7.2d
 			shape: "rsquare"
 			optional: true
@@ -606,7 +650,7 @@
 			id: "62B13135D6B0DB94"
 			title: "Cataclysm Spellbooks: Monstrous Flamberge"
 			subtitle: "Tier 3 · Boss-Forged Spellblades"
-			x: 8.0d
+			x: 6.4d
 			y: 7.2d
 			shape: "rsquare"
 			optional: true
@@ -627,7 +671,7 @@
 			id: "E71C2A32FC785301"
 			title: "Malum: Mnemonic Hex Staff \\& Tyrving"
 			subtitle: "Tier 3 · Spirit Magic \\& Spellblades"
-			x: 9.6d
+			x: 8.0d
 			y: 7.2d
 			shape: "rsquare"
 			optional: true
@@ -648,7 +692,7 @@
 			id: "565CDFA380411119"
 			title: "EvilCraft: Necromancer Staff"
 			subtitle: "Tier 3 · Sanguine Summon Staff"
-			x: 11.2d
+			x: 9.6d
 			y: 7.2d
 			shape: "rsquare"
 			optional: true
@@ -669,7 +713,7 @@
 			id: "8526EF986E9B1F99"
 			title: "Forbidden \\& Arcanus: Draco Arcanus Staff"
 			subtitle: "Tier 3 · Dragon-Forged Focus"
-			x: 12.8d
+			x: 11.2d
 			y: 7.2d
 			shape: "rsquare"
 			optional: true
@@ -690,7 +734,7 @@
 			id: "2D01E2B45DEDF223"
 			title: "Occultism: Spirit Binding Books"
 			subtitle: "Tier 3 · Djinni \\& Afrit Rituals"
-			x: 14.4d
+			x: 12.8d
 			y: 7.2d
 			shape: "rsquare"
 			optional: true
@@ -708,43 +752,105 @@
 			rewards: []
 		}
 		{
-			id: "5EE68CC806915D9B"
-			title: "Tier 4: Eldritch, Abyssal \\& Elemental Mastery"
-			subtitle: "Unlocked after Tier 3 Nether Lord + Branch Proof · Endgame Magic"
-			x: -2.0d
-			y: 9.6d
-			shape: "diamond"
-			size: 1.45d
+			id: "3231C4EFE51E6B75"
+			title: "Iron's Spells: Necronomicon \\& Eldritch"
+			subtitle: "Tier 3 · Mythic Spell Books"
+			x: 14.4d
+			y: 7.2d
+			shape: "rsquare"
 			optional: true
-			icon: { id: "cataclysm_spellbooks:abyss_spell_book" }
+			icon: { id: "irons_spellbooks:necronomicon_spell_book" }
 			description: [
-				"Ars Elemental Focuses, Eldritch Spellcraft, Blood Staff, Cataclysm Spellbooks Abyssal/Murasama arsenal, and Simply Swords Arcane Uniques."
+				"Necronomicon Spell Book \\& Legendary Spell Books for endgame spellcasters."
 			]
 			tasks: [
 				{
-					id: "9677989DF7FEF0F1"
-					type: "checkmark"
-					title: "Browse Tier 4 catalog"
+					id: "30D798D6A84C5135"
+					item: { count: 1, id: "irons_spellbooks:necronomicon_spell_book" }
+					type: "item"
 				}
 			]
 			rewards: []
 		}
 		{
-			id: "9B60B532877F665C"
-			title: "Ars Elemental: Elemental Focuses"
-			subtitle: "Tier 4 · School Mastery Focuses"
+			id: "5A8E5911EB891C01"
+			title: "Eternal Starlight: Rage of Stars"
+			subtitle: "Tier 3 · Starlight Spellblades"
+			x: 16.0d
+			y: 7.2d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "eternal_starlight:rage_of_stars" }
+			description: [
+				"Rage of Stars, Energy Sword \\& Starfire Sword — starlight-infused Spellblades."
+			]
+			tasks: [
+				{
+					id: "40CBAC1466549A72"
+					item: { count: 1, id: "eternal_starlight:rage_of_stars" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "3A18160ED2E7F7D9"
+			title: "Enigmatic Legacy+: Spellstone Sword"
+			subtitle: "Tier 3 · Curated Arcane Relic"
+			x: 17.6d
+			y: 7.2d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "enigmaticlegacyplus:spellstone_sword" }
+			description: [
+				"Spellstone Sword \\& Enigmatic Spellstones — high-synergy arcane relics."
+			]
+			tasks: [
+				{
+					id: "41F658DA0B0F4491"
+					item: { count: 1, id: "enigmaticlegacyplus:spellstone_sword" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "648A99128F0AAC7E"
+			title: "Ars Nouveau: Archmage Spell Book"
+			subtitle: "Tier 4 · Tier 3 Apex Glyphs"
 			x: 0.0d
 			y: 9.6d
 			shape: "rsquare"
 			optional: true
-			icon: { id: "ars_elemental:fire_focus" }
+			icon: { id: "ars_nouveau:archmage_spell_book" }
 			description: [
-				"Fire, Water, Air, Earth \\& Necrotic Focuses — massively boost elemental Ars spells."
+				"Unlocks Tier 3 glyphs including Lightning, Hex, Orbit, Burst \\& Lingering."
 			]
 			tasks: [
 				{
-					id: "EFACAFA07832D913"
-					item: { count: 1, id: "ars_elemental:fire_focus" }
+					id: "659A69A0B7007E59"
+					item: { count: 1, id: "ars_nouveau:archmage_spell_book" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "2B7D23513DE5AF89"
+			title: "Iron's Spells: Netherite Spell Book"
+			subtitle: "Tier 4 · 12-Slot Grimoire"
+			x: 1.6d
+			y: 9.6d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "irons_spellbooks:netherite_spell_book" }
+			description: [
+				"Netherite, Blaze, Evoker \\& Dragonskin Spell Books with huge mana \\& CDR."
+			]
+			tasks: [
+				{
+					id: "5F884C512FA1F078"
+					item: { count: 1, id: "irons_spellbooks:netherite_spell_book" }
 					type: "item"
 				}
 			]
@@ -754,7 +860,7 @@
 			id: "FC2209316136B672"
 			title: "Iron's Spells: Eldritch Manuscript"
 			subtitle: "Tier 4 · Forbidden Eldritch School"
-			x: 1.6d
+			x: 3.2d
 			y: 9.6d
 			shape: "rsquare"
 			optional: true
@@ -772,52 +878,10 @@
 			rewards: []
 		}
 		{
-			id: "B09DF7E5C449469D"
-			title: "Iron's Spells: Blood Staff \\& Artificer Cane"
-			subtitle: "Tier 4 · Endgame Caster Staves"
-			x: 3.2d
-			y: 9.6d
-			shape: "rsquare"
-			optional: true
-			icon: { id: "irons_spellbooks:blood_staff" }
-			description: [
-				"Blood Staff \\& Artificer Cane — peak Iron's Spells casting implements."
-			]
-			tasks: [
-				{
-					id: "ECCF4066F910EC13"
-					item: { count: 1, id: "irons_spellbooks:blood_staff" }
-					type: "item"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "3231C4EFE51E6B75"
-			title: "Iron's Spells: Necronomicon \\& Eldritch"
-			subtitle: "Tier 4 · Mythic Spell Books"
-			x: 4.8d
-			y: 9.6d
-			shape: "rsquare"
-			optional: true
-			icon: { id: "irons_spellbooks:necronomicon_spell_book" }
-			description: [
-				"Necronomicon Spell Book \\& Legendary Spell Books for endgame spellcasters."
-			]
-			tasks: [
-				{
-					id: "30D798D6A84C5135"
-					item: { count: 1, id: "irons_spellbooks:necronomicon_spell_book" }
-					type: "item"
-				}
-			]
-			rewards: []
-		}
-		{
 			id: "C60736CFD2BAA0F3"
 			title: "Cataclysm Spellbooks: Abyss Spell Book"
 			subtitle: "Tier 4 · Leviathan Grimoire"
-			x: 6.4d
+			x: 4.8d
 			y: 9.6d
 			shape: "rsquare"
 			optional: true
@@ -838,7 +902,7 @@
 			id: "B46C3CFB132D546B"
 			title: "Cataclysm Spellbooks: Spirit Sunderer \\& Spellstealer"
 			subtitle: "Tier 4 · Endgame Spellblades"
-			x: 8.0d
+			x: 6.4d
 			y: 9.6d
 			shape: "rsquare"
 			optional: true
@@ -859,7 +923,7 @@
 			id: "EA52B056988258E1"
 			title: "Simply Swords: Arcanethyst \\& Lichblade"
 			subtitle: "Tier 4 · Awakened Arcane Relics"
-			x: 9.6d
+			x: 8.0d
 			y: 9.6d
 			shape: "rsquare"
 			optional: true
@@ -872,70 +936,6 @@
 					id: "1154A09E6EFA83E1"
 					item: { count: 1, id: "simplyswords:awakened_lichblade" }
 					type: "item"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "5A8E5911EB891C01"
-			title: "Eternal Starlight: Rage of Stars"
-			subtitle: "Tier 4 · Starlight Spellblades"
-			x: 11.2d
-			y: 9.6d
-			shape: "rsquare"
-			optional: true
-			icon: { id: "eternal_starlight:rage_of_stars" }
-			description: [
-				"Rage of Stars, Energy Sword \\& Starfire Sword — starlight-infused Spellblades."
-			]
-			tasks: [
-				{
-					id: "40CBAC1466549A72"
-					item: { count: 1, id: "eternal_starlight:rage_of_stars" }
-					type: "item"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "3A18160ED2E7F7D9"
-			title: "Enigmatic Legacy+: Spellstone Sword"
-			subtitle: "Tier 4 · Curated Arcane Relic"
-			x: 12.8d
-			y: 9.6d
-			shape: "rsquare"
-			optional: true
-			icon: { id: "enigmaticlegacyplus:spellstone_sword" }
-			description: [
-				"Spellstone Sword \\& Enigmatic Spellstones — high-synergy arcane relics."
-			]
-			tasks: [
-				{
-					id: "41F658DA0B0F4491"
-					item: { count: 1, id: "enigmaticlegacyplus:spellstone_sword" }
-					type: "item"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "F22521CD612207BB"
-			title: "Tier 5: Magitech Archmage Convergence"
-			subtitle: "Unlocked after Tier 4 Gate · Hall of Fame Apex Magic"
-			x: -2.0d
-			y: 12.0d
-			shape: "diamond"
-			size: 1.45d
-			optional: true
-			icon: { id: "synota:convergence_catalyst" }
-			description: [
-				"Reach Level 50 Magic Mastery combining Ars Elemental, Eldritch Iron's Spells, Cataclysm Spellbooks, and Spellblade Overdrive."
-			]
-			tasks: [
-				{
-					id: "D37F603B381DBBDF"
-					type: "checkmark"
-					title: "Browse Tier 5 catalog"
 				}
 			]
 			rewards: []

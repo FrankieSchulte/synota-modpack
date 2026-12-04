@@ -11,7 +11,7 @@
 var T3_STAGE = global.synota.SYNOTA_STAGES.TEAM_TIERS.T3
 var T3_DESC = 'Tier 3: Scorched Depths (Defeat the Aether Sun Spirit)'
 
-// 1. SEALED ETERNAL STARLIGHT DIMENSION GATE
+// 1. SEALED ETERNAL STARLIGHT & COMPACT MACHINES DIMENSION GATES
 global.synota.synotaSafe('synota/dim_eternal_starlight', function () {
   AStages.addRestrictionForDimension('synota/dim_eternal_starlight', T3_STAGE, 'eternal_starlight:starlight')
     .enterMessage(function () {
@@ -19,8 +19,16 @@ global.synota.synotaSafe('synota/dim_eternal_starlight', function () {
     })
 })
 
+global.synota.synotaSafe('synota/dim_compact_machines', function () {
+  AStages.addRestrictionForDimension('synota/dim_compact_machines', T3_STAGE, 'compactmachines:compact_world')
+    .enterMessage(function () {
+      return Text.red('✖ Compact Machine pocket dimensions require Tier 3: Scorched Depths!')
+    })
+})
+
 // 2. TIER 3 DISGUISED ORES (Overworld anti-skip + Nether defense-in-depth)
 global.synota.synotaRestrictOre('synota/ore_iesnium', T3_STAGE, 'occultism:iesnium_ore', 'minecraft:netherrack')
+global.synota.synotaRestrictOre('synota/ore_irons_arcane_debris', T3_STAGE, 'irons_spellbooks:arcane_debris', 'minecraft:cobbled_deepslate')
 
 global.synota.synotaRestrictOre('synota/ore_malum_soulstone', T3_STAGE, 'malum:soulstone_ore', 'minecraft:stone')
 global.synota.synotaRestrictOre('synota/ore_malum_deepslate_soulstone', T3_STAGE, 'malum:deepslate_soulstone_ore', 'minecraft:cobbled_deepslate')
@@ -48,38 +56,66 @@ global.synota.synotaRestrictOre('synota/ore_irons_deepslate_mithril', T3_STAGE, 
 global.synota.synotaRestrictOre('synota/ore_scguns_nether_sulfur', T3_STAGE, 'scguns:nether_sulfur_ore', 'minecraft:netherrack')
 global.synota.synotaRestrictOre('synota/ore_scguns_vehement_coal', T3_STAGE, 'scguns:vehement_coal_ore', 'minecraft:netherrack')
 
-// 3. REFINED STORAGE 2 (+ QUARTZ ARSENAL & RSINFINITYBOOSTER)
-// Note: Autocrafting (autocrafter, autocrafter_manager, extrastorage crafters, cabletiers autocrafters) is Tier 4.
-global.synota.synotaRestrictItemsSoftLoot('synota/t3_refined_storage', T3_STAGE, T3_DESC, [
-  'refinedstorage:machine_casing',
-  'refinedstorage:controller',
-  'refinedstorage:disk_drive',
-  'refinedstorage:grid',
-  'refinedstorage:crafting_grid',
-  'refinedstorage:pattern_grid',
-  'refinedstorage:importer',
-  'refinedstorage:exporter',
-  'refinedstorage:external_storage',
-  'refinedstorage:disk_interface',
-  'refinedstorage:wireless_transmitter',
-  'refinedstorage:wireless_grid',
-  'refinedstorage:network_transmitter',
-  'refinedstorage:network_receiver',
-  'refinedstorage_quartz_arsenal:wireless_crafting_grid',
-  'rsinfinitybooster:infinity_card',
-])
+// 3. REFINED STORAGE 2 (+ ALL 15 COLORED BLOCK VARIANTS, QUARTZ ARSENAL & RSINFINITYBOOSTER)
+// Note: Autocrafting (all colors of autocrafter, autocrafter_manager, autocrafting_monitor, extrastorage crafters, cabletiers autocrafters) is Tier 4.
+var t3RefinedStorageColored = global.synota.synotaCollectModItemIds('refinedstorage', function (path) {
+  if (path.indexOf('autocraft') !== -1) return false
+  return (
+    path == 'machine_casing' ||
+    path == 'disk_drive' ||
+    path == 'importer' ||
+    path == 'exporter' ||
+    path == 'external_storage' ||
+    path == 'disk_interface' ||
+    path == 'wireless_grid' ||
+    path == 'portable_grid' ||
+    path == 'constructor' ||
+    path == 'destructor' ||
+    path.endsWith('controller') ||
+    path.endsWith('grid') ||
+    path.endsWith('wireless_transmitter') ||
+    path.endsWith('network_transmitter') ||
+    path.endsWith('network_receiver') ||
+    path.endsWith('security_manager') ||
+    path.endsWith('detector') ||
+    path.endsWith('relay')
+  )
+})
+t3RefinedStorageColored.push('refinedstorage_quartz_arsenal:wireless_crafting_grid')
+t3RefinedStorageColored.push('rsinfinitybooster:infinity_card')
+global.synota.synotaRestrictItemsSoftLoot('synota/t3_refined_storage', T3_STAGE, T3_DESC, t3RefinedStorageColored)
 
-// 4. ENDER IO 8 MACHINES & UNIFIED CONDUITS
+// 4. ENDER IO 8 MACHINES & UNIFIED CONDUITS (closed all craft-through machine holes)
 global.synota.synotaRestrictItemsSoftLoot('synota/t3_enderio', T3_STAGE, T3_DESC, [
+  'enderio:void_chassis',
   'enderio:alloy_smelter',
   'enderio:sag_mill',
   'enderio:slice_and_splice',
   'enderio:soul_binder',
   'enderio:powered_spawner',
   'enderio:stirling_generator',
+  'enderio:crafter',
+  'enderio:enchanter',
+  'enderio:xp_obelisk',
+  'enderio:aversion_obelisk',
+  'enderio:attractor_obelisk',
+  'enderio:inhibitor_obelisk',
+  'enderio:relocator_obelisk',
+  'enderio:weather_obelisk',
   'enderio:vacuum_chest',
   'enderio:xp_vacuum',
   'enderio:travel_anchor',
+  'enderio:painted_travel_anchor',
+  'enderio:wired_charger',
+  'enderio:wireless_charger',
+  'enderio:electromagnet',
+  'enderio:glider',
+  'enderio:soul_vial',
+  'enderio:impulse_hopper',
+  'enderio:fluid_tank',
+  'enderio:pressurized_fluid_tank',
+  'enderio:vat',
+  'enderio:painting_machine',
   'enderio:basic_capacitor_bank',
   'enderio:advanced_capacitor_bank',
   'enderio:vibrant_capacitor_bank',
@@ -88,7 +124,7 @@ global.synota.synotaRestrictItemsSoftLoot('synota/t3_enderio', T3_STAGE, T3_DESC
   'enderio:staff_of_levity',
 ])
 
-// 5. INDUSTRIAL FOREGOING (T3 Tier)
+// 5. INDUSTRIAL FOREGOING (T3 Tier — closed all craft-through machines)
 global.synota.synotaRestrictItemsSoftLoot('synota/t3_industrial_foregoing', T3_STAGE, T3_DESC, [
   'industrialforegoing:machine_frame_pity',
   'industrialforegoing:machine_frame_simple',
@@ -105,18 +141,60 @@ global.synota.synotaRestrictItemsSoftLoot('synota/t3_industrial_foregoing', T3_S
   'industrialforegoing:stasis_chamber',
   'industrialforegoing:enchantment_extractor',
   'industrialforegoing:enchantment_applicator',
+  'industrialforegoing:enchantment_factory',
+  'industrialforegoing:enchantment_sorter',
   'industrialforegoing:mob_imprisonment_tool',
+  'industrialforegoing:block_breaker',
+  'industrialforegoing:block_placer',
+  'industrialforegoing:biofuel_generator',
+  'industrialforegoing:bioreactor',
+  'industrialforegoing:hydroponic_bed',
+  'industrialforegoing:mechanical_dirt',
+  'industrialforegoing:material_stonework_factory',
+  'industrialforegoing:lava_fabricator',
+  'industrialforegoing:plant_gatherer',
+  'industrialforegoing:plant_sower',
+  'industrialforegoing:plant_fertilizer',
+  'industrialforegoing:animal_rancher',
+  'industrialforegoing:animal_feeder',
+  'industrialforegoing:common_black_hole_unit',
+  'industrialforegoing:advanced_black_hole_unit',
+  'industrialforegoing:supreme_black_hole_unit',
+  'industrialforegoing:black_hole_controller',
+  'industrialforegoing:wither_builder',
+  'industrialforegoing:meat_feeder',
 ])
 
-// 6. ORITECH T3, JUST DIRE THINGS T3 & MODERN INDUSTRIALIZATION LV/MV
+// 6. ORITECH T3, JUST DIRE THINGS T3, SILENT GEAR T3 & MODERN INDUSTRIALIZATION LV/MV
 global.synota.synotaRestrictItemsSoftLoot('synota/t3_oritech_jdt_mi', T3_STAGE, T3_DESC, [
   'oritech:atomic_forge_block',
   'oritech:laser_arm_block',
   'oritech:advanced_battery',
+  'oritech:destroyer_block',
+  'oritech:deep_drill_block',
+  'oritech:fragment_forge_block',
+  'oritech:drone_port_block',
+  'oritech:placer_block',
+  'oritech:enchanter_block',
+  'oritech:spawner_controller_block',
+  'silentgear:metal_alloyer',
+  'silentgear:recrystallizer',
+  'silentgear:refabricator',
+  'silentgear:crimson_steel_ingot',
   'justdirethings:gooblock_tier3',
+  'justdirethings:goosoil_tier3',
   'justdirethings:blockbreakert2',
   'justdirethings:blockplacert2',
+  'justdirethings:blockswappert2',
   'justdirethings:clickert2',
+  'justdirethings:droppert2',
+  'justdirethings:sensort2',
+  'justdirethings:fluidcollectort2',
+  'justdirethings:fluidplacert2',
+  'justdirethings:creaturecatcher',
+  'justdirethings:energytransmitter',
+  'justdirethings:playeraccessor',
+  'justdirethings:polymorphic_wand_v2',
   'justdirethings:celestigem_sword',
   'justdirethings:celestigem_pickaxe',
   'justdirethings:celestigem_axe',
@@ -132,10 +210,31 @@ global.synota.synotaRestrictItemsSoftLoot('synota/t3_oritech_jdt_mi', T3_STAGE, 
   'modern_industrialization:electric_compressor',
   'modern_industrialization:electric_macerator',
   'modern_industrialization:electric_mixer',
+  'modern_industrialization:assembler',
+  'modern_industrialization:centrifuge',
+  'modern_industrialization:chemical_reactor',
+  'modern_industrialization:electrolyzer',
+  'modern_industrialization:electric_furnace',
+  'modern_industrialization:electric_cutting_machine',
+  'modern_industrialization:electric_wiremill',
+  'modern_industrialization:electric_packer',
+  'modern_industrialization:distillation_tower',
+  'modern_industrialization:oil_drilling_rig',
+  'modern_industrialization:lv_steam_turbine',
+  'modern_industrialization:mv_steam_turbine',
   'modern_industrialization:lv_diesel_generator',
   'modern_industrialization:mv_diesel_generator',
+  'modern_industrialization:aluminum_drill',
   'modern_industrialization:diesel_mining_drill',
   'modern_industrialization:diesel_chainsaw',
+  'aether:netherite_gloves',
+  'caverns_and_chasms:necromium_pickaxe',
+  'sophisticatedbackpacks:netherite_backpack',
+  'sophisticatedbackpacks:advanced_magnet_upgrade',
+  'sophisticatedbackpacks:battery_upgrade',
+  'sophisticatedbackpacks:everlasting_upgrade',
+  'sophisticatedbackpacks:stack_upgrade_tier_3',
+  'sophisticatedbackpacks:stack_upgrade_tier_4',
 ])
 
 global.synota.synotaRestrictArmorSoftLoot('synota/t3_jdt_mi_armor', T3_STAGE, T3_DESC, [
@@ -146,7 +245,24 @@ global.synota.synotaRestrictArmorSoftLoot('synota/t3_jdt_mi_armor', T3_STAGE, T3
   'modern_industrialization:diesel_jetpack',
 ])
 
-// 7. LASERIO, HOSTILE NEURAL NETWORKS, PRODUCTIVE BEES & PIPEZ T3
+// 7. LASERIO, HOSTILE NEURAL NETWORKS, PRODUCTIVE BEES (ALL 180+ HIVES) & PIPEZ T3
+var t3ProductiveBees = global.synota.synotaCollectModItemIds('productivebees', function (path) {
+  return (
+    path.indexOf('advanced_') === 0 ||
+    path.indexOf('expansion_box_') === 0 ||
+    path.indexOf('upgrade_') === 0 ||
+    path.indexOf('centrifuge') !== -1 ||
+    path == 'incubator' ||
+    path == 'breeding_chamber' ||
+    path == 'catcher' ||
+    path == 'feeder' ||
+    path == 'bottler' ||
+    path == 'gene_indexer' ||
+    path == 'honey_generator'
+  )
+})
+global.synota.synotaRestrictItemsSoftLoot('synota/t3_productivebees_all', T3_STAGE, T3_DESC, t3ProductiveBees)
+
 global.synota.synotaRestrictItemsSoftLoot('synota/t3_logistics_and_resources', T3_STAGE, T3_DESC, [
   'laserio:laser_node',
   'laserio:laser_connector',
@@ -154,18 +270,33 @@ global.synota.synotaRestrictItemsSoftLoot('synota/t3_logistics_and_resources', T
   'hostilenetworks:sim_chamber',
   'hostilenetworks:loot_fabricator',
   'hostilenetworks:deep_learner',
-  'productivebees:advanced_oak_beehive',
-  'productivebees:centrifuge',
-  'productivebees:powered_centrifuge',
-  'productivebees:heated_centrifuge',
-  'productivebees:incubator',
-  'productivebees:breeding_chamber',
   'pipez:advanced_upgrade',
   'pipez:ultimate_upgrade',
   'mynethersdelight:nether_bricks_stove',
 ])
 
-// 8. TIER 3 MAGIC STATIONS & GEAR (EvilCraft, Occultism, Malum, Forbidden & Arcanus)
+// 8. TIER 3 MAGIC STATIONS & GEAR (EvilCraft, Occultism ALL Chalks/Miners, Malum, F&A, Nature's Aura T3)
+var t3OccultismAll = global.synota.synotaCollectModItemIds('occultism', function (path) {
+  if (path == 'miner_marid_master') return false // Tier 4
+  return (
+    path.indexOf('chalk_') === 0 ||
+    path.indexOf('sacrificial_bowl') !== -1 ||
+    path.indexOf('storage_stabilizer') === 0 ||
+    path.indexOf('ritual_satchel') === 0 ||
+    path.indexOf('miner_') === 0 ||
+    path == 'satchel' ||
+    path == 'eldritch_chalice' ||
+    path == 'stable_wormhole' ||
+    path == 'storage_controller' ||
+    path == 'storage_remote' ||
+    path == 'dimensional_mineshaft' ||
+    path == 'iesnium_pickaxe' ||
+    path == 'otherworld_goggles' ||
+    path == 'soul_gem'
+  )
+})
+global.synota.synotaRestrictItemsSoftLoot('synota/t3_occultism_all', T3_STAGE, T3_DESC, t3OccultismAll)
+
 global.synota.synotaRestrictItemsSoftLoot('synota/t3_magic_stations', T3_STAGE, T3_DESC, [
   'evilcraft:blood_extractor',
   'evilcraft:blood_infuser',
@@ -179,18 +310,22 @@ global.synota.synotaRestrictItemsSoftLoot('synota/t3_magic_stations', T3_STAGE, 
   'evilcraft:mace_of_distortion',
   'evilcraft:necromancer_staff',
   'evilcraft:vengeance_pickaxe',
-  'occultism:storage_controller',
-  'occultism:storage_remote',
-  'occultism:dimensional_mineshaft',
-  'occultism:iesnium_pickaxe',
-  'occultism:otherworld_goggles',
-  'occultism:sacrificial_bowl',
-  'occultism:golden_sacrificial_bowl',
-  'occultism:chalk_white',
-  'occultism:chalk_gold',
-  'occultism:chalk_purple',
-  'occultism:chalk_red',
-  'occultism:soul_gem',
+  'evilcraft:blood_pearl_of_teleportation',
+  'evilcraft:effortless_ring',
+  'evilcraft:exalted_crafter',
+  'evilcraft:exalted_crafter_empowered',
+  'evilcraft:entangled_chalice',
+  'evilcraft:eternal_water',
+  'evilcraft:invigorating_pendant',
+  'evilcraft:primed_pendant',
+  'evilcraft:vengeance_ring',
+  'evilcraft:dark_tank',
+  'naturesaura:death_ring',
+  'naturesaura:chunk_loader',
+  'naturesaura:time_changer',
+  'naturesaura:weather_changer',
+  'naturesaura:animal_spawner',
+  'ars_nouveau:ritual_burrowing',
   'malum:spirit_altar',
   'malum:spirit_crucible',
   'malum:runic_workbench',
@@ -198,6 +333,8 @@ global.synota.synotaRestrictItemsSoftLoot('synota/t3_magic_stations', T3_STAGE, 
   'malum:soul_stained_steel_scythe',
   'forbidden_arcanus:darkstone_pedestal',
   'forbidden_arcanus:clibano_core',
+  'forbidden_arcanus:boss_catcher',
+  'forbidden_arcanus:quantum_catcher',
   'forbidden_arcanus:draco_arcanus_sword',
   'forbidden_arcanus:draco_arcanus_pickaxe',
   'forbidden_arcanus:draco_arcanus_axe',
@@ -205,6 +342,11 @@ global.synota.synotaRestrictItemsSoftLoot('synota/t3_magic_stations', T3_STAGE, 
   'forbidden_arcanus:draco_arcanus_hoe',
   'forbidden_arcanus:draco_arcanus_staff',
   'forbidden_arcanus:draco_arcanus_scepter',
+  'born_in_chaos_v1:all_charm',
+  'born_in_chaos_v1:death_totem',
+  'born_in_chaos_v1:charmof_fury',
+  'born_in_chaos_v1:charmof_power',
+  'born_in_chaos_v1:charmof_resistance',
 ])
 
 global.synota.synotaRestrictArmorSoftLoot('synota/t3_magic_armor', T3_STAGE, T3_DESC, [
@@ -298,7 +440,6 @@ global.synota.synotaRestrictItemsSoftLoot('synota/t3_simplyswords_uniques', T3_S
   'simplyswords:chompolotl',
   'simplyswords:decaying_relic',
   'simplyswords:dormant_relic',
-  'simplyswords:dreadtide',
   'simplyswords:dreadwhisper',
   'simplyswords:emberblade',
   'simplyswords:emberlash',
@@ -407,16 +548,13 @@ global.synota.synotaRestrictItemsSoftLoot('synota/t3_cataclysm_spellbooks_gear',
   'cataclysm_spellbooks:ignis_spell_book',
   'cataclysm_spellbooks:desert_spell_book',
   'cataclysm_spellbooks:monstrous_flamberge',
-  'cataclysm_spellbooks:the_combuster',
   'cataclysm_spellbooks:bloom_stone_staff',
   'cataclysm_spellbooks:coral_staff',
   'cataclysm_spellbooks:amber_staff',
   'cataclysm_spellbooks:hellfire_forge',
   'cataclysm_spellbooks:soul_brazier',
-  'cataclysm_spellbooks:engineers_power_glove',
   'cataclysm_spellbooks:necklace_of_the_past',
   'cataclysm_spellbooks:necklace_of_thoth',
-  'cataclysm_spellbooks:mechanical_brace',
 ])
 
 global.synota.synotaRestrictArmorSoftLoot('synota/t3_cataclysm_spellbooks_armor', T3_STAGE, T3_DESC, [
@@ -513,6 +651,7 @@ global.synota.synotaRestrictItemsSoftLoot('synota/t3_wave4_tech_magic_charms', T
   'reliquary:ender_staff',
   'reliquary:witherless_rose',
   'reliquary:infernal_chalice',
+  'reliquary:infernal_claw',
   'reliquary:infernal_claws',
   'reliquary:infernal_tear',
   'reliquary:void_tear',

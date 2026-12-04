@@ -1,7 +1,7 @@
 {
   "explore_origin": {
     "title": "Frontier Scout",
-    "description": "+4% Sprinting Speed and +2 Max Health.",
+    "description": "+4% Sprinting Speed and +1 Max Health.",
     "icon": {
       "type": "item",
       "data": {
@@ -29,7 +29,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": 2.0,
+          "value": 1.0,
           "operation": "addition"
         }
       }
@@ -393,7 +393,7 @@
   },
   "explore_seasoned": {
     "title": "Seasoned Explorer",
-    "description": "+2 Max Health and +0.75 Loot Luck.",
+    "description": "+1 Max Health and +0.75 Loot Luck.",
     "icon": {
       "type": "item",
       "data": {
@@ -413,7 +413,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": 2.0,
+          "value": 1.0,
           "operation": "addition"
         }
       },
@@ -465,7 +465,7 @@
   },
   "explore_campfire": {
     "title": "Campfire Recovery",
-    "description": "+8% Natural Regeneration and +2 Max Health.",
+    "description": "+8% Natural Regeneration and +1 Max Health.",
     "icon": {
       "type": "item",
       "data": {
@@ -493,7 +493,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": 2.0,
+          "value": 1.0,
           "operation": "addition"
         }
       }
@@ -537,7 +537,7 @@
   },
   "explore_hazard": {
     "title": "Hazard Ward",
-    "description": "+8% Ranged Resistance, +8% Magic Resistance & +2 Max Health.",
+    "description": "+4% Ranged Resistance, +4% Magic Resistance & +1 Max Health.",
     "icon": {
       "type": "item",
       "data": {
@@ -557,7 +557,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:ranged_resistance",
-          "value": 0.08,
+          "value": 0.04,
           "operation": "multiply_base"
         }
       },
@@ -565,7 +565,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:magic_resistance",
-          "value": 0.08,
+          "value": 0.04,
           "operation": "multiply_base"
         }
       },
@@ -573,7 +573,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": 2.0,
+          "value": 1.0,
           "operation": "addition"
         }
       }
@@ -581,7 +581,7 @@
   },
   "explore_relic_hunter": {
     "title": "Relic Hunter",
-    "description": "+1.25 Loot Luck and +6% Magic Resistance.",
+    "description": "+1.25 Loot Luck and +3% Magic Resistance.",
     "icon": {
       "type": "item",
       "data": {
@@ -609,7 +609,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:magic_resistance",
-          "value": 0.06,
+          "value": 0.03,
           "operation": "multiply_base"
         }
       }
@@ -617,7 +617,7 @@
   },
   "explore_veteran": {
     "title": "Dungeon Veteran",
-    "description": "+1.5 Loot Luck, +3 Max Health & +10% Natural Regeneration.",
+    "description": "+1.5 Loot Luck, +1.5 Max Health & +10% Natural Regeneration.",
     "icon": {
       "type": "item",
       "data": {
@@ -645,7 +645,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": 3.0,
+          "value": 1.5,
           "operation": "addition"
         }
       },
@@ -661,7 +661,7 @@
   },
   "explore_apex_wayfarer": {
     "title": "Apex: Mythic Wayfarer",
-    "description": "Mutually exclusive with Gale Trailblazer. +2.5 Loot Luck, +5 Max Health, +7% All Damage Resistance, +8% Magic Resistance & +14% Experience Gain.",
+    "description": "Mutually exclusive with Gale Trailblazer. +2.5 Loot Luck, +2.5 Max Health, +3% All Damage Resistance, +4% Magic Resistance & +14% Experience Gain.",
     "icon": {
       "type": "item",
       "data": {
@@ -689,7 +689,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": 5.0,
+          "value": 2.5,
           "operation": "addition"
         }
       },
@@ -697,7 +697,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:resistance",
-          "value": 0.07,
+          "value": 0.03,
           "operation": "multiply_base"
         }
       },
@@ -705,7 +705,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:magic_resistance",
-          "value": 0.08,
+          "value": 0.04,
           "operation": "multiply_base"
         }
       },
@@ -721,7 +721,7 @@
   },
   "explore_keystone": {
     "title": "Keystone: Frontier Trailblazer",
-    "description": "Dead-end reward unlocked deep down either Exploration path. +6% Sprinting Speed, +2 Max Health, +12% Fall Reduction & +1.25 Loot Luck.",
+    "description": "Dead-end reward unlocked deep down either Exploration path. +6% Sprinting Speed, +1 Max Health, +12% Fall Reduction & +1.25 Loot Luck.",
     "icon": {
       "type": "item",
       "data": {
@@ -749,7 +749,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": 2.0,
+          "value": 1.0,
           "operation": "addition"
         }
       },

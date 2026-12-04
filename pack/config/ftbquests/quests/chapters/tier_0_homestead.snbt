@@ -179,6 +179,7 @@
 			subtitle: "Sell meals, goods, and trophies overnight for coins"
 			x: 4.4d
 			y: 1.6d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "shippingbin:shipping_bin" }
 			dependencies: ["7CD1AEA8BEA44142"]
@@ -218,6 +219,7 @@
 			subtitle: "Set up a Bounty Board and equip your Leather Wallet"
 			x: 6.6d
 			y: 1.6d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "bountiful:bountyboard" }
 			dependencies: ["7251E179077BC8D1"]
@@ -252,7 +254,7 @@
 				{
 					id: "274A27693B07DE08"
 					type: "item"
-					item: "bountiful:decree"
+					item: { id: "bountiful:decree", count: 1, components: { "bountiful:decree_data": { ids: ["frontier_guild"], rank: 0 } } }
 				}
 			]
 		}
@@ -265,7 +267,7 @@
 			shape: "octagon"
 			size: 1.50d
 			icon: { id: "synota:guild_initiation_seal" }
-			dependencies: ["5FE99C78AF6E1C9A", "14E4CABBC94ED361"]
+			dependencies: ["5FE99C78AF6E1C9A"]
 			description: [
 				"Combine Copper, Flint, Paper, Leather, and a Hearty Meal to craft the Guild Initiation Seal.",
 				"",
@@ -385,12 +387,6 @@
 			]
 			rewards: [
 				{
-					id: "178FD629DD1D5872"
-					type: "item"
-					item: "lightmanscurrency:coin_copper"
-					count: 20
-				}
-				{
 					id: "36CBF709C18C2B1C"
 					type: "xp"
 					xp: 25
@@ -496,12 +492,6 @@
 				}
 			]
 			rewards: [
-				{
-					id: "10DD9ABBE2309C87"
-					type: "item"
-					item: "lightmanscurrency:coin_copper"
-					count: 20
-				}
 				{
 					id: "553150DCED5FA3F9"
 					type: "xp"

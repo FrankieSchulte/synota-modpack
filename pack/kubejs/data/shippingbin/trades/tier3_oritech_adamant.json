@@ -1,13 +1,13 @@
 {
   "attribute": "shippingbin:gem_sell_multiplier",
   "input": {
-    "count": 4,
+    "count": 8,
     "ingredient": {
       "item": "oritech:adamant_ingot"
     }
   },
   "output": {
     "id": "lightmanscurrency:coin_iron",
-    "count": 32
+    "count": 20
   }
 }

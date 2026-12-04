@@ -10,6 +10,11 @@ LootJS.modifiers(function (event) {
   event
     .addTableModifier(LootType.CHEST)
     .removeLoot('epicfight:skillbook')
+
+  // Also strip Epic Fight skillbooks from modded container loot tables that omit type="minecraft:chest"
+  event
+    .addTableModifier(/^(artifacts:chests\/campsite_(chest|barrel)$|bosses_of_mass_destruction:chests\/(gauntlet|obsidilith)$|ctov:chests\/village\/village_(bakery|forager|library|smith)$|dungeons_arise:chests\/(bathhouse\/bathhouse_(barrels|normal)|greenwood_pub\/greenwood_pub_(barrels_hallways|barrels_normal|normal)|mechanical_nest\/mechanical_nest_supply|mining_complex\/mining_complex_(barrel|dripstone_normal|lush_normal))$|irons_spellbooks:chests\/.*|minecraft:chests\/trial_chambers\/end_chest$|mynethersdelight:chests\/mnd_bastion_.*|nova_structures:chests\/(lone_citadel\/c_supply|toxic_lair\/toxic_(boss_|ominous_)?vault)$|scguns:chests\/scguns_.*|structory:(harvest\/old_manor\/(common|treasure)|ruin\/(swamp\/loot|taiga\/(illager_high|illager_low|illager_treasure|loot)))$|supplementaries:loot\/galleon\/.*|terralith:(igloo|witch_hut|mage\/(barracks|extras|treasure)|underground\/giant_bee_hive|village\/(desert|fortified)\/.*)$|incendium:(pipeline\/(common|uncommon|rare|treasure|junk)|lab\/(piglin_loot|rare|treasure|junk)|reactor\/(office|office_treasure|treasure)|sanctum\/(coffin|common_loot|lower_loot|tax_collector)|cvill\/(blacksmith|butcher|farmer|low|lumberjack|medium))$|forbidden_arcanus:chests\/additions\/.*)/)
+    .removeLoot('epicfight:skillbook')
 })
 
 function synotaAddBossDropPools(event, entityId, stacks) {

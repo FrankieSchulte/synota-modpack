@@ -14,6 +14,7 @@
 			subtitle: "Craft a wearable backpack for mining and dungeon runs"
 			x: 0.0d
 			y: 0.0d
+			optional: true
 			shape: "hexagon"
 			size: 1.20d
 			icon: { id: "sophisticatedbackpacks:backpack" }
@@ -51,6 +52,7 @@
 			subtitle: "Add Pickup, Magnet, Feeding, and Stack Upgrades"
 			x: 2.2d
 			y: 0.0d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "sophisticatedbackpacks:pickup_upgrade" }
 			dependencies: ["53C2C99DB1961D5F"]
@@ -88,6 +90,7 @@
 			subtitle: "Upgrade chests in place and link them with a Controller"
 			x: 4.4d
 			y: 0.0d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "sophisticatedstorage:controller" }
 			dependencies: ["3E72D8C887A40FFC"]
@@ -130,9 +133,9 @@
 			subtitle: "Magical searchable storage powered by Bookwyrms"
 			x: 6.6d
 			y: 0.0d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "ars_nouveau:storage_lectern" }
-			dependencies: ["1D782A1DF4F81CC2"]
 			description: [
 				"Magic specialists can build a searchable crafting-storage network as early as Tier 2.",
 				"",
@@ -174,9 +177,9 @@
 			subtitle: "Link bases, villages, and dimensional outposts"
 			x: 8.8d
 			y: 0.0d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "waystones:waystone" }
-			dependencies: ["53C2C99DB1961D5F"]
 			description: [
 				"Connect your team's homestead, Aether portal, and distant continental boss camps across wide Tectonic landscapes.",
 				"",
@@ -223,9 +226,9 @@
 			subtitle: "Route items, fluids, and RF with upgradable pipes"
 			x: 0.0d
 			y: 2.4d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "pipez:item_pipe" }
-			dependencies: ["1D782A1DF4F81CC2"]
 			description: [
 				"Pipez offers simple, high-speed item, fluid, and energy routing between machines and chests.",
 				"",
@@ -286,9 +289,9 @@
 			subtitle: "Route items, fluids, energy, and redstone over laser nodes"
 			x: 2.2d
 			y: 2.4d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "laserio:laser_node" }
-			dependencies: ["42AA98BE9597FAF6"]
 			description: [
 				"LaserIO excels at compact, multi-channel automation without spaghetti piping.",
 				"",
@@ -347,9 +350,9 @@
 			subtitle: "Automate mob drops and XP with Dreadful Dirt and Mashers"
 			x: 4.4d
 			y: 2.4d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "mob_grinding_utils:saw" }
-			dependencies: ["42AA98BE9597FAF6"]
 			description: [
 				"Build a compact, controllable mob farm for drops and XP.",
 				"",
@@ -409,9 +412,9 @@
 			subtitle: "Capture a mob soul and spin up an RF spawner"
 			x: 6.6d
 			y: 2.4d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "enderio:powered_spawner" }
-			dependencies: ["7268CEC21B281C9A"]
 			description: [
 				"Create targeted RF-powered spawners for specific non-boss mobs.",
 				"",
@@ -465,9 +468,9 @@
 			subtitle: "Simulate mob loot cleanly with zero live entities"
 			x: 8.8d
 			y: 2.4d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "hostilenetworks:sim_chamber" }
-			dependencies: ["1CF8534B36E62B9B"]
 			description: [
 				"Hostile Neural Networks turns RF and Prediction Matrices into Blaze Rods, Ender Pearls, Ghast Tears, and Wither Skulls with zero lag.",
 				"",
@@ -521,9 +524,9 @@
 			subtitle: "Harvest Essence and mine renewable ores from bedrock"
 			x: 11.0d
 			y: 2.4d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "industrialforegoing:ore_laser_base" }
-			dependencies: ["66B903AF703CDE36"]
 			description: [
 				"Pair Industrial Foregoing's Mob Crusher with an automated Ore Laser array.",
 				"",
@@ -576,9 +579,9 @@
 			subtitle: "Deposit savings in an ATM and open a Vending Machine"
 			x: 0.0d
 			y: 4.8d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "lightmanscurrency:vending_machine" }
-			dependencies: ["53C2C99DB1961D5F"]
 			description: [
 				"Keep your coins safe from Death Stakes and trade crafted goods with friends.",
 				"",
@@ -620,9 +623,9 @@
 			subtitle: "Browse 487 rustic props, shelves, baskets, and lanterns"
 			x: 2.2d
 			y: 4.8d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "minecraft:lantern" }
-			dependencies: ["71CA030F323F1544"]
 			description: [
 				"Dusty Decorations adds 487 rustic building blocks and cozy props for taverns, workshops, and cottages.",
 				"",
@@ -638,12 +641,6 @@
 				}
 			]
 			rewards: [
-				{
-					id: "382B6DF4069BEC36"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 2
-				}
 				{
 					id: "10C660D2E26687BA"
 					type: "xp"

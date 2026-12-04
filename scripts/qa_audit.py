@@ -386,6 +386,37 @@ def scan_zip_recursive(zf: zipfile.ZipFile, source_name: str, idx: JarIndex, is_
             continue
 
         # Assets: item models, blockstates, en_us lang
+        _phantom_asset_items = {
+            "simplyswords:magic_estoc",
+            "simplyswords:twilight",
+            "simplyswords:dreadtide",
+            "irons_spellbooks:wizard_helmet_hat",
+            "irons_spellbooks:fiery_dagger",
+            "irons_spellbooks:illusioner_spell_book",
+            "irons_spellbooks:improved_blood_staff",
+            "irons_spellbooks:obsidian_katana",
+            "irons_spellbooks:spell_book",
+            "irons_spellbooks:stone_scythe",
+            "irons_spellbooks:tarnished_crown",
+            "deep_aether:magnetic_staff",
+            "mowziesmobs:umvuthana_mask",
+            "cataclysm_spellbooks:nameless_sorcerer_helmet",
+            "cataclysm_spellbooks:nameless_sorcerer_chestplate",
+            "cataclysm_spellbooks:nameless_sorcerer_leggings",
+            "cataclysm_spellbooks:nameless_sorcerer_boots",
+            "hexerei:druid_helmet",
+            "hexerei:druid_chestplate",
+            "hexerei:druid_leggings",
+            "hexerei:druid_boots",
+            "hexerei:orc_helmet",
+            "hexerei:orc_chestplate",
+            "hexerei:orc_leggings",
+            "hexerei:orc_boots",
+            "hexerei:scrap_helmet",
+            "hexerei:scrap_chestplate",
+            "hexerei:scrap_leggings",
+            "hexerei:scrap_boots",
+        }
         if n.startswith("assets/"):
             parts = n.split("/")
             if len(parts) >= 4:
@@ -394,8 +425,9 @@ def scan_zip_recursive(zf: zipfile.ZipFile, source_name: str, idx: JarIndex, is_
                     rel = "/".join(parts[4:])[:-5]
                     if "/" not in rel:
                         rid = f"{ns}:{rel}"
-                        idx.items.add(rid)
-                        idx.jar_item_models.add(rid)
+                        if rid not in _phantom_asset_items:
+                            idx.items.add(rid)
+                            idx.jar_item_models.add(rid)
                 elif parts[2] == "blockstates" and n.endswith(".json"):
                     rel = "/".join(parts[3:])[:-5]
                     if "/" not in rel:
@@ -415,15 +447,18 @@ def scan_zip_recursive(zf: zipfile.ZipFile, source_name: str, idx: JarIndex, is_
                                     kind, lns, lpath = segs
                                     if not re.fullmatch(r"[a-z0-9_.-]+", lns) or not re.fullmatch(r"[a-z0-9_./-]+", lpath):
                                         continue
+                                    rid = f"{lns}:{lpath}"
                                     if kind == "item":
-                                        idx.items.add(f"{lns}:{lpath}")
+                                        if rid not in _phantom_asset_items:
+                                            idx.items.add(rid)
                                         if lpath.endswith("_spawn_egg"):
                                             idx.entities.add(f"{lns}:{lpath[:-10]}")
                                     elif kind == "block":
-                                        idx.blocks.add(f"{lns}:{lpath}")
-                                        idx.items.add(f"{lns}:{lpath}")
+                                        idx.blocks.add(rid)
+                                        if rid not in _phantom_asset_items:
+                                            idx.items.add(rid)
                                     elif kind == "entity":
-                                        idx.entities.add(f"{lns}:{lpath}")
+                                        idx.entities.add(rid)
                     except Exception:
                         pass
             continue

@@ -1,9 +1,12 @@
 {
+  "replace": true,
   "objectives": [
     "frontier_guild_objs"
   ],
   "rewards": [
-    "frontier_guild_rews",
-    "_all_rews"
-  ]
+    "frontier_guild_rews"
+  ],
+  "canSpawn": true,
+  "canReveal": true,
+  "canWanderBuy": true
 }

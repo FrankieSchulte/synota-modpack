@@ -1,13 +1,13 @@
 {
   "attribute": "shippingbin:sell_multiplier",
   "input": {
-    "count": 4,
+    "count": 8,
     "ingredient": {
       "item": "apothic_enchanting:infused_breath"
     }
   },
   "output": {
-    "id": "lightmanscurrency:coin_gold",
-    "count": 2
+    "id": "lightmanscurrency:coin_iron",
+    "count": 40
   }
 }

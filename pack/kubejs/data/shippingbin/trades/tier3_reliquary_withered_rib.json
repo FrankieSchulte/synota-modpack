@@ -1,13 +1,13 @@
 {
   "attribute": "shippingbin:sell_multiplier",
   "input": {
-    "count": 8,
+    "count": 16,
     "ingredient": {
       "item": "reliquary:withered_rib"
     }
   },
   "output": {
     "id": "lightmanscurrency:coin_iron",
-    "count": 20
+    "count": 6
   }
 }

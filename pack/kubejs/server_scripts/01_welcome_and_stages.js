@@ -406,10 +406,14 @@ function synotaApplyCatchUp(player, item, targetStage, prereqStages, label) {
     prereqStages.forEach(function (st) {
       synotaGrantSinglePlayer(player, st)
     })
+    // Keep personal Catch-Up Charters strictly personal so we never leak a single target tier
+    // (without prerequisites) into a teammate's FTB Team stage cache!
+    synotaGrantSinglePlayer(player, targetStage)
   } finally {
     delete _synotaSilentSync[uid]
   }
-  synotaGrantStage(player, targetStage, false, false)
+  synotaComputeAndSyncHud(player)
+  player.tell(Text.gold('✦ Guild Catch-Up Charter applied: ' + label + ' unlocked for you.'))
   player.server.runCommandSilent('playsound minecraft:entity.player.levelup player ' + player.username + ' ~ ~ ~ 0.8 1.2')
 }
 
@@ -577,17 +581,9 @@ ItemEvents.rightClicked('synota:nether_lord_trophy', function (event) {
   var player = event.player
   if (player.level.isClientSide()) return
 
-  // Anti-skip: requires Tier 3 AND either Tech III or Magic III mastery (per PROGRESSION_CONTRACT)
+  // Anti-skip: requires Tier 3 (boss difficulty check unlocks Tier 4 without forcing a Tech/Magic grind wall!)
   if (!synotaHasStage(player, global.synota.SYNOTA_STAGES.TEAM_TIERS.T3)) {
     player.tell(Text.red('✖ You must unlock Tier 3: Scorched Depths before claiming Tier 4.'))
-    return
-  }
-
-  var hasT3Branch =
-    synotaHasStage(player, global.synota.SYNOTA_STAGES.PLAYER_TECH.T3) ||
-    synotaHasStage(player, global.synota.SYNOTA_STAGES.PLAYER_MAGIC.T3)
-  if (!hasT3Branch) {
-    player.tell(Text.red('✖ Unlock Tech III (Logistics Core Seal) or Magic III (Spirit Conduit Seal) before unsealing The End.'))
     return
   }
 
@@ -614,13 +610,6 @@ ItemEvents.rightClicked('synota:void_guardian_trophy', function (event) {
 
   var unlockedTier = false
   if (!synotaHasStage(player, global.synota.SYNOTA_STAGES.TEAM_TIERS.T5)) {
-    var hasT4Branch =
-      synotaHasStage(player, global.synota.SYNOTA_STAGES.PLAYER_TECH.T4) ||
-      synotaHasStage(player, global.synota.SYNOTA_STAGES.PLAYER_MAGIC.T4)
-    if (!hasT4Branch) {
-      player.tell(Text.red('✖ Unlock Tech IV (Quantum Singularity Seal) or Magic IV (Archmage Astral Seal) before unlocking Tier 5.'))
-      return
-    }
     if (item.count < 2) {
       player.tell(Text.red('✖ Hold at least 2 Void Guardian Trophies (from defeating 2+ Tier 4 Guardians) to unlock Tier 5.'))
       return

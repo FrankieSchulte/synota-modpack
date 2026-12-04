@@ -50,6 +50,7 @@
 			subtitle: "Generate RF with Oritech and process Nickel veins"
 			x: 2.2d
 			y: -3.4d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "oritech:basic_generator_block" }
 			dependencies: ["6D5EEEAD40CB0917"]
@@ -105,6 +106,7 @@
 			subtitle: "Forge Biosteel and craft Motors in the Assembler"
 			x: 4.4d
 			y: -3.4d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "oritech:assembler_block" }
 			dependencies: ["10C1B81DAE466906"]
@@ -153,6 +155,7 @@
 			subtitle: "Store RF in a Basic Battery and stockpile Steel"
 			x: 6.6d
 			y: -3.4d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "oritech:basic_battery" }
 			dependencies: ["453304510B8AF638"]
@@ -202,6 +205,7 @@
 			subtitle: "Transmute Ferricore and Blazegold with Tier 1-2 Goo"
 			x: 8.8d
 			y: -3.4d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "justdirethings:ferricore_ingot" }
 			dependencies: ["43F3628E7FD359F9"]
@@ -251,6 +255,7 @@
 			subtitle: "Build a Forge Hammer, Bronze Boiler, and Coke Oven"
 			x: 11.0d
 			y: -3.4d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "modern_industrialization:bronze_machine_casing" }
 			dependencies: ["372D17B200B0561A"]
@@ -303,6 +308,7 @@
 			subtitle: "Craft the Industrial Alloy Seal to unlock Tech II mastery"
 			x: 13.2d
 			y: -3.4d
+			optional: true
 			shape: "diamond"
 			size: 1.25d
 			icon: { id: "synota:tech_proof_t2" }
@@ -352,6 +358,7 @@
 			subtitle: "Infuse tree leaves with Brilliant Fiber to harvest Gold Leaf"
 			x: 2.2d
 			y: 3.4d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "naturesaura:gold_leaf" }
 			dependencies: ["6D5EEEAD40CB0917"]
@@ -409,6 +416,7 @@
 			subtitle: "Build the Natural Altar and infuse ambient Aura into Iron"
 			x: 4.4d
 			y: 3.4d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "naturesaura:nature_altar" }
 			dependencies: ["3383042A9E0D1AC7"]
@@ -452,6 +460,7 @@
 			subtitle: "Measure local Aura balance and craft Emotion Tokens"
 			x: 6.6d
 			y: 3.4d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "naturesaura:token_joy" }
 			dependencies: ["0EFFA7D10D1838CA"]
@@ -495,6 +504,7 @@
 			subtitle: "Send offerings skyward to claim Ingots of the Skies"
 			x: 8.8d
 			y: 3.4d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "naturesaura:sky_ingot" }
 			dependencies: ["55A2E9BEB7842023"]
@@ -543,6 +553,7 @@
 			subtitle: "Weave Infused Fabric and upgrade your Ars Spell Book"
 			x: 11.0d
 			y: 3.4d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "ars_nouveau:apprentice_spell_book" }
 			dependencies: ["6EFC47ECF4B14582"]
@@ -592,6 +603,7 @@
 			subtitle: "Imbue the Verdant Aura Seal to unlock Magic II mastery"
 			x: 13.2d
 			y: 3.4d
+			optional: true
 			shape: "diamond"
 			size: 1.25d
 			icon: { id: "synota:magic_proof_t2" }
@@ -742,7 +754,8 @@
 			title: "Aether Altar, Freezer \\& Sky Metals"
 			subtitle: "Process Zanite and Enchanted Gravitite"
 			x: 4.8d
-			y: 0.0d
+			y: 1.6d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "aether:altar" }
 			dependencies: ["055AE144814B57BD"]
@@ -798,11 +811,11 @@
 			title: "Bronze Dungeon: The Slider (Optional)"
 			subtitle: "Clear a Bronze Dungeon with a pickaxe"
 			x: 7.4d
-			y: -1.4d
+			y: -1.6d
 			shape: "rsquare"
 			optional: true
 			icon: { id: "aether:bronze_dungeon_key" }
-			dependencies: ["4ACB243794E70469"]
+			dependencies: ["055AE144814B57BD"]
 			description: [
 				"Locate a Carved Stone tunnel beneath an Aether island to find the Bronze Dungeon.",
 				"",
@@ -837,7 +850,7 @@
 			title: "Silver Dungeon: Valkyrie Queen (Optional)"
 			subtitle: "Collect 10 Victory Medals and challenge the Queen"
 			x: 7.4d
-			y: 1.4d
+			y: 1.6d
 			shape: "rsquare"
 			optional: true
 			icon: { id: "aether:silver_dungeon_key" }
@@ -885,7 +898,7 @@
 			shape: "octagon"
 			size: 1.60d
 			icon: { id: "synota:sun_spirit_trophy" }
-			dependencies: ["4ACB243794E70469"]
+			dependencies: ["055AE144814B57BD"]
 			description: [
 				"Find a spherical island topped with Golden Oak trees (the Gold Dungeon) and speak to the Sun Spirit to begin the fight.",
 				"",
@@ -1170,7 +1183,7 @@
 			id: "1CC7F27DBC64D50B"
 			title: "Aether: Treasure Reforging"
 			subtitle: "Optional: Reforge Neptune, Valkyrie, and Phoenix dungeon treasures"
-			x: 4.8d
+			x: 2.2d
 			y: 1.6d
 			shape: "rsquare"
 			optional: true
@@ -1268,12 +1281,6 @@
 			]
 			rewards: [
 				{
-					id: "0E400B4CC3226A3D"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 20
-				}
-				{
 					id: "68ECC3AEA79C72DC"
 					type: "xp"
 					xp: 100
@@ -1306,11 +1313,6 @@
 			]
 			rewards: [
 				{
-					id: "78F2A9E03D9D1E7F"
-					type: "item"
-					item: "lightmanscurrency:coin_gold"
-				}
-				{
 					id: "6192B013B8BFEBDD"
 					type: "xp"
 					xp: 130
@@ -1321,8 +1323,8 @@
 			id: "6E56F126C510CAF3"
 			title: "Bounty: Skor, The Yeti (Optional)"
 			subtitle: "Hunt Skor in a frozen Yeti Hideout for Skor Gauntlet"
-			x: 0.0d
-			y: -1.8d
+			x: -2.0d
+			y: -1.6d
 			shape: "rsquare"
 			optional: true
 			icon: { id: "block_factorys_bosses:ice_gauntlet" }
@@ -1362,8 +1364,8 @@
 			id: "4DAAF0F827D6A4C3"
 			title: "Bounty: Sirok, The Sandworm (Optional)"
 			subtitle: "Hunt Sirok in a desert Sandworm Nest for Sirok Gauntlet"
-			x: 0.0d
-			y: 1.8d
+			x: -2.0d
+			y: 1.6d
 			shape: "rsquare"
 			optional: true
 			icon: { id: "block_factorys_bosses:sandworm_gauntlet" }
@@ -1404,11 +1406,11 @@
 			title: "Heavy Core \\& The 1.21 Mace"
 			subtitle: "Optional: Forge a smash-attack Mace from Ominous Trial loot"
 			x: 10.2d
-			y: -1.8d
+			y: -1.6d
 			shape: "rsquare"
 			optional: true
 			icon: { id: "minecraft:mace" }
-			dependencies: ["4ACB243794E70469"]
+			dependencies: ["02D75D8826B1500A"]
 			description: [
 				"With Tier 2 unlocked, you can wield Minecraft 1.21's signature aerial smash weapon: the Mace.",
 				"",
@@ -1490,8 +1492,8 @@
 			id: "12578E60C40FA927"
 			title: "Combat Showcase: Simply Swords \\& Scorched Guns"
 			subtitle: "Optional: Forge Diamond blades and Tier 2 firearms"
-			x: 10.2d
-			y: 1.8d
+			x: 0.0d
+			y: 3.4d
 			shape: "rsquare"
 			optional: true
 			icon: { id: "simplyswords:diamond_claymore" }

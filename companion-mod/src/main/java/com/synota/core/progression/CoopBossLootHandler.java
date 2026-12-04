@@ -37,6 +37,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
@@ -88,7 +89,7 @@ public final class CoopBossLootHandler {
             "born_in_chaos_v1:lifestealer"
     );
 
-    /** Canonical curated boss registry ID -> Frontier Tier (1..5). */
+    /** Canonical curated boss registry ID -> Frontier Tier (1..5) for NeoForge 1.21.1. */
     public static final Map<String, Integer> CURATED_BOSS_TIERS = Map.ofEntries(
             // Tier 1 Bosses (25% Reroll Token)
             Map.entry("minecraft:elder_guardian", 1),
@@ -100,42 +101,30 @@ public final class CoopBossLootHandler {
             Map.entry("born_in_chaos_v1:dire_hound_leader", 1),
             Map.entry("born_in_chaos_v1:missioner", 1),
             Map.entry("born_in_chaos_v1:nightmare_stalker", 1),
-            Map.entry("terramity:duskrok", 1),
-            Map.entry("terramity:gob", 1),
 
             // Tier 2 Bosses (35% Reroll Token)
             Map.entry("aether:slider", 2),
             Map.entry("aether:valkyrie_queen", 2),
             Map.entry("aether:sun_spirit", 2),
             Map.entry("deep_aether:eots_controller", 2),
-            Map.entry("bosses_of_mass_destruction:lich", 2),
             Map.entry("irons_spellbooks:dead_king", 2),
-            Map.entry("skarrier_mobs:slither_matriarch", 2),
-            Map.entry("skarrier_mobs:colossadon", 2),
-            Map.entry("skarrier_mobs:tunnel_gore", 2),
-            Map.entry("skarrier_mobs:grave_construct", 2),
-            Map.entry("skarrier_mobs:grave_construct_phase_melee", 2),
-            Map.entry("skarrier_mobs:grave_construct_phase_ranged", 2),
             Map.entry("block_factorys_bosses:yeti", 2),
             Map.entry("block_factorys_bosses:sandworm", 2),
             Map.entry("born_in_chaos_v1:sir_the_headless", 2),
             Map.entry("born_in_chaos_v1:fallen_chaos_knight", 2),
-            Map.entry("eternal_starlight:the_gatekeeper", 2),
-            Map.entry("eternal_starlight:starlight_golem", 2),
-            Map.entry("terramity:super_sniffer", 2),
-            Map.entry("terramity:trial_guardian", 2),
 
             // Tier 3 Bosses (50% Reroll Token)
             Map.entry("minecraft:wither", 3),
             Map.entry("minecraft:warden", 3),
             Map.entry("bosses_of_mass_destruction:gauntlet", 3),
+            Map.entry("bosses_of_mass_destruction:lich", 3),
             Map.entry("cataclysm:netherite_monstrosity", 3),
             Map.entry("cataclysm:ignis", 3),
-            Map.entry("terramity:hellrok", 3),
-            Map.entry("terramity:ultra_sniffer", 3),
+            Map.entry("irons_spellbooks:fire_boss", 3),
             Map.entry("block_factorys_bosses:kraken", 3),
-            Map.entry("block_factorys_bosses:underworld_knight", 3),
             Map.entry("block_factorys_bosses:infernal_dragon", 3),
+            Map.entry("eternal_starlight:the_gatekeeper", 3),
+            Map.entry("eternal_starlight:starlight_golem", 3),
             Map.entry("eternal_starlight:lunar_monstrosity", 3),
             Map.entry("eternal_starlight:permafrost", 3),
             Map.entry("born_in_chaos_v1:krampus", 3),
@@ -146,23 +135,13 @@ public final class CoopBossLootHandler {
             // Tier 4 Bosses (75% Reroll Token)
             Map.entry("minecraft:ender_dragon", 4),
             Map.entry("bosses_of_mass_destruction:obsidilith", 4),
+            Map.entry("block_factorys_bosses:underworld_knight", 4),
             Map.entry("cataclysm:ender_guardian", 4),
             Map.entry("cataclysm:the_harbinger", 4),
             Map.entry("cataclysm:the_leviathan", 4),
             Map.entry("cataclysm:ancient_remnant", 4),
             Map.entry("cataclysm:maledictus", 4),
-            Map.entry("cataclysm:scylla", 4),
-            Map.entry("botania:doppleganger", 4),
-            Map.entry("terramity:enchanter_merlin", 4),
-            Map.entry("terramity:sorceress_circe", 4),
-            Map.entry("eternal_starlight:solar_creeper", 4),
-            Map.entry("skarrier_mobs:endorah_body", 4),
-            Map.entry("skarrier_mobs:endorah_head_main", 4),
-            Map.entry("skarrier_mobs:endorah_head_main_flying", 4),
-
-            // Tier 5 Bosses (100% Guaranteed Reroll Token)
-            Map.entry("terramity:gundalf", 5),
-            Map.entry("terramity:virtue", 5)
+            Map.entry("cataclysm:scylla", 4)
     );
 
     // bossUUID -> (playerUUID -> lastHitGameTime)
@@ -233,18 +212,20 @@ public final class CoopBossLootHandler {
             for (Map.Entry<UUID, Long> entry : recorded.entrySet()) {
                 if (now - entry.getValue() > PARTICIPATION_WINDOW_TICKS) continue;
                 ServerPlayer sp = server.getPlayerList().getPlayer(entry.getKey());
-                if (sp != null && sp.isAlive() && !sp.isSpectator() && sp.serverLevel() == level) {
+                if (sp != null && !(sp instanceof FakePlayer) && sp.isAlive() && !sp.isSpectator() && sp.serverLevel() == level) {
                     participants.add(sp);
                 }
             }
         }
+        // Anti-AFK grinder guard: require at least ONE real player to have damaged or killed the boss
+        // before nearby teammates count for co-op loot sharing or Reroll Token rolls!
+        if (participants.isEmpty()) return;
+
         for (ServerPlayer nearby : level.players()) {
-            if (nearby.isAlive() && !nearby.isSpectator() && nearby.distanceToSqr(boss) <= NEARBY_COOP_RADIUS_SQ) {
+            if (!(nearby instanceof FakePlayer) && nearby.isAlive() && !nearby.isSpectator() && nearby.distanceToSqr(boss) <= NEARBY_COOP_RADIUS_SQ) {
                 participants.add(nearby);
             }
         }
-
-        if (participants.isEmpty()) return;
 
         String bossName = boss.getDisplayName().getString();
 
@@ -353,19 +334,21 @@ public final class CoopBossLootHandler {
     private static ServerPlayer resolvePlayerFromSource(DamageSource source, MinecraftServer server) {
         if (source == null || server == null) return null;
         Entity entity = source.getEntity();
-        if (entity instanceof ServerPlayer sp) return sp;
+        if (entity instanceof ServerPlayer sp && !(sp instanceof FakePlayer)) return sp;
 
         Entity direct = source.getDirectEntity();
-        if (direct instanceof ServerPlayer sp) return sp;
-        if (direct instanceof Projectile proj && proj.getOwner() instanceof ServerPlayer sp) return sp;
+        if (direct instanceof ServerPlayer sp && !(sp instanceof FakePlayer)) return sp;
+        if (direct instanceof Projectile proj && proj.getOwner() instanceof ServerPlayer sp && !(sp instanceof FakePlayer)) return sp;
 
         if (entity != null) {
             CompoundTag pd = entity.getPersistentData();
             if (pd.hasUUID("synota_summon_owner")) {
-                return server.getPlayerList().getPlayer(pd.getUUID("synota_summon_owner"));
+                ServerPlayer owner = server.getPlayerList().getPlayer(pd.getUUID("synota_summon_owner"));
+                return (owner != null && !(owner instanceof FakePlayer)) ? owner : null;
             }
             if (entity instanceof OwnableEntity own && own.getOwnerUUID() != null) {
-                return server.getPlayerList().getPlayer(own.getOwnerUUID());
+                ServerPlayer owner = server.getPlayerList().getPlayer(own.getOwnerUUID());
+                return (owner != null && !(owner instanceof FakePlayer)) ? owner : null;
             }
         }
         return null;

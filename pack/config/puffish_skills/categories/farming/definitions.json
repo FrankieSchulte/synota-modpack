@@ -109,7 +109,7 @@
   },
   "farming_butcher": {
     "title": "Hearty Butcher",
-    "description": "+10% Meat & Stew Shipping Value and +2 Max Health.",
+    "description": "+10% Meat & Stew Shipping Value and +1 Max Health.",
     "icon": {
       "type": "item",
       "data": {
@@ -137,7 +137,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": 2.0,
+          "value": 1.0,
           "operation": "addition"
         }
       }
@@ -181,7 +181,7 @@
   },
   "farming_ranch_vigor": {
     "title": "Rancher's Vigor",
-    "description": "+2 Max Health and +8% Meat & Stew Shipping Value.",
+    "description": "+1 Max Health and +8% Meat & Stew Shipping Value.",
     "icon": {
       "type": "item",
       "data": {
@@ -201,7 +201,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": 2.0,
+          "value": 1.0,
           "operation": "addition"
         }
       },
@@ -289,7 +289,7 @@
   },
   "farming_banquet": {
     "title": "Banquet Vitality",
-    "description": "+12% Healing Received, +3 Max Health & +8% Meat & Stew Shipping Value.",
+    "description": "+8% Healing Received, +1.5 Max Health & +8% Meat & Stew Shipping Value.",
     "icon": {
       "type": "item",
       "data": {
@@ -309,7 +309,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:healing",
-          "value": 0.12,
+          "value": 0.08,
           "operation": "multiply_base"
         }
       },
@@ -317,7 +317,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": 3.0,
+          "value": 1.5,
           "operation": "addition"
         }
       },
@@ -333,7 +333,7 @@
   },
   "farming_apex_hearthkeeper": {
     "title": "Apex: Immortal Hearthkeeper",
-    "description": "Mutually exclusive with Frontier Trade Magnate. +22% Consuming Speed, +18% Healing Received, +20% Natural Regen, +5 Max Health & +5% All Damage Resistance.",
+    "description": "Mutually exclusive with Frontier Trade Magnate. +22% Consuming Speed, +12% Healing Received, +12% Natural Regen, +2.5 Max Health & +2.5% All Damage Resistance.",
     "icon": {
       "type": "item",
       "data": {
@@ -361,7 +361,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:healing",
-          "value": 0.18,
+          "value": 0.12,
           "operation": "multiply_base"
         }
       },
@@ -369,7 +369,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:natural_regeneration",
-          "value": 0.2,
+          "value": 0.12,
           "operation": "multiply_base"
         }
       },
@@ -377,7 +377,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": 5.0,
+          "value": 2.5,
           "operation": "addition"
         }
       },
@@ -385,7 +385,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:resistance",
-          "value": 0.05,
+          "value": 0.025,
           "operation": "multiply_base"
         }
       }
@@ -705,7 +705,7 @@
   },
   "farming_keystone": {
     "title": "Keystone: Frontier Guild Patron",
-    "description": "Dead-end reward unlocked deep down either Farming path. +6% Global Shipping Value, +10% Healing Received & +2 Max Health.",
+    "description": "Dead-end reward unlocked deep down either Farming path. +6% Global Shipping Value, +6% Healing Received & +1 Max Health.",
     "icon": {
       "type": "item",
       "data": {
@@ -733,7 +733,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:healing",
-          "value": 0.1,
+          "value": 0.06,
           "operation": "multiply_base"
         }
       },
@@ -741,7 +741,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": 2.0,
+          "value": 1.0,
           "operation": "addition"
         }
       }

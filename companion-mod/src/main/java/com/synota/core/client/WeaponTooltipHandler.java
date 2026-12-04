@@ -64,7 +64,19 @@ public final class WeaponTooltipHandler {
                         || analysis.track() == WeaponDpsCalculator.DamageTrack.MAGIC
                         || analysis.track() == WeaponDpsCalculator.DamageTrack.HYBRID_MELEE_MAGIC) {
                     String replaced = plain.replace("Attack Damage", analysis.track().damageLabel);
-                    lines.set(i, Component.literal(replaced).withStyle(line.getStyle()));
+                    Style effectiveStyle = line.getStyle();
+                    if (effectiveStyle.getColor() == null) {
+                        for (Component sibling : line.getSiblings()) {
+                            if (sibling.getStyle().getColor() != null) {
+                                effectiveStyle = sibling.getStyle();
+                                break;
+                            }
+                        }
+                    }
+                    if (effectiveStyle.getColor() == null) {
+                        effectiveStyle = Style.EMPTY.withColor(ChatFormatting.DARK_GREEN);
+                    }
+                    lines.set(i, Component.literal(replaced).withStyle(effectiveStyle));
                 }
             } else if (isAttackSpdLine) {
                 lastAttrLineIdx = i;

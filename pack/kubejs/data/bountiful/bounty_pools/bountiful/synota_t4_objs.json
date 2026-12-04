@@ -1,149 +1,104 @@
 {
   "replace": true,
   "content": {
-    "t4_obj_netherite": {
+    "t4_obj_legendary_ink": {
       "type": "item",
-      "content": "minecraft:netherite_ingot",
+      "content": "irons_spellbooks:legendary_ink",
       "amount": {
-        "min": 2,
-        "max": 6
+        "min": 1,
+        "max": 4
       },
-      "unitWorth": 260000
+      "unitWorth": 25000
     },
-    "t4_obj_end_steel": {
-      "type": "item",
-      "content": "enderio:end_steel_ingot",
-      "amount": {
-        "min": 6,
-        "max": 18
-      },
-      "unitWorth": 13000
-    },
-    "t4_obj_stellarite": {
-      "type": "item",
-      "content": "forbidden_arcanus:stellarite_piece",
-      "amount": {
-        "min": 3,
-        "max": 10
-      },
-      "unitWorth": 200000
-    },
-    "t4_obj_dark_matter": {
-      "type": "item",
-      "content": "forbidden_arcanus:dark_matter",
-      "amount": {
-        "min": 2,
-        "max": 6
-      },
-      "unitWorth": 340000
-    },
-    "t4_obj_ignitium": {
+    "t4_obj_cataclysm_ignitium": {
       "type": "item",
       "content": "cataclysm:ignitium_ingot",
       "amount": {
         "min": 1,
-        "max": 3
+        "max": 4
       },
-      "unitWorth": 650000
+      "unitWorth": 55000
     },
-    "t4_obj_witherite": {
+    "t4_obj_cataclysm_witherite": {
       "type": "item",
       "content": "cataclysm:witherite_ingot",
       "amount": {
         "min": 2,
         "max": 6
       },
-      "unitWorth": 260000
+      "unitWorth": 24000
     },
-    "t4_obj_cursium": {
+    "t4_obj_cataclysm_cursium": {
       "type": "item",
       "content": "cataclysm:cursium_ingot",
       "amount": {
         "min": 1,
-        "max": 3
+        "max": 4
       },
-      "unitWorth": 780000
+      "unitWorth": 55000
     },
-    "t4_obj_legendary_ink": {
+    "t4_obj_ends_delight_dragon_steak": {
       "type": "item",
-      "content": "irons_spellbooks:legendary_ink",
-      "amount": {
-        "min": 2,
-        "max": 6
-      },
-      "unitWorth": 260000
-    },
-    "t4_obj_hunt_shulker": {
-      "type": "entity",
-      "content": "minecraft:shulker",
-      "amount": {
-        "min": 8,
-        "max": 20
-      },
-      "unitWorth": 50000
-    },
-    "t4_obj_hunt_fallen_chaos_knight": {
-      "type": "entity",
-      "content": "born_in_chaos_v1:fallen_chaos_knight",
+      "content": "ends_delight:roasted_dragon_steak",
       "amount": {
         "min": 4,
-        "max": 10
+        "max": 12
       },
-      "unitWorth": 50000
+      "unitWorth": 5000
     },
     "t4_obj_mek_osmium": {
       "type": "item",
       "content": "mekanism:ingot_osmium",
       "amount": {
-        "min": 10,
-        "max": 28
+        "min": 16,
+        "max": 48
       },
-      "unitWorth": 16000
+      "unitWorth": 450
     },
     "t4_obj_mek_refined_glowstone": {
       "type": "item",
       "content": "mekanism:ingot_refined_glowstone",
       "amount": {
-        "min": 4,
-        "max": 12
+        "min": 8,
+        "max": 24
       },
-      "unitWorth": 26000
+      "unitWorth": 900
     },
     "t4_obj_mek_refined_obsidian": {
       "type": "item",
       "content": "mekanism:ingot_refined_obsidian",
       "amount": {
-        "min": 4,
-        "max": 12
+        "min": 8,
+        "max": 24
       },
-      "unitWorth": 32000
+      "unitWorth": 1200
     },
     "t4_obj_mek_atomic_alloy": {
       "type": "item",
       "content": "mekanism:alloy_atomic",
       "amount": {
-        "min": 3,
-        "max": 10
+        "min": 4,
+        "max": 12
       },
-      "unitWorth": 200000
+      "unitWorth": 14000
     },
     "t4_obj_mek_polonium": {
       "type": "item",
       "content": "mekanism:pellet_polonium",
       "amount": {
         "min": 1,
-        "max": 3
+        "max": 4
       },
-      "unitWorth": 780000
+      "unitWorth": 65000
     },
     "t4_obj_mek_plutonium": {
       "type": "item",
       "content": "mekanism:pellet_plutonium",
       "amount": {
         "min": 1,
-        "max": 3
+        "max": 4
       },
-      "unitWorth": 780000
+      "unitWorth": 65000
     },
     "t4_obj_oritech_prometheum": {
       "type": "item",
@@ -152,7 +107,7 @@
         "min": 2,
         "max": 6
       },
-      "unitWorth": 325000
+      "unitWorth": 26000
     },
     "t4_obj_oritech_enderic_lens": {
       "type": "item",
@@ -161,7 +116,7 @@
         "min": 2,
         "max": 6
       },
-      "unitWorth": 260000
+      "unitWorth": 24000
     },
     "t4_obj_jdt_eclipsealloy": {
       "type": "item",
@@ -170,7 +125,7 @@
         "min": 2,
         "max": 6
       },
-      "unitWorth": 325000
+      "unitWorth": 26000
     },
     "t4_obj_mi_titanium": {
       "type": "item",
@@ -179,7 +134,7 @@
         "min": 4,
         "max": 12
       },
-      "unitWorth": 130000
+      "unitWorth": 10000
     },
     "t4_obj_mi_digital_circuit": {
       "type": "item",
@@ -188,7 +143,7 @@
         "min": 2,
         "max": 6
       },
-      "unitWorth": 325000
+      "unitWorth": 32000
     },
     "t4_obj_silentgear_tyrian_steel": {
       "type": "item",
@@ -197,16 +152,16 @@
         "min": 2,
         "max": 6
       },
-      "unitWorth": 325000
+      "unitWorth": 26000
     },
     "t4_obj_starlight_aethersent": {
       "type": "item",
       "content": "eternal_starlight:aethersent_ingot",
       "amount": {
-        "min": 2,
-        "max": 6
+        "min": 4,
+        "max": 12
       },
-      "unitWorth": 260000
+      "unitWorth": 12000
     },
     "t4_obj_enigmatic_etherium": {
       "type": "item",
@@ -215,25 +170,25 @@
         "min": 2,
         "max": 6
       },
-      "unitWorth": 325000
+      "unitWorth": 26000
     },
     "t4_obj_powah_uraninite": {
       "type": "item",
       "content": "powah:uraninite",
       "amount": {
-        "min": 10,
-        "max": 28
+        "min": 16,
+        "max": 48
       },
-      "unitWorth": 16000
+      "unitWorth": 600
     },
     "t4_obj_powah_nitro": {
       "type": "item",
       "content": "powah:crystal_nitro",
       "amount": {
-        "min": 4,
-        "max": 12
+        "min": 8,
+        "max": 24
       },
-      "unitWorth": 32500
+      "unitWorth": 1500
     },
     "t4_obj_scguns_plasma_core": {
       "type": "item",
@@ -242,16 +197,16 @@
         "min": 2,
         "max": 6
       },
-      "unitWorth": 195000
+      "unitWorth": 18000
     },
     "t4_obj_apothic_infused_breath": {
       "type": "item",
       "content": "apothic_enchanting:infused_breath",
       "amount": {
-        "min": 3,
-        "max": 10
+        "min": 4,
+        "max": 12
       },
-      "unitWorth": 65000
+      "unitWorth": 3500
     }
   }
 }

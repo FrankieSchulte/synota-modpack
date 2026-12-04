@@ -33,6 +33,116 @@
 			rewards: []
 		}
 		{
+			id: "D57597AA51E6BB78"
+			title: "Tier 1: Frontier Bows \\& Black Powder"
+			subtitle: "Unlocked after Tier 0 Capstone · First Firearms \\& Tech Bows"
+			x: -2.0d
+			y: 2.4d
+			shape: "diamond"
+			size: 1.45d
+			optional: true
+			icon: { id: "scguns:blunderbuss" }
+			description: [
+				"Early flintlock/scrap firearms from Scorched Guns, Ferricore tech bows, Silent Gear modular bows, Kunai, and Ars Spell Bows."
+			]
+			tasks: [
+				{
+					id: "185A9F8D64388A6D"
+					type: "checkmark"
+					title: "Browse Tier 1 catalog"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "CBEB234A70449CDD"
+			title: "Tier 2: Sky Archery \\& Mid-Tier Ballistics"
+			subtitle: "Unlocked after Tier 1 Frontier Guardian · Aether \\& Anthralite"
+			x: -2.0d
+			y: 4.8d
+			shape: "diamond"
+			size: 1.45d
+			optional: true
+			icon: { id: "scguns:combat_shotgun" }
+			description: [
+				"Aether elemental bows/darts, Blazegold bows, Autoloader Crossbow, Reliquary Handgun, and Scorched Guns Iron/Anthralite firearms."
+			]
+			tasks: [
+				{
+					id: "C136D39346A9FFE6"
+					type: "checkmark"
+					title: "Browse Tier 2 catalog"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "E90ED9F1B7577610"
+			title: "Tier 3: Starlight Bows, Boomerangs \\& Heavy Brass"
+			subtitle: "Unlocked after Aether Sun Spirit · Heavy Firearms \\& Ordnance"
+			x: -2.0d
+			y: 7.2d
+			shape: "diamond"
+			size: 1.45d
+			optional: true
+			icon: { id: "scguns:cyclone" }
+			description: [
+				"Celestigem bows, Eternal Starlight bows/crossbows/boomerangs, Kraken Trident, Malum Sundering Anchor, and Tier 3 Scorched Guns."
+			]
+			tasks: [
+				{
+					id: "874859C2657A338A"
+					type: "checkmark"
+					title: "Browse Tier 3 catalog"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "B9AB6C284CCBA63F"
+			title: "Tier 4: Endgame Artillery, Lasers \\& Railguns"
+			subtitle: "Unlocked after Tier 3 Nether Lord + Branch Proof · Apex Ranged"
+			x: -2.0d
+			y: 9.6d
+			shape: "diamond"
+			size: 1.45d
+			optional: true
+			icon: { id: "scguns:astella" }
+			description: [
+				"Pinnacle bows, laser gatlings, shoulder cannons, plasma rifles, Cataclysm tridents, and the Orbital Railgun."
+			]
+			tasks: [
+				{
+					id: "9BDCE8698EAB55F0"
+					type: "checkmark"
+					title: "Browse Tier 4 catalog"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "51F0933837DF7D79"
+			title: "Tier 5: Magitech Convergence Ranged"
+			subtitle: "Unlocked after Tier 4 Gate · Hall of Fame Apex Ranged"
+			x: -2.0d
+			y: 13.6d
+			shape: "diamond"
+			size: 1.45d
+			optional: true
+			icon: { id: "synota:convergence_catalyst" }
+			description: [
+				"Reach Level 50 Ranged Mastery with your apex Archery, Ballistic Firearm, Heavy Ordnance, or Thrown build."
+			]
+			tasks: [
+				{
+					id: "63785513720BFF53"
+					type: "checkmark"
+					title: "Browse Tier 5 catalog"
+				}
+			]
+			rewards: []
+		}
+		{
 			id: "5818DEEB067F497F"
 			title: "Vanilla: Bow"
 			subtitle: "Tier 0 · Archery"
@@ -112,28 +222,6 @@
 					id: "FAAC707F45CCB833"
 					item: { count: 1, id: "mowziesmobs:spear" }
 					type: "item"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "D57597AA51E6BB78"
-			title: "Tier 1: Frontier Bows \\& Black Powder"
-			subtitle: "Unlocked after Tier 0 Capstone · First Firearms \\& Tech Bows"
-			x: -2.0d
-			y: 2.4d
-			shape: "diamond"
-			size: 1.45d
-			optional: true
-			icon: { id: "scguns:blunderbuss" }
-			description: [
-				"Early flintlock/scrap firearms from Scorched Guns, Ferricore tech bows, Silent Gear modular bows, Kunai, and Ars Spell Bows."
-			]
-			tasks: [
-				{
-					id: "185A9F8D64388A6D"
-					type: "checkmark"
-					title: "Browse Tier 1 catalog"
 				}
 			]
 			rewards: []
@@ -286,23 +374,43 @@
 			rewards: []
 		}
 		{
-			id: "CBEB234A70449CDD"
-			title: "Tier 2: Sky Archery \\& Mid-Tier Ballistics"
-			subtitle: "Unlocked after Tier 1 Frontier Guardian · Aether \\& Anthralite"
-			x: -2.0d
-			y: 4.8d
-			shape: "diamond"
-			size: 1.45d
+			id: "0488BE80E5FDB1DE"
+			title: "Iron's Spells: Autoloader Crossbow"
+			subtitle: "Tier 1 · Rapid Repeating Crossbow"
+			x: 11.2d
+			y: 2.4d
+			shape: "rsquare"
 			optional: true
-			icon: { id: "scguns:combat_shotgun" }
+			icon: { id: "irons_spellbooks:autoloader_crossbow" }
 			description: [
-				"Aether elemental bows/darts, Blazegold bows, Autoloader Crossbow, Reliquary Handgun, and Scorched Guns Iron/Anthralite firearms."
+				"Automatically reloads bolts for rapid Archery sustained DPS."
 			]
 			tasks: [
 				{
-					id: "C136D39346A9FFE6"
-					type: "checkmark"
-					title: "Browse Tier 2 catalog"
+					id: "EE525C1597A1FF39"
+					item: { count: 1, id: "irons_spellbooks:autoloader_crossbow" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "A499A7319A368FD9"
+			title: "Scorched Guns: Repeating Musket"
+			subtitle: "Tier 1 · Precision Rifle"
+			x: 12.8d
+			y: 2.4d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "scguns:repeating_musket" }
+			description: [
+				"Reliable multi-shot Tier 2 marksman rifle."
+			]
+			tasks: [
+				{
+					id: "D0A16AC640CCB576"
+					item: { count: 1, id: "scguns:repeating_musket" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -413,31 +521,10 @@
 			rewards: []
 		}
 		{
-			id: "0488BE80E5FDB1DE"
-			title: "Iron's Spells: Autoloader Crossbow"
-			subtitle: "Tier 2 · Rapid Repeating Crossbow"
-			x: 8.0d
-			y: 4.8d
-			shape: "rsquare"
-			optional: true
-			icon: { id: "irons_spellbooks:autoloader_crossbow" }
-			description: [
-				"Automatically reloads bolts for rapid Archery sustained DPS."
-			]
-			tasks: [
-				{
-					id: "EE525C1597A1FF39"
-					item: { count: 1, id: "irons_spellbooks:autoloader_crossbow" }
-					type: "item"
-				}
-			]
-			rewards: []
-		}
-		{
 			id: "D5DE191B6E3B1FE2"
 			title: "Reliquary: Hunter's Handgun"
 			subtitle: "Tier 2 · Alchemical Sidearm"
-			x: 9.6d
+			x: 8.0d
 			y: 4.8d
 			shape: "rsquare"
 			optional: true
@@ -458,7 +545,7 @@
 			id: "A86C95B383349844"
 			title: "Scorched Guns: Combat Shotgun"
 			subtitle: "Tier 2 · Ballistic Firearms"
-			x: 11.2d
+			x: 9.6d
 			y: 4.8d
 			shape: "rsquare"
 			optional: true
@@ -479,7 +566,7 @@
 			id: "4F0CF6CD45971492"
 			title: "Scorched Guns: Greaser SMG"
 			subtitle: "Tier 2 · Automatic Ballistics"
-			x: 12.8d
+			x: 11.2d
 			y: 4.8d
 			shape: "rsquare"
 			optional: true
@@ -497,44 +584,22 @@
 			rewards: []
 		}
 		{
-			id: "A499A7319A368FD9"
-			title: "Scorched Guns: Repeating Musket"
-			subtitle: "Tier 2 · Precision Rifle"
-			x: 14.4d
+			id: "72C158700A264EC5"
+			title: "Born in Chaos: Pumpkin Handgun"
+			subtitle: "Tier 2 · Explosive Ballistic"
+			x: 12.8d
 			y: 4.8d
 			shape: "rsquare"
 			optional: true
-			icon: { id: "scguns:repeating_musket" }
+			icon: { id: "born_in_chaos_v1:pumpkinhandgun" }
 			description: [
-				"Reliable multi-shot Tier 2 marksman rifle."
+				"Fires explosive pumpkin slugs — great with Ballistic Firearms perks."
 			]
 			tasks: [
 				{
-					id: "D0A16AC640CCB576"
-					item: { count: 1, id: "scguns:repeating_musket" }
+					id: "0491FDAC80E224ED"
+					item: { count: 1, id: "born_in_chaos_v1:pumpkinhandgun" }
 					type: "item"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "E90ED9F1B7577610"
-			title: "Tier 3: Starlight Bows, Boomerangs \\& Heavy Brass"
-			subtitle: "Unlocked after Aether Sun Spirit · Heavy Firearms \\& Ordnance"
-			x: -2.0d
-			y: 7.2d
-			shape: "diamond"
-			size: 1.45d
-			optional: true
-			icon: { id: "scguns:cyclone" }
-			description: [
-				"Celestigem bows, Eternal Starlight bows/crossbows/boomerangs, Kraken Trident, Malum Sundering Anchor, and Tier 3 Scorched Guns."
-			]
-			tasks: [
-				{
-					id: "874859C2657A338A"
-					type: "checkmark"
-					title: "Browse Tier 3 catalog"
 				}
 			]
 			rewards: []
@@ -649,31 +714,10 @@
 			rewards: []
 		}
 		{
-			id: "72C158700A264EC5"
-			title: "Born in Chaos: Pumpkin Handgun"
-			subtitle: "Tier 3 · Explosive Ballistic"
-			x: 8.0d
-			y: 7.2d
-			shape: "rsquare"
-			optional: true
-			icon: { id: "born_in_chaos_v1:pumpkinhandgun" }
-			description: [
-				"Fires explosive pumpkin slugs — great with Ballistic Firearms perks."
-			]
-			tasks: [
-				{
-					id: "0491FDAC80E224ED"
-					item: { count: 1, id: "born_in_chaos_v1:pumpkinhandgun" }
-					type: "item"
-				}
-			]
-			rewards: []
-		}
-		{
 			id: "255A18EEE5E56641"
 			title: "Scorched Guns: Cyclone"
 			subtitle: "Tier 3 · Heavy Ballistic Rifle"
-			x: 9.6d
+			x: 8.0d
 			y: 7.2d
 			shape: "rsquare"
 			optional: true
@@ -691,11 +735,32 @@
 			rewards: []
 		}
 		{
+			id: "4DF15BC5D2D4A34C"
+			title: "Cataclysm: Cursed Bow \\& Wrath"
+			subtitle: "Tier 3 · Guardian Archery"
+			x: 9.6d
+			y: 7.2d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "cataclysm:cursed_bow" }
+			description: [
+				"Cursed Bow (homing phantom arrows) \\& Wrath of the Desert (multi-arrow volley)."
+			]
+			tasks: [
+				{
+					id: "DC62D22F28D8F6A0"
+					item: { count: 1, id: "cataclysm:cursed_bow" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
 			id: "DE2BBDD030368349"
 			title: "Scorched Guns: Gauss Rifle"
-			subtitle: "Tier 3 · Heavy Ordnance \\& Lasers"
-			x: 11.2d
-			y: 7.2d
+			subtitle: "Tier 4 · Heavy Ordnance \\& Lasers"
+			x: 0.0d
+			y: 9.6d
 			shape: "rsquare"
 			optional: true
 			icon: { id: "scguns:gauss_rifle" }
@@ -714,9 +779,9 @@
 		{
 			id: "B8B2468E6BA808E9"
 			title: "Scorched Guns: Dozier RL"
-			subtitle: "Tier 3 · Heavy Ordnance Launcher"
-			x: 12.8d
-			y: 7.2d
+			subtitle: "Tier 4 · Heavy Ordnance Launcher"
+			x: 1.6d
+			y: 9.6d
 			shape: "rsquare"
 			optional: true
 			icon: { id: "scguns:dozier_rl" }
@@ -733,32 +798,10 @@
 			rewards: []
 		}
 		{
-			id: "B9AB6C284CCBA63F"
-			title: "Tier 4: Endgame Artillery, Lasers \\& Railguns"
-			subtitle: "Unlocked after Tier 3 Nether Lord + Branch Proof · Apex Ranged"
-			x: -2.0d
-			y: 9.6d
-			shape: "diamond"
-			size: 1.45d
-			optional: true
-			icon: { id: "scguns:astella" }
-			description: [
-				"Pinnacle bows, laser gatlings, shoulder cannons, plasma rifles, Cataclysm tridents, and the Orbital Railgun."
-			]
-			tasks: [
-				{
-					id: "9BDCE8698EAB55F0"
-					type: "checkmark"
-					title: "Browse Tier 4 catalog"
-				}
-			]
-			rewards: []
-		}
-		{
 			id: "991A22F383882EC3"
 			title: "Mekanism: Electric Bow"
 			subtitle: "Tier 4 · High-Energy Archery"
-			x: 0.0d
+			x: 3.2d
 			y: 9.6d
 			shape: "rsquare"
 			optional: true
@@ -779,7 +822,7 @@
 			id: "BEACF9E1E34B3250"
 			title: "Just Dire Things: Eclipse Alloy Bow"
 			subtitle: "Tier 4 · Apex Tech Bow"
-			x: 1.6d
+			x: 4.8d
 			y: 9.6d
 			shape: "rsquare"
 			optional: true
@@ -797,31 +840,10 @@
 			rewards: []
 		}
 		{
-			id: "4DF15BC5D2D4A34C"
-			title: "Cataclysm: Cursed Bow \\& Wrath"
-			subtitle: "Tier 4 · Guardian Archery"
-			x: 3.2d
-			y: 9.6d
-			shape: "rsquare"
-			optional: true
-			icon: { id: "cataclysm:cursed_bow" }
-			description: [
-				"Cursed Bow (homing phantom arrows) \\& Wrath of the Desert (multi-arrow volley)."
-			]
-			tasks: [
-				{
-					id: "DC62D22F28D8F6A0"
-					item: { count: 1, id: "cataclysm:cursed_bow" }
-					type: "item"
-				}
-			]
-			rewards: []
-		}
-		{
 			id: "C317B44BE16687B8"
 			title: "Eternal Starlight: Starfire Crossbow"
 			subtitle: "Tier 4 · Apex Starlight Bolts"
-			x: 4.8d
+			x: 6.4d
 			y: 9.6d
 			shape: "rsquare"
 			optional: true
@@ -842,7 +864,7 @@
 			id: "3FDC58F2EAA43E47"
 			title: "Enigmatic Legacy+: Dragon Breath Bow"
 			subtitle: "Tier 4 · Void Archery \\& Spears"
-			x: 6.4d
+			x: 8.0d
 			y: 9.6d
 			shape: "rsquare"
 			optional: true
@@ -863,7 +885,7 @@
 			id: "2809C5D13B432AC8"
 			title: "Cataclysm: Ceraunus \\& Astrape"
 			subtitle: "Tier 4 · Scylla Thrown Relics"
-			x: 8.0d
+			x: 9.6d
 			y: 9.6d
 			shape: "rsquare"
 			optional: true
@@ -884,7 +906,7 @@
 			id: "2640500C66026952"
 			title: "Industrial Foregoing: Infinity Launcher"
 			subtitle: "Tier 4 · Chargeable Ordnance"
-			x: 9.6d
+			x: 11.2d
 			y: 9.6d
 			shape: "rsquare"
 			optional: true
@@ -905,7 +927,7 @@
 			id: "1A42C142894524B0"
 			title: "Oritech: Portable Laser"
 			subtitle: "Tier 4 · Heavy Ordnance \\& Lasers"
-			x: 11.2d
+			x: 12.8d
 			y: 9.6d
 			shape: "rsquare"
 			optional: true
@@ -926,7 +948,7 @@
 			id: "28F7611671654069"
 			title: "Cataclysm: Laser Gatling"
 			subtitle: "Tier 4 · Rapid Energy Stream"
-			x: 12.8d
+			x: 14.4d
 			y: 9.6d
 			shape: "rsquare"
 			optional: true
@@ -947,7 +969,7 @@
 			id: "9078B77903947D96"
 			title: "Cataclysm: Void Assault Shoulder"
 			subtitle: "Tier 4 · Heavy Missile Cannon"
-			x: 14.4d
+			x: 16.0d
 			y: 9.6d
 			shape: "rsquare"
 			optional: true
@@ -968,7 +990,7 @@
 			id: "5DB279E0E366F1FC"
 			title: "Weapons of Miracles: Ender Blaster"
 			subtitle: "Tier 4 · Void Energy Blaster"
-			x: 16.0d
+			x: 17.6d
 			y: 9.6d
 			shape: "rsquare"
 			optional: true
@@ -989,8 +1011,8 @@
 			id: "16A68320ACE0D189"
 			title: "Scorched Guns: Astella \\& Dark Matter"
 			subtitle: "Tier 4 · Scorched Plasma Artillery"
-			x: 17.6d
-			y: 9.6d
+			x: 0.0d
+			y: 11.2d
 			shape: "rsquare"
 			optional: true
 			icon: { id: "scguns:astella" }
@@ -1010,8 +1032,8 @@
 			id: "D5303D5E0C1FCEAE"
 			title: "Orbital Railgun: Renewed"
 			subtitle: "Tier 4 · Orbital Strike Superweapon"
-			x: 19.2d
-			y: 9.6d
+			x: 1.6d
+			y: 11.2d
 			shape: "rsquare"
 			optional: true
 			icon: { id: "orbital_railgun:orbital_railgun" }
@@ -1028,33 +1050,11 @@
 			rewards: []
 		}
 		{
-			id: "51F0933837DF7D79"
-			title: "Tier 5: Magitech Convergence Ranged"
-			subtitle: "Unlocked after Tier 4 Gate · Hall of Fame Apex Ranged"
-			x: -2.0d
-			y: 12.0d
-			shape: "diamond"
-			size: 1.45d
-			optional: true
-			icon: { id: "synota:convergence_catalyst" }
-			description: [
-				"Reach Level 50 Ranged Mastery with your apex Archery, Ballistic Firearm, Heavy Ordnance, or Thrown build."
-			]
-			tasks: [
-				{
-					id: "63785513720BFF53"
-					type: "checkmark"
-					title: "Browse Tier 5 catalog"
-				}
-			]
-			rewards: []
-		}
-		{
 			id: "F8CB7B1ACFC42C21"
 			title: "Convergence Apex Ranged Loadout"
 			subtitle: "Tier 5 · Unbreakable Mastery"
 			x: 0.0d
-			y: 12.0d
+			y: 13.6d
 			shape: "rsquare"
 			optional: true
 			icon: { id: "synota:convergence_catalyst" }

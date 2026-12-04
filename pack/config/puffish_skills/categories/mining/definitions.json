@@ -377,7 +377,7 @@
   },
   "mining_smeltery": {
     "title": "Smeltery Endurance",
-    "description": "+1 Armor Toughness and +6% Knockback Resistance.",
+    "description": "+0.5 Armor Toughness and +6% Knockback Resistance.",
     "icon": {
       "type": "item",
       "data": {
@@ -397,7 +397,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.armor_toughness",
-          "value": 1.0,
+          "value": 0.5,
           "operation": "addition"
         }
       },
@@ -413,7 +413,7 @@
   },
   "mining_slag_guard": {
     "title": "Foundry Apron",
-    "description": "+1 Armor and +4% All Damage Resistance.",
+    "description": "+0.5 Armor and +2% All Damage Resistance.",
     "icon": {
       "type": "item",
       "data": {
@@ -433,7 +433,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.armor",
-          "value": 1.0,
+          "value": 0.5,
           "operation": "addition"
         }
       },
@@ -441,7 +441,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:resistance",
-          "value": 0.04,
+          "value": 0.02,
           "operation": "multiply_base"
         }
       }
@@ -449,7 +449,7 @@
   },
   "mining_foundry_export": {
     "title": "Guild Foundry Export",
-    "description": "+8% Gem & Metal Shipping Value and +1 Armor Toughness.",
+    "description": "+8% Gem & Metal Shipping Value and +0.5 Armor Toughness.",
     "icon": {
       "type": "item",
       "data": {
@@ -477,7 +477,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.armor_toughness",
-          "value": 1.0,
+          "value": 0.5,
           "operation": "addition"
         }
       }
@@ -485,7 +485,7 @@
   },
   "mining_anvil_craft": {
     "title": "Anvil Tempering",
-    "description": "+1 Armor and +10% Knockback Resistance.",
+    "description": "+0.5 Armor and +8% Knockback Resistance.",
     "icon": {
       "type": "item",
       "data": {
@@ -505,7 +505,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.armor",
-          "value": 1.0,
+          "value": 0.5,
           "operation": "addition"
         }
       },
@@ -513,7 +513,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.1,
+          "value": 0.08,
           "operation": "addition"
         }
       }
@@ -521,7 +521,7 @@
   },
   "mining_chassis": {
     "title": "Reinforced Chassis",
-    "description": "+1.5 Armor, +1.5 Armor Toughness & +10% Knockback Resistance.",
+    "description": "+0.75 Armor, +0.75 Armor Toughness & +8% Knockback Resistance.",
     "icon": {
       "type": "item",
       "data": {
@@ -541,7 +541,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.armor",
-          "value": 1.5,
+          "value": 0.75,
           "operation": "addition"
         }
       },
@@ -549,7 +549,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.armor_toughness",
-          "value": 1.5,
+          "value": 0.75,
           "operation": "addition"
         }
       },
@@ -557,7 +557,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.knockback_resistance",
-          "value": 0.1,
+          "value": 0.08,
           "operation": "addition"
         }
       }
@@ -565,7 +565,7 @@
   },
   "mining_slag_ward": {
     "title": "Alloyed Ward",
-    "description": "+8% Ranged Resistance and +8% Gem & Metal Shipping Value.",
+    "description": "+4% Ranged Resistance and +8% Gem & Metal Shipping Value.",
     "icon": {
       "type": "item",
       "data": {
@@ -585,7 +585,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:ranged_resistance",
-          "value": 0.08,
+          "value": 0.04,
           "operation": "multiply_base"
         }
       },
@@ -601,7 +601,7 @@
   },
   "mining_alloy_baron": {
     "title": "Alloy Baron",
-    "description": "+8% Gem & Metal Shipping Value, +6% Ranged Resistance & +8% Mining Speed.",
+    "description": "+8% Gem & Metal Shipping Value, +3% Ranged Resistance & +8% Mining Speed.",
     "icon": {
       "type": "item",
       "data": {
@@ -629,7 +629,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:ranged_resistance",
-          "value": 0.06,
+          "value": 0.03,
           "operation": "multiply_base"
         }
       },
@@ -645,7 +645,7 @@
   },
   "mining_apex_forgemaster": {
     "title": "Apex: Aegis Forgemaster",
-    "description": "Mutually exclusive with Grand Excavator. +3 Armor, +2.5 Armor Toughness, +7% All Damage Resistance & +14% Gem & Metal Shipping Value.",
+    "description": "Mutually exclusive with Grand Excavator. +1.5 Armor, +1.25 Armor Toughness, +3% All Damage Resistance & +14% Gem & Metal Shipping Value.",
     "icon": {
       "type": "item",
       "data": {
@@ -665,7 +665,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.armor",
-          "value": 3.0,
+          "value": 1.5,
           "operation": "addition"
         }
       },
@@ -673,7 +673,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.armor_toughness",
-          "value": 2.5,
+          "value": 1.25,
           "operation": "addition"
         }
       },
@@ -681,7 +681,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:resistance",
-          "value": 0.07,
+          "value": 0.03,
           "operation": "multiply_base"
         }
       },
@@ -697,7 +697,7 @@
   },
   "mining_keystone": {
     "title": "Keystone: Master Prospector",
-    "description": "Dead-end reward unlocked deep down either Mining path. +12% Mining Speed, +1 Armor Toughness & +8% Gem & Metal Shipping Value.",
+    "description": "Dead-end reward unlocked deep down either Mining path. +12% Mining Speed, +0.5 Armor Toughness & +8% Gem & Metal Shipping Value.",
     "icon": {
       "type": "item",
       "data": {
@@ -725,7 +725,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.armor_toughness",
-          "value": 1.0,
+          "value": 0.5,
           "operation": "addition"
         }
       },

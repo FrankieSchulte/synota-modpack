@@ -1,12 +1,15 @@
 package com.synota.core.combat;
 
 import com.synota.core.SynotaCore;
+import com.synota.core.progression.CoopBossLootHandler;
+import com.synota.core.progression.ProgressionSyncHandler;
 import com.synota.core.skills.WeaponClassifier;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.Mob;
@@ -14,6 +17,7 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -22,6 +26,7 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.EntityMountEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 
 import java.util.List;
@@ -29,15 +34,17 @@ import java.util.Locale;
 
 /**
  * Applies Synota's DPS-driven item attribute rebalances (melee damage/speed, armor defense/toughness/KB res),
- * ranged firearm damage scale multipliers, and curated boss HP rebalances cleanly at runtime so
- * both live combat and client tooltips stay 100% in sync without patching third-party JARs.
+ * ranged firearm damage scale multipliers (anti-weapon-swap projectile stamping), dynamic weapon caps,
+ * curated boss HP/armor/damage hardening, and airtight boss mount anti-cheese cleanly at runtime.
  */
 public final class GearBalanceHandler {
-    private static final ResourceLocation MELEE_DMG_ID = ResourceLocation.fromNamespaceAndPath(SynotaCore.MOD_ID, "weapon_balance_dmg");
-    private static final ResourceLocation MELEE_SPD_ID = ResourceLocation.fromNamespaceAndPath(SynotaCore.MOD_ID, "weapon_balance_spd");
-    private static final ResourceLocation BOSS_HP_ID   = ResourceLocation.fromNamespaceAndPath(SynotaCore.MOD_ID, "boss_hp_balance");
+    private static final ResourceLocation MELEE_DMG_ID   = ResourceLocation.fromNamespaceAndPath(SynotaCore.MOD_ID, "weapon_balance_dmg");
+    private static final ResourceLocation MELEE_SPD_ID   = ResourceLocation.fromNamespaceAndPath(SynotaCore.MOD_ID, "weapon_balance_spd");
+    private static final ResourceLocation BOSS_HP_ID     = ResourceLocation.fromNamespaceAndPath(SynotaCore.MOD_ID, "boss_hp_balance");
+    private static final ResourceLocation BOSS_ARMOR_ID  = ResourceLocation.fromNamespaceAndPath(SynotaCore.MOD_ID, "boss_armor_balance");
 
-    private static final String NBT_BOSS_HP_TUNED = "synota_boss_hp_tuned_v2";
+    private static final String NBT_BOSS_HP_TUNED = "synota_boss_hp_tuned_v3";
+    private static final String NBT_GUN_SCALE     = "synota_gun_scale";
 
     @SubscribeEvent(priority = EventPriority.LOW)
     public void onItemAttributeModifiers(ItemAttributeModifierEvent event) {
@@ -122,17 +129,83 @@ public final class GearBalanceHandler {
     }
 
     /**
-     * Applies firearm / ranged weapon damage scale multipliers so rebalanced guns (including
-     * Scorched Guns Neoforged projectiles and beam weapons) &amp; bows deal the exact DPS shown in their tooltips.
+     * Airtight boss anti-cheese: cancels any attempt to seat a progression boss inside a boat,
+     * minecart, or modded vehicle even after the boss has already spawned.
+     */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public void onBossMount(EntityMountEvent event) {
+        if (!event.isMounting()) return;
+        if (event.getEntityMounting() instanceof Mob mob && CoopBossLootHandler.isBoss(mob)) {
+            event.setCanceled(true);
+        }
+    }
+
+    /**
+     * Applies firearm / ranged weapon damage scale multipliers (reading the projectile-stamped scale
+     * first so hotbar-swapping mid-flight cannot bypass gun scaling), enforces tier caps on dynamic
+     * FE/NBT weapons (Meka-Tool, Infinity Hammer, over-graded Silent Gear), and applies Synota's
+     * per-tier boss outgoing damage hardening.
      */
     @SubscribeEvent(priority = EventPriority.HIGH)
     public void onRangedDamageRebalance(LivingDamageEvent.Pre event) {
         if (event.getEntity().level().isClientSide()) return;
         if (event.getNewDamage() <= 0.0f) return;
-        if (!(event.getSource().getEntity() instanceof ServerPlayer player)) return;
+
+        Entity attacker = event.getSource().getEntity();
+
+        // 1. Boss Outgoing Damage Hardening (makes T1-T5 boss fights genuinely dangerous)
+        if (attacker instanceof Mob boss && CoopBossLootHandler.isBoss(boss) && event.getEntity() instanceof ServerPlayer) {
+            ResourceLocation typeId = BuiltInRegistries.ENTITY_TYPE.getKey(boss.getType());
+            int tier = CoopBossLootHandler.CURATED_BOSS_TIERS.getOrDefault(typeId.toString(), 2);
+            double dmgMult = CombatBalanceTable.bossDamageMultiplierForTier(tier);
+            if (dmgMult > 1.001) {
+                event.setNewDamage((float) (event.getNewDamage() * dmgMult));
+            }
+            return;
+        }
+
+        if (!(attacker instanceof ServerPlayer player)) return;
+
+        // 2. Cap runaway dynamic-NBT/FE melee weapons (Meka-Tool, Infinity Hammer, over-graded Silent Gear)
+        Entity direct = event.getSource().getDirectEntity();
+        if (direct == player) {
+            ItemStack main = player.getMainHandItem();
+            if (!main.isEmpty()) {
+                ResourceLocation rl = BuiltInRegistries.ITEM.getKey(main.getItem());
+                String itemId = rl.toString();
+                if ("mekanism:meka_tool".equals(itemId) || "industrialforegoing:infinity_hammer".equals(itemId)) {
+                    // Cap raw pre-skill hit damage inside Tier 4 envelope (~26 raw -> scales cleanly with perks/enchants)
+                    float maxHit = 24.0f;
+                    if (event.getNewDamage() > maxHit) {
+                        event.setNewDamage(maxHit);
+                    }
+                } else if ("silentgear".equals(rl.getNamespace())) {
+                    int partyTier = ProgressionSyncHandler.getPartyTier(player);
+                    float maxSgearHit = switch (partyTier) {
+                        case 0 -> 10.0f;
+                        case 1 -> 15.0f;
+                        case 2 -> 21.0f;
+                        case 3 -> 28.0f;
+                        default -> 38.0f;
+                    };
+                    if (event.getNewDamage() > maxSgearHit) {
+                        event.setNewDamage(maxSgearHit);
+                    }
+                }
+            }
+        }
+
+        // 3. Ranged/Firearm Scaling: check projectile-stamped scale FIRST (anti-hotbar-swap exploit!)
+        if (direct != null && direct != player && direct.getPersistentData().contains(NBT_GUN_SCALE)) {
+            float stamped = direct.getPersistentData().getFloat(NBT_GUN_SCALE);
+            if (stamped > 0.0f && Math.abs(stamped - 1.0f) > 0.005f) {
+                event.setNewDamage(event.getNewDamage() * stamped);
+            }
+            return;
+        }
 
         // Only scale indirect/projectile hits or Scorched Guns beam/bullet damage (never bayonet/melee swings with a gun)
-        if (event.getSource().getDirectEntity() == player) {
+        if (direct == player) {
             String msgId = event.getSource().getMsgId() == null ? "" : event.getSource().getMsgId().toLowerCase(Locale.ROOT);
             boolean isGunBeam = msgId.contains("bullet") || msgId.contains("beam")
                     || msgId.contains("laser") || msgId.contains("scguns");
@@ -152,45 +225,82 @@ public final class GearBalanceHandler {
     }
 
     /**
-     * Applies curated Tier-aligned Max HP adjustments to bosses whose mod lacks HP config knobs
-     * (e.g., Aether Slider/Valkyrie Queen/Sun Spirit, Born in Chaos Lord Pumpkinhead).
+     * Stamps Scorched Guns / ranged projectile damage scale at spawn time (closing the hotbar-swap bypass)
+     * and applies curated Tier-aligned Max HP + Armor hardening to bosses on spawn.
      */
     @SubscribeEvent
     public void onBossJoinLevel(EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide()) return;
-        if (!(event.getEntity() instanceof Mob mob)) return;
+        Entity entity = event.getEntity();
+
+        // 1. Stamp projectile scale immediately on spawn so weapon-swapping mid-flight cannot bypass gun balance
+        if (entity instanceof Projectile proj && proj.getOwner() instanceof ServerPlayer shooter) {
+            ResourceLocation projId = BuiltInRegistries.ENTITY_TYPE.getKey(proj.getType());
+            if ("scguns".equals(projId.getNamespace()) || WeaponClassifier.isScorchedGun(shooter.getMainHandItem().getItem())
+                    || WeaponClassifier.isScorchedGun(shooter.getOffhandItem().getItem())) {
+                CombatBalanceTable.RangedProfile profile = resolveHeldRangedProfile(shooter.getMainHandItem());
+                if (profile == null) {
+                    profile = resolveHeldRangedProfile(shooter.getOffhandItem());
+                }
+                if (profile != null && Math.abs(profile.damageScaleMult() - 1.0) > 0.005) {
+                    proj.getPersistentData().putFloat(NBT_GUN_SCALE, (float) profile.damageScaleMult());
+                }
+            }
+            return;
+        }
+
+        if (!(entity instanceof Mob mob)) return;
 
         ResourceLocation typeId = BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType());
-        Double targetHp = CombatBalanceTable.BOSS_TARGET_MAX_HP.get(typeId.toString());
-        if (targetHp == null || targetHp <= 0.0) return;
+        String fullId = typeId.toString();
+        Double targetHp = CombatBalanceTable.BOSS_TARGET_MAX_HP.get(fullId);
+        boolean isBossMob = targetHp != null || CoopBossLootHandler.isBoss(mob);
+        if (!isBossMob) return;
 
         CompoundTag pd = mob.getPersistentData();
         if (pd.getBoolean(NBT_BOSS_HP_TUNED)) return;
         pd.putBoolean(NBT_BOSS_HP_TUNED, true);
 
-        AttributeInstance maxHp = mob.getAttribute(Attributes.MAX_HEALTH);
-        if (maxHp == null) return;
+        // Apply curated Max HP override when configured
+        if (targetHp != null && targetHp > 0.0) {
+            AttributeInstance maxHp = mob.getAttribute(Attributes.MAX_HEALTH);
+            if (maxHp != null) {
+                float prevMax = mob.getMaxHealth();
+                boolean wasFull = mob.getHealth() >= prevMax - 1.0f;
+                float healthRatio = prevMax > 0.0f ? Math.min(1.0f, mob.getHealth() / prevMax) : 1.0f;
 
-        float prevMax = mob.getMaxHealth();
-        boolean wasFull = mob.getHealth() >= prevMax - 1.0f;
-        float healthRatio = prevMax > 0.0f ? Math.min(1.0f, mob.getHealth() / prevMax) : 1.0f;
+                if (maxHp.hasModifier(BOSS_HP_ID)) {
+                    maxHp.removeModifier(BOSS_HP_ID);
+                }
 
-        if (maxHp.hasModifier(BOSS_HP_ID)) {
-            maxHp.removeModifier(BOSS_HP_ID);
+                double base = maxHp.getBaseValue();
+                double delta = targetHp - base;
+                if (Math.abs(delta) > 1.0) {
+                    maxHp.addPermanentModifier(new AttributeModifier(
+                            BOSS_HP_ID, delta, AttributeModifier.Operation.ADD_VALUE));
+                }
+
+                float newMax = mob.getMaxHealth();
+                if (wasFull || mob.getHealth() > newMax) {
+                    mob.setHealth(newMax);
+                } else if (Math.abs(newMax - prevMax) > 1.0f && mob.isAlive()) {
+                    mob.setHealth(Math.max(1.0f, Math.min(newMax, healthRatio * newMax)));
+                }
+            }
         }
 
-        double base = maxHp.getBaseValue();
-        double delta = targetHp - base;
-        if (Math.abs(delta) > 1.0) {
-            maxHp.addPermanentModifier(new AttributeModifier(
-                    BOSS_HP_ID, delta, AttributeModifier.Operation.ADD_VALUE));
-        }
-
-        float newMax = mob.getMaxHealth();
-        if (wasFull || mob.getHealth() > newMax) {
-            mob.setHealth(newMax);
-        } else if (Math.abs(newMax - prevMax) > 1.0f && mob.isAlive()) {
-            mob.setHealth(Math.max(1.0f, Math.min(newMax, healthRatio * newMax)));
+        // Apply tier-scaled bonus boss armor so high-DPS players need armor shred / upgrades to melt bosses
+        int bossTier = CoopBossLootHandler.CURATED_BOSS_TIERS.getOrDefault(fullId, 0);
+        if (bossTier > 0) {
+            double bonusArmor = CombatBalanceTable.bossBonusArmorForTier(bossTier);
+            AttributeInstance armorAttr = mob.getAttribute(Attributes.ARMOR);
+            if (armorAttr != null && bonusArmor > 0.0) {
+                if (armorAttr.hasModifier(BOSS_ARMOR_ID)) {
+                    armorAttr.removeModifier(BOSS_ARMOR_ID);
+                }
+                armorAttr.addPermanentModifier(new AttributeModifier(
+                        BOSS_ARMOR_ID, bonusArmor, AttributeModifier.Operation.ADD_VALUE));
+            }
         }
     }
 

@@ -258,11 +258,11 @@ public final class SynotaConfig {
                     .comment("Enable light proximity-based co-op boss scaling when multiple alive survival players fight a boss together.")
                     .define("enableCoopBossScaling", true);
             coopBossHpPerExtraPlayer = builder
-                    .comment("Fractional bonus Max HP added to a boss for each additional nearby player beyond the first (0.35 = +35% HP per extra player).")
-                    .defineInRange("coopBossHpPerExtraPlayer", 0.35, 0.0, 2.0);
+                    .comment("Fractional bonus Max HP added to a boss for each additional nearby player beyond the first (0.65 = +65% HP per extra player).")
+                    .defineInRange("coopBossHpPerExtraPlayer", 0.65, 0.0, 2.0);
             coopBossDamagePerExtraPlayer = builder
-                    .comment("Light fractional outgoing damage bonus added to a boss for each additional nearby player beyond the first (0.08 = +8% damage per extra player).")
-                    .defineInRange("coopBossDamagePerExtraPlayer", 0.08, 0.0, 1.0);
+                    .comment("Fractional outgoing damage bonus added to a boss for each additional nearby player beyond the first (0.16 = +16% damage per extra player).")
+                    .defineInRange("coopBossDamagePerExtraPlayer", 0.16, 0.0, 1.0);
             coopBossScalingRadius = builder
                     .comment("Block radius around an engaged boss within which alive survival players count toward co-op boss scaling.")
                     .defineInRange("coopBossScalingRadius", 48, 16, 128);

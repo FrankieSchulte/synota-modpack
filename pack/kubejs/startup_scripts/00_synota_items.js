@@ -103,7 +103,7 @@ StartupEvents.registry('item', function (event) {
   event.create('synota:nether_lord_trophy')
     .maxStackSize(16)
     .displayName('Nether Lord Trophy')
-    .tooltip('§cTier 3 Boss Proof — Claim in Questbook or Right-click (with T3 Branch Proof) for Tier 4.')
+    .tooltip('§cTier 3 Boss Proof — Claim in Questbook or Right-click for Tier 4 & +1 Curios.')
     .tooltip('§7Dropped by Netherite Monstrosity or Ignis. Unseals the Nullscape End Portal.')
     .glow(true)
 
@@ -139,7 +139,7 @@ StartupEvents.registry('item', function (event) {
   event.create('synota:void_guardian_trophy')
     .maxStackSize(16)
     .displayName('Void Guardian Trophy')
-    .tooltip('§5Tier 4 Boss Proof — Claim in Questbook or Right-click (with T4 Proof) for Tier 5 & +1 Curios.')
+    .tooltip('§5Tier 4 Boss Proof — Claim in Questbook or Right-click for Tier 5 & +1 Curios.')
     .tooltip('§7Dropped by Cataclysm Tier 4 Guardians (Ender Guardian, Harbinger, Leviathan, Remnant, Maledictus, Scylla).')
     .glow(true)
 

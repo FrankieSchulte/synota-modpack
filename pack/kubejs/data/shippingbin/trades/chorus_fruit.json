@@ -1,13 +1,13 @@
 {
   "attribute": "shippingbin:crop_sell_multiplier",
   "input": {
-    "count": 16,
+    "count": 64,
     "ingredient": {
       "item": "minecraft:chorus_fruit"
     }
   },
   "output": {
     "id": "lightmanscurrency:coin_iron",
-    "count": 8
+    "count": 2
   }
 }

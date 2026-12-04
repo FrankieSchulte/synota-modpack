@@ -144,7 +144,7 @@ public final class WeaponClassifier {
                 || stack.getItem() instanceof AxeItem
                 || path.contains("mace") || path.contains("greatsword") || path.contains("claymore")
                 || path.contains("longsword") || path.contains("flamberge") || path.contains("greataxe")
-                || path.contains("waraxe") || path.contains("war_axe") || path.contains("axe")
+                || path.contains("waraxe") || path.contains("war_axe") || (path.contains("axe") && !path.contains("pickaxe"))
                 || path.contains("hammer") || path.contains("maul") || path.contains("gavel")
                 || path.contains("cleaver") || path.contains("paxel") || path.contains("war_pick")
                 || path.contains("chainsaw") || path.contains("incinerator") || path.contains("annihilator")
@@ -278,13 +278,14 @@ public final class WeaponClassifier {
         if (stack.getItem() instanceof BowItem || stack.getItem() instanceof CrossbowItem) {
             return PerkSubcategory.RANGED_ARCHERY;
         }
-        if (path.contains("bow") || path.contains("crossbow") || path.contains("wrath_of_the_desert")) {
+        if ((!path.contains("bowl") && !path.contains("rainbow") && !path.contains("elbow") && path.contains("bow"))
+                || path.contains("crossbow") || path.contains("wrath_of_the_desert")) {
             return PerkSubcategory.RANGED_ARCHERY;
         }
 
         // Ballistic Firearms & Sidearms
         if (path.contains("pistol") || path.contains("rifle") || path.contains("shotgun")
-                || path.contains("gun") || path.contains("gatling") || path.contains("dart_shooter")
+                || (!path.contains("portalgun") && path.contains("gun")) || path.contains("gatling") || path.contains("dart_shooter")
                 || path.contains("blowgun") || path.contains("blunderbuss") || path.contains("musket")
                 || path.contains("napoleon")) {
             return PerkSubcategory.RANGED_FIREARMS;

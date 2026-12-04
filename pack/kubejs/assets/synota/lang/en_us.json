@@ -1,6 +1,7 @@
 {
   "item.synota.guild_charter": "Frontier Guild Charter",
   "item.synota.guild_initiation_seal": "Guild Initiation Seal",
+  "item.synota.perk_reroll_token": "Fateweaver Reroll Token",
   "item.synota.skill_tome_minor": "Frontier Mastery Tome",
   "item.synota.guild_catchup_t1": "Tier I Catch-Up Charter",
   "item.synota.tech_proof_t1": "Foundry Mastery Seal (Tier I)",
@@ -9,7 +10,7 @@
   "item.synota.guild_catchup_t2": "Tier II Catch-Up Charter",
   "item.synota.guild_catchup_t3": "Tier III Catch-Up Charter",
   "item.synota.tech_proof_t2": "Industrial Alloy Seal (Tier II)",
-  "item.synota.magic_proof_t2": "Verdant Mana Seal (Tier II)",
+  "item.synota.magic_proof_t2": "Verdant Aura Seal (Tier II)",
   "item.synota.tech_proof_t3": "Logistics Core Seal (Tier III)",
   "item.synota.magic_proof_t3": "Spirit Conduit Seal (Tier III)",
   "item.synota.sun_spirit_trophy": "Sun Spirit Trophy",
@@ -80,7 +81,7 @@
   "tip.synota.mod_not_enough_trials.text": "Not Enough Trials expands Trial Chambers with vertical shafts, extra combat rooms, and fierce boss vaults — bring a shield and hearty food!",
   "tip.synota.mod_reliquified_artifacts.text": "Reliquified Artifacts lets your Artifacts & Relics curios level up as you use them — press [`] to inspect XP and upgrade perks!",
   "tip.synota.mod_eternal_starlight_crest.text": "Exploring Eternal Starlight? Press [Up Arrow] to cycle your active Starlight Crest ability once you unlock crests from its bosses.",
-  "tip.synota.mod_eternal_starlight_portal.text": "Eternal Starlight is a twilight dimension of crystallized deserts, abyssal seas, and starlit bosses — prepare Tier 2+ gear before entering!",
+  "tip.synota.mod_eternal_starlight_portal.text": "Eternal Starlight is a twilight dimension of crystallized deserts, abyssal seas, and starlit bosses — prepare Tier 3+ gear before entering!",
   "tip.synota.mod_aether_progression.text": "The Aether and Deep Aether form your Tier 2 sky-island frontier — conquer Bronze, Silver, Gold, and Brass dungeons for skyjade and gravitite!",
   "tip.synota.mod_incendium_nether.text": "Incendium transforms the Nether into an epic Tier 3 gauntlet with Ash Barrens, Forbidden Castles, and Infernal Dunes — fire resistance is vital!",
   "tip.synota.mod_nullscape_end.text": "Nullscape reshapes the outer End into soaring Crystal Peaks and Shadowlands — bring an Elytra, Waystones, or grapple gear before crossing the void!",
@@ -139,6 +140,5 @@
   "tip.synota.mod_reliquary_pedestals.text": "Reliquary Pedestals can automatically harvest crops, shear sheep, milk cows, or magnetize items using inserted tools and charms.",
   "tip.synota.mod_screenshot_viewer.text": "Taken stunning Voxy + Photon screenshots with [F2]? Click the chat link or open the Pause Menu button to browse, zoom, and copy them in Screenshot Viewer!",
   "tip.synota.mod_catalogue_configured.text": "Open the Mods menu (powered by Catalogue + Configured) anytime to search installed mods and tweak client visual/audio settings live!",
-  "tip.synota.mod_sound_physics.text": "Sound Physics Remastered models real acoustics across modded caves, Holystone dungeons, Starlight crystal vaults, and cozy wooden cabins!",
-  "tip.synota.mod_inventory_tabs.text": "Standing near chests, furnaces, crafting tables, and barrels? Improved Inventory Tabs lets you click between every adjacent container without leaving the UI!"
+  "tip.synota.mod_sound_physics.text": "Sound Physics Remastered models real acoustics across modded caves, Holystone dungeons, Starlight crystal vaults, and cozy wooden cabins!"
 }

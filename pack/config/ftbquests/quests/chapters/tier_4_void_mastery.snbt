@@ -56,6 +56,7 @@
 			subtitle: "Automate complex crafts with Pattern Grid and Autocrafters"
 			x: 2.4d
 			y: -4.2d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "refinedstorage:pattern_grid" }
 			dependencies: ["7623BF98DF795424"]
@@ -112,6 +113,7 @@
 			subtitle: "Mine Osmium, build a Metallurgic Infuser, and craft Circuits"
 			x: 4.8d
 			y: -4.2d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "mekanism:metallurgic_infuser" }
 			dependencies: ["446513C0505198E7"]
@@ -168,6 +170,7 @@
 			subtitle: "Forge Atomic Alloys, Ultimate Circuits, Refined Obsidian, and HDPE"
 			x: 7.2d
 			y: -4.2d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "mekanism:alloy_atomic" }
 			dependencies: ["719E09D964BD8A7A"]
@@ -231,6 +234,7 @@
 			subtitle: "Burn Fissile Fuel safely and synthesize Polonium Pellets"
 			x: 9.6d
 			y: -4.2d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "mekanism:pellet_polonium" }
 			dependencies: ["3657EBB3CD9368D2"]
@@ -288,6 +292,7 @@
 			subtitle: "Forge the Quantum Singularity Seal to unlock Tech IV mastery"
 			x: 12.0d
 			y: -4.2d
+			optional: true
 			shape: "diamond"
 			size: 1.25d
 			icon: { id: "synota:tech_proof_t4" }
@@ -541,6 +546,7 @@
 			subtitle: "Forge Nature's Aura Depth Ingots and EvilCraft Tier 3 Bowls"
 			x: 2.4d
 			y: 4.2d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "naturesaura:depth_ingot" }
 			dependencies: ["7623BF98DF795424"]
@@ -591,6 +597,7 @@
 			subtitle: "Craft the Archmage and Netherite Spell Books"
 			x: 4.8d
 			y: 4.2d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "ars_nouveau:archmage_spell_book" }
 			dependencies: ["568AD1EF1D6D3763"]
@@ -633,6 +640,7 @@
 			subtitle: "Max your Hephaestus Forge for Dark Nether Stars and Eternal Stella"
 			x: 7.2d
 			y: 4.2d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "forbidden_arcanus:dark_nether_star" }
 			dependencies: ["4774DA6071CF4C67"]
@@ -681,6 +689,7 @@
 			subtitle: "Summon an Afrit and bind a Marid Master Miner"
 			x: 9.6d
 			y: 4.2d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "occultism:miner_marid_master" }
 			dependencies: ["06FEA6F90339D01D"]
@@ -723,6 +732,7 @@
 			subtitle: "Imbue the Archmage Astral Seal to unlock Magic IV mastery"
 			x: 12.0d
 			y: 4.2d
+			optional: true
 			shape: "diamond"
 			size: 1.25d
 			icon: { id: "synota:magic_proof_t4" }
@@ -853,7 +863,8 @@
 			title: "Guardian: Ender Guardian"
 			subtitle: "Track Ruined Citadel with Eye of Void"
 			x: 5.6d
-			y: -2.4d
+			y: -2.5d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "cataclysm:void_eye" }
 			dependencies: ["69F676D8F8B58D12"]
@@ -891,7 +902,8 @@
 			title: "Guardian: The Harbinger"
 			subtitle: "Track Ancient Factory with Eye of Mech"
 			x: 5.6d
-			y: -1.2d
+			y: -1.5d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "cataclysm:mech_eye" }
 			dependencies: ["69F676D8F8B58D12"]
@@ -929,7 +941,8 @@
 			title: "Guardian: The Leviathan"
 			subtitle: "Track Sunken City with Eye of Abyss"
 			x: 5.6d
-			y: 0.0d
+			y: -0.5d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "cataclysm:abyss_eye" }
 			dependencies: ["69F676D8F8B58D12"]
@@ -967,7 +980,8 @@
 			title: "Guardian: Ancient Remnant"
 			subtitle: "Track Cursed Pyramid with Eye of Desert"
 			x: 5.6d
-			y: 1.2d
+			y: 0.5d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "cataclysm:desert_eye" }
 			dependencies: ["69F676D8F8B58D12"]
@@ -1005,7 +1019,8 @@
 			title: "Guardian: Maledictus"
 			subtitle: "Track Frosted Prison with Eye of Curse"
 			x: 5.6d
-			y: 2.4d
+			y: 1.5d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "cataclysm:cursed_eye" }
 			dependencies: ["69F676D8F8B58D12"]
@@ -1042,8 +1057,8 @@
 			id: "0E8D883007DBBDA5"
 			title: "Bonus Guardian: Scylla (Optional)"
 			subtitle: "Track Acropolis with Eye of Storm"
-			x: 8.6d
-			y: 2.4d
+			x: 5.6d
+			y: 2.5d
 			shape: "rsquare"
 			optional: true
 			icon: { id: "cataclysm:storm_eye" }
@@ -1113,8 +1128,9 @@
 			id: "434E744FF63A3893"
 			title: "Tier 4 Branch Mastery Verified"
 			subtitle: "Complete Tech IV Mastery or Magic IV Mastery"
-			x: 12.0d
-			y: -1.8d
+			x: 14.4d
+			y: -2.2d
+			optional: true
 			shape: "diamond"
 			size: 1.00d
 			icon: { id: "synota:convergence_catalyst" }
@@ -1141,13 +1157,13 @@
 		{
 			id: "525645310864FF4C"
 			title: "Tier 4 Gate: Magitech Convergence"
-			subtitle: "Submit 2 Void Guardian Trophies + T4 Proof for Tier 5 \\& +1 Curios"
-			x: 14.4d
+			subtitle: "Submit Void Guardian Trophies to unlock Tier 5 Convergence"
+			x: 12.0d
 			y: 0.0d
 			shape: "octagon"
 			size: 1.60d
 			icon: { id: "synota:void_guardian_trophy" }
-			dependencies: ["191C2088CBE31111", "434E744FF63A3893"]
+			dependencies: ["191C2088CBE31111"]
 			description: [
 				"Present 2 Soulbound Void Guardian Trophies alongside Tech IV or Magic IV mastery to unlock Tier 5: Magitech Convergence.",
 				"",
@@ -1598,11 +1614,11 @@
 			title: "Cataclysm: Spellbooks — Guardian Mastery"
 			subtitle: "Optional: Forge Abyssal, Cursium, and Technomancy spellbooks"
 			x: 14.4d
-			y: 6.0d
+			y: 4.2d
 			shape: "rsquare"
 			optional: true
 			icon: { id: "cataclysm_spellbooks:abyss_spell_book" }
-			dependencies: ["191C2088CBE31111"]
+			dependencies: ["7D863EA745EA47DE"]
 			description: [
 				"Channel the power of Cataclysm's Tier 4 Guardians into Iron's Spells endgame grimoires, armor sets, and spellblades.",
 				"",

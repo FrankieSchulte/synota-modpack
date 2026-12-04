@@ -111,9 +111,9 @@ public final class SkillModCompatBridge {
                         notifyFreeCast(sp);
                     }
 
-                    // Amplified Sigil (+1 Spell Level)
+                    // Amplified Sigil (+1 Spell Level: 8/16/24%)
                     int ampRank = data.getPerkRank("magic_spell_echo_lvl");
-                    if (ampRank > 0 && sp.getRandom().nextDouble() < (0.12 + ampRank * 0.09)) {
+                    if (ampRank > 0 && sp.getRandom().nextDouble() < Math.min(0.24, ampRank * 0.08)) {
                         int curLvl = (Integer) getSpellLevel.invoke(evt);
                         setSpellLevel.invoke(evt, curLvl + 1);
                         sp.displayClientMessage(Component.literal("§d✦ Amplified Sigil (+1 Spell Level)"), true);
@@ -518,9 +518,9 @@ public final class SkillModCompatBridge {
         int conduitRank = data.getPerkRank("magic_leg_free_cast");
         int capstoneRank = data.getPerkRank("magic_leg_leyline_heart");
         double chance = 0.0;
-        if (conduitRank > 0) chance += 0.16 + (conduitRank - 1) * 0.14;
-        if (capstoneRank > 0) chance += capstoneRank * 0.06;
-        chance = Math.min(0.65, chance);
+        if (conduitRank > 0) chance += 0.10 + (conduitRank - 1) * 0.075;
+        if (capstoneRank > 0) chance += capstoneRank * 0.03;
+        chance = Math.min(0.25, chance);
         return chance > 0.0 && player.getRandom().nextDouble() < chance;
     }
 

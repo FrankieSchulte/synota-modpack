@@ -8,7 +8,7 @@
         "min": 16,
         "max": 48
       },
-      "unitWorth": 20
+      "unitWorth": 2
     },
     "all_obj_bread": {
       "type": "item",
@@ -17,7 +17,7 @@
         "min": 8,
         "max": 24
       },
-      "unitWorth": 70
+      "unitWorth": 7
     },
     "all_obj_cooked_beef": {
       "type": "item",
@@ -26,25 +26,25 @@
         "min": 6,
         "max": 20
       },
-      "unitWorth": 75
+      "unitWorth": 8
     },
     "all_obj_copper_ingot": {
       "type": "item",
       "content": "minecraft:copper_ingot",
       "amount": {
-        "min": 12,
-        "max": 36
+        "min": 16,
+        "max": 48
       },
-      "unitWorth": 35
+      "unitWorth": 4
     },
     "all_obj_flint": {
       "type": "item",
       "content": "minecraft:flint",
       "amount": {
-        "min": 8,
-        "max": 24
+        "min": 12,
+        "max": 32
       },
-      "unitWorth": 30
+      "unitWorth": 3
     },
     "all_obj_bones": {
       "type": "item",
@@ -53,7 +53,7 @@
         "min": 12,
         "max": 32
       },
-      "unitWorth": 30
+      "unitWorth": 3
     }
   }
 }

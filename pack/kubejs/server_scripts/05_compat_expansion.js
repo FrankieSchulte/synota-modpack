@@ -32,9 +32,14 @@ ServerEvents.recipes(function (event) {
     }).id('synota:arkenium_to_valkyrum_alt');
 
     // Eternal Starlight Aethersent <-> Ender IO End Steel bridge for Tier 4-5 synergy
-    event.shapeless('eternal_starlight:aethersent_ingot', [
-        'eternal_starlight:deepsilver_ingot',
-        'enderio:end_steel_ingot',
-        'enigmaticlegacyplus:astral_dust'
-    ]).id('synota:eternal_starlight_aethersent_bridge');
+    // (Balanced ingredient cost so it cannot be used as a Shipping Bin profit loop!)
+    event.shaped('eternal_starlight:aethersent_ingot', [
+        'ADA',
+        'DED',
+        'ADA'
+    ], {
+        A: 'enigmaticlegacyplus:astral_dust',
+        D: 'eternal_starlight:deepsilver_ingot',
+        E: 'enderio:end_steel_ingot'
+    }).id('synota:eternal_starlight_aethersent_bridge');
 });

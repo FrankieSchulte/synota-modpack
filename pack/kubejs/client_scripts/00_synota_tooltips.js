@@ -3,56 +3,8 @@
 // Strict Rhino var-only discipline.
 
 ItemEvents.modifyTooltips(function (event) {
-    // Branch Proofs & Convergence Catalyst
-    event.add('synota:tech_proof_t1', [
-        Text.gold('Tier 1 Tech Mastery Proof — Foundry & Modular Craft'),
-        Text.gray('Crafted from Productive Metalworks, Silent Gear & Bronze.'),
-        Text.darkGray('Submit in Tier 1 Frontier quests to unlock Tier 2 Tech.')
-    ]);
-    event.add('synota:tech_proof_t2', [
-        Text.gold('Tier 2 Tech Mastery Proof — Kinetic & Steam Industry'),
-        Text.gray('Crafted from Oritech, Just Dire Things & Modern Industrialization Steam.'),
-        Text.darkGray('Submit in Tier 2 Sky & Steel quests to unlock Tier 3 Tech.')
-    ]);
-    event.add('synota:tech_proof_t3', [
-        Text.gold('Tier 3 Tech Mastery Proof — Digital Storage & Energetics'),
-        Text.gray('Crafted from Refined Storage 2, Ender IO 8, Industrial Foregoing & Oritech.'),
-        Text.darkGray('Submit in Tier 3 Scorched Depths quests to unlock Tier 4 Tech.')
-    ]);
-    event.add('synota:tech_proof_t4', [
-        Text.gold('Tier 4 Tech Mastery Proof — Atomic & Quantum Engineering'),
-        Text.gray('Crafted from Mekanism, Oritech Prometheum, MI Digital & Eclipse Alloy.'),
-        Text.darkGray('Submit in Tier 4 Void Mastery quests toward Magitech Convergence.')
-    ]);
-
-    event.add('synota:magic_proof_t1', [
-        Text.lightPurple('Tier 1 Magic Mastery Proof — Arcane Initiation'),
-        Text.gray('Crafted from Ars Nouveau Source & Iron\'s Spells Arcane Essence.'),
-        Text.darkGray('Submit in Tier 1 Frontier quests to unlock Tier 2 Magic.')
-    ]);
-    event.add('synota:magic_proof_t2', [
-        Text.lightPurple('Tier 2 Magic Mastery Proof — Verdant & Hedge Craft'),
-        Text.gray('Crafted from Nature\'s Aura & Hexerei rituals.'),
-        Text.darkGray('Submit in Tier 2 Sky & Steel quests to unlock Tier 3 Magic.')
-    ]);
-    event.add('synota:magic_proof_t3', [
-        Text.lightPurple('Tier 3 Magic Mastery Proof — Sanguine & Spirit Arts'),
-        Text.gray('Crafted from EvilCraft, Occultism, Malum & Forbidden and Arcanus.'),
-        Text.darkGray('Submit in Tier 3 Scorched Depths quests to unlock Tier 4 Magic.')
-    ]);
-    event.add('synota:magic_proof_t4', [
-        Text.lightPurple('Tier 4 Magic Mastery Proof — Forbidden Archmagery'),
-        Text.gray('Crafted from Ars Elemental, EvilCraft Promises, Depth Ingots & Eternal Stella.'),
-        Text.darkGray('Submit in Tier 4 Void Mastery quests toward Magitech Convergence.')
-    ]);
-
-    event.add('synota:convergence_catalyst', [
-        Text.aqua('Tier 5 Magitech Convergence Catalyst'),
-        Text.gray('Fuses Tier 4 Tech & Magic Proofs with Antimatter, Quantum Circuits & Etherium.'),
-        Text.darkGray('The pinnacle key of ScrubNub Synota\'s Suite.')
-    ]);
-
     // Flagship progression & balance clarity tooltips
+    // (Synota custom proofs & convergence_catalyst already carry canonical tooltips in 00_synota_items.js)
     event.add('rsinfinitybooster:infinity_card', [
         Text.yellow('Synota Balance: Tier 3-4 Wireless Bridge'),
         Text.gray('Unlimited in-dimension range for Refined Storage 2 Wireless Transmitters.')

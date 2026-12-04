@@ -14,6 +14,7 @@
 			subtitle: "Prep ingredients, harvest straw, and strip bark"
 			x: 0.0d
 			y: 0.0d
+			optional: true
 			shape: "hexagon"
 			size: 1.20d
 			icon: { id: "farmersdelight:cutting_board" }
@@ -56,6 +57,7 @@
 			subtitle: "Upgrade from a Campfire to a fuel-free Stove"
 			x: 2.2d
 			y: 0.0d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "farmersdelight:stove" }
 			dependencies: ["674F4717C8AA6E4E"]
@@ -98,6 +100,7 @@
 			subtitle: "Grow crops faster on trampling-proof farmland"
 			x: 4.4d
 			y: 0.0d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "farmersdelight:organic_compost" }
 			dependencies: ["4029CB08354C30F0"]
@@ -136,6 +139,7 @@
 			subtitle: "Cook shareable Roast Chicken, Ham, and Stuffed Pumpkin"
 			x: 6.6d
 			y: 0.0d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "farmersdelight:roast_chicken" }
 			dependencies: ["70787921C9762BAD"]
@@ -183,9 +187,9 @@
 			subtitle: "Interactive pouring, cracking, and tossing in-world"
 			x: 8.8d
 			y: 0.0d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "farmersdelight:apple_pie" }
-			dependencies: ["4029CB08354C30F0"]
 			description: [
 				"Hands-On Delight brings tactile, in-world food preparation to Farmer's Delight stations.",
 				"",
@@ -202,12 +206,6 @@
 			]
 			rewards: [
 				{
-					id: "0BDBC2F91869C35B"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 2
-				}
-				{
 					id: "5E52110FFAFEF758"
 					type: "xp"
 					xp: 45
@@ -220,6 +218,7 @@
 			subtitle: "Rotate hearty dishes for permanent combat buffs"
 			x: 11.0d
 			y: 0.0d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "farmersdelight:beef_stew" }
 			dependencies: ["1BD869A7D2D310B9"]
@@ -267,9 +266,9 @@
 			subtitle: "Build a Holystone Stove and cook Flying Beef Stew in the sky"
 			x: 2.2d
 			y: 2.4d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "aethersdelight:flying_beef_stew" }
-			dependencies: ["4029CB08354C30F0"]
 			description: [
 				"Once Tier 2 opens The Aether, The Aether's Delight introduces sky-island ingredients, Holystone Stoves, and high-saturation dishes.",
 				"",
@@ -321,6 +320,7 @@
 			subtitle: "Prepare White Apple Pie, Aechor Ice Cream, and Moa Stew"
 			x: 4.4d
 			y: 2.4d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "aethersdelight:white_apple_pie" }
 			dependencies: ["0CD8973912E3AD73"]
@@ -368,9 +368,9 @@
 			subtitle: "Build a Nether Bricks Stove and harvest Bullet Peppers"
 			x: 6.6d
 			y: 2.4d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "mynethersdelight:nether_bricks_stove" }
-			dependencies: ["6FBE80817CEFD3B6"]
 			description: [
 				"Once Tier 3 opens The Nether, My Nether's Delight lets you turn Nether wildlife into fiery gourmet meals.",
 				"",
@@ -423,6 +423,7 @@
 			subtitle: "Prepare Crimson Stroganoff, Striderloaf, and Roast Stuffed Hoglin"
 			x: 8.8d
 			y: 2.4d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "mynethersdelight:roast_stuffed_hoglin" }
 			dependencies: ["5BA649967C6FB604"]
@@ -470,9 +471,9 @@
 			subtitle: "Build an End Stove and cook Dragon, Shulker, and Chorus dishes"
 			x: 11.0d
 			y: 2.4d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "ends_delight:end_stove" }
-			dependencies: ["5FD6C827E51105CE"]
 			description: [
 				"Once Tier 4 opens the Nullscape End, End's Delight turns Chorus, Shulkers, and Ender Dragon cuts into endgame cuisine.",
 				"",
@@ -529,9 +530,9 @@
 			subtitle: "Use a Capture Net and cook wild Venison and Duck"
 			x: 0.0d
 			y: 4.8d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "naturalist:capture_net" }
-			dependencies: ["674F4717C8AA6E4E"]
 			description: [
 				"Naturalist populates biomes with 50 ambient creatures including deer, ducks, bears, crabs, and mammoths.",
 				"",
@@ -578,6 +579,7 @@
 			subtitle: "Inspect livestock weight with a Magnifying Glass"
 			x: 2.2d
 			y: 4.8d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "animalweights:magnifying_glass" }
 			dependencies: ["689E403AE455310C"]
@@ -615,9 +617,9 @@
 			subtitle: "Carry rotating meals automatically in a Lunchbag or Lunchbox"
 			x: 4.4d
 			y: 4.8d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "solonion:lunchbox" }
-			dependencies: ["6F243B0F70FC3AF8"]
 			description: [
 				"Keep your Food Diversity bonuses capped on long expeditions without juggling hotbar slots.",
 				"",
@@ -657,9 +659,9 @@
 			subtitle: "Grow accelerated, auto-harvested crops on Goo Soil"
 			x: 6.6d
 			y: 4.8d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "justdirethings:goosoil_tier2" }
-			dependencies: ["371D4B50888F39D0"]
 			description: [
 				"Just Dire Things turns upgraded hoes into supercharged farming soil that accelerates growth and teleports harvested crops straight into chests.",
 				"",
@@ -701,9 +703,9 @@
 			subtitle: "Build an Advanced Beehive, Expansion Box, and Centrifuge"
 			x: 8.8d
 			y: 4.8d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "productivebees:advanced_oak_beehive" }
-			dependencies: ["3B636E2540074554"]
 			description: [
 				"Productive Bees generates renewable metals, gems, and arcane resources through specialized bees.",
 				"",
@@ -761,6 +763,7 @@
 			subtitle: "Run lag-free Simulated Hives and breed max traits"
 			x: 11.0d
 			y: 4.8d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "productivelib:upgrade_simulator" }
 			dependencies: ["392C1B0372BC4F9D"]
@@ -808,9 +811,9 @@
 			subtitle: "Ferment tavern drinks, age cheese wheels, and cook fondue"
 			x: 0.0d
 			y: 2.4d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "brewinandchewin:keg" }
-			dependencies: ["4029CB08354C30F0"]
 			description: [
 				"Brewin' and Chewin' expands your Farmer's Delight kitchen with barrel fermentation, aged cheeses, and shareable tavern plates.",
 				"",

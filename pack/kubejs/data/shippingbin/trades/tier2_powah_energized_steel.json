@@ -1,7 +1,7 @@
 {
   "attribute": "shippingbin:gem_sell_multiplier",
   "input": {
-    "count": 8,
+    "count": 16,
     "ingredient": {
       "item": "powah:steel_energized"
     }

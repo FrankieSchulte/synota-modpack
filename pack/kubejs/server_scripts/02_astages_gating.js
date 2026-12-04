@@ -27,9 +27,21 @@ function synotaRestrictOre(id, stage, oreBlockId, disguiseBlockId) {
 }
 
 global.synota._synotaGatedItems = {}
+global.synota._synotaGatedByStage = {}
 
-function synotaResolveItems(itemIds) {
+function synotaRecordStageItems(stage, itemIds) {
+  if (!global.synota._synotaGatedByStage[stage]) {
+    global.synota._synotaGatedByStage[stage] = []
+  }
+  var bucket = global.synota._synotaGatedByStage[stage]
+  for (var i = 0; i < itemIds.length; i++) {
+    bucket.push(itemIds[i])
+  }
+}
+
+function synotaResolveItems(itemIds, stage) {
   var resolved = []
+  var resolvedIds = []
   itemIds.forEach(function (itemId) {
     if (global.synota._synotaGatedItems[itemId]) return
     if (!Item.exists(itemId)) {
@@ -40,10 +52,14 @@ function synotaResolveItems(itemIds) {
     if (stack && !stack.isEmpty()) {
       global.synota._synotaGatedItems[itemId] = true
       resolved.push(stack.item)
+      resolvedIds.push(itemId)
     } else {
       console.warn('[Synota AStages] Skipping unknown item ID: ' + itemId)
     }
   })
+  if (stage && resolvedIds.length > 0) {
+    synotaRecordStageItems(stage, resolvedIds)
+  }
   return resolved
 }
 
@@ -54,7 +70,7 @@ function synotaShortTierLabel(tierLabel) {
 
 function synotaRestrictItemsSoftLoot(id, stage, tierLabel, itemIds) {
   synotaSafe(id, function () {
-    var items = synotaResolveItems(itemIds)
+    var items = synotaResolveItems(itemIds, stage)
     if (items.length === 0) return
     var shortTier = synotaShortTierLabel(tierLabel)
     var r = AStages.addRestrictionForItem(id, stage, items[0])
@@ -75,7 +91,7 @@ function synotaRestrictItemsSoftLoot(id, stage, tierLabel, itemIds) {
 
 function synotaRestrictArmorSoftLoot(id, stage, tierLabel, armorIds) {
   synotaSafe(id, function () {
-    var items = synotaResolveItems(armorIds)
+    var items = synotaResolveItems(armorIds, stage)
     if (items.length === 0) return
     var shortTier = synotaShortTierLabel(tierLabel)
     var r = AStages.addRestrictionForArmor(id, stage, items[0])
@@ -201,6 +217,8 @@ synotaRestrictOre('synota/ore_scguns_anthralite', T1, 'scguns:anthralite_ore', '
 synotaRestrictOre('synota/ore_scguns_deepslate_anthralite', T1, 'scguns:deepslate_anthralite_ore', 'minecraft:cobbled_deepslate')
 synotaRestrictOre('synota/ore_scguns_sulfur', T1, 'scguns:sulfur_ore', 'minecraft:stone')
 synotaRestrictOre('synota/ore_scguns_deepslate_sulfur', T1, 'scguns:deepslate_sulfur_ore', 'minecraft:cobbled_deepslate')
+synotaRestrictOre('synota/ore_scguns_phosphorite', T1, 'scguns:phosphorite', 'minecraft:stone')
+synotaRestrictOre('synota/ore_scguns_rich_phosphorite', T1, 'scguns:rich_phosphorite', 'minecraft:stone')
 
 synotaRestrictItemsSoftLoot('synota/t1_iron_tools', T1, T1_LABEL, [
   'minecraft:iron_pickaxe',
@@ -247,14 +265,18 @@ var t1FoundryControllers = synotaCollectModItemIds('productivemetalworks', funct
 })
 synotaRestrictItemsSoftLoot('synota/t1_foundry_controllers', T1, T1_LABEL, t1FoundryControllers)
 
+// Gate ALL Waystones variants (waystones, sharestones, portstones, warp plates, warp/bound/return scrolls) to Tier 1
+var t1AllWaystones = synotaCollectModItemIds('waystones', function (path) {
+  return path != 'warp_dust' && path != 'blank_scroll' && path != 'attuned_shard'
+})
+synotaRestrictItemsSoftLoot('synota/t1_waystones_all', T1, T1_LABEL, t1AllWaystones)
+
 synotaRestrictItemsSoftLoot('synota/t1_stations', T1, T1_LABEL, [
+  'minecraft:enchanting_table',
   'productivemetalworks:casting_table',
   'productivemetalworks:casting_basin',
   'productivemetalworks:foundry_tap',
   'silentgear:alloy_forge',
-  'silentgear:material_grader',
-  'silentgear:salvager',
-  'silentgear:recrystallizer',
   'justdirethings:gooblock_tier1',
   'irons_spellbooks:scroll_forge',
   'irons_spellbooks:inscription_table',
@@ -263,14 +285,13 @@ synotaRestrictItemsSoftLoot('synota/t1_stations', T1, T1_LABEL, [
   'irons_spellbooks:copper_spell_book',
   'irons_spellbooks:iron_spell_book',
   'irons_spellbooks:rotten_spell_book',
+  'irons_spellbooks:staff_of_the_nines',
   'ars_nouveau:novice_spell_book',
   'ars_nouveau:imbuement_chamber',
   'ars_nouveau:enchanting_apparatus',
   'ars_nouveau:scribes_table',
-  'waystones:waystone',
-  'waystones:mossy_waystone',
-  'waystones:sandy_waystone',
-  'waystones:warp_stone',
+  'ars_nouveau:ritual_brazier',
+  'ars_nouveau:alteration_table',
   'explorerscompass:explorerscompass',
   'hexerei:mixing_cauldron',
   'hexerei:book_of_shadows_altar',
@@ -278,12 +299,17 @@ synotaRestrictItemsSoftLoot('synota/t1_stations', T1, T1_LABEL, [
   'hexerei:candle_dipper',
   'hexerei:crystal_ball',
   'hexerei:crow_flute',
+  'hexerei:willow_altar',
+  'hexerei:witch_hazel_altar',
+  'sophisticatedbackpacks:iron_backpack',
+  'sophisticatedbackpacks:gold_backpack',
 ])
 
 synotaRestrictArmorSoftLoot('synota/t1_hexerei_armor', T1, T1_LABEL, [
   'hexerei:witch_helmet',
   'hexerei:witch_chestplate',
   'hexerei:witch_boots',
+  'hexerei:mushroom_witch_hat',
 ])
 
 // Wave 4 Tier 1 Additions: Silent Gear Metalworks casts, Simply Swords (iron/gold),

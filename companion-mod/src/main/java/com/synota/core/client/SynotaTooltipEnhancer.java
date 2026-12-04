@@ -304,7 +304,11 @@ public final class SynotaTooltipEnhancer {
         // WeaponTooltipHandler & Synota progression lines
         if (trimmed.startsWith("⚡") || trimmed.startsWith("✦") || trimmed.startsWith("◈")
                 || trimmed.startsWith("• Ammo:") || trimmed.startsWith("• Special:")
-                || trimmed.startsWith("✖") || trimmed.startsWith("Sell Value:")) {
+                || trimmed.startsWith("✖") || trimmed.startsWith("Sell Value:")
+                || trimmed.contains("Bonus Damage") || trimmed.contains("uses weapon's Ranged Damage")
+                || trimmed.startsWith("Synota Balance:") || trimmed.startsWith("Synota Unification:")
+                || trimmed.startsWith("Submit in Tier") || trimmed.startsWith("Crafted from")
+                || trimmed.startsWith("Open Combat Mastery") || trimmed.startsWith("Right-click")) {
             return true;
         }
 
@@ -554,7 +558,7 @@ public final class SynotaTooltipEnhancer {
         int insertIdx = findFooterInsertIndex(lines, false);
         MutableComponent hint = Component.literal("Hold ")
                 .append(Component.literal("[Ctrl]"))
-                .append(Component.literal(" to "))
+                .append(Component.literal(": "))
                 .append(Component.translatable("hint.item_descriptions.hint"))
                 .withStyle(Style.EMPTY.withColor(COLOR_HINT).withItalic(true));
         lines.add(insertIdx, hint);

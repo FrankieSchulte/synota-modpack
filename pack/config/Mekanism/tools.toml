@@ -208,9 +208,9 @@
 	#Vanilla Material Paxel Settings for Wood
 	[tools.wood]
 		#Attack damage modifier of Wood paxels.
-		woodPaxelDamage = 7.0
+		woodPaxelDamage = 3.0
 		#Attack speed of Wood paxels.
-		woodPaxelAtkSpeed = -2.4000000953674316
+		woodPaxelAtkSpeed = -2.95
 		#Efficiency of Wood paxels.
 		woodPaxelEfficiency = 2.0
 		#Natural enchantability factor of Wood paxels.
@@ -223,9 +223,9 @@
 	#Vanilla Material Paxel Settings for Stone
 	[tools.stone]
 		#Attack damage modifier of Stone paxels.
-		stonePaxelDamage = 8.0
+		stonePaxelDamage = 3.5
 		#Attack speed of Stone paxels.
-		stonePaxelAtkSpeed = -2.4000000953674316
+		stonePaxelAtkSpeed = -2.95
 		#Efficiency of Stone paxels.
 		stonePaxelEfficiency = 4.0
 		#Natural enchantability factor of Stone paxels.
@@ -238,9 +238,9 @@
 	#Vanilla Material Paxel Settings for Iron
 	[tools.iron]
 		#Attack damage modifier of Iron paxels.
-		ironPaxelDamage = 7.0
+		ironPaxelDamage = 4.0
 		#Attack speed of Iron paxels.
-		ironPaxelAtkSpeed = -2.4000000953674316
+		ironPaxelAtkSpeed = -2.95
 		#Efficiency of Iron paxels.
 		ironPaxelEfficiency = 6.0
 		#Natural enchantability factor of Iron paxels.
@@ -253,9 +253,9 @@
 	#Vanilla Material Paxel Settings for Diamond
 	[tools.diamond]
 		#Attack damage modifier of Diamond paxels.
-		diamondPaxelDamage = 6.0
+		diamondPaxelDamage = 4.5
 		#Attack speed of Diamond paxels.
-		diamondPaxelAtkSpeed = -2.4000000953674316
+		diamondPaxelAtkSpeed = -2.95
 		#Efficiency of Diamond paxels.
 		diamondPaxelEfficiency = 8.0
 		#Natural enchantability factor of Diamond paxels.
@@ -268,9 +268,9 @@
 	#Vanilla Material Paxel Settings for Gold
 	[tools.gold]
 		#Attack damage modifier of Gold paxels.
-		goldPaxelDamage = 7.0
+		goldPaxelDamage = 3.5
 		#Attack speed of Gold paxels.
-		goldPaxelAtkSpeed = -2.4000000953674316
+		goldPaxelAtkSpeed = -2.95
 		#Efficiency of Gold paxels.
 		goldPaxelEfficiency = 12.0
 		#Natural enchantability factor of Gold paxels.
@@ -283,9 +283,9 @@
 	#Vanilla Material Paxel Settings for Netherite
 	[tools.netherite]
 		#Attack damage modifier of Netherite paxels.
-		netheritePaxelDamage = 6.0
+		netheritePaxelDamage = 5.5
 		#Attack speed of Netherite paxels.
-		netheritePaxelAtkSpeed = -2.4000000953674316
+		netheritePaxelAtkSpeed = -2.95
 		#Efficiency of Netherite paxels.
 		netheritePaxelEfficiency = 9.0
 		#Natural enchantability factor of Netherite paxels.
@@ -329,9 +329,9 @@
 		#Efficiency of Bronze tools.
 		bronzeEfficiency = 7.0
 		#Attack damage modifier of Bronze paxels.
-		bronzePaxelDamage = 8.0
+		bronzePaxelDamage = 4.5
 		#Attack speed of Bronze paxels.
-		bronzePaxelAtkSpeed = -2.4000000953674316
+		bronzePaxelAtkSpeed = -2.95
 		#Efficiency of Bronze paxels.
 		bronzePaxelEfficiency = 7.0
 		#Natural enchantability factor of Bronze paxels.
@@ -408,9 +408,9 @@
 		#Efficiency of Lapis Lazuli tools.
 		lapis_lazuliEfficiency = 9.0
 		#Attack damage modifier of Lapis Lazuli paxels.
-		lapis_lazuliPaxelDamage = 5.0
+		lapis_lazuliPaxelDamage = 3.5
 		#Attack speed of Lapis Lazuli paxels.
-		lapis_lazuliPaxelAtkSpeed = -2.4000000953674316
+		lapis_lazuliPaxelAtkSpeed = -2.95
 		#Efficiency of Lapis Lazuli paxels.
 		lapis_lazuliPaxelEfficiency = 9.0
 		#Natural enchantability factor of Lapis Lazuli paxels.
@@ -487,9 +487,9 @@
 		#Efficiency of Osmium tools.
 		osmiumEfficiency = 4.0
 		#Attack damage modifier of Osmium paxels.
-		osmiumPaxelDamage = 9.0
+		osmiumPaxelDamage = 6.0
 		#Attack speed of Osmium paxels.
-		osmiumPaxelAtkSpeed = -2.4000000953674316
+		osmiumPaxelAtkSpeed = -2.95
 		#Efficiency of Osmium paxels.
 		osmiumPaxelEfficiency = 4.0
 		#Natural enchantability factor of Osmium paxels.
@@ -566,9 +566,9 @@
 		#Efficiency of Refined Glowstone tools.
 		refined_glowstoneEfficiency = 15.0
 		#Attack damage modifier of Refined Glowstone paxels.
-		refined_glowstonePaxelDamage = 7.0
+		refined_glowstonePaxelDamage = 5.5
 		#Attack speed of Refined Glowstone paxels.
-		refined_glowstonePaxelAtkSpeed = -2.4000000953674316
+		refined_glowstonePaxelAtkSpeed = -2.95
 		#Efficiency of Refined Glowstone paxels.
 		refined_glowstonePaxelEfficiency = 15.0
 		#Natural enchantability factor of Refined Glowstone paxels.
@@ -645,9 +645,9 @@
 		#Efficiency of Refined Obsidian tools.
 		refined_obsidianEfficiency = 12.0
 		#Attack damage modifier of Refined Obsidian paxels.
-		refined_obsidianPaxelDamage = 8.0
+		refined_obsidianPaxelDamage = 6.0
 		#Attack speed of Refined Obsidian paxels.
-		refined_obsidianPaxelAtkSpeed = -2.4000000953674316
+		refined_obsidianPaxelAtkSpeed = -2.95
 		#Efficiency of Refined Obsidian paxels.
 		refined_obsidianPaxelEfficiency = 12.0
 		#Natural enchantability factor of Refined Obsidian paxels.
@@ -661,10 +661,10 @@
 		refined_obsidianEnchantability = 18
 		#Base armor toughness value of Refined Obsidian armor.
 		#Range: 0.0 ~ 3.4028234663852886E38
-		refined_obsidianToughness = 5.0
+		refined_obsidianToughness = 3.5
 		#Base armor knockback resistance value of Refined Obsidian armor.
 		#Range: 0.0 ~ 3.4028234663852886E38
-		refined_obsidianKnockbackResistance = 0.20000000298023224
+		refined_obsidianKnockbackResistance = 0.1
 		#Maximum durability of Refined Obsidian boots.
 		#Range: > 1
 		refined_obsidianBootDurability = 975
@@ -679,16 +679,16 @@
 		refined_obsidianHelmetDurability = 825
 		#Protection value of Refined Obsidian boots.
 		#Range: > 0
-		refined_obsidianBootArmor = 5
+		refined_obsidianBootArmor = 6
 		#Protection value of Refined Obsidian leggings.
 		#Range: > 0
 		refined_obsidianLeggingArmor = 8
 		#Protection value of Refined Obsidian chestplates.
 		#Range: > 0
-		refined_obsidianChestplateArmor = 12
+		refined_obsidianChestplateArmor = 9
 		#Protection value of Refined Obsidian helmets.
 		#Range: > 0
-		refined_obsidianHelmetArmor = 6
+		refined_obsidianHelmetArmor = 4
 
 	#Material Settings for Steel
 	[tools.steel]
@@ -724,9 +724,9 @@
 		#Efficiency of Steel tools.
 		steelEfficiency = 8.0
 		#Attack damage modifier of Steel paxels.
-		steelPaxelDamage = 8.0
+		steelPaxelDamage = 5.0
 		#Attack speed of Steel paxels.
-		steelPaxelAtkSpeed = -2.4000000953674316
+		steelPaxelAtkSpeed = -2.95
 		#Efficiency of Steel paxels.
 		steelPaxelEfficiency = 8.0
 		#Natural enchantability factor of Steel paxels.

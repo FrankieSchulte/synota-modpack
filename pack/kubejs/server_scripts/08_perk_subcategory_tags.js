@@ -66,12 +66,12 @@ var SYNOTA_SIMPLYSWORDS_FAST = {
   twisted_blade: true, twilight: true,
 }
 
-// Exact full-ID weapon overrides (Wave 6 QA Audit §1.6 — closes all 28 unclassified weapons!)
+// Exact full-ID weapon overrides (100% aligned with WeaponClassifier.java — zero JEI/tooltip divergence!)
 var SYNOTA_EXACT_WEAPON_PERKS = {
   'aether:pig_slayer': 'fast',
   'born_in_chaos_v1:birch_branches': 'reach',
   'born_in_chaos_v1:icy_sweetness': 'heavy',
-  'born_in_chaos_v1:soulbane': 'fast',
+  'born_in_chaos_v1:soulbane': 'heavy',
   'born_in_chaos_v1:supreme_measure': 'heavy',
   'cataclysm:black_steel_targe': 'shield',
   'cataclysm:khopesh': 'fast',
@@ -80,21 +80,21 @@ var SYNOTA_EXACT_WEAPON_PERKS = {
   'enigmaticlegacyplus:ender_slayer': 'heavy',
   'epicfight:bokken': 'fast',
   'eternal_starlight:glistering_morning_star': 'heavy',
-  'eternal_starlight:rage_of_stars': 'fast',
-  'irons_spellbooks:hellrazor': 'heavy',
-  'irons_spellbooks:magehunter': 'fast',
-  'irons_spellbooks:misery': 'fast',
-  'irons_spellbooks:spellbreaker': 'heavy',
-  'irons_spellbooks:twilight_gale': 'fast',
-  'malum:edge_of_deliverance': 'reach',
+  'eternal_starlight:rage_of_stars': 'spellblade',
+  'irons_spellbooks:hellrazor': 'spellblade',
+  'irons_spellbooks:magehunter': 'spellblade',
+  'irons_spellbooks:misery': 'spellblade',
+  'irons_spellbooks:spellbreaker': 'spellblade',
+  'irons_spellbooks:twilight_gale': 'spellblade',
+  'malum:edge_of_deliverance': 'spellblade',
   'malum:sundering_anchor': 'heavy_thrown',
-  'malum:unwinding_chaos': 'heavy',
-  'malum:weight_of_worlds': 'heavy',
+  'malum:unwinding_chaos': 'spellblade',
+  'malum:weight_of_worlds': 'spellblade',
   'reliquary:mercy_cross': 'heavy',
-  'simplyswords:decaying_relic': 'heavy',
-  'simplyswords:dormant_relic': 'heavy',
-  'simplyswords:righteous_relic': 'heavy',
-  'simplyswords:tainted_relic': 'heavy',
+  'simplyswords:decaying_relic': 'spellblade',
+  'simplyswords:dormant_relic': 'spellblade',
+  'simplyswords:righteous_relic': 'spellblade',
+  'simplyswords:tainted_relic': 'spellblade',
   'wom:blackstar': 'reach',
 }
 
@@ -158,6 +158,7 @@ ServerEvents.tags('item', function (event) {
         thrown.push(id)
       }
       else if (exactKind === 'fast') fastBlade.push(id)
+      else if (exactKind === 'spellblade') spellblade.push(id)
       else if (exactKind === 'archery') archery.push(id)
       else if (exactKind === 'shield') shields.push(id)
       return

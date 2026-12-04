@@ -1,13 +1,13 @@
 {
   "attribute": "shippingbin:gem_sell_multiplier",
   "input": {
-    "count": 2,
+    "count": 8,
     "ingredient": {
       "item": "forbidden_arcanus:deorum_ingot"
     }
   },
   "output": {
     "id": "lightmanscurrency:coin_iron",
-    "count": 25
+    "count": 30
   }
 }

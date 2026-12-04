@@ -68,8 +68,8 @@ import java.util.concurrent.ConcurrentHashMap;
  * - Full suite of Melee (Heavy/Fast/Reach), Ranged (Archery/Firearms/Thrown), Magic, and Defense/Shield combat procs
  */
 public final class SkillCombatHandler {
-    private static final float MAX_SITUATIONAL_BONUS = 1.20f; // Caps additive perk multiplier at 2.20x (~3.2x total non-crit with attributes)
-    private static final float MAX_TOTAL_DEFENSE_DR = 0.40f;  // Caps combined Defense handler DR so players cannot reach 100% immortality
+    private static final float MAX_SITUATIONAL_BONUS = 0.70f; // Caps additive perk multiplier at 1.70x so combat stays challenging
+    private static final float MAX_TOTAL_DEFENSE_DR = 0.24f;  // Caps combined Defense handler DR so bosses always threaten players
     private static final int MAX_ACTIVE_BLEEDS = 256;
     private static final long BUFF_ITEM_ICD_MS = 4000L;
     private static final long SHIELD_PROC_ICD_MS = 1500L;
@@ -644,19 +644,19 @@ public final class SkillCombatHandler {
             int bulwarkRank = data.getPerkRank("def_leg_immortal_bulwark");
             int windRank = data.getPerkRank("def_evasion_projectile_dodge");
             double chance = 0.0;
-            if (ghostRank > 0) chance += 0.06 + (ghostRank - 1) * 0.06;
-            if (mirageRank > 0) chance += mirageRank * 0.04;
-            if (bulwarkRank > 0) chance += bulwarkRank * 0.02;
+            if (ghostRank > 0) chance += ghostRank * 0.04;
+            if (mirageRank > 0) chance += mirageRank * 0.02;
+            if (bulwarkRank > 0) chance += bulwarkRank * 0.01;
             if (windRank > 0 && (src.is(DamageTypeTags.IS_PROJECTILE) || src.getDirectEntity() instanceof Projectile)) {
-                chance += 0.08 + windRank * 0.05;
+                chance += 0.05 + windRank * 0.03;
             }
-            chance = Math.min(0.25, chance);
+            chance = Math.min(0.15, chance);
             if (chance > 0.0 && defender.getRandom().nextDouble() < chance) {
                 event.setCanceled(true);
                 defender.serverLevel().sendParticles(ParticleTypes.END_ROD, defender.getX(), defender.getY() + 1.0, defender.getZ(), 14, 0.4, 0.6, 0.4, 0.08);
                 defender.serverLevel().playSound(null, defender.blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.55f, 1.65f);
                 if (mirageRank > 0) {
-                    defender.heal(mirageRank * 2.0f);
+                    defender.heal(mirageRank * 1.0f);
                     defender.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60, 1, true, false));
                 }
                 int counterRank = data.getPerkRank("def_evasion_counterstep");
@@ -695,8 +695,8 @@ public final class SkillCombatHandler {
                 int braceRank = defData.getPerkRank("def_shield_brace");
                 int bastionRank = defData.getPerkRank("def_leg_bastion_wall");
                 if (braceRank > 0) shieldDr += 0.03f + braceRank * 0.02f;
-                if (bastionRank > 0) shieldDr += bastionRank * 0.04f;
-                shieldDr = Math.min(0.20f, shieldDr);
+                if (bastionRank > 0) shieldDr += bastionRank * 0.03f;
+                shieldDr = Math.min(0.16f, shieldDr);
             }
 
             // 2. Last Stand (<40% HP damage reduction + Regen, capped at 25%)
@@ -1240,15 +1240,15 @@ public final class SkillCombatHandler {
             }
         }
 
-        // 6. Twin Echo Strike (Legendary Double Strike: 25/45/65% chance for 45/55/65% dmg, 0.75s ICD)
+        // 6. Twin Echo Strike (Legendary Double Strike: 12/20/28% chance for 40/50/60% dmg, 0.75s ICD)
         int dblRank = data.getPerkRank("melee_leg_double_strike");
         if (dblRank > 0) {
             long lastEcho = TWIN_ECHO_LAST_MS.getOrDefault(attacker.getUUID(), 0L);
             if (nowMs - lastEcho >= TWIN_ECHO_ICD_MS) {
-                double chance = Math.min(0.65, 0.25 + (dblRank - 1) * 0.20);
+                double chance = Math.min(0.28, 0.12 + (dblRank - 1) * 0.08);
                 if (attacker.getRandom().nextDouble() < chance) {
                     TWIN_ECHO_LAST_MS.put(attacker.getUUID(), nowMs);
-                    float echoMult = 0.45f + (dblRank - 1) * 0.10f;
+                    float echoMult = 0.40f + (dblRank - 1) * 0.10f;
                     DOUBLE_STRIKES.add(new ScheduledDoubleStrike(
                             attacker.getUUID(),
                             target.getUUID(),
@@ -1624,7 +1624,7 @@ public final class SkillCombatHandler {
             long lastHeal = SHIELD_HEAL_LAST_MS.getOrDefault(defender.getUUID(), 0L);
             if (nowMs - lastHeal >= SHIELD_PROC_ICD_MS) {
                 SHIELD_HEAL_LAST_MS.put(defender.getUUID(), nowMs);
-                defender.heal(mendRank * 1.0f + bastionRank * 2.0f);
+                defender.heal(mendRank * 1.0f + bastionRank * 1.0f);
                 if (bastionRank > 0) {
                     for (ServerPlayer ally : defender.serverLevel().players()) {
                         if (ally.isAlive() && ally.distanceToSqr(defender) <= 100.0) {
@@ -1678,15 +1678,15 @@ public final class SkillCombatHandler {
             int undyingRank = data.getPerkRank("def_leg_undying_resolve");
             if (undyingRank > 0) {
                 long nowMs = System.currentTimeMillis();
-                long cdMs = (155L - undyingRank * 20L) * 1000L;
+                long cdMs = (330L - undyingRank * 30L) * 1000L;
                 if (nowMs >= data.getUndyingCooldownUntilMs()) {
                     data.setUndyingCooldownUntilMs(nowMs + cdMs);
                     PlayerSkillData.save(sp, data);
                     event.setCanceled(true);
                     sp.setHealth(4.0f);
-                    sp.setAbsorptionAmount(Math.max(sp.getAbsorptionAmount(), 8.0f));
-                    sp.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 60, 3));
-                    sp.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 1));
+                    sp.setAbsorptionAmount(Math.max(sp.getAbsorptionAmount(), 6.0f));
+                    sp.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 50, 2));
+                    sp.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 80, 1));
                     sp.serverLevel().sendParticles(ParticleTypes.TOTEM_OF_UNDYING, sp.getX(), sp.getY() + 1.0, sp.getZ(), 40, 0.5, 0.8, 0.5, 0.35);
                     sp.serverLevel().playSound(null, sp.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0f, 1.0f);
                     sp.displayClientMessage(Component.literal("§6✦ Undying Resolve saved you from death!"), true);

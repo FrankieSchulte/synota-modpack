@@ -160,7 +160,7 @@
 			description: [
 				"Modern Industrialization Quantum technology is now unlocked.",
 				"",
-				"Assemble a Quantum Machine Hull and conquer three cross-realm titans (Helvar the Underworld Knight, the Lunar Monstrosity, and the Ancient Fire King) to claim the Soulbound Frontier Guild Hall of Fame Trophy directly."
+				"Assemble a Quantum Machine Hull and conquer three cross-realm titans (Helvar the Underworld Knight, the Lunar Monstrosity, and Tyros, First Flamebearer) to claim the Soulbound Frontier Guild Hall of Fame Trophy directly."
 			]
 			tasks: [
 				{
@@ -303,7 +303,8 @@
 			shape: "octagon"
 			size: 1.80d
 			icon: { id: "synota:apex_guild_trophy" }
-			dependencies: ["45E3D8F305BEAA70"]
+			dependencies: ["06FD9F631E3C7DE3", "53227D6A94BE8916"]
+			min_required_dependencies: 1
 			description: [
 				"From primitive Flint and Copper to Sky \\& Steel, Scorched Depths, Void Citadels, and finally uniting high science with deep arcana, your party has conquered ScrubNub Synota's Super Slimy Scientifically Sanctimonious Suite of Mods.",
 				"",
@@ -329,16 +330,6 @@
 					title: "Enshrine Party in Frontier Guild Hall of Fame"
 					icon: { id: "synota:apex_guild_trophy" }
 					command: "/astages add @p boss_t5_apex_conquered"
-					elevate_perms: true
-					silent: true
-					team_reward: true
-				}
-				{
-					id: "5A112E0A839EFD37"
-					type: "command"
-					title: "Broadcast Hall of Fame Celebration"
-					icon: { id: "synota:convergence_catalyst" }
-					command: "/synota banner @a milestone 5 HALL OF FAME | @p conquered Magitech Convergence — Frontier Guild Legend"
 					elevate_perms: true
 					silent: true
 					team_reward: true
@@ -388,12 +379,6 @@
 				}
 			]
 			rewards: [
-				{
-					id: "0765FDD4E859A285"
-					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 25
-				}
 				{
 					id: "57B3559FE0A67D20"
 					type: "xp"
@@ -465,12 +450,6 @@
 				}
 			]
 			rewards: [
-				{
-					id: "532329CC55F468CD"
-					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 30
-				}
 				{
 					id: "3404A520491F92C9"
 					type: "xp"

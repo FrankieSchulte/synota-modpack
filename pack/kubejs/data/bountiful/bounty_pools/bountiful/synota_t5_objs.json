@@ -6,72 +6,72 @@
       "content": "mekanism:pellet_antimatter",
       "amount": {
         "min": 1,
-        "max": 3
+        "max": 4
       },
-      "unitWorth": 3300000
+      "unitWorth": 320000
     },
     "t5_obj_mek_polonium": {
       "type": "item",
       "content": "mekanism:pellet_polonium",
       "amount": {
-        "min": 3,
-        "max": 10
+        "min": 4,
+        "max": 12
       },
-      "unitWorth": 780000
+      "unitWorth": 75000
     },
     "t5_obj_mek_plutonium": {
       "type": "item",
       "content": "mekanism:pellet_plutonium",
       "amount": {
-        "min": 3,
-        "max": 10
+        "min": 4,
+        "max": 12
       },
-      "unitWorth": 780000
+      "unitWorth": 75000
     },
     "t5_obj_cataclysm_void_core": {
       "type": "item",
       "content": "cataclysm:void_core",
       "amount": {
         "min": 2,
-        "max": 6
+        "max": 8
       },
-      "unitWorth": 1050000
+      "unitWorth": 110000
     },
     "t5_obj_cataclysm_storm_essence": {
       "type": "item",
       "content": "cataclysm:essence_of_the_storm",
       "amount": {
         "min": 2,
-        "max": 6
+        "max": 8
       },
-      "unitWorth": 1050000
+      "unitWorth": 110000
     },
     "t5_obj_cataclysm_witherite": {
       "type": "item",
       "content": "cataclysm:witherite_ingot",
       "amount": {
-        "min": 4,
-        "max": 10
+        "min": 6,
+        "max": 14
       },
-      "unitWorth": 260000
+      "unitWorth": 26000
     },
     "t5_obj_cataclysm_cursium": {
       "type": "item",
       "content": "cataclysm:cursium_ingot",
       "amount": {
-        "min": 3,
-        "max": 8
+        "min": 4,
+        "max": 10
       },
-      "unitWorth": 780000
+      "unitWorth": 75000
     },
     "t5_obj_fa_dark_nether_star": {
       "type": "item",
       "content": "forbidden_arcanus:dark_nether_star",
       "amount": {
         "min": 2,
-        "max": 6
+        "max": 8
       },
-      "unitWorth": 1050000
+      "unitWorth": 110000
     },
     "t5_obj_mi_iridium": {
       "type": "item",
@@ -80,70 +80,61 @@
         "min": 4,
         "max": 12
       },
-      "unitWorth": 520000
+      "unitWorth": 50000
     },
     "t5_obj_mi_quantum_circuit": {
       "type": "item",
       "content": "modern_industrialization:quantum_circuit",
       "amount": {
         "min": 2,
-        "max": 6
+        "max": 8
       },
-      "unitWorth": 1170000
+      "unitWorth": 140000
     },
     "t5_obj_oritech_prometheum": {
       "type": "item",
       "content": "oritech:prometheum_ingot",
       "amount": {
-        "min": 4,
-        "max": 12
+        "min": 6,
+        "max": 16
       },
-      "unitWorth": 325000
+      "unitWorth": 28000
     },
     "t5_obj_jdt_eclipsealloy": {
       "type": "item",
       "content": "justdirethings:eclipsealloy_ingot",
       "amount": {
-        "min": 4,
-        "max": 12
+        "min": 6,
+        "max": 16
       },
-      "unitWorth": 325000
+      "unitWorth": 28000
     },
     "t5_obj_silentgear_tyrian_steel": {
       "type": "item",
       "content": "silentgear:tyrian_steel_ingot",
       "amount": {
-        "min": 4,
-        "max": 12
+        "min": 6,
+        "max": 16
       },
-      "unitWorth": 325000
+      "unitWorth": 28000
     },
     "t5_obj_enigmatic_etherium": {
       "type": "item",
       "content": "enigmaticlegacyplus:etherium_ingot",
       "amount": {
-        "min": 4,
-        "max": 12
+        "min": 6,
+        "max": 16
       },
-      "unitWorth": 325000
-    },
-    "t5_obj_powah_nitro": {
-      "type": "item",
-      "content": "powah:crystal_nitro",
-      "amount": {
-        "min": 12,
-        "max": 32
-      },
-      "unitWorth": 32500
+      "unitWorth": 28000
     },
     "t5_obj_scguns_plasma_core": {
       "type": "item",
       "content": "scguns:plasma_core",
       "amount": {
-        "min": 4,
-        "max": 12
+        "min": 6,
+        "max": 16
       },
-      "unitWorth": 195000
+      "unitWorth": 18000
     }
   }
 }

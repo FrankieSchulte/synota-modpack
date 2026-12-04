@@ -64,7 +64,7 @@ LootJS.lootTables(function (event) {
     { entity: 'eternal_starlight:the_gatekeeper', skill: null, goldCoins: 3 },
     { entity: 'eternal_starlight:starlight_golem', skill: null, goldCoins: 4 },
     { entity: 'eternal_starlight:lunar_monstrosity', skill: null, goldCoins: 5 },
-    { entity: 'eternal_starlight:solar_creeper', skill: null, goldCoins: 4 },
+    { entity: 'eternal_starlight:permafrost', skill: null, goldCoins: 4 },
   ]
 
   for (var k = 0; k < tier3SideBosses.length; k++) {
@@ -96,7 +96,7 @@ var TIER3_SIDE_BOSS_IDS = [
   'eternal_starlight:the_gatekeeper',
   'eternal_starlight:starlight_golem',
   'eternal_starlight:lunar_monstrosity',
-  'eternal_starlight:solar_creeper',
+  'eternal_starlight:permafrost',
 ]
 
 var TIER3_NETHER_LORD_IDS = [
@@ -146,11 +146,11 @@ EntityEvents.death(function (event) {
   }
 
   if (TIER3_NETHER_LORD_IDS.indexOf(entityType) !== -1) {
-    server.runCommandSilent('synota banner @a boss 4 NETHER LORD CONQUERED | ' + bossName + ' slain by ' + killerName + ' · Claim Trophy + T3 Proof to Unseal The End')
+    server.runCommandSilent('synota banner @a boss 4 NETHER LORD CONQUERED | ' + bossName + ' slain by ' + killerName + ' · Claim Trophy to Unseal The End')
     server.tell(
       Text.darkPurple('⚔ ')
         .append(Text.yellow(killerName).bold())
-        .append(Text.darkPurple(' conquered Nether Lord ' + bossName + '. Submit the Nether Lord Trophy with Tech III or Magic III mastery to unlock Tier 4: Void & Mastery.'))
+        .append(Text.darkPurple(' conquered Nether Lord ' + bossName + '. Right-click the Nether Lord Trophy (or submit it in Chapter 3) to unlock Tier 4: Void & Mastery.'))
     )
   }
 })

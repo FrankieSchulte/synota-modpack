@@ -1,13 +1,13 @@
 {
   "attribute": "shippingbin:sell_multiplier",
   "input": {
-    "count": 8,
+    "count": 16,
     "ingredient": {
       "item": "reliquary:nebulous_heart"
     }
   },
   "output": {
     "id": "lightmanscurrency:coin_iron",
-    "count": 12
+    "count": 4
   }
 }

@@ -1,13 +1,13 @@
 {
   "attribute": "shippingbin:gem_sell_multiplier",
   "input": {
-    "count": 2,
+    "count": 4,
     "ingredient": {
       "item": "forbidden_arcanus:stellarite_piece"
     }
   },
   "output": {
     "id": "lightmanscurrency:coin_gold",
-    "count": 3
+    "count": 2
   }
 }

@@ -33,6 +33,126 @@
 			rewards: []
 		}
 		{
+			id: "727C9AD8BDBB88E2"
+			title: "Tier 1: The Frontier \\& Forges Armors"
+			subtitle: "Unlocked after Tier 0 Capstone · Guild Initiation Seal"
+			x: -2.0d
+			y: 2.4d
+			shape: "diamond"
+			size: 1.45d
+			optional: true
+			icon: { id: "minecraft:iron_chestplate" }
+			description: [
+				"Unlocks alongside Iron, Tin, Silver, Lead, Productive Metalworks, and Apprentice Magic."
+				""
+				"Craftable frontier plates, mage robes, and early boss headgear."
+			]
+			tasks: [
+				{
+					id: "3C2280F4A3396CF5"
+					type: "checkmark"
+					title: "Browse Tier 1 catalog"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "73DE29996E85BE17"
+			title: "Tier 2: Sky \\& Steel Armors"
+			subtitle: "Unlocked after Tier 1 Frontier Guardian · Sky \\& Tech II"
+			x: -2.0d
+			y: 6.4d
+			shape: "diamond"
+			size: 1.45d
+			optional: true
+			icon: { id: "aether:gravitite_chestplate" }
+			description: [
+				"Unlocks alongside The Aether, Diamond veins, Oritech, Just Dire Things, and Nature's Aura."
+				""
+				"High-mobility sky plate, elemental mage robes, and Aether dungeon treasures."
+			]
+			tasks: [
+				{
+					id: "47919919F48ACDA6"
+					type: "checkmark"
+					title: "Browse Tier 2 catalog"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "01AB5D94A70D64C4"
+			title: "Tier 3: Scorched Depths Armors"
+			subtitle: "Unlocked after Aether Sun Spirit · Nether \\& Eternal Starlight"
+			x: -2.0d
+			y: 10.4d
+			shape: "diamond"
+			size: 1.45d
+			optional: true
+			icon: { id: "cataclysm:ignitium_chestplate" }
+			description: [
+				"Unlocks alongside The Nether, Eternal Starlight, Occultism, Malum, Forbidden \\& Arcanus, and EvilCraft."
+				""
+				"Netherite, Starlight alloys, spirit-forged plate, and Nether Lord boss armor."
+			]
+			tasks: [
+				{
+					id: "7D32F238C0610A85"
+					type: "checkmark"
+					title: "Browse Tier 3 catalog"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "037AEF7B558E4EC0"
+			title: "Tier 4: Void \\& Mastery Armors"
+			subtitle: "Unlocked after Tier 3 Nether Lord + Branch Proof · Endgame Sets"
+			x: -2.0d
+			y: 14.4d
+			shape: "diamond"
+			size: 1.45d
+			optional: true
+			icon: { id: "mekanism:mekasuit_bodyarmor" }
+			description: [
+				"Unlocks alongside The End, Mekanism 10.7, Oritech Prometheum, Eclipse Alloy, and Cataclysm Guardians."
+				""
+				"Powered exosuits, Archmage Netherite robes, and apex dungeon plate."
+			]
+			tasks: [
+				{
+					id: "45C8477E3EE64DD9"
+					type: "checkmark"
+					title: "Browse Tier 4 catalog"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "249DA6B74CCCEC0E"
+			title: "Tier 5: Magitech Convergence Armors"
+			subtitle: "Unlocked after Tier 4 Gate · Peak Prestige Gear"
+			x: -2.0d
+			y: 18.4d
+			shape: "diamond"
+			size: 1.45d
+			optional: true
+			icon: { id: "modern_industrialization:quantum_chestplate" }
+			description: [
+				"Unlocks alongside Tier 5: Magitech Convergence."
+				""
+				"Absolute pinnacle prestige armor representing total mastery of the pack."
+			]
+			tasks: [
+				{
+					id: "293824346BC9A216"
+					type: "checkmark"
+					title: "Browse Tier 5 catalog"
+				}
+			]
+			rewards: []
+		}
+		{
 			id: "62C1B2562E561B1A"
 			title: "Vanilla: Leather \\& Turtle Armor"
 			subtitle: "Tier 0 · Starter Defense \\& Water Breathing"
@@ -104,9 +224,9 @@
 		{
 			id: "22F32E3CD5A20184"
 			title: "Hexerei: Mushroom Witch Hat"
-			subtitle: "Tier 0 · Early Utility Hat"
-			x: 4.8d
-			y: 0.0d
+			subtitle: "Tier 1 · Early Utility Hat"
+			x: 0.0d
+			y: 2.4d
 			shape: "rsquare"
 			optional: true
 			icon: { id: "hexerei:mushroom_witch_hat" }
@@ -125,34 +245,10 @@
 			rewards: []
 		}
 		{
-			id: "727C9AD8BDBB88E2"
-			title: "Tier 1: The Frontier \\& Forges Armors"
-			subtitle: "Unlocked after Tier 0 Capstone · Guild Initiation Seal"
-			x: -2.0d
-			y: 2.4d
-			shape: "diamond"
-			size: 1.45d
-			optional: true
-			icon: { id: "minecraft:iron_chestplate" }
-			description: [
-				"Unlocks alongside Iron, Tin, Silver, Lead, Productive Metalworks, and Apprentice Magic."
-				""
-				"Craftable frontier plates, mage robes, and early boss headgear."
-			]
-			tasks: [
-				{
-					id: "3C2280F4A3396CF5"
-					type: "checkmark"
-					title: "Browse Tier 1 catalog"
-				}
-			]
-			rewards: []
-		}
-		{
 			id: "7D15F6DAD82E969D"
 			title: "Vanilla: Iron, Chain \\& Gold Armor"
 			subtitle: "Tier 1 · Core Frontier Metals"
-			x: 0.0d
+			x: 1.6d
 			y: 2.4d
 			shape: "rsquare"
 			optional: true
@@ -175,7 +271,7 @@
 			id: "402F82756FC85CAD"
 			title: "Mekanism Tools: Bronze \\& Lapis Armor"
 			subtitle: "Tier 1 · Foundry Alloys"
-			x: 1.6d
+			x: 3.2d
 			y: 2.4d
 			shape: "rsquare"
 			optional: true
@@ -198,7 +294,7 @@
 			id: "6A55FC420547D826"
 			title: "Caverns \\& Chasms: Silver Armor"
 			subtitle: "Tier 1 · Anti-Undead Metal Set"
-			x: 3.2d
+			x: 4.8d
 			y: 2.4d
 			shape: "rsquare"
 			optional: true
@@ -221,7 +317,7 @@
 			id: "2B17457DE6E20F2A"
 			title: "Just Dire Things: Ferricore Armor"
 			subtitle: "Tier 1 · Upgradable Tech Armor"
-			x: 4.8d
+			x: 6.4d
 			y: 2.4d
 			shape: "rsquare"
 			optional: true
@@ -244,7 +340,7 @@
 			id: "5FC14FE2B6F25B4C"
 			title: "Ars Nouveau: Sorcerer Robes"
 			subtitle: "Tier 1 · Apprentice Mana Set"
-			x: 6.4d
+			x: 8.0d
 			y: 2.4d
 			shape: "rsquare"
 			optional: true
@@ -267,7 +363,7 @@
 			id: "12633026119D9B16"
 			title: "Iron's Spells: Wandering Magician"
 			subtitle: "Tier 1 · Starter Spellcaster Set"
-			x: 8.0d
+			x: 9.6d
 			y: 2.4d
 			shape: "rsquare"
 			optional: true
@@ -290,7 +386,7 @@
 			id: "1AF3F556C6258B77"
 			title: "Iron's Spells: Wizard \\& Pumpkin Sets"
 			subtitle: "Tier 1 · Early Mage Armor"
-			x: 9.6d
+			x: 11.2d
 			y: 2.4d
 			shape: "rsquare"
 			optional: true
@@ -313,7 +409,7 @@
 			id: "6ED8E546B71D7ADC"
 			title: "Hexerei: Witch, Druid \\& Orc Sets"
 			subtitle: "Tier 1 · Coven \\& Wild Attire"
-			x: 11.2d
+			x: 12.8d
 			y: 2.4d
 			shape: "rsquare"
 			optional: true
@@ -336,8 +432,8 @@
 			id: "2DA82C77A14317DA"
 			title: "Mowzie's Mobs: Wrought \\& Geomancer"
 			subtitle: "Tier 1 · Frontier Boss Gear"
-			x: 0.0d
-			y: 4.0d
+			x: 14.4d
+			y: 2.4d
 			shape: "rsquare"
 			optional: true
 			icon: { id: "mowziesmobs:wrought_helmet" }
@@ -359,8 +455,8 @@
 			id: "38ADDE0425692523"
 			title: "Born in Chaos: Spiny Shell \\& Hats"
 			subtitle: "Tier 1 · Nocturnal Hunter Drops"
-			x: 1.6d
-			y: 4.0d
+			x: 16.0d
+			y: 2.4d
 			shape: "rsquare"
 			optional: true
 			icon: { id: "born_in_chaos_v1:spiny_shell_armor_chestplate" }
@@ -382,8 +478,8 @@
 			id: "3B5D1C7B1775AA90"
 			title: "Weapons of Miracles: Golden Set"
 			subtitle: "Tier 1 · Martial Arts Accents"
-			x: 3.2d
-			y: 4.0d
+			x: 17.6d
+			y: 2.4d
 			shape: "rsquare"
 			optional: true
 			icon: { id: "wom:golden_kit" }
@@ -405,7 +501,7 @@
 			id: "188E926F2CA293B9"
 			title: "Scorched Guns: Scrap \\& Redcoat Armor"
 			subtitle: "Tier 1 · Frontier Gunner Plate"
-			x: 4.8d
+			x: 0.0d
 			y: 4.0d
 			shape: "rsquare"
 			optional: true
@@ -428,7 +524,7 @@
 			id: "17D3B1C30B283268"
 			title: "Silent Gear: Modular Armor"
 			subtitle: "Tier 1+ · Custom Blueprint Armor"
-			x: 6.4d
+			x: 1.6d
 			y: 4.0d
 			shape: "rsquare"
 			optional: true
@@ -451,7 +547,7 @@
 			id: "20F3A6C2FC87F75F"
 			title: "Reliquary: Witch Hat"
 			subtitle: "Tier 1 · Apprentice Relic Headwear"
-			x: 8.0d
+			x: 3.2d
 			y: 4.0d
 			shape: "rsquare"
 			optional: true
@@ -474,7 +570,7 @@
 			id: "1DC48E386D01A212"
 			title: "Iron's Gems 'n Jewelry: Socketed Rings"
 			subtitle: "Tier 1+ · Custom Curios Jewelry"
-			x: 9.6d
+			x: 4.8d
 			y: 4.0d
 			shape: "rsquare"
 			optional: true
@@ -489,30 +585,6 @@
 					id: "7ACCD94DDDE2541D"
 					item: { count: 1, id: "irons_jewelry:ring" }
 					type: "item"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "73DE29996E85BE17"
-			title: "Tier 2: Sky \\& Steel Armors"
-			subtitle: "Unlocked after Tier 1 Frontier Guardian · Sky \\& Tech II"
-			x: -2.0d
-			y: 6.4d
-			shape: "diamond"
-			size: 1.45d
-			optional: true
-			icon: { id: "aether:gravitite_chestplate" }
-			description: [
-				"Unlocks alongside The Aether, Diamond veins, Oritech, Just Dire Things, and Nature's Aura."
-				""
-				"High-mobility sky plate, elemental mage robes, and Aether dungeon treasures."
-			]
-			tasks: [
-				{
-					id: "47919919F48ACDA6"
-					type: "checkmark"
-					title: "Browse Tier 2 catalog"
 				}
 			]
 			rewards: []
@@ -705,8 +777,8 @@
 			id: "4838496522D949C6"
 			title: "Born in Chaos: Dark Metal Armor"
 			subtitle: "Tier 2 · Cursed Knight Plate"
-			x: 0.0d
-			y: 8.0d
+			x: 12.8d
+			y: 6.4d
 			shape: "rsquare"
 			optional: true
 			icon: { id: "born_in_chaos_v1:dark_metal_armor_chestplate" }
@@ -728,8 +800,8 @@
 			id: "61AAD6F07222406A"
 			title: "Ars Nouveau: Arcanist \\& Elemental Robes"
 			subtitle: "Tier 2 · Upgraded Spellwear"
-			x: 1.6d
-			y: 8.0d
+			x: 14.4d
+			y: 6.4d
 			shape: "rsquare"
 			optional: true
 			icon: { id: "ars_elemental:fire_robes" }
@@ -751,8 +823,8 @@
 			id: "32CF686EC7947EB7"
 			title: "Iron's Spells: School Master Robes"
 			subtitle: "Tier 2 · Pyromancer to Shadowwalker"
-			x: 3.2d
-			y: 8.0d
+			x: 16.0d
+			y: 6.4d
 			shape: "rsquare"
 			optional: true
 			icon: { id: "irons_spellbooks:pyromancer_chestplate" }
@@ -774,8 +846,8 @@
 			id: "7A70742318F997BB"
 			title: "Weapons of Miracles: Diamond \\& Emerald"
 			subtitle: "Tier 2 · Agile Martial Sets"
-			x: 4.8d
-			y: 8.0d
+			x: 17.6d
+			y: 6.4d
 			shape: "rsquare"
 			optional: true
 			icon: { id: "wom:diamond_crown" }
@@ -797,7 +869,7 @@
 			id: "0DD66B477B555726"
 			title: "Scorched Guns: Anthralite, Brass \\& Cog Knight"
 			subtitle: "Tier 2 · Ballistic Plate"
-			x: 6.4d
+			x: 0.0d
 			y: 8.0d
 			shape: "rsquare"
 			optional: true
@@ -812,30 +884,6 @@
 					id: "5B821DB32E950B7E"
 					item: { count: 1, id: "scguns:treated_brass_chestplate" }
 					type: "item"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "01AB5D94A70D64C4"
-			title: "Tier 3: Scorched Depths Armors"
-			subtitle: "Unlocked after Aether Sun Spirit · Nether \\& Eternal Starlight"
-			x: -2.0d
-			y: 10.4d
-			shape: "diamond"
-			size: 1.45d
-			optional: true
-			icon: { id: "cataclysm:ignitium_chestplate" }
-			description: [
-				"Unlocks alongside The Nether, Eternal Starlight, Occultism, Malum, Forbidden \\& Arcanus, and EvilCraft."
-				""
-				"Netherite, Starlight alloys, spirit-forged plate, and Nether Lord boss armor."
-			]
-			tasks: [
-				{
-					id: "7D32F238C0610A85"
-					type: "checkmark"
-					title: "Browse Tier 3 catalog"
 				}
 			]
 			rewards: []
@@ -1028,8 +1076,8 @@
 			id: "08860EF9279DB91F"
 			title: "Malum: Soul Hunter \\& Soul Stained Steel"
 			subtitle: "Tier 3 · Spirit-Infused Gear"
-			x: 0.0d
-			y: 12.0d
+			x: 12.8d
+			y: 10.4d
 			shape: "rsquare"
 			optional: true
 			icon: { id: "malum:soul_stained_steel_chestplate" }
@@ -1051,8 +1099,8 @@
 			id: "323557644D8FF9EA"
 			title: "Forbidden \\& Arcanus: Draco Arcanus \\& Mortem"
 			subtitle: "Tier 3 · Hephaestus Ritual Armor"
-			x: 1.6d
-			y: 12.0d
+			x: 14.4d
+			y: 10.4d
 			shape: "rsquare"
 			optional: true
 			icon: { id: "forbidden_arcanus:draco_arcanus_chestplate" }
@@ -1074,8 +1122,8 @@
 			id: "741C749DE7E736E2"
 			title: "Ars Nouveau: Battlemage Robes"
 			subtitle: "Tier 3 · Armored Spellcaster Set"
-			x: 3.2d
-			y: 12.0d
+			x: 16.0d
+			y: 10.4d
 			shape: "rsquare"
 			optional: true
 			icon: { id: "ars_nouveau:battlemage_robes" }
@@ -1097,8 +1145,8 @@
 			id: "6271B78A63315091"
 			title: "Born in Chaos: Nightmare Mantle"
 			subtitle: "Tier 3 · Shadow Stealth Armor"
-			x: 4.8d
-			y: 12.0d
+			x: 17.6d
+			y: 10.4d
 			shape: "rsquare"
 			optional: true
 			icon: { id: "born_in_chaos_v1:nightmare_mantleofthe_night_chestplate" }
@@ -1120,7 +1168,7 @@
 			id: "6A2A7B959245D30A"
 			title: "Weapons of Miracles: Netherite Set"
 			subtitle: "Tier 3 · Heavy Martial Accessories"
-			x: 6.4d
+			x: 0.0d
 			y: 12.0d
 			shape: "rsquare"
 			optional: true
@@ -1143,7 +1191,7 @@
 			id: "06FD8D9C02374947"
 			title: "Scorched Guns: Diamond Steel Armor"
 			subtitle: "Tier 3 · Heavy Gunner Plate"
-			x: 8.0d
+			x: 1.6d
 			y: 12.0d
 			shape: "rsquare"
 			optional: true
@@ -1166,7 +1214,7 @@
 			id: "3100F692A046815C"
 			title: "Occultism: Otherworld Goggles"
 			subtitle: "Tier 3 · Third-Eye Spirit Sight"
-			x: 9.6d
+			x: 3.2d
 			y: 12.0d
 			shape: "rsquare"
 			optional: true
@@ -1189,7 +1237,7 @@
 			id: "386B82A2F67B34BD"
 			title: "Cataclysm Spellbooks: Ignis, Pharaoh \\& Engineer"
 			subtitle: "Tier 3 · Boss Caster Armor"
-			x: 11.2d
+			x: 4.8d
 			y: 12.0d
 			shape: "rsquare"
 			optional: true
@@ -1204,30 +1252,6 @@
 					id: "3EA9A4670F436B82"
 					item: { count: 1, id: "cataclysm_spellbooks:ignis_chestplate" }
 					type: "item"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "037AEF7B558E4EC0"
-			title: "Tier 4: Void \\& Mastery Armors"
-			subtitle: "Unlocked after Tier 3 Nether Lord + Branch Proof · Endgame Sets"
-			x: -2.0d
-			y: 14.4d
-			shape: "diamond"
-			size: 1.45d
-			optional: true
-			icon: { id: "mekanism:mekasuit_bodyarmor" }
-			description: [
-				"Unlocks alongside The End, Mekanism 10.7, Oritech Prometheum, Eclipse Alloy, and Cataclysm Guardians."
-				""
-				"Powered exosuits, Archmage Netherite robes, and apex dungeon plate."
-			]
-			tasks: [
-				{
-					id: "45C8477E3EE64DD9"
-					type: "checkmark"
-					title: "Browse Tier 4 catalog"
 				}
 			]
 			rewards: []
@@ -1420,8 +1444,8 @@
 			id: "2E7DB98181286E94"
 			title: "Malum: Malignant Stronghold Armor"
 			subtitle: "Tier 4 · Eldritch Bastion Plate"
-			x: 0.0d
-			y: 16.0d
+			x: 12.8d
+			y: 14.4d
 			shape: "rsquare"
 			optional: true
 			icon: { id: "malum:malignant_stronghold_chestplate" }
@@ -1443,8 +1467,8 @@
 			id: "67DAC13253327A07"
 			title: "Forbidden \\& Arcanus: Tyr Armor"
 			subtitle: "Tier 4 · Hephaestus Pinnacle Plate"
-			x: 1.6d
-			y: 16.0d
+			x: 14.4d
+			y: 14.4d
 			shape: "rsquare"
 			optional: true
 			icon: { id: "forbidden_arcanus:tyr_chestplate" }
@@ -1466,8 +1490,8 @@
 			id: "51FCE59B1E02B320"
 			title: "Iron's Spells: Netherite Mage Armor"
 			subtitle: "Tier 4 · Archmage Battleplate"
-			x: 3.2d
-			y: 16.0d
+			x: 16.0d
+			y: 14.4d
 			shape: "rsquare"
 			optional: true
 			icon: { id: "irons_spellbooks:netherite_mage_chestplate" }
@@ -1489,8 +1513,8 @@
 			id: "302849C0049248B5"
 			title: "Scorched Guns: Modular ExoSuit"
 			subtitle: "Tier 4 · Powered Gunner Exosuit"
-			x: 4.8d
-			y: 16.0d
+			x: 17.6d
+			y: 14.4d
 			shape: "rsquare"
 			optional: true
 			icon: { id: "scguns:exo_suit_chestplate" }
@@ -1512,7 +1536,7 @@
 			id: "01DD1BCA378E9460"
 			title: "Enigmatic Legacy+: Etherium Armor"
 			subtitle: "Tier 4 · Astral Endgame Plate"
-			x: 6.4d
+			x: 0.0d
 			y: 16.0d
 			shape: "rsquare"
 			optional: true
@@ -1535,7 +1559,7 @@
 			id: "0DED3C3765AAC3B4"
 			title: "Cataclysm Spellbooks: Abyssal \\& Cursium Mage"
 			subtitle: "Tier 4 · Guardian Arcane Sets"
-			x: 8.0d
+			x: 1.6d
 			y: 16.0d
 			shape: "rsquare"
 			optional: true
@@ -1558,7 +1582,7 @@
 			id: "3CB2A3BFE82A0FB9"
 			title: "Cataclysm Spellbooks: Excelsius Technomancer"
 			subtitle: "Tier 4 · Harbinger Cyber-Mage"
-			x: 9.6d
+			x: 3.2d
 			y: 16.0d
 			shape: "rsquare"
 			optional: true
@@ -1578,25 +1602,24 @@
 			rewards: []
 		}
 		{
-			id: "249DA6B74CCCEC0E"
-			title: "Tier 5: Magitech Convergence Armors"
-			subtitle: "Unlocked after Tier 4 Gate · Peak Prestige Gear"
-			x: -2.0d
-			y: 18.4d
-			shape: "diamond"
-			size: 1.45d
+			id: "21777320722F1A45"
+			title: "Eternal Stella Unbreakable Loadout"
+			subtitle: "Tier 4 · Forged for Eternity"
+			x: 4.8d
+			y: 16.0d
+			shape: "rsquare"
 			optional: true
-			icon: { id: "modern_industrialization:quantum_chestplate" }
+			icon: { id: "forbidden_arcanus:eternal_stella" }
 			description: [
-				"Unlocks alongside Tier 5: Magitech Convergence."
+				"Upgrade: Apply Eternal Stella to any Tier 4-5 signature armor in a Smithing Table."
 				""
-				"Absolute pinnacle prestige armor representing total mastery of the pack."
+				"Seals your favorite Magitech Convergence armor set with permanent indestructibility."
 			]
 			tasks: [
 				{
-					id: "293824346BC9A216"
-					type: "checkmark"
-					title: "Browse Tier 5 catalog"
+					id: "1BE6BA1CB38C73FF"
+					item: { count: 1, id: "forbidden_arcanus:eternal_stella" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1619,29 +1642,6 @@
 				{
 					id: "3B88FBF7EC17AE5B"
 					item: { count: 1, id: "modern_industrialization:quantum_chestplate" }
-					type: "item"
-				}
-			]
-			rewards: []
-		}
-		{
-			id: "21777320722F1A45"
-			title: "Eternal Stella Unbreakable Loadout"
-			subtitle: "Tier 5 · Forged for Eternity"
-			x: 1.6d
-			y: 18.4d
-			shape: "rsquare"
-			optional: true
-			icon: { id: "forbidden_arcanus:eternal_stella" }
-			description: [
-				"Upgrade: Apply Eternal Stella to any Tier 4-5 signature armor in a Smithing Table."
-				""
-				"Seals your favorite Magitech Convergence armor set with permanent indestructibility."
-			]
-			tasks: [
-				{
-					id: "1BE6BA1CB38C73FF"
-					item: { count: 1, id: "forbidden_arcanus:eternal_stella" }
 					type: "item"
 				}
 			]

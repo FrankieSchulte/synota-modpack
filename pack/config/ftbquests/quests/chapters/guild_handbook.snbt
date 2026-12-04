@@ -14,6 +14,7 @@
 			subtitle: "Tiers 0-5, Tech \\& Magic lanes, and soft-loot gating"
 			x: 0.0d
 			y: 0.0d
+			optional: true
 			shape: "hexagon"
 			size: 1.30d
 			icon: { id: "synota:guild_charter" }
@@ -47,15 +48,15 @@
 			subtitle: "Viewing and customizing mod hotkeys in Options"
 			x: 2.2d
 			y: 0.0d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "minecraft:compass" }
-			dependencies: ["27A64D8E0F8258AC"]
 			description: [
 				"Every mod hotkey in this pack is pre-configured with zero conflicts, and you can view or rebind any action anytime under Options -> Controls -> Key Binds.",
 				"",
 				"Useful categories to search in Key Binds:",
 				"",
-				"• FTB Quests (quest book) and Puffish Skills (four-tab Skill Tree).",
+				"• FTB Quests ([N]), Synota Combat Mastery ([K]), and Pufferfish's Life Skills ([P], three-tab utility tree).",
 				"",
 				"• Curios (accessory menu), Relics (active abilities), and Sophisticated Backpacks (open worn backpack).",
 				"",
@@ -84,9 +85,9 @@
 			subtitle: "Combat Mastery drafts, Life Skills, and Fateweaver Reroll Tokens"
 			x: 4.4d
 			y: 0.0d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "synota:perk_reroll_token" }
-			dependencies: ["5E1AACE9900B8352"]
 			description: [
 				"Your character grows through two complementary progression systems: Roguelike Combat Mastery and Life Skills.",
 				"",
@@ -117,9 +118,9 @@
 			subtitle: "100:1 currency ladder, Shipping Bin, and Bounties"
 			x: 6.6d
 			y: 0.0d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "lightmanscurrency:coin_gold" }
-			dependencies: ["4EADB5C635B22BAD"]
 			description: [
 				"The Frontier Guild uses a 100:1 four-tier currency: 100 Copper = 1 Silver, 100 Silver = 1 Gold, and 100 Gold = 1 Platinum.",
 				"",
@@ -150,9 +151,9 @@
 			subtitle: "Bank safety, corpses, and Soulbound relics"
 			x: 0.0d
 			y: 2.2d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "lightmanscurrency:atm" }
-			dependencies: ["27A64D8E0F8258AC"]
 			description: [
 				"Dying carries light coin stakes so banking matters, without punishing item loss.",
 				"",
@@ -183,9 +184,9 @@
 			subtitle: "Sharing tier unlocks, base claims, and instanced loot"
 			x: 2.2d
 			y: 2.2d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "synota:guild_catchup_t1" }
-			dependencies: ["72861E5DE4FF18ED"]
 			description: [
 				"Multiplayer progression is designed so groups can play together smoothly at any pace.",
 				"",
@@ -216,9 +217,9 @@
 			subtitle: "In-game troubleshooting for tricky mod setups"
 			x: 4.4d
 			y: 2.2d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "minecraft:writable_book" }
-			dependencies: ["160B16734ACF12A3"]
 			description: [
 				"If a Productive Metalworks Foundry, Oritech multiblock, Nature's Aura altar, Hephaestus Forge, Occultism pentacle, Refined Storage 2 grid, or Mekanism reactor refuses to work, Synota Oracle can help diagnose it.",
 				"",
@@ -247,9 +248,9 @@
 			subtitle: "How Progression, Side Guides, and Market tabs are organized"
 			x: 6.6d
 			y: 2.2d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "minecraft:bookshelf" }
-			dependencies: ["39739DE0FC5779F5"]
 			description: [
 				"Open the sidebar on the left edge of the questbook to browse all four sections:",
 				"",
@@ -280,9 +281,9 @@
 			subtitle: "Call out loot, hazards, and talk in proximity voice"
 			x: 0.0d
 			y: 4.4d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "minecraft:bell" }
-			dependencies: ["160B16734ACF12A3"]
 			description: [
 				"Coordinate dungeon dives, boss telegraphs, and ore finds effortlessly with built-in multiplayer communication tools.",
 				"",
@@ -311,9 +312,9 @@
 			subtitle: "Horseman mounts, Trading Post, and full Curios death safety"
 			x: 2.2d
 			y: 4.4d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "tradingpost:trading_post" }
-			dependencies: ["72861E5DE4FF18ED"]
 			description: [
 				"Three quality-of-life companions smooth out exploration, villager trading, and death recovery across the Frontier.",
 				"",
@@ -344,9 +345,9 @@
 			subtitle: "Push-to-Talk Oracle questions and Deep Dark Sculk voice alerts"
 			x: 4.4d
 			y: 4.4d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "minecraft:sculk_sensor" }
-			dependencies: ["10A20A0D5E480542"]
 			description: [
 				"Your microphone interacts directly with both Verity and the world around you.",
 				"",
@@ -375,9 +376,9 @@
 			subtitle: "Easy Anvils upgrades and Comfortable Campfires healing"
 			x: 6.6d
 			y: 4.4d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "minecraft:campfire" }
-			dependencies: ["7F52476621D60F65"]
 			description: [
 				"Small homestead upgrades make enchanting, repairing, and resting between expeditions much smoother.",
 				"",

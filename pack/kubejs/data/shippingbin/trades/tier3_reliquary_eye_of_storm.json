@@ -1,13 +1,13 @@
 {
   "attribute": "shippingbin:sell_multiplier",
   "input": {
-    "count": 2,
+    "count": 8,
     "ingredient": {
       "item": "reliquary:eye_of_the_storm"
     }
   },
   "output": {
     "id": "lightmanscurrency:coin_iron",
-    "count": 24
+    "count": 8
   }
 }

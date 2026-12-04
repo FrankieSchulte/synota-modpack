@@ -1,0 +1,14 @@
+{
+  "replace": true,
+  "values": [
+    "#minecraft:is_mountain",
+    "minecraft:stony_peaks",
+    "minecraft:jagged_peaks",
+    "minecraft:frozen_peaks",
+    "minecraft:cherry_grove",
+    {
+      "id": "#dungeons_arise:collections/other_cherry",
+      "required": false
+    }
+  ]
+}

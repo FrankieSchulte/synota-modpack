@@ -9,11 +9,29 @@
 	default_hide_dependency_lines: true
 	quests: [
 		{
+			id: "228BF79DA17E8CBF"
+			title: "Tier 1: Frontier Supplies"
+			subtitle: "Foundry, Magic, Gems \\& Compasses"
+			x: -2.0d
+			y: 0.0d
+			optional: true
+			shape: "hexagon"
+			icon: { id: "synota:guild_initiation_seal" }
+			tasks: [
+				{
+					id: "1B6CAEB4A17AA5BE"
+					type: "checkmark"
+					title: "Tier 1: Frontier Supplies"
+				}
+			]
+		}
+		{
 			id: "5EBD8C35964C0917"
 			title: "Cross-Branch: Bronze Ingots (x8)"
 			subtitle: "12 Silver · Tier 1 Foundry Alloy"
 			x: 0.0d
 			y: 0.0d
+			optional: true
 			shape: "circle"
 			icon: { id: "mekanism:ingot_bronze" }
 			can_repeat: true
@@ -51,6 +69,7 @@
 			subtitle: "5 Silver · Productive Metalworks Brick"
 			x: 1.6d
 			y: 0.0d
+			optional: true
 			shape: "circle"
 			icon: { id: "productivemetalworks:black_fire_bricks" }
 			can_repeat: true
@@ -88,6 +107,7 @@
 			subtitle: "6 Silver · Tier 1 Magic Material"
 			x: 3.2d
 			y: 0.0d
+			optional: true
 			shape: "circle"
 			icon: { id: "ars_nouveau:source_gem" }
 			can_repeat: true
@@ -125,6 +145,7 @@
 			subtitle: "6 Silver · Tier 1 Magic Material"
 			x: 4.8d
 			y: 0.0d
+			optional: true
 			shape: "circle"
 			icon: { id: "irons_spellbooks:arcane_essence" }
 			can_repeat: true
@@ -162,6 +183,7 @@
 			subtitle: "12 Silver · Locate the Void Blossom"
 			x: 6.4d
 			y: 0.0d
+			optional: true
 			shape: "circle"
 			icon: { id: "bosses_of_mass_destruction:void_lily" }
 			can_repeat: true
@@ -193,11 +215,294 @@
 			]
 		}
 		{
+			id: "606AEAF1BA8F5DDB"
+			title: "Tracker: Nature's Compass"
+			subtitle: "12 Silver · Continental Biome Locator"
+			x: 8.0d
+			y: 0.0d
+			optional: true
+			shape: "circle"
+			icon: { id: "naturescompass:naturescompass" }
+			can_repeat: true
+			description: [
+				"Pinpoint distant Deserts, Swamps, Warm Oceans, and Frozen Peaks across wide Tectonic continents."
+			]
+			tasks: [
+				{
+					id: "675EE07C7EA72CBB"
+					type: "gamestage"
+					stage: "tier_1_frontier"
+					title: "Requires Tier 1: Frontier"
+					icon: { id: "synota:guild_initiation_seal" }
+				}
+				{
+					id: "1B4A8020FD2BC234"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 12L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "1AC5A109D6F6131E"
+					type: "item"
+					item: "naturescompass:naturescompass"
+				}
+			]
+		}
+		{
+			id: "179999327AA695F2"
+			title: "Jewelry T1: Cut Garnet (x4)"
+			subtitle: "12 Silver · Iron's Jewelry Gem"
+			x: 9.6d
+			y: 0.0d
+			optional: true
+			shape: "circle"
+			icon: { id: "irons_jewelry:garnet" }
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (12 Silver · Socketable Garnet Gems)"
+			]
+			tasks: [
+				{
+					id: "33BC15D930522A63"
+					type: "gamestage"
+					stage: "tier_1_frontier"
+					title: "Requires Tier 1: Frontier"
+					icon: { id: "synota:guild_initiation_seal" }
+				}
+				{
+					id: "18438858F39E6FD3"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 12L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "1B3A3BC41F52C801"
+					type: "item"
+					item: "irons_jewelry:garnet"
+					count: 4
+				}
+			]
+		}
+		{
+			id: "48116D4A5A49DEB1"
+			title: "Jewelry T1: Cut Peridot (x4)"
+			subtitle: "12 Silver · Iron's Jewelry Gem"
+			x: 11.2d
+			y: 0.0d
+			optional: true
+			shape: "circle"
+			icon: { id: "irons_jewelry:peridot" }
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (12 Silver · Socketable Peridot Gems)"
+			]
+			tasks: [
+				{
+					id: "13901823BA6D166A"
+					type: "gamestage"
+					stage: "tier_1_frontier"
+					title: "Requires Tier 1: Frontier"
+					icon: { id: "synota:guild_initiation_seal" }
+				}
+				{
+					id: "103105DE309DE463"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 12L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "3C0991769B9E917B"
+					type: "item"
+					item: "irons_jewelry:peridot"
+					count: 4
+				}
+			]
+		}
+		{
+			id: "18C47015B07BD9AF"
+			title: "Jewelry T1: Cut Topaz (x4)"
+			subtitle: "12 Silver · Iron's Jewelry Gem"
+			x: 12.8d
+			y: 0.0d
+			optional: true
+			shape: "circle"
+			icon: { id: "irons_jewelry:topaz" }
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (12 Silver · Socketable Topaz Gems)"
+			]
+			tasks: [
+				{
+					id: "25ED0CE069900138"
+					type: "gamestage"
+					stage: "tier_1_frontier"
+					title: "Requires Tier 1: Frontier"
+					icon: { id: "synota:guild_initiation_seal" }
+				}
+				{
+					id: "12C002617742CDCB"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 12L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "14EAEC4390471170"
+					type: "item"
+					item: "irons_jewelry:topaz"
+					count: 4
+				}
+			]
+		}
+		{
+			id: "1AA6284FCCD17664"
+			title: "Ordnance T1: Anthralite Ingots (x8)"
+			subtitle: "12 Silver · Scorched Guns Alloy"
+			x: 14.4d
+			y: 0.0d
+			optional: true
+			shape: "circle"
+			icon: { id: "scguns:anthralite_ingot" }
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (12 Silver · Scorched Guns Anthralite)"
+			]
+			tasks: [
+				{
+					id: "7BE4C409B956DB3B"
+					type: "gamestage"
+					stage: "tier_1_frontier"
+					title: "Requires Tier 1: Frontier"
+					icon: { id: "synota:guild_initiation_seal" }
+				}
+				{
+					id: "4CBE7E97930DC182"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 12L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "490C70B2FEB76C82"
+					type: "item"
+					item: "scguns:anthralite_ingot"
+					count: 8
+				}
+			]
+		}
+		{
+			id: "17DD3F6319C79E11"
+			title: "Ordnance T1: Treated Iron (x8)"
+			subtitle: "15 Silver · Scorched Guns Metal"
+			x: 16.0d
+			y: 0.0d
+			optional: true
+			shape: "circle"
+			icon: { id: "scguns:treated_iron_ingot" }
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (15 Silver · Scorched Guns Treated Iron)"
+			]
+			tasks: [
+				{
+					id: "1887F1861AB480CD"
+					type: "gamestage"
+					stage: "tier_1_frontier"
+					title: "Requires Tier 1: Frontier"
+					icon: { id: "synota:guild_initiation_seal" }
+				}
+				{
+					id: "734530C214BC6197"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 15L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "3D180EB26DC666AE"
+					type: "item"
+					item: "scguns:treated_iron_ingot"
+					count: 8
+				}
+			]
+		}
+		{
+			id: "139FEA4503775526"
+			title: "Ordnance T1: Copper Rounds (x32)"
+			subtitle: "12 Silver · Standard Ammunition"
+			x: 17.6d
+			y: 0.0d
+			optional: true
+			shape: "circle"
+			icon: { id: "scguns:standard_copper_round" }
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (12 Silver · Standard Copper Rounds)"
+			]
+			tasks: [
+				{
+					id: "3715A2F989AF823F"
+					type: "gamestage"
+					stage: "tier_1_frontier"
+					title: "Requires Tier 1: Frontier"
+					icon: { id: "synota:guild_initiation_seal" }
+				}
+				{
+					id: "1F096251EE3A3C68"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 12L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "1CD468999E1BA47D"
+					type: "item"
+					item: "scguns:standard_copper_round"
+					count: 32
+				}
+			]
+		}
+		{
+			id: "65D069521844D0DD"
+			title: "Tier 2: Sky \\& Steel Core"
+			subtitle: "Oritech, Aether, Nature's Aura \\& Trackers"
+			x: -2.0d
+			y: 1.8d
+			optional: true
+			shape: "hexagon"
+			icon: { id: "synota:frontier_boss_trophy" }
+			tasks: [
+				{
+					id: "520FEFAC84238CCD"
+					type: "checkmark"
+					title: "Tier 2: Sky \\& Steel Core"
+				}
+			]
+		}
+		{
 			id: "2737FD30487EB9DC"
 			title: "Boss Tracker: Night Lich"
 			subtitle: "35 Silver · Soul Star Locator"
-			x: 8.0d
-			y: 0.0d
+			x: 0.0d
+			y: 1.8d
+			optional: true
 			shape: "circle"
 			icon: { id: "bosses_of_mass_destruction:soul_star" }
 			can_repeat: true
@@ -229,83 +534,12 @@
 			]
 		}
 		{
-			id: "582D4B2572388314"
-			title: "Boss Tracker: Netherite Monstrosity"
-			subtitle: "4 Gold · Locate Soul Blacksmith"
-			x: 9.6d
-			y: 0.0d
-			shape: "circle"
-			icon: { id: "cataclysm:monstrous_eye" }
-			can_repeat: true
-			description: [
-				"Throw in the Nether to locate the Soul Blacksmith citadel where the Netherite Monstrosity awaits."
-			]
-			tasks: [
-				{
-					id: "4A92EAA668055E1D"
-					type: "gamestage"
-					stage: "tier_3_scorched_depths"
-					title: "Requires Tier 3: Scorched Depths"
-					icon: { id: "synota:sun_spirit_trophy" }
-				}
-				{
-					id: "3F821C548FB2E368"
-					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 4L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "4BC8BADF79CE5255"
-					type: "item"
-					item: "cataclysm:monstrous_eye"
-				}
-			]
-		}
-		{
-			id: "263DE015B4D9C737"
-			title: "Boss Tracker: Ignis"
-			subtitle: "4 Gold · Locate Burning Arena"
-			x: 11.2d
-			y: 0.0d
-			shape: "circle"
-			icon: { id: "cataclysm:flame_eye" }
-			can_repeat: true
-			description: [
-				"Throw in the Nether to locate the Burning Arena—use Burning Ashes on the Altar of Fire to summon Ignis."
-			]
-			tasks: [
-				{
-					id: "7E4AA46DA80A2933"
-					type: "gamestage"
-					stage: "tier_3_scorched_depths"
-					title: "Requires Tier 3: Scorched Depths"
-					icon: { id: "synota:sun_spirit_trophy" }
-				}
-				{
-					id: "5FBAE813B0678964"
-					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 4L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "22FF57627D6048CB"
-					type: "item"
-					item: "cataclysm:flame_eye"
-				}
-			]
-		}
-		{
 			id: "5C2DB0382A5EC962"
 			title: "Tech T2: Biosteel Ingots (x4)"
 			subtitle: "42 Silver · Oritech Alloy"
-			x: 0.0d
+			x: 1.6d
 			y: 1.8d
+			optional: true
 			shape: "circle"
 			icon: { id: "oritech:biosteel_ingot" }
 			can_repeat: true
@@ -341,8 +575,9 @@
 			id: "47F8DE21D2CB87BD"
 			title: "Tech T2: Electrum Ingots (x8)"
 			subtitle: "60 Silver · Oritech Alloy"
-			x: 1.6d
+			x: 3.2d
 			y: 1.8d
+			optional: true
 			shape: "circle"
 			icon: { id: "oritech:electrum_ingot" }
 			can_repeat: true
@@ -378,8 +613,9 @@
 			id: "5F3612E1C9928B70"
 			title: "Tech T2: Ferricore Ingots (x4)"
 			subtitle: "45 Silver · Just Dire Things Alloy"
-			x: 3.2d
+			x: 4.8d
 			y: 1.8d
+			optional: true
 			shape: "circle"
 			icon: { id: "justdirethings:ferricore_ingot" }
 			can_repeat: true
@@ -415,8 +651,9 @@
 			id: "7A7C43A3DBAA8741"
 			title: "Tech T2: Blazegold Ingots (x4)"
 			subtitle: "50 Silver · Just Dire Things Alloy"
-			x: 4.8d
+			x: 6.4d
 			y: 1.8d
+			optional: true
 			shape: "circle"
 			icon: { id: "justdirethings:blazegold_ingot" }
 			can_repeat: true
@@ -452,8 +689,9 @@
 			id: "56293BCF08573516"
 			title: "Tech T2: MI Bronze Machine Casing"
 			subtitle: "1 Gold · Modern Industrialization Frame"
-			x: 6.4d
+			x: 8.0d
 			y: 1.8d
+			optional: true
 			shape: "circle"
 			icon: { id: "modern_industrialization:bronze_machine_casing" }
 			can_repeat: true
@@ -487,8 +725,9 @@
 			id: "44A874BC8D9C4951"
 			title: "Magic T2: Uncommon Ink (x4)"
 			subtitle: "25 Silver · Iron's Spells Reagent"
-			x: 8.0d
+			x: 9.6d
 			y: 1.8d
+			optional: true
 			shape: "circle"
 			icon: { id: "irons_spellbooks:uncommon_ink" }
 			can_repeat: true
@@ -524,8 +763,9 @@
 			id: "1FE2545296BFC989"
 			title: "Magic T2: Rare Ink (x2)"
 			subtitle: "50 Silver · Iron's Spells Reagent"
-			x: 9.6d
+			x: 11.2d
 			y: 1.8d
+			optional: true
 			shape: "circle"
 			icon: { id: "irons_spellbooks:rare_ink" }
 			can_repeat: true
@@ -561,8 +801,9 @@
 			id: "49D9D2728D443017"
 			title: "Magic T2: Infused Iron (x8)"
 			subtitle: "35 Silver · Nature's Aura Metal"
-			x: 11.2d
+			x: 12.8d
 			y: 1.8d
+			optional: true
 			shape: "circle"
 			icon: { id: "naturesaura:infused_iron" }
 			can_repeat: true
@@ -598,8 +839,9 @@
 			id: "6A1CFAB138C2CE35"
 			title: "Magic T2: Calling Spirits (x4)"
 			subtitle: "45 Silver · Nature's Aura Offering"
-			x: 12.8d
+			x: 14.4d
 			y: 1.8d
+			optional: true
 			shape: "circle"
 			icon: { id: "naturesaura:calling_spirit" }
 			can_repeat: true
@@ -635,8 +877,9 @@
 			id: "5D3D137947D909E3"
 			title: "Magic T2: Tokens of Joy (x2)"
 			subtitle: "60 Silver · Nature's Aura Catalyst"
-			x: 14.4d
+			x: 16.0d
 			y: 1.8d
+			optional: true
 			shape: "circle"
 			icon: { id: "naturesaura:token_joy" }
 			can_repeat: true
@@ -672,8 +915,9 @@
 			id: "501871C139811689"
 			title: "Magic T2: Sky Ingots (x4)"
 			subtitle: "2 Gold · Nature's Aura Sky Alloy"
-			x: 16.0d
+			x: 17.6d
 			y: 1.8d
+			optional: true
 			shape: "circle"
 			icon: { id: "naturesaura:sky_ingot" }
 			can_repeat: true
@@ -709,8 +953,9 @@
 			id: "40806A8222D5A8C3"
 			title: "Aether T2: Ambrosium Shards (x16)"
 			subtitle: "25 Silver · Aether Altar Fuel"
-			x: 0.0d
-			y: 3.6d
+			x: 19.2d
+			y: 1.8d
+			optional: true
 			shape: "circle"
 			icon: { id: "aether:ambrosium_shard" }
 			can_repeat: true
@@ -746,8 +991,9 @@
 			id: "05026D1384D66A2F"
 			title: "Aether T2: Zanite Gemstones (x8)"
 			subtitle: "40 Silver · Aether Mineral"
-			x: 1.6d
-			y: 3.6d
+			x: 20.8d
+			y: 1.8d
+			optional: true
 			shape: "circle"
 			icon: { id: "aether:zanite_gemstone" }
 			can_repeat: true
@@ -783,8 +1029,9 @@
 			id: "0B2FC243BAF4CB83"
 			title: "Aether T2: Enchanted Gravitite (x4)"
 			subtitle: "1 Gold · High-Tier Aether Metal"
-			x: 3.2d
-			y: 3.6d
+			x: 22.4d
+			y: 1.8d
+			optional: true
 			shape: "circle"
 			icon: { id: "aether:enchanted_gravitite" }
 			can_repeat: true
@@ -816,218 +1063,527 @@
 			]
 		}
 		{
-			id: "7578FD5CF1A89118"
-			title: "Boss Tracker: Ender Guardian"
-			subtitle: "8 Gold · Locate Ruined Citadel"
+			id: "5639541E20101015"
+			title: "Tracker: Explorer's Compass"
+			subtitle: "25 Silver · Structure \\& Dungeon Locator"
+			x: 24.0d
+			y: 1.8d
+			optional: true
+			shape: "circle"
+			icon: { id: "explorerscompass:explorerscompass" }
+			can_repeat: true
+			description: [
+				"Track Trial Chambers, boss strongholds, Hexerei Covens, and sparse Overworld or Nether landmarks."
+			]
+			tasks: [
+				{
+					id: "191570CFFFCB0452"
+					type: "gamestage"
+					stage: "tier_2_sky_and_steel"
+					title: "Requires Tier 2: Sky \\& Steel"
+					icon: { id: "synota:frontier_boss_trophy" }
+				}
+				{
+					id: "3EC178E2A7B90488"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 25L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "527CF49DC6666E63"
+					type: "item"
+					item: "explorerscompass:explorerscompass"
+				}
+			]
+		}
+		{
+			id: "7A8654C0B7215A61"
+			title: "Tier 2: Gear \\& Reagents"
+			subtitle: "Jewelry, Ordnance, Powah \\& Enchanting"
+			x: -2.0d
+			y: 3.6d
+			optional: true
+			shape: "hexagon"
+			icon: { id: "scguns:treated_brass_ingot" }
+			tasks: [
+				{
+					id: "0A9F8EE5EC51FB26"
+					type: "checkmark"
+					title: "Tier 2: Gear \\& Reagents"
+				}
+			]
+		}
+		{
+			id: "7276F649D2B1136F"
+			title: "Jewelry T2: Cut Ruby (x4)"
+			subtitle: "24 Silver · Iron's Jewelry Gem"
+			x: 0.0d
+			y: 3.6d
+			optional: true
+			shape: "circle"
+			icon: { id: "irons_jewelry:ruby" }
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (24 Silver · Socketable Ruby Gems)"
+			]
+			tasks: [
+				{
+					id: "133A235101082FB5"
+					type: "gamestage"
+					stage: "tier_2_sky_and_steel"
+					title: "Requires Tier 2: Sky \\& Steel"
+					icon: { id: "synota:frontier_boss_trophy" }
+				}
+				{
+					id: "13EF5677F864E578"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 24L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "34D1E88D858DF81A"
+					type: "item"
+					item: "irons_jewelry:ruby"
+					count: 4
+				}
+			]
+		}
+		{
+			id: "39EF11142502397D"
+			title: "Jewelry T2: Cut Sapphire (x4)"
+			subtitle: "24 Silver · Iron's Jewelry Gem"
+			x: 1.6d
+			y: 3.6d
+			optional: true
+			shape: "circle"
+			icon: { id: "irons_jewelry:sapphire" }
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (24 Silver · Socketable Sapphire Gems)"
+			]
+			tasks: [
+				{
+					id: "32A20AE2AC96C9D3"
+					type: "gamestage"
+					stage: "tier_2_sky_and_steel"
+					title: "Requires Tier 2: Sky \\& Steel"
+					icon: { id: "synota:frontier_boss_trophy" }
+				}
+				{
+					id: "17C3F393F434FAA0"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 24L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "3F8914A2CA523A46"
+					type: "item"
+					item: "irons_jewelry:sapphire"
+					count: 4
+				}
+			]
+		}
+		{
+			id: "2A0B1A418B997811"
+			title: "Jewelry T2: Cut Moonstone (x4)"
+			subtitle: "30 Silver · Iron's Jewelry Gem"
+			x: 3.2d
+			y: 3.6d
+			optional: true
+			shape: "circle"
+			icon: { id: "irons_jewelry:moonstone" }
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (30 Silver · Socketable Moonstone Gems)"
+			]
+			tasks: [
+				{
+					id: "59AFDEC020135055"
+					type: "gamestage"
+					stage: "tier_2_sky_and_steel"
+					title: "Requires Tier 2: Sky \\& Steel"
+					icon: { id: "synota:frontier_boss_trophy" }
+				}
+				{
+					id: "19C242E405E92B84"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 30L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "694283353EFDE08C"
+					type: "item"
+					item: "irons_jewelry:moonstone"
+					count: 4
+				}
+			]
+		}
+		{
+			id: "2C01ABF225513616"
+			title: "Ordnance T2: Treated Brass (x8)"
+			subtitle: "30 Silver · Scorched Guns Alloy"
 			x: 4.8d
 			y: 3.6d
+			optional: true
 			shape: "circle"
-			icon: { id: "cataclysm:void_eye" }
+			icon: { id: "scguns:treated_brass_ingot" }
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (8 Gold · Locate Ruined Citadel)"
+				"Frontier Guild Market trade. (30 Silver · Scorched Guns Treated Brass)"
 			]
 			tasks: [
 				{
-					id: "36F9306B0C695A6F"
+					id: "13BCCA3C20EF6562"
 					type: "gamestage"
-					stage: "tier_4_void_mastery"
-					title: "Requires Tier 4: Void \\& Mastery"
-					icon: { id: "synota:nether_lord_trophy" }
+					stage: "tier_2_sky_and_steel"
+					title: "Requires Tier 2: Sky \\& Steel"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
-					id: "0F7AFE5C60B082B1"
+					id: "2BAB0C500D9EB4FA"
 					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 8L
+					item: "lightmanscurrency:coin_iron"
+					count: 30L
 					consume_items: true
 				}
 			]
 			rewards: [
 				{
-					id: "183382DD45EAB866"
+					id: "2360902947678B74"
 					type: "item"
-					item: "cataclysm:void_eye"
+					item: "scguns:treated_brass_ingot"
+					count: 8
 				}
 			]
 		}
 		{
-			id: "7C670422EB18623D"
-			title: "Boss Tracker: The Harbinger"
-			subtitle: "8 Gold · Locate Ancient Factory"
+			id: "4C863EE490BE4764"
+			title: "Ordnance T2: Ancient Brass (x4)"
+			subtitle: "36 Silver · Scorched Guns Alloy"
 			x: 6.4d
 			y: 3.6d
+			optional: true
 			shape: "circle"
-			icon: { id: "cataclysm:mech_eye" }
+			icon: { id: "scguns:ancient_brass" }
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (8 Gold · Locate Ancient Factory)"
+				"Frontier Guild Market trade. (36 Silver · Scorched Guns Ancient Brass)"
 			]
 			tasks: [
 				{
-					id: "7E2D915FE965B939"
+					id: "2BDD4EEF064D8D26"
 					type: "gamestage"
-					stage: "tier_4_void_mastery"
-					title: "Requires Tier 4: Void \\& Mastery"
-					icon: { id: "synota:nether_lord_trophy" }
+					stage: "tier_2_sky_and_steel"
+					title: "Requires Tier 2: Sky \\& Steel"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
-					id: "04C425F25C1D2514"
+					id: "6041E6F635F64243"
 					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 8L
+					item: "lightmanscurrency:coin_iron"
+					count: 36L
 					consume_items: true
 				}
 			]
 			rewards: [
 				{
-					id: "34E588B5082778E4"
+					id: "7711BBC102D9786E"
 					type: "item"
-					item: "cataclysm:mech_eye"
+					item: "scguns:ancient_brass"
+					count: 4
 				}
 			]
 		}
 		{
-			id: "47F8C3EB0E256D8E"
-			title: "Boss Tracker: The Leviathan"
-			subtitle: "8 Gold · Locate Sunken City"
+			id: "1BE5C9A518717CD5"
+			title: "Ordnance T2: Advanced Rounds (x32)"
+			subtitle: "36 Silver · Mid-Tier Ammunition"
 			x: 8.0d
 			y: 3.6d
+			optional: true
 			shape: "circle"
-			icon: { id: "cataclysm:abyss_eye" }
+			icon: { id: "scguns:advanced_round" }
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (8 Gold · Locate Sunken City)"
+				"Frontier Guild Market trade. (36 Silver · Advanced Rounds)"
 			]
 			tasks: [
 				{
-					id: "14F640C8A98C7C44"
+					id: "1CB7B3E38BEF9711"
 					type: "gamestage"
-					stage: "tier_4_void_mastery"
-					title: "Requires Tier 4: Void \\& Mastery"
-					icon: { id: "synota:nether_lord_trophy" }
+					stage: "tier_2_sky_and_steel"
+					title: "Requires Tier 2: Sky \\& Steel"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
-					id: "0D19EB7398B4AE3A"
+					id: "57440DF5CEE5C024"
 					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 8L
+					item: "lightmanscurrency:coin_iron"
+					count: 36L
 					consume_items: true
 				}
 			]
 			rewards: [
 				{
-					id: "6AFFA75089C9B230"
+					id: "13D7FFE408EB3599"
 					type: "item"
-					item: "cataclysm:abyss_eye"
+					item: "scguns:advanced_round"
+					count: 32
 				}
 			]
 		}
 		{
-			id: "2FBD882E6CCCFE72"
-			title: "Boss Tracker: Ancient Remnant"
-			subtitle: "8 Gold · Locate Cursed Pyramid"
+			id: "1B207CDE25C532F4"
+			title: "Tech T2: Powah Energized Steel (x8)"
+			subtitle: "15 Silver · Powah Core Alloy"
 			x: 9.6d
 			y: 3.6d
+			optional: true
 			shape: "circle"
-			icon: { id: "cataclysm:desert_eye" }
+			icon: { id: "powah:steel_energized" }
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (8 Gold · Locate Cursed Pyramid)"
+				"Frontier Guild Market trade. (15 Silver · Powah Energized Steel)"
 			]
 			tasks: [
 				{
-					id: "01B50A8A08EC22F2"
+					id: "4EB71AD366A63374"
 					type: "gamestage"
-					stage: "tier_4_void_mastery"
-					title: "Requires Tier 4: Void \\& Mastery"
-					icon: { id: "synota:nether_lord_trophy" }
+					stage: "tier_2_sky_and_steel"
+					title: "Requires Tier 2: Sky \\& Steel"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
-					id: "49EF9E04ECC6DA65"
+					id: "642B619FEF20A9BF"
 					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 8L
+					item: "lightmanscurrency:coin_iron"
+					count: 15L
 					consume_items: true
 				}
 			]
 			rewards: [
 				{
-					id: "65ED6F507BCEB8EE"
+					id: "792FA51B2638A360"
 					type: "item"
-					item: "cataclysm:desert_eye"
+					item: "powah:steel_energized"
+					count: 8
 				}
 			]
 		}
 		{
-			id: "2EBBFB3FCBBE868C"
-			title: "Boss Tracker: Maledictus"
-			subtitle: "8 Gold · Locate Frosted Prison"
+			id: "724E3B492035DEA0"
+			title: "Magic T2: Apothic Seashelves (x4)"
+			subtitle: "36 Silver · Enchanting Shelves"
 			x: 11.2d
 			y: 3.6d
+			optional: true
 			shape: "circle"
-			icon: { id: "cataclysm:cursed_eye" }
+			icon: { id: "apothic_enchanting:seashelf" }
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (8 Gold · Locate Frosted Prison)"
+				"Frontier Guild Market trade. (36 Silver · Apothic Seashelves)"
 			]
 			tasks: [
 				{
-					id: "3AE0365151B7E154"
+					id: "30777D620C91627A"
 					type: "gamestage"
-					stage: "tier_4_void_mastery"
-					title: "Requires Tier 4: Void \\& Mastery"
-					icon: { id: "synota:nether_lord_trophy" }
+					stage: "tier_2_sky_and_steel"
+					title: "Requires Tier 2: Sky \\& Steel"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
-					id: "73EADB6350E798E6"
+					id: "1B4204E997706271"
 					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 8L
+					item: "lightmanscurrency:coin_iron"
+					count: 36L
 					consume_items: true
 				}
 			]
 			rewards: [
 				{
-					id: "30C4252A6C5F076B"
+					id: "1AA4E7212D447F4E"
 					type: "item"
-					item: "cataclysm:cursed_eye"
+					item: "apothic_enchanting:seashelf"
+					count: 4
 				}
 			]
 		}
 		{
-			id: "0F5742171674668A"
-			title: "Boss Tracker: Scylla"
-			subtitle: "10 Gold · Locate Acropolis"
+			id: "4326467AF63746B9"
+			title: "Trophy T2: Guardian Spikes (x8)"
+			subtitle: "30 Silver · Reliquary Reagent"
 			x: 12.8d
 			y: 3.6d
+			optional: true
 			shape: "circle"
-			icon: { id: "cataclysm:storm_eye" }
+			icon: { id: "reliquary:guardian_spike" }
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (10 Gold · Locate Acropolis)"
+				"Frontier Guild Market trade. (30 Silver · Reliquary Guardian Spikes)"
 			]
 			tasks: [
 				{
-					id: "17F53262ABE135EA"
+					id: "2A4B8FD4EE9BDD1C"
 					type: "gamestage"
-					stage: "tier_4_void_mastery"
-					title: "Requires Tier 4: Void \\& Mastery"
-					icon: { id: "synota:nether_lord_trophy" }
+					stage: "tier_2_sky_and_steel"
+					title: "Requires Tier 2: Sky \\& Steel"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
-					id: "0FB1DE61D62C5DE0"
+					id: "1953BDFAB92AF1E6"
 					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 10L
+					item: "lightmanscurrency:coin_iron"
+					count: 30L
 					consume_items: true
 				}
 			]
 			rewards: [
 				{
-					id: "3E39628BDBCFB4BE"
+					id: "77B1825CD380028A"
 					type: "item"
-					item: "cataclysm:storm_eye"
+					item: "reliquary:guardian_spike"
+					count: 8
+				}
+			]
+		}
+		{
+			id: "5207DD9021B96213"
+			title: "Trophy T2: Nebulous Hearts (x8)"
+			subtitle: "36 Silver · Reliquary Reagent"
+			x: 14.4d
+			y: 3.6d
+			optional: true
+			shape: "circle"
+			icon: { id: "reliquary:nebulous_heart" }
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (36 Silver · Reliquary Nebulous Hearts)"
+			]
+			tasks: [
+				{
+					id: "1BF699DA8C8D44F5"
+					type: "gamestage"
+					stage: "tier_2_sky_and_steel"
+					title: "Requires Tier 2: Sky \\& Steel"
+					icon: { id: "synota:frontier_boss_trophy" }
+				}
+				{
+					id: "4588C4DBA43602F9"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 36L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "593FFB303016B299"
+					type: "item"
+					item: "reliquary:nebulous_heart"
+					count: 8
+				}
+			]
+		}
+		{
+			id: "2C8BDE94E2C029DB"
+			title: "Tier 3: Scorched Depths Core"
+			subtitle: "RS2, Ender IO, Occultism, Malum \\& Trackers"
+			x: -2.0d
+			y: 5.4d
+			optional: true
+			shape: "hexagon"
+			icon: { id: "synota:sun_spirit_trophy" }
+			tasks: [
+				{
+					id: "35627EE2053EF992"
+					type: "checkmark"
+					title: "Tier 3: Scorched Depths Core"
+				}
+			]
+		}
+		{
+			id: "582D4B2572388314"
+			title: "Boss Tracker: Netherite Monstrosity"
+			subtitle: "4 Gold · Locate Soul Blacksmith"
+			x: 0.0d
+			y: 5.4d
+			optional: true
+			shape: "circle"
+			icon: { id: "cataclysm:monstrous_eye" }
+			can_repeat: true
+			description: [
+				"Throw in the Nether to locate the Soul Blacksmith citadel where the Netherite Monstrosity awaits."
+			]
+			tasks: [
+				{
+					id: "4A92EAA668055E1D"
+					type: "gamestage"
+					stage: "tier_3_scorched_depths"
+					title: "Requires Tier 3: Scorched Depths"
+					icon: { id: "synota:sun_spirit_trophy" }
+				}
+				{
+					id: "3F821C548FB2E368"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 4L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "4BC8BADF79CE5255"
+					type: "item"
+					item: "cataclysm:monstrous_eye"
+				}
+			]
+		}
+		{
+			id: "263DE015B4D9C737"
+			title: "Boss Tracker: Ignis"
+			subtitle: "4 Gold · Locate Burning Arena"
+			x: 1.6d
+			y: 5.4d
+			optional: true
+			shape: "circle"
+			icon: { id: "cataclysm:flame_eye" }
+			can_repeat: true
+			description: [
+				"Throw in the Nether to locate the Burning Arena—use Burning Ashes on the Altar of Fire to summon Ignis."
+			]
+			tasks: [
+				{
+					id: "7E4AA46DA80A2933"
+					type: "gamestage"
+					stage: "tier_3_scorched_depths"
+					title: "Requires Tier 3: Scorched Depths"
+					icon: { id: "synota:sun_spirit_trophy" }
+				}
+				{
+					id: "5FBAE813B0678964"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 4L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "22FF57627D6048CB"
+					type: "item"
+					item: "cataclysm:flame_eye"
 				}
 			]
 		}
@@ -1035,8 +1591,9 @@
 			id: "6AD2057FCBA7E0E4"
 			title: "Tech T3: Oritech Processing Units (x2)"
 			subtitle: "2 Gold · Oritech Core Component"
-			x: 0.0d
+			x: 3.2d
 			y: 5.4d
+			optional: true
 			shape: "circle"
 			icon: { id: "oritech:processing_unit" }
 			can_repeat: true
@@ -1072,8 +1629,9 @@
 			id: "7834022D795B87CA"
 			title: "Tech T3: Crimson Iron Ingots (x8)"
 			subtitle: "1 Gold · Nether Silent Gear Metal"
-			x: 1.6d
+			x: 4.8d
 			y: 5.4d
+			optional: true
 			shape: "circle"
 			icon: { id: "silentgear:crimson_iron_ingot" }
 			can_repeat: true
@@ -1108,8 +1666,9 @@
 			id: "5DC74E2E33A0938D"
 			title: "Tech T3: Dark Steel Ingots (x8)"
 			subtitle: "2 Gold · Ender IO Alloy"
-			x: 3.2d
+			x: 6.4d
 			y: 5.4d
+			optional: true
 			shape: "circle"
 			icon: { id: "enderio:dark_steel_ingot" }
 			can_repeat: true
@@ -1145,8 +1704,9 @@
 			id: "478CDA4F26B1EE5F"
 			title: "Tech T3: Vibrant Alloy (x4)"
 			subtitle: "2 Gold · Ender IO Alloy"
-			x: 4.8d
+			x: 8.0d
 			y: 5.4d
+			optional: true
 			shape: "circle"
 			icon: { id: "enderio:vibrant_alloy_ingot" }
 			can_repeat: true
@@ -1182,8 +1742,9 @@
 			id: "1EE397AFA15016B6"
 			title: "Tech T3: Plastic Sheets (x16)"
 			subtitle: "1 Gold · Industrial Foregoing"
-			x: 6.4d
+			x: 9.6d
 			y: 5.4d
+			optional: true
 			shape: "circle"
 			icon: { id: "industrialforegoing:plastic" }
 			can_repeat: true
@@ -1218,8 +1779,9 @@
 			id: "6F356FEEF6AEC862"
 			title: "Tech T3: Pink Slime Ingots (x4)"
 			subtitle: "3 Gold · Industrial Foregoing"
-			x: 8.0d
+			x: 11.2d
 			y: 5.4d
+			optional: true
 			shape: "circle"
 			icon: { id: "industrialforegoing:pink_slime_ingot" }
 			can_repeat: true
@@ -1255,8 +1817,9 @@
 			id: "218ADB0CD7A0349C"
 			title: "Tech T3: Quartz Enriched Iron (x16)"
 			subtitle: "1 Gold · Refined Storage Metal"
-			x: 9.6d
+			x: 12.8d
 			y: 5.4d
+			optional: true
 			shape: "circle"
 			icon: { id: "refinedstorage:quartz_enriched_iron" }
 			can_repeat: true
@@ -1291,8 +1854,9 @@
 			id: "737FAE28DBA64884"
 			title: "Tech T3: Advanced Processors (x4)"
 			subtitle: "3 Gold · Refined Storage Core"
-			x: 11.2d
+			x: 14.4d
 			y: 5.4d
+			optional: true
 			shape: "circle"
 			icon: { id: "refinedstorage:advanced_processor" }
 			can_repeat: true
@@ -1328,8 +1892,9 @@
 			id: "3CD04CF163B3AD90"
 			title: "Tech T3: Celestigem (x4)"
 			subtitle: "2 Gold · Just Dire Things Gem"
-			x: 12.8d
+			x: 16.0d
 			y: 5.4d
+			optional: true
 			shape: "circle"
 			icon: { id: "justdirethings:celestigem" }
 			can_repeat: true
@@ -1362,48 +1927,12 @@
 			]
 		}
 		{
-			id: "221F82F81DA2F016"
-			title: "Starlight T3: Golem Steel Ingots (x4)"
-			subtitle: "2 Gold · Eternal Starlight Metal"
-			x: 14.4d
-			y: 5.4d
-			shape: "circle"
-			icon: { id: "eternal_starlight:golem_steel_ingot" }
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (2 Gold · Eternal Starlight Metal)"
-			]
-			tasks: [
-				{
-					id: "7573648986C3B226"
-					type: "gamestage"
-					stage: "tier_3_scorched_depths"
-					title: "Requires Tier 3: Scorched Depths"
-					icon: { id: "synota:sun_spirit_trophy" }
-				}
-				{
-					id: "5D72184D2AD4B5DF"
-					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 2L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "61098E15E2DB529E"
-					type: "item"
-					item: "eternal_starlight:golem_steel_ingot"
-					count: 4
-				}
-			]
-		}
-		{
 			id: "76CE396ACCE756A9"
 			title: "Magic T3: Epic Ink (x2)"
 			subtitle: "2 Gold · Iron's Spells Reagent"
-			x: 0.0d
-			y: 7.2d
+			x: 17.6d
+			y: 5.4d
+			optional: true
 			shape: "circle"
 			icon: { id: "irons_spellbooks:epic_ink" }
 			can_repeat: true
@@ -1439,8 +1968,9 @@
 			id: "10B0AEEE4C129632"
 			title: "Magic T3: Legendary Ink (x1)"
 			subtitle: "8 Gold · Peak Iron's Spells Ink"
-			x: 1.6d
-			y: 7.2d
+			x: 19.2d
+			y: 5.4d
+			optional: true
 			shape: "circle"
 			icon: { id: "irons_spellbooks:legendary_ink" }
 			can_repeat: true
@@ -1475,8 +2005,9 @@
 			id: "3B120FAC78612E5A"
 			title: "Magic T3: Iesnium Ingots (x4)"
 			subtitle: "3 Gold · Occultism Nether Metal"
-			x: 3.2d
-			y: 7.2d
+			x: 20.8d
+			y: 5.4d
+			optional: true
 			shape: "circle"
 			icon: { id: "occultism:iesnium_ingot" }
 			can_repeat: true
@@ -1512,8 +2043,9 @@
 			id: "3FA15A7937AFF000"
 			title: "Magic T3: Soul Stained Steel (x8)"
 			subtitle: "3 Gold · Malum Spirit Alloy"
-			x: 4.8d
-			y: 7.2d
+			x: 22.4d
+			y: 5.4d
+			optional: true
 			shape: "circle"
 			icon: { id: "malum:soul_stained_steel_ingot" }
 			can_repeat: true
@@ -1549,8 +2081,9 @@
 			id: "5842FD46E8BE17CA"
 			title: "Magic T3: Dark Power Gems (x4)"
 			subtitle: "2 Gold · EvilCraft Sanguine Gem"
-			x: 6.4d
-			y: 7.2d
+			x: 24.0d
+			y: 5.4d
+			optional: true
 			shape: "circle"
 			icon: { id: "evilcraft:dark_power_gem" }
 			can_repeat: true
@@ -1586,8 +2119,9 @@
 			id: "2F7150BFBBFEC84A"
 			title: "Magic T3: Arcane Crystals (x4)"
 			subtitle: "2 Gold · Forbidden \\& Arcanus"
-			x: 8.0d
-			y: 7.2d
+			x: 25.6d
+			y: 5.4d
+			optional: true
 			shape: "circle"
 			icon: { id: "forbidden_arcanus:arcane_crystal" }
 			can_repeat: true
@@ -1623,8 +2157,9 @@
 			id: "74A839A4993BC641"
 			title: "Nether T3: Netherite Ingot (x1)"
 			subtitle: "8 Gold · Forged Netherite"
-			x: 9.6d
-			y: 7.2d
+			x: 27.2d
+			y: 5.4d
+			optional: true
 			shape: "circle"
 			icon: { id: "minecraft:netherite_ingot" }
 			can_repeat: true
@@ -1656,11 +2191,537 @@
 			]
 		}
 		{
+			id: "27AA8C88C3DFD97F"
+			title: "Tier 3: Ordnance \\& Arcana"
+			subtitle: "Diamond Steel, Powah, Apothic \\& Reliquary"
+			x: -2.0d
+			y: 7.2d
+			optional: true
+			shape: "hexagon"
+			icon: { id: "scguns:diamond_steel_ingot" }
+			tasks: [
+				{
+					id: "02F898EBE9FBB2BA"
+					type: "checkmark"
+					title: "Tier 3: Ordnance \\& Arcana"
+				}
+			]
+		}
+		{
+			id: "12DFF771A77DE346"
+			title: "Tech T3: Powah Blazing Crystals (x8)"
+			subtitle: "1 Gold · Powah Mid Crystal"
+			x: 0.0d
+			y: 7.2d
+			optional: true
+			shape: "circle"
+			icon: { id: "powah:crystal_blazing" }
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (25 Silver · Powah Blazing Crystals)"
+			]
+			tasks: [
+				{
+					id: "17614C73E4AC9E2B"
+					type: "gamestage"
+					stage: "tier_3_scorched_depths"
+					title: "Requires Tier 3: Scorched Depths"
+					icon: { id: "synota:sun_spirit_trophy" }
+				}
+				{
+					id: "47B6567DE075BC84"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "37A574AEB4EE4412"
+					type: "item"
+					item: "powah:crystal_blazing"
+					count: 8
+				}
+			]
+		}
+		{
+			id: "420CF0331433DBAF"
+			title: "Magic T3: Apothic Hellshelves (x4)"
+			subtitle: "2 Gold · Nether Enchanting"
+			x: 1.6d
+			y: 7.2d
+			optional: true
+			shape: "circle"
+			icon: { id: "apothic_enchanting:hellshelf" }
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (45 Silver · Apothic Hellshelves)"
+			]
+			tasks: [
+				{
+					id: "5DD066337F969E91"
+					type: "gamestage"
+					stage: "tier_3_scorched_depths"
+					title: "Requires Tier 3: Scorched Depths"
+					icon: { id: "synota:sun_spirit_trophy" }
+				}
+				{
+					id: "1BD5F3C078979F53"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "4F765D6AD89E838D"
+					type: "item"
+					item: "apothic_enchanting:hellshelf"
+					count: 4
+				}
+			]
+		}
+		{
+			id: "258AB1AE262DA7F1"
+			title: "Jewelry T3: Cut Onyx (x4)"
+			subtitle: "1 Gold · Iron's Jewelry Gem"
+			x: 3.2d
+			y: 7.2d
+			optional: true
+			shape: "circle"
+			icon: { id: "irons_jewelry:onyx" }
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (45 Silver · Socketable Onyx Gems)"
+			]
+			tasks: [
+				{
+					id: "1A10AEF2857DBBC3"
+					type: "gamestage"
+					stage: "tier_3_scorched_depths"
+					title: "Requires Tier 3: Scorched Depths"
+					icon: { id: "synota:sun_spirit_trophy" }
+				}
+				{
+					id: "643A462B4695CA59"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "56719B471E404DD6"
+					type: "item"
+					item: "irons_jewelry:onyx"
+					count: 4
+				}
+			]
+		}
+		{
+			id: "140C723D981EA383"
+			title: "Ordnance T3: Diamond Steel (x4)"
+			subtitle: "2 Gold · Scorched Guns Alloy"
+			x: 4.8d
+			y: 7.2d
+			optional: true
+			shape: "circle"
+			icon: { id: "scguns:diamond_steel_ingot" }
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (90 Silver · Scorched Guns Diamond Steel)"
+			]
+			tasks: [
+				{
+					id: "3E3C1306373E4469"
+					type: "gamestage"
+					stage: "tier_3_scorched_depths"
+					title: "Requires Tier 3: Scorched Depths"
+					icon: { id: "synota:sun_spirit_trophy" }
+				}
+				{
+					id: "1EDB306A80A12FB8"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "2F5F4218A476AD19"
+					type: "item"
+					item: "scguns:diamond_steel_ingot"
+					count: 4
+				}
+			]
+		}
+		{
+			id: "4C9C166C213B163D"
+			title: "Ordnance T3: Scorched Ingots (x8)"
+			subtitle: "2 Gold · Heavy Ordnance Alloy"
+			x: 6.4d
+			y: 7.2d
+			optional: true
+			shape: "circle"
+			icon: { id: "scguns:scorched_ingot" }
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (2 Gold · Scorched Guns Scorched Ingots)"
+			]
+			tasks: [
+				{
+					id: "19ED87B18030399B"
+					type: "gamestage"
+					stage: "tier_3_scorched_depths"
+					title: "Requires Tier 3: Scorched Depths"
+					icon: { id: "synota:sun_spirit_trophy" }
+				}
+				{
+					id: "6D99EDD84EB4197F"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "1D4DD82EAB903914"
+					type: "item"
+					item: "scguns:scorched_ingot"
+					count: 8
+				}
+			]
+		}
+		{
+			id: "571CE33BEC353F49"
+			title: "Ordnance T3: Energy Cells (x8)"
+			subtitle: "2 Gold · Plasma Ammunition"
+			x: 8.0d
+			y: 7.2d
+			optional: true
+			shape: "circle"
+			icon: { id: "scguns:energy_cell" }
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (75 Silver · Scorched Guns Energy Cells)"
+			]
+			tasks: [
+				{
+					id: "651E68CE0B23F0CF"
+					type: "gamestage"
+					stage: "tier_3_scorched_depths"
+					title: "Requires Tier 3: Scorched Depths"
+					icon: { id: "synota:sun_spirit_trophy" }
+				}
+				{
+					id: "15E4BE0C016DC4DB"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "1B12C008FB4DBF2B"
+					type: "item"
+					item: "scguns:energy_cell"
+					count: 8
+				}
+			]
+		}
+		{
+			id: "12E318663F1BED36"
+			title: "Tech T3: Powah Niotic Crystals (x4)"
+			subtitle: "2 Gold · Powah High Crystal"
+			x: 9.6d
+			y: 7.2d
+			optional: true
+			shape: "circle"
+			icon: { id: "powah:crystal_niotic" }
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (45 Silver · Powah Niotic Crystals)"
+			]
+			tasks: [
+				{
+					id: "21F30CE8F11A97C5"
+					type: "gamestage"
+					stage: "tier_3_scorched_depths"
+					title: "Requires Tier 3: Scorched Depths"
+					icon: { id: "synota:sun_spirit_trophy" }
+				}
+				{
+					id: "1DDE111DDA5B727D"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "2C455EA0A57EAF3E"
+					type: "item"
+					item: "powah:crystal_niotic"
+					count: 4
+				}
+			]
+		}
+		{
+			id: "7C360BC403005C0A"
+			title: "Magic T3: Apothic Deepshelves (x2)"
+			subtitle: "2 Gold · Deep Enchanting"
+			x: 11.2d
+			y: 7.2d
+			optional: true
+			shape: "circle"
+			icon: { id: "apothic_enchanting:deepshelf" }
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (75 Silver · Apothic Deepshelves)"
+			]
+			tasks: [
+				{
+					id: "261DF4EEA3AF8E51"
+					type: "gamestage"
+					stage: "tier_3_scorched_depths"
+					title: "Requires Tier 3: Scorched Depths"
+					icon: { id: "synota:sun_spirit_trophy" }
+				}
+				{
+					id: "67B3AE3AE63DDE05"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "40F6D3E0738B54C2"
+					type: "item"
+					item: "apothic_enchanting:deepshelf"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "5C29F4E260D18BD2"
+			title: "Magic T3: Extraction Tomes (x2)"
+			subtitle: "2 Gold · Strip Enchantments"
+			x: 12.8d
+			y: 7.2d
+			optional: true
+			shape: "circle"
+			icon: { id: "apothic_enchanting:extraction_tome" }
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (55 Silver · Apothic Extraction Tomes)"
+			]
+			tasks: [
+				{
+					id: "7EED8350C969DB24"
+					type: "gamestage"
+					stage: "tier_3_scorched_depths"
+					title: "Requires Tier 3: Scorched Depths"
+					icon: { id: "synota:sun_spirit_trophy" }
+				}
+				{
+					id: "3268C07FC0819A62"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "3276A8BA212B3F03"
+					type: "item"
+					item: "apothic_enchanting:extraction_tome"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "25F0D151A0774242"
+			title: "Trophy T3: Molten Cores (x8)"
+			subtitle: "1 Gold · Reliquary Reagent"
+			x: 14.4d
+			y: 7.2d
+			optional: true
+			shape: "circle"
+			icon: { id: "reliquary:molten_core" }
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (50 Silver · Reliquary Molten Cores)"
+			]
+			tasks: [
+				{
+					id: "42FD8C90B4DBFED6"
+					type: "gamestage"
+					stage: "tier_3_scorched_depths"
+					title: "Requires Tier 3: Scorched Depths"
+					icon: { id: "synota:sun_spirit_trophy" }
+				}
+				{
+					id: "1F2E957C4548BE95"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "16C026DAB715C6E8"
+					type: "item"
+					item: "reliquary:molten_core"
+					count: 8
+				}
+			]
+		}
+		{
+			id: "138E93C89263DEB0"
+			title: "Trophy T3: Withered Ribs (x8)"
+			subtitle: "2 Gold · Reliquary Reagent"
+			x: 16.0d
+			y: 7.2d
+			optional: true
+			shape: "circle"
+			icon: { id: "reliquary:withered_rib" }
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (65 Silver · Reliquary Withered Ribs)"
+			]
+			tasks: [
+				{
+					id: "32C8364C5E200AF3"
+					type: "gamestage"
+					stage: "tier_3_scorched_depths"
+					title: "Requires Tier 3: Scorched Depths"
+					icon: { id: "synota:sun_spirit_trophy" }
+				}
+				{
+					id: "529FCC85C5A76BB9"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "664B5B91DD55069F"
+					type: "item"
+					item: "reliquary:withered_rib"
+					count: 8
+				}
+			]
+		}
+		{
+			id: "49426845239ED452"
+			title: "Trophy T3: Eyes of the Storm (x2)"
+			subtitle: "2 Gold · Reliquary Reagent"
+			x: 17.6d
+			y: 7.2d
+			optional: true
+			shape: "circle"
+			icon: { id: "reliquary:eye_of_the_storm" }
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (75 Silver · Reliquary Eyes of the Storm)"
+			]
+			tasks: [
+				{
+					id: "16DA379C989F275E"
+					type: "gamestage"
+					stage: "tier_3_scorched_depths"
+					title: "Requires Tier 3: Scorched Depths"
+					icon: { id: "synota:sun_spirit_trophy" }
+				}
+				{
+					id: "1FF827457714BB65"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "22500583AE446419"
+					type: "item"
+					item: "reliquary:eye_of_the_storm"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "068BB0003810F006"
+			title: "Tier 4: Void \\& Mastery Core"
+			subtitle: "Mekanism, Prometheum, Eclipse \\& F\\&A"
+			x: -2.0d
+			y: 9.0d
+			optional: true
+			shape: "hexagon"
+			icon: { id: "synota:nether_lord_trophy" }
+			tasks: [
+				{
+					id: "7B54D470342340FD"
+					type: "checkmark"
+					title: "Tier 4: Void \\& Mastery Core"
+				}
+			]
+		}
+		{
+			id: "221F82F81DA2F016"
+			title: "Starlight T3: Golem Steel Ingots (x4)"
+			subtitle: "2 Gold · Eternal Starlight Metal"
+			x: 0.0d
+			y: 9.0d
+			optional: true
+			shape: "circle"
+			icon: { id: "eternal_starlight:golem_steel_ingot" }
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (2 Gold · Eternal Starlight Metal)"
+			]
+			tasks: [
+				{
+					id: "7573648986C3B226"
+					type: "gamestage"
+					stage: "tier_4_void_mastery"
+					title: "Requires Tier 4: Void \\& Mastery"
+					icon: { id: "synota:nether_lord_trophy" }
+				}
+				{
+					id: "5D72184D2AD4B5DF"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "61098E15E2DB529E"
+					type: "item"
+					item: "eternal_starlight:golem_steel_ingot"
+					count: 4
+				}
+			]
+		}
+		{
 			id: "1C0C01A929865A90"
 			title: "Tech T4: End Steel Ingots (x4)"
 			subtitle: "10 Gold · Ender IO Void Alloy"
-			x: 0.0d
+			x: 1.6d
 			y: 9.0d
+			optional: true
 			shape: "circle"
 			icon: { id: "enderio:end_steel_ingot" }
 			can_repeat: true
@@ -1696,8 +2757,9 @@
 			id: "0BD67DB861273FED"
 			title: "Tech T4: Osmium Ingots (x8)"
 			subtitle: "12 Gold · Mekanism Core Metal"
-			x: 1.6d
+			x: 3.2d
 			y: 9.0d
+			optional: true
 			shape: "circle"
 			icon: { id: "mekanism:ingot_osmium" }
 			can_repeat: true
@@ -1733,8 +2795,9 @@
 			id: "571914DCD4EA834C"
 			title: "Tech T4: Refined Obsidian (x4)"
 			subtitle: "18 Gold · Mekanism Compressed Alloy"
-			x: 3.2d
+			x: 4.8d
 			y: 9.0d
+			optional: true
 			shape: "circle"
 			icon: { id: "mekanism:ingot_refined_obsidian" }
 			can_repeat: true
@@ -1770,8 +2833,9 @@
 			id: "206A36C92DD3E4C3"
 			title: "Tech T4: Atomic Alloys (x4)"
 			subtitle: "24 Gold · Mekanism Pinnacle Alloy"
-			x: 4.8d
+			x: 6.4d
 			y: 9.0d
+			optional: true
 			shape: "circle"
 			icon: { id: "mekanism:alloy_atomic" }
 			can_repeat: true
@@ -1804,48 +2868,12 @@
 			]
 		}
 		{
-			id: "7341AA1DAA35FACA"
-			title: "Tech T4: Polonium Pellets (x2)"
-			subtitle: "40 Gold · Mekanism Fission Output"
-			x: 6.4d
-			y: 9.0d
-			shape: "circle"
-			icon: { id: "mekanism:pellet_polonium" }
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (40 Gold · Mekanism Fission Output)"
-			]
-			tasks: [
-				{
-					id: "76FD751A699B89DB"
-					type: "gamestage"
-					stage: "tier_4_void_mastery"
-					title: "Requires Tier 4: Void \\& Mastery"
-					icon: { id: "synota:nether_lord_trophy" }
-				}
-				{
-					id: "59312DAF5802E74B"
-					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 40L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "0B52A1715226B0C2"
-					type: "item"
-					item: "mekanism:pellet_polonium"
-					count: 2
-				}
-			]
-		}
-		{
 			id: "7F031165C2C7982A"
 			title: "Magic T4: Depth Ingots (x4)"
 			subtitle: "12 Gold · Nature's Aura Endgame Metal"
 			x: 8.0d
 			y: 9.0d
+			optional: true
 			shape: "circle"
 			icon: { id: "naturesaura:depth_ingot" }
 			can_repeat: true
@@ -1883,6 +2911,7 @@
 			subtitle: "16 Gold · EvilCraft Endgame Catalyst"
 			x: 9.6d
 			y: 9.0d
+			optional: true
 			shape: "circle"
 			icon: { id: "evilcraft:bowl_of_promises_tier3" }
 			can_repeat: true
@@ -1919,6 +2948,7 @@
 			subtitle: "12 Gold · Forbidden \\& Arcanus"
 			x: 11.2d
 			y: 9.0d
+			optional: true
 			shape: "circle"
 			icon: { id: "forbidden_arcanus:stellarite_piece" }
 			can_repeat: true
@@ -1956,6 +2986,7 @@
 			subtitle: "20 Gold · Forbidden \\& Arcanus"
 			x: 12.8d
 			y: 9.0d
+			optional: true
 			shape: "circle"
 			icon: { id: "forbidden_arcanus:dark_matter" }
 			can_repeat: true
@@ -1988,47 +3019,12 @@
 			]
 		}
 		{
-			id: "464FC3B9948C8BAB"
-			title: "Magic T4: Dark Nether Star (x1)"
-			subtitle: "32 Gold · Hephaestus Archmage Relic"
-			x: 14.4d
-			y: 9.0d
-			shape: "circle"
-			icon: { id: "forbidden_arcanus:dark_nether_star" }
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (32 Gold · Hephaestus Archmage Relic)"
-			]
-			tasks: [
-				{
-					id: "7F6A0E1E0622FB43"
-					type: "gamestage"
-					stage: "tier_4_void_mastery"
-					title: "Requires Tier 4: Void \\& Mastery"
-					icon: { id: "synota:nether_lord_trophy" }
-				}
-				{
-					id: "04440C733AA39676"
-					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 32L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "471D0F6EC1D32A4C"
-					type: "item"
-					item: "forbidden_arcanus:dark_nether_star"
-				}
-			]
-		}
-		{
 			id: "391985149637822D"
 			title: "Tech T4: Prometheum Ingots (x2)"
 			subtitle: "16 Gold · Oritech Atomic Alloy"
-			x: 0.0d
-			y: 10.8d
+			x: 14.4d
+			y: 9.0d
+			optional: true
 			shape: "circle"
 			icon: { id: "oritech:prometheum_ingot" }
 			can_repeat: true
@@ -2064,8 +3060,9 @@
 			id: "73C9E7518E815CD8"
 			title: "Tech T4: Eclipse Alloy Ingots (x2)"
 			subtitle: "16 Gold · Just Dire Things Endgame Alloy"
-			x: 1.6d
-			y: 10.8d
+			x: 16.0d
+			y: 9.0d
+			optional: true
 			shape: "circle"
 			icon: { id: "justdirethings:eclipsealloy_ingot" }
 			can_repeat: true
@@ -2098,1258 +3095,251 @@
 			]
 		}
 		{
-			id: "21A2BE6D56AB698C"
-			title: "Tech T4: MI Digital Circuits (x2)"
-			subtitle: "30 Gold · Modern Industrialization HV Tech"
+			id: "2351DE07E7E7DC3B"
+			title: "Tier 4: Boss Trackers \\& Tech"
+			subtitle: "Cataclysm Eyes, Nitro, Plasma \\& Endshelves"
+			x: -2.0d
+			y: 10.8d
+			optional: true
+			shape: "hexagon"
+			icon: { id: "cataclysm:void_eye" }
+			tasks: [
+				{
+					id: "4392DDB5E29ED50E"
+					type: "checkmark"
+					title: "Tier 4: Boss Trackers \\& Tech"
+				}
+			]
+		}
+		{
+			id: "7578FD5CF1A89118"
+			title: "Boss Tracker: Ender Guardian"
+			subtitle: "8 Gold · Locate Ruined Citadel"
+			x: 0.0d
+			y: 10.8d
+			optional: true
+			shape: "circle"
+			icon: { id: "cataclysm:void_eye" }
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (8 Gold · Locate Ruined Citadel)"
+			]
+			tasks: [
+				{
+					id: "36F9306B0C695A6F"
+					type: "gamestage"
+					stage: "tier_4_void_mastery"
+					title: "Requires Tier 4: Void \\& Mastery"
+					icon: { id: "synota:nether_lord_trophy" }
+				}
+				{
+					id: "0F7AFE5C60B082B1"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 8L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "183382DD45EAB866"
+					type: "item"
+					item: "cataclysm:void_eye"
+				}
+			]
+		}
+		{
+			id: "7C670422EB18623D"
+			title: "Boss Tracker: The Harbinger"
+			subtitle: "8 Gold · Locate Ancient Factory"
+			x: 1.6d
+			y: 10.8d
+			optional: true
+			shape: "circle"
+			icon: { id: "cataclysm:mech_eye" }
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (8 Gold · Locate Ancient Factory)"
+			]
+			tasks: [
+				{
+					id: "7E2D915FE965B939"
+					type: "gamestage"
+					stage: "tier_4_void_mastery"
+					title: "Requires Tier 4: Void \\& Mastery"
+					icon: { id: "synota:nether_lord_trophy" }
+				}
+				{
+					id: "04C425F25C1D2514"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 8L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "34E588B5082778E4"
+					type: "item"
+					item: "cataclysm:mech_eye"
+				}
+			]
+		}
+		{
+			id: "47F8C3EB0E256D8E"
+			title: "Boss Tracker: The Leviathan"
+			subtitle: "8 Gold · Locate Sunken City"
 			x: 3.2d
 			y: 10.8d
+			optional: true
 			shape: "circle"
-			icon: { id: "modern_industrialization:digital_circuit" }
+			icon: { id: "cataclysm:abyss_eye" }
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (30 Gold · Modern Industrialization HV Tech)"
+				"Frontier Guild Market trade. (8 Gold · Locate Sunken City)"
 			]
 			tasks: [
 				{
-					id: "320E12713B20D4A6"
+					id: "14F640C8A98C7C44"
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
 					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
-					id: "0C77329F8170F34D"
+					id: "0D19EB7398B4AE3A"
 					type: "item"
 					item: "lightmanscurrency:coin_gold"
-					count: 30L
+					count: 8L
 					consume_items: true
 				}
 			]
 			rewards: [
 				{
-					id: "719FD2C4FBF7A97A"
+					id: "6AFFA75089C9B230"
 					type: "item"
-					item: "modern_industrialization:digital_circuit"
-					count: 2
+					item: "cataclysm:abyss_eye"
 				}
 			]
 		}
 		{
-			id: "2F7588058C9EDD01"
-			title: "Cataclysm T4: Witherite Ingot (x1)"
-			subtitle: "25 Gold · Harbinger Boss Metal"
+			id: "2FBD882E6CCCFE72"
+			title: "Boss Tracker: Ancient Remnant"
+			subtitle: "8 Gold · Locate Cursed Pyramid"
 			x: 4.8d
 			y: 10.8d
+			optional: true
 			shape: "circle"
-			icon: { id: "cataclysm:witherite_ingot" }
+			icon: { id: "cataclysm:desert_eye" }
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (25 Gold · Harbinger Boss Metal)"
+				"Frontier Guild Market trade. (8 Gold · Locate Cursed Pyramid)"
 			]
 			tasks: [
 				{
-					id: "3A987E2B5DB56F53"
+					id: "01B50A8A08EC22F2"
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
 					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
-					id: "3BEAD5E7EE9D892F"
+					id: "49EF9E04ECC6DA65"
 					type: "item"
 					item: "lightmanscurrency:coin_gold"
-					count: 25L
+					count: 8L
 					consume_items: true
 				}
 			]
 			rewards: [
 				{
-					id: "29F2B18E16DD27D4"
+					id: "65ED6F507BCEB8EE"
 					type: "item"
-					item: "cataclysm:witherite_ingot"
+					item: "cataclysm:desert_eye"
 				}
 			]
 		}
 		{
-			id: "2860EE7FD807E0F7"
-			title: "Cataclysm T4: Cursium Ingot (x1)"
-			subtitle: "25 Gold · Maledictus Boss Metal"
+			id: "2EBBFB3FCBBE868C"
+			title: "Boss Tracker: Maledictus"
+			subtitle: "8 Gold · Locate Frosted Prison"
 			x: 6.4d
 			y: 10.8d
+			optional: true
 			shape: "circle"
-			icon: { id: "cataclysm:cursium_ingot" }
+			icon: { id: "cataclysm:cursed_eye" }
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (25 Gold · Maledictus Boss Metal)"
+				"Frontier Guild Market trade. (8 Gold · Locate Frosted Prison)"
 			]
 			tasks: [
 				{
-					id: "2F99E44506D2553C"
+					id: "3AE0365151B7E154"
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
 					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
-					id: "04DCED412CE8BCFF"
+					id: "73EADB6350E798E6"
 					type: "item"
 					item: "lightmanscurrency:coin_gold"
-					count: 25L
+					count: 8L
 					consume_items: true
 				}
 			]
 			rewards: [
 				{
-					id: "0C0174FBF1978847"
+					id: "30C4252A6C5F076B"
 					type: "item"
-					item: "cataclysm:cursium_ingot"
+					item: "cataclysm:cursed_eye"
 				}
 			]
 		}
 		{
-			id: "4A0849CCEDEDAFBD"
-			title: "Cataclysm T4: Void Core (x1)"
-			subtitle: "30 Gold · Ender Guardian Relic"
+			id: "0F5742171674668A"
+			title: "Boss Tracker: Scylla"
+			subtitle: "10 Gold · Locate Acropolis"
 			x: 8.0d
 			y: 10.8d
+			optional: true
 			shape: "circle"
-			icon: { id: "cataclysm:void_core" }
+			icon: { id: "cataclysm:storm_eye" }
 			can_repeat: true
 			description: [
-				"Frontier Guild Market trade. (30 Gold · Ender Guardian Relic)"
+				"Frontier Guild Market trade. (10 Gold · Locate Acropolis)"
 			]
 			tasks: [
 				{
-					id: "6C36FD15190BF7A7"
+					id: "17F53262ABE135EA"
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
 					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
-					id: "194639FDB78BC6E4"
+					id: "0FB1DE61D62C5DE0"
 					type: "item"
 					item: "lightmanscurrency:coin_gold"
-					count: 30L
+					count: 10L
 					consume_items: true
 				}
 			]
 			rewards: [
 				{
-					id: "72BE0A720EDEF790"
+					id: "3E39628BDBCFB4BE"
 					type: "item"
-					item: "cataclysm:void_core"
-				}
-			]
-		}
-		{
-			id: "613CD148174513E0"
-			title: "Endgame RS: Dimension Card"
-			subtitle: "2 Platinum · Cross-Dim Wireless"
-			x: 9.6d
-			y: 10.8d
-			shape: "circle"
-			icon: { id: "rsinfinitybooster:dimension_card" }
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (2 Platinum · Cross-Dim Wireless)"
-			]
-			tasks: [
-				{
-					id: "7D1162EB1B338C92"
-					type: "gamestage"
-					stage: "tier_5_convergence"
-					title: "Requires Tier 5: Magitech Convergence"
-					icon: { id: "synota:convergence_catalyst" }
-				}
-				{
-					id: "1249D3D6DD6BC49C"
-					type: "item"
-					item: "lightmanscurrency:coin_emerald"
-					count: 2L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "0B6C7E801C3ACBD8"
-					type: "item"
-					item: "rsinfinitybooster:dimension_card"
-				}
-			]
-		}
-		{
-			id: "196796A43EFD56AE"
-			title: "Endgame Magic: Eternal Stella"
-			subtitle: "2 Platinum · Unbreakable Artifact"
-			x: 11.2d
-			y: 10.8d
-			shape: "circle"
-			icon: { id: "forbidden_arcanus:eternal_stella" }
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (2 Platinum · Unbreakable Artifact)"
-			]
-			tasks: [
-				{
-					id: "54179AF8D75B295E"
-					type: "gamestage"
-					stage: "tier_5_convergence"
-					title: "Requires Tier 5: Magitech Convergence"
-					icon: { id: "synota:convergence_catalyst" }
-				}
-				{
-					id: "059D55C09DA072D9"
-					type: "item"
-					item: "lightmanscurrency:coin_emerald"
-					count: 2L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "6B2706BCEBBF6808"
-					type: "item"
-					item: "forbidden_arcanus:eternal_stella"
-				}
-			]
-		}
-		{
-			id: "597E481619DA35ED"
-			title: "Endgame Tech: Antimatter Pellet (x1)"
-			subtitle: "2 Platinum · Mekanism SPS Output"
-			x: 12.8d
-			y: 10.8d
-			shape: "circle"
-			icon: { id: "mekanism:pellet_antimatter" }
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (2 Platinum · Mekanism SPS Output)"
-			]
-			tasks: [
-				{
-					id: "7D6537098CC123BB"
-					type: "gamestage"
-					stage: "tier_5_convergence"
-					title: "Requires Tier 5: Magitech Convergence"
-					icon: { id: "synota:convergence_catalyst" }
-				}
-				{
-					id: "5B72A0BB8605030F"
-					type: "item"
-					item: "lightmanscurrency:coin_emerald"
-					count: 2L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "7CB7B3D4E5BF4C59"
-					type: "item"
-					item: "mekanism:pellet_antimatter"
-				}
-			]
-		}
-		{
-			id: "695EBC028F117F41"
-			title: "Endgame Tech: MI Quantum Circuit (x1)"
-			subtitle: "1 Platinum · Apex Convergence Circuit"
-			x: 14.4d
-			y: 10.8d
-			shape: "circle"
-			icon: { id: "modern_industrialization:quantum_circuit" }
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (1 Platinum · Apex Convergence Circuit)"
-			]
-			tasks: [
-				{
-					id: "6916344D6B4696F1"
-					type: "gamestage"
-					stage: "tier_5_convergence"
-					title: "Requires Tier 5: Magitech Convergence"
-					icon: { id: "synota:convergence_catalyst" }
-				}
-				{
-					id: "630C4CD44E5362B8"
-					type: "item"
-					item: "lightmanscurrency:coin_emerald"
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "7F0CE59017EC48B1"
-					type: "item"
-					item: "modern_industrialization:quantum_circuit"
-				}
-			]
-		}
-		{
-			id: "62347A53A8CFAF50"
-			title: "Endgame Starlight: Aethersent Ingots (x4)"
-			subtitle: "1 Platinum · Apex Starlight Metal"
-			x: 16.0d
-			y: 10.8d
-			shape: "circle"
-			icon: { id: "eternal_starlight:aethersent_ingot" }
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (1 Platinum · Apex Starlight Metal)"
-			]
-			tasks: [
-				{
-					id: "48CC4DC39E9D1C75"
-					type: "gamestage"
-					stage: "tier_5_convergence"
-					title: "Requires Tier 5: Magitech Convergence"
-					icon: { id: "synota:convergence_catalyst" }
-				}
-				{
-					id: "4E00F10F3B78FB9B"
-					type: "item"
-					item: "lightmanscurrency:coin_emerald"
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "1327274F89D6399F"
-					type: "item"
-					item: "eternal_starlight:aethersent_ingot"
-					count: 4
-				}
-			]
-		}
-		{
-			id: "606AEAF1BA8F5DDB"
-			title: "Tracker: Nature's Compass"
-			subtitle: "12 Silver · Continental Biome Locator"
-			x: 12.8d
-			y: 0.0d
-			shape: "circle"
-			icon: { id: "naturescompass:naturescompass" }
-			can_repeat: true
-			description: [
-				"Pinpoint distant Deserts, Swamps, Warm Oceans, and Frozen Peaks across wide Tectonic continents."
-			]
-			tasks: [
-				{
-					id: "675EE07C7EA72CBB"
-					type: "gamestage"
-					stage: "tier_1_frontier"
-					title: "Requires Tier 1: Frontier"
-					icon: { id: "synota:guild_initiation_seal" }
-				}
-				{
-					id: "1B4A8020FD2BC234"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 12L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "1AC5A109D6F6131E"
-					type: "item"
-					item: "naturescompass:naturescompass"
-				}
-			]
-		}
-		{
-			id: "5639541E20101015"
-			title: "Tracker: Explorer's Compass"
-			subtitle: "25 Silver · Structure \\& Dungeon Locator"
-			x: 14.4d
-			y: 0.0d
-			shape: "circle"
-			icon: { id: "explorerscompass:explorerscompass" }
-			can_repeat: true
-			description: [
-				"Track Trial Chambers, boss strongholds, Hexerei Covens, and sparse Overworld or Nether landmarks."
-			]
-			tasks: [
-				{
-					id: "191570CFFFCB0452"
-					type: "gamestage"
-					stage: "tier_2_sky_and_steel"
-					title: "Requires Tier 2: Sky \\& Steel"
-					icon: { id: "synota:frontier_boss_trophy" }
-				}
-				{
-					id: "3EC178E2A7B90488"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 25L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "527CF49DC6666E63"
-					type: "item"
-					item: "explorerscompass:explorerscompass"
-				}
-			]
-		}
-		{
-			id: "179999327AA695F2"
-			title: "Jewelry T1: Cut Garnet (x4)"
-			subtitle: "12 Silver · Iron's Jewelry Gem"
-			x: 0.0d
-			y: 12.6d
-			shape: "circle"
-			icon: { id: "irons_jewelry:garnet" }
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (12 Silver · Socketable Garnet Gems)"
-			]
-			tasks: [
-				{
-					id: "33BC15D930522A63"
-					type: "gamestage"
-					stage: "tier_1_frontier"
-					title: "Requires Tier 1: Frontier"
-					icon: { id: "synota:guild_initiation_seal" }
-				}
-				{
-					id: "18438858F39E6FD3"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 12L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "1B3A3BC41F52C801"
-					type: "item"
-					item: "irons_jewelry:garnet"
-					count: 4
-				}
-			]
-		}
-		{
-			id: "48116D4A5A49DEB1"
-			title: "Jewelry T1: Cut Peridot (x4)"
-			subtitle: "12 Silver · Iron's Jewelry Gem"
-			x: 1.6d
-			y: 12.6d
-			shape: "circle"
-			icon: { id: "irons_jewelry:peridot" }
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (12 Silver · Socketable Peridot Gems)"
-			]
-			tasks: [
-				{
-					id: "13901823BA6D166A"
-					type: "gamestage"
-					stage: "tier_1_frontier"
-					title: "Requires Tier 1: Frontier"
-					icon: { id: "synota:guild_initiation_seal" }
-				}
-				{
-					id: "103105DE309DE463"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 12L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "3C0991769B9E917B"
-					type: "item"
-					item: "irons_jewelry:peridot"
-					count: 4
-				}
-			]
-		}
-		{
-			id: "18C47015B07BD9AF"
-			title: "Jewelry T1: Cut Topaz (x4)"
-			subtitle: "12 Silver · Iron's Jewelry Gem"
-			x: 3.2d
-			y: 12.6d
-			shape: "circle"
-			icon: { id: "irons_jewelry:topaz" }
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (12 Silver · Socketable Topaz Gems)"
-			]
-			tasks: [
-				{
-					id: "25ED0CE069900138"
-					type: "gamestage"
-					stage: "tier_1_frontier"
-					title: "Requires Tier 1: Frontier"
-					icon: { id: "synota:guild_initiation_seal" }
-				}
-				{
-					id: "12C002617742CDCB"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 12L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "14EAEC4390471170"
-					type: "item"
-					item: "irons_jewelry:topaz"
-					count: 4
-				}
-			]
-		}
-		{
-			id: "1AA6284FCCD17664"
-			title: "Ordnance T1: Anthralite Ingots (x8)"
-			subtitle: "12 Silver · Scorched Guns Alloy"
-			x: 4.8d
-			y: 12.6d
-			shape: "circle"
-			icon: { id: "scguns:anthralite_ingot" }
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (12 Silver · Scorched Guns Anthralite)"
-			]
-			tasks: [
-				{
-					id: "7BE4C409B956DB3B"
-					type: "gamestage"
-					stage: "tier_1_frontier"
-					title: "Requires Tier 1: Frontier"
-					icon: { id: "synota:guild_initiation_seal" }
-				}
-				{
-					id: "4CBE7E97930DC182"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 12L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "490C70B2FEB76C82"
-					type: "item"
-					item: "scguns:anthralite_ingot"
-					count: 8
-				}
-			]
-		}
-		{
-			id: "17DD3F6319C79E11"
-			title: "Ordnance T1: Treated Iron (x8)"
-			subtitle: "15 Silver · Scorched Guns Metal"
-			x: 6.4d
-			y: 12.6d
-			shape: "circle"
-			icon: { id: "scguns:treated_iron_ingot" }
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (15 Silver · Scorched Guns Treated Iron)"
-			]
-			tasks: [
-				{
-					id: "1887F1861AB480CD"
-					type: "gamestage"
-					stage: "tier_1_frontier"
-					title: "Requires Tier 1: Frontier"
-					icon: { id: "synota:guild_initiation_seal" }
-				}
-				{
-					id: "734530C214BC6197"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 15L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "3D180EB26DC666AE"
-					type: "item"
-					item: "scguns:treated_iron_ingot"
-					count: 8
-				}
-			]
-		}
-		{
-			id: "139FEA4503775526"
-			title: "Ordnance T1: Copper Rounds (x32)"
-			subtitle: "12 Silver · Standard Ammunition"
-			x: 8.0d
-			y: 12.6d
-			shape: "circle"
-			icon: { id: "scguns:standard_copper_round" }
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (12 Silver · Standard Copper Rounds)"
-			]
-			tasks: [
-				{
-					id: "3715A2F989AF823F"
-					type: "gamestage"
-					stage: "tier_1_frontier"
-					title: "Requires Tier 1: Frontier"
-					icon: { id: "synota:guild_initiation_seal" }
-				}
-				{
-					id: "1F096251EE3A3C68"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 12L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "1CD468999E1BA47D"
-					type: "item"
-					item: "scguns:standard_copper_round"
-					count: 32
-				}
-			]
-		}
-		{
-			id: "7276F649D2B1136F"
-			title: "Jewelry T2: Cut Ruby (x4)"
-			subtitle: "24 Silver · Iron's Jewelry Gem"
-			x: 0.0d
-			y: 14.4d
-			shape: "circle"
-			icon: { id: "irons_jewelry:ruby" }
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (24 Silver · Socketable Ruby Gems)"
-			]
-			tasks: [
-				{
-					id: "133A235101082FB5"
-					type: "gamestage"
-					stage: "tier_2_sky_and_steel"
-					title: "Requires Tier 2: Sky \\& Steel"
-					icon: { id: "synota:frontier_boss_trophy" }
-				}
-				{
-					id: "13EF5677F864E578"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 24L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "34D1E88D858DF81A"
-					type: "item"
-					item: "irons_jewelry:ruby"
-					count: 4
-				}
-			]
-		}
-		{
-			id: "39EF11142502397D"
-			title: "Jewelry T2: Cut Sapphire (x4)"
-			subtitle: "24 Silver · Iron's Jewelry Gem"
-			x: 1.6d
-			y: 14.4d
-			shape: "circle"
-			icon: { id: "irons_jewelry:sapphire" }
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (24 Silver · Socketable Sapphire Gems)"
-			]
-			tasks: [
-				{
-					id: "32A20AE2AC96C9D3"
-					type: "gamestage"
-					stage: "tier_2_sky_and_steel"
-					title: "Requires Tier 2: Sky \\& Steel"
-					icon: { id: "synota:frontier_boss_trophy" }
-				}
-				{
-					id: "17C3F393F434FAA0"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 24L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "3F8914A2CA523A46"
-					type: "item"
-					item: "irons_jewelry:sapphire"
-					count: 4
-				}
-			]
-		}
-		{
-			id: "2A0B1A418B997811"
-			title: "Jewelry T2: Cut Moonstone (x4)"
-			subtitle: "30 Silver · Iron's Jewelry Gem"
-			x: 3.2d
-			y: 14.4d
-			shape: "circle"
-			icon: { id: "irons_jewelry:moonstone" }
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (30 Silver · Socketable Moonstone Gems)"
-			]
-			tasks: [
-				{
-					id: "59AFDEC020135055"
-					type: "gamestage"
-					stage: "tier_2_sky_and_steel"
-					title: "Requires Tier 2: Sky \\& Steel"
-					icon: { id: "synota:frontier_boss_trophy" }
-				}
-				{
-					id: "19C242E405E92B84"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 30L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "694283353EFDE08C"
-					type: "item"
-					item: "irons_jewelry:moonstone"
-					count: 4
-				}
-			]
-		}
-		{
-			id: "2C01ABF225513616"
-			title: "Ordnance T2: Treated Brass (x8)"
-			subtitle: "30 Silver · Scorched Guns Alloy"
-			x: 4.8d
-			y: 14.4d
-			shape: "circle"
-			icon: { id: "scguns:treated_brass_ingot" }
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (30 Silver · Scorched Guns Treated Brass)"
-			]
-			tasks: [
-				{
-					id: "13BCCA3C20EF6562"
-					type: "gamestage"
-					stage: "tier_2_sky_and_steel"
-					title: "Requires Tier 2: Sky \\& Steel"
-					icon: { id: "synota:frontier_boss_trophy" }
-				}
-				{
-					id: "2BAB0C500D9EB4FA"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 30L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "2360902947678B74"
-					type: "item"
-					item: "scguns:treated_brass_ingot"
-					count: 8
-				}
-			]
-		}
-		{
-			id: "4C863EE490BE4764"
-			title: "Ordnance T2: Ancient Brass (x4)"
-			subtitle: "36 Silver · Scorched Guns Alloy"
-			x: 6.4d
-			y: 14.4d
-			shape: "circle"
-			icon: { id: "scguns:ancient_brass" }
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (36 Silver · Scorched Guns Ancient Brass)"
-			]
-			tasks: [
-				{
-					id: "2BDD4EEF064D8D26"
-					type: "gamestage"
-					stage: "tier_2_sky_and_steel"
-					title: "Requires Tier 2: Sky \\& Steel"
-					icon: { id: "synota:frontier_boss_trophy" }
-				}
-				{
-					id: "6041E6F635F64243"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 36L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "7711BBC102D9786E"
-					type: "item"
-					item: "scguns:ancient_brass"
-					count: 4
-				}
-			]
-		}
-		{
-			id: "1BE5C9A518717CD5"
-			title: "Ordnance T2: Advanced Rounds (x32)"
-			subtitle: "36 Silver · Mid-Tier Ammunition"
-			x: 8.0d
-			y: 14.4d
-			shape: "circle"
-			icon: { id: "scguns:advanced_round" }
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (36 Silver · Advanced Rounds)"
-			]
-			tasks: [
-				{
-					id: "1CB7B3E38BEF9711"
-					type: "gamestage"
-					stage: "tier_2_sky_and_steel"
-					title: "Requires Tier 2: Sky \\& Steel"
-					icon: { id: "synota:frontier_boss_trophy" }
-				}
-				{
-					id: "57440DF5CEE5C024"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 36L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "13D7FFE408EB3599"
-					type: "item"
-					item: "scguns:advanced_round"
-					count: 32
-				}
-			]
-		}
-		{
-			id: "1B207CDE25C532F4"
-			title: "Tech T2: Powah Energized Steel (x8)"
-			subtitle: "15 Silver · Powah Core Alloy"
-			x: 9.6d
-			y: 14.4d
-			shape: "circle"
-			icon: { id: "powah:steel_energized" }
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (15 Silver · Powah Energized Steel)"
-			]
-			tasks: [
-				{
-					id: "4EB71AD366A63374"
-					type: "gamestage"
-					stage: "tier_2_sky_and_steel"
-					title: "Requires Tier 2: Sky \\& Steel"
-					icon: { id: "synota:frontier_boss_trophy" }
-				}
-				{
-					id: "642B619FEF20A9BF"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 15L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "792FA51B2638A360"
-					type: "item"
-					item: "powah:steel_energized"
-					count: 8
-				}
-			]
-		}
-		{
-			id: "12DFF771A77DE346"
-			title: "Tech T3: Powah Blazing Crystals (x8)"
-			subtitle: "25 Silver · Powah Mid Crystal"
-			x: 11.2d
-			y: 14.4d
-			shape: "circle"
-			icon: { id: "powah:crystal_blazing" }
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (25 Silver · Powah Blazing Crystals)"
-			]
-			tasks: [
-				{
-					id: "17614C73E4AC9E2B"
-					type: "gamestage"
-					stage: "tier_3_scorched_depths"
-					title: "Requires Tier 3: Scorched Depths"
-					icon: { id: "synota:sun_spirit_trophy" }
-				}
-				{
-					id: "47B6567DE075BC84"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 25L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "37A574AEB4EE4412"
-					type: "item"
-					item: "powah:crystal_blazing"
-					count: 8
-				}
-			]
-		}
-		{
-			id: "724E3B492035DEA0"
-			title: "Magic T2: Apothic Seashelves (x4)"
-			subtitle: "36 Silver · Enchanting Shelves"
-			x: 12.8d
-			y: 14.4d
-			shape: "circle"
-			icon: { id: "apothic_enchanting:seashelf" }
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (36 Silver · Apothic Seashelves)"
-			]
-			tasks: [
-				{
-					id: "30777D620C91627A"
-					type: "gamestage"
-					stage: "tier_2_sky_and_steel"
-					title: "Requires Tier 2: Sky \\& Steel"
-					icon: { id: "synota:frontier_boss_trophy" }
-				}
-				{
-					id: "1B4204E997706271"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 36L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "1AA4E7212D447F4E"
-					type: "item"
-					item: "apothic_enchanting:seashelf"
-					count: 4
-				}
-			]
-		}
-		{
-			id: "420CF0331433DBAF"
-			title: "Magic T3: Apothic Hellshelves (x4)"
-			subtitle: "45 Silver · Nether Enchanting"
-			x: 14.4d
-			y: 14.4d
-			shape: "circle"
-			icon: { id: "apothic_enchanting:hellshelf" }
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (45 Silver · Apothic Hellshelves)"
-			]
-			tasks: [
-				{
-					id: "5DD066337F969E91"
-					type: "gamestage"
-					stage: "tier_3_scorched_depths"
-					title: "Requires Tier 3: Scorched Depths"
-					icon: { id: "synota:sun_spirit_trophy" }
-				}
-				{
-					id: "1BD5F3C078979F53"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 45L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "4F765D6AD89E838D"
-					type: "item"
-					item: "apothic_enchanting:hellshelf"
-					count: 4
-				}
-			]
-		}
-		{
-			id: "4326467AF63746B9"
-			title: "Trophy T2: Guardian Spikes (x8)"
-			subtitle: "30 Silver · Reliquary Reagent"
-			x: 16.0d
-			y: 14.4d
-			shape: "circle"
-			icon: { id: "reliquary:guardian_spike" }
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (30 Silver · Reliquary Guardian Spikes)"
-			]
-			tasks: [
-				{
-					id: "2A4B8FD4EE9BDD1C"
-					type: "gamestage"
-					stage: "tier_2_sky_and_steel"
-					title: "Requires Tier 2: Sky \\& Steel"
-					icon: { id: "synota:frontier_boss_trophy" }
-				}
-				{
-					id: "1953BDFAB92AF1E6"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 30L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "77B1825CD380028A"
-					type: "item"
-					item: "reliquary:guardian_spike"
-					count: 8
-				}
-			]
-		}
-		{
-			id: "5207DD9021B96213"
-			title: "Trophy T2: Nebulous Hearts (x8)"
-			subtitle: "36 Silver · Reliquary Reagent"
-			x: 17.6d
-			y: 14.4d
-			shape: "circle"
-			icon: { id: "reliquary:nebulous_heart" }
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (36 Silver · Reliquary Nebulous Hearts)"
-			]
-			tasks: [
-				{
-					id: "1BF699DA8C8D44F5"
-					type: "gamestage"
-					stage: "tier_2_sky_and_steel"
-					title: "Requires Tier 2: Sky \\& Steel"
-					icon: { id: "synota:frontier_boss_trophy" }
-				}
-				{
-					id: "4588C4DBA43602F9"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 36L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "593FFB303016B299"
-					type: "item"
-					item: "reliquary:nebulous_heart"
-					count: 8
-				}
-			]
-		}
-		{
-			id: "258AB1AE262DA7F1"
-			title: "Jewelry T3: Cut Onyx (x4)"
-			subtitle: "45 Silver · Iron's Jewelry Gem"
-			x: 0.0d
-			y: 16.2d
-			shape: "circle"
-			icon: { id: "irons_jewelry:onyx" }
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (45 Silver · Socketable Onyx Gems)"
-			]
-			tasks: [
-				{
-					id: "1A10AEF2857DBBC3"
-					type: "gamestage"
-					stage: "tier_3_scorched_depths"
-					title: "Requires Tier 3: Scorched Depths"
-					icon: { id: "synota:sun_spirit_trophy" }
-				}
-				{
-					id: "643A462B4695CA59"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 45L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "56719B471E404DD6"
-					type: "item"
-					item: "irons_jewelry:onyx"
-					count: 4
-				}
-			]
-		}
-		{
-			id: "140C723D981EA383"
-			title: "Ordnance T3: Diamond Steel (x4)"
-			subtitle: "90 Silver · Scorched Guns Alloy"
-			x: 1.6d
-			y: 16.2d
-			shape: "circle"
-			icon: { id: "scguns:diamond_steel_ingot" }
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (90 Silver · Scorched Guns Diamond Steel)"
-			]
-			tasks: [
-				{
-					id: "3E3C1306373E4469"
-					type: "gamestage"
-					stage: "tier_3_scorched_depths"
-					title: "Requires Tier 3: Scorched Depths"
-					icon: { id: "synota:sun_spirit_trophy" }
-				}
-				{
-					id: "1EDB306A80A12FB8"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 90L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "2F5F4218A476AD19"
-					type: "item"
-					item: "scguns:diamond_steel_ingot"
-					count: 4
-				}
-			]
-		}
-		{
-			id: "4C9C166C213B163D"
-			title: "Ordnance T3: Scorched Ingots (x8)"
-			subtitle: "2 Gold · Heavy Ordnance Alloy"
-			x: 3.2d
-			y: 16.2d
-			shape: "circle"
-			icon: { id: "scguns:scorched_ingot" }
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (2 Gold · Scorched Guns Scorched Ingots)"
-			]
-			tasks: [
-				{
-					id: "19ED87B18030399B"
-					type: "gamestage"
-					stage: "tier_3_scorched_depths"
-					title: "Requires Tier 3: Scorched Depths"
-					icon: { id: "synota:sun_spirit_trophy" }
-				}
-				{
-					id: "6D99EDD84EB4197F"
-					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 2L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "1D4DD82EAB903914"
-					type: "item"
-					item: "scguns:scorched_ingot"
-					count: 8
-				}
-			]
-		}
-		{
-			id: "571CE33BEC353F49"
-			title: "Ordnance T3: Energy Cells (x8)"
-			subtitle: "75 Silver · Plasma Ammunition"
-			x: 4.8d
-			y: 16.2d
-			shape: "circle"
-			icon: { id: "scguns:energy_cell" }
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (75 Silver · Scorched Guns Energy Cells)"
-			]
-			tasks: [
-				{
-					id: "651E68CE0B23F0CF"
-					type: "gamestage"
-					stage: "tier_3_scorched_depths"
-					title: "Requires Tier 3: Scorched Depths"
-					icon: { id: "synota:sun_spirit_trophy" }
-				}
-				{
-					id: "15E4BE0C016DC4DB"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 75L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "1B12C008FB4DBF2B"
-					type: "item"
-					item: "scguns:energy_cell"
-					count: 8
-				}
-			]
-		}
-		{
-			id: "12E318663F1BED36"
-			title: "Tech T3: Powah Niotic Crystals (x4)"
-			subtitle: "45 Silver · Powah High Crystal"
-			x: 6.4d
-			y: 16.2d
-			shape: "circle"
-			icon: { id: "powah:crystal_niotic" }
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (45 Silver · Powah Niotic Crystals)"
-			]
-			tasks: [
-				{
-					id: "21F30CE8F11A97C5"
-					type: "gamestage"
-					stage: "tier_3_scorched_depths"
-					title: "Requires Tier 3: Scorched Depths"
-					icon: { id: "synota:sun_spirit_trophy" }
-				}
-				{
-					id: "1DDE111DDA5B727D"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 45L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "2C455EA0A57EAF3E"
-					type: "item"
-					item: "powah:crystal_niotic"
-					count: 4
+					item: "cataclysm:storm_eye"
 				}
 			]
 		}
 		{
 			id: "5F89AED8A0013593"
 			title: "Tech T4: Powah Spirited Crystals (x8)"
-			subtitle: "30 Silver · Powah Endgame Crystal"
-			x: 8.0d
-			y: 16.2d
+			subtitle: "8 Gold · Powah Endgame Crystal"
+			x: 9.6d
+			y: 10.8d
+			optional: true
 			shape: "circle"
 			icon: { id: "powah:crystal_spirited" }
 			can_repeat: true
@@ -3367,8 +3357,8 @@
 				{
 					id: "5E5AFB294452905B"
 					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 30L
+					item: "lightmanscurrency:coin_gold"
+					count: 8L
 					consume_items: true
 				}
 			]
@@ -3382,196 +3372,12 @@
 			]
 		}
 		{
-			id: "7C360BC403005C0A"
-			title: "Magic T3: Apothic Deepshelves (x2)"
-			subtitle: "75 Silver · Deep Enchanting"
-			x: 9.6d
-			y: 16.2d
-			shape: "circle"
-			icon: { id: "apothic_enchanting:deepshelf" }
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (75 Silver · Apothic Deepshelves)"
-			]
-			tasks: [
-				{
-					id: "261DF4EEA3AF8E51"
-					type: "gamestage"
-					stage: "tier_3_scorched_depths"
-					title: "Requires Tier 3: Scorched Depths"
-					icon: { id: "synota:sun_spirit_trophy" }
-				}
-				{
-					id: "67B3AE3AE63DDE05"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 75L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "40F6D3E0738B54C2"
-					type: "item"
-					item: "apothic_enchanting:deepshelf"
-					count: 2
-				}
-			]
-		}
-		{
-			id: "5C29F4E260D18BD2"
-			title: "Magic T3: Extraction Tomes (x2)"
-			subtitle: "55 Silver · Strip Enchantments"
-			x: 11.2d
-			y: 16.2d
-			shape: "circle"
-			icon: { id: "apothic_enchanting:extraction_tome" }
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (55 Silver · Apothic Extraction Tomes)"
-			]
-			tasks: [
-				{
-					id: "7EED8350C969DB24"
-					type: "gamestage"
-					stage: "tier_3_scorched_depths"
-					title: "Requires Tier 3: Scorched Depths"
-					icon: { id: "synota:sun_spirit_trophy" }
-				}
-				{
-					id: "3268C07FC0819A62"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 55L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "3276A8BA212B3F03"
-					type: "item"
-					item: "apothic_enchanting:extraction_tome"
-					count: 2
-				}
-			]
-		}
-		{
-			id: "25F0D151A0774242"
-			title: "Trophy T3: Molten Cores (x8)"
-			subtitle: "50 Silver · Reliquary Reagent"
-			x: 12.8d
-			y: 16.2d
-			shape: "circle"
-			icon: { id: "reliquary:molten_core" }
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (50 Silver · Reliquary Molten Cores)"
-			]
-			tasks: [
-				{
-					id: "42FD8C90B4DBFED6"
-					type: "gamestage"
-					stage: "tier_3_scorched_depths"
-					title: "Requires Tier 3: Scorched Depths"
-					icon: { id: "synota:sun_spirit_trophy" }
-				}
-				{
-					id: "1F2E957C4548BE95"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 50L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "16C026DAB715C6E8"
-					type: "item"
-					item: "reliquary:molten_core"
-					count: 8
-				}
-			]
-		}
-		{
-			id: "138E93C89263DEB0"
-			title: "Trophy T3: Withered Ribs (x8)"
-			subtitle: "65 Silver · Reliquary Reagent"
-			x: 14.4d
-			y: 16.2d
-			shape: "circle"
-			icon: { id: "reliquary:withered_rib" }
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (65 Silver · Reliquary Withered Ribs)"
-			]
-			tasks: [
-				{
-					id: "32C8364C5E200AF3"
-					type: "gamestage"
-					stage: "tier_3_scorched_depths"
-					title: "Requires Tier 3: Scorched Depths"
-					icon: { id: "synota:sun_spirit_trophy" }
-				}
-				{
-					id: "529FCC85C5A76BB9"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 65L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "664B5B91DD55069F"
-					type: "item"
-					item: "reliquary:withered_rib"
-					count: 8
-				}
-			]
-		}
-		{
-			id: "49426845239ED452"
-			title: "Trophy T3: Eyes of the Storm (x2)"
-			subtitle: "75 Silver · Reliquary Reagent"
-			x: 16.0d
-			y: 16.2d
-			shape: "circle"
-			icon: { id: "reliquary:eye_of_the_storm" }
-			can_repeat: true
-			description: [
-				"Frontier Guild Market trade. (75 Silver · Reliquary Eyes of the Storm)"
-			]
-			tasks: [
-				{
-					id: "16DA379C989F275E"
-					type: "gamestage"
-					stage: "tier_3_scorched_depths"
-					title: "Requires Tier 3: Scorched Depths"
-					icon: { id: "synota:sun_spirit_trophy" }
-				}
-				{
-					id: "1FF827457714BB65"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 75L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "22500583AE446419"
-					type: "item"
-					item: "reliquary:eye_of_the_storm"
-					count: 2
-				}
-			]
-		}
-		{
 			id: "17EC1145324B8FD0"
 			title: "Tech T4: Powah Uraninite (x16)"
 			subtitle: "8 Gold · Powah Reactor Fuel"
-			x: 0.0d
-			y: 18.0d
+			x: 11.2d
+			y: 10.8d
+			optional: true
 			shape: "circle"
 			icon: { id: "powah:uraninite" }
 			can_repeat: true
@@ -3607,8 +3413,9 @@
 			id: "311B44FF15557388"
 			title: "Tech T4: Powah Nitro Crystals (x8)"
 			subtitle: "8 Gold · Peak Powah Crystal"
-			x: 1.6d
-			y: 18.0d
+			x: 12.8d
+			y: 10.8d
+			optional: true
 			shape: "circle"
 			icon: { id: "powah:crystal_nitro" }
 			can_repeat: true
@@ -3644,8 +3451,9 @@
 			id: "4147900800CC00DC"
 			title: "Ordnance T4: Sculk Cells (x4)"
 			subtitle: "7 Gold · Endgame Ordnance Core"
-			x: 3.2d
-			y: 18.0d
+			x: 14.4d
+			y: 10.8d
+			optional: true
 			shape: "circle"
 			icon: { id: "scguns:sculk_cell" }
 			can_repeat: true
@@ -3681,8 +3489,9 @@
 			id: "11EB3F6606CB83F2"
 			title: "Ordnance T4: Plasma Cores (x2)"
 			subtitle: "10 Gold · ExoSuit \\& Artillery Core"
-			x: 4.8d
-			y: 18.0d
+			x: 16.0d
+			y: 10.8d
+			optional: true
 			shape: "circle"
 			icon: { id: "scguns:plasma_core" }
 			can_repeat: true
@@ -3718,8 +3527,9 @@
 			id: "17DCF5B9E0A4F932"
 			title: "Magic T4: Infused Breath (x4)"
 			subtitle: "7 Gold · Apothic End Reagent"
-			x: 6.4d
-			y: 18.0d
+			x: 17.6d
+			y: 10.8d
+			optional: true
 			shape: "circle"
 			icon: { id: "apothic_enchanting:infused_breath" }
 			can_repeat: true
@@ -3755,8 +3565,9 @@
 			id: "16073EEA356ACCE7"
 			title: "Magic T4: Apothic Endshelves (x4)"
 			subtitle: "7 Gold · Endgame Enchanting"
-			x: 8.0d
-			y: 18.0d
+			x: 19.2d
+			y: 10.8d
+			optional: true
 			shape: "circle"
 			icon: { id: "apothic_enchanting:endshelf" }
 			can_repeat: true
@@ -3784,6 +3595,431 @@
 					id: "1B59F7F5EAC36412"
 					type: "item"
 					item: "apothic_enchanting:endshelf"
+					count: 4
+				}
+			]
+		}
+		{
+			id: "796A8D8FD84ECD84"
+			title: "Tier 5 \\& Post-Clear Bulk"
+			subtitle: "Boss Materials \\& Endgame Convenience"
+			x: -2.0d
+			y: 12.6d
+			optional: true
+			shape: "hexagon"
+			icon: { id: "synota:convergence_catalyst" }
+			tasks: [
+				{
+					id: "633F8EB317F38F15"
+					type: "checkmark"
+					title: "Tier 5 \\& Post-Clear Bulk"
+				}
+			]
+		}
+		{
+			id: "7341AA1DAA35FACA"
+			title: "Tech T4: Polonium Pellets (x2)"
+			subtitle: "40 Gold · Mekanism Fission Output"
+			x: 0.0d
+			y: 12.6d
+			optional: true
+			shape: "circle"
+			icon: { id: "mekanism:pellet_polonium" }
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (40 Gold · Mekanism Fission Output)"
+			]
+			tasks: [
+				{
+					id: "76FD751A699B89DB"
+					type: "gamestage"
+					stage: "boss_t4_guardians_slain"
+					title: "Requires Tier 4 Guardians Slain"
+					icon: { id: "synota:void_guardian_trophy" }
+				}
+				{
+					id: "59312DAF5802E74B"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 40L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "0B52A1715226B0C2"
+					type: "item"
+					item: "mekanism:pellet_polonium"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "464FC3B9948C8BAB"
+			title: "Magic T4: Dark Nether Star (x1)"
+			subtitle: "32 Gold · Hephaestus Archmage Relic"
+			x: 1.6d
+			y: 12.6d
+			optional: true
+			shape: "circle"
+			icon: { id: "forbidden_arcanus:dark_nether_star" }
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (32 Gold · Hephaestus Archmage Relic)"
+			]
+			tasks: [
+				{
+					id: "7F6A0E1E0622FB43"
+					type: "gamestage"
+					stage: "boss_t4_guardians_slain"
+					title: "Requires Tier 4 Guardians Slain"
+					icon: { id: "synota:void_guardian_trophy" }
+				}
+				{
+					id: "04440C733AA39676"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 32L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "471D0F6EC1D32A4C"
+					type: "item"
+					item: "forbidden_arcanus:dark_nether_star"
+				}
+			]
+		}
+		{
+			id: "21A2BE6D56AB698C"
+			title: "Tech T4: MI Digital Circuits (x2)"
+			subtitle: "30 Gold · Modern Industrialization HV Tech"
+			x: 3.2d
+			y: 12.6d
+			optional: true
+			shape: "circle"
+			icon: { id: "modern_industrialization:digital_circuit" }
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (30 Gold · Modern Industrialization HV Tech)"
+			]
+			tasks: [
+				{
+					id: "320E12713B20D4A6"
+					type: "gamestage"
+					stage: "boss_t4_guardians_slain"
+					title: "Requires Tier 4 Guardians Slain"
+					icon: { id: "synota:void_guardian_trophy" }
+				}
+				{
+					id: "0C77329F8170F34D"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 30L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "719FD2C4FBF7A97A"
+					type: "item"
+					item: "modern_industrialization:digital_circuit"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "2F7588058C9EDD01"
+			title: "Cataclysm T4: Witherite Ingot (x1)"
+			subtitle: "25 Gold · Harbinger Boss Metal"
+			x: 4.8d
+			y: 12.6d
+			optional: true
+			shape: "circle"
+			icon: { id: "cataclysm:witherite_ingot" }
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (25 Gold · Harbinger Boss Metal)"
+			]
+			tasks: [
+				{
+					id: "3A987E2B5DB56F53"
+					type: "gamestage"
+					stage: "boss_t4_guardians_slain"
+					title: "Requires Tier 4 Guardians Slain"
+					icon: { id: "synota:void_guardian_trophy" }
+				}
+				{
+					id: "3BEAD5E7EE9D892F"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 25L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "29F2B18E16DD27D4"
+					type: "item"
+					item: "cataclysm:witherite_ingot"
+				}
+			]
+		}
+		{
+			id: "2860EE7FD807E0F7"
+			title: "Cataclysm T4: Cursium Ingot (x1)"
+			subtitle: "25 Gold · Maledictus Boss Metal"
+			x: 6.4d
+			y: 12.6d
+			optional: true
+			shape: "circle"
+			icon: { id: "cataclysm:cursium_ingot" }
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (25 Gold · Maledictus Boss Metal)"
+			]
+			tasks: [
+				{
+					id: "2F99E44506D2553C"
+					type: "gamestage"
+					stage: "boss_t4_guardians_slain"
+					title: "Requires Tier 4 Guardians Slain"
+					icon: { id: "synota:void_guardian_trophy" }
+				}
+				{
+					id: "04DCED412CE8BCFF"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 25L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "0C0174FBF1978847"
+					type: "item"
+					item: "cataclysm:cursium_ingot"
+				}
+			]
+		}
+		{
+			id: "4A0849CCEDEDAFBD"
+			title: "Cataclysm T4: Void Core (x1)"
+			subtitle: "30 Gold · Ender Guardian Relic"
+			x: 8.0d
+			y: 12.6d
+			optional: true
+			shape: "circle"
+			icon: { id: "cataclysm:void_core" }
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (30 Gold · Ender Guardian Relic)"
+			]
+			tasks: [
+				{
+					id: "6C36FD15190BF7A7"
+					type: "gamestage"
+					stage: "boss_t4_guardians_slain"
+					title: "Requires Tier 4 Guardians Slain"
+					icon: { id: "synota:void_guardian_trophy" }
+				}
+				{
+					id: "194639FDB78BC6E4"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 30L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "72BE0A720EDEF790"
+					type: "item"
+					item: "cataclysm:void_core"
+				}
+			]
+		}
+		{
+			id: "613CD148174513E0"
+			title: "Endgame RS: Dimension Card"
+			subtitle: "2 Platinum · Cross-Dim Wireless"
+			x: 9.6d
+			y: 12.6d
+			optional: true
+			shape: "circle"
+			icon: { id: "rsinfinitybooster:dimension_card" }
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (2 Platinum · Cross-Dim Wireless)"
+			]
+			tasks: [
+				{
+					id: "7D1162EB1B338C92"
+					type: "gamestage"
+					stage: "tier_5_convergence"
+					title: "Requires Tier 5: Magitech Convergence"
+					icon: { id: "synota:convergence_catalyst" }
+				}
+				{
+					id: "1249D3D6DD6BC49C"
+					type: "item"
+					item: "lightmanscurrency:coin_emerald"
+					count: 2L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "0B6C7E801C3ACBD8"
+					type: "item"
+					item: "rsinfinitybooster:dimension_card"
+				}
+			]
+		}
+		{
+			id: "196796A43EFD56AE"
+			title: "Endgame Magic: Eternal Stella"
+			subtitle: "2 Platinum · Unbreakable Artifact"
+			x: 11.2d
+			y: 12.6d
+			optional: true
+			shape: "circle"
+			icon: { id: "forbidden_arcanus:eternal_stella" }
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (2 Platinum · Unbreakable Artifact)"
+			]
+			tasks: [
+				{
+					id: "54179AF8D75B295E"
+					type: "gamestage"
+					stage: "boss_t5_apex_conquered"
+					title: "Requires Hall of Fame Victory"
+					icon: { id: "synota:apex_guild_trophy" }
+				}
+				{
+					id: "059D55C09DA072D9"
+					type: "item"
+					item: "lightmanscurrency:coin_emerald"
+					count: 2L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "6B2706BCEBBF6808"
+					type: "item"
+					item: "forbidden_arcanus:eternal_stella"
+				}
+			]
+		}
+		{
+			id: "597E481619DA35ED"
+			title: "Endgame Tech: Antimatter Pellet (x1)"
+			subtitle: "2 Platinum · Mekanism SPS Output"
+			x: 12.8d
+			y: 12.6d
+			optional: true
+			shape: "circle"
+			icon: { id: "mekanism:pellet_antimatter" }
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (2 Platinum · Mekanism SPS Output)"
+			]
+			tasks: [
+				{
+					id: "7D6537098CC123BB"
+					type: "gamestage"
+					stage: "boss_t5_apex_conquered"
+					title: "Requires Hall of Fame Victory"
+					icon: { id: "synota:apex_guild_trophy" }
+				}
+				{
+					id: "5B72A0BB8605030F"
+					type: "item"
+					item: "lightmanscurrency:coin_emerald"
+					count: 2L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "7CB7B3D4E5BF4C59"
+					type: "item"
+					item: "mekanism:pellet_antimatter"
+				}
+			]
+		}
+		{
+			id: "695EBC028F117F41"
+			title: "Endgame Tech: MI Quantum Circuit (x1)"
+			subtitle: "1 Platinum · Apex Convergence Circuit"
+			x: 14.4d
+			y: 12.6d
+			optional: true
+			shape: "circle"
+			icon: { id: "modern_industrialization:quantum_circuit" }
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (1 Platinum · Apex Convergence Circuit)"
+			]
+			tasks: [
+				{
+					id: "6916344D6B4696F1"
+					type: "gamestage"
+					stage: "boss_t5_apex_conquered"
+					title: "Requires Hall of Fame Victory"
+					icon: { id: "synota:apex_guild_trophy" }
+				}
+				{
+					id: "630C4CD44E5362B8"
+					type: "item"
+					item: "lightmanscurrency:coin_emerald"
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "7F0CE59017EC48B1"
+					type: "item"
+					item: "modern_industrialization:quantum_circuit"
+				}
+			]
+		}
+		{
+			id: "62347A53A8CFAF50"
+			title: "Endgame Starlight: Aethersent Ingots (x4)"
+			subtitle: "1 Platinum · Apex Starlight Metal"
+			x: 16.0d
+			y: 12.6d
+			optional: true
+			shape: "circle"
+			icon: { id: "eternal_starlight:aethersent_ingot" }
+			can_repeat: true
+			description: [
+				"Frontier Guild Market trade. (1 Platinum · Apex Starlight Metal)"
+			]
+			tasks: [
+				{
+					id: "48CC4DC39E9D1C75"
+					type: "gamestage"
+					stage: "tier_5_convergence"
+					title: "Requires Tier 5: Magitech Convergence"
+					icon: { id: "synota:convergence_catalyst" }
+				}
+				{
+					id: "4E00F10F3B78FB9B"
+					type: "item"
+					item: "lightmanscurrency:coin_emerald"
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "1327274F89D6399F"
+					type: "item"
+					item: "eternal_starlight:aethersent_ingot"
 					count: 4
 				}
 			]

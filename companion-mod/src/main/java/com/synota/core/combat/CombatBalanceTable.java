@@ -98,13 +98,13 @@ public final class CombatBalanceTable {
         melee.put("born_in_chaos_v1:darkwarblade", new MeleeOverride(12.0, 1.30));            // 15.6 raw + 2.0 dark slash = 17.6 DPS
         melee.put("born_in_chaos_v1:nightmare_scythe", new MeleeOverride(11.5, 1.35));        // 15.5 raw + 2.2 reap = 17.7 DPS
         melee.put("born_in_chaos_v1:soulbane", new MeleeOverride(11.5, 1.40));                // 16.1 raw + 2.2 soulfire = 18.3 DPS
-        // Simply Swords Tier 3 unique DPS ceiling trims (keeps T3 uniques in 17.0-20.0 DPS band below T4)
+        // Simply Swords & Cataclysm Tier 3 unique DPS ceiling trims (keeps T3 uniques in 17.0-20.0 DPS band below T4)
         melee.put("simplyswords:bramblethorn", new MeleeOverride(8.0, Double.NaN));           // 17.6 raw + 1.8 poison = 19.4 DPS (was 21.6)
         melee.put("simplyswords:molten_edge", new MeleeOverride(9.0, Double.NaN));            // 17.1 raw + 2.0 burn = 19.1 DPS (was 21.0)
         melee.put("simplyswords:wickpiercer", new MeleeOverride(9.0, Double.NaN));            // 17.1 raw + 1.8 pierce = 18.9 DPS (was 20.8)
-        melee.put("simplyswords:dreadtide", new MeleeOverride(8.5, Double.NaN));              // 17.0 raw + 2.0 tide = 19.0 DPS (was 20.0)
         melee.put("simplyswords:whisperwind", new MeleeOverride(8.5, Double.NaN));            // 17.0 raw + 1.8 gale = 18.8 DPS (was 19.8)
         melee.put("simplyswords:magiblade", new MeleeOverride(8.5, Double.NaN));              // 17.0 raw + 2.0 arcane = 19.0 DPS (was 20.0)
+        melee.put("cataclysm:the_incinerator", new MeleeOverride(11.5, 1.35));                // 15.5 raw + flamewave = ~20.0 DPS (was beating T4!)
 
         // --- Tier 4 Melee Alignment (target ~20.0-27.5 Est. DPS) ---
         melee.put("mekanismtools:osmium_sword", new MeleeOverride(12.5, Double.NaN));         // 20.0 DPS
@@ -117,6 +117,7 @@ public final class CombatBalanceTable {
         melee.put("enigmaticlegacyplus:etherium_sword", new MeleeOverride(14.0, Double.NaN)); // 22.4 DPS
         melee.put("enigmaticlegacyplus:annihilating_sword", new MeleeOverride(15.5, Double.NaN)); // 24.8 raw + ability
         melee.put("block_factorys_bosses:knight_sword", new MeleeOverride(14.5, 1.45));       // 21.0 raw + 3.5 soul slash = 24.5 DPS
+        melee.put("wom:tormented_mind", new MeleeOverride(15.5, 1.25));                       // 19.4 raw + berserker cleave (fixed ID from wom:torment)
         MELEE_OVERRIDES = Collections.unmodifiableMap(melee);
 
         // --- Melee Ability & Armor-Pierce DPS Contributions ---
@@ -174,7 +175,7 @@ public final class CombatBalanceTable {
         ab.put("wom:agony", new AbilityBonus(2.8, 25.0, "Armor-piercing spear thrust"));
         ab.put("wom:ruine", new AbilityBonus(2.6, 15.0, "Comet plunge"));
         ab.put("wom:satsujin", new AbilityBonus(3.0, 18.0, "Iaijutsu draw flash"));
-        ab.put("wom:torment", new AbilityBonus(3.5, 18.0, "Berserker cleave"));
+        ab.put("wom:tormented_mind", new AbilityBonus(3.5, 18.0, "Berserker cleave"));
         ab.put("enigmaticlegacyplus:ender_slayer", new AbilityBonus(3.5, 20.0, "End-slaying cleave"));
         ab.put("enigmaticlegacyplus:annihilating_sword", new AbilityBonus(4.0, 22.0, "Annihilation rend burst"));
         ab.put("enigmaticlegacyplus:etherium_hammer", new AbilityBonus(3.2, 18.0, "Etherium seismic smash"));
@@ -194,7 +195,6 @@ public final class CombatBalanceTable {
         ab.put("simplyswords:icewhisper", new AbilityBonus(2.2, 8.0, "Glacial halberd chill"));
         ab.put("simplyswords:whisperwind", new AbilityBonus(1.8, 0.0, "Gale dash strike"));
         ab.put("simplyswords:flamewind", new AbilityBonus(2.0, 8.0, "Blazing wind sweep"));
-        ab.put("simplyswords:dreadtide", new AbilityBonus(2.0, 8.0, "Abyssal undertow slash"));
         ab.put("simplyswords:magiblade", new AbilityBonus(2.0, 8.0, "Arcane spell-infused edge"));
         ab.put("simplyswords:magiscythe", new AbilityBonus(2.2, 10.0, "Arcane reap sweep"));
         ab.put("simplyswords:magispear", new AbilityBonus(2.0, 10.0, "Arcane lance thrust"));
@@ -216,7 +216,6 @@ public final class CombatBalanceTable {
         // Cataclysm: Spellbooks Hybrid Weapons
         ab.put("cataclysm_spellbooks:monstrous_flamberge", new AbilityBonus(3.0, 15.0, "Magmatic spellblade cleave"));
         ab.put("cataclysm_spellbooks:hellfire_forge", new AbilityBonus(3.2, 15.0, "Hellfire shockwave slam"));
-        ab.put("cataclysm_spellbooks:murasama_blade", new AbilityBonus(4.0, 20.0, "High-frequency arcane slash"));
         ab.put("cataclysm_spellbooks:spirit_sunderer", new AbilityBonus(3.8, 18.0, "Spectral halberd cleave"));
         ab.put("cataclysm_spellbooks:spellstealer", new AbilityBonus(3.2, 15.0, "Mana-siphoning blade"));
         ab.put("modern_industrialization:quantum_sword", new AbilityBonus(0.0, 100.0, "Tier V Quantum Apex · Infinite Convergence"));
@@ -282,9 +281,6 @@ public final class CombatBalanceTable {
         ranged.put("eternal_starlight:glistering_bow", new RangedProfile(12.5, 1, 1.00, 0, 0.0, 2.0, 1.0, "Arrow", "Radiant starlight bow"));
         ranged.put("eternal_starlight:unrealium_crossbow", new RangedProfile(15.5, 1, 1.00, 0, 0.0, 3.0, 1.0, "Arrow", "Tier IV Unrealium bolts"));
         ranged.put("eternal_starlight:starfire_crossbow", new RangedProfile(16.0, 1, 1.00, 0, 0.0, 3.5, 1.0, "Arrow", "Tier IV Starfire bolts"));
-        ranged.put("eternal_starlight:chakram", new RangedProfile(10.0, 1, 1.30, 0, 0.0, 0.0, 1.0, "Self (Returning)", "Returning thrown blade"));
-        ranged.put("eternal_starlight:glacite_boomerang", new RangedProfile(11.0, 1, 1.25, 0, 0.0, 1.2, 1.0, "Self (Returning)", "Chilling boomerang"));
-        ranged.put("eternal_starlight:thermal_springstone_boomerang", new RangedProfile(11.5, 1, 1.25, 0, 0.0, 1.5, 1.0, "Self (Returning)", "Burning boomerang"));
         ranged.put("eternal_starlight:energy_boomerang", new RangedProfile(12.0, 1, 1.30, 0, 0.0, 1.8, 1.0, "Self (Returning)", "Starlight energy boomerang"));
         ranged.put("malum:sundering_anchor", new RangedProfile(11.5, 1, 1.20, 0, 0.0, 2.6, 1.0, "Self (Homing Thrown)", "Homing soul-cutting anchor"));
         RANGED_PROFILES = Collections.unmodifiableMap(ranged);
@@ -325,10 +321,13 @@ public final class CombatBalanceTable {
         addSet(armor, "eternal_starlight:deepsilver", 3, 9, 6, 3, 2.5, 0.1);           // 21 total, 10 tough (T3 Starlight)
         addSet(armor, "eternal_starlight:thermal_springstone", 3, 9, 7, 3, 2.5, 0.05); // 22 total, 10 tough (T3 Starlight)
         addSet(armor, "eternal_starlight:glacite", 3, 9, 7, 3, 2.5, 0.05);             // 22 total, 10 tough (T3 Starlight)
+        addSet(armor, "cataclysm:ignitium", 4, 8, 7, 5, 3.0, 0.1);                     // 24 total, 12 tough, 0.4 KB (reined in from 28/16 so T3 doesn't beat T4!)
+        armor.put("cataclysm:ignitium_elytra_chestplate", new ArmorPieceTarget(8, 3.0, 0.1));
 
         // T4 fixes (Target 26-30 armor, 14-18 tough — ALL strictly > T3!)
         addSet(armor, "mekanismtools:osmium", 4, 10, 8, 4, 3.5, 0.05);                 // 26 total, 14 tough (was 21/12)
         addSet(armor, "mekanismtools:refined_glowstone", 4, 10, 8, 4, 4.0, 0.05);      // 26 total, 16 tough (was 20/0!)
+        addSet(armor, "mekanismtools:refined_obsidian", 4, 9, 8, 6, 3.5, 0.1);         // 27 total, 14 tough, 0.4 KB (reined in from 31/20!)
         addNaturesAuraSet(armor, "naturesaura:depth", 4, 10, 8, 4, 3.5, 0.05);         // 26 total, 14 tough (T4 Depth)
         addSet(armor, "eternal_starlight:unrealium", 4, 10, 8, 4, 3.5, 0.1);           // 26 total, 14 tough (T4 Starlight)
         addSet(armor, "justdirethings:eclipsealloy", 5, 9, 8, 5, 4.0, 0.1);            // 27 total, 16 tough
@@ -338,23 +337,64 @@ public final class CombatBalanceTable {
         addSet(armor, "forbidden_arcanus:tyr", 5, 11, 9, 5, 4.5, 0.15);                // 30 total, 18 tough (trimmed from 37!)
         ARMOR_OVERRIDES = Collections.unmodifiableMap(armor);
 
-        // --- Boss Max HP Rebalance Targets (aligned to Synota Tier 1-4 DPS curves) ---
+        // --- Boss Max HP Rebalance Targets (Challenging Tier 1-4 Difficulty Curve!) ---
         Map<String, Double> bosses = new LinkedHashMap<>();
-        // Tier 1 Frontier Bosses (~10.5 DPS -> 25-40s solo TTK)
-        bosses.put("mowziesmobs:frostmaw", 215.0);                                     // Was 250 HP
-        bosses.put("bosses_of_mass_destruction:void_blossom", 230.0);                  // Was 350 HP (Tier 1 Frontier Boss)
-        // Tier 2 Aether & BiC Bosses (~13.5 DPS -> 35-50s solo TTK)
-        bosses.put("aether:slider", 260.0);                                            // Was 400 HP (pickaxe-only!)
-        bosses.put("aether:valkyrie_queen", 300.0);                                    // Was 500 HP!
-        bosses.put("aether:sun_spirit", 320.0);                                        // Was 500 HP!
-        bosses.put("born_in_chaos_v1:lord_pumpkinhead", 360.0);                        // Was 666 HP + 20 armor!
-        bosses.put("born_in_chaos_v1:lord_pumpkinhead_withouta_horse", 240.0);         // Was 400 HP!
-        bosses.put("born_in_chaos_v1:lord_pumpkinhead_head", 140.0);                   // Was 200 HP!
-        // Tier 3-4 BOMD Bosses (prevent melting too fast at T3/T4 DPS)
-        bosses.put("bosses_of_mass_destruction:gauntlet", 360.0);                      // Was 250 HP (T3 Nether)
-        bosses.put("bosses_of_mass_destruction:lich", 380.0);                          // Was 300 HP (T3)
-        bosses.put("bosses_of_mass_destruction:obsidilith", 480.0);                    // Was 300 HP (T4 End)
+        // Tier 1 Frontier Bosses (real gear & skill checks)
+        bosses.put("mowziesmobs:ferrous_wroughtnaut", 260.0);
+        bosses.put("mowziesmobs:umvuthi", 280.0);
+        bosses.put("mowziesmobs:frostmaw", 340.0);                                     // Was nerfed to 215
+        bosses.put("bosses_of_mass_destruction:void_blossom", 380.0);                  // Was nerfed to 230
+        // Tier 2 Aether, Bosses' Rise & BiC Bosses
+        bosses.put("block_factorys_bosses:yeti", 400.0);                               // Was 250
+        bosses.put("block_factorys_bosses:sandworm", 400.0);                           // Was 200
+        bosses.put("aether:slider", 450.0);                                            // Was nerfed to 260
+        bosses.put("aether:valkyrie_queen", 540.0);                                    // Was nerfed to 300
+        bosses.put("born_in_chaos_v1:lord_pumpkinhead", 580.0);                        // Was nerfed to 360
+        bosses.put("born_in_chaos_v1:lord_pumpkinhead_withouta_horse", 380.0);         // Was nerfed to 240
+        bosses.put("born_in_chaos_v1:lord_pumpkinhead_head", 200.0);                   // Was nerfed to 140
+        bosses.put("aether:sun_spirit", 620.0);                                        // Tier 2 Gatekeeper! Was nerfed to 320
+        // Tier 3 Nether, Starlight & Bosses' Rise Bosses
+        bosses.put("bosses_of_mass_destruction:gauntlet", 500.0);
+        bosses.put("bosses_of_mass_destruction:lich", 520.0);
+        bosses.put("eternal_starlight:starlight_golem", 550.0);
+        bosses.put("eternal_starlight:permafrost", 560.0);
+        bosses.put("eternal_starlight:lunar_monstrosity", 580.0);
+        bosses.put("block_factorys_bosses:kraken", 580.0);
+        bosses.put("block_factorys_bosses:infernal_dragon", 600.0);                    // Was 250!
+        bosses.put("cataclysm:ignis", 680.0);                                          // Tier 3 Gatekeeper
+        bosses.put("cataclysm:maledictus", 680.0);
+        bosses.put("cataclysm:netherite_monstrosity", 750.0);                          // Tier 3 Gatekeeper
+        // Tier 4 Void & Cataclysm Endgame Guardians (strictly tougher than Tier 3!)
+        bosses.put("bosses_of_mass_destruction:obsidilith", 680.0);
+        bosses.put("cataclysm:ender_guardian", 820.0);                                 // Was 333!
+        bosses.put("cataclysm:the_harbinger", 850.0);                                  // Was 390!
+        bosses.put("cataclysm:scylla", 850.0);                                         // Was 390!
+        bosses.put("block_factorys_bosses:underworld_knight", 880.0);                  // Was 250!
+        bosses.put("cataclysm:ancient_remnant", 900.0);
+        bosses.put("cataclysm:the_leviathan", 950.0);
         BOSS_TARGET_MAX_HP = Collections.unmodifiableMap(bosses);
+    }
+
+    /** Outgoing damage multiplier for bosses by tier (leans combat toward challenging). */
+    public static double bossDamageMultiplierForTier(int tier) {
+        return switch (tier) {
+            case 1 -> 1.15;
+            case 2 -> 1.25;
+            case 3 -> 1.40;
+            case 4 -> 1.55;
+            default -> tier >= 5 ? 1.70 : 1.0;
+        };
+    }
+
+    /** Flat bonus armor granted to bosses by tier so endgame players cannot melt bosses without shred/penetration. */
+    public static double bossBonusArmorForTier(int tier) {
+        return switch (tier) {
+            case 1 -> 4.0;
+            case 2 -> 6.0;
+            case 3 -> 10.0;
+            case 4 -> 14.0;
+            default -> tier >= 5 ? 16.0 : 0.0;
+        };
     }
 
     /**

@@ -14,6 +14,7 @@
 			subtitle: "Tier 1-2 · Raid underground 1.21 Trial Chambers"
 			x: 0.0d
 			y: 0.0d
+			optional: true
 			shape: "hexagon"
 			size: 1.20d
 			icon: { id: "minecraft:trial_key" }
@@ -57,6 +58,7 @@
 			subtitle: "Tier 2 · Survive haunted nights and hunt Lord Pumpkinhead"
 			x: 2.4d
 			y: 0.0d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "born_in_chaos_v1:dark_metal_ingot" }
 			dependencies: ["3B1E48C92A70F5D1"]
@@ -102,6 +104,7 @@
 			subtitle: "Tier 2 · Hunt the Yeti Hideout and Sandworm Nest"
 			x: 4.8d
 			y: 0.0d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "block_factorys_bosses:ice_gauntlet" }
 			dependencies: ["2D64A9E15C83B7F0"]
@@ -150,6 +153,7 @@
 			subtitle: "Tier 3 · Storm ocean ships and fiery Dragon strongholds"
 			x: 7.2d
 			y: 0.0d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "block_factorys_bosses:kraken_trident" }
 			dependencies: ["4E91C2B68D04F7A5"]
@@ -205,6 +209,7 @@
 			subtitle: "Tier 4 · Conquer the Underworld Arena in the Nether"
 			x: 9.6d
 			y: 0.0d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "block_factorys_bosses:knight_sword" }
 			dependencies: ["6A27F5D19E48B3C0"]
@@ -250,6 +255,7 @@
 			subtitle: "Tier 3 · Pass The Gatekeeper's trial and earn the Orb of Prophecy"
 			x: 0.0d
 			y: 2.6d
+			optional: true
 			shape: "hexagon"
 			size: 1.20d
 			icon: { id: "eternal_starlight:orb_of_prophecy" }
@@ -302,6 +308,7 @@
 			subtitle: "Tier 3 · Enter the Starlight Realm and mine Deepsilver \\& Glacite"
 			x: 2.4d
 			y: 2.6d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "eternal_starlight:deepsilver_ingot" }
 			dependencies: ["5F31B8D42E90C7A1"]
@@ -352,6 +359,7 @@
 			subtitle: "Tier 3 · Storm the Golem Forge for Golem Steel"
 			x: 4.8d
 			y: 2.6d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "eternal_starlight:golem_steel_ingot" }
 			dependencies: ["3A75E9C26F18D4B0"]
@@ -396,6 +404,7 @@
 			subtitle: "Tier 3 · Conquer the Cursed Garden for Petal Scythe \\& Lunar Eclipse"
 			x: 7.2d
 			y: 2.6d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "eternal_starlight:petal_scythe" }
 			dependencies: ["7D12F6A84C59B3E1"]
@@ -434,6 +443,7 @@
 			subtitle: "Tier 4 · Harvest falling Aethersent meteors for Convergence"
 			x: 9.6d
 			y: 2.6d
+			optional: true
 			shape: "diamond"
 			size: 1.20d
 			icon: { id: "eternal_starlight:aethersent_ingot" }
@@ -478,6 +488,7 @@
 			subtitle: "Tier 2 · Raid mountain Vertical Trials and scrape Chiseled Copper"
 			x: 0.0d
 			y: -2.4d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "notenoughtrials:secret_key_single" }
 			dependencies: ["3B1E48C92A70F5D1"]

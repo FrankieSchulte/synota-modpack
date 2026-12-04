@@ -44,7 +44,7 @@ ServerEvents.tags('entity_type', function (event) {
         'eternal_starlight:the_gatekeeper',
         'eternal_starlight:starlight_golem',
         'eternal_starlight:lunar_monstrosity',
-        'eternal_starlight:solar_creeper',
+        'eternal_starlight:permafrost',
         // Iron's Spells 'n Spellbooks 3.16.4
         'irons_spellbooks:dead_king',
         'irons_spellbooks:fire_boss',
@@ -56,16 +56,26 @@ ServerEvents.tags('entity_type', function (event) {
         event.add('c:bosses', bosses[i]);
     }
 
-    // Prevent Industrial Foregoing Mob Imprisonment Tool, Ender IO Soul Vial, Just Dire Things Creature Catcher,
-    // EvilCraft Box of Eternal Closure, and Ars Nouveau Drygmy/Containment Jar from capturing bosses
+    // Airtight anti-cheese blacklists across ALL capture, crusher, duplicator, paradox, polymorph,
+    // AI-freeze, disintegration & teleport mods (zero boss pokéballing / Mob Crusher one-shots!)
     var captureBlacklists = [
         'enderio:soul_vial_blacklist',
         'enderio:spawner_blacklist',
         'industrialforegoing:mob_imprisonment_tool_blacklist',
+        'industrialforegoing:mob_crusher_blacklist',
+        'industrialforegoing:mob_duplicator_blacklist',
+        'forbidden_arcanus:boss_catcher_blacklisted',
         'justdirethings:creature_catcher_deny',
+        'justdirethings:paradox_deny',
+        'justdirethings:paradox_absorb_deny',
+        'justdirethings:no_ai_deny',
+        'justdirethings:no_earthquake',
+        'justdirethings:polymorphic_target_deny',
         'ars_nouveau:jar_blacklist',
         'ars_nouveau:drygmy_blacklist',
-        'evilcraft:vengeance_spirit_blacklist'
+        'ars_nouveau:disintegration_blacklist',
+        'c:capturing_not_supported',
+        'c:teleporting_not_supported'
     ];
     for (var j = 0; j < captureBlacklists.length; j++) {
         event.add(captureBlacklists[j], '#c:bosses');

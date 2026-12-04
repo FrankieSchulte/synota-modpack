@@ -93,13 +93,28 @@ public final class LockedContentHandler {
     private final Map<String, Long> lastOreHintByPlayerTier = new ConcurrentHashMap<>();
     private final Map<String, Long> lastLockFeedbackByKey = new ConcurrentHashMap<>();
 
+    private Method curiosGetInventoryMethod;
+    private Method curiosSetEquippedMethod;
+    private Method curiosGetCuriosMapMethod;
+    private Method curioStacksHandlerGetStacksMethod;
+    private Method curioDynamicGetSlotsMethod;
+    private Method curioDynamicGetStackInSlotMethod;
+
     /**
-     * Registers reflection-safe mod-specific weapon fire lock listeners (e.g., Scorched Guns Neoforged
-     * {@code GunFireEvent.Pre}, which fires via custom network packet rather than vanilla {@code RightClickItem}).
+     * Registers reflection-safe mod-specific weapon/curio/spell lock listeners:
+     * - Scorched Guns {@code GunFireEvent.Pre} (custom network packet bypasses RightClickItem)
+     * - Curios {@code CurioCanEquipEvent} &amp; {@code CurioChangeEvent} (prevents dragging locked curios/spellbooks into Curios slots)
+     * - Iron's Spellbooks {@code SpellPreCastEvent} (prevents keybind casting from locked Curios spellbooks or held staves/scrolls)
      */
     public void registerDynamicModListeners() {
         if (ModList.get().isLoaded("scguns")) {
             initScorchedGunsFireLock();
+        }
+        if (ModList.get().isLoaded("curios")) {
+            initCuriosEquipLock();
+        }
+        if (ModList.get().isLoaded("irons_spellbooks")) {
+            initIronsSpellsCastLock();
         }
     }
 
@@ -141,6 +156,200 @@ public final class LockedContentHandler {
             SynotaCore.LOGGER.info("Synota LockedContentHandler hooked Scorched Guns GunFireEvent.Pre for tier firearm locks.");
         } catch (Throwable t) {
             SynotaCore.LOGGER.warn("Could not initialize Scorched Guns fire lock hook: {}", t.toString());
+        }
+    }
+
+    private void initCuriosEquipLock() {
+        try {
+            Class<?> curiosApiClass = Class.forName("top.theillusivec4.curios.api.CuriosApi");
+            Class<?> handlerClass = Class.forName("top.theillusivec4.curios.api.type.capability.ICuriosItemHandler");
+            Class<?> stacksHandlerClass = Class.forName("top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler");
+            Class<?> dynamicHandlerClass = Class.forName("top.theillusivec4.curios.api.type.inventory.IDynamicStackHandler");
+
+            curiosGetInventoryMethod = curiosApiClass.getMethod("getCuriosInventory", net.minecraft.world.entity.LivingEntity.class);
+            curiosSetEquippedMethod = handlerClass.getMethod("setEquippedCurio", String.class, int.class, ItemStack.class);
+            curiosGetCuriosMapMethod = handlerClass.getMethod("getCurios");
+            curioStacksHandlerGetStacksMethod = stacksHandlerClass.getMethod("getStacks");
+            curioDynamicGetSlotsMethod = dynamicHandlerClass.getMethod("getSlots");
+            curioDynamicGetStackInSlotMethod = dynamicHandlerClass.getMethod("getStackInSlot", int.class);
+
+            Class<? extends Event> canEquipClass =
+                    Class.forName("top.theillusivec4.curios.api.event.CurioCanEquipEvent").asSubclass(Event.class);
+            Method canEquipGetEntity = canEquipClass.getMethod("getEntity");
+            Method canEquipGetStack = canEquipClass.getMethod("getStack");
+            Method canEquipSetResult = canEquipClass.getMethod("setEquipResult", TriState.class);
+
+            addHighPriorityListener(canEquipClass, evt -> {
+                try {
+                    Object ent = canEquipGetEntity.invoke(evt);
+                    if (!(ent instanceof ServerPlayer player)) return;
+                    if (player.isCreative() || player.isSpectator()) return;
+
+                    Object stackObj = canEquipGetStack.invoke(evt);
+                    if (!(stackObj instanceof ItemStack stack) || stack.isEmpty()) return;
+
+                    int reqTier = getRequiredTierForItem(stack);
+                    if (reqTier <= 0) return;
+
+                    int partyTier = ProgressionSyncHandler.getPartyTier(player);
+                    if (partyTier >= reqTier) return;
+
+                    canEquipSetResult.invoke(evt, TriState.FALSE);
+                    sendLockedToast(player, "curio", reqTier, "to equip");
+                } catch (Throwable t) {
+                    SynotaCore.LOGGER.debug("Error checking CurioCanEquipEvent tier lock: {}", t.toString());
+                }
+            });
+
+            Class<? extends Event> changeClass =
+                    Class.forName("top.theillusivec4.curios.api.event.CurioChangeEvent").asSubclass(Event.class);
+            Method changeGetEntity = changeClass.getMethod("getEntity");
+            Method changeGetId = changeClass.getMethod("getIdentifier");
+            Method changeGetSlot = changeClass.getMethod("getSlotIndex");
+            Method changeGetTo = changeClass.getMethod("getTo");
+
+            addHighPriorityListener(changeClass, evt -> {
+                try {
+                    Object ent = changeGetEntity.invoke(evt);
+                    if (!(ent instanceof ServerPlayer player)) return;
+                    if (player.isCreative() || player.isSpectator()) return;
+
+                    Object toObj = changeGetTo.invoke(evt);
+                    if (!(toObj instanceof ItemStack toStack) || toStack.isEmpty()) return;
+
+                    int reqTier = getRequiredTierForItem(toStack);
+                    if (reqTier <= 0) return;
+
+                    int partyTier = ProgressionSyncHandler.getPartyTier(player);
+                    if (partyTier >= reqTier) return;
+
+                    String slotId = String.valueOf(changeGetId.invoke(evt));
+                    int slotIdx = (Integer) changeGetSlot.invoke(evt);
+                    Object optObj = curiosGetInventoryMethod.invoke(null, player);
+                    if (optObj instanceof java.util.Optional<?> opt && opt.isPresent()) {
+                        ItemStack bounce = toStack.copy();
+                        curiosSetEquippedMethod.invoke(opt.get(), slotId, slotIdx, ItemStack.EMPTY);
+                        returnItemSafely(player, bounce);
+                        syncPlayerInventory(player);
+                        sendLockedToast(player, "curio", reqTier, "to equip");
+                    }
+                } catch (Throwable t) {
+                    SynotaCore.LOGGER.debug("Error checking CurioChangeEvent tier lock: {}", t.toString());
+                }
+            });
+            SynotaCore.LOGGER.info("Synota LockedContentHandler hooked Curios CurioCanEquipEvent & CurioChangeEvent for tier curio/spellbook locks.");
+        } catch (Throwable t) {
+            SynotaCore.LOGGER.warn("Could not initialize Curios tier lock hook: {}", t.toString());
+        }
+    }
+
+    private void initIronsSpellsCastLock() {
+        try {
+            Class<? extends Event> preCastClass =
+                    Class.forName("io.redspace.ironsspellbooks.api.events.SpellPreCastEvent").asSubclass(Event.class);
+            Method getEntity = preCastClass.getMethod("getEntity");
+            Method getCastSource = preCastClass.getMethod("getCastSource");
+
+            addHighPriorityListener(preCastClass, evt -> {
+                try {
+                    Object ent = getEntity.invoke(evt);
+                    if (!(ent instanceof ServerPlayer player)) return;
+                    if (player.isCreative() || player.isSpectator()) return;
+
+                    int partyTier = ProgressionSyncHandler.getPartyTier(player);
+                    String castSourceName = String.valueOf(getCastSource.invoke(evt));
+                    int lockedTier = 0;
+
+                    // 1. Check held casting item (scroll, staff, wand, spellblade, spellbook in hand)
+                    if (!"SPELLBOOK".equalsIgnoreCase(castSourceName)) {
+                        int mainReq = getRequiredTierForItem(player.getMainHandItem());
+                        if (mainReq > partyTier) lockedTier = Math.max(lockedTier, mainReq);
+                        int offReq = getRequiredTierForItem(player.getOffhandItem());
+                        if (offReq > partyTier) lockedTier = Math.max(lockedTier, offReq);
+                    }
+
+                    // 2. Check equipped Curios spellbook slot (bounces any illegally equipped spellbook too)
+                    int curioReq = findHighestLockedCurioTier(player, partyTier, "spellbook");
+                    if (curioReq > partyTier) {
+                        lockedTier = Math.max(lockedTier, curioReq);
+                        enforceEquippedCurios(player);
+                    }
+
+                    if (lockedTier > partyTier) {
+                        if (evt instanceof ICancellableEvent cancellable) {
+                            cancellable.setCanceled(true);
+                        }
+                        sendLockedToast(player, "spell", lockedTier, "to cast");
+                    }
+                } catch (Throwable t) {
+                    SynotaCore.LOGGER.debug("Error checking Iron's Spells SpellPreCastEvent tier lock: {}", t.toString());
+                }
+            });
+            SynotaCore.LOGGER.info("Synota LockedContentHandler hooked Iron's Spells SpellPreCastEvent for tier spellbook/cast locks.");
+        } catch (Throwable t) {
+            SynotaCore.LOGGER.warn("Could not initialize Iron's Spells pre-cast tier lock hook: {}", t.toString());
+        }
+    }
+
+    private int findHighestLockedCurioTier(ServerPlayer player, int partyTier, String filterSlotId) {
+        if (curiosGetInventoryMethod == null || curiosGetCuriosMapMethod == null) return 0;
+        int highest = 0;
+        try {
+            Object optObj = curiosGetInventoryMethod.invoke(null, player);
+            if (!(optObj instanceof java.util.Optional<?> opt) || opt.isEmpty()) return 0;
+            Object mapObj = curiosGetCuriosMapMethod.invoke(opt.get());
+            if (!(mapObj instanceof Map<?, ?> map)) return 0;
+            for (Map.Entry<?, ?> entry : map.entrySet()) {
+                String slotId = String.valueOf(entry.getKey());
+                if (filterSlotId != null && !filterSlotId.equals(slotId)) continue;
+                Object stacks = curioStacksHandlerGetStacksMethod.invoke(entry.getValue());
+                int count = (Integer) curioDynamicGetSlotsMethod.invoke(stacks);
+                for (int i = 0; i < count; i++) {
+                    Object stackObj = curioDynamicGetStackInSlotMethod.invoke(stacks, i);
+                    if (stackObj instanceof ItemStack is && !is.isEmpty()) {
+                        int req = getRequiredTierForItem(is);
+                        if (req > partyTier) highest = Math.max(highest, req);
+                    }
+                }
+            }
+        } catch (Throwable ignored) {}
+        return highest;
+    }
+
+    private void enforceEquippedCurios(ServerPlayer player) {
+        if (player.isCreative() || player.isSpectator()) return;
+        if (curiosGetInventoryMethod == null || curiosGetCuriosMapMethod == null || curiosSetEquippedMethod == null) return;
+        int partyTier = ProgressionSyncHandler.getPartyTier(player);
+        int highestLockedTier = 0;
+        try {
+            Object optObj = curiosGetInventoryMethod.invoke(null, player);
+            if (!(optObj instanceof java.util.Optional<?> opt) || opt.isEmpty()) return;
+            Object handler = opt.get();
+            Object mapObj = curiosGetCuriosMapMethod.invoke(handler);
+            if (!(mapObj instanceof Map<?, ?> map)) return;
+            for (Map.Entry<?, ?> entry : map.entrySet()) {
+                String slotId = String.valueOf(entry.getKey());
+                Object stacks = curioStacksHandlerGetStacksMethod.invoke(entry.getValue());
+                int count = (Integer) curioDynamicGetSlotsMethod.invoke(stacks);
+                for (int i = 0; i < count; i++) {
+                    Object stackObj = curioDynamicGetStackInSlotMethod.invoke(stacks, i);
+                    if (stackObj instanceof ItemStack is && !is.isEmpty()) {
+                        int req = getRequiredTierForItem(is);
+                        if (req > partyTier) {
+                            ItemStack bounce = is.copy();
+                            curiosSetEquippedMethod.invoke(handler, slotId, i, ItemStack.EMPTY);
+                            returnItemSafely(player, bounce);
+                            highestLockedTier = Math.max(highestLockedTier, req);
+                        }
+                    }
+                }
+            }
+            if (highestLockedTier > 0) {
+                syncPlayerInventory(player);
+                sendLockedToast(player, "curio", highestLockedTier, "to equip");
+            }
+        } catch (Throwable t) {
+            SynotaCore.LOGGER.debug("Error enforcing equipped Curios on login/respawn: {}", t.toString());
         }
     }
 
@@ -364,6 +573,7 @@ public final class LockedContentHandler {
     public void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             enforceEquippedArmor(player);
+            enforceEquippedCurios(player);
         }
     }
 
@@ -371,6 +581,7 @@ public final class LockedContentHandler {
     public void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             enforceEquippedArmor(player);
+            enforceEquippedCurios(player);
         }
     }
 

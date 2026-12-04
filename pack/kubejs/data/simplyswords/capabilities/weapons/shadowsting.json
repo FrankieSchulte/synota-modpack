@@ -16,14 +16,14 @@
     "two_hand": {
       "impact": 1.9,
       "max_strikes": 3,
-      "armor_negation": 75.0,
+      "armor_negation": 35.0,
       "damage_bonus": -1.0,
       "speed_bonus": -0.76
     },
     "ochs": {
       "impact": 1.2,
       "max_strikes": 2,
-      "armor_negation": 60.0,
+      "armor_negation": 33.0,
       "damage_bonus": -0.8,
       "speed_bonus": -0.8
     }

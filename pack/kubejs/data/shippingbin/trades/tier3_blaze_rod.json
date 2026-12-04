@@ -1,13 +1,13 @@
 {
   "attribute": "shippingbin:sell_multiplier",
   "input": {
-    "count": 16,
+    "count": 32,
     "ingredient": {
       "item": "minecraft:blaze_rod"
     }
   },
   "output": {
     "id": "lightmanscurrency:coin_iron",
-    "count": 8
+    "count": 3
   }
 }

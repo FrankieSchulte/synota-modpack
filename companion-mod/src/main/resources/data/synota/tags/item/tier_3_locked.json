@@ -2,39 +2,699 @@
   "replace": false,
   "values": [
     {
-      "id": "minecraft:netherite_pickaxe",
+      "id": "aether:netherite_gloves",
       "required": false
     },
     {
-      "id": "minecraft:netherite_axe",
+      "id": "apothic_enchanting:blazing_hellshelf",
       "required": false
     },
     {
-      "id": "minecraft:netherite_shovel",
+      "id": "apothic_enchanting:deepshelf",
       "required": false
     },
     {
-      "id": "minecraft:netherite_hoe",
+      "id": "apothic_enchanting:echoing_deepshelf",
       "required": false
     },
     {
-      "id": "minecraft:netherite_sword",
+      "id": "apothic_enchanting:echoing_sculkshelf",
       "required": false
     },
     {
-      "id": "minecraft:netherite_helmet",
+      "id": "apothic_enchanting:ender_lead",
       "required": false
     },
     {
-      "id": "minecraft:netherite_chestplate",
+      "id": "apothic_enchanting:extraction_tome",
       "required": false
     },
     {
-      "id": "minecraft:netherite_leggings",
+      "id": "apothic_enchanting:glowing_hellshelf",
       "required": false
     },
     {
-      "id": "minecraft:netherite_boots",
+      "id": "apothic_enchanting:hellshelf",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:infused_deepshelf",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:infused_hellshelf",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:occult_ender_lead",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:sightshelf",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:sightshelf_t2",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:soul_touched_deepshelf",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:soul_touched_sculkshelf",
+      "required": false
+    },
+    {
+      "id": "apothic_enchanting:treasure_shelf",
+      "required": false
+    },
+    {
+      "id": "ars_additions:ancient_codex_entry",
+      "required": false
+    },
+    {
+      "id": "ars_additions:dispel_protection_charm",
+      "required": false
+    },
+    {
+      "id": "ars_additions:ender_mask_charm",
+      "required": false
+    },
+    {
+      "id": "ars_additions:ender_source_jar",
+      "required": false
+    },
+    {
+      "id": "ars_additions:ritual_chunk_loading",
+      "required": false
+    },
+    {
+      "id": "ars_additions:sonic_boom_protection_charm",
+      "required": false
+    },
+    {
+      "id": "ars_additions:source_spawner",
+      "required": false
+    },
+    {
+      "id": "ars_additions:stabilized_warp_index",
+      "required": false
+    },
+    {
+      "id": "ars_additions:undying_charm",
+      "required": false
+    },
+    {
+      "id": "ars_additions:wither_protection_charm",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:battlemage_boots",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:battlemage_hood",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:battlemage_leggings",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:battlemage_robes",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:ritual_burrowing",
+      "required": false
+    },
+    {
+      "id": "ars_ocultas:altar",
+      "required": false
+    },
+    {
+      "id": "artifacts:chorus_totem",
+      "required": false
+    },
+    {
+      "id": "artifacts:vampiric_glove",
+      "required": false
+    },
+    {
+      "id": "artifacts:warp_drive",
+      "required": false
+    },
+    {
+      "id": "block_factorys_bosses:dragon_bones_boots",
+      "required": false
+    },
+    {
+      "id": "block_factorys_bosses:dragon_bones_chestplate",
+      "required": false
+    },
+    {
+      "id": "block_factorys_bosses:dragon_bones_leggings",
+      "required": false
+    },
+    {
+      "id": "block_factorys_bosses:dragon_guard_shield",
+      "required": false
+    },
+    {
+      "id": "block_factorys_bosses:dragon_skull",
+      "required": false
+    },
+    {
+      "id": "block_factorys_bosses:kraken_trident",
+      "required": false
+    },
+    {
+      "id": "block_factorys_bosses:large_sword",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:all_charm",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:charmof_fury",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:charmof_power",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:charmof_resistance",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:darkwarblade",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:death_totem",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:nightmare_claw",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:nightmare_mantleofthe_night_boots",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:nightmare_mantleofthe_night_chestplate",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:nightmare_mantleofthe_night_helmet",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:nightmare_mantleofthe_night_leggings",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:nightmare_scythe",
+      "required": false
+    },
+    {
+      "id": "bosses_of_mass_destruction:earthdive_spear",
+      "required": false
+    },
+    {
+      "id": "cataclysm:ancient_spear",
+      "required": false
+    },
+    {
+      "id": "cataclysm:bloom_stone_pauldrons",
+      "required": false
+    },
+    {
+      "id": "cataclysm:bone_reptile_chestplate",
+      "required": false
+    },
+    {
+      "id": "cataclysm:bone_reptile_helmet",
+      "required": false
+    },
+    {
+      "id": "cataclysm:brontes",
+      "required": false
+    },
+    {
+      "id": "cataclysm:bulwark_of_the_flame",
+      "required": false
+    },
+    {
+      "id": "cataclysm:cursed_bow",
+      "required": false
+    },
+    {
+      "id": "cataclysm:ignitium_boots",
+      "required": false
+    },
+    {
+      "id": "cataclysm:ignitium_chestplate",
+      "required": false
+    },
+    {
+      "id": "cataclysm:ignitium_elytra_chestplate",
+      "required": false
+    },
+    {
+      "id": "cataclysm:ignitium_helmet",
+      "required": false
+    },
+    {
+      "id": "cataclysm:ignitium_leggings",
+      "required": false
+    },
+    {
+      "id": "cataclysm:infernal_forge",
+      "required": false
+    },
+    {
+      "id": "cataclysm:monstrous_helm",
+      "required": false
+    },
+    {
+      "id": "cataclysm:sturdy_boots",
+      "required": false
+    },
+    {
+      "id": "cataclysm:the_incinerator",
+      "required": false
+    },
+    {
+      "id": "cataclysm:wrath_of_the_desert",
+      "required": false
+    },
+    {
+      "id": "cataclysm_spellbooks:amber_staff",
+      "required": false
+    },
+    {
+      "id": "cataclysm_spellbooks:bloom_stone_chestplate",
+      "required": false
+    },
+    {
+      "id": "cataclysm_spellbooks:bloom_stone_greaves",
+      "required": false
+    },
+    {
+      "id": "cataclysm_spellbooks:bloom_stone_hat",
+      "required": false
+    },
+    {
+      "id": "cataclysm_spellbooks:bloom_stone_skirt",
+      "required": false
+    },
+    {
+      "id": "cataclysm_spellbooks:bloom_stone_staff",
+      "required": false
+    },
+    {
+      "id": "cataclysm_spellbooks:coral_staff",
+      "required": false
+    },
+    {
+      "id": "cataclysm_spellbooks:desert_spell_book",
+      "required": false
+    },
+    {
+      "id": "cataclysm_spellbooks:engineer_boots",
+      "required": false
+    },
+    {
+      "id": "cataclysm_spellbooks:engineer_hood",
+      "required": false
+    },
+    {
+      "id": "cataclysm_spellbooks:engineer_leggings",
+      "required": false
+    },
+    {
+      "id": "cataclysm_spellbooks:engineer_suit",
+      "required": false
+    },
+    {
+      "id": "cataclysm_spellbooks:hellfire_forge",
+      "required": false
+    },
+    {
+      "id": "cataclysm_spellbooks:ignis_boots",
+      "required": false
+    },
+    {
+      "id": "cataclysm_spellbooks:ignis_chestplate",
+      "required": false
+    },
+    {
+      "id": "cataclysm_spellbooks:ignis_chestplate_elytra",
+      "required": false
+    },
+    {
+      "id": "cataclysm_spellbooks:ignis_helmet",
+      "required": false
+    },
+    {
+      "id": "cataclysm_spellbooks:ignis_leggings",
+      "required": false
+    },
+    {
+      "id": "cataclysm_spellbooks:ignis_spell_book",
+      "required": false
+    },
+    {
+      "id": "cataclysm_spellbooks:monstrous_flamberge",
+      "required": false
+    },
+    {
+      "id": "cataclysm_spellbooks:monstrous_wizard_hat",
+      "required": false
+    },
+    {
+      "id": "cataclysm_spellbooks:necklace_of_the_past",
+      "required": false
+    },
+    {
+      "id": "cataclysm_spellbooks:necklace_of_thoth",
+      "required": false
+    },
+    {
+      "id": "cataclysm_spellbooks:pharaoh_chestplate",
+      "required": false
+    },
+    {
+      "id": "cataclysm_spellbooks:pharaoh_greaves",
+      "required": false
+    },
+    {
+      "id": "cataclysm_spellbooks:pharaoh_helmet",
+      "required": false
+    },
+    {
+      "id": "cataclysm_spellbooks:pharaoh_leggings",
+      "required": false
+    },
+    {
+      "id": "cataclysm_spellbooks:soul_brazier",
+      "required": false
+    },
+    {
+      "id": "caverns_and_chasms:necromium_axe",
+      "required": false
+    },
+    {
+      "id": "caverns_and_chasms:necromium_boots",
+      "required": false
+    },
+    {
+      "id": "caverns_and_chasms:necromium_chestplate",
+      "required": false
+    },
+    {
+      "id": "caverns_and_chasms:necromium_helmet",
+      "required": false
+    },
+    {
+      "id": "caverns_and_chasms:necromium_leggings",
+      "required": false
+    },
+    {
+      "id": "caverns_and_chasms:necromium_pickaxe",
+      "required": false
+    },
+    {
+      "id": "caverns_and_chasms:necromium_sword",
+      "required": false
+    },
+    {
+      "id": "compactmachines:machine",
+      "required": false
+    },
+    {
+      "id": "compactmachines:new_machine",
+      "required": false
+    },
+    {
+      "id": "compactmachines:personal_shrinking_device",
+      "required": false
+    },
+    {
+      "id": "compactmachines:shrinking_module",
+      "required": false
+    },
+    {
+      "id": "compactmachines:wall",
+      "required": false
+    },
+    {
+      "id": "enderio:advanced_capacitor_bank",
+      "required": false
+    },
+    {
+      "id": "enderio:alloy_smelter",
+      "required": false
+    },
+    {
+      "id": "enderio:attractor_obelisk",
+      "required": false
+    },
+    {
+      "id": "enderio:aversion_obelisk",
+      "required": false
+    },
+    {
+      "id": "enderio:basic_capacitor_bank",
+      "required": false
+    },
+    {
+      "id": "enderio:conduit",
+      "required": false
+    },
+    {
+      "id": "enderio:crafter",
+      "required": false
+    },
+    {
+      "id": "enderio:dark_steel_sword",
+      "required": false
+    },
+    {
+      "id": "enderio:electromagnet",
+      "required": false
+    },
+    {
+      "id": "enderio:enchanter",
+      "required": false
+    },
+    {
+      "id": "enderio:fluid_tank",
+      "required": false
+    },
+    {
+      "id": "enderio:glider",
+      "required": false
+    },
+    {
+      "id": "enderio:impulse_hopper",
+      "required": false
+    },
+    {
+      "id": "enderio:inhibitor_obelisk",
+      "required": false
+    },
+    {
+      "id": "enderio:painted_travel_anchor",
+      "required": false
+    },
+    {
+      "id": "enderio:painting_machine",
+      "required": false
+    },
+    {
+      "id": "enderio:powered_spawner",
+      "required": false
+    },
+    {
+      "id": "enderio:pressurized_fluid_tank",
+      "required": false
+    },
+    {
+      "id": "enderio:relocator_obelisk",
+      "required": false
+    },
+    {
+      "id": "enderio:sag_mill",
+      "required": false
+    },
+    {
+      "id": "enderio:slice_and_splice",
+      "required": false
+    },
+    {
+      "id": "enderio:soul_binder",
+      "required": false
+    },
+    {
+      "id": "enderio:soul_vial",
+      "required": false
+    },
+    {
+      "id": "enderio:staff_of_levity",
+      "required": false
+    },
+    {
+      "id": "enderio:staff_of_travelling",
+      "required": false
+    },
+    {
+      "id": "enderio:stirling_generator",
+      "required": false
+    },
+    {
+      "id": "enderio:travel_anchor",
+      "required": false
+    },
+    {
+      "id": "enderio:vacuum_chest",
+      "required": false
+    },
+    {
+      "id": "enderio:vat",
+      "required": false
+    },
+    {
+      "id": "enderio:vibrant_capacitor_bank",
+      "required": false
+    },
+    {
+      "id": "enderio:void_chassis",
+      "required": false
+    },
+    {
+      "id": "enderio:weather_obelisk",
+      "required": false
+    },
+    {
+      "id": "enderio:wired_charger",
+      "required": false
+    },
+    {
+      "id": "enderio:wireless_charger",
+      "required": false
+    },
+    {
+      "id": "enderio:xp_obelisk",
+      "required": false
+    },
+    {
+      "id": "enderio:xp_vacuum",
+      "required": false
+    },
+    {
+      "id": "enigmaticlegacyplus:angel_blessing",
+      "required": false
+    },
+    {
+      "id": "enigmaticlegacyplus:berserk_emblem",
+      "required": false
+    },
+    {
+      "id": "enigmaticlegacyplus:blazing_core",
+      "required": false
+    },
+    {
+      "id": "enigmaticlegacyplus:curse_transposer",
+      "required": false
+    },
+    {
+      "id": "enigmaticlegacyplus:cursed_ring",
+      "required": false
+    },
+    {
+      "id": "enigmaticlegacyplus:cursed_scroll",
+      "required": false
+    },
+    {
+      "id": "enigmaticlegacyplus:dimensional_anchor",
+      "required": false
+    },
+    {
+      "id": "enigmaticlegacyplus:dislocation_ring",
+      "required": false
+    },
+    {
+      "id": "enigmaticlegacyplus:enchantment_transposer",
+      "required": false
+    },
+    {
+      "id": "enigmaticlegacyplus:ender_ring",
+      "required": false
+    },
+    {
+      "id": "enigmaticlegacyplus:execution_axe",
+      "required": false
+    },
+    {
+      "id": "enigmaticlegacyplus:golem_heart",
+      "required": false
+    },
+    {
+      "id": "enigmaticlegacyplus:hell_blade_charm",
+      "required": false
+    },
+    {
+      "id": "enigmaticlegacyplus:ichor_charm",
+      "required": false
+    },
+    {
+      "id": "enigmaticlegacyplus:infernal_ring",
+      "required": false
+    },
+    {
+      "id": "enigmaticlegacyplus:infernal_shield",
+      "required": false
+    },
+    {
+      "id": "enigmaticlegacyplus:lost_engine",
+      "required": false
+    },
+    {
+      "id": "enigmaticlegacyplus:magnet_ring",
+      "required": false
+    },
+    {
+      "id": "enigmaticlegacyplus:monster_charm",
+      "required": false
+    },
+    {
+      "id": "enigmaticlegacyplus:scorched_charm",
+      "required": false
+    },
+    {
+      "id": "enigmaticlegacyplus:spellstone_sword",
+      "required": false
+    },
+    {
+      "id": "enigmaticlegacyplus:the_twist",
+      "required": false
+    },
+    {
+      "id": "enigmaticlegacyplus:twisted_mirror",
+      "required": false
+    },
+    {
+      "id": "enigmaticlegacyplus:unholy_grail",
+      "required": false
+    },
+    {
+      "id": "enigmaticlegacyplus:xp_scroll",
       "required": false
     },
     {
@@ -58,391 +718,271 @@
       "required": false
     },
     {
-      "id": "mekanismtools:netherite_paxel",
+      "id": "eternal_starlight:air_sac_boots",
       "required": false
     },
     {
-      "id": "farmersdelight:netherite_knife",
+      "id": "eternal_starlight:air_sac_mask",
       "required": false
     },
     {
-      "id": "refinedstorage:machine_casing",
+      "id": "eternal_starlight:alchemist_mask",
       "required": false
     },
     {
-      "id": "refinedstorage:controller",
+      "id": "eternal_starlight:alchemist_robe",
       "required": false
     },
     {
-      "id": "refinedstorage:disk_drive",
+      "id": "eternal_starlight:amaramber_axe",
       "required": false
     },
     {
-      "id": "refinedstorage:grid",
+      "id": "eternal_starlight:amaramber_chestplate",
       "required": false
     },
     {
-      "id": "refinedstorage:crafting_grid",
+      "id": "eternal_starlight:amaramber_mask",
       "required": false
     },
     {
-      "id": "refinedstorage:pattern_grid",
+      "id": "eternal_starlight:amaramber_sword",
       "required": false
     },
     {
-      "id": "refinedstorage:importer",
+      "id": "eternal_starlight:bow_of_blood",
       "required": false
     },
     {
-      "id": "refinedstorage:exporter",
+      "id": "eternal_starlight:crescent_spear",
       "required": false
     },
     {
-      "id": "refinedstorage:external_storage",
+      "id": "eternal_starlight:crystal_crossbow",
       "required": false
     },
     {
-      "id": "refinedstorage:disk_interface",
+      "id": "eternal_starlight:crystal_greatsword",
       "required": false
     },
     {
-      "id": "refinedstorage:wireless_transmitter",
+      "id": "eternal_starlight:dagger_of_hunger",
       "required": false
     },
     {
-      "id": "refinedstorage:wireless_grid",
+      "id": "eternal_starlight:deepsilver_axe",
       "required": false
     },
     {
-      "id": "refinedstorage:network_transmitter",
+      "id": "eternal_starlight:deepsilver_boots",
       "required": false
     },
     {
-      "id": "refinedstorage:network_receiver",
+      "id": "eternal_starlight:deepsilver_chestplate",
       "required": false
     },
     {
-      "id": "refinedstorage_quartz_arsenal:wireless_crafting_grid",
+      "id": "eternal_starlight:deepsilver_helmet",
       "required": false
     },
     {
-      "id": "rsinfinitybooster:infinity_card",
+      "id": "eternal_starlight:deepsilver_leggings",
       "required": false
     },
     {
-      "id": "enderio:alloy_smelter",
+      "id": "eternal_starlight:deepsilver_sword",
       "required": false
     },
     {
-      "id": "enderio:sag_mill",
+      "id": "eternal_starlight:energy_boomerang",
       "required": false
     },
     {
-      "id": "enderio:slice_and_splice",
+      "id": "eternal_starlight:energy_sword",
       "required": false
     },
     {
-      "id": "enderio:soul_binder",
+      "id": "eternal_starlight:flowglaze_axe",
       "required": false
     },
     {
-      "id": "enderio:powered_spawner",
+      "id": "eternal_starlight:flowglaze_bow",
       "required": false
     },
     {
-      "id": "enderio:stirling_generator",
+      "id": "eternal_starlight:flowglaze_scythe",
       "required": false
     },
     {
-      "id": "enderio:vacuum_chest",
+      "id": "eternal_starlight:flowglaze_shield",
       "required": false
     },
     {
-      "id": "enderio:xp_vacuum",
+      "id": "eternal_starlight:flowglaze_sword",
       "required": false
     },
     {
-      "id": "enderio:travel_anchor",
+      "id": "eternal_starlight:glacite_axe",
       "required": false
     },
     {
-      "id": "enderio:basic_capacitor_bank",
+      "id": "eternal_starlight:glacite_boots",
       "required": false
     },
     {
-      "id": "enderio:advanced_capacitor_bank",
+      "id": "eternal_starlight:glacite_chestplate",
       "required": false
     },
     {
-      "id": "enderio:vibrant_capacitor_bank",
+      "id": "eternal_starlight:glacite_helmet",
       "required": false
     },
     {
-      "id": "enderio:conduit",
+      "id": "eternal_starlight:glacite_leggings",
       "required": false
     },
     {
-      "id": "enderio:staff_of_travelling",
+      "id": "eternal_starlight:glacite_scythe",
       "required": false
     },
     {
-      "id": "enderio:staff_of_levity",
+      "id": "eternal_starlight:glacite_shield",
       "required": false
     },
     {
-      "id": "enderio:dark_steel_sword",
+      "id": "eternal_starlight:glacite_sword",
       "required": false
     },
     {
-      "id": "industrialforegoing:machine_frame_pity",
+      "id": "eternal_starlight:glistering_bow",
       "required": false
     },
     {
-      "id": "industrialforegoing:machine_frame_simple",
+      "id": "eternal_starlight:glistering_greatsword",
       "required": false
     },
     {
-      "id": "industrialforegoing:machine_frame_advanced",
+      "id": "eternal_starlight:glistering_morning_star",
       "required": false
     },
     {
-      "id": "industrialforegoing:fluid_extractor",
+      "id": "eternal_starlight:glistering_sword",
       "required": false
     },
     {
-      "id": "industrialforegoing:latex_processing_unit",
+      "id": "eternal_starlight:golem_steel_greatsword",
       "required": false
     },
     {
-      "id": "industrialforegoing:dissolution_chamber",
+      "id": "eternal_starlight:malarite_axe",
       "required": false
     },
     {
-      "id": "industrialforegoing:mob_slaughter_factory",
+      "id": "eternal_starlight:malarite_spear",
       "required": false
     },
     {
-      "id": "industrialforegoing:mob_crusher",
+      "id": "eternal_starlight:malarite_sword",
       "required": false
     },
     {
-      "id": "industrialforegoing:mob_duplicator",
+      "id": "eternal_starlight:mechanical_crossbow",
       "required": false
     },
     {
-      "id": "industrialforegoing:ore_laser_base",
+      "id": "eternal_starlight:moonring_bow",
       "required": false
     },
     {
-      "id": "industrialforegoing:fluid_laser_base",
+      "id": "eternal_starlight:moonring_greatsword",
       "required": false
     },
     {
-      "id": "industrialforegoing:laser_drill",
+      "id": "eternal_starlight:petal_scythe",
       "required": false
     },
     {
-      "id": "industrialforegoing:stasis_chamber",
+      "id": "eternal_starlight:pungency_fruit_axe",
       "required": false
     },
     {
-      "id": "industrialforegoing:enchantment_extractor",
+      "id": "eternal_starlight:pungency_fruit_spear",
       "required": false
     },
     {
-      "id": "industrialforegoing:enchantment_applicator",
+      "id": "eternal_starlight:rage_of_stars",
       "required": false
     },
     {
-      "id": "industrialforegoing:mob_imprisonment_tool",
+      "id": "eternal_starlight:shattered_sword",
       "required": false
     },
     {
-      "id": "oritech:atomic_forge_block",
+      "id": "eternal_starlight:starfall_longbow",
       "required": false
     },
     {
-      "id": "oritech:laser_arm_block",
+      "id": "eternal_starlight:starlit_diamond_axe",
       "required": false
     },
     {
-      "id": "oritech:advanced_battery",
+      "id": "eternal_starlight:starlit_diamond_boots",
       "required": false
     },
     {
-      "id": "oritech:electric_mace",
+      "id": "eternal_starlight:starlit_diamond_chestplate",
       "required": false
     },
     {
-      "id": "justdirethings:gooblock_tier3",
+      "id": "eternal_starlight:starlit_diamond_helmet",
       "required": false
     },
     {
-      "id": "justdirethings:blockbreakert2",
+      "id": "eternal_starlight:starlit_diamond_leggings",
       "required": false
     },
     {
-      "id": "justdirethings:blockplacert2",
+      "id": "eternal_starlight:starlit_diamond_sword",
       "required": false
     },
     {
-      "id": "justdirethings:clickert2",
+      "id": "eternal_starlight:thermal_springstone_axe",
       "required": false
     },
     {
-      "id": "justdirethings:celestigem_helmet",
+      "id": "eternal_starlight:thermal_springstone_boots",
       "required": false
     },
     {
-      "id": "justdirethings:celestigem_chestplate",
+      "id": "eternal_starlight:thermal_springstone_chestplate",
       "required": false
     },
     {
-      "id": "justdirethings:celestigem_leggings",
+      "id": "eternal_starlight:thermal_springstone_hammer",
       "required": false
     },
     {
-      "id": "justdirethings:celestigem_boots",
+      "id": "eternal_starlight:thermal_springstone_helmet",
       "required": false
     },
     {
-      "id": "justdirethings:celestigem_sword",
+      "id": "eternal_starlight:thermal_springstone_leggings",
       "required": false
     },
     {
-      "id": "justdirethings:celestigem_pickaxe",
+      "id": "eternal_starlight:thermal_springstone_scythe",
       "required": false
     },
     {
-      "id": "justdirethings:celestigem_axe",
+      "id": "eternal_starlight:thermal_springstone_sword",
       "required": false
     },
     {
-      "id": "justdirethings:celestigem_shovel",
+      "id": "eternal_starlight:wilted_crossbow",
       "required": false
     },
     {
-      "id": "justdirethings:celestigem_hoe",
-      "required": false
-    },
-    {
-      "id": "justdirethings:celestigem_paxel",
-      "required": false
-    },
-    {
-      "id": "justdirethings:bow_celestigem",
-      "required": false
-    },
-    {
-      "id": "justdirethings:voidshift_wand",
-      "required": false
-    },
-    {
-      "id": "justdirethings:totem_of_death_recall",
-      "required": false
-    },
-    {
-      "id": "modern_industrialization:basic_machine_hull",
-      "required": false
-    },
-    {
-      "id": "modern_industrialization:advanced_machine_hull",
-      "required": false
-    },
-    {
-      "id": "modern_industrialization:electric_blast_furnace",
-      "required": false
-    },
-    {
-      "id": "modern_industrialization:electric_compressor",
-      "required": false
-    },
-    {
-      "id": "modern_industrialization:electric_macerator",
-      "required": false
-    },
-    {
-      "id": "modern_industrialization:electric_mixer",
-      "required": false
-    },
-    {
-      "id": "modern_industrialization:lv_diesel_generator",
-      "required": false
-    },
-    {
-      "id": "modern_industrialization:mv_diesel_generator",
-      "required": false
-    },
-    {
-      "id": "modern_industrialization:diesel_mining_drill",
-      "required": false
-    },
-    {
-      "id": "modern_industrialization:diesel_chainsaw",
-      "required": false
-    },
-    {
-      "id": "modern_industrialization:diesel_jetpack",
-      "required": false
-    },
-    {
-      "id": "laserio:laser_node",
-      "required": false
-    },
-    {
-      "id": "laserio:laser_connector",
-      "required": false
-    },
-    {
-      "id": "laserio:laser_connector_advanced",
-      "required": false
-    },
-    {
-      "id": "hostilenetworks:sim_chamber",
-      "required": false
-    },
-    {
-      "id": "hostilenetworks:loot_fabricator",
-      "required": false
-    },
-    {
-      "id": "hostilenetworks:deep_learner",
-      "required": false
-    },
-    {
-      "id": "productivebees:advanced_oak_beehive",
-      "required": false
-    },
-    {
-      "id": "productivebees:centrifuge",
-      "required": false
-    },
-    {
-      "id": "productivebees:powered_centrifuge",
-      "required": false
-    },
-    {
-      "id": "productivebees:heated_centrifuge",
-      "required": false
-    },
-    {
-      "id": "productivebees:incubator",
-      "required": false
-    },
-    {
-      "id": "productivebees:breeding_chamber",
-      "required": false
-    },
-    {
-      "id": "pipez:advanced_upgrade",
-      "required": false
-    },
-    {
-      "id": "pipez:ultimate_upgrade",
-      "required": false
-    },
-    {
-      "id": "mynethersdelight:nether_bricks_stove",
+      "id": "evilcraft:blood_chest",
       "required": false
     },
     {
@@ -454,23 +994,7 @@
       "required": false
     },
     {
-      "id": "evilcraft:blood_chest",
-      "required": false
-    },
-    {
-      "id": "evilcraft:colossal_blood_chest",
-      "required": false
-    },
-    {
-      "id": "evilcraft:environmental_accumulator",
-      "required": false
-    },
-    {
-      "id": "evilcraft:sanguinary_environmental_accumulator",
-      "required": false
-    },
-    {
-      "id": "evilcraft:spirit_furnace",
+      "id": "evilcraft:blood_pearl_of_teleportation",
       "required": false
     },
     {
@@ -482,6 +1006,42 @@
       "required": false
     },
     {
+      "id": "evilcraft:colossal_blood_chest",
+      "required": false
+    },
+    {
+      "id": "evilcraft:dark_tank",
+      "required": false
+    },
+    {
+      "id": "evilcraft:effortless_ring",
+      "required": false
+    },
+    {
+      "id": "evilcraft:entangled_chalice",
+      "required": false
+    },
+    {
+      "id": "evilcraft:environmental_accumulator",
+      "required": false
+    },
+    {
+      "id": "evilcraft:eternal_water",
+      "required": false
+    },
+    {
+      "id": "evilcraft:exalted_crafter",
+      "required": false
+    },
+    {
+      "id": "evilcraft:exalted_crafter_empowered",
+      "required": false
+    },
+    {
+      "id": "evilcraft:invigorating_pendant",
+      "required": false
+    },
+    {
       "id": "evilcraft:mace_of_distortion",
       "required": false
     },
@@ -490,11 +1050,11 @@
       "required": false
     },
     {
-      "id": "evilcraft:vengeance_pickaxe",
+      "id": "evilcraft:primed_pendant",
       "required": false
     },
     {
-      "id": "evilcraft:vein_sword",
+      "id": "evilcraft:sanguinary_environmental_accumulator",
       "required": false
     },
     {
@@ -502,35 +1062,775 @@
       "required": false
     },
     {
-      "id": "occultism:sacrificial_bowl",
+      "id": "evilcraft:spirit_furnace",
       "required": false
     },
     {
-      "id": "occultism:golden_sacrificial_bowl",
+      "id": "evilcraft:vein_sword",
       "required": false
     },
     {
-      "id": "occultism:storage_controller",
+      "id": "evilcraft:vengeance_pickaxe",
       "required": false
     },
     {
-      "id": "occultism:storage_remote",
+      "id": "evilcraft:vengeance_ring",
       "required": false
     },
     {
-      "id": "occultism:dimensional_mineshaft",
+      "id": "farmersdelight:netherite_knife",
       "required": false
     },
     {
-      "id": "occultism:iesnium_pickaxe",
+      "id": "fluxnetworks:basic_flux_storage",
       "required": false
     },
     {
-      "id": "occultism:otherworld_goggles",
+      "id": "fluxnetworks:flux_block",
       "required": false
     },
     {
-      "id": "occultism:chalk_white",
+      "id": "fluxnetworks:flux_configurator",
+      "required": false
+    },
+    {
+      "id": "fluxnetworks:flux_controller",
+      "required": false
+    },
+    {
+      "id": "fluxnetworks:flux_core",
+      "required": false
+    },
+    {
+      "id": "fluxnetworks:flux_plug",
+      "required": false
+    },
+    {
+      "id": "fluxnetworks:flux_point",
+      "required": false
+    },
+    {
+      "id": "fluxnetworks:herculean_flux_storage",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:boss_catcher",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:clibano_core",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:darkstone_pedestal",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:draco_arcanus_axe",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:draco_arcanus_boots",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:draco_arcanus_chestplate",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:draco_arcanus_helmet",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:draco_arcanus_hoe",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:draco_arcanus_leggings",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:draco_arcanus_pickaxe",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:draco_arcanus_scepter",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:draco_arcanus_shovel",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:draco_arcanus_staff",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:draco_arcanus_sword",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:hephaestus_forge",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:magic_wand",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:mortem_boots",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:mortem_chestplate",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:mortem_helmet",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:mortem_leggings",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:netherite_blacksmith_gavel",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:quantum_catcher",
+      "required": false
+    },
+    {
+      "id": "forbidden_arcanus:reinforced_deorum_blacksmith_gavel",
+      "required": false
+    },
+    {
+      "id": "functionalstorage:crimson_1",
+      "required": false
+    },
+    {
+      "id": "functionalstorage:crimson_2",
+      "required": false
+    },
+    {
+      "id": "functionalstorage:crimson_4",
+      "required": false
+    },
+    {
+      "id": "functionalstorage:dripping_upgrade",
+      "required": false
+    },
+    {
+      "id": "functionalstorage:ender_drawer",
+      "required": false
+    },
+    {
+      "id": "functionalstorage:netherite_upgrade",
+      "required": false
+    },
+    {
+      "id": "functionalstorage:obsidian_upgrade",
+      "required": false
+    },
+    {
+      "id": "functionalstorage:warped_1",
+      "required": false
+    },
+    {
+      "id": "functionalstorage:warped_2",
+      "required": false
+    },
+    {
+      "id": "functionalstorage:warped_4",
+      "required": false
+    },
+    {
+      "id": "functionalstorage:water_generator_upgrade",
+      "required": false
+    },
+    {
+      "id": "hostilenetworks:deep_learner",
+      "required": false
+    },
+    {
+      "id": "hostilenetworks:loot_fabricator",
+      "required": false
+    },
+    {
+      "id": "hostilenetworks:sim_chamber",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:advanced_black_hole_unit",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:animal_feeder",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:animal_rancher",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:biofuel_generator",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:bioreactor",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:black_hole_controller",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:block_breaker",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:block_placer",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:common_black_hole_unit",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:dissolution_chamber",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:enchantment_applicator",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:enchantment_extractor",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:enchantment_factory",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:enchantment_sorter",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:fluid_extractor",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:fluid_laser_base",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:hydroponic_bed",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:laser_drill",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:latex_processing_unit",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:lava_fabricator",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:machine_frame_advanced",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:machine_frame_pity",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:machine_frame_simple",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:material_stonework_factory",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:meat_feeder",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:mechanical_dirt",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:mob_crusher",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:mob_duplicator",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:mob_imprisonment_tool",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:mob_slaughter_factory",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:ore_laser_base",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:plant_fertilizer",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:plant_gatherer",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:plant_sower",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:stasis_chamber",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:supreme_black_hole_unit",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:wither_builder",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:blaze_spell_book",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:hellrazor",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:infernal_sorcerer_chestplate",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:misery",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:necronomicon_spell_book",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:pyrium_staff",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:spellbreaker",
+      "required": false
+    },
+    {
+      "id": "justdirethings:blockbreakert2",
+      "required": false
+    },
+    {
+      "id": "justdirethings:blockplacert2",
+      "required": false
+    },
+    {
+      "id": "justdirethings:blockswappert2",
+      "required": false
+    },
+    {
+      "id": "justdirethings:bow_celestigem",
+      "required": false
+    },
+    {
+      "id": "justdirethings:celestigem_axe",
+      "required": false
+    },
+    {
+      "id": "justdirethings:celestigem_boots",
+      "required": false
+    },
+    {
+      "id": "justdirethings:celestigem_chestplate",
+      "required": false
+    },
+    {
+      "id": "justdirethings:celestigem_helmet",
+      "required": false
+    },
+    {
+      "id": "justdirethings:celestigem_hoe",
+      "required": false
+    },
+    {
+      "id": "justdirethings:celestigem_leggings",
+      "required": false
+    },
+    {
+      "id": "justdirethings:celestigem_paxel",
+      "required": false
+    },
+    {
+      "id": "justdirethings:celestigem_pickaxe",
+      "required": false
+    },
+    {
+      "id": "justdirethings:celestigem_shovel",
+      "required": false
+    },
+    {
+      "id": "justdirethings:celestigem_sword",
+      "required": false
+    },
+    {
+      "id": "justdirethings:clickert2",
+      "required": false
+    },
+    {
+      "id": "justdirethings:creaturecatcher",
+      "required": false
+    },
+    {
+      "id": "justdirethings:droppert2",
+      "required": false
+    },
+    {
+      "id": "justdirethings:energytransmitter",
+      "required": false
+    },
+    {
+      "id": "justdirethings:fluidcollectort2",
+      "required": false
+    },
+    {
+      "id": "justdirethings:fluidplacert2",
+      "required": false
+    },
+    {
+      "id": "justdirethings:gooblock_tier3",
+      "required": false
+    },
+    {
+      "id": "justdirethings:goosoil_tier3",
+      "required": false
+    },
+    {
+      "id": "justdirethings:playeraccessor",
+      "required": false
+    },
+    {
+      "id": "justdirethings:polymorphic_wand_v2",
+      "required": false
+    },
+    {
+      "id": "justdirethings:sensort2",
+      "required": false
+    },
+    {
+      "id": "justdirethings:totem_of_death_recall",
+      "required": false
+    },
+    {
+      "id": "justdirethings:voidshift_wand",
+      "required": false
+    },
+    {
+      "id": "laserio:laser_connector",
+      "required": false
+    },
+    {
+      "id": "laserio:laser_connector_advanced",
+      "required": false
+    },
+    {
+      "id": "laserio:laser_node",
+      "required": false
+    },
+    {
+      "id": "malum:artificers_claw",
+      "required": false
+    },
+    {
+      "id": "malum:crude_scythe",
+      "required": false
+    },
+    {
+      "id": "malum:edge_of_deliverance",
+      "required": false
+    },
+    {
+      "id": "malum:erosion_scepter",
+      "required": false
+    },
+    {
+      "id": "malum:mnemonic_hex_staff",
+      "required": false
+    },
+    {
+      "id": "malum:runic_workbench",
+      "required": false
+    },
+    {
+      "id": "malum:soul_hunter_boots",
+      "required": false
+    },
+    {
+      "id": "malum:soul_hunter_cloak",
+      "required": false
+    },
+    {
+      "id": "malum:soul_hunter_leggings",
+      "required": false
+    },
+    {
+      "id": "malum:soul_hunter_robe",
+      "required": false
+    },
+    {
+      "id": "malum:soul_of_a_scythe",
+      "required": false
+    },
+    {
+      "id": "malum:soul_stained_steel_axe",
+      "required": false
+    },
+    {
+      "id": "malum:soul_stained_steel_boots",
+      "required": false
+    },
+    {
+      "id": "malum:soul_stained_steel_chestplate",
+      "required": false
+    },
+    {
+      "id": "malum:soul_stained_steel_helmet",
+      "required": false
+    },
+    {
+      "id": "malum:soul_stained_steel_knife",
+      "required": false
+    },
+    {
+      "id": "malum:soul_stained_steel_leggings",
+      "required": false
+    },
+    {
+      "id": "malum:soul_stained_steel_scythe",
+      "required": false
+    },
+    {
+      "id": "malum:soul_stained_steel_sword",
+      "required": false
+    },
+    {
+      "id": "malum:spellweaving_axe",
+      "required": false
+    },
+    {
+      "id": "malum:spirit_altar",
+      "required": false
+    },
+    {
+      "id": "malum:spirit_crucible",
+      "required": false
+    },
+    {
+      "id": "malum:sundering_anchor",
+      "required": false
+    },
+    {
+      "id": "malum:totemic_staff",
+      "required": false
+    },
+    {
+      "id": "malum:tyrving",
+      "required": false
+    },
+    {
+      "id": "malum:unwinding_chaos",
+      "required": false
+    },
+    {
+      "id": "malum:weight_of_worlds",
+      "required": false
+    },
+    {
+      "id": "mekanismtools:netherite_paxel",
+      "required": false
+    },
+    {
+      "id": "minecraft:netherite_axe",
+      "required": false
+    },
+    {
+      "id": "minecraft:netherite_boots",
+      "required": false
+    },
+    {
+      "id": "minecraft:netherite_chestplate",
+      "required": false
+    },
+    {
+      "id": "minecraft:netherite_helmet",
+      "required": false
+    },
+    {
+      "id": "minecraft:netherite_hoe",
+      "required": false
+    },
+    {
+      "id": "minecraft:netherite_leggings",
+      "required": false
+    },
+    {
+      "id": "minecraft:netherite_pickaxe",
+      "required": false
+    },
+    {
+      "id": "minecraft:netherite_shovel",
+      "required": false
+    },
+    {
+      "id": "minecraft:netherite_sword",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:advanced_machine_hull",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:aluminum_drill",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:assembler",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:basic_machine_hull",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:centrifuge",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:chemical_reactor",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:diesel_chainsaw",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:diesel_jetpack",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:diesel_mining_drill",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:distillation_tower",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:electric_blast_furnace",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:electric_compressor",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:electric_cutting_machine",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:electric_furnace",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:electric_macerator",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:electric_mixer",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:electric_packer",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:electric_wiremill",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:electrolyzer",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:lv_diesel_generator",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:lv_steam_turbine",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:mv_diesel_generator",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:mv_steam_turbine",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:netherite_hammer",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:oil_drilling_rig",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:nether_bricks_stove",
+      "required": false
+    },
+    {
+      "id": "naturesaura:animal_spawner",
+      "required": false
+    },
+    {
+      "id": "naturesaura:chunk_loader",
+      "required": false
+    },
+    {
+      "id": "naturesaura:death_ring",
+      "required": false
+    },
+    {
+      "id": "naturesaura:time_changer",
+      "required": false
+    },
+    {
+      "id": "naturesaura:weather_changer",
+      "required": false
+    },
+    {
+      "id": "occultism:butcher_knife",
       "required": false
     },
     {
@@ -546,711 +1846,743 @@
       "required": false
     },
     {
+      "id": "occultism:chalk_white",
+      "required": false
+    },
+    {
+      "id": "occultism:dimensional_mineshaft",
+      "required": false
+    },
+    {
+      "id": "occultism:golden_sacrificial_bowl",
+      "required": false
+    },
+    {
+      "id": "occultism:iesnium_butcher_knife",
+      "required": false
+    },
+    {
+      "id": "occultism:iesnium_pickaxe",
+      "required": false
+    },
+    {
+      "id": "occultism:otherworld_goggles",
+      "required": false
+    },
+    {
+      "id": "occultism:sacrificial_bowl",
+      "required": false
+    },
+    {
       "id": "occultism:soul_gem",
       "required": false
     },
     {
-      "id": "occultism:butcher_knife",
+      "id": "occultism:storage_controller",
       "required": false
     },
     {
-      "id": "malum:spirit_altar",
+      "id": "occultism:storage_remote",
       "required": false
     },
     {
-      "id": "malum:spirit_crucible",
+      "id": "occultism:true_sight_staff",
       "required": false
     },
     {
-      "id": "malum:runic_workbench",
+      "id": "oritech:advanced_battery",
       "required": false
     },
     {
-      "id": "malum:crude_scythe",
+      "id": "oritech:atomic_forge_block",
       "required": false
     },
     {
-      "id": "malum:soul_stained_steel_scythe",
+      "id": "oritech:deep_drill_block",
       "required": false
     },
     {
-      "id": "malum:soul_hunter_cloak",
+      "id": "oritech:destroyer_block",
       "required": false
     },
     {
-      "id": "malum:soul_hunter_robe",
+      "id": "oritech:drone_port_block",
       "required": false
     },
     {
-      "id": "malum:soul_hunter_leggings",
+      "id": "oritech:electric_mace",
       "required": false
     },
     {
-      "id": "malum:soul_hunter_boots",
+      "id": "oritech:enchanter_block",
       "required": false
     },
     {
-      "id": "malum:soul_stained_steel_helmet",
+      "id": "oritech:fragment_forge_block",
       "required": false
     },
     {
-      "id": "malum:soul_stained_steel_chestplate",
+      "id": "oritech:laser_arm_block",
       "required": false
     },
     {
-      "id": "malum:soul_stained_steel_leggings",
+      "id": "oritech:placer_block",
       "required": false
     },
     {
-      "id": "malum:soul_stained_steel_boots",
+      "id": "oritech:spawner_controller_block",
       "required": false
     },
     {
-      "id": "malum:soul_stained_steel_sword",
+      "id": "pipez:advanced_upgrade",
       "required": false
     },
     {
-      "id": "malum:soul_stained_steel_axe",
+      "id": "pipez:ultimate_upgrade",
       "required": false
     },
     {
-      "id": "malum:soul_stained_steel_knife",
+      "id": "powah:battery_blazing",
       "required": false
     },
     {
-      "id": "malum:tyrving",
+      "id": "powah:battery_niotic",
       "required": false
     },
     {
-      "id": "malum:spellweaving_axe",
+      "id": "powah:binding_card",
       "required": false
     },
     {
-      "id": "malum:totemic_staff",
+      "id": "powah:ender_cell_blazing",
       "required": false
     },
     {
-      "id": "malum:erosion_scepter",
+      "id": "powah:ender_cell_niotic",
       "required": false
     },
     {
-      "id": "malum:mnemonic_hex_staff",
+      "id": "powah:ender_gate_blazing",
       "required": false
     },
     {
-      "id": "malum:soul_of_a_scythe",
+      "id": "powah:ender_gate_niotic",
       "required": false
     },
     {
-      "id": "forbidden_arcanus:clibano_core",
+      "id": "powah:energizing_rod_blazing",
       "required": false
     },
     {
-      "id": "forbidden_arcanus:hephaestus_forge",
+      "id": "powah:energizing_rod_niotic",
       "required": false
     },
     {
-      "id": "forbidden_arcanus:darkstone_pedestal",
+      "id": "powah:energy_cable_blazing",
       "required": false
     },
     {
-      "id": "forbidden_arcanus:draco_arcanus_helmet",
+      "id": "powah:energy_cable_niotic",
       "required": false
     },
     {
-      "id": "forbidden_arcanus:draco_arcanus_chestplate",
+      "id": "powah:energy_cell_blazing",
       "required": false
     },
     {
-      "id": "forbidden_arcanus:draco_arcanus_leggings",
+      "id": "powah:energy_cell_niotic",
       "required": false
     },
     {
-      "id": "forbidden_arcanus:draco_arcanus_boots",
+      "id": "powah:energy_discharger_blazing",
       "required": false
     },
     {
-      "id": "forbidden_arcanus:draco_arcanus_sword",
+      "id": "powah:energy_discharger_niotic",
       "required": false
     },
     {
-      "id": "forbidden_arcanus:draco_arcanus_pickaxe",
+      "id": "powah:energy_hopper_blazing",
       "required": false
     },
     {
-      "id": "forbidden_arcanus:draco_arcanus_axe",
+      "id": "powah:energy_hopper_niotic",
       "required": false
     },
     {
-      "id": "forbidden_arcanus:draco_arcanus_shovel",
+      "id": "powah:furnator_blazing",
       "required": false
     },
     {
-      "id": "forbidden_arcanus:draco_arcanus_hoe",
+      "id": "powah:furnator_niotic",
       "required": false
     },
     {
-      "id": "forbidden_arcanus:draco_arcanus_staff",
+      "id": "powah:magmator_blazing",
       "required": false
     },
     {
-      "id": "forbidden_arcanus:draco_arcanus_scepter",
+      "id": "powah:magmator_niotic",
       "required": false
     },
     {
-      "id": "forbidden_arcanus:mortem_helmet",
+      "id": "powah:player_transmitter_blazing",
       "required": false
     },
     {
-      "id": "forbidden_arcanus:mortem_chestplate",
+      "id": "powah:player_transmitter_niotic",
       "required": false
     },
     {
-      "id": "forbidden_arcanus:mortem_leggings",
+      "id": "powah:reactor_blazing",
       "required": false
     },
     {
-      "id": "forbidden_arcanus:mortem_boots",
+      "id": "powah:reactor_niotic",
       "required": false
     },
     {
-      "id": "forbidden_arcanus:netherite_blacksmith_gavel",
+      "id": "powah:solar_panel_blazing",
       "required": false
     },
     {
-      "id": "forbidden_arcanus:reinforced_deorum_blacksmith_gavel",
+      "id": "powah:solar_panel_niotic",
       "required": false
     },
     {
-      "id": "enigmaticlegacyplus:cursed_ring",
+      "id": "powah:thermo_generator_blazing",
       "required": false
     },
     {
-      "id": "enigmaticlegacyplus:cursed_scroll",
+      "id": "powah:thermo_generator_niotic",
       "required": false
     },
     {
-      "id": "enigmaticlegacyplus:ender_ring",
+      "id": "productivebees:advanced_oak_beehive",
       "required": false
     },
     {
-      "id": "enigmaticlegacyplus:magnet_ring",
+      "id": "productivebees:breeding_chamber",
       "required": false
     },
     {
-      "id": "enigmaticlegacyplus:dislocation_ring",
+      "id": "productivebees:centrifuge",
       "required": false
     },
     {
-      "id": "enigmaticlegacyplus:xp_scroll",
+      "id": "productivebees:heated_centrifuge",
       "required": false
     },
     {
-      "id": "enigmaticlegacyplus:golem_heart",
+      "id": "productivebees:incubator",
       "required": false
     },
     {
-      "id": "enigmaticlegacyplus:twisted_mirror",
+      "id": "productivebees:powered_centrifuge",
       "required": false
     },
     {
-      "id": "enigmaticlegacyplus:the_twist",
+      "id": "refinedstorage:controller",
       "required": false
     },
     {
-      "id": "enigmaticlegacyplus:execution_axe",
+      "id": "refinedstorage:crafting_grid",
       "required": false
     },
     {
-      "id": "enigmaticlegacyplus:spellstone_sword",
+      "id": "refinedstorage:disk_drive",
       "required": false
     },
     {
-      "id": "caverns_and_chasms:necromium_helmet",
+      "id": "refinedstorage:disk_interface",
       "required": false
     },
     {
-      "id": "caverns_and_chasms:necromium_chestplate",
+      "id": "refinedstorage:exporter",
       "required": false
     },
     {
-      "id": "caverns_and_chasms:necromium_leggings",
+      "id": "refinedstorage:external_storage",
       "required": false
     },
     {
-      "id": "caverns_and_chasms:necromium_boots",
+      "id": "refinedstorage:grid",
       "required": false
     },
     {
-      "id": "caverns_and_chasms:necromium_sword",
+      "id": "refinedstorage:importer",
       "required": false
     },
     {
-      "id": "caverns_and_chasms:necromium_axe",
+      "id": "refinedstorage:machine_casing",
       "required": false
     },
     {
-      "id": "born_in_chaos_v1:nightmare_mantleofthe_night_helmet",
+      "id": "refinedstorage:network_receiver",
       "required": false
     },
     {
-      "id": "born_in_chaos_v1:nightmare_mantleofthe_night_chestplate",
+      "id": "refinedstorage:network_transmitter",
       "required": false
     },
     {
-      "id": "born_in_chaos_v1:nightmare_mantleofthe_night_leggings",
+      "id": "refinedstorage:pattern_grid",
       "required": false
     },
     {
-      "id": "born_in_chaos_v1:nightmare_mantleofthe_night_boots",
+      "id": "refinedstorage:wireless_grid",
       "required": false
     },
     {
-      "id": "born_in_chaos_v1:nightmare_scythe",
+      "id": "refinedstorage:wireless_transmitter",
       "required": false
     },
     {
-      "id": "born_in_chaos_v1:darkwarblade",
+      "id": "refinedstorage_quartz_arsenal:wireless_crafting_grid",
       "required": false
     },
     {
-      "id": "block_factorys_bosses:dragon_bones_chestplate",
+      "id": "relics:ghostly_mantle",
       "required": false
     },
     {
-      "id": "block_factorys_bosses:dragon_bones_leggings",
+      "id": "relics:glitchy_mantle",
       "required": false
     },
     {
-      "id": "block_factorys_bosses:dragon_bones_boots",
+      "id": "relics:reflective_necklace",
       "required": false
     },
     {
-      "id": "block_factorys_bosses:kraken_trident",
+      "id": "relics:shield_of_retaliation",
       "required": false
     },
     {
-      "id": "block_factorys_bosses:large_sword",
+      "id": "relics:sphere_of_self_sacrifice",
       "required": false
     },
     {
-      "id": "block_factorys_bosses:dragon_guard_shield",
+      "id": "reliquary:angelheart_vial",
       "required": false
     },
     {
-      "id": "eternal_starlight:amaramber_mask",
+      "id": "reliquary:angelic_feather",
       "required": false
     },
     {
-      "id": "eternal_starlight:amaramber_chestplate",
+      "id": "reliquary:emperor_chalice",
       "required": false
     },
     {
-      "id": "eternal_starlight:deepsilver_helmet",
+      "id": "reliquary:ender_staff",
       "required": false
     },
     {
-      "id": "eternal_starlight:deepsilver_chestplate",
+      "id": "reliquary:eye_of_the_storm",
       "required": false
     },
     {
-      "id": "eternal_starlight:deepsilver_leggings",
+      "id": "reliquary:fortune_coin",
       "required": false
     },
     {
-      "id": "eternal_starlight:deepsilver_boots",
+      "id": "reliquary:hero_medallion",
       "required": false
     },
     {
-      "id": "eternal_starlight:glacite_helmet",
+      "id": "reliquary:infernal_chalice",
       "required": false
     },
     {
-      "id": "eternal_starlight:glacite_chestplate",
+      "id": "reliquary:infernal_claw",
       "required": false
     },
     {
-      "id": "eternal_starlight:glacite_leggings",
+      "id": "reliquary:infernal_claws",
       "required": false
     },
     {
-      "id": "eternal_starlight:glacite_boots",
+      "id": "reliquary:infernal_tear",
       "required": false
     },
     {
-      "id": "eternal_starlight:thermal_springstone_helmet",
+      "id": "reliquary:interdiction_torch",
       "required": false
     },
     {
-      "id": "eternal_starlight:thermal_springstone_chestplate",
+      "id": "reliquary:phoenix_down",
       "required": false
     },
     {
-      "id": "eternal_starlight:thermal_springstone_leggings",
+      "id": "reliquary:void_tear",
       "required": false
     },
     {
-      "id": "eternal_starlight:thermal_springstone_boots",
+      "id": "reliquary:witherless_rose",
       "required": false
     },
     {
-      "id": "eternal_starlight:starlit_diamond_helmet",
+      "id": "reliquary:wraith_node",
       "required": false
     },
     {
-      "id": "eternal_starlight:starlit_diamond_chestplate",
+      "id": "rsinfinitybooster:infinity_card",
       "required": false
     },
     {
-      "id": "eternal_starlight:starlit_diamond_leggings",
+      "id": "scguns:auto_turret",
       "required": false
     },
     {
-      "id": "eternal_starlight:starlit_diamond_boots",
+      "id": "scguns:big_bore",
       "required": false
     },
     {
-      "id": "eternal_starlight:alchemist_mask",
+      "id": "scguns:blasphemy",
       "required": false
     },
     {
-      "id": "eternal_starlight:alchemist_robe",
+      "id": "scguns:cogloader",
       "required": false
     },
     {
-      "id": "eternal_starlight:air_sac_mask",
+      "id": "scguns:cyclone",
       "required": false
     },
     {
-      "id": "eternal_starlight:air_sac_boots",
+      "id": "scguns:diamond_steel_blueprint",
       "required": false
     },
     {
-      "id": "eternal_starlight:amaramber_sword",
+      "id": "scguns:diamond_steel_boots",
       "required": false
     },
     {
-      "id": "eternal_starlight:amaramber_axe",
+      "id": "scguns:diamond_steel_chestplate",
       "required": false
     },
     {
-      "id": "eternal_starlight:deepsilver_sword",
+      "id": "scguns:diamond_steel_helmet",
       "required": false
     },
     {
-      "id": "eternal_starlight:deepsilver_axe",
+      "id": "scguns:diamond_steel_leggings",
       "required": false
     },
     {
-      "id": "eternal_starlight:glacite_sword",
+      "id": "scguns:drill",
       "required": false
     },
     {
-      "id": "eternal_starlight:glacite_axe",
+      "id": "scguns:drill_conversion",
       "required": false
     },
     {
-      "id": "eternal_starlight:glacite_scythe",
+      "id": "scguns:echoes_2",
       "required": false
     },
     {
-      "id": "eternal_starlight:thermal_springstone_sword",
+      "id": "scguns:forlorn_hope",
       "required": false
     },
     {
-      "id": "eternal_starlight:thermal_springstone_axe",
+      "id": "scguns:freyr",
       "required": false
     },
     {
-      "id": "eternal_starlight:thermal_springstone_hammer",
+      "id": "scguns:gale",
       "required": false
     },
     {
-      "id": "eternal_starlight:thermal_springstone_scythe",
+      "id": "scguns:gattaler",
       "required": false
     },
     {
-      "id": "eternal_starlight:starlit_diamond_sword",
+      "id": "scguns:grandle",
       "required": false
     },
     {
-      "id": "eternal_starlight:starlit_diamond_axe",
+      "id": "scguns:grandle_og",
       "required": false
     },
     {
-      "id": "eternal_starlight:golem_steel_greatsword",
+      "id": "scguns:hammer_gl",
       "required": false
     },
     {
-      "id": "eternal_starlight:moonring_greatsword",
+      "id": "scguns:howler",
       "required": false
     },
     {
-      "id": "eternal_starlight:moonring_bow",
+      "id": "scguns:howler_conversion",
       "required": false
     },
     {
-      "id": "eternal_starlight:petal_scythe",
+      "id": "scguns:inertial",
       "required": false
     },
     {
-      "id": "eternal_starlight:crystal_greatsword",
+      "id": "scguns:inquisitor",
       "required": false
     },
     {
-      "id": "eternal_starlight:crystal_crossbow",
+      "id": "scguns:jackhammer",
       "required": false
     },
     {
-      "id": "eternal_starlight:crescent_spear",
+      "id": "scguns:jr_wristbreaker",
       "required": false
     },
     {
-      "id": "eternal_starlight:malarite_sword",
+      "id": "scguns:kiln_gun",
       "required": false
     },
     {
-      "id": "eternal_starlight:malarite_axe",
+      "id": "scguns:krauser",
       "required": false
     },
     {
-      "id": "eternal_starlight:malarite_spear",
+      "id": "scguns:libertas",
       "required": false
     },
     {
-      "id": "eternal_starlight:pungency_fruit_spear",
+      "id": "scguns:lockewood",
       "required": false
     },
     {
-      "id": "eternal_starlight:shattered_sword",
+      "id": "scguns:m22_waltz",
       "required": false
     },
     {
-      "id": "eternal_starlight:dagger_of_hunger",
+      "id": "scguns:mangalitsa",
       "required": false
     },
     {
-      "id": "eternal_starlight:bow_of_blood",
+      "id": "scguns:mas_55",
       "required": false
     },
     {
-      "id": "eternal_starlight:mechanical_crossbow",
+      "id": "scguns:mas_peddler",
       "required": false
     },
     {
-      "id": "eternal_starlight:wilted_crossbow",
+      "id": "scguns:micina",
       "required": false
     },
     {
-      "id": "eternal_starlight:flowglaze_sword",
+      "id": "scguns:minksy",
       "required": false
     },
     {
-      "id": "eternal_starlight:flowglaze_axe",
+      "id": "scguns:nailer",
       "required": false
     },
     {
-      "id": "eternal_starlight:flowglaze_scythe",
+      "id": "scguns:netherite_bayonet",
       "required": false
     },
     {
-      "id": "eternal_starlight:flowglaze_bow",
+      "id": "scguns:netherite_respirator",
       "required": false
     },
     {
-      "id": "eternal_starlight:glistering_sword",
+      "id": "scguns:niami",
       "required": false
     },
     {
-      "id": "eternal_starlight:glistering_greatsword",
+      "id": "scguns:ocean_blueprint",
       "required": false
     },
     {
-      "id": "eternal_starlight:glistering_bow",
+      "id": "scguns:osgood_50",
       "required": false
     },
     {
-      "id": "eternal_starlight:energy_sword",
+      "id": "scguns:piglin_blueprint",
       "required": false
     },
     {
-      "id": "eternal_starlight:starfall_longbow",
+      "id": "scguns:prush_gun",
       "required": false
     },
     {
-      "id": "cataclysm:ignitium_helmet",
+      "id": "scguns:pyroclastic_flow",
       "required": false
     },
     {
-      "id": "cataclysm:ignitium_chestplate",
+      "id": "scguns:rg_jigsaw",
       "required": false
     },
     {
-      "id": "cataclysm:ignitium_elytra_chestplate",
+      "id": "scguns:ribs_glory",
       "required": false
     },
     {
-      "id": "cataclysm:ignitium_leggings",
+      "id": "scguns:scorched_blueprint",
       "required": false
     },
     {
-      "id": "cataclysm:ignitium_boots",
+      "id": "scguns:scratches",
       "required": false
     },
     {
-      "id": "cataclysm:the_incinerator",
+      "id": "scguns:shard_culler",
       "required": false
     },
     {
-      "id": "cataclysm:bulwark_of_the_flame",
+      "id": "scguns:shotgun_turret",
       "required": false
     },
     {
-      "id": "cataclysm:infernal_forge",
+      "id": "scguns:sniper_turret",
       "required": false
     },
     {
-      "id": "cataclysm:bone_reptile_helmet",
+      "id": "scguns:soul_drummer",
       "required": false
     },
     {
-      "id": "cataclysm:bone_reptile_chestplate",
+      "id": "scguns:spitfire",
       "required": false
     },
     {
-      "id": "cataclysm:bloom_stone_pauldrons",
+      "id": "scguns:thunderhead",
       "required": false
     },
     {
-      "id": "cataclysm:sturdy_boots",
+      "id": "scguns:trotters",
       "required": false
     },
     {
-      "id": "cataclysm:brontes",
+      "id": "scguns:truant",
       "required": false
     },
     {
-      "id": "cataclysm:cursed_bow",
+      "id": "scguns:turret_platform",
       "required": false
     },
     {
-      "id": "cataclysm:ancient_spear",
+      "id": "scguns:ultra_knight_hawk",
       "required": false
     },
     {
-      "id": "cataclysm:wrath_of_the_desert",
+      "id": "scguns:uppercut",
       "required": false
     },
     {
-      "id": "wom:netherite_greataxe",
+      "id": "scguns:valora",
       "required": false
     },
     {
-      "id": "wom:netherite_staff",
+      "id": "scguns:vulcanic_repeater",
       "required": false
     },
     {
-      "id": "wom:netherite_belt",
+      "id": "scguns:waltz_conversion",
       "required": false
     },
     {
-      "id": "wom:netherite_chains",
+      "id": "scguns:whispers",
       "required": false
     },
     {
-      "id": "wom:netherite_manicle",
+      "id": "scguns:zilk_45",
       "required": false
     },
     {
-      "id": "wom:netherite_mask",
+      "id": "silentgear:crimson_steel_ingot",
       "required": false
     },
     {
-      "id": "wom:agony",
+      "id": "silentgear:metal_alloyer",
       "required": false
     },
     {
-      "id": "wom:blackstar",
+      "id": "silentgear:recrystallizer",
       "required": false
     },
     {
-      "id": "wom:demon_seal",
+      "id": "silentgear:refabricator",
       "required": false
     },
     {
-      "id": "wom:eternal_fire_arcane",
+      "id": "simplyswords:bloodwake",
       "required": false
     },
     {
-      "id": "wom:evil_tachi",
+      "id": "simplyswords:bramblethorn",
       "required": false
     },
     {
-      "id": "wom:jabberwocky",
+      "id": "simplyswords:chompolotl",
       "required": false
     },
     {
-      "id": "wom:napoleon",
+      "id": "simplyswords:contained_remnant",
       "required": false
     },
     {
-      "id": "wom:nova",
+      "id": "simplyswords:decaying_relic",
       "required": false
     },
     {
-      "id": "wom:orbit",
+      "id": "simplyswords:dormant_relic",
       "required": false
     },
     {
-      "id": "wom:ruine",
+      "id": "simplyswords:dreadwhisper",
       "required": false
     },
     {
-      "id": "wom:satsujin",
+      "id": "simplyswords:emberblade",
       "required": false
     },
     {
-      "id": "irons_spellbooks:blaze_spell_book",
+      "id": "simplyswords:emberlash",
       "required": false
     },
     {
-      "id": "irons_spellbooks:necronomicon_spell_book",
+      "id": "simplyswords:empowered_remnant",
       "required": false
     },
     {
-      "id": "irons_spellbooks:infernal_sorcerer_chestplate",
+      "id": "simplyswords:flamewind",
       "required": false
     },
     {
-      "id": "irons_spellbooks:pyrium_staff",
+      "id": "simplyswords:frostfall",
       "required": false
     },
     {
-      "id": "irons_spellbooks:improved_blood_staff",
+      "id": "simplyswords:gloampiercer",
       "required": false
     },
     {
-      "id": "irons_spellbooks:spellbreaker",
+      "id": "simplyswords:hiveheart",
       "required": false
     },
     {
-      "id": "ars_nouveau:battlemage_hood",
+      "id": "simplyswords:icewhisper",
       "required": false
     },
     {
-      "id": "ars_nouveau:battlemage_robes",
+      "id": "simplyswords:magiblade",
       "required": false
     },
     {
-      "id": "ars_nouveau:battlemage_leggings",
+      "id": "simplyswords:magiscythe",
       "required": false
     },
     {
-      "id": "ars_nouveau:battlemage_boots",
+      "id": "simplyswords:magispear",
       "required": false
     },
     {
-      "id": "bosses_of_mass_destruction:earthdive_spear",
+      "id": "simplyswords:molten_edge",
+      "required": false
+    },
+    {
+      "id": "simplyswords:netherfused_gem",
       "required": false
     },
     {
@@ -1314,6 +2646,14 @@
       "required": false
     },
     {
+      "id": "simplyswords:righteous_relic",
+      "required": false
+    },
+    {
+      "id": "simplyswords:runefused_gem",
+      "required": false
+    },
+    {
       "id": "simplyswords:runic_chakram",
       "required": false
     },
@@ -1323,6 +2663,10 @@
     },
     {
       "id": "simplyswords:runic_cutlass",
+      "required": false
+    },
+    {
+      "id": "simplyswords:runic_forge",
       "required": false
     },
     {
@@ -1366,6 +2710,10 @@
       "required": false
     },
     {
+      "id": "simplyswords:runic_tablet",
+      "required": false
+    },
+    {
       "id": "simplyswords:runic_twinblade",
       "required": false
     },
@@ -1374,31 +2722,7 @@
       "required": false
     },
     {
-      "id": "simplyswords:runic_forge",
-      "required": false
-    },
-    {
-      "id": "simplyswords:runic_tablet",
-      "required": false
-    },
-    {
-      "id": "simplyswords:empowered_remnant",
-      "required": false
-    },
-    {
-      "id": "simplyswords:contained_remnant",
-      "required": false
-    },
-    {
-      "id": "simplyswords:tampered_remnant",
-      "required": false
-    },
-    {
-      "id": "simplyswords:netherfused_gem",
-      "required": false
-    },
-    {
-      "id": "simplyswords:runefused_gem",
+      "id": "simplyswords:shadowsting",
       "required": false
     },
     {
@@ -1406,31 +2730,23 @@
       "required": false
     },
     {
-      "id": "simplyswords:waking_lichblade",
+      "id": "simplyswords:soulstealer",
       "required": false
     },
     {
-      "id": "simplyswords:emberblade",
+      "id": "simplyswords:stormscale",
       "required": false
     },
     {
-      "id": "simplyswords:emberlash",
+      "id": "simplyswords:tainted_relic",
       "required": false
     },
     {
-      "id": "simplyswords:bramblethorn",
+      "id": "simplyswords:tampered_remnant",
       "required": false
     },
     {
-      "id": "simplyswords:frostfall",
-      "required": false
-    },
-    {
-      "id": "simplyswords:icewhisper",
-      "required": false
-    },
-    {
-      "id": "simplyswords:molten_edge",
+      "id": "simplyswords:tempest",
       "required": false
     },
     {
@@ -1442,19 +2758,11 @@
       "required": false
     },
     {
+      "id": "simplyswords:waking_lichblade",
+      "required": false
+    },
+    {
       "id": "simplyswords:waxweaver",
-      "required": false
-    },
-    {
-      "id": "simplyswords:hiveheart",
-      "required": false
-    },
-    {
-      "id": "simplyswords:shadowsting",
-      "required": false
-    },
-    {
-      "id": "simplyswords:soulstealer",
       "required": false
     },
     {
@@ -1462,31 +2770,7 @@
       "required": false
     },
     {
-      "id": "simplyswords:flamewind",
-      "required": false
-    },
-    {
       "id": "simplyswords:wickpiercer",
-      "required": false
-    },
-    {
-      "id": "simplyswords:bloodwake",
-      "required": false
-    },
-    {
-      "id": "simplyswords:chompolotl",
-      "required": false
-    },
-    {
-      "id": "simplyswords:dreadwhisper",
-      "required": false
-    },
-    {
-      "id": "simplyswords:gloampiercer",
-      "required": false
-    },
-    {
-      "id": "simplyswords:tempest",
       "required": false
     },
     {
@@ -1498,947 +2782,107 @@
       "required": false
     },
     {
-      "id": "simplyswords:magiblade",
+      "id": "sophisticatedbackpacks:advanced_magnet_upgrade",
       "required": false
     },
     {
-      "id": "simplyswords:magiscythe",
+      "id": "sophisticatedbackpacks:battery_upgrade",
       "required": false
     },
     {
-      "id": "simplyswords:magispear",
+      "id": "sophisticatedbackpacks:everlasting_upgrade",
       "required": false
     },
     {
-      "id": "simplyswords:stormscale",
+      "id": "sophisticatedbackpacks:netherite_backpack",
       "required": false
     },
     {
-      "id": "simplyswords:dreadtide",
+      "id": "sophisticatedbackpacks:stack_upgrade_tier_3",
       "required": false
     },
     {
-      "id": "scguns:exo_suit_bench",
+      "id": "sophisticatedbackpacks:stack_upgrade_tier_4",
       "required": false
     },
     {
-      "id": "scguns:exo_suit_helmet",
+      "id": "wom:agony",
       "required": false
     },
     {
-      "id": "scguns:exo_suit_chestplate",
+      "id": "wom:blackstar",
       "required": false
     },
     {
-      "id": "scguns:exo_suit_leggings",
+      "id": "wom:celerity_bracelet",
       "required": false
     },
     {
-      "id": "scguns:exo_suit_boots",
+      "id": "wom:claw",
       "required": false
     },
     {
-      "id": "scguns:exo_suit_core",
+      "id": "wom:demon_bracelet",
       "required": false
     },
     {
-      "id": "scguns:jetpack_module",
+      "id": "wom:demon_seal",
       "required": false
     },
     {
-      "id": "scguns:gas_mask_module",
+      "id": "wom:eternal_fire_arcane",
       "required": false
     },
     {
-      "id": "scguns:armor_plate",
+      "id": "wom:evil_tachi",
       "required": false
     },
     {
-      "id": "scguns:heavy_armor_plate",
+      "id": "wom:jabberwocky",
       "required": false
     },
     {
-      "id": "scguns:armor_pouches",
+      "id": "wom:napoleon",
       "required": false
     },
     {
-      "id": "scguns:heavy_armor_pouches",
+      "id": "wom:netherite_belt",
       "required": false
     },
     {
-      "id": "scguns:diamond_steel_helmet",
+      "id": "wom:netherite_chains",
       "required": false
     },
     {
-      "id": "scguns:diamond_steel_chestplate",
+      "id": "wom:netherite_greataxe",
       "required": false
     },
     {
-      "id": "scguns:diamond_steel_leggings",
+      "id": "wom:netherite_manicle",
       "required": false
     },
     {
-      "id": "scguns:diamond_steel_boots",
+      "id": "wom:netherite_mask",
       "required": false
     },
     {
-      "id": "scguns:netherite_bayonet",
+      "id": "wom:netherite_staff",
       "required": false
     },
     {
-      "id": "scguns:cogloader",
+      "id": "wom:nova",
       "required": false
     },
     {
-      "id": "scguns:cr4k_mining_laser",
+      "id": "wom:orbit",
       "required": false
     },
     {
-      "id": "scguns:dozier_rl",
+      "id": "wom:ruine",
       "required": false
     },
     {
-      "id": "scguns:gale",
-      "required": false
-    },
-    {
-      "id": "scguns:gattaler",
-      "required": false
-    },
-    {
-      "id": "scguns:gauss_rifle",
-      "required": false
-    },
-    {
-      "id": "scguns:grandle",
-      "required": false
-    },
-    {
-      "id": "scguns:grandle_og",
-      "required": false
-    },
-    {
-      "id": "scguns:hammer_gl",
-      "required": false
-    },
-    {
-      "id": "scguns:howler",
-      "required": false
-    },
-    {
-      "id": "scguns:howler_conversion",
-      "required": false
-    },
-    {
-      "id": "scguns:jackhammer",
-      "required": false
-    },
-    {
-      "id": "scguns:jr_wristbreaker",
-      "required": false
-    },
-    {
-      "id": "scguns:libertas",
-      "required": false
-    },
-    {
-      "id": "scguns:m22_waltz",
-      "required": false
-    },
-    {
-      "id": "scguns:niami",
-      "required": false
-    },
-    {
-      "id": "scguns:osgood_50",
-      "required": false
-    },
-    {
-      "id": "scguns:scratches",
-      "required": false
-    },
-    {
-      "id": "scguns:spitfire",
-      "required": false
-    },
-    {
-      "id": "scguns:thunderhead",
-      "required": false
-    },
-    {
-      "id": "scguns:waltz_conversion",
-      "required": false
-    },
-    {
-      "id": "scguns:cyclone",
-      "required": false
-    },
-    {
-      "id": "scguns:drill",
-      "required": false
-    },
-    {
-      "id": "scguns:drill_conversion",
-      "required": false
-    },
-    {
-      "id": "scguns:inertial",
-      "required": false
-    },
-    {
-      "id": "scguns:inquisitor",
-      "required": false
-    },
-    {
-      "id": "scguns:krauser",
-      "required": false
-    },
-    {
-      "id": "scguns:lockewood",
-      "required": false
-    },
-    {
-      "id": "scguns:mas_55",
-      "required": false
-    },
-    {
-      "id": "scguns:mas_peddler",
-      "required": false
-    },
-    {
-      "id": "scguns:micina",
-      "required": false
-    },
-    {
-      "id": "scguns:minksy",
-      "required": false
-    },
-    {
-      "id": "scguns:nailer",
-      "required": false
-    },
-    {
-      "id": "scguns:plasgun",
-      "required": false
-    },
-    {
-      "id": "scguns:prush_gun",
-      "required": false
-    },
-    {
-      "id": "scguns:rg_jigsaw",
-      "required": false
-    },
-    {
-      "id": "scguns:shard_culler",
-      "required": false
-    },
-    {
-      "id": "scguns:soul_drummer",
-      "required": false
-    },
-    {
-      "id": "scguns:truant",
-      "required": false
-    },
-    {
-      "id": "scguns:uppercut",
-      "required": false
-    },
-    {
-      "id": "scguns:valora",
-      "required": false
-    },
-    {
-      "id": "scguns:zilk_45",
-      "required": false
-    },
-    {
-      "id": "scguns:freyr",
-      "required": false
-    },
-    {
-      "id": "scguns:mangalitsa",
-      "required": false
-    },
-    {
-      "id": "scguns:pyroclastic_flow",
-      "required": false
-    },
-    {
-      "id": "scguns:trotters",
-      "required": false
-    },
-    {
-      "id": "scguns:vulcanic_repeater",
-      "required": false
-    },
-    {
-      "id": "scguns:echoes_2",
-      "required": false
-    },
-    {
-      "id": "scguns:forlorn_hope",
-      "required": false
-    },
-    {
-      "id": "scguns:sculk_resonator",
-      "required": false
-    },
-    {
-      "id": "scguns:whispers",
-      "required": false
-    },
-    {
-      "id": "scguns:big_bore",
-      "required": false
-    },
-    {
-      "id": "scguns:ultra_knight_hawk",
-      "required": false
-    },
-    {
-      "id": "scguns:blasphemy",
-      "required": false
-    },
-    {
-      "id": "scguns:kiln_gun",
-      "required": false
-    },
-    {
-      "id": "scguns:ribs_glory",
-      "required": false
-    },
-    {
-      "id": "powah:binding_card",
-      "required": false
-    },
-    {
-      "id": "powah:energizing_rod_blazing",
-      "required": false
-    },
-    {
-      "id": "powah:thermo_generator_blazing",
-      "required": false
-    },
-    {
-      "id": "powah:solar_panel_blazing",
-      "required": false
-    },
-    {
-      "id": "powah:magmator_blazing",
-      "required": false
-    },
-    {
-      "id": "powah:furnator_blazing",
-      "required": false
-    },
-    {
-      "id": "powah:reactor_blazing",
-      "required": false
-    },
-    {
-      "id": "powah:ender_cell_blazing",
-      "required": false
-    },
-    {
-      "id": "powah:ender_gate_blazing",
-      "required": false
-    },
-    {
-      "id": "powah:energy_cell_blazing",
-      "required": false
-    },
-    {
-      "id": "powah:energy_cable_blazing",
-      "required": false
-    },
-    {
-      "id": "powah:energy_hopper_blazing",
-      "required": false
-    },
-    {
-      "id": "powah:energy_discharger_blazing",
-      "required": false
-    },
-    {
-      "id": "powah:player_transmitter_blazing",
-      "required": false
-    },
-    {
-      "id": "powah:battery_blazing",
-      "required": false
-    },
-    {
-      "id": "powah:energizing_rod_niotic",
-      "required": false
-    },
-    {
-      "id": "powah:thermo_generator_niotic",
-      "required": false
-    },
-    {
-      "id": "powah:solar_panel_niotic",
-      "required": false
-    },
-    {
-      "id": "powah:magmator_niotic",
-      "required": false
-    },
-    {
-      "id": "powah:furnator_niotic",
-      "required": false
-    },
-    {
-      "id": "powah:reactor_niotic",
-      "required": false
-    },
-    {
-      "id": "powah:ender_cell_niotic",
-      "required": false
-    },
-    {
-      "id": "powah:ender_gate_niotic",
-      "required": false
-    },
-    {
-      "id": "powah:energy_cell_niotic",
-      "required": false
-    },
-    {
-      "id": "powah:energy_cable_niotic",
-      "required": false
-    },
-    {
-      "id": "powah:energy_hopper_niotic",
-      "required": false
-    },
-    {
-      "id": "powah:energy_discharger_niotic",
-      "required": false
-    },
-    {
-      "id": "powah:player_transmitter_niotic",
-      "required": false
-    },
-    {
-      "id": "powah:battery_niotic",
-      "required": false
-    },
-    {
-      "id": "cataclysm_spellbooks:ignis_spell_book",
-      "required": false
-    },
-    {
-      "id": "cataclysm_spellbooks:desert_spell_book",
-      "required": false
-    },
-    {
-      "id": "cataclysm_spellbooks:amber_staff",
-      "required": false
-    },
-    {
-      "id": "cataclysm_spellbooks:bloom_stone_staff",
-      "required": false
-    },
-    {
-      "id": "cataclysm_spellbooks:coral_staff",
-      "required": false
-    },
-    {
-      "id": "cataclysm_spellbooks:hellfire_forge",
-      "required": false
-    },
-    {
-      "id": "cataclysm_spellbooks:monstrous_flamberge",
-      "required": false
-    },
-    {
-      "id": "cataclysm_spellbooks:soul_brazier",
-      "required": false
-    },
-    {
-      "id": "cataclysm_spellbooks:the_combuster",
-      "required": false
-    },
-    {
-      "id": "cataclysm_spellbooks:ignis_helmet",
-      "required": false
-    },
-    {
-      "id": "cataclysm_spellbooks:ignis_chestplate",
-      "required": false
-    },
-    {
-      "id": "cataclysm_spellbooks:ignis_chestplate_elytra",
-      "required": false
-    },
-    {
-      "id": "cataclysm_spellbooks:ignis_leggings",
-      "required": false
-    },
-    {
-      "id": "cataclysm_spellbooks:ignis_boots",
-      "required": false
-    },
-    {
-      "id": "cataclysm_spellbooks:bloom_stone_hat",
-      "required": false
-    },
-    {
-      "id": "cataclysm_spellbooks:bloom_stone_chestplate",
-      "required": false
-    },
-    {
-      "id": "cataclysm_spellbooks:bloom_stone_skirt",
-      "required": false
-    },
-    {
-      "id": "cataclysm_spellbooks:bloom_stone_greaves",
-      "required": false
-    },
-    {
-      "id": "cataclysm_spellbooks:monstrous_wizard_hat",
-      "required": false
-    },
-    {
-      "id": "cataclysm_spellbooks:pharaoh_helmet",
-      "required": false
-    },
-    {
-      "id": "cataclysm_spellbooks:pharaoh_chestplate",
-      "required": false
-    },
-    {
-      "id": "cataclysm_spellbooks:pharaoh_leggings",
-      "required": false
-    },
-    {
-      "id": "cataclysm_spellbooks:pharaoh_greaves",
-      "required": false
-    },
-    {
-      "id": "cataclysm_spellbooks:engineer_hood",
-      "required": false
-    },
-    {
-      "id": "cataclysm_spellbooks:engineer_suit",
-      "required": false
-    },
-    {
-      "id": "cataclysm_spellbooks:engineer_leggings",
-      "required": false
-    },
-    {
-      "id": "cataclysm_spellbooks:engineer_boots",
-      "required": false
-    },
-    {
-      "id": "cataclysm_spellbooks:engineers_power_glove",
-      "required": false
-    },
-    {
-      "id": "cataclysm_spellbooks:necklace_of_the_past",
-      "required": false
-    },
-    {
-      "id": "cataclysm_spellbooks:necklace_of_thoth",
-      "required": false
-    },
-    {
-      "id": "cataclysm_spellbooks:mechanical_brace",
-      "required": false
-    },
-    {
-      "id": "reliquary:alkahestry_altar",
-      "required": false
-    },
-    {
-      "id": "reliquary:alkahestry_tome",
-      "required": false
-    },
-    {
-      "id": "reliquary:ender_staff",
-      "required": false
-    },
-    {
-      "id": "reliquary:infernal_chalice",
-      "required": false
-    },
-    {
-      "id": "reliquary:infernal_claws",
-      "required": false
-    },
-    {
-      "id": "reliquary:infernal_tear",
-      "required": false
-    },
-    {
-      "id": "reliquary:void_tear",
-      "required": false
-    },
-    {
-      "id": "reliquary:destruction_catalyst",
-      "required": false
-    },
-    {
-      "id": "reliquary:rending_gale",
-      "required": false
-    },
-    {
-      "id": "reliquary:witherless_rose",
-      "required": false
-    },
-    {
-      "id": "reliquary:midas_touchstone",
-      "required": false
-    },
-    {
-      "id": "reliquary:wraith_node",
-      "required": false
-    },
-    {
-      "id": "ars_additions:stabilized_warp_index",
-      "required": false
-    },
-    {
-      "id": "ars_additions:ender_source_jar",
-      "required": false
-    },
-    {
-      "id": "ars_additions:source_spawner",
-      "required": false
-    },
-    {
-      "id": "ars_additions:ritual_chunk_loading",
-      "required": false
-    },
-    {
-      "id": "ars_additions:undying_charm",
-      "required": false
-    },
-    {
-      "id": "ars_additions:wither_protection_charm",
-      "required": false
-    },
-    {
-      "id": "ars_additions:sonic_boom_protection_charm",
-      "required": false
-    },
-    {
-      "id": "ars_additions:ender_mask_charm",
-      "required": false
-    },
-    {
-      "id": "ars_additions:dispel_protection_charm",
-      "required": false
-    },
-    {
-      "id": "ars_additions:ancient_codex_entry",
-      "required": false
-    },
-    {
-      "id": "ars_ocultas:altar",
-      "required": false
-    },
-    {
-      "id": "apothic_enchanting:hellshelf",
-      "required": false
-    },
-    {
-      "id": "apothic_enchanting:infused_hellshelf",
-      "required": false
-    },
-    {
-      "id": "apothic_enchanting:blazing_hellshelf",
-      "required": false
-    },
-    {
-      "id": "apothic_enchanting:glowing_hellshelf",
-      "required": false
-    },
-    {
-      "id": "apothic_enchanting:sightshelf",
-      "required": false
-    },
-    {
-      "id": "apothic_enchanting:sightshelf_t2",
-      "required": false
-    },
-    {
-      "id": "apothic_enchanting:deepshelf",
-      "required": false
-    },
-    {
-      "id": "apothic_enchanting:infused_deepshelf",
-      "required": false
-    },
-    {
-      "id": "apothic_enchanting:echoing_deepshelf",
-      "required": false
-    },
-    {
-      "id": "apothic_enchanting:echoing_sculkshelf",
-      "required": false
-    },
-    {
-      "id": "apothic_enchanting:soul_touched_deepshelf",
-      "required": false
-    },
-    {
-      "id": "apothic_enchanting:soul_touched_sculkshelf",
-      "required": false
-    },
-    {
-      "id": "apothic_enchanting:treasure_shelf",
-      "required": false
-    },
-    {
-      "id": "apothic_enchanting:extraction_tome",
-      "required": false
-    },
-    {
-      "id": "apothic_enchanting:ender_lead",
-      "required": false
-    },
-    {
-      "id": "apothic_enchanting:occult_ender_lead",
-      "required": false
-    },
-    {
-      "id": "fluxnetworks:flux_plug",
-      "required": false
-    },
-    {
-      "id": "fluxnetworks:flux_point",
-      "required": false
-    },
-    {
-      "id": "fluxnetworks:flux_controller",
-      "required": false
-    },
-    {
-      "id": "fluxnetworks:flux_configurator",
-      "required": false
-    },
-    {
-      "id": "fluxnetworks:basic_flux_storage",
-      "required": false
-    },
-    {
-      "id": "fluxnetworks:herculean_flux_storage",
-      "required": false
-    },
-    {
-      "id": "compactmachines:personal_shrinking_device",
-      "required": false
-    },
-    {
-      "id": "compactmachines:new_machine",
-      "required": false
-    },
-    {
-      "id": "compactmachines:machine",
-      "required": false
-    },
-    {
-      "id": "compactmachines:wall",
-      "required": false
-    },
-    {
-      "id": "compactmachines:shrinking_module",
-      "required": false
-    },
-    {
-      "id": "functionalstorage:ender_drawer",
-      "required": false
-    },
-    {
-      "id": "functionalstorage:netherite_upgrade",
-      "required": false
-    },
-    {
-      "id": "functionalstorage:crimson_1",
-      "required": false
-    },
-    {
-      "id": "functionalstorage:crimson_2",
-      "required": false
-    },
-    {
-      "id": "functionalstorage:crimson_4",
-      "required": false
-    },
-    {
-      "id": "functionalstorage:warped_1",
-      "required": false
-    },
-    {
-      "id": "functionalstorage:warped_2",
-      "required": false
-    },
-    {
-      "id": "functionalstorage:warped_4",
-      "required": false
-    },
-    {
-      "id": "functionalstorage:water_generator_upgrade",
-      "required": false
-    },
-    {
-      "id": "functionalstorage:dripping_upgrade",
-      "required": false
-    },
-    {
-      "id": "functionalstorage:obsidian_upgrade",
-      "required": false
-    },
-    {
-      "id": "born_in_chaos_v1:soulbane",
-      "required": false
-    },
-    {
-      "id": "enigmaticlegacyplus:evil_dagger",
-      "required": false
-    },
-    {
-      "id": "eternal_starlight:energy_boomerang",
-      "required": false
-    },
-    {
-      "id": "eternal_starlight:glistering_morning_star",
-      "required": false
-    },
-    {
-      "id": "eternal_starlight:pungency_fruit_axe",
-      "required": false
-    },
-    {
-      "id": "eternal_starlight:rage_of_stars",
-      "required": false
-    },
-    {
-      "id": "forbidden_arcanus:magic_wand",
-      "required": false
-    },
-    {
-      "id": "irons_spellbooks:hellrazor",
-      "required": false
-    },
-    {
-      "id": "irons_spellbooks:obsidian_katana",
-      "required": false
-    },
-    {
-      "id": "malum:artificers_claw",
-      "required": false
-    },
-    {
-      "id": "malum:edge_of_deliverance",
-      "required": false
-    },
-    {
-      "id": "malum:sundering_anchor",
-      "required": false
-    },
-    {
-      "id": "malum:unwinding_chaos",
-      "required": false
-    },
-    {
-      "id": "malum:weight_of_worlds",
-      "required": false
-    },
-    {
-      "id": "modern_industrialization:netherite_hammer",
-      "required": false
-    },
-    {
-      "id": "occultism:iesnium_butcher_knife",
-      "required": false
-    },
-    {
-      "id": "occultism:true_sight_staff",
-      "required": false
-    },
-    {
-      "id": "simplyswords:twilight",
-      "required": false
-    },
-    {
-      "id": "ars_elemental:air_helmet",
-      "required": false
-    },
-    {
-      "id": "ars_elemental:air_chestplate",
-      "required": false
-    },
-    {
-      "id": "ars_elemental:air_leggings_heavy",
-      "required": false
-    },
-    {
-      "id": "ars_elemental:air_boots_heavy",
-      "required": false
-    },
-    {
-      "id": "ars_elemental:aqua_helmet",
-      "required": false
-    },
-    {
-      "id": "ars_elemental:aqua_chestplate",
-      "required": false
-    },
-    {
-      "id": "ars_elemental:aqua_leggings_heavy",
-      "required": false
-    },
-    {
-      "id": "ars_elemental:aqua_boots_heavy",
-      "required": false
-    },
-    {
-      "id": "ars_elemental:earth_helmet",
-      "required": false
-    },
-    {
-      "id": "ars_elemental:earth_chestplate",
-      "required": false
-    },
-    {
-      "id": "ars_elemental:earth_leggings_heavy",
-      "required": false
-    },
-    {
-      "id": "ars_elemental:earth_boots_heavy",
-      "required": false
-    },
-    {
-      "id": "ars_elemental:fire_helmet",
-      "required": false
-    },
-    {
-      "id": "ars_elemental:fire_chestplate",
-      "required": false
-    },
-    {
-      "id": "ars_elemental:fire_leggings_heavy",
-      "required": false
-    },
-    {
-      "id": "ars_elemental:fire_boots_heavy",
-      "required": false
-    },
-    {
-      "id": "block_factorys_bosses:dragon_skull",
-      "required": false
-    },
-    {
-      "id": "cataclysm:monstrous_helm",
-      "required": false
-    },
-    {
-      "id": "scguns:netherite_respirator",
+      "id": "wom:satsujin",
       "required": false
     },
     {

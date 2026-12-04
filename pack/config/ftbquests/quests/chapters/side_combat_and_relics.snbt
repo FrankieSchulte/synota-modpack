@@ -14,6 +14,7 @@
 			subtitle: "Master melee stance, dodging, guarding, and weapon arts"
 			x: 0.0d
 			y: 0.0d
+			optional: true
 			shape: "hexagon"
 			size: 1.20d
 			icon: { id: "epicfight:iron_greatsword" }
@@ -35,12 +36,6 @@
 			]
 			rewards: [
 				{
-					id: "289462F761E7A358"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 2
-				}
-				{
 					id: "00F75C8CDCF4F49B"
 					type: "xp"
 					xp: 50
@@ -53,6 +48,7 @@
 			subtitle: "Fill your Dodge, Guard, Passive, Mover, and Identity slots"
 			x: 2.4d
 			y: 0.0d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "epicfight:skillbook" }
 			dependencies: ["517567AF9FE78243"]
@@ -97,6 +93,7 @@
 			subtitle: "Craft Greataxes, Staves, and Tier 3+ Legendary Weapons"
 			x: 4.8d
 			y: 0.0d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "wom:iron_greataxe" }
 			dependencies: ["60632D218AEA90B6"]
@@ -141,9 +138,9 @@
 			subtitle: "Forge Gold and Diamond Spell Books for more slots"
 			x: 7.2d
 			y: 0.0d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "irons_spellbooks:diamond_spell_book" }
-			dependencies: ["7597F52F80FF1EBE"]
 			description: [
 				"Upgrade your Iron's Spells book alongside your melee kit to carry extra spells and higher rarity scrolls.",
 				"",
@@ -190,9 +187,9 @@
 			subtitle: "Equip accessories and earn +3 permanent Charm slots"
 			x: 0.0d
 			y: 2.4d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "minecraft:totem_of_undying" }
-			dependencies: ["517567AF9FE78243"]
 			description: [
 				"Curios adds dedicated accessory slots for Rings, Necklaces, Belts, Charms, Backpacks, Wallets, and Spell Books without sacrificing armor.",
 				"",
@@ -209,12 +206,6 @@
 			]
 			rewards: [
 				{
-					id: "31A492CCB5C3605D"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 3
-				}
-				{
 					id: "57A6F5DB12860F6B"
 					type: "xp"
 					xp: 50
@@ -227,6 +218,7 @@
 			subtitle: "Hold Shift over looted Relics to unlock and level powers"
 			x: 2.4d
 			y: 2.4d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "minecraft:experience_bottle" }
 			dependencies: ["64540A733CF74806"]
@@ -248,12 +240,6 @@
 			]
 			rewards: [
 				{
-					id: "391BF6E614C3C2FE"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 4
-				}
-				{
 					id: "5D8D9A63F58D8D05"
 					type: "xp"
 					xp: 60
@@ -266,6 +252,7 @@
 			subtitle: "Hunt underground campsites for passive movement and combat perks"
 			x: 4.8d
 			y: 2.4d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "minecraft:chest" }
 			dependencies: ["3DDD824F04A02B8D"]
@@ -285,12 +272,6 @@
 			]
 			rewards: [
 				{
-					id: "1750CB6CA325B698"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 4
-				}
-				{
 					id: "2679BC39EF0917B2"
 					type: "xp"
 					xp: 60
@@ -303,9 +284,9 @@
 			subtitle: "Equip the Environmental Eye and forge the 1.21 Mace"
 			x: 7.2d
 			y: 2.4d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "minecraft:mace" }
-			dependencies: ["772DFF43E17C602D"]
 			description: [
 				"Pair ambient Nature's Aura curios with Minecraft 1.21's Trial Chamber combat arsenal.",
 				"",
@@ -352,9 +333,9 @@
 			subtitle: "Consult The Acknowledgment and forge Tier 3 charms"
 			x: 9.6d
 			y: 2.4d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "enigmaticlegacyplus:the_acknowledgment" }
-			dependencies: ["002157462728CDBF"]
 			description: [
 				"Enigmatic Legacy+ provides curated high-tier rings, charms, and utility artifacts starting in Tier 3.",
 				"",
@@ -406,6 +387,7 @@
 			subtitle: "Unlock Eye of Nebula and Void Pearl"
 			x: 12.0d
 			y: 2.4d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "enigmaticlegacyplus:eye_of_nebula" }
 			dependencies: ["315AB88B2F372785"]

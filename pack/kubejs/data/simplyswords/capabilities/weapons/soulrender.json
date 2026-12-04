@@ -16,7 +16,7 @@
     "common": {
       "impact": 2.0,
       "max_strikes": 5,
-      "armor_negation": 66.6,
+      "armor_negation": 35.0,
       "damage_bonus": -2.4,
       "speed_bonus": -0.18
     }

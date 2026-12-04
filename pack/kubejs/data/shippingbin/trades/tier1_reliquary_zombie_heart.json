@@ -1,13 +1,13 @@
 {
   "attribute": "shippingbin:sell_multiplier",
   "input": {
-    "count": 16,
+    "count": 32,
     "ingredient": {
       "item": "reliquary:zombie_heart"
     }
   },
   "output": {
     "id": "lightmanscurrency:coin_iron",
-    "count": 3
+    "count": 2
   }
 }

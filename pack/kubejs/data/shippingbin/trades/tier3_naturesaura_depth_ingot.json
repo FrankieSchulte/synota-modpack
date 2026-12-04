@@ -1,13 +1,13 @@
 {
   "attribute": "shippingbin:gem_sell_multiplier",
   "input": {
-    "count": 2,
+    "count": 4,
     "ingredient": {
       "item": "naturesaura:depth_ingot"
     }
   },
   "output": {
     "id": "lightmanscurrency:coin_iron",
-    "count": 40
+    "count": 24
   }
 }

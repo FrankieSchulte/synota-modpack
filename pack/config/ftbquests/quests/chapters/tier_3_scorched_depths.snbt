@@ -50,6 +50,7 @@
 			subtitle: "Build your digital Controller and Disk Drive"
 			x: 2.2d
 			y: -3.8d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "refinedstorage:controller" }
 			dependencies: ["22EA2ED65F9DF1F5"]
@@ -60,7 +61,7 @@
 				"",
 				"2. Craft a Machine Casing, Controller, and Disk Drive, and place them touching (or linked via RS Cables).",
 				"",
-				"3. Feed RF power from Thermal Dynamos or Ender IO Energy Conduits into the Controller."
+				"3. Feed RF power from Oritech Generators, Powah Reactors, or Ender IO Energy Conduits into the Controller."
 			]
 			tasks: [
 				{
@@ -107,6 +108,7 @@
 			subtitle: "Access and craft from your whole network, wired or wireless"
 			x: 4.4d
 			y: -3.8d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "refinedstorage:crafting_grid" }
 			dependencies: ["3771460B758D6122"]
@@ -156,6 +158,7 @@
 			subtitle: "Harvest Grains of Infinity and build Ender IO stations"
 			x: 6.6d
 			y: -3.8d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "enderio:alloy_smelter" }
 			dependencies: ["2D474617EE6C8F4E"]
@@ -211,6 +214,7 @@
 			subtitle: "Forge Dark Steel and Vibrant Alloy, and bundle conduits"
 			x: 8.8d
 			y: -3.8d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "enderio:vibrant_alloy_ingot" }
 			dependencies: ["5D9D29F54626715E"]
@@ -269,6 +273,7 @@
 			subtitle: "Extract Latex from logs and process Plastic sheets"
 			x: 11.0d
 			y: -3.8d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "industrialforegoing:plastic" }
 			dependencies: ["09BFBF21908F56A2"]
@@ -324,6 +329,7 @@
 			subtitle: "Build the Dissolution Chamber and forge Pink Slime Ingots"
 			x: 13.2d
 			y: -3.8d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "industrialforegoing:pink_slime_ingot" }
 			dependencies: ["784F637C093F90DE"]
@@ -379,6 +385,7 @@
 			subtitle: "Craft the Logistics Core Seal to unlock Tech III mastery"
 			x: 15.4d
 			y: -3.8d
+			optional: true
 			shape: "diamond"
 			size: 1.25d
 			icon: { id: "synota:tech_proof_t3" }
@@ -429,6 +436,7 @@
 			subtitle: "Create Spiritfire, Otherstone, and the Dictionary of Spirits"
 			x: 2.2d
 			y: 3.8d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "occultism:dictionary_of_spirits" }
 			dependencies: ["22EA2ED65F9DF1F5"]
@@ -487,6 +495,7 @@
 			subtitle: "Draw your first summoning pentacle and place Sacrificial Bowls"
 			x: 4.4d
 			y: 3.8d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "occultism:golden_sacrificial_bowl" }
 			dependencies: ["3464C13E8F446999"]
@@ -542,6 +551,7 @@
 			subtitle: "Bind a magical storage actuator and harvest Nether Iesnium"
 			x: 6.6d
 			y: 3.8d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "occultism:storage_controller" }
 			dependencies: ["032B54BA152C28B2"]
@@ -595,6 +605,7 @@
 			subtitle: "Wield a Scythe and collect elemental Spirits"
 			x: 8.8d
 			y: 3.8d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "malum:spirit_altar" }
 			dependencies: ["26142F4F2FE2DE29"]
@@ -650,6 +661,7 @@
 			subtitle: "Infuse Hallowed Gold, Soul Stained Steel, and Spirit Crucible"
 			x: 11.0d
 			y: 3.8d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "malum:soul_stained_steel_ingot" }
 			dependencies: ["138C35E8BE2BB566"]
@@ -707,6 +719,7 @@
 			subtitle: "Infuse Blood Cores and awaken a Hephaestus Forge"
 			x: 13.2d
 			y: 3.8d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "forbidden_arcanus:hephaestus_forge" }
 			dependencies: ["3C74F43479B84BDB"]
@@ -761,6 +774,7 @@
 			subtitle: "Imbue the Spirit Conduit Seal to unlock Magic III mastery"
 			x: 15.4d
 			y: 3.8d
+			optional: true
 			shape: "diamond"
 			size: 1.25d
 			icon: { id: "synota:magic_proof_t3" }
@@ -858,12 +872,13 @@
 		{
 			id: "33CFBBFA788E31D3"
 			title: "Nether Citadels \\& Boss Trackers"
-			subtitle: "Craft Obsidiansteel and Cataclysm Nether Eyes"
+			subtitle: "Craft either Cataclysm Nether Eye to track a Nether Lord"
 			x: 5.4d
 			y: 0.0d
 			shape: "rsquare"
 			icon: { id: "cataclysm:flame_eye" }
 			dependencies: ["29A3491DA848A472"]
+			min_required_tasks: 1
 			description: [
 				"Strengthen your gear and locate the Tier 3 Nether Lords.",
 				"",
@@ -872,12 +887,6 @@
 				"2. Craft (or purchase in Market: Materials \\& Trackers) an Eye of Monstrous to find the Soul Blacksmith, or an Eye of Flame to locate the Burning Arena across vanilla and Incendium Nether biomes (including Quartz Flats, Weeping Valley, and Withered Forest). Pairing Cataclysm Eyes with an Explorer's Compass makes long-range routing quick."
 			]
 			tasks: [
-				{
-					id: "2C8841F2780CBF0F"
-					type: "item"
-					item: "forbidden_arcanus:obsidiansteel_ingot"
-					count: 4L
-				}
 				{
 					id: "30C59BB50431A427"
 					type: "item"
@@ -906,16 +915,17 @@
 		{
 			id: "032A7C8DDEABA649"
 			title: "Tier 3 Branch Mastery Verified"
-			subtitle: "Complete Tech III Mastery or Magic III Mastery"
-			x: 9.4d
+			subtitle: "Optional: Complete Tech III Mastery or Magic III Mastery"
+			x: 15.4d
 			y: 0.0d
+			optional: true
 			shape: "diamond"
 			size: 1.00d
 			icon: { id: "synota:convergence_catalyst" }
 			dependencies: ["12CB05D0F6AF59AD", "53DCD418AC585422"]
 			min_required_dependencies: 1
 			description: [
-				"Complete either Tech III Mastery (Logistics Core Seal) or Magic III Mastery (Spirit Conduit Seal) to qualify for the Tier 3 Boss Gate.",
+				"Complete either Tech III Mastery (Logistics Core Seal) or Magic III Mastery (Spirit Conduit Seal) for an optional mastery milestone and bonus XP.",
 				"",
 				"In co-op, whichever specialist unlocks this and submits a Nether Lord Trophy unseals Tier 4 (The End) for the entire FTB Team."
 			]
@@ -937,13 +947,13 @@
 		{
 			id: "58D416B15F1DA3AF"
 			title: "Tier 3 Boss Gate: Nether Lord"
-			subtitle: "Submit a Nether Lord Trophy + T3 Proof to unseal The End"
-			x: 12.6d
+			subtitle: "Submit a Nether Lord Trophy to unseal The End"
+			x: 9.4d
 			y: 0.0d
 			shape: "octagon"
 			size: 1.60d
 			icon: { id: "synota:nether_lord_trophy" }
-			dependencies: ["33CFBBFA788E31D3", "032A7C8DDEABA649"]
+			dependencies: ["33CFBBFA788E31D3"]
 			description: [
 				"Track and defeat either Tier 3 Cataclysm Nether Lord:",
 				"",
@@ -1015,7 +1025,7 @@
 			id: "2C7D788484603E54"
 			title: "Bonus: Defeat Both Nether Lords (Optional)"
 			subtitle: "Vanquish both Netherite Monstrosity and Ignis"
-			x: 12.6d
+			x: 9.4d
 			y: 2.0d
 			shape: "rsquare"
 			optional: true
@@ -1685,7 +1695,7 @@
 			shape: "rsquare"
 			optional: true
 			icon: { id: "fluxnetworks:flux_plug" }
-			dependencies: ["09BFBF21908F56A2"]
+			dependencies: ["12CB05D0F6AF59AD"]
 			description: [
 				"Eliminate miles of power cabling across dimensions with Flux Networks.",
 				"",
@@ -1858,7 +1868,7 @@
 			shape: "rsquare"
 			optional: true
 			icon: { id: "cataclysm_spellbooks:ignis_spell_book" }
-			dependencies: ["33CFBBFA788E31D3"]
+			dependencies: ["187CE41E3607B771"]
 			description: [
 				"Cataclysm: Spellbooks weaves Iron's Spells directly into Cataclysm's boss progression with boss-themed spellbooks, staves, and caster armor.",
 				"",
@@ -1894,7 +1904,7 @@
 			shape: "rsquare"
 			optional: true
 			icon: { id: "reliquary:fortune_coin" }
-			dependencies: ["561517EF8574B844"]
+			dependencies: ["53DCD418AC585422"]
 			description: [
 				"Reliquary Reincarnations turns rare mob drops into timeless magical utilities and survival relics.",
 				"",

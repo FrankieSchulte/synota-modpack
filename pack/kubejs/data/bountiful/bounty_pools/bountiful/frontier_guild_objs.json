@@ -8,16 +8,16 @@
         "min": 16,
         "max": 48
       },
-      "unitWorth": 35
+      "unitWorth": 4
     },
     "guild_obj_flint": {
       "type": "item",
       "content": "minecraft:flint",
       "amount": {
-        "min": 8,
-        "max": 24
+        "min": 12,
+        "max": 32
       },
-      "unitWorth": 30
+      "unitWorth": 3
     },
     "guild_obj_bones": {
       "type": "item",
@@ -26,7 +26,7 @@
         "min": 12,
         "max": 32
       },
-      "unitWorth": 30
+      "unitWorth": 3
     },
     "guild_obj_vegetable_soup": {
       "type": "item",
@@ -35,7 +35,7 @@
         "min": 2,
         "max": 6
       },
-      "unitWorth": 500
+      "unitWorth": 50
     },
     "guild_obj_chicken_soup": {
       "type": "item",
@@ -44,7 +44,7 @@
         "min": 2,
         "max": 6
       },
-      "unitWorth": 550
+      "unitWorth": 55
     },
     "guild_obj_beef_stew": {
       "type": "item",
@@ -53,7 +53,7 @@
         "min": 2,
         "max": 6
       },
-      "unitWorth": 600
+      "unitWorth": 60
     },
     "guild_obj_source_gem": {
       "type": "item",
@@ -62,7 +62,7 @@
         "min": 4,
         "max": 12
       },
-      "unitWorth": 160
+      "unitWorth": 16
     },
     "guild_obj_arcane_essence": {
       "type": "item",
@@ -71,7 +71,7 @@
         "min": 6,
         "max": 16
       },
-      "unitWorth": 170
+      "unitWorth": 17
     },
     "guild_obj_hunt_zombies": {
       "type": "entity",
@@ -80,7 +80,7 @@
         "min": 6,
         "max": 14
       },
-      "unitWorth": 120
+      "unitWorth": 15
     },
     "guild_obj_hunt_skeletons": {
       "type": "entity",
@@ -89,7 +89,7 @@
         "min": 6,
         "max": 14
       },
-      "unitWorth": 135
+      "unitWorth": 16
     },
     "guild_obj_hunt_creepers": {
       "type": "entity",
@@ -98,25 +98,25 @@
         "min": 4,
         "max": 10
       },
-      "unitWorth": 180
+      "unitWorth": 22
     },
     "guild_obj_fire_brick": {
       "type": "item",
       "content": "productivemetalworks:fire_brick",
       "amount": {
-        "min": 8,
-        "max": 24
+        "min": 12,
+        "max": 32
       },
-      "unitWorth": 160
+      "unitWorth": 10
     },
     "guild_obj_bronze": {
       "type": "item",
       "content": "mekanism:ingot_bronze",
       "amount": {
-        "min": 4,
-        "max": 12
+        "min": 8,
+        "max": 24
       },
-      "unitWorth": 650
+      "unitWorth": 16
     },
     "guild_obj_spinel": {
       "type": "item",
@@ -125,7 +125,7 @@
         "min": 4,
         "max": 12
       },
-      "unitWorth": 650
+      "unitWorth": 65
     },
     "guild_obj_bort": {
       "type": "item",
@@ -134,7 +134,7 @@
         "min": 4,
         "max": 10
       },
-      "unitWorth": 800
+      "unitWorth": 80
     },
     "guild_obj_anthralite": {
       "type": "item",
@@ -143,7 +143,7 @@
         "min": 4,
         "max": 12
       },
-      "unitWorth": 650
+      "unitWorth": 65
     },
     "guild_obj_garnet": {
       "type": "item",
@@ -152,7 +152,7 @@
         "min": 2,
         "max": 6
       },
-      "unitWorth": 1300
+      "unitWorth": 130
     },
     "guild_obj_zombie_heart": {
       "type": "item",
@@ -161,25 +161,25 @@
         "min": 6,
         "max": 16
       },
-      "unitWorth": 240
+      "unitWorth": 24
     },
     "guild_obj_brewin_mead": {
       "type": "item",
       "content": "brewinandchewin:mead",
       "amount": {
-        "min": 2,
-        "max": 6
+        "min": 3,
+        "max": 8
       },
-      "unitWorth": 950
+      "unitWorth": 95
     },
     "guild_obj_brewin_flaxen_cheese": {
       "type": "item",
       "content": "brewinandchewin:flaxen_cheese_wheel",
       "amount": {
         "min": 2,
-        "max": 4
+        "max": 6
       },
-      "unitWorth": 1300
+      "unitWorth": 95
     }
   }
 }

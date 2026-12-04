@@ -52,6 +52,7 @@
 			subtitle: "Craft Template Boards and modular tool Blueprints"
 			x: 2.2d
 			y: -3.0d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "silentgear:pickaxe_blueprint" }
 			dependencies: ["73B304EF31724121"]
@@ -103,6 +104,7 @@
 			subtitle: "Mine Iron and Tin, and fire refractory Fire Bricks"
 			x: 4.4d
 			y: -3.0d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "productivemetalworks:fire_brick" }
 			dependencies: ["3A94D1E62C70B5F8"]
@@ -155,6 +157,7 @@
 			subtitle: "Prepare molds and casting hardware for molten metals"
 			x: 6.6d
 			y: -3.0d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "productivemetalworks:casting_table" }
 			dependencies: ["25144C231AD9F128"]
@@ -209,6 +212,7 @@
 			subtitle: "Build a multi-block Foundry for ore doubling and alloying"
 			x: 8.8d
 			y: -3.0d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "productivemetalworks:black_foundry_controller" }
 			dependencies: ["2001E38B9C16C7B0"]
@@ -264,6 +268,7 @@
 			subtitle: "Alloy Bronze, refine Silver and Lead, and brew Tier 1 Goo"
 			x: 11.0d
 			y: -3.0d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "mekanism:ingot_bronze" }
 			dependencies: ["5B29E6A41D73C8F0"]
@@ -321,6 +326,7 @@
 			subtitle: "Craft the Foundry Seal to unlock Tech I mastery"
 			x: 13.2d
 			y: -3.0d
+			optional: true
 			shape: "diamond"
 			size: 1.25d
 			icon: { id: "synota:tech_proof_t1" }
@@ -376,6 +382,7 @@
 			subtitle: "Craft your first modular spell book and Scribe's Table"
 			x: 2.2d
 			y: 3.0d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "ars_nouveau:novice_spell_book" }
 			dependencies: ["73B304EF31724121"]
@@ -418,6 +425,7 @@
 			subtitle: "Crystallize Source Gems for Ars crafting"
 			x: 4.4d
 			y: 3.0d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "ars_nouveau:imbuement_chamber" }
 			dependencies: ["6876057AAC91AB85"]
@@ -463,6 +471,7 @@
 			subtitle: "Generate Source and build the Enchanting Apparatus"
 			x: 6.6d
 			y: 3.0d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "ars_nouveau:enchanting_apparatus" }
 			dependencies: ["309647E2BC01732E"]
@@ -512,6 +521,7 @@
 			subtitle: "Craft spell scrolls and inscribe them into a Spell Book"
 			x: 8.8d
 			y: 3.0d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "irons_spellbooks:scroll_forge" }
 			dependencies: ["2D57A8C19F40E3B6"]
@@ -562,6 +572,7 @@
 			subtitle: "Upgrade scroll tiers and brew higher inks"
 			x: 11.0d
 			y: 3.0d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "irons_spellbooks:iron_spell_book" }
 			dependencies: ["6808BC23843F0E70"]
@@ -611,6 +622,7 @@
 			subtitle: "Imbue the Arcane Seal to unlock Magic I mastery"
 			x: 13.2d
 			y: 3.0d
+			optional: true
 			shape: "diamond"
 			size: 1.25d
 			icon: { id: "synota:magic_proof_t1" }
@@ -898,12 +910,6 @@
 			]
 			rewards: [
 				{
-					id: "236DBD516BC8B188"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 3
-				}
-				{
 					id: "31571E2572BD7D99"
 					type: "xp"
 					xp: 50
@@ -935,12 +941,6 @@
 				}
 			]
 			rewards: [
-				{
-					id: "309060BFB7C403F8"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 2
-				}
 				{
 					id: "5515DDE9BFD7DC69"
 					type: "xp"
@@ -1177,12 +1177,6 @@
 			]
 			rewards: [
 				{
-					id: "4EF80692D87888E4"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 5
-				}
-				{
 					id: "2B2A8CACB9255C11"
 					type: "xp"
 					xp: 75
@@ -1241,7 +1235,7 @@
 			shape: "rsquare"
 			optional: true
 			icon: { id: "functionalstorage:oak_1" }
-			dependencies: ["25144C231AD9F128"]
+			dependencies: ["78709627C35A7044"]
 			description: [
 				"Keep bulk ores, crops, and cobble tidy while securing your homestead perimeter against night raids.",
 				"",
@@ -1290,7 +1284,7 @@
 			shape: "rsquare"
 			optional: true
 			icon: { id: "irons_jewelry:jewelcrafting_station" }
-			dependencies: ["6876057AAC91AB85"]
+			dependencies: ["6808BC23843F0E70"]
 			description: [
 				"Iron's Gems 'n Jewelry lets you forge custom Curios rings and necklaces whose bonuses depend on the metals and gems you socket.",
 				"",
@@ -1372,8 +1366,8 @@
 			id: "17F443437000ADBE"
 			title: "Homestead Craft: Tavern Kegs \\& Troughs"
 			subtitle: "Optional: Brewin' and Chewin' fermentation and Animal Feeding Troughs"
-			x: 13.2d
-			y: 5.0d
+			x: 0.0d
+			y: 2.2d
 			shape: "rsquare"
 			optional: true
 			icon: { id: "brewinandchewin:keg" }

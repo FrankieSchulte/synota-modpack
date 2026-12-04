@@ -1,0 +1,13 @@
+{
+  "replace": true,
+  "values": [
+    "minecraft:raw_copper",
+    "minecraft:raw_iron",
+    "minecraft:raw_gold",
+    "minecraft:prismarine_shard",
+    "minecraft:prismarine_crystals",
+    "minecraft:nautilus_shell",
+    "minecraft:lapis_lazuli",
+    "minecraft:amethyst_shard"
+  ]
+}

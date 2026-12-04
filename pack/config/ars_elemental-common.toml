@@ -74,7 +74,7 @@
 	#Set to false to disable the lightning crashing often on flashing archwood biome(s).
 	always_thunder = true
 	#If enabled, homing will be able to target mobs only if they're glowing
-	homing_nerf = false
+	homing_nerf = true
 	#Define the refresh rate of the Squirrel Ritual buff, in ticks.
 	#Range: > 1
 	squirrelRefreshRate = 600

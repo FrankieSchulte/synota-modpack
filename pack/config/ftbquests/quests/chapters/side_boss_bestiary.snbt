@@ -14,6 +14,7 @@
 			subtitle: "Mowzie's Mobs · Underground Wrought Chamber"
 			x: 0.0d
 			y: 0.0d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "mowziesmobs:wrought_helmet" }
 			description: [
@@ -33,12 +34,6 @@
 			]
 			rewards: [
 				{
-					id: "5BE75DC022FD2B21"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 10
-				}
-				{
 					id: "5727C6F1F9FF7AEA"
 					type: "xp"
 					xp: 100
@@ -51,6 +46,7 @@
 			subtitle: "Mowzie's Mobs · Savanna Sunbird Grove"
 			x: 2.4d
 			y: 0.0d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "minecraft:sunflower" }
 			description: [
@@ -70,12 +66,6 @@
 			]
 			rewards: [
 				{
-					id: "359881AE844ACB3F"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 10
-				}
-				{
 					id: "3DC7298F486FA83A"
 					type: "xp"
 					xp: 100
@@ -88,6 +78,7 @@
 			subtitle: "Mowzie's Mobs · Snowy Peaks \\& Frozen Biomes"
 			x: 4.8d
 			y: 0.0d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "minecraft:blue_ice" }
 			description: [
@@ -107,12 +98,6 @@
 			]
 			rewards: [
 				{
-					id: "1A465A0DFB5838EE"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 10
-				}
-				{
 					id: "4EEA7BDC02821484"
 					type: "xp"
 					xp: 100
@@ -125,6 +110,7 @@
 			subtitle: "Bosses of Mass Destruction · Deep Cavern Arena"
 			x: 7.2d
 			y: 0.0d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "bosses_of_mass_destruction:void_lily" }
 			description: [
@@ -144,12 +130,6 @@
 			]
 			rewards: [
 				{
-					id: "381A5662DB42C248"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 12
-				}
-				{
 					id: "2CCF7151A0AF889B"
 					type: "xp"
 					xp: 120
@@ -162,6 +142,7 @@
 			subtitle: "Mowzie's Mobs · Mountain Monastery"
 			x: 9.6d
 			y: 0.0d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "mowziesmobs:sculptor_staff" }
 			description: [
@@ -181,12 +162,6 @@
 			]
 			rewards: [
 				{
-					id: "3C97B1D48E25F6A3"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 12
-				}
-				{
 					id: "2F61A8E35C40D9B7"
 					type: "xp"
 					xp: 120
@@ -199,6 +174,7 @@
 			subtitle: "Bosses of Mass Destruction · Cold-Biome Lich Tower"
 			x: 0.0d
 			y: 2.2d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "bosses_of_mass_destruction:soul_star" }
 			description: [
@@ -218,12 +194,6 @@
 			]
 			rewards: [
 				{
-					id: "0B0F0E202ECED9BD"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 30
-				}
-				{
 					id: "09759BCCFDE88C5D"
 					type: "xp"
 					xp: 180
@@ -236,6 +206,7 @@
 			subtitle: "The Aether · Bronze Dungeon"
 			x: 2.4d
 			y: 2.2d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "aether:bronze_dungeon_key" }
 			description: [
@@ -255,12 +226,6 @@
 			]
 			rewards: [
 				{
-					id: "2A83A8946AFFFC16"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 30
-				}
-				{
 					id: "7ABF4366E2A7980D"
 					type: "xp"
 					xp: 180
@@ -273,6 +238,7 @@
 			subtitle: "The Aether · Silver Dungeon Temple"
 			x: 4.8d
 			y: 2.2d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "aether:silver_dungeon_key" }
 			description: [
@@ -292,12 +258,6 @@
 			]
 			rewards: [
 				{
-					id: "21EE4EECACADF4D0"
-					type: "item"
-					item: "lightmanscurrency:coin_iron"
-					count: 35
-				}
-				{
 					id: "3DACDA47EDE67F6E"
 					type: "xp"
 					xp: 200
@@ -310,6 +270,7 @@
 			subtitle: "The Aether · Gold Dungeon"
 			x: 7.2d
 			y: 2.2d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "synota:sun_spirit_trophy" }
 			description: [
@@ -329,11 +290,6 @@
 			]
 			rewards: [
 				{
-					id: "319AEAE7DFFCED21"
-					type: "item"
-					item: "lightmanscurrency:coin_gold"
-				}
-				{
 					id: "7B56345E02CE8BFC"
 					type: "xp"
 					xp: 220
@@ -346,6 +302,7 @@
 			subtitle: "Deep Aether Brass Dungeon \\& Born in Chaos"
 			x: 9.6d
 			y: 2.2d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "deep_aether:storm_sword" }
 			description: [
@@ -373,12 +330,6 @@
 			]
 			rewards: [
 				{
-					id: "5A81F4C36E29B7D0"
-					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 2
-				}
-				{
 					id: "0E53B7D92C16A4F8"
 					type: "xp"
 					xp: 220
@@ -391,6 +342,7 @@
 			subtitle: "Cataclysm · Soul Blacksmith (Eye of Monstrous)"
 			x: 0.0d
 			y: 4.4d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "cataclysm:monstrous_eye" }
 			description: [
@@ -410,12 +362,6 @@
 			]
 			rewards: [
 				{
-					id: "424CB8ECA2642D72"
-					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 3
-				}
-				{
 					id: "0CF644D3B8B88235"
 					type: "xp"
 					xp: 260
@@ -428,6 +374,7 @@
 			subtitle: "Cataclysm · Burning Arena (Eye of Flame + Burning Ashes)"
 			x: 2.4d
 			y: 4.4d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "cataclysm:flame_eye" }
 			description: [
@@ -447,12 +394,6 @@
 			]
 			rewards: [
 				{
-					id: "55C769DC41E967CE"
-					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 3
-				}
-				{
 					id: "2B378A4BE21940DC"
 					type: "xp"
 					xp: 260
@@ -465,6 +406,7 @@
 			subtitle: "Bosses of Mass Destruction · Nether Arena"
 			x: 4.8d
 			y: 4.4d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "minecraft:magma_cream" }
 			description: [
@@ -484,12 +426,6 @@
 			]
 			rewards: [
 				{
-					id: "2E8BB5B292BC946D"
-					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 2
-				}
-				{
 					id: "77B9C4C6ED0819B8"
 					type: "xp"
 					xp: 240
@@ -502,6 +438,7 @@
 			subtitle: "Iron's Spells 'n Spellbooks · Catacombs \\& Ancient Citadel"
 			x: 7.2d
 			y: 4.4d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "irons_spellbooks:blood_staff" }
 			description: [
@@ -529,12 +466,6 @@
 			]
 			rewards: [
 				{
-					id: "4B73E2A95D18C6F0"
-					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 5
-				}
-				{
 					id: "7C29F6B14A85E3D2"
 					type: "xp"
 					xp: 280
@@ -547,6 +478,7 @@
 			subtitle: "Eternal Starlight · Golem Forge \\& Cursed Garden"
 			x: 9.6d
 			y: 4.4d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "eternal_starlight:golem_steel_greatsword" }
 			description: [
@@ -574,12 +506,6 @@
 			]
 			rewards: [
 				{
-					id: "6E35B8C29D47A1F3"
-					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 5
-				}
-				{
 					id: "3A82D6F14C79B5E0"
 					type: "xp"
 					xp: 280
@@ -592,6 +518,7 @@
 			subtitle: "BoMD End Monolith \\& Bosses' Rise Underworld Arena"
 			x: 0.0d
 			y: 6.6d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "block_factorys_bosses:knight_sword" }
 			description: [
@@ -619,12 +546,6 @@
 			]
 			rewards: [
 				{
-					id: "14665C0F53D6DDDC"
-					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 10
-				}
-				{
 					id: "1D361CCA84E6E775"
 					type: "xp"
 					xp: 380
@@ -637,6 +558,7 @@
 			subtitle: "Cataclysm · Ruined Citadel \\& Ancient Factory"
 			x: 2.4d
 			y: 6.6d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "cataclysm:void_eye" }
 			description: [
@@ -664,12 +586,6 @@
 			]
 			rewards: [
 				{
-					id: "7F0C29A5935043D4"
-					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 10
-				}
-				{
 					id: "5D2B2B15F1717A9A"
 					type: "xp"
 					xp: 420
@@ -682,6 +598,7 @@
 			subtitle: "Cataclysm · Sunken City \\& Cursed Pyramid"
 			x: 4.8d
 			y: 6.6d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "cataclysm:abyss_eye" }
 			description: [
@@ -709,12 +626,6 @@
 			]
 			rewards: [
 				{
-					id: "18716E675D593D0E"
-					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 10
-				}
-				{
 					id: "61C393260EE5ABF3"
 					type: "xp"
 					xp: 420
@@ -727,6 +638,7 @@
 			subtitle: "Cataclysm · Frosted Prison \\& Ocean Acropolis"
 			x: 7.2d
 			y: 6.6d
+			optional: true
 			shape: "rsquare"
 			icon: { id: "cataclysm:storm_eye" }
 			description: [
@@ -754,15 +666,189 @@
 			]
 			rewards: [
 				{
-					id: "6140E6420C4CE711"
-					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 12
-				}
-				{
 					id: "423D31F9DEF12DEC"
 					type: "xp"
 					xp: 450
+				}
+			]
+		}
+		{
+			id: "10781703BDBAC31E"
+			title: "Tier 2: Skor, The Yeti"
+			subtitle: "Bosses' Rise · Snowy Peaks \\& Frozen Arenas"
+			x: 12.0d
+			y: 2.2d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "block_factorys_bosses:ice_gauntlet" }
+			description: [
+				"Towering frost titan found in snowy mountain arenas. Dodge its ice-boulder throws and punish after ground slams."
+			]
+			tasks: [
+				{
+					id: "1B80188BB0933BD7"
+					type: "kill"
+					entity: "block_factorys_bosses:yeti"
+					value: 1L
+					title: "Defeat Skor, The Yeti"
+					icon: { id: "block_factorys_bosses:ice_gauntlet" }
+				}
+			]
+			rewards: [
+				{
+					id: "39B5EDF59A1A4A5B"
+					type: "xp"
+					xp: 180
+				}
+			]
+		}
+		{
+			id: "3114B4095EBA5DEE"
+			title: "Tier 2: Sirok, The Sandworm"
+			subtitle: "Bosses' Rise · Desert Dunes"
+			x: 14.4d
+			y: 2.2d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "block_factorys_bosses:sandworm_gauntlet" }
+			description: [
+				"Burrowing desert colossus ambushing explorers from beneath the sands. Keep moving and strike when it surfaces."
+			]
+			tasks: [
+				{
+					id: "74EF8A5BED5FA42A"
+					type: "kill"
+					entity: "block_factorys_bosses:sandworm"
+					value: 1L
+					title: "Defeat Sirok, The Sandworm"
+					icon: { id: "block_factorys_bosses:sandworm_gauntlet" }
+				}
+			]
+			rewards: [
+				{
+					id: "0E0410F80E3B16D4"
+					type: "xp"
+					xp: 180
+				}
+			]
+		}
+		{
+			id: "0772CC4790B09DF7"
+			title: "Tier 3: Nerakyss, The Kraken"
+			subtitle: "Bosses' Rise · Deep Tectonic Oceans"
+			x: 12.0d
+			y: 4.4d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "block_factorys_bosses:kraken_trident" }
+			description: [
+				"Deep-ocean terror summoned in oceanic shrines. Bring Depth Strider, Water Breathing, and burst its tentacles before punishing the head."
+			]
+			tasks: [
+				{
+					id: "59751DD32EE026AB"
+					type: "kill"
+					entity: "block_factorys_bosses:kraken"
+					value: 1L
+					title: "Defeat Nerakyss, The Kraken"
+					icon: { id: "block_factorys_bosses:kraken_trident" }
+				}
+			]
+			rewards: [
+				{
+					id: "11F28F624709EBC9"
+					type: "xp"
+					xp: 280
+				}
+			]
+		}
+		{
+			id: "703DCD2FE41B78F9"
+			title: "Tier 3: Ashlord, The Infernal Dragon"
+			subtitle: "Bosses' Rise · Dragon Tower"
+			x: 14.4d
+			y: 4.4d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "block_factorys_bosses:dragon_shank" }
+			description: [
+				"Blazing drake perched atop volcanic towers. Fire Resistance and ranged/aerial counters are critical during swoops."
+			]
+			tasks: [
+				{
+					id: "787FC56F5863E8FA"
+					type: "kill"
+					entity: "block_factorys_bosses:infernal_dragon"
+					value: 1L
+					title: "Defeat Ashlord, The Infernal Dragon"
+					icon: { id: "block_factorys_bosses:dragon_shank" }
+				}
+			]
+			rewards: [
+				{
+					id: "00A704C877176660"
+					type: "xp"
+					xp: 300
+				}
+			]
+		}
+		{
+			id: "62A461604099B914"
+			title: "Tier 3: The Gatekeeper"
+			subtitle: "Eternal Starlight · Starlight Ruins"
+			x: 16.8d
+			y: 4.4d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "eternal_starlight:shattered_sword" }
+			description: [
+				"Duelist sentinel guarding the secrets of Eternal Starlight. Respect its swift sword combos and parry/dodge windows."
+			]
+			tasks: [
+				{
+					id: "683D4A7BCD2E9F4E"
+					type: "kill"
+					entity: "eternal_starlight:the_gatekeeper"
+					value: 1L
+					title: "Defeat The Gatekeeper"
+					icon: { id: "eternal_starlight:shattered_sword" }
+				}
+			]
+			rewards: [
+				{
+					id: "694E7FC44621832A"
+					type: "xp"
+					xp: 260
+				}
+			]
+		}
+		{
+			id: "469ABAB1F5EB3878"
+			title: "Tier 3: Permafrost"
+			subtitle: "Eternal Starlight · Crystallized Tundra"
+			x: 19.2d
+			y: 4.4d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "eternal_starlight:glacite_scythe" }
+			description: [
+				"Ancient crystalline frost sovereign of the Eternal Starlight tundra. Break spacing carefully during sweeping ice barrages."
+			]
+			tasks: [
+				{
+					id: "1DC6F9DDCB2E1A0D"
+					type: "kill"
+					entity: "eternal_starlight:permafrost"
+					value: 1L
+					title: "Defeat Permafrost"
+					icon: { id: "eternal_starlight:glacite_scythe" }
+				}
+			]
+			rewards: [
+				{
+					id: "5AD15E8E4D34B2E8"
+					type: "xp"
+					xp: 280
 				}
 			]
 		}

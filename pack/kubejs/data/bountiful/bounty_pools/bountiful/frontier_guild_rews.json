@@ -1,15 +1,25 @@
 {
   "replace": true,
   "content": {
+    "guild_rew_copper_pouch": {
+      "type": "item",
+      "content": "lightmanscurrency:coin_copper",
+      "amount": {
+        "min": 30,
+        "max": 80
+      },
+      "unitWorth": 1,
+      "weightMult": 1.3
+    },
     "guild_rew_silver_coins": {
       "type": "item",
       "content": "lightmanscurrency:coin_iron",
       "amount": {
-        "min": 2,
-        "max": 8
+        "min": 1,
+        "max": 6
       },
-      "unitWorth": 1000,
-      "weightMult": 2.0
+      "unitWorth": 100,
+      "weightMult": 2.2
     },
     "guild_rew_roast_chicken": {
       "type": "item",
@@ -19,19 +29,19 @@
         "min": 2,
         "max": 4
       },
-      "unitWorth": 850,
+      "unitWorth": 85,
       "weightMult": 0.55
     },
-    "guild_rew_skill_tome": {
+    "guild_rew_golden_apple": {
       "type": "item",
-      "rarity": "EPIC",
-      "content": "synota:skill_tome_minor",
+      "rarity": "RARE",
+      "content": "minecraft:golden_apple",
       "amount": {
         "min": 1,
-        "max": 1
+        "max": 2
       },
-      "unitWorth": 5500,
-      "weightMult": 0.12
+      "unitWorth": 180,
+      "weightMult": 0.35
     }
   }
 }

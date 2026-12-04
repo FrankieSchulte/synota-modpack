@@ -134,6 +134,7 @@
 			subtitle: "4 Silver · Dodge Skill"
 			x: 0.0d
 			y: 0.0d
+			optional: true
 			shape: "circle"
 			icon: { id: "epicfight:skillbook" }
 			can_repeat: true
@@ -174,6 +175,7 @@
 			subtitle: "8 Silver · Quick Sidestep"
 			x: 1.6d
 			y: 0.0d
+			optional: true
 			shape: "circle"
 			icon: { id: "epicfight:skillbook" }
 			can_repeat: true
@@ -214,6 +216,7 @@
 			subtitle: "5 Silver · Active Blocking"
 			x: 3.2d
 			y: 0.0d
+			optional: true
 			shape: "circle"
 			icon: { id: "epicfight:skillbook" }
 			can_repeat: true
@@ -254,6 +257,7 @@
 			subtitle: "15 Silver · Timed Deflection"
 			x: 4.8d
 			y: 0.0d
+			optional: true
 			shape: "circle"
 			icon: { id: "epicfight:skillbook" }
 			can_repeat: true
@@ -294,6 +298,7 @@
 			subtitle: "15 Silver · Dodge Stamina Refund"
 			x: 6.4d
 			y: 0.0d
+			optional: true
 			shape: "circle"
 			icon: { id: "epicfight:skillbook" }
 			can_repeat: true
@@ -334,6 +339,7 @@
 			subtitle: "30 Silver · Blade Mastery Passive"
 			x: 8.0d
 			y: 0.0d
+			optional: true
 			shape: "circle"
 			icon: { id: "epicfight:skillbook" }
 			can_repeat: true
@@ -374,6 +380,7 @@
 			subtitle: "45 Silver · Recover Stamina on Kill"
 			x: 0.0d
 			y: 1.8d
+			optional: true
 			shape: "circle"
 			icon: { id: "epicfight:skillbook" }
 			can_repeat: true
@@ -414,6 +421,7 @@
 			subtitle: "50 Silver · Stun-Resist Defense"
 			x: 1.6d
 			y: 1.8d
+			optional: true
 			shape: "circle"
 			icon: { id: "epicfight:skillbook" }
 			can_repeat: true
@@ -454,6 +462,7 @@
 			subtitle: "75 Silver · High-Risk Melee Passive"
 			x: 3.2d
 			y: 1.8d
+			optional: true
 			shape: "circle"
 			icon: { id: "epicfight:skillbook" }
 			can_repeat: true
@@ -494,6 +503,7 @@
 			subtitle: "80 Silver · Heavy Bulwark Blocking"
 			x: 4.8d
 			y: 1.8d
+			optional: true
 			shape: "circle"
 			icon: { id: "epicfight:skillbook" }
 			can_repeat: true
@@ -529,50 +539,12 @@
 			]
 		}
 		{
-			id: "65FE68D35C5FCBD7"
-			title: "Combat Manual: Phantom Ascent"
-			subtitle: "1 Gold · Air Double-Jump"
-			x: 6.4d
-			y: 1.8d
-			shape: "circle"
-			icon: { id: "epicfight:skillbook" }
-			can_repeat: true
-			description: [
-				"Slot: Mover · Tier 2 Epic Fight skill.",
-				"",
-				"Grants extra mid-air jump charges for aerial mobility, gap closing, and dodging ground shockwaves.",
-				"",
-				"Best for: Aether island traversal, airborne boss fights, and Meteor Slam setups."
-			]
-			tasks: [
-				{
-					id: "2A15A05186D85A07"
-					type: "gamestage"
-					stage: "tier_2_sky_and_steel"
-					title: "Requires Tier 2: Sky \\& Steel"
-					icon: { id: "synota:frontier_boss_trophy" }
-				}
-				{
-					id: "7E0737582AFFB430"
-					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "49E6786757AAF281"
-					type: "item"
-					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "epicfight:phantom_ascent" } }
-				}
-			]
-		}
-		{
 			id: "049A0677848D5D56"
 			title: "Combat Manual: Hypervitality"
 			subtitle: "1 Gold · Stamina-to-Weapon Art Bridge"
-			x: 8.0d
+			x: 6.4d
 			y: 1.8d
+			optional: true
 			shape: "circle"
 			icon: { id: "epicfight:skillbook" }
 			can_repeat: true
@@ -607,11 +579,53 @@
 			]
 		}
 		{
+			id: "65FE68D35C5FCBD7"
+			title: "Combat Manual: Phantom Ascent"
+			subtitle: "5 Gold · Air Double-Jump"
+			x: 0.0d
+			y: 3.6d
+			optional: true
+			shape: "circle"
+			icon: { id: "epicfight:skillbook" }
+			can_repeat: true
+			description: [
+				"Slot: Mover · Tier 2 Epic Fight skill.",
+				"",
+				"Grants extra mid-air jump charges for aerial mobility, gap closing, and dodging ground shockwaves.",
+				"",
+				"Best for: Aether island traversal, airborne boss fights, and Meteor Slam setups."
+			]
+			tasks: [
+				{
+					id: "2A15A05186D85A07"
+					type: "gamestage"
+					stage: "tier_3_scorched_depths"
+					title: "Requires Tier 3: Scorched Depths"
+					icon: { id: "synota:sun_spirit_trophy" }
+				}
+				{
+					id: "7E0737582AFFB430"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 5L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "49E6786757AAF281"
+					type: "item"
+					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "epicfight:phantom_ascent" } }
+				}
+			]
+		}
+		{
 			id: "3D8703A0FC60927C"
 			title: "Combat Manual: Forbidden Strength"
 			subtitle: "3 Gold · HP-for-Stamina Passive"
-			x: 0.0d
+			x: 1.6d
 			y: 3.6d
+			optional: true
 			shape: "circle"
 			icon: { id: "epicfight:skillbook" }
 			can_repeat: true
@@ -650,8 +664,9 @@
 			id: "3E4A0D2EF2E2CC14"
 			title: "Combat Manual: Emergency Escape"
 			subtitle: "3 Gold · Recovery Dodge Passive"
-			x: 1.6d
+			x: 3.2d
 			y: 3.6d
+			optional: true
 			shape: "circle"
 			icon: { id: "epicfight:skillbook" }
 			can_repeat: true
@@ -690,8 +705,9 @@
 			id: "12A7FDF68F867407"
 			title: "Combat Manual: Demolition Leap"
 			subtitle: "4 Gold · Mobility Slam Mover"
-			x: 3.2d
+			x: 4.8d
 			y: 3.6d
+			optional: true
 			shape: "circle"
 			icon: { id: "epicfight:skillbook" }
 			can_repeat: true
@@ -730,8 +746,9 @@
 			id: "48FFE6EA23E4C34D"
 			title: "Combat Manual: Death Harvest"
 			subtitle: "5 Gold · On-Kill Weapon Charge"
-			x: 4.8d
+			x: 6.4d
 			y: 3.6d
+			optional: true
 			shape: "circle"
 			icon: { id: "epicfight:skillbook" }
 			can_repeat: true
@@ -770,8 +787,9 @@
 			id: "79FCF05CEB828AFB"
 			title: "WoM Manual: Counter Attack"
 			subtitle: "5 Gold · Guard Counter Skill"
-			x: 6.4d
+			x: 8.0d
 			y: 3.6d
+			optional: true
 			shape: "circle"
 			icon: { id: "epicfight:skillbook" }
 			can_repeat: true
@@ -807,51 +825,12 @@
 			]
 		}
 		{
-			id: "3890E06439C67FF1"
-			title: "WoM Manual: Vengeful Parry"
-			subtitle: "6 Gold · Advanced Riposte Parry"
-			x: 8.0d
-			y: 3.6d
-			shape: "circle"
-			icon: { id: "epicfight:skillbook" }
-			can_repeat: true
-			description: [
-				"Slot: Guard · Tier 3 Weapons of Miracles skill.",
-				"",
-				"Enter a 2-second zero-stamina fortress stance that absorbs incoming hits, then retaliate with stored vengeance.",
-				"",
-				"Best for: Heavy duelists trading blows with multi-hit Cataclysm bosses like Ignis or Maledictus."
-			]
-			tasks: [
-				{
-					id: "78CE915BABFAC00E"
-					type: "gamestage"
-					stage: "tier_3_scorched_depths"
-					title: "Requires Tier 3: Scorched Depths"
-					icon: { id: "synota:sun_spirit_trophy" }
-				}
-				{
-					id: "3DDD3E5DD0A0F2E1"
-					type: "item"
-					item: "lightmanscurrency:coin_gold"
-					count: 6L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "2B6FFDA656DBF4E6"
-					type: "item"
-					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "wom:vengeful_parry" } }
-				}
-			]
-		}
-		{
 			id: "1081DDA2762D9338"
 			title: "WoM Manual: Shadow Step"
 			subtitle: "6 Gold · Advanced Phase Dodge"
 			x: 9.6d
 			y: 3.6d
+			optional: true
 			shape: "circle"
 			icon: { id: "epicfight:skillbook" }
 			can_repeat: true
@@ -892,6 +871,7 @@
 			subtitle: "8 Gold · Master Combat Passive"
 			x: 11.2d
 			y: 3.6d
+			optional: true
 			shape: "circle"
 			icon: { id: "epicfight:skillbook" }
 			can_repeat: true
@@ -927,11 +907,94 @@
 			]
 		}
 		{
+			id: "279CFA647E0A7C84"
+			title: "Apex WoM Art: Solar Arcano"
+			subtitle: "10 Gold · Solar Combat Art"
+			x: 12.8d
+			y: 3.6d
+			optional: true
+			shape: "circle"
+			icon: { id: "epicfight:skillbook" }
+			can_repeat: true
+			description: [
+				"Slot: Identity · Tier 5 Weapons of Miracles skill.",
+				"",
+				"Basic attacks open timed combo prompts; triggering your skill on cue unleashes explosive solar burst finishers.",
+				"",
+				"Best for: Rhythm-focused melee fighters who enjoy timed combo chains and burst damage."
+			]
+			tasks: [
+				{
+					id: "580A29F7775A9AF7"
+					type: "gamestage"
+					stage: "tier_3_scorched_depths"
+					title: "Requires Tier 3: Scorched Depths"
+					icon: { id: "synota:sun_spirit_trophy" }
+				}
+				{
+					id: "0E891CB523899D43"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 10L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "375E19ED013EA73A"
+					type: "item"
+					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "wom:solar_arcano" } }
+				}
+			]
+		}
+		{
+			id: "3890E06439C67FF1"
+			title: "WoM Manual: Vengeful Parry"
+			subtitle: "25 Gold · Advanced Riposte Parry"
+			x: 0.0d
+			y: 5.4d
+			optional: true
+			shape: "circle"
+			icon: { id: "epicfight:skillbook" }
+			can_repeat: true
+			description: [
+				"Slot: Guard · Tier 3 Weapons of Miracles skill.",
+				"",
+				"Enter a 2-second zero-stamina fortress stance that absorbs incoming hits, then retaliate with stored vengeance.",
+				"",
+				"Best for: Heavy duelists trading blows with multi-hit Cataclysm bosses like Ignis or Maledictus."
+			]
+			tasks: [
+				{
+					id: "78CE915BABFAC00E"
+					type: "gamestage"
+					stage: "tier_4_void_mastery"
+					title: "Requires Tier 4: Void \\& Mastery"
+					icon: { id: "synota:nether_lord_trophy" }
+				}
+				{
+					id: "3DDD3E5DD0A0F2E1"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 25L
+					consume_items: true
+				}
+			]
+			rewards: [
+				{
+					id: "2B6FFDA656DBF4E6"
+					type: "item"
+					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "wom:vengeful_parry" } }
+				}
+			]
+		}
+		{
 			id: "3B5116A87E842069"
 			title: "Combat Manual: Revelation"
 			subtitle: "20 Gold · Counter-Window Mastery"
-			x: 0.0d
+			x: 1.6d
 			y: 5.4d
+			optional: true
 			shape: "circle"
 			icon: { id: "epicfight:skillbook" }
 			can_repeat: true
@@ -970,8 +1033,9 @@
 			id: "223AA1717620855C"
 			title: "Combat Manual: Meteor Slam"
 			subtitle: "20 Gold · Aerial Smash Art"
-			x: 1.6d
+			x: 3.2d
 			y: 5.4d
+			optional: true
 			shape: "circle"
 			icon: { id: "epicfight:skillbook" }
 			can_repeat: true
@@ -1010,8 +1074,9 @@
 			id: "74D0A2AE79C6B0C2"
 			title: "WoM Manual: Perfect Bulwark"
 			subtitle: "25 Gold · Endgame Guard Art"
-			x: 3.2d
+			x: 4.8d
 			y: 5.4d
+			optional: true
 			shape: "circle"
 			icon: { id: "epicfight:skillbook" }
 			can_repeat: true
@@ -1050,8 +1115,9 @@
 			id: "01B9662F53772794"
 			title: "WoM Manual: Dodge Master"
 			subtitle: "25 Gold · Endgame Evasion Passive"
-			x: 4.8d
+			x: 6.4d
 			y: 5.4d
+			optional: true
 			shape: "circle"
 			icon: { id: "epicfight:skillbook" }
 			can_repeat: true
@@ -1090,8 +1156,9 @@
 			id: "7F1352AD34940D38"
 			title: "WoM Manual: Ender Step"
 			subtitle: "25 Gold · Void-Blink Dodge"
-			x: 6.4d
+			x: 8.0d
 			y: 5.4d
+			optional: true
 			shape: "circle"
 			icon: { id: "epicfight:skillbook" }
 			can_repeat: true
@@ -1130,8 +1197,9 @@
 			id: "6DC692E6543B5E64"
 			title: "WoM Manual: True Berserk"
 			subtitle: "30 Gold · High-Stakes Melee Art"
-			x: 8.0d
+			x: 9.6d
 			y: 5.4d
+			optional: true
 			shape: "circle"
 			icon: { id: "epicfight:skillbook" }
 			can_repeat: true
@@ -1170,8 +1238,9 @@
 			id: "526A29EF27BB16F9"
 			title: "WoM Manual: Vampirize"
 			subtitle: "30 Gold · Endgame Sustain Passive"
-			x: 9.6d
+			x: 11.2d
 			y: 5.4d
+			optional: true
 			shape: "circle"
 			icon: { id: "epicfight:skillbook" }
 			can_repeat: true
@@ -1210,8 +1279,9 @@
 			id: "0CCC1004F3F3D3E9"
 			title: "WoM Manual: Soul Protection"
 			subtitle: "30 Gold · Death-Ward Defensive Art"
-			x: 11.2d
+			x: 12.8d
 			y: 5.4d
+			optional: true
 			shape: "circle"
 			icon: { id: "epicfight:skillbook" }
 			can_repeat: true
@@ -1249,9 +1319,10 @@
 		{
 			id: "457A5CFBD69C8774"
 			title: "Apex WoM Art: Lunar Eclipse"
-			subtitle: "1 Platinum · Archmage Combat Art"
-			x: 0.0d
-			y: 7.2d
+			subtitle: "30 Gold · Archmage Combat Art"
+			x: 14.4d
+			y: 5.4d
+			optional: true
 			shape: "circle"
 			icon: { id: "epicfight:skillbook" }
 			can_repeat: true
@@ -1266,14 +1337,15 @@
 				{
 					id: "2F2E946381382757"
 					type: "gamestage"
-					stage: "tier_5_convergence"
-					title: "Requires Tier 5: Magitech Convergence"
-					icon: { id: "synota:convergence_catalyst" }
+					stage: "tier_4_void_mastery"
+					title: "Requires Tier 4: Void \\& Mastery"
+					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
 					id: "3DC879EE2B619821"
 					type: "item"
-					item: "lightmanscurrency:coin_emerald"
+					item: "lightmanscurrency:coin_gold"
+					count: 30L
 					consume_items: true
 				}
 			]
@@ -1286,50 +1358,53 @@
 			]
 		}
 		{
-			id: "279CFA647E0A7C84"
-			title: "Apex WoM Art: Solar Arcano"
-			subtitle: "1 Platinum · Solar Combat Art"
-			x: 1.6d
-			y: 7.2d
+			id: "48C8B640C1C9A751"
+			title: "Apex WoM Art: Time Travel"
+			subtitle: "40 Gold · Endgame Temporal Art"
+			x: 16.0d
+			y: 5.4d
+			optional: true
 			shape: "circle"
 			icon: { id: "epicfight:skillbook" }
 			can_repeat: true
 			description: [
-				"Slot: Identity · Tier 5 Weapons of Miracles skill.",
+				"Slot: Identity / Dodge · Tier 5 Weapons of Miracles skill.",
 				"",
-				"Basic attacks open timed combo prompts; triggering your skill on cue unleashes explosive solar burst finishers.",
+				"Anchor your current position and health; 5 seconds later, rewind back to that spot and recover half of all damage taken during the window.",
 				"",
-				"Best for: Rhythm-focused melee fighters who enjoy timed combo chains and burst damage."
+				"Best for: High-stakes Tier 5 boss phases, letting you commit aggressively and safely reset."
 			]
 			tasks: [
 				{
-					id: "580A29F7775A9AF7"
+					id: "6529D005AF59CB16"
 					type: "gamestage"
-					stage: "tier_5_convergence"
-					title: "Requires Tier 5: Magitech Convergence"
-					icon: { id: "synota:convergence_catalyst" }
+					stage: "tier_4_void_mastery"
+					title: "Requires Tier 4: Void \\& Mastery"
+					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
-					id: "0E891CB523899D43"
+					id: "3D4C4D0D0C6F05F0"
 					type: "item"
-					item: "lightmanscurrency:coin_emerald"
+					item: "lightmanscurrency:coin_gold"
+					count: 40L
 					consume_items: true
 				}
 			]
 			rewards: [
 				{
-					id: "375E19ED013EA73A"
+					id: "3F6AF27118E323E8"
 					type: "item"
-					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "wom:solar_arcano" } }
+					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "wom:time_travel" } }
 				}
 			]
 		}
 		{
 			id: "42881561EA854AD6"
 			title: "Apex WoM Art: Demonic Ascension"
-			subtitle: "2 Platinum · Apex Ascension Art"
-			x: 3.2d
+			subtitle: "1 Platinum · Apex Ascension Art"
+			x: 0.0d
 			y: 7.2d
+			optional: true
 			shape: "circle"
 			icon: { id: "epicfight:skillbook" }
 			can_repeat: true
@@ -1352,7 +1427,6 @@
 					id: "3DBB5BB379D1A05F"
 					type: "item"
 					item: "lightmanscurrency:coin_emerald"
-					count: 2L
 					consume_items: true
 				}
 			]
@@ -1361,46 +1435,6 @@
 					id: "739DA9360142D212"
 					type: "item"
 					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "wom:demonic_ascension" } }
-				}
-			]
-		}
-		{
-			id: "48C8B640C1C9A751"
-			title: "Apex WoM Art: Time Travel"
-			subtitle: "2 Platinum · Apex Temporal Art"
-			x: 4.8d
-			y: 7.2d
-			shape: "circle"
-			icon: { id: "epicfight:skillbook" }
-			can_repeat: true
-			description: [
-				"Slot: Identity / Dodge · Tier 5 Weapons of Miracles skill.",
-				"",
-				"Anchor your current position and health; 5 seconds later, rewind back to that spot and recover half of all damage taken during the window.",
-				"",
-				"Best for: High-stakes Tier 5 boss phases, letting you commit aggressively and safely reset."
-			]
-			tasks: [
-				{
-					id: "6529D005AF59CB16"
-					type: "gamestage"
-					stage: "tier_5_convergence"
-					title: "Requires Tier 5: Magitech Convergence"
-					icon: { id: "synota:convergence_catalyst" }
-				}
-				{
-					id: "3D4C4D0D0C6F05F0"
-					type: "item"
-					item: "lightmanscurrency:coin_emerald"
-					count: 2L
-					consume_items: true
-				}
-			]
-			rewards: [
-				{
-					id: "3F6AF27118E323E8"
-					type: "item"
-					item: { id: "epicfight:skillbook", count: 1, components: { "epicfight:skill": "wom:time_travel" } }
 				}
 			]
 		}

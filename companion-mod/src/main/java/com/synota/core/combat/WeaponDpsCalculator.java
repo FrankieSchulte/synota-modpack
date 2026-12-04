@@ -183,7 +183,8 @@ public final class WeaponDpsCalculator {
                 if ("epicfight:armor_negation".equals(ak)) {
                     armorPiercePct += computeAttributeValue(0.0, entry.getValue());
                 } else if ("puffish_attributes:armor_shred".equals(ak)) {
-                    armorPiercePct += computeAttributeValue(0.0, entry.getValue()) * 100.0;
+                    double shredVal = computeAttributeValue(1.0, entry.getValue()) - 1.0;
+                    armorPiercePct += Math.max(0.0, shredVal) * 100.0;
                 }
             }
         }

@@ -5,10 +5,10 @@
       "type": "item",
       "content": "lightmanscurrency:coin_iron",
       "amount": {
-        "min": 40,
+        "min": 12,
         "max": 64
       },
-      "unitWorth": 1000,
+      "unitWorth": 100,
       "weightMult": 1.6
     },
     "t3_rew_gold_pouch": {
@@ -17,9 +17,9 @@
       "content": "lightmanscurrency:coin_gold",
       "amount": {
         "min": 1,
-        "max": 3
+        "max": 2
       },
-      "unitWorth": 100000,
+      "unitWorth": 10000,
       "weightMult": 1.4
     },
     "t3_rew_nether_feast": {
@@ -30,19 +30,19 @@
         "min": 4,
         "max": 8
       },
-      "unitWorth": 2600,
+      "unitWorth": 260,
       "weightMult": 0.45
     },
-    "t3_rew_skill_tome_major": {
+    "t3_rew_skill_tome_minor": {
       "type": "item",
-      "rarity": "EPIC",
-      "content": "synota:skill_tome_major",
+      "rarity": "RARE",
+      "content": "synota:skill_tome_minor",
       "amount": {
         "min": 1,
         "max": 1
       },
-      "unitWorth": 180000,
-      "weightMult": 0.14
+      "unitWorth": 4000,
+      "weightMult": 0.2
     },
     "t3_rew_reroll_token": {
       "type": "item",
@@ -52,8 +52,8 @@
         "min": 1,
         "max": 1
       },
-      "unitWorth": 160000,
-      "weightMult": 0.1
+      "unitWorth": 20000,
+      "weightMult": 0.12
     }
   }
 }

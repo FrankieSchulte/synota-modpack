@@ -8,7 +8,7 @@
         "min": 12,
         "max": 36
       },
-      "unitWorth": 250
+      "unitWorth": 25
     },
     "t2_obj_zanite": {
       "type": "item",
@@ -17,7 +17,7 @@
         "min": 6,
         "max": 18
       },
-      "unitWorth": 2000
+      "unitWorth": 200
     },
     "t2_obj_gravitite": {
       "type": "item",
@@ -26,7 +26,34 @@
         "min": 2,
         "max": 6
       },
-      "unitWorth": 9500
+      "unitWorth": 950
+    },
+    "t2_obj_skyjade": {
+      "type": "item",
+      "content": "deep_aether:skyjade",
+      "amount": {
+        "min": 6,
+        "max": 16
+      },
+      "unitWorth": 260
+    },
+    "t2_obj_stratus_ingot": {
+      "type": "item",
+      "content": "deep_aether:stratus_ingot",
+      "amount": {
+        "min": 2,
+        "max": 6
+      },
+      "unitWorth": 900
+    },
+    "t2_obj_arkenium_ingot": {
+      "type": "item",
+      "content": "aethersdelight:arkenium_ingot",
+      "amount": {
+        "min": 4,
+        "max": 12
+      },
+      "unitWorth": 320
     },
     "t2_obj_uncommon_ink": {
       "type": "item",
@@ -35,16 +62,16 @@
         "min": 4,
         "max": 12
       },
-      "unitWorth": 2600
+      "unitWorth": 260
     },
     "t2_obj_rare_ink": {
       "type": "item",
       "content": "irons_spellbooks:rare_ink",
       "amount": {
         "min": 2,
-        "max": 5
+        "max": 6
       },
-      "unitWorth": 10000
+      "unitWorth": 950
     },
     "t2_obj_hunt_zephyr": {
       "type": "entity",
@@ -53,7 +80,7 @@
         "min": 4,
         "max": 10
       },
-      "unitWorth": 2200
+      "unitWorth": 220
     },
     "t2_obj_hunt_cockatrice": {
       "type": "entity",
@@ -62,7 +89,7 @@
         "min": 5,
         "max": 12
       },
-      "unitWorth": 1800
+      "unitWorth": 180
     },
     "t2_obj_hunt_sentry": {
       "type": "entity",
@@ -71,7 +98,7 @@
         "min": 6,
         "max": 14
       },
-      "unitWorth": 1600
+      "unitWorth": 160
     },
     "t2_obj_oritech_electrum": {
       "type": "item",
@@ -80,7 +107,7 @@
         "min": 4,
         "max": 12
       },
-      "unitWorth": 3200
+      "unitWorth": 320
     },
     "t2_obj_oritech_biosteel": {
       "type": "item",
@@ -89,7 +116,7 @@
         "min": 4,
         "max": 10
       },
-      "unitWorth": 4500
+      "unitWorth": 450
     },
     "t2_obj_jdt_ferricore": {
       "type": "item",
@@ -98,16 +125,7 @@
         "min": 6,
         "max": 16
       },
-      "unitWorth": 1950
-    },
-    "t2_obj_jdt_blazegold": {
-      "type": "item",
-      "content": "justdirethings:blazegold_ingot",
-      "amount": {
-        "min": 3,
-        "max": 10
-      },
-      "unitWorth": 5200
+      "unitWorth": 195
     },
     "t2_obj_mi_aluminum": {
       "type": "item",
@@ -116,7 +134,7 @@
         "min": 6,
         "max": 16
       },
-      "unitWorth": 1950
+      "unitWorth": 195
     },
     "t2_obj_naturesaura_infused_iron": {
       "type": "item",
@@ -125,16 +143,16 @@
         "min": 6,
         "max": 16
       },
-      "unitWorth": 1950
+      "unitWorth": 195
     },
     "t2_obj_naturesaura_sky_ingot": {
       "type": "item",
       "content": "naturesaura:sky_ingot",
       "amount": {
-        "min": 3,
+        "min": 4,
         "max": 10
       },
-      "unitWorth": 5800
+      "unitWorth": 580
     },
     "t2_obj_aethersdelight_flying_stew": {
       "type": "item",
@@ -143,7 +161,7 @@
         "min": 4,
         "max": 12
       },
-      "unitWorth": 2200
+      "unitWorth": 220
     },
     "t2_obj_aethersdelight_apple_pie": {
       "type": "item",
@@ -152,16 +170,16 @@
         "min": 4,
         "max": 10
       },
-      "unitWorth": 2600
+      "unitWorth": 260
     },
     "t2_obj_breeze_rod": {
       "type": "item",
       "content": "minecraft:breeze_rod",
       "amount": {
-        "min": 4,
-        "max": 14
+        "min": 6,
+        "max": 16
       },
-      "unitWorth": 1950
+      "unitWorth": 110
     },
     "t2_obj_hunt_breeze": {
       "type": "entity",
@@ -170,7 +188,7 @@
         "min": 3,
         "max": 8
       },
-      "unitWorth": 2600
+      "unitWorth": 260
     },
     "t2_obj_jewelry_ruby": {
       "type": "item",
@@ -179,7 +197,7 @@
         "min": 3,
         "max": 8
       },
-      "unitWorth": 2600
+      "unitWorth": 260
     },
     "t2_obj_jewelry_sapphire": {
       "type": "item",
@@ -188,7 +206,7 @@
         "min": 3,
         "max": 8
       },
-      "unitWorth": 2600
+      "unitWorth": 260
     },
     "t2_obj_scguns_treated_brass": {
       "type": "item",
@@ -197,7 +215,7 @@
         "min": 6,
         "max": 16
       },
-      "unitWorth": 1600
+      "unitWorth": 160
     },
     "t2_obj_powah_energized_steel": {
       "type": "item",
@@ -206,34 +224,16 @@
         "min": 8,
         "max": 24
       },
-      "unitWorth": 650
-    },
-    "t2_obj_powah_blazing": {
-      "type": "item",
-      "content": "powah:crystal_blazing",
-      "amount": {
-        "min": 6,
-        "max": 16
-      },
-      "unitWorth": 1300
-    },
-    "t2_obj_apothic_hellshelf": {
-      "type": "item",
-      "content": "apothic_enchanting:hellshelf",
-      "amount": {
-        "min": 2,
-        "max": 6
-      },
-      "unitWorth": 4500
+      "unitWorth": 65
     },
     "t2_obj_reliquary_guardian_spike": {
       "type": "item",
       "content": "reliquary:guardian_spike",
       "amount": {
-        "min": 4,
-        "max": 12
+        "min": 6,
+        "max": 16
       },
-      "unitWorth": 1600
+      "unitWorth": 100
     },
     "t2_obj_brewin_steel_toe_stout": {
       "type": "item",
@@ -242,7 +242,7 @@
         "min": 3,
         "max": 8
       },
-      "unitWorth": 2600
+      "unitWorth": 260
     },
     "t2_obj_brewin_fiery_fondue": {
       "type": "item",
@@ -251,7 +251,7 @@
         "min": 3,
         "max": 8
       },
-      "unitWorth": 2600
+      "unitWorth": 260
     }
   }
 }

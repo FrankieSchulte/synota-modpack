@@ -8,10 +8,10 @@
 //         Forbidden & Arcanus Tyr, Industrial Foregoing Supreme/Infinity, and Orbital Railgun: Renewed.
 
 var T4_STAGE = global.synota.SYNOTA_STAGES.TEAM_TIERS.T4
-var T4_DESC = 'Tier 4: Void & Mastery (Conquer a Tier 3 Nether Lord + T3 Branch Proof)'
+var T4_DESC = 'Tier 4: Void & Mastery (Conquer a Tier 3 Nether Lord)'
 
 var T5_STAGE = global.synota.SYNOTA_STAGES.TEAM_TIERS.T5
-var T5_DESC = 'Tier 5: Magitech Convergence (Conquer 2+ Tier 4 Guardians + T4 Branch Proof)'
+var T5_DESC = 'Tier 5: Magitech Convergence (Conquer 2+ Tier 4 Guardians)'
 
 // =========================================================================
 // 1. TIER 4 DISGUISED ORES (Mekanism, Oritech End, Silent Gear End, MI Endgame, Enigmatic Legacy+)
@@ -34,12 +34,30 @@ global.synota.synotaRestrictOre('synota/ore_mi_iridium', T4_STAGE, 'modern_indus
 global.synota.synotaRestrictOre('synota/ore_enigmatic_etherium', T4_STAGE, 'enigmaticlegacyplus:etherium_ore', 'minecraft:end_stone')
 
 // =========================================================================
-// 2. TIER 4 ENDGAME STATIONS, AUTOCRAFTING, RELICS & SUPER-WEAPONS (Soft-Loot)
+// 2. TIER 4 ENDGAME STATIONS, AUTOCRAFTING (ALL RS2 COLORS), MYCELIAL, RELICS & SUPER-WEAPONS (Soft-Loot)
 // =========================================================================
+var t4RefinedStorageAutocraft = global.synota.synotaCollectModItemIds('refinedstorage', function (path) {
+  return path.indexOf('autocraft') !== -1
+})
+global.synota.synotaRestrictItemsSoftLoot('synota/t4_rs2_autocrafting_all', T4_STAGE, T4_DESC, t4RefinedStorageAutocraft)
+
+var t4IfMycelial = global.synota.synotaCollectModItemIds('industrialforegoing', function (path) {
+  return path.indexOf('mycelial_') === 0
+})
+global.synota.synotaRestrictItemsSoftLoot('synota/t4_if_mycelial_all', T4_STAGE, T4_DESC, t4IfMycelial)
+
 global.synota.synotaRestrictItemsSoftLoot('synota/t4_endgame_stations_and_relics', T4_STAGE, T4_DESC, [
+  // Flight & Endgame Storage Upgrades
+  'minecraft:elytra',
+  'silentgear:elytra',
+  'silentgear:starlight_charger',
+  'silentgear:tyrian_steel_ingot',
+  'silentgear:azure_electrum_ingot',
+  'silentgear:azure_silver_ingot',
+  'ars_nouveau:ritual_flight',
+  'sophisticatedbackpacks:inception_upgrade',
+  'sophisticatedbackpacks:stack_upgrade_omega_tier',
   // Refined Storage 2 Autocrafting & Interdimensional Links
-  'refinedstorage:autocrafter',
-  'refinedstorage:autocrafter_manager',
   'extrastorage:iron_crafter',
   'extrastorage:gold_crafter',
   'extrastorage:diamond_crafter',
@@ -48,7 +66,7 @@ global.synota.synotaRestrictItemsSoftLoot('synota/t4_endgame_stations_and_relics
   'cabletiers:ultra_autocrafter',
   'cabletiers:mega_autocrafter',
   'rsinfinitybooster:dimension_card',
-  // Industrial Foregoing Supreme & Infinity
+  // Industrial Foregoing Supreme & Infinity (incl. infinity_nuke & infinity_charger!)
   'industrialforegoing:machine_frame_supreme',
   'industrialforegoing:infinity_drill',
   'industrialforegoing:infinity_hammer',
@@ -56,12 +74,22 @@ global.synota.synotaRestrictItemsSoftLoot('synota/t4_endgame_stations_and_relics
   'industrialforegoing:infinity_trident',
   'industrialforegoing:infinity_launcher',
   'industrialforegoing:infinity_backpack',
-  // Oritech Tier 4 Reactors & Powered Tools
+  'industrialforegoing:infinity_nuke',
+  'industrialforegoing:infinity_charger',
+  // Oritech Tier 4 Reactors, Augments, Accelerators & Powered Tools
   'oritech:reactor_controller',
+  'oritech:augment_application_block',
+  'oritech:advanced_augment_station',
+  'oritech:arcane_augment_station',
+  'oritech:accelerator_controller',
+  'oritech:black_hole_block',
+  'oritech:promethium_pickaxe',
   'oritech:chainsaw',
   'oritech:portable_laser',
-  // Just Dire Things Tier 4 Eclipse Alloy, Time Wand & Portal Guns
+  // Just Dire Things Tier 4 Eclipse Alloy, Paradox Machine, Time Wand & Portal Guns
   'justdirethings:gooblock_tier4',
+  'justdirethings:goosoil_tier4',
+  'justdirethings:paradoxmachine',
   'justdirethings:eclipsealloy_sword',
   'justdirethings:eclipsealloy_pickaxe',
   'justdirethings:eclipsealloy_axe',
@@ -73,10 +101,17 @@ global.synota.synotaRestrictItemsSoftLoot('synota/t4_endgame_stations_and_relics
   'justdirethings:time_wand',
   'justdirethings:portalgun',
   'justdirethings:portalgun_v2',
-  // Modern Industrialization HV / EV
+  // Modern Industrialization HV / EV / Nuclear / Fusion
   'modern_industrialization:highly_advanced_machine_hull',
   'modern_industrialization:electric_quarry',
   'modern_industrialization:implosion_compressor',
+  'modern_industrialization:vacuum_freezer',
+  'modern_industrialization:nuclear_reactor',
+  'modern_industrialization:fusion_reactor',
+  'modern_industrialization:heat_exchanger',
+  'modern_industrialization:hv_steam_turbine',
+  'modern_industrialization:large_steam_turbine',
+  'modern_industrialization:plasma_turbine',
   'modern_industrialization:hv_diesel_generator',
   'modern_industrialization:large_diesel_generator',
   'modern_industrialization:titanium_drill',
@@ -92,6 +127,7 @@ global.synota.synotaRestrictItemsSoftLoot('synota/t4_endgame_stations_and_relics
   'forbidden_arcanus:dark_nether_star',
   'occultism:miner_marid_master',
   'ars_elemental:mark_of_mastery',
+  'eternal_starlight:unrealium_pickaxe',
   'enigmaticlegacyplus:eye_of_nebula',
   'enigmaticlegacyplus:void_pearl',
   'enigmaticlegacyplus:ender_slayer',
@@ -245,17 +281,9 @@ global.synota.synotaRestrictItemsSoftLoot('synota/t4_cataclysm_spellbooks_gear',
   'cataclysm_spellbooks:void_staff',
   'cataclysm_spellbooks:spellstealer',
   'cataclysm_spellbooks:spirit_sunderer',
-  'cataclysm_spellbooks:the_berserker',
-  'cataclysm_spellbooks:the_nightstalker',
-  'cataclysm_spellbooks:gauntlet_of_power',
-  'cataclysm_spellbooks:gauntlet_of_gattling',
-  'cataclysm_spellbooks:burst_sheath',
   'cataclysm_spellbooks:leviathans_blessing',
   'cataclysm_spellbooks:abyssal_upgrade_orb',
   'cataclysm_spellbooks:technomancy_upgrade_orb',
-  'cataclysm_spellbooks:excel_upgrade_cooldown',
-  'cataclysm_spellbooks:excel_upgrade_mana',
-  'cataclysm_spellbooks:excel_upgrade_resistence',
 ])
 
 global.synota.synotaRestrictArmorSoftLoot('synota/t4_cataclysm_spellbooks_armor', T4_STAGE, T4_DESC, [
@@ -287,7 +315,6 @@ global.synota.synotaRestrictItemsSoftLoot('synota/t4_powah_endgame', T4_STAGE, T
 
 global.synota.synotaRestrictItemsSoftLoot('synota/t4_apothic_endgame', T4_STAGE, T4_DESC, [
   'apothic_enchanting:endshelf',
-  'apothic_enchanting:infused_endshelf',
   'apothic_enchanting:pearl_endshelf',
   'apothic_enchanting:draconic_endshelf',
   'apothic_enchanting:ender_library',
@@ -327,6 +354,11 @@ var t4MekanismMachines = global.synota.synotaCollectModItemIds('mekanism', funct
     'atomic_disassembler', 'meka_tool', 'robit', 'factory', 'combiner', 'energized_smelter',
     'universal_cable', 'mechanical_pipe', 'logistical_transporter', 'pressurized_tube',
     'energy_cube', 'induction_', 'laser',
+    'dimensional_stabilizer', 'formulaic_assemblicator', 'precision_sawmill',
+    'rotary_condensentrator', 'electric_pump', 'fluidic_plenisher',
+    'resistive_heater', 'fuelwood_heater', 'flamethrower', 'scuba_tank',
+    'chargepad', 'personal_chest', 'personal_barrel', '_bin', '_fluid_tank',
+    'boiler_', 'dynamic_', 'thermal_evaporation_',
   ]
   for (var i = 0; i < blockedKeywords.length; i++) {
     if (path.indexOf(blockedKeywords[i]) !== -1) return true
@@ -385,6 +417,7 @@ global.synota.synotaRestrictItemsSoftLoot('synota/t5_quantum_apex_gear', T5_STAG
   'modern_industrialization:quantum_machine_casing',
   'modern_industrialization:quantum_sword',
   'modern_industrialization:quantum_upgrade',
+  'modern_industrialization:replicator',
 ])
 
 global.synota.synotaRestrictArmorSoftLoot('synota/t5_quantum_apex_armor', T5_STAGE, T5_DESC, [
@@ -392,4 +425,5 @@ global.synota.synotaRestrictArmorSoftLoot('synota/t5_quantum_apex_armor', T5_STA
   'modern_industrialization:quantum_chestplate',
   'modern_industrialization:quantum_leggings',
   'modern_industrialization:quantum_boots',
+  'modern_industrialization:gravichestplate',
 ])
