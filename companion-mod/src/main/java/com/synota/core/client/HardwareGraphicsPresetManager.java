@@ -50,9 +50,9 @@ import java.util.Properties;
 @EventBusSubscriber(modid = SynotaCore.MOD_ID, value = Dist.CLIENT)
 public final class HardwareGraphicsPresetManager {
     private static final String PROFILE_FILE = "config/synota_graphics_profile.properties";
-    // v6 = v5 guardrails + full 10-chunk shadowDistance (160m / maxShadowRenderDistance=10)
-    // and native-res VL_RENDERING_RESOLUTION_SCALE=1.00 on >=10 GB VRAM GPUs (halos fixed)
-    private static final int PROFILE_SCHEMA_VERSION = 6;
+    // v7 = v6 guardrails + switched primary HIGH shader from Bliss to optimized Photon Shaders v1.4
+    // (VL_RENDER_SCALE=0.50 fix, clear water, no grass specular/puddles, 10-chunk shadowDistance 160m)
+    private static final int PROFILE_SCHEMA_VERSION = 7;
 
     public enum Preset {
         LOW("Low (Performance)", 8, 6, 0.75, GraphicsStatus.FAST, CloudStatus.OFF, ParticleStatus.DECREASED, false, 0,
@@ -61,9 +61,9 @@ public final class HardwareGraphicsPresetManager {
         MEDIUM("Medium (Balanced)", 12, 8, 1.00, GraphicsStatus.FANCY, CloudStatus.FANCY, ParticleStatus.ALL, true, 2,
                 "Solas Shaders · Voxy 24ch · Fancy Graphics (10ch)",
                 "Solas Shaders · Vanilla 12 chunks · Fancy Graphics"),
-        HIGH("High (Bliss + Voxy)", 14, 10, 1.25, GraphicsStatus.FANCY, CloudStatus.FANCY, ParticleStatus.ALL, true, 4,
-                "Bliss Shaders · Voxy 32ch · Max Visuals (10ch)",
-                "Bliss Shaders · Vanilla 14 chunks · Max Visuals");
+        HIGH("High (Photon + Voxy)", 14, 10, 1.25, GraphicsStatus.FANCY, CloudStatus.FANCY, ParticleStatus.ALL, true, 4,
+                "Photon Shaders · Voxy 32ch · Max Visuals (10ch)",
+                "Photon Shaders · Vanilla 14 chunks · Max Visuals");
 
         public final String displayName;
         public final int renderDistance;
@@ -246,7 +246,7 @@ public final class HardwareGraphicsPresetManager {
 
         saveProfile(gameDir.resolve(PROFILE_FILE), preset, userSelected, profile, budget);
         SynotaCore.LOGGER.info(
-                "[Synota] Applied graphics preset {} (GPU: {}, {}, builders={}, voxy={}ch/{}t, vss={}col/s, bliss={}px/{}m/vl{}, guardrails=[{}], userSelected={})",
+                "[Synota] Applied graphics preset {} (GPU: {}, {}, builders={}, voxy={}ch/{}t, vss={}col/s, shader={}px/{}m/ssrt{}, guardrails=[{}], userSelected={})",
                 preset.displayName,
                 profile.gpuRenderer(),
                 profile.formatSpecsLine(),
@@ -254,9 +254,9 @@ public final class HardwareGraphicsPresetManager {
                 Math.round(budget.voxySectionRenderDistance()),
                 budget.voxyServiceThreads(),
                 budget.vssMaxColumnsPerSecond(),
-                budget.blissShadowMapResolution(),
-                Math.round(budget.blissShadowDistance()),
-                budget.blissVlSamples(),
+                budget.shaderShadowMapResolution(),
+                Math.round(budget.shaderShadowDistance()),
+                budget.photonSsrtSteps(),
                 budget.guardrailSummary(),
                 userSelected
         );
@@ -434,7 +434,7 @@ public final class HardwareGraphicsPresetManager {
             props.setProperty("amd_guardrails", String.valueOf(profile.isAmdGpu()));
             props.setProperty("guardrails", budget.guardrailSummary());
             try (var writer = Files.newBufferedWriter(path, StandardCharsets.UTF_8)) {
-                props.store(writer, "Synota Frontier Core Hardware Graphics Profile v6 (NeoForge 1.21.1)");
+                props.store(writer, "Synota Frontier Core Hardware Graphics Profile v7 (NeoForge 1.21.1)");
             }
         } catch (Throwable t) {
             SynotaCore.LOGGER.debug("[Synota] Could not save graphics profile: {}", t.getMessage());

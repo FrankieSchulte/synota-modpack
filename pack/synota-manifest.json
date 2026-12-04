@@ -203,6 +203,10 @@
       "sha256": "e6291de3d421b575a2cbae6f59c5687accd2463825b964ecb65c06e32e7ab209"
     },
     {
+      "path": "config/drippyloadingscreen/options.txt",
+      "sha256": "3418f08e83fc9c4971cc41831c2d08ba3934765a70f12912da2bdb9a73a5d4d5"
+    },
+    {
       "path": "config/dustydecorations-client.toml",
       "sha256": "fa9eae50e67fb3a52516b70e034043393756bcf243f29dfb61784336c9f778ae"
     },
@@ -232,7 +236,7 @@
     },
     {
       "path": "config/fancymenu/assets/synota_studios_logo_banner.png",
-      "sha256": "b3c1448fc63d2c02f3d96a8ae8520eebdb01c4fc4718b44a7fa54a5e79c4b18b"
+      "sha256": "6aa90dceeb49046a3db1cf78112697d11872feab51ae81750ff21b703841411c"
     },
     {
       "path": "config/fancymenu/customization/synota_title_panorama.txt",
@@ -256,7 +260,7 @@
     },
     {
       "path": "config/fml.toml",
-      "sha256": "22b0a4c9b7873753cf73e954fc293919533de473007e022bd5e4e52cb89bc91b"
+      "sha256": "4ed9fb41733387aeb459e0a2d0df8c28d9e9f581551810440e41b269243b9bd8"
     },
     {
       "path": "config/foodeffecttooltips-client.toml",
@@ -280,7 +284,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/guild_handbook.snbt",
-      "sha256": "8038b1d299e0efdd5dd51c081222758c50b934459866651bb29b39e40ae1df26"
+      "sha256": "3e9a789bc8421d478dc50d64f37a297e44f9c98ef4a4bde5787b8e68311ee6e6"
     },
     {
       "path": "config/ftbquests/quests/chapters/market_combat_manuals.snbt",
@@ -296,7 +300,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/side_boss_bestiary.snbt",
-      "sha256": "561c33d57270376fce8892d1ce20abfafcddf8493402b4f397d1e4f8d4c852ec"
+      "sha256": "28b90d02757ee4fdb0c3e68f0a120beb2fd8bd2530e5af55e92cb70ce1280a7b"
     },
     {
       "path": "config/ftbquests/quests/chapters/side_combat_and_relics.snbt",
@@ -315,8 +319,16 @@
       "sha256": "02e64d05fb52ea0d35a3a86e71dc8ad3b93be019c4300bf45802e843d07995ae"
     },
     {
-      "path": "config/ftbquests/quests/chapters/side_weapons_compendium.snbt",
-      "sha256": "fa96e761e50b3e6d048384d86cad194d9f893553b3515f14e10e47fe9986ba9c"
+      "path": "config/ftbquests/quests/chapters/side_weapons_magic.snbt",
+      "sha256": "91703ffd6efc2d1e94e53580794f273daf1ff5c40609af36f9c15879cd0c5cb7"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/side_weapons_melee.snbt",
+      "sha256": "0c0c538758cf6f9cd57b38b303b52376e29382660e0a9ebe64bae2931d9104f5"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/side_weapons_ranged.snbt",
+      "sha256": "35e0c17470ffd2d7b1b94542df9527f25990a8a2d0e79f09eab89595040d468f"
     },
     {
       "path": "config/ftbquests/quests/chapters/tier_0_homestead.snbt",
@@ -359,10 +371,6 @@
       "sha256": "f2b7f219198f0a911d04b09f545f2c1256e8d114951443924878dc10963e16aa"
     },
     {
-      "path": "config/inventory_tabs.json",
-      "sha256": "ddcceb76e6046884a5c2b81807b62fd08ad7c9a2e1e779bf17e997642945defe"
-    },
-    {
       "path": "config/invmove.json",
       "sha256": "1686738c61c9f53b8e9bfc16f5cdaee6b79262d9dba4dc19270478b2dfaa050e"
     },
@@ -376,7 +384,7 @@
     },
     {
       "path": "config/iris.properties",
-      "sha256": "d06c3c49e33b4d8d87e9d3073aefc58c1b713b697197f7fc410562b82f85902a"
+      "sha256": "9b39727ebfb31982ac2acbcde15cd56a9cd4930fd17d04486d56a0120b89d31b"
     },
     {
       "path": "config/item_descriptions.toml",
@@ -748,7 +756,7 @@
     },
     {
       "path": "kubejs/assets/minecraft/textures/gui/title/mojangstudios.png",
-      "sha256": "f3e07b3fe134cd88f7667a5d5216561751d6956a9d7c42b54134255fac215980"
+      "sha256": "c5f4855f4eea463510fdd2c1688fc87a0254a4d115207e7d53e4e7b4d2ca21aa"
     },
     {
       "path": "kubejs/assets/particular/particles/cascade.json",
@@ -760,7 +768,7 @@
     },
     {
       "path": "kubejs/assets/synota/lang/en_us.json",
-      "sha256": "a8a47488c8d178971fa6b8c7ab417d9de35abb8609fdbf8c3d9e1a3d2d9d3499"
+      "sha256": "5a034763dd7418237764d5aaf54f40656dd4d29551a3a484362e6e4f5752f530"
     },
     {
       "path": "kubejs/assets/synota/license_hector_creeper_mit.txt",
@@ -7816,7 +7824,7 @@
     },
     {
       "path": "kubejs/server_scripts/08_perk_subcategory_tags.js",
-      "sha256": "e0ae405978c80cb354b0d2e475b9b8d42c269fde69ab6ba90dca180916b13708"
+      "sha256": "f49eddbc6f54f13370f225914f8976824aff9b5556e902246079e35925789f2e"
     },
     {
       "path": "kubejs/startup_scripts/00_synota_items.js",
@@ -7828,19 +7836,15 @@
     },
     {
       "path": "mods/synota_core-1.0.0.jar",
-      "sha256": "96804b9228347785b88bc1fb58cb8e83f2c187eafb841d1560cf0e13adbe3d93"
+      "sha256": "6931b59126f5d7f2a9224b08c703d09700f2cffe6bedb1c125750bb701cdef6f"
     },
     {
       "path": "mods/synota_oracle-2.0.0.jar",
       "sha256": "4693cb8932bc8d0a600b5ec014c91f380e7636881a8ca3f078e5531c6496ec9e"
     },
     {
-      "path": "shaderpacks/Bliss-Shader-Unstable-5609760a.zip.txt",
-      "sha256": "2eeb14c499fa1b1e6249d99cf3a5623170ea73cc046b9d283b891fdeee7b1368"
-    },
-    {
       "path": "shaderpacks/photon_v1.4.zip.txt",
-      "sha256": "4618ec6b2f87d804150c8c03308b1896149caf3a3c06511f2510da012b172c63"
+      "sha256": "982b556864f182e24c4140eea03572bbc186fd60b5624a7dafe96f5bf54e4e7f"
     },
     {
       "path": "synota-keep.txt",
@@ -9644,13 +9648,21 @@
       ]
     },
     {
+      "name": "Drippy Early Loading Module",
+      "target": "mods/drippyloadingscreen-earlywindow_neoforge_3.1.5_MC_1.21.1.jar",
+      "hash": "e166daab0383402e6ab9916e0082b4dd6c0a15d46ccaf357b3555f6f7ad5e81ff607a47c1910df06fb7c321c3567e3e6c16a0b8bf8c732f2e388e1f87905d5ed",
+      "algo": "sha512",
+      "urls": [
+        "https://cdn.modrinth.com/data/k3TlcLvL/versions/12xuEYZB/drippyloadingscreen-earlywindow_neoforge_3.1.5_MC_1.21.1.jar"
+      ]
+    },
+    {
       "name": "Drippy Loading Screen",
       "target": "mods/drippyloadingscreen_neoforge_3.1.5_MC_1.21.1.jar",
-      "hash": "9d27991a7f5a551265692abf8ed40ece10ea1958",
-      "algo": "sha1",
+      "hash": "3ef65f88cfa42cca781a91a2490efc890fb1865502370f71d0871d5b33a70f53fc80af9ab99650a3b4a82e1c6a13aa62c1de3dd3b2f674ac18f0e9b9dd49f4d5",
+      "algo": "sha512",
       "urls": [
-        "https://mediafilez.forgecdn.net/files/8552/907/drippyloadingscreen_neoforge_3.1.5_MC_1.21.1.jar",
-        "https://edge.forgecdn.net/files/8552/907/drippyloadingscreen_neoforge_3.1.5_MC_1.21.1.jar"
+        "https://cdn.modrinth.com/data/v3CYg2V9/versions/MVgsDsSB/drippyloadingscreen_neoforge_3.1.5_MC_1.21.1.jar"
       ]
     },
     {
@@ -10010,16 +10022,6 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/6000/439/iChunUtil-1.21-NeoForge-1.0.3.jar",
         "https://edge.forgecdn.net/files/6000/439/iChunUtil-1.21-NeoForge-1.0.3.jar"
-      ]
-    },
-    {
-      "name": "Improved Inventory Tabs",
-      "target": "mods/improved-inventory-tabs-neoforge-1.21.1-1.5.0.jar",
-      "hash": "46b879820131a81e2cdece689431f8bd5d6e2e0b",
-      "algo": "sha1",
-      "urls": [
-        "https://mediafilez.forgecdn.net/files/8888/347/improved-inventory-tabs-neoforge-1.21.1-1.5.0.jar",
-        "https://edge.forgecdn.net/files/8888/347/improved-inventory-tabs-neoforge-1.21.1-1.5.0.jar"
       ]
     },
     {
@@ -11265,15 +11267,6 @@
       "algo": "sha512",
       "urls": [
         "https://cdn.modrinth.com/data/aNcOVoD7/versions/nrXIQFze/SPBR_Legacy-261030.zip"
-      ]
-    },
-    {
-      "name": "Bliss Shaders (Voxy Dev \u2014 Unstable 5609760a)",
-      "target": "shaderpacks/Bliss-Shader-Unstable-5609760a.zip",
-      "hash": "87550129a0936a58723628c8dfa0fddfde79be17",
-      "algo": "sha1",
-      "urls": [
-        "https://github.com/X0nk/Bliss-Shader/archive/5609760a2083af89fbad18f1a1e85cc93a1fa4b3.zip"
       ]
     },
     {

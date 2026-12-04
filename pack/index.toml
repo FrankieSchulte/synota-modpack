@@ -169,6 +169,10 @@ file = "config/ding.toml"
 hash = "e6291de3d421b575a2cbae6f59c5687accd2463825b964ecb65c06e32e7ab209"
 
 [[files]]
+file = "config/drippyloadingscreen/options.txt"
+hash = "3418f08e83fc9c4971cc41831c2d08ba3934765a70f12912da2bdb9a73a5d4d5"
+
+[[files]]
 file = "config/dustydecorations-client.toml"
 hash = "fa9eae50e67fb3a52516b70e034043393756bcf243f29dfb61784336c9f778ae"
 
@@ -198,7 +202,7 @@ hash = "b5d0c107d444ed041ca2927de3e96e6a8f4bb6ec560e4319e6447828a19ea54a"
 
 [[files]]
 file = "config/fancymenu/assets/synota_studios_logo_banner.png"
-hash = "b3c1448fc63d2c02f3d96a8ae8520eebdb01c4fc4718b44a7fa54a5e79c4b18b"
+hash = "6aa90dceeb49046a3db1cf78112697d11872feab51ae81750ff21b703841411c"
 
 [[files]]
 file = "config/fancymenu/customization/synota_title_panorama.txt"
@@ -222,7 +226,7 @@ hash = "3707684335125a8588e9023a156041f96a09d2ab1b6c70609784b5d621ac6053"
 
 [[files]]
 file = "config/fml.toml"
-hash = "22b0a4c9b7873753cf73e954fc293919533de473007e022bd5e4e52cb89bc91b"
+hash = "4ed9fb41733387aeb459e0a2d0df8c28d9e9f581551810440e41b269243b9bd8"
 
 [[files]]
 file = "config/foodeffecttooltips-client.toml"
@@ -246,7 +250,7 @@ hash = "82861958837521f2729e6367052111dc956a1f0dff1853d4ba83802ba23f0065"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/guild_handbook.snbt"
-hash = "8038b1d299e0efdd5dd51c081222758c50b934459866651bb29b39e40ae1df26"
+hash = "3e9a789bc8421d478dc50d64f37a297e44f9c98ef4a4bde5787b8e68311ee6e6"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/market_combat_manuals.snbt"
@@ -262,7 +266,7 @@ hash = "21ba8222fa09f29fb75d99d784cf4c3aa0af360363e4ffdd3ee43e225a423975"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/side_boss_bestiary.snbt"
-hash = "561c33d57270376fce8892d1ce20abfafcddf8493402b4f397d1e4f8d4c852ec"
+hash = "28b90d02757ee4fdb0c3e68f0a120beb2fd8bd2530e5af55e92cb70ce1280a7b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/side_combat_and_relics.snbt"
@@ -281,8 +285,16 @@ file = "config/ftbquests/quests/chapters/side_starlight_and_bosses.snbt"
 hash = "02e64d05fb52ea0d35a3a86e71dc8ad3b93be019c4300bf45802e843d07995ae"
 
 [[files]]
-file = "config/ftbquests/quests/chapters/side_weapons_compendium.snbt"
-hash = "fa96e761e50b3e6d048384d86cad194d9f893553b3515f14e10e47fe9986ba9c"
+file = "config/ftbquests/quests/chapters/side_weapons_magic.snbt"
+hash = "91703ffd6efc2d1e94e53580794f273daf1ff5c40609af36f9c15879cd0c5cb7"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/side_weapons_melee.snbt"
+hash = "0c0c538758cf6f9cd57b38b303b52376e29382660e0a9ebe64bae2931d9104f5"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/side_weapons_ranged.snbt"
+hash = "35e0c17470ffd2d7b1b94542df9527f25990a8a2d0e79f09eab89595040d468f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tier_0_homestead.snbt"
@@ -325,10 +337,6 @@ file = "config/immediatelyfast.json"
 hash = "f2b7f219198f0a911d04b09f545f2c1256e8d114951443924878dc10963e16aa"
 
 [[files]]
-file = "config/inventory_tabs.json"
-hash = "ddcceb76e6046884a5c2b81807b62fd08ad7c9a2e1e779bf17e997642945defe"
-
-[[files]]
 file = "config/invmove.json"
 hash = "1686738c61c9f53b8e9bfc16f5cdaee6b79262d9dba4dc19270478b2dfaa050e"
 
@@ -342,7 +350,7 @@ hash = "6b611124f9ea800ab92fbdea5e2ae4daa072c07ab1bb02977deca111601b580b"
 
 [[files]]
 file = "config/iris.properties"
-hash = "d06c3c49e33b4d8d87e9d3073aefc58c1b713b697197f7fc410562b82f85902a"
+hash = "9b39727ebfb31982ac2acbcde15cd56a9cd4930fd17d04486d56a0120b89d31b"
 
 [[files]]
 file = "config/item_descriptions.toml"
@@ -714,7 +722,7 @@ hash = "d372db3d4296741dbde8dc02dc9df5ddccc0a35d4bed0bc9561655f40dff69e0"
 
 [[files]]
 file = "kubejs/assets/minecraft/textures/gui/title/mojangstudios.png"
-hash = "f3e07b3fe134cd88f7667a5d5216561751d6956a9d7c42b54134255fac215980"
+hash = "c5f4855f4eea463510fdd2c1688fc87a0254a4d115207e7d53e4e7b4d2ca21aa"
 
 [[files]]
 file = "kubejs/assets/particular/particles/cascade.json"
@@ -726,7 +734,7 @@ hash = "2aa4fa20701cdd6d8d56046069001186b5267e3ee7d0ef618ad2f4a683723e11"
 
 [[files]]
 file = "kubejs/assets/synota/lang/en_us.json"
-hash = "a8a47488c8d178971fa6b8c7ab417d9de35abb8609fdbf8c3d9e1a3d2d9d3499"
+hash = "5a034763dd7418237764d5aaf54f40656dd4d29551a3a484362e6e4f5752f530"
 
 [[files]]
 file = "kubejs/assets/synota/license_hector_creeper_mit.txt"
@@ -7782,7 +7790,7 @@ hash = "24f0618ee615b1239ea82b5c83682fa649f5d698e1f0e67fb1755a27b05a83e1"
 
 [[files]]
 file = "kubejs/server_scripts/08_perk_subcategory_tags.js"
-hash = "e0ae405978c80cb354b0d2e475b9b8d42c269fde69ab6ba90dca180916b13708"
+hash = "f49eddbc6f54f13370f225914f8976824aff9b5556e902246079e35925789f2e"
 
 [[files]]
 file = "kubejs/startup_scripts/00_synota_items.js"
@@ -8233,8 +8241,13 @@ hash = "ce7b486d7330fe7369f3d9a9c81712fdf8eca0caf5f75c24054a4b4a1ef66252"
 metafile = true
 
 [[files]]
+file = "mods/drippy-early-loading-module.pw.toml"
+hash = "5fea3c19a3984ad752fd965510c4f8847c5100d001c31cbe46373628de729e06"
+metafile = true
+
+[[files]]
 file = "mods/drippy-loading-screen.pw.toml"
-hash = "a0a08557c2985af8f6c92adef8b654c8f8b239277c4bb8eb94810b22109cc351"
+hash = "d89b50af502aab4416e07fa8f92433a18fac11285fe1c39ebccea610dbfdd1e7"
 metafile = true
 
 [[files]]
@@ -8520,11 +8533,6 @@ metafile = true
 [[files]]
 file = "mods/immersive-ui.pw.toml"
 hash = "c88822a04b17f4512d141f2e2b4d5ca2617b9c077ef488e92d5bbed1d4003695"
-metafile = true
-
-[[files]]
-file = "mods/improved-inventory-tabs.pw.toml"
-hash = "18ec29ec63d2473004aa9921c85fb0fb0eb1bbb6a29d24a4db998b1e764fb05a"
 metafile = true
 
 [[files]]
@@ -9289,7 +9297,7 @@ metafile = true
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "96804b9228347785b88bc1fb58cb8e83f2c187eafb841d1560cf0e13adbe3d93"
+hash = "6931b59126f5d7f2a9224b08c703d09700f2cffe6bedb1c125750bb701cdef6f"
 
 [[files]]
 file = "mods/synota_oracle-2.0.0.jar"
@@ -9521,15 +9529,6 @@ hash = "f965f314c576357fc1e18b188eb2b2a9d69bab57627bfce4cbe4ddbe60947a20"
 metafile = true
 
 [[files]]
-file = "shaderpacks/Bliss-Shader-Unstable-5609760a.zip.txt"
-hash = "2eeb14c499fa1b1e6249d99cf3a5623170ea73cc046b9d283b891fdeee7b1368"
-
-[[files]]
-file = "shaderpacks/bliss-shader.pw.toml"
-hash = "35a711126cdb928ace4803189c4fc249a843868e1b83290072137c9260c016f4"
-metafile = true
-
-[[files]]
 file = "shaderpacks/makeup-ultra-fast-shader.pw.toml"
 hash = "61ba7b3307190e2d6aebc768e8d1cbc1c77c412185fac8517cba67522d529d11"
 metafile = true
@@ -9541,7 +9540,7 @@ metafile = true
 
 [[files]]
 file = "shaderpacks/photon_v1.4.zip.txt"
-hash = "4618ec6b2f87d804150c8c03308b1896149caf3a3c06511f2510da012b172c63"
+hash = "982b556864f182e24c4140eea03572bbc186fd60b5624a7dafe96f5bf54e4e7f"
 
 [[files]]
 file = "shaderpacks/solas-shader.pw.toml"

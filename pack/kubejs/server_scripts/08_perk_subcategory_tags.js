@@ -98,13 +98,28 @@ var SYNOTA_EXACT_WEAPON_PERKS = {
   'wom:blackstar': 'reach',
 }
 
+var SYNOTA_SCGUNS_HEAVY_ENERGY = {
+  arc_worker: true, astella: true, blasphemy: true, blooper: true, bomb_lance: true,
+  cr4k_mining_laser: true, dark_matter: true, dozier_rl: true, earths_corpse: true,
+  echoes_2: true, fencer_thumper: true, flayed_god: true, freyr: true, gauss_rifle: true,
+  gyrojet_pistol: true, hammer_gl: true, hullbreaker: true, hyperbaria: true,
+  laser_musket: true, llr_director: true, locust: true, newborn_cyst: true,
+  plasgun: true, plasmabuss: true, prima_materia: true, pulsar: true,
+  pyroclastic_flow: true, railworker: true, raygun: true, red_raydar: true,
+  rocket_rifle: true, sculk_resonator: true, shard_culler: true, shellurker: true,
+  soul_drummer: true, sterilizer: true, terra_incognita: true, teslock_rifle: true,
+  thunderhead: true, whizzbanger: true,
+}
+
 ServerEvents.tags('item', function (event) {
   var allIds = Item.getTypeList ? Item.getTypeList() : Ingredient.all.itemIds
   var longReach = []
   var heavyWeapon = []
   var fastBlade = []
+  var spellblade = []
   var archery = []
   var firearms = []
+  var heavyOrdnance = []
   var thrown = []
   var shields = []
 
@@ -151,7 +166,11 @@ ServerEvents.tags('item', function (event) {
     // Direct exact-ID handlers for Scorched Guns firearms, Cataclysm: Spellbooks, and Reliquary
     if (ns === 'scguns') {
       if (SYNOTA_SCGUNS_FIREARMS[p] === true) {
-        firearms.push(id)
+        if (SYNOTA_SCGUNS_HEAVY_ENERGY[p] === true) {
+          heavyOrdnance.push(id)
+        } else {
+          firearms.push(id)
+        }
         if (p === 'iron_javelin' || p === 'iron_spear') {
           thrown.push(id)
         }
@@ -169,28 +188,54 @@ ServerEvents.tags('item', function (event) {
     }
 
     if (ns === 'cataclysm_spellbooks') {
-      if (p === 'amber_staff' || p === 'bloom_stone_staff' || p === 'coral_staff' || p === 'void_staff' || p === 'spirit_sunderer') {
+      if (p === 'amber_staff' || p === 'bloom_stone_staff' || p === 'coral_staff' || p === 'void_staff') {
         longReach.push(id)
         return
       }
-      if (p === 'monstrous_flamberge' || p === 'hellfire_forge' || p === 'the_berserker' || p === 'the_combuster') {
-        heavyWeapon.push(id)
+      if (p === 'monstrous_flamberge' || p === 'hellfire_forge' || p === 'the_berserker' || p === 'the_combuster' ||
+          p === 'murasama_blade' || p === 'gauntlet_of_power' || p === 'the_nightstalker' || p === 'spellstealer' ||
+          p === 'burst_sheath' || p === 'spirit_sunderer') {
+        spellblade.push(id)
         return
       }
-      if (p === 'murasama_blade' || p === 'gauntlet_of_power' || p === 'the_nightstalker' || p === 'spellstealer' || p === 'burst_sheath') {
-        fastBlade.push(id)
-        return
-      }
-      if (p === 'gauntlet_of_gattling') {
-        firearms.push(id)
-        fastBlade.push(id)
-        return
-      }
-      if (p === 'disc_driver') {
-        firearms.push(id)
+      if (p === 'gauntlet_of_gattling' || p === 'disc_driver') {
+        heavyOrdnance.push(id)
         return
       }
       return
+    }
+
+    if (ns === 'irons_spellbooks') {
+      if (p.indexOf('rapier') !== -1 || p.indexOf('flamberge') !== -1 || p.indexOf('spellbreaker') !== -1 ||
+          p.indexOf('hellrazor') !== -1 || p.indexOf('magehunter') !== -1 || p.indexOf('misery') !== -1 ||
+          p.indexOf('twilight_gale') !== -1 || p.indexOf('boreal_blade') !== -1 || p.indexOf('decrepit_scythe') !== -1 ||
+          p.indexOf('truthseeker') !== -1) {
+        spellblade.push(id)
+        return
+      }
+    }
+
+    if (ns === 'ars_nouveau' || ns === 'ars_elemental') {
+      if (p.indexOf('enchanters_sword') !== -1 || p.indexOf('enchanters_scythe') !== -1) {
+        spellblade.push(id)
+        return
+      }
+    }
+
+    if (ns === 'malum') {
+      if (p === 'soul_stained_steel_sword' || p === 'soul_stained_steel_scythe' || p === 'soul_stained_steel_axe' ||
+          p === 'tyrving' || p === 'edge_of_deliverance' || p === 'weight_of_worlds' || p === 'unwinding_chaos') {
+        spellblade.push(id)
+        return
+      }
+    }
+
+    if (ns === 'eternal_starlight') {
+      if (p === 'rage_of_stars' || p === 'energy_sword' || p === 'starfire_sword' ||
+          p === 'moonring_greatsword' || p === 'shattered_sword') {
+        spellblade.push(id)
+        return
+      }
     }
 
     if (ns === 'reliquary') {
@@ -199,7 +244,7 @@ ServerEvents.tags('item', function (event) {
         return
       }
       if (p === 'magicbane') {
-        fastBlade.push(id)
+        spellblade.push(id)
         return
       }
       if (p === 'mercy_cross') {
@@ -228,6 +273,12 @@ ServerEvents.tags('item', function (event) {
       if (p.indexOf('chakram') !== -1) {
         thrown.push(id)
         fastBlade.push(id)
+        return
+      }
+      if (p.indexOf('runic_') === 0 || p === 'magiblade' || p === 'magiscythe' || p === 'magispear' ||
+          p.endsWith('estoc') || p === 'arcanethyst' || p === 'caelestis' || p.indexOf('lichblade') !== -1 ||
+          p === 'decaying_relic' || p === 'dormant_relic' || p === 'righteous_relic' || p === 'tainted_relic') {
+        spellblade.push(id)
         return
       }
       if (SYNOTA_SIMPLYSWORDS_REACH[p] === true) {
@@ -266,13 +317,17 @@ ServerEvents.tags('item', function (event) {
     }
 
     if (
+      p.indexOf('railgun') !== -1 || p.indexOf('laser_gatling') !== -1 || p.indexOf('shoulder_weapon') !== -1 ||
+      p.indexOf('ender_blaster') !== -1 || p.indexOf('infinity_launcher') !== -1 || p.indexOf('portable_laser') !== -1 ||
+      p.indexOf('powder_cannon') !== -1 || p.indexOf('meteor_cannon') !== -1 || p.indexOf('rocket_launcher') !== -1
+    ) {
+      heavyOrdnance.push(id)
+    } else if (
       p.indexOf('pistol') !== -1 || p.indexOf('rifle') !== -1 || p.indexOf('shotgun') !== -1 ||
-      p.indexOf('blunderbuss') !== -1 || p.indexOf('handcannon') !== -1 || p.indexOf('railgun') !== -1 ||
-      p.indexOf('gatling') !== -1 || p.indexOf('shoulder_weapon') !== -1 || p.indexOf('dart_shooter') !== -1 ||
-      p.indexOf('blowgun') !== -1 || p.indexOf('vulcan') !== -1 || p.indexOf('ender_blaster') !== -1 ||
-      p.indexOf('powder_cannon') !== -1 || p.indexOf('meteor_cannon') !== -1 || p.indexOf('rocket_launcher') !== -1 ||
-      p.indexOf('infinity_launcher') !== -1 || p.indexOf('mana_gun') !== -1 || p.indexOf('flare_gun') !== -1 ||
-      p.indexOf('portable_laser') !== -1 || p.indexOf('napoleon') !== -1
+      p.indexOf('blunderbuss') !== -1 || p.indexOf('handcannon') !== -1 ||
+      p.indexOf('gatling') !== -1 || p.indexOf('dart_shooter') !== -1 ||
+      p.indexOf('blowgun') !== -1 || p.indexOf('vulcan') !== -1 ||
+      p.indexOf('mana_gun') !== -1 || p.indexOf('flare_gun') !== -1 || p.indexOf('napoleon') !== -1
     ) {
       firearms.push(id)
     }
@@ -340,8 +395,10 @@ ServerEvents.tags('item', function (event) {
   if (longReach.length > 0) event.add('synota:perk_long_reach', longReach)
   if (heavyWeapon.length > 0) event.add('synota:perk_heavy_weapon', heavyWeapon)
   if (fastBlade.length > 0) event.add('synota:perk_fast_blade', fastBlade)
+  if (spellblade.length > 0) event.add('synota:perk_spellblade', spellblade)
   if (archery.length > 0) event.add('synota:perk_archery', archery)
   if (firearms.length > 0) event.add('synota:perk_firearms', firearms)
+  if (heavyOrdnance.length > 0) event.add('synota:perk_heavy_ordnance', heavyOrdnance)
   if (thrown.length > 0) event.add('synota:perk_thrown', thrown)
   if (shields.length > 0) event.add('synota:perk_shield', shields)
 })

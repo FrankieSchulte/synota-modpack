@@ -29,6 +29,7 @@ public final class SynotaSettingsMigration {
     private static final String MARKER_V2 = "config/synota_nf21_migration_v2.marker";
     private static final String MARKER_V3 = "config/synota_nf21_migration_v3.marker";
     private static final String MARKER_V4 = "config/synota_nf21_migration_v4.marker";
+    private static final String MARKER_V5 = "config/synota_nf21_migration_v5.marker";
     private static final Gson PRETTY_GSON = new GsonBuilder().setPrettyPrinting().create();
 
     private SynotaSettingsMigration() {}
@@ -39,6 +40,7 @@ public final class SynotaSettingsMigration {
         runMigrationV2(gameDir);
         runMigrationV3(gameDir);
         runMigrationV4(gameDir);
+        runMigrationV5(gameDir);
     }
 
     private static void runMigrationV1(Path gameDir) {
@@ -152,6 +154,24 @@ public final class SynotaSettingsMigration {
             SynotaCore.LOGGER.info("[Synota] Completed NeoForge 1.21.1 client settings migration v4.");
         } catch (Throwable t) {
             SynotaCore.LOGGER.warn("[Synota] Early settings migration v4 skipped: {}", t.getMessage());
+        }
+    }
+
+    /**
+     * v5 cleanup migration:
+     * - Deletes stale config/inventory_tabs.json after removing Improved Inventory Tabs from the pack.
+     */
+    private static void runMigrationV5(Path gameDir) {
+        Path marker = gameDir.resolve(MARKER_V5);
+        if (Files.exists(marker)) return;
+
+        try {
+            Files.deleteIfExists(gameDir.resolve("config/inventory_tabs.json"));
+            Files.createDirectories(marker.getParent());
+            Files.writeString(marker, "migrated=nf21_v5\n", StandardCharsets.UTF_8);
+            SynotaCore.LOGGER.info("[Synota] Completed NeoForge 1.21.1 client settings migration v5.");
+        } catch (Throwable t) {
+            SynotaCore.LOGGER.warn("[Synota] Early settings migration v5 skipped: {}", t.getMessage());
         }
     }
 

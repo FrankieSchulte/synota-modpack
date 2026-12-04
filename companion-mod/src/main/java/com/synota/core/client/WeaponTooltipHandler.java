@@ -33,6 +33,14 @@ public final class WeaponTooltipHandler {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onItemTooltip(ItemTooltipEvent event) {
+        try {
+            handleItemTooltip(event);
+        } catch (Throwable ignored) {
+            // Never let tooltip analysis throw during async Creative Search indexing
+        }
+    }
+
+    private void handleItemTooltip(ItemTooltipEvent event) {
         ItemStack stack = event.getItemStack();
         if (stack.isEmpty()) return;
 
@@ -172,10 +180,12 @@ public final class WeaponTooltipHandler {
             case MELEE_HEAVY -> "Heavy Weapon (Axes, Greatswords, Hammers)";
             case MELEE_FAST -> "Fast Blade & Fist (Daggers, Katanas, Gauntlets)";
             case MELEE_REACH -> "Long Reach (Polearms, Spears, Scythes)";
+            case MELEE_SPELLBLADE -> "Spellblade & Runic (Arcane & Soul-Infused Blades)";
             case MELEE_GENERAL -> "General Melee (Swords & Blades)";
             case RANGED_ARCHERY -> "Archery (Bows & Crossbows)";
-            case RANGED_FIREARMS -> "Firearms & Cannons (Guns, Rifles, Ordnance)";
-            case RANGED_THROWN -> "Thrown & Ordnance (Spears, Chakrams, Shurikens)";
+            case RANGED_FIREARMS -> "Ballistic Firearms (Pistols, Shotguns, Rifles)";
+            case RANGED_ENERGY_HEAVY -> "Heavy Ordnance & Lasers (Cannons, Plasma, Railguns)";
+            case RANGED_THROWN -> "Thrown & Boomerangs (Spears, Chakrams, Boomerangs)";
             case RANGED_GENERAL -> "General Ranged";
             case MAGIC_OFFENSE -> "Arcane Offense (Magic Spells & Staves)";
             case MAGIC_HEALING -> "Restoration Magic (Healing & Flasks)";
@@ -183,6 +193,7 @@ public final class WeaponTooltipHandler {
             case MAGIC_SUPPORT -> "Party Support Magic (Buffs & Wards)";
             case MAGIC_GENERAL -> "General Magic";
             case DEFENSE_SHIELD -> "Shieldcraft (Shields & Guard)";
+            case DEFENSE_EVASION -> "Agility & Evasion (Light Armor & Dodge)";
             case DEFENSE_ARMOR -> "Armor & Vitality";
         };
     }

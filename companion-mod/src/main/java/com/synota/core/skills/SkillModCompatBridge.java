@@ -48,8 +48,10 @@ import java.util.function.Consumer;
 public final class SkillModCompatBridge {
     private static final long CAST_XP_ICD_MS = 2500L;
     private static final long SUPPORT_WARD_ICD_MS = 8000L;
+    private static final long HEAL_MARTYR_ICD_MS = 6000L;
 
     private static final Map<UUID, Long> SUPPORT_WARD_LAST_MS = new ConcurrentHashMap<>();
+    private static final Map<UUID, Long> HEAL_MARTYR_LAST_MS = new ConcurrentHashMap<>();
     private static final Map<UUID, Long> SUPPORT_AURA_LAST_MS = new ConcurrentHashMap<>();
     private static final Map<UUID, Long> IRONS_CAST_XP_LAST_MS = new ConcurrentHashMap<>();
     private static final Map<UUID, Long> HEAL_XP_LAST_MS = new ConcurrentHashMap<>();
@@ -309,8 +311,9 @@ public final class SkillModCompatBridge {
         data.setLastUsedSubcategory(SkillCategory.MAGIC, PerkSubcategory.MAGIC_HEALING);
         PlayerSkillData.save(caster, data);
 
-        // 1. Bonus healing percentage (Mending Grace + Soothing Light + Sanctuary Light)
+        // 1. Bonus healing percentage (Mending Grace + Gentle Conduit + Soothing Light + Sanctuary Light)
         float bonusPct = data.getPerkRank("magic_mending_grace") * 0.06f
+                + data.getPerkRank("magic_heal_efficiency") * 0.05f
                 + data.getPerkRank("magic_soothing_light") * 0.10f
                 + data.getPerkRank("magic_leg_overheal_sanctuary") * 0.16f;
         float extraHeal = baseHeal * bonusPct;
@@ -342,6 +345,37 @@ public final class SkillModCompatBridge {
                     ally.heal(pulseHeal);
                     caster.serverLevel().sendParticles(ParticleTypes.HEART, ally.getX(), ally.getY() + 1.4, ally.getZ(), 2, 0.25, 0.2, 0.25, 0.0);
                 }
+            }
+        }
+
+        // 4b. Mercy's Reach (extra heal on the lowest-HP ally within 12b)
+        int mercyRank = data.getPerkRank("magic_heal_mend_ally");
+        if (mercyRank > 0) {
+            ServerPlayer lowest = null;
+            float lowestRatio = 1.0f;
+            for (ServerPlayer ally : caster.serverLevel().players()) {
+                if (!ally.isAlive() || ally.distanceToSqr(caster) > 144.0) continue;
+                float ratio = ally.getHealth() / Math.max(1.0f, ally.getMaxHealth());
+                if (ratio < lowestRatio) {
+                    lowestRatio = ratio;
+                    lowest = ally;
+                }
+            }
+            if (lowest != null) {
+                lowest.heal(mercyRank * 2.0f);
+                caster.serverLevel().sendParticles(ParticleTypes.HEART, lowest.getX(), lowest.getY() + 1.5, lowest.getZ(), 3, 0.25, 0.2, 0.25, 0.0);
+            }
+        }
+
+        // 4c. Divine Grace (caster gains Absorption HP on heal cast, 6s ICD)
+        int martyrRank = data.getPerkRank("magic_heal_martyr_ward");
+        if (martyrRank > 0) {
+            long nowMs = System.currentTimeMillis();
+            long last = HEAL_MARTYR_LAST_MS.getOrDefault(caster.getUUID(), 0L);
+            if (nowMs - last >= HEAL_MARTYR_ICD_MS) {
+                HEAL_MARTYR_LAST_MS.put(caster.getUUID(), nowMs);
+                float abs = Math.min(14.0f, Math.max(caster.getAbsorptionAmount(), martyrRank * 3.0f));
+                caster.setAbsorptionAmount(abs);
             }
         }
 
@@ -456,6 +490,28 @@ public final class SkillModCompatBridge {
                 }
             }
         }
+
+        // 5. Inspiring Aura (restore Mana to nearby allies)
+        int clarityRank = data.getPerkRank("magic_support_clarity");
+        if (clarityRank > 0) {
+            float frac = clarityRank * 0.06f;
+            for (ServerPlayer ally : level.players()) {
+                if (ally != sp && ally.isAlive() && ally.distanceToSqr(sp) <= 100.0) {
+                    restoreManaFraction(ally, frac);
+                }
+            }
+        }
+
+        // 6. Sanctified Chant (Resistance I to nearby allies)
+        int bulwarkRank = data.getPerkRank("magic_support_bulwark");
+        if (bulwarkRank > 0) {
+            int ticks = Math.round((3 + bulwarkRank * 2) * 20 * durMult);
+            for (ServerPlayer ally : level.players()) {
+                if (ally.isAlive() && ally.distanceToSqr(sp) <= 100.0) {
+                    ally.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, ticks, 0, true, false));
+                }
+            }
+        }
     }
 
     private static boolean rollFreeCast(ServerPlayer player, PlayerSkillData data) {
@@ -505,6 +561,47 @@ public final class SkillModCompatBridge {
                 }
             } catch (Throwable ignored) {}
         }
+    }
+
+    /**
+     * Returns the player's highest current mana ratio (0.0..1.0) across Iron's Spells and Ars Nouveau
+     * for mana-threshold perks ({@code magic_overflow_focus}, {@code melee_leg_spellblade_overload}).
+     */
+    public static float getManaFraction(ServerPlayer player) {
+        if (player == null) return 0.5f;
+        float best = -1.0f;
+        if (ironsLoaded && ironsGetPlayerMagicData != null) {
+            try {
+                float maxMana = 100.0f;
+                Optional<Holder.Reference<Attribute>> attrOpt = BuiltInRegistries.ATTRIBUTE
+                        .getHolder(ResourceLocation.fromNamespaceAndPath("irons_spellbooks", "max_mana"));
+                if (attrOpt.isPresent()) {
+                    AttributeInstance inst = player.getAttribute(attrOpt.get());
+                    if (inst != null && inst.getValue() > 0.0) {
+                        maxMana = (float) inst.getValue();
+                    }
+                }
+                Object md = ironsGetPlayerMagicData.invoke(null, player);
+                if (md != null) {
+                    Method getMana = md.getClass().getMethod("getMana");
+                    float cur = ((Number) getMana.invoke(md)).floatValue();
+                    best = Math.max(best, Math.max(0.0f, Math.min(1.0f, cur / Math.max(1.0f, maxMana))));
+                }
+            } catch (Throwable ignored) {}
+        }
+        if (arsLoaded && arsGetManaCap != null && arsGetMaxMana != null) {
+            try {
+                Object raw = arsGetManaCap.invoke(null, player);
+                Object cap = (raw instanceof Optional<?> opt) ? opt.orElse(null) : raw;
+                if (cap != null) {
+                    int max = (Integer) arsGetMaxMana.invoke(cap);
+                    Method getCur = cap.getClass().getMethod("getCurrentMana");
+                    double cur = ((Number) getCur.invoke(cap)).doubleValue();
+                    best = Math.max(best, (float) Math.max(0.0, Math.min(1.0, cur / Math.max(1, max))));
+                }
+            } catch (Throwable ignored) {}
+        }
+        return best >= 0.0f ? best : 0.75f;
     }
 
     public static boolean isMagicItem(Player player) {

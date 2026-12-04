@@ -28,10 +28,10 @@ class HardwareProfileGuardrailsTest {
         assertTrue(b.voxyDontUseSodiumBuilderThreads());
         assertEquals(150, b.vssMaxColumnsPerSecond());
         assertEquals(10, b.irisMaxShadowRenderDistance());
-        assertEquals(2048, b.blissShadowMapResolution());
-        assertEquals(160.0f, b.blissShadowDistance());
-        assertEquals(6, b.blissVlSamples());
-        assertEquals(1.00f, b.blissVlRenderScale());
+        assertEquals(2048, b.shaderShadowMapResolution());
+        assertEquals(160.0f, b.shaderShadowDistance());
+        assertEquals(12, b.photonSsrtSteps());
+        assertEquals(8, b.photonPcfMaxSteps());
         assertFalse(b.heapTooHighForHostRam());
 
         // Without Voxy, HIGH keeps full vanilla RD 14 / entityDist 1.25
@@ -52,7 +52,7 @@ class HardwareProfileGuardrailsTest {
         assertEquals(32.0f, b.voxySectionRenderDistance());
         assertEquals(3, b.voxyServiceThreads());
         assertEquals(200, b.vssMaxColumnsPerSecond());
-        assertEquals(2048, b.blissShadowMapResolution());
+        assertEquals(2048, b.shaderShadowMapResolution());
         assertEquals("Full Hardware Budget", b.guardrailSummary());
     }
 
@@ -77,7 +77,7 @@ class HardwareProfileGuardrailsTest {
         assertEquals(32.0f, b.voxySectionRenderDistance());
         assertEquals(3, b.voxyServiceThreads());
         assertEquals(200, b.vssMaxColumnsPerSecond());
-        assertEquals(2048, b.blissShadowMapResolution());
+        assertEquals(2048, b.shaderShadowMapResolution());
         assertTrue(b.guardrailSummary().contains("AMD GL Safe Mode"));
     }
 
@@ -93,10 +93,10 @@ class HardwareProfileGuardrailsTest {
         assertEquals(20.0f, b.voxySectionRenderDistance());
         assertEquals(1, b.voxyServiceThreads());
         assertEquals(100, b.vssMaxColumnsPerSecond());
-        assertEquals(1024, b.blissShadowMapResolution());
-        assertEquals(96.0f, b.blissShadowDistance());
-        assertEquals(6, b.blissVlSamples());
-        assertEquals(0.50f, b.blissVlRenderScale());
+        assertEquals(1024, b.shaderShadowMapResolution());
+        assertEquals(96.0f, b.shaderShadowDistance());
+        assertEquals(8, b.photonSsrtSteps());
+        assertEquals(6, b.photonPcfMaxSteps());
         assertEquals(8, b.irisMaxShadowRenderDistance());
         assertTrue(b.heapTooHighForHostRam());
         assertTrue(b.guardrailSummary().contains("16 GB RAM Cap"));
@@ -115,7 +115,7 @@ class HardwareProfileGuardrailsTest {
         assertEquals(26.0f, b.voxySectionRenderDistance());
         assertEquals(3, b.voxyServiceThreads());
         assertEquals(200, b.vssMaxColumnsPerSecond());
-        assertEquals(2048, b.blissShadowMapResolution());
+        assertEquals(2048, b.shaderShadowMapResolution());
         assertTrue(b.guardrailSummary().contains("10 GB VRAM Cap"));
     }
 
@@ -132,7 +132,7 @@ class HardwareProfileGuardrailsTest {
         assertEquals(20.0f, b.voxySectionRenderDistance());
         assertEquals(1, b.voxyServiceThreads());
         assertEquals(100, b.vssMaxColumnsPerSecond());
-        assertEquals(2048, b.blissShadowMapResolution());
+        assertEquals(2048, b.shaderShadowMapResolution());
         assertFalse(b.heapTooHighForHostRam()); // 7 GB heap is safe on 16 GB host
     }
 
@@ -149,10 +149,10 @@ class HardwareProfileGuardrailsTest {
         assertEquals(20.0f, b.voxySectionRenderDistance());
         assertEquals(2, b.voxyServiceThreads());
         assertEquals(200, b.vssMaxColumnsPerSecond());
-        assertEquals(1024, b.blissShadowMapResolution());
-        assertEquals(96.0f, b.blissShadowDistance());
-        assertEquals(6, b.blissVlSamples());
-        assertEquals(0.50f, b.blissVlRenderScale());
+        assertEquals(1024, b.shaderShadowMapResolution());
+        assertEquals(96.0f, b.shaderShadowDistance());
+        assertEquals(8, b.photonSsrtSteps());
+        assertEquals(6, b.photonPcfMaxSteps());
         assertEquals(8, b.irisMaxShadowRenderDistance());
     }
 

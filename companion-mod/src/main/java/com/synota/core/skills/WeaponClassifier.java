@@ -14,6 +14,7 @@ import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.TridentItem;
 
 import java.util.Locale;
+import java.util.Set;
 
 /**
  * Classifies held/used weapons, shields, and spells across all installed NeoForge 1.21.1 mods
@@ -24,12 +25,27 @@ public final class WeaponClassifier {
     private static volatile boolean scgunsClassResolved = false;
     private static volatile Class<?> scgunsGunItemClass = null;
 
+    /**
+     * Scorched Guns 1.5 energy, plasma, laser, gauss, rocket, grenade, and heavy cannon paths
+     * routed to {@link PerkSubcategory#RANGED_ENERGY_HEAVY} instead of standard ballistic firearms.
+     */
+    private static final Set<String> SCGUNS_HEAVY_ENERGY = Set.of(
+            "arc_worker", "astella", "blasphemy", "blooper", "bomb_lance",
+            "cr4k_mining_laser", "dark_matter", "dozier_rl", "earths_corpse",
+            "echoes_2", "fencer_thumper", "flayed_god", "freyr", "gauss_rifle",
+            "gyrojet_pistol", "hammer_gl", "hullbreaker", "hyperbaria",
+            "laser_musket", "llr_director", "locust", "newborn_cyst",
+            "plasgun", "plasmabuss", "prima_materia", "pulsar",
+            "pyroclastic_flow", "railworker", "raygun", "red_raydar",
+            "rocket_rifle", "sculk_resonator", "shard_culler", "shellurker",
+            "soul_drummer", "sterilizer", "terra_incognita", "teslock_rifle",
+            "thunderhead", "whizzbanger"
+    );
+
     private WeaponClassifier() {}
 
     /**
-     * Reflection-safe check for any Scorched Guns Neoforged firearm ({@code top.ribs.scguns.item.GunItem}),
-     * ensuring all 141 firearms classify cleanly into {@link PerkSubcategory#RANGED_FIREARMS}
-     * regardless of custom item ID naming.
+     * Reflection-safe check for any Scorched Guns Neoforged firearm ({@code top.ribs.scguns.item.GunItem}).
      */
     public static boolean isScorchedGun(Item item) {
         if (item == null) return false;
@@ -46,6 +62,10 @@ public final class WeaponClassifier {
 
     public static boolean isScorchedGun(ItemStack stack) {
         return stack != null && !stack.isEmpty() && isScorchedGun(stack.getItem());
+    }
+
+    public static boolean isHeavyEnergyScorchedGunPath(String path) {
+        return path != null && SCGUNS_HEAVY_ENERGY.contains(path.toLowerCase(Locale.ROOT));
     }
 
     /**
@@ -80,7 +100,8 @@ public final class WeaponClassifier {
     }
 
     /**
-     * Classifies a melee weapon into Heavy Weapons, Fast Blades &amp; Fists, Long Reach, or General Melee.
+     * Classifies a melee weapon into Spellblades &amp; Runic, Long Reach, Heavy Weapons,
+     * Fast Blades &amp; Fists, or General Melee.
      */
     public static PerkSubcategory classifyMeleeWeapon(ItemStack stack) {
         if (stack == null || stack.isEmpty()) return PerkSubcategory.MELEE_GENERAL;
@@ -92,25 +113,32 @@ public final class WeaponClassifier {
             return PerkSubcategory.MELEE_GENERAL;
         }
 
+        // 0. Spellblades & Runic: Melee+Magic hybrid weapons across Cataclysm: Spellbooks,
+        //    Iron's Spells, Ars Nouveau/Elemental, Simply Swords Runic/Arcane, Malum Spirit arms,
+        //    Eternal Starlight starlight/energy blades, Reliquary Magicbane, Forbidden & Arcanus Draco Arcanus
+        if (isSpellbladeWeapon(ns, path)) {
+            return PerkSubcategory.MELEE_SPELLBLADE;
+        }
+
         // 1. Long Reach: Spears, Halberds, Bardiches, Lances, Glaives, Warglaives, Tridents, Scythes, Staves, Simply Swords Reach Uniques
         if (stack.getItem() instanceof TridentItem
                 || path.contains("spear") || path.contains("halberd") || path.contains("bardiche")
                 || path.contains("lance") || path.contains("glaive") || path.contains("pike")
                 || path.contains("scythe") || path.contains("trident") || path.contains("soul_render")
                 || path.contains("soulrender") || path.contains("soulpyre") || path.contains("icewhisper")
-                || path.contains("arcanethyst") || path.contains("thunderbrand") || path.contains("livyatan")
+                || path.contains("thunderbrand") || path.contains("livyatan")
                 || path.contains("wickpiercer") || path.contains("frostfall") || path.contains("flamewind")
-                || path.contains("tempest") || path.contains("dreadtide") || path.contains("caelestis")
-                || path.contains("dawnquiver") || path.contains("riftmane") || path.contains("spirit_sunderer")
+                || path.contains("tempest") || path.contains("dreadtide")
+                || path.contains("dawnquiver") || path.contains("riftmane") || path.contains("ribboncleaver")
                 || path.contains("ceraunus") || path.contains("astrape") || path.contains("earthdive")
                 || path.contains("agony") || path.contains("moonless") || path.contains("antitheus")
-                || path.contains("edge_of_deliverance")
-                || (ns.equals("wom") && (path.contains("staff") || path.contains("nova") || path.contains("orbit")))
+                || path.contains("birch_branches")
+                || (ns.equals("wom") && (path.contains("staff") || path.contains("nova") || path.contains("orbit") || path.contains("blackstar")))
                 || (ns.equals("mowziesmobs") && path.contains("sculptor_staff"))) {
             return PerkSubcategory.MELEE_REACH;
         }
 
-        // 2. Heavy Weapons: Vanilla/EvilCraft/Oritech/BiC/Simply Swords/Cataclysm Spellbooks/Malum Maces, Greatswords,
+        // 2. Heavy Weapons: Vanilla/EvilCraft/Oritech/BiC/Simply Swords/Cataclysm Maces, Greatswords,
         //    Claymores, Longswords, Axes, Greataxes, Chainsaws, Greathammers, Hammers, Mauls, Cleavers, Heavy Boss Blades
         if (stack.getItem() instanceof MaceItem
                 || stack.getItem() instanceof AxeItem
@@ -121,40 +149,33 @@ public final class WeaponClassifier {
                 || path.contains("cleaver") || path.contains("paxel") || path.contains("war_pick")
                 || path.contains("chainsaw") || path.contains("incinerator") || path.contains("annihilator")
                 || path.contains("immolator") || path.contains("infernal_forge") || path.contains("void_forge")
-                || path.contains("hellfire_forge") || path.contains("brontes") || path.contains("gesetz")
+                || path.contains("brontes") || path.contains("gesetz")
                 || path.contains("solar") || path.contains("ruine") || path.contains("torment")
-                || path.contains("large_sword") || path.contains("darkwarblade") || path.contains("tyrving")
+                || path.contains("large_sword") || path.contains("darkwarblade")
                 || path.contains("the_twist") || path.contains("annihilating_sword")
                 || path.contains("mjolnir") || path.contains("hearthflame") || path.contains("soulkeeper")
-                || path.contains("enigma") || path.contains("hiveheart") || path.contains("lichblade")
+                || path.contains("enigma") || path.contains("hiveheart")
                 || path.contains("the_devourer") || path.contains("sword_on_a_stick") || path.contains("waxweaver")
                 || path.contains("sunfire") || path.contains("harbinger") || path.contains("stormbringer")
-                || path.contains("the_berserker") || path.contains("the_combuster") || path.contains("soul_brazier")
-                || path.contains("meat_shredder") || path.contains("glistering_morning_star")
-                || path.contains("weight_of_worlds") || path.contains("blackstar")
-                || path.contains("hellrazor") || path.contains("ender_slayer")
+                || path.contains("soul_brazier") || path.contains("meat_shredder")
+                || path.contains("glistering_morning_star") || path.contains("ender_slayer")
                 || path.contains("mercy_cross") || path.contains("soulbane")
-                || path.contains("supreme_measure")) {
+                || path.contains("supreme_measure") || path.contains("icy_sweetness")) {
             return PerkSubcategory.MELEE_HEAVY;
         }
 
         // 3. Fast Blades & Fists: Daggers, Knives, Kunai, Katanas, Tachis, Sabers, Cutlasses, Rapiers,
-        //    Twinblades, Sais, Simply Swords Chakrams/Relics & Fast Uniques, Claws, Gauntlets, Bayonets
+        //    Twinblades, Sais, Simply Swords Chakrams & Fast Uniques, Claws, Gauntlets, Bayonets
         if (path.contains("dagger") || path.contains("knife") || path.contains("kunai")
                 || path.contains("athame") || path.contains("katana") || path.contains("tachi")
                 || path.contains("uchigatana") || path.contains("rapier") || path.contains("saber")
                 || path.contains("cutlass") || path.contains("machete") || path.contains("satsujin")
                 || path.contains("twinblade") || path.equals("sai") || path.endsWith("_sai")
-                || path.contains("bayonet") || path.contains("murasama") || path.contains("burst_sheath")
-                || path.contains("spellstealer") || path.contains("the_nightstalker") || path.contains("magicbane")
+                || path.contains("bayonet")
                 || path.contains("gauntlet") || path.contains("claw") || path.contains("glove")
                 || path.contains("fist") || path.contains("knuckle") || path.contains("kama")
                 || path.contains("jabberwocky") || path.contains("herrscher")
                 || path.contains("khopesh") || path.contains("bokken") || path.contains("pig_slayer")
-                || path.contains("birch_branches") || path.contains("icy_sweetness")
-                || path.contains("rage_of_stars") || path.contains("magehunter")
-                || path.contains("misery") || path.contains("spellbreaker")
-                || path.contains("twilight_gale") || path.contains("sundering_anchor")
                 || ("simplyswords".equals(ns) && (path.contains("chakram")
                         || path.contains("emberblade") || path.contains("emberlash")
                         || path.contains("bramblethorn") || path.contains("molten_edge")
@@ -164,10 +185,8 @@ public final class WeaponClassifier {
                         || path.contains("bloodwake") || path.contains("chompolotl")
                         || path.contains("dreadwhisper") || path.contains("gloampiercer")
                         || path.contains("stormscale") || path.contains("wraithfang")
-                        || path.contains("wraithmaw") || path.contains("magiblade")
-                        || path.contains("twisted_blade") || path.contains("decaying_relic")
-                        || path.contains("dormant_relic") || path.contains("righteous_relic")
-                        || path.contains("tainted_relic") || path.contains("twilight")))) {
+                        || path.contains("wraithmaw") || path.contains("twisted_blade")
+                        || path.contains("twilight")))) {
             return PerkSubcategory.MELEE_FAST;
         }
 
@@ -175,35 +194,103 @@ public final class WeaponClassifier {
     }
 
     /**
-     * Classifies a ranged weapon into Bows &amp; Crossbows, Firearms &amp; Cannons, Thrown &amp; Ordnance, or General Ranged.
+     * Returns true for hybrid Spellblade / Runic / Spirit-infused melee weapons that bridge
+     * melee strikes and arcane/soul energy.
+     */
+    public static boolean isSpellbladeWeapon(String ns, String path) {
+        if (ns == null || path == null) return false;
+        if ("cataclysm_spellbooks".equals(ns)) {
+            return path.contains("flamberge") || path.contains("forge") || path.contains("murasama")
+                    || path.contains("spirit_sunderer") || path.contains("spellstealer")
+                    || path.contains("the_berserker") || path.contains("the_combuster")
+                    || path.contains("the_nightstalker") || path.contains("burst_sheath")
+                    || path.contains("gauntlet_of_power");
+        }
+        if ("irons_spellbooks".equals(ns)) {
+            return path.contains("rapier") || path.contains("flamberge") || path.contains("spellbreaker")
+                    || path.contains("hellrazor") || path.contains("magehunter") || path.contains("misery")
+                    || path.contains("twilight_gale") || path.contains("boreal_blade")
+                    || path.contains("decrepit_scythe") || path.contains("truthseeker")
+                    || path.contains("sword") || path.contains("blade") || path.contains("greatsword");
+        }
+        if ("ars_nouveau".equals(ns) || "ars_elemental".equals(ns)) {
+            return path.contains("enchanters_sword") || path.contains("enchanters_scythe")
+                    || path.contains("enchanters_blade");
+        }
+        if ("simplyswords".equals(ns)) {
+            return path.startsWith("runic_") || path.contains("magiblade") || path.contains("magiscythe")
+                    || path.contains("magispear") || path.contains("magic_estoc")
+                    || path.contains("arcanethyst") || path.contains("caelestis")
+                    || path.contains("lichblade") || path.contains("decaying_relic")
+                    || path.contains("dormant_relic") || path.contains("righteous_relic")
+                    || path.contains("tainted_relic");
+        }
+        if ("malum".equals(ns)) {
+            return path.contains("soul_stained_steel_sword") || path.contains("soul_stained_steel_scythe")
+                    || path.contains("soul_stained_steel_axe") || path.contains("tyrving")
+                    || path.contains("edge_of_deliverance") || path.contains("weight_of_worlds")
+                    || path.contains("unwinding_chaos");
+        }
+        if ("eternal_starlight".equals(ns)) {
+            return path.contains("rage_of_stars") || path.contains("energy_sword")
+                    || path.contains("starfire_sword") || path.contains("moonring_greatsword")
+                    || path.contains("shattered_sword");
+        }
+        if ("reliquary".equals(ns) && path.contains("magicbane")) {
+            return true;
+        }
+        if ("forbidden_arcanus".equals(ns) && path.contains("draco_arcanus_sword")) {
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     * Classifies a ranged weapon into Bows &amp; Crossbows, Ballistic Firearms, Heavy Ordnance &amp; Lasers,
+     * Thrown &amp; Boomerangs, or General Ranged.
      */
     public static PerkSubcategory classifyRangedWeapon(ItemStack stack) {
         if (stack == null || stack.isEmpty()) return PerkSubcategory.RANGED_GENERAL;
-        if (isScorchedGun(stack.getItem())) {
-            return PerkSubcategory.RANGED_FIREARMS;
-        }
         ResourceLocation rl = BuiltInRegistries.ITEM.getKey(stack.getItem());
         String path = rl != null ? rl.getPath().toLowerCase(Locale.ROOT) : "";
         String ns = rl != null ? rl.getNamespace().toLowerCase(Locale.ROOT) : "";
 
+        if (isScorchedGun(stack.getItem())) {
+            return isHeavyEnergyScorchedGunPath(path)
+                    ? PerkSubcategory.RANGED_ENERGY_HEAVY
+                    : PerkSubcategory.RANGED_FIREARMS;
+        }
+
         if (isSilentGearNonWeaponPart(ns, path) || "simplyswords".equals(ns)) {
             return PerkSubcategory.RANGED_GENERAL;
         }
+
+        // Heavy Ordnance & Energy Weapons (Lasers, Railguns, Shoulder Cannons, Plasma Blasters, Launchers)
+        if (path.contains("railgun") || path.contains("laser_gatling") || path.contains("portable_laser")
+                || path.contains("shoulder_weapon") || path.contains("ender_blaster")
+                || path.contains("infinity_launcher") || path.contains("disc_driver")
+                || path.contains("gauntlet_of_gattling") || path.contains("cannon")
+                || path.contains("launcher") || path.contains("blaster")
+                || path.contains("plasgun") || path.contains("raygun")) {
+            return PerkSubcategory.RANGED_ENERGY_HEAVY;
+        }
+
         if (stack.getItem() instanceof BowItem || stack.getItem() instanceof CrossbowItem) {
             return PerkSubcategory.RANGED_ARCHERY;
         }
         if (path.contains("bow") || path.contains("crossbow") || path.contains("wrath_of_the_desert")) {
             return PerkSubcategory.RANGED_ARCHERY;
         }
+
+        // Ballistic Firearms & Sidearms
         if (path.contains("pistol") || path.contains("rifle") || path.contains("shotgun")
-                || path.contains("gun") || path.contains("cannon") || path.contains("launcher")
-                || path.contains("railgun") || path.contains("gatling") || path.contains("blaster")
-                || path.contains("shoulder_weapon") || path.contains("dart_shooter")
-                || path.contains("blowgun") || path.contains("portable_laser")
-                || path.contains("blunderbuss") || path.contains("musket")
+                || path.contains("gun") || path.contains("gatling") || path.contains("dart_shooter")
+                || path.contains("blowgun") || path.contains("blunderbuss") || path.contains("musket")
                 || path.contains("napoleon")) {
             return PerkSubcategory.RANGED_FIREARMS;
         }
+
+        // Thrown & Boomerangs
         if (stack.getItem() instanceof TridentItem
                 || path.contains("chakram") || path.contains("throwing") || path.contains("kunai")
                 || path.contains("boomerang") || path.contains("bomb") || path.contains("grenade")
@@ -262,7 +349,7 @@ public final class WeaponClassifier {
 
     /**
      * Infers the currently held item's subcategory for a specific combat track (used at level-up
-     * to weight perks strongly toward the weapon/shield/focus the player is actively holding).
+     * to weight perks strongly toward the weapon/shield/armor style the player is actively using).
      */
     public static PerkSubcategory detectHeldSubcategory(Player player, SkillCategory category) {
         if (player == null) return null;
@@ -314,7 +401,14 @@ public final class WeaponClassifier {
             }
             case DEFENSE -> {
                 if (isHoldingShield(player)) return PerkSubcategory.DEFENSE_SHIELD;
-                return null;
+                // Light-armored / agile builds (armor <= 12 or fast/ranged/magic loadout without shield) lean Evasion
+                if (player.getArmorValue() <= 12) return PerkSubcategory.DEFENSE_EVASION;
+                PerkSubcategory mainMelee = classifyMeleeWeapon(main);
+                PerkSubcategory mainRanged = classifyRangedWeapon(main);
+                if (mainMelee == PerkSubcategory.MELEE_FAST || mainRanged != PerkSubcategory.RANGED_GENERAL) {
+                    return PerkSubcategory.DEFENSE_EVASION;
+                }
+                return PerkSubcategory.DEFENSE_ARMOR;
             }
         }
         return null;

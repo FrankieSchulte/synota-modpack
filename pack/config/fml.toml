@@ -9,7 +9,7 @@ earlyWindowFBScale = 1
 #Early window width
 earlyWindowWidth = 1024
 #Early window provider
-earlyWindowProvider = "fmlearlywindow"
+earlyWindowProvider = "drippy_early_window"
 #Early window starts maximized
 earlyWindowMaximized = false
 #Skip specific GL versions, may help with buggy graphics card drivers

@@ -4,20 +4,22 @@ import java.util.Locale;
 
 /**
  * Weapon, spell, and defensive subcategories used for build-affinity perk weighting
- * and specialized combat triggers.
+ * and specialized combat triggers across all 18 combat subclasses.
  */
 public enum PerkSubcategory {
     // Melee
     MELEE_GENERAL("melee_general", SkillCategory.MELEE, "All Melee", true),
     MELEE_HEAVY("melee_heavy", SkillCategory.MELEE, "Heavy Weapons", false),
-    MELEE_FAST("melee_fast", SkillCategory.MELEE, "Fast Blades", false),
+    MELEE_FAST("melee_fast", SkillCategory.MELEE, "Fast Blades & Fists", false),
     MELEE_REACH("melee_reach", SkillCategory.MELEE, "Long Reach", false),
+    MELEE_SPELLBLADE("melee_spellblade", SkillCategory.MELEE, "Spellblades & Runic", false),
 
     // Ranged
     RANGED_GENERAL("ranged_general", SkillCategory.RANGED, "All Ranged", true),
     RANGED_ARCHERY("ranged_archery", SkillCategory.RANGED, "Bows & Crossbows", false),
-    RANGED_FIREARMS("ranged_firearms", SkillCategory.RANGED, "Firearms & Cannons", false),
-    RANGED_THROWN("ranged_thrown", SkillCategory.RANGED, "Thrown & Ordnance", false),
+    RANGED_FIREARMS("ranged_firearms", SkillCategory.RANGED, "Ballistic Firearms", false),
+    RANGED_ENERGY_HEAVY("ranged_energy_heavy", SkillCategory.RANGED, "Heavy Ordnance & Lasers", false),
+    RANGED_THROWN("ranged_thrown", SkillCategory.RANGED, "Thrown & Boomerangs", false),
 
     // Magic (includes Offense, Healing, Summoning & Party Support)
     MAGIC_GENERAL("magic_general", SkillCategory.MAGIC, "All Magic", true),
@@ -26,9 +28,10 @@ public enum PerkSubcategory {
     MAGIC_SUMMONING("magic_summoning", SkillCategory.MAGIC, "Summoning", false),
     MAGIC_SUPPORT("magic_support", SkillCategory.MAGIC, "Party Buffs", false),
 
-    // Defense (Armor & Shields)
+    // Defense (Armor, Shields & Evasion)
     DEFENSE_ARMOR("defense_armor", SkillCategory.DEFENSE, "Armor & Vitality", true),
-    DEFENSE_SHIELD("defense_shield", SkillCategory.DEFENSE, "Shieldcraft", false);
+    DEFENSE_SHIELD("defense_shield", SkillCategory.DEFENSE, "Shieldcraft", false),
+    DEFENSE_EVASION("defense_evasion", SkillCategory.DEFENSE, "Agility & Evasion", false);
 
     public final String id;
     public final SkillCategory category;

@@ -57,10 +57,10 @@ public record HardwareProfile(
             boolean vssIngestBackpressure,
             boolean vssSlowStartOnJoin,
             int irisMaxShadowRenderDistance,
-            int blissShadowMapResolution,
-            float blissShadowDistance,
-            int blissVlSamples,
-            float blissVlRenderScale,
+            int shaderShadowMapResolution,
+            float shaderShadowDistance,
+            int photonSsrtSteps,
+            int photonPcfMaxSteps,
             boolean epicFightForceDisableComputeShader,
             boolean heapTooHighForHostRam,
             String guardrailSummary
@@ -72,7 +72,7 @@ public record HardwareProfile(
             String shaderLabel = switch (preset) {
                 case LOW -> "Shaders OFF";
                 case MEDIUM -> "Solas Shaders";
-                case HIGH -> blissShadowMapResolution <= 1024 ? "Bliss Shaders (1024px)" : "Bliss Shaders";
+                case HIGH -> shaderShadowMapResolution <= 1024 ? "Photon Shaders (1024px)" : "Photon Shaders";
             };
             return shaderLabel
                     + " · Voxy " + Math.round(voxySectionRenderDistance) + "ch"
@@ -332,7 +332,7 @@ public record HardwareProfile(
                 voxyEnvFog = false;
                 voxySsao = "auto";
                 vssRate = 200;
-                // Matches 10-chunk vanilla RD (Bliss/Photon shadowDistance=160.0) so real tree shadows reach the Voxy seam
+                // Matches 10-chunk vanilla RD (Photon shadowDistance=160.0) so real tree shadows reach the Voxy seam
                 irisMaxShadow = 10;
             }
             default -> throw new IllegalStateException("Unexpected preset: " + effective);
@@ -381,16 +381,16 @@ public record HardwareProfile(
         }
         // >= 29 GB RAM (32 GB tier): full preset Voxy RD (32ch) & VSS rate (200 cols/s), gated by VRAM & CPU
 
-        // 3. GPU VRAM Guardrail (Bliss/Photon shadow map + VL scale + Voxy sectionRenderDistance)
-        int blissShadowRes = 2048;
-        float blissShadowDist = 160.0f;
-        int blissVlSamples = 6;
-        float blissVlRenderScale = 1.00f;
+        // 3. GPU VRAM Guardrail (Photon shadow map + SSRT/PCF steps + Voxy sectionRenderDistance)
+        int shaderShadowRes = 2048;
+        float shaderShadowDist = 160.0f;
+        int photonSsrtSteps = 12;
+        int photonPcfMaxSteps = 8;
         if (vramMb > 0 && vramMb <= VRAM_8GB_CEILING_MB) {
-            blissShadowRes = 1024;
-            blissShadowDist = 96.0f;
-            blissVlSamples = 6;
-            blissVlRenderScale = 0.50f;
+            shaderShadowRes = 1024;
+            shaderShadowDist = 96.0f;
+            photonSsrtSteps = 8;
+            photonPcfMaxSteps = 6;
             voxyRd = Math.min(voxyRd, 20.0f);
             irisMaxShadow = Math.min(irisMaxShadow, 8);
             notes.add("8 GB VRAM Cap");
@@ -428,10 +428,10 @@ public record HardwareProfile(
                 true,  // ingest_backpressure MUST stay true
                 true,  // slow_start_on_join MUST stay true
                 irisMaxShadow,
-                blissShadowRes,
-                blissShadowDist,
-                blissVlSamples,
-                blissVlRenderScale,
+                shaderShadowRes,
+                shaderShadowDist,
+                photonSsrtSteps,
+                photonPcfMaxSteps,
                 epicFightDisableCompute,
                 heapTooHigh,
                 summary

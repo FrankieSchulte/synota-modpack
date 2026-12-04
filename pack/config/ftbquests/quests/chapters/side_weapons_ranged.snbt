@@ -1,0 +1,1074 @@
+{
+	id: "8B41E7A29C53D0F4"
+	group: "3B8D4F129C60A7E5"
+	order_index: 6
+	filename: "side_weapons_ranged"
+	title: "Ranged Weapons Compendium"
+	icon: { id: "scguns:astella" }
+	default_quest_shape: "rsquare"
+	default_hide_dependency_lines: true
+	quests: [
+		{
+			id: "033EF5ADF470A84D"
+			title: "Tier 0: Primitive Ranged Weapons"
+			subtitle: "Unlocked on spawn · Bows, Crossbows \\& Early Thrown"
+			x: -2.0d
+			y: 0.0d
+			shape: "diamond"
+			size: 1.45d
+			optional: true
+			icon: { id: "minecraft:bow" }
+			description: [
+				"Starter bows, crossbows, spears, and blowguns available immediately on spawn."
+				""
+				"Acquire any weapon to complete its entry \\& click its task for JEI recipes!"
+			]
+			tasks: [
+				{
+					id: "A813A925DF2586A6"
+					type: "checkmark"
+					title: "Browse Tier 0 catalog"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "5818DEEB067F497F"
+			title: "Vanilla: Bow"
+			subtitle: "Tier 0 · Archery"
+			x: 0.0d
+			y: 0.0d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "minecraft:bow" }
+			description: [
+				"Classic wooden Bow — trains Archery perks immediately."
+			]
+			tasks: [
+				{
+					id: "EDBD7FF6EAD83472"
+					item: { count: 1, id: "minecraft:bow" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "6A63344E3C33D9F9"
+			title: "Vanilla: Crossbow"
+			subtitle: "Tier 0 · Archery"
+			x: 1.6d
+			y: 0.0d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "minecraft:crossbow" }
+			description: [
+				"Loaded Crossbow — pairs with Piercing, Multishot \\& Quick Charge."
+			]
+			tasks: [
+				{
+					id: "0E23D18CE846007F"
+					item: { count: 1, id: "minecraft:crossbow" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "D3ACB04BF8CF99F0"
+			title: "Mowzie's Mobs: Blowgun"
+			subtitle: "Tier 0 · Poison Darts"
+			x: 3.2d
+			y: 0.0d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "mowziesmobs:blowgun" }
+			description: [
+				"Fires rapid Poison Blow Darts — early Firearms/Dart track."
+			]
+			tasks: [
+				{
+					id: "88217043734FB5FF"
+					item: { count: 1, id: "mowziesmobs:blowgun" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "C91AE3691F31F742"
+			title: "Mowzie's Mobs: Spear"
+			subtitle: "Tier 0 · Thrown \\& Reach"
+			x: 4.8d
+			y: 0.0d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "mowziesmobs:spear" }
+			description: [
+				"Early throwing/melee spear dropped by Umvuthana hunters."
+			]
+			tasks: [
+				{
+					id: "FAAC707F45CCB833"
+					item: { count: 1, id: "mowziesmobs:spear" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "D57597AA51E6BB78"
+			title: "Tier 1: Frontier Bows \\& Black Powder"
+			subtitle: "Unlocked after Tier 0 Capstone · First Firearms \\& Tech Bows"
+			x: -2.0d
+			y: 2.4d
+			shape: "diamond"
+			size: 1.45d
+			optional: true
+			icon: { id: "scguns:blunderbuss" }
+			description: [
+				"Early flintlock/scrap firearms from Scorched Guns, Ferricore tech bows, Silent Gear modular bows, Kunai, and Ars Spell Bows."
+			]
+			tasks: [
+				{
+					id: "185A9F8D64388A6D"
+					type: "checkmark"
+					title: "Browse Tier 1 catalog"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "421134B3705A9E73"
+			title: "Scorched Guns: Flintlock Pistol"
+			subtitle: "Tier 1 · Ballistic Firearms"
+			x: 0.0d
+			y: 2.4d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "scguns:flintlock_pistol" }
+			description: [
+				"Entry-level black-powder sidearm — trains Ballistic Firearms perks."
+			]
+			tasks: [
+				{
+					id: "335F83C0E7BEC15E"
+					item: { count: 1, id: "scguns:flintlock_pistol" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "9EDEEF79380101F6"
+			title: "Scorched Guns: Blunderbuss"
+			subtitle: "Tier 1 · Ballistic Shotgun"
+			x: 1.6d
+			y: 2.4d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "scguns:blunderbuss" }
+			description: [
+				"Close-quarters black-powder scattergun — shines with Point-Blank Buckshot."
+			]
+			tasks: [
+				{
+					id: "AE9329A7DF2AAB47"
+					item: { count: 1, id: "scguns:blunderbuss" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "42D8A420DEDEAD41"
+			title: "Scorched Guns: Musket"
+			subtitle: "Tier 1 · Ballistic Rifle"
+			x: 3.2d
+			y: 2.4d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "scguns:musket" }
+			description: [
+				"High-alpha early rifle using powder-and-ball rounds."
+			]
+			tasks: [
+				{
+					id: "9E8E8E4D004F6604"
+					item: { count: 1, id: "scguns:musket" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "D5D3E5E40803D3C8"
+			title: "Just Dire Things: Ferricore Bow"
+			subtitle: "Tier 1 · Upgradeable Tech Bow"
+			x: 4.8d
+			y: 2.4d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "justdirethings:bow_ferricore" }
+			description: [
+				"Tier 1 modular bow accepting Just Dire Things upgrades."
+			]
+			tasks: [
+				{
+					id: "14001824303D117E"
+					item: { count: 1, id: "justdirethings:bow_ferricore" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "C298A769E6E3E114"
+			title: "Silent Gear: Modular Bow"
+			subtitle: "Tier 1+ · Custom Blueprint Archery"
+			x: 6.4d
+			y: 2.4d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "silentgear:bow" }
+			description: [
+				"Craft custom alloy bows \\& crossbows with tailored bowstrings and fletching."
+			]
+			tasks: [
+				{
+					id: "3FA767D105C07D54"
+					item: { count: 1, id: "silentgear:bow" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "822911F1124A5FD5"
+			title: "Caverns \\& Chasms: Kunai"
+			subtitle: "Tier 1 · Thrown Blades"
+			x: 8.0d
+			y: 2.4d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "caverns_and_chasms:kunai" }
+			description: [
+				"Rapid throwing knives — trains Thrown \\& Boomerangs perks."
+			]
+			tasks: [
+				{
+					id: "00D0B7889701B49B"
+					item: { count: 1, id: "caverns_and_chasms:kunai" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "A0A896892D982D87"
+			title: "Ars Nouveau: Spell Bow"
+			subtitle: "Tier 1 · Spell-Inscribed Archery"
+			x: 9.6d
+			y: 2.4d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "ars_nouveau:spell_bow" }
+			description: [
+				"Spell Bow \\& Spell Crossbow — delivers inscribed Ars Nouveau spells on arrow impact!"
+			]
+			tasks: [
+				{
+					id: "273C378A4E4D1142"
+					item: { count: 1, id: "ars_nouveau:spell_bow" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "CBEB234A70449CDD"
+			title: "Tier 2: Sky Archery \\& Mid-Tier Ballistics"
+			subtitle: "Unlocked after Tier 1 Frontier Guardian · Aether \\& Anthralite"
+			x: -2.0d
+			y: 4.8d
+			shape: "diamond"
+			size: 1.45d
+			optional: true
+			icon: { id: "scguns:combat_shotgun" }
+			description: [
+				"Aether elemental bows/darts, Blazegold bows, Autoloader Crossbow, Reliquary Handgun, and Scorched Guns Iron/Anthralite firearms."
+			]
+			tasks: [
+				{
+					id: "C136D39346A9FFE6"
+					type: "checkmark"
+					title: "Browse Tier 2 catalog"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "59ED31D03974347F"
+			title: "Aether: Phoenix Bow"
+			subtitle: "Tier 2 · Flaming Sky Archery"
+			x: 0.0d
+			y: 4.8d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "aether:phoenix_bow" }
+			description: [
+				"Fires blazing arrows — classic Aether dungeon reward."
+			]
+			tasks: [
+				{
+					id: "9A850AA1DAEC09FA"
+					item: { count: 1, id: "aether:phoenix_bow" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "B3439A6040B344EE"
+			title: "Deep Aether: Storm Bow"
+			subtitle: "Tier 2 · High-Velocity Archery"
+			x: 1.6d
+			y: 4.8d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "deep_aether:storm_bow" }
+			description: [
+				"High-velocity lightning-infused bow from the Brass Dungeon."
+			]
+			tasks: [
+				{
+					id: "A2BF1024D6F709E5"
+					item: { count: 1, id: "deep_aether:storm_bow" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "CCBE41DC634A1964"
+			title: "Aether: Enchanted Dart Shooter"
+			subtitle: "Tier 2 · Rapid Sky Sidearm"
+			x: 3.2d
+			y: 4.8d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "aether:enchanted_dart_shooter" }
+			description: [
+				"Golden, Poison \\& Enchanted Dart Shooters — rapid-fire dart arms."
+			]
+			tasks: [
+				{
+					id: "F142D140DE7E3216"
+					item: { count: 1, id: "aether:enchanted_dart_shooter" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "9D9E0D3D67F0BE16"
+			title: "Aether: Lightning Knife"
+			subtitle: "Tier 2 · Storm Thrown Blades"
+			x: 4.8d
+			y: 4.8d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "aether:lightning_knife" }
+			description: [
+				"Thrown knives that summon lightning strikes on impact."
+			]
+			tasks: [
+				{
+					id: "814CD996CDA7939E"
+					item: { count: 1, id: "aether:lightning_knife" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "C22C65CE2994EB10"
+			title: "Just Dire Things: Blazegold Bow"
+			subtitle: "Tier 2 · Fiery Modular Bow"
+			x: 6.4d
+			y: 4.8d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "justdirethings:bow_blazegold" }
+			description: [
+				"Lava-repairable Tier 2 upgradeable bow."
+			]
+			tasks: [
+				{
+					id: "29DE7129F2CBB8CC"
+					item: { count: 1, id: "justdirethings:bow_blazegold" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "0488BE80E5FDB1DE"
+			title: "Iron's Spells: Autoloader Crossbow"
+			subtitle: "Tier 2 · Rapid Repeating Crossbow"
+			x: 8.0d
+			y: 4.8d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "irons_spellbooks:autoloader_crossbow" }
+			description: [
+				"Automatically reloads bolts for rapid Archery sustained DPS."
+			]
+			tasks: [
+				{
+					id: "EE525C1597A1FF39"
+					item: { count: 1, id: "irons_spellbooks:autoloader_crossbow" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "D5DE191B6E3B1FE2"
+			title: "Reliquary: Hunter's Handgun"
+			subtitle: "Tier 2 · Alchemical Sidearm"
+			x: 9.6d
+			y: 4.8d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "reliquary:handgun" }
+			description: [
+				"8-round magazine handgun firing specialized alchemical bullets."
+			]
+			tasks: [
+				{
+					id: "E31090612ECF92F4"
+					item: { count: 1, id: "reliquary:handgun" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "A86C95B383349844"
+			title: "Scorched Guns: Combat Shotgun"
+			subtitle: "Tier 2 · Ballistic Firearms"
+			x: 11.2d
+			y: 4.8d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "scguns:combat_shotgun" }
+			description: [
+				"Mid-tier pump-action shotgun — devastating up close."
+			]
+			tasks: [
+				{
+					id: "23064808449B2213"
+					item: { count: 1, id: "scguns:combat_shotgun" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "4F0CF6CD45971492"
+			title: "Scorched Guns: Greaser SMG"
+			subtitle: "Tier 2 · Automatic Ballistics"
+			x: 12.8d
+			y: 4.8d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "scguns:greaser_smg" }
+			description: [
+				"Rapid-fire submachine gun — triggers Six-Shooter \\& Ricochet perks fast!"
+			]
+			tasks: [
+				{
+					id: "7C49FE42199852F6"
+					item: { count: 1, id: "scguns:greaser_smg" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "A499A7319A368FD9"
+			title: "Scorched Guns: Repeating Musket"
+			subtitle: "Tier 2 · Precision Rifle"
+			x: 14.4d
+			y: 4.8d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "scguns:repeating_musket" }
+			description: [
+				"Reliable multi-shot Tier 2 marksman rifle."
+			]
+			tasks: [
+				{
+					id: "D0A16AC640CCB576"
+					item: { count: 1, id: "scguns:repeating_musket" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "E90ED9F1B7577610"
+			title: "Tier 3: Starlight Bows, Boomerangs \\& Heavy Brass"
+			subtitle: "Unlocked after Aether Sun Spirit · Heavy Firearms \\& Ordnance"
+			x: -2.0d
+			y: 7.2d
+			shape: "diamond"
+			size: 1.45d
+			optional: true
+			icon: { id: "scguns:cyclone" }
+			description: [
+				"Celestigem bows, Eternal Starlight bows/crossbows/boomerangs, Kraken Trident, Malum Sundering Anchor, and Tier 3 Scorched Guns."
+			]
+			tasks: [
+				{
+					id: "874859C2657A338A"
+					type: "checkmark"
+					title: "Browse Tier 3 catalog"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "B0946132FD0E6501"
+			title: "Just Dire Things: Celestigem Bow"
+			subtitle: "Tier 3 · FE-Powered Bow"
+			x: 0.0d
+			y: 7.2d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "justdirethings:bow_celestigem" }
+			description: [
+				"High-damage Tier 3 modular bow powered by Forge Energy."
+			]
+			tasks: [
+				{
+					id: "DCBE7A6CE0BFA28A"
+					item: { count: 1, id: "justdirethings:bow_celestigem" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "8B38F2B77A77C6A5"
+			title: "Eternal Starlight: Starfall Longbow"
+			subtitle: "Tier 3 · Starlight Archery"
+			x: 1.6d
+			y: 7.2d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "eternal_starlight:starfall_longbow" }
+			description: [
+				"Starfall Longbow, Moonring Bow \\& Mechanical Crossbow."
+				""
+				"Calls down starfall bolts and high-tension crystal shots."
+			]
+			tasks: [
+				{
+					id: "69D57871DE2A18C5"
+					item: { count: 1, id: "eternal_starlight:starfall_longbow" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "F5B0B650CEB0064F"
+			title: "Eternal Starlight: Energy Boomerang"
+			subtitle: "Tier 3 · Returning Thrown"
+			x: 3.2d
+			y: 7.2d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "eternal_starlight:energy_boomerang" }
+			description: [
+				"Chakram, Glacite, Springstone \\& Energy Boomerangs."
+				""
+				"Returning thrown blades pairing with Whirling Cyclone \\& Phantom Volley!"
+			]
+			tasks: [
+				{
+					id: "E0A8894F3A7F0786"
+					item: { count: 1, id: "eternal_starlight:energy_boomerang" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "C99B598D5DF67804"
+			title: "Bosses' Rise: Kraken Trident"
+			subtitle: "Tier 3 · Abyssal Thrown Trident"
+			x: 4.8d
+			y: 7.2d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "block_factorys_bosses:kraken_trident" }
+			description: [
+				"Dual Melee/Thrown boss trident from Tier 3 bounty hunts."
+			]
+			tasks: [
+				{
+					id: "A03FCF0D00C783CB"
+					item: { count: 1, id: "block_factorys_bosses:kraken_trident" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "357903D187F906B7"
+			title: "Malum: Sundering Anchor"
+			subtitle: "Tier 3 · Homing Thrown Relic"
+			x: 6.4d
+			y: 7.2d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "malum:sundering_anchor" }
+			description: [
+				"Homing hatred-infused thrown anchor that cleaves on return."
+			]
+			tasks: [
+				{
+					id: "5723459F794CCE93"
+					item: { count: 1, id: "malum:sundering_anchor" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "72C158700A264EC5"
+			title: "Born in Chaos: Pumpkin Handgun"
+			subtitle: "Tier 3 · Explosive Ballistic"
+			x: 8.0d
+			y: 7.2d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "born_in_chaos_v1:pumpkinhandgun" }
+			description: [
+				"Fires explosive pumpkin slugs — great with Ballistic Firearms perks."
+			]
+			tasks: [
+				{
+					id: "0491FDAC80E224ED"
+					item: { count: 1, id: "born_in_chaos_v1:pumpkinhandgun" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "255A18EEE5E56641"
+			title: "Scorched Guns: Cyclone"
+			subtitle: "Tier 3 · Heavy Ballistic Rifle"
+			x: 9.6d
+			y: 7.2d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "scguns:cyclone" }
+			description: [
+				"Treated Brass \\& Diamond Steel Tier 3 automatic firepower."
+			]
+			tasks: [
+				{
+					id: "5C50355EA3C4A7A9"
+					item: { count: 1, id: "scguns:cyclone" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "DE2BBDD030368349"
+			title: "Scorched Guns: Gauss Rifle"
+			subtitle: "Tier 3 · Heavy Ordnance \\& Lasers"
+			x: 11.2d
+			y: 7.2d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "scguns:gauss_rifle" }
+			description: [
+				"Electromagnetic rail-accelerated rifle — trains Heavy Ordnance \\& Lasers perks!"
+			]
+			tasks: [
+				{
+					id: "F78B450669ACBF8A"
+					item: { count: 1, id: "scguns:gauss_rifle" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "B8B2468E6BA808E9"
+			title: "Scorched Guns: Dozier RL"
+			subtitle: "Tier 3 · Heavy Ordnance Launcher"
+			x: 12.8d
+			y: 7.2d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "scguns:dozier_rl" }
+			description: [
+				"Rocket launcher \\& Hammer GL — triggers Arc Discharge \\& Hypernova Payload."
+			]
+			tasks: [
+				{
+					id: "DFA2D1FC85421C09"
+					item: { count: 1, id: "scguns:dozier_rl" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "B9AB6C284CCBA63F"
+			title: "Tier 4: Endgame Artillery, Lasers \\& Railguns"
+			subtitle: "Unlocked after Tier 3 Nether Lord + Branch Proof · Apex Ranged"
+			x: -2.0d
+			y: 9.6d
+			shape: "diamond"
+			size: 1.45d
+			optional: true
+			icon: { id: "scguns:astella" }
+			description: [
+				"Pinnacle bows, laser gatlings, shoulder cannons, plasma rifles, Cataclysm tridents, and the Orbital Railgun."
+			]
+			tasks: [
+				{
+					id: "9BDCE8698EAB55F0"
+					type: "checkmark"
+					title: "Browse Tier 4 catalog"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "991A22F383882EC3"
+			title: "Mekanism: Electric Bow"
+			subtitle: "Tier 4 · High-Energy Archery"
+			x: 0.0d
+			y: 9.6d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "mekanism:electric_bow" }
+			description: [
+				"FE-charged Electric Bow with flaming high-velocity mode."
+			]
+			tasks: [
+				{
+					id: "925B3CEE6B43EAF7"
+					item: { count: 1, id: "mekanism:electric_bow" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "BEACF9E1E34B3250"
+			title: "Just Dire Things: Eclipse Alloy Bow"
+			subtitle: "Tier 4 · Apex Tech Bow"
+			x: 1.6d
+			y: 9.6d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "justdirethings:bow_eclipsealloy" }
+			description: [
+				"Endgame Eclipse Alloy modular bow."
+			]
+			tasks: [
+				{
+					id: "906B3D12BDFB5742"
+					item: { count: 1, id: "justdirethings:bow_eclipsealloy" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "4DF15BC5D2D4A34C"
+			title: "Cataclysm: Cursed Bow \\& Wrath"
+			subtitle: "Tier 4 · Guardian Archery"
+			x: 3.2d
+			y: 9.6d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "cataclysm:cursed_bow" }
+			description: [
+				"Cursed Bow (homing phantom arrows) \\& Wrath of the Desert (multi-arrow volley)."
+			]
+			tasks: [
+				{
+					id: "DC62D22F28D8F6A0"
+					item: { count: 1, id: "cataclysm:cursed_bow" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "C317B44BE16687B8"
+			title: "Eternal Starlight: Starfire Crossbow"
+			subtitle: "Tier 4 · Apex Starlight Bolts"
+			x: 4.8d
+			y: 9.6d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "eternal_starlight:starfire_crossbow" }
+			description: [
+				"Starfire Crossbow \\& Unrealium Crossbow — top-tier bolt velocity \\& burn."
+			]
+			tasks: [
+				{
+					id: "F7FB4B0C5A433521"
+					item: { count: 1, id: "eternal_starlight:starfire_crossbow" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "3FDC58F2EAA43E47"
+			title: "Enigmatic Legacy+: Dragon Breath Bow"
+			subtitle: "Tier 4 · Void Archery \\& Spears"
+			x: 6.4d
+			y: 9.6d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "enigmaticlegacyplus:dragon_breath_bow" }
+			description: [
+				"Dragon Breath Bow plus Ichor \\& Infernal Thrown Spears."
+			]
+			tasks: [
+				{
+					id: "41059F2607E36B6A"
+					item: { count: 1, id: "enigmaticlegacyplus:dragon_breath_bow" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "2809C5D13B432AC8"
+			title: "Cataclysm: Ceraunus \\& Astrape"
+			subtitle: "Tier 4 · Scylla Thrown Relics"
+			x: 8.0d
+			y: 9.6d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "cataclysm:astrape" }
+			description: [
+				"Astrape lightning spear \\& Ceraunus tidal anchor — apex Thrown/Reach arms."
+			]
+			tasks: [
+				{
+					id: "80D3D6228DF0ACCA"
+					item: { count: 1, id: "cataclysm:astrape" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "2640500C66026952"
+			title: "Industrial Foregoing: Infinity Launcher"
+			subtitle: "Tier 4 · Chargeable Ordnance"
+			x: 9.6d
+			y: 9.6d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "industrialforegoing:infinity_launcher" }
+			description: [
+				"Infinity Launcher \\& Infinity Trident scaling with Biofuel \\& FE tiers."
+			]
+			tasks: [
+				{
+					id: "81113F96AAEBD0C1"
+					item: { count: 1, id: "industrialforegoing:infinity_launcher" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "1A42C142894524B0"
+			title: "Oritech: Portable Laser"
+			subtitle: "Tier 4 · Heavy Ordnance \\& Lasers"
+			x: 11.2d
+			y: 9.6d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "oritech:portable_laser" }
+			description: [
+				"Continuous high-energy cutting laser beam."
+			]
+			tasks: [
+				{
+					id: "9F3D4D94092A8A9F"
+					item: { count: 1, id: "oritech:portable_laser" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "28F7611671654069"
+			title: "Cataclysm: Laser Gatling"
+			subtitle: "Tier 4 · Rapid Energy Stream"
+			x: 12.8d
+			y: 9.6d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "cataclysm:laser_gatling" }
+			description: [
+				"Harbinger's redstone-powered rapid laser cannon."
+			]
+			tasks: [
+				{
+					id: "557E572F3CF400CE"
+					item: { count: 1, id: "cataclysm:laser_gatling" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "9078B77903947D96"
+			title: "Cataclysm: Void Assault Shoulder"
+			subtitle: "Tier 4 · Heavy Missile Cannon"
+			x: 14.4d
+			y: 9.6d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "cataclysm:void_assault_shoulder_weapon" }
+			description: [
+				"Wither \\& Void Assault Shoulder Weapons firing explosive missile barrages."
+			]
+			tasks: [
+				{
+					id: "497CAA9A4D547AA0"
+					item: { count: 1, id: "cataclysm:void_assault_shoulder_weapon" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "5DB279E0E366F1FC"
+			title: "Weapons of Miracles: Ender Blaster"
+			subtitle: "Tier 4 · Void Energy Blaster"
+			x: 16.0d
+			y: 9.6d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "wom:ender_blaster" }
+			description: [
+				"Rapid-fire Ender energy blaster from Weapons of Miracles."
+			]
+			tasks: [
+				{
+					id: "51BB8A4D9AD47864"
+					item: { count: 1, id: "wom:ender_blaster" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "16A68320ACE0D189"
+			title: "Scorched Guns: Astella \\& Dark Matter"
+			subtitle: "Tier 4 · Scorched Plasma Artillery"
+			x: 17.6d
+			y: 9.6d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "scguns:astella" }
+			description: [
+				"Astella, Dark Matter, Raygun \\& Terra Incognita — pinnacle Heavy Ordnance \\& Lasers."
+			]
+			tasks: [
+				{
+					id: "4841BC79043E75E7"
+					item: { count: 1, id: "scguns:astella" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "D5303D5E0C1FCEAE"
+			title: "Orbital Railgun: Renewed"
+			subtitle: "Tier 4 · Orbital Strike Superweapon"
+			x: 19.2d
+			y: 9.6d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "orbital_railgun:orbital_railgun" }
+			description: [
+				"Calls down a 16-block orbital annihilation beam (respects FTB Chunks claims)."
+			]
+			tasks: [
+				{
+					id: "0E1431C86BF90569"
+					item: { count: 1, id: "orbital_railgun:orbital_railgun" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "51F0933837DF7D79"
+			title: "Tier 5: Magitech Convergence Ranged"
+			subtitle: "Unlocked after Tier 4 Gate · Hall of Fame Apex Ranged"
+			x: -2.0d
+			y: 12.0d
+			shape: "diamond"
+			size: 1.45d
+			optional: true
+			icon: { id: "synota:convergence_catalyst" }
+			description: [
+				"Reach Level 50 Ranged Mastery with your apex Archery, Ballistic Firearm, Heavy Ordnance, or Thrown build."
+			]
+			tasks: [
+				{
+					id: "63785513720BFF53"
+					type: "checkmark"
+					title: "Browse Tier 5 catalog"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "F8CB7B1ACFC42C21"
+			title: "Convergence Apex Ranged Loadout"
+			subtitle: "Tier 5 · Unbreakable Mastery"
+			x: 0.0d
+			y: 12.0d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "synota:convergence_catalyst" }
+			description: [
+				"Pair Eternal Stella, Tier 4/5 Ordnance or Bows, and Level 50 Ranged Mastery!"
+			]
+			tasks: [
+				{
+					id: "82F63BDDAAEB16C9"
+					item: { count: 1, id: "synota:convergence_catalyst" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+	]
+}

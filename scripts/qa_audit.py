@@ -848,8 +848,11 @@ def audit_weapons_and_armor(idx: JarIndex) -> dict[str, Any]:
         synota_locked_items |= load_synota_item_tag(synota_tag_dir / f"tier_{t}_locked.json")
     synota_all_tagged = synota_tier_items | synota_locked_items
 
-    # Read Compendiums
-    w_comp_txt = (CONFIG_DIR / "ftbquests" / "quests" / "chapters" / "side_weapons_compendium.snbt").read_text(encoding="utf-8", errors="ignore")
+    # Read Compendiums (supports split Melee / Ranged / Magic weapons chapters)
+    w_comp_txt = "\n".join(
+        p.read_text(encoding="utf-8", errors="ignore")
+        for p in sorted((CONFIG_DIR / "ftbquests" / "quests" / "chapters").glob("side_weapons_*.snbt"))
+    )
     a_comp_txt = (CONFIG_DIR / "ftbquests" / "quests" / "chapters" / "side_armors_compendium.snbt").read_text(encoding="utf-8", errors="ignore")
     w_comp_ids = set(re.findall(r'"([a-z0-9_]+:[a-z0-9_/]+)"', w_comp_txt))
     a_comp_ids = set(re.findall(r'"([a-z0-9_]+:[a-z0-9_/]+)"', a_comp_txt))

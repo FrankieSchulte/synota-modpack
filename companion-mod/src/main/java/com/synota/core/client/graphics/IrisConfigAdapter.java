@@ -17,13 +17,13 @@ import java.util.stream.Stream;
 
 /**
  * Iris Shaders 1.8.14 (NeoForge 1.21.1) backend adapter targeting {@code config/iris.properties},
- * Bliss shader VRAM-guarded shadow/VL settings ({@code shaderpacks/Bliss-Shader-*.zip.txt}),
+ * Photon v1.4 shader VRAM-guarded shadow/SSRT/PCF settings ({@code shaderpacks/photon_*.zip.txt}),
  * and live runtime reload via {@code net.irisshaders.iris.Iris}.
  */
 public final class IrisConfigAdapter implements GraphicsBackendAdapter {
     private static final String LOW_PACK = "MakeUp-UltraFast-9.6b.zip";
     private static final String MEDIUM_PACK = "Solas-Shader-V3.9.zip";
-    private static final String HIGH_PACK = "Bliss-Shader-Unstable-5609760a.zip";
+    private static final String HIGH_PACK = "photon_v1.4.zip";
 
     @Override
     public String id() {
@@ -49,9 +49,8 @@ public final class IrisConfigAdapter implements GraphicsBackendAdapter {
         int maxShadowDist = budget.irisMaxShadowRenderDistance();
 
         try {
-            // Apply VRAM guardrails to Bliss & Photon shader properties before triggering Iris reload
-            updateBlissVramSettings(gameDir, chosenPack, budget);
-            updatePhotonVramSettings(gameDir, budget);
+            // Apply VRAM guardrails to Photon shader properties before triggering Iris reload
+            updatePhotonVramSettings(gameDir, chosenPack, budget);
 
             Files.createDirectories(propsPath.getParent());
             List<String> lines = Files.exists(propsPath)
@@ -70,35 +69,13 @@ public final class IrisConfigAdapter implements GraphicsBackendAdapter {
         }
     }
 
-    private static void updateBlissVramSettings(Path gameDir, String chosenPack, GraphicsBudget budget) {
+    private static void updatePhotonVramSettings(Path gameDir, String chosenPack, GraphicsBudget budget) {
         Path shaderDir = gameDir.resolve("shaderpacks");
         if (!Files.isDirectory(shaderDir)) return;
 
-        String blissPackName = (chosenPack != null && chosenPack.toLowerCase(Locale.ROOT).contains("bliss"))
+        String photonPackName = (chosenPack != null && chosenPack.toLowerCase(Locale.ROOT).contains("photon"))
                 ? chosenPack
-                : findShaderPack(shaderDir, "bliss");
-        if (blissPackName == null) return;
-
-        Path blissProps = shaderDir.resolve(blissPackName + ".txt");
-        if (!Files.exists(blissProps)) return;
-
-        try {
-            List<String> lines = new ArrayList<>(Files.readAllLines(blissProps, StandardCharsets.UTF_8));
-            setProperty(lines, "shadowMapResolution", String.valueOf(budget.blissShadowMapResolution()));
-            setProperty(lines, "shadowDistance", String.format(Locale.ROOT, "%.1f", budget.blissShadowDistance()));
-            setProperty(lines, "VL_SAMPLES", String.valueOf(budget.blissVlSamples()));
-            setProperty(lines, "VL_RENDERING_RESOLUTION_SCALE", String.format(Locale.ROOT, "%.2f", budget.blissVlRenderScale()));
-            Files.write(blissProps, lines, StandardCharsets.UTF_8);
-        } catch (Throwable t) {
-            SynotaCore.LOGGER.debug("[Synota] Could not update Bliss VRAM properties: {}", t.getMessage());
-        }
-    }
-
-    private static void updatePhotonVramSettings(Path gameDir, GraphicsBudget budget) {
-        Path shaderDir = gameDir.resolve("shaderpacks");
-        if (!Files.isDirectory(shaderDir)) return;
-
-        String photonPackName = findShaderPack(shaderDir, "photon");
+                : findShaderPack(shaderDir, "photon");
         if (photonPackName == null) return;
 
         Path photonProps = shaderDir.resolve(photonPackName + ".txt");
@@ -106,9 +83,12 @@ public final class IrisConfigAdapter implements GraphicsBackendAdapter {
 
         try {
             List<String> lines = new ArrayList<>(Files.readAllLines(photonProps, StandardCharsets.UTF_8));
-            setProperty(lines, "shadowMapResolution", String.valueOf(budget.blissShadowMapResolution()));
-            setProperty(lines, "shadowDistance", String.format(Locale.ROOT, "%.1f", budget.blissShadowDistance()));
-            setProperty(lines, "VL_RENDER_SCALE", String.format(Locale.ROOT, "%.2f", budget.blissVlRenderScale()));
+            setProperty(lines, "shadowMapResolution", String.valueOf(budget.shaderShadowMapResolution()));
+            setProperty(lines, "shadowDistance", String.format(Locale.ROOT, "%.1f", budget.shaderShadowDistance()));
+            setProperty(lines, "SHADOW_SSRT_STEPS", String.valueOf(budget.photonSsrtSteps()));
+            setProperty(lines, "SHADOW_PCF_STEPS_MAX", String.valueOf(budget.photonPcfMaxSteps()));
+            // Photon hardcodes colortex6/7 = 0.5x0.5; VL_RENDER_SCALE must always remain 0.50
+            setProperty(lines, "VL_RENDER_SCALE", "0.50");
             Files.write(photonProps, lines, StandardCharsets.UTF_8);
         } catch (Throwable t) {
             SynotaCore.LOGGER.debug("[Synota] Could not update Photon VRAM properties: {}", t.getMessage());
@@ -129,8 +109,8 @@ public final class IrisConfigAdapter implements GraphicsBackendAdapter {
                 yield makeup != null ? makeup : MEDIUM_PACK;
             }
             case HIGH -> {
-                String bliss = findShaderPack(shaderDir, "bliss");
-                if (bliss != null) yield bliss;
+                String photon = findShaderPack(shaderDir, "photon");
+                if (photon != null) yield photon;
                 String solas = findShaderPack(shaderDir, "solas");
                 yield solas != null ? solas : HIGH_PACK;
             }

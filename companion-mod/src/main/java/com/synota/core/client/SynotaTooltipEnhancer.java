@@ -1,5 +1,6 @@
 package com.synota.core.client;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.synota.core.SynotaCore;
 import com.synota.core.economy.TerrariaCoinHelper;
 import com.synota.core.progression.LockedContentHandler;
@@ -633,6 +634,7 @@ public final class SynotaTooltipEnhancer {
 
     private static boolean isControlDownSafely() {
         try {
+            if (!RenderSystem.isOnRenderThread()) return false;
             Minecraft mc = Minecraft.getInstance();
             if (mc == null || mc.getWindow() == null) return false;
             return Screen.hasControlDown();

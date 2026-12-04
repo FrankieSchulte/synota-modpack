@@ -1,0 +1,1381 @@
+{
+	id: "5F72C9D41E03B8A6"
+	group: "3B8D4F129C60A7E5"
+	order_index: 5
+	filename: "side_weapons_melee"
+	title: "Melee Weapons Compendium"
+	icon: { id: "cataclysm:the_annihilator" }
+	default_quest_shape: "rsquare"
+	default_hide_dependency_lines: true
+	quests: [
+		{
+			id: "BD0C12EDF76BFB7E"
+			title: "Tier 0: Primitive Melee Weapons"
+			subtitle: "Unlocked on spawn · Click any item task to view JEI recipe"
+			x: -2.0d
+			y: 0.0d
+			shape: "diamond"
+			size: 1.45d
+			optional: true
+			icon: { id: "minecraft:stone_sword" }
+			description: [
+				"Basic melee blades, axes, and starter Epic Fight polearms available immediately on spawn."
+				""
+				"Acquire any weapon to complete its compendium entry!"
+			]
+			tasks: [
+				{
+					id: "CA86DC53CCC18DFF"
+					type: "checkmark"
+					title: "Browse Tier 0 catalog"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "5A59B56B460969E6"
+			title: "Vanilla: Wood \\& Stone Blades"
+			subtitle: "Tier 0 · Primitive Arms"
+			x: 0.0d
+			y: 0.0d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "minecraft:stone_sword" }
+			description: [
+				"Wooden and Stone Swords \\& Axes."
+				""
+				"Reliable starter arms while Iron veins remain sealed."
+			]
+			tasks: [
+				{
+					id: "03619A4AAA1508E3"
+					item: { count: 1, id: "minecraft:stone_sword" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "C377D7B6943898DA"
+			title: "Caverns \\& Chasms: Copper Sword"
+			subtitle: "Tier 0 · Early Metal Blade"
+			x: 1.6d
+			y: 0.0d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "caverns_and_chasms:copper_sword" }
+			description: [
+				"Copper Sword and Copper Axe."
+				""
+				"Immediate step up from stone using abundant Tier 0 copper."
+			]
+			tasks: [
+				{
+					id: "01B85CD506209C97"
+					item: { count: 1, id: "caverns_and_chasms:copper_sword" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "A25313BA77066B4C"
+			title: "Farmer's Delight: Flint Knife"
+			subtitle: "Tier 0 · Fast Utility Blade"
+			x: 3.2d
+			y: 0.0d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "farmersdelight:flint_knife" }
+			description: [
+				"Flint Knife — Fast Blade subclass."
+				""
+				"Quick kitchen and combat blade that harvests straw and bonus mob cuts."
+			]
+			tasks: [
+				{
+					id: "FB79732A245BD2D1"
+					item: { count: 1, id: "farmersdelight:flint_knife" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "7AFB85832F2F5A7F"
+			title: "Weapons of Miracles: Stone Staff"
+			subtitle: "Tier 0 · Starter Polearm"
+			x: 4.8d
+			y: 0.0d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "wom:stone_staff" }
+			description: [
+				"Wooden \\& Stone Staves — Long Reach subclass."
+				""
+				"Early sweeping polearms introducing Epic Fight combat stance."
+			]
+			tasks: [
+				{
+					id: "B506F47A2AE82064"
+					item: { count: 1, id: "wom:stone_staff" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "E3CB09E0123A82EC"
+			title: "Tier 1: Frontier \\& Forges Melee"
+			subtitle: "Unlocked after Tier 0 Capstone · Guild Initiation Seal"
+			x: -2.0d
+			y: 2.4d
+			shape: "diamond"
+			size: 1.45d
+			optional: true
+			icon: { id: "epicfight:iron_greatsword" }
+			description: [
+				"Unlocks Iron, Bronze, Silver, Silent Gear modular blades, Simply Swords Iron/Gold classes, and Frontier boss trophies."
+			]
+			tasks: [
+				{
+					id: "A4D87DD8058CFF7F"
+					type: "checkmark"
+					title: "Browse Tier 1 catalog"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "505EB37BB889BC56"
+			title: "Epic Fight: Iron \\& Gold Arsenal"
+			subtitle: "Tier 1 · Full Melee Classes"
+			x: 0.0d
+			y: 2.4d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "epicfight:iron_greatsword" }
+			description: [
+				"Iron/Gold Greatswords, Longswords, Tachi, Spears \\& Daggers."
+				""
+				"Full Epic Fight movesets across Heavy, Fast, and Long Reach subclasses."
+			]
+			tasks: [
+				{
+					id: "170F1321E82A3A6D"
+					item: { count: 1, id: "epicfight:iron_greatsword" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "7A609D20B16367E0"
+			title: "Simply Swords: Iron \\& Gold Archetypes"
+			subtitle: "Tier 1 · 15 Epic Fight Weapon Classes"
+			x: 1.6d
+			y: 2.4d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "simplyswords:iron_claymore" }
+			description: [
+				"Claymores, Twinblades, Halberds, Glaives, Rapiers, Katanas, Chakrams \\& Scythes."
+				""
+				"Each archetype maps cleanly into Heavy, Fast, or Long Reach perks."
+			]
+			tasks: [
+				{
+					id: "47322F4D0BE31B01"
+					item: { count: 1, id: "simplyswords:iron_claymore" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "3615DD7CBF40F2D9"
+			title: "Mekanism Tools: Bronze \\& Lapis"
+			subtitle: "Tier 1 · Foundry Blades \\& Paxels"
+			x: 3.2d
+			y: 2.4d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "mekanismtools:bronze_sword" }
+			description: [
+				"Bronze \\& Lapis Swords, Axes, and Paxels."
+				""
+				"Durable foundry-tier melee weapons from early alloying."
+			]
+			tasks: [
+				{
+					id: "2ADE04AA4F0484B2"
+					item: { count: 1, id: "mekanismtools:bronze_sword" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "C39C160EC786E400"
+			title: "Silent Gear: Modular Blades"
+			subtitle: "Tier 1+ · Custom Blueprint Weapons"
+			x: 4.8d
+			y: 2.4d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "silentgear:katana" }
+			description: [
+				"Katanas, Machetes, Daggers, Swords \\& Axes crafted from custom alloys."
+				""
+				"Scales all the way into late-game with alloyed materials and coatings."
+			]
+			tasks: [
+				{
+					id: "2B30475287A21EFD"
+					item: { count: 1, id: "silentgear:katana" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "1CAEF80979A7AC9F"
+			title: "Just Dire Things: Ferricore Blade"
+			subtitle: "Tier 1 · Upgradeable Tech Sword"
+			x: 6.4d
+			y: 2.4d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "justdirethings:ferricore_sword" }
+			description: [
+				"Ferricore Sword \\& Axe."
+				""
+				"Accepts Just Dire Things ability upgrades."
+			]
+			tasks: [
+				{
+					id: "84E5B0A74068B229"
+					item: { count: 1, id: "justdirethings:ferricore_sword" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "E743696A568D41A0"
+			title: "Weapons of Miracles: Iron \\& Hollow"
+			subtitle: "Tier 1 · Early WoM Arsenal"
+			x: 8.0d
+			y: 2.4d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "wom:iron_greataxe" }
+			description: [
+				"Iron Greataxe, Torment precursors, and early WoM martial weapons."
+			]
+			tasks: [
+				{
+					id: "0FFAE121629E05B7"
+					item: { count: 1, id: "wom:iron_greataxe" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "2A21E816EEA24B04"
+			title: "Mowzie's Mobs: Wrought Axe"
+			subtitle: "Tier 1 · Frontier Boss Trophy"
+			x: 9.6d
+			y: 2.4d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "mowziesmobs:wrought_axe" }
+			description: [
+				"Wrought Axe \\& Naga Fang Dagger."
+				""
+				"Iconic Heavy shockwave axe and Venom Fast Dagger from Frontier guardians."
+			]
+			tasks: [
+				{
+					id: "860ABED1E61E4C86"
+					item: { count: 1, id: "mowziesmobs:wrought_axe" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "165B4E44C2935188"
+			title: "Born in Chaos: Shell Mace"
+			subtitle: "Tier 1 · Haunted Night Drops"
+			x: 11.2d
+			y: 2.4d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "born_in_chaos_v1:shell_mace" }
+			description: [
+				"Shell Mace and early Chaos melee drops."
+				""
+				"Heavy-hitting nocturnal weapons from Born in Chaos encounters."
+			]
+			tasks: [
+				{
+					id: "FDBC81B84589E4DC"
+					item: { count: 1, id: "born_in_chaos_v1:shell_mace" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "F4C44745E69BEC9F"
+			title: "Hexerei: Warhammer"
+			subtitle: "Tier 1 · Heavy Coven Smasher"
+			x: 12.8d
+			y: 2.4d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "hexerei:warhammer" }
+			description: [
+				"Heavy Warhammer."
+				""
+				"High-impact blunt weapon benefiting from Heavy Weapon perks."
+			]
+			tasks: [
+				{
+					id: "EBB090162792AFA0"
+					item: { count: 1, id: "hexerei:warhammer" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "42375CA051FC68A3"
+			title: "Reliquary: Mercy Cross"
+			subtitle: "Tier 1 · Anti-Undead Relic"
+			x: 14.4d
+			y: 2.4d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "reliquary:mercy_cross" }
+			description: [
+				"Mercy Cross — Heavy anti-undead blade."
+				""
+				"Deals devastating bonus damage against undead hordes."
+			]
+			tasks: [
+				{
+					id: "902B8775F39F5478"
+					item: { count: 1, id: "reliquary:mercy_cross" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "D47C778ECD8B7A0B"
+			title: "Tier 2: Sky \\& Steel Melee"
+			subtitle: "Unlocked after Tier 1 Frontier Guardian · Aether \\& Tech II"
+			x: -2.0d
+			y: 4.8d
+			shape: "diamond"
+			size: 1.45d
+			optional: true
+			icon: { id: "minecraft:mace" }
+			description: [
+				"Unlocks Diamond, Steel, Vanilla 1.21 Mace, Aether/Deep Aether sky blades, and mid-tier Epic Fight/Simply Swords arms."
+			]
+			tasks: [
+				{
+					id: "75CF8B16DC3BAA2E"
+					type: "checkmark"
+					title: "Browse Tier 2 catalog"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "6CDB03E2B5B995C9"
+			title: "Vanilla 1.21: The Mace"
+			subtitle: "Tier 2 · Ominous Trial Smash Weapon"
+			x: 0.0d
+			y: 4.8d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "minecraft:mace" }
+			description: [
+				"Heavy smash weapon scaling with fall distance."
+				""
+				"Pairs with Breach, Density, and Heavy Weapon perks."
+			]
+			tasks: [
+				{
+					id: "92C4965D4C708553"
+					item: { count: 1, id: "minecraft:mace" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "2D89958BE5832A86"
+			title: "Epic Fight: Diamond \\& Uchigatana"
+			subtitle: "Tier 2 · Precision Melee Line"
+			x: 1.6d
+			y: 4.8d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "epicfight:uchigatana" }
+			description: [
+				"Diamond Epic Fight classes plus the iconic Uchigatana."
+				""
+				"Fast Iaijutsu draws and balanced heavy/reach options."
+			]
+			tasks: [
+				{
+					id: "3B9EECC5DC8F0FA3"
+					item: { count: 1, id: "epicfight:uchigatana" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "F0514C868BC70189"
+			title: "Simply Swords: Diamond \\& Steel"
+			subtitle: "Tier 2 · High-Tier Archetypes"
+			x: 3.2d
+			y: 4.8d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "simplyswords:diamond_claymore" }
+			description: [
+				"Diamond-tier Claymores, Twinblades, Scythes, Halberds, Katanas \\& Rapiers."
+			]
+			tasks: [
+				{
+					id: "F3A7A1080AE85B5E"
+					item: { count: 1, id: "simplyswords:diamond_claymore" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "5C29304438F65A01"
+			title: "Mekanism Tools: Steel Weapons"
+			subtitle: "Tier 2 · Industrial Steel Arms"
+			x: 4.8d
+			y: 4.8d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "mekanismtools:steel_sword" }
+			description: [
+				"Steel Sword, Axe \\& Paxel."
+				""
+				"Workhorse Tier 2 industrial blades."
+			]
+			tasks: [
+				{
+					id: "FB0977E5CC6BC598"
+					item: { count: 1, id: "mekanismtools:steel_sword" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "772474440355843A"
+			title: "Just Dire Things: Blazegold Sword"
+			subtitle: "Tier 2 · Fiery Modular Blade"
+			x: 6.4d
+			y: 4.8d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "justdirethings:blazegold_sword" }
+			description: [
+				"Blazegold Sword \\& Axe with lava-repair and fiery upgrades."
+			]
+			tasks: [
+				{
+					id: "D2E2EE423E38BFB5"
+					item: { count: 1, id: "justdirethings:blazegold_sword" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "789964C1A22CF792"
+			title: "Nature's Aura: Sky \\& Infused Blades"
+			subtitle: "Tier 2 · Living Aura Weapons"
+			x: 8.0d
+			y: 4.8d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "naturesaura:sky_sword" }
+			description: [
+				"Infused Iron \\& Skyseeker's Sword."
+				""
+				"Aura-powered blades that launch and stagger foes."
+			]
+			tasks: [
+				{
+					id: "4A2FECF5BEA0C026"
+					item: { count: 1, id: "naturesaura:sky_sword" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "807ABE901B184B0D"
+			title: "Aether: Valkyrie Lance \\& Sky Blades"
+			subtitle: "Tier 2 · Sky Dungeon Arsenal"
+			x: 9.6d
+			y: 4.8d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "aether:valkyrie_lance" }
+			description: [
+				"Valkyrie Lance, Flaming Sword, Lightning Sword, Holy Sword \\& Hammer of Kingbdogz."
+			]
+			tasks: [
+				{
+					id: "AF3120CB60364FBD"
+					item: { count: 1, id: "aether:valkyrie_lance" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "0BA55F551EFD89CD"
+			title: "Deep Aether: Storm \\& Stratus"
+			subtitle: "Tier 2 · Brass Dungeon Weapons"
+			x: 11.2d
+			y: 4.8d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "deep_aether:storm_sword" }
+			description: [
+				"Skyjade, Stratus, and Storm Sword."
+				""
+				"Knocks back and arcs storm energy across sky dungeons."
+			]
+			tasks: [
+				{
+					id: "06717AD88D076B00"
+					item: { count: 1, id: "deep_aether:storm_sword" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "C558B502D43464DA"
+			title: "Aether's Delight: Arkenium Knife"
+			subtitle: "Tier 2 · Sky Fast Blade"
+			x: 12.8d
+			y: 4.8d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "aethersdelight:arkenium_knife" }
+			description: [
+				"Arkenium \\& Gravitite Knives — Fast Blade subclass."
+			]
+			tasks: [
+				{
+					id: "C74F105248F60FFA"
+					item: { count: 1, id: "aethersdelight:arkenium_knife" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "D48B8F36B20CBFC8"
+			title: "Bosses' Rise: Skor \\& Sirok Gauntlets"
+			subtitle: "Tier 2 · Brawler Fist Relics"
+			x: 14.4d
+			y: 4.8d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "block_factorys_bosses:ice_gauntlet" }
+			description: [
+				"Ice Gauntlet \\& Sandworm Gauntlet — Fast Blades \\& Fists subclass."
+			]
+			tasks: [
+				{
+					id: "EAA34C4FD6650234"
+					item: { count: 1, id: "block_factorys_bosses:ice_gauntlet" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "21878320B98C234B"
+			title: "Born in Chaos: Soul Cutlass"
+			subtitle: "Tier 2 · Chaos Hunter Blade"
+			x: 16.0d
+			y: 4.8d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "born_in_chaos_v1:soul_cutlass" }
+			description: [
+				"Soul Cutlass \\& Dark Metal melee arms."
+			]
+			tasks: [
+				{
+					id: "923FCD9BC5CE2C0E"
+					item: { count: 1, id: "born_in_chaos_v1:soul_cutlass" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "E430C808D92ED92C"
+			title: "Weapons of Miracles: Herrscher \\& Gesetz"
+			subtitle: "Tier 2 · Martial Arts Relics"
+			x: 17.6d
+			y: 4.8d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "wom:herrscher" }
+			description: [
+				"Herrscher (Fast) \\& Gesetz (Heavy) specialized WoM weapons."
+			]
+			tasks: [
+				{
+					id: "4BD4486C9C8344C4"
+					item: { count: 1, id: "wom:herrscher" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "0F896C2B621199D3"
+			title: "Cataclysm: Coral Bardiche"
+			subtitle: "Tier 2 · Early Cataclysm Polearm"
+			x: 19.2d
+			y: 4.8d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "cataclysm:coral_bardiche" }
+			description: [
+				"Black Steel \\& Coral Spear / Coral Bardiche."
+				""
+				"Long Reach polearms with dual thrown utility."
+			]
+			tasks: [
+				{
+					id: "79EFEF9F3E5B523B"
+					item: { count: 1, id: "cataclysm:coral_bardiche" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "75EDFB9FDFFFDAB4"
+			title: "Tier 3: Scorched Depths Melee"
+			subtitle: "Unlocked after Aether Sun Spirit · Nether \\& Eternal Starlight"
+			x: -2.0d
+			y: 7.2d
+			shape: "diamond"
+			size: 1.45d
+			optional: true
+			icon: { id: "cataclysm:the_incinerator" }
+			description: [
+				"Netherite, Celestigem, Dark Steel, Nether Lord relics, Eternal Starlight, Blood/Spirit arms, and Awakening Simply Swords uniques."
+			]
+			tasks: [
+				{
+					id: "CFD5365927C686D9"
+					type: "checkmark"
+					title: "Browse Tier 3 catalog"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "46118806B53C6A90"
+			title: "Epic Fight: Netherite Arsenal"
+			subtitle: "Tier 3 · Fireproof Heavy \\& Fast Arms"
+			x: 0.0d
+			y: 7.2d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "epicfight:netherite_greatsword" }
+			description: [
+				"Netherite Greatsword, Longsword, Tachi, Spear \\& Dagger."
+			]
+			tasks: [
+				{
+					id: "04544C1C78506206"
+					item: { count: 1, id: "epicfight:netherite_greatsword" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "858B3200662C1F98"
+			title: "Just Dire Things: Celestigem Sword"
+			subtitle: "Tier 3 · Powered Tech Blade"
+			x: 1.6d
+			y: 7.2d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "justdirethings:celestigem_sword" }
+			description: [
+				"FE-powered Celestigem Sword \\& Axe with Tier 3 upgrade slots."
+			]
+			tasks: [
+				{
+					id: "74D6E2ED8415C817"
+					item: { count: 1, id: "justdirethings:celestigem_sword" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "A4D1F904E0D46E96"
+			title: "Oritech: Electric Mace \\& Chainsaw"
+			subtitle: "Tier 3 · Charged Sci-Fi Strikers"
+			x: 3.2d
+			y: 7.2d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "oritech:electric_mace" }
+			description: [
+				"Electric Mace \\& Chainsaw — high-impact powered Heavy Weapons."
+			]
+			tasks: [
+				{
+					id: "45077D162B3F2D7D"
+					item: { count: 1, id: "oritech:electric_mace" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "2EAFE933D19E293F"
+			title: "Caverns \\& Chasms: Necromium Sword"
+			subtitle: "Tier 3 · Soul-Tempered Blade"
+			x: 4.8d
+			y: 7.2d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "caverns_and_chasms:necromium_sword" }
+			description: [
+				"Necromium Sword \\& Axe forged from soul-infused alloys."
+			]
+			tasks: [
+				{
+					id: "ABC7FAA88A93FE4F"
+					item: { count: 1, id: "caverns_and_chasms:necromium_sword" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "01B23BFF8D5377F5"
+			title: "Ender IO: Dark Steel Sword"
+			subtitle: "Tier 3 · Empowerable Tech Blade"
+			x: 6.4d
+			y: 7.2d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "enderio:dark_steel_sword" }
+			description: [
+				"Classic Dark Steel Sword with Empowered upgrades."
+			]
+			tasks: [
+				{
+					id: "667A99CEF9A09308"
+					item: { count: 1, id: "enderio:dark_steel_sword" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "7D4F4B7879EEF555"
+			title: "Cataclysm: The Incinerator"
+			subtitle: "Tier 3 · Nether Lord Relics"
+			x: 8.0d
+			y: 7.2d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "cataclysm:the_incinerator" }
+			description: [
+				"The Incinerator \\& Infernal Forge — Heavy boss relics from Ignis \\& Netherite Monstrosity."
+			]
+			tasks: [
+				{
+					id: "3353E208E32767E2"
+					item: { count: 1, id: "cataclysm:the_incinerator" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "763467A5754C8FFF"
+			title: "Bosses' Rise: Large Sword"
+			subtitle: "Tier 3 · Bounty Cleaver"
+			x: 9.6d
+			y: 7.2d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "block_factorys_bosses:large_sword" }
+			description: [
+				"Massive sweeping Heavy blade dropped by Tier 3 Bounty bosses."
+			]
+			tasks: [
+				{
+					id: "2EA470332822CD53"
+					item: { count: 1, id: "block_factorys_bosses:large_sword" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "F84A33CDA6F9CF1F"
+			title: "Eternal Starlight: Golem Steel \\& Hammers"
+			subtitle: "Tier 3 · Starlight Alloy Arms"
+			x: 11.2d
+			y: 7.2d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "eternal_starlight:golem_steel_greatsword" }
+			description: [
+				"Golem Steel Greatsword, Petal Scythe, Thermal Springstone Hammer \\& Glacite blades."
+			]
+			tasks: [
+				{
+					id: "AF24761AF8D3AE27"
+					item: { count: 1, id: "eternal_starlight:golem_steel_greatsword" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "C4B6809EB5024A9D"
+			title: "EvilCraft: Mace of Distortion"
+			subtitle: "Tier 3 · Sanguine Smasher"
+			x: 12.8d
+			y: 7.2d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "evilcraft:mace_of_distortion" }
+			description: [
+				"Mace of Distortion \\& Vein Sword — Blood-powered Heavy/Melee relics."
+			]
+			tasks: [
+				{
+					id: "FE3FF124AD5CB84B"
+					item: { count: 1, id: "evilcraft:mace_of_distortion" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "97AFC47539B74CE4"
+			title: "Born in Chaos: Nightmare Scythe"
+			subtitle: "Tier 3 · Apex Chaos Blades"
+			x: 14.4d
+			y: 7.2d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "born_in_chaos_v1:nightmare_scythe" }
+			description: [
+				"Nightmare Scythe (Long Reach), Darkwarblade \\& Soulbane (Heavy)."
+			]
+			tasks: [
+				{
+					id: "BB41BCAB14B17095"
+					item: { count: 1, id: "born_in_chaos_v1:nightmare_scythe" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "7BA11C1E531C1BBF"
+			title: "Enigmatic Legacy+: Execution Axe"
+			subtitle: "Tier 3 · Forbidden Heavy Axe"
+			x: 16.0d
+			y: 7.2d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "enigmaticlegacyplus:execution_axe" }
+			description: [
+				"Execution Axe — decapitating Heavy Weapon with high armor pierce."
+			]
+			tasks: [
+				{
+					id: "0BDD24B8021B7EFE"
+					item: { count: 1, id: "enigmaticlegacyplus:execution_axe" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "1553C96E2613D249"
+			title: "Weapons of Miracles: Agony \\& Ruine"
+			subtitle: "Tier 3 · Iconic WoM Arsenal"
+			x: 17.6d
+			y: 7.2d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "wom:agony" }
+			description: [
+				"Agony (Long Reach spear), Ruine, Torment \\& Satsujin."
+			]
+			tasks: [
+				{
+					id: "3692943CF9A08957"
+					item: { count: 1, id: "wom:agony" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "FF1A9FB9F48D8C9B"
+			title: "Occultism: Iesnium Butcher Knife"
+			subtitle: "Tier 3 · Spirit-Forged Cleaver"
+			x: 19.2d
+			y: 7.2d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "occultism:iesnium_butcher_knife" }
+			description: [
+				"Iesnium Butcher Knife — Fast Blade that harvests spirit drops."
+			]
+			tasks: [
+				{
+					id: "4BC07EB8F9E258C8"
+					item: { count: 1, id: "occultism:iesnium_butcher_knife" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "60607FE7018B44F0"
+			title: "BOMD: Earthdive Spear"
+			subtitle: "Tier 3 · Tunneling Boss Relic"
+			x: 20.8d
+			y: 7.2d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "bosses_of_mass_destruction:earthdive_spear" }
+			description: [
+				"Earthdive Spear — Long Reach spear from Bosses of Mass Destruction."
+			]
+			tasks: [
+				{
+					id: "773CBCB69CA46C28"
+					item: { count: 1, id: "bosses_of_mass_destruction:earthdive_spear" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "71FCA78CFC36DC94"
+			title: "Simply Swords: Emberblade \\& Uniques"
+			subtitle: "Tier 3 · Elemental Relic Blades"
+			x: 22.4d
+			y: 7.2d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "simplyswords:emberblade" }
+			description: [
+				"Emberblade, Bramblethorn, Molten Edge, Frostfall, Icewhisper, Whisperwind \\& Dreadtide."
+			]
+			tasks: [
+				{
+					id: "3F95E3625286DDA6"
+					item: { count: 1, id: "simplyswords:emberblade" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "4EF2D1889A8FA6A5"
+			title: "Tier 4: Void \\& Mastery Melee"
+			subtitle: "Unlocked after Tier 3 Nether Lord + Branch Proof · Endgame Arsenal"
+			x: -2.0d
+			y: 9.6d
+			shape: "diamond"
+			size: 1.45d
+			optional: true
+			icon: { id: "cataclysm:the_annihilator" }
+			description: [
+				"Apex melee weapons across Mekanism, Oritech, Industrial Foregoing, Cataclysm Guardians, Eternal Starlight, WoM, and Simply Swords."
+			]
+			tasks: [
+				{
+					id: "2F14EA7E79E1FC07"
+					type: "checkmark"
+					title: "Browse Tier 4 catalog"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "FF34E2EDEE61A235"
+			title: "Mekanism: Meka-Tool \\& Atomic Disassembler"
+			subtitle: "Tier 4 · Powered Multi-Weapons"
+			x: 0.0d
+			y: 9.6d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "mekanism:meka_tool" }
+			description: [
+				"Meka-Tool with Attack Amplification units, Atomic Disassembler \\& Refined Obsidian Sword."
+			]
+			tasks: [
+				{
+					id: "CC655757ACC9810E"
+					item: { count: 1, id: "mekanism:meka_tool" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "AB29A472E4A29A90"
+			title: "Oritech: Promethium Axe"
+			subtitle: "Tier 4 · Sci-Fi Endgame Heavy"
+			x: 1.6d
+			y: 9.6d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "oritech:promethium_axe" }
+			description: [
+				"Promethium Axe — energy-cleaving Heavy Weapon."
+			]
+			tasks: [
+				{
+					id: "71A12EE671B98EBD"
+					item: { count: 1, id: "oritech:promethium_axe" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "744ACD8D6460F62F"
+			title: "Just Dire Things: Eclipse Alloy Sword"
+			subtitle: "Tier 4 · Apex Tech Blade"
+			x: 3.2d
+			y: 9.6d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "justdirethings:eclipsealloy_sword" }
+			description: [
+				"Eclipse Alloy Sword \\& Axe with maximum upgrade capacity."
+			]
+			tasks: [
+				{
+					id: "36426EF3C26BC346"
+					item: { count: 1, id: "justdirethings:eclipsealloy_sword" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "FDD0EF6A213576BC"
+			title: "Industrial Foregoing: Infinity Hammer"
+			subtitle: "Tier 4 · Chargeable Mega-Hammer"
+			x: 4.8d
+			y: 9.6d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "industrialforegoing:infinity_hammer" }
+			description: [
+				"Infinity Hammer — scales with Biofuel \\& FE charge tiers."
+			]
+			tasks: [
+				{
+					id: "57C08816CADCB62F"
+					item: { count: 1, id: "industrialforegoing:infinity_hammer" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "D14D5CE5ED91F8CF"
+			title: "Cataclysm: Annihilator \\& Immolator"
+			subtitle: "Tier 4 · Guardian Heavy Arsenal"
+			x: 6.4d
+			y: 9.6d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "cataclysm:the_annihilator" }
+			description: [
+				"The Annihilator, The Immolator, Void Forge, Brontes, Meat Shredder \\& Gauntlets."
+			]
+			tasks: [
+				{
+					id: "9A023EFE0FAF8C72"
+					item: { count: 1, id: "cataclysm:the_annihilator" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "D6DA400B828A18D8"
+			title: "Cataclysm: Soul Render \\& Tidal Claws"
+			subtitle: "Tier 4 · Guardian Reach \\& Fast"
+			x: 8.0d
+			y: 9.6d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "cataclysm:soul_render" }
+			description: [
+				"Soul Render (Long Reach halberd), Tidal Claws \\& Gauntlet of Maelstrom (Fast)."
+			]
+			tasks: [
+				{
+					id: "E08F2CE890B07E59"
+					item: { count: 1, id: "cataclysm:soul_render" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "5DB10CB01CFF9D10"
+			title: "Bosses' Rise: Helvar's Sword"
+			subtitle: "Tier 4 · Underworld Knight Relic"
+			x: 9.6d
+			y: 9.6d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "block_factorys_bosses:knight_sword" }
+			description: [
+				"Knight Sword — soul-slashing endgame greatsword."
+			]
+			tasks: [
+				{
+					id: "0A805B3DA0731152"
+					item: { count: 1, id: "block_factorys_bosses:knight_sword" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "A84EA443FDC95027"
+			title: "Eternal Starlight: Starfire Hammer"
+			subtitle: "Tier 4 · Apex Starlight Heavy"
+			x: 11.2d
+			y: 9.6d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "eternal_starlight:starfire_hammer" }
+			description: [
+				"Starfire Hammer \\& Unrealium melee arms."
+			]
+			tasks: [
+				{
+					id: "3853D830634E5192"
+					item: { count: 1, id: "eternal_starlight:starfire_hammer" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "8E72A1667B6EDE26"
+			title: "Nature's Aura: Depth Sword"
+			subtitle: "Tier 4 · Living Earth Finale"
+			x: 12.8d
+			y: 9.6d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "naturesaura:depth_sword" }
+			description: [
+				"Depth Sword — Tier 4 Nature's Aura pinnacle blade."
+			]
+			tasks: [
+				{
+					id: "72230BC3C7AEE88D"
+					item: { count: 1, id: "naturesaura:depth_sword" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "58A7203A9B96890F"
+			title: "EvilCraft: Mace of Destruction"
+			subtitle: "Tier 4 · Cataclysmic Blood Mace"
+			x: 14.4d
+			y: 9.6d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "evilcraft:mace_of_destruction" }
+			description: [
+				"Mace of Destruction — devastating blood-nova Heavy Mace."
+			]
+			tasks: [
+				{
+					id: "712478B584CF746A"
+					item: { count: 1, id: "evilcraft:mace_of_destruction" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "D252BF25916FD80A"
+			title: "Enigmatic Legacy+: Ender Slayer"
+			subtitle: "Tier 4 · Void Relics"
+			x: 16.0d
+			y: 9.6d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "enigmaticlegacyplus:ender_slayer" }
+			description: [
+				"Ender Slayer, Etherium Sword \\& Annihilating Sword."
+			]
+			tasks: [
+				{
+					id: "98674D3EA07E4666"
+					item: { count: 1, id: "enigmaticlegacyplus:ender_slayer" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "B051E6BC82F83CD3"
+			title: "Weapons of Miracles: Solar \\& Antitheus"
+			subtitle: "Tier 4 · Supreme WoM Arsenal"
+			x: 17.6d
+			y: 9.6d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "wom:solar" }
+			description: [
+				"Solar (Heavy), Moonless \\& Antitheus (Long Reach) pinnacle WoM relics."
+			]
+			tasks: [
+				{
+					id: "0841F7D5EAC7F404"
+					item: { count: 1, id: "wom:solar" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "B25E7960102B6DD0"
+			title: "Simply Swords: Mjolnir \\& Devourer"
+			subtitle: "Tier 4 · Mythic Endgame Relics"
+			x: 19.2d
+			y: 9.6d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "simplyswords:mjolnir" }
+			description: [
+				"Mjolnir, Hearthflame, Soulkeeper, Livyatan, Sunfire, Harbinger \\& The Devourer."
+			]
+			tasks: [
+				{
+					id: "EC90D5DE4B9ABF30"
+					item: { count: 1, id: "simplyswords:mjolnir" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "F08A7F979D7CF1E9"
+			title: "Tier 5: Magitech Convergence Melee"
+			subtitle: "Unlocked after Tier 4 Gate · Hall of Fame Apex Melee"
+			x: -2.0d
+			y: 12.0d
+			shape: "diamond"
+			size: 1.45d
+			optional: true
+			icon: { id: "modern_industrialization:quantum_sword" }
+			description: [
+				"The pinnacle melee weapons of ScrubNub Synota's Suite — exempt from Tier 4 caps."
+			]
+			tasks: [
+				{
+					id: "C94CE4FB752B0F88"
+					type: "checkmark"
+					title: "Browse Tier 5 catalog"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "8688F3A3A4EFB2BB"
+			title: "Modern Industrialization: Quantum Sword"
+			subtitle: "Tier 5 · Apex Industrial Blade"
+			x: 0.0d
+			y: 12.0d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "modern_industrialization:quantum_sword" }
+			description: [
+				"Quantum Sword — infinite convergence melee apex."
+			]
+			tasks: [
+				{
+					id: "8B0F1664C161DF95"
+					item: { count: 1, id: "modern_industrialization:quantum_sword" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "22197E722D92D45E"
+			title: "Convergence Eternal Melee Loadout"
+			subtitle: "Tier 5 · Unbreakable Apex Synergy"
+			x: 1.6d
+			y: 12.0d
+			shape: "rsquare"
+			optional: true
+			icon: { id: "synota:convergence_catalyst" }
+			description: [
+				"Combine Tier 5 Convergence Catalyst with Eternal Stella \\& Level 50 Melee Mastery!"
+			]
+			tasks: [
+				{
+					id: "452C51788210AB7A"
+					item: { count: 1, id: "synota:convergence_catalyst" }
+					type: "item"
+				}
+			]
+			rewards: []
+		}
+	]
+}

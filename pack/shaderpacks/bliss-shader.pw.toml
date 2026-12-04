@@ -1,8 +1,0 @@
-name = "Bliss Shaders (Voxy Dev — Unstable 5609760a)"
-filename = "Bliss-Shader-Unstable-5609760a.zip"
-side = "client"
-
-[download]
-url = "https://github.com/X0nk/Bliss-Shader/archive/5609760a2083af89fbad18f1a1e85cc93a1fa4b3.zip"
-hash-format = "sha1"
-hash = "87550129a0936a58723628c8dfa0fddfde79be17"
