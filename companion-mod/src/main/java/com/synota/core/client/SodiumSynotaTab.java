@@ -41,8 +41,9 @@ public final class SodiumSynotaTab implements ConfigEntryPoint {
                                         .setTooltip(preset -> Component.literal(
                                                 "Synota Preset: " + preset.displayName + "\n"
                                                         + HardwareGraphicsPresetManager.describePreset(preset) + "\n\n"
-                                                        + "Detected GPU: " + HardwareGraphicsPresetManager.getDetectedGpu()
-                                                        + " (Recommended: " + shortLabel(HardwareGraphicsPresetManager.getRecommendedPreset()) + ")"
+                                                        + "Detected: " + HardwareGraphicsPresetManager.getDetectedHardwareSummary() + "\n"
+                                                        + "Guardrails: " + HardwareGraphicsPresetManager.getDetectedProfile().resolveBudget(preset).guardrailSummary() + "\n"
+                                                        + "Recommended: " + shortLabel(HardwareGraphicsPresetManager.getRecommendedPreset())
                                         ))
                                         .setImpact(OptionImpact.HIGH)
                                         .setDefaultValue(Preset.MEDIUM)

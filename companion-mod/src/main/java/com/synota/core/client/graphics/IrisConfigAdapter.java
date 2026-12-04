@@ -2,6 +2,7 @@ package com.synota.core.client.graphics;
 
 import com.synota.core.SynotaCore;
 import com.synota.core.client.HardwareGraphicsPresetManager.Preset;
+import com.synota.core.client.graphics.HardwareProfile.GraphicsBudget;
 import net.minecraft.client.Minecraft;
 import net.neoforged.fml.ModList;
 
@@ -15,14 +16,9 @@ import java.util.Locale;
 import java.util.stream.Stream;
 
 /**
- * Iris Shaders 1.8.14 (NeoForge 1.21.1) backend adapter targeting {@code config/iris.properties}
+ * Iris Shaders 1.8.14 (NeoForge 1.21.1) backend adapter targeting {@code config/iris.properties},
+ * Bliss shader VRAM-guarded shadow/VL settings ({@code shaderpacks/Bliss-Shader-*.zip.txt}),
  * and live runtime reload via {@code net.irisshaders.iris.Iris}.
- *
- * <ul>
- *   <li>LOW: Shaders OFF ({@code enableShaders=false}, {@code MakeUp-UltraFast-9.6b.zip}, {@code maxShadowRenderDistance=8})</li>
- *   <li>MEDIUM: Shaders ON ({@code Solas-Shader-V3.9.zip}, {@code maxShadowRenderDistance=8})</li>
- *   <li>HIGH: Shaders ON ({@code Bliss-Shader-Unstable-5609760a.zip}, {@code maxShadowRenderDistance=10})</li>
- * </ul>
  */
 public final class IrisConfigAdapter implements GraphicsBackendAdapter {
     private static final String LOW_PACK = "MakeUp-UltraFast-9.6b.zip";
@@ -46,13 +42,16 @@ public final class IrisConfigAdapter implements GraphicsBackendAdapter {
     }
 
     @Override
-    public void applyPreset(Path gameDir, Preset preset, boolean isMacOs, boolean isAppleSilicon) {
+    public void applyPreset(Path gameDir, Preset preset, HardwareProfile profile, GraphicsBudget budget) {
         Path propsPath = gameDir.resolve("config/iris.properties");
         boolean enableShaders = preset != Preset.LOW;
         String chosenPack = resolveShaderPackName(gameDir, preset);
-        int maxShadowDist = preset == Preset.HIGH ? 10 : 8;
+        int maxShadowDist = budget.irisMaxShadowRenderDistance();
 
         try {
+            // Apply VRAM guardrails to Bliss shader properties before triggering Iris reload
+            updateBlissVramSettings(gameDir, chosenPack, budget);
+
             Files.createDirectories(propsPath.getParent());
             List<String> lines = Files.exists(propsPath)
                     ? new ArrayList<>(Files.readAllLines(propsPath, StandardCharsets.UTF_8))
@@ -67,6 +66,29 @@ public final class IrisConfigAdapter implements GraphicsBackendAdapter {
             syncIrisLive(enableShaders, chosenPack, maxShadowDist);
         } catch (Throwable t) {
             SynotaCore.LOGGER.warn("[Synota] Failed updating iris.properties: {}", t.getMessage());
+        }
+    }
+
+    private static void updateBlissVramSettings(Path gameDir, String chosenPack, GraphicsBudget budget) {
+        Path shaderDir = gameDir.resolve("shaderpacks");
+        if (!Files.isDirectory(shaderDir)) return;
+
+        String blissPackName = (chosenPack != null && chosenPack.toLowerCase(Locale.ROOT).contains("bliss"))
+                ? chosenPack
+                : findShaderPack(shaderDir, "bliss");
+        if (blissPackName == null) return;
+
+        Path blissProps = shaderDir.resolve(blissPackName + ".txt");
+        if (!Files.exists(blissProps)) return;
+
+        try {
+            List<String> lines = new ArrayList<>(Files.readAllLines(blissProps, StandardCharsets.UTF_8));
+            setProperty(lines, "shadowMapResolution", String.valueOf(budget.blissShadowMapResolution()));
+            setProperty(lines, "shadowDistance", String.format(Locale.ROOT, "%.1f", budget.blissShadowDistance()));
+            setProperty(lines, "VL_SAMPLES", String.valueOf(budget.blissVlSamples()));
+            Files.write(blissProps, lines, StandardCharsets.UTF_8);
+        } catch (Throwable t) {
+            SynotaCore.LOGGER.debug("[Synota] Could not update Bliss VRAM properties: {}", t.getMessage());
         }
     }
 

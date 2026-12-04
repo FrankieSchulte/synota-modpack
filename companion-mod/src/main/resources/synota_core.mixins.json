@@ -17,6 +17,7 @@
     "EpicFightNonCombatAttackMixin",
     "EpicFightNonCombatGuardMixin",
     "PlayerReviveOverlayMixin",
+    "SynotaLoadingLogoMixin",
     "DioramaChunkThrottleMixin"
   ],
   "injectors": {

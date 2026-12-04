@@ -59,8 +59,12 @@ dependencies {
 
     testImplementation "org.junit.jupiter:junit-jupiter:5.11.4"
     testRuntimeOnly "org.junit.platform:junit-platform-launcher"
-    // Expose MixinSquared API to unit tests for C2meInstrumentationAdjuster verification
     testImplementation "com.github.bawnorton.mixinsquared:mixinsquared-common:0.3.7-beta.1"
+}
+
+sourceSets.test {
+    compileClasspath += sourceSets.main.compileClasspath
+    runtimeClasspath += sourceSets.main.compileClasspath
 }
 
 tasks.named('test', Test).configure {

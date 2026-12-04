@@ -6,6 +6,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.synota.core.SynotaCore;
 import com.synota.core.client.HardwareGraphicsPresetManager.Preset;
+import com.synota.core.client.graphics.HardwareProfile.GraphicsBudget;
 import net.minecraft.client.Minecraft;
 import net.neoforged.fml.ModList;
 
@@ -20,9 +21,9 @@ import java.util.Locale;
  * Voxy 0.2.16 LOD Renderer (via Roxy NeoForge Bridge) backend adapter targeting
  * {@code config/voxy-config.json} and live {@code VoxyConfig.CONFIG} runtime updates.
  *
- * <p>Every live and file mutation is strictly guarded behind
- * {@code me.cortex.voxy.commonImpl.VoxyCommon.isAvailable()} via reflection so macOS /
- * OpenGL 4.1 clients without OpenGL 4.5+ support never throw.
+ * <p>Enforces v4+ RAM/VRAM/CPU guardrails: caps {@code sectionRenderDistance} and
+ * {@code serviceThreads} per {@link GraphicsBudget} and always keeps
+ * {@code dontUseSodiumBuilderThreads = true} so Voxy never starves Sodium's chunk builders.
  */
 public final class VoxyConfigAdapter implements GraphicsBackendAdapter {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -37,10 +38,6 @@ public final class VoxyConfigAdapter implements GraphicsBackendAdapter {
         return "Voxy 0.2.16 LODs";
     }
 
-    /**
-     * Reflectively checks {@code me.cortex.voxy.commonImpl.VoxyCommon.isAvailable()}.
-     * Returns {@code false} cleanly if Voxy/Roxy is absent or running on pre-OpenGL 4.5 (e.g., macOS).
-     */
     public static boolean isVoxyRuntimeAvailable() {
         if (!ModList.get().isLoaded("voxy") && !ModList.get().isLoaded("roxy")) {
             return false;
@@ -61,44 +58,18 @@ public final class VoxyConfigAdapter implements GraphicsBackendAdapter {
     }
 
     @Override
-    public void applyPreset(Path gameDir, Preset preset, boolean isMacOs, boolean isAppleSilicon) {
+    public void applyPreset(Path gameDir, Preset preset, HardwareProfile profile, GraphicsBudget budget) {
         if (!isVoxyRuntimeAvailable()) {
             SynotaCore.LOGGER.debug("[Synota] Voxy runtime unavailable on this GPU/OS; skipping Voxy preset mutation.");
             return;
         }
 
-        float sectionRenderDistance;
-        float subDivisionSize;
-        int serviceThreads;
-        boolean useEnvironmentalFog;
-        String ssaoMode;
-
-        switch (preset) {
-            case LOW -> {
-                sectionRenderDistance = 16.0f;
-                subDivisionSize = 96.0f;
-                serviceThreads = 2;
-                useEnvironmentalFog = true;
-                ssaoMode = "basic";
-            }
-            case MEDIUM -> {
-                sectionRenderDistance = 24.0f;
-                subDivisionSize = 64.0f;
-                serviceThreads = 3;
-                useEnvironmentalFog = false;
-                ssaoMode = "auto";
-            }
-            case HIGH -> {
-                sectionRenderDistance = 32.0f;
-                subDivisionSize = 64.0f;
-                serviceThreads = 4;
-                useEnvironmentalFog = false;
-                ssaoMode = "auto";
-            }
-            default -> {
-                return;
-            }
-        }
+        float sectionRenderDistance = budget.voxySectionRenderDistance();
+        float subDivisionSize = budget.voxySubDivisionSize();
+        int serviceThreads = budget.voxyServiceThreads();
+        boolean useEnvironmentalFog = budget.voxyUseEnvironmentalFog();
+        boolean dontUseSodiumBuilders = budget.voxyDontUseSodiumBuilderThreads();
+        String ssaoMode = budget.voxySsaoMode();
 
         Path cfgPath = gameDir.resolve("config/voxy-config.json");
         try {
@@ -114,15 +85,15 @@ public final class VoxyConfigAdapter implements GraphicsBackendAdapter {
             root.addProperty("subDivisionSize", subDivisionSize);
             root.addProperty("serviceThreads", serviceThreads);
             root.addProperty("useEnvironmentalFog", useEnvironmentalFog);
-            root.addProperty("dontUseSodiumBuilderThreads", false);
+            root.addProperty("dontUseSodiumBuilderThreads", dontUseSodiumBuilders);
             root.addProperty("ssaoMode", ssaoMode);
 
-            Files.writeString(cfgPath, GSON.toJson(root), StandardCharsets.UTF_8);
+            Files.writeString(cfgPath, GSON.toJson(root) + "\n", StandardCharsets.UTF_8);
         } catch (Throwable t) {
             SynotaCore.LOGGER.warn("[Synota] Failed updating voxy-config.json: {}", t.getMessage());
         }
 
-        syncVoxyLive(sectionRenderDistance, subDivisionSize, serviceThreads, useEnvironmentalFog, ssaoMode);
+        syncVoxyLive(sectionRenderDistance, subDivisionSize, serviceThreads, useEnvironmentalFog, dontUseSodiumBuilders, ssaoMode);
     }
 
     private static void syncVoxyLive(
@@ -130,6 +101,7 @@ public final class VoxyConfigAdapter implements GraphicsBackendAdapter {
             float subDivisionSize,
             int serviceThreads,
             boolean useEnvironmentalFog,
+            boolean dontUseSodiumBuilders,
             String ssaoMode
     ) {
         if (!isVoxyRuntimeAvailable()) return;
@@ -144,7 +116,7 @@ public final class VoxyConfigAdapter implements GraphicsBackendAdapter {
                 setFloatField(cfgCls, cfg, "subDivisionSize", subDivisionSize);
                 setIntField(cfgCls, cfg, "serviceThreads", serviceThreads);
                 setBooleanField(cfgCls, cfg, "useEnvironmentalFog", useEnvironmentalFog);
-                setBooleanField(cfgCls, cfg, "dontUseSodiumBuilderThreads", false);
+                setBooleanField(cfgCls, cfg, "dontUseSodiumBuilderThreads", dontUseSodiumBuilders);
                 applySsaoMode(cfgCls, cfg, ssaoMode);
                 try {
                     cfgCls.getMethod("save").invoke(cfg);
@@ -152,7 +124,6 @@ public final class VoxyConfigAdapter implements GraphicsBackendAdapter {
                 }
             }
 
-            // Update live render system distance if world renderer is active
             Minecraft mc = Minecraft.getInstance();
             if (mc.levelRenderer != null) {
                 try {
@@ -166,7 +137,6 @@ public final class VoxyConfigAdapter implements GraphicsBackendAdapter {
                 }
             }
 
-            // Update dedicated worker threads if VoxyCommon exposes updateDedicatedThreads(int)
             try {
                 Class<?> voxyCommonCls = Class.forName("me.cortex.voxy.commonImpl.VoxyCommon");
                 Object instance = voxyCommonCls.getMethod("getInstance").invoke(null);

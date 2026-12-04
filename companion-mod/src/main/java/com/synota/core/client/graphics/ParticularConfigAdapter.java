@@ -2,6 +2,7 @@ package com.synota.core.client.graphics;
 
 import com.synota.core.SynotaCore;
 import com.synota.core.client.HardwareGraphicsPresetManager.Preset;
+import com.synota.core.client.graphics.HardwareProfile.GraphicsBudget;
 import net.neoforged.fml.ModList;
 
 import java.nio.charset.StandardCharsets;
@@ -42,7 +43,7 @@ public final class ParticularConfigAdapter implements GraphicsBackendAdapter {
     }
 
     @Override
-    public void applyPreset(Path gameDir, Preset preset, boolean isMacOs, boolean isAppleSilicon) {
+    public void applyPreset(Path gameDir, Preset preset, HardwareProfile profile, GraphicsBudget budget) {
         if (!isAvailable(gameDir)) return;
         Path tomlPath = gameDir.resolve("config/particular-common.toml");
         boolean enableExtraEffects = preset != Preset.LOW;
