@@ -45,11 +45,26 @@ repositories {
         name = "CaffeineMC"
         url = "https://maven.caffeinemc.net/releases"
     }
+    maven {
+        name = "Bawnorton"
+        url = "https://maven.bawnorton.com/releases"
+    }
 }
 
 dependencies {
     // Optional compile-only Sodium 0.8.13 Config API for native Video Settings tab (zero hard runtime dep)
     compileOnly "net.caffeinemc:sodium-neoforge-api:0.8.13+mc1.21.1"
+    // Optional compile-only MixinSquared API to surgically strip C2ME's per-call instrumentGetChunk @WrapMethod (zero hard runtime dep)
+    compileOnly "com.github.bawnorton.mixinsquared:mixinsquared-common:0.3.7-beta.1"
+
+    testImplementation "org.junit.jupiter:junit-jupiter:5.11.4"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+    // Expose MixinSquared API to unit tests for C2meInstrumentationAdjuster verification
+    testImplementation "com.github.bawnorton.mixinsquared:mixinsquared-common:0.3.7-beta.1"
+}
+
+tasks.named('test', Test).configure {
+    useJUnitPlatform()
 }
 
 tasks.named('processResources', ProcessResources).configure {

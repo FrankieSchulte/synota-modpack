@@ -6,6 +6,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.synota.core.SynotaCore;
 import com.synota.core.client.HardwareGraphicsPresetManager.Preset;
+import com.synota.core.client.graphics.HardwareProfile.GraphicsBudget;
 import net.neoforged.fml.ModList;
 
 import java.nio.charset.StandardCharsets;
@@ -14,7 +15,9 @@ import java.nio.file.Path;
 
 /**
  * Sodium 0.8.13 (NeoForge 1.21.1) backend adapter targeting {@code config/sodium-options.json}.
- * Preserves all user/pack keys and never touches {@code config/sodium-mixins.properties}.
+ * Enforces v4+ RAM/CPU/AMD guardrails: caps {@code chunk_builder_threads} (never 0), keeps
+ * {@code always_defer_chunk_updates_v2=false}, keeps {@code use_advanced_staging_buffers=false},
+ * and disables {@code use_no_error_g_l_context} on AMD Windows OpenGL drivers.
  */
 public final class SodiumConfigAdapter implements GraphicsBackendAdapter {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -36,7 +39,7 @@ public final class SodiumConfigAdapter implements GraphicsBackendAdapter {
     }
 
     @Override
-    public void applyPreset(Path gameDir, Preset preset, boolean isMacOs, boolean isAppleSilicon) {
+    public void applyPreset(Path gameDir, Preset preset, HardwareProfile profile, GraphicsBudget budget) {
         Path cfgPath = gameDir.resolve("config/sodium-options.json");
         try {
             Files.createDirectories(cfgPath.getParent());
@@ -48,16 +51,17 @@ public final class SodiumConfigAdapter implements GraphicsBackendAdapter {
             JsonObject performance = getOrCreateObj(root, "performance");
             JsonObject advanced = getOrCreateObj(root, "advanced");
 
-            // Core Sodium 0.8 performance guards
+            // Core Sodium 0.8 v4+ performance & anti-OOM guards
+            performance.addProperty("chunk_builder_threads", budget.sodiumChunkBuilderThreads());
+            performance.addProperty("always_defer_chunk_updates_v2", budget.sodiumAlwaysDeferChunkUpdatesV2());
             performance.addProperty("use_fog_occlusion", true);
             performance.addProperty("use_block_face_culling", true);
             performance.addProperty("use_entity_culling", true);
             performance.addProperty("animate_only_visible_textures", true);
-            performance.addProperty("always_defer_chunk_updates_v2", true);
+            performance.addProperty("use_no_error_g_l_context", budget.sodiumUseNoErrorGlContext());
 
-            // Staging buffers: OFF on LOW and always OFF on macOS (OpenGL 4.1 driver stability)
-            boolean useStagingBuffers = preset != Preset.LOW && !isMacOs;
-            advanced.addProperty("use_advanced_staging_buffers", useStagingBuffers);
+            // Staging buffers stay OFF (prevents native commit cliffs & AMD Adrenalin GL issues)
+            advanced.addProperty("use_advanced_staging_buffers", budget.sodiumUseAdvancedStagingBuffers());
             advanced.addProperty("enable_memory_tracing", false);
 
             switch (preset) {
@@ -78,11 +82,11 @@ public final class SodiumConfigAdapter implements GraphicsBackendAdapter {
                 }
             }
 
-            if (isMacOs) {
-                advanced.addProperty("cpu_render_ahead_limit", isAppleSilicon ? 3 : 2);
+            if (profile.isMacOs()) {
+                advanced.addProperty("cpu_render_ahead_limit", profile.isAppleSilicon() ? 3 : 2);
             }
 
-            Files.writeString(cfgPath, GSON.toJson(root), StandardCharsets.UTF_8);
+            Files.writeString(cfgPath, GSON.toJson(root) + "\n", StandardCharsets.UTF_8);
         } catch (Throwable t) {
             SynotaCore.LOGGER.warn("[Synota] Failed updating sodium-options.json: {}", t.getMessage());
         }

@@ -59,6 +59,12 @@ public final class SynotaConfig {
         public final ModConfigSpec.IntValue maxVisibleToasts;
         public final ModConfigSpec.BooleanValue autoOpenSkillDraftOnLevelUp;
         public final ModConfigSpec.BooleanValue enableSkillHudOverlays;
+        public final ModConfigSpec.BooleanValue enableDioramaChunkThrottle;
+        public final ModConfigSpec.DoubleValue dioramaTickBudgetMs;
+        public final ModConfigSpec.DoubleValue dioramaFastFlightBudgetMs;
+        public final ModConfigSpec.IntValue dioramaMaxSnapshotsPerTick;
+        public final ModConfigSpec.IntValue dioramaFastFlightMaxSnapshotsPerTick;
+        public final ModConfigSpec.IntValue dioramaFastFlightSkipChunkRadius;
 
         Client(ModConfigSpec.Builder builder) {
             builder.push("hud");
@@ -128,6 +134,27 @@ public final class SynotaConfig {
             enableSkillHudOverlays = builder
                     .comment("Show the Pending Skill Draft indicator pill and Equipped Active Ability cooldown slots beside the hotbar.")
                     .define("enableSkillHudOverlays", true);
+            builder.pop();
+
+            builder.push("performance");
+            enableDioramaChunkThrottle = builder
+                    .comment("Apply a per-tick time budget and flight-speed cap to Diorama minimap chunk snapshotting to eliminate Render thread spikes during rapid travel.")
+                    .define("enableDioramaChunkThrottle", true);
+            dioramaTickBudgetMs = builder
+                    .comment("Maximum milliseconds per client tick Diorama may spend snapshotting queued chunks during normal movement.")
+                    .defineInRange("dioramaTickBudgetMs", 1.5, 0.25, 10.0);
+            dioramaFastFlightBudgetMs = builder
+                    .comment("Maximum milliseconds per client tick Diorama may spend snapshotting queued chunks while flying faster than 15 blocks/s.")
+                    .defineInRange("dioramaFastFlightBudgetMs", 1.0, 0.25, 10.0);
+            dioramaMaxSnapshotsPerTick = builder
+                    .comment("Maximum number of Diorama chunk snapshots processed per client tick during normal movement (Diorama default is 24).")
+                    .defineInRange("dioramaMaxSnapshotsPerTick", 8, 1, 24);
+            dioramaFastFlightMaxSnapshotsPerTick = builder
+                    .comment("Maximum number of Diorama chunk snapshots processed per client tick while flying faster than 15 blocks/s.")
+                    .defineInRange("dioramaFastFlightMaxSnapshotsPerTick", 4, 1, 24);
+            dioramaFastFlightSkipChunkRadius = builder
+                    .comment("While moving faster than 15 blocks/s, defer immediate Diorama scheduling for chunks beyond this Chebyshev chunk radius (0 = disable distance deferral; Diorama's 2s sweep still fills chunks once you slow down).")
+                    .defineInRange("dioramaFastFlightSkipChunkRadius", 6, 0, 32);
             builder.pop();
         }
     }

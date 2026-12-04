@@ -14,6 +14,8 @@ import com.synota.core.coop.CoopDownedAlertHandler;
 import com.synota.core.death.DeathStakesHandler;
 import com.synota.core.economy.WalletCoinCondenser;
 import com.synota.core.network.SynotaNetwork;
+import com.synota.core.perf.IncendiumTickTagTracker;
+import com.synota.core.perf.SynotaCurioSnapshot;
 import com.synota.core.progression.BiomeMobScalingHandler;
 import com.synota.core.progression.ConvergenceRitualHandler;
 import com.synota.core.progression.CoopBossLootHandler;
@@ -25,6 +27,7 @@ import com.synota.core.skills.SkillModCompatBridge;
 import com.synota.core.world.FloatingSnowCleanupHandler;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.config.ModConfigEvent;
@@ -33,6 +36,11 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import org.slf4j.Logger;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 @Mod(SynotaCore.MOD_ID)
 public final class SynotaCore {
@@ -69,6 +77,7 @@ public final class SynotaCore {
         NeoForge.EVENT_BUS.register(new FloatingSnowCleanupHandler());
         NeoForge.EVENT_BUS.register(new GearBalanceHandler());
         NeoForge.EVENT_BUS.register(new BossCoopScalingHandler());
+        NeoForge.EVENT_BUS.register(new IncendiumTickTagTracker());
         NeoForge.EVENT_BUS.addListener(this::onRegisterCommands);
 
         LOGGER.info("Initialized {} (NeoForge 1.21.1) — Frontier Guild HUD, Roguelike Combat Mastery, Terraria Coins/Wallet Condenser, Biome/Structure Banners, Co-op Alerts & Selective Death Stakes ready.", MOD_ID);
@@ -78,6 +87,7 @@ public final class SynotaCore {
         event.enqueueWork(() -> {
             SkillModCompatBridge.registerDynamicListeners();
             lockedContentHandler.registerDynamicModListeners();
+            SynotaCurioSnapshot.registerDynamicCurioChangeListener();
         });
     }
 
@@ -90,5 +100,26 @@ public final class SynotaCore {
 
     private void onRegisterCommands(final RegisterCommandsEvent event) {
         SynotaCommands.register(event.getDispatcher());
+    }
+
+    /**
+     * Opens a resource bundled inside synota_core's mod JAR.
+     * Kept on a non-mixin class so Mixin class remapping never redirects
+     * {@code getResourceAsStream} to a vanilla target class's module.
+     */
+    public static InputStream openBundledResource(String... pathSegments) throws IOException {
+        String joined = "/" + String.join("/", pathSegments);
+        InputStream stream = SynotaCore.class.getResourceAsStream(joined);
+        if (stream != null) {
+            return stream;
+        }
+        var modFile = ModList.get().getModFileById(MOD_ID);
+        if (modFile != null) {
+            Path resPath = modFile.getFile().findResource(pathSegments);
+            if (Files.exists(resPath)) {
+                return Files.newInputStream(resPath);
+            }
+        }
+        return null;
     }
 }

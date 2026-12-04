@@ -1,12 +1,11 @@
 package com.synota.core.mixin;
 
 import com.mojang.blaze3d.platform.NativeImage;
+import com.synota.core.SynotaCore;
 import net.minecraft.client.renderer.texture.SimpleTexture;
 import net.minecraft.client.resources.metadata.texture.TextureMetadataSection;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -23,15 +22,12 @@ import java.io.InputStream;
  * Vanilla's {@code LoadingOverlay$LogoTexture.getTextureImage} reads directly
  * from {@code Minecraft.getInstance().getVanillaPackResources()}, bypassing
  * resource packs completely. Intercepting it here and reading the pre-packed
- * 512x512 stacked PNG straight from the synota_core mod JAR guarantees the
- * custom logo is always available even before resource packs finish loading.
+ * 512x512 stacked PNG via {@link SynotaCore#openBundledResource} guarantees
+ * the custom logo loads from synota_core's own module/JAR even before
+ * resource packs finish loading.
  */
 @Mixin(targets = "net.minecraft.client.gui.screens.LoadingOverlay$LogoTexture")
 public abstract class SynotaLoadingLogoMixin extends SimpleTexture {
-
-    private static final Logger SYNOTA_LOGO_LOGGER = LoggerFactory.getLogger("synota_core");
-    private static final String SYNOTA_LOGO_RESOURCE =
-            "/assets/synota_core/textures/gui/synota_studios_logo.png";
 
     protected SynotaLoadingLogoMixin(ResourceLocation location) {
         super(location);
@@ -41,15 +37,17 @@ public abstract class SynotaLoadingLogoMixin extends SimpleTexture {
     private void synota$loadCustomStudiosLogo(
             ResourceManager resourceManager,
             CallbackInfoReturnable<SimpleTexture.TextureImage> cir) {
-        try (InputStream stream = SynotaLoadingLogoMixin.class.getResourceAsStream(SYNOTA_LOGO_RESOURCE)) {
+        try (InputStream stream = SynotaCore.openBundledResource(
+                "assets", "synota_core", "textures", "gui", "synota_studios_logo.png")) {
             if (stream != null) {
                 NativeImage image = NativeImage.read(stream);
                 cir.setReturnValue(new SimpleTexture.TextureImage(new TextureMetadataSection(true, true), image));
+                SynotaCore.LOGGER.info("Loaded custom SYNOTA STUDIOS loading screen logo.");
             } else {
-                SYNOTA_LOGO_LOGGER.warn("Synota loading logo resource missing: {}", SYNOTA_LOGO_RESOURCE);
+                SynotaCore.LOGGER.warn("Synota loading logo resource not found in synota_core JAR.");
             }
         } catch (IOException e) {
-            SYNOTA_LOGO_LOGGER.error("Failed to load Synota loading logo, falling back to vanilla", e);
+            SynotaCore.LOGGER.error("Failed to load Synota loading logo, falling back to vanilla", e);
         }
     }
 }

@@ -3727,6 +3727,18 @@
       "sha256": "e6ef95772ddabc7eb2517b0c741078f4a1191a12850fa41ffcd8c6e33469890f"
     },
     {
+      "path": "kubejs/data/incendium/function/clocks/1s.mcfunction",
+      "sha256": "f07a41efc22e97bc8efdcc505faf0b5cfaa9e16c762a7b4349252869515d2d3b"
+    },
+    {
+      "path": "kubejs/data/incendium/function/clocks/main.mcfunction",
+      "sha256": "5a66c66d996d9e6d2260013a25778c8f41649444c727666ab082d676ede25352"
+    },
+    {
+      "path": "kubejs/data/incendium/function/item/chilling_blade/on_hit.mcfunction",
+      "sha256": "203ecd9261216198f62e21c8769ac80966043e9b210a9afa627c7d0a4bb9cccd"
+    },
+    {
       "path": "kubejs/data/industrialforegoing/capabilities/weapons/infinity_hammer.json",
       "sha256": "1a70af488608b24f139ab979a383226fb481013b6a03f7fd98106c8bfa755617"
     },
@@ -4917,6 +4929,10 @@
     {
       "path": "kubejs/data/naturesaura/capabilities/weapons/sky_sword.json",
       "sha256": "9616ec94ec50f18141dae638ebec278716059c52107ff09556ec1ec51e5ae254"
+    },
+    {
+      "path": "kubejs/data/nova_structures/function/tick.mcfunction",
+      "sha256": "7797deb1e32049c149edb99f4f730e0008c45f53cf96395058d441d9ef119937"
     },
     {
       "path": "kubejs/data/nova_structures/tags/worldgen/biome/collections/icy.json",
@@ -7808,7 +7824,7 @@
     },
     {
       "path": "mods/synota_core-1.0.0.jar",
-      "sha256": "eb4d1c081f8a9ea7f6c5f75acce2c5895a6557dc14ed71cc49414c46418893ac"
+      "sha256": "bc574f74ffb85261c9fec866edc650a6846bb30daeb05e6252462e9f069620d5"
     },
     {
       "path": "mods/synota_oracle-2.0.0.jar",

@@ -3,12 +3,21 @@
   "minVersion": "0.8",
   "package": "com.synota.core.mixin",
   "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "CurioInventoryCacheMixin",
+    "CurioInventoryCapabilityCacheMixin",
+    "CurioStacksInvalidationMixin",
+    "DynamicStackHandlerInvalidationMixin",
+    "EnigmaticHandlerCacheMixin",
+    "SlottedRelicContainerFastVisitMixin",
+    "EntityTagTrackerMixin"
+  ],
   "client": [
     "SkilletBarWidthMixin",
     "EpicFightNonCombatAttackMixin",
     "EpicFightNonCombatGuardMixin",
     "PlayerReviveOverlayMixin",
-    "SynotaLoadingLogoMixin"
+    "DioramaChunkThrottleMixin"
   ],
   "injectors": {
     "defaultRequire": 0
