@@ -26,6 +26,11 @@ public final class ParticularConfigAdapter implements GraphicsBackendAdapter {
             "footstepDust"
     );
 
+    private static final Set<String> ALWAYS_OFF_MOB_KEYS = Set.of(
+            "mobBreath",
+            "mobDust"
+    );
+
     @Override
     public String id() {
         return "particular";
@@ -56,13 +61,14 @@ public final class ParticularConfigAdapter implements GraphicsBackendAdapter {
                 if (eq <= 0) continue;
                 String rawKey = line.substring(0, eq);
                 String trimmedKey = rawKey.trim();
-                if (EXTRA_EFFECT_KEYS.contains(trimmedKey)) {
+                if (EXTRA_EFFECT_KEYS.contains(trimmedKey) || ALWAYS_OFF_MOB_KEYS.contains(trimmedKey)) {
                     int indentEnd = 0;
                     while (indentEnd < line.length() && Character.isWhitespace(line.charAt(indentEnd))) {
                         indentEnd++;
                     }
                     String indent = line.substring(0, indentEnd);
-                    String updated = indent + trimmedKey + " = " + enableExtraEffects;
+                    boolean value = !ALWAYS_OFF_MOB_KEYS.contains(trimmedKey) && enableExtraEffects;
+                    String updated = indent + trimmedKey + " = " + value;
                     if (!updated.equals(line)) {
                         lines.set(i, updated);
                         changed = true;

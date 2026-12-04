@@ -65,6 +65,8 @@ public final class SynotaConfig {
         public final ModConfigSpec.IntValue dioramaMaxSnapshotsPerTick;
         public final ModConfigSpec.IntValue dioramaFastFlightMaxSnapshotsPerTick;
         public final ModConfigSpec.IntValue dioramaFastFlightSkipChunkRadius;
+        public final ModConfigSpec.IntValue dioramaMaxBakerThreads;
+        public final ModConfigSpec.BooleanValue enableRoxyFastSectionClone;
 
         Client(ModConfigSpec.Builder builder) {
             builder.push("hud");
@@ -155,6 +157,12 @@ public final class SynotaConfig {
             dioramaFastFlightSkipChunkRadius = builder
                     .comment("While moving faster than 15 blocks/s, defer immediate Diorama scheduling for chunks beyond this Chebyshev chunk radius (0 = disable distance deferral; Diorama's 2s sweep still fills chunks once you slow down).")
                     .defineInRange("dioramaFastFlightSkipChunkRadius", 6, 0, 32);
+            dioramaMaxBakerThreads = builder
+                    .comment("Cap Diorama's background tile-baker thread pool size to reduce CPU contention and Windows commit pressure (0 = auto hardware cap: 1 thread on <=16 GB RAM or <=8 CPU threads, 2 threads on >16 GB RAM & >8 threads; 1-4 = manual cap).")
+                    .defineInRange("dioramaMaxBakerThreads", 0, 0, 4);
+            enableRoxyFastSectionClone = builder
+                    .comment("Use fast zero-recalc PalettedContainer.copy() for Roxy/Voxy chunk-section snapshots instead of Netty FriendlyByteBuf serialization + 4096-block recount (~7.5% Render thread win during flight).")
+                    .define("enableRoxyFastSectionClone", true);
             builder.pop();
         }
     }

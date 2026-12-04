@@ -223,6 +223,70 @@ public final class SynotaCurioSnapshot {
         return true;
     }
 
+    /**
+     * Checks cached Relics slots for an exact {@link Item} match.
+     *
+     * @return {@code 1} if present, {@code 0} if definitely absent, or {@code -1} if an in-place
+     *         empty mutation was spotted and a rebuild is needed.
+     */
+    public int hasRelicItemStatus(Item item) {
+        ItemStack[] relics = this.relicStacks;
+        int len = relics.length;
+        if (len == 0) {
+            return 0;
+        }
+        for (int i = 0; i < len; i++) {
+            ItemStack stack = relics[i];
+            if (stack.isEmpty()) {
+                return -1;
+            }
+            if (stack.getItem() == item) {
+                return 1;
+            }
+        }
+        return 0;
+    }
+
+    /**
+     * Conservative O(1) check for whether {@code entity} may have {@code item} equipped in any
+     * Curios slot (regardless of active state, matching {@code CuriosRelicContainer}).
+     *
+     * @return {@code false} only when {@code entity} is guaranteed NOT to have {@code item} in
+     *         Curios; returns {@code true} conservatively on any bridge/deserialization fallback.
+     */
+    @SuppressWarnings("unchecked")
+    public static boolean mayHaveCurioRelicItem(LivingEntity entity, Item item) {
+        if (entity == null || item == null) {
+            return false;
+        }
+        ensureCuriosBridge();
+        if (!curiosBridgeAvailable || curiosInventoryAttachment == null) {
+            return true;
+        }
+        AttachmentType<Object> att = (AttachmentType<Object>) curiosInventoryAttachment;
+        if (!entity.hasData(att)) {
+            return false;
+        }
+        Object inv = entity.getData(att);
+        if (!(inv instanceof SynotaCurioCacheHolder holder) || holder.synota$isMarkDeserialized()) {
+            return true;
+        }
+        SynotaCurioSnapshot snap = holder.synota$getOrBuildSnapshot(entity);
+        if (snap == null) {
+            return true;
+        }
+        int status = snap.hasRelicItemStatus(item);
+        if (status < 0) {
+            holder.synota$invalidateCurioCache();
+            snap = holder.synota$getOrBuildSnapshot(entity);
+            if (snap == null) {
+                return true;
+            }
+            status = snap.hasRelicItemStatus(item);
+        }
+        return status != 0;
+    }
+
     public static SynotaCurioSnapshot build(
             SynotaCurioCacheHolder owner,
             LivingEntity wearer,

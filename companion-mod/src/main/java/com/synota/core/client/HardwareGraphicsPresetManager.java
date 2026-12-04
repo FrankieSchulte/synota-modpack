@@ -50,18 +50,19 @@ import java.util.Properties;
 @EventBusSubscriber(modid = SynotaCore.MOD_ID, value = Dist.CLIENT)
 public final class HardwareGraphicsPresetManager {
     private static final String PROFILE_FILE = "config/synota_graphics_profile.properties";
-    // v4 = multi-dimensional RAM / VRAM / CPU / AMD guardrails + VSS adapter + v4 Sodium/Voxy fixes
-    private static final int PROFILE_SCHEMA_VERSION = 4;
+    // v5 = v4 guardrails + matched Iris maxShadowRenderDistance=8, Bliss VL_SAMPLES=6,
+    // Voxy-aware RD 10 / entityDist 1.0 on HIGH, and Particular mobBreath/mobDust=false
+    private static final int PROFILE_SCHEMA_VERSION = 5;
 
     public enum Preset {
         LOW("Low (Performance)", 8, 6, 0.75, GraphicsStatus.FAST, CloudStatus.OFF, ParticleStatus.DECREASED, false, 0,
                 "Shaders OFF · Voxy 16ch · Fast Graphics (8ch)",
                 "Shaders OFF · Vanilla 8 chunks · Fast Graphics"),
         MEDIUM("Medium (Balanced)", 12, 8, 1.00, GraphicsStatus.FANCY, CloudStatus.FANCY, ParticleStatus.ALL, true, 2,
-                "Solas Shaders · Voxy 24ch · Fancy Graphics (12ch)",
+                "Solas Shaders · Voxy 24ch · Fancy Graphics (10ch)",
                 "Solas Shaders · Vanilla 12 chunks · Fancy Graphics"),
         HIGH("High (Bliss + Voxy)", 14, 10, 1.25, GraphicsStatus.FANCY, CloudStatus.FANCY, ParticleStatus.ALL, true, 4,
-                "Bliss Shaders · Voxy 32ch · Max Visuals (14ch)",
+                "Bliss Shaders · Voxy 32ch · Max Visuals (10ch)",
                 "Bliss Shaders · Vanilla 14 chunks · Max Visuals");
 
         public final String displayName;
@@ -148,8 +149,9 @@ public final class HardwareGraphicsPresetManager {
 
     public static String describePreset(Preset preset) {
         if (preset == null) return "";
-        GraphicsBudget resolved = detectedProfile.resolveBudget(preset);
-        return resolved.describeForUi(VoxyConfigAdapter.isVoxyRuntimeAvailable());
+        boolean voxyAvailable = VoxyConfigAdapter.isVoxyRuntimeAvailable();
+        GraphicsBudget resolved = detectedProfile.resolveBudget(preset, voxyAvailable);
+        return resolved.describeForUi(voxyAvailable);
     }
 
     public static List<GraphicsBackendAdapter> getAdapters() {
@@ -187,7 +189,7 @@ public final class HardwareGraphicsPresetManager {
 
         if (savedSchema >= PROFILE_SCHEMA_VERSION && !savedPresetName.isEmpty()) {
             activePreset = parsePreset(savedPresetName, recommendedPreset);
-            activeBudget = profile.resolveBudget(activePreset);
+            activeBudget = profile.resolveBudget(activePreset, VoxyConfigAdapter.isVoxyRuntimeAvailable());
             SynotaCore.LOGGER.info("[Synota] Graphics preset loaded: {} (GPU: {}, {}, guardrails: [{}], userLocked={})",
                     activePreset, profile.gpuRenderer(), profile.formatSpecsLine(),
                     activeBudget.guardrailSummary(), userLocked);
@@ -208,7 +210,8 @@ public final class HardwareGraphicsPresetManager {
     public static void applyPreset(Preset preset, boolean userSelected, boolean showToast) {
         if (preset == null) return;
         HardwareProfile profile = detectedProfile;
-        GraphicsBudget budget = profile.resolveBudget(preset);
+        boolean voxyAvailable = VoxyConfigAdapter.isVoxyRuntimeAvailable();
+        GraphicsBudget budget = profile.resolveBudget(preset, voxyAvailable);
         activePreset = preset;
         activeBudget = budget;
 
@@ -217,7 +220,7 @@ public final class HardwareGraphicsPresetManager {
         if (opts != null) {
             opts.renderDistance().set(budget.renderDistance());
             opts.simulationDistance().set(budget.simulationDistance());
-            opts.entityDistanceScaling().set(preset.entityDistanceScaling);
+            opts.entityDistanceScaling().set(budget.entityDistanceScaling());
             opts.graphicsMode().set(preset.graphicsMode);
             opts.cloudStatus().set(preset.cloudStatus);
             opts.particles().set(preset.particles);
@@ -431,7 +434,7 @@ public final class HardwareGraphicsPresetManager {
             props.setProperty("amd_guardrails", String.valueOf(profile.isAmdGpu()));
             props.setProperty("guardrails", budget.guardrailSummary());
             try (var writer = Files.newBufferedWriter(path, StandardCharsets.UTF_8)) {
-                props.store(writer, "Synota Frontier Core Hardware Graphics Profile v4 (NeoForge 1.21.1)");
+                props.store(writer, "Synota Frontier Core Hardware Graphics Profile v5 (NeoForge 1.21.1)");
             }
         } catch (Throwable t) {
             SynotaCore.LOGGER.debug("[Synota] Could not save graphics profile: {}", t.getMessage());

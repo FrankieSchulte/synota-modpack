@@ -38,7 +38,7 @@ AUTO_EXPOSURE_ADJUST_RATE=0.5
 #
 # Volumetric Fog & Atmospheric Scattering (clean panoramic valley fog, clear midday visibility):
 TOGGLE_VL_FOG=true
-VL_SAMPLES=8
+VL_SAMPLES=6
 TOD_FOG_AMOUNT=100
 BLOOMY_FOG=0.5
 Morning_Uniform_Fog=0.03

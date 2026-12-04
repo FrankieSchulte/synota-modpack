@@ -116,7 +116,7 @@
 		[general.advancedSettings.fallingLeavesSettings]
 			#Chance of spawning falling leaves (higher = less frequent)
 			#Range: > 1
-			spawnChance = 60
+			spawnChance = 100
 			#Whether falling leaves create ripples when landing on water
 			spawnRipples = true
 			#Whether falling leaves lay flat on the ground
@@ -181,7 +181,7 @@
 			#Other players, mobs, and 3rd-person view still show cold breath cleanly.
 			firstPersonBreath = false
 			#Whether mobs breathe visibly as well as players
-			mobBreath = true
+			mobBreath = false
 
 		[general.advancedSettings.pollenAndSporeSettings]
 			#Chance for a flower to release pollen each time it is ticked (0 = never, 1 = always)
@@ -240,7 +240,7 @@
 
 		[general.advancedSettings.footstepDustSettings]
 			#Whether mobs kick up dust as well as players
-			mobDust = true
+			mobDust = false
 			#Whether dust replaces the vanilla block chips thrown up when sprinting on dusty blocks
 			replaceSprintParticles = true
 			#Whether dust replaces the vanilla block chips thrown up when landing from a fall on dusty blocks

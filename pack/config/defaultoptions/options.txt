@@ -2,4 +2,4 @@ enableVsync:false
 renderDistance:8
 simulationDistance:8
 maxFps:120
-resourcePacks:["vanilla","mod_resources","file/Reimagined_v1.63.7.zip","file/Aether_Regenerated_v1.3.1.zip","file/FreshAnimations_v1.11.2_1.20.zip","file/Reimagined_FA_Patch_v1.10a.zip","file/crops3d1.21.1.zip","file/Better-Leaves-9.6.zip"]
+resourcePacks:["vanilla","mod_resources","file/Reimagined_v1.63.7.zip","file/Aether_Regenerated_v1.3.1.zip","file/FreshAnimations_v1.11.2_1.20.zip","file/Reimagined_FA_Patch_v1.10a.zip"]

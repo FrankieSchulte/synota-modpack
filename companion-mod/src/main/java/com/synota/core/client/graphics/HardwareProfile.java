@@ -42,6 +42,7 @@ public record HardwareProfile(
             Preset preset,
             int renderDistance,
             int simulationDistance,
+            double entityDistanceScaling,
             int sodiumChunkBuilderThreads,
             boolean sodiumAlwaysDeferChunkUpdatesV2,
             boolean sodiumUseAdvancedStagingBuffers,
@@ -264,13 +265,38 @@ public record HardwareProfile(
 
     /**
      * Intersects the selected {@link Preset} with hard multi-dimensional guardrails across
-     * System RAM, GPU VRAM, CPU logical thread count, and AMD OpenGL safety.
+     * System RAM, GPU VRAM, CPU logical thread count, and AMD OpenGL safety (assuming Voxy
+     * distant LODs are available).
      */
     public GraphicsBudget resolveBudget(Preset preset) {
+        return resolveBudget(preset, true);
+    }
+
+    /**
+     * Intersects the selected {@link Preset} with hard multi-dimensional guardrails across
+     * System RAM, GPU VRAM, CPU logical thread count, and AMD OpenGL safety.
+     *
+     * <p>When {@code voxyAvailable} is {@code true}, vanilla Render Distance is capped to 10
+     * chunks (with Simulation Distance 8 and Entity Distance Scaling 1.0) because Voxy
+     * seamlessly fills distant terrain from 10 to 32+ chunks at a fraction of vanilla chunk
+     * meshing and shadow-pass CPU cost.
+     */
+    public GraphicsBudget resolveBudget(Preset preset, boolean voxyAvailable) {
         Preset effective = preset == null ? Preset.MEDIUM : preset;
 
         int rd = effective.renderDistance;
         int simDist = effective.simulationDistance;
+        double entityDistScale = effective.entityDistanceScaling;
+        if (voxyAvailable) {
+            if (effective == Preset.HIGH) {
+                rd = Math.min(rd, 10);
+                simDist = Math.min(simDist, 8);
+                entityDistScale = Math.min(entityDistScale, 1.00);
+            } else if (effective == Preset.MEDIUM) {
+                rd = Math.min(rd, 10);
+                simDist = Math.min(simDist, 8);
+            }
+        }
         float voxyRd;
         float voxySubDiv;
         int voxyThreads;
@@ -305,7 +331,8 @@ public record HardwareProfile(
                 voxyEnvFog = false;
                 voxySsao = "auto";
                 vssRate = 200;
-                irisMaxShadow = 10;
+                // Matches Bliss shadowDistance=112.0 (7 chunks + 1 chunk buffer); prevents 2x wasted shadow chunk submissions
+                irisMaxShadow = 8;
             }
             default -> throw new IllegalStateException("Unexpected preset: " + effective);
         }
@@ -356,7 +383,7 @@ public record HardwareProfile(
         // 3. GPU VRAM Guardrail (Bliss shadow map + Voxy sectionRenderDistance)
         int blissShadowRes = 2048;
         float blissShadowDist = 112.0f;
-        int blissVlSamples = 8;
+        int blissVlSamples = 6;
         if (vramMb > 0 && vramMb <= VRAM_8GB_CEILING_MB) {
             blissShadowRes = 1024;
             blissShadowDist = 96.0f;
@@ -383,6 +410,7 @@ public record HardwareProfile(
                 effective,
                 rd,
                 simDist,
+                entityDistScale,
                 Math.max(1, sodiumBuilders),
                 false, // always_defer_chunk_updates_v2 MUST stay false (v4 chunk-hole fix)
                 useAdvancedStagingBuffers,

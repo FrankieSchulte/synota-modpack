@@ -192,7 +192,7 @@
     },
     {
       "path": "config/defaultoptions/options.txt",
-      "sha256": "e63ca0f74d3a8df6ec67161979a607272b528fef4b354cbed7c6284ff48e4aca"
+      "sha256": "239f2ad8d74aa045458ab5cd1d8359a56ad9f96ba978a1e9da8cd81c96fc4c89"
     },
     {
       "path": "config/defaultoptions/servers.dat",
@@ -376,7 +376,7 @@
     },
     {
       "path": "config/iris.properties",
-      "sha256": "d06c3c49e33b4d8d87e9d3073aefc58c1b713b697197f7fc410562b82f85902a"
+      "sha256": "728129c4cffa76832a7b92ad1ba915b1a6f0d8c41e2a378f7d3fa5d05d3a0c3f"
     },
     {
       "path": "config/item_descriptions.toml",
@@ -428,7 +428,7 @@
     },
     {
       "path": "config/particular-common.toml",
-      "sha256": "f35aaafaf8bbc9fcebda4c49956ea80a91dced47305b1689d8cd99c1c567f1a7"
+      "sha256": "48d070f0f70902786b03affc2e6edfac50e441a1e92b54fa4ccc92dc45d564c5"
     },
     {
       "path": "config/playerrevive.json",
@@ -684,7 +684,7 @@
     },
     {
       "path": "diorama/config.json",
-      "sha256": "590a4ff6521dab3754081f8f797f50f32a98ce7de9e4bdd64059abcbe7145a51"
+      "sha256": "1521c51d78d94d9f11bbf1bc2f1ba7b584fb1c64e0ad3ddd6fd280e266b757eb"
     },
     {
       "path": "icon.png",
@@ -760,7 +760,7 @@
     },
     {
       "path": "kubejs/assets/synota/lang/en_us.json",
-      "sha256": "5861bb5abc37aabc3a7a605e9c4ffdf8cef137a392724da092603d265a703507"
+      "sha256": "a8a47488c8d178971fa6b8c7ab417d9de35abb8609fdbf8c3d9e1a3d2d9d3499"
     },
     {
       "path": "kubejs/assets/synota/license_hector_creeper_mit.txt",
@@ -7828,7 +7828,7 @@
     },
     {
       "path": "mods/synota_core-1.0.0.jar",
-      "sha256": "f1932fc67bd63c6a8c55e880ecd26fb4c4bd189c97f3b2efa3d0247d90d0cef6"
+      "sha256": "520ca88899122d8fcc0c2d456605dcb3106f6cd6f4231985f39c221faf595630"
     },
     {
       "path": "mods/synota_oracle-2.0.0.jar",
@@ -7836,7 +7836,7 @@
     },
     {
       "path": "shaderpacks/Bliss-Shader-Unstable-5609760a.zip.txt",
-      "sha256": "aa8191edc1dcd12b83a99d6719a440526bf36df862144ccf1d578046ec5e4cda"
+      "sha256": "898f2ab55bb57af38964764eadb023aee600a26862937351841a1a337c3afe81"
     },
     {
       "path": "synota-keep.txt",
@@ -11227,16 +11227,6 @@
       ]
     },
     {
-      "name": "Motschen's Better Leaves",
-      "target": "resourcepacks/Better-Leaves-9.6.zip",
-      "hash": "fa3a961b82a9f15a4e80b1f7f021bc121649f073",
-      "algo": "sha1",
-      "urls": [
-        "https://mediafilez.forgecdn.net/files/8882/877/Better-Leaves-9.6.zip",
-        "https://edge.forgecdn.net/files/8882/877/Better-Leaves-9.6.zip"
-      ]
-    },
-    {
       "name": "Fresh Animations",
       "target": "resourcepacks/FreshAnimations_v1.11.2_1.20.zip",
       "hash": "c0f564f3b9c12762923015eefad53edbdbbd3d96",
@@ -11271,16 +11261,6 @@
       "algo": "sha512",
       "urls": [
         "https://cdn.modrinth.com/data/aNcOVoD7/versions/nrXIQFze/SPBR_Legacy-261030.zip"
-      ]
-    },
-    {
-      "name": "Crops 3D Reforged",
-      "target": "resourcepacks/crops3d1.21.1.zip",
-      "hash": "9ed8b48e76d22a92325e57dd6e3cf5ddf0f270ca",
-      "algo": "sha1",
-      "urls": [
-        "https://mediafilez.forgecdn.net/files/7215/691/crops3d1.21.1.zip",
-        "https://edge.forgecdn.net/files/7215/691/crops3d1.21.1.zip"
       ]
     },
     {

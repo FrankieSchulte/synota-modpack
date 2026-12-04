@@ -28,7 +28,7 @@
   "radarHostile": true,
   "radarNeutral": true,
   "radarPassive": true,
-  "radarItems": true,
+  "radarItems": false,
   "radarRange": 32,
   "radarStyle": "DOTS",
   "radarIconScale": 100,

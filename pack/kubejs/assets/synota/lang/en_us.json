@@ -73,7 +73,7 @@
   "tip.synota.sys_ore_gating.text": "High-tier ores require unlocking their corresponding Tier stage first — mining locked ores early yields cobblestone until you progress!",
   "tip.synota.sys_voxy_lods.text": "Synota uses Voxy for ultra-fast 1,000+ block distant vistas! Keep vanilla Render Distance at 8-10 and let Voxy render the far horizon.",
   "tip.synota.sys_labpbr_toggle.text": "Running Medium or High shaders (Bliss/Solas)? Try enabling the bundled SPBR resource pack BELOW Reimagined in Options -> Resource Packs for wet/metallic reflections!",
-  "tip.synota.sys_low_igpu_leaves.text": "Playing on an integrated GPU laptop? Toggling off Motschen's Better Leaves in Resource Packs gives an instant forest FPS boost.",
+  "tip.synota.sys_low_igpu_leaves.text": "Playing on an integrated GPU laptop? Switching to the Low graphics preset in Video Settings -> Synota disables shaders while keeping smooth Voxy distant terrain.",
   "tip.synota.sys_server_join.text": "Use the 1-click 'Join Synota's Server' button right on the main menu to connect directly to synota.frankieschulte.com!",
   "tip.synota.sys_invmove_safe.text": "InvMove lets you keep walking while checking chests or your inventory — typing in search bars, JEI, RS2, or FTB Quests automatically pauses movement.",
   "tip.synota.sys_attack_through_grass.text": "Attack Through Grass lets you swing through tall grass, vines, and cobwebs straight into mobs without clearing foliage first.",

@@ -16,7 +16,9 @@ class HardwareProfileGuardrailsTest {
         );
         assertEquals(Preset.HIGH, p.recommendPreset());
         GraphicsBudget b = p.resolveBudget(Preset.HIGH);
-        assertEquals(14, b.renderDistance());
+        assertEquals(10, b.renderDistance());
+        assertEquals(8, b.simulationDistance());
+        assertEquals(1.00, b.entityDistanceScaling());
         assertEquals(3, b.sodiumChunkBuilderThreads());
         assertFalse(b.sodiumAlwaysDeferChunkUpdatesV2());
         assertFalse(b.sodiumUseAdvancedStagingBuffers());
@@ -25,10 +27,16 @@ class HardwareProfileGuardrailsTest {
         assertEquals(2, b.voxyServiceThreads());
         assertTrue(b.voxyDontUseSodiumBuilderThreads());
         assertEquals(150, b.vssMaxColumnsPerSecond());
+        assertEquals(8, b.irisMaxShadowRenderDistance());
         assertEquals(2048, b.blissShadowMapResolution());
         assertEquals(112.0f, b.blissShadowDistance());
-        assertEquals(8, b.blissVlSamples());
+        assertEquals(6, b.blissVlSamples());
         assertFalse(b.heapTooHighForHostRam());
+
+        // Without Voxy, HIGH keeps full vanilla RD 14 / entityDist 1.25
+        GraphicsBudget noVoxy = p.resolveBudget(Preset.HIGH, false);
+        assertEquals(14, noVoxy.renderDistance());
+        assertEquals(1.25, noVoxy.entityDistanceScaling());
     }
 
     @Test
@@ -134,7 +142,7 @@ class HardwareProfileGuardrailsTest {
         );
         assertEquals(Preset.HIGH, p.recommendPreset());
         GraphicsBudget b = p.resolveBudget(Preset.HIGH);
-        assertEquals(14, b.renderDistance());
+        assertEquals(10, b.renderDistance());
         assertEquals(3, b.sodiumChunkBuilderThreads());
         assertEquals(20.0f, b.voxySectionRenderDistance());
         assertEquals(2, b.voxyServiceThreads());
