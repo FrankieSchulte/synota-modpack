@@ -743,6 +743,10 @@
       "sha256": "d372db3d4296741dbde8dc02dc9df5ddccc0a35d4bed0bc9561655f40dff69e0"
     },
     {
+      "path": "kubejs/assets/minecraft/textures/gui/title/mojangstudios.png",
+      "sha256": "64d10d0005c8a3ef60d373d1b4ac4f6419bb6693f81c89cf831eabd2591005c9"
+    },
+    {
       "path": "kubejs/assets/particular/particles/cascade.json",
       "sha256": "56068a34dae6f0e3a4c8fea864b44c92309d27c28d2dec2c90897a816010401a"
     },
@@ -7804,7 +7808,7 @@
     },
     {
       "path": "mods/synota_core-1.0.0.jar",
-      "sha256": "14280107a17f8cab149171fc00e6ee97e9816d58de9f61f690ea65065314394e"
+      "sha256": "eb4d1c081f8a9ea7f6c5f75acce2c5895a6557dc14ed71cc49414c46418893ac"
     },
     {
       "path": "mods/synota_oracle-2.0.0.jar",
