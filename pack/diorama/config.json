@@ -67,7 +67,7 @@
   "mapSavedChunks": true,
   "mapOffDimensions": [],
   "quality": "FAST",
-  "gpuBaking": true,
+  "gpuBaking": false,
   "defaultsMoved": 1,
   "chunkGrid": false,
   "slimeChunks": false,

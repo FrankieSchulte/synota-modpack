@@ -2,6 +2,7 @@ package com.synota.core.client;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -26,6 +27,7 @@ import java.util.Map;
 public final class SynotaSettingsMigration {
     private static final String MARKER_V1 = "config/synota_nf21_migration_v1.marker";
     private static final String MARKER_V2 = "config/synota_nf21_migration_v2.marker";
+    private static final String MARKER_V3 = "config/synota_nf21_migration_v3.marker";
     private static final Gson PRETTY_GSON = new GsonBuilder().setPrettyPrinting().create();
 
     private SynotaSettingsMigration() {}
@@ -34,6 +36,7 @@ public final class SynotaSettingsMigration {
         Path gameDir = FMLPaths.GAMEDIR.get();
         runMigrationV1(gameDir);
         runMigrationV2(gameDir);
+        runMigrationV3(gameDir);
     }
 
     private static void runMigrationV1(Path gameDir) {
@@ -78,6 +81,169 @@ public final class SynotaSettingsMigration {
             SynotaCore.LOGGER.info("[Synota] Completed NeoForge 1.21.1 client settings migration v2.");
         } catch (Throwable t) {
             SynotaCore.LOGGER.warn("[Synota] Early settings migration v2 skipped: {}", t.getMessage());
+        }
+    }
+
+    /**
+     * v3 polish & stability migration:
+     * - Disables Diorama experimental gpuBaking (fixes GPU mismatch notice + native LWJGL OOM crash)
+     * - Excludes CuriosScreen / CuriosScreenV2 from Inventory Tabs (fixes Curios cosmetics click NPE)
+     * - Disables Valhelsia Structures missing-Furniture popup (furniture_warning = false)
+     * - Disables 1st-person Cold Breath (Particular) and restricts underwater drowning bubbles to 3rd-person
+     *   (Subtle Effects) so near-camera translucent particles don't clip Bliss Shaders' hand depth check
+     * - Ensures Silent Gear & Enigmatic Legacy+ starter inventory items stay disabled on existing profiles
+     */
+    private static void runMigrationV3(Path gameDir) {
+        Path marker = gameDir.resolve(MARKER_V3);
+        if (Files.exists(marker)) return;
+
+        try {
+            migrateDioramaGpuBaking(gameDir.resolve("diorama/config.json"));
+            migrateInventoryTabsCuriosExclusion(gameDir.resolve("config/inventory_tabs.json"));
+            migrateValhelsiaWarning(gameDir.resolve("config/valhelsia_structures-client.toml"));
+            migrateParticularFirstPersonBreath(gameDir.resolve("config/particular-common.toml"));
+            migrateSubtleEffectsDrowningBubbles(gameDir.resolve("config/subtle_effects/entities.toml"));
+            migrateSilentGearStarterItems(gameDir.resolve("config/silentgear-common.toml"));
+            migrateEnigmaticStarterItems(gameDir.resolve("config/enigmaticlegacyplus-server.toml"));
+
+            Files.createDirectories(marker.getParent());
+            Files.writeString(marker, "migrated=nf21_v3\n", StandardCharsets.UTF_8);
+            SynotaCore.LOGGER.info("[Synota] Completed NeoForge 1.21.1 client settings migration v3.");
+        } catch (Throwable t) {
+            SynotaCore.LOGGER.warn("[Synota] Early settings migration v3 skipped: {}", t.getMessage());
+        }
+    }
+
+    private static void migrateDioramaGpuBaking(Path file) {
+        if (!Files.exists(file)) return;
+        try {
+            String raw = Files.readString(file, StandardCharsets.UTF_8);
+            JsonElement parsed = JsonParser.parseString(raw);
+            if (!parsed.isJsonObject()) return;
+            JsonObject doc = parsed.getAsJsonObject();
+            if (!doc.has("gpuBaking") || doc.get("gpuBaking").getAsBoolean()) {
+                doc.addProperty("gpuBaking", false);
+                Files.writeString(file, PRETTY_GSON.toJson(doc) + "\n", StandardCharsets.UTF_8);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void migrateInventoryTabsCuriosExclusion(Path file) {
+        if (!Files.exists(file)) return;
+        try {
+            String raw = Files.readString(file, StandardCharsets.UTF_8);
+            JsonElement parsed = JsonParser.parseString(raw);
+            if (!parsed.isJsonObject()) return;
+            JsonObject doc = parsed.getAsJsonObject();
+            JsonArray arr = (doc.has("excludeScreens") && doc.get("excludeScreens").isJsonArray())
+                    ? doc.getAsJsonArray("excludeScreens")
+                    : new JsonArray();
+            boolean changed = !doc.has("excludeScreens");
+            for (String cls : new String[]{
+                    "top.theillusivec4.curios.client.gui.CuriosScreen",
+                    "top.theillusivec4.curios.client.gui.CuriosScreenV2"
+            }) {
+                boolean present = false;
+                for (JsonElement el : arr) {
+                    if (el.isJsonPrimitive() && cls.equals(el.getAsString())) {
+                        present = true;
+                        break;
+                    }
+                }
+                if (!present) {
+                    arr.add(cls);
+                    changed = true;
+                }
+            }
+            if (changed) {
+                doc.add("excludeScreens", arr);
+                Files.writeString(file, PRETTY_GSON.toJson(doc) + "\n", StandardCharsets.UTF_8);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void migrateValhelsiaWarning(Path file) {
+        try {
+            if (!Files.exists(file)) {
+                Files.createDirectories(file.getParent());
+                Files.writeString(file, "furniture_warning = false\n", StandardCharsets.UTF_8);
+                return;
+            }
+            String content = Files.readString(file, StandardCharsets.UTF_8);
+            String updated = content.replaceAll("furniture_warning\\s*=\\s*true\\b", "furniture_warning = false");
+            if (!updated.contains("furniture_warning")) {
+                updated = updated + (updated.endsWith("\n") ? "" : "\n") + "furniture_warning = false\n";
+            }
+            if (!updated.equals(content)) {
+                Files.writeString(file, updated, StandardCharsets.UTF_8);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void migrateParticularFirstPersonBreath(Path file) {
+        if (!Files.exists(file)) return;
+        try {
+            String content = Files.readString(file, StandardCharsets.UTF_8);
+            String updated = content.replaceAll("firstPersonBreath\\s*=\\s*true\\b", "firstPersonBreath = false");
+            if (!updated.equals(content)) {
+                Files.writeString(file, updated, StandardCharsets.UTF_8);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void migrateSubtleEffectsDrowningBubbles(Path file) {
+        if (!Files.exists(file)) return;
+        try {
+            String content = Files.readString(file, StandardCharsets.UTF_8);
+            String updated = content;
+            if (updated.contains("drowningBubblesDisplayType")) {
+                updated = updated.replaceAll(
+                        "drowningBubblesDisplayType\\s*=\\s*\"DEFAULT\"",
+                        "drowningBubblesDisplayType = \"THIRD_PERSON_ONLY\""
+                );
+            } else if (updated.contains("[humanoids]")) {
+                updated = updated.replace(
+                        "[humanoids]",
+                        "[humanoids]\ndrowningBubblesDisplayType = \"THIRD_PERSON_ONLY\""
+                );
+            } else {
+                updated = updated + (updated.endsWith("\n") ? "" : "\n")
+                        + "\n[humanoids]\ndrowningBubblesDisplayType = \"THIRD_PERSON_ONLY\"\n";
+            }
+            if (!updated.equals(content)) {
+                Files.writeString(file, updated, StandardCharsets.UTF_8);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void migrateSilentGearStarterItems(Path file) {
+        if (!Files.exists(file)) return;
+        try {
+            String content = Files.readString(file, StandardCharsets.UTF_8);
+            String updated = content
+                    .replaceAll("spawn_with_starter_blueprints\\s*=\\s*true\\b", "spawn_with_starter_blueprints = false")
+                    .replaceAll("spawn_with_material_book\\s*=\\s*true\\b", "spawn_with_material_book = false");
+            if (!updated.equals(content)) {
+                Files.writeString(file, updated, StandardCharsets.UTF_8);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void migrateEnigmaticStarterItems(Path file) {
+        if (!Files.exists(file)) return;
+        try {
+            String content = Files.readString(file, StandardCharsets.UTF_8);
+            String updated = content.replaceAll("giveStarterGear\\s*=\\s*true\\b", "giveStarterGear = false");
+            if (!updated.equals(content)) {
+                Files.writeString(file, updated, StandardCharsets.UTF_8);
+            }
+        } catch (Throwable ignored) {
         }
     }
 

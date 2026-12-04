@@ -32,6 +32,10 @@ function synotaResolveItems(itemIds) {
   var resolved = []
   itemIds.forEach(function (itemId) {
     if (global.synota._synotaGatedItems[itemId]) return
+    if (!Item.exists(itemId)) {
+      console.warn('[Synota AStages] Skipping unknown item ID: ' + itemId)
+      return
+    }
     var stack = Item.of(itemId)
     if (stack && !stack.isEmpty()) {
       global.synota._synotaGatedItems[itemId] = true

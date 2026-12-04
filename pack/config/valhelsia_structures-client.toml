@@ -1,0 +1,3 @@
+# ScrubNub Synota's Suite (NeoForge 1.21.1) — Valhelsia Structures Client Config
+# Suppress the red Valhelsia Furniture missing-mod banner on Create New World.
+furniture_warning = false

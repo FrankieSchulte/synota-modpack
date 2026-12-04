@@ -1,0 +1,5 @@
+# ScrubNub Synota's Suite (NeoForge 1.21.1) — Enigmatic Legacy+ Server Config
+# Disable automatic starter Unwitnessed Amulet / Ring of the Seven Curses kit on world join.
+
+[sevenCurses]
+	giveStarterGear = false

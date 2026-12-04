@@ -34,8 +34,6 @@ global.synota.synotaRestrictItemsSoftLoot('synota/w10_t4_orbital_items', W10_T4_
 // 2. RELICS, ARTIFACTS (RELIQUIFIED ARTIFACTS COMPAT) & RELIQUARY CURIOS
 // =========================================================================
 var W10_T3_CURIOS = [
-  // Relics / Reliquified Artifacts
-  'relics:infinity_ham',
   // Reliquary Tier 3 utility, immunity & magnet curios
   'reliquary:angelic_feather',
   'reliquary:phoenix_down',
@@ -101,7 +99,6 @@ var W4_T3_WEAPONS_AND_BLUEPRINTS = [
   'simplyswords:decaying_relic',
   'simplyswords:righteous_relic',
   'simplyswords:tainted_relic',
-  'simplyswords:magic_estoc',
   'simplyswords:twilight',
   'simplyswords:whisperwind',
   'simplyswords:emberlash',

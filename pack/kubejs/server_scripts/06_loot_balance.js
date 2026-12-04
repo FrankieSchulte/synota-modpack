@@ -868,9 +868,9 @@ LootJS.modifiers(function (event) {
   ]
 
   removedLightmansCoins.forEach(function (coinId) {
-    event.addTypeModifier(LootType.CHEST).removeLoot(coinId)
-    event.addTypeModifier(LootType.ENTITY).removeLoot(coinId)
-    event.addTypeModifier(LootType.VAULT).removeLoot(coinId)
+    event.addTableModifier(LootType.CHEST).removeLoot(coinId)
+    event.addTableModifier(LootType.ENTITY).removeLoot(coinId)
+    event.addTableModifier(LootType.VAULT).removeLoot(coinId)
   })
 
   // Strip Lightman's Desert Banker & Village Shop archaeology Platinum/Gold coin leaks
@@ -886,12 +886,12 @@ LootJS.modifiers(function (event) {
   // =========================================================================
   // Keep Helium Flamingo flight End City-only (remove from Overworld chests & Trial Vaults)
   event
-    .addTypeModifier(LootType.CHEST)
+    .addTableModifier(LootType.CHEST)
     .matchDimension(['minecraft:overworld'])
     .removeLoot('artifacts:helium_flamingo')
 
   event
-    .addTypeModifier(LootType.VAULT)
+    .addTableModifier(LootType.VAULT)
     .matchDimension(['minecraft:overworld'])
     .removeLoot('artifacts:helium_flamingo')
 
@@ -934,7 +934,6 @@ LootJS.modifiers(function (event) {
     'simplyswords:decaying_relic',
     'simplyswords:righteous_relic',
     'simplyswords:tainted_relic',
-    'simplyswords:magic_estoc',
     'simplyswords:twilight',
     'simplyswords:whisperwind',
     'simplyswords:emberlash',
@@ -1056,14 +1055,12 @@ LootJS.modifiers(function (event) {
     'cataclysm_spellbooks:spirit_sunderer',
     'cataclysm_spellbooks:the_berserker',
     'cataclysm_spellbooks:the_combuster',
-    'cataclysm_spellbooks:murasama_blade',
     'cataclysm_spellbooks:gauntlet_of_power',
     'cataclysm_spellbooks:gauntlet_of_gattling',
     'cataclysm_spellbooks:disc_driver',
     // Relics progression-skipping curios in Day-1 chests
     'relics:elytra_booster',
     'relics:space_dissector',
-    'relics:infinity_ham',
     // Cataclysm & Bosses' Rise Tier 3-5 materials & boss gear
     'cataclysm:ignitium_ingot',
     'cataclysm:cursium_ingot',
@@ -1080,7 +1077,7 @@ LootJS.modifiers(function (event) {
   ]
   earlyBiomeTags.forEach(function (bTag) {
     var mod = event
-      .addTypeModifier(LootType.CHEST)
+      .addTableModifier(LootType.CHEST)
       .matchDimension(['minecraft:overworld'])
       .matchBiome(bTag)
       .customAction(function (context, loot) {
@@ -1118,7 +1115,7 @@ LootJS.modifiers(function (event) {
   // Runs on EVERY mapped CHEST table (plus Trial Chamber / Nova Structures pots & spawners)
   // whenever synotaGetStructureLootTier(tableId) > 0, closing all early T3-4 leaks across all mods!
   event
-    .addTypeModifier(LootType.CHEST)
+    .addTableModifier(LootType.CHEST)
     .customAction(function (context, loot) {
       synotaSanitizeWave14StructureLoot(context, loot)
     })
@@ -1169,7 +1166,7 @@ LootJS.modifiers(function (event) {
   //     NET Boss Spawners (100% Heavy Core / Trident): capped to protect economy!
   // =========================================================================
   event
-    .addTypeModifier(LootType.VAULT)
+    .addTableModifier(LootType.VAULT)
     .replaceLoot('minecraft:diamond_block', synotaEntry('minecraft:diamond', 2))
     .replaceLoot('minecraft:emerald_block', synotaEntry('minecraft:emerald', 3))
     .customAction(function (context, loot) {
@@ -1254,7 +1251,7 @@ LootJS.modifiers(function (event) {
   // =========================================================================
   // Tier 0 (Homestead): Copper ONLY (~45% for 3-8 Copper) + 0.15% Reroll Token
   event
-    .addTypeModifier(LootType.CHEST)
+    .addTableModifier(LootType.CHEST)
     .matchBiome('#synota:biome_tier_0')
     .customAction(function (context, loot) {
       synotaApplyTierChestRewards(context, loot, 0)
@@ -1317,14 +1314,14 @@ LootJS.modifiers(function (event) {
 
   // Tier 1 (Frontier Wilds): Copper ONLY (~55% for 6-16 Copper) + 0.6% Reroll Token + Frontier supplies
   event
-    .addTypeModifier(LootType.CHEST)
+    .addTableModifier(LootType.CHEST)
     .matchBiome('#synota:biome_tier_1')
     .customAction(function (context, loot) {
       synotaApplyTierChestRewards(context, loot, 1)
     })
 
   event
-    .addTypeModifier(LootType.CHEST)
+    .addTableModifier(LootType.CHEST)
     .matchBiome('#synota:biome_tier_1')
     .randomChance(0.50)
     .pool(function (pool) {
@@ -1344,14 +1341,14 @@ LootJS.modifiers(function (event) {
   // Tier 2 (Harsh Overworld Peaks/Caves + The Aether):
   // Copper (~55% for 12-26) + RARE Silver (~14% for 1-2) + 1.0% Reroll Token + Tier 2 ores & alloys
   event
-    .addTypeModifier(LootType.CHEST)
+    .addTableModifier(LootType.CHEST)
     .matchBiome('#synota:biome_tier_2')
     .customAction(function (context, loot) {
       synotaApplyTierChestRewards(context, loot, 2)
     })
 
   event
-    .addTypeModifier(LootType.CHEST)
+    .addTableModifier(LootType.CHEST)
     .matchBiome('#synota:biome_tier_2')
     .randomChance(0.50)
     .pool(function (pool) {
@@ -1373,7 +1370,7 @@ LootJS.modifiers(function (event) {
   // Copper (~50% for 18-40) + RARE Silver (~22% for 1-4; NO Gold!) + 2.0% Reroll Token + T3 ores
   var tier3Dims = ['minecraft:the_nether', 'eternal_starlight:starlight']
   event
-    .addTypeModifier(LootType.CHEST)
+    .addTableModifier(LootType.CHEST)
     .matchDimension(tier3Dims)
     .matchBiome('#synota:biome_tier_3')
     .customAction(function (context, loot) {
@@ -1381,7 +1378,7 @@ LootJS.modifiers(function (event) {
     })
 
   event
-    .addTypeModifier(LootType.CHEST)
+    .addTableModifier(LootType.CHEST)
     .matchDimension(tier3Dims)
     .matchBiome('#synota:biome_tier_3')
     .randomChance(0.55)
@@ -1404,7 +1401,7 @@ LootJS.modifiers(function (event) {
   // Overworld Tier 3 Hotspots (Deep Dark / Volcanic / Caldera / Scorched Caves):
   // Capped to Tier 2 coin/reroll curve & Tier 2+ loot so Day-1 Overworld explorers cannot skip progression!
   event
-    .addTypeModifier(LootType.CHEST)
+    .addTableModifier(LootType.CHEST)
     .matchDimension(['minecraft:overworld'])
     .matchBiome('#synota:biome_tier_3')
     .customAction(function (context, loot) {
@@ -1412,7 +1409,7 @@ LootJS.modifiers(function (event) {
     })
 
   event
-    .addTypeModifier(LootType.CHEST)
+    .addTableModifier(LootType.CHEST)
     .matchDimension(['minecraft:overworld'])
     .matchBiome('#synota:biome_tier_3')
     .randomChance(0.45)
@@ -1432,14 +1429,14 @@ LootJS.modifiers(function (event) {
   //   Tier 5 (End Cities, Nullscape outer biomes, Cataclysm/Enigmatic End vaults):
   //           Silver (~55% for 4-10) + RARE Gold (~22% for 1-2) + 4.0% Reroll Token
   event
-    .addTypeModifier(LootType.CHEST)
+    .addTableModifier(LootType.CHEST)
     .matchBiome('#synota:biome_tier_4')
     .customAction(function (context, loot) {
       synotaApplyTierChestRewards(context, loot, synotaIsTier5Chest(context) ? 5 : 4)
     })
 
   event
-    .addTypeModifier(LootType.CHEST)
+    .addTableModifier(LootType.CHEST)
     .matchBiome('#synota:biome_tier_4')
     .randomChance(0.60)
     .pool(function (pool) {
@@ -1668,7 +1665,7 @@ LootJS.modifiers(function (event) {
   // (Mob Grinding Utils Mob Masher, Industrial Foregoing Mob Crusher, Just Dire Things Clicker)
   // so automated farms stay useful for materials/XP without infinite AFK coin printing!
   event
-    .addTypeModifier(LootType.ENTITY)
+    .addTableModifier(LootType.ENTITY)
     .customAction(function (context, loot) {
       try {
         var killer = context.getKillerPlayer ? context.getKillerPlayer() : null

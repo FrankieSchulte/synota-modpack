@@ -43,7 +43,7 @@ ServerEvents.recipes(function (event) {
     // Tier 4 Forbidden & Arcanus Obsidiansteel <-> Malum Soul Stained Steel bridge
     event.shapeless('forbidden_arcanus:obsidiansteel_ingot', [
         '#c:ingots/steel',
-        '#c:obsidian',
+        'minecraft:obsidian',
         'forbidden_arcanus:arcane_crystal'
     ]).id('synota:obsidiansteel_steel_alt');
 });

@@ -6,6 +6,11 @@
 splashEffects = false
 
 # Owned by Particular Reforged (coldBreath)
+[humanoids]
+# Keep underwater drowning bubbles visible on other players, mobs, and 3rd-person view,
+# but hide in 1st-person so near-camera translucent bubbles don't trigger Bliss Shaders' hand-depth/refraction glitch.
+drowningBubblesDisplayType = "THIRD_PERSON_ONLY"
+
 [humanoids.frostyBreath]
 displayType = "OFF"
 

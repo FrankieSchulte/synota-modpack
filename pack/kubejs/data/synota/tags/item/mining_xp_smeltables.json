@@ -11,7 +11,10 @@
     "aether:ambrosium_shard",
     "aether:enchanted_gravitite",
     "forbidden_arcanus:rune",
-    "irons_spellbooks:arcane_salvage",
+    {
+      "id": "irons_spellbooks:arcane_salvage",
+      "required": false
+    },
     "irons_spellbooks:mithril_scrap",
     "malum:refined_brilliance",
     "malum:refined_soulstone",

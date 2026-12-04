@@ -207,6 +207,10 @@
       "sha256": "edca6902f09e904ac3062cdaa46fdf7ea57d8012955f4fedd24e3082648e181b"
     },
     {
+      "path": "config/enigmaticlegacyplus-server.toml",
+      "sha256": "dad05c2deecfdac169b04da6b3d4011987fd925b0d99838efac70a05401b2bf0"
+    },
+    {
       "path": "config/entityculling.json",
       "sha256": "c880c400e5f3a91aeb9fb1d9768ecbc99a380485145ed38639a0943c49634c7d"
     },
@@ -343,6 +347,10 @@
       "sha256": "f2b7f219198f0a911d04b09f545f2c1256e8d114951443924878dc10963e16aa"
     },
     {
+      "path": "config/inventory_tabs.json",
+      "sha256": "5cb0806e00df97516de9fdea1810b240caaea1e91aa06daf946fa31ac2d88284"
+    },
+    {
       "path": "config/invmove.json",
       "sha256": "1686738c61c9f53b8e9bfc16f5cdaee6b79262d9dba4dc19270478b2dfaa050e"
     },
@@ -408,7 +416,7 @@
     },
     {
       "path": "config/particular-common.toml",
-      "sha256": "abbb03ebe5c64969db9d6cf718292618a0a6bc89bb2685263454a23208fed2da"
+      "sha256": "f35aaafaf8bbc9fcebda4c49956ea80a91dced47305b1689d8cd99c1c567f1a7"
     },
     {
       "path": "config/playerrevive.json",
@@ -499,6 +507,10 @@
       "sha256": "a30cd9e19a0898f36469b573d68d388b57abbca8cab6b7bb10c630de326ffd57"
     },
     {
+      "path": "config/silentgear-common.toml",
+      "sha256": "dcca8cfce422bbf4065b16b3e0ba3f5d75294e5b7ee8c00ab65b941e1330fb14"
+    },
+    {
       "path": "config/snowrealmagic-common.yaml",
       "sha256": "27fefdb5f8a323051cf61ad0ce84b60b9ead96836321df92430c01e8f3a87403"
     },
@@ -540,7 +552,7 @@
     },
     {
       "path": "config/subtle_effects/entities.toml",
-      "sha256": "e74bcf16521f8a7739dfcfac2668936f6a65c327e4f19ed5ae0f43418873f78a"
+      "sha256": "37477cfea11bb9caf3855f469d700a59bb77065c16c9ef4fe56ab8f3ebfab2c8"
     },
     {
       "path": "config/subtle_effects/environment.toml",
@@ -571,8 +583,16 @@
       "sha256": "8351746d1e697f182f8dbadb512ed1308a0f089e5fa3eee43407ff917b9f1373"
     },
     {
+      "path": "config/valhelsia_structures-client.toml",
+      "sha256": "24a6b5da655972f77d1b343d079b06c81d6353f81adb4e2cc65419551c615378"
+    },
+    {
       "path": "config/voxy-config.json",
       "sha256": "00e5df246c281ea5633ccd845847786be61e09b0ba19c796ab5aa5249520d692"
+    },
+    {
+      "path": "config/vss-server-config.yaml",
+      "sha256": "edda17ebb21079401a279f031fe72fb85d730ede92a99f0696ad7637ae4abd48"
     },
     {
       "path": "config/waystones-common.toml",
@@ -640,7 +660,7 @@
     },
     {
       "path": "diorama/config.json",
-      "sha256": "bcccc31f186ecfd781a9fb6f16ca0bd5eef89e02de4a319816480d6c8b40d17e"
+      "sha256": "590a4ff6521dab3754081f8f797f50f32a98ce7de9e4bdd64059abcbe7145a51"
     },
     {
       "path": "icon.png",
@@ -669,6 +689,10 @@
     {
       "path": "kubejs/assets/ambientsounds/basic/regions/synota_overworld_biomes.json",
       "sha256": "5afe5da72f16a2bb43962fbd62938ad99ec56d60fc8c14b8ed6935d045a3c2d7"
+    },
+    {
+      "path": "kubejs/assets/compactmachines/lang/en_us.json",
+      "sha256": "d9a2b06b58bfe9593a92935cc19805be2d812b5c37dc0c449a8cb11205ee1cd2"
     },
     {
       "path": "kubejs/assets/epicfight/animmodels/animations/biped/living/pov/fall.json",
@@ -1493,6 +1517,10 @@
     {
       "path": "kubejs/data/aethersdelight/capabilities/weapons/zanite_knife.json",
       "sha256": "2140aaf4bdd67ca7828992f02562d0c340190364da0fd94910a354ae43ce9393"
+    },
+    {
+      "path": "kubejs/data/ars_additions/tags/worldgen/biome/has_structure/nexus_tower.json",
+      "sha256": "fe78f6bd8c013839e0376bf8524ce2cc07ae3b92b68f290901106b507c3ce77d"
     },
     {
       "path": "kubejs/data/ars_elemental/capabilities/armors/air_boots.json",
@@ -2737,6 +2765,102 @@
     {
       "path": "kubejs/data/caverns_and_chasms/worldgen/structure_set/vaults.json",
       "sha256": "c6b299f51ed8db7879d721273e631069eff6a41c2e0f19fc5dd161bea761615f"
+    },
+    {
+      "path": "kubejs/data/compactmachines/advancement/recipes/misc/new_machine_colossal.json",
+      "sha256": "1ad9404a050d76af01e484f7cc382f10af802b29afc2b96262d98b0769f4bace"
+    },
+    {
+      "path": "kubejs/data/compactmachines/advancement/recipes/misc/new_machine_farming.json",
+      "sha256": "b1fc7a3aac3bf0cba883f65c906444083e11a4178732734376ddd62c24ebb419"
+    },
+    {
+      "path": "kubejs/data/compactmachines/advancement/recipes/misc/new_machine_giant.json",
+      "sha256": "95a4d84b6016a4c9d54bbc4a9c7d2c86a21a0f99dbf85deceb4f10f81db3796d"
+    },
+    {
+      "path": "kubejs/data/compactmachines/advancement/recipes/misc/new_machine_large.json",
+      "sha256": "ce33ef0fd79215388f3995887ca63dcf70273bcf7e35a5c6578b2e8a64a9bc21"
+    },
+    {
+      "path": "kubejs/data/compactmachines/advancement/recipes/misc/new_machine_normal.json",
+      "sha256": "f6abf9bed22d17b227d88e4846c08b2874d586b62ace970a0e85f7ecb216532a"
+    },
+    {
+      "path": "kubejs/data/compactmachines/advancement/recipes/misc/new_machine_small.json",
+      "sha256": "38243e2802c486a8026b893302fea0208c057761413def55d28fc6407087b519"
+    },
+    {
+      "path": "kubejs/data/compactmachines/advancement/recipes/misc/new_machine_soaryn.json",
+      "sha256": "cb67d6fe0e08b452583a3ac5e638e51217c782461b149229956d6ea5446fc1ce"
+    },
+    {
+      "path": "kubejs/data/compactmachines/advancement/recipes/misc/new_machine_tiny.json",
+      "sha256": "04cb2235ca9f0243b0b69f1ae1b19b6abb562316b14e2cf8b1065adbff5d0d2c"
+    },
+    {
+      "path": "kubejs/data/compactmachines/compactmachines/room_templates/colossal.json",
+      "sha256": "c28a269847e1bdaa6db987031ea2ae79ffee0097c05cb3095fc0ba457cd977df"
+    },
+    {
+      "path": "kubejs/data/compactmachines/compactmachines/room_templates/farming.json",
+      "sha256": "e3c7c86f0eae23ba548c95579ac36f2bc2f738500796a770cda5ceea3edb8b47"
+    },
+    {
+      "path": "kubejs/data/compactmachines/compactmachines/room_templates/giant.json",
+      "sha256": "14c3199b8e1d35648023b072ce6a517e7059cecdf13591cd342bcc65d9e13d48"
+    },
+    {
+      "path": "kubejs/data/compactmachines/compactmachines/room_templates/large.json",
+      "sha256": "0070d88b49cda8e15939169d521ea42bee986e0cf9065619d8436e0d4c760d8e"
+    },
+    {
+      "path": "kubejs/data/compactmachines/compactmachines/room_templates/normal.json",
+      "sha256": "0758199a651784d778edc664ba1ceb6812af7166d76dc12f318414fe7e696785"
+    },
+    {
+      "path": "kubejs/data/compactmachines/compactmachines/room_templates/small.json",
+      "sha256": "7c4f9267bf8dd6697e38c08132f364c95cfd6c85ead29ab5351588720026b6e6"
+    },
+    {
+      "path": "kubejs/data/compactmachines/compactmachines/room_templates/soaryn.json",
+      "sha256": "94ef3ceef0ae2f20723d09beb57815c285ebc56f07d2dc5182ea474a784caea3"
+    },
+    {
+      "path": "kubejs/data/compactmachines/compactmachines/room_templates/tiny.json",
+      "sha256": "afd82b64178bf2601c42ebb92c44013b53a965ce77b4aec0f0fe4ed265404693"
+    },
+    {
+      "path": "kubejs/data/compactmachines/recipe/new_machine_colossal.json",
+      "sha256": "93055065a34444b2779f0d572ea29e4bb61beea96bb7478b2554f247f3b473aa"
+    },
+    {
+      "path": "kubejs/data/compactmachines/recipe/new_machine_farming.json",
+      "sha256": "12a365a279e7081789b7bffe5776a7b52a3d7a69525ba152ada39647a6058d88"
+    },
+    {
+      "path": "kubejs/data/compactmachines/recipe/new_machine_giant.json",
+      "sha256": "305f8966c1524ec7424c72f884dfa1640563487e4004efb87994883e63f85021"
+    },
+    {
+      "path": "kubejs/data/compactmachines/recipe/new_machine_large.json",
+      "sha256": "b0e362a83e555a067860bb99f681ca7d94d060240c7582bea1cf919a71eef783"
+    },
+    {
+      "path": "kubejs/data/compactmachines/recipe/new_machine_normal.json",
+      "sha256": "a90ab29b7be62d73af77a388448082e866bcd500c81ac5998ec965ccae0c34a4"
+    },
+    {
+      "path": "kubejs/data/compactmachines/recipe/new_machine_small.json",
+      "sha256": "28b3d7ab1d182e3dfd278ed49998681d428887cbf29f64af7d823b8ee21a4fa5"
+    },
+    {
+      "path": "kubejs/data/compactmachines/recipe/new_machine_soaryn.json",
+      "sha256": "10b6059140820589374353590711f0b458870c791798cc60dc727deeeaa2b77b"
+    },
+    {
+      "path": "kubejs/data/compactmachines/recipe/new_machine_tiny.json",
+      "sha256": "4642f835cebdc5a12fdd60dd983c16737388a6b8a8c7c83ef53897bfb1728035"
     },
     {
       "path": "kubejs/data/ctov/worldgen/structure/large/village_mushroom.json",
@@ -7052,7 +7176,7 @@
     },
     {
       "path": "kubejs/data/synota/tags/block/mining_xp_ores.json",
-      "sha256": "1733b835ec21d282f1edc2eadad881793632994622d9e806e6a1776b8565db95"
+      "sha256": "44a3964909d6184c82bec19f9479a3fad27007635c1ea133af55567c1dd5ea45"
     },
     {
       "path": "kubejs/data/synota/tags/item/hearty_meals.json",
@@ -7060,7 +7184,7 @@
     },
     {
       "path": "kubejs/data/synota/tags/item/mining_xp_smeltables.json",
-      "sha256": "6cb5f767dbd8829df9ac82f636d638324153be0fd2543ea6a8da4313af22dd28"
+      "sha256": "53496f856599e91c5d27be543197e855e8b91b65cf2f4aef940d388b1c3ab152"
     },
     {
       "path": "kubejs/data/synota/tags/worldgen/biome/biome_tier_0.json",
@@ -7524,23 +7648,23 @@
     },
     {
       "path": "kubejs/server_scripts/02_astages_gating.js",
-      "sha256": "3c1a750872a9d1d9390a33c044fe41afe0fa39869f196038d8cb9105ea790ed9"
+      "sha256": "894523bd76df3db21d11dd804136963b4e3ae0c669ea3a40abfeb9b48ab4ef98"
     },
     {
       "path": "kubejs/server_scripts/02b_gating_tier2.js",
-      "sha256": "5e9ec34e052ec7d21bfe2be44f8b4c718493f2baba855f77e8fcbd17c0aa1f44"
+      "sha256": "1adaacdf7b53ef7904f5154d0bbe3fa8110145dbeba4eb6306ef2b711c5206f7"
     },
     {
       "path": "kubejs/server_scripts/02c_gating_tier3.js",
-      "sha256": "60a7da9b72c292323a929aaf030b352b1695ab8c4c216989b6fa84e8ddd67a13"
+      "sha256": "a9b05b047384f6cc1fe58d23efcedec60ba06613e174daceec62df68ade69599"
     },
     {
       "path": "kubejs/server_scripts/02d_gating_tier4_5.js",
-      "sha256": "b1d93a242f384aa358a4d9ad8a98bcf8785645f9ebc95bee97962ae0e1b3aca7"
+      "sha256": "cc21a08d066f9267c53d5d7f6a517a7f55f517b900a84fc476379d4598226be8"
     },
     {
       "path": "kubejs/server_scripts/02e_gear_tier_gating.js",
-      "sha256": "745d22bf24505faf9ee60a2572aee9be7f3dd074a65498b92683d8282cf4626e"
+      "sha256": "680d64b2addf3eff2b631b91c5f2dfaf20931bf76d8fabb71d13dc6ce7afa67f"
     },
     {
       "path": "kubejs/server_scripts/03_recipes_and_unification.js",
@@ -7576,7 +7700,7 @@
     },
     {
       "path": "kubejs/server_scripts/05_compat_magic_tier2_3.js",
-      "sha256": "e644e408837bd4d8537c4719611ecfb97eed7f7f7f84af95364f8b6b9ce11bf2"
+      "sha256": "3fcbe9a4fddaa2993976c547f5a41cb672ffd44c8e7658c1646dc3637c1128ac"
     },
     {
       "path": "kubejs/server_scripts/05_compat_mekanism.js",
@@ -7608,11 +7732,11 @@
     },
     {
       "path": "kubejs/server_scripts/06_loot_balance.js",
-      "sha256": "877291e4c51e8b7d27660872af759dc20fbaae8c4590d1f8cb6009f53002c2f5"
+      "sha256": "9a4f99e5f73b0c4ab64b618afd2553d58a0b3848925d15b55e5f9142aa551373"
     },
     {
       "path": "kubejs/server_scripts/07_balance_hardening.js",
-      "sha256": "cf59de4be9dd12cd9184dcfd35b4c132be5808a87e7df87aac9c4bd87914673f"
+      "sha256": "79b1cae9deb6c9c2723dbd0bca64cee435e3706b14f08da363ba67b68ec9d465"
     },
     {
       "path": "kubejs/server_scripts/08_perk_subcategory_tags.js",
@@ -7628,7 +7752,7 @@
     },
     {
       "path": "mods/synota_core-1.0.0.jar",
-      "sha256": "b1b1bfe0b8076e66698f3a6b5ba001dedaf809a550cb172b2d3fba2b16c492f6"
+      "sha256": "386bfc58d8626754bfc81914bd98fe7b1aee451c2b3bf1d852d10be9fe532fcf"
     },
     {
       "path": "mods/synota_oracle-2.0.0.jar",
@@ -7636,7 +7760,7 @@
     },
     {
       "path": "shaderpacks/Bliss-Shader-Unstable-5609760a.zip.txt",
-      "sha256": "8134a04a93b3626918c8d2e9812e20e74fc6268c683fcfd3fd1afc0f69050360"
+      "sha256": "0b9199e80c8a78509feedeb832436aabe9173f12dec131276e5b980c4c2e3fd4"
     },
     {
       "path": "synota-keep.txt",
@@ -10946,6 +11070,15 @@
       "algo": "sha512",
       "urls": [
         "https://cdn.modrinth.com/data/fxxUqruK/versions/H3w2nVdU/voxy-0.2.16-beta%2B1.21.11.jar"
+      ]
+    },
+    {
+      "name": "Voxy Server Side",
+      "target": "mods/voxy-server-side-neoforge.jar",
+      "hash": "f593da96214f298eec3dad1b861c09a75b48f81472e63e8e880cca9719b507c7ea242d37e262a78efbd7eff7e13be8c5665e7b17a9f99d04d2cafd1d78c32ed0",
+      "algo": "sha512",
+      "urls": [
+        "https://cdn.modrinth.com/data/84zcagOb/versions/fXhtq52H/voxy-server-side-neoforge.jar"
       ]
     },
     {

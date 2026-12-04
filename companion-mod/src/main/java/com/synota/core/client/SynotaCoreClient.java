@@ -27,6 +27,7 @@ public final class SynotaCoreClient {
         NeoForge.EVENT_BUS.register(new Retro64CameraFix());
         NeoForge.EVENT_BUS.register(new WeaponTooltipHandler());
         NeoForge.EVENT_BUS.register(new SynotaTooltipEnhancer());
+        NeoForge.EVENT_BUS.register(new SynotaChatFilter());
 
         modBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(() -> {
             ClientModListDisplayTestFix.apply();

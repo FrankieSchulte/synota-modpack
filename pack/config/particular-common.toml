@@ -177,7 +177,9 @@
 
 		[general.advancedSettings.coldBreathSettings]
 			#Whether you see your own breath in first person
-			firstPersonBreath = true
+			#Disabled in first person: translucent breath puffs right in front of the camera clip Bliss Shaders' hand depth threshold.
+			#Other players, mobs, and 3rd-person view still show cold breath cleanly.
+			firstPersonBreath = false
 			#Whether mobs breathe visibly as well as players
 			mobBreath = true
 

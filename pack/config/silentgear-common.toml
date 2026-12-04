@@ -1,0 +1,10 @@
+# ScrubNub Synota's Suite (NeoForge 1.21.1) — Silent Gear Common Config
+# Disable automatic starter Blueprint Package and Materials Book on world join.
+
+[item]
+
+	[item.blueprint]
+		spawn_with_starter_blueprints = false
+
+	[item.material_book]
+		spawn_with_material_book = false

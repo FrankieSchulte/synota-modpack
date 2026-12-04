@@ -236,9 +236,14 @@ public final class AtmosphericsShaderCompatHandler {
         if (reflectionChecked) return;
         reflectionChecked = true;
         try {
+            Class<?> mainCls = Class.forName("com.beash.atmospherics.Atmospherics");
             Class<?> clientCls = Class.forName("com.beash.atmospherics.AtmosphericsClient");
             Class<?> cfgCls = Class.forName("com.beash.atmospherics.config.FogConfig");
-            getConfigMethod = clientCls.getMethod("getConfig");
+            try {
+                getConfigMethod = mainCls.getMethod("getConfig");
+            } catch (NoSuchMethodException ignored) {
+                getConfigMethod = clientCls.getMethod("getConfig");
+            }
             try {
                 isShaderPackActiveMethod = clientCls.getMethod("isShaderPackActive");
             } catch (NoSuchMethodException ignored) {

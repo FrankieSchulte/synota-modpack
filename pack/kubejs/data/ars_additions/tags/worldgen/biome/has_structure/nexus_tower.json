@@ -1,0 +1,31 @@
+{
+  "replace": true,
+  "values": [
+    "#minecraft:has_structure/ruined_portal_standard",
+    "#minecraft:has_structure/ruined_portal_swamp",
+    "#minecraft:has_structure/ruined_portal_mountain",
+    "#minecraft:has_structure/ruined_portal_jungle",
+    "#minecraft:has_structure/ruined_portal_desert",
+    "#minecraft:has_structure/end_city",
+    {
+      "id": "ars_elemental:flashing_forest",
+      "required": false
+    },
+    {
+      "id": "ars_elemental:blazing_forest",
+      "required": false
+    },
+    {
+      "id": "ars_elemental:cascading_forest",
+      "required": false
+    },
+    {
+      "id": "ars_elemental:flourishing_forest",
+      "required": false
+    },
+    {
+      "id": "ars_elemental:vexing_caves",
+      "required": false
+    }
+  ]
+}

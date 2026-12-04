@@ -13,12 +13,19 @@ VOXY_SCREENSPACE_REFLECTIONS=true
 TERRIBLE_SSR_LOD_FALLBACK=false
 BorderFog=false
 #
-# Shadow Distance matched to 10-chunk vanilla render distance (160 blocks) to avoid hard shadow cutoff.
-# Entity shadows disabled to prevent animated Epic Fight / EMF entity shadow-map vertices from projecting
-# dark spikes across terrain/volumetric fog (and reclaims ~5% client Render thread CPU):
-shadowDistance=160.0
+# Shadow Distance set to 112 blocks (inside the 10-chunk / 160-block vanilla render distance)
+# so vanilla shadows fade out smoothly BEFORE hitting the jagged vanilla-to-Voxy chunk seam
+# (and sharpens local shadow texel density at 2048px resolution).
+# Entity shadows disabled (ENTITY_SHADOW_AMOUNT=0 + RENDER_ENTITY_SHADOWS=false) to prevent
+# animated Epic Fight / EMF entity shadow-map vertices from projecting dark spikes across terrain/fog:
+shadowDistance=112.0
 shadowMapResolution=2048
+ENTITY_SHADOW_AMOUNT=0
 RENDER_ENTITY_SHADOWS=false
+#
+# Fast Auto-Exposure convergence (0.5 vs default 0.95) so joining a world converges in ~4 frames
+# (<0.15s) instead of flashing blinding white across the sky for several seconds while colortex4 warms up:
+AUTO_EXPOSURE_ADJUST_RATE=0.5
 #
 # Volumetric Fog & Atmospheric Scattering (clean panoramic valley fog, clear midday visibility):
 TOGGLE_VL_FOG=true

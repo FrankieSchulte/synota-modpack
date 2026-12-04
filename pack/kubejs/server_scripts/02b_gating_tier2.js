@@ -106,7 +106,6 @@ global.synota.synotaRestrictItemsSoftLoot('synota/t2_deep_aether_gear', T2_STAGE
   'deep_aether:skyjade_axe',
   'deep_aether:skyjade_shovel',
   'deep_aether:skyjade_hoe',
-  'deep_aether:skyjade_shield',
   'deep_aether:skyjade_gloves',
   'deep_aether:skyjade_ring',
   'deep_aether:stratus_sword',

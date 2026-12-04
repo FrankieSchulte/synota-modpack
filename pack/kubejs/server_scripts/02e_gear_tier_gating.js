@@ -60,7 +60,6 @@ global.synota.synotaRestrictArmorSoftLoot('synota/t1_gear_balance_armor', E_T1_S
   'irons_spellbooks:pumpkin_boots',
   'irons_spellbooks:wizard_hat',
   'irons_spellbooks:wizard_helmet',
-  'irons_spellbooks:wizard_helmet_hat',
   'irons_spellbooks:wizard_chestplate',
   'irons_spellbooks:wizard_leggings',
   'irons_spellbooks:wizard_boots',

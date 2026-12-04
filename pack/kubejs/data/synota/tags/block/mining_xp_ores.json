@@ -3,7 +3,10 @@
   "values": [
     "#c:ores",
     "minecraft:ancient_debris",
-    "irons_spellbooks:arcane_debris",
+    {
+      "id": "irons_spellbooks:arcane_debris",
+      "required": false
+    },
     "occultism:iesnium_ore_natural",
     "eternal_starlight:eternal_ice_redstone_ore",
     "eternal_starlight:grimstone_redstone_ore",
@@ -78,6 +81,14 @@
     },
     {
       "id": "powah:dry_ice",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:mithril_ore",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:deepslate_mithril_ore",
       "required": false
     }
   ]
