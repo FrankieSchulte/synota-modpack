@@ -99,7 +99,6 @@ var W4_T3_WEAPONS_AND_BLUEPRINTS = [
   'simplyswords:decaying_relic',
   'simplyswords:righteous_relic',
   'simplyswords:tainted_relic',
-  'simplyswords:twilight',
   'simplyswords:whisperwind',
   'simplyswords:emberlash',
   'simplyswords:waxweaver',

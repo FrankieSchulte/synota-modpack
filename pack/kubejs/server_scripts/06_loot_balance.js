@@ -26,8 +26,8 @@ function synotaRandInt(minVal, maxVal) {
 }
 
 function synotaRolls(minVal, maxVal) {
-  if (minVal === maxVal) return NumberProvider.constant(minVal)
-  return NumberProvider.uniform(NumberProvider.constant(minVal), NumberProvider.constant(maxVal))
+  if (minVal === maxVal) return minVal
+  return [minVal, maxVal]
 }
 
 function synotaEntry(itemId, count, weight) {
@@ -868,6 +868,7 @@ LootJS.modifiers(function (event) {
   ]
 
   removedLightmansCoins.forEach(function (coinId) {
+    if (!Item.exists(coinId)) return
     event.addTableModifier(LootType.CHEST).removeLoot(coinId)
     event.addTableModifier(LootType.ENTITY).removeLoot(coinId)
     event.addTableModifier(LootType.VAULT).removeLoot(coinId)
@@ -934,7 +935,6 @@ LootJS.modifiers(function (event) {
     'simplyswords:decaying_relic',
     'simplyswords:righteous_relic',
     'simplyswords:tainted_relic',
-    'simplyswords:twilight',
     'simplyswords:whisperwind',
     'simplyswords:emberlash',
     'simplyswords:waxweaver',
@@ -1107,7 +1107,9 @@ LootJS.modifiers(function (event) {
         }
       })
     earlyBlockedHighTierLoot.forEach(function (blockedId) {
-      mod.removeLoot(blockedId)
+      if (Item.exists(blockedId)) {
+        mod.removeLoot(blockedId)
+      }
     })
   })
 

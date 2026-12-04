@@ -7732,11 +7732,11 @@
     },
     {
       "path": "kubejs/server_scripts/06_loot_balance.js",
-      "sha256": "9a4f99e5f73b0c4ab64b618afd2553d58a0b3848925d15b55e5f9142aa551373"
+      "sha256": "4693e7bce2d7451b8653bc85955f37fc935edfe71094fdb340d7b03e1bd6f6a9"
     },
     {
       "path": "kubejs/server_scripts/07_balance_hardening.js",
-      "sha256": "79b1cae9deb6c9c2723dbd0bca64cee435e3706b14f08da363ba67b68ec9d465"
+      "sha256": "24f0618ee615b1239ea82b5c83682fa649f5d698e1f0e67fb1755a27b05a83e1"
     },
     {
       "path": "kubejs/server_scripts/08_perk_subcategory_tags.js",
