@@ -221,6 +221,30 @@ file = "config/fancymenu/panoramas/synota_vista/panorama/README.txt"
 hash = "99cdcd2a7da1d5de8a8307b5e50ec89bcf70c0a4f75781c00ab4abe8469df8e4"
 
 [[files]]
+file = "config/fancymenu/panoramas/synota_vista/panorama/panorama_0.png"
+hash = "4cf3a61d0291e457a0952551b2fea06049db84b21c29ad6bc3c9c6c875077dfa"
+
+[[files]]
+file = "config/fancymenu/panoramas/synota_vista/panorama/panorama_1.png"
+hash = "3b71e94b94c0fec5af61b51bde05ede48c941b760e3e7d6be5a9bf4b0978c521"
+
+[[files]]
+file = "config/fancymenu/panoramas/synota_vista/panorama/panorama_2.png"
+hash = "d8a965edd63fc4a90d15dea0dcb9bb4e15706a0a6f9ba0b1904e6231f0b8a924"
+
+[[files]]
+file = "config/fancymenu/panoramas/synota_vista/panorama/panorama_3.png"
+hash = "1f2b15ace8bba40e1df003340bdcabf3d26bad4f8ea0cb417bb08a8f56260825"
+
+[[files]]
+file = "config/fancymenu/panoramas/synota_vista/panorama/panorama_4.png"
+hash = "119eccf287064e9bf216b9612ea1026e80f12cea50c14b354ca1eb9332bc6b4a"
+
+[[files]]
+file = "config/fancymenu/panoramas/synota_vista/panorama/panorama_5.png"
+hash = "abbafc7a1750fdaf670464b7040f24786ded6d953a941caba0627e2440a20e70"
+
+[[files]]
 file = "config/fancymenu/panoramas/synota_vista/properties.txt"
 hash = "3707684335125a8588e9023a156041f96a09d2ab1b6c70609784b5d621ac6053"
 
