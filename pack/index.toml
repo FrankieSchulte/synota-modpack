@@ -286,7 +286,7 @@ hash = "02e64d05fb52ea0d35a3a86e71dc8ad3b93be019c4300bf45802e843d07995ae"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/side_weapons_magic.snbt"
-hash = "91703ffd6efc2d1e94e53580794f273daf1ff5c40609af36f9c15879cd0c5cb7"
+hash = "5a117025928e18eaee329ed22e5a765f5082e3c16089a75beb6a89bc2e30f25a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/side_weapons_melee.snbt"

@@ -61,14 +61,14 @@
 			y: 0.0d
 			shape: "rsquare"
 			optional: true
-			icon: { id: "irons_spellbooks:scroll_fire" }
+			icon: { id: "irons_spellbooks:scroll" }
 			description: [
 				"Looted single-use spell scrolls can be cast early or saved for your Scroll Forge."
 			]
 			tasks: [
 				{
 					id: "5AF05F9E043B0590"
-					item: { count: 1, id: "irons_spellbooks:scroll_fire" }
+					item: { count: 1, id: "irons_spellbooks:scroll" }
 					type: "item"
 				}
 			]
@@ -230,14 +230,14 @@
 			y: 2.4d
 			shape: "rsquare"
 			optional: true
-			icon: { id: "irons_spellbooks:scroll_lightning" }
+			icon: { id: "irons_spellbooks:lightning_rune" }
 			description: [
-				"Inscribe Firebolt, Icicle, Lightning Lance, Healing Circle \\& Summon Vex at the Scroll Forge."
+				"Use Fire, Ice \\& Lightning Runes at the Scroll Forge to inscribe Firebolt, Icicle, Lightning Lance \\& Summon Vex."
 			]
 			tasks: [
 				{
 					id: "A8B344E917EBA3A1"
-					item: { count: 1, id: "irons_spellbooks:scroll_lightning" }
+					item: { count: 1, id: "irons_spellbooks:lightning_rune" }
 					type: "item"
 				}
 			]
@@ -420,14 +420,14 @@
 			y: 4.8d
 			shape: "rsquare"
 			optional: true
-			icon: { id: "irons_spellbooks:scroll_holy" }
+			icon: { id: "irons_spellbooks:holy_rune" }
 			description: [
-				"Heal, Blessing of Life, Fortify, Oakskin \\& Root — trains Healing and Support Magic!"
+				"Inscribe Heal, Blessing of Life, Fortify, Oakskin \\& Root with Holy and Nature Runes — trains Healing and Support Magic!"
 			]
 			tasks: [
 				{
 					id: "8718F42A6751E69F"
-					item: { count: 1, id: "irons_spellbooks:scroll_holy" }
+					item: { count: 1, id: "irons_spellbooks:holy_rune" }
 					type: "item"
 				}
 			]
@@ -589,14 +589,14 @@
 			y: 7.2d
 			shape: "rsquare"
 			optional: true
-			icon: { id: "irons_spellbooks:scroll_blood" }
+			icon: { id: "irons_spellbooks:blood_rune" }
 			description: [
-				"Raise Dead, Blood Slash, Starfall, Magic Missile \\& Abyssal Shroud."
+				"Inscribe Raise Dead, Blood Slash, Starfall, Magic Missile \\& Abyssal Shroud using Blood and Ender Runes."
 			]
 			tasks: [
 				{
 					id: "B6E13B33C24D9680"
-					item: { count: 1, id: "irons_spellbooks:scroll_blood" }
+					item: { count: 1, id: "irons_spellbooks:blood_rune" }
 					type: "item"
 				}
 			]
@@ -836,20 +836,20 @@
 		}
 		{
 			id: "B46C3CFB132D546B"
-			title: "Cataclysm Spellbooks: Murasama \\& Sunderer"
+			title: "Cataclysm Spellbooks: Spirit Sunderer \\& Spellstealer"
 			subtitle: "Tier 4 · Endgame Spellblades"
 			x: 8.0d
 			y: 9.6d
 			shape: "rsquare"
 			optional: true
-			icon: { id: "cataclysm_spellbooks:murasama_blade" }
+			icon: { id: "cataclysm_spellbooks:spirit_sunderer" }
 			description: [
-				"Murasama Blade, Spirit Sunderer, Spellstealer \\& Disc Driver — apex Spellblade \\& Runic arms!"
+				"Spirit Sunderer, Spellstealer, Void Staff \\& Disc Driver — apex Spellblade \\& Runic arms!"
 			]
 			tasks: [
 				{
 					id: "AA09209E6E9D0736"
-					item: { count: 1, id: "cataclysm_spellbooks:murasama_blade" }
+					item: { count: 1, id: "cataclysm_spellbooks:spirit_sunderer" }
 					type: "item"
 				}
 			]
