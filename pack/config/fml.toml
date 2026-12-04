@@ -3,7 +3,7 @@ earlyWindowHeight = 768
 #Enable forge global version checking
 versionCheck = false
 #Should we control the window. Disabling this disables new GL features and can be bad for mods that rely on them.
-earlyWindowControl = false
+earlyWindowControl = true
 #Early window framebuffer scale
 earlyWindowFBScale = 1
 #Early window width

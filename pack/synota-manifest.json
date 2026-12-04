@@ -231,6 +231,10 @@
       "sha256": "b5d0c107d444ed041ca2927de3e96e6a8f4bb6ec560e4319e6447828a19ea54a"
     },
     {
+      "path": "config/fancymenu/assets/synota_studios_logo_banner.png",
+      "sha256": "b3c1448fc63d2c02f3d96a8ae8520eebdb01c4fc4718b44a7fa54a5e79c4b18b"
+    },
+    {
       "path": "config/fancymenu/customization/synota_title_panorama.txt",
       "sha256": "364faf705a85a36f144a86592c6204f305773233b1927e56eac3fd2d840863a5"
     },
@@ -252,7 +256,7 @@
     },
     {
       "path": "config/fml.toml",
-      "sha256": "95d11f747f7c72c6a94f2bbd9184598868a6221e5d7e5ec142c0cd06bbee54f3"
+      "sha256": "22b0a4c9b7873753cf73e954fc293919533de473007e022bd5e4e52cb89bc91b"
     },
     {
       "path": "config/foodeffecttooltips-client.toml",
@@ -744,7 +748,7 @@
     },
     {
       "path": "kubejs/assets/minecraft/textures/gui/title/mojangstudios.png",
-      "sha256": "b514ac247be9a71afd803aa526a0b611376d79d418f0e6a342588c15e65945d4"
+      "sha256": "f3e07b3fe134cd88f7667a5d5216561751d6956a9d7c42b54134255fac215980"
     },
     {
       "path": "kubejs/assets/particular/particles/cascade.json",
@@ -7824,7 +7828,7 @@
     },
     {
       "path": "mods/synota_core-1.0.0.jar",
-      "sha256": "fbde6131e1c62ede943ad34bb83341fb6108e2e22ed249f76629ff258a270306"
+      "sha256": "f1932fc67bd63c6a8c55e880ecd26fb4c4bd189c97f3b2efa3d0247d90d0cef6"
     },
     {
       "path": "mods/synota_oracle-2.0.0.jar",
@@ -9633,6 +9637,16 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/9858/916/diorama-0.12.0-neoforge-1.21.1.jar",
         "https://edge.forgecdn.net/files/9858/916/diorama-0.12.0-neoforge-1.21.1.jar"
+      ]
+    },
+    {
+      "name": "Drippy Loading Screen",
+      "target": "mods/drippyloadingscreen_neoforge_3.1.5_MC_1.21.1.jar",
+      "hash": "9d27991a7f5a551265692abf8ed40ece10ea1958",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/8552/907/drippyloadingscreen_neoforge_3.1.5_MC_1.21.1.jar",
+        "https://edge.forgecdn.net/files/8552/907/drippyloadingscreen_neoforge_3.1.5_MC_1.21.1.jar"
       ]
     },
     {
