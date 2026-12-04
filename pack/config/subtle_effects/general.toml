@@ -1,8 +1,10 @@
 # ScrubNub Synota's Suite (NeoForge 1.21.1) — Subtle Effects General Config
 # Deduplicated across Particular Reforged, Cave Dust Rethinking & Make Bubbles Pop,
-# with Subtle Effects particle culling enabled for high FPS.
+# with Subtle Effects particle culling enabled for high FPS and near-camera potion swirls hidden
+# in 1st-person so translucent potion particles never clip Bliss Shaders' hand depth threshold.
 enableParticleCulling = true
 cullParticlesInUnloadedChunks = true
+potionParticleAlphaNearPlayer = 0.0
 # Owned by Make Bubbles Pop
 poppingBubbles = false
 # Owned by Particular Reforged (waterDripRipples, emissiveLavaDrips, fallingLeaves)

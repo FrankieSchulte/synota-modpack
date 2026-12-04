@@ -4,24 +4,24 @@
 	order_index: 4
 	filename: "side_armors_compendium"
 	title: "Armor Compendium"
-	icon: "cataclysm:ignitium_chestplate"
+	icon: { id: "cataclysm:ignitium_chestplate" }
 	default_quest_shape: "rsquare"
 	default_hide_dependency_lines: true
 	quests: [
 		{
 			id: "5CA9E526200644CB"
 			title: "Tier 0: Primitive Homestead Armors"
-			subtitle: "Tier 0 Overview · Hover any icon to check JEI"
+			subtitle: "Tier 0 Overview · Acquire gear to complete · Click task for JEI recipe"
 			x: -2.0d
 			y: 0.0d
 			shape: "diamond"
 			size: 1.45d
 			optional: true
-			icon: "minecraft:leather_chestplate"
+			icon: { id: "minecraft:leather_chestplate" }
 			description: [
 				"Unlocked immediately on spawn."
 				""
-				"Hover any armor icon across these six rows to look up its recipe and set pieces in JEI."
+				"Open any armor quest across these six rows and click its item task to view its recipe in JEI. Obtaining the piece automatically completes the entry!"
 			]
 			tasks: [
 				{
@@ -40,7 +40,7 @@
 			y: 0.0d
 			shape: "rsquare"
 			optional: true
-			icon: "minecraft:leather_chestplate"
+			icon: { id: "minecraft:leather_chestplate" }
 			description: [
 				"Pieces: Leather Helmet, Tunic, Pants, Boots, plus Turtle Shell Helmet."
 				""
@@ -49,8 +49,8 @@
 			tasks: [
 				{
 					id: "538D47EEECF56180"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "minecraft:leather_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -63,7 +63,7 @@
 			y: 0.0d
 			shape: "rsquare"
 			optional: true
-			icon: "caverns_and_chasms:copper_chestplate"
+			icon: { id: "caverns_and_chasms:copper_chestplate" }
 			description: [
 				"Pieces: Copper Helmet, Chestplate, Leggings, and Boots."
 				""
@@ -72,8 +72,8 @@
 			tasks: [
 				{
 					id: "6DFFE3C10F2FE756"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "caverns_and_chasms:copper_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -86,7 +86,7 @@
 			y: 0.0d
 			shape: "rsquare"
 			optional: true
-			icon: "epicfight:stray_robe"
+			icon: { id: "epicfight:stray_robe" }
 			description: [
 				"Pieces: Stray Hat, Stray Robe, and Stray Pants."
 				""
@@ -95,8 +95,8 @@
 			tasks: [
 				{
 					id: "02901DEA2D77C162"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "epicfight:stray_robe" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -109,7 +109,7 @@
 			y: 0.0d
 			shape: "rsquare"
 			optional: true
-			icon: "hexerei:mushroom_witch_hat"
+			icon: { id: "hexerei:mushroom_witch_hat" }
 			description: [
 				"Piece: Mushroom Witch Hat."
 				""
@@ -118,8 +118,8 @@
 			tasks: [
 				{
 					id: "7146E0B530B1820B"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "hexerei:mushroom_witch_hat" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -133,7 +133,7 @@
 			shape: "diamond"
 			size: 1.45d
 			optional: true
-			icon: "minecraft:iron_chestplate"
+			icon: { id: "minecraft:iron_chestplate" }
 			description: [
 				"Unlocks alongside Iron, Tin, Silver, Lead, Productive Metalworks, and Apprentice Magic."
 				""
@@ -156,7 +156,7 @@
 			y: 2.4d
 			shape: "rsquare"
 			optional: true
-			icon: "minecraft:iron_chestplate"
+			icon: { id: "minecraft:iron_chestplate" }
 			description: [
 				"Pieces: Iron, Chainmail, and Golden full armor sets."
 				""
@@ -165,8 +165,8 @@
 			tasks: [
 				{
 					id: "00C17B445E006658"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "minecraft:iron_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -179,7 +179,7 @@
 			y: 2.4d
 			shape: "rsquare"
 			optional: true
-			icon: "mekanismtools:bronze_chestplate"
+			icon: { id: "mekanismtools:bronze_chestplate" }
 			description: [
 				"Pieces: Bronze and Lapis Lazuli Helmets, Chestplates, Leggings, and Boots."
 				""
@@ -188,8 +188,8 @@
 			tasks: [
 				{
 					id: "3ACA205BD58330EE"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "mekanismtools:bronze_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -202,7 +202,7 @@
 			y: 2.4d
 			shape: "rsquare"
 			optional: true
-			icon: "caverns_and_chasms:silver_chestplate"
+			icon: { id: "caverns_and_chasms:silver_chestplate" }
 			description: [
 				"Pieces: Silver Helmet, Chestplate, Leggings, and Boots."
 				""
@@ -211,8 +211,8 @@
 			tasks: [
 				{
 					id: "26EE421008AC27EA"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "caverns_and_chasms:silver_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -225,7 +225,7 @@
 			y: 2.4d
 			shape: "rsquare"
 			optional: true
-			icon: "justdirethings:ferricore_chestplate"
+			icon: { id: "justdirethings:ferricore_chestplate" }
 			description: [
 				"Pieces: Ferricore Helmet, Chestplate, Leggings, and Boots."
 				""
@@ -234,8 +234,8 @@
 			tasks: [
 				{
 					id: "4C0D106D5A61A095"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "justdirethings:ferricore_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -248,7 +248,7 @@
 			y: 2.4d
 			shape: "rsquare"
 			optional: true
-			icon: "ars_nouveau:sorcerer_robes"
+			icon: { id: "ars_nouveau:sorcerer_robes" }
 			description: [
 				"Pieces: Sorcerer Hood, Robes, Leggings, Boots, plus Wixie Hat."
 				""
@@ -257,8 +257,8 @@
 			tasks: [
 				{
 					id: "5CA35A5F4B7966E7"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "ars_nouveau:sorcerer_robes" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -271,7 +271,7 @@
 			y: 2.4d
 			shape: "rsquare"
 			optional: true
-			icon: "irons_spellbooks:wandering_magician_chestplate"
+			icon: { id: "irons_spellbooks:wandering_magician_chestplate" }
 			description: [
 				"Pieces: Wandering Magician Hat, Robes, Leggings, and Boots."
 				""
@@ -280,8 +280,8 @@
 			tasks: [
 				{
 					id: "490CDB02B509F8ED"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "irons_spellbooks:wandering_magician_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -294,7 +294,7 @@
 			y: 2.4d
 			shape: "rsquare"
 			optional: true
-			icon: "irons_spellbooks:wizard_chestplate"
+			icon: { id: "irons_spellbooks:wizard_chestplate" }
 			description: [
 				"Pieces: Wizard Hat/Helmet, Robes, Leggings, Boots, plus Pumpkin Armor."
 				""
@@ -303,8 +303,8 @@
 			tasks: [
 				{
 					id: "6C4B1A4F058501BE"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "irons_spellbooks:wizard_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -317,7 +317,7 @@
 			y: 2.4d
 			shape: "rsquare"
 			optional: true
-			icon: "hexerei:witch_chestplate"
+			icon: { id: "hexerei:witch_chestplate" }
 			description: [
 				"Pieces: Witch Hat, Robes, Boots; plus Druid and Orc Armor sets."
 				""
@@ -326,8 +326,8 @@
 			tasks: [
 				{
 					id: "7A39656FBBEA7BCF"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "hexerei:witch_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -340,7 +340,7 @@
 			y: 4.0d
 			shape: "rsquare"
 			optional: true
-			icon: "mowziesmobs:wrought_helmet"
+			icon: { id: "mowziesmobs:wrought_helmet" }
 			description: [
 				"Pieces: Wrought Helmet (Ferrous Wroughtnaut) and Geomancer Robe."
 				""
@@ -349,8 +349,8 @@
 			tasks: [
 				{
 					id: "0744C208702A68CD"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "mowziesmobs:wrought_helmet" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -363,7 +363,7 @@
 			y: 4.0d
 			shape: "rsquare"
 			optional: true
-			icon: "born_in_chaos_v1:spiny_shell_armor_chestplate"
+			icon: { id: "born_in_chaos_v1:spiny_shell_armor_chestplate" }
 			description: [
 				"Pieces: Spiny Shell Helmet \\& Chestplate, plus rare Born in Chaos headgear."
 				""
@@ -372,8 +372,8 @@
 			tasks: [
 				{
 					id: "6083373DE056CD4A"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "born_in_chaos_v1:spiny_shell_armor_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -386,7 +386,7 @@
 			y: 4.0d
 			shape: "rsquare"
 			optional: true
-			icon: "wom:golden_kit"
+			icon: { id: "wom:golden_kit" }
 			description: [
 				"Pieces: Golden Chrono, Kit, Mokassin, and Monocle."
 				""
@@ -395,8 +395,8 @@
 			tasks: [
 				{
 					id: "3BD9B31671E5B062"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "wom:golden_kit" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -409,7 +409,7 @@
 			y: 4.0d
 			shape: "rsquare"
 			optional: true
-			icon: "scguns:scrap_chestplate"
+			icon: { id: "scguns:scrap_chestplate" }
 			description: [
 				"Pieces: Scrap Armor, Redcoat Uniform, Ridgetop Hat, and Iron \\& Brass Masks."
 				""
@@ -418,8 +418,8 @@
 			tasks: [
 				{
 					id: "4B3691075EDD613A"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "scguns:scrap_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -432,7 +432,7 @@
 			y: 4.0d
 			shape: "rsquare"
 			optional: true
-			icon: "silentgear:chestplate"
+			icon: { id: "silentgear:chestplate" }
 			description: [
 				"Pieces: Silent Gear Helmet, Chestplate, Leggings, and Boots crafted from Blueprints."
 				""
@@ -441,8 +441,8 @@
 			tasks: [
 				{
 					id: "632CE812866107D8"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "silentgear:chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -455,7 +455,7 @@
 			y: 4.0d
 			shape: "rsquare"
 			optional: true
-			icon: "reliquary:witch_hat"
+			icon: { id: "reliquary:witch_hat" }
 			description: [
 				"Piece: Witch Hat."
 				""
@@ -464,8 +464,8 @@
 			tasks: [
 				{
 					id: "46B69E17AA57C35D"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "reliquary:witch_hat" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -478,7 +478,7 @@
 			y: 4.0d
 			shape: "rsquare"
 			optional: true
-			icon: "irons_jewelry:ring"
+			icon: { id: "irons_jewelry:ring" }
 			description: [
 				"Pieces: Custom Rings and Necklaces forged at the Jewelcrafting Station."
 				""
@@ -487,8 +487,8 @@
 			tasks: [
 				{
 					id: "7ACCD94DDDE2541D"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "irons_jewelry:ring" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -502,7 +502,7 @@
 			shape: "diamond"
 			size: 1.45d
 			optional: true
-			icon: "aether:gravitite_chestplate"
+			icon: { id: "aether:gravitite_chestplate" }
 			description: [
 				"Unlocks alongside The Aether, Diamond veins, Oritech, Just Dire Things, and Nature's Aura."
 				""
@@ -525,7 +525,7 @@
 			y: 6.4d
 			shape: "rsquare"
 			optional: true
-			icon: "minecraft:diamond_chestplate"
+			icon: { id: "minecraft:diamond_chestplate" }
 			description: [
 				"Pieces: Diamond Helmet, Chestplate, Leggings, and Boots."
 				""
@@ -534,8 +534,8 @@
 			tasks: [
 				{
 					id: "2CB505ECD2092964"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "minecraft:diamond_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -548,7 +548,7 @@
 			y: 6.4d
 			shape: "rsquare"
 			optional: true
-			icon: "mekanismtools:steel_chestplate"
+			icon: { id: "mekanismtools:steel_chestplate" }
 			description: [
 				"Pieces: Steel Helmet, Chestplate, Leggings, and Boots."
 				""
@@ -557,8 +557,8 @@
 			tasks: [
 				{
 					id: "707F2F8805809F23"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "mekanismtools:steel_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -571,7 +571,7 @@
 			y: 6.4d
 			shape: "rsquare"
 			optional: true
-			icon: "justdirethings:blazegold_chestplate"
+			icon: { id: "justdirethings:blazegold_chestplate" }
 			description: [
 				"Pieces: Blazegold Helmet, Chestplate, Leggings, and Boots."
 				""
@@ -580,8 +580,8 @@
 			tasks: [
 				{
 					id: "69DD5B7342BA9FDA"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "justdirethings:blazegold_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -594,7 +594,7 @@
 			y: 6.4d
 			shape: "rsquare"
 			optional: true
-			icon: "naturesaura:sky_chest"
+			icon: { id: "naturesaura:sky_chest" }
 			description: [
 				"Pieces: Botanist's (Infused Iron) and Skyseeker's (Sky Ingot) full armor sets."
 				""
@@ -603,8 +603,8 @@
 			tasks: [
 				{
 					id: "0759A0A6A32C56A7"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "naturesaura:sky_chest" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -617,7 +617,7 @@
 			y: 6.4d
 			shape: "rsquare"
 			optional: true
-			icon: "aether:gravitite_chestplate"
+			icon: { id: "aether:gravitite_chestplate" }
 			description: [
 				"Pieces: Zanite and Gravitite full sets plus matching Gloves."
 				""
@@ -626,8 +626,8 @@
 			tasks: [
 				{
 					id: "1EADA1800788D35D"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "aether:gravitite_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -640,7 +640,7 @@
 			y: 6.4d
 			shape: "rsquare"
 			optional: true
-			icon: "aether:valkyrie_chestplate"
+			icon: { id: "aether:valkyrie_chestplate" }
 			description: [
 				"Pieces: Valkyrie (flight), Neptune (aquatic), Phoenix (fire immunity), and Obsidian sets."
 				""
@@ -649,8 +649,8 @@
 			tasks: [
 				{
 					id: "160FEF8795D2824F"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "aether:valkyrie_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -663,7 +663,7 @@
 			y: 6.4d
 			shape: "rsquare"
 			optional: true
-			icon: "deep_aether:stratus_chestplate"
+			icon: { id: "deep_aether:stratus_chestplate" }
 			description: [
 				"Pieces: Skyjade, Stratus (dash-capable), and Stormforged full armor sets."
 				""
@@ -672,8 +672,8 @@
 			tasks: [
 				{
 					id: "62A710E109065EC3"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "deep_aether:stratus_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -686,7 +686,7 @@
 			y: 6.4d
 			shape: "rsquare"
 			optional: true
-			icon: "caverns_and_chasms:sanguine_chestplate"
+			icon: { id: "caverns_and_chasms:sanguine_chestplate" }
 			description: [
 				"Pieces: Sanguine Helmet, Chestplate, Leggings, and Boots."
 				""
@@ -695,8 +695,8 @@
 			tasks: [
 				{
 					id: "06B7BA348074CC90"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "caverns_and_chasms:sanguine_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -709,7 +709,7 @@
 			y: 8.0d
 			shape: "rsquare"
 			optional: true
-			icon: "born_in_chaos_v1:dark_metal_armor_chestplate"
+			icon: { id: "born_in_chaos_v1:dark_metal_armor_chestplate" }
 			description: [
 				"Pieces: Dark Metal Helmet, Chestplate, Leggings, Boots, plus Lord Pumpkinhead's Hat."
 				""
@@ -718,8 +718,8 @@
 			tasks: [
 				{
 					id: "176D745A00AFDF89"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "born_in_chaos_v1:dark_metal_armor_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -732,7 +732,7 @@
 			y: 8.0d
 			shape: "rsquare"
 			optional: true
-			icon: "ars_elemental:fire_robes"
+			icon: { id: "ars_elemental:fire_robes" }
 			description: [
 				"Pieces: Arcanist Robes plus Ars Elemental Fire, Aqua, Air, and Earth sets."
 				""
@@ -741,8 +741,8 @@
 			tasks: [
 				{
 					id: "43BF9C083FB9F215"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "ars_elemental:fire_robes" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -755,7 +755,7 @@
 			y: 8.0d
 			shape: "rsquare"
 			optional: true
-			icon: "irons_spellbooks:pyromancer_chestplate"
+			icon: { id: "irons_spellbooks:pyromancer_chestplate" }
 			description: [
 				"Pieces: Pyromancer, Cryomancer, Electromancer, Archevoker, Cultist, Priest, Plagued, Shadowwalker, and Paladin sets."
 				""
@@ -764,8 +764,8 @@
 			tasks: [
 				{
 					id: "54AF621964171921"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "irons_spellbooks:pyromancer_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -778,7 +778,7 @@
 			y: 8.0d
 			shape: "rsquare"
 			optional: true
-			icon: "wom:diamond_crown"
+			icon: { id: "wom:diamond_crown" }
 			description: [
 				"Pieces: Diamond Armbracelet/Crown/Seals and Emerald Chakra/Tasset/Earrings."
 				""
@@ -787,8 +787,8 @@
 			tasks: [
 				{
 					id: "02C7B51BB09F874B"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "wom:diamond_crown" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -801,7 +801,7 @@
 			y: 8.0d
 			shape: "rsquare"
 			optional: true
-			icon: "scguns:treated_brass_chestplate"
+			icon: { id: "scguns:treated_brass_chestplate" }
 			description: [
 				"Pieces: Anthralite Armor \\& Respirator, Treated Brass Armor, Cog Knight Armor, and Adrien Helm."
 				""
@@ -810,8 +810,8 @@
 			tasks: [
 				{
 					id: "5B821DB32E950B7E"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "scguns:treated_brass_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -825,7 +825,7 @@
 			shape: "diamond"
 			size: 1.45d
 			optional: true
-			icon: "cataclysm:ignitium_chestplate"
+			icon: { id: "cataclysm:ignitium_chestplate" }
 			description: [
 				"Unlocks alongside The Nether, Eternal Starlight, Occultism, Malum, Forbidden \\& Arcanus, and EvilCraft."
 				""
@@ -848,7 +848,7 @@
 			y: 10.4d
 			shape: "rsquare"
 			optional: true
-			icon: "minecraft:netherite_chestplate"
+			icon: { id: "minecraft:netherite_chestplate" }
 			description: [
 				"Pieces: Netherite Helmet, Chestplate, Leggings, and Boots."
 				""
@@ -857,8 +857,8 @@
 			tasks: [
 				{
 					id: "39FEFCF482DB52DC"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "minecraft:netherite_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -871,7 +871,7 @@
 			y: 10.4d
 			shape: "rsquare"
 			optional: true
-			icon: "justdirethings:celestigem_chestplate"
+			icon: { id: "justdirethings:celestigem_chestplate" }
 			description: [
 				"Pieces: Celestigem Helmet, Chestplate, Leggings, and Boots."
 				""
@@ -880,8 +880,8 @@
 			tasks: [
 				{
 					id: "5223BFF37ABB14EC"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "justdirethings:celestigem_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -894,7 +894,7 @@
 			y: 10.4d
 			shape: "rsquare"
 			optional: true
-			icon: "modern_industrialization:diesel_jetpack"
+			icon: { id: "modern_industrialization:diesel_jetpack" }
 			description: [
 				"Piece: Diesel Jetpack (plus Rubber Helmet \\& Boots)."
 				""
@@ -903,8 +903,8 @@
 			tasks: [
 				{
 					id: "0E42FE4452484358"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "modern_industrialization:diesel_jetpack" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -917,7 +917,7 @@
 			y: 10.4d
 			shape: "rsquare"
 			optional: true
-			icon: "caverns_and_chasms:necromium_chestplate"
+			icon: { id: "caverns_and_chasms:necromium_chestplate" }
 			description: [
 				"Pieces: Necromium Helmet, Chestplate, Leggings, and Boots."
 				""
@@ -926,8 +926,8 @@
 			tasks: [
 				{
 					id: "74A882D2ECFB9D8C"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "caverns_and_chasms:necromium_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -940,7 +940,7 @@
 			y: 10.4d
 			shape: "rsquare"
 			optional: true
-			icon: "cataclysm:ignitium_chestplate"
+			icon: { id: "cataclysm:ignitium_chestplate" }
 			description: [
 				"Pieces: Ignitium (and Ignitium Elytra) Armor, plus Bone Reptile \\& Bloom Stone pieces."
 				""
@@ -949,8 +949,8 @@
 			tasks: [
 				{
 					id: "22E3DF70D275D270"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "cataclysm:ignitium_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -963,7 +963,7 @@
 			y: 10.4d
 			shape: "rsquare"
 			optional: true
-			icon: "block_factorys_bosses:dragon_bones_chestplate"
+			icon: { id: "block_factorys_bosses:dragon_bones_chestplate" }
 			description: [
 				"Pieces: Dragon Bones Chestplate, Leggings, and Boots."
 				""
@@ -972,8 +972,8 @@
 			tasks: [
 				{
 					id: "761DDD4FBADD7DD0"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "block_factorys_bosses:dragon_bones_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -986,7 +986,7 @@
 			y: 10.4d
 			shape: "rsquare"
 			optional: true
-			icon: "eternal_starlight:deepsilver_chestplate"
+			icon: { id: "eternal_starlight:deepsilver_chestplate" }
 			description: [
 				"Pieces: Deepsilver, Amaramber, Alchemist, and Air Sac armor sets."
 				""
@@ -995,8 +995,8 @@
 			tasks: [
 				{
 					id: "0779A06E61B26735"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "eternal_starlight:deepsilver_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1009,7 +1009,7 @@
 			y: 10.4d
 			shape: "rsquare"
 			optional: true
-			icon: "eternal_starlight:thermal_springstone_chestplate"
+			icon: { id: "eternal_starlight:thermal_springstone_chestplate" }
 			description: [
 				"Pieces: Glacite, Thermal Springstone, and Starlit Diamond full armor sets."
 				""
@@ -1018,8 +1018,8 @@
 			tasks: [
 				{
 					id: "35E74DEAB02125A3"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "eternal_starlight:thermal_springstone_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1032,7 +1032,7 @@
 			y: 12.0d
 			shape: "rsquare"
 			optional: true
-			icon: "malum:soul_stained_steel_chestplate"
+			icon: { id: "malum:soul_stained_steel_chestplate" }
 			description: [
 				"Pieces: Soul Hunter Cloak/Robe/Leggings/Boots and Soul Stained Steel full plate."
 				""
@@ -1041,8 +1041,8 @@
 			tasks: [
 				{
 					id: "0C5ED2CE1897091B"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "malum:soul_stained_steel_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1055,7 +1055,7 @@
 			y: 12.0d
 			shape: "rsquare"
 			optional: true
-			icon: "forbidden_arcanus:draco_arcanus_chestplate"
+			icon: { id: "forbidden_arcanus:draco_arcanus_chestplate" }
 			description: [
 				"Pieces: Draco Arcanus and Mortem full armor sets."
 				""
@@ -1064,8 +1064,8 @@
 			tasks: [
 				{
 					id: "570A943772A92965"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "forbidden_arcanus:draco_arcanus_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1078,7 +1078,7 @@
 			y: 12.0d
 			shape: "rsquare"
 			optional: true
-			icon: "ars_nouveau:battlemage_robes"
+			icon: { id: "ars_nouveau:battlemage_robes" }
 			description: [
 				"Pieces: Battlemage Hood, Robes, Leggings, and Boots."
 				""
@@ -1087,8 +1087,8 @@
 			tasks: [
 				{
 					id: "7C813C546F9209B7"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "ars_nouveau:battlemage_robes" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1101,7 +1101,7 @@
 			y: 12.0d
 			shape: "rsquare"
 			optional: true
-			icon: "born_in_chaos_v1:nightmare_mantleofthe_night_chestplate"
+			icon: { id: "born_in_chaos_v1:nightmare_mantleofthe_night_chestplate" }
 			description: [
 				"Pieces: Nightmare Mantle of the Night Helmet, Chestplate, Leggings, and Boots."
 				""
@@ -1110,8 +1110,8 @@
 			tasks: [
 				{
 					id: "50974EA3994AEC85"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "born_in_chaos_v1:nightmare_mantleofthe_night_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1124,7 +1124,7 @@
 			y: 12.0d
 			shape: "rsquare"
 			optional: true
-			icon: "wom:netherite_mask"
+			icon: { id: "wom:netherite_mask" }
 			description: [
 				"Pieces: Netherite Belt, Chains, Manicle, and Mask."
 				""
@@ -1133,8 +1133,8 @@
 			tasks: [
 				{
 					id: "4D3855B91262D6A5"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "wom:netherite_mask" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1147,7 +1147,7 @@
 			y: 12.0d
 			shape: "rsquare"
 			optional: true
-			icon: "scguns:diamond_steel_chestplate"
+			icon: { id: "scguns:diamond_steel_chestplate" }
 			description: [
 				"Pieces: Diamond Steel Helmet, Chestplate, Leggings, and Boots."
 				""
@@ -1156,8 +1156,8 @@
 			tasks: [
 				{
 					id: "0C544044F0393565"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "scguns:diamond_steel_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1170,7 +1170,7 @@
 			y: 12.0d
 			shape: "rsquare"
 			optional: true
-			icon: "occultism:otherworld_goggles"
+			icon: { id: "occultism:otherworld_goggles" }
 			description: [
 				"Piece: Otherworld Goggles."
 				""
@@ -1179,8 +1179,8 @@
 			tasks: [
 				{
 					id: "485AE488D6BE7676"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "occultism:otherworld_goggles" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1193,7 +1193,7 @@
 			y: 12.0d
 			shape: "rsquare"
 			optional: true
-			icon: "cataclysm_spellbooks:ignis_chestplate"
+			icon: { id: "cataclysm_spellbooks:ignis_chestplate" }
 			description: [
 				"Pieces: Ignis Mage Armor (plus Winged Ignis Robes), Monstrous Wizard Hat, Bloom Stone, Pharaoh Sacred, and Engineer sets."
 				""
@@ -1202,8 +1202,8 @@
 			tasks: [
 				{
 					id: "3EA9A4670F436B82"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "cataclysm_spellbooks:ignis_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1217,7 +1217,7 @@
 			shape: "diamond"
 			size: 1.45d
 			optional: true
-			icon: "mekanism:mekasuit_bodyarmor"
+			icon: { id: "mekanism:mekasuit_bodyarmor" }
 			description: [
 				"Unlocks alongside The End, Mekanism 10.7, Oritech Prometheum, Eclipse Alloy, and Cataclysm Guardians."
 				""
@@ -1240,7 +1240,7 @@
 			y: 14.4d
 			shape: "rsquare"
 			optional: true
-			icon: "mekanism:mekasuit_bodyarmor"
+			icon: { id: "mekanism:mekasuit_bodyarmor" }
 			description: [
 				"Pieces: MekaSuit Helmet, Bodyarmor, Pants, Boots, Jetpacks, Free Runners, and HDPE Elytra."
 				""
@@ -1249,8 +1249,8 @@
 			tasks: [
 				{
 					id: "32C2DD1170CCE8EB"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "mekanism:mekasuit_bodyarmor" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1263,7 +1263,7 @@
 			y: 14.4d
 			shape: "rsquare"
 			optional: true
-			icon: "mekanismtools:refined_obsidian_chestplate"
+			icon: { id: "mekanismtools:refined_obsidian_chestplate" }
 			description: [
 				"Pieces: Osmium, Refined Glowstone, and Refined Obsidian full armor sets."
 				""
@@ -1272,8 +1272,8 @@
 			tasks: [
 				{
 					id: "0D3A09C5F3C74826"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "mekanismtools:refined_obsidian_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1286,7 +1286,7 @@
 			y: 14.4d
 			shape: "rsquare"
 			optional: true
-			icon: "oritech:exo_chestplate"
+			icon: { id: "oritech:exo_chestplate" }
 			description: [
 				"Pieces: Exo Helmet, Chestplate, Leggings, Boots, Jetpack, and Exo Elytra Jetpack."
 				""
@@ -1295,8 +1295,8 @@
 			tasks: [
 				{
 					id: "13FC3A89CEA23A85"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "oritech:exo_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1309,7 +1309,7 @@
 			y: 14.4d
 			shape: "rsquare"
 			optional: true
-			icon: "justdirethings:eclipsealloy_chestplate"
+			icon: { id: "justdirethings:eclipsealloy_chestplate" }
 			description: [
 				"Pieces: Eclipse Alloy Helmet, Chestplate, Leggings, and Boots."
 				""
@@ -1318,8 +1318,8 @@
 			tasks: [
 				{
 					id: "3EB66E0B7A915C7C"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "justdirethings:eclipsealloy_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1332,7 +1332,7 @@
 			y: 14.4d
 			shape: "rsquare"
 			optional: true
-			icon: "naturesaura:depth_chest"
+			icon: { id: "naturesaura:depth_chest" }
 			description: [
 				"Pieces: Depth Helmet, Chest, Pants, and Shoes."
 				""
@@ -1341,8 +1341,8 @@
 			tasks: [
 				{
 					id: "4C861EACB1AE2FDD"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "naturesaura:depth_chest" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1355,7 +1355,7 @@
 			y: 14.4d
 			shape: "rsquare"
 			optional: true
-			icon: "cataclysm:cursium_chestplate"
+			icon: { id: "cataclysm:cursium_chestplate" }
 			description: [
 				"Pieces: Cursium Helmet, Chestplate, Leggings, and Boots."
 				""
@@ -1364,8 +1364,8 @@
 			tasks: [
 				{
 					id: "28E2A2B7FFD15169"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "cataclysm:cursium_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1378,7 +1378,7 @@
 			y: 14.4d
 			shape: "rsquare"
 			optional: true
-			icon: "block_factorys_bosses:knight_chestplate"
+			icon: { id: "block_factorys_bosses:knight_chestplate" }
 			description: [
 				"Pieces: Knight Helmet, Chestplate, Leggings, and Boots."
 				""
@@ -1387,8 +1387,8 @@
 			tasks: [
 				{
 					id: "17F49F4146D19AE0"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "block_factorys_bosses:knight_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1401,7 +1401,7 @@
 			y: 14.4d
 			shape: "rsquare"
 			optional: true
-			icon: "eternal_starlight:aethersent_cape"
+			icon: { id: "eternal_starlight:aethersent_cape" }
 			description: [
 				"Pieces: Aethersent Hood/Cape/Bottoms/Boots and Unrealium full armor set."
 				""
@@ -1410,8 +1410,8 @@
 			tasks: [
 				{
 					id: "7F012E67E491F333"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "eternal_starlight:aethersent_cape" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1424,7 +1424,7 @@
 			y: 16.0d
 			shape: "rsquare"
 			optional: true
-			icon: "malum:malignant_stronghold_chestplate"
+			icon: { id: "malum:malignant_stronghold_chestplate" }
 			description: [
 				"Pieces: Malignant Stronghold Helmet, Chestplate, Leggings, and Boots."
 				""
@@ -1433,8 +1433,8 @@
 			tasks: [
 				{
 					id: "7C8298250E3FE015"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "malum:malignant_stronghold_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1447,7 +1447,7 @@
 			y: 16.0d
 			shape: "rsquare"
 			optional: true
-			icon: "forbidden_arcanus:tyr_chestplate"
+			icon: { id: "forbidden_arcanus:tyr_chestplate" }
 			description: [
 				"Pieces: Tyr Helmet, Chestplate, Leggings, and Boots."
 				""
@@ -1456,8 +1456,8 @@
 			tasks: [
 				{
 					id: "0D70D158F6BFB120"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "forbidden_arcanus:tyr_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1470,7 +1470,7 @@
 			y: 16.0d
 			shape: "rsquare"
 			optional: true
-			icon: "irons_spellbooks:netherite_mage_chestplate"
+			icon: { id: "irons_spellbooks:netherite_mage_chestplate" }
 			description: [
 				"Pieces: Netherite Mage Helmet, Chestplate, Leggings, and Boots."
 				""
@@ -1479,8 +1479,8 @@
 			tasks: [
 				{
 					id: "659C0618985F2870"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "irons_spellbooks:netherite_mage_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1493,7 +1493,7 @@
 			y: 16.0d
 			shape: "rsquare"
 			optional: true
-			icon: "scguns:exo_suit_chestplate"
+			icon: { id: "scguns:exo_suit_chestplate" }
 			description: [
 				"Pieces: ExoSuit Helmet, Chestplate, Leggings, and Boots powered by an ExoSuit Core."
 				""
@@ -1502,8 +1502,8 @@
 			tasks: [
 				{
 					id: "1E3CCDB20ABE30B2"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "scguns:exo_suit_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1516,7 +1516,7 @@
 			y: 16.0d
 			shape: "rsquare"
 			optional: true
-			icon: "enigmaticlegacyplus:etherium_chestplate"
+			icon: { id: "enigmaticlegacyplus:etherium_chestplate" }
 			description: [
 				"Pieces: Etherium Helmet, Chestplate, Leggings, and Boots."
 				""
@@ -1525,8 +1525,8 @@
 			tasks: [
 				{
 					id: "7BA1C3B780B9C03C"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "enigmaticlegacyplus:etherium_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1539,7 +1539,7 @@
 			y: 16.0d
 			shape: "rsquare"
 			optional: true
-			icon: "cataclysm_spellbooks:abyssal_warlock_chestplate"
+			icon: { id: "cataclysm_spellbooks:abyssal_warlock_chestplate" }
 			description: [
 				"Pieces: Abyssal Warlock (Hood/Mask/Robes) and Cursium Mage (plus Winged Breastplate) sets."
 				""
@@ -1548,8 +1548,8 @@
 			tasks: [
 				{
 					id: "78738F1796F96916"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "cataclysm_spellbooks:abyssal_warlock_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1562,7 +1562,7 @@
 			y: 16.0d
 			shape: "rsquare"
 			optional: true
-			icon: "cataclysm_spellbooks:excelsius_power_chestplate"
+			icon: { id: "cataclysm_spellbooks:excelsius_power_chestplate" }
 			description: [
 				"Pieces: Excelsius Adversary, Oppressor, and Velocity Visors, Chestplates, Leggings, and Greaves."
 				""
@@ -1571,8 +1571,8 @@
 			tasks: [
 				{
 					id: "38CCF6ACD23354E0"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "cataclysm_spellbooks:excelsius_power_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1586,7 +1586,7 @@
 			shape: "diamond"
 			size: 1.45d
 			optional: true
-			icon: "modern_industrialization:quantum_chestplate"
+			icon: { id: "modern_industrialization:quantum_chestplate" }
 			description: [
 				"Unlocks alongside Tier 5: Magitech Convergence."
 				""
@@ -1609,7 +1609,7 @@
 			y: 18.4d
 			shape: "rsquare"
 			optional: true
-			icon: "modern_industrialization:quantum_chestplate"
+			icon: { id: "modern_industrialization:quantum_chestplate" }
 			description: [
 				"Pieces: Quantum Helmet, Chestplate, Leggings, and Boots."
 				""
@@ -1618,8 +1618,8 @@
 			tasks: [
 				{
 					id: "3B88FBF7EC17AE5B"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "modern_industrialization:quantum_chestplate" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1632,7 +1632,7 @@
 			y: 18.4d
 			shape: "rsquare"
 			optional: true
-			icon: "forbidden_arcanus:eternal_stella"
+			icon: { id: "forbidden_arcanus:eternal_stella" }
 			description: [
 				"Upgrade: Apply Eternal Stella to any Tier 4-5 signature armor in a Smithing Table."
 				""
@@ -1641,8 +1641,8 @@
 			tasks: [
 				{
 					id: "1BE6BA1CB38C73FF"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "forbidden_arcanus:eternal_stella" }
+					type: "item"
 				}
 			]
 			rewards: []

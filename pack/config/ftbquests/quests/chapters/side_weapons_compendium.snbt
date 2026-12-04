@@ -4,24 +4,24 @@
 	order_index: 5
 	filename: "side_weapons_compendium"
 	title: "Weapons Compendium"
-	icon: "cataclysm:the_annihilator"
+	icon: { id: "cataclysm:the_annihilator" }
 	default_quest_shape: "rsquare"
 	default_hide_dependency_lines: true
 	quests: [
 		{
 			id: "1692148572CD87E1"
 			title: "Tier 0: Primitive Homestead Weapons"
-			subtitle: "Tier 0 Overview · Hover any icon to check JEI"
+			subtitle: "Tier 0 Overview · Acquire gear to complete · Click task for JEI recipe"
 			x: -2.0d
 			y: 0.0d
 			shape: "diamond"
 			size: 1.45d
 			optional: true
-			icon: "minecraft:stone_sword"
+			icon: { id: "minecraft:stone_sword" }
 			description: [
 				"Unlocked immediately on spawn."
 				""
-				"Hover any weapon icon across these six rows to check its recipe and stats in JEI."
+				"Open any weapon quest across these six rows and click its item task to view its recipe in JEI. Obtaining the weapon automatically completes the entry!"
 			]
 			tasks: [
 				{
@@ -40,7 +40,7 @@
 			y: 0.0d
 			shape: "rsquare"
 			optional: true
-			icon: "minecraft:stone_sword"
+			icon: { id: "minecraft:stone_sword" }
 			description: [
 				"Weapons: Wooden and Stone Swords, Axes, and Vanilla Bow."
 				""
@@ -49,8 +49,8 @@
 			tasks: [
 				{
 					id: "11A4D03E362381AE"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "minecraft:stone_sword" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -63,7 +63,7 @@
 			y: 0.0d
 			shape: "rsquare"
 			optional: true
-			icon: "caverns_and_chasms:copper_sword"
+			icon: { id: "caverns_and_chasms:copper_sword" }
 			description: [
 				"Weapons: Copper Sword and Copper Axe."
 				""
@@ -72,8 +72,8 @@
 			tasks: [
 				{
 					id: "3EAC51B0FEFF5CE3"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "caverns_and_chasms:copper_sword" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -86,7 +86,7 @@
 			y: 0.0d
 			shape: "rsquare"
 			optional: true
-			icon: "farmersdelight:flint_knife"
+			icon: { id: "farmersdelight:flint_knife" }
 			description: [
 				"Weapon: Flint Knife."
 				""
@@ -95,8 +95,8 @@
 			tasks: [
 				{
 					id: "14E0C464E6F63A59"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "farmersdelight:flint_knife" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -109,7 +109,7 @@
 			y: 0.0d
 			shape: "rsquare"
 			optional: true
-			icon: "wom:stone_staff"
+			icon: { id: "wom:stone_staff" }
 			description: [
 				"Weapons: Wooden Staff and Stone Staff."
 				""
@@ -118,8 +118,8 @@
 			tasks: [
 				{
 					id: "609D830E8BD4A05E"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "wom:stone_staff" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -133,7 +133,7 @@
 			shape: "diamond"
 			size: 1.45d
 			optional: true
-			icon: "epicfight:iron_greatsword"
+			icon: { id: "epicfight:iron_greatsword" }
 			description: [
 				"Unlocks alongside Iron, Tin, Silver, Lead, Silent Gear, and Apprentice Magic."
 				""
@@ -156,7 +156,7 @@
 			y: 2.4d
 			shape: "rsquare"
 			optional: true
-			icon: "epicfight:iron_greatsword"
+			icon: { id: "epicfight:iron_greatsword" }
 			description: [
 				"Weapons: Iron \\& Gold Swords, Greatswords, Longswords, Tachi, Spears, Daggers, and Trident."
 				""
@@ -165,8 +165,8 @@
 			tasks: [
 				{
 					id: "6D7A65C0D5A287F3"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "epicfight:iron_greatsword" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -179,7 +179,7 @@
 			y: 2.4d
 			shape: "rsquare"
 			optional: true
-			icon: "mekanismtools:bronze_sword"
+			icon: { id: "mekanismtools:bronze_sword" }
 			description: [
 				"Weapons: Bronze \\& Lapis Swords, Axes, Paxels, and Iron/Gold Paxels."
 				""
@@ -188,8 +188,8 @@
 			tasks: [
 				{
 					id: "48BC1E911D993C10"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "mekanismtools:bronze_sword" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -202,7 +202,7 @@
 			y: 2.4d
 			shape: "rsquare"
 			optional: true
-			icon: "silentgear:katana"
+			icon: { id: "silentgear:katana" }
 			description: [
 				"Weapons: Sword, Katana, Machete, Dagger, Bow, and Crossbow crafted via Blueprints."
 				""
@@ -211,8 +211,8 @@
 			tasks: [
 				{
 					id: "5578B2EDC9980491"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "silentgear:katana" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -225,7 +225,7 @@
 			y: 2.4d
 			shape: "rsquare"
 			optional: true
-			icon: "caverns_and_chasms:kunai"
+			icon: { id: "caverns_and_chasms:kunai" }
 			description: [
 				"Weapons: Silver Sword, Silver Axe, and throwable Kunai."
 				""
@@ -234,8 +234,8 @@
 			tasks: [
 				{
 					id: "6932E233098E899F"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "caverns_and_chasms:kunai" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -248,7 +248,7 @@
 			y: 2.4d
 			shape: "rsquare"
 			optional: true
-			icon: "justdirethings:ferricore_sword"
+			icon: { id: "justdirethings:ferricore_sword" }
 			description: [
 				"Weapons: Ferricore Sword, Axe, and Ferricore Bow."
 				""
@@ -257,8 +257,8 @@
 			tasks: [
 				{
 					id: "2094B9CE42D58966"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "justdirethings:ferricore_sword" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -271,7 +271,7 @@
 			y: 2.4d
 			shape: "rsquare"
 			optional: true
-			icon: "wom:iron_greataxe"
+			icon: { id: "wom:iron_greataxe" }
 			description: [
 				"Weapons: Iron \\& Golden Greataxes, Staves, and Hollow Longsword."
 				""
@@ -280,8 +280,8 @@
 			tasks: [
 				{
 					id: "65F9BF45CA7043D5"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "wom:iron_greataxe" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -294,7 +294,7 @@
 			y: 2.4d
 			shape: "rsquare"
 			optional: true
-			icon: "ars_nouveau:enchanters_sword"
+			icon: { id: "ars_nouveau:enchanters_sword" }
 			description: [
 				"Weapons: Enchanter's Sword, Spell Bow, Spell Crossbow, and Casting Wand."
 				""
@@ -303,8 +303,8 @@
 			tasks: [
 				{
 					id: "00128DCB01C25C49"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "ars_nouveau:enchanters_sword" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -317,7 +317,7 @@
 			y: 2.4d
 			shape: "rsquare"
 			optional: true
-			icon: "irons_spellbooks:amethyst_rapier"
+			icon: { id: "irons_spellbooks:amethyst_rapier" }
 			description: [
 				"Weapons: Graybeard Staff, Artificer Cane, Blood Staff, Amethyst Rapier, and Autoloader Crossbow."
 				""
@@ -326,8 +326,8 @@
 			tasks: [
 				{
 					id: "19BED4BAC35C8109"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "irons_spellbooks:amethyst_rapier" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -340,7 +340,7 @@
 			y: 4.0d
 			shape: "rsquare"
 			optional: true
-			icon: "mowziesmobs:wrought_axe"
+			icon: { id: "mowziesmobs:wrought_axe" }
 			description: [
 				"Weapons: Axe of a Thousand Metals, Ice Crystal, Naga Fang Dagger, Sculptor's Staff, and Earthrend Gauntlet."
 				""
@@ -349,8 +349,8 @@
 			tasks: [
 				{
 					id: "52788A47E618D67F"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "mowziesmobs:wrought_axe" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -363,7 +363,7 @@
 			y: 4.0d
 			shape: "rsquare"
 			optional: true
-			icon: "born_in_chaos_v1:shell_mace"
+			icon: { id: "born_in_chaos_v1:shell_mace" }
 			description: [
 				"Weapons: Shell Mace, Dark Ritual Dagger, Spider Bite Sword, Intoxicating Dagger, and Hayfork."
 				""
@@ -372,8 +372,8 @@
 			tasks: [
 				{
 					id: "400115EA39EE7E36"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "born_in_chaos_v1:shell_mace" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -386,7 +386,7 @@
 			y: 4.0d
 			shape: "rsquare"
 			optional: true
-			icon: "simplyswords:iron_claymore"
+			icon: { id: "simplyswords:iron_claymore" }
 			description: [
 				"Weapons: Iron \\& Gold Claymores, Twinblades, Warglaives, Katanas, Chakrams, Glaives, Halberds, Scythes, and more."
 				""
@@ -395,8 +395,8 @@
 			tasks: [
 				{
 					id: "28C6C624922DE5A3"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "simplyswords:iron_claymore" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -409,7 +409,7 @@
 			y: 4.0d
 			shape: "rsquare"
 			optional: true
-			icon: "hexerei:warhammer"
+			icon: { id: "hexerei:warhammer" }
 			description: [
 				"Weapon: Warhammer."
 				""
@@ -418,8 +418,8 @@
 			tasks: [
 				{
 					id: "6870D5E3BE24FD11"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "hexerei:warhammer" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -432,7 +432,7 @@
 			y: 4.0d
 			shape: "rsquare"
 			optional: true
-			icon: "reliquary:mercy_cross"
+			icon: { id: "reliquary:mercy_cross" }
 			description: [
 				"Weapon: Mercy Cross."
 				""
@@ -441,8 +441,8 @@
 			tasks: [
 				{
 					id: "1A4B8267B268E251"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "reliquary:mercy_cross" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -455,7 +455,7 @@
 			y: 4.0d
 			shape: "rsquare"
 			optional: true
-			icon: "scguns:blunderbuss"
+			icon: { id: "scguns:blunderbuss" }
 			description: [
 				"Weapons: Flintlock Pistol, Musket, Blunderbuss, Handcannon, Scrapper, Makeshift Rifle, and Copper Blueprint guns."
 				""
@@ -464,8 +464,8 @@
 			tasks: [
 				{
 					id: "35F8D9EEEDF4958B"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "scguns:blunderbuss" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -479,7 +479,7 @@
 			shape: "diamond"
 			size: 1.45d
 			optional: true
-			icon: "minecraft:mace"
+			icon: { id: "minecraft:mace" }
 			description: [
 				"Unlocks alongside The Aether, Diamonds, Trial Chamber Mace, Oritech, and Nature's Aura."
 				""
@@ -502,7 +502,7 @@
 			y: 6.4d
 			shape: "rsquare"
 			optional: true
-			icon: "minecraft:mace"
+			icon: { id: "minecraft:mace" }
 			description: [
 				"Weapon: Mace (Heavy Core + Breeze Rod)."
 				""
@@ -511,8 +511,8 @@
 			tasks: [
 				{
 					id: "09E4D714DA13D516"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "minecraft:mace" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -525,7 +525,7 @@
 			y: 6.4d
 			shape: "rsquare"
 			optional: true
-			icon: "epicfight:uchigatana"
+			icon: { id: "epicfight:uchigatana" }
 			description: [
 				"Weapons: Diamond Sword, Greatsword, Longsword, Tachi, Spear, Dagger, and Uchigatana."
 				""
@@ -534,8 +534,8 @@
 			tasks: [
 				{
 					id: "027164CAC5E09573"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "epicfight:uchigatana" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -548,7 +548,7 @@
 			y: 6.4d
 			shape: "rsquare"
 			optional: true
-			icon: "mekanismtools:steel_sword"
+			icon: { id: "mekanismtools:steel_sword" }
 			description: [
 				"Weapons: Steel Sword, Steel Axe, Steel Paxel, and Diamond Paxel."
 				""
@@ -557,8 +557,8 @@
 			tasks: [
 				{
 					id: "57648F5A2F83FC48"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "mekanismtools:steel_sword" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -571,7 +571,7 @@
 			y: 6.4d
 			shape: "rsquare"
 			optional: true
-			icon: "justdirethings:blazegold_sword"
+			icon: { id: "justdirethings:blazegold_sword" }
 			description: [
 				"Weapons: Blazegold Sword, Axe, Blazegold Bow, and Blazejet Wand."
 				""
@@ -580,8 +580,8 @@
 			tasks: [
 				{
 					id: "1AE1ADF2A542161F"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "justdirethings:blazegold_sword" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -594,7 +594,7 @@
 			y: 6.4d
 			shape: "rsquare"
 			optional: true
-			icon: "naturesaura:sky_sword"
+			icon: { id: "naturesaura:sky_sword" }
 			description: [
 				"Weapons: Botanist's (Infused Iron) Sword and Skyseeker's (Sky Ingot) Sword."
 				""
@@ -603,8 +603,8 @@
 			tasks: [
 				{
 					id: "5030C5DA57EC2031"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "naturesaura:sky_sword" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -617,7 +617,7 @@
 			y: 6.4d
 			shape: "rsquare"
 			optional: true
-			icon: "aether:valkyrie_lance"
+			icon: { id: "aether:valkyrie_lance" }
 			description: [
 				"Weapons: Zanite, Gravitite, Valkyrie Lance, Phoenix Bow, Flaming/Lightning/Holy Swords, and Hammer of Kingbdogz."
 				""
@@ -626,8 +626,8 @@
 			tasks: [
 				{
 					id: "161B81FF4F94A33B"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "aether:valkyrie_lance" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -640,7 +640,7 @@
 			y: 6.4d
 			shape: "rsquare"
 			optional: true
-			icon: "deep_aether:storm_sword"
+			icon: { id: "deep_aether:storm_sword" }
 			description: [
 				"Weapons: Skyjade, Stratus, Storm Sword, and Storm Bow."
 				""
@@ -649,8 +649,8 @@
 			tasks: [
 				{
 					id: "1128162BBD7EFE25"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "deep_aether:storm_sword" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -663,7 +663,7 @@
 			y: 6.4d
 			shape: "rsquare"
 			optional: true
-			icon: "aethersdelight:arkenium_knife"
+			icon: { id: "aethersdelight:arkenium_knife" }
 			description: [
 				"Weapons: Holystone, Zanite, Gravitite, and Arkenium Knives."
 				""
@@ -672,8 +672,8 @@
 			tasks: [
 				{
 					id: "2E23E8641FCEB58C"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "aethersdelight:arkenium_knife" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -686,7 +686,7 @@
 			y: 8.0d
 			shape: "rsquare"
 			optional: true
-			icon: "block_factorys_bosses:ice_gauntlet"
+			icon: { id: "block_factorys_bosses:ice_gauntlet" }
 			description: [
 				"Weapons: Skor Gauntlet, Sirok Gauntlet, Pirate Saber, and Warrior Sword."
 				""
@@ -695,8 +695,8 @@
 			tasks: [
 				{
 					id: "10358619567921E5"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "block_factorys_bosses:ice_gauntlet" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -709,7 +709,7 @@
 			y: 8.0d
 			shape: "rsquare"
 			optional: true
-			icon: "born_in_chaos_v1:soul_cutlass"
+			icon: { id: "born_in_chaos_v1:soul_cutlass" }
 			description: [
 				"Weapons: Sharpened Dark Metal Sword, Soul Cutlass, Frostbitten Blade, Skullbreaker Hammer, and Great Reaper Axe."
 				""
@@ -718,8 +718,8 @@
 			tasks: [
 				{
 					id: "0F15591805880FCF"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "born_in_chaos_v1:soul_cutlass" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -732,7 +732,7 @@
 			y: 8.0d
 			shape: "rsquare"
 			optional: true
-			icon: "irons_spellbooks:keeper_flamberge"
+			icon: { id: "irons_spellbooks:keeper_flamberge" }
 			description: [
 				"Weapons: Ice Staff, Boreal Blade, Keeper \\& Legionnaire Flamberges, Decrepit Scythe, and Hither-Thither Wand."
 				""
@@ -741,8 +741,8 @@
 			tasks: [
 				{
 					id: "7EAA6CC8D5AA6CF0"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "irons_spellbooks:keeper_flamberge" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -755,7 +755,7 @@
 			y: 8.0d
 			shape: "rsquare"
 			optional: true
-			icon: "wom:herrscher"
+			icon: { id: "wom:herrscher" }
 			description: [
 				"Weapons: Diamond Greataxe, Diamond Staff, Herrscher, and Gesetz."
 				""
@@ -764,8 +764,8 @@
 			tasks: [
 				{
 					id: "35FC7D9AA7E2EA47"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "wom:herrscher" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -778,7 +778,7 @@
 			y: 8.0d
 			shape: "rsquare"
 			optional: true
-			icon: "cataclysm:coral_bardiche"
+			icon: { id: "cataclysm:coral_bardiche" }
 			description: [
 				"Weapons: Black Steel Sword \\& Axe, Coral Spear, Coral Bardiche, and Khopesh."
 				""
@@ -787,8 +787,8 @@
 			tasks: [
 				{
 					id: "4A61CB3B30C44789"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "cataclysm:coral_bardiche" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -801,7 +801,7 @@
 			y: 8.0d
 			shape: "rsquare"
 			optional: true
-			icon: "reliquary:handgun"
+			icon: { id: "reliquary:handgun" }
 			description: [
 				"Weapon: Hunter's Handgun with Elemental \\& Seeker Magazines."
 				""
@@ -810,8 +810,8 @@
 			tasks: [
 				{
 					id: "390824AEE585490E"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "reliquary:handgun" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -824,7 +824,7 @@
 			y: 8.0d
 			shape: "rsquare"
 			optional: true
-			icon: "simplyswords:diamond_claymore"
+			icon: { id: "simplyswords:diamond_claymore" }
 			description: [
 				"Weapons: All 15 Diamond \\& Steel Simply Swords weapon archetypes."
 				""
@@ -833,8 +833,8 @@
 			tasks: [
 				{
 					id: "05E73E85A0A21388"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "simplyswords:diamond_claymore" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -847,7 +847,7 @@
 			y: 8.0d
 			shape: "rsquare"
 			optional: true
-			icon: "scguns:combat_shotgun"
+			icon: { id: "scguns:combat_shotgun" }
 			description: [
 				"Weapons: Greaser SMG, Combat Shotgun, Anthralite Arms, Cog Mace, Laser Musket, and Plasmabuss."
 				""
@@ -856,8 +856,8 @@
 			tasks: [
 				{
 					id: "6FE6948961836B66"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "scguns:combat_shotgun" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -871,7 +871,7 @@
 			shape: "diamond"
 			size: 1.45d
 			optional: true
-			icon: "cataclysm:the_incinerator"
+			icon: { id: "cataclysm:the_incinerator" }
 			description: [
 				"Unlocks alongside The Nether, Eternal Starlight, EvilCraft, Malum, and Cataclysm Nether Lords."
 				""
@@ -894,7 +894,7 @@
 			y: 10.4d
 			shape: "rsquare"
 			optional: true
-			icon: "epicfight:netherite_greatsword"
+			icon: { id: "epicfight:netherite_greatsword" }
 			description: [
 				"Weapons: Netherite Sword, Greatsword, Longsword, Tachi, Spear, and Dagger."
 				""
@@ -903,8 +903,8 @@
 			tasks: [
 				{
 					id: "6DF3DAC48A7CCE79"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "epicfight:netherite_greatsword" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -917,7 +917,7 @@
 			y: 10.4d
 			shape: "rsquare"
 			optional: true
-			icon: "justdirethings:celestigem_sword"
+			icon: { id: "justdirethings:celestigem_sword" }
 			description: [
 				"Weapons: Celestigem Sword, Axe, Paxel, Bow, and Voidshift Wand."
 				""
@@ -926,8 +926,8 @@
 			tasks: [
 				{
 					id: "02B8FA0BD1FADD28"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "justdirethings:celestigem_sword" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -940,7 +940,7 @@
 			y: 10.4d
 			shape: "rsquare"
 			optional: true
-			icon: "oritech:electric_mace"
+			icon: { id: "oritech:electric_mace" }
 			description: [
 				"Weapon: Electric Mace."
 				""
@@ -949,8 +949,8 @@
 			tasks: [
 				{
 					id: "1FD74F558387483E"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "oritech:electric_mace" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -963,7 +963,7 @@
 			y: 10.4d
 			shape: "rsquare"
 			optional: true
-			icon: "caverns_and_chasms:necromium_sword"
+			icon: { id: "caverns_and_chasms:necromium_sword" }
 			description: [
 				"Weapons: Necromium Sword and Necromium Axe."
 				""
@@ -972,8 +972,8 @@
 			tasks: [
 				{
 					id: "4442696D13345F2E"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "caverns_and_chasms:necromium_sword" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -986,7 +986,7 @@
 			y: 10.4d
 			shape: "rsquare"
 			optional: true
-			icon: "enderio:dark_steel_sword"
+			icon: { id: "enderio:dark_steel_sword" }
 			description: [
 				"Weapon: Dark Steel Sword (plus Staff of Travelling)."
 				""
@@ -995,8 +995,8 @@
 			tasks: [
 				{
 					id: "4DFDBC415E54A2D4"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "enderio:dark_steel_sword" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1009,7 +1009,7 @@
 			y: 10.4d
 			shape: "rsquare"
 			optional: true
-			icon: "cataclysm:the_incinerator"
+			icon: { id: "cataclysm:the_incinerator" }
 			description: [
 				"Weapons: The Incinerator, Bulwark of the Flame, Infernal Forge, Brontes, and Cursed Bow."
 				""
@@ -1018,8 +1018,8 @@
 			tasks: [
 				{
 					id: "1077E46C303EBDD0"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "cataclysm:the_incinerator" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1032,7 +1032,7 @@
 			y: 10.4d
 			shape: "rsquare"
 			optional: true
-			icon: "block_factorys_bosses:kraken_trident"
+			icon: { id: "block_factorys_bosses:kraken_trident" }
 			description: [
 				"Weapons: Kraken Trident, Large Sword, and Dragon Guard Shield."
 				""
@@ -1041,8 +1041,8 @@
 			tasks: [
 				{
 					id: "2023E62E354F2208"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "block_factorys_bosses:kraken_trident" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1055,7 +1055,7 @@
 			y: 10.4d
 			shape: "rsquare"
 			optional: true
-			icon: "eternal_starlight:golem_steel_greatsword"
+			icon: { id: "eternal_starlight:golem_steel_greatsword" }
 			description: [
 				"Weapons: Golem Steel Greatsword, Petal Scythe, Moonring Greatsword \\& Bow, Energy Sword, and Starfall Longbow."
 				""
@@ -1064,8 +1064,8 @@
 			tasks: [
 				{
 					id: "6A1409B30117A6AE"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "eternal_starlight:golem_steel_greatsword" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1078,7 +1078,7 @@
 			y: 12.0d
 			shape: "rsquare"
 			optional: true
-			icon: "eternal_starlight:thermal_springstone_hammer"
+			icon: { id: "eternal_starlight:thermal_springstone_hammer" }
 			description: [
 				"Weapons: Deepsilver, Amaramber, Glacite, Thermal Springstone, Flowglaze, and Starlit Diamond weapons."
 				""
@@ -1087,8 +1087,8 @@
 			tasks: [
 				{
 					id: "6E9D8FA4CDCDE901"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "eternal_starlight:thermal_springstone_hammer" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1101,7 +1101,7 @@
 			y: 12.0d
 			shape: "rsquare"
 			optional: true
-			icon: "evilcraft:mace_of_distortion"
+			icon: { id: "evilcraft:mace_of_distortion" }
 			description: [
 				"Weapons: Mace of Distortion, Vein Sword, Spikey Claws, and Necromancer Staff."
 				""
@@ -1110,8 +1110,8 @@
 			tasks: [
 				{
 					id: "58799F0EC6F93E3E"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "evilcraft:mace_of_distortion" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1124,7 +1124,7 @@
 			y: 12.0d
 			shape: "rsquare"
 			optional: true
-			icon: "malum:tyrving"
+			icon: { id: "malum:tyrving" }
 			description: [
 				"Weapons: Crude \\& Soul Stained Steel Scythes, Tyrving, Spellweaving Axe, and Mnemonic Hex Staff."
 				""
@@ -1133,8 +1133,8 @@
 			tasks: [
 				{
 					id: "5A58119AE45DBB49"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "malum:tyrving" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1147,7 +1147,7 @@
 			y: 12.0d
 			shape: "rsquare"
 			optional: true
-			icon: "forbidden_arcanus:draco_arcanus_sword"
+			icon: { id: "forbidden_arcanus:draco_arcanus_sword" }
 			description: [
 				"Weapons: Draco Arcanus Sword, Staff, Scepter, and Reinforced Deorum Gavel."
 				""
@@ -1156,8 +1156,8 @@
 			tasks: [
 				{
 					id: "719977F66B21D2AE"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "forbidden_arcanus:draco_arcanus_sword" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1170,7 +1170,7 @@
 			y: 12.0d
 			shape: "rsquare"
 			optional: true
-			icon: "born_in_chaos_v1:nightmare_scythe"
+			icon: { id: "born_in_chaos_v1:nightmare_scythe" }
 			description: [
 				"Weapons: Nightmare Scythe and Darkwarblade."
 				""
@@ -1179,8 +1179,8 @@
 			tasks: [
 				{
 					id: "79BFFF5FE92A4E4B"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "born_in_chaos_v1:nightmare_scythe" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1193,7 +1193,7 @@
 			y: 12.0d
 			shape: "rsquare"
 			optional: true
-			icon: "enigmaticlegacyplus:execution_axe"
+			icon: { id: "enigmaticlegacyplus:execution_axe" }
 			description: [
 				"Weapons: Execution Axe, Spellstone Sword, and The Twist."
 				""
@@ -1202,8 +1202,8 @@
 			tasks: [
 				{
 					id: "4D0F84F6A5FC2F08"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "enigmaticlegacyplus:execution_axe" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1216,7 +1216,7 @@
 			y: 12.0d
 			shape: "rsquare"
 			optional: true
-			icon: "irons_spellbooks:pyrium_staff"
+			icon: { id: "irons_spellbooks:pyrium_staff" }
 			description: [
 				"Weapons: Pyrium Staff, Improved Blood Staff, and Spellbreaker."
 				""
@@ -1225,8 +1225,8 @@
 			tasks: [
 				{
 					id: "138B3F4CAF2595C9"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "irons_spellbooks:pyrium_staff" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1239,7 +1239,7 @@
 			y: 12.0d
 			shape: "rsquare"
 			optional: true
-			icon: "wom:agony"
+			icon: { id: "wom:agony" }
 			description: [
 				"Weapons: Netherite Greataxe \\& Staff, Agony, Blackstar, Ruine, Satsujin, Napoleon, Nova, Orbit, and Jabberwocky."
 				""
@@ -1248,8 +1248,8 @@
 			tasks: [
 				{
 					id: "77DEA0A670178090"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "wom:agony" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1262,7 +1262,7 @@
 			y: 13.6d
 			shape: "rsquare"
 			optional: true
-			icon: "occultism:iesnium_butcher_knife"
+			icon: { id: "occultism:iesnium_butcher_knife" }
 			description: [
 				"Weapons: Butcher Knife, Iesnium Butcher Knife, and True Sight Staff."
 				""
@@ -1271,8 +1271,8 @@
 			tasks: [
 				{
 					id: "47666424262E36FE"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "occultism:iesnium_butcher_knife" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1285,7 +1285,7 @@
 			y: 13.6d
 			shape: "rsquare"
 			optional: true
-			icon: "bosses_of_mass_destruction:earthdive_spear"
+			icon: { id: "bosses_of_mass_destruction:earthdive_spear" }
 			description: [
 				"Weapon: Earthdive Spear."
 				""
@@ -1294,8 +1294,8 @@
 			tasks: [
 				{
 					id: "04462EFD94CBA3DE"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "bosses_of_mass_destruction:earthdive_spear" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1308,7 +1308,7 @@
 			y: 13.6d
 			shape: "rsquare"
 			optional: true
-			icon: "simplyswords:emberblade"
+			icon: { id: "simplyswords:emberblade" }
 			description: [
 				"Weapons: All 15 Netherite \\& Runic archetypes, the Runic Forge, plus Tier 3 uniques (Emberblade, Frostfall, Molten Edge, Shadowsting, Tempest, Wraithfang)."
 				""
@@ -1317,8 +1317,8 @@
 			tasks: [
 				{
 					id: "31FC3C003B3BF497"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "simplyswords:emberblade" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1331,7 +1331,7 @@
 			y: 13.6d
 			shape: "rsquare"
 			optional: true
-			icon: "scguns:cyclone"
+			icon: { id: "scguns:cyclone" }
 			description: [
 				"Weapons: Cogloader, Spitfire, Thunderhead, Cyclone, Vulcanic Repeater, Echoes 2, and Auto/Sniper Turrets."
 				""
@@ -1340,8 +1340,8 @@
 			tasks: [
 				{
 					id: "2229EA50D136F9E2"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "scguns:cyclone" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1354,7 +1354,7 @@
 			y: 13.6d
 			shape: "rsquare"
 			optional: true
-			icon: "cataclysm_spellbooks:monstrous_flamberge"
+			icon: { id: "cataclysm_spellbooks:monstrous_flamberge" }
 			description: [
 				"Weapons: Ignis \\& Desert Spellbooks, Monstrous Flamberge, The Combuster, Bloom Stone Staff, Coral Staff, and Amber Staff."
 				""
@@ -1363,8 +1363,8 @@
 			tasks: [
 				{
 					id: "639F79F21FDA28BF"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "cataclysm_spellbooks:monstrous_flamberge" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1378,7 +1378,7 @@
 			shape: "diamond"
 			size: 1.45d
 			optional: true
-			icon: "cataclysm:the_annihilator"
+			icon: { id: "cataclysm:the_annihilator" }
 			description: [
 				"Unlocks alongside The End, Mekanism 10.7, Oritech Prometheum, Eclipse Alloy, and Cataclysm Guardians."
 				""
@@ -1401,7 +1401,7 @@
 			y: 16.0d
 			shape: "rsquare"
 			optional: true
-			icon: "mekanism:meka_tool"
+			icon: { id: "mekanism:meka_tool" }
 			description: [
 				"Weapons: Meka-Tool, Atomic Disassembler, Electric Bow, and Refined Obsidian / Osmium Arms."
 				""
@@ -1410,8 +1410,8 @@
 			tasks: [
 				{
 					id: "32E78E554D881D0E"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "mekanism:meka_tool" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1424,7 +1424,7 @@
 			y: 16.0d
 			shape: "rsquare"
 			optional: true
-			icon: "oritech:promethium_axe"
+			icon: { id: "oritech:promethium_axe" }
 			description: [
 				"Weapons: Promethium Axe, Chainsaw, and Portable Laser."
 				""
@@ -1433,8 +1433,8 @@
 			tasks: [
 				{
 					id: "6CAAE8F8DF102672"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "oritech:promethium_axe" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1447,7 +1447,7 @@
 			y: 16.0d
 			shape: "rsquare"
 			optional: true
-			icon: "justdirethings:eclipsealloy_sword"
+			icon: { id: "justdirethings:eclipsealloy_sword" }
 			description: [
 				"Weapons: Eclipse Alloy Sword, Axe, Paxel, Bow, and Eclipsegate Wand."
 				""
@@ -1456,8 +1456,8 @@
 			tasks: [
 				{
 					id: "064AEB669AB59737"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "justdirethings:eclipsealloy_sword" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1470,7 +1470,7 @@
 			y: 16.0d
 			shape: "rsquare"
 			optional: true
-			icon: "industrialforegoing:infinity_hammer"
+			icon: { id: "industrialforegoing:infinity_hammer" }
 			description: [
 				"Weapons: Infinity Hammer, Infinity Trident, Infinity Saw, and Infinity Launcher."
 				""
@@ -1479,8 +1479,8 @@
 			tasks: [
 				{
 					id: "24B11832554D2AB1"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "industrialforegoing:infinity_hammer" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1493,7 +1493,7 @@
 			y: 16.0d
 			shape: "rsquare"
 			optional: true
-			icon: "orbital_railgun:orbital_railgun"
+			icon: { id: "orbital_railgun:orbital_railgun" }
 			description: [
 				"Weapon: Orbital Railgun."
 				""
@@ -1502,8 +1502,8 @@
 			tasks: [
 				{
 					id: "3BFD260D30B7B58F"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "orbital_railgun:orbital_railgun" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1516,7 +1516,7 @@
 			y: 16.0d
 			shape: "rsquare"
 			optional: true
-			icon: "cataclysm:the_annihilator"
+			icon: { id: "cataclysm:the_annihilator" }
 			description: [
 				"Weapons: The Annihilator, The Immolator, Void Forge, Gauntlet of Guard/Bulwark/Maelstrom, Meat Shredder, and Laser Gatling."
 				""
@@ -1525,8 +1525,8 @@
 			tasks: [
 				{
 					id: "7EAE3BC45CCAB68E"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "cataclysm:the_annihilator" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1539,7 +1539,7 @@
 			y: 16.0d
 			shape: "rsquare"
 			optional: true
-			icon: "cataclysm:soul_render"
+			icon: { id: "cataclysm:soul_render" }
 			description: [
 				"Weapons: Tidal Claws, Soul Render, Ceraunus, Astrape, Wither \\& Void Assault Shoulder Weapons."
 				""
@@ -1548,8 +1548,8 @@
 			tasks: [
 				{
 					id: "1A77D7C6F921F0F6"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "cataclysm:soul_render" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1562,7 +1562,7 @@
 			y: 16.0d
 			shape: "rsquare"
 			optional: true
-			icon: "block_factorys_bosses:knight_sword"
+			icon: { id: "block_factorys_bosses:knight_sword" }
 			description: [
 				"Weapon: Helvar's Sword."
 				""
@@ -1571,8 +1571,8 @@
 			tasks: [
 				{
 					id: "6D4DA4B9D49E14A4"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "block_factorys_bosses:knight_sword" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1585,7 +1585,7 @@
 			y: 17.6d
 			shape: "rsquare"
 			optional: true
-			icon: "eternal_starlight:starfire_hammer"
+			icon: { id: "eternal_starlight:starfire_hammer" }
 			description: [
 				"Weapons: Starfire Hammer, Scythe, Sword, Crossbow, and Unrealium Sword \\& Crossbow."
 				""
@@ -1594,8 +1594,8 @@
 			tasks: [
 				{
 					id: "41868AF5B4D646D7"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "eternal_starlight:starfire_hammer" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1608,7 +1608,7 @@
 			y: 17.6d
 			shape: "rsquare"
 			optional: true
-			icon: "naturesaura:depth_sword"
+			icon: { id: "naturesaura:depth_sword" }
 			description: [
 				"Weapon: Depth Sword."
 				""
@@ -1617,8 +1617,8 @@
 			tasks: [
 				{
 					id: "041B429E0179EEDE"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "naturesaura:depth_sword" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1631,7 +1631,7 @@
 			y: 17.6d
 			shape: "rsquare"
 			optional: true
-			icon: "evilcraft:mace_of_destruction"
+			icon: { id: "evilcraft:mace_of_destruction" }
 			description: [
 				"Weapon: Mace of Destruction."
 				""
@@ -1640,8 +1640,8 @@
 			tasks: [
 				{
 					id: "16CAF05D87786784"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "evilcraft:mace_of_destruction" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1654,7 +1654,7 @@
 			y: 17.6d
 			shape: "rsquare"
 			optional: true
-			icon: "enigmaticlegacyplus:ender_slayer"
+			icon: { id: "enigmaticlegacyplus:ender_slayer" }
 			description: [
 				"Weapons: Ender Slayer, Annihilating Sword, Ichor Spear, Infernal Spear, and Dragon Breath Bow."
 				""
@@ -1663,8 +1663,8 @@
 			tasks: [
 				{
 					id: "24976F816BBE8EAC"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "enigmaticlegacyplus:ender_slayer" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1677,7 +1677,7 @@
 			y: 17.6d
 			shape: "rsquare"
 			optional: true
-			icon: "wom:solar"
+			icon: { id: "wom:solar" }
 			description: [
 				"Weapons: Solar, Moonless, Antitheus, Ender Blaster, and Tormented Mind."
 				""
@@ -1686,8 +1686,8 @@
 			tasks: [
 				{
 					id: "3143172D0F1568C5"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "wom:solar" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1700,7 +1700,7 @@
 			y: 17.6d
 			shape: "rsquare"
 			optional: true
-			icon: "simplyswords:awakened_lichblade"
+			icon: { id: "simplyswords:awakened_lichblade" }
 			description: [
 				"Weapons: Awakened Lichblade, Brimstone Claymore, Livyatan, Mjolnir, Caelestis, Star's Edge, Sunfire, Harbinger, The Devourer, and Stormbringer."
 				""
@@ -1709,8 +1709,8 @@
 			tasks: [
 				{
 					id: "5A528B51A813C14A"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "simplyswords:awakened_lichblade" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1723,7 +1723,7 @@
 			y: 17.6d
 			shape: "rsquare"
 			optional: true
-			icon: "scguns:astella"
+			icon: { id: "scguns:astella" }
 			description: [
 				"Weapons: Gauss Rifle, Plasgun, Dozier RL, CR4K Mining Laser, Rocket Rifle, Pulsar, Raygun, Dark Matter, Astella, and Prima Materia."
 				""
@@ -1732,8 +1732,8 @@
 			tasks: [
 				{
 					id: "4B371995743C1DB2"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "scguns:astella" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1746,7 +1746,7 @@
 			y: 17.6d
 			shape: "rsquare"
 			optional: true
-			icon: "cataclysm_spellbooks:murasama_blade"
+			icon: { id: "cataclysm_spellbooks:murasama_blade" }
 			description: [
 				"Weapons: Book o' R'lyeh, Codex of Malice, Disc Driver, Murasama, Void Staff, Spirit Sunderer, and The Subjugator."
 				""
@@ -1755,8 +1755,8 @@
 			tasks: [
 				{
 					id: "2C0B1D6CDBF718AA"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "cataclysm_spellbooks:murasama_blade" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1770,7 +1770,7 @@
 			shape: "diamond"
 			size: 1.45d
 			optional: true
-			icon: "modern_industrialization:quantum_sword"
+			icon: { id: "modern_industrialization:quantum_sword" }
 			description: [
 				"Unlocks alongside Tier 5: Magitech Convergence."
 				""
@@ -1793,7 +1793,7 @@
 			y: 20.0d
 			shape: "rsquare"
 			optional: true
-			icon: "modern_industrialization:quantum_sword"
+			icon: { id: "modern_industrialization:quantum_sword" }
 			description: [
 				"Weapon: Quantum Sword."
 				""
@@ -1802,8 +1802,8 @@
 			tasks: [
 				{
 					id: "5D455B6AEF26745D"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "modern_industrialization:quantum_sword" }
+					type: "item"
 				}
 			]
 			rewards: []
@@ -1816,7 +1816,7 @@
 			y: 20.0d
 			shape: "rsquare"
 			optional: true
-			icon: "synota:convergence_catalyst"
+			icon: { id: "synota:convergence_catalyst" }
 			description: [
 				"Synergy: Pair Eternal Stella, Tier 5 WoM Identity Manuals, and maxed Relics with your signature Tier 4-5 weapon."
 				""
@@ -1825,8 +1825,8 @@
 			tasks: [
 				{
 					id: "640C3C280CA433B7"
-					type: "checkmark"
-					title: "Inspect recipe in JEI"
+					item: { count: 1, id: "synota:convergence_catalyst" }
+					type: "item"
 				}
 			]
 			rewards: []

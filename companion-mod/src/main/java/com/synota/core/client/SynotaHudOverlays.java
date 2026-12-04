@@ -26,11 +26,16 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RenderGuiEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -61,6 +66,49 @@ public final class SynotaHudOverlays {
     private static boolean coinIconsResolved = false;
 
     private static final Pattern INLINE_COIN_TOKEN = Pattern.compile("(?<![A-Za-z0-9])(\\d+)([pPgGsScC])(?![A-Za-z0-9])");
+
+    private static volatile boolean jadeReflectionChecked = false;
+    private static Method jadeClearStateMethod = null;
+    private static Method jadeTickInstanceMethod = null;
+    private static Field jadeRootElementField = null;
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onRenderGuiPre(RenderGuiEvent.Pre event) {
+        long now = Util.getMillis();
+        boolean bannerActive = ClientProgressState.getActiveBiomeBanner(now) != null
+                || ClientProgressState.getActiveMilestone(now) != null;
+        if (bannerActive) {
+            suppressJadeOverlay();
+        }
+    }
+
+    private static void suppressJadeOverlay() {
+        if (!ModList.get().isLoaded("jade")) return;
+        if (!jadeReflectionChecked) {
+            jadeReflectionChecked = true;
+            try {
+                Class<?> overlayCls = Class.forName("snownee.jade.overlay.OverlayRenderer");
+                Class<?> tickCls = Class.forName("snownee.jade.overlay.WailaTickHandler");
+                jadeClearStateMethod = overlayCls.getMethod("clearState");
+                jadeTickInstanceMethod = tickCls.getMethod("instance");
+                jadeRootElementField = tickCls.getField("rootElement");
+            } catch (Throwable t) {
+                SynotaCore.LOGGER.debug("[Synota] Jade banner suppression reflection unavailable: {}", t.toString());
+            }
+        }
+        try {
+            if (jadeTickInstanceMethod != null && jadeRootElementField != null) {
+                Object handler = jadeTickInstanceMethod.invoke(null);
+                if (handler != null) {
+                    jadeRootElementField.set(handler, null);
+                }
+            }
+            if (jadeClearStateMethod != null) {
+                jadeClearStateMethod.invoke(null);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
 
     public record InlineToken(String text, ItemStack coinIcon, String fallbackSuffix, int rgb, boolean leadingSpace) {
         public boolean isCoin() {
@@ -132,7 +180,7 @@ public final class SynotaHudOverlays {
         String titleText = banner.biomeName();
         String tierPill = danger
                 ? ("⚠ Tier " + bTier.roman + " Danger · " + bTier.unlockRequirementHint())
-                : ("Tier " + bTier.roman + " · " + banner.flavorTag() + " · " + banner.regionTag());
+                : ("Tier " + bTier.roman + " · " + banner.regionTag());
 
         float titleIntro = FrontierTheme.easeOutCubic((elapsed - 0.08f) / 0.55f);
         float subIntro = FrontierTheme.easeOutCubic((elapsed - 0.22f) / 0.52f);
@@ -242,15 +290,11 @@ public final class SynotaHudOverlays {
     }
 
     // ------------------------------------------------------------------------
-    // 3. Compact Frontier Guild Tier Crest Medallion (4-Corner HUD)
+    // 3. Compact Frontier Guild Tier Crest Medallion (Pause-Menu Only via GuildDrawerScreenOverlay)
     // ------------------------------------------------------------------------
     private static void renderTierCrest(GuiGraphics gg, DeltaTracker deltaTracker) {
-        if (!SynotaConfig.CLIENT.enableTierCrestHud.get()) return;
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.options.hideGui || mc.getDebugOverlay().showDebugScreen() || mc.player == null || isNonChatScreenOpen(mc)) return;
-
-        int[] bounds = computeTierCrestBounds(mc.font, gg.guiWidth(), gg.guiHeight());
-        drawTierCrestAt(gg, mc.font, bounds[0], bounds[1], bounds[2], Util.getMillis(), 1.0f);
+        // Intentionally disabled during live gameplay to keep the top-left HUD clear for
+        // Scorched Guns ammo counters and other gameplay overlays; shown exclusively in the ESC pause menu.
     }
 
     /**
@@ -359,38 +403,11 @@ public final class SynotaHudOverlays {
     }
 
     // ------------------------------------------------------------------------
-    // 4. Live Terraria Coin HUD Counter (Auto-Hide on Change or Persistent)
+    // 4. Live Terraria Coin HUD Counter (Pause-Menu Only via GuildDrawerScreenOverlay)
     // ------------------------------------------------------------------------
     private static void renderCoinHud(GuiGraphics gg, DeltaTracker deltaTracker) {
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.options.hideGui || mc.getDebugOverlay().showDebugScreen() || mc.player == null || isNonChatScreenOpen(mc)) return;
-        int screenW = gg.guiWidth();
-        int screenH = gg.guiHeight();
-
-        long now = Util.getMillis();
-        float alpha = computeCoinHudAlpha(now);
-        if (alpha <= 0.02f) return;
-
-        int[] crest = computeTierCrestBounds(mc.font, screenW, screenH);
-        SynotaConfig.CrestPosition pos = SynotaConfig.CLIENT.tierCrestPosition.get();
-        boolean crestEnabled = SynotaConfig.CLIENT.enableTierCrestHud.get();
-
-        int y;
-        if (pos == SynotaConfig.CrestPosition.BOTTOM_LEFT || pos == SynotaConfig.CrestPosition.BOTTOM_RIGHT) {
-            y = crestEnabled ? (crest[1] - COIN_PILL_HEIGHT - 3) : (screenH - COIN_PILL_HEIGHT - 8);
-        } else {
-            y = crestEnabled ? (crest[1] + CREST_HEIGHT + 3) : 8;
-        }
-
-        int pillW = measureCoinPillWidth(mc.font, ClientProgressState.getCarriedCopper());
-        int x;
-        if (pos == SynotaConfig.CrestPosition.TOP_RIGHT || pos == SynotaConfig.CrestPosition.BOTTOM_RIGHT) {
-            x = screenW - pillW - 8 + SynotaConfig.CLIENT.tierCrestXOffset.get();
-        } else {
-            x = 8 + SynotaConfig.CLIENT.tierCrestXOffset.get() - Math.round((1.0f - alpha) * 10.0f);
-        }
-
-        drawCoinBalancePill(gg, mc.font, x, y, alpha, true, now);
+        // Intentionally disabled during live gameplay so the top-left corner stays unobstructed;
+        // coin balance & Guild Ledger remain accessible in the ESC pause menu.
     }
 
     public static float computeCoinHudAlpha(long nowMs) {
@@ -606,15 +623,7 @@ public final class SynotaHudOverlays {
         if (toasts.isEmpty()) return;
 
         Font font = mc.font;
-        boolean crestTopLeft = SynotaConfig.CLIENT.enableTierCrestHud.get()
-                && SynotaConfig.CLIENT.tierCrestPosition.get() == SynotaConfig.CrestPosition.TOP_LEFT;
-        boolean coinTopLeftVisible = SynotaConfig.CLIENT.tierCrestPosition.get() == SynotaConfig.CrestPosition.TOP_LEFT
-                && computeCoinHudAlpha(now) > 0.05f;
-
-        int startY = crestTopLeft ? (40 + Math.max(0, SynotaConfig.CLIENT.tierCrestYOffset.get())) : 10;
-        if (coinTopLeftVisible) {
-            startY += COIN_PILL_HEIGHT + 4;
-        }
+        int startY = 10;
 
         int targetY = startY;
         for (ClientProgressState.ActiveToast toast : toasts) {

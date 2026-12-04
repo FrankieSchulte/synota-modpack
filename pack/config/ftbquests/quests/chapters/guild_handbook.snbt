@@ -4,7 +4,7 @@
 	order_index: 0
 	filename: "guild_handbook"
 	title: "Frontier Guild Handbook"
-	icon: "synota:guild_charter"
+	icon: { id: "synota:guild_charter" }
 	default_quest_shape: "rsquare"
 	default_hide_dependency_lines: false
 	quests: [
@@ -16,7 +16,7 @@
 			y: 0.0d
 			shape: "hexagon"
 			size: 1.30d
-			icon: "synota:guild_charter"
+			icon: { id: "synota:guild_charter" }
 			description: [
 				"Progression moves from Tier 0 (Primitive Homestead) through Tier 5 (Magitech Convergence).",
 				"",
@@ -48,7 +48,7 @@
 			x: 2.2d
 			y: 0.0d
 			shape: "rsquare"
-			icon: "minecraft:compass"
+			icon: { id: "minecraft:compass" }
 			dependencies: ["27A64D8E0F8258AC"]
 			description: [
 				"Every mod hotkey in this pack is pre-configured with zero conflicts, and you can view or rebind any action anytime under Options -> Controls -> Key Binds.",
@@ -85,7 +85,7 @@
 			x: 4.4d
 			y: 0.0d
 			shape: "rsquare"
-			icon: "synota:perk_reroll_token"
+			icon: { id: "synota:perk_reroll_token" }
 			dependencies: ["5E1AACE9900B8352"]
 			description: [
 				"Your character grows through two complementary progression systems: Roguelike Combat Mastery and Life Skills.",
@@ -118,7 +118,7 @@
 			x: 6.6d
 			y: 0.0d
 			shape: "rsquare"
-			icon: "lightmanscurrency:coin_gold"
+			icon: { id: "lightmanscurrency:coin_gold" }
 			dependencies: ["4EADB5C635B22BAD"]
 			description: [
 				"The Frontier Guild uses a 100:1 four-tier currency: 100 Copper = 1 Silver, 100 Silver = 1 Gold, and 100 Gold = 1 Platinum.",
@@ -151,7 +151,7 @@
 			x: 0.0d
 			y: 2.2d
 			shape: "rsquare"
-			icon: "lightmanscurrency:atm"
+			icon: { id: "lightmanscurrency:atm" }
 			dependencies: ["27A64D8E0F8258AC"]
 			description: [
 				"Dying carries light coin stakes so banking matters, without punishing item loss.",
@@ -184,7 +184,7 @@
 			x: 2.2d
 			y: 2.2d
 			shape: "rsquare"
-			icon: "synota:guild_catchup_t1"
+			icon: { id: "synota:guild_catchup_t1" }
 			dependencies: ["72861E5DE4FF18ED"]
 			description: [
 				"Multiplayer progression is designed so groups can play together smoothly at any pace.",
@@ -217,7 +217,7 @@
 			x: 4.4d
 			y: 2.2d
 			shape: "rsquare"
-			icon: "minecraft:writable_book"
+			icon: { id: "minecraft:writable_book" }
 			dependencies: ["160B16734ACF12A3"]
 			description: [
 				"If a Productive Metalworks Foundry, Oritech multiblock, Nature's Aura altar, Hephaestus Forge, Occultism pentacle, Refined Storage 2 grid, or Mekanism reactor refuses to work, Synota Oracle can help diagnose it.",
@@ -248,7 +248,7 @@
 			x: 6.6d
 			y: 2.2d
 			shape: "rsquare"
-			icon: "minecraft:bookshelf"
+			icon: { id: "minecraft:bookshelf" }
 			dependencies: ["39739DE0FC5779F5"]
 			description: [
 				"Open the sidebar on the left edge of the questbook to browse all four sections:",
@@ -281,7 +281,7 @@
 			x: 0.0d
 			y: 4.4d
 			shape: "rsquare"
-			icon: "minecraft:bell"
+			icon: { id: "minecraft:bell" }
 			dependencies: ["160B16734ACF12A3"]
 			description: [
 				"Coordinate dungeon dives, boss telegraphs, and ore finds effortlessly with built-in multiplayer communication tools.",
@@ -312,7 +312,7 @@
 			x: 2.2d
 			y: 4.4d
 			shape: "rsquare"
-			icon: "tradingpost:trading_post"
+			icon: { id: "tradingpost:trading_post" }
 			dependencies: ["72861E5DE4FF18ED"]
 			description: [
 				"Three quality-of-life companions smooth out exploration, villager trading, and death recovery across the Frontier.",
@@ -345,7 +345,7 @@
 			x: 4.4d
 			y: 4.4d
 			shape: "rsquare"
-			icon: "minecraft:sculk_sensor"
+			icon: { id: "minecraft:sculk_sensor" }
 			dependencies: ["10A20A0D5E480542"]
 			description: [
 				"Your microphone interacts directly with both Verity and the world around you.",
@@ -376,7 +376,7 @@
 			x: 6.6d
 			y: 4.4d
 			shape: "rsquare"
-			icon: "minecraft:campfire"
+			icon: { id: "minecraft:campfire" }
 			dependencies: ["7F52476621D60F65"]
 			description: [
 				"Small homestead upgrades make enchanting, repairing, and resting between expeditions much smoother.",

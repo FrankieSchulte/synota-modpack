@@ -44,13 +44,13 @@ displayAlways = false
 onlyShowOnBooks = false
 onlyEnchantmentDescriptionsOnBooks = true
 enchantingTable = true
-colour = 5592405
+colour = 11184810
 italics = false
 addToRecipeViewers = false
 
 [effectDescriptions]
 enable = true
 displayAlways = false
-colour = 5592405
+colour = 11184810
 onlyShowEffectDescriptions = false
 addToRecipeViewers = false

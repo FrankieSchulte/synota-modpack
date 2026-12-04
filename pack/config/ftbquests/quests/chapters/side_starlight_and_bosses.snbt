@@ -4,7 +4,7 @@
 	order_index: 3
 	filename: "side_starlight_and_bosses"
 	title: "Eternal Starlight \\& Boss Expeditions"
-	icon: "eternal_starlight:orb_of_prophecy"
+	icon: { id: "eternal_starlight:orb_of_prophecy" }
 	default_quest_shape: "rsquare"
 	default_hide_dependency_lines: false
 	quests: [
@@ -16,7 +16,7 @@
 			y: 0.0d
 			shape: "hexagon"
 			size: 1.20d
-			icon: "minecraft:trial_key"
+			icon: { id: "minecraft:trial_key" }
 			description: [
 				"Minecraft 1.21 Trial Chambers scale smoothly with party size and reward both early mobility tools and Tier 2 smash weaponry.",
 				"",
@@ -58,7 +58,7 @@
 			x: 2.4d
 			y: 0.0d
 			shape: "rsquare"
-			icon: "born_in_chaos_v1:dark_metal_ingot"
+			icon: { id: "born_in_chaos_v1:dark_metal_ingot" }
 			dependencies: ["3B1E48C92A70F5D1"]
 			description: [
 				"Born in Chaos adds eerie nocturnal hunters, Dark Metal metallurgy, and multi-phase minibosses across the Overworld.",
@@ -73,7 +73,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "6F29B4D81C50E7A3"
@@ -103,7 +103,7 @@
 			x: 4.8d
 			y: 0.0d
 			shape: "rsquare"
-			icon: "block_factorys_bosses:ice_gauntlet"
+			icon: { id: "block_factorys_bosses:ice_gauntlet" }
 			dependencies: ["2D64A9E15C83B7F0"]
 			description: [
 				"Bosses' Rise scatters handcrafted boss arenas across frozen peaks, deserts, oceans, and the Nether. On Tectonic's wide climate scale, arctic and desert regions can sit 2,500-5,000+ blocks from spawn, so bring a Nature's Compass and Explorer's Compass.",
@@ -119,7 +119,7 @@
 					entity: "block_factorys_bosses:yeti"
 					value: 1L
 					title: "Defeat Skor, The Yeti"
-					icon: "block_factorys_bosses:ice_gauntlet"
+					icon: { id: "block_factorys_bosses:ice_gauntlet" }
 				}
 				{
 					id: "2A58B7E49C13D0F6"
@@ -127,7 +127,7 @@
 					entity: "block_factorys_bosses:sandworm"
 					value: 1L
 					title: "Defeat Sirok, The Sandworm"
-					icon: "block_factorys_bosses:sandworm_gauntlet"
+					icon: { id: "block_factorys_bosses:sandworm_gauntlet" }
 				}
 			]
 			rewards: [
@@ -151,7 +151,7 @@
 			x: 7.2d
 			y: 0.0d
 			shape: "rsquare"
-			icon: "block_factorys_bosses:kraken_trident"
+			icon: { id: "block_factorys_bosses:kraken_trident" }
 			dependencies: ["4E91C2B68D04F7A5"]
 			description: [
 				"Once Tier 3 unlocks, take on two high-mobility Bosses' Rise spectacles. Pair a Nature's Compass and Explorer's Compass to plot long-range continental voyages.",
@@ -166,7 +166,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "1B49D7F30A62E8C5"
@@ -174,7 +174,7 @@
 					entity: "block_factorys_bosses:kraken"
 					value: 1L
 					title: "Defeat Nerakyss, The Kraken"
-					icon: "block_factorys_bosses:kraken_trident"
+					icon: { id: "block_factorys_bosses:kraken_trident" }
 				}
 				{
 					id: "5D73A0E84C29F1B6"
@@ -182,7 +182,7 @@
 					entity: "block_factorys_bosses:infernal_dragon"
 					value: 1L
 					title: "Defeat Ashlord, The Infernal Dragon"
-					icon: "block_factorys_bosses:dragon_shank"
+					icon: { id: "block_factorys_bosses:dragon_shank" }
 				}
 			]
 			rewards: [
@@ -206,7 +206,7 @@
 			x: 9.6d
 			y: 0.0d
 			shape: "rsquare"
-			icon: "block_factorys_bosses:knight_sword"
+			icon: { id: "block_factorys_bosses:knight_sword" }
 			dependencies: ["6A27F5D19E48B3C0"]
 			description: [
 				"Helvar, The Underworld Knight is Bosses' Rise's pinnacle duel, guarding an ominous Underworld Arena across vanilla and Incendium Nether biomes (track with an Explorer's Compass).",
@@ -219,7 +219,7 @@
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
+					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
 					id: "6E15A3C72F94B8D1"
@@ -227,7 +227,7 @@
 					entity: "block_factorys_bosses:underworld_knight"
 					value: 1L
 					title: "Defeat Helvar, The Underworld Knight"
-					icon: "block_factorys_bosses:knight_sword"
+					icon: { id: "block_factorys_bosses:knight_sword" }
 				}
 			]
 			rewards: [
@@ -252,7 +252,7 @@
 			y: 2.6d
 			shape: "hexagon"
 			size: 1.20d
-			icon: "eternal_starlight:orb_of_prophecy"
+			icon: { id: "eternal_starlight:orb_of_prophecy" }
 			description: [
 				"Eternal Starlight unlocks alongside Tier 3: Scorched Depths as an atmospheric twilight dimension filled with new metals, magic relics, and boss citadels.",
 				"",
@@ -266,7 +266,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "7E41A6D93C02B8F5"
@@ -274,7 +274,7 @@
 					entity: "eternal_starlight:the_gatekeeper"
 					value: 1L
 					title: "Pass The Gatekeeper's Trial"
-					icon: "eternal_starlight:orb_of_prophecy"
+					icon: { id: "eternal_starlight:orb_of_prophecy" }
 				}
 				{
 					id: "1A63C9E28D74F5B2"
@@ -303,7 +303,7 @@
 			x: 2.4d
 			y: 2.6d
 			shape: "rsquare"
-			icon: "eternal_starlight:deepsilver_ingot"
+			icon: { id: "eternal_starlight:deepsilver_ingot" }
 			dependencies: ["5F31B8D42E90C7A1"]
 			description: [
 				"Step through the Starlight Portal and gather the realm's signature ores.",
@@ -318,7 +318,7 @@
 					type: "dimension"
 					dimension: "eternal_starlight:starlight"
 					title: "Enter Eternal Starlight"
-					icon: "eternal_starlight:blossom_of_stars"
+					icon: { id: "eternal_starlight:blossom_of_stars" }
 				}
 				{
 					id: "0F39B6D14E82C7A5"
@@ -353,7 +353,7 @@
 			x: 4.8d
 			y: 2.6d
 			shape: "rsquare"
-			icon: "eternal_starlight:golem_steel_ingot"
+			icon: { id: "eternal_starlight:golem_steel_ingot" }
 			dependencies: ["3A75E9C26F18D4B0"]
 			description: [
 				"Follow your Seeking Eye to the Golem Forge to face the towering Starlight Golem.",
@@ -367,7 +367,7 @@
 					entity: "eternal_starlight:starlight_golem"
 					value: 1L
 					title: "Defeat the Starlight Golem"
-					icon: "eternal_starlight:golem_steel_greatsword"
+					icon: { id: "eternal_starlight:golem_steel_greatsword" }
 				}
 				{
 					id: "6A95C3E18D27F4B2"
@@ -397,7 +397,7 @@
 			x: 7.2d
 			y: 2.6d
 			shape: "rsquare"
-			icon: "eternal_starlight:petal_scythe"
+			icon: { id: "eternal_starlight:petal_scythe" }
 			dependencies: ["7D12F6A84C59B3E1"]
 			description: [
 				"Venture into the Cursed Garden biome to battle the Lunar Monstrosity.",
@@ -411,7 +411,7 @@
 					entity: "eternal_starlight:lunar_monstrosity"
 					value: 1L
 					title: "Defeat the Lunar Monstrosity"
-					icon: "eternal_starlight:petal_scythe"
+					icon: { id: "eternal_starlight:petal_scythe" }
 				}
 			]
 			rewards: [
@@ -436,7 +436,7 @@
 			y: 2.6d
 			shape: "diamond"
 			size: 1.20d
-			icon: "eternal_starlight:aethersent_ingot"
+			icon: { id: "eternal_starlight:aethersent_ingot" }
 			dependencies: ["2E84C7B19F36A5D0"]
 			description: [
 				"Aethersent Ingots are Eternal Starlight's pinnacle metal and a direct ingredient of the Tier 5 Magitech Convergence Catalyst.",
@@ -449,7 +449,7 @@
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
+					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
 					id: "5B17E9C48A23D6F1"
@@ -479,7 +479,7 @@
 			x: 0.0d
 			y: -2.4d
 			shape: "rsquare"
-			icon: "notenoughtrials:secret_key_single"
+			icon: { id: "notenoughtrials:secret_key_single" }
 			dependencies: ["3B1E48C92A70F5D1"]
 			description: [
 				"Not Enough Trials expands 1.21 Trial Chambers with 7-room layouts, dedicated Boss Chambers, secret mechanisms, and towering Vertical Trial Chambers carved beneath mountain ranges.",
@@ -494,7 +494,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "6D0F618D31120DA7"

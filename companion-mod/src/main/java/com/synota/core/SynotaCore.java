@@ -7,6 +7,7 @@ import com.synota.core.combat.GearBalanceHandler;
 import com.synota.core.command.SynotaCommands;
 import com.synota.core.compat.BeeAiUnstuckHandler;
 import com.synota.core.compat.EpicFightModeEnforcer;
+import com.synota.core.compat.PlayerReviveWaterFix;
 import com.synota.core.compat.SynotaLeakFixes;
 import com.synota.core.config.SynotaConfig;
 import com.synota.core.coop.CoopDownedAlertHandler;
@@ -62,6 +63,7 @@ public final class SynotaCore {
         NeoForge.EVENT_BUS.register(new ConvergenceRitualHandler());
         NeoForge.EVENT_BUS.register(new SkillCombatHandler());
         NeoForge.EVENT_BUS.register(new EpicFightModeEnforcer());
+        NeoForge.EVENT_BUS.register(new PlayerReviveWaterFix());
         NeoForge.EVENT_BUS.register(new BeeAiUnstuckHandler());
         NeoForge.EVENT_BUS.register(new SynotaLeakFixes());
         NeoForge.EVENT_BUS.register(new FloatingSnowCleanupHandler());

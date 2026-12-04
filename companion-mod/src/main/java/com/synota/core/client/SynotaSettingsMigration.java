@@ -28,6 +28,7 @@ public final class SynotaSettingsMigration {
     private static final String MARKER_V1 = "config/synota_nf21_migration_v1.marker";
     private static final String MARKER_V2 = "config/synota_nf21_migration_v2.marker";
     private static final String MARKER_V3 = "config/synota_nf21_migration_v3.marker";
+    private static final String MARKER_V4 = "config/synota_nf21_migration_v4.marker";
     private static final Gson PRETTY_GSON = new GsonBuilder().setPrettyPrinting().create();
 
     private SynotaSettingsMigration() {}
@@ -37,6 +38,7 @@ public final class SynotaSettingsMigration {
         runMigrationV1(gameDir);
         runMigrationV2(gameDir);
         runMigrationV3(gameDir);
+        runMigrationV4(gameDir);
     }
 
     private static void runMigrationV1(Path gameDir) {
@@ -111,6 +113,366 @@ public final class SynotaSettingsMigration {
             SynotaCore.LOGGER.info("[Synota] Completed NeoForge 1.21.1 client settings migration v3.");
         } catch (Throwable t) {
             SynotaCore.LOGGER.warn("[Synota] Early settings migration v3 skipped: {}", t.getMessage());
+        }
+    }
+
+    /**
+     * v4 stability, visual polish &amp; compatibility migration:
+     * - Caps Sodium chunk_builder_threads=4 &amp; sets always_defer_chunk_updates_v2=false (fixes native malloc OOM + chunk holes)
+     * - Caps Voxy serviceThreads=2 &amp; sets dontUseSodiumBuilderThreads=true (prevents OOM &amp; Sodium builder starvation)
+     * - Seeds/updates vss-client-config.yaml with 150 cols/s pacing &amp; backpressure
+     * - Disables unused Roxy compat hooks (copycats/terrainSlabs/tfc/powerGrid=false) — eliminates 13.6% Render Thread stall
+     * - Sets Epic Fight key_conflict_resolve_scope=INTERACTION_AND_ITEMUSE (Scorched Guns + Skillet compat)
+     * - Expands Inventory Tabs excludeScreens to prevent tab overlap on Scorched Guns &amp; custom workstation/tabbed screens
+     * - Silences AStages default stage-unlocked center titles (Display Type = NONE)
+     * - Blacklists Delight/food mods with native effect tooltips in foodeffecttooltips-client.toml
+     * - Extends 1st-person shader particle fixes across Subtle Effects (potion rings, near-camera potion alpha, sleeping Zs)
+     * - Brightens Item Descriptions enchantment/effect colors for dark tooltip legibility
+     * - Patches Bliss shader settings (translucent nametags, distant SSS halo fix, dark shallow water visibility, Voxy overdraw)
+     */
+    private static void runMigrationV4(Path gameDir) {
+        Path marker = gameDir.resolve(MARKER_V4);
+        if (Files.exists(marker)) return;
+
+        try {
+            migrateSodiumV4(gameDir.resolve("config/sodium-options.json"));
+            migrateVoxyV4(gameDir.resolve("config/voxy-config.json"));
+            migrateVssClientV4(gameDir.resolve("config/vss-client-config.yaml"));
+            migrateRoxyCompatV4(gameDir.resolve("config/roxy-compat.json"));
+            migrateEpicFightKeyScopeV4(gameDir.resolve("config/epicfight-client.toml"));
+            migrateInventoryTabsExpandedExclusions(gameDir.resolve("config/inventory_tabs.json"));
+            migrateAStagesSilentDisplay(gameDir.resolve("config/astages-common.toml"));
+            migrateFoodEffectTooltipsBlacklist(gameDir.resolve("config/foodeffecttooltips-client.toml"));
+            migrateSubtleEffectsV4(gameDir.resolve("config/subtle_effects/entities.toml"), gameDir.resolve("config/subtle_effects/general.toml"));
+            migrateItemDescriptionsColors(gameDir.resolve("config/item_descriptions.toml"));
+            migrateBlissShaderPropertiesV4(gameDir.resolve("shaderpacks/Bliss-Shader-Unstable-5609760a.zip.txt"));
+
+            Files.createDirectories(marker.getParent());
+            Files.writeString(marker, "migrated=nf21_v4\n", StandardCharsets.UTF_8);
+            SynotaCore.LOGGER.info("[Synota] Completed NeoForge 1.21.1 client settings migration v4.");
+        } catch (Throwable t) {
+            SynotaCore.LOGGER.warn("[Synota] Early settings migration v4 skipped: {}", t.getMessage());
+        }
+    }
+
+    private static void migrateSodiumV4(Path file) {
+        if (!Files.exists(file)) return;
+        try {
+            JsonElement parsed = JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8));
+            if (!parsed.isJsonObject()) return;
+            JsonObject doc = parsed.getAsJsonObject();
+            JsonObject perf = (doc.has("performance") && doc.get("performance").isJsonObject())
+                    ? doc.getAsJsonObject("performance")
+                    : new JsonObject();
+            perf.addProperty("chunk_builder_threads", 4);
+            perf.addProperty("always_defer_chunk_updates_v2", false);
+            doc.add("performance", perf);
+            Files.writeString(file, PRETTY_GSON.toJson(doc) + "\n", StandardCharsets.UTF_8);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void migrateVoxyV4(Path file) {
+        if (!Files.exists(file)) return;
+        try {
+            JsonElement parsed = JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8));
+            if (!parsed.isJsonObject()) return;
+            JsonObject doc = parsed.getAsJsonObject();
+            doc.addProperty("serviceThreads", 2);
+            doc.addProperty("dontUseSodiumBuilderThreads", true);
+            Files.writeString(file, PRETTY_GSON.toJson(doc) + "\n", StandardCharsets.UTF_8);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void migrateVssClientV4(Path file) {
+        try {
+            if (!Files.exists(file)) {
+                Files.createDirectories(file.getParent());
+                String yaml = "config_version: 1\n\n"
+                        + "lod:\n"
+                        + "  receive: true\n"
+                        + "  distance_chunks: 0\n"
+                        + "  download:\n"
+                        + "    max_columns_per_second: 150\n"
+                        + "    adaptive_rate: true\n"
+                        + "    slow_start_on_join: true\n"
+                        + "    ingest_backpressure: true\n";
+                Files.writeString(file, yaml, StandardCharsets.UTF_8);
+                return;
+            }
+            String content = Files.readString(file, StandardCharsets.UTF_8);
+            String updated = content.replaceAll("max_columns_per_second:\\s*0\\b", "max_columns_per_second: 150");
+            if (!updated.equals(content)) {
+                Files.writeString(file, updated, StandardCharsets.UTF_8);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void migrateRoxyCompatV4(Path file) {
+        try {
+            Files.createDirectories(file.getParent());
+            JsonObject doc = new JsonObject();
+            if (Files.exists(file)) {
+                JsonElement parsed = JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8));
+                if (parsed.isJsonObject()) {
+                    doc = parsed.getAsJsonObject();
+                }
+            }
+            doc.addProperty("terrainSlabs", false);
+            doc.addProperty("tfc", false);
+            doc.addProperty("copycats", false);
+            doc.addProperty("powerGrid", false);
+            Files.writeString(file, PRETTY_GSON.toJson(doc) + "\n", StandardCharsets.UTF_8);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void migrateEpicFightKeyScopeV4(Path file) {
+        if (!Files.exists(file)) return;
+        try {
+            String content = Files.readString(file, StandardCharsets.UTF_8);
+            String updated = content.replaceAll(
+                    "key_conflict_resolve_scope\\s*=\\s*\"INTERACTION\"",
+                    "key_conflict_resolve_scope = \"INTERACTION_AND_ITEMUSE\""
+            );
+            if (!updated.equals(content)) {
+                Files.writeString(file, updated, StandardCharsets.UTF_8);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void migrateInventoryTabsExpandedExclusions(Path file) {
+        if (!Files.exists(file)) return;
+        try {
+            JsonElement parsed = JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8));
+            if (!parsed.isJsonObject()) return;
+            JsonObject doc = parsed.getAsJsonObject();
+            JsonArray arr = (doc.has("excludeScreens") && doc.get("excludeScreens").isJsonArray())
+                    ? doc.getAsJsonArray("excludeScreens")
+                    : new JsonArray();
+            String[] exclusions = {
+                    "top.theillusivec4.curios.client.gui.*",
+                    "com.aetherteam.aether.client.gui.screen.inventory.AetherAccessoriesScreen",
+                    "alexthw.ars_elemental.client.CurioHolderScreen",
+                    "top.ribs.scguns.client.screen.*",
+                    "io.github.lightman314.lightmanscurrency.client.gui.easy.EasyMenuScreen",
+                    "io.redspace.ironsspellbooks.gui.*",
+                    "io.redspace.ironsjewelry.*",
+                    "io.redspace.ironslib.*",
+                    "com.stal111.forbidden_arcanus.client.gui.screen.*",
+                    "com.sammy.malum.client.screen.*",
+                    "net.joefoxe.hexerei.screen.*",
+                    "com.refinedmods.refinedstorage.common.*",
+                    "mekanism.client.gui.*",
+                    "aztech.modern_industrialization.client.*",
+                    "rearth.oritech.client.ui.*",
+                    "com.enderio.enderio.client.content.*",
+                    "com.direwolf20.justdirethings.client.screens.*",
+                    "dev.shadowsoffire.apothic_enchanting.*",
+                    "earth.terrarium.chipped.client.screens.*",
+                    "fuzs.tradingpost.client.gui.*",
+                    "tfar.shippingbin.client.*",
+                    "net.p3pp3rf1y.sophisticatedcore.client.gui.SettingsScreen",
+                    "net.p3pp3rf1y.sophisticatedstorage.client.gui.StorageSettingsScreen",
+                    "net.p3pp3rf1y.sophisticatedstorage.client.gui.LimitedBarrelSettingsScreen",
+                    "net.p3pp3rf1y.sophisticatedbackpacks.client.gui.BackpackSettingsScreen",
+                    "cy.jdkdigital.productivemetalworks.client.screen.*",
+                    "xfacthd.framedblocks.client.screen.FramingSaw*",
+                    "xfacthd.framedblocks.client.screen.PoweredFramingSawScreen",
+                    "net.blay09.mods.waystones.client.gui.screen.*",
+                    "auviotre.enigmatic.legacy.client.screen.*",
+                    "com.hollingsworth.arsnouveau.client.container.CraftingTerminalScreen",
+                    "com.github.jarva.arsadditions.client.gui.WarpNexusScreen",
+                    "dev.compactmods.machines.*"
+            };
+            boolean changed = !doc.has("excludeScreens");
+            for (String pat : exclusions) {
+                boolean present = false;
+                for (JsonElement el : arr) {
+                    if (el.isJsonPrimitive() && pat.equals(el.getAsString())) {
+                        present = true;
+                        break;
+                    }
+                }
+                if (!present) {
+                    arr.add(pat);
+                    changed = true;
+                }
+            }
+            if (changed) {
+                doc.add("excludeScreens", arr);
+                Files.writeString(file, PRETTY_GSON.toJson(doc) + "\n", StandardCharsets.UTF_8);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void migrateAStagesSilentDisplay(Path file) {
+        try {
+            if (!Files.exists(file)) {
+                Files.createDirectories(file.getParent());
+                String toml = "[Notifications]\n"
+                        + "\t\"Enable Missing Stage Warning\" = false\n\n"
+                        + "\t[Notifications.\"Stage Addition Visuals\"]\n"
+                        + "\t\t\"Display Type\" = \"NONE\"\n\n"
+                        + "\t[Notifications.\"Stage Removal Visuals\"]\n"
+                        + "\t\t\"Display Type\" = \"NONE\"\n";
+                Files.writeString(file, toml, StandardCharsets.UTF_8);
+                return;
+            }
+            String content = Files.readString(file, StandardCharsets.UTF_8);
+            String updated = content
+                    .replaceAll("\"Display Type\"\\s*=\\s*\"TITLE\"", "\"Display Type\" = \"NONE\"")
+                    .replaceAll("\"Display Type\"\\s*=\\s*\"CHAT\"", "\"Display Type\" = \"NONE\"")
+                    .replaceAll("\"Display Type\"\\s*=\\s*\"ACTION_BAR\"", "\"Display Type\" = \"NONE\"");
+            if (!updated.equals(content)) {
+                Files.writeString(file, updated, StandardCharsets.UTF_8);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void migrateFoodEffectTooltipsBlacklist(Path file) {
+        try {
+            String[] extraMods = {
+                    "farmersdelight", "mynethersdelight", "ends_delight",
+                    "aethersdelight", "brewinandchewin", "handson_delight"
+            };
+            if (!Files.exists(file)) {
+                Files.createDirectories(file.getParent());
+                String toml = "[\"food effects tooltip\"]\n"
+                        + "\tblacklistModsIDs = [\"modid\", \"farmersdelight\", \"mynethersdelight\", \"ends_delight\", \"aethersdelight\", \"brewinandchewin\", \"handson_delight\", \"expandeddelight\", \"moredelight\", \"oceansdelight\", \"ubesdelight\", \"vinery\"]\n";
+                Files.writeString(file, toml, StandardCharsets.UTF_8);
+                return;
+            }
+            String content = Files.readString(file, StandardCharsets.UTF_8);
+            String updated = content;
+            int idx = updated.indexOf("blacklistModsIDs");
+            if (idx >= 0) {
+                int open = updated.indexOf('[', idx);
+                int close = updated.indexOf(']', open);
+                if (open >= 0 && close > open) {
+                    String inner = updated.substring(open + 1, close);
+                    StringBuilder sb = new StringBuilder(inner);
+                    boolean added = false;
+                    for (String mod : extraMods) {
+                        if (!inner.contains("\"" + mod + "\"")) {
+                            if (!sb.toString().trim().isEmpty()) {
+                                sb.append(", ");
+                            }
+                            sb.append("\"").append(mod).append("\"");
+                            added = true;
+                        }
+                    }
+                    if (added) {
+                        updated = updated.substring(0, open + 1) + sb + updated.substring(close);
+                    }
+                }
+            }
+            if (!updated.equals(content)) {
+                Files.writeString(file, updated, StandardCharsets.UTF_8);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void migrateSubtleEffectsV4(Path entitiesFile, Path generalFile) {
+        try {
+            if (Files.exists(entitiesFile)) {
+                String content = Files.readString(entitiesFile, StandardCharsets.UTF_8);
+                String updated = content;
+                if (updated.contains("potionRingsDisplayType")) {
+                    updated = updated.replaceAll("potionRingsDisplayType\\s*=\\s*\"DEFAULT\"", "potionRingsDisplayType = \"THIRD_PERSON_ONLY\"");
+                } else if (updated.contains("[humanoids]")) {
+                    updated = updated.replace("[humanoids]", "[humanoids]\npotionRingsDisplayType = \"THIRD_PERSON_ONLY\"");
+                }
+                if (updated.contains("playersHaveSleepingZs")) {
+                    updated = updated.replaceAll("playersHaveSleepingZs\\s*=\\s*true\\b", "playersHaveSleepingZs = false");
+                } else {
+                    updated = updated + (updated.endsWith("\n") ? "" : "\n") + "\n[sleeping]\nplayersHaveSleepingZs = false\n";
+                }
+                if (updated.contains("lessViewBlocking")) {
+                    updated = updated.replaceAll("lessViewBlocking\\s*=\\s*false\\b", "lessViewBlocking = true");
+                } else if (updated.contains("[dustClouds]")) {
+                    updated = updated.replace("[dustClouds]", "[dustClouds]\nlessViewBlocking = true");
+                }
+                if (!updated.equals(content)) {
+                    Files.writeString(entitiesFile, updated, StandardCharsets.UTF_8);
+                }
+            }
+            if (Files.exists(generalFile)) {
+                String content = Files.readString(generalFile, StandardCharsets.UTF_8);
+                String updated = content;
+                if (updated.contains("potionParticleAlphaNearPlayer")) {
+                    updated = updated.replaceAll("potionParticleAlphaNearPlayer\\s*=\\s*[0-9.]+", "potionParticleAlphaNearPlayer = 0.0");
+                } else {
+                    updated = updated + (updated.endsWith("\n") ? "" : "\n") + "potionParticleAlphaNearPlayer = 0.0\n";
+                }
+                if (!updated.equals(content)) {
+                    Files.writeString(generalFile, updated, StandardCharsets.UTF_8);
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void migrateItemDescriptionsColors(Path file) {
+        if (!Files.exists(file)) return;
+        try {
+            String content = Files.readString(file, StandardCharsets.UTF_8);
+            String updated = content.replaceAll("colour\\s*=\\s*5592405\\b", "colour = 11184810");
+            if (!updated.equals(content)) {
+                Files.writeString(file, updated, StandardCharsets.UTF_8);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void migrateBlissShaderPropertiesV4(Path file) {
+        if (!Files.exists(file)) return;
+        try {
+            List<String> lines = new ArrayList<>(Files.readAllLines(file, StandardCharsets.UTF_8));
+            Map<String, String> overrides = Map.ofEntries(
+                    Map.entry("TRANSLUCENT_ENTITIES", "true"),
+                    Map.entry("DISTANT_SSS", "false"),
+                    Map.entry("DH_SUBSURFACE_SCATTERING", "false"),
+                    Map.entry("BLOOMY_FOG", "0.5"),
+                    Map.entry("OVERDRAW_MAX_DISTANCE", "48"),
+                    Map.entry("MINIMUM_WATER_ABSORBANCE", "12"),
+                    Map.entry("Dirt_Amount", "0.14"),
+                    Map.entry("Water_Absorb_R", "0.22"),
+                    Map.entry("Water_Absorb_G", "0.065"),
+                    Map.entry("Water_Absorb_B", "0.025"),
+                    Map.entry("WATER_WAVE_STRENGTH", "0.6"),
+                    Map.entry("FAKE_REFRACTION_AMOUNT", "20")
+            );
+            boolean changed = false;
+            for (Map.Entry<String, String> entry : overrides.entrySet()) {
+                String prefix = entry.getKey() + "=";
+                String target = prefix + entry.getValue();
+                boolean found = false;
+                for (int i = 0; i < lines.size(); i++) {
+                    if (lines.get(i).startsWith(prefix)) {
+                        found = true;
+                        if (!lines.get(i).equals(target)) {
+                            lines.set(i, target);
+                            changed = true;
+                        }
+                        break;
+                    }
+                }
+                if (!found) {
+                    lines.add(target);
+                    changed = true;
+                }
+            }
+            if (changed) {
+                Files.write(file, lines, StandardCharsets.UTF_8);
+            }
+        } catch (Throwable ignored) {
         }
     }
 

@@ -8,6 +8,7 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.MovementInputUpdateEvent;
 import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 
 import java.lang.reflect.Field;
@@ -43,6 +44,23 @@ public final class PlayerReviveClientFixes {
         if (!isLocalPlayerBleeding(mc.player)) return;
 
         suppressAfkCinema();
+    }
+
+    @SubscribeEvent
+    public void onMovementInputUpdate(MovementInputUpdateEvent event) {
+        Player player = event.getEntity();
+        if (player == null || !isLocalPlayerBleeding(player)) return;
+        if (player.isInWater() || player.isUnderWater()) {
+            // Prevent actively swimming or diving underwater while bleeding out; passive buoyancy floats to surface
+            event.getInput().forwardImpulse = 0.0f;
+            event.getInput().leftImpulse = 0.0f;
+            event.getInput().up = false;
+            event.getInput().down = false;
+            event.getInput().left = false;
+            event.getInput().right = false;
+            event.getInput().jumping = false;
+            event.getInput().shiftKeyDown = false;
+        }
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)

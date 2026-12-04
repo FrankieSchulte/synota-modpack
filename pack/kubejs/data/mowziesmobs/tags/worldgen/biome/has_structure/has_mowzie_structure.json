@@ -2,5 +2,11 @@
   "replace": false,
   "values": [
     "#minecraft:is_overworld"
+  ],
+  "remove": [
+    "#minecraft:is_ocean",
+    "#c:is_ocean",
+    "#minecraft:is_deep_ocean",
+    "#c:is_deep_ocean"
   ]
 }

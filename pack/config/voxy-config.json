@@ -3,9 +3,9 @@
   "enableRendering": true,
   "ingestEnabled": true,
   "sectionRenderDistance": 32.0,
-  "serviceThreads": 4,
+  "serviceThreads": 2,
   "subDivisionSize": 64.0,
   "useEnvironmentalFog": false,
-  "dontUseSodiumBuilderThreads": false,
+  "dontUseSodiumBuilderThreads": true,
   "ssaoMode": "auto"
 }

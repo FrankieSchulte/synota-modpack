@@ -1,0 +1,14 @@
+# ScrubNub Synota's Suite (NeoForge 1.21.1) — AStages 2.5.3 Common Config
+# Disables AStages' built-in green center-screen "stage_id unlocked!" title & removal banners;
+# Synota Core renders custom Valheim-style Frontier Tier & Milestone banners instead.
+
+[Notifications]
+	"Enable Missing Stage Warning" = false
+
+	[Notifications."Stage Addition Visuals"]
+		#Allowed Values: TITLE, ACTION_BAR, CHAT, NONE
+		"Display Type" = "NONE"
+
+	[Notifications."Stage Removal Visuals"]
+		#Allowed Values: TITLE, ACTION_BAR, CHAT, NONE
+		"Display Type" = "NONE"

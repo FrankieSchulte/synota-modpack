@@ -4,7 +4,7 @@
 	order_index: 2
 	filename: "side_combat_and_relics"
 	title: "Combat Arts, Relics \\& Arsenal"
-	icon: "epicfight:skillbook"
+	icon: { id: "epicfight:skillbook" }
 	default_quest_shape: "rsquare"
 	default_hide_dependency_lines: false
 	quests: [
@@ -16,7 +16,7 @@
 			y: 0.0d
 			shape: "hexagon"
 			size: 1.20d
-			icon: "epicfight:iron_greatsword"
+			icon: { id: "epicfight:iron_greatsword" }
 			description: [
 				"Epic Fight overhauls melee combat with telegraphed swings, stamina management, and weapon-specific combos.",
 				"",
@@ -54,7 +54,7 @@
 			x: 2.4d
 			y: 0.0d
 			shape: "rsquare"
-			icon: "epicfight:skillbook"
+			icon: { id: "epicfight:skillbook" }
 			dependencies: ["517567AF9FE78243"]
 			description: [
 				"Combat Manuals (Skill Books) unlock new moves that transform how melee combat feels.",
@@ -69,7 +69,7 @@
 					type: "gamestage"
 					stage: "tier_1_frontier"
 					title: "Requires Tier 1: The Frontier"
-					icon: "synota:guild_initiation_seal"
+					icon: { id: "synota:guild_initiation_seal" }
 				}
 				{
 					id: "031E2AF9D7F1AA2A"
@@ -98,7 +98,7 @@
 			x: 4.8d
 			y: 0.0d
 			shape: "rsquare"
-			icon: "wom:iron_greataxe"
+			icon: { id: "wom:iron_greataxe" }
 			dependencies: ["60632D218AEA90B6"]
 			description: [
 				"Weapons of Miracles expands Epic Fight with custom weapon classes, unique armor sets, and legendary endgame blades.",
@@ -113,7 +113,7 @@
 					type: "gamestage"
 					stage: "tier_1_frontier"
 					title: "Requires Tier 1: The Frontier"
-					icon: "synota:guild_initiation_seal"
+					icon: { id: "synota:guild_initiation_seal" }
 				}
 				{
 					id: "6EC417264BBEBFEF"
@@ -142,7 +142,7 @@
 			x: 7.2d
 			y: 0.0d
 			shape: "rsquare"
-			icon: "irons_spellbooks:diamond_spell_book"
+			icon: { id: "irons_spellbooks:diamond_spell_book" }
 			dependencies: ["7597F52F80FF1EBE"]
 			description: [
 				"Upgrade your Iron's Spells book alongside your melee kit to carry extra spells and higher rarity scrolls.",
@@ -157,7 +157,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "40EEA99BC6635375"
@@ -191,7 +191,7 @@
 			x: 0.0d
 			y: 2.4d
 			shape: "rsquare"
-			icon: "minecraft:totem_of_undying"
+			icon: { id: "minecraft:totem_of_undying" }
 			dependencies: ["517567AF9FE78243"]
 			description: [
 				"Curios adds dedicated accessory slots for Rings, Necklaces, Belts, Charms, Backpacks, Wallets, and Spell Books without sacrificing armor.",
@@ -228,7 +228,7 @@
 			x: 2.4d
 			y: 2.4d
 			shape: "rsquare"
-			icon: "minecraft:experience_bottle"
+			icon: { id: "minecraft:experience_bottle" }
 			dependencies: ["64540A733CF74806"]
 			description: [
 				"Relics looted from dungeon chests grow dramatically stronger as you research and level them.",
@@ -267,7 +267,7 @@
 			x: 4.8d
 			y: 2.4d
 			shape: "rsquare"
-			icon: "minecraft:chest"
+			icon: { id: "minecraft:chest" }
 			dependencies: ["3DDD824F04A02B8D"]
 			description: [
 				"Artifacts adds rare passive trinkets found inside underground campsites and dungeon chests.",
@@ -304,7 +304,7 @@
 			x: 7.2d
 			y: 2.4d
 			shape: "rsquare"
-			icon: "minecraft:mace"
+			icon: { id: "minecraft:mace" }
 			dependencies: ["772DFF43E17C602D"]
 			description: [
 				"Pair ambient Nature's Aura curios with Minecraft 1.21's Trial Chamber combat arsenal.",
@@ -319,7 +319,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "6D71BA9DF99CA925"
@@ -353,7 +353,7 @@
 			x: 9.6d
 			y: 2.4d
 			shape: "rsquare"
-			icon: "enigmaticlegacyplus:the_acknowledgment"
+			icon: { id: "enigmaticlegacyplus:the_acknowledgment" }
 			dependencies: ["002157462728CDBF"]
 			description: [
 				"Enigmatic Legacy+ provides curated high-tier rings, charms, and utility artifacts starting in Tier 3.",
@@ -368,7 +368,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "66B329D4459C0B55"
@@ -407,7 +407,7 @@
 			x: 12.0d
 			y: 2.4d
 			shape: "rsquare"
-			icon: "enigmaticlegacyplus:eye_of_nebula"
+			icon: { id: "enigmaticlegacyplus:eye_of_nebula" }
 			dependencies: ["315AB88B2F372785"]
 			description: [
 				"In Tier 4, Enigmatic Legacy+'s apex relics open up for Nullscape End and Cataclysm Citadel expeditions.",
@@ -420,7 +420,7 @@
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
+					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
 					id: "66FC5D3B47430C77"

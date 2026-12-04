@@ -4,7 +4,7 @@
 	order_index: 2
 	filename: "market_materials_and_trackers"
 	title: "Market: Materials \\& Trackers"
-	icon: "lightmanscurrency:coin_gold"
+	icon: { id: "lightmanscurrency:coin_gold" }
 	default_quest_shape: "circle"
 	default_hide_dependency_lines: true
 	quests: [
@@ -15,7 +15,7 @@
 			x: 0.0d
 			y: 0.0d
 			shape: "circle"
-			icon: "mekanism:ingot_bronze"
+			icon: { id: "mekanism:ingot_bronze" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (12 Silver · Tier 1 Foundry Alloy)"
@@ -26,7 +26,7 @@
 					type: "gamestage"
 					stage: "tier_1_frontier"
 					title: "Requires Tier 1: Frontier"
-					icon: "synota:guild_initiation_seal"
+					icon: { id: "synota:guild_initiation_seal" }
 				}
 				{
 					id: "3542509645094F46"
@@ -52,7 +52,7 @@
 			x: 1.6d
 			y: 0.0d
 			shape: "circle"
-			icon: "productivemetalworks:black_fire_bricks"
+			icon: { id: "productivemetalworks:black_fire_bricks" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (5 Silver · Productive Metalworks Brick)"
@@ -63,7 +63,7 @@
 					type: "gamestage"
 					stage: "tier_1_frontier"
 					title: "Requires Tier 1: Frontier"
-					icon: "synota:guild_initiation_seal"
+					icon: { id: "synota:guild_initiation_seal" }
 				}
 				{
 					id: "1F5CFB0DE557E04A"
@@ -89,7 +89,7 @@
 			x: 3.2d
 			y: 0.0d
 			shape: "circle"
-			icon: "ars_nouveau:source_gem"
+			icon: { id: "ars_nouveau:source_gem" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (6 Silver · Tier 1 Magic Material)"
@@ -100,7 +100,7 @@
 					type: "gamestage"
 					stage: "tier_1_frontier"
 					title: "Requires Tier 1: Frontier"
-					icon: "synota:guild_initiation_seal"
+					icon: { id: "synota:guild_initiation_seal" }
 				}
 				{
 					id: "742B41423590FBEE"
@@ -126,7 +126,7 @@
 			x: 4.8d
 			y: 0.0d
 			shape: "circle"
-			icon: "irons_spellbooks:arcane_essence"
+			icon: { id: "irons_spellbooks:arcane_essence" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (6 Silver · Tier 1 Magic Material)"
@@ -137,7 +137,7 @@
 					type: "gamestage"
 					stage: "tier_1_frontier"
 					title: "Requires Tier 1: Frontier"
-					icon: "synota:guild_initiation_seal"
+					icon: { id: "synota:guild_initiation_seal" }
 				}
 				{
 					id: "3D69177D8B4FCF6F"
@@ -163,7 +163,7 @@
 			x: 6.4d
 			y: 0.0d
 			shape: "circle"
-			icon: "bosses_of_mass_destruction:void_lily"
+			icon: { id: "bosses_of_mass_destruction:void_lily" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (12 Silver · Locate the Void Blossom)"
@@ -174,7 +174,7 @@
 					type: "gamestage"
 					stage: "tier_1_frontier"
 					title: "Requires Tier 1: Frontier"
-					icon: "synota:guild_initiation_seal"
+					icon: { id: "synota:guild_initiation_seal" }
 				}
 				{
 					id: "5B84716F76B2DF22"
@@ -199,7 +199,7 @@
 			x: 8.0d
 			y: 0.0d
 			shape: "circle"
-			icon: "bosses_of_mass_destruction:soul_star"
+			icon: { id: "bosses_of_mass_destruction:soul_star" }
 			can_repeat: true
 			description: [
 				"Throw the Soul Star in cold Overworld biomes to locate the Night Lich's Tower (optional Tier 2 Side Boss.)."
@@ -210,7 +210,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "6DE160C395E1C62B"
@@ -235,7 +235,7 @@
 			x: 9.6d
 			y: 0.0d
 			shape: "circle"
-			icon: "cataclysm:monstrous_eye"
+			icon: { id: "cataclysm:monstrous_eye" }
 			can_repeat: true
 			description: [
 				"Throw in the Nether to locate the Soul Blacksmith citadel where the Netherite Monstrosity awaits."
@@ -246,7 +246,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "3F821C548FB2E368"
@@ -271,7 +271,7 @@
 			x: 11.2d
 			y: 0.0d
 			shape: "circle"
-			icon: "cataclysm:flame_eye"
+			icon: { id: "cataclysm:flame_eye" }
 			can_repeat: true
 			description: [
 				"Throw in the Nether to locate the Burning Arena—use Burning Ashes on the Altar of Fire to summon Ignis."
@@ -282,7 +282,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "5FBAE813B0678964"
@@ -307,7 +307,7 @@
 			x: 0.0d
 			y: 1.8d
 			shape: "circle"
-			icon: "oritech:biosteel_ingot"
+			icon: { id: "oritech:biosteel_ingot" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (42 Silver · Oritech Alloy)"
@@ -318,7 +318,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "1921038383BECE28"
@@ -344,7 +344,7 @@
 			x: 1.6d
 			y: 1.8d
 			shape: "circle"
-			icon: "oritech:electrum_ingot"
+			icon: { id: "oritech:electrum_ingot" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (60 Silver · Oritech Alloy)"
@@ -355,7 +355,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "121497EE812D25AB"
@@ -381,7 +381,7 @@
 			x: 3.2d
 			y: 1.8d
 			shape: "circle"
-			icon: "justdirethings:ferricore_ingot"
+			icon: { id: "justdirethings:ferricore_ingot" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (45 Silver · Just Dire Things Alloy)"
@@ -392,7 +392,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "51A37A4D8F1FFB29"
@@ -418,7 +418,7 @@
 			x: 4.8d
 			y: 1.8d
 			shape: "circle"
-			icon: "justdirethings:blazegold_ingot"
+			icon: { id: "justdirethings:blazegold_ingot" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (50 Silver · Just Dire Things Alloy)"
@@ -429,7 +429,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "528D2C8D9B8DF67F"
@@ -455,7 +455,7 @@
 			x: 6.4d
 			y: 1.8d
 			shape: "circle"
-			icon: "modern_industrialization:bronze_machine_casing"
+			icon: { id: "modern_industrialization:bronze_machine_casing" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (1 Gold · Modern Industrialization Frame)"
@@ -466,7 +466,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "53909D0771E02FB3"
@@ -490,7 +490,7 @@
 			x: 8.0d
 			y: 1.8d
 			shape: "circle"
-			icon: "irons_spellbooks:uncommon_ink"
+			icon: { id: "irons_spellbooks:uncommon_ink" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (25 Silver · Iron's Spells Reagent)"
@@ -501,7 +501,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "0F399E99E9AFA4C6"
@@ -527,7 +527,7 @@
 			x: 9.6d
 			y: 1.8d
 			shape: "circle"
-			icon: "irons_spellbooks:rare_ink"
+			icon: { id: "irons_spellbooks:rare_ink" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (50 Silver · Iron's Spells Reagent)"
@@ -538,7 +538,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "5D781584459DD6E7"
@@ -564,7 +564,7 @@
 			x: 11.2d
 			y: 1.8d
 			shape: "circle"
-			icon: "naturesaura:infused_iron"
+			icon: { id: "naturesaura:infused_iron" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (35 Silver · Nature's Aura Metal)"
@@ -575,7 +575,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "172974F3E17AFD47"
@@ -601,7 +601,7 @@
 			x: 12.8d
 			y: 1.8d
 			shape: "circle"
-			icon: "naturesaura:calling_spirit"
+			icon: { id: "naturesaura:calling_spirit" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (45 Silver · Nature's Aura Offering)"
@@ -612,7 +612,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "41ACC56AA0F4D895"
@@ -638,7 +638,7 @@
 			x: 14.4d
 			y: 1.8d
 			shape: "circle"
-			icon: "naturesaura:token_joy"
+			icon: { id: "naturesaura:token_joy" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (60 Silver · Nature's Aura Catalyst)"
@@ -649,7 +649,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "39EA873875C5A8D4"
@@ -675,7 +675,7 @@
 			x: 16.0d
 			y: 1.8d
 			shape: "circle"
-			icon: "naturesaura:sky_ingot"
+			icon: { id: "naturesaura:sky_ingot" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (2 Gold · Nature's Aura Sky Alloy)"
@@ -686,7 +686,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "2C728BAFAF04A5A6"
@@ -712,7 +712,7 @@
 			x: 0.0d
 			y: 3.6d
 			shape: "circle"
-			icon: "aether:ambrosium_shard"
+			icon: { id: "aether:ambrosium_shard" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (25 Silver · Aether Altar Fuel)"
@@ -723,7 +723,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "745B745EA9D7AB3E"
@@ -749,7 +749,7 @@
 			x: 1.6d
 			y: 3.6d
 			shape: "circle"
-			icon: "aether:zanite_gemstone"
+			icon: { id: "aether:zanite_gemstone" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (40 Silver · Aether Mineral)"
@@ -760,7 +760,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "00C4481418C82E29"
@@ -786,7 +786,7 @@
 			x: 3.2d
 			y: 3.6d
 			shape: "circle"
-			icon: "aether:enchanted_gravitite"
+			icon: { id: "aether:enchanted_gravitite" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (1 Gold · High-Tier Aether Metal)"
@@ -797,7 +797,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "788E44143400C949"
@@ -822,7 +822,7 @@
 			x: 4.8d
 			y: 3.6d
 			shape: "circle"
-			icon: "cataclysm:void_eye"
+			icon: { id: "cataclysm:void_eye" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (8 Gold · Locate Ruined Citadel)"
@@ -833,7 +833,7 @@
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
+					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
 					id: "0F7AFE5C60B082B1"
@@ -858,7 +858,7 @@
 			x: 6.4d
 			y: 3.6d
 			shape: "circle"
-			icon: "cataclysm:mech_eye"
+			icon: { id: "cataclysm:mech_eye" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (8 Gold · Locate Ancient Factory)"
@@ -869,7 +869,7 @@
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
+					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
 					id: "04C425F25C1D2514"
@@ -894,7 +894,7 @@
 			x: 8.0d
 			y: 3.6d
 			shape: "circle"
-			icon: "cataclysm:abyss_eye"
+			icon: { id: "cataclysm:abyss_eye" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (8 Gold · Locate Sunken City)"
@@ -905,7 +905,7 @@
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
+					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
 					id: "0D19EB7398B4AE3A"
@@ -930,7 +930,7 @@
 			x: 9.6d
 			y: 3.6d
 			shape: "circle"
-			icon: "cataclysm:desert_eye"
+			icon: { id: "cataclysm:desert_eye" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (8 Gold · Locate Cursed Pyramid)"
@@ -941,7 +941,7 @@
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
+					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
 					id: "49EF9E04ECC6DA65"
@@ -966,7 +966,7 @@
 			x: 11.2d
 			y: 3.6d
 			shape: "circle"
-			icon: "cataclysm:cursed_eye"
+			icon: { id: "cataclysm:cursed_eye" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (8 Gold · Locate Frosted Prison)"
@@ -977,7 +977,7 @@
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
+					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
 					id: "73EADB6350E798E6"
@@ -1002,7 +1002,7 @@
 			x: 12.8d
 			y: 3.6d
 			shape: "circle"
-			icon: "cataclysm:storm_eye"
+			icon: { id: "cataclysm:storm_eye" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (10 Gold · Locate Acropolis)"
@@ -1013,7 +1013,7 @@
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
+					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
 					id: "0FB1DE61D62C5DE0"
@@ -1038,7 +1038,7 @@
 			x: 0.0d
 			y: 5.4d
 			shape: "circle"
-			icon: "oritech:processing_unit"
+			icon: { id: "oritech:processing_unit" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (2 Gold · Oritech Core Component)"
@@ -1049,7 +1049,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "35688FCF18526203"
@@ -1075,7 +1075,7 @@
 			x: 1.6d
 			y: 5.4d
 			shape: "circle"
-			icon: "silentgear:crimson_iron_ingot"
+			icon: { id: "silentgear:crimson_iron_ingot" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (1 Gold · Nether Silent Gear Metal)"
@@ -1086,7 +1086,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "0FE6BE6B954BEA0B"
@@ -1111,7 +1111,7 @@
 			x: 3.2d
 			y: 5.4d
 			shape: "circle"
-			icon: "enderio:dark_steel_ingot"
+			icon: { id: "enderio:dark_steel_ingot" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (2 Gold · Ender IO Alloy)"
@@ -1122,7 +1122,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "4378F1630B38C26C"
@@ -1148,7 +1148,7 @@
 			x: 4.8d
 			y: 5.4d
 			shape: "circle"
-			icon: "enderio:vibrant_alloy_ingot"
+			icon: { id: "enderio:vibrant_alloy_ingot" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (2 Gold · Ender IO Alloy)"
@@ -1159,7 +1159,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "5F1DB2BAC18978E2"
@@ -1185,7 +1185,7 @@
 			x: 6.4d
 			y: 5.4d
 			shape: "circle"
-			icon: "industrialforegoing:plastic"
+			icon: { id: "industrialforegoing:plastic" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (1 Gold · Industrial Foregoing)"
@@ -1196,7 +1196,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "5776DA264C346F9D"
@@ -1221,7 +1221,7 @@
 			x: 8.0d
 			y: 5.4d
 			shape: "circle"
-			icon: "industrialforegoing:pink_slime_ingot"
+			icon: { id: "industrialforegoing:pink_slime_ingot" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (3 Gold · Industrial Foregoing)"
@@ -1232,7 +1232,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "1E794154B088B80C"
@@ -1258,7 +1258,7 @@
 			x: 9.6d
 			y: 5.4d
 			shape: "circle"
-			icon: "refinedstorage:quartz_enriched_iron"
+			icon: { id: "refinedstorage:quartz_enriched_iron" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (1 Gold · Refined Storage Metal)"
@@ -1269,7 +1269,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "38801C1F230E0266"
@@ -1294,7 +1294,7 @@
 			x: 11.2d
 			y: 5.4d
 			shape: "circle"
-			icon: "refinedstorage:advanced_processor"
+			icon: { id: "refinedstorage:advanced_processor" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (3 Gold · Refined Storage Core)"
@@ -1305,7 +1305,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "633B240A9E1FC916"
@@ -1331,7 +1331,7 @@
 			x: 12.8d
 			y: 5.4d
 			shape: "circle"
-			icon: "justdirethings:celestigem"
+			icon: { id: "justdirethings:celestigem" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (2 Gold · Just Dire Things Gem)"
@@ -1342,7 +1342,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "40BEF4B28B88DA97"
@@ -1368,7 +1368,7 @@
 			x: 14.4d
 			y: 5.4d
 			shape: "circle"
-			icon: "eternal_starlight:golem_steel_ingot"
+			icon: { id: "eternal_starlight:golem_steel_ingot" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (2 Gold · Eternal Starlight Metal)"
@@ -1379,7 +1379,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "5D72184D2AD4B5DF"
@@ -1405,7 +1405,7 @@
 			x: 0.0d
 			y: 7.2d
 			shape: "circle"
-			icon: "irons_spellbooks:epic_ink"
+			icon: { id: "irons_spellbooks:epic_ink" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (2 Gold · Iron's Spells Reagent)"
@@ -1416,7 +1416,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "188D54174F56C51F"
@@ -1442,7 +1442,7 @@
 			x: 1.6d
 			y: 7.2d
 			shape: "circle"
-			icon: "irons_spellbooks:legendary_ink"
+			icon: { id: "irons_spellbooks:legendary_ink" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (8 Gold · Peak Iron's Spells Ink)"
@@ -1453,7 +1453,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "399766026429CDD0"
@@ -1478,7 +1478,7 @@
 			x: 3.2d
 			y: 7.2d
 			shape: "circle"
-			icon: "occultism:iesnium_ingot"
+			icon: { id: "occultism:iesnium_ingot" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (3 Gold · Occultism Nether Metal)"
@@ -1489,7 +1489,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "13AF3BB765B4D105"
@@ -1515,7 +1515,7 @@
 			x: 4.8d
 			y: 7.2d
 			shape: "circle"
-			icon: "malum:soul_stained_steel_ingot"
+			icon: { id: "malum:soul_stained_steel_ingot" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (3 Gold · Malum Spirit Alloy)"
@@ -1526,7 +1526,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "5F686D4ECEB50932"
@@ -1552,7 +1552,7 @@
 			x: 6.4d
 			y: 7.2d
 			shape: "circle"
-			icon: "evilcraft:dark_power_gem"
+			icon: { id: "evilcraft:dark_power_gem" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (2 Gold · EvilCraft Sanguine Gem)"
@@ -1563,7 +1563,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "001BAFC94EB33013"
@@ -1589,7 +1589,7 @@
 			x: 8.0d
 			y: 7.2d
 			shape: "circle"
-			icon: "forbidden_arcanus:arcane_crystal"
+			icon: { id: "forbidden_arcanus:arcane_crystal" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (2 Gold · Forbidden \\& Arcanus)"
@@ -1600,7 +1600,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "5347C193D80F2631"
@@ -1626,7 +1626,7 @@
 			x: 9.6d
 			y: 7.2d
 			shape: "circle"
-			icon: "minecraft:netherite_ingot"
+			icon: { id: "minecraft:netherite_ingot" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (8 Gold · Forged Netherite)"
@@ -1637,7 +1637,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "6A4E272A768DB567"
@@ -1662,7 +1662,7 @@
 			x: 0.0d
 			y: 9.0d
 			shape: "circle"
-			icon: "enderio:end_steel_ingot"
+			icon: { id: "enderio:end_steel_ingot" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (10 Gold · Ender IO Void Alloy)"
@@ -1673,7 +1673,7 @@
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
+					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
 					id: "3827F873C89E2A1F"
@@ -1699,7 +1699,7 @@
 			x: 1.6d
 			y: 9.0d
 			shape: "circle"
-			icon: "mekanism:ingot_osmium"
+			icon: { id: "mekanism:ingot_osmium" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (12 Gold · Mekanism Core Metal)"
@@ -1710,7 +1710,7 @@
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
+					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
 					id: "22B90FCEEA0EC6D1"
@@ -1736,7 +1736,7 @@
 			x: 3.2d
 			y: 9.0d
 			shape: "circle"
-			icon: "mekanism:ingot_refined_obsidian"
+			icon: { id: "mekanism:ingot_refined_obsidian" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (18 Gold · Mekanism Compressed Alloy)"
@@ -1747,7 +1747,7 @@
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
+					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
 					id: "72B662CF5CBB0D95"
@@ -1773,7 +1773,7 @@
 			x: 4.8d
 			y: 9.0d
 			shape: "circle"
-			icon: "mekanism:alloy_atomic"
+			icon: { id: "mekanism:alloy_atomic" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (24 Gold · Mekanism Pinnacle Alloy)"
@@ -1784,7 +1784,7 @@
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
+					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
 					id: "22FAF2D98485A707"
@@ -1810,7 +1810,7 @@
 			x: 6.4d
 			y: 9.0d
 			shape: "circle"
-			icon: "mekanism:pellet_polonium"
+			icon: { id: "mekanism:pellet_polonium" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (40 Gold · Mekanism Fission Output)"
@@ -1821,7 +1821,7 @@
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
+					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
 					id: "59312DAF5802E74B"
@@ -1847,7 +1847,7 @@
 			x: 8.0d
 			y: 9.0d
 			shape: "circle"
-			icon: "naturesaura:depth_ingot"
+			icon: { id: "naturesaura:depth_ingot" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (12 Gold · Nature's Aura Endgame Metal)"
@@ -1858,7 +1858,7 @@
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
+					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
 					id: "58E076709D291F00"
@@ -1884,7 +1884,7 @@
 			x: 9.6d
 			y: 9.0d
 			shape: "circle"
-			icon: "evilcraft:bowl_of_promises_tier3"
+			icon: { id: "evilcraft:bowl_of_promises_tier3" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (16 Gold · EvilCraft Endgame Catalyst)"
@@ -1895,7 +1895,7 @@
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
+					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
 					id: "747959A6974F0FA2"
@@ -1920,7 +1920,7 @@
 			x: 11.2d
 			y: 9.0d
 			shape: "circle"
-			icon: "forbidden_arcanus:stellarite_piece"
+			icon: { id: "forbidden_arcanus:stellarite_piece" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (12 Gold · Forbidden \\& Arcanus)"
@@ -1931,7 +1931,7 @@
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
+					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
 					id: "5B794B1B8B2684A2"
@@ -1957,7 +1957,7 @@
 			x: 12.8d
 			y: 9.0d
 			shape: "circle"
-			icon: "forbidden_arcanus:dark_matter"
+			icon: { id: "forbidden_arcanus:dark_matter" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (20 Gold · Forbidden \\& Arcanus)"
@@ -1968,7 +1968,7 @@
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
+					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
 					id: "2BC6CF465EE7941B"
@@ -1994,7 +1994,7 @@
 			x: 14.4d
 			y: 9.0d
 			shape: "circle"
-			icon: "forbidden_arcanus:dark_nether_star"
+			icon: { id: "forbidden_arcanus:dark_nether_star" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (32 Gold · Hephaestus Archmage Relic)"
@@ -2005,7 +2005,7 @@
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
+					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
 					id: "04440C733AA39676"
@@ -2030,7 +2030,7 @@
 			x: 0.0d
 			y: 10.8d
 			shape: "circle"
-			icon: "oritech:prometheum_ingot"
+			icon: { id: "oritech:prometheum_ingot" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (16 Gold · Oritech Atomic Alloy)"
@@ -2041,7 +2041,7 @@
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
+					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
 					id: "5F073CE1CBB50865"
@@ -2067,7 +2067,7 @@
 			x: 1.6d
 			y: 10.8d
 			shape: "circle"
-			icon: "justdirethings:eclipsealloy_ingot"
+			icon: { id: "justdirethings:eclipsealloy_ingot" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (16 Gold · Just Dire Things Endgame Alloy)"
@@ -2078,7 +2078,7 @@
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
+					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
 					id: "253CD997F18355EB"
@@ -2104,7 +2104,7 @@
 			x: 3.2d
 			y: 10.8d
 			shape: "circle"
-			icon: "modern_industrialization:digital_circuit"
+			icon: { id: "modern_industrialization:digital_circuit" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (30 Gold · Modern Industrialization HV Tech)"
@@ -2115,7 +2115,7 @@
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
+					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
 					id: "0C77329F8170F34D"
@@ -2141,7 +2141,7 @@
 			x: 4.8d
 			y: 10.8d
 			shape: "circle"
-			icon: "cataclysm:witherite_ingot"
+			icon: { id: "cataclysm:witherite_ingot" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (25 Gold · Harbinger Boss Metal)"
@@ -2152,7 +2152,7 @@
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
+					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
 					id: "3BEAD5E7EE9D892F"
@@ -2177,7 +2177,7 @@
 			x: 6.4d
 			y: 10.8d
 			shape: "circle"
-			icon: "cataclysm:cursium_ingot"
+			icon: { id: "cataclysm:cursium_ingot" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (25 Gold · Maledictus Boss Metal)"
@@ -2188,7 +2188,7 @@
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
+					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
 					id: "04DCED412CE8BCFF"
@@ -2213,7 +2213,7 @@
 			x: 8.0d
 			y: 10.8d
 			shape: "circle"
-			icon: "cataclysm:void_core"
+			icon: { id: "cataclysm:void_core" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (30 Gold · Ender Guardian Relic)"
@@ -2224,7 +2224,7 @@
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
+					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
 					id: "194639FDB78BC6E4"
@@ -2249,7 +2249,7 @@
 			x: 9.6d
 			y: 10.8d
 			shape: "circle"
-			icon: "rsinfinitybooster:dimension_card"
+			icon: { id: "rsinfinitybooster:dimension_card" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (2 Platinum · Cross-Dim Wireless)"
@@ -2260,7 +2260,7 @@
 					type: "gamestage"
 					stage: "tier_5_convergence"
 					title: "Requires Tier 5: Magitech Convergence"
-					icon: "synota:convergence_catalyst"
+					icon: { id: "synota:convergence_catalyst" }
 				}
 				{
 					id: "1249D3D6DD6BC49C"
@@ -2285,7 +2285,7 @@
 			x: 11.2d
 			y: 10.8d
 			shape: "circle"
-			icon: "forbidden_arcanus:eternal_stella"
+			icon: { id: "forbidden_arcanus:eternal_stella" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (2 Platinum · Unbreakable Artifact)"
@@ -2296,7 +2296,7 @@
 					type: "gamestage"
 					stage: "tier_5_convergence"
 					title: "Requires Tier 5: Magitech Convergence"
-					icon: "synota:convergence_catalyst"
+					icon: { id: "synota:convergence_catalyst" }
 				}
 				{
 					id: "059D55C09DA072D9"
@@ -2321,7 +2321,7 @@
 			x: 12.8d
 			y: 10.8d
 			shape: "circle"
-			icon: "mekanism:pellet_antimatter"
+			icon: { id: "mekanism:pellet_antimatter" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (2 Platinum · Mekanism SPS Output)"
@@ -2332,7 +2332,7 @@
 					type: "gamestage"
 					stage: "tier_5_convergence"
 					title: "Requires Tier 5: Magitech Convergence"
-					icon: "synota:convergence_catalyst"
+					icon: { id: "synota:convergence_catalyst" }
 				}
 				{
 					id: "5B72A0BB8605030F"
@@ -2357,7 +2357,7 @@
 			x: 14.4d
 			y: 10.8d
 			shape: "circle"
-			icon: "modern_industrialization:quantum_circuit"
+			icon: { id: "modern_industrialization:quantum_circuit" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (1 Platinum · Apex Convergence Circuit)"
@@ -2368,7 +2368,7 @@
 					type: "gamestage"
 					stage: "tier_5_convergence"
 					title: "Requires Tier 5: Magitech Convergence"
-					icon: "synota:convergence_catalyst"
+					icon: { id: "synota:convergence_catalyst" }
 				}
 				{
 					id: "630C4CD44E5362B8"
@@ -2392,7 +2392,7 @@
 			x: 16.0d
 			y: 10.8d
 			shape: "circle"
-			icon: "eternal_starlight:aethersent_ingot"
+			icon: { id: "eternal_starlight:aethersent_ingot" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (1 Platinum · Apex Starlight Metal)"
@@ -2403,7 +2403,7 @@
 					type: "gamestage"
 					stage: "tier_5_convergence"
 					title: "Requires Tier 5: Magitech Convergence"
-					icon: "synota:convergence_catalyst"
+					icon: { id: "synota:convergence_catalyst" }
 				}
 				{
 					id: "4E00F10F3B78FB9B"
@@ -2428,7 +2428,7 @@
 			x: 12.8d
 			y: 0.0d
 			shape: "circle"
-			icon: "naturescompass:naturescompass"
+			icon: { id: "naturescompass:naturescompass" }
 			can_repeat: true
 			description: [
 				"Pinpoint distant Deserts, Swamps, Warm Oceans, and Frozen Peaks across wide Tectonic continents."
@@ -2439,7 +2439,7 @@
 					type: "gamestage"
 					stage: "tier_1_frontier"
 					title: "Requires Tier 1: Frontier"
-					icon: "synota:guild_initiation_seal"
+					icon: { id: "synota:guild_initiation_seal" }
 				}
 				{
 					id: "1B4A8020FD2BC234"
@@ -2464,7 +2464,7 @@
 			x: 14.4d
 			y: 0.0d
 			shape: "circle"
-			icon: "explorerscompass:explorerscompass"
+			icon: { id: "explorerscompass:explorerscompass" }
 			can_repeat: true
 			description: [
 				"Track Trial Chambers, boss strongholds, Hexerei Covens, and sparse Overworld or Nether landmarks."
@@ -2475,7 +2475,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "3EC178E2A7B90488"
@@ -2500,7 +2500,7 @@
 			x: 0.0d
 			y: 12.6d
 			shape: "circle"
-			icon: "irons_jewelry:garnet"
+			icon: { id: "irons_jewelry:garnet" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (12 Silver · Socketable Garnet Gems)"
@@ -2511,7 +2511,7 @@
 					type: "gamestage"
 					stage: "tier_1_frontier"
 					title: "Requires Tier 1: Frontier"
-					icon: "synota:guild_initiation_seal"
+					icon: { id: "synota:guild_initiation_seal" }
 				}
 				{
 					id: "18438858F39E6FD3"
@@ -2537,7 +2537,7 @@
 			x: 1.6d
 			y: 12.6d
 			shape: "circle"
-			icon: "irons_jewelry:peridot"
+			icon: { id: "irons_jewelry:peridot" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (12 Silver · Socketable Peridot Gems)"
@@ -2548,7 +2548,7 @@
 					type: "gamestage"
 					stage: "tier_1_frontier"
 					title: "Requires Tier 1: Frontier"
-					icon: "synota:guild_initiation_seal"
+					icon: { id: "synota:guild_initiation_seal" }
 				}
 				{
 					id: "103105DE309DE463"
@@ -2574,7 +2574,7 @@
 			x: 3.2d
 			y: 12.6d
 			shape: "circle"
-			icon: "irons_jewelry:topaz"
+			icon: { id: "irons_jewelry:topaz" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (12 Silver · Socketable Topaz Gems)"
@@ -2585,7 +2585,7 @@
 					type: "gamestage"
 					stage: "tier_1_frontier"
 					title: "Requires Tier 1: Frontier"
-					icon: "synota:guild_initiation_seal"
+					icon: { id: "synota:guild_initiation_seal" }
 				}
 				{
 					id: "12C002617742CDCB"
@@ -2611,7 +2611,7 @@
 			x: 4.8d
 			y: 12.6d
 			shape: "circle"
-			icon: "scguns:anthralite_ingot"
+			icon: { id: "scguns:anthralite_ingot" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (12 Silver · Scorched Guns Anthralite)"
@@ -2622,7 +2622,7 @@
 					type: "gamestage"
 					stage: "tier_1_frontier"
 					title: "Requires Tier 1: Frontier"
-					icon: "synota:guild_initiation_seal"
+					icon: { id: "synota:guild_initiation_seal" }
 				}
 				{
 					id: "4CBE7E97930DC182"
@@ -2648,7 +2648,7 @@
 			x: 6.4d
 			y: 12.6d
 			shape: "circle"
-			icon: "scguns:treated_iron_ingot"
+			icon: { id: "scguns:treated_iron_ingot" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (15 Silver · Scorched Guns Treated Iron)"
@@ -2659,7 +2659,7 @@
 					type: "gamestage"
 					stage: "tier_1_frontier"
 					title: "Requires Tier 1: Frontier"
-					icon: "synota:guild_initiation_seal"
+					icon: { id: "synota:guild_initiation_seal" }
 				}
 				{
 					id: "734530C214BC6197"
@@ -2685,7 +2685,7 @@
 			x: 8.0d
 			y: 12.6d
 			shape: "circle"
-			icon: "scguns:standard_copper_round"
+			icon: { id: "scguns:standard_copper_round" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (12 Silver · Standard Copper Rounds)"
@@ -2696,7 +2696,7 @@
 					type: "gamestage"
 					stage: "tier_1_frontier"
 					title: "Requires Tier 1: Frontier"
-					icon: "synota:guild_initiation_seal"
+					icon: { id: "synota:guild_initiation_seal" }
 				}
 				{
 					id: "1F096251EE3A3C68"
@@ -2722,7 +2722,7 @@
 			x: 0.0d
 			y: 14.4d
 			shape: "circle"
-			icon: "irons_jewelry:ruby"
+			icon: { id: "irons_jewelry:ruby" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (24 Silver · Socketable Ruby Gems)"
@@ -2733,7 +2733,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "13EF5677F864E578"
@@ -2759,7 +2759,7 @@
 			x: 1.6d
 			y: 14.4d
 			shape: "circle"
-			icon: "irons_jewelry:sapphire"
+			icon: { id: "irons_jewelry:sapphire" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (24 Silver · Socketable Sapphire Gems)"
@@ -2770,7 +2770,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "17C3F393F434FAA0"
@@ -2796,7 +2796,7 @@
 			x: 3.2d
 			y: 14.4d
 			shape: "circle"
-			icon: "irons_jewelry:moonstone"
+			icon: { id: "irons_jewelry:moonstone" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (30 Silver · Socketable Moonstone Gems)"
@@ -2807,7 +2807,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "19C242E405E92B84"
@@ -2833,7 +2833,7 @@
 			x: 4.8d
 			y: 14.4d
 			shape: "circle"
-			icon: "scguns:treated_brass_ingot"
+			icon: { id: "scguns:treated_brass_ingot" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (30 Silver · Scorched Guns Treated Brass)"
@@ -2844,7 +2844,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "2BAB0C500D9EB4FA"
@@ -2870,7 +2870,7 @@
 			x: 6.4d
 			y: 14.4d
 			shape: "circle"
-			icon: "scguns:ancient_brass"
+			icon: { id: "scguns:ancient_brass" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (36 Silver · Scorched Guns Ancient Brass)"
@@ -2881,7 +2881,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "6041E6F635F64243"
@@ -2907,7 +2907,7 @@
 			x: 8.0d
 			y: 14.4d
 			shape: "circle"
-			icon: "scguns:advanced_round"
+			icon: { id: "scguns:advanced_round" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (36 Silver · Advanced Rounds)"
@@ -2918,7 +2918,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "57440DF5CEE5C024"
@@ -2944,7 +2944,7 @@
 			x: 9.6d
 			y: 14.4d
 			shape: "circle"
-			icon: "powah:steel_energized"
+			icon: { id: "powah:steel_energized" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (15 Silver · Powah Energized Steel)"
@@ -2955,7 +2955,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "642B619FEF20A9BF"
@@ -2981,7 +2981,7 @@
 			x: 11.2d
 			y: 14.4d
 			shape: "circle"
-			icon: "powah:crystal_blazing"
+			icon: { id: "powah:crystal_blazing" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (25 Silver · Powah Blazing Crystals)"
@@ -2992,7 +2992,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "47B6567DE075BC84"
@@ -3018,7 +3018,7 @@
 			x: 12.8d
 			y: 14.4d
 			shape: "circle"
-			icon: "apothic_enchanting:seashelf"
+			icon: { id: "apothic_enchanting:seashelf" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (36 Silver · Apothic Seashelves)"
@@ -3029,7 +3029,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "1B4204E997706271"
@@ -3055,7 +3055,7 @@
 			x: 14.4d
 			y: 14.4d
 			shape: "circle"
-			icon: "apothic_enchanting:hellshelf"
+			icon: { id: "apothic_enchanting:hellshelf" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (45 Silver · Apothic Hellshelves)"
@@ -3066,7 +3066,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "1BD5F3C078979F53"
@@ -3092,7 +3092,7 @@
 			x: 16.0d
 			y: 14.4d
 			shape: "circle"
-			icon: "reliquary:guardian_spike"
+			icon: { id: "reliquary:guardian_spike" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (30 Silver · Reliquary Guardian Spikes)"
@@ -3103,7 +3103,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "1953BDFAB92AF1E6"
@@ -3129,7 +3129,7 @@
 			x: 17.6d
 			y: 14.4d
 			shape: "circle"
-			icon: "reliquary:nebulous_heart"
+			icon: { id: "reliquary:nebulous_heart" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (36 Silver · Reliquary Nebulous Hearts)"
@@ -3140,7 +3140,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "4588C4DBA43602F9"
@@ -3166,7 +3166,7 @@
 			x: 0.0d
 			y: 16.2d
 			shape: "circle"
-			icon: "irons_jewelry:onyx"
+			icon: { id: "irons_jewelry:onyx" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (45 Silver · Socketable Onyx Gems)"
@@ -3177,7 +3177,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "643A462B4695CA59"
@@ -3203,7 +3203,7 @@
 			x: 1.6d
 			y: 16.2d
 			shape: "circle"
-			icon: "scguns:diamond_steel_ingot"
+			icon: { id: "scguns:diamond_steel_ingot" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (90 Silver · Scorched Guns Diamond Steel)"
@@ -3214,7 +3214,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "1EDB306A80A12FB8"
@@ -3240,7 +3240,7 @@
 			x: 3.2d
 			y: 16.2d
 			shape: "circle"
-			icon: "scguns:scorched_ingot"
+			icon: { id: "scguns:scorched_ingot" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (2 Gold · Scorched Guns Scorched Ingots)"
@@ -3251,7 +3251,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "6D99EDD84EB4197F"
@@ -3277,7 +3277,7 @@
 			x: 4.8d
 			y: 16.2d
 			shape: "circle"
-			icon: "scguns:energy_cell"
+			icon: { id: "scguns:energy_cell" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (75 Silver · Scorched Guns Energy Cells)"
@@ -3288,7 +3288,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "15E4BE0C016DC4DB"
@@ -3314,7 +3314,7 @@
 			x: 6.4d
 			y: 16.2d
 			shape: "circle"
-			icon: "powah:crystal_niotic"
+			icon: { id: "powah:crystal_niotic" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (45 Silver · Powah Niotic Crystals)"
@@ -3325,7 +3325,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "1DDE111DDA5B727D"
@@ -3351,7 +3351,7 @@
 			x: 8.0d
 			y: 16.2d
 			shape: "circle"
-			icon: "powah:crystal_spirited"
+			icon: { id: "powah:crystal_spirited" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (30 Silver · Powah Spirited Crystals)"
@@ -3362,7 +3362,7 @@
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
+					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
 					id: "5E5AFB294452905B"
@@ -3388,7 +3388,7 @@
 			x: 9.6d
 			y: 16.2d
 			shape: "circle"
-			icon: "apothic_enchanting:deepshelf"
+			icon: { id: "apothic_enchanting:deepshelf" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (75 Silver · Apothic Deepshelves)"
@@ -3399,7 +3399,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "67B3AE3AE63DDE05"
@@ -3425,7 +3425,7 @@
 			x: 11.2d
 			y: 16.2d
 			shape: "circle"
-			icon: "apothic_enchanting:extraction_tome"
+			icon: { id: "apothic_enchanting:extraction_tome" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (55 Silver · Apothic Extraction Tomes)"
@@ -3436,7 +3436,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "3268C07FC0819A62"
@@ -3462,7 +3462,7 @@
 			x: 12.8d
 			y: 16.2d
 			shape: "circle"
-			icon: "reliquary:molten_core"
+			icon: { id: "reliquary:molten_core" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (50 Silver · Reliquary Molten Cores)"
@@ -3473,7 +3473,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "1F2E957C4548BE95"
@@ -3499,7 +3499,7 @@
 			x: 14.4d
 			y: 16.2d
 			shape: "circle"
-			icon: "reliquary:withered_rib"
+			icon: { id: "reliquary:withered_rib" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (65 Silver · Reliquary Withered Ribs)"
@@ -3510,7 +3510,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "529FCC85C5A76BB9"
@@ -3536,7 +3536,7 @@
 			x: 16.0d
 			y: 16.2d
 			shape: "circle"
-			icon: "reliquary:eye_of_the_storm"
+			icon: { id: "reliquary:eye_of_the_storm" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (75 Silver · Reliquary Eyes of the Storm)"
@@ -3547,7 +3547,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "1FF827457714BB65"
@@ -3573,7 +3573,7 @@
 			x: 0.0d
 			y: 18.0d
 			shape: "circle"
-			icon: "powah:uraninite"
+			icon: { id: "powah:uraninite" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (8 Gold · Powah Uraninite Fuel)"
@@ -3584,7 +3584,7 @@
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
+					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
 					id: "6241AA7169D3B6DE"
@@ -3610,7 +3610,7 @@
 			x: 1.6d
 			y: 18.0d
 			shape: "circle"
-			icon: "powah:crystal_nitro"
+			icon: { id: "powah:crystal_nitro" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (8 Gold · Powah Nitro Crystals)"
@@ -3621,7 +3621,7 @@
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
+					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
 					id: "7CE586EC04F26F5A"
@@ -3647,7 +3647,7 @@
 			x: 3.2d
 			y: 18.0d
 			shape: "circle"
-			icon: "scguns:sculk_cell"
+			icon: { id: "scguns:sculk_cell" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (7 Gold · Scorched Guns Sculk Cells)"
@@ -3658,7 +3658,7 @@
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
+					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
 					id: "4D837A269BB33DCE"
@@ -3684,7 +3684,7 @@
 			x: 4.8d
 			y: 18.0d
 			shape: "circle"
-			icon: "scguns:plasma_core"
+			icon: { id: "scguns:plasma_core" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (10 Gold · Scorched Guns Plasma Cores)"
@@ -3695,7 +3695,7 @@
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
+					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
 					id: "4A6DED34EAA5FF30"
@@ -3721,7 +3721,7 @@
 			x: 6.4d
 			y: 18.0d
 			shape: "circle"
-			icon: "apothic_enchanting:infused_breath"
+			icon: { id: "apothic_enchanting:infused_breath" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (7 Gold · Apothic Infused Breath)"
@@ -3732,7 +3732,7 @@
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
+					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
 					id: "2977315BF1920748"
@@ -3758,7 +3758,7 @@
 			x: 8.0d
 			y: 18.0d
 			shape: "circle"
-			icon: "apothic_enchanting:endshelf"
+			icon: { id: "apothic_enchanting:endshelf" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (7 Gold · Apothic Endshelves)"
@@ -3769,7 +3769,7 @@
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
+					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
 					id: "1C108C62DC8A3CA2"

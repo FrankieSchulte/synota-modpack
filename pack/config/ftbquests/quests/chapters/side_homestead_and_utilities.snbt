@@ -4,7 +4,7 @@
 	order_index: 1
 	filename: "side_homestead_and_utilities"
 	title: "Homestead, Storage \\& Utilities"
-	icon: "sophisticatedstorage:controller"
+	icon: { id: "sophisticatedstorage:controller" }
 	default_quest_shape: "rsquare"
 	default_hide_dependency_lines: false
 	quests: [
@@ -16,7 +16,7 @@
 			y: 0.0d
 			shape: "hexagon"
 			size: 1.20d
-			icon: "sophisticatedbackpacks:backpack"
+			icon: { id: "sophisticatedbackpacks:backpack" }
 			description: [
 				"Carry far more loot without cluttering your main inventory.",
 				"",
@@ -52,7 +52,7 @@
 			x: 2.2d
 			y: 0.0d
 			shape: "rsquare"
-			icon: "sophisticatedbackpacks:pickup_upgrade"
+			icon: { id: "sophisticatedbackpacks:pickup_upgrade" }
 			dependencies: ["53C2C99DB1961D5F"]
 			description: [
 				"Upgrades turn a backpack into an active expedition utility kit.",
@@ -89,7 +89,7 @@
 			x: 4.4d
 			y: 0.0d
 			shape: "rsquare"
-			icon: "sophisticatedstorage:controller"
+			icon: { id: "sophisticatedstorage:controller" }
 			dependencies: ["3E72D8C887A40FFC"]
 			description: [
 				"Organize your Tier 1-2 base storage cleanly before Digital Storage arrives in Tier 3.",
@@ -131,7 +131,7 @@
 			x: 6.6d
 			y: 0.0d
 			shape: "rsquare"
-			icon: "ars_nouveau:storage_lectern"
+			icon: { id: "ars_nouveau:storage_lectern" }
 			dependencies: ["1D782A1DF4F81CC2"]
 			description: [
 				"Magic specialists can build a searchable crafting-storage network as early as Tier 2.",
@@ -146,7 +146,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "361F9623852F9342"
@@ -175,7 +175,7 @@
 			x: 8.8d
 			y: 0.0d
 			shape: "rsquare"
-			icon: "waystones:waystone"
+			icon: { id: "waystones:waystone" }
 			dependencies: ["53C2C99DB1961D5F"]
 			description: [
 				"Connect your team's homestead, Aether portal, and distant continental boss camps across wide Tectonic landscapes.",
@@ -190,7 +190,7 @@
 					type: "gamestage"
 					stage: "tier_1_frontier"
 					title: "Requires Tier 1: The Frontier"
-					icon: "synota:guild_initiation_seal"
+					icon: { id: "synota:guild_initiation_seal" }
 				}
 				{
 					id: "224877D4732EF475"
@@ -224,7 +224,7 @@
 			x: 0.0d
 			y: 2.4d
 			shape: "rsquare"
-			icon: "pipez:item_pipe"
+			icon: { id: "pipez:item_pipe" }
 			dependencies: ["1D782A1DF4F81CC2"]
 			description: [
 				"Pipez offers simple, high-speed item, fluid, and energy routing between machines and chests.",
@@ -241,7 +241,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "42D7765256186960"
@@ -287,7 +287,7 @@
 			x: 2.2d
 			y: 2.4d
 			shape: "rsquare"
-			icon: "laserio:laser_node"
+			icon: { id: "laserio:laser_node" }
 			dependencies: ["42AA98BE9597FAF6"]
 			description: [
 				"LaserIO excels at compact, multi-channel automation without spaghetti piping.",
@@ -302,7 +302,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "00F34E2851F554FF"
@@ -348,7 +348,7 @@
 			x: 4.4d
 			y: 2.4d
 			shape: "rsquare"
-			icon: "mob_grinding_utils:saw"
+			icon: { id: "mob_grinding_utils:saw" }
 			dependencies: ["42AA98BE9597FAF6"]
 			description: [
 				"Build a compact, controllable mob farm for drops and XP.",
@@ -365,7 +365,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "1823881450F6A3BE"
@@ -410,7 +410,7 @@
 			x: 6.6d
 			y: 2.4d
 			shape: "rsquare"
-			icon: "enderio:powered_spawner"
+			icon: { id: "enderio:powered_spawner" }
 			dependencies: ["7268CEC21B281C9A"]
 			description: [
 				"Create targeted RF-powered spawners for specific non-boss mobs.",
@@ -427,7 +427,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "096A7700898B9BD2"
@@ -466,7 +466,7 @@
 			x: 8.8d
 			y: 2.4d
 			shape: "rsquare"
-			icon: "hostilenetworks:sim_chamber"
+			icon: { id: "hostilenetworks:sim_chamber" }
 			dependencies: ["1CF8534B36E62B9B"]
 			description: [
 				"Hostile Neural Networks turns RF and Prediction Matrices into Blaze Rods, Ender Pearls, Ghast Tears, and Wither Skulls with zero lag.",
@@ -483,7 +483,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "692898EB0F566105"
@@ -522,7 +522,7 @@
 			x: 11.0d
 			y: 2.4d
 			shape: "rsquare"
-			icon: "industrialforegoing:ore_laser_base"
+			icon: { id: "industrialforegoing:ore_laser_base" }
 			dependencies: ["66B903AF703CDE36"]
 			description: [
 				"Pair Industrial Foregoing's Mob Crusher with an automated Ore Laser array.",
@@ -537,7 +537,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "58CCD2BF371C5657"
@@ -577,7 +577,7 @@
 			x: 0.0d
 			y: 4.8d
 			shape: "rsquare"
-			icon: "lightmanscurrency:vending_machine"
+			icon: { id: "lightmanscurrency:vending_machine" }
 			dependencies: ["53C2C99DB1961D5F"]
 			description: [
 				"Keep your coins safe from Death Stakes and trade crafted goods with friends.",
@@ -621,7 +621,7 @@
 			x: 2.2d
 			y: 4.8d
 			shape: "rsquare"
-			icon: "minecraft:lantern"
+			icon: { id: "minecraft:lantern" }
 			dependencies: ["71CA030F323F1544"]
 			description: [
 				"Dusty Decorations adds 487 rustic building blocks and cozy props for taverns, workshops, and cottages.",

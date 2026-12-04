@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.synota.core.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "SkilletBarWidthMixin",
+    "EpicFightNonCombatAttackMixin",
+    "EpicFightNonCombatGuardMixin",
+    "PlayerReviveOverlayMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

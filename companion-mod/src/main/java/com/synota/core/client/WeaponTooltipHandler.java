@@ -86,7 +86,7 @@ public final class WeaponTooltipHandler {
             }
             if (ap.compatibleWeapons() != null && !ap.compatibleWeapons().isEmpty()) {
                 lines.add(insertIdx++, Component.literal(" ◈ Ammo For: " + ap.compatibleWeapons())
-                        .withStyle(ChatFormatting.DARK_GRAY));
+                        .withStyle(ChatFormatting.GRAY));
             }
             return;
         }

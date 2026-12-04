@@ -4,7 +4,7 @@
 	order_index: 3
 	filename: "tier_3_scorched_depths"
 	title: "Tier 3: Scorched Depths"
-	icon: "cataclysm:flame_eye"
+	icon: { id: "cataclysm:flame_eye" }
 	default_quest_shape: "rsquare"
 	default_hide_dependency_lines: false
 	quests: [
@@ -16,7 +16,7 @@
 			y: 0.0d
 			shape: "hexagon"
 			size: 1.30d
-			icon: "synota:sun_spirit_trophy"
+			icon: { id: "synota:sun_spirit_trophy" }
 			description: [
 				"The Nether Portal and Eternal Starlight are unsealed, and Ancient Debris, Crimson Iron, Dark Ore, and Tier 3 arcane ores are now harvestable.",
 				"",
@@ -32,7 +32,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Unlock Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 			]
 			rewards: [
@@ -51,7 +51,7 @@
 			x: 2.2d
 			y: -3.8d
 			shape: "rsquare"
-			icon: "refinedstorage:controller"
+			icon: { id: "refinedstorage:controller" }
 			dependencies: ["22EA2ED65F9DF1F5"]
 			description: [
 				"Refined Storage consolidates chests into one searchable digital inventory. Requires personal Tech II mastery.",
@@ -68,7 +68,7 @@
 					type: "gamestage"
 					stage: "tech_t2_industrial"
 					title: "Requires Personal Tech II: Industrial"
-					icon: "synota:tech_proof_t2"
+					icon: { id: "synota:tech_proof_t2" }
 				}
 				{
 					id: "1287BD23C94C64AD"
@@ -108,7 +108,7 @@
 			x: 4.4d
 			y: -3.8d
 			shape: "rsquare"
-			icon: "refinedstorage:crafting_grid"
+			icon: { id: "refinedstorage:crafting_grid" }
 			dependencies: ["3771460B758D6122"]
 			description: [
 				"Put your Refined Storage core to work with disks and wireless access.",
@@ -157,7 +157,7 @@
 			x: 6.6d
 			y: -3.8d
 			shape: "rsquare"
-			icon: "enderio:alloy_smelter"
+			icon: { id: "enderio:alloy_smelter" }
 			dependencies: ["2D474617EE6C8F4E"]
 			description: [
 				"Ender IO provides compact multi-bundle conduits and essential late-game alloys.",
@@ -212,7 +212,7 @@
 			x: 8.8d
 			y: -3.8d
 			shape: "rsquare"
-			icon: "enderio:vibrant_alloy_ingot"
+			icon: { id: "enderio:vibrant_alloy_ingot" }
 			dependencies: ["5D9D29F54626715E"]
 			description: [
 				"Ender IO Conduits share a single block space for items, energy, fluids, and redstone at once.",
@@ -270,7 +270,7 @@
 			x: 11.0d
 			y: -3.8d
 			shape: "rsquare"
-			icon: "industrialforegoing:plastic"
+			icon: { id: "industrialforegoing:plastic" }
 			dependencies: ["09BFBF21908F56A2"]
 			description: [
 				"Industrial Foregoing starts with a simple tree-to-plastic loop.",
@@ -325,7 +325,7 @@
 			x: 13.2d
 			y: -3.8d
 			shape: "rsquare"
-			icon: "industrialforegoing:pink_slime_ingot"
+			icon: { id: "industrialforegoing:pink_slime_ingot" }
 			dependencies: ["784F637C093F90DE"]
 			description: [
 				"Unlock mid- and high-tier Industrial Foregoing frames.",
@@ -381,7 +381,7 @@
 			y: -3.8d
 			shape: "diamond"
 			size: 1.25d
-			icon: "synota:tech_proof_t3"
+			icon: { id: "synota:tech_proof_t3" }
 			dependencies: ["7B5096BCA4E00452"]
 			description: [
 				"Forge your Tier 3 Tech proof: the Logistics Core Seal (Vibrant Alloy, Oritech Processing Unit, RS2 Advanced Processor, RS2 Machine Casing, Ender IO Void Chassis, and IF Advanced Machine Frame — check JEI for exact layout).",
@@ -405,7 +405,7 @@
 					id: "269862A3B2B98BE8"
 					type: "command"
 					title: "Personal Stage: Tech III Logistics"
-					icon: "synota:tech_proof_t3"
+					icon: { id: "synota:tech_proof_t3" }
 					command: "/astages add @p tech_t3_logistics"
 					elevate_perms: true
 					silent: true
@@ -430,7 +430,7 @@
 			x: 2.2d
 			y: 3.8d
 			shape: "rsquare"
-			icon: "occultism:dictionary_of_spirits"
+			icon: { id: "occultism:dictionary_of_spirits" }
 			dependencies: ["22EA2ED65F9DF1F5"]
 			description: [
 				"Occultism summons utility spirits for storage, ore crushing, and dimensional mining. Requires personal Magic II mastery.",
@@ -447,7 +447,7 @@
 					type: "gamestage"
 					stage: "magic_t2_botanical"
 					title: "Requires Personal Magic II: Botanical"
-					icon: "synota:magic_proof_t2"
+					icon: { id: "synota:magic_proof_t2" }
 				}
 				{
 					id: "523FC05C095F59B7"
@@ -488,7 +488,7 @@
 			x: 4.4d
 			y: 3.8d
 			shape: "rsquare"
-			icon: "occultism:golden_sacrificial_bowl"
+			icon: { id: "occultism:golden_sacrificial_bowl" }
 			dependencies: ["3464C13E8F446999"]
 			description: [
 				"Every Occultism ritual uses chalk glyphs drawn around a Golden Sacrificial Bowl.",
@@ -543,7 +543,7 @@
 			x: 6.6d
 			y: 3.8d
 			shape: "rsquare"
-			icon: "occultism:storage_controller"
+			icon: { id: "occultism:storage_controller" }
 			dependencies: ["032B54BA152C28B2"]
 			description: [
 				"Occultism gives Magic players their own wireless storage system and spirit-infused ore mining.",
@@ -596,7 +596,7 @@
 			x: 8.8d
 			y: 3.8d
 			shape: "rsquare"
-			icon: "malum:spirit_altar"
+			icon: { id: "malum:spirit_altar" }
 			dependencies: ["26142F4F2FE2DE29"]
 			description: [
 				"Malum channels elemental spirits harvested from creatures into Soul Stained Steel and runic gear.",
@@ -651,7 +651,7 @@
 			x: 11.0d
 			y: 3.8d
 			shape: "rsquare"
-			icon: "malum:soul_stained_steel_ingot"
+			icon: { id: "malum:soul_stained_steel_ingot" }
 			dependencies: ["138C35E8BE2BB566"]
 			description: [
 				"Perform Spirit Infusions at your Spirit Altar to forge Malum's signature metals.",
@@ -708,7 +708,7 @@
 			x: 13.2d
 			y: 3.8d
 			shape: "rsquare"
-			icon: "forbidden_arcanus:hephaestus_forge"
+			icon: { id: "forbidden_arcanus:hephaestus_forge" }
 			dependencies: ["3C74F43479B84BDB"]
 			description: [
 				"Combine EvilCraft's sanguine infusion with Forbidden \\& Arcanus ritual smithing.",
@@ -763,7 +763,7 @@
 			y: 3.8d
 			shape: "diamond"
 			size: 1.25d
-			icon: "synota:magic_proof_t3"
+			icon: { id: "synota:magic_proof_t3" }
 			dependencies: ["187CE41E3607B771"]
 			description: [
 				"Craft your Tier 3 Magic proof: the Spirit Conduit Seal (Dark Power Gem, Mundabitur Dust, Iesnium Ingot, Blood Infusion Core, Arcane Crystal, Hallowed Gold, and Refined Soulstone — check JEI for exact layout).",
@@ -787,7 +787,7 @@
 					id: "2138D53699AE02B7"
 					type: "command"
 					title: "Personal Stage: Magic III Occult"
-					icon: "synota:magic_proof_t3"
+					icon: { id: "synota:magic_proof_t3" }
 					command: "/astages add @p magic_t3_occult"
 					elevate_perms: true
 					silent: true
@@ -812,7 +812,7 @@
 			x: 2.2d
 			y: 0.0d
 			shape: "rsquare"
-			icon: "minecraft:netherite_ingot"
+			icon: { id: "minecraft:netherite_ingot" }
 			dependencies: ["22EA2ED65F9DF1F5"]
 			description: [
 				"Step through your Nether Portal into the overhauled Incendium Nether.",
@@ -827,7 +827,7 @@
 					type: "dimension"
 					dimension: "minecraft:the_nether"
 					title: "Enter The Nether"
-					icon: "minecraft:netherrack"
+					icon: { id: "minecraft:netherrack" }
 				}
 				{
 					id: "33F42C5A6C14B605"
@@ -862,7 +862,7 @@
 			x: 5.4d
 			y: 0.0d
 			shape: "rsquare"
-			icon: "cataclysm:flame_eye"
+			icon: { id: "cataclysm:flame_eye" }
 			dependencies: ["29A3491DA848A472"]
 			description: [
 				"Strengthen your gear and locate the Tier 3 Nether Lords.",
@@ -911,7 +911,7 @@
 			y: 0.0d
 			shape: "diamond"
 			size: 1.00d
-			icon: "synota:convergence_catalyst"
+			icon: { id: "synota:convergence_catalyst" }
 			dependencies: ["12CB05D0F6AF59AD", "53DCD418AC585422"]
 			min_required_dependencies: 1
 			description: [
@@ -942,7 +942,7 @@
 			y: 0.0d
 			shape: "octagon"
 			size: 1.60d
-			icon: "synota:nether_lord_trophy"
+			icon: { id: "synota:nether_lord_trophy" }
 			dependencies: ["33CFBBFA788E31D3", "032A7C8DDEABA649"]
 			description: [
 				"Track and defeat either Tier 3 Cataclysm Nether Lord:",
@@ -977,7 +977,7 @@
 					id: "7C69B2B3FC8576F8"
 					type: "command"
 					title: "Record Tier 3 Boss Kill"
-					icon: "synota:nether_lord_trophy"
+					icon: { id: "synota:nether_lord_trophy" }
 					command: "/astages add @p boss_t3_nether_lord_slain"
 					elevate_perms: true
 					silent: true
@@ -987,7 +987,7 @@
 					id: "140458BA3FBE6097"
 					type: "command"
 					title: "Unlock Tier 4: Void \\& Mastery"
-					icon: "minecraft:ender_eye"
+					icon: { id: "minecraft:ender_eye" }
 					command: "/astages add @p tier_4_void_mastery"
 					elevate_perms: true
 					silent: true
@@ -1019,7 +1019,7 @@
 			y: 2.0d
 			shape: "rsquare"
 			optional: true
-			icon: "cataclysm:ignitium_ingot"
+			icon: { id: "cataclysm:ignitium_ingot" }
 			dependencies: ["58D416B15F1DA3AF"]
 			description: [
 				"Only one Nether Lord is required to open Tier 4, but defeating both earns Ignitium armor, the Infernal Forge, and a bonus guild payout."
@@ -1031,7 +1031,7 @@
 					entity: "cataclysm:netherite_monstrosity"
 					value: 1L
 					title: "Defeat Netherite Monstrosity"
-					icon: "cataclysm:monstrous_eye"
+					icon: { id: "cataclysm:monstrous_eye" }
 				}
 				{
 					id: "4415828E9D94C10C"
@@ -1039,7 +1039,7 @@
 					entity: "cataclysm:ignis"
 					value: 1L
 					title: "Defeat Ignis"
-					icon: "cataclysm:flame_eye"
+					icon: { id: "cataclysm:flame_eye" }
 				}
 			]
 			rewards: [
@@ -1069,7 +1069,7 @@
 			y: -5.8d
 			shape: "rsquare"
 			optional: true
-			icon: "refinedstorage_quartz_arsenal:wireless_crafting_grid"
+			icon: { id: "refinedstorage_quartz_arsenal:wireless_crafting_grid" }
 			dependencies: ["2D474617EE6C8F4E"]
 			description: [
 				"Once your Refined Storage 2 Controller and Crafting Grid are running, cut the cord around your workshop.",
@@ -1107,7 +1107,7 @@
 			y: -5.8d
 			shape: "rsquare"
 			optional: true
-			icon: "laserio:laser_node"
+			icon: { id: "laserio:laser_node" }
 			dependencies: ["09BFBF21908F56A2"]
 			description: [
 				"LaserIO complements Ender IO Conduits when you need surgical, multi-channel item, fluid, energy, and redstone transfers across a room.",
@@ -1145,7 +1145,7 @@
 			y: -5.8d
 			shape: "rsquare"
 			optional: true
-			icon: "hostilenetworks:sim_chamber"
+			icon: { id: "hostilenetworks:sim_chamber" }
 			dependencies: ["784F637C093F90DE"]
 			description: [
 				"Hostile Neural Networks replaces laggy late-game mob spawners with clean RF simulation.",
@@ -1188,7 +1188,7 @@
 			y: -5.8d
 			shape: "rsquare"
 			optional: true
-			icon: "industrialforegoing:mob_crusher"
+			icon: { id: "industrialforegoing:mob_crusher" }
 			dependencies: ["7B5096BCA4E00452"]
 			description: [
 				"Industrial Foregoing's machine frames unlock two of Tier 3's strongest utility setups.",
@@ -1226,7 +1226,7 @@
 			y: 5.8d
 			shape: "rsquare"
 			optional: true
-			icon: "evilcraft:blood_extractor"
+			icon: { id: "evilcraft:blood_extractor" }
 			dependencies: ["3464C13E8F446999"]
 			description: [
 				"EvilCraft opens a dark sanguine alchemy path that feeds both Tier 3 and Tier 4 Magic Mastery.",
@@ -1269,7 +1269,7 @@
 			y: 5.8d
 			shape: "rsquare"
 			optional: true
-			icon: "evilcraft:blood_infuser"
+			icon: { id: "evilcraft:blood_infuser" }
 			dependencies: ["2C2BD8DF8E646495"]
 			description: [
 				"Turn harvested Blood into dark machinery, weather rituals, and Tier 3 proof reagents.",
@@ -1312,7 +1312,7 @@
 			y: 5.8d
 			shape: "rsquare"
 			optional: true
-			icon: "evilcraft:mace_of_distortion"
+			icon: { id: "evilcraft:mace_of_distortion" }
 			dependencies: ["26ED2A8F4800A883"]
 			description: [
 				"EvilCraft's utility arsenal pairs agile blood-fueled flight with area-of-effect combat relics.",
@@ -1350,7 +1350,7 @@
 			y: 5.8d
 			shape: "rsquare"
 			optional: true
-			icon: "enigmaticlegacyplus:the_acknowledgment"
+			icon: { id: "enigmaticlegacyplus:the_acknowledgment" }
 			dependencies: ["3C74F43479B84BDB"]
 			description: [
 				"Enigmatic Legacy+ introduces high-impact curios, scrolls, and optional hard-mode relics.",
@@ -1388,7 +1388,7 @@
 			y: 1.9d
 			shape: "rsquare"
 			optional: true
-			icon: "eternal_starlight:blossom_of_stars"
+			icon: { id: "eternal_starlight:blossom_of_stars" }
 			dependencies: ["22EA2ED65F9DF1F5"]
 			description: [
 				"Sealed until Tier 3, the Eternal Starlight is a twilight dimension of luminous forests, crystalline caverns, and ancient boss citadels.",
@@ -1403,7 +1403,7 @@
 					type: "dimension"
 					dimension: "eternal_starlight:starlight"
 					title: "Enter the Eternal Starlight"
-					icon: "eternal_starlight:orb_of_prophecy"
+					icon: { id: "eternal_starlight:orb_of_prophecy" }
 				}
 			]
 			rewards: [
@@ -1433,7 +1433,7 @@
 			y: 1.3d
 			shape: "rsquare"
 			optional: true
-			icon: "eternal_starlight:golem_steel_greatsword"
+			icon: { id: "eternal_starlight:golem_steel_greatsword" }
 			dependencies: ["4958E40C2676EDC1"]
 			description: [
 				"Deep within the Eternal Starlight stands the Golem Forge, home to the Starlight Golem.",
@@ -1449,7 +1449,7 @@
 					entity: "eternal_starlight:starlight_golem"
 					value: 1L
 					title: "Defeat the Starlight Golem"
-					icon: "eternal_starlight:golem_steel_ingot"
+					icon: { id: "eternal_starlight:golem_steel_ingot" }
 				}
 			]
 			rewards: [
@@ -1474,7 +1474,7 @@
 			y: 2.5d
 			shape: "rsquare"
 			optional: true
-			icon: "eternal_starlight:petal_scythe"
+			icon: { id: "eternal_starlight:petal_scythe" }
 			dependencies: ["4958E40C2676EDC1"]
 			description: [
 				"The overgrown Cursed Garden within the Eternal Starlight harbors the Lunar Monstrosity.",
@@ -1490,7 +1490,7 @@
 					entity: "eternal_starlight:lunar_monstrosity"
 					value: 1L
 					title: "Defeat the Lunar Monstrosity"
-					icon: "eternal_starlight:petal_scythe"
+					icon: { id: "eternal_starlight:petal_scythe" }
 				}
 			]
 			rewards: [
@@ -1515,7 +1515,7 @@
 			y: -1.9d
 			shape: "rsquare"
 			optional: true
-			icon: "block_factorys_bosses:kraken_trident"
+			icon: { id: "block_factorys_bosses:kraken_trident" }
 			dependencies: ["22EA2ED65F9DF1F5"]
 			description: [
 				"An optional Tier 3 boss bounty from Bosses' Rise.",
@@ -1531,7 +1531,7 @@
 					entity: "block_factorys_bosses:kraken"
 					value: 1L
 					title: "Defeat Nerakyss, The Kraken"
-					icon: "block_factorys_bosses:kraken_trident"
+					icon: { id: "block_factorys_bosses:kraken_trident" }
 				}
 			]
 			rewards: [
@@ -1556,7 +1556,7 @@
 			y: 1.9d
 			shape: "rsquare"
 			optional: true
-			icon: "block_factorys_bosses:dragon_shank"
+			icon: { id: "block_factorys_bosses:dragon_shank" }
 			dependencies: ["22EA2ED65F9DF1F5"]
 			description: [
 				"An optional Tier 3 boss bounty from Bosses' Rise.",
@@ -1572,7 +1572,7 @@
 					entity: "block_factorys_bosses:infernal_dragon"
 					value: 1L
 					title: "Defeat Ashlord, The Infernal Dragon"
-					icon: "block_factorys_bosses:dragon_shank"
+					icon: { id: "block_factorys_bosses:dragon_shank" }
 				}
 			]
 			rewards: [
@@ -1597,7 +1597,7 @@
 			y: -5.8d
 			shape: "rsquare"
 			optional: true
-			icon: "modern_industrialization:electric_blast_furnace"
+			icon: { id: "modern_industrialization:electric_blast_furnace" }
 			dependencies: ["3771460B758D6122"]
 			description: [
 				"Step Modern Industrialization into the Electrical Age during Tier 3.",
@@ -1640,7 +1640,7 @@
 			y: -5.8d
 			shape: "rsquare"
 			optional: true
-			icon: "justdirethings:celestigem"
+			icon: { id: "justdirethings:celestigem" }
 			dependencies: ["5D9D29F54626715E"]
 			description: [
 				"Push both Just Dire Things and Oritech into Tier 3 alloys and processors.",
@@ -1684,7 +1684,7 @@
 			y: -5.8d
 			shape: "rsquare"
 			optional: true
-			icon: "fluxnetworks:flux_plug"
+			icon: { id: "fluxnetworks:flux_plug" }
 			dependencies: ["09BFBF21908F56A2"]
 			description: [
 				"Eliminate miles of power cabling across dimensions with Flux Networks.",
@@ -1733,7 +1733,7 @@
 			y: -7.6d
 			shape: "rsquare"
 			optional: true
-			icon: "compactmachines:personal_shrinking_device"
+			icon: { id: "compactmachines:personal_shrinking_device" }
 			dependencies: ["5D29A6E83C41B7F0"]
 			description: [
 				"Keep your Overworld homestead clean and FPS-friendly by building mob farms, ore lines, and power plants inside pocket rooms.",
@@ -1777,7 +1777,7 @@
 			y: -1.9d
 			shape: "rsquare"
 			optional: true
-			icon: "scguns:auto_turret"
+			icon: { id: "scguns:auto_turret" }
 			dependencies: ["29A3491DA848A472"]
 			description: [
 				"Tier 3 unlocks Scorched Guns' Nether Sulfur and Vehement Coal veins alongside Diamond Steel, Piglin, and Deep Dark Blueprint weaponry.",
@@ -1821,7 +1821,7 @@
 			y: 5.8d
 			shape: "rsquare"
 			optional: true
-			icon: "ars_ocultas:altar"
+			icon: { id: "ars_ocultas:altar" }
 			dependencies: ["032B54BA152C28B2"]
 			description: [
 				"Ars Ocultas links your Ars Nouveau Source jars directly into Occultism ritual circles.",
@@ -1857,7 +1857,7 @@
 			y: 5.8d
 			shape: "rsquare"
 			optional: true
-			icon: "cataclysm_spellbooks:ignis_spell_book"
+			icon: { id: "cataclysm_spellbooks:ignis_spell_book" }
 			dependencies: ["33CFBBFA788E31D3"]
 			description: [
 				"Cataclysm: Spellbooks weaves Iron's Spells directly into Cataclysm's boss progression with boss-themed spellbooks, staves, and caster armor.",
@@ -1893,7 +1893,7 @@
 			y: 5.8d
 			shape: "rsquare"
 			optional: true
-			icon: "reliquary:fortune_coin"
+			icon: { id: "reliquary:fortune_coin" }
 			dependencies: ["561517EF8574B844"]
 			description: [
 				"Reliquary Reincarnations turns rare mob drops into timeless magical utilities and survival relics.",

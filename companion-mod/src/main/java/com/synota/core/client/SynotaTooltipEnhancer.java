@@ -93,6 +93,10 @@ public final class SynotaTooltipEnhancer {
             // 1. Defensive fallback: rewrite bare "Unfamiliar Item" -> "Unfamiliar Item (Tier X)"
             normalizeUnfamiliarTitle(stack, lines);
 
+            // 1b. Universal deduplication: drop identical duplicate effect/description lines added by
+            //     overlapping tooltip mods (e.g. Delight addons + FoodEffectTooltips)
+            deduplicateTooltipLines(lines);
+
             // 2. Fold Total Energy Stored + skipped mod-added info tooltips behind Hold Ctrl
             boolean ctrlHeld = isControlDownSafely();
             boolean foldedAny = false;
@@ -132,6 +136,55 @@ public final class SynotaTooltipEnhancer {
         if (tier > 0) {
             lines.set(0, Component.literal("Unfamiliar Item (Tier " + tier + ")").withStyle(title.getStyle()));
         }
+    }
+
+    // ------------------------------------------------------------------------
+    // 1b. Universal Tooltip Line Deduplication
+    // ------------------------------------------------------------------------
+    private static void deduplicateTooltipLines(List<Component> lines) {
+        if (lines.size() <= 2) return;
+
+        Set<String> seen = new HashSet<>(lines.size());
+        List<Component> deduped = new ArrayList<>(lines.size());
+        deduped.add(lines.get(0));
+
+        boolean removedAny = false;
+        for (int i = 1; i < lines.size(); i++) {
+            Component comp = lines.get(i);
+            String plain = comp != null ? comp.getString() : "";
+            String trimmed = plain.trim();
+
+            // Always preserve blank spacing lines & container stack listings ("Cobblestone x64")
+            if (trimmed.isEmpty() || isContainerQuantityLine(trimmed)) {
+                deduped.add(comp);
+                continue;
+            }
+
+            String normalized = trimmed.toLowerCase(Locale.ROOT).replaceAll("\\s+", " ");
+            if (!seen.add(normalized)) {
+                removedAny = true;
+                continue;
+            }
+            deduped.add(comp);
+        }
+
+        if (removedAny) {
+            lines.clear();
+            lines.addAll(deduped);
+        }
+    }
+
+    private static boolean isContainerQuantityLine(String trimmed) {
+        // Preserve repeated shulker/bundle item counts like "Cobblestone x64" or separator rules
+        if (trimmed.startsWith("---") || trimmed.startsWith("===")) return true;
+        int idx = trimmed.lastIndexOf(" x");
+        if (idx > 0 && idx + 2 < trimmed.length()) {
+            for (int i = idx + 2; i < trimmed.length(); i++) {
+                if (!Character.isDigit(trimmed.charAt(i))) return false;
+            }
+            return true;
+        }
+        return false;
     }
 
     // ------------------------------------------------------------------------

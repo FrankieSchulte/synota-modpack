@@ -9,7 +9,7 @@
 	drop_loot_crates: false
 	emergency_items_cooldown: 300
 	grid_scale: 0.5d
-	icon: "synota:guild_charter"
+	icon: { id: "synota:guild_charter" }
 	lock_message: ""
 	loot_crate_no_drop: {
 		boss: 0

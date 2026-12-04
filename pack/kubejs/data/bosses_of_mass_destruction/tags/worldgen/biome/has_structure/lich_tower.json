@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    "#minecraft:is_ocean",
+    "#c:is_ocean",
+    "#minecraft:is_deep_ocean",
+    "#c:is_deep_ocean",
+    "minecraft:frozen_ocean",
+    "minecraft:deep_frozen_ocean"
+  ]
+}

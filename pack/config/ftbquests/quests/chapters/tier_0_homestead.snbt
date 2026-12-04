@@ -4,7 +4,7 @@
 	order_index: 0
 	filename: "tier_0_homestead"
 	title: "Tier 0: Primitive Homestead"
-	icon: "farmersdelight:cooking_pot"
+	icon: { id: "farmersdelight:cooking_pot" }
 	default_quest_shape: "rsquare"
 	default_hide_dependency_lines: false
 	quests: [
@@ -16,7 +16,7 @@
 			y: 0.0d
 			shape: "hexagon"
 			size: 1.30d
-			icon: "synota:guild_charter"
+			icon: { id: "synota:guild_charter" }
 			description: [
 				"Welcome to Tier 0: Primitive Homestead.",
 				"",
@@ -30,7 +30,7 @@
 					type: "gamestage"
 					stage: "tier_0_homestead"
 					title: "Enter Tier 0: Primitive Homestead"
-					icon: "synota:guild_charter"
+					icon: { id: "synota:guild_charter" }
 				}
 			]
 			rewards: [
@@ -54,7 +54,7 @@
 			x: 2.2d
 			y: 0.0d
 			shape: "rsquare"
-			icon: "minecraft:copper_ingot"
+			icon: { id: "minecraft:copper_ingot" }
 			dependencies: ["1D8327667A7F38DA"]
 			description: [
 				"Copper is your primary metal during Tier 0 while iron, tin, silver, and lead veins remain disguised as stone.",
@@ -97,7 +97,7 @@
 			x: 4.4d
 			y: -1.6d
 			shape: "rsquare"
-			icon: "farmersdelight:cooking_pot"
+			icon: { id: "farmersdelight:cooking_pot" }
 			dependencies: ["7CD1AEA8BEA44142"]
 			description: [
 				"Build a compact starter kitchen for hearty meals.",
@@ -140,7 +140,7 @@
 			x: 6.6d
 			y: -1.6d
 			shape: "rsquare"
-			icon: "farmersdelight:beef_stew"
+			icon: { id: "farmersdelight:beef_stew" }
 			dependencies: ["365F94A7A80C6141"]
 			description: [
 				"Cook your first hearty dish and start building food diversity.",
@@ -180,7 +180,7 @@
 			x: 4.4d
 			y: 1.6d
 			shape: "rsquare"
-			icon: "shippingbin:shipping_bin"
+			icon: { id: "shippingbin:shipping_bin" }
 			dependencies: ["7CD1AEA8BEA44142"]
 			description: [
 				"The Shipping Bin is your reliable coin income stream throughout the pack.",
@@ -219,7 +219,7 @@
 			x: 6.6d
 			y: 1.6d
 			shape: "rsquare"
-			icon: "bountiful:bountyboard"
+			icon: { id: "bountiful:bountyboard" }
 			dependencies: ["7251E179077BC8D1"]
 			description: [
 				"Combine Bounty Boards with a Wallet to earn and organize coins cleanly.",
@@ -264,7 +264,7 @@
 			y: 0.0d
 			shape: "octagon"
 			size: 1.50d
-			icon: "synota:guild_initiation_seal"
+			icon: { id: "synota:guild_initiation_seal" }
 			dependencies: ["5FE99C78AF6E1C9A", "14E4CABBC94ED361"]
 			description: [
 				"Combine Copper, Flint, Paper, Leather, and a Hearty Meal to craft the Guild Initiation Seal.",
@@ -297,7 +297,7 @@
 					id: "2B5C0CDDCEC380DB"
 					type: "command"
 					title: "Unlock Tier 1: The Frontier \\& Forges"
-					icon: "synota:guild_initiation_seal"
+					icon: { id: "synota:guild_initiation_seal" }
 					command: "/astages add @p tier_1_frontier"
 					elevate_perms: true
 					silent: true
@@ -329,7 +329,7 @@
 			y: -3.4d
 			shape: "rsquare"
 			optional: true
-			icon: "chipped:carpenters_table"
+			icon: { id: "chipped:carpenters_table" }
 			dependencies: ["7CD1AEA8BEA44142"]
 			description: [
 				"Chipped adds seven specialized drafting benches that restyle vanilla wood, stone, glass, wool, and terracotta into rich architectural variants.",
@@ -367,7 +367,7 @@
 			y: -3.4d
 			shape: "rsquare"
 			optional: true
-			icon: "dustydecorations:apple_barrel"
+			icon: { id: "dustydecorations:apple_barrel" }
 			dependencies: ["5E4952F059C720F6"]
 			description: [
 				"Dusty Decorations supplies rustic shelves, crates, banisters, wicker baskets, jars, and pantry barrels to bring your starter base to life.",
@@ -405,7 +405,7 @@
 			y: -3.4d
 			shape: "rsquare"
 			optional: true
-			icon: "solonion:food_book"
+			icon: { id: "solonion:food_book" }
 			dependencies: ["5FE99C78AF6E1C9A"]
 			description: [
 				"Spice of Life: Onion rewards rotating different Farmer's Delight meals instead of eating the same bread forever.",
@@ -443,7 +443,7 @@
 			y: 3.4d
 			shape: "rsquare"
 			optional: true
-			icon: "supplementaries:sack"
+			icon: { id: "supplementaries:sack" }
 			dependencies: ["7CD1AEA8BEA44142"]
 			description: [
 				"Supplementaries fills your early homestead with practical, low-tech tools and signage.",
@@ -481,7 +481,7 @@
 			y: 3.4d
 			shape: "rsquare"
 			optional: true
-			icon: "biomeswevegone:red_maple_sapling"
+			icon: { id: "biomeswevegone:red_maple_sapling" }
 			dependencies: ["1D8327667A7F38DA"]
 			description: [
 				"Alongside Terralith's dramatic terrain, Oh The Biomes We've Gone adds 23 peaceful Tier 0 starter biomes including Sakura Groves, Rose Fields, Orchards, Prairies, Pumpkin Valleys, Maple Taigas, and Aspen Boreals.",

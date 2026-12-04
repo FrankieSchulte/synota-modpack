@@ -159,6 +159,10 @@
       "sha256": "110a502ec69c98e6e4af88d6cc84a555a2d379aa1e6d1ee6f373790dfe24825e"
     },
     {
+      "path": "config/astages-common.toml",
+      "sha256": "763e07d3e61adfa2993a5cde410a475939225c16d8a6a3019c444db4c47d043e"
+    },
+    {
       "path": "config/badoptimizations.txt",
       "sha256": "48e943609b1d9f8eae7ead14bf2abb538d6729076575b65027bc9582210519ec"
     },
@@ -216,7 +220,7 @@
     },
     {
       "path": "config/epicfight-client.toml",
-      "sha256": "dbc095ef495bd5a276e00711770e56d713ad415e83f2a29eaa941ba448f03147"
+      "sha256": "9043dd15829e3973e1b6fde2ef116769ae03c7b8de05d4412ed216b2193333ad"
     },
     {
       "path": "config/epicfight-common.toml",
@@ -251,6 +255,10 @@
       "sha256": "95d11f747f7c72c6a94f2bbd9184598868a6221e5d7e5ec142c0cd06bbee54f3"
     },
     {
+      "path": "config/foodeffecttooltips-client.toml",
+      "sha256": "f1144cb4fc2ef35d3e63ddcba221ca92bd818d39c6130301f376ed5bcca3b694"
+    },
+    {
       "path": "config/forbidden_arcanus-common.toml",
       "sha256": "0793c1a2b6122756e880678f2254b1f24e4b2a9f00613bfab0d1c09ec25b3617"
     },
@@ -264,75 +272,75 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/frontier_guild_market.snbt",
-      "sha256": "0adb3a93a18685361983fffe7985991df5f3354a0d64b8315ec33a31b01ca972"
+      "sha256": "82861958837521f2729e6367052111dc956a1f0dff1853d4ba83802ba23f0065"
     },
     {
       "path": "config/ftbquests/quests/chapters/guild_handbook.snbt",
-      "sha256": "4d78eac595e21100082fecddc8248df1dc7cbbceb9ce8bd4497a159357d5920e"
+      "sha256": "8038b1d299e0efdd5dd51c081222758c50b934459866651bb29b39e40ae1df26"
     },
     {
       "path": "config/ftbquests/quests/chapters/market_combat_manuals.snbt",
-      "sha256": "d78141763ae156869b846a9da191be51938bc3e4b5055b69dd2fd8cdf73c0e74"
+      "sha256": "ee28ba73bb5ff213673170c7ec840fdb88fd1bd1d3a83c269b0d14e33ed7a9d1"
     },
     {
       "path": "config/ftbquests/quests/chapters/market_materials_and_trackers.snbt",
-      "sha256": "922bd78c88992a45c790d7826ae412664939ff8723d77c5ed305d06a5c4456e6"
+      "sha256": "55abf2938c392d0739dc4b7339eb4dbbabfe0a66039b0644823a20f5bfc93fcd"
     },
     {
       "path": "config/ftbquests/quests/chapters/side_armors_compendium.snbt",
-      "sha256": "6dfb14db23e79c980e1a2a88771df31c1a619f6f82acf2f1058458a00a133e19"
+      "sha256": "21ba8222fa09f29fb75d99d784cf4c3aa0af360363e4ffdd3ee43e225a423975"
     },
     {
       "path": "config/ftbquests/quests/chapters/side_boss_bestiary.snbt",
-      "sha256": "4696672feae0c3480fa177b0306bf59e3c319866f13c4fae10a7e5e9c7aa3b07"
+      "sha256": "561c33d57270376fce8892d1ce20abfafcddf8493402b4f397d1e4f8d4c852ec"
     },
     {
       "path": "config/ftbquests/quests/chapters/side_combat_and_relics.snbt",
-      "sha256": "d7d6c0d7512d6f888225f3c650e877dca84e71a25e47260c8d9386fcde6e4f3d"
+      "sha256": "6c43050e953db76c777421c99f872434404cd9b4525641b4dc43598aec85d082"
     },
     {
       "path": "config/ftbquests/quests/chapters/side_culinary_and_ranching.snbt",
-      "sha256": "b8010df2c7f5d708cb6289cda19286979cb5080e5c955e319c7db4e6bea192b9"
+      "sha256": "1d7830648263ca8ec13b4017c91bbe8884a5e3692fc1d912debccbbfbe8c33fc"
     },
     {
       "path": "config/ftbquests/quests/chapters/side_homestead_and_utilities.snbt",
-      "sha256": "30521d3fbd1950611ade7c1f11fc9bc245d078e8942672a9ac0e121f29c88fab"
+      "sha256": "7666e7da95ddd3326fa64915d0574d527d97b701e48584afedf8d7f7054ed8e6"
     },
     {
       "path": "config/ftbquests/quests/chapters/side_starlight_and_bosses.snbt",
-      "sha256": "edb215129795b467eb33873f7ca9b701b800d8f8ed67352c775e79b8fba5bb5c"
+      "sha256": "02e64d05fb52ea0d35a3a86e71dc8ad3b93be019c4300bf45802e843d07995ae"
     },
     {
       "path": "config/ftbquests/quests/chapters/side_weapons_compendium.snbt",
-      "sha256": "e05926b347b31a426dddad026d8f6c7e87f24b9c0d1b0562513aca51abc596da"
+      "sha256": "fa96e761e50b3e6d048384d86cad194d9f893553b3515f14e10e47fe9986ba9c"
     },
     {
       "path": "config/ftbquests/quests/chapters/tier_0_homestead.snbt",
-      "sha256": "163708a935499e8a23de745d9b2896bf05cf88a12c168052662e6285b6985153"
+      "sha256": "b705eee35e99de0497bc3d017f793c73fe9765726fbfbd1da93071e4d0af0462"
     },
     {
       "path": "config/ftbquests/quests/chapters/tier_1_frontier.snbt",
-      "sha256": "ae3ea5b5adb70e4b85b7f5158c01e5639095814159fa2f0869a2ac0645656073"
+      "sha256": "077ce52fe12ac058571e31e8be2dee971f65fc9a55e4b1497243817eb2e87430"
     },
     {
       "path": "config/ftbquests/quests/chapters/tier_2_sky_and_steel.snbt",
-      "sha256": "9b0a7cd56710bf6e163f8143b5ef82028218324d484fb73b878171a3bb0b2f99"
+      "sha256": "97914b555669a5858acbc571b233b5e5bae024b8815afe2adcd9115a511e7fd0"
     },
     {
       "path": "config/ftbquests/quests/chapters/tier_3_scorched_depths.snbt",
-      "sha256": "c77f3fcc16b4f633439385dc7e9eaf17b90ce8381761f2ce23cba7c4c5d19b32"
+      "sha256": "e34b6ce7673a101a9263ac744abd16eb3fb7d40106779d827c19550d5a600103"
     },
     {
       "path": "config/ftbquests/quests/chapters/tier_4_void_mastery.snbt",
-      "sha256": "3fa87544ed6b7477e35a07efad42388fa2a64ced0977e8b50c03ba2e69ffd33f"
+      "sha256": "9d25b95064448e052980382aaef76fdc23186d609f00595cc478486c93932d2e"
     },
     {
       "path": "config/ftbquests/quests/chapters/tier_5_magitech_convergence.snbt",
-      "sha256": "d13880b3eb5f2fad1cfb3978d629b0efb8c90828c6389267c03784a21c5ecca9"
+      "sha256": "e92f306451ab72d15c3e06dc99105b088e40526d4540f7db640f3c0e7212a3ff"
     },
     {
       "path": "config/ftbquests/quests/data.snbt",
-      "sha256": "c393bce6e4524688e6197b0da886964e5f8313741b43417180dccc312fa72943"
+      "sha256": "0a0554151124425a365b4b18f8e8edd0f8a84c29bd72a9ddebbf364678d277f5"
     },
     {
       "path": "config/handson_delight.properties",
@@ -348,7 +356,7 @@
     },
     {
       "path": "config/inventory_tabs.json",
-      "sha256": "5cb0806e00df97516de9fdea1810b240caaea1e91aa06daf946fa31ac2d88284"
+      "sha256": "ddcceb76e6046884a5c2b81807b62fd08ad7c9a2e1e779bf17e997642945defe"
     },
     {
       "path": "config/invmove.json",
@@ -368,7 +376,7 @@
     },
     {
       "path": "config/item_descriptions.toml",
-      "sha256": "5d260a43690075a55692e3e51210e0dbcfdae5c27472c662e7b12b453b7d33ee"
+      "sha256": "6b1cb892e33934912a31b6afc50f134cba371bb0349cc17c71102c8c92eda3f4"
     },
     {
       "path": "config/jei/jei-client.ini",
@@ -491,6 +499,10 @@
       "sha256": "27c4d29366067fffd3449196b5ba95ef04038a3fc39e503bd0354021600bf758"
     },
     {
+      "path": "config/roxy-compat.json",
+      "sha256": "4d894f3d4afe519afca0cb34deac63821f6ad062baf6a2a8e0f63984a277fa86"
+    },
+    {
       "path": "config/scguns-common.toml",
       "sha256": "1e9a5b960ceeea87fa2c13bbb214700fb7ad42e4489a1e7926ab07efba4d433e"
     },
@@ -520,7 +532,7 @@
     },
     {
       "path": "config/sodium-options.json",
-      "sha256": "e1419115478e1707348c08d8f24fa801cbeffc621d91cb9bb797bea13223cb0b"
+      "sha256": "abe23c20d2f312efe7f15931657a68a0000984f609f861ac25e2da16e7f96fc3"
     },
     {
       "path": "config/sound_physics_remastered/occlusion.properties",
@@ -547,12 +559,16 @@
       "sha256": "ddbb7f0c24ca705c04c0d9b55a23afce0ad9f4a59cbaa4ee24a59cef4ea7a0d8"
     },
     {
+      "path": "config/structureessentials.json",
+      "sha256": "3a457275ab1bbe3b3df11ab29f21a65a87bf7f71cca4a5f7457ca890fad84662"
+    },
+    {
       "path": "config/subtle_effects/blocks.toml",
       "sha256": "4f77f5f9e2295a0f30c3e4554743861148d0327a91736a4e72234cb470a55ebb"
     },
     {
       "path": "config/subtle_effects/entities.toml",
-      "sha256": "37477cfea11bb9caf3855f469d700a59bb77065c16c9ef4fe56ab8f3ebfab2c8"
+      "sha256": "31546689dddfc061016782737b34f1c9ca8f78b168719052176a9acaee78b3eb"
     },
     {
       "path": "config/subtle_effects/environment.toml",
@@ -560,7 +576,7 @@
     },
     {
       "path": "config/subtle_effects/general.toml",
-      "sha256": "85ce1afae0ada134a45a0042bf2001470d9bae97f12088374946d24366c93574"
+      "sha256": "18a1b205f82c663fddee85b57445dbb9be7f55a2579b03c6bd2dafa270910ca2"
     },
     {
       "path": "config/subtle_effects/items.toml",
@@ -572,7 +588,7 @@
     },
     {
       "path": "config/tectonic.json",
-      "sha256": "ba33a4ff9d11daf7c31808f22261bf5d0e0e43bca03ffd2a7d7039cbef5cde54"
+      "sha256": "e3f9c6954faf9b69053f995c579e8d449c974fa6e2075f61151fa3909ce55425"
     },
     {
       "path": "config/terrablender.toml",
@@ -588,7 +604,11 @@
     },
     {
       "path": "config/voxy-config.json",
-      "sha256": "00e5df246c281ea5633ccd845847786be61e09b0ba19c796ab5aa5249520d692"
+      "sha256": "cc3609fa35c365f6e56124a063834f738c3da9040194225e2bca309984562f16"
+    },
+    {
+      "path": "config/vss-client-config.yaml",
+      "sha256": "49dd2cecfa8a1ae04475de1b78608daffb93bd72801ef201d1c6eb381e02a141"
     },
     {
       "path": "config/vss-server-config.yaml",
@@ -1316,7 +1336,7 @@
     },
     {
       "path": "kubejs/assets/synota_item_descriptions/lang/en_us.json",
-      "sha256": "74680c75cc51b5f8aac6a82be87534bffb10f690ea17fe215981c899d5377e7a"
+      "sha256": "dc67fbfc63396175a431609f21ce468aefcbd1958063440488d59317f0263eaf"
     },
     {
       "path": "kubejs/assets/tipsmod/lang/en_us.json",
@@ -2179,6 +2199,14 @@
       "sha256": "9623a7da05b19645a55f092da8376118983112a3c39c62874bc9558620fdbeed"
     },
     {
+      "path": "kubejs/data/bosses_of_mass_destruction/tags/worldgen/biome/has_structure/lich_tower.json",
+      "sha256": "bfdf19cbe67a6d46fd8b140f8ba12dd6380d32d99fbfeea9acde5a987cbdb584"
+    },
+    {
+      "path": "kubejs/data/bosses_of_mass_destruction/tags/worldgen/biome/has_structure/void_blossom.json",
+      "sha256": "601cc57fd27ab916243977bf6a2a65b10a68f37c31a00a5db7d7aca88a36e017"
+    },
+    {
       "path": "kubejs/data/bosses_of_mass_destruction/worldgen/structure_set/lich_tower.json",
       "sha256": "25dfe0bf40dc0a0847c056b8d8826658026ee61ef432e7b7e38ccbe0aaa91123"
     },
@@ -2757,6 +2785,10 @@
     {
       "path": "kubejs/data/caverns_and_chasms/tags/worldgen/biome/has_structure/mineshaft_lush.json",
       "sha256": "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+    },
+    {
+      "path": "kubejs/data/caverns_and_chasms/tags/worldgen/biome/has_structure/tin_monolith.json",
+      "sha256": "601cc57fd27ab916243977bf6a2a65b10a68f37c31a00a5db7d7aca88a36e017"
     },
     {
       "path": "kubejs/data/caverns_and_chasms/worldgen/structure_set/forges.json",
@@ -4768,7 +4800,7 @@
     },
     {
       "path": "kubejs/data/mowziesmobs/tags/worldgen/biome/has_structure/has_mowzie_structure.json",
-      "sha256": "0ee75ac9e4f5bbcd3fa6ce4f54e081f57590cc6c8831cefcd1870afa88d32ba2"
+      "sha256": "371b460a8b6265890c0e4d6df07b81d23094b5fcb1c739f69b667070b7925879"
     },
     {
       "path": "kubejs/data/mowziesmobs/worldgen/structure_set/wrought_chambers.json",
@@ -7095,6 +7127,10 @@
       "sha256": "1fb6158da1f9a9a9099ac1278f671509d5cddb509e5c93382b73487c11124b11"
     },
     {
+      "path": "kubejs/data/supplementaries/tags/worldgen/biome/has_road_signs.json",
+      "sha256": "0a4a374b395efc9208be38457546581dc2d2b45814cf1d24977bef69ba5b0c87"
+    },
+    {
       "path": "kubejs/data/synota/neoforge/biome_modifier/bonus_ores_tier_1.json",
       "sha256": "a1495cc35729f0c0c54a8c9084c7aa2a39d50285f59de9842589355484dfb65d"
     },
@@ -7471,6 +7507,22 @@
       "sha256": "a7bc4778d05953f811ee25e767013580ab48224f29ddffe2d1874d53648c519f"
     },
     {
+      "path": "kubejs/data/terralith/worldgen/placed_feature/skylands/floating_islands.json",
+      "sha256": "e806a63f79548a482313f9955ea0daf7d17ebb35291103d6552a885cccb6dfc4"
+    },
+    {
+      "path": "kubejs/data/terralith/worldgen/placed_feature/skylands/spring/floating_islands.json",
+      "sha256": "9440c7b63f45da74ded0e1913ce9b8586c9bef0947cb1e73ac08b0ffff818c89"
+    },
+    {
+      "path": "kubejs/data/terralith/worldgen/placed_feature/skylands/summer/floating_islands.json",
+      "sha256": "f68791bef3935df3f62109bb9590b3a41c04f881de801ff33def2f33f9f832fa"
+    },
+    {
+      "path": "kubejs/data/terralith/worldgen/placed_feature/skylands/winter/floating_islands.json",
+      "sha256": "8cffdfa7fe08ba97c95f41acbae0c862cb03da351a4b1f44c674eac24ca59b23"
+    },
+    {
       "path": "kubejs/data/terralith/worldgen/structure_set/mage.json",
       "sha256": "1d82ec2040b88aca7f6124a7f89fb247db58edf039699baf36b4615e95d2aa2c"
     },
@@ -7752,7 +7804,7 @@
     },
     {
       "path": "mods/synota_core-1.0.0.jar",
-      "sha256": "386bfc58d8626754bfc81914bd98fe7b1aee451c2b3bf1d852d10be9fe532fcf"
+      "sha256": "14280107a17f8cab149171fc00e6ee97e9816d58de9f61f690ea65065314394e"
     },
     {
       "path": "mods/synota_oracle-2.0.0.jar",
@@ -7760,7 +7812,7 @@
     },
     {
       "path": "shaderpacks/Bliss-Shader-Unstable-5609760a.zip.txt",
-      "sha256": "0b9199e80c8a78509feedeb832436aabe9173f12dec131276e5b980c4c2e3fd4"
+      "sha256": "aa8191edc1dcd12b83a99d6719a440526bf36df862144ccf1d578046ec5e4cda"
     },
     {
       "path": "synota-keep.txt",

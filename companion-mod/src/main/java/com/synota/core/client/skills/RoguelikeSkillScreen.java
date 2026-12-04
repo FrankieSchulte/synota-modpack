@@ -620,6 +620,8 @@ public final class RoguelikeSkillScreen extends Screen {
             gg.fill(rx, ry, rx + rw, ry + rowH, FrontierTheme.withAlpha(rowHovered ? 0x1A2133 : 0x131824, 0.94f));
             gg.fill(rx, ry, rx + 2, ry + rowH, FrontierTheme.withAlpha(rowHovered ? rar.accentRgb : rar.primaryRgb, 0.95f));
             gg.fill(rx, ry, rx + rw, ry + 1, FrontierTheme.withAlpha(rowHovered ? rar.accentRgb : rar.primaryRgb, rowHovered ? 0.72f : 0.42f));
+            gg.fill(rx, ry + rowH - 1, rx + rw, ry + rowH, FrontierTheme.withAlpha(rowHovered ? rar.accentRgb : rar.primaryRgb, rowHovered ? 0.60f : 0.30f));
+            gg.fill(rx + rw - 1, ry, rx + rw, ry + rowH, FrontierTheme.withAlpha(rowHovered ? rar.accentRgb : rar.primaryRgb, rowHovered ? 0.65f : 0.38f));
 
             // Level pill ("Lv. 5 ★" or "Lv. 3")
             String lvLbl = "Lv." + entry.level() + (legSlot ? " ★" : "");
@@ -743,6 +745,7 @@ public final class RoguelikeSkillScreen extends Screen {
             gg.fill(rx, ry, rx + 2, ry + rowH, FrontierTheme.withAlpha(cardHovered ? rar.accentRgb : rar.primaryRgb, 0.95f));
             gg.fill(rx, ry, rx + colW, ry + 1, FrontierTheme.withAlpha(cardHovered ? rar.accentRgb : rar.primaryRgb, cardHovered ? 0.75f : 0.45f));
             gg.fill(rx, ry + rowH - 1, rx + colW, ry + rowH, FrontierTheme.withAlpha(cardHovered ? rar.accentRgb : rar.primaryRgb, cardHovered ? 0.60f : 0.30f));
+            gg.fill(rx + colW - 1, ry, rx + colW, ry + rowH, FrontierTheme.withAlpha(cardHovered ? rar.accentRgb : rar.primaryRgb, cardHovered ? 0.65f : 0.38f));
 
             gg.renderFakeItem(resolveIcon(perk.iconItemId), rx + 5, ry + 9);
 

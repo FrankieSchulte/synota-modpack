@@ -4,7 +4,7 @@
 	order_index: 0
 	filename: "frontier_guild_market"
 	title: "Market: Essentials \\& Decrees"
-	icon: "bountiful:decree"
+	icon: { id: "bountiful:decree" }
 	default_quest_shape: "circle"
 	default_hide_dependency_lines: true
 	quests: [
@@ -15,7 +15,7 @@
 			x: 0.0d
 			y: 0.0d
 			shape: "circle"
-			icon: "farmersdelight:cooking_pot"
+			icon: { id: "farmersdelight:cooking_pot" }
 			can_repeat: true
 			description: [
 				"Guild-issued Farmer's Delight Cooking Pot for homesteaders whose Iron veins are still sealed in Tier 0."
@@ -43,7 +43,7 @@
 			x: 1.6d
 			y: 0.0d
 			shape: "circle"
-			icon: "bountiful:bountyboard"
+			icon: { id: "bountiful:bountyboard" }
 			can_repeat: true
 			description: [
 				"Guild-issued Bountiful Bounty Board for your base. Insert a Decree to start receiving Frontier contracts."
@@ -72,7 +72,7 @@
 			x: 3.2d
 			y: 0.0d
 			shape: "circle"
-			icon: "farmersdelight:beef_stew"
+			icon: { id: "farmersdelight:beef_stew" }
 			can_repeat: true
 			description: [
 				"Stock up on hearty expedition rations to keep Spice of Life buffs topped off."
@@ -102,7 +102,7 @@
 			x: 4.8d
 			y: 0.0d
 			shape: "circle"
-			icon: "lightmanscurrency:atm"
+			icon: { id: "lightmanscurrency:atm" }
 			can_repeat: true
 			description: [
 				"Place an ATM at base to deposit coins into Personal or Team Bank Accounts (100% protected from Death Stakes)."
@@ -131,7 +131,7 @@
 			x: 6.4d
 			y: 0.0d
 			shape: "circle"
-			icon: "waystones:waystone"
+			icon: { id: "waystones:waystone" }
 			can_repeat: true
 			description: [
 				"Frontier Guild Market trade. (12 Silver · Fast Travel Beacon)"
@@ -142,7 +142,7 @@
 					type: "gamestage"
 					stage: "tier_1_frontier"
 					title: "Requires Tier 1: Frontier"
-					icon: "synota:guild_initiation_seal"
+					icon: { id: "synota:guild_initiation_seal" }
 				}
 				{
 					id: "76B5C2BABD87CA5C"
@@ -167,7 +167,7 @@
 			x: 8.0d
 			y: 0.0d
 			shape: "circle"
-			icon: "aethersdelight:flying_beef_stew"
+			icon: { id: "aethersdelight:flying_beef_stew" }
 			can_repeat: true
 			description: [
 				"High-saturation Aether's Delight gourmet feast for sky dungeon delves and boss hunts."
@@ -178,7 +178,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "336C72BF9BDFBD46"
@@ -204,7 +204,7 @@
 			x: 9.6d
 			y: 0.0d
 			shape: "circle"
-			icon: "minecraft:glowstone"
+			icon: { id: "minecraft:glowstone" }
 			can_repeat: true
 			description: [
 				"Build a 4x5 Glowstone frame \\& right-click the inside with the Water Bucket to light your Aether Portal—no Cleric/Witch RNG required."
@@ -215,7 +215,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "0E9C867CC4F5109F"
@@ -246,7 +246,7 @@
 			x: 11.2d
 			y: 0.0d
 			shape: "circle"
-			icon: "lightmanscurrency:vending_machine"
+			icon: { id: "lightmanscurrency:vending_machine" }
 			can_repeat: true
 			description: [
 				"Open a player-to-player shop linked to your ATM Bank Account to trade alloys, spells \\& rares with friends."
@@ -257,7 +257,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "6E0AFEE85EA1899C"
@@ -282,7 +282,7 @@
 			x: 0.0d
 			y: 2.0d
 			shape: "circle"
-			icon: "synota:guild_catchup_t1"
+			icon: { id: "synota:guild_catchup_t1" }
 			can_repeat: true
 			description: [
 				"Gift to a friend joining mid-season so they can sync Tier 1: The Frontier \\& Forges."
@@ -293,7 +293,7 @@
 					type: "gamestage"
 					stage: "tier_1_frontier"
 					title: "Requires Tier 1: Frontier"
-					icon: "synota:guild_initiation_seal"
+					icon: { id: "synota:guild_initiation_seal" }
 				}
 				{
 					id: "62A6601EE5CBF0C1"
@@ -318,7 +318,7 @@
 			x: 1.6d
 			y: 2.0d
 			shape: "circle"
-			icon: "synota:guild_catchup_t2"
+			icon: { id: "synota:guild_catchup_t2" }
 			can_repeat: true
 			description: [
 				"Gift to a late-joining teammate so they can sync Tiers 0-2 (Sky \\& Steel + The Aether)."
@@ -329,7 +329,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "39F7C93C44F2AEED"
@@ -354,7 +354,7 @@
 			x: 3.2d
 			y: 2.0d
 			shape: "circle"
-			icon: "synota:guild_catchup_t3"
+			icon: { id: "synota:guild_catchup_t3" }
 			can_repeat: true
 			description: [
 				"Gift to a late-joining teammate so they can sync Tiers 0-3 (Scorched Depths + The Nether)."
@@ -365,7 +365,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "49DA995215855658"
@@ -390,7 +390,7 @@
 			x: 4.8d
 			y: 2.0d
 			shape: "circle"
-			icon: "synota:guild_catchup_t4"
+			icon: { id: "synota:guild_catchup_t4" }
 			can_repeat: true
 			description: [
 				"Gift to a late-joining teammate so they can sync Tiers 0-4 (Void \\& Mastery + The End)."
@@ -401,7 +401,7 @@
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
+					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
 					id: "480FA367AFA0F105"
@@ -426,7 +426,7 @@
 			x: 6.4d
 			y: 2.0d
 			shape: "circle"
-			icon: "bountiful:decree"
+			icon: { id: "bountiful:decree" }
 			can_repeat: true
 			description: [
 				"Guaranteed Tier 2 Bountiful Decree (insert into your Bounty Board for 10-40 Silver contracts)."
@@ -437,7 +437,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "01715A53BC3E5D2E"
@@ -462,7 +462,7 @@
 			x: 8.0d
 			y: 2.0d
 			shape: "circle"
-			icon: "bountiful:decree"
+			icon: { id: "bountiful:decree" }
 			can_repeat: true
 			description: [
 				"Guaranteed Tier 3 Bountiful Decree (insert into your Bounty Board for 40 Silver - 3 Gold contracts)."
@@ -473,7 +473,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "4890A83D46F89D87"
@@ -498,7 +498,7 @@
 			x: 9.6d
 			y: 2.0d
 			shape: "circle"
-			icon: "bountiful:decree"
+			icon: { id: "bountiful:decree" }
 			can_repeat: true
 			description: [
 				"Guaranteed Tier 4 Bountiful Decree (insert into your Bounty Board for 5-25 Gold contracts)."
@@ -509,7 +509,7 @@
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
+					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
 					id: "56302BCABC68C7ED"
@@ -534,7 +534,7 @@
 			x: 11.2d
 			y: 2.0d
 			shape: "circle"
-			icon: "bountiful:decree"
+			icon: { id: "bountiful:decree" }
 			can_repeat: true
 			description: [
 				"Guaranteed Tier 5 Bountiful Decree (insert into your Bounty Board for 25-75 Gold \\& Platinum contracts)."
@@ -545,7 +545,7 @@
 					type: "gamestage"
 					stage: "tier_5_convergence"
 					title: "Requires Tier 5: Magitech Convergence"
-					icon: "synota:convergence_catalyst"
+					icon: { id: "synota:convergence_catalyst" }
 				}
 				{
 					id: "171C5A7C582F5DC4"
@@ -569,7 +569,7 @@
 			x: 0.0d
 			y: 4.0d
 			shape: "diamond"
-			icon: "synota:skill_tome_minor"
+			icon: { id: "synota:skill_tome_minor" }
 			description: [
 				"One-time Tier 1 Guild Mastery Scholarship granting 1 Frontier Mastery Tome (+1 Combat Mastery Point)."
 			]
@@ -579,7 +579,7 @@
 					type: "gamestage"
 					stage: "tier_1_frontier"
 					title: "Requires Tier 1: Frontier"
-					icon: "synota:guild_initiation_seal"
+					icon: { id: "synota:guild_initiation_seal" }
 				}
 				{
 					id: "63DF9B958D3290F0"
@@ -604,7 +604,7 @@
 			x: 1.6d
 			y: 4.0d
 			shape: "diamond"
-			icon: "synota:skill_tome_minor"
+			icon: { id: "synota:skill_tome_minor" }
 			description: [
 				"One-time Tier 2 Guild Mastery Scholarship granting 2 Frontier Mastery Tomes (+2 Combat Mastery Points)."
 			]
@@ -614,7 +614,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "2696F8E1C6691080"
@@ -640,7 +640,7 @@
 			x: 3.2d
 			y: 4.0d
 			shape: "diamond"
-			icon: "synota:skill_tome_major"
+			icon: { id: "synota:skill_tome_major" }
 			description: [
 				"One-time Tier 3 Guild Mastery Scholarship granting 1 Grand Frontier Mastery Tome (+2 Combat \\& +1 Mining/Farming/Exploration Points)."
 			]
@@ -650,7 +650,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "4A8F0B1B576492FB"
@@ -675,7 +675,7 @@
 			x: 4.8d
 			y: 4.0d
 			shape: "diamond"
-			icon: "synota:skill_tome_major"
+			icon: { id: "synota:skill_tome_major" }
 			description: [
 				"One-time Tier 4 Guild Mastery Scholarship granting 2 Grand Frontier Mastery Tomes."
 			]
@@ -685,7 +685,7 @@
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
+					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
 					id: "7F29C9F6342995F9"
@@ -711,7 +711,7 @@
 			x: 6.4d
 			y: 4.0d
 			shape: "diamond"
-			icon: "synota:skill_tome_major"
+			icon: { id: "synota:skill_tome_major" }
 			description: [
 				"One-time Tier 5 Apex Guild Scholarship granting 3 Grand Frontier Mastery Tomes."
 			]
@@ -721,7 +721,7 @@
 					type: "gamestage"
 					stage: "tier_5_convergence"
 					title: "Requires Tier 5: Magitech Convergence"
-					icon: "synota:convergence_catalyst"
+					icon: { id: "synota:convergence_catalyst" }
 				}
 				{
 					id: "290A141C9777445E"
@@ -746,7 +746,7 @@
 			x: 8.0d
 			y: 4.0d
 			shape: "octagon"
-			icon: "synota:apex_guild_trophy"
+			icon: { id: "synota:apex_guild_trophy" }
 			can_repeat: true
 			description: [
 				"Post-completion Prestige Replica of the Frontier Guild Hall of Fame Trophy for base display."
@@ -757,7 +757,7 @@
 					type: "gamestage"
 					stage: "boss_t5_apex_conquered"
 					title: "Requires Hall of Fame Victory"
-					icon: "synota:apex_guild_trophy"
+					icon: { id: "synota:apex_guild_trophy" }
 				}
 				{
 					id: "0EFC198DD755F3A3"
@@ -782,7 +782,7 @@
 			x: 12.8d
 			y: 0.0d
 			shape: "circle"
-			icon: "waystones:warp_stone"
+			icon: { id: "waystones:warp_stone" }
 			can_repeat: true
 			description: [
 				"Reusable Warp Stone for returning to any activated Waystone across wide Tectonic continents."
@@ -793,7 +793,7 @@
 					type: "gamestage"
 					stage: "tier_1_frontier"
 					title: "Requires Tier 1: Frontier"
-					icon: "synota:guild_initiation_seal"
+					icon: { id: "synota:guild_initiation_seal" }
 				}
 				{
 					id: "735A68CE405BBF50"

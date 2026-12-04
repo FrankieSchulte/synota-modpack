@@ -18,11 +18,11 @@
     "spaghetti_enabled": true
   },
   "continents": {
-    "continents_scale": 0.18,
+    "continents_scale": 0.08,
     "erosion_scale": 0.25,
-    "flat_terrain_skew": 0.0,
+    "flat_terrain_skew": 0.25,
     "jungle_pillars": true,
-    "ocean_offset": -0.55,
+    "ocean_offset": -0.72,
     "ridge_scale": 0.25,
     "river_lanterns": true,
     "rolling_hills": true,
@@ -30,21 +30,21 @@
   },
   "general": {
     "mod_enabled": true,
-    "snow_start_offset": 192
+    "snow_start_offset": 220
   },
   "global_terrain": {
-    "elevation_boost": 0.0,
+    "elevation_boost": 2.2,
     "lava_tunnels": true,
     "max_y": 640,
     "min_y": -64,
     "ultrasmooth": false,
-    "vertical_scale": 1.5
+    "vertical_scale": 1.05
   },
   "islands": {
     "enabled": true,
     "noise_multiplier": 1.0,
     "noise_offset": 0.0,
-    "noise_scale": 0.11
+    "noise_scale": 0.07
   },
   "minor_version": 1,
   "oceans": {

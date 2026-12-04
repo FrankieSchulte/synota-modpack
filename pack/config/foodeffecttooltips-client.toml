@@ -1,0 +1,25 @@
+# ScrubNub Synota's Suite (NeoForge 1.21.1) — Food Effect Tooltips Client Config
+# Blacklists Delight & culinary mods that already render native food effect lines so items
+# like Crimson Stroganoff never display duplicate effect tooltips.
+
+["food effects tooltip"]
+	showSuspiciousStewTooltips = false
+	whitelistItems = ["modid:testitem"]
+	whitelistModsIDs = ["modid"]
+	blacklistItems = ["modid:testitem"]
+	blacklistModsIDs = [
+		"modid",
+		"farmersdelight",
+		"mynethersdelight",
+		"ends_delight",
+		"aethersdelight",
+		"brewinandchewin",
+		"handson_delight",
+		"expandeddelight",
+		"moredelight",
+		"oceansdelight",
+		"ubesdelight",
+		"vinery"
+	]
+	#Allowed Values: SHOW, HIDE
+	defaultTooltipBehavior = "SHOW"

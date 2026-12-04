@@ -4,7 +4,7 @@
 	order_index: 0
 	filename: "side_culinary_and_ranching"
 	title: "Culinary Arts \\& Ranching"
-	icon: "farmersdelight:cooking_pot"
+	icon: { id: "farmersdelight:cooking_pot" }
 	default_quest_shape: "rsquare"
 	default_hide_dependency_lines: false
 	quests: [
@@ -16,7 +16,7 @@
 			y: 0.0d
 			shape: "hexagon"
 			size: 1.20d
-			icon: "farmersdelight:cutting_board"
+			icon: { id: "farmersdelight:cutting_board" }
 			description: [
 				"Farmer's Delight expands Minecraft cooking across the Overworld, Aether, and Nether.",
 				"",
@@ -57,7 +57,7 @@
 			x: 2.2d
 			y: 0.0d
 			shape: "rsquare"
-			icon: "farmersdelight:stove"
+			icon: { id: "farmersdelight:stove" }
 			dependencies: ["674F4717C8AA6E4E"]
 			description: [
 				"Build a permanent kitchen station for hearty meals and high-value Shipping Bin goods.",
@@ -99,7 +99,7 @@
 			x: 4.4d
 			y: 0.0d
 			shape: "rsquare"
-			icon: "farmersdelight:organic_compost"
+			icon: { id: "farmersdelight:organic_compost" }
 			dependencies: ["4029CB08354C30F0"]
 			description: [
 				"Turn farm waste into supercharged soil for crops and mushrooms.",
@@ -137,7 +137,7 @@
 			x: 6.6d
 			y: 0.0d
 			shape: "rsquare"
-			icon: "farmersdelight:roast_chicken"
+			icon: { id: "farmersdelight:roast_chicken" }
 			dependencies: ["70787921C9762BAD"]
 			description: [
 				"Feast blocks serve four hearty plated portions and sell well in the Shipping Bin.",
@@ -184,7 +184,7 @@
 			x: 8.8d
 			y: 0.0d
 			shape: "rsquare"
-			icon: "farmersdelight:apple_pie"
+			icon: { id: "farmersdelight:apple_pie" }
 			dependencies: ["4029CB08354C30F0"]
 			description: [
 				"Hands-On Delight brings tactile, in-world food preparation to Farmer's Delight stations.",
@@ -221,7 +221,7 @@
 			x: 11.0d
 			y: 0.0d
 			shape: "rsquare"
-			icon: "farmersdelight:beef_stew"
+			icon: { id: "farmersdelight:beef_stew" }
 			dependencies: ["1BD869A7D2D310B9"]
 			description: [
 				"Spice of Life: Onion tracks the variety of foods you have eaten recently.",
@@ -268,7 +268,7 @@
 			x: 2.2d
 			y: 2.4d
 			shape: "rsquare"
-			icon: "aethersdelight:flying_beef_stew"
+			icon: { id: "aethersdelight:flying_beef_stew" }
 			dependencies: ["4029CB08354C30F0"]
 			description: [
 				"Once Tier 2 opens The Aether, The Aether's Delight introduces sky-island ingredients, Holystone Stoves, and high-saturation dishes.",
@@ -283,7 +283,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "368A5EAF84CE57E1"
@@ -322,7 +322,7 @@
 			x: 4.4d
 			y: 2.4d
 			shape: "rsquare"
-			icon: "aethersdelight:white_apple_pie"
+			icon: { id: "aethersdelight:white_apple_pie" }
 			dependencies: ["0CD8973912E3AD73"]
 			description: [
 				"Expand your sky cookbook with high-tier Aether expedition rations.",
@@ -369,7 +369,7 @@
 			x: 6.6d
 			y: 2.4d
 			shape: "rsquare"
-			icon: "mynethersdelight:nether_bricks_stove"
+			icon: { id: "mynethersdelight:nether_bricks_stove" }
 			dependencies: ["6FBE80817CEFD3B6"]
 			description: [
 				"Once Tier 3 opens The Nether, My Nether's Delight lets you turn Nether wildlife into fiery gourmet meals.",
@@ -384,7 +384,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "7A427EC12D853A4F"
@@ -424,7 +424,7 @@
 			x: 8.8d
 			y: 2.4d
 			shape: "rsquare"
-			icon: "mynethersdelight:roast_stuffed_hoglin"
+			icon: { id: "mynethersdelight:roast_stuffed_hoglin" }
 			dependencies: ["5BA649967C6FB604"]
 			description: [
 				"Master Nether gastronomy for endgame Food Diversity and lucrative Shipping Bin payouts.",
@@ -471,7 +471,7 @@
 			x: 11.0d
 			y: 2.4d
 			shape: "rsquare"
-			icon: "ends_delight:end_stove"
+			icon: { id: "ends_delight:end_stove" }
 			dependencies: ["5FD6C827E51105CE"]
 			description: [
 				"Once Tier 4 opens the Nullscape End, End's Delight turns Chorus, Shulkers, and Ender Dragon cuts into endgame cuisine.",
@@ -486,7 +486,7 @@
 					type: "gamestage"
 					stage: "tier_4_void_mastery"
 					title: "Requires Tier 4: Void \\& Mastery"
-					icon: "synota:nether_lord_trophy"
+					icon: { id: "synota:nether_lord_trophy" }
 				}
 				{
 					id: "2052D13E06BFE6E7"
@@ -530,7 +530,7 @@
 			x: 0.0d
 			y: 4.8d
 			shape: "rsquare"
-			icon: "naturalist:capture_net"
+			icon: { id: "naturalist:capture_net" }
 			dependencies: ["674F4717C8AA6E4E"]
 			description: [
 				"Naturalist populates biomes with 50 ambient creatures including deer, ducks, bears, crabs, and mammoths.",
@@ -579,7 +579,7 @@
 			x: 2.2d
 			y: 4.8d
 			shape: "rsquare"
-			icon: "animalweights:magnifying_glass"
+			icon: { id: "animalweights:magnifying_glass" }
 			dependencies: ["689E403AE455310C"]
 			description: [
 				"Animal Weights adds individual weight traits to farm livestock.",
@@ -616,7 +616,7 @@
 			x: 4.4d
 			y: 4.8d
 			shape: "rsquare"
-			icon: "solonion:lunchbox"
+			icon: { id: "solonion:lunchbox" }
 			dependencies: ["6F243B0F70FC3AF8"]
 			description: [
 				"Keep your Food Diversity bonuses capped on long expeditions without juggling hotbar slots.",
@@ -658,7 +658,7 @@
 			x: 6.6d
 			y: 4.8d
 			shape: "rsquare"
-			icon: "justdirethings:goosoil_tier2"
+			icon: { id: "justdirethings:goosoil_tier2" }
 			dependencies: ["371D4B50888F39D0"]
 			description: [
 				"Just Dire Things turns upgraded hoes into supercharged farming soil that accelerates growth and teleports harvested crops straight into chests.",
@@ -673,7 +673,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Requires Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 				{
 					id: "38EF729B96079A14"
@@ -702,7 +702,7 @@
 			x: 8.8d
 			y: 4.8d
 			shape: "rsquare"
-			icon: "productivebees:advanced_oak_beehive"
+			icon: { id: "productivebees:advanced_oak_beehive" }
 			dependencies: ["3B636E2540074554"]
 			description: [
 				"Productive Bees generates renewable metals, gems, and arcane resources through specialized bees.",
@@ -717,7 +717,7 @@
 					type: "gamestage"
 					stage: "tier_3_scorched_depths"
 					title: "Requires Tier 3: Scorched Depths"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 				{
 					id: "5C8302DCD107D844"
@@ -762,7 +762,7 @@
 			x: 11.0d
 			y: 4.8d
 			shape: "rsquare"
-			icon: "productivelib:upgrade_simulator"
+			icon: { id: "productivelib:upgrade_simulator" }
 			dependencies: ["392C1B0372BC4F9D"]
 			description: [
 				"Keep your apiary fast and server-friendly while breeding top stats.",
@@ -809,7 +809,7 @@
 			x: 0.0d
 			y: 2.4d
 			shape: "rsquare"
-			icon: "brewinandchewin:keg"
+			icon: { id: "brewinandchewin:keg" }
 			dependencies: ["4029CB08354C30F0"]
 			description: [
 				"Brewin' and Chewin' expands your Farmer's Delight kitchen with barrel fermentation, aged cheeses, and shareable tavern plates.",

@@ -2,16 +2,25 @@
 # Verified against X0nk/Bliss-Shader@5609760a shaders/lib/settings.glsl & shaders/dimensions/voxy.json
 # Tuned for Voxy 0.2.16-beta + Roxy 0.4.2.1 + Iris 1.8.14 + Tectonic/Terralith/BWG (RTX 3090 HIGH baseline)
 #
-# Voxy / LOD Blending & Zero Distant Tree AO Darkening / Clipping:
+# Voxy / LOD Blending, Zero Distant Tree Glow Halo & Zero Distant Tree AO Darkening:
+# DISTANT_SSS=false & DH_SUBSURFACE_SCATTERING=false eliminate the unshadowed 6x-10x backlight
+# boost on distant Voxy foliage (e.g. floating island trees) that bloom smears into a bright halo.
+# OVERDRAW_MAX_DISTANCE=48 softens vanilla-to-Voxy chunk boundary holes while loading terrain.
 DH_OVERDRAW_PREVENTION=true
-OVERDRAW_MAX_DISTANCE=0
+OVERDRAW_MAX_DISTANCE=48
 DH_AMBIENT_OCCLUSION=false
-DH_SUBSURFACE_SCATTERING=true
+DH_SUBSURFACE_SCATTERING=false
+DISTANT_SSS=false
 DH_NOISE_TEXTURE=true
 NOISE_DROPOFF=2048
 VOXY_SCREENSPACE_REFLECTIONS=true
 TERRIBLE_SSR_LOD_FALLBACK=false
 BorderFog=false
+#
+# Translucent Entities (REQUIRED for mob/player nametags & translucent entity overlays —
+# without this, Bliss routes minecraft:name_tag through opaque gbuffers_entities with blend=off,
+# turning nametag backdrops into solid black bars):
+TRANSLUCENT_ENTITIES=true
 #
 # Shadow Distance set to 112 blocks (inside the 10-chunk / 160-block vanilla render distance)
 # so vanilla shadows fade out smoothly BEFORE hitting the jagged vanilla-to-Voxy chunk seam
@@ -31,6 +40,7 @@ AUTO_EXPOSURE_ADJUST_RATE=0.5
 TOGGLE_VL_FOG=true
 VL_SAMPLES=8
 TOD_FOG_AMOUNT=100
+BLOOMY_FOG=0.5
 Morning_Uniform_Fog=0.03
 Morning_Cloudy_Fog=0.06
 Noon_Uniform_Fog=0.0
@@ -44,12 +54,19 @@ CUSTOM_JUNGLE_PROFILE_UNIFORM_FOG_DENSITY=0.35
 CUSTOM_JUNGLE_PROFILE_CLUMPY_FOG_DENSITY=0.35
 #
 # Particles, Weather & Water Clarity (harmonizes with Particular, Cool Rain, and Weather Glass):
+# MINIMUM_WATER_ABSORBANCE=12 (1.2m optical depth floor) + gentle Dirt/Absorb tuning makes
+# dark/shallow fountains, basins, and indoor pools clearly visible without dulling deep oceans.
+# WATER_WAVE_STRENGTH=0.6 matches vanilla ocean wave amplitude closer to Voxy's clamped LOD waves.
+# FAKE_REFRACTION_AMOUNT=20 minimizes harsh distortion halos around underwater stained glass.
 PARTICLE_RENDERING_FIX=true
 WATER_ON_CAMERA_EFFECT_AMOUNT=0
-Dirt_Amount=0.04
-Water_Absorb_R=0.13
-Water_Absorb_G=0.0275
-Water_Absorb_B=0.005
+MINIMUM_WATER_ABSORBANCE=12
+Dirt_Amount=0.14
+Water_Absorb_R=0.22
+Water_Absorb_G=0.065
+Water_Absorb_B=0.025
+WATER_WAVE_STRENGTH=0.6
+FAKE_REFRACTION_AMOUNT=20
 RESOURCEPACK_SKY=0
 # Keep Parallax Occlusion Mapping OFF by default (even when optional SPBR LabPBR is toggled on):
 POM=false

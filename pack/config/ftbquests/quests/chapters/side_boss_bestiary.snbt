@@ -4,7 +4,7 @@
 	order_index: 6
 	filename: "side_boss_bestiary"
 	title: "Boss Bestiary \\& Trophy Hall"
-	icon: "synota:apex_guild_trophy"
+	icon: { id: "synota:apex_guild_trophy" }
 	default_quest_shape: "rsquare"
 	default_hide_dependency_lines: false
 	quests: [
@@ -15,7 +15,7 @@
 			x: 0.0d
 			y: 0.0d
 			shape: "rsquare"
-			icon: "mowziesmobs:wrought_helmet"
+			icon: { id: "mowziesmobs:wrought_helmet" }
 			description: [
 				"Found deep underground inside circular stone Wrought Chambers.",
 				"",
@@ -28,7 +28,7 @@
 					entity: "mowziesmobs:ferrous_wroughtnaut"
 					value: 1L
 					title: "Defeat Ferrous Wroughtnaut"
-					icon: "mowziesmobs:wrought_helmet"
+					icon: { id: "mowziesmobs:wrought_helmet" }
 				}
 			]
 			rewards: [
@@ -52,7 +52,7 @@
 			x: 2.4d
 			y: 0.0d
 			shape: "rsquare"
-			icon: "minecraft:sunflower"
+			icon: { id: "minecraft:sunflower" }
 			description: [
 				"Found inside tribal Savanna groves surrounded by Umvuthana guards. On Tectonic's realistic climate scale, warm savannas can sit 2,500-5,000+ blocks from spawn, so use a Nature's Compass and Explorer's Compass to plot your route.",
 				"",
@@ -65,7 +65,7 @@
 					entity: "mowziesmobs:umvuthi"
 					value: 1L
 					title: "Defeat Umvuthi, the Sunbird"
-					icon: "minecraft:sunflower"
+					icon: { id: "minecraft:sunflower" }
 				}
 			]
 			rewards: [
@@ -89,7 +89,7 @@
 			x: 4.8d
 			y: 0.0d
 			shape: "rsquare"
-			icon: "minecraft:blue_ice"
+			icon: { id: "minecraft:blue_ice" }
 			description: [
 				"Sleeps in snowy mountains, frozen tundra, and ice plains guarding a glowing Ice Crystal. Arctic climates can lie 2,500-5,000+ blocks from spawn on Tectonic continents, so use a Nature's Compass and Explorer's Compass to locate snowy regions.",
 				"",
@@ -102,7 +102,7 @@
 					entity: "mowziesmobs:frostmaw"
 					value: 1L
 					title: "Defeat Frostmaw"
-					icon: "minecraft:blue_ice"
+					icon: { id: "minecraft:blue_ice" }
 				}
 			]
 			rewards: [
@@ -126,7 +126,7 @@
 			x: 7.2d
 			y: 0.0d
 			shape: "rsquare"
-			icon: "bosses_of_mass_destruction:void_lily"
+			icon: { id: "bosses_of_mass_destruction:void_lily" }
 			description: [
 				"Located deep underground. Throw a Void Lily (craftable or available in Market: Materials \\& Trackers) to follow its floating spores directly to the chamber.",
 				"",
@@ -139,7 +139,7 @@
 					entity: "bosses_of_mass_destruction:void_blossom"
 					value: 1L
 					title: "Defeat the Void Blossom"
-					icon: "bosses_of_mass_destruction:void_lily"
+					icon: { id: "bosses_of_mass_destruction:void_lily" }
 				}
 			]
 			rewards: [
@@ -163,7 +163,7 @@
 			x: 9.6d
 			y: 0.0d
 			shape: "rsquare"
-			icon: "mowziesmobs:sculptor_staff"
+			icon: { id: "mowziesmobs:sculptor_staff" }
 			description: [
 				"Found atop high mountain monasteries where earth-bending monks train. Use a Nature's Compass for mountain ranges and an Explorer's Compass to pinpoint the monastery across wide Tectonic continents.",
 				"",
@@ -176,7 +176,7 @@
 					entity: "mowziesmobs:sculptor"
 					value: 1L
 					title: "Defeat Tongbi, The Sculptor"
-					icon: "mowziesmobs:sculptor_staff"
+					icon: { id: "mowziesmobs:sculptor_staff" }
 				}
 			]
 			rewards: [
@@ -200,7 +200,7 @@
 			x: 0.0d
 			y: 2.2d
 			shape: "rsquare"
-			icon: "bosses_of_mass_destruction:soul_star"
+			icon: { id: "bosses_of_mass_destruction:soul_star" }
 			description: [
 				"Use a Nature's Compass to reach cold or arctic Overworld biomes (often 2,500-5,000+ blocks from spawn), then throw Soul Stars (or pair with an Explorer's Compass) to locate the Night Lich's Tower and place 4 Soul Stars on the top altars.",
 				"",
@@ -213,7 +213,7 @@
 					entity: "bosses_of_mass_destruction:lich"
 					value: 1L
 					title: "Defeat the Night Lich"
-					icon: "bosses_of_mass_destruction:soul_star"
+					icon: { id: "bosses_of_mass_destruction:soul_star" }
 				}
 			]
 			rewards: [
@@ -237,7 +237,7 @@
 			x: 2.4d
 			y: 2.2d
 			shape: "rsquare"
-			icon: "aether:bronze_dungeon_key"
+			icon: { id: "aether:bronze_dungeon_key" }
 			description: [
 				"Found inside Carved Stone tunnels embedded in Aether islands.",
 				"",
@@ -250,7 +250,7 @@
 					entity: "aether:slider"
 					value: 1L
 					title: "Defeat The Slider"
-					icon: "aether:bronze_dungeon_key"
+					icon: { id: "aether:bronze_dungeon_key" }
 				}
 			]
 			rewards: [
@@ -274,7 +274,7 @@
 			x: 4.8d
 			y: 2.2d
 			shape: "rsquare"
-			icon: "aether:silver_dungeon_key"
+			icon: { id: "aether:silver_dungeon_key" }
 			description: [
 				"Resides inside floating marble Parthenon temples. Defeat patrolling Valkyries for 10 Victory Medals, then speak to the Queen.",
 				"",
@@ -287,7 +287,7 @@
 					entity: "aether:valkyrie_queen"
 					value: 1L
 					title: "Defeat the Valkyrie Queen"
-					icon: "aether:silver_dungeon_key"
+					icon: { id: "aether:silver_dungeon_key" }
 				}
 			]
 			rewards: [
@@ -311,7 +311,7 @@
 			x: 7.2d
 			y: 2.2d
 			shape: "rsquare"
-			icon: "synota:sun_spirit_trophy"
+			icon: { id: "synota:sun_spirit_trophy" }
 			description: [
 				"Found inside spherical islands crowned with Golden Oak trees. Speak to the Sun Spirit to start the encounter.",
 				"",
@@ -324,7 +324,7 @@
 					entity: "aether:sun_spirit"
 					value: 1L
 					title: "Defeat the Aether Sun Spirit"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 				}
 			]
 			rewards: [
@@ -347,7 +347,7 @@
 			x: 9.6d
 			y: 2.2d
 			shape: "rsquare"
-			icon: "deep_aether:storm_sword"
+			icon: { id: "deep_aether:storm_sword" }
 			description: [
 				"Eye of the Storm (Deep Aether Brass Dungeon): Stay grounded against gale knockback and strike between wind-burst volleys.",
 				"",
@@ -360,7 +360,7 @@
 					entity: "deep_aether:eots_controller"
 					value: 1L
 					title: "Defeat Eye of the Storm"
-					icon: "deep_aether:storm_sword"
+					icon: { id: "deep_aether:storm_sword" }
 				}
 				{
 					id: "7B24D8E19C50A3F6"
@@ -368,7 +368,7 @@
 					entity: "born_in_chaos_v1:lord_pumpkinhead"
 					value: 1L
 					title: "Defeat Lord Pumpkinhead"
-					icon: "born_in_chaos_v1:lord_pumpkinheads_hat_helmet"
+					icon: { id: "born_in_chaos_v1:lord_pumpkinheads_hat_helmet" }
 				}
 			]
 			rewards: [
@@ -392,7 +392,7 @@
 			x: 0.0d
 			y: 4.4d
 			shape: "rsquare"
-			icon: "cataclysm:monstrous_eye"
+			icon: { id: "cataclysm:monstrous_eye" }
 			description: [
 				"Track the Soul Blacksmith across vanilla and Incendium Nether biomes (including Quartz Flats, Weeping Valley, and Withered Forest) using an Eye of Monstrous or Explorer's Compass.",
 				"",
@@ -405,7 +405,7 @@
 					entity: "cataclysm:netherite_monstrosity"
 					value: 1L
 					title: "Defeat Netherite Monstrosity"
-					icon: "cataclysm:monstrous_eye"
+					icon: { id: "cataclysm:monstrous_eye" }
 				}
 			]
 			rewards: [
@@ -429,7 +429,7 @@
 			x: 2.4d
 			y: 4.4d
 			shape: "rsquare"
-			icon: "cataclysm:flame_eye"
+			icon: { id: "cataclysm:flame_eye" }
 			description: [
 				"Locate the Burning Arena across Nether and Incendium biomes using an Eye of Flame or Explorer's Compass, then use Burning Ashes (dropped by Ignited Revenants) on the Altar of Fire.",
 				"",
@@ -442,7 +442,7 @@
 					entity: "cataclysm:ignis"
 					value: 1L
 					title: "Defeat Ignis"
-					icon: "cataclysm:flame_eye"
+					icon: { id: "cataclysm:flame_eye" }
 				}
 			]
 			rewards: [
@@ -466,7 +466,7 @@
 			x: 4.8d
 			y: 4.4d
 			shape: "rsquare"
-			icon: "minecraft:magma_cream"
+			icon: { id: "minecraft:magma_cream" }
 			description: [
 				"Found inside dark brick arenas scattered across the Nether.",
 				"",
@@ -479,7 +479,7 @@
 					entity: "bosses_of_mass_destruction:gauntlet"
 					value: 1L
 					title: "Defeat the Nether Gauntlet"
-					icon: "minecraft:magma_cream"
+					icon: { id: "minecraft:magma_cream" }
 				}
 			]
 			rewards: [
@@ -503,7 +503,7 @@
 			x: 7.2d
 			y: 4.4d
 			shape: "rsquare"
-			icon: "irons_spellbooks:blood_staff"
+			icon: { id: "irons_spellbooks:blood_staff" }
 			description: [
 				"The Dead King waits beneath deep Overworld Catacombs; Tyros, First Flamebearer rules molten Nether Citadels.",
 				"",
@@ -516,7 +516,7 @@
 					entity: "irons_spellbooks:dead_king"
 					value: 1L
 					title: "Defeat the Dead King"
-					icon: "irons_spellbooks:blood_staff"
+					icon: { id: "irons_spellbooks:blood_staff" }
 				}
 				{
 					id: "1A85D3C94E26F7B2"
@@ -524,7 +524,7 @@
 					entity: "irons_spellbooks:fire_boss"
 					value: 1L
 					title: "Defeat Tyros, First Flamebearer"
-					icon: "irons_spellbooks:pyrium_staff"
+					icon: { id: "irons_spellbooks:pyrium_staff" }
 				}
 			]
 			rewards: [
@@ -548,7 +548,7 @@
 			x: 9.6d
 			y: 4.4d
 			shape: "rsquare"
-			icon: "eternal_starlight:golem_steel_greatsword"
+			icon: { id: "eternal_starlight:golem_steel_greatsword" }
 			description: [
 				"Track both major Eternal Starlight bosses using a Seeking Eye inside the Starlight Realm.",
 				"",
@@ -561,7 +561,7 @@
 					entity: "eternal_starlight:starlight_golem"
 					value: 1L
 					title: "Defeat the Starlight Golem"
-					icon: "eternal_starlight:golem_steel_greatsword"
+					icon: { id: "eternal_starlight:golem_steel_greatsword" }
 				}
 				{
 					id: "0C71F5E83A94B2D6"
@@ -569,7 +569,7 @@
 					entity: "eternal_starlight:lunar_monstrosity"
 					value: 1L
 					title: "Defeat the Lunar Monstrosity"
-					icon: "eternal_starlight:petal_scythe"
+					icon: { id: "eternal_starlight:petal_scythe" }
 				}
 			]
 			rewards: [
@@ -593,7 +593,7 @@
 			x: 0.0d
 			y: 6.6d
 			shape: "rsquare"
-			icon: "block_factorys_bosses:knight_sword"
+			icon: { id: "block_factorys_bosses:knight_sword" }
 			description: [
 				"Obsidilith guards floating purple-obsidian monolith towers across Nullscape outer End biomes (track with an Explorer's Compass) — shatter its protective runes between waves of Void spikes.",
 				"",
@@ -606,7 +606,7 @@
 					entity: "bosses_of_mass_destruction:obsidilith"
 					value: 1L
 					title: "Defeat the Obsidilith"
-					icon: "minecraft:crying_obsidian"
+					icon: { id: "minecraft:crying_obsidian" }
 				}
 				{
 					id: "5C91A4E72B38D6F0"
@@ -614,7 +614,7 @@
 					entity: "block_factorys_bosses:underworld_knight"
 					value: 1L
 					title: "Defeat Helvar, The Underworld Knight"
-					icon: "block_factorys_bosses:knight_sword"
+					icon: { id: "block_factorys_bosses:knight_sword" }
 				}
 			]
 			rewards: [
@@ -638,7 +638,7 @@
 			x: 2.4d
 			y: 6.6d
 			shape: "rsquare"
-			icon: "cataclysm:void_eye"
+			icon: { id: "cataclysm:void_eye" }
 			description: [
 				"Ender Guardian (Eye of Void or Explorer's Compass across Nullscape outer End biomes): Dodge shockwave slams and burst windows after its gravity pulls.",
 				"",
@@ -651,7 +651,7 @@
 					entity: "cataclysm:ender_guardian"
 					value: 1L
 					title: "Defeat Ender Guardian"
-					icon: "cataclysm:void_eye"
+					icon: { id: "cataclysm:void_eye" }
 				}
 				{
 					id: "62690F9F6ECD084E"
@@ -659,7 +659,7 @@
 					entity: "cataclysm:the_harbinger"
 					value: 1L
 					title: "Defeat The Harbinger"
-					icon: "cataclysm:mech_eye"
+					icon: { id: "cataclysm:mech_eye" }
 				}
 			]
 			rewards: [
@@ -683,7 +683,7 @@
 			x: 4.8d
 			y: 6.6d
 			shape: "rsquare"
-			icon: "cataclysm:abyss_eye"
+			icon: { id: "cataclysm:abyss_eye" }
 			description: [
 				"The Leviathan (Sunken City in deep oceans — travel via Nature's Compass, Explorer's Compass, and Eye of Abyss, then summon at the Altar of Abyss): Bring Water Breathing and Depth Strider; watch for dimensional rifts and abyssal beams.",
 				"",
@@ -696,7 +696,7 @@
 					entity: "cataclysm:the_leviathan"
 					value: 1L
 					title: "Defeat The Leviathan"
-					icon: "cataclysm:abyss_eye"
+					icon: { id: "cataclysm:abyss_eye" }
 				}
 				{
 					id: "5B98DEDB03F43F4C"
@@ -704,7 +704,7 @@
 					entity: "cataclysm:ancient_remnant"
 					value: 1L
 					title: "Defeat Ancient Remnant"
-					icon: "cataclysm:desert_eye"
+					icon: { id: "cataclysm:desert_eye" }
 				}
 			]
 			rewards: [
@@ -728,7 +728,7 @@
 			x: 7.2d
 			y: 6.6d
 			shape: "rsquare"
-			icon: "cataclysm:storm_eye"
+			icon: { id: "cataclysm:storm_eye" }
 			description: [
 				"Maledictus (Frosted Prison in arctic tundra and glacial biomes — often 2,500-5,000+ blocks away, so pair Nature's Compass, Explorer's Compass, and Eye of Curse): Time parries or dodges against its sweeping halberd combos and leap slams.",
 				"",
@@ -741,7 +741,7 @@
 					entity: "cataclysm:maledictus"
 					value: 1L
 					title: "Defeat Maledictus"
-					icon: "cataclysm:cursed_eye"
+					icon: { id: "cataclysm:cursed_eye" }
 				}
 				{
 					id: "20E78E2B581BC587"
@@ -749,7 +749,7 @@
 					entity: "cataclysm:scylla"
 					value: 1L
 					title: "Defeat Scylla"
-					icon: "cataclysm:storm_eye"
+					icon: { id: "cataclysm:storm_eye" }
 				}
 			]
 			rewards: [

@@ -59,11 +59,11 @@ public final class GuildDrawerScreenOverlay {
 
         Screen screen = event.getScreen();
         boolean isPause = screen instanceof PauseScreen;
-        boolean isContainer = screen instanceof AbstractContainerScreen<?>;
-        if (!isPause && !isContainer) {
+        if (!isPause) {
             drawerOpenProgress = 0.0f;
             return;
         }
+        boolean isContainer = false;
 
         boolean showCoins = SynotaConfig.CLIENT.coinHudMode.get() != SynotaConfig.CoinHudMode.OFF;
         boolean allowDrawer = SynotaConfig.CLIENT.enableGuildSummaryDrawer.get();

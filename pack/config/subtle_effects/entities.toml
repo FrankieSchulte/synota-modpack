@@ -1,21 +1,29 @@
 # ScrubNub Synota's Suite (NeoForge 1.21.1) — Subtle Effects Entities Config
-# Deduplicated against Particular Reforged (waterSplash, lavaSplash, coldBreath, footstepDust).
+# Deduplicated against Particular Reforged (waterSplash, lavaSplash, coldBreath, footstepDust)
+# and configured across the board to keep translucent 1st-person face-adjacent particles
+# (drowning bubbles, potion rings, frosty breath, sleeping Zs) out of Bliss Shaders' hand depth check.
 
 # Owned by Particular Reforged (waterSplash + lavaSplash)
 [splashes]
 splashEffects = false
 
-# Owned by Particular Reforged (coldBreath)
 [humanoids]
-# Keep underwater drowning bubbles visible on other players, mobs, and 3rd-person view,
-# but hide in 1st-person so near-camera translucent bubbles don't trigger Bliss Shaders' hand-depth/refraction glitch.
+# Keep underwater drowning bubbles & potion rings visible on other players, mobs, and 3rd-person view,
+# but hide in 1st-person so near-camera translucent particles don't trigger Bliss Shaders' hand-depth glitch.
 drowningBubblesDisplayType = "THIRD_PERSON_ONLY"
+potionRingsDisplayType = "THIRD_PERSON_ONLY"
 
+# Owned by Particular Reforged (coldBreath with firstPersonBreath = false)
 [humanoids.frostyBreath]
 displayType = "OFF"
 
+[sleeping]
+# Avoid near-camera sleeping Z particles clipping shaders in 1st-person bed view; mobs/villagers unaffected.
+playersHaveSleepingZs = false
+
 # Owned by Particular Reforged (footstepDust with replaceSprintParticles & replaceLandingParticles)
 [dustClouds]
+lessViewBlocking = true
 playerRunning = false
 mobRunning = false
 playerFell = false

@@ -27,7 +27,7 @@ provider = "NULL"
 	long_press_count = 2
 	camera_auto_switch = false
 	#Allowed Values: NONE, INTERACTION, ITEM_USE, INTERACTION_AND_ITEMUSE
-	key_conflict_resolve_scope = "INTERACTION"
+	key_conflict_resolve_scope = "INTERACTION_AND_ITEMUSE"
 	#Allowed Values: ADAPTIVE, SWITCH_MODE
 	preference_work = "ADAPTIVE"
 	#Defines how the camera toggles perspectives.

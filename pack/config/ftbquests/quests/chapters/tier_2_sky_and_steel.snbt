@@ -4,7 +4,7 @@
 	order_index: 2
 	filename: "tier_2_sky_and_steel"
 	title: "Tier 2: Sky \\& Steel"
-	icon: "aether:sun_altar"
+	icon: { id: "aether:sun_altar" }
 	default_quest_shape: "rsquare"
 	default_hide_dependency_lines: false
 	quests: [
@@ -16,7 +16,7 @@
 			y: 0.0d
 			shape: "hexagon"
 			size: 1.30d
-			icon: "synota:frontier_boss_trophy"
+			icon: { id: "synota:frontier_boss_trophy" }
 			description: [
 				"Diamond, Emerald, Nickel, Bort, Bauxite, and Antimony veins are now harvestable, and the Aether sky dimension is unsealed.",
 				"",
@@ -32,7 +32,7 @@
 					type: "gamestage"
 					stage: "tier_2_sky_and_steel"
 					title: "Unlock Tier 2: Sky \\& Steel"
-					icon: "synota:frontier_boss_trophy"
+					icon: { id: "synota:frontier_boss_trophy" }
 				}
 			]
 			rewards: [
@@ -51,7 +51,7 @@
 			x: 2.2d
 			y: -3.4d
 			shape: "rsquare"
-			icon: "oritech:basic_generator_block"
+			icon: { id: "oritech:basic_generator_block" }
 			dependencies: ["6D5EEEAD40CB0917"]
 			description: [
 				"Oritech introduces expandable sci-fi multiblock machines powered by RF. Requires personal Tech I mastery.",
@@ -66,7 +66,7 @@
 					type: "gamestage"
 					stage: "tech_t1_foundry"
 					title: "Requires Personal Tech I: Foundry"
-					icon: "synota:tech_proof_t1"
+					icon: { id: "synota:tech_proof_t1" }
 				}
 				{
 					id: "2E6FF54C673E317C"
@@ -106,7 +106,7 @@
 			x: 4.4d
 			y: -3.4d
 			shape: "rsquare"
-			icon: "oritech:assembler_block"
+			icon: { id: "oritech:assembler_block" }
 			dependencies: ["10C1B81DAE466906"]
 			description: [
 				"Expand your Oritech workshop with automated alloying and component assembly.",
@@ -154,7 +154,7 @@
 			x: 6.6d
 			y: -3.4d
 			shape: "rsquare"
-			icon: "oritech:basic_battery"
+			icon: { id: "oritech:basic_battery" }
 			dependencies: ["453304510B8AF638"]
 			description: [
 				"Buffer your RF output and forge Tier 2's core structural alloys.",
@@ -203,7 +203,7 @@
 			x: 8.8d
 			y: -3.4d
 			shape: "rsquare"
-			icon: "justdirethings:ferricore_ingot"
+			icon: { id: "justdirethings:ferricore_ingot" }
 			dependencies: ["43F3628E7FD359F9"]
 			description: [
 				"Just Dire Things turns world-placed Goo blocks into high-utility alloys, upgradable tools, and compact automation.",
@@ -252,7 +252,7 @@
 			x: 11.0d
 			y: -3.4d
 			shape: "rsquare"
-			icon: "modern_industrialization:bronze_machine_casing"
+			icon: { id: "modern_industrialization:bronze_machine_casing" }
 			dependencies: ["372D17B200B0561A"]
 			description: [
 				"Modern Industrialization launches your Steam Age factory, scaling from Bronze Steam all the way to Tier 5 Quantum tech.",
@@ -305,7 +305,7 @@
 			y: -3.4d
 			shape: "diamond"
 			size: 1.25d
-			icon: "synota:tech_proof_t2"
+			icon: { id: "synota:tech_proof_t2" }
 			dependencies: ["482EB4A289BA0D9A"]
 			description: [
 				"Forge your Tier 2 Tech proof: the Industrial Alloy Seal (Steel, Oritech Motor, Ferricore Ingot, Oritech Basic Battery, and MI Bronze Machine Casing — check JEI for exact layout).",
@@ -329,7 +329,7 @@
 					id: "38F3B0B77D0593B4"
 					type: "command"
 					title: "Personal Stage: Tech II Industrial"
-					icon: "synota:tech_proof_t2"
+					icon: { id: "synota:tech_proof_t2" }
 					command: "/astages add @p tech_t2_industrial"
 					elevate_perms: true
 					silent: true
@@ -353,7 +353,7 @@
 			x: 2.2d
 			y: 3.4d
 			shape: "rsquare"
-			icon: "naturesaura:gold_leaf"
+			icon: { id: "naturesaura:gold_leaf" }
 			dependencies: ["6D5EEEAD40CB0917"]
 			description: [
 				"Nature's Aura is a world-ambient natural magic system where living ecosystems fuel altars, rituals, and sky-forged tools. Requires personal Magic I mastery.",
@@ -368,7 +368,7 @@
 					type: "gamestage"
 					stage: "magic_t1_initiate"
 					title: "Requires Personal Magic I: Initiate"
-					icon: "synota:magic_proof_t1"
+					icon: { id: "synota:magic_proof_t1" }
 				}
 				{
 					id: "2E972462DAE008BB"
@@ -410,7 +410,7 @@
 			x: 4.4d
 			y: 3.4d
 			shape: "rsquare"
-			icon: "naturesaura:nature_altar"
+			icon: { id: "naturesaura:nature_altar" }
 			dependencies: ["3383042A9E0D1AC7"]
 			description: [
 				"Channel surrounding Overworld Aura directly into mundane materials.",
@@ -453,7 +453,7 @@
 			x: 6.6d
 			y: 3.4d
 			shape: "rsquare"
-			icon: "naturesaura:token_joy"
+			icon: { id: "naturesaura:token_joy" }
 			dependencies: ["0EFFA7D10D1838CA"]
 			description: [
 				"Keep your region's Aura healthy as you draw power from the landscape.",
@@ -496,7 +496,7 @@
 			x: 8.8d
 			y: 3.4d
 			shape: "rsquare"
-			icon: "naturesaura:sky_ingot"
+			icon: { id: "naturesaura:sky_ingot" }
 			dependencies: ["55A2E9BEB7842023"]
 			description: [
 				"The Offering Table calls spirits down from the sky to transmute rare metals.",
@@ -544,7 +544,7 @@
 			x: 11.0d
 			y: 3.4d
 			shape: "rsquare"
-			icon: "ars_nouveau:apprentice_spell_book"
+			icon: { id: "ars_nouveau:apprentice_spell_book" }
 			dependencies: ["6EFC47ECF4B14582"]
 			description: [
 				"Combine your Hexerei witchcraft and Ars Nouveau studies to reach the peak of Tier 2 magic.",
@@ -594,7 +594,7 @@
 			y: 3.4d
 			shape: "diamond"
 			size: 1.25d
-			icon: "synota:magic_proof_t2"
+			icon: { id: "synota:magic_proof_t2" }
 			dependencies: ["5E47C04956D60184"]
 			description: [
 				"Craft your Tier 2 Magic proof: the Verdant Aura Seal (Infused Iron, Sky Ingot, Hexerei Infused Fabric, Token of Joy, and Source Gem Block — check JEI for exact layout).",
@@ -618,7 +618,7 @@
 					id: "3897E94AF6F2E7FE"
 					type: "command"
 					title: "Personal Stage: Magic II Botanical"
-					icon: "synota:magic_proof_t2"
+					icon: { id: "synota:magic_proof_t2" }
 					command: "/astages add @p magic_t2_botanical"
 					elevate_perms: true
 					silent: true
@@ -644,7 +644,7 @@
 			shape: "diamond"
 			size: 1.10d
 			optional: true
-			icon: "synota:convergence_catalyst"
+			icon: { id: "synota:convergence_catalyst" }
 			dependencies: ["7EC61BB37349A546", "72B566383B16F151"]
 			description: [
 				"Mastered both Tech II and Magic II (or pooled proofs with a teammate)?",
@@ -673,7 +673,7 @@
 					id: "6D89A5449F91B445"
 					type: "command"
 					title: "Unlock Early Magitech Synergy"
-					icon: "synota:convergence_catalyst"
+					icon: { id: "synota:convergence_catalyst" }
 					command: "/astages add @p magitech_synergy_early"
 					elevate_perms: true
 					silent: true
@@ -697,7 +697,7 @@
 			x: 2.2d
 			y: 0.0d
 			shape: "rsquare"
-			icon: "minecraft:glowstone"
+			icon: { id: "minecraft:glowstone" }
 			dependencies: ["6D5EEEAD40CB0917"]
 			description: [
 				"The Nether remains sealed until Tier 3, so The Aether is your Tier 2 home dimension.",
@@ -714,7 +714,7 @@
 					type: "dimension"
 					dimension: "aether:the_aether"
 					title: "Enter The Aether"
-					icon: "minecraft:glowstone"
+					icon: { id: "minecraft:glowstone" }
 				}
 				{
 					id: "62B63F6F6D3DA970"
@@ -744,7 +744,7 @@
 			x: 4.8d
 			y: 0.0d
 			shape: "rsquare"
-			icon: "aether:altar"
+			icon: { id: "aether:altar" }
 			dependencies: ["055AE144814B57BD"]
 			description: [
 				"Aether stations repair gear and refine floating Gravitite ore into top Tier 2 metal.",
@@ -801,7 +801,7 @@
 			y: -1.4d
 			shape: "rsquare"
 			optional: true
-			icon: "aether:bronze_dungeon_key"
+			icon: { id: "aether:bronze_dungeon_key" }
 			dependencies: ["4ACB243794E70469"]
 			description: [
 				"Locate a Carved Stone tunnel beneath an Aether island to find the Bronze Dungeon.",
@@ -815,7 +815,7 @@
 					entity: "aether:slider"
 					value: 1L
 					title: "Defeat The Slider"
-					icon: "aether:bronze_dungeon_key"
+					icon: { id: "aether:bronze_dungeon_key" }
 				}
 			]
 			rewards: [
@@ -840,7 +840,7 @@
 			y: 1.4d
 			shape: "rsquare"
 			optional: true
-			icon: "aether:silver_dungeon_key"
+			icon: { id: "aether:silver_dungeon_key" }
 			dependencies: ["4ACB243794E70469"]
 			description: [
 				"Explore a floating marble temple (Silver Dungeon) and defeat patrolling Valkyries until you hold 10 Victory Medals.",
@@ -854,7 +854,7 @@
 					entity: "aether:valkyrie_queen"
 					value: 1L
 					title: "Defeat the Valkyrie Queen"
-					icon: "aether:silver_dungeon_key"
+					icon: { id: "aether:silver_dungeon_key" }
 				}
 			]
 			rewards: [
@@ -884,7 +884,7 @@
 			y: 0.0d
 			shape: "octagon"
 			size: 1.60d
-			icon: "synota:sun_spirit_trophy"
+			icon: { id: "synota:sun_spirit_trophy" }
 			dependencies: ["4ACB243794E70469"]
 			description: [
 				"Find a spherical island topped with Golden Oak trees (the Gold Dungeon) and speak to the Sun Spirit to begin the fight.",
@@ -917,7 +917,7 @@
 					id: "27DC6F1BAF0E195E"
 					type: "command"
 					title: "Record Tier 2 Boss Kill"
-					icon: "synota:sun_spirit_trophy"
+					icon: { id: "synota:sun_spirit_trophy" }
 					command: "/astages add @p boss_t2_sun_spirit_slain"
 					elevate_perms: true
 					silent: true
@@ -927,7 +927,7 @@
 					id: "48702B7272AFF05E"
 					type: "command"
 					title: "Unlock Tier 3: Scorched Depths"
-					icon: "minecraft:netherrack"
+					icon: { id: "minecraft:netherrack" }
 					command: "/astages add @p tier_3_scorched_depths"
 					elevate_perms: true
 					silent: true
@@ -937,7 +937,7 @@
 					id: "5BB55E3429169A28"
 					type: "command"
 					title: "+1 Permanent Curios Charm Slot (Tier II)"
-					icon: "minecraft:nether_star"
+					icon: { id: "minecraft:nether_star" }
 					command: "/astages add @p curios_slot_t2"
 					elevate_perms: true
 					silent: true
@@ -969,7 +969,7 @@
 			y: -5.4d
 			shape: "rsquare"
 			optional: true
-			icon: "pipez:item_pipe"
+			icon: { id: "pipez:item_pipe" }
 			dependencies: ["453304510B8AF638"]
 			description: [
 				"Once your Oritech and Steam workshop grows past two machines, automated piping eliminates manual hauling.",
@@ -1012,7 +1012,7 @@
 			y: -5.4d
 			shape: "rsquare"
 			optional: true
-			icon: "justdirethings:itemcollector"
+			icon: { id: "justdirethings:itemcollector" }
 			dependencies: ["43F3628E7FD359F9"]
 			description: [
 				"Just Dire Things gives you clean, low-lag utility blocks for automating Goo transmutation and base chores.",
@@ -1055,7 +1055,7 @@
 			y: -5.4d
 			shape: "rsquare"
 			optional: true
-			icon: "mob_grinding_utils:saw"
+			icon: { id: "mob_grinding_utils:saw" }
 			dependencies: ["372D17B200B0561A"]
 			description: [
 				"Mob Grinding Utils lets you build compact, toggleable mob farms for Gunpowder, Bones, Blaze-adjacent drops, and liquid XP.",
@@ -1093,7 +1093,7 @@
 			y: -1.6d
 			shape: "rsquare"
 			optional: true
-			icon: "deep_aether:skyjade"
+			icon: { id: "deep_aether:skyjade" }
 			dependencies: ["055AE144814B57BD"]
 			description: [
 				"Deep Aether expands The Aether with nine distinct sky biomes including Golden Heights, Aerglow Forests, Aerlavender Fields, and Yagroot Swamps.",
@@ -1136,7 +1136,7 @@
 			y: -1.6d
 			shape: "rsquare"
 			optional: true
-			icon: "deep_aether:stratus_ingot"
+			icon: { id: "deep_aether:stratus_ingot" }
 			dependencies: ["6F8AB90B14CCE9B0"]
 			description: [
 				"Towering cloud citadels in Deep Aether house the Brass Dungeon and its swirling boss, the Eye of the Storm.",
@@ -1174,7 +1174,7 @@
 			y: 1.6d
 			shape: "rsquare"
 			optional: true
-			icon: "aether_treasure_reforging:valkyrum_ingot"
+			icon: { id: "aether_treasure_reforging:valkyrum_ingot" }
 			dependencies: ["4ACB243794E70469"]
 			description: [
 				"Aether: Treasure Reforging lets you craft and upgrade coveted Aether dungeon sets reliably instead of depending on chest RNG alone.",
@@ -1212,7 +1212,7 @@
 			y: 5.4d
 			shape: "rsquare"
 			optional: true
-			icon: "hexerei:willow_broom"
+			icon: { id: "hexerei:willow_broom" }
 			dependencies: ["3383042A9E0D1AC7"]
 			description: [
 				"With Tier 2 skies open, Hexerei's signature flying brooms unseal as a nimble early-to-midgame mount for crossing Aether islands.",
@@ -1250,7 +1250,7 @@
 			y: 5.4d
 			shape: "rsquare"
 			optional: true
-			icon: "ars_elemental:fire_focus"
+			icon: { id: "ars_elemental:fire_focus" }
 			dependencies: ["55A2E9BEB7842023"]
 			description: [
 				"Ars Elemental deepens Ars Nouveau with four elemental schools plus Necromancy.",
@@ -1288,7 +1288,7 @@
 			y: 5.4d
 			shape: "rsquare"
 			optional: true
-			icon: "ars_elemental:fire_robes"
+			icon: { id: "ars_elemental:fire_robes" }
 			dependencies: ["5E47C04956D60184"]
 			description: [
 				"Pair your chosen Elemental Focus with matching Tier 2 robes, bangles, and utility charms.",
@@ -1325,7 +1325,7 @@
 			y: -1.8d
 			shape: "rsquare"
 			optional: true
-			icon: "block_factorys_bosses:ice_gauntlet"
+			icon: { id: "block_factorys_bosses:ice_gauntlet" }
 			dependencies: ["6D5EEEAD40CB0917"]
 			description: [
 				"An optional Tier 2 Overworld boss bounty from Bosses' Rise.",
@@ -1341,7 +1341,7 @@
 					entity: "block_factorys_bosses:yeti"
 					value: 1L
 					title: "Defeat Skor, The Yeti"
-					icon: "block_factorys_bosses:ice_gauntlet"
+					icon: { id: "block_factorys_bosses:ice_gauntlet" }
 				}
 			]
 			rewards: [
@@ -1366,7 +1366,7 @@
 			y: 1.8d
 			shape: "rsquare"
 			optional: true
-			icon: "block_factorys_bosses:sandworm_gauntlet"
+			icon: { id: "block_factorys_bosses:sandworm_gauntlet" }
 			dependencies: ["6D5EEEAD40CB0917"]
 			description: [
 				"An optional Tier 2 Overworld boss bounty from Bosses' Rise.",
@@ -1382,7 +1382,7 @@
 					entity: "block_factorys_bosses:sandworm"
 					value: 1L
 					title: "Defeat Sirok, The Sandworm"
-					icon: "block_factorys_bosses:sandworm_gauntlet"
+					icon: { id: "block_factorys_bosses:sandworm_gauntlet" }
 				}
 			]
 			rewards: [
@@ -1407,7 +1407,7 @@
 			y: -1.8d
 			shape: "rsquare"
 			optional: true
-			icon: "minecraft:mace"
+			icon: { id: "minecraft:mace" }
 			dependencies: ["4ACB243794E70469"]
 			description: [
 				"With Tier 2 unlocked, you can wield Minecraft 1.21's signature aerial smash weapon: the Mace.",
@@ -1445,7 +1445,7 @@
 			y: -5.4d
 			shape: "rsquare"
 			optional: true
-			icon: "powah:energizing_orb"
+			icon: { id: "powah:energizing_orb" }
 			dependencies: ["10C1B81DAE466906"]
 			description: [
 				"Powah provides compact, clean RF generation and wireless charging across Starter, Basic, and Hardened tiers in Tier 2.",
@@ -1494,7 +1494,7 @@
 			y: 1.8d
 			shape: "rsquare"
 			optional: true
-			icon: "simplyswords:diamond_claymore"
+			icon: { id: "simplyswords:diamond_claymore" }
 			dependencies: ["6D5EEEAD40CB0917"]
 			description: [
 				"Expand your Tier 2 arsenal with Epic Fight-integrated Simply Swords melee archetypes and Scorched Guns ballistics.",
@@ -1537,7 +1537,7 @@
 			y: 5.4d
 			shape: "rsquare"
 			optional: true
-			icon: "ars_additions:warp_index"
+			icon: { id: "ars_additions:warp_index" }
 			dependencies: ["5E47C04956D60184"]
 			description: [
 				"Ars Additions supercharges your Ars Nouveau workshop with remote storage access, fast travel, and protective charms.",

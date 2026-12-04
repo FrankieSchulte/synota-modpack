@@ -4,7 +4,7 @@
 	order_index: 5
 	filename: "tier_5_magitech_convergence"
 	title: "Tier 5: Magitech Convergence"
-	icon: "synota:convergence_catalyst"
+	icon: { id: "synota:convergence_catalyst" }
 	default_quest_shape: "rsquare"
 	default_hide_dependency_lines: false
 	quests: [
@@ -16,7 +16,7 @@
 			y: 0.0d
 			shape: "hexagon"
 			size: 1.40d
-			icon: "synota:convergence_catalyst"
+			icon: { id: "synota:convergence_catalyst" }
 			description: [
 				"Through Tiers 1-4, pure Tech and pure Magic could advance independently. In Tier 5, both pillars unite — either solo through dual-mastery or by pooling crafts with your Tech and Magic teammates.",
 				"",
@@ -32,7 +32,7 @@
 					type: "gamestage"
 					stage: "tier_5_convergence"
 					title: "Unlock Tier 5: Magitech Convergence"
-					icon: "synota:convergence_catalyst"
+					icon: { id: "synota:convergence_catalyst" }
 				}
 			]
 			rewards: [
@@ -51,7 +51,7 @@
 			y: -2.0d
 			shape: "diamond"
 			size: 1.20d
-			icon: "synota:tech_proof_t4"
+			icon: { id: "synota:tech_proof_t4" }
 			dependencies: ["23D772C6A0BF4A39"]
 			description: [
 				"Present the Quantum Singularity Seal crafted through your party's Tech IV mastery."
@@ -80,7 +80,7 @@
 			y: 2.0d
 			shape: "diamond"
 			size: 1.20d
-			icon: "synota:magic_proof_t4"
+			icon: { id: "synota:magic_proof_t4" }
 			dependencies: ["23D772C6A0BF4A39"]
 			description: [
 				"Present the Archmage Astral Seal imbued through your party's Magic IV mastery."
@@ -109,7 +109,7 @@
 			y: 0.0d
 			shape: "hexagon"
 			size: 1.50d
-			icon: "synota:convergence_catalyst"
+			icon: { id: "synota:convergence_catalyst" }
 			dependencies: ["24AFAEF6C899FD90", "2352D16971ED1BDA"]
 			description: [
 				"Forge the centerpiece relic of the pack and perform the in-world ritual.",
@@ -131,7 +131,7 @@
 					type: "gamestage"
 					stage: "magitech_synergy_apex"
 					title: "Channel the Catalyst in world"
-					icon: "synota:convergence_catalyst"
+					icon: { id: "synota:convergence_catalyst" }
 				}
 			]
 			rewards: [
@@ -155,7 +155,7 @@
 			y: -2.2d
 			shape: "rsquare"
 			optional: true
-			icon: "modern_industrialization:quantum_machine_hull"
+			icon: { id: "modern_industrialization:quantum_machine_hull" }
 			dependencies: ["45E3D8F305BEAA70"]
 			description: [
 				"Modern Industrialization Quantum technology is now unlocked.",
@@ -174,7 +174,7 @@
 					entity: "block_factorys_bosses:underworld_knight"
 					value: 1L
 					title: "Defeat Helvar, The Underworld Knight"
-					icon: "block_factorys_bosses:knight_sword"
+					icon: { id: "block_factorys_bosses:knight_sword" }
 				}
 				{
 					id: "4C82B9D1E053A7F6"
@@ -182,7 +182,7 @@
 					entity: "eternal_starlight:lunar_monstrosity"
 					value: 1L
 					title: "Defeat Lunar Monstrosity"
-					icon: "eternal_starlight:petal_scythe"
+					icon: { id: "eternal_starlight:petal_scythe" }
 				}
 				{
 					id: "6D14F8E3C290B5A2"
@@ -190,7 +190,7 @@
 					entity: "irons_spellbooks:fire_boss"
 					value: 1L
 					title: "Defeat Tyros, First Flamebearer"
-					icon: "irons_spellbooks:pyrium_staff"
+					icon: { id: "irons_spellbooks:pyrium_staff" }
 				}
 			]
 			rewards: [
@@ -220,7 +220,7 @@
 			y: 2.2d
 			shape: "rsquare"
 			optional: true
-			icon: "cataclysm:storm_eye"
+			icon: { id: "cataclysm:storm_eye" }
 			dependencies: ["45E3D8F305BEAA70"]
 			description: [
 				"Prefer a Cataclysm finale? Defeat all six Tier 4 Cataclysm Guardians (Ender Guardian, The Harbinger, The Leviathan, Ancient Remnant, Maledictus, and Scylla) to earn the Frontier Guild Hall of Fame Trophy directly."
@@ -232,7 +232,7 @@
 					entity: "cataclysm:ender_guardian"
 					value: 1L
 					title: "Defeat Ender Guardian"
-					icon: "cataclysm:void_eye"
+					icon: { id: "cataclysm:void_eye" }
 				}
 				{
 					id: "7A315C3C8252A432"
@@ -240,7 +240,7 @@
 					entity: "cataclysm:the_harbinger"
 					value: 1L
 					title: "Defeat The Harbinger"
-					icon: "cataclysm:mech_eye"
+					icon: { id: "cataclysm:mech_eye" }
 				}
 				{
 					id: "3DDB0B3EAECFB8B1"
@@ -248,7 +248,7 @@
 					entity: "cataclysm:the_leviathan"
 					value: 1L
 					title: "Defeat The Leviathan"
-					icon: "cataclysm:abyss_eye"
+					icon: { id: "cataclysm:abyss_eye" }
 				}
 				{
 					id: "05B6A799B498EA69"
@@ -256,7 +256,7 @@
 					entity: "cataclysm:ancient_remnant"
 					value: 1L
 					title: "Defeat Ancient Remnant"
-					icon: "cataclysm:desert_eye"
+					icon: { id: "cataclysm:desert_eye" }
 				}
 				{
 					id: "700071D22743049F"
@@ -264,7 +264,7 @@
 					entity: "cataclysm:maledictus"
 					value: 1L
 					title: "Defeat Maledictus"
-					icon: "cataclysm:cursed_eye"
+					icon: { id: "cataclysm:cursed_eye" }
 				}
 				{
 					id: "4FF146F482539A05"
@@ -272,7 +272,7 @@
 					entity: "cataclysm:scylla"
 					value: 1L
 					title: "Defeat Scylla"
-					icon: "cataclysm:storm_eye"
+					icon: { id: "cataclysm:storm_eye" }
 				}
 			]
 			rewards: [
@@ -302,7 +302,7 @@
 			y: 0.0d
 			shape: "octagon"
 			size: 1.80d
-			icon: "synota:apex_guild_trophy"
+			icon: { id: "synota:apex_guild_trophy" }
 			dependencies: ["45E3D8F305BEAA70"]
 			description: [
 				"From primitive Flint and Copper to Sky \\& Steel, Scorched Depths, Void Citadels, and finally uniting high science with deep arcana, your party has conquered ScrubNub Synota's Super Slimy Scientifically Sanctimonious Suite of Mods.",
@@ -327,7 +327,7 @@
 					id: "747969538BF72B2B"
 					type: "command"
 					title: "Enshrine Party in Frontier Guild Hall of Fame"
-					icon: "synota:apex_guild_trophy"
+					icon: { id: "synota:apex_guild_trophy" }
 					command: "/astages add @p boss_t5_apex_conquered"
 					elevate_perms: true
 					silent: true
@@ -337,7 +337,7 @@
 					id: "5A112E0A839EFD37"
 					type: "command"
 					title: "Broadcast Hall of Fame Celebration"
-					icon: "synota:convergence_catalyst"
+					icon: { id: "synota:convergence_catalyst" }
 					command: "/synota banner @a milestone 5 HALL OF FAME | @p conquered Magitech Convergence — Frontier Guild Legend"
 					elevate_perms: true
 					silent: true
@@ -371,7 +371,7 @@
 			y: -3.2d
 			shape: "rsquare"
 			optional: true
-			icon: "artifacts:eternal_steak"
+			icon: { id: "artifacts:eternal_steak" }
 			dependencies: ["45E3D8F305BEAA70"]
 			description: [
 				"With all three permanent boss Curios Charm slots unlocked and your Convergence build online, polish every slot to perfection.",
@@ -409,7 +409,7 @@
 			y: -2.6d
 			shape: "rsquare"
 			optional: true
-			icon: "modern_industrialization:quantum_chestplate"
+			icon: { id: "modern_industrialization:quantum_chestplate" }
 			dependencies: ["06FD9F631E3C7DE3"]
 			description: [
 				"Push your endgame factories to the absolute peak by forging Modern Industrialization Quantum Armor, the Quantum Sword, and the Orbital Railgun.",
@@ -450,7 +450,7 @@
 			y: 2.6d
 			shape: "rsquare"
 			optional: true
-			icon: "cataclysm:the_annihilator"
+			icon: { id: "cataclysm:the_annihilator" }
 			dependencies: ["53227D6A94BE8916"]
 			description: [
 				"Pair Tier 5 Weapons of Miracles Identity manuals (Lunar Eclipse, Solar Arcano, Demonic Ascension, and Time Travel) with your perfected loadout for high-speed boss rematches.",
