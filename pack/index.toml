@@ -710,7 +710,7 @@ hash = "d372db3d4296741dbde8dc02dc9df5ddccc0a35d4bed0bc9561655f40dff69e0"
 
 [[files]]
 file = "kubejs/assets/minecraft/textures/gui/title/mojangstudios.png"
-hash = "64d10d0005c8a3ef60d373d1b4ac4f6419bb6693f81c89cf831eabd2591005c9"
+hash = "b514ac247be9a71afd803aa526a0b611376d79d418f0e6a342588c15e65945d4"
 
 [[files]]
 file = "kubejs/assets/particular/particles/cascade.json"
@@ -9280,7 +9280,7 @@ metafile = true
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "e732b205b27c3be1f50d28f51d8d8d8505d4b5dda732debffb7654ea7a41dc12"
+hash = "fbde6131e1c62ede943ad34bb83341fb6108e2e22ed249f76629ff258a270306"
 
 [[files]]
 file = "mods/synota_oracle-2.0.0.jar"
