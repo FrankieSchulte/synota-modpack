@@ -27,10 +27,11 @@ class HardwareProfileGuardrailsTest {
         assertEquals(2, b.voxyServiceThreads());
         assertTrue(b.voxyDontUseSodiumBuilderThreads());
         assertEquals(150, b.vssMaxColumnsPerSecond());
-        assertEquals(8, b.irisMaxShadowRenderDistance());
+        assertEquals(10, b.irisMaxShadowRenderDistance());
         assertEquals(2048, b.blissShadowMapResolution());
-        assertEquals(112.0f, b.blissShadowDistance());
+        assertEquals(160.0f, b.blissShadowDistance());
         assertEquals(6, b.blissVlSamples());
+        assertEquals(1.00f, b.blissVlRenderScale());
         assertFalse(b.heapTooHighForHostRam());
 
         // Without Voxy, HIGH keeps full vanilla RD 14 / entityDist 1.25
@@ -95,6 +96,7 @@ class HardwareProfileGuardrailsTest {
         assertEquals(1024, b.blissShadowMapResolution());
         assertEquals(96.0f, b.blissShadowDistance());
         assertEquals(6, b.blissVlSamples());
+        assertEquals(0.50f, b.blissVlRenderScale());
         assertEquals(8, b.irisMaxShadowRenderDistance());
         assertTrue(b.heapTooHighForHostRam());
         assertTrue(b.guardrailSummary().contains("16 GB RAM Cap"));
@@ -150,6 +152,7 @@ class HardwareProfileGuardrailsTest {
         assertEquals(1024, b.blissShadowMapResolution());
         assertEquals(96.0f, b.blissShadowDistance());
         assertEquals(6, b.blissVlSamples());
+        assertEquals(0.50f, b.blissVlRenderScale());
         assertEquals(8, b.irisMaxShadowRenderDistance());
     }
 

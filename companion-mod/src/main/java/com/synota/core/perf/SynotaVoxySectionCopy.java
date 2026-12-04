@@ -9,6 +9,7 @@ import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.chunk.PalettedContainer;
 import net.minecraft.world.level.chunk.PalettedContainerRO;
 
+import java.lang.reflect.Method;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
@@ -17,8 +18,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * <p>Roxy's {@code RoxyPalettedContainerFactory#snapshotSection} calls {@code states.copy()},
  * then allocates a Netty {@code FriendlyByteBuf}, serializes and deserializes both states and
  * biomes through VarInts, and finally constructs {@code new LevelChunkSection(states, biomes)}
- * which runs {@code recalcBlockCounts()} across all 4,096 blocks (~7.5% Render thread wall
- * during flight).
+ * which runs {@code recalcBlockCounts()} across all 4,096 blocks (~14-15% Render thread wall
+ * during max-speed flight).
  *
  * <p>Because {@link PalettedContainer#copy()} already produces a completely detached deep copy
  * (new {@code Data}, cloned {@code BitStorage}, cloned {@code Palette}, fresh {@code ThreadingDetector}),
@@ -29,8 +30,59 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public final class SynotaVoxySectionCopy {
     public static final ThreadLocal<LevelChunkSection> FAST_COPY_SOURCE = new ThreadLocal<>();
     private static final AtomicBoolean LOGGED_ACTIVE = new AtomicBoolean(false);
+    private static volatile boolean roxyFallbackResolved = false;
+    private static volatile Method roxySnapshotSectionMethod = null;
 
     private SynotaVoxySectionCopy() {}
+
+    /**
+     * Clones {@code section} via the zero-ByteBuf fast path when eligible, falling back to
+     * Roxy's {@code RoxyCopycatsCompat#snapshotSection} if disabled via config or if a mod
+     * supplies a custom {@link PalettedContainer} subclass.
+     */
+    public static LevelChunkSection cloneOrFallback(LevelChunkSection section) {
+        if (section == null) {
+            return null;
+        }
+        LevelChunkSection fast = tryFastClone(section);
+        if (fast != null) {
+            return fast;
+        }
+        return fallbackRoxyClone(section);
+    }
+
+    private static LevelChunkSection fallbackRoxyClone(LevelChunkSection section) {
+        Method m = resolveRoxySnapshotMethod();
+        if (m != null) {
+            try {
+                Object cloned = m.invoke(null, section, null, 0);
+                if (cloned instanceof LevelChunkSection lcs) {
+                    return lcs;
+                }
+            } catch (Throwable t) {
+                SynotaCore.LOGGER.debug("[Synota] Roxy fallback section clone failed: {}", t.getMessage());
+            }
+        }
+        return section;
+    }
+
+    private static Method resolveRoxySnapshotMethod() {
+        if (!roxyFallbackResolved) {
+            synchronized (SynotaVoxySectionCopy.class) {
+                if (!roxyFallbackResolved) {
+                    try {
+                        Class<?> cls = Class.forName("net.rasanovum.roxy.compat.RoxyCopycatsCompat");
+                        roxySnapshotSectionMethod = cls.getMethod("snapshotSection", Object.class, Object.class, int.class);
+                    } catch (Throwable ignored) {
+                        roxySnapshotSectionMethod = null;
+                    } finally {
+                        roxyFallbackResolved = true;
+                    }
+                }
+            }
+        }
+        return roxySnapshotSectionMethod;
+    }
 
     @SuppressWarnings("unchecked")
     public static LevelChunkSection tryFastClone(Object sectionObj) {

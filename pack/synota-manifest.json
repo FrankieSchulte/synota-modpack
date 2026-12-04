@@ -376,7 +376,7 @@
     },
     {
       "path": "config/iris.properties",
-      "sha256": "728129c4cffa76832a7b92ad1ba915b1a6f0d8c41e2a378f7d3fa5d05d3a0c3f"
+      "sha256": "d06c3c49e33b4d8d87e9d3073aefc58c1b713b697197f7fc410562b82f85902a"
     },
     {
       "path": "config/item_descriptions.toml",
@@ -7828,7 +7828,7 @@
     },
     {
       "path": "mods/synota_core-1.0.0.jar",
-      "sha256": "520ca88899122d8fcc0c2d456605dcb3106f6cd6f4231985f39c221faf595630"
+      "sha256": "96804b9228347785b88bc1fb58cb8e83f2c187eafb841d1560cf0e13adbe3d93"
     },
     {
       "path": "mods/synota_oracle-2.0.0.jar",
@@ -7836,7 +7836,11 @@
     },
     {
       "path": "shaderpacks/Bliss-Shader-Unstable-5609760a.zip.txt",
-      "sha256": "898f2ab55bb57af38964764eadb023aee600a26862937351841a1a337c3afe81"
+      "sha256": "2eeb14c499fa1b1e6249d99cf3a5623170ea73cc046b9d283b891fdeee7b1368"
+    },
+    {
+      "path": "shaderpacks/photon_v1.4.zip.txt",
+      "sha256": "4618ec6b2f87d804150c8c03308b1896149caf3a3c06511f2510da012b172c63"
     },
     {
       "path": "synota-keep.txt",
@@ -11290,6 +11294,15 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/9404/497/Solas-Shader-V3.9.zip",
         "https://edge.forgecdn.net/files/9404/497/Solas-Shader-V3.9.zip"
+      ]
+    },
+    {
+      "name": "Photon Shaders (Voxy Support)",
+      "target": "shaderpacks/photon_v1.4.zip",
+      "hash": "2dec87084dccf91a72a06235ecbfb3627f066699b5f70583f06077cba61433aedbfa6af28eb68bf1cdc726149cc3d9a587517cfab59e6a24e9d6a40b6874d655",
+      "algo": "sha512",
+      "urls": [
+        "https://cdn.modrinth.com/data/lLqFfGNs/versions/BnGklH5y/photon_v1.4.zip"
       ]
     }
   ]

@@ -50,9 +50,9 @@ import java.util.Properties;
 @EventBusSubscriber(modid = SynotaCore.MOD_ID, value = Dist.CLIENT)
 public final class HardwareGraphicsPresetManager {
     private static final String PROFILE_FILE = "config/synota_graphics_profile.properties";
-    // v5 = v4 guardrails + matched Iris maxShadowRenderDistance=8, Bliss VL_SAMPLES=6,
-    // Voxy-aware RD 10 / entityDist 1.0 on HIGH, and Particular mobBreath/mobDust=false
-    private static final int PROFILE_SCHEMA_VERSION = 5;
+    // v6 = v5 guardrails + full 10-chunk shadowDistance (160m / maxShadowRenderDistance=10)
+    // and native-res VL_RENDERING_RESOLUTION_SCALE=1.00 on >=10 GB VRAM GPUs (halos fixed)
+    private static final int PROFILE_SCHEMA_VERSION = 6;
 
     public enum Preset {
         LOW("Low (Performance)", 8, 6, 0.75, GraphicsStatus.FAST, CloudStatus.OFF, ParticleStatus.DECREASED, false, 0,
@@ -434,7 +434,7 @@ public final class HardwareGraphicsPresetManager {
             props.setProperty("amd_guardrails", String.valueOf(profile.isAmdGpu()));
             props.setProperty("guardrails", budget.guardrailSummary());
             try (var writer = Files.newBufferedWriter(path, StandardCharsets.UTF_8)) {
-                props.store(writer, "Synota Frontier Core Hardware Graphics Profile v5 (NeoForge 1.21.1)");
+                props.store(writer, "Synota Frontier Core Hardware Graphics Profile v6 (NeoForge 1.21.1)");
             }
         } catch (Throwable t) {
             SynotaCore.LOGGER.debug("[Synota] Could not save graphics profile: {}", t.getMessage());

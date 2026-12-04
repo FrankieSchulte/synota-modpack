@@ -60,6 +60,7 @@ public record HardwareProfile(
             int blissShadowMapResolution,
             float blissShadowDistance,
             int blissVlSamples,
+            float blissVlRenderScale,
             boolean epicFightForceDisableComputeShader,
             boolean heapTooHighForHostRam,
             String guardrailSummary
@@ -331,8 +332,8 @@ public record HardwareProfile(
                 voxyEnvFog = false;
                 voxySsao = "auto";
                 vssRate = 200;
-                // Matches Bliss shadowDistance=112.0 (7 chunks + 1 chunk buffer); prevents 2x wasted shadow chunk submissions
-                irisMaxShadow = 8;
+                // Matches 10-chunk vanilla RD (Bliss/Photon shadowDistance=160.0) so real tree shadows reach the Voxy seam
+                irisMaxShadow = 10;
             }
             default -> throw new IllegalStateException("Unexpected preset: " + effective);
         }
@@ -380,14 +381,16 @@ public record HardwareProfile(
         }
         // >= 29 GB RAM (32 GB tier): full preset Voxy RD (32ch) & VSS rate (200 cols/s), gated by VRAM & CPU
 
-        // 3. GPU VRAM Guardrail (Bliss shadow map + Voxy sectionRenderDistance)
+        // 3. GPU VRAM Guardrail (Bliss/Photon shadow map + VL scale + Voxy sectionRenderDistance)
         int blissShadowRes = 2048;
-        float blissShadowDist = 112.0f;
+        float blissShadowDist = 160.0f;
         int blissVlSamples = 6;
+        float blissVlRenderScale = 1.00f;
         if (vramMb > 0 && vramMb <= VRAM_8GB_CEILING_MB) {
             blissShadowRes = 1024;
             blissShadowDist = 96.0f;
             blissVlSamples = 6;
+            blissVlRenderScale = 0.50f;
             voxyRd = Math.min(voxyRd, 20.0f);
             irisMaxShadow = Math.min(irisMaxShadow, 8);
             notes.add("8 GB VRAM Cap");
@@ -428,6 +431,7 @@ public record HardwareProfile(
                 blissShadowRes,
                 blissShadowDist,
                 blissVlSamples,
+                blissVlRenderScale,
                 epicFightDisableCompute,
                 heapTooHigh,
                 summary

@@ -49,8 +49,9 @@ public final class IrisConfigAdapter implements GraphicsBackendAdapter {
         int maxShadowDist = budget.irisMaxShadowRenderDistance();
 
         try {
-            // Apply VRAM guardrails to Bliss shader properties before triggering Iris reload
+            // Apply VRAM guardrails to Bliss & Photon shader properties before triggering Iris reload
             updateBlissVramSettings(gameDir, chosenPack, budget);
+            updatePhotonVramSettings(gameDir, budget);
 
             Files.createDirectories(propsPath.getParent());
             List<String> lines = Files.exists(propsPath)
@@ -86,9 +87,31 @@ public final class IrisConfigAdapter implements GraphicsBackendAdapter {
             setProperty(lines, "shadowMapResolution", String.valueOf(budget.blissShadowMapResolution()));
             setProperty(lines, "shadowDistance", String.format(Locale.ROOT, "%.1f", budget.blissShadowDistance()));
             setProperty(lines, "VL_SAMPLES", String.valueOf(budget.blissVlSamples()));
+            setProperty(lines, "VL_RENDERING_RESOLUTION_SCALE", String.format(Locale.ROOT, "%.2f", budget.blissVlRenderScale()));
             Files.write(blissProps, lines, StandardCharsets.UTF_8);
         } catch (Throwable t) {
             SynotaCore.LOGGER.debug("[Synota] Could not update Bliss VRAM properties: {}", t.getMessage());
+        }
+    }
+
+    private static void updatePhotonVramSettings(Path gameDir, GraphicsBudget budget) {
+        Path shaderDir = gameDir.resolve("shaderpacks");
+        if (!Files.isDirectory(shaderDir)) return;
+
+        String photonPackName = findShaderPack(shaderDir, "photon");
+        if (photonPackName == null) return;
+
+        Path photonProps = shaderDir.resolve(photonPackName + ".txt");
+        if (!Files.exists(photonProps)) return;
+
+        try {
+            List<String> lines = new ArrayList<>(Files.readAllLines(photonProps, StandardCharsets.UTF_8));
+            setProperty(lines, "shadowMapResolution", String.valueOf(budget.blissShadowMapResolution()));
+            setProperty(lines, "shadowDistance", String.format(Locale.ROOT, "%.1f", budget.blissShadowDistance()));
+            setProperty(lines, "VL_RENDER_SCALE", String.format(Locale.ROOT, "%.2f", budget.blissVlRenderScale()));
+            Files.write(photonProps, lines, StandardCharsets.UTF_8);
+        } catch (Throwable t) {
+            SynotaCore.LOGGER.debug("[Synota] Could not update Photon VRAM properties: {}", t.getMessage());
         }
     }
 

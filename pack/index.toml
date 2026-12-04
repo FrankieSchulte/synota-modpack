@@ -342,7 +342,7 @@ hash = "6b611124f9ea800ab92fbdea5e2ae4daa072c07ab1bb02977deca111601b580b"
 
 [[files]]
 file = "config/iris.properties"
-hash = "728129c4cffa76832a7b92ad1ba915b1a6f0d8c41e2a378f7d3fa5d05d3a0c3f"
+hash = "d06c3c49e33b4d8d87e9d3073aefc58c1b713b697197f7fc410562b82f85902a"
 
 [[files]]
 file = "config/item_descriptions.toml"
@@ -9289,7 +9289,7 @@ metafile = true
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "520ca88899122d8fcc0c2d456605dcb3106f6cd6f4231985f39c221faf595630"
+hash = "96804b9228347785b88bc1fb58cb8e83f2c187eafb841d1560cf0e13adbe3d93"
 
 [[files]]
 file = "mods/synota_oracle-2.0.0.jar"
@@ -9522,7 +9522,7 @@ metafile = true
 
 [[files]]
 file = "shaderpacks/Bliss-Shader-Unstable-5609760a.zip.txt"
-hash = "898f2ab55bb57af38964764eadb023aee600a26862937351841a1a337c3afe81"
+hash = "2eeb14c499fa1b1e6249d99cf3a5623170ea73cc046b9d283b891fdeee7b1368"
 
 [[files]]
 file = "shaderpacks/bliss-shader.pw.toml"
@@ -9533,6 +9533,15 @@ metafile = true
 file = "shaderpacks/makeup-ultra-fast-shader.pw.toml"
 hash = "61ba7b3307190e2d6aebc768e8d1cbc1c77c412185fac8517cba67522d529d11"
 metafile = true
+
+[[files]]
+file = "shaderpacks/photon-shader.pw.toml"
+hash = "31ae3d0781da56546aba5e4e9cffee6b7cb8b8646da4e2fa29ba88861421399f"
+metafile = true
+
+[[files]]
+file = "shaderpacks/photon_v1.4.zip.txt"
+hash = "4618ec6b2f87d804150c8c03308b1896149caf3a3c06511f2510da012b172c63"
 
 [[files]]
 file = "shaderpacks/solas-shader.pw.toml"

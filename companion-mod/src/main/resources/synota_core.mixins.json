@@ -24,7 +24,7 @@
     "DioramaBakerThreadCapMixin",
     "ScorchedGunsEmfCompatCacheMixin",
     "LevelChunkSectionFastCopyMixin",
-    "RoxySectionCloneFastPathMixin"
+    "VoxyIngestFastCloneMixin"
   ],
   "injectors": {
     "defaultRequire": 0

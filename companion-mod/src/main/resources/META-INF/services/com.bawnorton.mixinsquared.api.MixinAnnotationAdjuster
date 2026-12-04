@@ -1,2 +1,3 @@
 com.synota.core.perf.C2meInstrumentationAdjuster
 com.synota.core.perf.PassableFoliageAdjuster
+com.synota.core.perf.RoxySnapshotAdjuster

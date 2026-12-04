@@ -1,0 +1,58 @@
+# Pre-tuned Photon Shaders v1.4 (Native Voxy Support) for ScrubNub Synota's Suite (NeoForge 1.21.1)
+# Verified against sixthsurge/photon v1.4 shaders/settings.glsl & shaders/program/voxy.json
+# Tuned for Voxy 0.2.16-beta + Roxy 0.4.2.1 + Iris 1.8.14 (RTX 3090 HIGH comparison baseline)
+#
+# Shadows & Distant Voxy Terrain Shading:
+# shadowDistance=160.0 matches the 10-chunk vanilla render distance (with Iris maxShadowRenderDistance=10).
+# SHADOW_SSRT=true + SHADOW_SSRT_STEPS=14 casts geometric screen-space raymarched shadows across
+# distant Voxy mountains and tree canopies beyond the vanilla shadow map.
+# ENTITY_SHADOWS=false & BLOCK_ENTITY_SHADOWS=false prevent Epic Fight / EMF animated shadow spikes.
+shadowMapResolution=2048
+shadowDistance=160.0
+SHADOW=true
+SHADOW_PCF=true
+SHADOW_COLOR=true
+SHADOW_VPS=true
+SHADOW_SSRT=true
+SHADOW_SSRT_STEPS=14
+ENTITY_SHADOWS=false
+BLOCK_ENTITY_SHADOWS=false
+CLOUD_SHADOWS=true
+CLOUD_SHADOWS_INTENSITY=0.80
+#
+# Ambient Occlusion (rich tree canopy & distant terrain shading):
+SHADER_AO=SHADER_AO_GTAO
+GTAO_SLICES=2
+GTAO_HORIZON_STEPS=3
+GTAO_RADIUS=2.0
+AO_IN_SUNLIGHT=true
+VANILLA_AO=true
+#
+# Voxy / LOD Blending & Horizon Fog:
+# Photon's BORDER_FOG automatically switches to Voxy's lod_render_distance (32 chunks)
+# for a clean horizon fade instead of clipping vanilla chunks.
+BORDER_FOG=true
+DH_OVERDRAW_DISTANCE=48.0
+DH_OVERDRAW_FADE_LENGTH=24.0
+NOISE_ON_DH_TERRAIN=true
+#
+# Volumetric Fog, Clouds & Zero Silhouette Halation:
+# VL_RENDER_SCALE=1.00 renders volumetric fog at native resolution (zero half-res edge halo).
+# BLOOMY_FOG=false, BLOOM_INTENSITY=0.60, and CAS_INTENSITY=0.20 keep silhouettes clean and crisp.
+VL=true
+VL_RENDER_SCALE=1.00
+BLOOMY_FOG=false
+BLOOM=true
+BLOOM_INTENSITY=0.60
+TAA=true
+FXAA=true
+CAS=true
+CAS_INTENSITY=0.20
+AUTO_EXPOSURE=AUTO_EXPOSURE_OFF
+#
+# Water & Materials (safe defaults even with optional SPBR LabPBR):
+WATER_PARALLAX=true
+WATER_CAUSTICS=false
+BIOME_WATER_COLOR=true
+POM=false
+COLORED_LIGHTS=false

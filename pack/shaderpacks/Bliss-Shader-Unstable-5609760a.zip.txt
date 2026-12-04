@@ -2,9 +2,10 @@
 # Verified against X0nk/Bliss-Shader@5609760a shaders/lib/settings.glsl & shaders/dimensions/voxy.json
 # Tuned for Voxy 0.2.16-beta + Roxy 0.4.2.1 + Iris 1.8.14 + Tectonic/Terralith/BWG (RTX 3090 HIGH baseline)
 #
-# Voxy / LOD Blending, Zero Distant Tree Glow Halo & Zero Distant Tree AO Darkening:
+# Voxy / LOD Blending, Zero Distant Tree Glow Halo & Rich Distant Canopy Shading:
 # DISTANT_SSS=false & DH_SUBSURFACE_SCATTERING=false eliminate the unshadowed 6x-10x backlight
 # boost on distant Voxy foliage (e.g. floating island trees) that bloom smears into a bright halo.
+# indirect_effect=GTAO replaces SSAO_FILTERED with Ground-Truth AO for richer distant Voxy canopy shading.
 # OVERDRAW_MAX_DISTANCE=48 softens vanilla-to-Voxy chunk boundary holes while loading terrain.
 DH_OVERDRAW_PREVENTION=true
 OVERDRAW_MAX_DISTANCE=48
@@ -16,18 +17,19 @@ NOISE_DROPOFF=2048
 VOXY_SCREENSPACE_REFLECTIONS=true
 TERRIBLE_SSR_LOD_FALLBACK=false
 BorderFog=false
+indirect_effect=GTAO
 #
 # Translucent Entities (REQUIRED for mob/player nametags & translucent entity overlays —
 # without this, Bliss routes minecraft:name_tag through opaque gbuffers_entities with blend=off,
 # turning nametag backdrops into solid black bars):
 TRANSLUCENT_ENTITIES=true
 #
-# Shadow Distance set to 112 blocks (inside the 10-chunk / 160-block vanilla render distance)
-# so vanilla shadows fade out smoothly BEFORE hitting the jagged vanilla-to-Voxy chunk seam
-# (and sharpens local shadow texel density at 2048px resolution).
+# Shadow Distance matched to 10-chunk / 160-block vanilla render distance (with Iris
+# maxShadowRenderDistance=10) so real tree & terrain shadows extend all the way to the
+# vanilla-to-Voxy boundary instead of popping in at 7 chunks.
 # Entity shadows disabled (ENTITY_SHADOW_AMOUNT=0 + RENDER_ENTITY_SHADOWS=false) to prevent
 # animated Epic Fight / EMF entity shadow-map vertices from projecting dark spikes across terrain/fog:
-shadowDistance=112.0
+shadowDistance=160.0
 shadowMapResolution=2048
 ENTITY_SHADOW_AMOUNT=0
 RENDER_ENTITY_SHADOWS=false
@@ -36,11 +38,18 @@ RENDER_ENTITY_SHADOWS=false
 # (<0.15s) instead of flashing blinding white across the sky for several seconds while colortex4 warms up:
 AUTO_EXPOSURE_ADJUST_RATE=0.5
 #
-# Volumetric Fog & Atmospheric Scattering (clean panoramic valley fog, clear midday visibility):
+# Volumetric Fog, Clouds & Halation Elimination:
+# VL_RENDERING_RESOLUTION_SCALE=1.00 renders volumetric clouds & fog at full native resolution,
+# eliminating Bliss's half-res bilateral/TAA edge-bleed outline (3-6px bright halo around grass blades
+# and dark pillars silhouetted against cloudy/twilight skies).
+# BLOOMY_FOG=0.0, BLOOM_STRENGTH=0.5, and SHARPENING_AMOUNT=10 remove bloom/CAS silhouette ringing.
 TOGGLE_VL_FOG=true
+VL_RENDERING_RESOLUTION_SCALE=1.00
 VL_SAMPLES=6
 TOD_FOG_AMOUNT=100
-BLOOMY_FOG=0.5
+BLOOMY_FOG=0.0
+BLOOM_STRENGTH=0.5
+SHARPENING_AMOUNT=10
 Morning_Uniform_Fog=0.03
 Morning_Cloudy_Fog=0.06
 Noon_Uniform_Fog=0.0
