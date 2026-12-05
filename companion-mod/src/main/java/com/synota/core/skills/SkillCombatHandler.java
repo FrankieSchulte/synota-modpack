@@ -1672,28 +1672,7 @@ public final class SkillCombatHandler {
     public void onLivingDeath(LivingDeathEvent event) {
         if (event.getEntity().level().isClientSide()) return;
 
-        // 1. Undying Resolve (Defense Legendary cheat death — persisted to PlayerSkillData NBT so relogging NEVER resets cooldown!)
-        if (event.getEntity() instanceof ServerPlayer sp && !event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
-            PlayerSkillData data = PlayerSkillData.load(sp);
-            int undyingRank = data.getPerkRank("def_leg_undying_resolve");
-            if (undyingRank > 0) {
-                long nowMs = System.currentTimeMillis();
-                long cdMs = (330L - undyingRank * 30L) * 1000L;
-                if (nowMs >= data.getUndyingCooldownUntilMs()) {
-                    data.setUndyingCooldownUntilMs(nowMs + cdMs);
-                    PlayerSkillData.save(sp, data);
-                    event.setCanceled(true);
-                    sp.setHealth(4.0f);
-                    sp.setAbsorptionAmount(Math.max(sp.getAbsorptionAmount(), 6.0f));
-                    sp.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 50, 2));
-                    sp.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 80, 1));
-                    sp.serverLevel().sendParticles(ParticleTypes.TOTEM_OF_UNDYING, sp.getX(), sp.getY() + 1.0, sp.getZ(), 40, 0.5, 0.8, 0.5, 0.35);
-                    sp.serverLevel().playSound(null, sp.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0f, 1.0f);
-                    sp.displayClientMessage(Component.literal("§6✦ Undying Resolve saved you from death!"), true);
-                    return;
-                }
-            }
-        }
+        // 1. Undying Resolve now triggers on lethal damage in DeathSaveHandler (before PlayerRevive knockdown).
 
         // 2. Summon kill triggers (Sovereign Legion + Soul Siphon)
         LivingEntity dead = event.getEntity();

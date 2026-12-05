@@ -20,7 +20,6 @@
     "config/lambdynamiclights.toml",
     "config/dynamic_fps.json",
     "config/sound_physics_remastered/**",
-    "config/epicfight-client.toml",
     "config/blur-client.toml",
     "config/aether-client.toml",
     "config/cumulus_menus-client.toml",
@@ -187,12 +186,16 @@
       "sha256": "675ac82d89be709331639efcc0d4f5f99d5714a35491a9b22919f70c111a5de0"
     },
     {
+      "path": "config/curios-client.toml",
+      "sha256": "f508784932ddcf2696d903fa6dbf42af07ba715f937caee172381851683f3e2d"
+    },
+    {
       "path": "config/defaultoptions/keybindings.txt",
       "sha256": "c3e72f55e2191a7a624d4938ac36423529f70e8e0ae05c33d7e753b23befa739"
     },
     {
       "path": "config/defaultoptions/options.txt",
-      "sha256": "239f2ad8d74aa045458ab5cd1d8359a56ad9f96ba978a1e9da8cd81c96fc4c89"
+      "sha256": "80eef4fcc53d44b817a65635861ab13879344ce63e4375f5bdb09c9021e7a4b2"
     },
     {
       "path": "config/defaultoptions/servers.dat",
@@ -224,7 +227,7 @@
     },
     {
       "path": "config/epicfight-client.toml",
-      "sha256": "9043dd15829e3973e1b6fde2ef116769ae03c7b8de05d4412ed216b2193333ad"
+      "sha256": "1bb03f0511a8e801d4bebe373d077c32dcb5adefea2943b9a898d5b0f432be8d"
     },
     {
       "path": "config/epicfight-common.toml",
@@ -233,6 +236,10 @@
     {
       "path": "config/equipmentcompare-client.toml",
       "sha256": "b5d0c107d444ed041ca2927de3e96e6a8f4bb6ec560e4319e6447828a19ea54a"
+    },
+    {
+      "path": "config/evilcraft-common.toml",
+      "sha256": "acd500831d055f87ed3a77a642eed9b8df6d9a498c6e60439a1518f26ec208d6"
     },
     {
       "path": "config/fancymenu/assets/synota_studios_logo_banner.png",
@@ -244,7 +251,7 @@
     },
     {
       "path": "config/fancymenu/customization/synota_title_screen.txt",
-      "sha256": "43692d674bcbd5385b70d6d94bace4b7f57ff804eba91982372cb5a12dc997b3"
+      "sha256": "a28eefef19e457bee91b46f0b851ab596b826b59cd48fefbb424370be9545d3e"
     },
     {
       "path": "config/fancymenu/options.txt",
@@ -392,7 +399,7 @@
     },
     {
       "path": "config/immediatelyfast.json",
-      "sha256": "f2b7f219198f0a911d04b09f545f2c1256e8d114951443924878dc10963e16aa"
+      "sha256": "2855f4c1f0d4aa33a2bd1ae4e40f4bf17471d13759adbd6e2c0fceb2e8268d9b"
     },
     {
       "path": "config/invmove.json",
@@ -533,6 +540,10 @@
     {
       "path": "config/puffish_skills/config.json",
       "sha256": "27c4d29366067fffd3449196b5ba95ef04038a3fc39e503bd0354021600bf758"
+    },
+    {
+      "path": "config/relics.yaml",
+      "sha256": "11a7e5747b808d3004029a6e12a6d95a54c9045f4fc4da230fd0d3d75410f0a1"
     },
     {
       "path": "config/roxy-compat.json",
@@ -773,6 +784,10 @@
     {
       "path": "kubejs/assets/minecraft/optifine/cem/creeper2.jem",
       "sha256": "d2b88c7a3f70a0209949e300cbf8634e3b66a9b7763d30afd7e44b3f2cc03409"
+    },
+    {
+      "path": "kubejs/assets/minecraft/texts/splashes.txt",
+      "sha256": "ecb2d1d8737c4d5763553c3b36d7eb3aed55883f3dbc328a5fbebd842f7da101"
     },
     {
       "path": "kubejs/assets/minecraft/textures/entity/creeper/hector_creeper.png",
@@ -7980,7 +7995,7 @@
     },
     {
       "path": "kubejs/server_scripts/05_compat_hector_creeper.js",
-      "sha256": "4449af98f7219cdfa9320ba7b11b71be9069a29111ed0d71eaf7d25f94b476fd"
+      "sha256": "92a5f9a094196da6854a8b24ec51b0c9e396f7b9d8c2d5969738498f6b23c3a7"
     },
     {
       "path": "kubejs/server_scripts/05_compat_magic_tier2_3.js",
@@ -8036,7 +8051,7 @@
     },
     {
       "path": "mods/synota_core-1.0.0.jar",
-      "sha256": "62c2bd3fafd43261978ed2d65cf17dcca5b3be180f75cc264b0e4fed5892923b"
+      "sha256": "7db1fd29273cddd07e83b287faaeea95caaaf5ffca4dcf01f31fe1633a6aa4f0"
     },
     {
       "path": "mods/synota_oracle-2.0.0.jar",
@@ -8044,7 +8059,7 @@
     },
     {
       "path": "shaderpacks/photon_v1.4.zip.txt",
-      "sha256": "982b556864f182e24c4140eea03572bbc186fd60b5624a7dafe96f5bf54e4e7f"
+      "sha256": "bc10a91741022c3b42c2bd12f32112f81778d245a2ef77cdfa7605feb2944378"
     },
     {
       "path": "synota-keep.txt",
@@ -9606,16 +9621,6 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/7927/181/cdmoveset-2.0-neoforge1.21.1.jar",
         "https://edge.forgecdn.net/files/7927/181/cdmoveset-2.0-neoforge1.21.1.jar"
-      ]
-    },
-    {
-      "name": "Celestia: Shooting Stars",
-      "target": "mods/celestia-neoforge-1.21.1-1.2.4.jar",
-      "hash": "88895f11ef37a0663c564813c1d6719a186cc17b",
-      "algo": "sha1",
-      "urls": [
-        "https://mediafilez.forgecdn.net/files/8848/368/celestia-neoforge-1.21.1-1.2.4.jar",
-        "https://edge.forgecdn.net/files/8848/368/celestia-neoforge-1.21.1-1.2.4.jar"
       ]
     },
     {
@@ -11430,25 +11435,6 @@
       "algo": "sha512",
       "urls": [
         "https://cdn.modrinth.com/data/uudmIrRl/versions/recdanwG/Aether%20Regenerated%20v1.3.1.zip"
-      ]
-    },
-    {
-      "name": "Fresh Animations",
-      "target": "resourcepacks/FreshAnimations_v1.11.2_1.20.zip",
-      "hash": "c0f564f3b9c12762923015eefad53edbdbbd3d96",
-      "algo": "sha1",
-      "urls": [
-        "https://mediafilez.forgecdn.net/files/9394/23/FreshAnimations_v1.11.2_1.20.zip",
-        "https://edge.forgecdn.net/files/9394/23/FreshAnimations_v1.11.2_1.20.zip"
-      ]
-    },
-    {
-      "name": "Reimagined | Fresh Animations Patch",
-      "target": "resourcepacks/Reimagined_FA_Patch_v1.10a.zip",
-      "hash": "975c714f479759138eef05765a767f733708163e25e4ecf2465ce24c2403017ddb6c947ca85bb13cb313e389481be32a5fe3271cf0300560e12048505e7bedb7",
-      "algo": "sha512",
-      "urls": [
-        "https://cdn.modrinth.com/data/Lf5l2Z41/versions/AQeeSHj5/%C2%A7aReimagined%C2%A78-%C2%A7aFA-PATCH%C2%A70.zip"
       ]
     },
     {

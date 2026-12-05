@@ -87,7 +87,8 @@ WATER_PARALLAX=true
 WATER_CAUSTICS=false
 #
 # Post-Processing (Crisp, Balanced, Zero Flash on World Join):
-TAA=true
+# TAA off: Epic Fight / animated entities lack motion vectors and left afterimage ghosting
+TAA=false
 FXAA=true
 CAS=true
 CAS_INTENSITY=0.20

@@ -3,7 +3,7 @@ type = fancymenu_layout
 layout-meta {
   identifier = title_screen
   render_custom_elements_behind_vanilla = false
-  last_edited_time = 1796284800000
+  last_edited_time = 1796428800000
   is_enabled = true
   randommode = false
   randomgroup = 1
@@ -31,7 +31,7 @@ scroll_list_customization {
 layout_action_executable_blocks {
 }
 
-element {
+vanilla_button {
   button_element_executable_block_identifier = 8e2b5a91-4d70-4c13-b822-synotajoin01
   [executable_action_instance:9f3c6b02-5e81-4d24-c933-synotajoin02][action_type:joinserver] = synota.frankieschulte.com
   [executable_block:8e2b5a91-4d70-4c13-b822-synotajoin01][type:generic] = [executables:9f3c6b02-5e81-4d24-c933-synotajoin02;]
@@ -40,6 +40,7 @@ element {
   nine_slice_border_x = 5
   nine_slice_border_y = 5
   label = Join Synota's Server
+  hoverlabel = synota.frankieschulte.com
   navigatable = true
   widget_active_state_requirement_container_identifier = 1b5d7e30-2a41-4f88-9c11-synotajoin03
   [loading_requirement_container_meta:1b5d7e30-2a41-4f88-9c11-synotajoin03] = [groups:][instances:]
@@ -55,8 +56,8 @@ element {
   nine_slice_slider_handle = false
   nine_slice_slider_handle_border_x = 5
   nine_slice_slider_handle_border_y = 5
-  element_type = custom_button
-  instance_identifier = 6c1a9f44-3e20-4b75-8a09-synotajoin00
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_realms_button
   appearance_delay = no_delay
   appearance_delay_seconds = 1.0
   fade_in_v2 = no_fading
@@ -68,12 +69,11 @@ element {
   auto_sizing_base_screen_width = 0
   auto_sizing_base_screen_height = 0
   sticky_anchor = false
-  anchor_point = element
-  anchor_point_element = mc_titlescreen_singleplayer_button
+  anchor_point = vanilla
   x = 0
-  y = -24
-  width = 200
-  height = 20
+  y = 0
+  width = 0
+  height = 0
   stretch_x = false
   stretch_y = false
   stay_on_screen = true

@@ -61,7 +61,7 @@ EntityEvents.afterHurt('minecraft:creeper', function (event) {
 PlayerEvents.tick(function (event) {
   var player = event.player
   if (!player || !player.level || player.level.isClientSide()) return
-  if (player.age % 4 !== 0) return
+  if (player.level.getGameTime() % 4 !== 0) return
 
   var creepers = player.level.getEntitiesOfClass($Creeper, player.boundingBox.inflate(16.0))
   if (!creepers || creepers.isEmpty()) return

@@ -153,12 +153,16 @@ file = "config/cumulus_menus-client.toml"
 hash = "675ac82d89be709331639efcc0d4f5f99d5714a35491a9b22919f70c111a5de0"
 
 [[files]]
+file = "config/curios-client.toml"
+hash = "f508784932ddcf2696d903fa6dbf42af07ba715f937caee172381851683f3e2d"
+
+[[files]]
 file = "config/defaultoptions/keybindings.txt"
 hash = "c3e72f55e2191a7a624d4938ac36423529f70e8e0ae05c33d7e753b23befa739"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
-hash = "239f2ad8d74aa045458ab5cd1d8359a56ad9f96ba978a1e9da8cd81c96fc4c89"
+hash = "80eef4fcc53d44b817a65635861ab13879344ce63e4375f5bdb09c9021e7a4b2"
 
 [[files]]
 file = "config/defaultoptions/servers.dat"
@@ -190,7 +194,7 @@ hash = "e09887c4a47faf666fc6a21b260a8670995dd97482efc4ad2bff7aa57c661974"
 
 [[files]]
 file = "config/epicfight-client.toml"
-hash = "9043dd15829e3973e1b6fde2ef116769ae03c7b8de05d4412ed216b2193333ad"
+hash = "1bb03f0511a8e801d4bebe373d077c32dcb5adefea2943b9a898d5b0f432be8d"
 
 [[files]]
 file = "config/epicfight-common.toml"
@@ -199,6 +203,10 @@ hash = "4f870a135bd36e23c5125f571f243d58e25423ec77ff5598f6cfd3a559a1a829"
 [[files]]
 file = "config/equipmentcompare-client.toml"
 hash = "b5d0c107d444ed041ca2927de3e96e6a8f4bb6ec560e4319e6447828a19ea54a"
+
+[[files]]
+file = "config/evilcraft-common.toml"
+hash = "acd500831d055f87ed3a77a642eed9b8df6d9a498c6e60439a1518f26ec208d6"
 
 [[files]]
 file = "config/fancymenu/assets/synota_studios_logo_banner.png"
@@ -210,7 +218,7 @@ hash = "364faf705a85a36f144a86592c6204f305773233b1927e56eac3fd2d840863a5"
 
 [[files]]
 file = "config/fancymenu/customization/synota_title_screen.txt"
-hash = "43692d674bcbd5385b70d6d94bace4b7f57ff804eba91982372cb5a12dc997b3"
+hash = "a28eefef19e457bee91b46f0b851ab596b826b59cd48fefbb424370be9545d3e"
 
 [[files]]
 file = "config/fancymenu/options.txt"
@@ -358,7 +366,7 @@ hash = "1447c18eb104669d0a65ea65271f89c29252f2889cf232e7820494426a806244"
 
 [[files]]
 file = "config/immediatelyfast.json"
-hash = "f2b7f219198f0a911d04b09f545f2c1256e8d114951443924878dc10963e16aa"
+hash = "2855f4c1f0d4aa33a2bd1ae4e40f4bf17471d13759adbd6e2c0fceb2e8268d9b"
 
 [[files]]
 file = "config/invmove.json"
@@ -499,6 +507,10 @@ hash = "9f275a0e595c150579302e85ada315426f5d7e46439ef2de31a8782a71dffed9"
 [[files]]
 file = "config/puffish_skills/config.json"
 hash = "27c4d29366067fffd3449196b5ba95ef04038a3fc39e503bd0354021600bf758"
+
+[[files]]
+file = "config/relics.yaml"
+hash = "11a7e5747b808d3004029a6e12a6d95a54c9045f4fc4da230fd0d3d75410f0a1"
 
 [[files]]
 file = "config/roxy-compat.json"
@@ -739,6 +751,10 @@ hash = "dd11f5b1e240155c016368f52004942dbc96e5f558b9c0971115856dad027d02"
 [[files]]
 file = "kubejs/assets/minecraft/optifine/cem/creeper2.jem"
 hash = "d2b88c7a3f70a0209949e300cbf8634e3b66a9b7763d30afd7e44b3f2cc03409"
+
+[[files]]
+file = "kubejs/assets/minecraft/texts/splashes.txt"
+hash = "ecb2d1d8737c4d5763553c3b36d7eb3aed55883f3dbc328a5fbebd842f7da101"
 
 [[files]]
 file = "kubejs/assets/minecraft/textures/entity/creeper/hector_creeper.png"
@@ -7946,7 +7962,7 @@ hash = "0c3073977935029bedc74bc0b2a53396503f73a80e4a4cc5642e4cf7b5840715"
 
 [[files]]
 file = "kubejs/server_scripts/05_compat_hector_creeper.js"
-hash = "4449af98f7219cdfa9320ba7b11b71be9069a29111ed0d71eaf7d25f94b476fd"
+hash = "92a5f9a094196da6854a8b24ec51b0c9e396f7b9d8c2d5969738498f6b23c3a7"
 
 [[files]]
 file = "kubejs/server_scripts/05_compat_magic_tier2_3.js"
@@ -8273,11 +8289,6 @@ metafile = true
 [[files]]
 file = "mods/caverns-and-chasms.pw.toml"
 hash = "4b7363ed836fcab7e4b4632f1b1dd57dec3bd39d93856565a6b7bfa8b3dc8825"
-metafile = true
-
-[[files]]
-file = "mods/celestia-sky.pw.toml"
-hash = "2f23a4688bbefa15b99dae43eaf1179022909394177bde30c7382abe8ce19b42"
 metafile = true
 
 [[files]]
@@ -9497,7 +9508,7 @@ metafile = true
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "62c2bd3fafd43261978ed2d65cf17dcca5b3be180f75cc264b0e4fed5892923b"
+hash = "7db1fd29273cddd07e83b287faaeea95caaaf5ffca4dcf01f31fe1633a6aa4f0"
 
 [[files]]
 file = "mods/synota_oracle-2.0.0.jar"
@@ -9709,16 +9720,6 @@ hash = "dcf12d2ff90489cf5a652ced5a1e07b2014176e4d8c3546967fe0716c7d843bb"
 metafile = true
 
 [[files]]
-file = "resourcepacks/fresh-animations.pw.toml"
-hash = "6616ccb2cfa65c753a6791ec74c30bf7ce84c80b7a535e5c1a04b7c43f8ccc38"
-metafile = true
-
-[[files]]
-file = "resourcepacks/reimagined-fresh-animations-patch.pw.toml"
-hash = "df923ed29c3cab45727e1a2650676e85a504fdc45e3f97b672be27d4f66f9565"
-metafile = true
-
-[[files]]
 file = "resourcepacks/reimagined.pw.toml"
 hash = "9a8ed87f39901bac23724fb4817c180d7fc10c86d58d800800197e2075fb4186"
 metafile = true
@@ -9740,7 +9741,7 @@ metafile = true
 
 [[files]]
 file = "shaderpacks/photon_v1.4.zip.txt"
-hash = "982b556864f182e24c4140eea03572bbc186fd60b5624a7dafe96f5bf54e4e7f"
+hash = "bc10a91741022c3b42c2bd12f32112f81778d245a2ef77cdfa7605feb2944378"
 
 [[files]]
 file = "shaderpacks/solas-shader.pw.toml"

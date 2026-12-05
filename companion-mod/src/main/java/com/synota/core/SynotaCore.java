@@ -70,6 +70,7 @@ public final class SynotaCore {
         NeoForge.EVENT_BUS.register(new StructureDiscoveryHandler());
         NeoForge.EVENT_BUS.register(new ConvergenceRitualHandler());
         NeoForge.EVENT_BUS.register(new SkillCombatHandler());
+        NeoForge.EVENT_BUS.register(new com.synota.core.skills.DeathSaveHandler());
         NeoForge.EVENT_BUS.register(new EpicFightModeEnforcer());
         NeoForge.EVENT_BUS.register(new PlayerReviveWaterFix());
         NeoForge.EVENT_BUS.register(new BeeAiUnstuckHandler());

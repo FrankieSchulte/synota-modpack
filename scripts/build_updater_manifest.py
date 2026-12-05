@@ -38,7 +38,6 @@ DEFAULT_PROTECTED_PATHS = [
     "config/lambdynamiclights.toml",
     "config/dynamic_fps.json",
     "config/sound_physics_remastered/**",
-    "config/epicfight-client.toml",
     "config/blur-client.toml",
     "config/aether-client.toml",
     "config/cumulus_menus-client.toml",
