@@ -62,7 +62,7 @@
   "tip.synota.sys_soulbound_corpse.text": "Your Corpse safely holds your inventory and Curios on death, and #synota:soulbound items stay with you right through respawn!",
   "tip.synota.sys_valheim_banners.text": "Watch the Valheim-style top-screen danger banners when entering new biomes or structures — skull ratings warn you if a zone out-tiers your gear!",
   "tip.synota.sys_graphics_presets.text": "Need more FPS or richer visuals? Open Options -> Video Settings -> Synota to switch live between Low, Medium, and High graphics presets!",
-  "tip.synota.sys_continental_worldgen.text": "Synota uses continental climate bands (temperature_scale 0.25) — travel across continents rather than small circles to find deserts, jungles, or glaciers!",
+  "tip.synota.sys_continental_worldgen.text": "Synota uses vast continental climate bands — travel across sweeping continents and oceans to discover deserts, jungles, or glaciers!",
   "tip.synota.sys_compasses.text": "Craft a Nature's Compass to locate any biome across vast continents, and an Explorer's Compass to pinpoint modded dungeons and structures.",
   "tip.synota.sys_cataclysm_eyes.text": "Craft Cataclysm Eyes (Eye of Flame, Eye of Void, Eye of Abyss, Eye of Curse, etc.) to locate towering endgame boss citadels.",
   "tip.synota.sys_loot_beams.text": "Loot Beams color-code dropped gear by Synota progression tier: Tier 1 Green (#55FF55), Tier 2 Blue, Tier 3 Purple, Tier 4 Orange, Tier 5 Gold (#FFD700)!",

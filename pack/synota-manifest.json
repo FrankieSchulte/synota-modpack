@@ -635,11 +635,11 @@
     },
     {
       "path": "config/tectonic.json",
-      "sha256": "e3f9c6954faf9b69053f995c579e8d449c974fa6e2075f61151fa3909ce55425"
+      "sha256": "46c66158623f68f93fd354217bbf6c309eb819c436f89a86aaeede0917fa159a"
     },
     {
       "path": "config/terrablender.toml",
-      "sha256": "da3d2324849646c8a6bf8337832596002022aa3da0dbab20cf57cc81b3765f7f"
+      "sha256": "2ebf84f8347fd9098d9f6ae8a47c747428feb1934559b1f1464adaf26d719c56"
     },
     {
       "path": "config/tipsmod.json",
@@ -807,7 +807,7 @@
     },
     {
       "path": "kubejs/assets/synota/lang/en_us.json",
-      "sha256": "0d5970dc739a7ba1ca079e250901299388a9d3e0612dbb3073f753c31872fba5"
+      "sha256": "5fec3d9b90b6a06a81d8ef0d021bfe367b7ccc14bffed127be37003ed8e39141"
     },
     {
       "path": "kubejs/assets/synota/license_hector_creeper_mit.txt",

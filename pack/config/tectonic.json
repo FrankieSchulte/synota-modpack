@@ -1,11 +1,11 @@
 {
   "biomes": {
-    "temperature_multiplier": 1.0,
+    "temperature_multiplier": 1.1,
     "temperature_offset": 0.0,
-    "temperature_scale": 0.25,
-    "vegetation_multiplier": 1.0,
+    "temperature_scale": 0.05,
+    "vegetation_multiplier": 1.1,
     "vegetation_offset": 0.0,
-    "vegetation_scale": 0.25
+    "vegetation_scale": 0.05
   },
   "caves": {
     "carvers_enabled": true,
@@ -18,39 +18,39 @@
     "spaghetti_enabled": true
   },
   "continents": {
-    "continents_scale": 0.08,
-    "erosion_scale": 0.25,
-    "flat_terrain_skew": 0.25,
+    "continents_scale": 0.055,
+    "erosion_scale": 0.11,
+    "flat_terrain_skew": 0.1,
     "jungle_pillars": true,
-    "ocean_offset": -0.72,
-    "ridge_scale": 0.25,
+    "ocean_offset": -0.88,
+    "ridge_scale": 0.12,
     "river_lanterns": true,
     "rolling_hills": true,
     "underground_rivers": true
   },
   "general": {
     "mod_enabled": true,
-    "snow_start_offset": 220
+    "snow_start_offset": 240
   },
   "global_terrain": {
-    "elevation_boost": 2.2,
+    "elevation_boost": 0.25,
     "lava_tunnels": true,
     "max_y": 640,
     "min_y": -64,
     "ultrasmooth": false,
-    "vertical_scale": 1.05
+    "vertical_scale": 1.85
   },
   "islands": {
     "enabled": true,
     "noise_multiplier": 1.0,
     "noise_offset": 0.0,
-    "noise_scale": 0.07
+    "noise_scale": 0.055
   },
   "minor_version": 1,
   "oceans": {
-    "deep_ocean_depth": -0.45,
-    "monument_offset": -30,
-    "ocean_depth": -0.22,
+    "deep_ocean_depth": -0.55,
+    "monument_offset": -35,
+    "ocean_depth": -0.28,
     "remove_frozen_ocean_ice": false
   }
 }
