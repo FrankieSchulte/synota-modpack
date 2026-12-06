@@ -8082,7 +8082,7 @@ hash = "0c3073977935029bedc74bc0b2a53396503f73a80e4a4cc5642e4cf7b5840715"
 
 [[files]]
 file = "kubejs/server_scripts/05_compat_hector_creeper.js"
-hash = "92a5f9a094196da6854a8b24ec51b0c9e396f7b9d8c2d5969738498f6b23c3a7"
+hash = "2d3535ce0a615dc0e6b6b114c9f1220caa3fb6ae534ee88abdd1965d39216ffb"
 
 [[files]]
 file = "kubejs/server_scripts/05_compat_magic_tier2_3.js"

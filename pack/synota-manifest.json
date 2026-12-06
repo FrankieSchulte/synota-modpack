@@ -8116,7 +8116,7 @@
     },
     {
       "path": "kubejs/server_scripts/05_compat_hector_creeper.js",
-      "sha256": "92a5f9a094196da6854a8b24ec51b0c9e396f7b9d8c2d5969738498f6b23c3a7"
+      "sha256": "2d3535ce0a615dc0e6b6b114c9f1220caa3fb6ae534ee88abdd1965d39216ffb"
     },
     {
       "path": "kubejs/server_scripts/05_compat_magic_tier2_3.js",
