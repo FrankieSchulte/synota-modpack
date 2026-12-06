@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "pack_name": "ScrubNub Synota's Super Slimy Scientifically Sanctimonious Suite of Mods",
-  "version": "1.0.0-nf21-alpha1",
+  "version": "1.0.0",
   "minecraft": "1.21.1",
   "loader": "neoforge",
   "neoforge": "21.1.268",

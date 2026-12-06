@@ -243,8 +243,7 @@ def main() -> int:
             return 1
 
     DIST_DIR.mkdir(parents=True, exist_ok=True)
-    safe_zip_stem = re.sub(r'[<>:"/\\|?*]+', "", instance_name).strip()
-    out_zip = Path(args.out) if args.out else DIST_DIR / f"{safe_zip_stem}.zip"
+    out_zip = Path(args.out) if args.out else DIST_DIR / f"scrubnub-synota-modpack-prism-v{pack_version}.zip"
     out_zip.parent.mkdir(parents=True, exist_ok=True)
 
     added_paths: set[str] = set()
