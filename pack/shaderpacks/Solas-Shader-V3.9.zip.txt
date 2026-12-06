@@ -1,0 +1,10 @@
+# Pre-tuned Solas Shader V3.9 (Native Voxy Support) for ScrubNub Synota's Suite (NeoForge 1.21.1)
+# Verified against Solas-Shader-V3.9.zip shaders/lib/common.glsl & shaders/voxy.json
+# High-altitude clouds (VC_HEIGHT=300.0 max, planar clouds at Y=700), zero TAA ghosting (FXAA), clear water
+VC_HEIGHT=300.0
+PLANAR_CLOUDS_HEIGHT=700
+SHADOW_ENTITIES=false
+TAA=false
+FXAA=true
+MOTION_BLUR=false
+WATER_FOG_DENSITY=1.25

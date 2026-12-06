@@ -1,6 +1,6 @@
 # Pre-tuned Photon Shaders v1.4 (Native Voxy Support) for ScrubNub Synota's Suite (NeoForge 1.21.1)
 # Verified against sixthsurge/photon v1.4 shaders/settings.glsl, shaders/shaders.properties & shaders/program/voxy.json
-# Primary HIGH shader for Voxy 0.2.16-beta + Roxy 0.4.2.1 + Iris 1.8.14 (RTX 3090 HIGH baseline)
+# Primary HIGH shader for Voxy 0.2.16-beta + Roxy 0.4.2.1 + Iris 1.8.14
 #
 # Shadows & Distant Voxy Terrain Shading:
 # shadowDistance=160.0 matches the 10-chunk vanilla render distance (with Iris maxShadowRenderDistance=10).
@@ -22,15 +22,16 @@ SSS_STEPS=8
 ENTITY_SHADOWS=false
 BLOCK_ENTITY_SHADOWS=false
 CLOUD_SHADOWS=true
-CLOUD_SHADOWS_INTENSITY=0.75
+CLOUD_SHADOWS_INTENSITY=0.55
 #
-# Ambient Occlusion (rich tree canopy & distant terrain shading):
-SHADER_AO=SHADER_AO_GTAO
-GTAO_SLICES=4
-GTAO_HORIZON_STEPS=3
-GTAO_RADIUS=2.0
-AO_IN_SUNLIGHT=true
+# Ambient Occlusion (Zero Temporal Afterimage Echo):
+# Photon's GTAO/SSAO (d3_ao.fsh) runs 10-frame temporal reprojection even when TAA is off, which leaves
+# shadowy afterimage echoes behind animated Epic Fight entities and fast camera pans.
+# Using VANILLA_AO (1.15 intensity) with SHADER_AO_NONE eliminates the echo cleanly and saves GPU.
+SHADER_AO=SHADER_AO_NONE
 VANILLA_AO=true
+VANILLA_AO_INTENSITY=1.15
+AO_IN_SUNLIGHT=true
 #
 # Voxy / LOD Blending & Horizon Fog:
 # Photon's BORDER_FOG automatically switches to Voxy's lod_render_distance (32 chunks)
@@ -40,19 +41,31 @@ DH_OVERDRAW_DISTANCE=48.0
 DH_OVERDRAW_FADE_LENGTH=24.0
 NOISE_ON_DH_TERRAIN=true
 #
-# Volumetric Fog & Clouds (Bug-Free + Optimized):
-# IMPORTANT: VL_RENDER_SCALE MUST stay 0.50 to match Photon's hardcoded size.buffer.colortex6/7 = 0.5 0.5;
-# higher values sample only a corner of the depth buffer and project a zoomed ghost image into the sky/fog.
-# Optimized cumulus/congestus/crepuscular step counts trim ~25% cloud GPU cost with indistinguishable visuals.
+# Volumetric Fog & High-Altitude Clouds (Raised for Tectonic World Height + Clean Mountain Borders):
+# Photon cloud formula (d1_clouds.fsh): Minecraft Y = SEA_LEVEL (63) + ALTITUDE / CLOUDS_SCALE (10).
+# - CLOUDS_CUMULUS_CONGESTUS=false removes the Y=103 low cloud layer that intersected snowy Tectonic
+#   mountains and caused grainy cloud soup, blue interior lines, and white ridge-silhouette outlines.
+# - CLOUDS_CUMULUS_ALTITUDE=3300.0 puts Layer 1 clouds cleanly at Y=393 (above all peaks).
+# - CLOUDS_ALTOCUMULUS_ALTITUDE=4800.0 puts Layer 2 at Y=543; CLOUDS_CIRRUS_ALTITUDE=7000.0 at Y=763.
+# - CLOUDS_TEMPORAL_UPSCALING=1 renders clouds at full 1:1 native resolution (eliminates 4x4 dilated
+#   depth-mismatch halos along mountain ridges and checkerboard grain when TAA is off).
+# IMPORTANT: VL_RENDER_SCALE MUST stay 0.50 to match Photon's hardcoded size.buffer.colortex6/7 = 0.5 0.5.
 VL=true
 VL_RENDER_SCALE=0.50
 BLOOMY_FOG=false
-CLOUDS_TEMPORAL_UPSCALING=2
+CLOUDS_TEMPORAL_UPSCALING=1
+CLOUDS_CUMULUS=true
+CLOUDS_CUMULUS_ALTITUDE=3300.0
 CLOUDS_CUMULUS_PRIMARY_STEPS_H=28
 CLOUDS_CUMULUS_PRIMARY_STEPS_Z=16
 CLOUDS_CUMULUS_LIGHTING_STEPS=5
-CLOUDS_CUMULUS_CONGESTUS_PRIMARY_STEPS=14
-CLOUDS_CUMULUS_CONGESTUS_LIGHTING_STEPS=5
+CLOUDS_CUMULUS_CONGESTUS=false
+CLOUDS_CUMULUS_CONGESTUS_ALTITUDE=3300.0
+CLOUDS_ALTOCUMULUS=true
+CLOUDS_ALTOCUMULUS_ALTITUDE=4800.0
+CLOUDS_CIRRUS=true
+CLOUDS_CIRRUS_ALTITUDE=7000.0
+BLOCKY_CLOUDS_ALTITUDE=320.0
 CREPUSCULAR_RAYS=true
 CREPUSCULAR_RAYS_STEPS_HORIZON=14
 #
@@ -86,10 +99,10 @@ WATER_WAVE_STRENGTH=0.75
 WATER_PARALLAX=true
 WATER_CAUSTICS=false
 #
-# Post-Processing (Crisp, Balanced, Zero Flash on World Join):
-# TAA off: Epic Fight / animated entities lack motion vectors and left afterimage ghosting
+# Post-Processing (Crisp, Balanced, Zero Afterimage & Zero Flash on World Join):
 TAA=false
 FXAA=true
+MOTION_BLUR=false
 CAS=true
 CAS_INTENSITY=0.20
 BLOOM=true

@@ -2,4 +2,7 @@ enableVsync:false
 renderDistance:8
 simulationDistance:8
 maxFps:120
+tutorialStep:none
+joinedFirstServer:true
+skipMultiplayerWarning:true
 resourcePacks:["vanilla","mod_resources","file/Reimagined_v1.63.7.zip","file/Aether_Regenerated_v1.3.1.zip"]

@@ -1,0 +1,18 @@
+{
+  "volume": 70,
+  "clientPlayerVolume": 85,
+  "otherPlayerVolume": 30,
+  "hostileEntitiesVolume": 55,
+  "passiveEntitiesVolume": 20,
+  "runningVolumeIncrease": 0,
+  "wetSoundsVolume": 50,
+  "foliageSoundsVolume": 85,
+  "maxSteppingEntities": 30,
+  "disabled": false,
+  "firstRun": false,
+  "multiplayer": true,
+  "global": true,
+  "footwear": true,
+  "stance": "NONE",
+  "targetEntities": "PLAYERS_AND_HOSTILES"
+}

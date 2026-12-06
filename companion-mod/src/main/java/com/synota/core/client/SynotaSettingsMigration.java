@@ -30,6 +30,7 @@ public final class SynotaSettingsMigration {
     private static final String MARKER_V3 = "config/synota_nf21_migration_v3.marker";
     private static final String MARKER_V4 = "config/synota_nf21_migration_v4.marker";
     private static final String MARKER_V5 = "config/synota_nf21_migration_v5.marker";
+    private static final String MARKER_V7 = "config/synota_nf21_migration_v7.marker";
     private static final Gson PRETTY_GSON = new GsonBuilder().setPrettyPrinting().create();
 
     private SynotaSettingsMigration() {}
@@ -42,6 +43,7 @@ public final class SynotaSettingsMigration {
         runMigrationV4(gameDir);
         runMigrationV5(gameDir);
         migrateEpicFightDefaultsV6(gameDir);
+        runMigrationV7(gameDir);
     }
 
     private static void runMigrationV1(Path gameDir) {
@@ -694,6 +696,208 @@ public final class SynotaSettingsMigration {
         } catch (java.io.IOException e) {
             SynotaCore.LOGGER.warn("[Synota] Epic Fight settings migration failed", e);
         }
+    }
+
+    /**
+     * v7 post-launch polish migration:
+     * - Permanently dismisses the stuck "Social Interactions / Press Not Bound" toast (joinedFirstServer:true, tutorialStep:none)
+     * - Cleans up real gameplay keybind conflicts in options.txt without clobbering custom user rebinds
+     * - Raises non-shader cloud height to Y=390 in Sodium Extra (cloud_height_override=true, cloud_height=390, tutorial_toast=false)
+     *   and zeroes Atmospherics' additive storeModeCloudLayerHeight offset so both layers sit cleanly at Y=390
+     * - Fixes overly loud distant player/animal footsteps by tuning Presence Footsteps & Sound Physics Remastered attenuation
+     */
+    private static void runMigrationV7(Path gameDir) {
+        Path marker = gameDir.resolve(MARKER_V7);
+        if (Files.exists(marker)) return;
+
+        try {
+            migrateOptionsV7(gameDir.resolve("options.txt"));
+            migrateSodiumExtraV7(gameDir.resolve("config/sodium-extra-options.json"));
+            migrateAmbientFogCloudHeightV7(gameDir.resolve("config/ambientfog/biome_fog.json"));
+            migrateAmbientFogCloudHeightV7(gameDir.resolve("config/ambientfog/presets/Synota Frontier.json"));
+            migratePresenceFootstepsV7(gameDir.resolve("config/presencefootsteps/userconfig.json"));
+            migrateSoundPhysicsV7(gameDir.resolve("config/sound_physics_remastered/soundphysics.properties"));
+
+            Files.createDirectories(marker.getParent());
+            Files.writeString(marker, "migrated=nf21_v7\n", StandardCharsets.UTF_8);
+            SynotaCore.LOGGER.info("[Synota] Completed NeoForge 1.21.1 client settings migration v7.");
+        } catch (Throwable t) {
+            SynotaCore.LOGGER.warn("[Synota] Early settings migration v7 skipped: {}", t.getMessage());
+        }
+    }
+
+    private static void migrateOptionsV7(Path optionsTxt) {
+        if (!Files.exists(optionsTxt)) return;
+        try {
+            List<String> lines = new ArrayList<>(Files.readAllLines(optionsTxt, StandardCharsets.UTF_8));
+            boolean changed = false;
+
+            // 1. Kill stuck "Social Interactions / Press Not Bound" tutorial toast permanently
+            changed |= setOrAppendOption(lines, "joinedFirstServer", "true");
+            changed |= setOrAppendOption(lines, "tutorialStep", "none");
+            changed |= setOptionIfAbsent(lines, "skipMultiplayerWarning", "true");
+
+            // 2. Targeted keybind conflict cleanup (only updates if absent or still at old conflicting default)
+            changed |= migrateKeyIfDefaultOrAbsent(lines, "key_accessories.key.open_accessories_screen", "key.keyboard.h", "key.keyboard.left.bracket");
+            changed |= migrateKeyIfDefaultOrAbsent(lines, "key_key.simplytooltips.capture_gif", "key.keyboard.h", "key.keyboard.unknown");
+            changed |= migrateKeyIfDefaultOrAbsent(lines, "key_key.simplytooltips.cycle_tab", "key.keyboard.g", "key.keyboard.unknown");
+            changed |= migrateKeyIfDefaultOrAbsent(lines, "key_key.hexerei.broomActivate", "key.keyboard.g", "key.keyboard.page.up");
+            changed |= migrateKeyIfDefaultOrAbsent(lines, "key_key.raised.options", "key.keyboard.grave.accent", "key.keyboard.unknown");
+            changed |= migrateKeyIfDefaultOrAbsent(lines, "key_key.kubejs.kubedex", "key.keyboard.k", "key.keyboard.unknown");
+            changed |= migrateKeyIfDefaultOrAbsent(lines, "key_key.cavedust.toggle", "key.keyboard.keypad.add", "key.keyboard.unknown");
+            changed |= migrateKeyIfDefaultOrAbsent(lines, "key_key.cavedust.reload", "key.keyboard.keypad.enter", "key.keyboard.unknown");
+            changed |= migrateKeyIfDefaultOrAbsent(lines, "key_key.ftbfiltersystem.get_or_filter_hotbar", "key.keyboard.keypad.add", "key.keyboard.unknown");
+            changed |= migrateKeyIfDefaultOrAbsent(lines, "key_key.ftbfiltersystem.get_or_filter_inv", "key.keyboard.keypad.add:SHIFT", "key.keyboard.unknown");
+            changed |= migrateKeyIfDefaultOrAbsent(lines, "key_key.sophisticatedcore.sort", "key.mouse.middle", "key.keyboard.unknown");
+            changed |= migrateKeyIfDefaultOrAbsent(lines, "key_key.scguns.reload", "key.keyboard.left", "key.keyboard.r");
+            changed |= migrateKeyIfDefaultOrAbsent(lines, "key_key.pingwheel.ping_location", "key.keyboard.right", "key.keyboard.u");
+            changed |= migrateKeyIfDefaultOrAbsent(lines, "key_key.aether.open_accessories.desc", "key.keyboard.down", "key.keyboard.unknown");
+            changed |= migrateKeyIfDefaultOrAbsent(lines, "key_key.scguns.attachments", "key.keyboard.f9", "key.keyboard.page.down");
+
+            if (changed) {
+                Files.write(optionsTxt, lines, StandardCharsets.UTF_8);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void migrateSodiumExtraV7(Path file) {
+        try {
+            JsonObject doc = new JsonObject();
+            if (Files.exists(file)) {
+                JsonElement parsed = JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8));
+                if (parsed.isJsonObject()) {
+                    doc = parsed.getAsJsonObject();
+                }
+            } else {
+                Files.createDirectories(file.getParent());
+            }
+            JsonObject extra = (doc.has("extra_settings") && doc.get("extra_settings").isJsonObject())
+                    ? doc.getAsJsonObject("extra_settings")
+                    : new JsonObject();
+            extra.addProperty("cloud_height_override", true);
+            extra.addProperty("cloud_height", 390);
+            extra.addProperty("tutorial_toast", false);
+            doc.add("extra_settings", extra);
+            Files.writeString(file, PRETTY_GSON.toJson(doc) + "\n", StandardCharsets.UTF_8);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void migrateAmbientFogCloudHeightV7(Path file) {
+        if (!Files.exists(file)) return;
+        try {
+            JsonElement parsed = JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8));
+            if (!parsed.isJsonObject()) return;
+            JsonObject doc = parsed.getAsJsonObject();
+            if (doc.has("clouds") && doc.get("clouds").isJsonObject()) {
+                JsonObject clouds = doc.getAsJsonObject("clouds");
+                clouds.addProperty("storeModeCloudLayerHeight", 0.0);
+                Files.writeString(file, PRETTY_GSON.toJson(doc) + "\n", StandardCharsets.UTF_8);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void migratePresenceFootstepsV7(Path file) {
+        try {
+            JsonObject doc = new JsonObject();
+            if (Files.exists(file)) {
+                JsonElement parsed = JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8));
+                if (parsed.isJsonObject()) {
+                    doc = parsed.getAsJsonObject();
+                }
+            } else {
+                Files.createDirectories(file.getParent());
+                doc.addProperty("volume", 70);
+                doc.addProperty("runningVolumeIncrease", 0);
+                doc.addProperty("wetSoundsVolume", 50);
+                doc.addProperty("foliageSoundsVolume", 85);
+                doc.addProperty("maxSteppingEntities", 30);
+                doc.addProperty("disabled", false);
+                doc.addProperty("firstRun", false);
+                doc.addProperty("multiplayer", true);
+                doc.addProperty("global", true);
+                doc.addProperty("footwear", true);
+                doc.addProperty("stance", "NONE");
+            }
+            doc.addProperty("clientPlayerVolume", 85);
+            doc.addProperty("otherPlayerVolume", 30);
+            doc.addProperty("hostileEntitiesVolume", 55);
+            doc.addProperty("passiveEntitiesVolume", 20);
+            doc.addProperty("targetEntities", "PLAYERS_AND_HOSTILES");
+            Files.writeString(file, PRETTY_GSON.toJson(doc) + "\n", StandardCharsets.UTF_8);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void migrateSoundPhysicsV7(Path file) {
+        if (!Files.exists(file)) return;
+        try {
+            List<String> lines = new ArrayList<>(Files.readAllLines(file, StandardCharsets.UTF_8));
+            Map<String, String> updates = Map.of(
+                    "attenuation_factor", "1.35",
+                    "reverb_attenuation_distance", "16.0",
+                    "reverb_gain", "0.85",
+                    "reverb_distance", "1.0",
+                    "sound_distance_allowance", "1.5",
+                    "max_sound_processing_distance", "64.0"
+            );
+            boolean changed = false;
+            for (Map.Entry<String, String> entry : updates.entrySet()) {
+                String prefix = entry.getKey() + "=";
+                String target = prefix + entry.getValue();
+                boolean found = false;
+                for (int i = 0; i < lines.size(); i++) {
+                    if (lines.get(i).startsWith(prefix)) {
+                        found = true;
+                        if (!lines.get(i).equals(target)) {
+                            lines.set(i, target);
+                            changed = true;
+                        }
+                        break;
+                    }
+                }
+                if (!found) {
+                    lines.add(target);
+                    changed = true;
+                }
+            }
+            if (changed) {
+                Files.write(file, lines, StandardCharsets.UTF_8);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static boolean setOrAppendOption(List<String> lines, String key, String value) {
+        String prefix = key + ":";
+        for (int i = 0; i < lines.size(); i++) {
+            if (lines.get(i).startsWith(prefix)) {
+                if (!lines.get(i).equals(prefix + value)) {
+                    lines.set(i, prefix + value);
+                    return true;
+                }
+                return false;
+            }
+        }
+        lines.add(prefix + value);
+        return true;
+    }
+
+    private static boolean migrateKeyIfDefaultOrAbsent(List<String> lines, String key, String oldDefault, String newValue) {
+        String prefix = key + ":";
+        for (int i = 0; i < lines.size(); i++) {
+            if (lines.get(i).startsWith(prefix)) {
+                if (lines.get(i).equals(prefix + oldDefault)) {
+                    lines.set(i, prefix + newValue);
+                    return true;
+                }
+                return false;
+            }
+        }
+        lines.add(prefix + newValue);
+        return true;
     }
 
     private static void migrateAmbientFog(Path file) {

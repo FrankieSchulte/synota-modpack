@@ -39,6 +39,7 @@ DEFAULT_PROTECTED_PATHS = [
     "config/lambdynamiclights.toml",
     "config/dynamic_fps.json",
     "config/sound_physics_remastered/**",
+    "config/presencefootsteps/**",
     "config/blur-client.toml",
     "config/aether-client.toml",
     "config/cumulus_menus-client.toml",

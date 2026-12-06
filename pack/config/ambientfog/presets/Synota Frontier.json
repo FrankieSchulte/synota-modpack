@@ -133,7 +133,7 @@
     "vanillaShading": true,
     "storeModeCloud": true,
     "storeModeCloudHeight": 8.0,
-    "storeModeCloudLayerHeight": 160.0,
+    "storeModeCloudLayerHeight": 0.0,
     "storeModeCloudOpacity": 1.0,
     "storeModeCloudSpeed": 5.5017333,
     "storeModeCloudWidth": 1.9980159,

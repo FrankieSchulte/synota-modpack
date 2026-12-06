@@ -9,6 +9,12 @@ key_key.synota_oracle.talk_to_verity:key.keyboard.right.bracket
 key_key.socialInteractions:key.keyboard.unknown
 key_key.ftbquests.quests:key.keyboard.n
 key_key.dungeonconfig.open:key.keyboard.unknown
+key_key.kubejs.kubedex:key.keyboard.unknown
+key_key.raised.options:key.keyboard.unknown
+key_key.cavedust.toggle:key.keyboard.unknown
+key_key.cavedust.reload:key.keyboard.unknown
+key_key.ftbfiltersystem.get_or_filter_hotbar:key.keyboard.unknown
+key_key.ftbfiltersystem.get_or_filter_inv:key.keyboard.unknown
 
 # Epic Fight 21.17 + Extended Datapacks (Souls-Like Melee; G = Lock-On)
 key_key.epicfight.switch_mode:key.keyboard.unknown
@@ -56,7 +62,7 @@ key_key.ftbchunks.toggle_minimap:key.keyboard.unknown
 key_key.ftbchunks.minimap.zoomIn:key.keyboard.unknown
 key_key.ftbchunks.minimap.zoomOut:key.keyboard.unknown
 
-# Co-op Communication — Simple Voice Chat & Ping Wheel (Caps Lock = PTT, Right Arrow = Ping, Pause = Voice Menu)
+# Co-op Communication — Simple Voice Chat & Ping Wheel (Caps Lock = PTT, U = Ping, Pause = Voice Menu)
 key_key.push_to_talk:key.keyboard.caps.lock
 key_key.voice_chat:key.keyboard.pause
 key_key.mute_microphone:key.keyboard.scroll.lock
@@ -67,7 +73,7 @@ key_key.hide_icons:key.keyboard.unknown
 key_key.voice_chat_settings:key.keyboard.unknown
 key_key.voice_chat_toggle_recording:key.keyboard.unknown
 key_key.voice_chat_adjust_volumes:key.keyboard.unknown
-key_key.pingwheel.ping_location:key.keyboard.right
+key_key.pingwheel.ping_location:key.keyboard.u
 key_key.pingwheel.open_settings:key.keyboard.unknown
 
 # Iron's Spells 'n Spellbooks (Right Alt restored cleanly after Retro64 removal)
@@ -97,6 +103,7 @@ key_key.sophisticatedbackpacks.toggle_upgrade_2:key.keyboard.unknown
 key_key.sophisticatedbackpacks.toggle_upgrade_3:key.keyboard.unknown
 key_key.sophisticatedbackpacks.toggle_upgrade_4:key.keyboard.unknown
 key_key.sophisticatedbackpacks.toggle_upgrade_5:key.keyboard.unknown
+key_key.sophisticatedcore.sort:key.keyboard.unknown
 key_key.sophisticatedcore.transfer_to_storage:key.keyboard.unknown
 key_key.sophisticatedcore.transfer_to_inventory:key.keyboard.unknown
 
@@ -106,12 +113,12 @@ key_key.lightmanscurrency.portable_atm:key.keyboard.semicolon
 key_key.lightmanscurrency.portable_terminal:key.keyboard.backslash
 key_key.corpse.death_history:key.keyboard.f7
 
-# Wave 4 Combat — Scorched Guns, Simply Swords & AzureLib (R stays JEI-safe when GUI open; Left Arrow = Reload)
-key_key.scguns.reload:key.keyboard.left
+# Wave 4 Combat — Scorched Guns, Simply Swords & AzureLib (R = Reload [JEI R is GUI-only], Page Down = Attachments)
+key_key.scguns.reload:key.keyboard.r
 key_key.scguns.unload:key.keyboard.unknown
 key_key.scguns.swap_ammo:key.keyboard.unknown
 key_key.scguns.melee:key.keyboard.unknown
-key_key.scguns.attachments:key.keyboard.f9
+key_key.scguns.attachments:key.keyboard.page.down
 key_key.scguns.inspect:key.keyboard.unknown
 key_key.scguns.enable_exo_helmet:key.keyboard.unknown
 key_key.scguns.enable_exo_chestplate:key.keyboard.unknown
@@ -131,11 +138,12 @@ key_key.mapping.compactmachines.exit_room:key.keyboard.unknown
 key_key.mapping.compactmachines.open_upgrade_screen:key.keyboard.unknown
 key_framedblocks.key.update_cull:key.keyboard.unknown
 key_framedblocks.key.wipe_cache:key.keyboard.unknown
-key_simplytooltips.key.cycle_tab:key.keyboard.unknown
-key_simplytooltips.key.capture_gif:key.keyboard.unknown
+key_key.simplytooltips.cycle_tab:key.keyboard.unknown
+key_key.simplytooltips.capture_gif:key.keyboard.unknown
 
-# The Aether 1.5.10 (Accessories) & Deep Aether
-key_key.aether.open_accessories.desc:key.keyboard.down
+# The Aether 1.5.10 (Accessories on '[') & Deep Aether
+key_accessories.key.open_accessories_screen:key.keyboard.left.bracket
+key_key.aether.open_accessories.desc:key.keyboard.unknown
 key_key.aether.gravitite_jump_ability.desc:key.keyboard.equal
 key_key.aether.invisibility_toggle.desc:key.keyboard.keypad.0
 key_key.deep_aether.stratus_dash_ability.desc:key.keyboard.unknown
@@ -222,6 +230,7 @@ key_key.mekanism.description:key.keyboard.unknown
 
 # Hexerei & Supplementaries
 key_supplementaries.keybind.quiver:key.keyboard.unknown
+key_key.hexerei.broomActivate:key.keyboard.page.up
 key_key.hexerei.broomDown:key.keyboard.unknown
 key_key.hexerei.broomUp:key.keyboard.unknown
 key_key.hexerei.broomDismount:key.keyboard.unknown

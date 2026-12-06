@@ -21,6 +21,7 @@
     "config/lambdynamiclights.toml",
     "config/dynamic_fps.json",
     "config/sound_physics_remastered/**",
+    "config/presencefootsteps/**",
     "config/blur-client.toml",
     "config/aether-client.toml",
     "config/cumulus_menus-client.toml",
@@ -124,11 +125,11 @@
     },
     {
       "path": "config/ambientfog/biome_fog.json",
-      "sha256": "4a8c35b8c0f7c4524972473f6793bae5b3ce07c1a164ab595bbc3a9dbab52d30"
+      "sha256": "e7461be5d1f31b3f8819989ca8f9aa452387a595c2765d2bde126fed759adcda"
     },
     {
       "path": "config/ambientfog/presets/Synota Frontier.json",
-      "sha256": "4a8c35b8c0f7c4524972473f6793bae5b3ce07c1a164ab595bbc3a9dbab52d30"
+      "sha256": "e7461be5d1f31b3f8819989ca8f9aa452387a595c2765d2bde126fed759adcda"
     },
     {
       "path": "config/ambientsounds-client.json",
@@ -192,11 +193,11 @@
     },
     {
       "path": "config/defaultoptions/keybindings.txt",
-      "sha256": "c3e72f55e2191a7a624d4938ac36423529f70e8e0ae05c33d7e753b23befa739"
+      "sha256": "f25a58db2ee0fbb7e8beb2c5188046622b0c591f65727931090b2543812c0e0b"
     },
     {
       "path": "config/defaultoptions/options.txt",
-      "sha256": "80eef4fcc53d44b817a65635861ab13879344ce63e4375f5bdb09c9021e7a4b2"
+      "sha256": "91a50ade940d17e93a9e5feba5f5b299283fff60540d59283ff6ea6426f5208a"
     },
     {
       "path": "config/defaultoptions/servers.dat",
@@ -479,6 +480,10 @@
       "sha256": "338c55a9bee0f1c63c7ffb6afffcb88674ae9d4d57144ab441ac1c3a5e7cfb13"
     },
     {
+      "path": "config/presencefootsteps/userconfig.json",
+      "sha256": "b1085c03d90129f1900a10b925395b3e747882384888f7ac6717cb5dc0728f44"
+    },
+    {
       "path": "config/puffish_skills/categories/exploration/category.json",
       "sha256": "56788b2bd01a6c6f4580b08f670e1976255c1e815cbd66bcb1559148c6c09ca0"
     },
@@ -575,6 +580,10 @@
       "sha256": "27fefdb5f8a323051cf61ad0ce84b60b9ead96836321df92430c01e8f3a87403"
     },
     {
+      "path": "config/sodium-extra-options.json",
+      "sha256": "9cbf9fad17af9832dc6b057a0b6b46e8e825d303cc249c98fafe913e70dab106"
+    },
+    {
       "path": "config/sodium-mixins.properties",
       "sha256": "ba69b5837a76712bb15a0c8985b4735a732a81fecaccc64f0c1b07ff62c924a4"
     },
@@ -592,7 +601,7 @@
     },
     {
       "path": "config/sound_physics_remastered/soundphysics.properties",
-      "sha256": "6019d3906f3ca46f5d05b258761bdd36955154ef58a4c9358e275b0d6cf5f4a5"
+      "sha256": "fd3d31cb4336a2fec58e77ad58103cef60377511580989fe3551d9bc2bc8d724"
     },
     {
       "path": "config/streamsreflowing-client.properties",
@@ -840,59 +849,59 @@
     },
     {
       "path": "kubejs/assets/synota/textures/item/apex_guild_trophy.png",
-      "sha256": "6734153503bcaa46f6897aac2d669cf3034ad6e143b26caf44a80f721f2ee77a"
+      "sha256": "642e0ce83e886499f349bff96d21f9041a2f1a3297f74dc925045e670fcd370b"
     },
     {
       "path": "kubejs/assets/synota/textures/item/convergence_catalyst.png",
-      "sha256": "a1ef35b9dbe9abfcfa32ced66834ec4a0d66f212f4ea646b26f98513b21a5a64"
+      "sha256": "1de30d3f40b180dea54e0c79c3609d80276ced1382988fc2956f184bb7dab1c2"
     },
     {
       "path": "kubejs/assets/synota/textures/item/frontier_boss_trophy.png",
-      "sha256": "fa95cd20e71ec45ce64ffa4558bfaa462a51ad4cd6abddabfd756771a2634d3b"
+      "sha256": "2078172d5280a649ea3781a730c07cf57fae6d722d1653aa6b94320223f0edae"
     },
     {
       "path": "kubejs/assets/synota/textures/item/guild_catchup_t1.png",
-      "sha256": "b37e02dbf1c7346c5bebf98ca4761df7093c32c803b0a8fe7596f649f109c2c3"
+      "sha256": "3dfc885cadb487f5c8c43c49b6e7807eace826fbb640489a2f3edec07bd13248"
     },
     {
       "path": "kubejs/assets/synota/textures/item/guild_catchup_t2.png",
-      "sha256": "abfb771ba534aa91862d89439ab044ce09d19a2d9dc967b18b9343fffb15601e"
+      "sha256": "c242c40daeee81d06049cbeb36d4a574db7fcb9f23cf5e3763e19df502a698e3"
     },
     {
       "path": "kubejs/assets/synota/textures/item/guild_catchup_t3.png",
-      "sha256": "a19683088d90015c81b1bd911ca36b8dce2fb85708078106c7e206cc94b10fb7"
+      "sha256": "2050f090d195da7aaf67ce82938f00ae81e1cc8a3c57c8d730c545bb826373cf"
     },
     {
       "path": "kubejs/assets/synota/textures/item/guild_catchup_t4.png",
-      "sha256": "a61cc29376d231e7c6730a7d99c9dd81289083dbc7d798cb04aaef4c242d940d"
+      "sha256": "f6484f5935a89907dc7b370352abfb4c8a8ed33ae112bafcc2a221a906f7bd08"
     },
     {
       "path": "kubejs/assets/synota/textures/item/guild_charter.png",
-      "sha256": "7eee9fe47d962e3edfb1b755fa1d9f7dffbaee30aa7f1081a1632d7e843038c1"
+      "sha256": "81263fc6438d22a922a2abd9ee881af287989299104124c8939c14b1375be39c"
     },
     {
       "path": "kubejs/assets/synota/textures/item/guild_initiation_seal.png",
-      "sha256": "0fdad55aff57fe2c570bd9e2901f64823096a757b55e072a63b2cb3525b73344"
+      "sha256": "4da054ce6b8d6b2b8e56e0af9f63e1992755b55cca9805ad484f9e3021397987"
     },
     {
       "path": "kubejs/assets/synota/textures/item/magic_proof_t1.png",
-      "sha256": "1efdf71b4a7f4de03ecd1b80a4aa7493e6382d7c0d45a4effd0eaccb8499dd1c"
+      "sha256": "b1af8da304d276a234a6232c8bbd61253cf2f169262b9c1493f62400caf3fc2e"
     },
     {
       "path": "kubejs/assets/synota/textures/item/magic_proof_t2.png",
-      "sha256": "c89f05036fa0404355e7951a56ddf60e8e829081e2cc562e3d64b1ac7b15281b"
+      "sha256": "88bd4a1a25f916c8a805143cbedd2d2533ab919a64042ac433c6acce86aaec36"
     },
     {
       "path": "kubejs/assets/synota/textures/item/magic_proof_t3.png",
-      "sha256": "b94b82ed65815a5425733a0c6be0baf8cea7920ff121d4bc23483ac3570422ab"
+      "sha256": "3e483db3288e5cc2aae155d439dc23145216f19cf27f28fce318f1a744286032"
     },
     {
       "path": "kubejs/assets/synota/textures/item/magic_proof_t4.png",
-      "sha256": "740a9758e177952e4d29c0c8b786fc2ba5157c0e39558479a22d7a8aed66e3e8"
+      "sha256": "e2ec875c809c37433fd7b6615ec72e3b57e77dac7a687b0b0b5d4903dcaefad3"
     },
     {
       "path": "kubejs/assets/synota/textures/item/nether_lord_trophy.png",
-      "sha256": "031d9bc92cc9ed665d18c5e8395d07eb4aebbaaaba9ce46022291819b882605c"
+      "sha256": "5ce6d7a9e7b529ffa6d1eef4e99230bdec86598c88f97a80e8ac06ffb12715cc"
     },
     {
       "path": "kubejs/assets/synota/textures/item/perk_reroll_token.png",
@@ -900,35 +909,35 @@
     },
     {
       "path": "kubejs/assets/synota/textures/item/skill_tome_major.png",
-      "sha256": "1c4aa4f6221308464776dd9658f27a7c947104077ec0981a30450db945f427d1"
+      "sha256": "02e12e1bbd3427637306a04134949d1e186a13166ed8636ec0d305b369b4d830"
     },
     {
       "path": "kubejs/assets/synota/textures/item/skill_tome_minor.png",
-      "sha256": "bb0ae2fa5d2a064843168becf08d0c4e7a974d368e2206c7fc23d7cae3a43d0f"
+      "sha256": "8ccae9e31c5f2d8fc5f34df6bf9de2f7aabdd0499f220742891f283f6907ffa1"
     },
     {
       "path": "kubejs/assets/synota/textures/item/sun_spirit_trophy.png",
-      "sha256": "4fb1da1a20a50dcc1e93f002a954342b4ae5fa4ece03ab7eaf22e3947e3776fe"
+      "sha256": "0136e810f727a830a5c9b06e6a460337460ec1f304232a58a24ec6eacefc5459"
     },
     {
       "path": "kubejs/assets/synota/textures/item/tech_proof_t1.png",
-      "sha256": "03774bd970806b878fe89fecbb6a3e10a6522d6c63209dc4aa0e189fbb9714f2"
+      "sha256": "54458d29db3f1b9d8f9ba3c0b6cf0693bd48405a31baabc26fbe6cca233a1a97"
     },
     {
       "path": "kubejs/assets/synota/textures/item/tech_proof_t2.png",
-      "sha256": "c56bcc15f917bb796acca0444fa9daa82cda54f2a91fabf5f0bc5af73f5427fa"
+      "sha256": "228710a286362e7966a01d1a7879ff1d0f4a6daf328ef6861be1665fdfb09a51"
     },
     {
       "path": "kubejs/assets/synota/textures/item/tech_proof_t3.png",
-      "sha256": "298d8609f3ba1d5ba0b71150ce7ccc28df7cb4f5d0b71431109f5f70dd41b429"
+      "sha256": "a904c0db38befafb32e087d49756f27c44518af08f16a8b24f40456e6b17794a"
     },
     {
       "path": "kubejs/assets/synota/textures/item/tech_proof_t4.png",
-      "sha256": "d9ba7b680930c0455117c3c7e19cbbde7eea410dc4bf4872cd4df39c43954d0b"
+      "sha256": "62b498eb74dcbe8f8490b33743366d3b2d2c3b1d69021a0725d6e7d791013bf6"
     },
     {
       "path": "kubejs/assets/synota/textures/item/void_guardian_trophy.png",
-      "sha256": "6d9fba1433edd014d8911a5913a48b922667200564ba625bd8330d9fd41299af"
+      "sha256": "f01fb03a81318b1e0f7d7060468156ba3059d186d49e423e10af76ecd12077ef"
     },
     {
       "path": "kubejs/assets/synota/tips/key_aether_controls.json",
@@ -8172,15 +8181,19 @@
     },
     {
       "path": "mods/synota_core-1.0.0.jar",
-      "sha256": "d5160b7ec717954a391962e649deeed72909d45dff6cb30ef615e944c4ee5ead"
+      "sha256": "19e0bf5a3b1c45a9581819701e1a7ab5c68465a7b6fa7b07f3062d1bfd32d115"
     },
     {
       "path": "mods/synota_oracle-2.0.0.jar",
       "sha256": "4693cb8932bc8d0a600b5ec014c91f380e7636881a8ca3f078e5531c6496ec9e"
     },
     {
+      "path": "shaderpacks/Solas-Shader-V3.9.zip.txt",
+      "sha256": "a2d3d6d159572121fb67a242f9be9c43de93100604a73fa0c9010b6974472fe6"
+    },
+    {
       "path": "shaderpacks/photon_v1.4.zip.txt",
-      "sha256": "47c44b77944b195c431129a6601024cc5e4538fce63ea252d6b1d9a8d231118d"
+      "sha256": "bb4ea34ae7506d502001af5947363a635ef46cad4e53502a5b4a54c36b82567f"
     },
     {
       "path": "synota-keep.txt",
