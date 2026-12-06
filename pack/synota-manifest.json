@@ -3912,7 +3912,7 @@
     },
     {
       "path": "kubejs/data/hexerei/loot_table/blocks/willow_vines.json",
-      "sha256": "30688f1cdaa72c1414fc2e0e28716cf1726cf38682b6345f9f8b706106973008"
+      "sha256": "99f2946d677d16e52758ff9323268c47a385d9a0a952fc62b577ad204186550d"
     },
     {
       "path": "kubejs/data/hexerei/tags/worldgen/biome/has_structure/baba_yaga_hut_biomes.json",
