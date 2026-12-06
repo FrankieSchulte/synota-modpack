@@ -48,6 +48,7 @@ jobs:
           INPUT_TAG: ${{ inputs.tag }}
         run: |
           PACK_VERSION="$(python3 -c 'import re; from pathlib import Path; m = re.search(r"^version\s*=\s*\"([^\"]+)\"", Path("pack/pack.toml").read_text(), re.M); print(m.group(1) if m else "")')"
+          PACK_NAME="$(python3 -c 'import re; from pathlib import Path; m = re.search(r"^name\s*=\s*\"([^\"]+)\"", Path("pack/pack.toml").read_text(), re.M); print(re.sub(r"[<>:\"/\\\\|?*]+", "", m.group(1)).strip() if m else "ScrubNub Synota'\''s Super Slimy Scientifically Sanctimonious Suite of Mods")')"
           if [[ -n "$RELEASE_TAG" ]]; then
             TAG="$RELEASE_TAG"
           elif [[ -n "$INPUT_TAG" ]]; then
@@ -58,6 +59,7 @@ jobs:
 
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
           echo "pack_version=${PACK_VERSION}" >> "$GITHUB_OUTPUT"
+          echo "pack_name=${PACK_NAME}" >> "$GITHUB_OUTPUT"
 
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             echo "Release ${TAG} does not exist yet; skipping attachment."
@@ -77,12 +79,12 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ steps.target.outputs.tag }}
-          PACK_VERSION: ${{ steps.target.outputs.pack_version }}
+          PACK_NAME: ${{ steps.target.outputs.pack_name }}
         run: |
-          ZIP_PATH="dist/scrubnub-synota-suite-prism-v${PACK_VERSION}.zip"
+          ZIP_PATH="dist/${PACK_NAME}.zip"
           if [[ ! -f "$ZIP_PATH" ]]; then
             echo "Expected Prism zip not found at $ZIP_PATH" >&2
             exit 1
           fi
-          gh release upload "$TAG" "$ZIP_PATH" --clobber
+          gh release upload "$TAG" "${ZIP_PATH}#${PACK_NAME}.zip" --clobber
           echo "Uploaded ${ZIP_PATH} to GitHub Release ${TAG}"

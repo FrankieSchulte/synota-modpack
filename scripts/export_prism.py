@@ -158,7 +158,7 @@ def build_instance_cfg(
     auto_update: bool,
 ) -> str:
     notes = (
-        f"ScrubNub Synota's Suite (v{pack_version}) - "
+        f"{instance_name} (v{pack_version}) - "
         "Auto-updates on launch via GitHub Pages (zero CurseForge opt-out popups). "
         "Multiplayer server pre-added: synota.frankieschulte.com"
     )
@@ -202,7 +202,7 @@ def main() -> int:
     parser.add_argument("--no-auto-update", action="store_true", help="Disable Prism PreLaunchCommand in instance.cfg.")
     parser.add_argument("--ram-min", type=int, default=4096, help="Minimum memory allocation in MB (default: 4096).")
     parser.add_argument("--ram-max", type=int, default=8192, help="Maximum memory allocation in MB (default: 8192).")
-    parser.add_argument("--name", default="ScrubNub Synota's Suite", help="Display name in Prism Launcher.")
+    parser.add_argument("--name", default="", help="Display name in Prism Launcher (defaults to pack.toml name).")
     parser.add_argument("--out", default="", help="Optional custom output .zip path.")
     args = parser.parse_args()
 
@@ -223,6 +223,10 @@ def main() -> int:
 
     pack_meta = parse_pack_toml(PACK_DIR / "pack.toml")
     pack_version = pack_meta.get("version", "dev")
+    instance_name = args.name or pack_meta.get(
+        "name",
+        "ScrubNub Synota's Super Slimy Scientifically Sanctimonious Suite of Mods",
+    )
     mc_version = pack_meta.get("versions.minecraft", "1.21.1")
     if "versions.neoforge" in pack_meta:
         loader_uid = "net.neoforged"
@@ -239,7 +243,8 @@ def main() -> int:
             return 1
 
     DIST_DIR.mkdir(parents=True, exist_ok=True)
-    out_zip = Path(args.out) if args.out else DIST_DIR / f"scrubnub-synota-suite-prism-v{pack_version}.zip"
+    safe_zip_stem = re.sub(r'[<>:"/\\|?*]+', "", instance_name).strip()
+    out_zip = Path(args.out) if args.out else DIST_DIR / f"{safe_zip_stem}.zip"
     out_zip.parent.mkdir(parents=True, exist_ok=True)
 
     added_paths: set[str] = set()
@@ -250,7 +255,7 @@ def main() -> int:
             zf,
             "instance.cfg",
             build_instance_cfg(
-                instance_name=args.name,
+                instance_name=instance_name,
                 pack_version=pack_version,
                 ram_min=args.ram_min,
                 ram_max=args.ram_max,
