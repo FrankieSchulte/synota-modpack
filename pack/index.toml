@@ -314,7 +314,7 @@ hash = "fb0d26a4787539962ffc65710e330f95ded5f1e50205a4a926debdc3bffc8fbe"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/side_starlight_and_bosses.snbt"
-hash = "fa5504714da74769d126a02fa3dfd5d4bf0313a05b6223c7f88526ead51918ce"
+hash = "292cba3a53475512f0327d1408a4963abb5f7d050ca046c9318e9bd33820d006"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/side_weapons_magic.snbt"
@@ -342,7 +342,7 @@ hash = "66f0524998431f2496085f4bf2aa66cbd8e24fe67f139edd7c084b3616a427af"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tier_3_scorched_depths.snbt"
-hash = "f06bf76b3668e0cdbf9b8e354ab3318fdc16d0645ce8467d556fa547d923a7a4"
+hash = "43379efa0567f22235ebf6f0252225c1228631d7ca898a34f55668d2c244fc85"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tier_4_void_mastery.snbt"

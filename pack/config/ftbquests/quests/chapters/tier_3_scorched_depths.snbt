@@ -721,7 +721,7 @@
 			y: 3.8d
 			optional: true
 			shape: "rsquare"
-			icon: { id: "forbidden_arcanus:hephaestus_forge" }
+			icon: { id: "forbidden_arcanus:hephaestus_forge_tier_1" }
 			dependencies: ["3C74F43479B84BDB"]
 			description: [
 				"Combine EvilCraft's sanguine infusion with Forbidden \\& Arcanus ritual smithing.",
@@ -751,7 +751,7 @@
 				{
 					id: "33641D44C1B645F9"
 					type: "item"
-					item: "forbidden_arcanus:hephaestus_forge"
+					item: "forbidden_arcanus:hephaestus_forge_tier_1"
 				}
 			]
 			rewards: [

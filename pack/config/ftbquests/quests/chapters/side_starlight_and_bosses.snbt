@@ -490,7 +490,7 @@
 			y: -2.4d
 			optional: true
 			shape: "rsquare"
-			icon: { id: "notenoughtrials:secret_key_single" }
+			icon: { id: "minecraft:ominous_trial_key" }
 			dependencies: ["3B1E48C92A70F5D1"]
 			description: [
 				"Not Enough Trials expands 1.21 Trial Chambers with 7-room layouts, dedicated Boss Chambers, secret mechanisms, and towering Vertical Trial Chambers carved beneath mountain ranges.",
