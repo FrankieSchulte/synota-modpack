@@ -11,8 +11,9 @@ fi
 
 python3 "$ROOT_DIR/scripts/validate_pack.py"
 
+PACK_NAME="$(python3 -c 'import re; from pathlib import Path; m = re.search(r"^name\s*=\s*\"([^\"]+)\"", Path("'"$ROOT_DIR"'/pack/pack.toml").read_text(), re.M); print(re.sub(r"[<>:\"/\\\\|?*]+", "", m.group(1)).strip() if m else "ScrubNub Synota'\''s Super Slimy Scientifically Sanctimonious Suite of Mods")')"
 PACK_VERSION="$(python3 -c 'import re; from pathlib import Path; m = re.search(r"^version\s*=\s*\"([^\"]+)\"", Path("'"$ROOT_DIR"'/pack/pack.toml").read_text(), re.M); print(m.group(1) if m else "dev")')"
-OUT_ZIP="$ROOT_DIR/dist/scrubnub-synota-suite-v${PACK_VERSION}.zip"
+OUT_ZIP="$ROOT_DIR/dist/${PACK_NAME} CurseForge v${PACK_VERSION}.zip"
 
 mkdir -p "$ROOT_DIR/dist"
 cd "$ROOT_DIR/pack"
