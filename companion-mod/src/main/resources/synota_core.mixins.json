@@ -36,6 +36,8 @@
     "VoxyIngestFastCloneMixin",
     "PhotonNametagFixMixin",
     "PhotonBoatFixMixin",
+    "IrisIncludeGraphStreamFlowMixin",
+    "SodiumFluidFlowFlagMixin",
     "HideCuriosPlayerRenderMixin",
     "HideRelicsPlayerRenderMixin",
     "HideAccessoriesPlayerRenderMixin",
