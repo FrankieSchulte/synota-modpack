@@ -40,6 +40,10 @@ UPDATER_SRC = ROOT / "prism-updater" / "src" / "SynotaPrismUpdater.java"
 UPDATER_JAR = PACK_DIR / "synota-prism-updater.jar"
 ICON_KEY = "synota_suite"
 VERIFY_UA = "SynotaPrismUpdater/1.0"
+DEFAULT_JVM_ARGS = (
+    "-XX:+UseZGC -XX:+ZGenerational -XX:+AlwaysPreTouch "
+    "-XX:+DisableExplicitGC -XX:+PerfDisableSharedMem"
+)
 
 
 def parse_pack_toml(path: Path) -> dict[str, str]:
@@ -156,6 +160,7 @@ def build_instance_cfg(
     ram_min: int,
     ram_max: int,
     auto_update: bool,
+    jvm_args: str = DEFAULT_JVM_ARGS,
 ) -> str:
     notes = (
         f"{instance_name} (v{pack_version}) - "
@@ -173,6 +178,13 @@ def build_instance_cfg(
         f"MaxMemAlloc={ram_max}",
         f"notes={notes}",
     ]
+    if jvm_args.strip():
+        lines.extend(
+            [
+                "OverrideJavaArgs=true",
+                f"JvmArgs={jvm_args.strip()}",
+            ]
+        )
     if auto_update:
         # Prism's INIFile uses QSettings::IniFormat (which mangles unescaped quotes) and
         # Commandline::process splits arguments BEFORE expanding $INST_JAVA, with CWD=.minecraft/.
@@ -202,6 +214,7 @@ def main() -> int:
     parser.add_argument("--no-auto-update", action="store_true", help="Disable Prism PreLaunchCommand in instance.cfg.")
     parser.add_argument("--ram-min", type=int, default=4096, help="Minimum memory allocation in MB (default: 4096).")
     parser.add_argument("--ram-max", type=int, default=8192, help="Maximum memory allocation in MB (default: 8192).")
+    parser.add_argument("--jvm-args", default=DEFAULT_JVM_ARGS, help="Custom JVM arguments written to instance.cfg.")
     parser.add_argument("--name", default="", help="Display name in Prism Launcher (defaults to pack.toml name).")
     parser.add_argument("--out", default="", help="Optional custom output .zip path.")
     args = parser.parse_args()
@@ -260,6 +273,7 @@ def main() -> int:
                 ram_min=args.ram_min,
                 ram_max=args.ram_max,
                 auto_update=not args.no_auto_update,
+                jvm_args=args.jvm_args,
             ).encode("utf-8"),
         )
 
