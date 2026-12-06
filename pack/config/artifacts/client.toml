@@ -1,0 +1,5 @@
+# Artifacts Client Config (NeoForge 1.21.1 — Artifacts 13.2.5 reads config/artifacts/client.toml)
+# Disabled in Synota so Artifact gloves/wearables do not float off the Epic Fight rig
+# while leaving Sophisticated Backpacks, Iron's Spellbooks, and other Curios visible.
+showArtifactsOnPlayers = false
+showFirstPersonGloves = false

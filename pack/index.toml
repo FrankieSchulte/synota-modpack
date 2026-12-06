@@ -121,12 +121,12 @@ file = "config/ars_nouveau/glyph_flare.toml"
 hash = "7eea58ced668a7e6d09dd286ff2ea4d04ca16acc89e7f485a8c71b6994f999a0"
 
 [[files]]
-file = "config/artifacts/client.json5"
-hash = "16f32ada4c99d504d73a28d3054069d6d27e52fbd4420ff8fb2cac9fd350d1d3"
+file = "config/artifacts/client.toml"
+hash = "73bfbc8625d0d8f3ad7ea8e1c2e4674d54d5bbf6475950a1caaeffe0d7d0aef8"
 
 [[files]]
-file = "config/artifacts/common.json5"
-hash = "110a502ec69c98e6e4af88d6cc84a555a2d379aa1e6d1ee6f373790dfe24825e"
+file = "config/artifacts/general.toml"
+hash = "040a80bd742b4d3fdb47a5f0a324d8883678bc03da6fc544d1470cb8a499e477"
 
 [[files]]
 file = "config/astages-common.toml"
@@ -218,7 +218,7 @@ hash = "364faf705a85a36f144a86592c6204f305773233b1927e56eac3fd2d840863a5"
 
 [[files]]
 file = "config/fancymenu/customization/synota_title_screen.txt"
-hash = "ffacca9e89877b714331427e02843c0c47a9e861206291e197dde05f81ccb07c"
+hash = "496bd2dfb48675efd343db9e45e8add2e5651eef9c0da96fe852571e8236f253"
 
 [[files]]
 file = "config/fancymenu/options.txt"
@@ -1555,6 +1555,22 @@ hash = "392bca66f51846c95505de432ba039b2e90f99c2ec44f3d3e0cf90a57f20a632"
 [[files]]
 file = "kubejs/data/aethersdelight/capabilities/weapons/zanite_knife.json"
 hash = "2140aaf4bdd67ca7828992f02562d0c340190364da0fd94910a354ae43ce9393"
+
+[[files]]
+file = "kubejs/data/aethersdelight/loot_modifiers/scavenging_cooked_wings_from_flying_cow.json"
+hash = "aab57ac559ac590dd9120a269499b1918a2a0328358cfeb395ff6bb4355f4cab"
+
+[[files]]
+file = "kubejs/data/aethersdelight/loot_modifiers/scavenging_cooked_wings_from_phyg.json"
+hash = "4ceb5cf420c307ee5ea0078336233b9f42effb89bd93a2e320efb16f294dc93f"
+
+[[files]]
+file = "kubejs/data/aethersdelight/loot_modifiers/scavenging_wings_from_flying_cow.json"
+hash = "15d0773e53715c286086f9e3f74273e2b7be64c3da7058f4b0babe8afdc04360"
+
+[[files]]
+file = "kubejs/data/aethersdelight/loot_modifiers/scavenging_wings_from_phyg.json"
+hash = "dcb5e20fefc2d48470f6e8618bd03776ab68c9a4e531d7fcfb14be0c0e86afb0"
 
 [[files]]
 file = "kubejs/data/ars_additions/tags/worldgen/biome/has_structure/nexus_tower.json"
@@ -2945,6 +2961,10 @@ file = "kubejs/data/caverns_and_chasms/capabilities/weapons/weathered_copper_swo
 hash = "0ed23096a6b8b38a28c5575f12c6b04f62d3ee86abf7984f57c63cea3d47b872"
 
 [[files]]
+file = "kubejs/data/caverns_and_chasms/remolders/advancement/adventure/trim_with_any_armor_pattern.json"
+hash = "2b0e272d0f92f6d18edc6042dba336cd59cf922de03be265a4a51e64574495b3"
+
+[[files]]
 file = "kubejs/data/caverns_and_chasms/tags/worldgen/biome/has_animal/glare.json"
 hash = "2751bc35845e4869176a3c828976935285ebf799e2e663dbfbf07ec145a97248"
 
@@ -3733,6 +3753,10 @@ file = "kubejs/data/farmersdelight/capabilities/weapons/netherite_knife.json"
 hash = "17e8c99f5ae6a88479e90cc92064e8bae16b2cf563401659b1ad3b4db6bba34e"
 
 [[files]]
+file = "kubejs/data/farmersdelight/recipe/integration/silentgear/cutting/netherwood.json"
+hash = "d170f82677874b26874ec7c4068bbc40fd88f7ce09101969b03efd2cf3b9a5bf"
+
+[[files]]
 file = "kubejs/data/forbidden_arcanus/capabilities/armors/draco_arcanus_boots.json"
 hash = "4ab0d6ac330be82c648193f1671c6007749236317b8464ce5a07e04b9b96af62"
 
@@ -3851,6 +3875,10 @@ hash = "abd428ab12dd79f40472e6cc7ac8f6eeac725b7293d582ea204410856d30c8dc"
 [[files]]
 file = "kubejs/data/hexerei/capabilities/weapons/warhammer.json"
 hash = "c42cd58c2e0692544f6a095060098521294668feaab233e4b59bc9e08ae34894"
+
+[[files]]
+file = "kubejs/data/hexerei/loot_table/blocks/willow_vines.json"
+hash = "30688f1cdaa72c1414fc2e0e28716cf1726cf38682b6345f9f8b706106973008"
 
 [[files]]
 file = "kubejs/data/hexerei/tags/worldgen/biome/has_structure/baba_yaga_hut_biomes.json"
@@ -4525,6 +4553,14 @@ file = "kubejs/data/malum/capabilities/weapons/weight_of_worlds.json"
 hash = "9843c9a15b3fd8d8d62f655d359c97e1e7a753ff6f4ba5dc55501058b52e6dff"
 
 [[files]]
+file = "kubejs/data/malum/recipe/malum/spirit_repair/hexerei/broom.json"
+hash = "ce8095d459ddfade70891b79126b9a1fc3000e9349bc8f895cf2ebd1f67ec929"
+
+[[files]]
+file = "kubejs/data/malum/recipe/malum/spirit_repair/hexerei/witch_armor.json"
+hash = "d29cebbfae21d8425acd77eb2d2b9d1f319126a8ce11525c4636331135fcf833"
+
+[[files]]
 file = "kubejs/data/mekanism/capabilities/armors/hazmat_boots.json"
 hash = "97e9bffe46a024e9933c2fc322e482180b8928f8372b7930c8c03ce999ca172f"
 
@@ -5009,6 +5045,14 @@ file = "kubejs/data/mowziesmobs/worldgen/structure_set/wrought_chambers.json"
 hash = "9db909c997745b5a33dd27a3e18613708e75844300f3fe9e8ab0be40a2983312"
 
 [[files]]
+file = "kubejs/data/mynethersdelight/loot_modifiers/add_loot_bastion_hoglin_stable.json"
+hash = "2ca6a8c428d5bc964f68a1fd0a9ec125168fb7a04710c230fbe05b25a502690a"
+
+[[files]]
+file = "kubejs/data/mynethersdelight/loot_modifiers/add_loot_bastion_treasure.json"
+hash = "d42d8060adf1daf267990ce9f752a7f26275cd6433283372a06c49763c2d5705"
+
+[[files]]
 file = "kubejs/data/naturalist/tags/worldgen/biome/blacklist_capybara.json"
 hash = "c25dc5c55837f120b697fa4f6fb2b6263088889fe9f8c6b662231fb436b8bbe1"
 
@@ -5421,12 +5465,76 @@ file = "kubejs/data/scguns/capabilities/weapons/cog_mace.json"
 hash = "963af03732c59d45d12596abfab7c6a6dd6c913c5df2e5f8808abc694185ff71"
 
 [[files]]
+file = "kubejs/data/scguns/loot_table/entities/blunderer.json"
+hash = "e0d9b6f069e53f0e4c96b41c24a825196f50b757a20b839111cbaa791367c4a3"
+
+[[files]]
 file = "kubejs/data/scguns/neoforge/biome_modifier/hornlin_biome_modifier.json"
 hash = "7d322d327396f50368cdd5ee65e6d6f96f6914f0af5caa8989a4e81379209ff2"
 
 [[files]]
 file = "kubejs/data/scguns/neoforge/biome_modifier/zombified_hornlin_biome_modifier.json"
 hash = "5fbced16409c850c0f317fac248e8dde6f7ce6d171a496aa861dfaaf999a1048"
+
+[[files]]
+file = "kubejs/data/scguns/recipe/mekanism/clump/from_ore.json"
+hash = "dc8d842283907ef755bb07a0cbb56c4c4cbc3a67189e9d3c11523844b224a110"
+
+[[files]]
+file = "kubejs/data/scguns/recipe/mekanism/clump/from_raw_block.json"
+hash = "c6530d7c6006235c27b411f9371004809619c7397e0b854d8a0f9a05fd694836"
+
+[[files]]
+file = "kubejs/data/scguns/recipe/mekanism/clump/from_raw_ore.json"
+hash = "865e55dec56a27dec36a60dc2b6c971606ac47947e0de16864da5895c5762309"
+
+[[files]]
+file = "kubejs/data/scguns/recipe/mekanism/clump/from_shard.json"
+hash = "410965a315ee9b4202a3652c7832c577cc8a7a4434ca7e628b3d22ab5d6186e1"
+
+[[files]]
+file = "kubejs/data/scguns/recipe/mekanism/dirty_dust/from_clump.json"
+hash = "9c32b3a92108d695132e543cfc56577e1526f3e38fae17057da8894f716e4220"
+
+[[files]]
+file = "kubejs/data/scguns/recipe/mekanism/dust/from_dirty_dust.json"
+hash = "c264674352d29b0e556400a464ed2613e74e547c8f6e673194f6d7242a59722b"
+
+[[files]]
+file = "kubejs/data/scguns/recipe/mekanism/dust/from_ingot.json"
+hash = "cbb35a24229b535691b295d92bda4f8d12cf3e0d5c60fc8969f94e4d6d0d41bb"
+
+[[files]]
+file = "kubejs/data/scguns/recipe/mekanism/dust/from_ore.json"
+hash = "3d8bf612c576dc2fecb767cdef786c22d78ccce97171bc4c9659415779b33e09"
+
+[[files]]
+file = "kubejs/data/scguns/recipe/mekanism/dust/from_raw_block.json"
+hash = "2c390112ab1d9f6df07360280d38d5287b958b89754697ec54203a73fc651718"
+
+[[files]]
+file = "kubejs/data/scguns/recipe/mekanism/dust/from_raw_ore.json"
+hash = "da1f99aa19e71f2412ee8861860b4bd51323bf225e045afea20c39d8beed3de1"
+
+[[files]]
+file = "kubejs/data/scguns/recipe/mekanism/ore/deepslate_from_raw.json"
+hash = "50aeecb1323d3aeaa536d33ee28427b99e5977b7462ed6a0cd6a533ea2fe633f"
+
+[[files]]
+file = "kubejs/data/scguns/recipe/mekanism/ore/from_raw.json"
+hash = "e5cf3342cd77afe9e934c7a7614848268558243887d68170570b833571c9009c"
+
+[[files]]
+file = "kubejs/data/scguns/recipe/mekanism/shard/from_ore.json"
+hash = "ab1147cd1a19384af98ca9877c060fb3c41c7a8db74a941004063f6fd2e3916b"
+
+[[files]]
+file = "kubejs/data/scguns/recipe/mekanism/shard/from_raw_block.json"
+hash = "3c5c98a5206b53bd2eff26422f2c85537c8c2ddfdf203a6caa56fa7a21a4fa3d"
+
+[[files]]
+file = "kubejs/data/scguns/recipe/mekanism/shard/from_raw_ore.json"
+hash = "269c01f973251fc7c31b664df45bac2adefbf2a88c800607211e412fd8089bd3"
 
 [[files]]
 file = "kubejs/data/scguns/tags/worldgen/biome/asgharian_tower.json"
@@ -7781,6 +7889,10 @@ file = "kubejs/data/universalbonemeal/tags/block/fertilizer_resistant_flowers.js
 hash = "f152fd5f1fe1f8db1a917eb2c95d19ee71f00b726edbea5ae1409685530a0838"
 
 [[files]]
+file = "kubejs/data/valhelsia_structures/loot_table/chests/spawner_dungeon_dispenser.json"
+hash = "41319c4409af7efc65658cd02fdb500fb96a72c3c0d8dca79ead61f909a6bce3"
+
+[[files]]
 file = "kubejs/data/valhelsia_structures/tags/worldgen/biome/has_structure/witch_hut.json"
 hash = "8042a4edfa9c93ad102b1e046f4f02d11fff11d072ba626a9dd86715659f9e8e"
 
@@ -7930,7 +8042,7 @@ hash = "96b4cb6963dd8b72da0bda41fe8606f1c80fd514c4456b273459698d3f9c4124"
 
 [[files]]
 file = "kubejs/server_scripts/02c_gating_tier3.js"
-hash = "d536dd56a2a5034e4d994721b56f34a26ec632048030171b65df138b5202ac19"
+hash = "7cafc5549d517d0e5f68b310b31608ea0c633a136574444b678f13caa378f2e2"
 
 [[files]]
 file = "kubejs/server_scripts/02d_gating_tier4_5.js"
@@ -8010,7 +8122,7 @@ hash = "c7f3545ec4c2cb50390442736cde30205cb04bfb974995ccc89be535c52d89d9"
 
 [[files]]
 file = "kubejs/server_scripts/07_balance_hardening.js"
-hash = "4b97c64d3ac2c50283b7e79f4696aea5a5162c2dc7a0ddfbf0b5526dee6c4a09"
+hash = "e487fe3b04d0559f0a7c2d4732cdb1162fbbf2a9211095464e703ea5b7e417f0"
 
 [[files]]
 file = "kubejs/server_scripts/08_perk_subcategory_tags.js"

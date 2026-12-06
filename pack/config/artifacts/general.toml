@@ -1,0 +1,7 @@
+# Artifacts General Config (NeoForge 1.21.1 — Artifacts 13.2.5 reads config/artifacts/general.toml)
+# Tunes rarity and underground campsite attempts so Artifacts do not oversaturate loot
+# alongside Relics, Terramity, Iron's Spellbooks, and Cataclysm accessories.
+artifactRarity = 2.0
+
+[campsite]
+	campsiteCount = 2

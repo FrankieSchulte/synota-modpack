@@ -38,7 +38,7 @@ vanilla_button {
   is_hidden = true
 }
 
-custom_button {
+element {
   button_element_executable_block_identifier = ffdc8c53-ee22-54a6-aea1-afaa9ecadae4
   [executable_action_instance:16344ede-d051-56ea-8bf2-9e4547534e24][action_type:joinserver] = synota.frankieschulte.com
   [executable_block:ffdc8c53-ee22-54a6-aea1-afaa9ecadae4][type:generic] = [executables:16344ede-d051-56ea-8bf2-9e4547534e24;]

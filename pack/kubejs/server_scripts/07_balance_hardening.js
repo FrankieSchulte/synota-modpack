@@ -76,7 +76,6 @@ var W10_T2_CURIOS = [
   'enigmaticlegacyplus:ocean_stone',
   'enigmaticlegacyplus:forgotten_ice',
   'enigmaticlegacyplus:revival_leaf',
-  'enigmaticlegacyplus:super_magnet_ring',
 ]
 
 var W10_T3_CURIOS = [
