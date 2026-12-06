@@ -2,14 +2,8 @@
 	# Enable TerraBlender's biome placement debugging logs
 	enable_debugging = false
 
-[generation_settings]
-	# The size of overworld biome regions from each mod that uses TerraBlender.
-	# Raised to 7 to match Tectonic's scaled-up continents (0.055) and large biomes (0.05)
-	# so Terralith + OTBWG regions span vast cohesive valleys and mountain chains in Voxy vistas.
-	overworld_region_size = 7
-	# The size of nether biome regions from each mod that uses TerraBlender.
+	# Keep mod regions local enough for nearby climate transitions.
+	overworld_region_size = 3
 	nether_region_size = 4
-	# The weighting of vanilla biome regions in the overworld.
 	vanilla_overworld_region_weight = 10
-	# The weighting of vanilla biome regions in the nether.
 	vanilla_nether_region_weight = 10

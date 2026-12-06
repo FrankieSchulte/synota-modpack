@@ -6,13 +6,13 @@
 # shadowDistance=160.0 matches the 10-chunk vanilla render distance (with Iris maxShadowRenderDistance=10).
 # SHADOW_SSRT=true + SHADOW_SSRT_STEPS=12 casts geometric screen-space raymarched shadows across
 # distant Voxy mountains and tree canopies beyond the vanilla shadow map.
-# SHADOW_PCF_STEPS_MIN=4 / MAX=8 & SSS_STEPS=8 keep silky shadows with TAA at ~25-33% lower GPU cost.
+# SHADOW_PCF_STEPS_MIN=6 / MAX=8 & SSS_STEPS=8 reduce shadow sampling noise.
 # ENTITY_SHADOWS=false & BLOCK_ENTITY_SHADOWS=false prevent Epic Fight / EMF animated shadow spikes.
 shadowMapResolution=2048
 shadowDistance=160.0
 SHADOW=true
 SHADOW_PCF=true
-SHADOW_PCF_STEPS_MIN=4
+SHADOW_PCF_STEPS_MIN=6
 SHADOW_PCF_STEPS_MAX=8
 SHADOW_COLOR=true
 SHADOW_VPS=true
@@ -26,7 +26,7 @@ CLOUD_SHADOWS_INTENSITY=0.75
 #
 # Ambient Occlusion (rich tree canopy & distant terrain shading):
 SHADER_AO=SHADER_AO_GTAO
-GTAO_SLICES=2
+GTAO_SLICES=4
 GTAO_HORIZON_STEPS=3
 GTAO_RADIUS=2.0
 AO_IN_SUNLIGHT=true
@@ -47,7 +47,7 @@ NOISE_ON_DH_TERRAIN=true
 VL=true
 VL_RENDER_SCALE=0.50
 BLOOMY_FOG=false
-CLOUDS_TEMPORAL_UPSCALING=4
+CLOUDS_TEMPORAL_UPSCALING=2
 CLOUDS_CUMULUS_PRIMARY_STEPS_H=28
 CLOUDS_CUMULUS_PRIMARY_STEPS_Z=16
 CLOUDS_CUMULUS_LIGHTING_STEPS=5

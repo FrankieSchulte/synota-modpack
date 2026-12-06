@@ -121,6 +121,10 @@ file = "config/ars_nouveau/glyph_flare.toml"
 hash = "7eea58ced668a7e6d09dd286ff2ea4d04ca16acc89e7f485a8c71b6994f999a0"
 
 [[files]]
+file = "config/artifacts/client.json5"
+hash = "16f32ada4c99d504d73a28d3054069d6d27e52fbd4420ff8fb2cac9fd350d1d3"
+
+[[files]]
 file = "config/artifacts/common.json5"
 hash = "110a502ec69c98e6e4af88d6cc84a555a2d379aa1e6d1ee6f373790dfe24825e"
 
@@ -151,10 +155,6 @@ hash = "9c7883cbfe4fc69698718f639aa58ad6b9b5a1343c1306cfef6b4b7954506a80"
 [[files]]
 file = "config/cumulus_menus-client.toml"
 hash = "675ac82d89be709331639efcc0d4f5f99d5714a35491a9b22919f70c111a5de0"
-
-[[files]]
-file = "config/curios-client.toml"
-hash = "f508784932ddcf2696d903fa6dbf42af07ba715f937caee172381851683f3e2d"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
@@ -218,7 +218,7 @@ hash = "364faf705a85a36f144a86592c6204f305773233b1927e56eac3fd2d840863a5"
 
 [[files]]
 file = "config/fancymenu/customization/synota_title_screen.txt"
-hash = "a28eefef19e457bee91b46f0b851ab596b826b59cd48fefbb424370be9545d3e"
+hash = "ffacca9e89877b714331427e02843c0c47a9e861206291e197dde05f81ccb07c"
 
 [[files]]
 file = "config/fancymenu/options.txt"
@@ -366,7 +366,7 @@ hash = "1447c18eb104669d0a65ea65271f89c29252f2889cf232e7820494426a806244"
 
 [[files]]
 file = "config/immediatelyfast.json"
-hash = "2855f4c1f0d4aa33a2bd1ae4e40f4bf17471d13759adbd6e2c0fceb2e8268d9b"
+hash = "f2b7f219198f0a911d04b09f545f2c1256e8d114951443924878dc10963e16aa"
 
 [[files]]
 file = "config/invmove.json"
@@ -510,7 +510,7 @@ hash = "27c4d29366067fffd3449196b5ba95ef04038a3fc39e503bd0354021600bf758"
 
 [[files]]
 file = "config/relics.yaml"
-hash = "11a7e5747b808d3004029a6e12a6d95a54c9045f4fc4da230fd0d3d75410f0a1"
+hash = "3a06e656323ddfd8221469c3aebf0849e65638aa886d71ceb4cbf9e023b9787d"
 
 [[files]]
 file = "config/roxy-compat.json"
@@ -602,11 +602,11 @@ hash = "f14f3ba1bb809d78c37d3c99210459b72f2471743ce3ec6a68373d69e680ef80"
 
 [[files]]
 file = "config/tectonic.json"
-hash = "46c66158623f68f93fd354217bbf6c309eb819c436f89a86aaeede0917fa159a"
+hash = "1d52df58a8c409f4c46f8897cf865f4c9d4695fb55d79b61318b8c3e70d32a65"
 
 [[files]]
 file = "config/terrablender.toml"
-hash = "2ebf84f8347fd9098d9f6ae8a47c747428feb1934559b1f1464adaf26d719c56"
+hash = "bfe978dc52795d7f5271974840d35ad762b5ec41f25051adc7af5c00bd348b6e"
 
 [[files]]
 file = "config/tipsmod.json"
@@ -5209,6 +5209,14 @@ file = "kubejs/data/oritech/capabilities/weapons/promethium_axe.json"
 hash = "31bf8ef2a42dfcdecc85cbe6f22ce4dae163d3d48468d1de89e88d5c5c511bb2"
 
 [[files]]
+file = "kubejs/data/oritech/worldgen/placed_feature/oil_spring.json"
+hash = "8cabccd621515d596e1b45907f4fd1193b7edc9a03a970a50077ff9f18668d5a"
+
+[[files]]
+file = "kubejs/data/oritech/worldgen/placed_feature/oil_spring_desert.json"
+hash = "28a49d9cabfca5ad3cd4ebde1b0e6579283a2373af8fb4ad21e645fa56da4b7c"
+
+[[files]]
 file = "kubejs/data/powah/neoforge/biome_modifier/uraninite_ore.json"
 hash = "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
 
@@ -9508,7 +9516,7 @@ metafile = true
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "7db1fd29273cddd07e83b287faaeea95caaaf5ffca4dcf01f31fe1633a6aa4f0"
+hash = "d5160b7ec717954a391962e649deeed72909d45dff6cb30ef615e944c4ee5ead"
 
 [[files]]
 file = "mods/synota_oracle-2.0.0.jar"
@@ -9741,7 +9749,7 @@ metafile = true
 
 [[files]]
 file = "shaderpacks/photon_v1.4.zip.txt"
-hash = "bc10a91741022c3b42c2bd12f32112f81778d245a2ef77cdfa7605feb2944378"
+hash = "47c44b77944b195c431129a6601024cc5e4538fce63ea252d6b1d9a8d231118d"
 
 [[files]]
 file = "shaderpacks/solas-shader.pw.toml"

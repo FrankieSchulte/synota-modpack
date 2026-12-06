@@ -1,4 +1,0 @@
-[client]
-	#Set to true to enable rendering curios
-	#Disabled in Synota: Curios render on the vanilla player model and float off the Epic Fight rig.
-	renderCurios = false

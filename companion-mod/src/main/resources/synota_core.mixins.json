@@ -12,13 +12,15 @@
     "SlottedRelicContainerFastVisitMixin",
     "RelicStacksFastEmptyMixin",
     "RelicStacksLookupFastEmptyMixin",
-    "EntityTagTrackerMixin"
+    "EntityTagTrackerMixin",
+    "LushStacksOceanMixin"
   ],
   "client": [
     "SkilletBarWidthMixin",
     "EpicFightNonCombatAttackMixin",
     "EpicFightNonCombatGuardMixin",
     "PlayerReviveOverlayMixin",
+    "BigRelicCardMixin",
     "SynotaLoadingLogoMixin",
     "SynotaEditBoxFocusMixin",
     "SynotaInvMoveTypingLockMixin",

@@ -34,6 +34,7 @@ DEFAULT_PROTECTED_PATHS = [
     "config/sodium-options.json",
     "config/sodium-extra-options.json",
     "config/iris.properties",
+    "config/epicfight-client.toml",
     "config/moreculling.toml",
     "config/lambdynamiclights.toml",
     "config/dynamic_fps.json",

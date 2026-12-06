@@ -1,11 +1,11 @@
 {
   "biomes": {
-    "temperature_multiplier": 1.1,
+    "temperature_multiplier": 1.0,
     "temperature_offset": 0.0,
-    "temperature_scale": 0.05,
-    "vegetation_multiplier": 1.1,
+    "temperature_scale": 0.25,
+    "vegetation_multiplier": 1.0,
     "vegetation_offset": 0.0,
-    "vegetation_scale": 0.05
+    "vegetation_scale": 0.25
   },
   "caves": {
     "carvers_enabled": true,
@@ -18,11 +18,11 @@
     "spaghetti_enabled": true
   },
   "continents": {
-    "continents_scale": 0.055,
+    "continents_scale": 0.14,
     "erosion_scale": 0.11,
     "flat_terrain_skew": 0.1,
     "jungle_pillars": true,
-    "ocean_offset": -0.88,
+    "ocean_offset": -0.52,
     "ridge_scale": 0.12,
     "river_lanterns": true,
     "rolling_hills": true,

@@ -41,6 +41,7 @@ public final class SynotaSettingsMigration {
         runMigrationV3(gameDir);
         runMigrationV4(gameDir);
         runMigrationV5(gameDir);
+        migrateEpicFightDefaultsV6(gameDir);
     }
 
     private static void runMigrationV1(Path gameDir) {
@@ -65,7 +66,6 @@ public final class SynotaSettingsMigration {
      * - Suppresses Dusty Decorations 2.0 update popup (configSchemaVersion = 1)
      * - Hides Streams Reflowing loading notice that overlapped bottom-left Tips
      * - Disables FTB Chunks minimap so Diorama is the sole top-right minimap
-     * - Disables Epic Fight first_person_model (eliminates corner shoulder/arm clipping)
      * - Smooths Atmospherics biome_fog.json distances, transition tau, and disables airHaze
      */
     private static void runMigrationV2(Path gameDir) {
@@ -77,7 +77,6 @@ public final class SynotaSettingsMigration {
             migrateStreamsReflowing(gameDir.resolve("config/streamsreflowing-client.properties"));
             migrateFtbChunksMinimap(gameDir.resolve("config/ftbchunks-client.snbt"), true);
             migrateFtbChunksMinimap(gameDir.resolve("local/ftbchunks-client.snbt"), false);
-            migrateEpicFightFirstPerson(gameDir.resolve("config/epicfight-client.toml"));
             migrateAmbientFog(gameDir.resolve("config/ambientfog/biome_fog.json"));
 
             Files.createDirectories(marker.getParent());
@@ -681,15 +680,19 @@ public final class SynotaSettingsMigration {
         }
     }
 
-    private static void migrateEpicFightFirstPerson(Path file) {
-        if (!Files.exists(file)) return;
+    private static void migrateEpicFightDefaultsV6(Path gameDir) {
+        Path marker = gameDir.resolve("config/synota_nf21_migration_v6.marker");
+        Path file = gameDir.resolve("config/epicfight-client.toml");
+        if (Files.exists(marker) || !Files.isRegularFile(file)) return;
         try {
-            String content = Files.readString(file, StandardCharsets.UTF_8);
-            String updated = content.replaceAll("first_person_model\\s*=\\s*true\\b", "first_person_model = false");
-            if (!updated.equals(content)) {
-                Files.writeString(file, updated, StandardCharsets.UTF_8);
-            }
-        } catch (Throwable ignored) {
+            String original = Files.readString(file);
+            String updated = original
+                    .replaceAll("(?m)^([ \\t]*first_person_model[ \\t]*=[ \\t]*)false\\b", "$1true")
+                    .replaceAll("(?m)^([ \\t]*enable_target_entity_guide[ \\t]*=[ \\t]*)true\\b", "$1false");
+            if (!original.equals(updated)) Files.writeString(file, updated);
+            Files.writeString(marker, "migrated=nf21_v6\n");
+        } catch (java.io.IOException e) {
+            SynotaCore.LOGGER.warn("[Synota] Epic Fight settings migration failed", e);
         }
     }
 

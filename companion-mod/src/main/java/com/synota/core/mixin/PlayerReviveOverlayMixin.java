@@ -6,6 +6,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
+import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
@@ -29,6 +31,12 @@ import java.util.regex.Pattern;
 @Mixin(targets = "team.creative.playerrevive.client.ReviveEventClient", remap = false)
 public abstract class PlayerReviveOverlayMixin {
     private static final Pattern RAW_PROGRESS_PATTERN = Pattern.compile("^\\s*([0-9]+(?:\\.[0-9]+)?)\\s*/\\s*([0-9]+(?:\\.[0-9]+)?)\\s*$");
+
+    @Inject(method = "tick(Lnet/neoforged/neoforge/client/event/RenderGuiLayerEvent$Post;)V",
+            at = @At("HEAD"), cancellable = true, require = 1)
+    private void synota$renderOneHudLayer(RenderGuiLayerEvent.Post event, CallbackInfo ci) {
+        if (!VanillaGuiLayers.SLEEP_OVERLAY.equals(event.getName())) ci.cancel();
+    }
 
     @Inject(method = "render", at = @At("HEAD"), cancellable = true, require = 0)
     private static void synota$renderCleanBleedingOverlay(GuiGraphics gg, List<Component> list, CallbackInfo ci) {
@@ -93,8 +101,8 @@ public abstract class PlayerReviveOverlayMixin {
         gg.fill(boxX, boxY, boxX + boxW, boxY + boxH, 0xC8120B0E);
         gg.fill(boxX, boxY, boxX + boxW, boxY + 1, FrontierTheme.withAlpha(FrontierTheme.DANGER_RED, 0.90f));
         gg.fill(boxX, boxY + boxH - 1, boxX + boxW, boxY + boxH, FrontierTheme.withAlpha(FrontierTheme.DANGER_RED, 0.70f));
-        gg.fill(boxX, boxY, boxX + 1, boxY + boxH, FrontierTheme.withAlpha(FrontierTheme.DANGER_RED, 0.80f));
-        gg.fill(boxX + boxW - 1, boxY, boxX + boxW, boxY + boxH, FrontierTheme.withAlpha(FrontierTheme.DANGER_RED, 0.80f));
+        gg.fill(boxX, boxY + 1, boxX + 1, boxY + boxH - 1, FrontierTheme.withAlpha(FrontierTheme.DANGER_RED, 0.80f));
+        gg.fill(boxX + boxW - 1, boxY + 1, boxX + boxW, boxY + boxH - 1, FrontierTheme.withAlpha(FrontierTheme.DANGER_RED, 0.80f));
 
         int y = boxY + padY;
         for (int i = 0; i < formattedLines.size(); i++) {

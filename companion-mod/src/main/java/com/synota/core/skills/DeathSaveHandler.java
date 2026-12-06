@@ -2,7 +2,12 @@ package com.synota.core.skills;
 
 import com.synota.core.SynotaCore;
 import com.synota.core.compat.PlayerReviveWaterFix;
+import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.level.gameevent.GameEvent;
+import net.neoforged.neoforge.common.CommonHooks;
+import net.neoforged.neoforge.common.EffectCures;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -47,11 +52,12 @@ public final class DeathSaveHandler {
         if (PlayerReviveWaterFix.isPlayerBleeding(sp)) return;
 
         float damage = event.getContainer().getNewDamage();
-        if (damage < sp.getHealth()) return;
+        if (damage < sp.getHealth() + sp.getAbsorptionAmount()) return;
 
-        if (tryConsumeTotem(sp)) {
+        ItemStack usedTotem = tryConsumeTotem(sp, event.getSource());
+        if (!usedTotem.isEmpty()) {
             event.getContainer().setNewDamage(0.0f);
-            applyTotemEffects(sp);
+            applyTotemEffects(sp, usedTotem);
             return;
         }
 
@@ -63,26 +69,27 @@ public final class DeathSaveHandler {
     // ------------------------------------------------------------------
     // Totem of Undying (hands first, then Curios charm/totem slots)
     // ------------------------------------------------------------------
-    private boolean tryConsumeTotem(ServerPlayer sp) {
+    private ItemStack tryConsumeTotem(ServerPlayer sp, DamageSource source) {
         for (InteractionHand hand : InteractionHand.values()) {
             ItemStack held = sp.getItemInHand(hand);
-            if (held.is(Items.TOTEM_OF_UNDYING)) {
-                held.shrink(1);
-                return true;
+            if (held.is(Items.TOTEM_OF_UNDYING) && CommonHooks.onLivingUseTotem(sp, source, held, hand)) {
+                return held.split(1);
             }
         }
         ItemStack curio = findCurio(sp, Items.TOTEM_OF_UNDYING);
-        if (curio != null && !curio.isEmpty()) {
-            curio.shrink(1);
-            return true;
+        // NeoForge requires a hand in the use event. Accessory saves use OFF_HAND by convention.
+        if (curio != null && !curio.isEmpty() && CommonHooks.onLivingUseTotem(sp, source, curio, InteractionHand.OFF_HAND)) {
+            return curio.split(1);
         }
-        return false;
+        return ItemStack.EMPTY;
     }
 
-    private void applyTotemEffects(ServerPlayer sp) {
+    private void applyTotemEffects(ServerPlayer sp, ItemStack usedTotem) {
         sp.awardStat(Stats.ITEM_USED.get(Items.TOTEM_OF_UNDYING));
+        CriteriaTriggers.USED_TOTEM.trigger(sp, usedTotem);
+        sp.gameEvent(GameEvent.ITEM_INTERACT_FINISH);
         sp.setHealth(1.0f);
-        sp.removeAllEffects();
+        sp.removeEffectsCuredBy(EffectCures.PROTECTED_BY_TOTEM);
         sp.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 900, 1));
         sp.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 100, 1));
         sp.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 800, 0));
@@ -104,8 +111,10 @@ public final class DeathSaveHandler {
         data.setUndyingCooldownUntilMs(nowMs + cdMs);
         PlayerSkillData.save(sp, data);
 
-        sp.setHealth(Math.max(sp.getHealth(), 4.0f));
-        sp.setAbsorptionAmount(Math.max(sp.getAbsorptionAmount(), 6.0f));
+        sp.setHealth(4.0f);
+        // Vanilla clamps absorption to the attribute cap (normally zero).
+        sp.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 100, 1));
+        sp.setAbsorptionAmount(6.0f);
         sp.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 50, 2));
         sp.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 80, 1));
         sp.serverLevel().sendParticles(ParticleTypes.TOTEM_OF_UNDYING, sp.getX(), sp.getY() + 1.0, sp.getZ(), 40, 0.5, 0.8, 0.5, 0.35);
