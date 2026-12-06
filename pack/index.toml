@@ -706,7 +706,7 @@ hash = "e7851787acd7d5cfc382a050c54cac8b84a28666c83a8f4a6675bc7960619712"
 
 [[files]]
 file = "diorama/config.json"
-hash = "1521c51d78d94d9f11bbf1bc2f1ba7b584fb1c64e0ad3ddd6fd280e266b757eb"
+hash = "90f49e92e5185cd550c9d85bdd7d5ef4a918e69f253c29f2d6277c69c957ab6e"
 
 [[files]]
 file = "icon.png"
@@ -9640,7 +9640,7 @@ metafile = true
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "ae5aca55b85acccc50fade422956ce7e66b33c6a1f9f472d6d4d15f66e8f554b"
+hash = "c6855d6cd60b319072f65b51297686560c17f09ee667649fb2d31333dc0d3d87"
 
 [[files]]
 file = "mods/synota_oracle-2.0.0.jar"

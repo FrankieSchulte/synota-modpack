@@ -14,6 +14,7 @@ import net.minecraft.world.item.ItemStack;
  */
 public final class EpicFightNonCombatHelper {
     private static final String SCGUNS_GUN_ITEM = "top.ribs.scguns.item.GunItem";
+    private static final String ORBITAL_RAILGUN_ITEM = "io.github.mishkis.orbital_railgun.item.OrbitalRailgunItem";
     private static final String FD_SKILLET_ITEM = "vectorwing.farmersdelight.common.item.SkilletItem";
 
     private EpicFightNonCombatHelper() {}
@@ -24,6 +25,25 @@ public final class EpicFightNonCombatHelper {
             return true;
         }
         return isBypassItem(player.getMainHandItem()) || isBypassItem(player.getOffhandItem());
+    }
+
+    /**
+     * Returns {@code true} when either hand holds a firearm/custom-rendered ranged item whose
+     * dedicated first-person renderer (e.g. Scorched Guns' {@code GunRenderingHandler} on
+     * {@code RenderHandEvent}, or Orbital Railgun) would be suppressed or clipped by Epic Fight's
+     * animated {@code FirstPersonRenderer}.
+     */
+    public static boolean shouldUseVanillaFirstPersonHand(Player player) {
+        if (player == null) return false;
+        return isCustomFirstPersonHandItem(player.getMainHandItem())
+                || isCustomFirstPersonHandItem(player.getOffhandItem());
+    }
+
+    public static boolean isCustomFirstPersonHandItem(ItemStack stack) {
+        if (stack == null || stack.isEmpty()) return false;
+        Item item = stack.getItem();
+        return isInstanceOfClassName(item.getClass(), SCGUNS_GUN_ITEM)
+                || isInstanceOfClassName(item.getClass(), ORBITAL_RAILGUN_ITEM);
     }
 
     public static boolean isBypassItem(ItemStack stack) {

@@ -741,7 +741,7 @@
     },
     {
       "path": "diorama/config.json",
-      "sha256": "1521c51d78d94d9f11bbf1bc2f1ba7b584fb1c64e0ad3ddd6fd280e266b757eb"
+      "sha256": "90f49e92e5185cd550c9d85bdd7d5ef4a918e69f253c29f2d6277c69c957ab6e"
     },
     {
       "path": "icon.png",
@@ -8185,7 +8185,7 @@
     },
     {
       "path": "mods/synota_core-1.0.0.jar",
-      "sha256": "ae5aca55b85acccc50fade422956ce7e66b33c6a1f9f472d6d4d15f66e8f554b"
+      "sha256": "c6855d6cd60b319072f65b51297686560c17f09ee667649fb2d31333dc0d3d87"
     },
     {
       "path": "mods/synota_oracle-2.0.0.jar",

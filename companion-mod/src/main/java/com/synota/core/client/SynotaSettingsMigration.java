@@ -37,6 +37,7 @@ public final class SynotaSettingsMigration {
     private static final String MARKER_V8 = "config/synota_nf21_migration_v8.marker";
     private static final String MARKER_V9 = "config/synota_nf21_migration_v9.marker";
     private static final String MARKER_V10 = "config/synota_nf21_migration_v10.marker";
+    private static final String MARKER_V11 = "config/synota_nf21_migration_v11.marker";
     private static final Gson PRETTY_GSON = new GsonBuilder().setPrettyPrinting().create();
 
     private SynotaSettingsMigration() {}
@@ -53,6 +54,7 @@ public final class SynotaSettingsMigration {
         runMigrationV8(gameDir);
         runMigrationV9(gameDir);
         runMigrationV10(gameDir);
+        runMigrationV11(gameDir);
     }
 
     private static void runMigrationV1(Path gameDir) {
@@ -960,6 +962,50 @@ public final class SynotaSettingsMigration {
             SynotaCore.LOGGER.info("[Synota] Completed NeoForge 1.21.1 client settings migration v10.");
         } catch (Throwable t) {
             SynotaCore.LOGGER.warn("[Synota] Early settings migration v10 skipped: {}", t.getMessage());
+        }
+    }
+
+    /**
+     * v11 Diorama map player-name visibility migration:
+     * - Sets {@code playerNames = "ALWAYS"} so player names render on both the minimap and the
+     *   fullscreen map at all times (unless previously turned off to NEVER).
+     * - Sets {@code radarOnMap = true} so player blips and names actually appear on the fullscreen
+     *   Diorama map as well as the minimap.
+     */
+    private static void runMigrationV11(Path gameDir) {
+        Path marker = gameDir.resolve(MARKER_V11);
+        if (Files.exists(marker)) return;
+
+        try {
+            migrateDioramaPlayerNamesV11(gameDir.resolve("diorama/config.json"));
+
+            Files.createDirectories(marker.getParent());
+            Files.writeString(marker, "migrated=nf21_v11\n", StandardCharsets.UTF_8);
+            SynotaCore.LOGGER.info("[Synota] Completed NeoForge 1.21.1 client settings migration v11 (Diorama always-on player names).");
+        } catch (Throwable t) {
+            SynotaCore.LOGGER.warn("[Synota] Early settings migration v11 skipped: {}", t.getMessage());
+        }
+    }
+
+    private static void migrateDioramaPlayerNamesV11(Path file) {
+        if (!Files.exists(file)) return;
+        try {
+            JsonElement parsed = JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8));
+            if (!parsed.isJsonObject()) return;
+            JsonObject doc = parsed.getAsJsonObject();
+            boolean changed = false;
+            if (!doc.has("radarOnMap") || !doc.get("radarOnMap").getAsBoolean()) {
+                doc.addProperty("radarOnMap", true);
+                changed = true;
+            }
+            if (!doc.has("playerNames") || "FULLSCREEN".equals(doc.get("playerNames").getAsString())) {
+                doc.addProperty("playerNames", "ALWAYS");
+                changed = true;
+            }
+            if (changed) {
+                Files.writeString(file, PRETTY_GSON.toJson(doc) + "\n", StandardCharsets.UTF_8);
+            }
+        } catch (Throwable ignored) {
         }
     }
 

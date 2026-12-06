@@ -46,6 +46,7 @@
     "EpicFightPatchedRenderFlagMixin",
     "EpicFightEtfCompatMixin",
     "EpicFightNoClimbPovMixin",
+    "EpicFightVanillaFirstPersonItemsMixin",
     "RaisedHudLayerSyncMixin"
   ],
   "injectors": {
