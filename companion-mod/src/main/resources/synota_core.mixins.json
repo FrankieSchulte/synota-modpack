@@ -42,7 +42,11 @@
     "HideAetherFirstPersonGlovesMixin",
     "HideDeepAetherGlovesMixin",
     "HideFirstPersonArtifactGlovesMixin",
-    "EquipmentCompareZDepthMixin"
+    "EquipmentCompareZDepthMixin",
+    "EpicFightPatchedRenderFlagMixin",
+    "EpicFightEtfCompatMixin",
+    "EpicFightNoClimbPovMixin",
+    "RaisedHudLayerSyncMixin"
   ],
   "injectors": {
     "defaultRequire": 0
