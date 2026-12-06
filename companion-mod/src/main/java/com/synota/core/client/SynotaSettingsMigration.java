@@ -31,6 +31,7 @@ public final class SynotaSettingsMigration {
     private static final String MARKER_V4 = "config/synota_nf21_migration_v4.marker";
     private static final String MARKER_V5 = "config/synota_nf21_migration_v5.marker";
     private static final String MARKER_V7 = "config/synota_nf21_migration_v7.marker";
+    private static final String MARKER_V8 = "config/synota_nf21_migration_v8.marker";
     private static final Gson PRETTY_GSON = new GsonBuilder().setPrettyPrinting().create();
 
     private SynotaSettingsMigration() {}
@@ -44,6 +45,7 @@ public final class SynotaSettingsMigration {
         runMigrationV5(gameDir);
         migrateEpicFightDefaultsV6(gameDir);
         runMigrationV7(gameDir);
+        runMigrationV8(gameDir);
     }
 
     private static void runMigrationV1(Path gameDir) {
@@ -821,13 +823,38 @@ public final class SynotaSettingsMigration {
                 doc.addProperty("footwear", true);
                 doc.addProperty("stance", "NONE");
             }
-            doc.addProperty("clientPlayerVolume", 85);
-            doc.addProperty("otherPlayerVolume", 30);
-            doc.addProperty("hostileEntitiesVolume", 55);
+            doc.addProperty("volume", 30);
+            doc.addProperty("clientPlayerVolume", 70);
+            doc.addProperty("otherPlayerVolume", 25);
+            doc.addProperty("hostileEntitiesVolume", 45);
             doc.addProperty("passiveEntitiesVolume", 20);
+            doc.addProperty("runningVolumeIncrease", 0);
+            doc.addProperty("wetSoundsVolume", 35);
+            doc.addProperty("foliageSoundsVolume", 40);
             doc.addProperty("targetEntities", "PLAYERS_AND_HOSTILES");
             Files.writeString(file, PRETTY_GSON.toJson(doc) + "\n", StandardCharsets.UTF_8);
         } catch (Throwable ignored) {
+        }
+    }
+
+    /**
+     * v8 audio mix balance migration:
+     * - Lowers Presence Footsteps global/player/foliage/wet volumes (vanilla footsteps are 0.15; PF defaults to ~0.70+)
+     * - Lowers Sound Physics Remastered reverb_gain (0.85 -> 0.55) so echoes don't double running footstep loudness
+     */
+    private static void runMigrationV8(Path gameDir) {
+        Path marker = gameDir.resolve(MARKER_V8);
+        if (Files.exists(marker)) return;
+
+        try {
+            migratePresenceFootstepsV7(gameDir.resolve("config/presencefootsteps/userconfig.json"));
+            migrateSoundPhysicsV7(gameDir.resolve("config/sound_physics_remastered/soundphysics.properties"));
+
+            Files.createDirectories(marker.getParent());
+            Files.writeString(marker, "migrated=nf21_v8\n", StandardCharsets.UTF_8);
+            SynotaCore.LOGGER.info("[Synota] Completed NeoForge 1.21.1 client settings migration v8 (audio mix balance).");
+        } catch (Throwable t) {
+            SynotaCore.LOGGER.warn("[Synota] Early settings migration v8 skipped: {}", t.getMessage());
         }
     }
 
@@ -838,7 +865,7 @@ public final class SynotaSettingsMigration {
             Map<String, String> updates = Map.of(
                     "attenuation_factor", "1.35",
                     "reverb_attenuation_distance", "16.0",
-                    "reverb_gain", "0.85",
+                    "reverb_gain", "0.55",
                     "reverb_distance", "1.0",
                     "sound_distance_allowance", "1.5",
                     "max_sound_processing_distance", "64.0"

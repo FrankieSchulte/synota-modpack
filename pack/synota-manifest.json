@@ -133,7 +133,7 @@
     },
     {
       "path": "config/ambientsounds-client.json",
-      "sha256": "5c566f8d1d95613333b2dd3928673335558fd3739a34985be8b6d1bad0df7a9e"
+      "sha256": "44d4965dcdae2b56c652ed543d6728a3ad320f135e20789eaaefd01a340ca629"
     },
     {
       "path": "config/ars_elemental-common.toml",
@@ -481,7 +481,7 @@
     },
     {
       "path": "config/presencefootsteps/userconfig.json",
-      "sha256": "b1085c03d90129f1900a10b925395b3e747882384888f7ac6717cb5dc0728f44"
+      "sha256": "af929879997a3f56cd938a59ab5afde7a0d8677c0274684e7a3c636eecd75f45"
     },
     {
       "path": "config/puffish_skills/categories/exploration/category.json",
@@ -601,7 +601,7 @@
     },
     {
       "path": "config/sound_physics_remastered/soundphysics.properties",
-      "sha256": "fd3d31cb4336a2fec58e77ad58103cef60377511580989fe3551d9bc2bc8d724"
+      "sha256": "30d549d39b9834c3b84b5a1e326d3c5bde9be8c645bdc3f39e7d88b56b7f509e"
     },
     {
       "path": "config/streamsreflowing-client.properties",
@@ -8181,7 +8181,7 @@
     },
     {
       "path": "mods/synota_core-1.0.0.jar",
-      "sha256": "19e0bf5a3b1c45a9581819701e1a7ab5c68465a7b6fa7b07f3062d1bfd32d115"
+      "sha256": "7835b1239227f024cafe173475d8cef6e36d736a7b119fcd90bb6c05166bc78e"
     },
     {
       "path": "mods/synota_oracle-2.0.0.jar",

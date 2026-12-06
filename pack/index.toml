@@ -98,7 +98,7 @@ hash = "e7461be5d1f31b3f8819989ca8f9aa452387a595c2765d2bde126fed759adcda"
 
 [[files]]
 file = "config/ambientsounds-client.json"
-hash = "5c566f8d1d95613333b2dd3928673335558fd3739a34985be8b6d1bad0df7a9e"
+hash = "44d4965dcdae2b56c652ed543d6728a3ad320f135e20789eaaefd01a340ca629"
 
 [[files]]
 file = "config/ars_elemental-common.toml"
@@ -446,7 +446,7 @@ hash = "338c55a9bee0f1c63c7ffb6afffcb88674ae9d4d57144ab441ac1c3a5e7cfb13"
 
 [[files]]
 file = "config/presencefootsteps/userconfig.json"
-hash = "b1085c03d90129f1900a10b925395b3e747882384888f7ac6717cb5dc0728f44"
+hash = "af929879997a3f56cd938a59ab5afde7a0d8677c0274684e7a3c636eecd75f45"
 
 [[files]]
 file = "config/puffish_skills/categories/exploration/category.json"
@@ -566,7 +566,7 @@ hash = "dd4ed9f58815c8cfe5f1020da6049be2344f10c84d1b4db508a5bfe0f253e4b2"
 
 [[files]]
 file = "config/sound_physics_remastered/soundphysics.properties"
-hash = "fd3d31cb4336a2fec58e77ad58103cef60377511580989fe3551d9bc2bc8d724"
+hash = "30d549d39b9834c3b84b5a1e326d3c5bde9be8c645bdc3f39e7d88b56b7f509e"
 
 [[files]]
 file = "config/streamsreflowing-client.properties"
@@ -9636,7 +9636,7 @@ metafile = true
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "19e0bf5a3b1c45a9581819701e1a7ab5c68465a7b6fa7b07f3062d1bfd32d115"
+hash = "7835b1239227f024cafe173475d8cef6e36d736a7b119fcd90bb6c05166bc78e"
 
 [[files]]
 file = "mods/synota_oracle-2.0.0.jar"
