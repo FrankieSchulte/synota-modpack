@@ -1,5 +1,6 @@
 package com.synota.core.client;
 
+import com.synota.core.compat.PlayerReviveWaterFix;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
@@ -7,8 +8,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Identifies held items whose left/right-click controls must bypass Epic Fight's forced
- * battle-mode attack/guard interception (Scorched Guns firearms and Farmer's Delight skillets).
+ * Identifies held items or player states whose left/right-click controls must bypass Epic Fight's
+ * forced battle-mode attack/guard interception (Scorched Guns firearms, Farmer's Delight skillets,
+ * and downed/bleeding players in PlayerRevive).
  */
 public final class EpicFightNonCombatHelper {
     private static final String SCGUNS_GUN_ITEM = "top.ribs.scguns.item.GunItem";
@@ -18,6 +20,9 @@ public final class EpicFightNonCombatHelper {
 
     public static boolean shouldBypassEpicFightControls(Player player) {
         if (player == null) return false;
+        if (PlayerReviveWaterFix.isPlayerBleeding(player)) {
+            return true;
+        }
         return isBypassItem(player.getMainHandItem()) || isBypassItem(player.getOffhandItem());
     }
 

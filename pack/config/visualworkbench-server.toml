@@ -1,0 +1,3 @@
+# Leftover vanilla crafting tables stay vanilla multi-player tables (no forced conversion to single-inventory Visual Workbench).
+# Existing Visual Workbench tables remain intact with per-player crafting enabled via synota_core.
+convert_vanilla_workbench_when_interacting = false

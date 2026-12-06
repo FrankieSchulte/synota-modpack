@@ -108,9 +108,10 @@ public final class UndertaleDeathScreenMultiplayerFix {
         }
 
         deathScreenTicks++;
-        // Wait ~2.5s (50 ticks) so Undertale Death Screen's own heart-shatter sequence & BGMSoundInstance
-        // get first chance to start Determination naturally. If still silent, start our looping fallback.
-        if (deathScreenTicks == 50) {
+        // Only intervene as a safety fallback well after Undertale Death Screen's shatter animation
+        // has finished (5s / 100 ticks), and ONLY if DeathScreenMixin already passed its BGM trigger
+        // (bgmProgress == -1) without creating a BGMSoundInstance — preventing double playback.
+        if (deathScreenTicks == 100) {
             tryStartFallbackMusicIfSilent(mc);
         }
     }
@@ -120,18 +121,29 @@ public final class UndertaleDeathScreenMultiplayerFix {
             return;
         }
         try {
-            // Check if DeathScreenMixin already has an active BGMSoundInstance playing
             if (mc.screen != null) {
+                // If DeathScreenMixin already created its own BGMSoundInstance, NEVER play a second one
                 Field bgmField = findDeclaredField(mc.screen.getClass(), "undertale_death_animation$bgmSoundInstance");
                 if (bgmField != null) {
                     bgmField.setAccessible(true);
                     Object existing = bgmField.get(mc.screen);
-                    if (existing instanceof SoundInstance si && mc.getSoundManager().isActive(si)) {
+                    if (existing != null) {
+                        return;
+                    }
+                }
+                // If DeathScreenMixin hasn't reached its BGM trigger point yet (bgmProgress != -1),
+                // let it start its own BGM naturally so we never overlap with it.
+                Field progressField = findDeclaredField(mc.screen.getClass(), "undertale_death_animation$bgmProgress");
+                if (progressField != null) {
+                    progressField.setAccessible(true);
+                    int bgmProgress = progressField.getInt(mc.screen);
+                    if (bgmProgress != -1) {
                         return;
                     }
                 }
             }
         } catch (Throwable ignored) {
+            return;
         }
 
         try {

@@ -49,8 +49,8 @@
 		barrelBubbles = false
 		#Enable popping bubbles
 		poppingBubbles = false
-		#Enable rain ripples
-		rainRipples = true
+		#Enable rain ripples (disabled: Photon/Solas render water ripples natively & saves storm particle overhead)
+		rainRipples = false
 		#Enable water drip ripples
 		waterDripRipples = true
 		#Enable cake eating particles
@@ -173,7 +173,7 @@
 		[general.advancedSettings.leafSnowSettings]
 			#Chance of snow falling off a leaf block (higher = less frequent). Twice as frequent while it is snowing
 			#Range: > 1
-			spawnChance = 30
+			spawnChance = 120
 
 		[general.advancedSettings.coldBreathSettings]
 			#Whether you see your own breath in first person

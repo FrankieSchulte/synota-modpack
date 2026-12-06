@@ -193,7 +193,7 @@
     },
     {
       "path": "config/defaultoptions/keybindings.txt",
-      "sha256": "f25a58db2ee0fbb7e8beb2c5188046622b0c591f65727931090b2543812c0e0b"
+      "sha256": "bda153d1a49e6948e361c7966fd4f046faaaec185898ccf28a7bfd5e2f614c49"
     },
     {
       "path": "config/defaultoptions/options.txt",
@@ -469,11 +469,11 @@
     },
     {
       "path": "config/particular-common.toml",
-      "sha256": "48d070f0f70902786b03affc2e6edfac50e441a1e92b54fa4ccc92dc45d564c5"
+      "sha256": "7578354d565ba9fbc9c00cfdf105be0d3e07feca3c811b7356d6b5f55a5d785a"
     },
     {
       "path": "config/playerrevive.json",
-      "sha256": "08cd0bb4a59aaa5adb2491d4279a34489f35f5ff96a956276beb3ba453685099"
+      "sha256": "5fc5c30bb5db67099111b4c48e3547cbeef5a30d3a7618be2ce8c8008a8d60eb"
     },
     {
       "path": "config/powah.json5",
@@ -660,6 +660,10 @@
       "sha256": "24a6b5da655972f77d1b343d079b06c81d6353f81adb4e2cc65419551c615378"
     },
     {
+      "path": "config/visualworkbench-server.toml",
+      "sha256": "5480f931585fe3808ae985b316933f6f6b8d291a1a15b202b1cb47af1af6f73f"
+    },
+    {
       "path": "config/voxy-config.json",
       "sha256": "cc3609fa35c365f6e56124a063834f738c3da9040194225e2bca309984562f16"
     },
@@ -677,7 +681,7 @@
     },
     {
       "path": "config/weatherglass.properties",
-      "sha256": "0bc0b9767f6350c008c4c6fa349973e6a6e51058b2b4e851c4f6a85d04d8766f"
+      "sha256": "01fa0836c64197061f9da980d1c7d041e1cd86f0b24effc48a01891e86381023"
     },
     {
       "path": "config/yungsmenutweaks-neoforge-1_21.toml",
@@ -8181,7 +8185,7 @@
     },
     {
       "path": "mods/synota_core-1.0.0.jar",
-      "sha256": "3f6130094cbbaf347080bafb3f8fb652dc6ad47cfaa52c6bd09f055c24d89935"
+      "sha256": "59742c731e63f6b1608b09fdac117d4134bdddb8772d715b06f030c1bba56494"
     },
     {
       "path": "mods/synota_oracle-2.0.0.jar",
@@ -8193,7 +8197,7 @@
     },
     {
       "path": "shaderpacks/photon_v1.4.zip.txt",
-      "sha256": "53b29cd9c4c38ba919ebd68a5b1f6e70dbc934f2399cd80f903dd52ef77e280c"
+      "sha256": "c28349cd8a439a19b7037099462985507de513e0146bc40a908cdcbeeb6adc55"
     },
     {
       "path": "synota-keep.txt",

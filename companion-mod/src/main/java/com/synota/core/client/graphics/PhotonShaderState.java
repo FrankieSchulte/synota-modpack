@@ -3,13 +3,14 @@ package com.synota.core.client.graphics;
 import com.synota.core.SynotaCore;
 import net.neoforged.fml.ModList;
 
+import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.Locale;
 import java.util.Optional;
 
 /**
- * Lightweight cached runtime detector for whether Iris currently has a Photon shader pack active.
- * Refreshes at most every 500 ms so per-entity render hooks incur near-zero overhead.
+ * Lightweight cached runtime detector for whether Iris currently has a Photon shader pack active
+ * or is currently executing its shadow map pass.
  */
 public final class PhotonShaderState {
     private static final long CACHE_TTL_NANOS = 500_000_000L;
@@ -19,6 +20,9 @@ public final class PhotonShaderState {
     private static volatile boolean irisPresentChecked = false;
     private static volatile boolean irisPresent = false;
     private static volatile boolean reflectionErrorLogged = false;
+
+    private static volatile boolean shadowFieldChecked = false;
+    private static volatile Field shadowActiveField = null;
 
     private PhotonShaderState() {}
 
@@ -32,12 +36,45 @@ public final class PhotonShaderState {
         return cachedPhotonActive;
     }
 
-    private static boolean probePhotonActive() {
+    /**
+     * Returns {@code true} while Iris is rendering its shadow pass ({@code ShadowRenderer.ACTIVE}).
+     * Field handle is cached once so per-entity render checks cost only a single static field read.
+     */
+    public static boolean isIrisShadowPassActive() {
+        if (!ensureIrisPresent()) {
+            return false;
+        }
+        if (!shadowFieldChecked) {
+            shadowFieldChecked = true;
+            try {
+                Class<?> shadowCls = Class.forName("net.irisshaders.iris.shadows.ShadowRenderer");
+                Field f = shadowCls.getField("ACTIVE");
+                shadowActiveField = f;
+            } catch (Throwable ignored) {
+                shadowActiveField = null;
+            }
+        }
+        Field f = shadowActiveField;
+        if (f == null) {
+            return false;
+        }
+        try {
+            return f.getBoolean(null);
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    private static boolean ensureIrisPresent() {
         if (!irisPresentChecked) {
             irisPresent = ModList.get().isLoaded("iris");
             irisPresentChecked = true;
         }
-        if (!irisPresent) {
+        return irisPresent;
+    }
+
+    private static boolean probePhotonActive() {
+        if (!ensureIrisPresent()) {
             return false;
         }
 

@@ -93,7 +93,7 @@ key_key.ars_additions.open_lectern:key.keyboard.unknown
 # Curios, Relics, Reliquary & Sophisticated Backpacks / Storage (GUI buttons handle transfers; ']' reserved for Talk to Verity)
 key_key.curios.open.desc:key.keyboard.i
 key_key.relics.active_abilities_list:key.keyboard.grave.accent
-key_key.relics.research_relic:key.keyboard.unknown
+key_key.relics.research_relic:key.keyboard.left.shift
 key_keybind.reliquary.fortune_coin:key.keyboard.unknown
 key_key.sophisticatedbackpacks.open_backpack:key.keyboard.b
 key_key.sophisticatedbackpacks.inventory_interaction:key.keyboard.unknown

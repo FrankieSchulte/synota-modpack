@@ -52,3 +52,18 @@ CLOUDS_ALTOCUMULUS_ALTITUDE=4800.0
 CLOUDS_CIRRUS=true
 CLOUDS_CIRRUS_ALTITUDE=7000.0
 BLOCKY_CLOUDS_ALTITUDE=320.0
+#
+# Boat Water-Mask Fix & Clean/Optimized Weather:
+# - WATER_DISPLACEMENT=false & WATER_PARALLAX=false stop 3D wave vertex offsets from clipping water up
+#   through boat hulls while keeping Photon's animated normal-map water ripples and reflections intact.
+# - SLANTED_RAIN=false removes wavy rain-sheet distortion; RAIN_PUDDLES=false stops shiny/flickering wet
+#   terrain during storms; lighter Mie rain/snow fog and balanced opacities keep weather crisp and fast.
+WATER_DISPLACEMENT=false
+WATER_PARALLAX=false
+SLANTED_RAIN=false
+RAIN_OPACITY=0.35
+SNOW_OPACITY=0.45
+RAIN_PUDDLES=false
+AIR_FOG_MIE_DENSITY_RAIN=0.012
+AIR_FOG_MIE_DENSITY_SNOW=0.008
+DESERT_SANDSTORM=false

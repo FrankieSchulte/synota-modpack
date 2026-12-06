@@ -158,7 +158,7 @@ hash = "675ac82d89be709331639efcc0d4f5f99d5714a35491a9b22919f70c111a5de0"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "f25a58db2ee0fbb7e8beb2c5188046622b0c591f65727931090b2543812c0e0b"
+hash = "bda153d1a49e6948e361c7966fd4f046faaaec185898ccf28a7bfd5e2f614c49"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
@@ -434,11 +434,11 @@ hash = "d5927907dface37ebc21cc889b5115faf282a027239e09174cb0e5b256286272"
 
 [[files]]
 file = "config/particular-common.toml"
-hash = "48d070f0f70902786b03affc2e6edfac50e441a1e92b54fa4ccc92dc45d564c5"
+hash = "7578354d565ba9fbc9c00cfdf105be0d3e07feca3c811b7356d6b5f55a5d785a"
 
 [[files]]
 file = "config/playerrevive.json"
-hash = "08cd0bb4a59aaa5adb2491d4279a34489f35f5ff96a956276beb3ba453685099"
+hash = "5fc5c30bb5db67099111b4c48e3547cbeef5a30d3a7618be2ce8c8008a8d60eb"
 
 [[files]]
 file = "config/powah.json5"
@@ -625,6 +625,10 @@ file = "config/valhelsia_structures-client.toml"
 hash = "24a6b5da655972f77d1b343d079b06c81d6353f81adb4e2cc65419551c615378"
 
 [[files]]
+file = "config/visualworkbench-server.toml"
+hash = "5480f931585fe3808ae985b316933f6f6b8d291a1a15b202b1cb47af1af6f73f"
+
+[[files]]
 file = "config/voxy-config.json"
 hash = "cc3609fa35c365f6e56124a063834f738c3da9040194225e2bca309984562f16"
 
@@ -642,7 +646,7 @@ hash = "c24370435f62997bfd985c849c5f3dc9eceb04721ac7b356e4de7f1bbd30afd2"
 
 [[files]]
 file = "config/weatherglass.properties"
-hash = "0bc0b9767f6350c008c4c6fa349973e6a6e51058b2b4e851c4f6a85d04d8766f"
+hash = "01fa0836c64197061f9da980d1c7d041e1cd86f0b24effc48a01891e86381023"
 
 [[files]]
 file = "config/yungsmenutweaks-neoforge-1_21.toml"
@@ -9636,7 +9640,7 @@ metafile = true
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "3f6130094cbbaf347080bafb3f8fb652dc6ad47cfaa52c6bd09f055c24d89935"
+hash = "59742c731e63f6b1608b09fdac117d4134bdddb8772d715b06f030c1bba56494"
 
 [[files]]
 file = "mods/synota_oracle-2.0.0.jar"
@@ -9873,7 +9877,7 @@ metafile = true
 
 [[files]]
 file = "shaderpacks/photon_v1.4.zip.txt"
-hash = "53b29cd9c4c38ba919ebd68a5b1f6e70dbc934f2399cd80f903dd52ef77e280c"
+hash = "c28349cd8a439a19b7037099462985507de513e0146bc40a908cdcbeeb6adc55"
 
 [[files]]
 file = "shaderpacks/solas-shader.pw.toml"

@@ -36,6 +36,7 @@ public final class SynotaSettingsMigration {
     private static final String MARKER_V7 = "config/synota_nf21_migration_v7.marker";
     private static final String MARKER_V8 = "config/synota_nf21_migration_v8.marker";
     private static final String MARKER_V9 = "config/synota_nf21_migration_v9.marker";
+    private static final String MARKER_V10 = "config/synota_nf21_migration_v10.marker";
     private static final Gson PRETTY_GSON = new GsonBuilder().setPrettyPrinting().create();
 
     private SynotaSettingsMigration() {}
@@ -51,6 +52,7 @@ public final class SynotaSettingsMigration {
         runMigrationV7(gameDir);
         runMigrationV8(gameDir);
         runMigrationV9(gameDir);
+        runMigrationV10(gameDir);
     }
 
     private static void runMigrationV1(Path gameDir) {
@@ -933,6 +935,136 @@ public final class SynotaSettingsMigration {
         } catch (Throwable ignored) {
         }
         return 400;
+    }
+
+    /**
+     * v10 post-launch UX, weather optimization, and PlayerRevive migration:
+     * - Restores Relics research keybind (key.relics.research_relic) to Left Shift if still unbound
+     * - Optimizes Weather Glass &amp; Particular Reforged storm particle overhead
+     * - Ensures Artifacts player/first-person glove rendering stays disabled
+     * - Syncs PlayerRevive bleeding invulnerability and 3s giveUpSeconds locally for singleplayer parity
+     */
+    private static void runMigrationV10(Path gameDir) {
+        Path marker = gameDir.resolve(MARKER_V10);
+        if (Files.exists(marker)) return;
+
+        try {
+            migrateRelicsKeybindV10(gameDir.resolve("options.txt"));
+            migrateWeatherGlassV10(gameDir.resolve("config/weatherglass.properties"));
+            migrateParticularWeatherV10(gameDir.resolve("config/particular-common.toml"));
+            migrateArtifactsClientV10(gameDir.resolve("config/artifacts/client.toml"));
+            migratePlayerReviveV10(gameDir.resolve("config/playerrevive.json"));
+
+            Files.createDirectories(marker.getParent());
+            Files.writeString(marker, "migrated=nf21_v10\n", StandardCharsets.UTF_8);
+            SynotaCore.LOGGER.info("[Synota] Completed NeoForge 1.21.1 client settings migration v10.");
+        } catch (Throwable t) {
+            SynotaCore.LOGGER.warn("[Synota] Early settings migration v10 skipped: {}", t.getMessage());
+        }
+    }
+
+    private static void migrateRelicsKeybindV10(Path optionsTxt) {
+        if (!Files.exists(optionsTxt)) return;
+        try {
+            List<String> lines = new ArrayList<>(Files.readAllLines(optionsTxt, StandardCharsets.UTF_8));
+            if (migrateKeyIfDefaultOrAbsent(lines, "key_key.relics.research_relic", "key.keyboard.unknown", "key.keyboard.left.shift")) {
+                Files.write(optionsTxt, lines, StandardCharsets.UTF_8);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void migrateWeatherGlassV10(Path file) {
+        if (!Files.exists(file)) return;
+        try {
+            List<String> lines = new ArrayList<>(Files.readAllLines(file, StandardCharsets.UTF_8));
+            Map<String, String> updates = Map.ofEntries(
+                    Map.entry("glass_mods", "false"),
+                    Map.entry("glass_mods_auto", ""),
+                    Map.entry("rain_amount", "1"),
+                    Map.entry("snow_amount", "1"),
+                    Map.entry("dust_amount", "0"),
+                    Map.entry("rain_style", "1"),
+                    Map.entry("inside", "false"),
+                    Map.entry("inside_frost", "false"),
+                    Map.entry("breath", "false"),
+                    Map.entry("fog_blur", "0"),
+                    Map.entry("rim", "2"),
+                    Map.entry("wind", "false"),
+                    Map.entry("wipe_first_person", "false"),
+                    Map.entry("wipe_third_person", "false")
+            );
+            boolean changed = false;
+            for (Map.Entry<String, String> entry : updates.entrySet()) {
+                String prefix = entry.getKey() + "=";
+                String target = prefix + entry.getValue();
+                boolean found = false;
+                for (int i = 0; i < lines.size(); i++) {
+                    if (lines.get(i).startsWith(prefix)) {
+                        found = true;
+                        if (!lines.get(i).equals(target)) {
+                            lines.set(i, target);
+                            changed = true;
+                        }
+                        break;
+                    }
+                }
+                if (!found) {
+                    lines.add(target);
+                    changed = true;
+                }
+            }
+            if (changed) {
+                Files.write(file, lines, StandardCharsets.UTF_8);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void migrateParticularWeatherV10(Path file) {
+        if (!Files.exists(file)) return;
+        try {
+            String content = Files.readString(file, StandardCharsets.UTF_8);
+            String updated = content
+                    .replaceAll("(?m)^([ \\t]*rainRipples[ \\t]*=[ \\t]*)true\\b", "$1false")
+                    .replaceAll("(?ms)(\\[general\\.advancedSettings\\.leafSnowSettings\\][^\\[]*?spawnChance[ \\t]*=[ \\t]*)30\\b", "$1120");
+            if (!updated.equals(content)) {
+                Files.writeString(file, updated, StandardCharsets.UTF_8);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void migrateArtifactsClientV10(Path file) {
+        if (!Files.exists(file)) return;
+        try {
+            String content = Files.readString(file, StandardCharsets.UTF_8);
+            String updated = content
+                    .replaceAll("(?m)^([ \\t]*showArtifactsOnPlayers[ \\t]*=[ \\t]*)true\\b", "$1false")
+                    .replaceAll("(?m)^([ \\t]*showFirstPersonGloves[ \\t]*=[ \\t]*)true\\b", "$1false");
+            if (!updated.equals(content)) {
+                Files.writeString(file, updated, StandardCharsets.UTF_8);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void migratePlayerReviveV10(Path file) {
+        if (!Files.exists(file)) return;
+        try {
+            JsonElement parsed = JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8));
+            if (!parsed.isJsonObject()) return;
+            JsonObject doc = parsed.getAsJsonObject();
+            if (doc.has("bleeding") && doc.get("bleeding").isJsonObject()) {
+                JsonObject bleeding = doc.getAsJsonObject("bleeding");
+                bleeding.addProperty("giveUpSeconds", 3);
+                bleeding.addProperty("disableMobDamage", true);
+                bleeding.addProperty("disablePlayerDamage", true);
+                bleeding.addProperty("disableOtherDamage", true);
+                Files.writeString(file, PRETTY_GSON.toJson(doc) + "\n", StandardCharsets.UTF_8);
+            }
+        } catch (Throwable ignored) {
+        }
     }
 
     private static void migrateSoundPhysicsV7(Path file) {

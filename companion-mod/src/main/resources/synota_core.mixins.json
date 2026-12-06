@@ -13,13 +13,16 @@
     "RelicStacksFastEmptyMixin",
     "RelicStacksLookupFastEmptyMixin",
     "EntityTagTrackerMixin",
-    "LushStacksOceanMixin"
+    "LushStacksOceanMixin",
+    "VisualWorkbenchMultiPlayerMixin"
   ],
   "client": [
     "SkilletBarWidthMixin",
     "EpicFightNonCombatAttackMixin",
     "EpicFightNonCombatGuardMixin",
+    "EpicFightBleedingAttackMixin",
     "PlayerReviveOverlayMixin",
+    "PlayerReviveGiveUpInputMixin",
     "BigRelicCardMixin",
     "SynotaLoadingLogoMixin",
     "SynotaEditBoxFocusMixin",
@@ -31,7 +34,15 @@
     "ScorchedGunsEmfCompatCacheMixin",
     "LevelChunkSectionFastCopyMixin",
     "VoxyIngestFastCloneMixin",
-    "PhotonNametagFixMixin"
+    "PhotonNametagFixMixin",
+    "PhotonBoatFixMixin",
+    "HideCuriosPlayerRenderMixin",
+    "HideRelicsPlayerRenderMixin",
+    "HideAccessoriesPlayerRenderMixin",
+    "HideAetherFirstPersonGlovesMixin",
+    "HideDeepAetherGlovesMixin",
+    "HideFirstPersonArtifactGlovesMixin",
+    "EquipmentCompareZDepthMixin"
   ],
   "injectors": {
     "defaultRequire": 0
