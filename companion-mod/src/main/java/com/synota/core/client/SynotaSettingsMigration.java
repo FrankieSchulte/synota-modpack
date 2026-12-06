@@ -7,8 +7,11 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.synota.core.SynotaCore;
+import com.synota.core.client.graphics.HardwareProfile;
 import net.neoforged.fml.loading.FMLPaths;
 
+import java.lang.management.ManagementFactory;
+import java.lang.management.OperatingSystemMXBean;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -32,6 +35,7 @@ public final class SynotaSettingsMigration {
     private static final String MARKER_V5 = "config/synota_nf21_migration_v5.marker";
     private static final String MARKER_V7 = "config/synota_nf21_migration_v7.marker";
     private static final String MARKER_V8 = "config/synota_nf21_migration_v8.marker";
+    private static final String MARKER_V9 = "config/synota_nf21_migration_v9.marker";
     private static final Gson PRETTY_GSON = new GsonBuilder().setPrettyPrinting().create();
 
     private SynotaSettingsMigration() {}
@@ -46,6 +50,7 @@ public final class SynotaSettingsMigration {
         migrateEpicFightDefaultsV6(gameDir);
         runMigrationV7(gameDir);
         runMigrationV8(gameDir);
+        runMigrationV9(gameDir);
     }
 
     private static void runMigrationV1(Path gameDir) {
@@ -217,9 +222,9 @@ public final class SynotaSettingsMigration {
                         + "  receive: true\n"
                         + "  distance_chunks: 0\n"
                         + "  download:\n"
-                        + "    max_columns_per_second: 150\n"
+                        + "    max_columns_per_second: 400\n"
                         + "    adaptive_rate: true\n"
-                        + "    slow_start_on_join: true\n"
+                        + "    slow_start_on_join: false\n"
                         + "    ingest_backpressure: true\n";
                 Files.writeString(file, yaml, StandardCharsets.UTF_8);
                 return;
@@ -856,6 +861,78 @@ public final class SynotaSettingsMigration {
         } catch (Throwable t) {
             SynotaCore.LOGGER.warn("[Synota] Early settings migration v8 skipped: {}", t.getMessage());
         }
+    }
+
+    /**
+     * v9 Voxy Server Side (VSS) streaming acceleration migration:
+     * - Disables slow_start_on_join so players begin streaming pregenerated server LODs immediately on join
+     *   (instead of stalling 20-80s with an empty distant horizon).
+     * - Raises old conservative max_columns_per_second defaults (75/100/150/200) to RAM-guarded rates
+     *   (250 on 16 GB, 400 on 24 GB, 600 on 32+ GB) while keeping adaptive_rate and ingest_backpressure active.
+     */
+    private static void runMigrationV9(Path gameDir) {
+        Path marker = gameDir.resolve(MARKER_V9);
+        if (Files.exists(marker)) return;
+
+        try {
+            migrateVssClientV9(gameDir.resolve("config/vss-client-config.yaml"));
+
+            Files.createDirectories(marker.getParent());
+            Files.writeString(marker, "migrated=nf21_v9\n", StandardCharsets.UTF_8);
+            SynotaCore.LOGGER.info("[Synota] Completed NeoForge 1.21.1 client settings migration v9 (fast VSS LOD streaming).");
+        } catch (Throwable t) {
+            SynotaCore.LOGGER.warn("[Synota] Early settings migration v9 skipped: {}", t.getMessage());
+        }
+    }
+
+    private static void migrateVssClientV9(Path file) {
+        int targetRate = resolveVssTargetRateForHostRam();
+        try {
+            if (!Files.exists(file)) {
+                Files.createDirectories(file.getParent());
+                String yaml = "config_version: 1\n\n"
+                        + "lod:\n"
+                        + "  receive: true\n"
+                        + "  distance_chunks: 0\n"
+                        + "  download:\n"
+                        + "    max_columns_per_second: " + targetRate + "\n"
+                        + "    adaptive_rate: true\n"
+                        + "    slow_start_on_join: false\n"
+                        + "    ingest_backpressure: true\n";
+                Files.writeString(file, yaml, StandardCharsets.UTF_8);
+                return;
+            }
+            String content = Files.readString(file, StandardCharsets.UTF_8);
+            String updated = content
+                    .replaceAll("(?m)^(\\s*slow_start_on_join:\\s*)true\\b", "$1false")
+                    .replaceAll("(?m)^(\\s*max_columns_per_second:\\s*)(?:75|100|150|200)\\b", "$1" + targetRate)
+                    .replaceAll("(?m)^(\\s*adaptive_rate:\\s*)false\\b", "$1true")
+                    .replaceAll("(?m)^(\\s*ingest_backpressure:\\s*)false\\b", "$1true");
+            if (!updated.equals(content)) {
+                Files.writeString(file, updated, StandardCharsets.UTF_8);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static int resolveVssTargetRateForHostRam() {
+        try {
+            OperatingSystemMXBean bean = ManagementFactory.getOperatingSystemMXBean();
+            if (bean instanceof com.sun.management.OperatingSystemMXBean sunBean) {
+                long totalMb = sunBean.getTotalMemorySize() / (1024L * 1024L);
+                if (totalMb > 0L) {
+                    if (totalMb <= HardwareProfile.RAM_16GB_CEILING_MB) {
+                        return 250;
+                    }
+                    if (totalMb <= HardwareProfile.RAM_24GB_CEILING_MB) {
+                        return 400;
+                    }
+                    return 600;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return 400;
     }
 
     private static void migrateSoundPhysicsV7(Path file) {

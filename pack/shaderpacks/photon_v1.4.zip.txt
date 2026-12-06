@@ -1,64 +1,50 @@
-# Pre-tuned Photon Shaders v1.4 (Native Voxy Support) for ScrubNub Synota's Suite (NeoForge 1.21.1)
-# Verified against sixthsurge/photon v1.4 shaders/settings.glsl, shaders/shaders.properties & shaders/program/voxy.json
-# Primary HIGH shader for Voxy 0.2.16-beta + Roxy 0.4.2.1 + Iris 1.8.14
+# Tuned Photon Shaders v1.4 (Native Voxy Support) for ScrubNub Synota's Suite (NeoForge 1.21.1)
+# Verified against sixthsurge/photon v1.4 shaders/settings.glsl, program/d3_ao.fsh,
+# program/d4_deferred_shading.fsh, and include/lighting/shadows/pcss.glsl.
 #
-# Shadows & Distant Voxy Terrain Shading:
-# shadowDistance=160.0 matches the 10-chunk vanilla render distance (with Iris maxShadowRenderDistance=10).
-# SHADOW_SSRT=true + SHADOW_SSRT_STEPS=12 casts geometric screen-space raymarched shadows across
-# distant Voxy mountains and tree canopies beyond the vanilla shadow map.
-# SHADOW_PCF_STEPS_MIN=6 / MAX=8 & SSS_STEPS=8 reduce shadow sampling noise.
-# ENTITY_SHADOWS=false & BLOCK_ENTITY_SHADOWS=false prevent Epic Fight / EMF animated shadow spikes.
+# All lighting, water, specular, post-processing, and Voxy overdraw parameters use Photon v1.4 defaults
+# except the targeted cloud-height, anti-flicker, and anti-ghosting fixes below.
+#
+# Shadows (Zero Flicker & Smooth Voxy Transition):
+# - shadowMapResolution=2048, shadowDistance=128.0, ENTITY_SHADOWS=true, SHADOW_COLOR=true are Photon defaults.
+# - SHADOW_PCF=false & SHADOW_VPS=false switch shadows to OpenGL hardware 2x2 bilinear filtering (shadow_basic),
+#   which uses zero frameCounter dithering (Photon's PCSS/PCF calls r1(frameCounter, dither) unconditionally
+#   even with TAA off, causing severe 60 Hz shadow flicker without TAA).
+# - SHADOW_SSRT=false disables screen-space raymarched Voxy shadows (which pop in/out at screen edges and
+#   the vanilla/Voxy depth boundary) and blends smoothly into Voxy's baked skylight instead.
 shadowMapResolution=2048
-shadowDistance=160.0
+shadowDistance=128.0
 SHADOW=true
-SHADOW_PCF=true
-SHADOW_PCF_STEPS_MIN=6
-SHADOW_PCF_STEPS_MAX=8
+SHADOW_PCF=false
+SHADOW_VPS=false
+SHADOW_SSRT=false
 SHADOW_COLOR=true
-SHADOW_VPS=true
-SHADOW_SSRT=true
-SHADOW_SSRT_STEPS=12
-SSS_STEPS=8
-ENTITY_SHADOWS=false
-BLOCK_ENTITY_SHADOWS=false
-CLOUD_SHADOWS=true
-CLOUD_SHADOWS_INTENSITY=0.55
+ENTITY_SHADOWS=true
 #
-# Ambient Occlusion (Zero Temporal Afterimage Echo):
-# Photon's GTAO/SSAO (d3_ao.fsh) runs 10-frame temporal reprojection even when TAA is off, which leaves
-# shadowy afterimage echoes behind animated Epic Fight entities and fast camera pans.
-# Using VANILLA_AO (1.15 intensity) with SHADER_AO_NONE eliminates the echo cleanly and saves GPU.
+# Zero Entity Afterimage / Ghosting:
+# - TAA=false + FXAA=true + MOTION_BLUR=false prevents temporal frame smearing on moving players and mobs.
+# - SHADER_AO=SHADER_AO_NONE + SH_SKYLIGHT=false bypasses d3_ao.fsh's 10-frame temporal bent_normal buffer
+#   (which otherwise still runs even with TAA off and SHADER_AO_NONE, leaving a 10-frame entity echo).
 SHADER_AO=SHADER_AO_NONE
+SH_SKYLIGHT=false
 VANILLA_AO=true
-VANILLA_AO_INTENSITY=1.15
-AO_IN_SUNLIGHT=true
+TAA=false
+FXAA=true
+MOTION_BLUR=false
+AUTO_EXPOSURE=AUTO_EXPOSURE_OFF
 #
-# Voxy / LOD Blending & Horizon Fog:
-# Photon's BORDER_FOG automatically switches to Voxy's lod_render_distance (32 chunks)
-# for a smooth horizon fade instead of clipping vanilla chunks.
-BORDER_FOG=true
-DH_OVERDRAW_DISTANCE=48.0
-DH_OVERDRAW_FADE_LENGTH=24.0
-NOISE_ON_DH_TERRAIN=true
-#
-# Volumetric Fog & High-Altitude Clouds (Raised for Tectonic World Height + Clean Mountain Borders):
+# High-Altitude Clouds (Raised for Tectonic World Height + Clean Mountain Borders):
 # Photon cloud formula (d1_clouds.fsh): Minecraft Y = SEA_LEVEL (63) + ALTITUDE / CLOUDS_SCALE (10).
-# - CLOUDS_CUMULUS_CONGESTUS=false removes the Y=103 low cloud layer that intersected snowy Tectonic
-#   mountains and caused grainy cloud soup, blue interior lines, and white ridge-silhouette outlines.
+# - CLOUDS_CUMULUS_CONGESTUS=false removes the Y=103 low cloud layer that intersected snowy Tectonic peaks.
 # - CLOUDS_CUMULUS_ALTITUDE=3300.0 puts Layer 1 clouds cleanly at Y=393 (above all peaks).
 # - CLOUDS_ALTOCUMULUS_ALTITUDE=4800.0 puts Layer 2 at Y=543; CLOUDS_CIRRUS_ALTITUDE=7000.0 at Y=763.
-# - CLOUDS_TEMPORAL_UPSCALING=1 renders clouds at full 1:1 native resolution (eliminates 4x4 dilated
-#   depth-mismatch halos along mountain ridges and checkerboard grain when TAA is off).
+# - CLOUDS_TEMPORAL_UPSCALING=1 renders clouds at full 1:1 resolution (no 4x4 ridge halos or grain).
 # IMPORTANT: VL_RENDER_SCALE MUST stay 0.50 to match Photon's hardcoded size.buffer.colortex6/7 = 0.5 0.5.
 VL=true
 VL_RENDER_SCALE=0.50
-BLOOMY_FOG=false
 CLOUDS_TEMPORAL_UPSCALING=1
 CLOUDS_CUMULUS=true
 CLOUDS_CUMULUS_ALTITUDE=3300.0
-CLOUDS_CUMULUS_PRIMARY_STEPS_H=28
-CLOUDS_CUMULUS_PRIMARY_STEPS_Z=16
-CLOUDS_CUMULUS_LIGHTING_STEPS=5
 CLOUDS_CUMULUS_CONGESTUS=false
 CLOUDS_CUMULUS_CONGESTUS_ALTITUDE=3300.0
 CLOUDS_ALTOCUMULUS=true
@@ -66,47 +52,3 @@ CLOUDS_ALTOCUMULUS_ALTITUDE=4800.0
 CLOUDS_CIRRUS=true
 CLOUDS_CIRRUS_ALTITUDE=7000.0
 BLOCKY_CLOUDS_ALTITUDE=320.0
-CREPUSCULAR_RAYS=true
-CREPUSCULAR_RAYS_STEPS_HORIZON=14
-#
-# Ground / Grass Specular & Reflections:
-# HARDCODED_SPECULAR=false & RAIN_PUDDLES=false prevent sun glare/mirror reflections on grass & dirt
-# (water uses its own dedicated water_material, so water reflections and sun sparkle stay fully intact).
-# SSR_INTERSECTION_STEPS_SMOOTH=12 / REFINEMENT=3 cuts water SSR cost ~25% while keeping crisp reflections.
-HARDCODED_SPECULAR=false
-RAIN_PUDDLES=false
-ENVIRONMENT_REFLECTIONS=true
-SKY_REFLECTIONS=true
-SSR_INTERSECTION_STEPS_SMOOTH=12
-SSR_REFINEMENT_STEPS=3
-POM=false
-COLORED_LIGHTS=false
-#
-# Water Clarity & Seamless Vanilla-to-Voxy Blending:
-# Lowered WATER_ABSORPTION_R/G/B (0.18/0.07/0.03 vs default 0.39/0.14/0.07) gives ~2.5x deeper underwater
-# visibility with a smooth gradual falloff instead of slamming opaque at ~6-8 blocks of ray depth.
-# BIOME_WATER_COLOR=false avoids Photon's distant_water.glsl tint mismatch on Voxy water & sharp biome walls.
-BIOME_WATER_COLOR=false
-WATER_ABSORPTION_R=0.18
-WATER_ABSORPTION_G=0.07
-WATER_ABSORPTION_B=0.03
-WATER_SCATTERING=0.01
-WATER_ABSORPTION_R_UNDERWATER=0.10
-WATER_ABSORPTION_G_UNDERWATER=0.04
-WATER_ABSORPTION_B_UNDERWATER=0.02
-WATER_SCATTERING_UNDERWATER=0.02
-WATER_WAVE_STRENGTH=0.75
-WATER_PARALLAX=true
-WATER_CAUSTICS=false
-#
-# Post-Processing (Crisp, Balanced, Zero Afterimage & Zero Flash on World Join):
-TAA=false
-FXAA=true
-MOTION_BLUR=false
-CAS=true
-CAS_INTENSITY=0.20
-BLOOM=true
-BLOOM_INTENSITY=0.55
-VIGNETTE=true
-VIGNETTE_INTENSITY=0.50
-AUTO_EXPOSURE=AUTO_EXPOSURE_OFF

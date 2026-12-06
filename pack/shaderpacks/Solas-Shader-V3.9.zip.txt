@@ -1,10 +1,20 @@
-# Pre-tuned Solas Shader V3.9 (Native Voxy Support) for ScrubNub Synota's Suite (NeoForge 1.21.1)
-# Verified against Solas-Shader-V3.9.zip shaders/lib/common.glsl & shaders/voxy.json
-# High-altitude clouds (VC_HEIGHT=300.0 max, planar clouds at Y=700), zero TAA ghosting (FXAA), clear water
+# Tuned Solas Shader V3.9 (Native Voxy Support) for ScrubNub Synota's Suite (NeoForge 1.21.1)
+# Verified against Solas-Shader-V3.9.zip shaders/lib/common.glsl & shaders/lib/atmosphere/fog.glsl.
+#
+# High-altitude clouds (preserved for Tectonic world height):
 VC_HEIGHT=300.0
 PLANAR_CLOUDS_HEIGHT=700
-SHADOW_ENTITIES=false
+#
+# Low-altitude blue fog fix:
+# Solas defaults FOG_HEIGHT=90 (+25 daytime = Y=115) with a 4x altitude multiplier and 2x #ifdef VOXY
+# density boost that shifts fog color toward bright sky blue below Y=115. Lowering FOG_HEIGHT=10 (Y=35
+# daytime ceiling), FOG_DENSITY=0.2 (counteracting the 2x Voxy boost), and disabling MODDED_FOG removes
+# the bright-blue valley fog sheet while keeping Solas defaults everywhere else.
+FOG_HEIGHT=10
+FOG_DENSITY=0.2
+MODDED_FOG=false
+#
+# Crisp anti-aliasing with zero entity ghosting (Solas guards all frame dithering with #ifdef TAA):
 TAA=false
 FXAA=true
 MOTION_BLUR=false
-WATER_FOG_DENSITY=1.25

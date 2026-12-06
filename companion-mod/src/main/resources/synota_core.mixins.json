@@ -30,7 +30,8 @@
     "DioramaBakerThreadCapMixin",
     "ScorchedGunsEmfCompatCacheMixin",
     "LevelChunkSectionFastCopyMixin",
-    "VoxyIngestFastCloneMixin"
+    "VoxyIngestFastCloneMixin",
+    "PhotonNametagFixMixin"
   ],
   "injectors": {
     "defaultRequire": 0

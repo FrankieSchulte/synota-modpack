@@ -1,15 +1,15 @@
 # ScrubNub Synota's Suite (NeoForge 1.21.1) — Voxy Server Side (0.24.0) Client Config
-# Paces distant LOD streaming & enables ingest backpressure so native chunk-mesh staging
-# buffers stay well inside Windows virtual memory commit limits during rapid flight/zooming.
+# Streams pregenerated server LODs immediately on join (slow_start_on_join: false) while keeping
+# adaptive_rate and ingest_backpressure enabled to protect client memory during rapid travel.
 config_version: 1
 
 lod:
   receive: true
   distance_chunks: 0
   download:
-    max_columns_per_second: 150
+    max_columns_per_second: 400
     adaptive_rate: true
-    slow_start_on_join: true
+    slow_start_on_join: false
     ingest_backpressure: true
 
 scan:

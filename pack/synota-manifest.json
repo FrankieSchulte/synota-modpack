@@ -665,7 +665,7 @@
     },
     {
       "path": "config/vss-client-config.yaml",
-      "sha256": "49dd2cecfa8a1ae04475de1b78608daffb93bd72801ef201d1c6eb381e02a141"
+      "sha256": "3433d428a880ababde9bf4604f9c2684c06a983cb3964073bff2bbfdb5fe9461"
     },
     {
       "path": "config/vss-server-config.yaml",
@@ -8181,7 +8181,7 @@
     },
     {
       "path": "mods/synota_core-1.0.0.jar",
-      "sha256": "7835b1239227f024cafe173475d8cef6e36d736a7b119fcd90bb6c05166bc78e"
+      "sha256": "3f6130094cbbaf347080bafb3f8fb652dc6ad47cfaa52c6bd09f055c24d89935"
     },
     {
       "path": "mods/synota_oracle-2.0.0.jar",
@@ -8189,11 +8189,11 @@
     },
     {
       "path": "shaderpacks/Solas-Shader-V3.9.zip.txt",
-      "sha256": "a2d3d6d159572121fb67a242f9be9c43de93100604a73fa0c9010b6974472fe6"
+      "sha256": "848581c02112b99f44efe65349fed264013ddbc8cb849f6f15c31fa44ca960ac"
     },
     {
       "path": "shaderpacks/photon_v1.4.zip.txt",
-      "sha256": "bb4ea34ae7506d502001af5947363a635ef46cad4e53502a5b4a54c36b82567f"
+      "sha256": "53b29cd9c4c38ba919ebd68a5b1f6e70dbc934f2399cd80f903dd52ef77e280c"
     },
     {
       "path": "synota-keep.txt",

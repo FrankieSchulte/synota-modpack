@@ -75,7 +75,7 @@ public record HardwareProfile(
                 case HIGH -> shaderShadowMapResolution <= 1024 ? "Photon Shaders (1024px)" : "Photon Shaders";
             };
             return shaderLabel
-                    + " · Voxy " + Math.round(voxySectionRenderDistance) + "ch"
+                    + " · Voxy " + Math.round(voxySectionRenderDistance * 2.0f) + "ch"
                     + " · RD " + renderDistance + "ch";
         }
     }
@@ -313,7 +313,7 @@ public record HardwareProfile(
                 voxyThreads = 1;
                 voxyEnvFog = true;
                 voxySsao = "basic";
-                vssRate = 75;
+                vssRate = 150;
                 irisMaxShadow = 8;
             }
             case MEDIUM -> {
@@ -322,18 +322,18 @@ public record HardwareProfile(
                 voxyThreads = 2;
                 voxyEnvFog = false;
                 voxySsao = "auto";
-                vssRate = 150;
+                vssRate = 400;
                 irisMaxShadow = 8;
             }
             case HIGH -> {
-                voxyRd = 32.0f;
+                voxyRd = 48.0f;
                 voxySubDiv = 64.0f;
                 voxyThreads = 3;
                 voxyEnvFog = false;
                 voxySsao = "auto";
-                vssRate = 200;
-                // Matches 10-chunk vanilla RD (Photon shadowDistance=160.0) so real tree shadows reach the Voxy seam
-                irisMaxShadow = 10;
+                vssRate = 600;
+                // Matches Photon default shadowDistance=128.0 (8 chunks) with smooth lightmap fade into Voxy
+                irisMaxShadow = 8;
             }
             default -> throw new IllegalStateException("Unexpected preset: " + effective);
         }
@@ -367,7 +367,7 @@ public record HardwareProfile(
             sodiumBuilders = Math.min(sodiumBuilders, 2);
             voxyThreads = 1;
             voxyRd = Math.min(voxyRd, effective == Preset.LOW ? 16.0f : 20.0f);
-            vssRate = Math.min(vssRate, effective == Preset.LOW ? 75 : 100);
+            vssRate = Math.min(vssRate, effective == Preset.LOW ? 150 : 250);
             rd = Math.min(rd, 10);
             simDist = Math.min(simDist, 8);
             heapTooHigh = maxHeapMb > HEAP_WARN_16GB_MB;
@@ -375,27 +375,27 @@ public record HardwareProfile(
         } else if (totalSystemRamMb > RAM_16GB_CEILING_MB && totalSystemRamMb <= RAM_24GB_CEILING_MB) {
             sodiumBuilders = Math.min(sodiumBuilders, 4);
             voxyThreads = Math.min(voxyThreads, 2);
-            voxyRd = Math.min(voxyRd, 32.0f);
-            vssRate = Math.min(vssRate, 150);
+            voxyRd = Math.min(voxyRd, 40.0f);
+            vssRate = Math.min(vssRate, 400);
             notes.add("24 GB RAM Cap");
         }
-        // >= 29 GB RAM (32 GB tier): full preset Voxy RD (32ch) & VSS rate (200 cols/s), gated by VRAM & CPU
+        // >= 29 GB RAM (32 GB tier): full preset Voxy RD (48 sections = 96ch) & VSS rate (600 cols/s), gated by VRAM & CPU
 
-        // 3. GPU VRAM Guardrail (Photon shadow map + SSRT/PCF steps + Voxy sectionRenderDistance)
+        // 3. GPU VRAM Guardrail (Photon shadow map + Voxy sectionRenderDistance)
         int shaderShadowRes = 2048;
-        float shaderShadowDist = 160.0f;
-        int photonSsrtSteps = 12;
-        int photonPcfMaxSteps = 8;
+        float shaderShadowDist = 128.0f;
+        int photonSsrtSteps = 10;
+        int photonPcfMaxSteps = 12;
         if (vramMb > 0 && vramMb <= VRAM_8GB_CEILING_MB) {
             shaderShadowRes = 1024;
             shaderShadowDist = 96.0f;
             photonSsrtSteps = 8;
-            photonPcfMaxSteps = 6;
+            photonPcfMaxSteps = 8;
             voxyRd = Math.min(voxyRd, 20.0f);
             irisMaxShadow = Math.min(irisMaxShadow, 8);
             notes.add("8 GB VRAM Cap");
         } else if (vramMb > VRAM_8GB_CEILING_MB && vramMb <= VRAM_10GB_CEILING_MB) {
-            voxyRd = Math.min(voxyRd, 26.0f);
+            voxyRd = Math.min(voxyRd, 28.0f);
             notes.add("10 GB VRAM Cap");
         }
 
@@ -426,7 +426,7 @@ public record HardwareProfile(
                 voxySsao,
                 vssRate,
                 true,  // ingest_backpressure MUST stay true
-                true,  // slow_start_on_join MUST stay true
+                false, // slow_start_on_join disabled so new players stream pregenned LODs immediately on join
                 irisMaxShadow,
                 shaderShadowRes,
                 shaderShadowDist,

@@ -85,8 +85,6 @@ public final class IrisConfigAdapter implements GraphicsBackendAdapter {
             List<String> lines = new ArrayList<>(Files.readAllLines(photonProps, StandardCharsets.UTF_8));
             setProperty(lines, "shadowMapResolution", String.valueOf(budget.shaderShadowMapResolution()));
             setProperty(lines, "shadowDistance", String.format(Locale.ROOT, "%.1f", budget.shaderShadowDistance()));
-            setProperty(lines, "SHADOW_SSRT_STEPS", String.valueOf(budget.photonSsrtSteps()));
-            setProperty(lines, "SHADOW_PCF_STEPS_MAX", String.valueOf(budget.photonPcfMaxSteps()));
             // Photon hardcodes colortex6/7 = 0.5x0.5; VL_RENDER_SCALE must always remain 0.50
             setProperty(lines, "VL_RENDER_SCALE", "0.50");
             Files.write(photonProps, lines, StandardCharsets.UTF_8);
