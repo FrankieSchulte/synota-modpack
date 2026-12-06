@@ -361,4 +361,117 @@ ServerEvents.recipes(function (event) {
         P: 'minecraft:paper',
         I: 'minecraft:ink_sac'
     }).id('synota:cheaper_map');
+
+    // =========================================================================
+    // 6. TOM'S SIMPLE STORAGE MOD — TIER 1 ACCESSIBLE LINKED-CHEST RECIPES
+    //    Removes Tier 2 Diamond & Tier 3 Nether Quartz/Glowstone bottlenecks
+    //    so players can link base chests into a unified terminal in Tier 1.
+    //    (Advanced Wireless Terminal keeps its vanilla Netherite smithing recipe.)
+    // =========================================================================
+    event.remove({ id: 'toms_storage:inventory_connector' });
+    event.shaped('toms_storage:inventory_connector', [
+        'PCP',
+        'IRI',
+        'PLP'
+    ], {
+        P: '#minecraft:planks',
+        C: '#c:chests',
+        I: '#c:ingots/iron',
+        R: 'minecraft:repeater',
+        L: '#c:gems/lapis'
+    }).id('synota:toms_storage_inventory_connector');
+
+    event.remove({ id: 'toms_storage:storage_terminal' });
+    event.shaped('toms_storage:storage_terminal', [
+        'PCP',
+        'RBG',
+        'PIP'
+    ], {
+        P: '#minecraft:planks',
+        C: '#c:chests',
+        R: 'minecraft:repeater',
+        B: '#c:dusts/redstone',
+        G: '#c:glass_blocks/colorless',
+        I: '#c:ingots/iron'
+    }).id('synota:toms_storage_storage_terminal');
+
+    event.remove({ id: 'toms_storage:crafting_terminal' });
+    event.shaped('toms_storage:crafting_terminal', [
+        ' I ',
+        'WTW',
+        ' L '
+    ], {
+        I: '#c:ingots/iron',
+        W: 'minecraft:crafting_table',
+        T: 'toms_storage:storage_terminal',
+        L: '#c:gems/lapis'
+    }).id('synota:toms_storage_crafting_terminal');
+
+    event.remove({ id: 'toms_storage:inventory_cable_connector' });
+    event.shaped('toms_storage:inventory_cable_connector', [
+        ' PC',
+        'KRI',
+        ' PG'
+    ], {
+        P: '#minecraft:planks',
+        C: '#c:chests',
+        K: 'toms_storage:inventory_cable',
+        R: '#c:dusts/redstone',
+        I: '#c:ingots/iron',
+        G: '#c:ingots/copper'
+    }).id('synota:toms_storage_inventory_cable_connector');
+
+    event.remove({ id: 'toms_storage:inventory_interface' });
+    event.shaped('toms_storage:inventory_interface', [
+        'PTP',
+        'RCR',
+        'PIP'
+    ], {
+        P: '#minecraft:planks',
+        T: '#minecraft:trapdoors',
+        R: '#c:dusts/redstone',
+        C: '#c:chests',
+        I: '#c:ingots/iron'
+    }).id('synota:toms_storage_inventory_interface');
+
+    event.remove({ id: 'toms_storage:wireless_terminal' });
+    event.shaped('toms_storage:wireless_terminal', [
+        'PSP',
+        'REG',
+        'PIP'
+    ], {
+        P: '#minecraft:planks',
+        S: 'minecraft:spyglass',
+        R: 'minecraft:repeater',
+        E: '#c:ender_pearls',
+        G: '#c:glass_blocks/colorless',
+        I: '#c:ingots/iron'
+    }).id('synota:toms_storage_wireless_terminal');
+
+    event.remove({ id: 'toms_storage:level_emitter' });
+    event.shaped('toms_storage:level_emitter', [
+        'PTP',
+        'KRP',
+        'PIP'
+    ], {
+        P: '#minecraft:planks',
+        T: 'minecraft:redstone_torch',
+        K: 'toms_storage:inventory_cable',
+        R: 'minecraft:repeater',
+        I: '#c:ingots/iron'
+    }).id('synota:toms_storage_level_emitter');
+
+    event.remove({ id: 'toms_storage:poly_item_filter' });
+    event.shapeless('toms_storage:polymorphic_item_filter', [
+        'toms_storage:item_filter',
+        'minecraft:repeater',
+        '#c:gems/lapis'
+    ]).id('synota:toms_storage_poly_item_filter');
+
+    event.remove({ id: 'toms_storage:tag_item_filter' });
+    event.shapeless('toms_storage:tag_item_filter', [
+        'toms_storage:item_filter',
+        'minecraft:repeater',
+        'minecraft:name_tag'
+    ]).id('synota:toms_storage_tag_item_filter');
 });

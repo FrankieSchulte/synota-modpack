@@ -1,0 +1,678 @@
+{
+	id: "6A26A4F61B548957"
+	group: "3B8D4F129C60A7E5"
+	order_index: 11
+	filename: "side_engineering_and_automation"
+	title: "Engineering \\& Automation"
+	icon: { id: "mekanism:metallurgic_infuser" }
+	default_quest_shape: "rsquare"
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "713A22B874BF550E"
+			title: "Silent Gear \\& Productive Metalworks"
+			subtitle: "Tier 1: Modular blueprints, alloy foundry \\& material grading"
+			x: 0.0d
+			y: 0.0d
+			optional: true
+			shape: "hexagon"
+			size: 1.20d
+			icon: { id: "productivemetalworks:black_foundry_controller" }
+			description: [
+				"Smelt custom alloys in the Productive Metalworks Foundry and cast Silent Gear parts directly with Foundry Casts."
+				""
+				"Use the Material Grader (with Glowing Dust) and Starlight Charger (under open night sky) to boost Silent Gear parts up to MAX grade and Starlight Tier 3!"
+			]
+			tasks: [
+				{
+					id: "75FC272B2C50C123"
+					type: "item"
+					item: "productivemetalworks:black_foundry_controller"
+				}
+				{
+					id: "659DB720493ADDCB"
+					type: "item"
+					item: "silentgear:material_grader"
+				}
+				{
+					id: "2D2F364425262D3C"
+					type: "item"
+					item: "silentgear:starlight_charger"
+				}
+			]
+			rewards: [
+				{
+					id: "65DCF848837FB0F9"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 8
+				}
+				{
+					id: "6C886C5AADB0AAAA"
+					type: "xp"
+					xp: 100
+				}
+			]
+		}
+		{
+			id: "47A91C6E30516DAE"
+			title: "Productive Bees: Renewable Resource Farms"
+			subtitle: "Breed resource bees for automated ores, gems \\& alloys"
+			x: 2.2d
+			y: 0.0d
+			optional: true
+			shape: "hexagon"
+			size: 1.15d
+			icon: { id: "productivebees:advanced_oak_beehive" }
+			description: [
+				"Productive Bees turns any resource into a compact, lag-friendly renewable farm:"
+				""
+				"1. Craft Nests + Honey Treats to attract solitary bees, then house resource bees in Advanced Beehives with Expansion Boxes and Simulation Upgrades."
+				""
+				"2. Spin honeycombs in a Powered Centrifuge to harvest metals, gems, redstone, and even endgame alloys!"
+			]
+			tasks: [
+				{
+					id: "10E6C3E681709449"
+					type: "item"
+					item: "productivebees:guide_book"
+				}
+				{
+					id: "59E1D2935AB5B801"
+					type: "item"
+					item: "productivebees:advanced_oak_beehive"
+				}
+				{
+					id: "5203D06E033D1B81"
+					type: "item"
+					item: "productivebees:powered_centrifuge"
+				}
+			]
+			rewards: [
+				{
+					id: "52FE0948BF5A3DD4"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 10
+				}
+				{
+					id: "324226EF1E596A8E"
+					type: "xp"
+					xp: 120
+				}
+			]
+		}
+		{
+			id: "0668995E175B2D3B"
+			title: "Mob Grinding Utils: XP \\& Loot Farms"
+			subtitle: "Dreadful Dirt, Mob Fans, Mob Mashers \\& Absorption Hoppers"
+			x: 4.4d
+			y: 0.0d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "mob_grinding_utils:saw" }
+			dependencies: ["47A91C6E30516DAE"]
+			description: [
+				"Build a clean, compact mob farm in minutes (or tuck it inside a Compact Machine!):"
+				""
+				"• Dreadful Dirt spawns hostile mobs rapidly in darkness; Delightful Dirt spawns passive mobs in light."
+				"• Push mobs with Mob Fans into a Mob Masher loaded with Looting, Sharpness \\& Beheading Upgrades, and collect all loot + fluid XP with an Absorption Hopper!"
+			]
+			tasks: [
+				{
+					id: "35F343176F21F0A6"
+					type: "item"
+					item: "mob_grinding_utils:saw"
+				}
+				{
+					id: "44B70996859F5F9B"
+					type: "item"
+					item: "mob_grinding_utils:absorption_hopper"
+				}
+				{
+					id: "7662485F4430134D"
+					type: "item"
+					item: "mob_grinding_utils:dreadful_dirt"
+				}
+			]
+			rewards: [
+				{
+					id: "4D0168F3D0A3AB2D"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 10
+				}
+				{
+					id: "3A0E67C45AF93153"
+					type: "xp"
+					xp: 125
+				}
+			]
+		}
+		{
+			id: "609E96213AB39376"
+			title: "Just Dire Things: Goo \\& Time Wand"
+			subtitle: "Evolve Primogel -> Blazegold -> Celestigem -> Eclipse Alloy"
+			x: 6.6d
+			y: 0.0d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "justdirethings:gooblock_tier1" }
+			dependencies: ["713A22B874BF550E"]
+			description: [
+				"Feed Goo Blocks to transform raw blocks into Ferricore (T1), Blazegold (T2), Celestigem (T3), and Eclipse Alloy (T4)."
+				""
+				"Craft the Time Wand to supercharge machine tick rates, automated Block Breakers/Placers, and the Portal Gun!"
+			]
+			tasks: [
+				{
+					id: "426E36856DA6F0C2"
+					type: "item"
+					item: "justdirethings:gooblock_tier1"
+				}
+				{
+					id: "0882BF34FE158D2A"
+					type: "item"
+					item: "justdirethings:ferricore_ingot"
+				}
+				{
+					id: "7E3563232EA4F7A9"
+					type: "item"
+					item: "justdirethings:time_wand"
+				}
+			]
+			rewards: [
+				{
+					id: "3C54A1B287C3B914"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2
+				}
+				{
+					id: "3F57CD4060F6CC08"
+					type: "xp"
+					xp: 160
+				}
+			]
+		}
+		{
+			id: "1B00125030B54E3D"
+			title: "Tier 2: Modern Industrialization — Steam Age"
+			subtitle: "Build Bronze Boilers, Macerators \\& Compressors"
+			x: 0.0d
+			y: 2.2d
+			optional: true
+			shape: "hexagon"
+			size: 1.15d
+			icon: { id: "modern_industrialization:bronze_boiler" }
+			description: [
+				"Modern Industrialization rewards dedicated factory planning with massive ore doubling, Steel production, and endgame Quantum machinery."
+				""
+				"Start with Bronze Steam machines, upgrade to Steel, then build an Electric Blast Furnace (EBF) and Assemblers for automated circuit lines."
+			]
+			tasks: [
+				{
+					id: "44903F9D8E71C67A"
+					type: "gamestage"
+					stage: "tier_2_sky_and_steel"
+					title: "Requires Tier 2: Sky \\& Steel"
+					icon: { id: "synota:frontier_boss_trophy" }
+				}
+				{
+					id: "5AE452C1EF4D07ED"
+					type: "item"
+					item: "modern_industrialization:bronze_boiler"
+				}
+				{
+					id: "2F9338262028E0DE"
+					type: "item"
+					item: "modern_industrialization:bronze_macerator"
+				}
+				{
+					id: "7F5EB91B4A8CAB45"
+					type: "item"
+					item: "modern_industrialization:bronze_compressor"
+				}
+			]
+			rewards: [
+				{
+					id: "43745BA30BB11C1B"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 12
+				}
+				{
+					id: "3E7139DDBD27891F"
+					type: "xp"
+					xp: 150
+				}
+			]
+		}
+		{
+			id: "29C92226DC4B5455"
+			title: "Tier 2-3: Oritech — Heavy Industrial Tech"
+			subtitle: "Pulverizers, Foundries, Assemblers \\& Enderic Lasers"
+			x: 2.2d
+			y: 2.2d
+			optional: true
+			shape: "hexagon"
+			size: 1.15d
+			icon: { id: "oritech:pulverizer_block" }
+			description: [
+				"Oritech features animated multiblock machines with attachable Machine Extenders (Speed, Efficiency, Capacity)."
+				""
+				"Progress from Pulverizers and Foundries into the Atomic Forge, Particle Accelerator, and Enderic Laser for Prometheum and Tier 4-5 catalysts!"
+			]
+			tasks: [
+				{
+					id: "000048340B093D6C"
+					type: "item"
+					item: "oritech:pulverizer_block"
+				}
+				{
+					id: "3C1136CF9DA3773A"
+					type: "item"
+					item: "oritech:foundry_block"
+				}
+				{
+					id: "1839614FD45AA766"
+					type: "item"
+					item: "oritech:assembler_block"
+				}
+			]
+			rewards: [
+				{
+					id: "00CF515201AE30F6"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2
+				}
+				{
+					id: "09DE0146A727FA00"
+					type: "xp"
+					xp: 160
+				}
+			]
+		}
+		{
+			id: "6E262D55BD702454"
+			title: "Tier 3: Ender IO — Conduits \\& Alloys"
+			subtitle: "SAG Mill, Alloy Smelter, Soul Binder \\& compact Conduits"
+			x: 4.4d
+			y: 2.2d
+			optional: true
+			shape: "hexagon"
+			size: 1.15d
+			icon: { id: "enderio:alloy_smelter" }
+			description: [
+				"Ender IO's Conduits bundle Item, Fluid, Energy, and Redstone lines inside a single block space — and paintable Conduit Facades hide them inside walls."
+				""
+				"Use the Alloy Smelter, Slice'N'Splice, and Soul Binder to craft Dark Steel, Vibrant Alloy, and Powered Spawners."
+			]
+			tasks: [
+				{
+					id: "3399B25AF283995D"
+					type: "gamestage"
+					stage: "tier_3_scorched_depths"
+					title: "Requires Tier 3: Scorched Depths"
+					icon: { id: "synota:sun_spirit_trophy" }
+				}
+				{
+					id: "02E28336F9844756"
+					type: "item"
+					item: "enderio:alloy_smelter"
+				}
+				{
+					id: "75FEDD7E461C9CB7"
+					type: "item"
+					item: "enderio:sag_mill"
+				}
+				{
+					id: "54C4C8F55E972FF0"
+					type: "item"
+					item: "enderio:conduit_binder"
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "5AFEA0D4201B5FA4"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2
+				}
+				{
+					id: "4F548B3FC5E17D7B"
+					type: "xp"
+					xp: 180
+				}
+			]
+		}
+		{
+			id: "4320B584970E207E"
+			title: "Tier 3: Industrial Foregoing"
+			subtitle: "Plastic production, Mob Crusher \\& Void Ore Laser Drills"
+			x: 6.6d
+			y: 2.2d
+			optional: true
+			shape: "hexagon"
+			size: 1.15d
+			icon: { id: "industrialforegoing:dissolution_chamber" }
+			description: [
+				"Extract Latex from Acacia/Oak logs into a Latex Processing Unit to produce Plastic, then unlock Industrial Foregoing's powerhouse utilities:"
+				""
+				"• Dissolution Chamber for high-tier machines \\& Pink Slime"
+				"• Mob Crusher for instant mob loot + Essence"
+				"• Ore Laser Base + Laser Drills to mine infinite ores from the void!"
+			]
+			tasks: [
+				{
+					id: "566D8B08B47A677A"
+					type: "item"
+					item: "industrialforegoing:fluid_extractor"
+				}
+				{
+					id: "701FE47654B9EF78"
+					type: "item"
+					item: "industrialforegoing:latex_processing_unit"
+				}
+				{
+					id: "253B61E1CBED67D5"
+					type: "item"
+					item: "industrialforegoing:dissolution_chamber"
+				}
+			]
+			rewards: [
+				{
+					id: "367E71DAA068384B"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "5E3A214CD1835BD9"
+					type: "xp"
+					xp: 190
+				}
+			]
+		}
+		{
+			id: "232F33FF55B2A5A0"
+			title: "Tier 3: Hostile Neural Networks"
+			subtitle: "Lag-free virtual mob simulation for Boss \\& Rare Drops"
+			x: 8.8d
+			y: 2.2d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "hostilenetworks:sim_chamber" }
+			dependencies: ["4320B584970E207E"]
+			description: [
+				"Train Data Models inside a Deep Learner while hunting mobs, then run them inside Simulation Chambers and Loot Fabricators."
+				""
+				"Generates Ender Pearls, Blaze Rods, Ghast Tears, Wither Skeleton Skulls, and even Nether Stars with ZERO live mob entities!"
+			]
+			tasks: [
+				{
+					id: "5DC730344DD497B5"
+					type: "item"
+					item: "hostilenetworks:deep_learner"
+				}
+				{
+					id: "6CA6C6B681D12782"
+					type: "item"
+					item: "hostilenetworks:sim_chamber"
+				}
+				{
+					id: "65CC5992652E5006"
+					type: "item"
+					item: "hostilenetworks:loot_fabricator"
+				}
+			]
+			rewards: [
+				{
+					id: "1252792334461A5F"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "2E383595E9D36CC8"
+					type: "xp"
+					xp: 200
+				}
+			]
+		}
+		{
+			id: "1456C8630D323807"
+			title: "Tier 3-4: Powah — Compact Power \\& Energizing"
+			subtitle: "Energizing Orb, Thermo Generators \\& Automated Reactors"
+			x: 0.0d
+			y: 4.4d
+			optional: true
+			shape: "hexagon"
+			size: 1.15d
+			icon: { id: "powah:energizing_orb" }
+			description: [
+				"Powah provides clean, scalable RF generation from Starter all the way to Nitro tier:"
+				""
+				"• Thermo Generators placed over Lava/Magma/Soul Lava with water produce effortless passive power."
+				"• Build a 3x4x3 Powah Reactor (self-assembling!) fueled by Uraninite, Coal, Redstone, and Ice for massive FE output."
+			]
+			tasks: [
+				{
+					id: "1C031421DFDA6762"
+					type: "item"
+					item: "powah:energizing_orb"
+				}
+				{
+					id: "2E2013BA2C98D1A5"
+					type: "item"
+					item: "powah:energizing_rod_basic"
+				}
+				{
+					id: "0ADD7F7822255C19"
+					type: "item"
+					item: "powah:thermo_generator_basic"
+				}
+			]
+			rewards: [
+				{
+					id: "5A1F92916CEF7CE5"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "0865842566FDB9E6"
+					type: "xp"
+					xp: 200
+				}
+			]
+		}
+		{
+			id: "0DFBBD90FEE9C9BA"
+			title: "Tier 4: Mekanism — Industrial Powerhouse"
+			subtitle: "Metallurgic Infuser, Enrichment Chamber \\& 3x-5x Ore Processing"
+			x: 2.2d
+			y: 4.4d
+			optional: true
+			shape: "hexagon"
+			size: 1.20d
+			icon: { id: "mekanism:metallurgic_infuser" }
+			description: [
+				"Welcome to Mekanism! Start with the Metallurgic Infuser and Enrichment Chamber to mass-produce Steel, Infused/Reinforced/Atomic Alloys, and Control Circuits."
+				""
+				"Upgrade any basic machine with Tier Installers (Basic -> Advanced -> Elite -> Ultimate Factories) for 9 parallel processing slots!"
+			]
+			tasks: [
+				{
+					id: "7C7F6246EFF29C2E"
+					type: "gamestage"
+					stage: "tier_4_void_mastery"
+					title: "Requires Tier 4: Void \\& Mastery"
+					icon: { id: "synota:nether_lord_trophy" }
+				}
+				{
+					id: "5AC3CE707867C8EF"
+					type: "item"
+					item: "mekanism:metallurgic_infuser"
+				}
+				{
+					id: "6BF5509C78F77FEB"
+					type: "item"
+					item: "mekanism:enrichment_chamber"
+				}
+				{
+					id: "369EFCB60E49550A"
+					type: "item"
+					item: "mekanism:ingot_steel"
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "4A58953C6EAFE638"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 4
+				}
+				{
+					id: "4BCB99E9F130CC2A"
+					type: "xp"
+					xp: 240
+				}
+			]
+		}
+		{
+			id: "79351952DE898077"
+			title: "Mekanism: Digital Miner \\& Atomic Disassembler"
+			subtitle: "Targeted silk-touch ore mining \\& ultimate multi-tool"
+			x: 4.4d
+			y: 4.4d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "mekanism:digital_miner" }
+			dependencies: ["0DFBBD90FEE9C9BA"]
+			description: [
+				"Configure a Digital Miner with tag filters (such as c:ores) to teleport ores straight out of the ground without scarring the terrain."
+				""
+				"The Atomic Disassembler acts as an instant-mining paxel with vein-mining modes."
+			]
+			tasks: [
+				{
+					id: "2AB72BAA14F70A52"
+					type: "item"
+					item: "mekanism:digital_miner"
+				}
+				{
+					id: "5EF6D155E49F5784"
+					type: "item"
+					item: "mekanism:atomic_disassembler"
+				}
+			]
+			rewards: [
+				{
+					id: "6617C22523D67D43"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 4
+				}
+				{
+					id: "7585966C077BBC22"
+					type: "xp"
+					xp: 260
+				}
+			]
+		}
+		{
+			id: "5BB9CF5C5EE558DD"
+			title: "Mekanism: Fission Reactor \\& Polonium"
+			subtitle: "Process Uranium into Fissile Fuel \\& Polonium Pellets"
+			x: 6.6d
+			y: 4.4d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "mekanismgenerators:fission_reactor_casing" }
+			dependencies: ["79351952DE898077"]
+			description: [
+				"Build a water-cooled Fission Reactor (always wire a failsafe scram circuit and keep plenty of water supplied!), pipe the Steam into an Industrial Turbine, and process Nuclear Waste in a Solar Neutron Activator for Polonium Pellets."
+			]
+			tasks: [
+				{
+					id: "7A2C8B408051632E"
+					type: "item"
+					item: "mekanismgenerators:fission_reactor_casing"
+					count: 16L
+				}
+				{
+					id: "5272E5CC67E93763"
+					type: "item"
+					item: "mekanismgenerators:fission_fuel_assembly"
+				}
+				{
+					id: "2130B2C609A16442"
+					type: "item"
+					item: "mekanism:pellet_polonium"
+				}
+			]
+			rewards: [
+				{
+					id: "31CDF250140400EF"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 5
+				}
+				{
+					id: "37491C4AFF8BAB62"
+					type: "xp"
+					xp: 300
+				}
+			]
+		}
+		{
+			id: "63C1FBFE4DDCAF92"
+			title: "Mekanism Endgame: SPS, Antimatter \\& MekaSuit"
+			subtitle: "Synthesize Antimatter \\& assemble the modular MekaSuit"
+			x: 8.8d
+			y: 4.4d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "mekanism:pellet_antimatter" }
+			dependencies: ["5BB9CF5C5EE558DD"]
+			description: [
+				"Construct the Supercritical Phase Shifter (SPS) to convert Polonium into Antimatter Pellets (needed for Tier 5 Magitech Convergence!), and outfit yourself in the fully customizable MekaSuit powered wirelessly by Flux Networks."
+			]
+			tasks: [
+				{
+					id: "2CCEF0B164AB8838"
+					type: "item"
+					item: "mekanism:sps_casing"
+					count: 4L
+				}
+				{
+					id: "5DAB845B6ACA4AA5"
+					type: "item"
+					item: "mekanism:pellet_antimatter"
+				}
+				{
+					id: "7A5437DE940BE091"
+					type: "item"
+					item: "mekanism:mekasuit_helmet"
+				}
+			]
+			rewards: [
+				{
+					id: "3D45D79FB9CE0F44"
+					type: "item"
+					item: "lightmanscurrency:coin_emerald"
+					count: 2
+				}
+				{
+					id: "6030D5EDA7D07987"
+					type: "xp"
+					xp: 400
+				}
+			]
+		}
+	]
+}

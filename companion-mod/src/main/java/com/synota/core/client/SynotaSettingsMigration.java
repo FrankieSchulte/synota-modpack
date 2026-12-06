@@ -38,6 +38,7 @@ public final class SynotaSettingsMigration {
     private static final String MARKER_V9 = "config/synota_nf21_migration_v9.marker";
     private static final String MARKER_V10 = "config/synota_nf21_migration_v10.marker";
     private static final String MARKER_V11 = "config/synota_nf21_migration_v11.marker";
+    private static final String MARKER_V12 = "config/synota_nf21_migration_v12.marker";
     private static final Gson PRETTY_GSON = new GsonBuilder().setPrettyPrinting().create();
 
     private SynotaSettingsMigration() {}
@@ -55,6 +56,7 @@ public final class SynotaSettingsMigration {
         runMigrationV9(gameDir);
         runMigrationV10(gameDir);
         runMigrationV11(gameDir);
+        runMigrationV12(gameDir);
     }
 
     private static void runMigrationV1(Path gameDir) {
@@ -1004,6 +1006,71 @@ public final class SynotaSettingsMigration {
             }
             if (changed) {
                 Files.writeString(file, PRETTY_GSON.toJson(doc) + "\n", StandardCharsets.UTF_8);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /**
+     * v12 client OpenGL animated-texture upload &amp; cave-lag optimization migration:
+     * - Enables Sodium's {@code use_advanced_staging_buffers = true}, {@code animate_only_visible_textures = true},
+     *   culling options, and lowers {@code cpu_render_ahead_limit} from 3 to 1 to prevent multi-frame GPU backlog
+     *   stalls during {@code TextureAtlas.cycleAnimationFrames -> glTexSubImage2D}.
+     * - Lowers {@code mipmapLevels} from vanilla default 4 to 2 (only if absent or still at 4), cutting
+     *   per-sprite {@code glTexSubImage2D} mipmap uploads by 40% across our 430+ mod block atlas.
+     */
+    private static void runMigrationV12(Path gameDir) {
+        Path marker = gameDir.resolve(MARKER_V12);
+        if (Files.exists(marker)) return;
+
+        try {
+            migrateSodiumV12(gameDir.resolve("config/sodium-options.json"));
+            migrateOptionsMipmapV12(gameDir.resolve("options.txt"));
+
+            Files.createDirectories(marker.getParent());
+            Files.writeString(marker, "migrated=nf21_v12\n", StandardCharsets.UTF_8);
+            SynotaCore.LOGGER.info("[Synota] Completed NeoForge 1.21.1 client settings migration v12 (Sodium staging buffers & mipmap tuning).");
+        } catch (Throwable t) {
+            SynotaCore.LOGGER.warn("[Synota] Early settings migration v12 skipped: {}", t.getMessage());
+        }
+    }
+
+    private static void migrateSodiumV12(Path file) {
+        if (!Files.exists(file)) return;
+        try {
+            JsonElement parsed = JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8));
+            if (!parsed.isJsonObject()) return;
+            JsonObject doc = parsed.getAsJsonObject();
+
+            JsonObject adv = (doc.has("advanced") && doc.get("advanced").isJsonObject())
+                    ? doc.getAsJsonObject("advanced")
+                    : new JsonObject();
+            adv.addProperty("use_advanced_staging_buffers", true);
+            if (!adv.has("cpu_render_ahead_limit") || adv.get("cpu_render_ahead_limit").getAsInt() >= 3) {
+                adv.addProperty("cpu_render_ahead_limit", 1);
+            }
+            doc.add("advanced", adv);
+
+            JsonObject perf = (doc.has("performance") && doc.get("performance").isJsonObject())
+                    ? doc.getAsJsonObject("performance")
+                    : new JsonObject();
+            perf.addProperty("animate_only_visible_textures", true);
+            perf.addProperty("use_entity_culling", true);
+            perf.addProperty("use_fog_occlusion", true);
+            perf.addProperty("use_block_face_culling", true);
+            doc.add("performance", perf);
+
+            Files.writeString(file, PRETTY_GSON.toJson(doc) + "\n", StandardCharsets.UTF_8);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void migrateOptionsMipmapV12(Path optionsTxt) {
+        if (!Files.exists(optionsTxt)) return;
+        try {
+            List<String> lines = new ArrayList<>(Files.readAllLines(optionsTxt, StandardCharsets.UTF_8));
+            if (migrateKeyIfDefaultOrAbsent(lines, "mipmapLevels", "4", "2")) {
+                Files.write(optionsTxt, lines, StandardCharsets.UTF_8);
             }
         } catch (Throwable ignored) {
         }

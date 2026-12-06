@@ -74,12 +74,36 @@ public final class UndertaleDeathScreenMultiplayerFix {
         stopFallbackMusic();
     }
 
+    public static boolean isSilencingNonDeathAudio() {
+        if (!ModList.get().isLoaded(MOD_ID)) {
+            return false;
+        }
+        Minecraft mc = Minecraft.getInstance();
+        return mc != null && mc.screen instanceof DeathScreen;
+    }
+
+    public static boolean isAllowedOnDeathScreen(SoundInstance sound) {
+        if (sound == null) {
+            return false;
+        }
+        ResourceLocation loc = sound.getLocation();
+        return loc != null && MOD_ID.equals(loc.getNamespace());
+    }
+
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onScreenOpening(ScreenEvent.Opening event) {
         if (event.getScreen() instanceof DeathScreen) {
             ensureSoundRegistryHoldersPresent();
             removeDeathScreenFromTips();
             deathScreenTicks = 0;
+            // Immediately stop all currently playing music (boss themes, ambient tracks) and world audio
+            // before DeathScreen starts its shatter/determination audio; SoundEngine mixin blocks any
+            // boss-music tick loops from restarting while DeathScreen remains open.
+            Minecraft mc = Minecraft.getInstance();
+            if (mc != null && ModList.get().isLoaded(MOD_ID)) {
+                mc.getMusicManager().stopPlaying();
+                mc.getSoundManager().stop();
+            }
         } else {
             stopFallbackMusic();
         }
@@ -108,6 +132,11 @@ public final class UndertaleDeathScreenMultiplayerFix {
         }
 
         deathScreenTicks++;
+        // Guarantee vanilla music manager stays stopped on tick 1 in case anything started during
+        // the exact frame DeathScreen was being constructed before mc.screen was assigned.
+        if (deathScreenTicks == 1) {
+            mc.getMusicManager().stopPlaying();
+        }
         // Only intervene as a safety fallback well after Undertale Death Screen's shatter animation
         // has finished (5s / 100 ticks), and ONLY if DeathScreenMixin already passed its BGM trigger
         // (bgmProgress == -1) without creating a BGMSoundInstance — preventing double playback.

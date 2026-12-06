@@ -22,6 +22,8 @@
     { "id": "scguns:sulfur_ore", "required": false },
     { "id": "scguns:deepslate_sulfur_ore", "required": false },
     { "id": "scguns:phosphorite", "required": false },
-    { "id": "scguns:rich_phosphorite", "required": false }
+    { "id": "scguns:rich_phosphorite", "required": false },
+    { "id": "scguns:anthralite_ore", "required": false },
+    { "id": "scguns:deepslate_anthralite_ore", "required": false }
   ]
 }

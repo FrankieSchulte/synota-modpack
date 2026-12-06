@@ -1,0 +1,768 @@
+{
+	id: "2DAE3A0615ED7ED4"
+	group: "3B8D4F129C60A7E5"
+	order_index: 10
+	filename: "side_arcane_and_occult"
+	title: "Arcane \\& Occult Arts"
+	icon: { id: "ars_nouveau:archmage_spell_book" }
+	default_quest_shape: "rsquare"
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "0AF2A128A55F3D11"
+			title: "Ars Nouveau: Custom Spellcraft"
+			subtitle: "Tier 1: Compose custom mining, mobility \\& combat spells"
+			x: 0.0d
+			y: 0.0d
+			optional: true
+			shape: "hexagon"
+			size: 1.20d
+			icon: { id: "ars_nouveau:novice_spell_book" }
+			description: [
+				"Ars Nouveau lets you design modular spells on the fly by chaining Forms (Projectile, Touch, Self) with Effects (Break, Harm, Leap, Light, Heal) and Augments."
+				""
+				"Press C with a Spell Book in hand to craft new Glyphs and organize your spell bar."
+			]
+			tasks: [
+				{
+					id: "6DE689E7576FCEEC"
+					type: "item"
+					item: "ars_nouveau:novice_spell_book"
+				}
+				{
+					id: "7364AB4E46D6D88A"
+					type: "item"
+					item: "ars_nouveau:imbuement_chamber"
+				}
+				{
+					id: "24E07D9762839FA7"
+					type: "item"
+					item: "ars_nouveau:enchanting_apparatus"
+				}
+			]
+			rewards: [
+				{
+					id: "63317920E46A9571"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 6
+				}
+				{
+					id: "510E7E3BA17B1740"
+					type: "xp"
+					xp: 85
+				}
+			]
+		}
+		{
+			id: "15073B981F240586"
+			title: "Ars Automation: Starbuncles, Drygmys \\& Whirlisprigs"
+			subtitle: "Magical helpers that haul items, farm crops \\& harvest mob loot"
+			x: 2.2d
+			y: 0.0d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "ars_nouveau:starbuncle_charm" }
+			dependencies: ["0AF2A128A55F3D11"]
+			description: [
+				"Befriend magical creatures instead of laying pipes:"
+				""
+				"• Starbuncles transport items rapidly between chests/machines using a Dominion Wand."
+				"• Whirlisprigs harvest crops, logs \\& flora passively without breaking blocks."
+				"• Drygmys peacefully generate mob drops from nearby contained creatures!"
+			]
+			tasks: [
+				{
+					id: "33CEC15D4AA2E9D5"
+					type: "item"
+					item: "ars_nouveau:dominion_wand"
+				}
+				{
+					id: "41D5C0BDD8203962"
+					type: "item"
+					item: "ars_nouveau:starbuncle_charm"
+				}
+			]
+			rewards: [
+				{
+					id: "0CEFBB3ABBB51D9B"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 8
+				}
+				{
+					id: "7C23E1ED58D9AAAF"
+					type: "xp"
+					xp: 100
+				}
+			]
+		}
+		{
+			id: "5F18852B63FC72C8"
+			title: "Ars Elemental \\& Additions: Focuses \\& Warp Nexus"
+			subtitle: "Specialize elemental magic and build an arcane travel nexus"
+			x: 4.4d
+			y: 0.0d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "ars_elemental:fire_focus" }
+			dependencies: ["15073B981F240586"]
+			description: [
+				"Ars Elemental adds Elemental Spell Focuses (Fire, Water, Earth, Air, Necrotic), School Armor, and Siren/Firenando charms."
+				""
+				"Ars Additions adds the Warp Nexus and Stabilized Warp Index for instant magical teleportation across your world."
+			]
+			tasks: [
+				{
+					id: "448F3FBF4E1DEA4C"
+					type: "item"
+					item: "ars_nouveau:apprentice_spell_book"
+				}
+				{
+					id: "3DDC830A74DDF197"
+					type: "item"
+					item: "ars_additions:warp_nexus"
+				}
+			]
+			rewards: [
+				{
+					id: "5319A8322303D1A4"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 10
+				}
+				{
+					id: "691E6A2227EE54FA"
+					type: "xp"
+					xp: 125
+				}
+			]
+		}
+		{
+			id: "1EFC15DFFC9A9782"
+			title: "Archmage Mastery"
+			subtitle: "Unlock Tier 3 glyphs and Mark of Mastery"
+			x: 6.6d
+			y: 0.0d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "ars_nouveau:archmage_spell_book" }
+			dependencies: ["5F18852B63FC72C8"]
+			description: [
+				"Reach the pinnacle of Ars Nouveau spellcraft with the Archmage Spell Book and Ars Elemental's Mark of Mastery, unlocking Tier 3 glyphs and full elemental synergy."
+			]
+			tasks: [
+				{
+					id: "1BE67A98226FB295"
+					type: "item"
+					item: "ars_nouveau:archmage_spell_book"
+				}
+				{
+					id: "6A103EB94E3BA2E0"
+					type: "item"
+					item: "ars_elemental:mark_of_mastery"
+				}
+			]
+			rewards: [
+				{
+					id: "50F47565563FF14B"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "6061B93A645572A1"
+					type: "xp"
+					xp: 220
+				}
+			]
+		}
+		{
+			id: "7921140F4C06250D"
+			title: "Iron's Spells 'n Spellbooks"
+			subtitle: "Tier 1: Forge scrolls, upgrade spellbooks \\& brew arcane elixirs"
+			x: 0.0d
+			y: 2.0d
+			optional: true
+			shape: "hexagon"
+			size: 1.15d
+			icon: { id: "irons_spellbooks:scroll_forge" }
+			description: [
+				"Iron's Spells adds RPG-style spells across 9 schools (Fire, Ice, Lightning, Holy, Ender, Blood, Evocation, Nature, Eldritch)."
+				""
+				"Craft scrolls at the Scroll Forge, slot them into a Spell Book at the Inscription Table, and fuse higher-level scrolls or imbue weapons at the Arcane Anvil."
+			]
+			tasks: [
+				{
+					id: "39389CE1F20F3F9D"
+					type: "item"
+					item: "irons_spellbooks:scroll_forge"
+				}
+				{
+					id: "2971C6F2C4C727B7"
+					type: "item"
+					item: "irons_spellbooks:inscription_table"
+				}
+				{
+					id: "2019DECC5DFE3BDD"
+					type: "item"
+					item: "irons_spellbooks:arcane_anvil"
+				}
+			]
+			rewards: [
+				{
+					id: "33D47AC385F9AD2F"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 8
+				}
+				{
+					id: "1D5F70327BAF1901"
+					type: "xp"
+					xp: 95
+				}
+			]
+		}
+		{
+			id: "0C98B8FBAADA13BE"
+			title: "Alchemist Cauldron \\& Netherite Spell Book"
+			subtitle: "Distill scrolls into Ink and ascend to high-tier Spell Books"
+			x: 2.2d
+			y: 2.0d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "irons_spellbooks:alchemist_cauldron" }
+			dependencies: ["7921140F4C06250D"]
+			description: [
+				"Drop unwanted dungeon scrolls into a heated Alchemist Cauldron to recycle them into Common -> Legendary Ink for crafting top-tier spells."
+				""
+				"Upgrade your Spell Book tier (Iron -> Gold -> Diamond -> Netherite / Dragonskin / Cataclysm Spellbooks) for more spell slots and mana."
+			]
+			tasks: [
+				{
+					id: "792215981CF9511C"
+					type: "item"
+					item: "irons_spellbooks:alchemist_cauldron"
+				}
+				{
+					id: "3C17AC4827C51A83"
+					type: "item"
+					item: "irons_spellbooks:iron_spell_book"
+				}
+			]
+			rewards: [
+				{
+					id: "4D4E13959B8B30FF"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 10
+				}
+				{
+					id: "3F60DCF2AE5E6575"
+					type: "xp"
+					xp: 115
+				}
+			]
+		}
+		{
+			id: "301759307892F225"
+			title: "Iron's Gems 'n Jewelry"
+			subtitle: "Socket rings \\& necklaces with custom metal + gem bonuses"
+			x: 4.4d
+			y: 2.0d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "irons_jewelry:jewelcrafting_station" }
+			dependencies: ["7921140F4C06250D"]
+			description: [
+				"Combine metals and gemstones at the Jewelcrafting Station to forge bespoke Rings and Necklaces with spell power, armor, speed, or luck bonuses."
+				""
+				"Trade with Village Jewelers and loot dungeons to unlock exotic multi-socket jewelry patterns!"
+			]
+			tasks: [
+				{
+					id: "2A657F1603FE1ABF"
+					type: "item"
+					item: "irons_jewelry:jewelcrafting_station"
+				}
+				{
+					id: "5C3DE47D3002344D"
+					type: "item"
+					item: "irons_jewelry:ring"
+				}
+				{
+					id: "740ECC260F25F7F7"
+					type: "item"
+					item: "irons_jewelry:necklace"
+				}
+			]
+			rewards: [
+				{
+					id: "0F1EBAC1194C3836"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 10
+				}
+				{
+					id: "5EB976D852C9CE73"
+					type: "xp"
+					xp: 115
+				}
+			]
+		}
+		{
+			id: "75F876E02F244003"
+			title: "Hexerei: Witchcraft, Brooms \\& Crows"
+			subtitle: "Tier 1-2: Herbal alchemy, flying brooms \\& crow companions"
+			x: 6.6d
+			y: 2.0d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "hexerei:willow_broom" }
+			dependencies: ["301759307892F225"]
+			description: [
+				"Hexerei brings atmospheric witchcraft to your homestead:"
+				""
+				"• Brew dipped candles, dried sage bundles, infused fabric, and blood sigils in the Mixing Cauldron."
+				"• Craft a Willow, Mahogany, or Witch Hazel Broom for flight (activate with Page Up!)."
+				"• Tame Crows with seeds and command them with a Crow Flute to harvest, gather, or perch on your shoulder."
+			]
+			tasks: [
+				{
+					id: "517C222D800CCD59"
+					type: "item"
+					item: "hexerei:book_of_shadows"
+				}
+				{
+					id: "235C842DD4B26DC7"
+					type: "item"
+					item: "hexerei:mixing_cauldron"
+				}
+				{
+					id: "0322B6B3697D901D"
+					type: "item"
+					item: "hexerei:crow_flute"
+				}
+			]
+			rewards: [
+				{
+					id: "38D6F4D721C9DDFE"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 10
+				}
+				{
+					id: "787AA33042B8F2D6"
+					type: "xp"
+					xp: 120
+				}
+			]
+		}
+		{
+			id: "6C667A8F3364919F"
+			title: "Tier 2: Nature's Aura — Living Magic"
+			subtitle: "Channel ambient Aura into Infused Iron, Sky \\& Depth Ingots"
+			x: 0.0d
+			y: 4.0d
+			optional: true
+			shape: "hexagon"
+			size: 1.15d
+			icon: { id: "naturesaura:nature_altar" }
+			description: [
+				"Nature's Aura draws magical energy directly from the surrounding landscape — replenish it with Ancient Saplings and generators so the land never decays."
+				""
+				"Build the Natural Altar multiblock to infuse Iron, Stone, and Gold, then carry Aura on your person with an Aura Cache."
+			]
+			tasks: [
+				{
+					id: "3548BCD5D544990D"
+					type: "gamestage"
+					stage: "tier_2_sky_and_steel"
+					title: "Requires Tier 2: Sky \\& Steel"
+					icon: { id: "synota:frontier_boss_trophy" }
+				}
+				{
+					id: "4F93AB2FB490AD0A"
+					type: "item"
+					item: "naturesaura:nature_altar"
+				}
+				{
+					id: "636B9DF40E0B153C"
+					type: "item"
+					item: "naturesaura:infused_iron"
+				}
+			]
+			rewards: [
+				{
+					id: "6CEAFE334CCEAAFF"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 10
+				}
+				{
+					id: "46452BA543CCDD34"
+					type: "xp"
+					xp: 130
+				}
+			]
+		}
+		{
+			id: "642F1296E47A7464"
+			title: "Offering Table \\& Sky Ingots"
+			subtitle: "Send offerings skyward with Spirit of Calling"
+			x: 2.2d
+			y: 4.0d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "naturesaura:offering_table" }
+			dependencies: ["6C667A8F3364919F"]
+			description: [
+				"Surround an Offering Table with flowers, place materials on top, and drop a Spirit of Calling nearby to invoke celestial strikes that forge Sky Ingots and Tokens of Joy."
+				""
+				"In Tier 3-4, build a Nether Altar for Depth Ingots and Tainted Gold!"
+			]
+			tasks: [
+				{
+					id: "7104CD01C7FA5ABF"
+					type: "item"
+					item: "naturesaura:offering_table"
+				}
+				{
+					id: "118A963AD0A95803"
+					type: "item"
+					item: "naturesaura:calling_spirit"
+				}
+				{
+					id: "600B28BCB2055C26"
+					type: "item"
+					item: "naturesaura:sky_ingot"
+				}
+			]
+			rewards: [
+				{
+					id: "1A7DB2C1E857E28F"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2
+				}
+				{
+					id: "54D8F5B0FACE4337"
+					type: "xp"
+					xp: 160
+				}
+			]
+		}
+		{
+			id: "32893C31222770EF"
+			title: "Tier 2-3: Occultism — Spirit Summoning"
+			subtitle: "Draw chalk pentacles to summon Foliot, Djinni \\& Marid spirits"
+			x: 4.4d
+			y: 4.0d
+			optional: true
+			shape: "hexagon"
+			size: 1.15d
+			icon: { id: "occultism:dictionary_of_spirits" }
+			description: [
+				"Light Demon's Dream Fruit on fire to create Spiritfire, turning stone/wood into Otherstone and Otherworld Logs."
+				""
+				"Follow the Dictionary of Spirits to draw chalk circles and summon Crusher spirits (massive ore multiplication!), Dimensional Mineshaft miners, and helpful Familiars."
+			]
+			tasks: [
+				{
+					id: "2877D778F79818F3"
+					type: "item"
+					item: "occultism:dictionary_of_spirits"
+				}
+				{
+					id: "09535145EC2A6BF0"
+					type: "item"
+					item: "occultism:chalk_white"
+				}
+				{
+					id: "29FBA5E03CD06CEA"
+					type: "item"
+					item: "occultism:golden_sacrificial_bowl"
+				}
+			]
+			rewards: [
+				{
+					id: "05E2AE8BDE01A98E"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2
+				}
+				{
+					id: "3BFDB052AF9957D1"
+					type: "xp"
+					xp: 160
+				}
+			]
+		}
+		{
+			id: "0A055E8683C01C99"
+			title: "Occultism: Iesnium \\& Marid Miners"
+			subtitle: "Mine Nether Iesnium with Otherworld Goggles \\& summon Marids"
+			x: 6.6d
+			y: 4.0d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "occultism:iesnium_ingot" }
+			dependencies: ["32893C31222770EF"]
+			description: [
+				"Equip Otherworld Goggles in the Nether to spot hidden Iesnium veins, then forge an Iesnium Pickaxe and Dimensional Mineshaft with a Marid Master Miner for automated rare ore generation."
+			]
+			tasks: [
+				{
+					id: "20B90023E87AA8EC"
+					type: "item"
+					item: "occultism:otherworld_goggles"
+				}
+				{
+					id: "0022D678B399ED83"
+					type: "item"
+					item: "occultism:chalk_gold"
+				}
+				{
+					id: "759C9838A5E55120"
+					type: "item"
+					item: "occultism:iesnium_ingot"
+				}
+			]
+			rewards: [
+				{
+					id: "7106DDF81F4F8BC8"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "5A78AAD1AAFCCC7B"
+					type: "xp"
+					xp: 200
+				}
+			]
+		}
+		{
+			id: "43437E0A25F5F50B"
+			title: "Tier 3: Malum — Spirit Alchemy"
+			subtitle: "Harvest raw souls with a Soul Hunter Scythe \\& Spirit Altar"
+			x: 0.0d
+			y: 6.0d
+			optional: true
+			shape: "hexagon"
+			size: 1.15d
+			icon: { id: "malum:encyclopedia_arcana" }
+			description: [
+				"Malum harvests elemental Spirits (Sacred, Wicked, Arcane, Eldritch, Aerial, Aqueous, Earthen, Infernal) from mobs slain with a Scythe."
+				""
+				"Infuse materials on the Spirit Altar to forge Hallowed Gold, Soul Stained Steel, and powerful Spirit Trinkets."
+			]
+			tasks: [
+				{
+					id: "34D3C13F841A52AC"
+					type: "gamestage"
+					stage: "tier_3_scorched_depths"
+					title: "Requires Tier 3: Scorched Depths"
+					icon: { id: "synota:sun_spirit_trophy" }
+				}
+				{
+					id: "3C5B5882D9E86C64"
+					type: "item"
+					item: "malum:encyclopedia_arcana"
+				}
+				{
+					id: "38F116D5F832F43D"
+					type: "item"
+					item: "malum:spirit_altar"
+				}
+			]
+			rewards: [
+				{
+					id: "3CB6F431AB405A9B"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2
+				}
+				{
+					id: "588C496F985AFB2F"
+					type: "xp"
+					xp: 180
+				}
+			]
+		}
+		{
+			id: "6C447EE34A9D4AB5"
+			title: "Malum: Runewood Totems \\& Soul Stained Steel"
+			subtitle: "Carve Rites on Runewood Totem Poles for AoE buffs \\& alchemy"
+			x: 2.2d
+			y: 6.0d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "malum:runewood_totem_base" }
+			dependencies: ["43437E0A25F5F50B"]
+			description: [
+				"Stack Runewood Logs atop a Totem Base and carve them with Spirits to invoke permanent Rites (growth acceleration, healing, shielding, transmutation)."
+				""
+				"Consult the Encyclopedia Arcana to explore the Weeping Well deep underground!"
+			]
+			tasks: [
+				{
+					id: "5F205BCBB63EF7FD"
+					type: "item"
+					item: "malum:runewood_totem_base"
+				}
+				{
+					id: "40C56CA0E4502D68"
+					type: "item"
+					item: "malum:hallowed_gold_ingot"
+				}
+				{
+					id: "3B9EC1F6C3564249"
+					type: "item"
+					item: "malum:soul_stained_steel_ingot"
+				}
+			]
+			rewards: [
+				{
+					id: "22BC0B0A2D2C29A6"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "7FC5D14B46485853"
+					type: "xp"
+					xp: 210
+				}
+			]
+		}
+		{
+			id: "219F91B4EB111E20"
+			title: "Tier 3: EvilCraft — Blood Magic \\& Brooms"
+			subtitle: "Extract Blood, infuse Dark Gems \\& repair gear in a Blood Chest"
+			x: 4.4d
+			y: 6.0d
+			optional: true
+			shape: "hexagon"
+			size: 1.15d
+			icon: { id: "evilcraft:origins_of_darkness" }
+			description: [
+				"Carry a Blood Extractor while fighting mobs to fill Dark Tanks with Blood, then power a Blood Infuser to craft Blood Infusion Cores and Promise Upgrades."
+				""
+				"Build a Blood Chest to repair nearly any damaged tool or weapon using Blood — and assemble a customizable modular EvilCraft Broom!"
+			]
+			tasks: [
+				{
+					id: "2DD4DC51EBC162F5"
+					type: "item"
+					item: "evilcraft:origins_of_darkness"
+				}
+				{
+					id: "384BD486D4B1A974"
+					type: "item"
+					item: "evilcraft:blood_extractor"
+				}
+				{
+					id: "77AA6654FE763401"
+					type: "item"
+					item: "evilcraft:blood_infuser"
+				}
+			]
+			rewards: [
+				{
+					id: "0A5F952D18AF02A9"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "3FFCBE1F6A0DE867"
+					type: "xp"
+					xp: 200
+				}
+			]
+		}
+		{
+			id: "27D57B01D1F0E941"
+			title: "Tier 3: Forbidden \\& Arcanus"
+			subtitle: "Awaken the Hephaestus Forge \\& craft Eternal Stellas"
+			x: 6.6d
+			y: 6.0d
+			optional: true
+			shape: "hexagon"
+			size: 1.15d
+			icon: { id: "forbidden_arcanus:hephaestus_forge_tier_1" }
+			description: [
+				"Build the Gilded Chiseled Polished Darkstone pedestal pattern, place a Smithing Table at the center, and right-click it with Mundabitur Dust to summon the Hephaestus Forge."
+				""
+				"Fuel the Forge with Aureal, Souls, Blood, and Experience — and construct the Clibano Furnace to smelt Obsidian Ingots and Draco Arcanus gear!"
+			]
+			tasks: [
+				{
+					id: "64240EFC72A3B675"
+					type: "item"
+					item: "forbidden_arcanus:mundabitur_dust"
+				}
+				{
+					id: "24E3289D90D08B65"
+					type: "item"
+					item: "forbidden_arcanus:hephaestus_forge_tier_1"
+				}
+				{
+					id: "767F1F6F47401255"
+					type: "item"
+					item: "forbidden_arcanus:clibano_core"
+				}
+			]
+			rewards: [
+				{
+					id: "656A0C4EC2AF84C9"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "422E12414D24F63E"
+					type: "xp"
+					xp: 220
+				}
+			]
+		}
+		{
+			id: "37B12204A574F513"
+			title: "Eternal Stella: Unbreakable Gear"
+			subtitle: "Make your favorite tools \\& armor permanently indestructible"
+			x: 8.8d
+			y: 6.0d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "forbidden_arcanus:eternal_stella" }
+			dependencies: ["27D57B01D1F0E941"]
+			description: [
+				"Forge an Eternal Stella inside the Hephaestus Forge (Tier 3+) and combine it with almost any tool, weapon, or armor piece on a Smithing Table to grant Indestructible!"
+				""
+				"Pair this with high-tier Apothic Enchanting and Silent Gear/Mekanism gear for permanent endgame loadouts."
+			]
+			tasks: [
+				{
+					id: "3881C08AF66A172D"
+					type: "item"
+					item: "forbidden_arcanus:eternal_stella"
+				}
+			]
+			rewards: [
+				{
+					id: "3598914BAC2DCDA6"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 5
+				}
+				{
+					id: "450BA9DACDE2111B"
+					type: "xp"
+					xp: 300
+				}
+			]
+		}
+	]
+}

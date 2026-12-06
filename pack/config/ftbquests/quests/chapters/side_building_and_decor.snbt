@@ -1,0 +1,499 @@
+{
+	id: "1B2BC48E301DB313"
+	group: "3B8D4F129C60A7E5"
+	order_index: 14
+	filename: "side_building_and_decor"
+	title: "Building, Decor \\& Wayfinding"
+	icon: { id: "framedblocks:framed_cube" }
+	default_quest_shape: "rsquare"
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "133EDFCC03354E57"
+			title: "Chipped: 6,000+ Architectural Variants"
+			subtitle: "Craft Chipped tables to restyle stone, wood, glass \\& wool"
+			x: 0.0d
+			y: 0.0d
+			optional: true
+			shape: "hexagon"
+			size: 1.20d
+			icon: { id: "chipped:carpenters_table" }
+			description: [
+				"Chipped adds thousands of gorgeous matching architectural textures for vanilla blocks:"
+				""
+				"• Carpenter's Table (wood planks, logs, doors, lanterns)"
+				"• Mason Table (stone, deepslate, bricks, terracotta)"
+				"• Glassblower, Botanist's Workbench, Loom Table, Alchemy Bench \\& Tinkering Table!"
+			]
+			tasks: [
+				{
+					id: "1F504C141B19E4AC"
+					type: "item"
+					item: "chipped:carpenters_table"
+				}
+				{
+					id: "2B3576AE487FD0F2"
+					type: "item"
+					item: "chipped:mason_table"
+				}
+				{
+					id: "5E42EB33EA09423F"
+					type: "item"
+					item: "chipped:glassblower"
+				}
+			]
+			rewards: [
+				{
+					id: "6F9DB73B66343EDE"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 6
+				}
+				{
+					id: "3E869AA5A00CEF2F"
+					type: "xp"
+					xp: 75
+				}
+			]
+		}
+		{
+			id: "52886FC7D88A6A0B"
+			title: "FramedBlocks: Any Shape, Any Texture"
+			subtitle: "Camouflage slopes, corners, panels \\& doors with ANY block"
+			x: 2.2d
+			y: 0.0d
+			optional: true
+			shape: "hexagon"
+			size: 1.15d
+			icon: { id: "framedblocks:framed_cube" }
+			description: [
+				"Right-click any Framed Block (Slope, Corner, Slab, Stairs, Door, Trapdoor) with ANY solid block in your hand to paint it with that block's texture!"
+				""
+				"Use the Framed Wrench to rotate shapes, the Framed Hammer to pop off camouflage, and Glowstone Dust to make any Framed Block emit light."
+			]
+			tasks: [
+				{
+					id: "710D1FBA5E0CF511"
+					type: "item"
+					item: "framedblocks:framed_cube"
+					count: 8L
+				}
+				{
+					id: "7C802AADE0D7E329"
+					type: "item"
+					item: "framedblocks:framed_slope"
+					count: 4L
+				}
+				{
+					id: "660A34CF292F637E"
+					type: "item"
+					item: "framedblocks:framed_hammer"
+				}
+				{
+					id: "282573D0F6A0010C"
+					type: "item"
+					item: "framedblocks:framed_wrench"
+				}
+			]
+			rewards: [
+				{
+					id: "513CBD520733155B"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 8
+				}
+				{
+					id: "1EDC87517263D897"
+					type: "xp"
+					xp: 90
+				}
+			]
+		}
+		{
+			id: "32B769F52373FF50"
+			title: "Powered Framing Saw"
+			subtitle: "Cut Framed Cubes directly into any shape without crafting recipes"
+			x: 4.4d
+			y: 0.0d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "framedblocks:powered_framing_saw" }
+			dependencies: ["52886FC7D88A6A0B"]
+			description: [
+				"Skip memorizing 200 FramedBlocks crafting patterns — feed Framed Cubes into a Framing Saw to cut slopes, pillars, arches, and sloped stairs cleanly like a Stonecutter."
+			]
+			tasks: [
+				{
+					id: "000E9718A6F543AE"
+					type: "item"
+					item: "framedblocks:powered_framing_saw"
+				}
+			]
+			rewards: [
+				{
+					id: "0AB3D7D37149CA2B"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 8
+				}
+				{
+					id: "499E6891E69D5CE0"
+					type: "xp"
+					xp: 95
+				}
+			]
+		}
+		{
+			id: "00DF5B57B57E885D"
+			title: "Another Furniture: Cozy Interiors"
+			subtitle: "Functional chairs, tables, sofas, lamps, planters \\& shutters"
+			x: 0.0d
+			y: 2.2d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "another_furniture:oak_chair" }
+			description: [
+				"Furnish your guild hall or cottage with sittable Chairs, connected Tables \\& Sofas, Planter Boxes, Shutters, Curtains, and Lamps in every vanilla wood type."
+			]
+			tasks: [
+				{
+					id: "50624FDF32D0765A"
+					type: "item"
+					item: "another_furniture:oak_chair"
+				}
+				{
+					id: "519E6F5A85C73438"
+					type: "item"
+					item: "another_furniture:oak_table"
+				}
+				{
+					id: "1FBA5FC6C1A74E08"
+					type: "item"
+					item: "another_furniture:black_lamp"
+				}
+			]
+			rewards: [
+				{
+					id: "137ADB79FFA6C4D5"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 6
+				}
+				{
+					id: "5F2775125160A8EC"
+					type: "xp"
+					xp: 75
+				}
+			]
+		}
+		{
+			id: "6F7029A2199BC0A8"
+			title: "Dusty Decorations: Clutter \\& Warmth"
+			subtitle: "Produce barrels, bookshelves, stacks of books \\& paper lanterns"
+			x: 2.2d
+			y: 2.2d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "dustydecorations:book_stack" }
+			dependencies: ["00DF5B57B57E885D"]
+			description: [
+				"Bring rooms to life with Dusty Decorations' richly detailed shelves, fruit \\& fish barrels, stacked books, and glowing paper lanterns."
+			]
+			tasks: [
+				{
+					id: "1A46ECC0AD3BAD7B"
+					type: "item"
+					item: "dustydecorations:book_stack"
+				}
+				{
+					id: "78440010AA9BB22C"
+					type: "item"
+					item: "dustydecorations:paper_lantern"
+				}
+				{
+					id: "4AC6AC7467E0CF59"
+					type: "item"
+					item: "dustydecorations:oak_large_shelf"
+				}
+			]
+			rewards: [
+				{
+					id: "78B4DEF74D0D74E4"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 6
+				}
+				{
+					id: "4F779F30D0909225"
+					type: "xp"
+					xp: 75
+				}
+			]
+		}
+		{
+			id: "6501CF792FCB92B2"
+			title: "Supplementaries: Signs, Sacks, Globes \\& Safes"
+			subtitle: "Versatile decorative \\& redstone utilities for every build"
+			x: 4.4d
+			y: 2.2d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "supplementaries:globe" }
+			dependencies: ["6F7029A2199BC0A8"]
+			description: [
+				"Supplementaries is packed with clever builder tools:"
+				""
+				"• Sacks act as portable 9-slot bundles (carrying too many slows you down!)."
+				"• Climbable Ropes, Pedestals, Notice Boards, Safe locks, Rotating Turn Tables, Sign Posts, and Decorative Globes!"
+			]
+			tasks: [
+				{
+					id: "5125DACCFA183B29"
+					type: "item"
+					item: "supplementaries:sack"
+				}
+				{
+					id: "71B0BFE0309C13FD"
+					type: "item"
+					item: "supplementaries:notice_board"
+				}
+				{
+					id: "4A3AF8F042D21DEE"
+					type: "item"
+					item: "supplementaries:globe"
+				}
+				{
+					id: "53C80703E99024C6"
+					type: "item"
+					item: "supplementaries:rope"
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "4DD1AA0618EFFC0E"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 8
+				}
+				{
+					id: "62F62843DE2E8586"
+					type: "xp"
+					xp: 90
+				}
+			]
+		}
+		{
+			id: "480136FF3CAEFE39"
+			title: "Tavern Hangout: Pool Table"
+			subtitle: "Play real physics-based billiards with friends at your base"
+			x: 6.6d
+			y: 2.2d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "pooltable:pool_table" }
+			dependencies: ["6501CF792FCB92B2"]
+			description: [
+				"Build a proper guild tavern! Place a Pool Table, grab a Pool Cue, and challenge your co-op party to a round of 8-ball between boss expeditions."
+			]
+			tasks: [
+				{
+					id: "45AA2B9B8C1E2912"
+					type: "item"
+					item: "pooltable:pool_table"
+				}
+				{
+					id: "5C8056E9802163C0"
+					type: "item"
+					item: "pooltable:cue"
+				}
+			]
+			rewards: [
+				{
+					id: "1E764A8D20849B09"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 8
+				}
+				{
+					id: "38792119D0DB2E97"
+					type: "xp"
+					xp: 90
+				}
+			]
+		}
+		{
+			id: "001609CF89C5A4E2"
+			title: "OpenBlocks Elevators"
+			subtitle: "Instant vertical base travel with Jump / Sneak"
+			x: 0.0d
+			y: 4.4d
+			optional: true
+			shape: "hexagon"
+			size: 1.15d
+			icon: { id: "elevatorid:elevator_white" }
+			description: [
+				"Place two matching-color Elevators vertically aligned anywhere in your base or mine shaft."
+				""
+				"Stand on one and tap Space to teleport up, or Shift to teleport down — you can even camouflage them with any block!"
+			]
+			tasks: [
+				{
+					id: "5F7350AB3B6F80BC"
+					type: "item"
+					item: "elevatorid:elevator_white"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "29A66D2B034CD418"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 6
+				}
+				{
+					id: "0DF8778056DF689A"
+					type: "xp"
+					xp: 80
+				}
+			]
+		}
+		{
+			id: "239E7646BC87E7F5"
+			title: "Waystones, Warp Plates \\& Warp Stones"
+			subtitle: "Link co-op bases, farms \\& boss arenas across dimensions"
+			x: 2.2d
+			y: 4.4d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "waystones:waystone" }
+			dependencies: ["001609CF89C5A4E2"]
+			description: [
+				"Activate village Waystones as you explore, place your own at every outpost, and link paired Warp Plates for instant zero-XP short hops between base rooms."
+			]
+			tasks: [
+				{
+					id: "03B7526C4DDCC816"
+					type: "item"
+					item: "waystones:waystone"
+				}
+				{
+					id: "1C32AD0E4FCA6A9F"
+					type: "item"
+					item: "waystones:warp_stone"
+				}
+				{
+					id: "6D3D85DE07106B25"
+					type: "item"
+					item: "waystones:warp_plate"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "0EC869C5E9C57A31"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 8
+				}
+				{
+					id: "355EAF35A9EBF45D"
+					type: "xp"
+					xp: 95
+				}
+			]
+		}
+		{
+			id: "37EBE598C1B76EDB"
+			title: "Torchmaster: Spawn-Proofing \\& Cave Lighting"
+			subtitle: "Mega Torch, Dread Lamp \\& Feral Flare Lantern"
+			x: 4.4d
+			y: 4.4d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "torchmaster:megatorch" }
+			dependencies: ["239E7646BC87E7F5"]
+			description: [
+				"Keep your builds aesthetic without torch-spamming every roof:"
+				""
+				"• Mega Torch blocks natural hostile mob spawns in a wide 64-block radius."
+				"• Dread Lamp prevents passive mobs (bats, squids) from crowding your base."
+				"• Feral Flare Lantern fills huge caverns or halls with invisible light sources!"
+			]
+			tasks: [
+				{
+					id: "0EF71E841E053D20"
+					type: "item"
+					item: "torchmaster:megatorch"
+				}
+				{
+					id: "016FA4C7C31D7AFC"
+					type: "item"
+					item: "torchmaster:feral_flare_lantern"
+				}
+			]
+			rewards: [
+				{
+					id: "69C2FDC32F5EDA70"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 10
+				}
+				{
+					id: "2F47C571DC60BD2E"
+					type: "xp"
+					xp: 110
+				}
+			]
+		}
+		{
+			id: "0654D09A954228DD"
+			title: "Bountiful, Trading Post \\& Shipping Bin"
+			subtitle: "Village Bounty Boards, unified villager UI \\& automated crop selling"
+			x: 6.6d
+			y: 4.4d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "tradingpost:trading_post" }
+			dependencies: ["37EBE598C1B76EDB"]
+			description: [
+				"Supercharge village life and co-op economy:"
+				""
+				"• Bounty Board: Complete rotating town decrees for bonus loot and emeralds."
+				"• Trading Post: Trade with ALL nearby villagers from a single searchable screen!"
+				"• Shipping Bin: Drop surplus crops and goods to sell automatically."
+			]
+			tasks: [
+				{
+					id: "76B1026B01DD566F"
+					type: "item"
+					item: "bountiful:bountyboard"
+				}
+				{
+					id: "24A833993AAFC63E"
+					type: "item"
+					item: "tradingpost:trading_post"
+				}
+				{
+					id: "58BA7B4C2EC02B33"
+					type: "item"
+					item: "shippingbin:shipping_bin"
+				}
+			]
+			rewards: [
+				{
+					id: "0A5260518CD9BE88"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 10
+				}
+				{
+					id: "1F6CACBF1A818E1D"
+					type: "xp"
+					xp: 110
+				}
+			]
+		}
+	]
+}

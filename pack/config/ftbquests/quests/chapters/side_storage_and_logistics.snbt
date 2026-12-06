@@ -1,0 +1,689 @@
+{
+	id: "52C0E5079A824694"
+	group: "3B8D4F129C60A7E5"
+	order_index: 9
+	filename: "side_storage_and_logistics"
+	title: "Storage \\& Logistics"
+	icon: { id: "toms_storage:crafting_terminal" }
+	default_quest_shape: "rsquare"
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "20454D661E9A17FA"
+			title: "Tom's Simple Storage: Linked Chests"
+			subtitle: "Tier 1: Unify all touching chests, barrels \\& drawers into one terminal"
+			x: 0.0d
+			y: 0.0d
+			optional: true
+			shape: "hexagon"
+			size: 1.25d
+			icon: { id: "toms_storage:storage_terminal" }
+			description: [
+				"Tom's Simple Storage lets you link your entire chest wall into a single searchable, Refined-Storage-style interface right in Tier 1 (with custom Tier-1-friendly Synota recipes requiring no Diamonds or Nether Quartz)."
+				""
+				"1. Place an Inventory Connector touching any Chest, Barrel, Sophisticated Storage Controller, or Functional Storage Controller. All contiguous touching inventories link automatically."
+				""
+				"2. Attach a Storage Terminal directly onto the Inventory Connector (or any linked Inventory Trim) to search, sort, and pull items from every connected chest at once."
+			]
+			tasks: [
+				{
+					id: "0360C282228DF59E"
+					type: "item"
+					item: "toms_storage:inventory_connector"
+				}
+				{
+					id: "2E89EA9990647D0D"
+					type: "item"
+					item: "toms_storage:storage_terminal"
+				}
+			]
+			rewards: [
+				{
+					id: "3B1A79C0F930EC5F"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 6
+				}
+				{
+					id: "3CD662B538520241"
+					type: "xp"
+					xp: 80
+				}
+			]
+		}
+		{
+			id: "4F49B027E724BFFE"
+			title: "Tom's Crafting Terminal"
+			subtitle: "Craft directly using items stored across all your linked chests"
+			x: 2.2d
+			y: 0.0d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "toms_storage:crafting_terminal" }
+			dependencies: ["20454D661E9A17FA"]
+			description: [
+				"Upgrade your Storage Terminal into a Crafting Terminal with full JEI '+' recipe-transfer support."
+				""
+				"Shift-click any recipe in JEI while inside the Crafting Terminal to pull ingredients straight from every connected chest, barrel, or drawer wall."
+			]
+			tasks: [
+				{
+					id: "7C5A983F89A8918B"
+					type: "item"
+					item: "toms_storage:crafting_terminal"
+				}
+			]
+			rewards: [
+				{
+					id: "5D1C49A84963B85F"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 8
+				}
+				{
+					id: "4C3C945066E1C7A6"
+					type: "xp"
+					xp: 95
+				}
+			]
+		}
+		{
+			id: "588165AAE895B78A"
+			title: "Inventory Trim, Cables \\& Connectors"
+			subtitle: "Bridge gaps across rooms and link distant chest banks"
+			x: 4.4d
+			y: 0.0d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "toms_storage:inventory_cable" }
+			dependencies: ["4F49B027E724BFFE"]
+			description: [
+				"Need to bridge across a doorway or connect chests on another floor?"
+				""
+				"1. Inventory Trim links adjacent blocks cleanly (and can be disguised with a Paint Kit)."
+				""
+				"2. Run Inventory Cables from your Inventory Connector to an Inventory Cable Connector placed against a remote chest wall, drawer controller, or terminal."
+			]
+			tasks: [
+				{
+					id: "4D317263A386E5BB"
+					type: "item"
+					item: "toms_storage:trim"
+					count: 4L
+				}
+				{
+					id: "2F46878E14211FAC"
+					type: "item"
+					item: "toms_storage:inventory_cable"
+					count: 6L
+				}
+				{
+					id: "686864CE1999F283"
+					type: "item"
+					item: "toms_storage:inventory_cable_connector"
+				}
+			]
+			rewards: [
+				{
+					id: "511EED8783B760B3"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 8
+				}
+				{
+					id: "5E1B140D1AD4ADA5"
+					type: "xp"
+					xp: 95
+				}
+			]
+		}
+		{
+			id: "64F5B238B017D96D"
+			title: "Proxies, Filters \\& Configurator"
+			subtitle: "Route hoppers/pipes into your network and tune chest priority"
+			x: 6.6d
+			y: 0.0d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "toms_storage:inventory_configurator" }
+			dependencies: ["588165AAE895B78A"]
+			description: [
+				"Turn Tom's Simple Storage into an automated sorting hub:"
+				""
+				"1. Use the Inventory Configurator to set priorities (e.g. fill Functional Storage Drawers before overflow chests) or exclude specific chests."
+				""
+				"2. Place an Inventory Proxy or Basic Inventory Hopper with Item Filters, Polymorphic Filters, or Tag Filters to pull/push items into machines automatically."
+			]
+			tasks: [
+				{
+					id: "71E9CEFAF1098DBA"
+					type: "item"
+					item: "toms_storage:inventory_proxy"
+				}
+				{
+					id: "30DDA22BD556B0B6"
+					type: "item"
+					item: "toms_storage:inventory_configurator"
+				}
+				{
+					id: "61411C91CFD76050"
+					type: "item"
+					item: "toms_storage:item_filter"
+				}
+			]
+			rewards: [
+				{
+					id: "79B56F3A88864CB7"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 10
+				}
+				{
+					id: "1023464C9E301C37"
+					type: "xp"
+					xp: 110
+				}
+			]
+		}
+		{
+			id: "6EC8573429BCFA55"
+			title: "Wireless \\& Advanced Wireless Terminals"
+			subtitle: "Access your linked chests from anywhere around your base"
+			x: 8.8d
+			y: 0.0d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "toms_storage:wireless_terminal" }
+			dependencies: ["64F5B238B017D96D"]
+			description: [
+				"Craft a Wireless Terminal (Spyglass + Ender Pearl + Redstone) to open your linked Crafting Terminal remotely around your homestead."
+				""
+				"Later in Tier 3+, upgrade it on a Smithing Table with a Netherite Ingot into an Advanced Wireless Terminal for long-range and cross-dimensional access near a Beacon."
+			]
+			tasks: [
+				{
+					id: "25D186B9834E5790"
+					type: "item"
+					item: "toms_storage:wireless_terminal"
+				}
+			]
+			rewards: [
+				{
+					id: "40E873E5E18699A0"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 12
+				}
+				{
+					id: "1F983F5DCC366534"
+					type: "xp"
+					xp: 130
+				}
+			]
+		}
+		{
+			id: "120E44250BC78CFA"
+			title: "Functional Storage Drawers"
+			subtitle: "High-density single-item \\& auto-compacting drawer walls"
+			x: 0.0d
+			y: 2.2d
+			optional: true
+			shape: "hexagon"
+			size: 1.15d
+			icon: { id: "functionalstorage:compacting_drawer" }
+			description: [
+				"Functional Storage Drawers pair amazingly with Tom's Simple Storage AND Refined Storage:"
+				""
+				"1. Place a Storage Controller and use the Linking Tool to bind nearby 1x1, 2x2, 2x4, and Compacting Drawers (automatically converts Nuggets/Ingots/Blocks!)."
+				""
+				"2. Connect a Tom's Inventory Connector or RS2 External Storage directly to the Drawer Controller so all your bulk ores and drops appear in your terminal."
+			]
+			tasks: [
+				{
+					id: "5DEE7CB4182D26CD"
+					type: "item"
+					item: "functionalstorage:oak_1"
+					count: 4L
+				}
+				{
+					id: "1B7F887CF86A6EAC"
+					type: "item"
+					item: "functionalstorage:compacting_drawer"
+				}
+				{
+					id: "4E4226C4256D800A"
+					type: "item"
+					item: "functionalstorage:storage_controller"
+				}
+				{
+					id: "474AB8F3DF29ECB8"
+					type: "item"
+					item: "functionalstorage:linking_tool"
+				}
+			]
+			rewards: [
+				{
+					id: "57921CEB5FE6196E"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 8
+				}
+				{
+					id: "2FBD5726F1B966BD"
+					type: "xp"
+					xp: 95
+				}
+			]
+		}
+		{
+			id: "68D825259756D535"
+			title: "Sophisticated Storage \\& Upgrades"
+			subtitle: "Upgrade chests in place with Stack, Compacting \\& Void Upgrades"
+			x: 2.2d
+			y: 2.2d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "sophisticatedstorage:controller" }
+			dependencies: ["120E44250BC78CFA"]
+			description: [
+				"Convert any vanilla Chest or Barrel in-place with Tier Upgrades (Copper -> Iron -> Gold -> Diamond -> Netherite) and drop Stack Upgrades inside for massive slot counts."
+				""
+				"Place a Sophisticated Storage Controller touching your chest bank and link Tom's Simple Storage directly to the Controller for huge, lag-friendly storage."
+			]
+			tasks: [
+				{
+					id: "1C6E10571E9E6BA8"
+					type: "item"
+					item: "sophisticatedstorage:basic_tier_upgrade"
+				}
+				{
+					id: "299E800226594CCE"
+					type: "item"
+					item: "sophisticatedstorage:controller"
+				}
+			]
+			rewards: [
+				{
+					id: "0BBCFA77E3FF7F6D"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 8
+				}
+				{
+					id: "2A61246B8E74E6F3"
+					type: "xp"
+					xp: 95
+				}
+			]
+		}
+		{
+			id: "64C38063A798FAF9"
+			title: "Pipez: Fast Item, Fluid \\& Energy Routing"
+			subtitle: "Compact pipes with Basic -> Ultimate filterable upgrades"
+			x: 4.4d
+			y: 2.2d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "pipez:universal_pipe" }
+			dependencies: ["68D825259756D535"]
+			description: [
+				"Pipez provides clean, low-lag item, fluid, gas, energy, and universal pipes."
+				""
+				"Shift-right-click a pipe connection with a Wrench to set it to Extract, then insert Basic -> Improved -> Advanced -> Ultimate Upgrades for high speed, redstone control, and item filtering."
+			]
+			tasks: [
+				{
+					id: "1D230B458059E75A"
+					type: "item"
+					item: "pipez:item_pipe"
+					count: 8L
+				}
+				{
+					id: "00AA070325767049"
+					type: "item"
+					item: "pipez:energy_pipe"
+					count: 8L
+				}
+				{
+					id: "64128085993C82FF"
+					type: "item"
+					item: "pipez:basic_upgrade"
+				}
+			]
+			rewards: [
+				{
+					id: "566E6F6F4B49460C"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 8
+				}
+				{
+					id: "6BBD6A5345367A63"
+					type: "xp"
+					xp: 95
+				}
+			]
+		}
+		{
+			id: "2947E3A83E2C8620"
+			title: "Trash Cans: Clean Overflow Voiding"
+			subtitle: "Filterable Item, Fluid, Energy \\& Ultimate Trash Cans"
+			x: 6.6d
+			y: 2.2d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "trashcans:ultimate_trash_can" }
+			dependencies: ["64C38063A798FAF9"]
+			description: [
+				"Keep mob farms, quarries, and automated lines from jamming with cobble, bows, or excess byproducts."
+				""
+				"The Ultimate Trash Can voids filtered items, fluids, and surplus FE in a single block with a built-in 9-slot whitelist/blacklist."
+			]
+			tasks: [
+				{
+					id: "2471606592C19FA6"
+					type: "item"
+					item: "trashcans:item_trash_can"
+				}
+				{
+					id: "4C339DF838138E28"
+					type: "item"
+					item: "trashcans:ultimate_trash_can"
+				}
+			]
+			rewards: [
+				{
+					id: "55910EE3B2BBDF87"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 6
+				}
+				{
+					id: "727473EF13C4FF2A"
+					type: "xp"
+					xp: 85
+				}
+			]
+		}
+		{
+			id: "7570AAEE6C0D6A61"
+			title: "LaserIO: Precision Multi-Channel Routing"
+			subtitle: "Route items, fluids, FE \\& redstone through a single Laser Node"
+			x: 8.8d
+			y: 2.2d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "laserio:laser_node" }
+			dependencies: ["2947E3A83E2C8620"]
+			description: [
+				"LaserIO nodes transfer items, fluids, energy, and redstone across up to 16 color-coded channels on a single block face."
+				""
+				"Link nodes with a Laser Wrench, insert Item/Fluid/Energy/Chemical Cards, and add Card Overclockers and Filters for surgical machine automation."
+			]
+			tasks: [
+				{
+					id: "1EE9921C254663D2"
+					type: "item"
+					item: "laserio:laser_node"
+					count: 2L
+				}
+				{
+					id: "50BF878F84F0E4C7"
+					type: "item"
+					item: "laserio:laser_wrench"
+				}
+				{
+					id: "32A06C15B1E78E7A"
+					type: "item"
+					item: "laserio:card_item"
+				}
+			]
+			rewards: [
+				{
+					id: "0BECBD07D01DB937"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 12
+				}
+				{
+					id: "2C3AF8922B8BE5DD"
+					type: "xp"
+					xp: 140
+				}
+			]
+		}
+		{
+			id: "38346EDF7AA8DE94"
+			title: "Tier 3: Refined Storage 2 Core"
+			subtitle: "Transition from chests to digital disks \\& autocrafting"
+			x: 0.0d
+			y: 4.4d
+			optional: true
+			shape: "hexagon"
+			size: 1.15d
+			icon: { id: "refinedstorage:controller" }
+			description: [
+				"Once you enter Tier 3, Refined Storage 2 unlocks true digital storage disks, high-speed autocrafting, and cross-dimensional wireless terminals."
+				""
+				"Tip: Connect an External Storage to your existing Functional Storage or Sophisticated Storage Controller so you don't even have to move your bulk items!"
+			]
+			tasks: [
+				{
+					id: "1293714B2AF563DD"
+					type: "gamestage"
+					stage: "tier_3_scorched_depths"
+					title: "Requires Tier 3: Scorched Depths"
+					icon: { id: "synota:sun_spirit_trophy" }
+				}
+				{
+					id: "51433E3B0DB6FEF5"
+					type: "item"
+					item: "refinedstorage:controller"
+				}
+				{
+					id: "3E4486361990C78D"
+					type: "item"
+					item: "refinedstorage:disk_drive"
+				}
+				{
+					id: "2B4831151DAB4E7C"
+					type: "item"
+					item: "refinedstorage:crafting_grid"
+				}
+			]
+			rewards: [
+				{
+					id: "3655D78781FE0CC1"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2
+				}
+				{
+					id: "7061BF96901563CA"
+					type: "xp"
+					xp: 180
+				}
+			]
+		}
+		{
+			id: "6DEE0B7ED09FFF3B"
+			title: "RS2 Autocrafting \\& ExtraStorage"
+			subtitle: "Automate complex multi-step recipes and massive disks"
+			x: 2.2d
+			y: 4.4d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "refinedstorage:autocrafter" }
+			dependencies: ["38346EDF7AA8DE94"]
+			description: [
+				"Encode crafting and processing patterns in a Pattern Grid and load them into Autocrafters (or ExtraStorage's Iron/Gold/Diamond/Netherite Crafters with far more pattern slots)."
+				""
+				"Cable Tiers (Elite/Ultra/Mega Importers \\& Exporters) let you feed high-throughput factories effortlessly."
+			]
+			tasks: [
+				{
+					id: "255F5C8B59B3AEF2"
+					type: "item"
+					item: "refinedstorage:pattern_grid"
+				}
+				{
+					id: "53B01EFACD6BA656"
+					type: "item"
+					item: "refinedstorage:autocrafter"
+				}
+				{
+					id: "4D3473E05EA5027B"
+					type: "item"
+					item: "extrastorage:iron_crafter"
+				}
+			]
+			rewards: [
+				{
+					id: "797A54B2E54307A8"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "6B5EB6BE07744382"
+					type: "xp"
+					xp: 200
+				}
+			]
+		}
+		{
+			id: "35EE611F6FB9F551"
+			title: "Wireless Crafting Grid \\& Infinity Booster"
+			subtitle: "Craft from your digital network anywhere across dimensions"
+			x: 4.4d
+			y: 4.4d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "refinedstorage_quartz_arsenal:wireless_crafting_grid" }
+			dependencies: ["6DEE0B7ED09FFF3B"]
+			description: [
+				"Bind a Quartz Arsenal Wireless Crafting Grid to your RS2 network via a Wireless Transmitter."
+				""
+				"Drop an Infinity Card or Dimension Card into the Wireless Transmitter for unlimited range — even from the Nether, Aether, End, or Eternal Starlight!"
+			]
+			tasks: [
+				{
+					id: "7408B6CDCFEA8B4A"
+					type: "item"
+					item: "refinedstorage:wireless_transmitter"
+				}
+				{
+					id: "4147B57FC6340B55"
+					type: "item"
+					item: "refinedstorage_quartz_arsenal:wireless_crafting_grid"
+				}
+				{
+					id: "7B45D40A36775540"
+					type: "item"
+					item: "rsinfinitybooster:infinity_card"
+				}
+			]
+			rewards: [
+				{
+					id: "31617E0D59566CB8"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 4
+				}
+				{
+					id: "2045B7588466C0C5"
+					type: "xp"
+					xp: 240
+				}
+			]
+		}
+		{
+			id: "7660201EE88AF520"
+			title: "Flux Networks: Wireless Global Power"
+			subtitle: "Zero-loss cross-dimensional FE distribution \\& player charging"
+			x: 6.6d
+			y: 4.4d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "fluxnetworks:flux_controller" }
+			dependencies: ["38346EDF7AA8DE94"]
+			description: [
+				"Craft Flux Dust by crushing Redstone under Obsidian against Bedrock (or Obsidian on top of Bedrock/Flux Block)."
+				""
+				"Attach Flux Plugs to generators, Flux Points to machines, and a Flux Controller to wirelessly charge your inventory, curios, and armor from anywhere."
+			]
+			tasks: [
+				{
+					id: "4AB5A6A6E1578673"
+					type: "item"
+					item: "fluxnetworks:flux_plug"
+				}
+				{
+					id: "53E9E281420CC177"
+					type: "item"
+					item: "fluxnetworks:flux_point"
+				}
+				{
+					id: "236C1592DBFFB0CE"
+					type: "item"
+					item: "fluxnetworks:flux_controller"
+				}
+			]
+			rewards: [
+				{
+					id: "224C1BD1B3BDBCCD"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "04CBA0C4F1692BD5"
+					type: "xp"
+					xp: 200
+				}
+			]
+		}
+		{
+			id: "0F48A4547AFF3907"
+			title: "Compact Machines: Pocket Factory Rooms"
+			subtitle: "Build entire farms and reactors inside a single lag-free block"
+			x: 8.8d
+			y: 4.4d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "compactmachines:personal_shrinking_device" }
+			dependencies: ["7660201EE88AF520"]
+			description: [
+				"Compact Machines let you tuck noisy mob farms, bees, or Mekanism factories inside dedicated single-block pocket dimensions."
+				""
+				"Right-click a Compact Machine with the Personal Shrinking Device to step inside, and route items/power through its walls cleanly."
+			]
+			tasks: [
+				{
+					id: "362A76964B7E75BE"
+					type: "item"
+					item: "compactmachines:personal_shrinking_device"
+				}
+				{
+					id: "442DE02F62F9AA5B"
+					type: "item"
+					item: "compactmachines:wall"
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "133E96FAC2DEFAEA"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "678F4CAF11637A06"
+					type: "xp"
+					xp: 200
+				}
+			]
+		}
+	]
+}

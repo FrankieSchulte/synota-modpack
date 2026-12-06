@@ -93,6 +93,13 @@ public final class LockedContentHandler {
     private final Map<String, Long> lastOreHintByPlayerTier = new ConcurrentHashMap<>();
     private final Map<String, Long> lastLockFeedbackByKey = new ConcurrentHashMap<>();
 
+    // Cached reflective access to AStages' live AOreManager so the "Vein crumbled to stone"
+    // toast only ever fires when AStages is actually hiding/disguising that ore for the player.
+    private static volatile boolean astagesOreLookupInitialized = false;
+    private static volatile Object astagesOreManagerInstance = null;
+    private static volatile Method astagesHolderServerAndPlayer = null;
+    private static volatile Method astagesOreGetRestriction = null;
+
     private Method curiosGetInventoryMethod;
     private Method curiosSetEquippedMethod;
     private Method curiosGetCuriosMapMethod;
@@ -661,6 +668,12 @@ public final class LockedContentHandler {
         int playerTier = ProgressionSyncHandler.getPartyTier(player);
         if (playerTier >= requiredTier) return;
 
+        // Verify with AStages that this ore block is actually disguised/restricted for this player.
+        // Never show a false "Vein crumbled to stone" toast for ores the player can already see and mine.
+        if (!isOreActuallyRestrictedByAStages(player, event.getState())) {
+            return;
+        }
+
         long nowMs = Util.getMillis();
         long cooldownMs = SynotaConfig.SERVER.lockedOreHintCooldownSeconds.get() * 1000L;
         String key = player.getUUID() + ":" + requiredTier;
@@ -676,6 +689,43 @@ public final class LockedContentHandler {
                 "Sealed Tier " + tier.roman + " Vein",
                 "Vein crumbled to stone · " + tier.unlockRequirementHint()
         ));
+    }
+
+    /**
+     * Queries AStages' live {@code ARestrictionManager.ORE_INSTANCE.getRestriction(AHolder.serverAndPlayer(player), state)}
+     * so we never show a "Vein crumbled to stone" toast when the player can actually see and harvest the ore.
+     */
+    private static boolean isOreActuallyRestrictedByAStages(ServerPlayer player, BlockState state) {
+        if (!ModList.get().isLoaded("astages")) {
+            return false;
+        }
+        try {
+            if (!astagesOreLookupInitialized) {
+                synchronized (LockedContentHandler.class) {
+                    if (!astagesOreLookupInitialized) {
+                        Class<?> managerCls = Class.forName("com.alessandro.astages.engine.ARestrictionManager");
+                        Object oreManager = managerCls.getField("ORE_INSTANCE").get(null);
+                        Class<?> holderCls = Class.forName("com.alessandro.astages.api.holder.AHolder");
+                        Method serverAndPlayer = holderCls.getMethod("serverAndPlayer", Player.class);
+                        Method getRestriction = oreManager.getClass().getMethod("getRestriction", holderCls, BlockState.class);
+
+                        astagesOreManagerInstance = oreManager;
+                        astagesHolderServerAndPlayer = serverAndPlayer;
+                        astagesOreGetRestriction = getRestriction;
+                        astagesOreLookupInitialized = true;
+                    }
+                }
+            }
+            if (astagesOreManagerInstance == null || astagesHolderServerAndPlayer == null || astagesOreGetRestriction == null) {
+                return false;
+            }
+            Object holder = astagesHolderServerAndPlayer.invoke(null, player);
+            Object restriction = astagesOreGetRestriction.invoke(astagesOreManagerInstance, holder, state);
+            return restriction != null;
+        } catch (Throwable t) {
+            SynotaCore.LOGGER.debug("[Synota] AStages ore restriction check failed: {}", t.toString());
+            return false;
+        }
     }
 
     @SubscribeEvent

@@ -2,6 +2,7 @@ enableVsync:false
 renderDistance:8
 simulationDistance:8
 maxFps:120
+mipmapLevels:2
 tutorialStep:none
 joinedFirstServer:true
 skipMultiplayerWarning:true

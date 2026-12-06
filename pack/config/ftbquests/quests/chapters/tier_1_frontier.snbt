@@ -18,15 +18,15 @@
 			size: 1.30d
 			icon: { id: "synota:guild_initiation_seal" }
 			description: [
-				"Iron, Tin, Silver, and Lead ores are now revealed underground, along with foundational Tech and Magic stations.",
-				"",
-				"• Top Lane (Tech I): Productive Metalworks Foundry, Silent Gear blueprints, and Just Dire Things Primogel Goo leading to the Foundry Seal.",
-				"",
-				"• Bottom Lane (Magic I): Ars Nouveau spellcraft and Iron's Spells leading to the Arcane Seal.",
-				"",
-				"• Center Spine: Prepare your combat loadout, explore Trial Chambers or deep caverns, and defeat a Tier 1 Frontier Guardian to unseal Tier 2.",
-				"",
-				"Optional side mods such as Backpacks, Sophisticated Storage, Waystones, and Relics have dedicated walkthroughs in the Side Guides section."
+				"Iron, Tin, Silver, Lead, Sulfur, Phosphorite, and Anthralite ores are now revealed underground, along with foundational Tech, Magic, and Tom's Simple Storage stations."
+				""
+				"• Top Lane (Tech I): Productive Metalworks Foundry, Silent Gear blueprints, and Just Dire Things Primogel Goo leading to the Foundry Seal."
+				""
+				"• Bottom Lane (Magic I): Ars Nouveau spellcraft and Iron's Spells leading to the Arcane Seal."
+				""
+				"• Center Spine: Link your chests with Tom's Simple Storage, prepare your combat loadout, explore Trial Chambers or deep caverns, and defeat a Tier 1 Frontier Guardian to unseal Tier 2."
+				""
+				"Side mods — including Storage \\& Logistics, Arcane \\& Occult Arts, Engineering \\& Automation, Scorched Guns, Enigmatic \\& Enchanting, and Building \\& Decor — have dedicated walkthrough tabs in Side Guides \\& Expeditions."
 			]
 			tasks: [
 				{
@@ -1402,6 +1402,92 @@
 					id: "11A1D01756EF3B69"
 					type: "xp"
 					xp: 75
+				}
+			]
+		}
+		{
+			id: "0BFCF457D69F6F5B"
+			title: "Tom's Simple Storage: Linked Chests"
+			subtitle: "Optional: Link your Tier 1 chests into one searchable terminal"
+			x: 0.0d
+			y: -2.2d
+			optional: true
+			shape: "hexagon"
+			size: 1.10d
+			icon: { id: "toms_storage:storage_terminal" }
+			dependencies: ["73B304EF31724121"]
+			description: [
+				"Tired of digging through twenty scattered chests in Tier 1? Tom's Simple Storage links all your chests, barrels, and drawers into one unified Refined-Storage-style interface!"
+				""
+				"1. Craft an Inventory Connector (Iron, Planks, Chest, Repeater \\& Lapis — no Diamonds or Nether Quartz needed!) and place it touching your chest wall."
+				""
+				"2. Place a Storage Terminal onto the Inventory Connector to search and pull from every touching chest at once. See the Storage \\& Logistics side tab for Cables, Filters \\& Wireless Terminals."
+			]
+			tasks: [
+				{
+					id: "58645FE0DCFAC882"
+					type: "item"
+					item: "toms_storage:inventory_connector"
+				}
+				{
+					id: "1AE7C59E00A128E5"
+					type: "item"
+					item: "toms_storage:storage_terminal"
+				}
+			]
+			rewards: [
+				{
+					id: "7FB0156C567E64A9"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 6
+				}
+				{
+					id: "3C7C805A127D6739"
+					type: "xp"
+					xp: 80
+				}
+			]
+		}
+		{
+			id: "0BEEF77B5E97ED32"
+			title: "Tom's Crafting Terminal \\& Cables"
+			subtitle: "Optional: Craft directly out of linked chests and bridge across rooms"
+			x: 0.0d
+			y: -4.4d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "toms_storage:crafting_terminal" }
+			dependencies: ["0BFCF457D69F6F5B"]
+			description: [
+				"Upgrade your Storage Terminal into a Crafting Terminal so JEI '+' clicks pull ingredients straight out of your entire linked chest network."
+				""
+				"Use Inventory Trim and Inventory Cables + Cable Connectors to link chests across hallways, basements, or drawer walls without clutter."
+			]
+			tasks: [
+				{
+					id: "120654C08F0EB62B"
+					type: "item"
+					item: "toms_storage:crafting_terminal"
+				}
+				{
+					id: "46E436DEC708056F"
+					type: "item"
+					item: "toms_storage:inventory_cable"
+					count: 6L
+				}
+			]
+			rewards: [
+				{
+					id: "46F574B040B5398B"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 8
+				}
+				{
+					id: "3A07BFF0F0955944"
+					type: "xp"
+					xp: 95
 				}
 			]
 		}

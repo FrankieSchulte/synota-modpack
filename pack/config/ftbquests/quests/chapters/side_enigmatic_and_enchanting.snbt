@@ -1,0 +1,509 @@
+{
+	id: "0203CD312476AEF2"
+	group: "3B8D4F129C60A7E5"
+	order_index: 13
+	filename: "side_enigmatic_and_enchanting"
+	title: "Enigmatic, Relics \\& Enchanting"
+	icon: { id: "apothic_enchanting:endshelf" }
+	default_quest_shape: "rsquare"
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "58A816653C2C6C44"
+			title: "Apothic Enchanting: Eterna, Quanta \\& Arcana"
+			subtitle: "Tier 1: Break past vanilla level-30 enchanting"
+			x: 0.0d
+			y: 0.0d
+			optional: true
+			shape: "hexagon"
+			size: 1.20d
+			icon: { id: "minecraft:enchanting_table" }
+			description: [
+				"Apothic Enchanting overhauls the Enchanting Table with three key stats:"
+				""
+				"• Eterna: Raises maximum enchanting level (up to Level 100!)."
+				"• Quanta: Adds randomness \\& unlocks higher enchantment power."
+				"• Arcana: Increases rarity and number of enchantments rolled (and unlocks Infusion Enchanting!)."
+			]
+			tasks: [
+				{
+					id: "73230625609AB406"
+					type: "item"
+					item: "minecraft:enchanting_table"
+				}
+				{
+					id: "2F8E6D825260CE13"
+					type: "item"
+					item: "minecraft:bookshelf"
+					count: 15L
+				}
+			]
+			rewards: [
+				{
+					id: "6DA89A0EC569653B"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 6
+				}
+				{
+					id: "493C5ABEFEDD90D1"
+					type: "xp"
+					xp: 85
+				}
+			]
+		}
+		{
+			id: "36F5D3A4AEBA29BE"
+			title: "Seashelves \\& Hellshelves"
+			subtitle: "Push past level 30 with aquatic \\& nether bookshelves"
+			x: 2.2d
+			y: 0.0d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "apothic_enchanting:seashelf" }
+			dependencies: ["58A816653C2C6C44"]
+			description: [
+				"Upgrade beyond standard wooden bookshelves with Seashelves (boosts Arcana) and Hellshelves (boosts Quanta \\& Eterna)."
+				""
+				"Infuse shelves inside the Enchanting Table itself to create Infused Seashelves, Glowing Hellshelves, and Blazing Hellshelves!"
+			]
+			tasks: [
+				{
+					id: "1D3BFA488679F73F"
+					type: "item"
+					item: "apothic_enchanting:seashelf"
+					count: 4L
+				}
+				{
+					id: "35937E2ECDECDB67"
+					type: "item"
+					item: "apothic_enchanting:hellshelf"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "70B5D44B938481F0"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 10
+				}
+				{
+					id: "7C5410AA1C0ADEDB"
+					type: "xp"
+					xp: 120
+				}
+			]
+		}
+		{
+			id: "2D4104596983D922"
+			title: "Endshelves \\& Draconic Endshelf"
+			subtitle: "Reach max Eterna \\& roll mythic treasure enchantments"
+			x: 4.4d
+			y: 0.0d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "apothic_enchanting:draconic_endshelf" }
+			dependencies: ["36F5D3A4AEBA29BE"]
+			description: [
+				"Combine End Stone, Ender Pearls, and Dragon Heads to craft Endshelves, Pearl Endshelves, and the Draconic Endshelf — reaching peak enchanting levels for endgame gear."
+			]
+			tasks: [
+				{
+					id: "7C1563A1215D8F75"
+					type: "item"
+					item: "apothic_enchanting:endshelf"
+					count: 2L
+				}
+				{
+					id: "1B6C4F92B60CABB3"
+					type: "item"
+					item: "apothic_enchanting:draconic_endshelf"
+				}
+			]
+			rewards: [
+				{
+					id: "67379F11B858A04A"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "1DFC50C58B86BEA6"
+					type: "xp"
+					xp: 220
+				}
+			]
+		}
+		{
+			id: "43DC8A9158D127C4"
+			title: "Enchantment Library \\& Library of Alexandria"
+			subtitle: "Store infinite enchanted books \\& extract any exact level"
+			x: 6.6d
+			y: 0.0d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "apothic_enchanting:ender_library" }
+			dependencies: ["2D4104596983D922"]
+			description: [
+				"Never hoard 40 chests of random enchanted books again!"
+				""
+				"Dump every enchanted book you find into an Enchantment Library (and later upgrade to the Library of Alexandria) to pool points and print custom high-level books on demand."
+			]
+			tasks: [
+				{
+					id: "16E1D7DEEB2D6188"
+					type: "item"
+					item: "apothic_enchanting:library"
+				}
+				{
+					id: "472521FB125D4C12"
+					type: "item"
+					item: "apothic_enchanting:ender_library"
+				}
+			]
+			rewards: [
+				{
+					id: "5396EB84DDD7CE74"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 4
+				}
+				{
+					id: "0C745B6318D62B49"
+					type: "xp"
+					xp: 250
+				}
+			]
+		}
+		{
+			id: "3E62CE9806986706"
+			title: "Relics \\& Reliquified Artifacts"
+			subtitle: "Hold Left Shift on any Relic/Artifact to inspect \\& level it up"
+			x: 0.0d
+			y: 2.2d
+			optional: true
+			shape: "hexagon"
+			size: 1.15d
+			icon: { id: "relics:relic_experience_bottle" }
+			description: [
+				"Artifacts and Relics in Synota use the Relics leveling \\& research system:"
+				""
+				"1. Hover over any Relic or Artifact and hold Left Shift (Research Relic) to open its star-constellation Research screen."
+				""
+				"2. Use the relic in combat/exploration or spend Relic Experience to unlock and level up its active and passive abilities!"
+			]
+			tasks: [
+				{
+					id: "224066C5803E51EF"
+					type: "item"
+					item: "relics:relic_experience_bottle"
+				}
+			]
+			rewards: [
+				{
+					id: "628FBD2E83522EEB"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 8
+				}
+				{
+					id: "4C13BF36310CE32C"
+					type: "xp"
+					xp: 100
+				}
+			]
+		}
+		{
+			id: "0133CB5990130813"
+			title: "Reliquary: Tome of Alkahestry"
+			subtitle: "Duplicate redstone, metals \\& gems using Redstone/Glowstone charge"
+			x: 2.2d
+			y: 2.2d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "reliquary:alkahestry_tome" }
+			dependencies: ["3E62CE9806986706"]
+			description: [
+				"Reliquary Reincarnations adds classic alchemical relics and utility charms dropped from mobs and crafted from monster parts."
+				""
+				"Charge the Tome of Alkahestry with Redstone or Glowstone to transmute and duplicate crafting materials right in your crafting grid!"
+			]
+			tasks: [
+				{
+					id: "3C8081C4470FBEF5"
+					type: "item"
+					item: "reliquary:alkahestry_tome"
+				}
+			]
+			rewards: [
+				{
+					id: "00E421EBFB9D843C"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 10
+				}
+				{
+					id: "7785BB8415ADD187"
+					type: "xp"
+					xp: 125
+				}
+			]
+		}
+		{
+			id: "0F448B30A1CF75B2"
+			title: "Reliquary Utilities: Lantern, Coin \\& Medallion"
+			subtitle: "Auto-torch dark caves, magnetize drops \\& bank player XP"
+			x: 4.4d
+			y: 2.2d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "reliquary:hero_medallion" }
+			dependencies: ["0133CB5990130813"]
+			description: [
+				"Three beloved Reliquary adventure gadgets:"
+				""
+				"• Lantern of Paranoia: Automatically places torches from your inventory in dark spots while caving."
+				"• Fortune Coin: Toggleable item \\& XP magnet."
+				"• Hero's Medallion: Stores unlimited player XP safely so you never lose levels on death!"
+			]
+			tasks: [
+				{
+					id: "21C8C9A7B0BB3494"
+					type: "item"
+					item: "reliquary:lantern_of_paranoia"
+				}
+				{
+					id: "0E02CEE154287CCD"
+					type: "item"
+					item: "reliquary:fortune_coin"
+				}
+				{
+					id: "33A07C0AE447F5D2"
+					type: "item"
+					item: "reliquary:hero_medallion"
+				}
+			]
+			rewards: [
+				{
+					id: "756E6E8637750BAC"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 12
+				}
+				{
+					id: "2BFD5B125CE8919C"
+					type: "xp"
+					xp: 145
+				}
+			]
+		}
+		{
+			id: "141D39D027F7E883"
+			title: "Reliquary: Fertile Lily Pad \\& Angelheart Vial"
+			subtitle: "Turbo-grow crops and cheat death once in combat"
+			x: 6.6d
+			y: 2.2d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "reliquary:fertile_lily_pad" }
+			dependencies: ["0F448B30A1CF75B2"]
+			description: [
+				"Float Fertile Lily Pads in your farm water channels to dramatically accelerate nearby crop growth."
+				""
+				"Keep an Angelheart Vial in your inventory to shatter on lethal damage and save you from a fatal blow!"
+			]
+			tasks: [
+				{
+					id: "51953492764DA92E"
+					type: "item"
+					item: "reliquary:fertile_lily_pad"
+				}
+				{
+					id: "5BAB535A6FBFD4AE"
+					type: "item"
+					item: "reliquary:angelheart_vial"
+				}
+			]
+			rewards: [
+				{
+					id: "12A33BC0A94A9069"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 12
+				}
+				{
+					id: "49D1401970F4E39F"
+					type: "xp"
+					xp: 145
+				}
+			]
+		}
+		{
+			id: "722B42C2F8E41197"
+			title: "Tier 3: Enigmatic Legacy Plus"
+			subtitle: "Read The Acknowledgment \\& craft Magnet, Ender \\& Dislocation Rings"
+			x: 0.0d
+			y: 4.4d
+			optional: true
+			shape: "hexagon"
+			size: 1.15d
+			icon: { id: "enigmaticlegacyplus:the_acknowledgment" }
+			description: [
+				"Enigmatic Legacy Plus adds powerful Curios rings, charms, spellstones, and endgame Etherium alloys."
+				""
+				"Read The Acknowledgment for every recipe and lore entry, and start with quality-of-life curios like the Iron Ring, Magnet Ring, and Ring of Ender."
+			]
+			tasks: [
+				{
+					id: "663992BAB41B6233"
+					type: "gamestage"
+					stage: "tier_3_scorched_depths"
+					title: "Requires Tier 3: Scorched Depths"
+					icon: { id: "synota:sun_spirit_trophy" }
+				}
+				{
+					id: "74F711FFB05B1B76"
+					type: "item"
+					item: "enigmaticlegacyplus:the_acknowledgment"
+				}
+				{
+					id: "1576D3E892C01CD1"
+					type: "item"
+					item: "enigmaticlegacyplus:magnet_ring"
+				}
+			]
+			rewards: [
+				{
+					id: "19C7BF4E85C0DE50"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2
+				}
+				{
+					id: "794D3BC656C68937"
+					type: "xp"
+					xp: 180
+				}
+			]
+		}
+		{
+			id: "179A063FFC285050"
+			title: "Scrolls of A Thousand Curses \\& XP"
+			subtitle: "Craft Scrolls of Ageless Wisdom \\& Heaven's Grace"
+			x: 2.2d
+			y: 4.4d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "enigmaticlegacyplus:xp_scroll" }
+			dependencies: ["722B42C2F8E41197"]
+			description: [
+				"Equip a Scroll of Ageless Wisdom to absorb and bank XP seamlessly, or craft the Scroll of Postmortal Recall and Heaven's Grace as you climb into Tier 4."
+			]
+			tasks: [
+				{
+					id: "607650151F6D09F0"
+					type: "item"
+					item: "enigmaticlegacyplus:blank_scroll"
+				}
+				{
+					id: "7E1391245A5110CB"
+					type: "item"
+					item: "enigmaticlegacyplus:xp_scroll"
+				}
+			]
+			rewards: [
+				{
+					id: "376E3D339D545B91"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "1DD58A342FD46B5C"
+					type: "xp"
+					xp: 190
+				}
+			]
+		}
+		{
+			id: "5D009133C4ED1D8A"
+			title: "Opt-In Challenge: Ring of the Seven Curses"
+			subtitle: "Warning: Permanent brutal curses for unique Eldritch loot \\& power!"
+			x: 4.4d
+			y: 4.4d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "enigmaticlegacyplus:cursed_ring" }
+			dependencies: ["722B42C2F8E41197"]
+			description: [
+				"HIGH-RISK OPT-IN CHALLENGE: Equipping the Ring of the Seven Curses permanently binds seven harsh curses (double damage taken, neutral mobs turn hostile, armor fragility, and more) in exchange for extra Fortune, Looting, unique cursed drops, and forbidden endgame artifacts."
+				""
+				"Only put it on if you genuinely want the hardcore cursed path!"
+			]
+			tasks: [
+				{
+					id: "7511DC46B26211F2"
+					type: "item"
+					item: "enigmaticlegacyplus:cursed_ring"
+				}
+			]
+			rewards: [
+				{
+					id: "26939DB0B6DD5CC5"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 4
+				}
+				{
+					id: "01CF9679FDE8CADD"
+					type: "xp"
+					xp: 240
+				}
+			]
+		}
+		{
+			id: "08C7C277B20A2620"
+			title: "Tier 4: Etherium Forging \\& Spellstones"
+			subtitle: "Smelt Etherium Ingots \\& wield endgame Spellstones"
+			x: 6.6d
+			y: 4.4d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "enigmaticlegacyplus:etherium_ingot" }
+			dependencies: ["179A063FFC285050"]
+			description: [
+				"Mine Etherium Ore in the End (Tier 4) to forge Etherium Armor, the Etherium Broadsword/Hammer/Scythe, and Tier 5 Convergence Catalysts."
+				""
+				"Hunt dungeon and boss Spellstones (Heart of the Earth, Blazing Core, Eye of the Nebula, Angel's Blessing) to slot into your Spellstone Curio!"
+			]
+			tasks: [
+				{
+					id: "1C3B470537538804"
+					type: "gamestage"
+					stage: "tier_4_void_mastery"
+					title: "Requires Tier 4: Void \\& Mastery"
+					icon: { id: "synota:nether_lord_trophy" }
+				}
+				{
+					id: "16CAC953F5335345"
+					type: "item"
+					item: "enigmaticlegacyplus:etherium_ingot"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "2CF7B23542B0F10D"
+					type: "item"
+					item: "lightmanscurrency:coin_emerald"
+				}
+				{
+					id: "10283ED17B13CAF7"
+					type: "xp"
+					xp: 300
+				}
+			]
+		}
+	]
+}

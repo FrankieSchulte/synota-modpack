@@ -162,7 +162,7 @@ hash = "bda153d1a49e6948e361c7966fd4f046faaaec185898ccf28a7bfd5e2f614c49"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
-hash = "91a50ade940d17e93a9e5feba5f5b299283fff60540d59283ff6ea6426f5208a"
+hash = "4ab347f1ee82c3224695b53e62665a8d0e20101058903e81d74523a4cf80705a"
 
 [[files]]
 file = "config/defaultoptions/servers.dat"
@@ -293,12 +293,20 @@ file = "config/ftbquests/quests/chapters/market_materials_and_trackers.snbt"
 hash = "cd1e755284730056fde41782565ea97f0d4a3dbc2e7132d2867eb467d797a2bb"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/side_arcane_and_occult.snbt"
+hash = "2908bf89fbeb75512fefb40291fd1a736e50d05b4659095aa7435c7ac8651652"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/side_armors_compendium.snbt"
 hash = "d62feaf2e92a8ff24f2df41e7967d6cd4cd445bd0c6b2c8ae6502519d118ca5b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/side_boss_bestiary.snbt"
 hash = "f51d6ae56e8ef4dcfd2e1aa7377ca3008dd1a1231fa7ef752457bd992cdfd221"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/side_building_and_decor.snbt"
+hash = "ab0e40098cf0af9c94adebf3fa96b80145bbe58cc01020b3603d23831df5bac1"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/side_combat_and_relics.snbt"
@@ -309,12 +317,28 @@ file = "config/ftbquests/quests/chapters/side_culinary_and_ranching.snbt"
 hash = "79fb1a612d5685f50f427cf46effc4be8f0d95b5803c494d3083885c05964cd4"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/side_engineering_and_automation.snbt"
+hash = "2fc9257107872476a4873d1f6cf5541a407dcf7e1dc3a5ac7b29937a97af0e9a"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/side_enigmatic_and_enchanting.snbt"
+hash = "1505d4fb1a2f302c0e5a7f0590fc12ba993927c0650a77e57f1dcb45db68fb1c"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/side_homestead_and_utilities.snbt"
 hash = "fb0d26a4787539962ffc65710e330f95ded5f1e50205a4a926debdc3bffc8fbe"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/side_scorched_guns_arsenal.snbt"
+hash = "7951ad7d3fb6b1186d1358156348c2a61933cad114572d9a02e0d3e74f2c50d2"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/side_starlight_and_bosses.snbt"
 hash = "292cba3a53475512f0327d1408a4963abb5f7d050ca046c9318e9bd33820d006"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/side_storage_and_logistics.snbt"
+hash = "ef62aef28c8e5966baebca05dc1e6d50ca7a9e6b678f4f274bdeaa189b975cb7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/side_weapons_magic.snbt"
@@ -334,7 +358,7 @@ hash = "c97bf801ccf8aae500904107ac27e184b151f49d55e03f973eebf8fb4beca916"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tier_1_frontier.snbt"
-hash = "3d311295e4d0899fbcef353bd746f28bd50bd4a865a9be2dba75bd8ce6a859cd"
+hash = "d8e5e327569ae6af2b49270a6fa08b8ffe222138c1a3ad21b17c177331e09373"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tier_2_sky_and_steel.snbt"
@@ -554,7 +578,7 @@ hash = "ba69b5837a76712bb15a0c8985b4735a732a81fecaccc64f0c1b07ff62c924a4"
 
 [[files]]
 file = "config/sodium-options.json"
-hash = "abe23c20d2f312efe7f15931657a68a0000984f609f861ac25e2da16e7f96fc3"
+hash = "6c1ffa18f76aec6a29ed1d5ad79140dac986bb1d690350e6bb767b3d77deb17c"
 
 [[files]]
 file = "config/sound_physics_remastered/occlusion.properties"
@@ -8066,7 +8090,7 @@ hash = "ec22ef99c458169e9b1028bf8aae541f84ef96158a76f429e2756d6bdb3d9fa8"
 
 [[files]]
 file = "kubejs/server_scripts/03_recipes_and_unification.js"
-hash = "26f0be5403f6fbfb5703d9c66d12b2dab5136beb3f4ef6a2f0f09249b5915581"
+hash = "86004f5ee96fdd4791aa096c30ecaa9c2932d631ff42a7a1c63b89cb5bd083eb"
 
 [[files]]
 file = "kubejs/server_scripts/04_loot_and_bosses.js"
@@ -9640,7 +9664,7 @@ metafile = true
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "c6855d6cd60b319072f65b51297686560c17f09ee667649fb2d31333dc0d3d87"
+hash = "20b1a390d2f8f844ce5897f489d7fa1f4abaf88191340997961b6d69c0205e64"
 
 [[files]]
 file = "mods/synota_oracle-2.0.0.jar"
@@ -9684,6 +9708,11 @@ metafile = true
 [[files]]
 file = "mods/titanium.pw.toml"
 hash = "fdf9bff65f31ef5756146b0043bddca021e62fa973e1db1d4e2b722d2e8c4b68"
+metafile = true
+
+[[files]]
+file = "mods/toms-storage.pw.toml"
+hash = "af78bb5306aa88d89bdc0274e6a9541283e61e39e2df92516a965866b79ff3bd"
 metafile = true
 
 [[files]]

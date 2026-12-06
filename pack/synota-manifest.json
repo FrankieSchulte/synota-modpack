@@ -197,7 +197,7 @@
     },
     {
       "path": "config/defaultoptions/options.txt",
-      "sha256": "91a50ade940d17e93a9e5feba5f5b299283fff60540d59283ff6ea6426f5208a"
+      "sha256": "4ab347f1ee82c3224695b53e62665a8d0e20101058903e81d74523a4cf80705a"
     },
     {
       "path": "config/defaultoptions/servers.dat",
@@ -328,12 +328,20 @@
       "sha256": "cd1e755284730056fde41782565ea97f0d4a3dbc2e7132d2867eb467d797a2bb"
     },
     {
+      "path": "config/ftbquests/quests/chapters/side_arcane_and_occult.snbt",
+      "sha256": "2908bf89fbeb75512fefb40291fd1a736e50d05b4659095aa7435c7ac8651652"
+    },
+    {
       "path": "config/ftbquests/quests/chapters/side_armors_compendium.snbt",
       "sha256": "d62feaf2e92a8ff24f2df41e7967d6cd4cd445bd0c6b2c8ae6502519d118ca5b"
     },
     {
       "path": "config/ftbquests/quests/chapters/side_boss_bestiary.snbt",
       "sha256": "f51d6ae56e8ef4dcfd2e1aa7377ca3008dd1a1231fa7ef752457bd992cdfd221"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/side_building_and_decor.snbt",
+      "sha256": "ab0e40098cf0af9c94adebf3fa96b80145bbe58cc01020b3603d23831df5bac1"
     },
     {
       "path": "config/ftbquests/quests/chapters/side_combat_and_relics.snbt",
@@ -344,12 +352,28 @@
       "sha256": "79fb1a612d5685f50f427cf46effc4be8f0d95b5803c494d3083885c05964cd4"
     },
     {
+      "path": "config/ftbquests/quests/chapters/side_engineering_and_automation.snbt",
+      "sha256": "2fc9257107872476a4873d1f6cf5541a407dcf7e1dc3a5ac7b29937a97af0e9a"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/side_enigmatic_and_enchanting.snbt",
+      "sha256": "1505d4fb1a2f302c0e5a7f0590fc12ba993927c0650a77e57f1dcb45db68fb1c"
+    },
+    {
       "path": "config/ftbquests/quests/chapters/side_homestead_and_utilities.snbt",
       "sha256": "fb0d26a4787539962ffc65710e330f95ded5f1e50205a4a926debdc3bffc8fbe"
     },
     {
+      "path": "config/ftbquests/quests/chapters/side_scorched_guns_arsenal.snbt",
+      "sha256": "7951ad7d3fb6b1186d1358156348c2a61933cad114572d9a02e0d3e74f2c50d2"
+    },
+    {
       "path": "config/ftbquests/quests/chapters/side_starlight_and_bosses.snbt",
       "sha256": "292cba3a53475512f0327d1408a4963abb5f7d050ca046c9318e9bd33820d006"
+    },
+    {
+      "path": "config/ftbquests/quests/chapters/side_storage_and_logistics.snbt",
+      "sha256": "ef62aef28c8e5966baebca05dc1e6d50ca7a9e6b678f4f274bdeaa189b975cb7"
     },
     {
       "path": "config/ftbquests/quests/chapters/side_weapons_magic.snbt",
@@ -369,7 +393,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/tier_1_frontier.snbt",
-      "sha256": "3d311295e4d0899fbcef353bd746f28bd50bd4a865a9be2dba75bd8ce6a859cd"
+      "sha256": "d8e5e327569ae6af2b49270a6fa08b8ffe222138c1a3ad21b17c177331e09373"
     },
     {
       "path": "config/ftbquests/quests/chapters/tier_2_sky_and_steel.snbt",
@@ -589,7 +613,7 @@
     },
     {
       "path": "config/sodium-options.json",
-      "sha256": "abe23c20d2f312efe7f15931657a68a0000984f609f861ac25e2da16e7f96fc3"
+      "sha256": "6c1ffa18f76aec6a29ed1d5ad79140dac986bb1d690350e6bb767b3d77deb17c"
     },
     {
       "path": "config/sound_physics_remastered/occlusion.properties",
@@ -8101,7 +8125,7 @@
     },
     {
       "path": "kubejs/server_scripts/03_recipes_and_unification.js",
-      "sha256": "26f0be5403f6fbfb5703d9c66d12b2dab5136beb3f4ef6a2f0f09249b5915581"
+      "sha256": "86004f5ee96fdd4791aa096c30ecaa9c2932d631ff42a7a1c63b89cb5bd083eb"
     },
     {
       "path": "kubejs/server_scripts/04_loot_and_bosses.js",
@@ -8185,7 +8209,7 @@
     },
     {
       "path": "mods/synota_core-1.0.0.jar",
-      "sha256": "c6855d6cd60b319072f65b51297686560c17f09ee667649fb2d31333dc0d3d87"
+      "sha256": "20b1a390d2f8f844ce5897f489d7fa1f4abaf88191340997961b6d69c0205e64"
     },
     {
       "path": "mods/synota_oracle-2.0.0.jar",
@@ -11408,6 +11432,16 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/9917/135/titanium-1.21-4.0.57.jar",
         "https://edge.forgecdn.net/files/9917/135/titanium-1.21-4.0.57.jar"
+      ]
+    },
+    {
+      "name": "Tom's Simple Storage Mod",
+      "target": "mods/toms_storage-1.21-2.4.2.jar",
+      "hash": "592af3bc4768c804c4929af16961ca2a1a916942",
+      "algo": "sha1",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/8769/956/toms_storage-1.21-2.4.2.jar",
+        "https://edge.forgecdn.net/files/8769/956/toms_storage-1.21-2.4.2.jar"
       ]
     },
     {

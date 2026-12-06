@@ -1,0 +1,367 @@
+{
+	id: "33D13B641DEB343A"
+	group: "3B8D4F129C60A7E5"
+	order_index: 12
+	filename: "side_scorched_guns_arsenal"
+	title: "Scorched Guns \\& Ballistics"
+	icon: { id: "scguns:gun_bench" }
+	default_quest_shape: "rsquare"
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			id: "0DDA755ACE447683"
+			title: "Tier 1: Frontier Gunpowder \\& Anthralite"
+			subtitle: "Mine Sulfur, Phosphorite \\& Anthralite underground in Tier 1"
+			x: 0.0d
+			y: 0.0d
+			optional: true
+			shape: "hexagon"
+			size: 1.20d
+			icon: { id: "scguns:anthralite_ingot" }
+			description: [
+				"Scorched Guns firearms begin right in Tier 1!"
+				""
+				"1. Mine Sulfur Ore, Phosphorite, and Anthralite Ore underground — all three are accessible in Tier 1."
+				""
+				"2. Smelt Raw Anthralite into Anthralite Ingots for durable frontier barrels, frames, tools, and respirators."
+			]
+			tasks: [
+				{
+					id: "0A77221FD8414C71"
+					type: "item"
+					item: "scguns:sulfur_dust"
+					count: 8L
+				}
+				{
+					id: "4AE7A84310DFFFCB"
+					type: "item"
+					item: "scguns:raw_anthralite"
+					count: 8L
+				}
+				{
+					id: "6EB25A30B2B0947D"
+					type: "item"
+					item: "scguns:anthralite_ingot"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "798B9AC16A10B5E4"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 6
+				}
+				{
+					id: "06A152CDA7F99B5D"
+					type: "xp"
+					xp: 85
+				}
+			]
+		}
+		{
+			id: "3F8219805191DDA3"
+			title: "Gun Bench, Macerator \\& Mechanical Press"
+			subtitle: "Set up your frontier armory and ammunition foundry"
+			x: 2.2d
+			y: 0.0d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "scguns:gun_bench" }
+			dependencies: ["0DDA755ACE447683"]
+			description: [
+				"Three core workstations power your gunsmithing shop:"
+				""
+				"• Gun Bench: Assemble firearms, parts, and blueprints."
+				"• Macerator: Grind ores, sulfur, phosphor, and dust blends for propellants."
+				"• Mechanical Press: Stamp brass casings, sheets, and ammunition components."
+			]
+			tasks: [
+				{
+					id: "0983EFA63615EBD4"
+					type: "item"
+					item: "scguns:gun_bench"
+				}
+				{
+					id: "39DCB64652533DD8"
+					type: "item"
+					item: "scguns:macerator"
+				}
+				{
+					id: "52B43C958A0C6B5A"
+					type: "item"
+					item: "scguns:mechanical_press"
+				}
+			]
+			rewards: [
+				{
+					id: "5F23A0FFA4E28A01"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 8
+				}
+				{
+					id: "537C6326315A33C6"
+					type: "xp"
+					xp: 100
+				}
+			]
+		}
+		{
+			id: "6153A863F92E9ED9"
+			title: "Black Powder Frontier Firearms"
+			subtitle: "Craft your first Musket, Flintlock Pistol or Blunderbuss"
+			x: 4.4d
+			y: 0.0d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "scguns:musket" }
+			dependencies: ["3F8219805191DDA3"]
+			description: [
+				"Forge a classic Musket, Flintlock Pistol, or Blunderbuss at your Gun Bench and carry spare rounds neatly inside an Ammo Box."
+				""
+				"Controls: Press R to reload, right-click to Aim Down Sights (ADS), and left-click to fire!"
+			]
+			tasks: [
+				{
+					id: "51C55B33E450EC1E"
+					type: "item"
+					item: "scguns:musket"
+				}
+				{
+					id: "6556EA3909142143"
+					type: "item"
+					item: "scguns:ammo_box"
+				}
+			]
+			rewards: [
+				{
+					id: "75549A9F682FC16F"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 8
+				}
+				{
+					id: "389ECDDB32A966BE"
+					type: "xp"
+					xp: 100
+				}
+			]
+		}
+		{
+			id: "2502D59C8A5BE781"
+			title: "Gunsmithing: Scopes, Stocks \\& Barrels"
+			subtitle: "Press Page Down while holding a firearm to customize attachments"
+			x: 6.6d
+			y: 0.0d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "scguns:medium_scope" }
+			dependencies: ["6153A863F92E9ED9"]
+			description: [
+				"Nearly every Scorched Guns weapon supports modular attachments that change recoil, spread, zoom, reload speed, and sound."
+				""
+				"Hold your firearm and press Page Down (Modify Attachments) to open the 3D attachment bench UI and install Scopes, Stocks, Barrels, Grips, or Silencers."
+			]
+			tasks: [
+				{
+					id: "2EB7FA756C75C6B8"
+					type: "item"
+					item: "scguns:medium_scope"
+				}
+				{
+					id: "1748CE17B99D51B9"
+					type: "item"
+					item: "scguns:light_stock"
+				}
+			]
+			rewards: [
+				{
+					id: "1B793AFCFD27AFD2"
+					type: "item"
+					item: "lightmanscurrency:coin_iron"
+					count: 10
+				}
+				{
+					id: "03474C4A4F2D7AF0"
+					type: "xp"
+					xp: 115
+				}
+			]
+		}
+		{
+			id: "3BC91B39D684B237"
+			title: "Tier 2-3: Polar Generator \\& Treated Brass"
+			subtitle: "Power automated presses, Cryoniters \\& Thermoliths"
+			x: 2.2d
+			y: 2.2d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "scguns:polar_generator" }
+			dependencies: ["3F8219805191DDA3"]
+			description: [
+				"Scale up from hand-cranked black powder to high-tier industrial firearms:"
+				""
+				"• Polar Generator supplies rotational/electrical energy to nearby Scorched Guns machines."
+				"• Cryoniter \\& Thermolith unlock Treated Brass, Advanced Rounds, and Scorched Bronze."
+			]
+			tasks: [
+				{
+					id: "3B77242C8B4696F9"
+					type: "item"
+					item: "scguns:polar_generator"
+				}
+				{
+					id: "2669A8DA5875FC31"
+					type: "item"
+					item: "scguns:cryoniter"
+				}
+				{
+					id: "3526D4EFC9B84857"
+					type: "item"
+					item: "scguns:thermolith"
+				}
+				{
+					id: "470ABE068164B31D"
+					type: "item"
+					item: "scguns:treated_brass_ingot"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "61D09C1ED1D0B8F7"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 2
+				}
+				{
+					id: "24EBD4E3C2AD93C7"
+					type: "xp"
+					xp: 160
+				}
+			]
+		}
+		{
+			id: "2CC8082C308507DE"
+			title: "Exo-Suit \\& Anthralite Respirator"
+			subtitle: "Modular armored Exo-Suit with upgrade pouches \\& cores"
+			x: 4.4d
+			y: 2.2d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "scguns:exo_suit_chestplate" }
+			dependencies: ["3BC91B39D684B237"]
+			description: [
+				"Forge Scorched Guns' Exo-Suit pieces and customize them with Armor Plates, Ammo Pouches, and Exo-Suit Cores for heavy ballistic protection in Tier 3-4 raids."
+			]
+			tasks: [
+				{
+					id: "7F98C938C5825204"
+					type: "item"
+					item: "scguns:anthralite_respirator"
+				}
+				{
+					id: "3111DFAF2BA7321F"
+					type: "item"
+					item: "scguns:exo_suit_core"
+				}
+				{
+					id: "32072BDCE7CC014E"
+					type: "item"
+					item: "scguns:exo_suit_chestplate"
+				}
+			]
+			rewards: [
+				{
+					id: "3AE08E344D468A13"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 3
+				}
+				{
+					id: "50483B5D2D993ACA"
+					type: "xp"
+					xp: 200
+				}
+			]
+		}
+		{
+			id: "278CD55B6E526E0C"
+			title: "Tier 3-4: Scorched \\& Energy Weaponry"
+			subtitle: "Master Scorched Ingots, Laser Muskets \\& late-game cannons"
+			x: 6.6d
+			y: 2.2d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "scguns:scorched_ingot" }
+			dependencies: ["2CC8082C308507DE"]
+			description: [
+				"Mine Nether Sulfur and Vehement Coal in Tier 3 to smelt Scorched Ingots, unlocking high-velocity rifles, energy beams, and heavy endgame firepower."
+			]
+			tasks: [
+				{
+					id: "4FDC354287BD74AC"
+					type: "item"
+					item: "scguns:scorched_ingot"
+					count: 4L
+				}
+				{
+					id: "7DD563649FD80FAA"
+					type: "item"
+					item: "scguns:laser_musket"
+				}
+			]
+			rewards: [
+				{
+					id: "5E84DB900E16AD76"
+					type: "item"
+					item: "lightmanscurrency:coin_gold"
+					count: 4
+				}
+				{
+					id: "41E91E86B88F8129"
+					type: "xp"
+					xp: 240
+				}
+			]
+		}
+		{
+			id: "13EAEC105322AA4D"
+			title: "Tier 4-5 Capstone: Orbital Railgun"
+			subtitle: "Call down a devastating orbital strike from low orbit"
+			x: 8.8d
+			y: 2.2d
+			optional: true
+			shape: "hexagon"
+			size: 1.25d
+			icon: { id: "orbital_railgun:orbital_railgun" }
+			dependencies: ["278CD55B6E526E0C"]
+			description: [
+				"The ultimate ballistics capstone: aim the Orbital Railgun targeter at a boss arena or fortress and lock on to unleash an orbital kinetic beam from the sky!"
+				""
+				"Warning: Keep clear of your own base when firing!"
+			]
+			tasks: [
+				{
+					id: "37186798D9617C47"
+					type: "item"
+					item: "orbital_railgun:orbital_railgun"
+				}
+			]
+			rewards: [
+				{
+					id: "3E888403E36DE51C"
+					type: "item"
+					item: "lightmanscurrency:coin_emerald"
+					count: 2
+				}
+				{
+					id: "6A26DBD922F7A808"
+					type: "xp"
+					xp: 350
+				}
+			]
+		}
+	]
+}

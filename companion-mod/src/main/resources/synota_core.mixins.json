@@ -46,7 +46,11 @@
     "EpicFightPatchedRenderFlagMixin",
     "EpicFightEtfCompatMixin",
     "EpicFightNoClimbPovMixin",
+    "EpicFightNoDodgeCameraMixin",
+    "EpicFightSteadyRollEyeHeightMixin",
     "EpicFightVanillaFirstPersonItemsMixin",
+    "UndertaleDeathAudioSilenceMixin",
+    "UndertaleDeathMusicSilenceMixin",
     "RaisedHudLayerSyncMixin"
   ],
   "injectors": {
