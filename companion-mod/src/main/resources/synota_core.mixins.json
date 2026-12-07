@@ -36,6 +36,7 @@
     "VoxyIngestFastCloneMixin",
     "PhotonNametagFixMixin",
     "PhotonBoatFixMixin",
+    "RainPerformanceMixin",
     "IrisIncludeGraphStreamFlowMixin",
     "IrisMidBlockFlowPackMixin",
     "IrisMushroomSeamFixMixin",

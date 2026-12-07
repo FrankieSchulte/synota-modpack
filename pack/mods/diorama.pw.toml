@@ -1,13 +1,13 @@
 name = "Diorama"
-filename = "diorama-0.12.0-neoforge-1.21.1.jar"
-side = "client"
+filename = "diorama-0.13.0-neoforge-1.21.1.jar"
+side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "ada0f21e096c66f5b172760f82669572ca9a2579"
+hash = "be893ff4549abcb7aee17d1865067da8a7e3c94f"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 9858916
+file-id = 10079859
 project-id = 1748961

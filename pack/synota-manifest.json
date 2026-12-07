@@ -208,6 +208,10 @@
       "sha256": "e6291de3d421b575a2cbae6f59c5687accd2463825b964ecb65c06e32e7ab209"
     },
     {
+      "path": "config/diorama-server.properties",
+      "sha256": "7fb1acae5983b991a6f30f42b0d56f5fc68ad9722ffc21974ea1a94c0881c25e"
+    },
+    {
       "path": "config/drippyloadingscreen/options.txt",
       "sha256": "3418f08e83fc9c4971cc41831c2d08ba3934765a70f12912da2bdb9a73a5d4d5"
     },
@@ -613,7 +617,7 @@
     },
     {
       "path": "config/sodium-options.json",
-      "sha256": "6c1ffa18f76aec6a29ed1d5ad79140dac986bb1d690350e6bb767b3d77deb17c"
+      "sha256": "e65f1ce2258b9cbada976dcd5637b7270daefa2b5e952f7c6103cd9f06b0eb1b"
     },
     {
       "path": "config/sound_physics_remastered/occlusion.properties",
@@ -625,7 +629,7 @@
     },
     {
       "path": "config/sound_physics_remastered/soundphysics.properties",
-      "sha256": "30d549d39b9834c3b84b5a1e326d3c5bde9be8c645bdc3f39e7d88b56b7f509e"
+      "sha256": "215c7bd7d85fc2986becc7aa0610b045575c69c5fa58b2d056a1167a0bb91a7b"
     },
     {
       "path": "config/streamsreflowing-client.properties",
@@ -8209,7 +8213,7 @@
     },
     {
       "path": "mods/synota_core-1.0.0.jar",
-      "sha256": "6a8766ae35589ecff862c38568ccb28dba3eb163cf0372af8ab4080c6386f187"
+      "sha256": "81f1db78e9d12731626fd3179a041e21250374792d4b8ccf5f0b4e074737d121"
     },
     {
       "path": "mods/synota_oracle-2.0.0.jar",
@@ -8221,7 +8225,7 @@
     },
     {
       "path": "shaderpacks/photon_v1.4.zip.txt",
-      "sha256": "c28349cd8a439a19b7037099462985507de513e0146bc40a908cdcbeeb6adc55"
+      "sha256": "c6704c0ee23f761de3c41e386b3a67adbebd85a26479c8d883be9f0be9a1082b"
     },
     {
       "path": "synota-keep.txt",
@@ -10006,12 +10010,12 @@
     },
     {
       "name": "Diorama",
-      "target": "mods/diorama-0.12.0-neoforge-1.21.1.jar",
-      "hash": "ada0f21e096c66f5b172760f82669572ca9a2579",
+      "target": "mods/diorama-0.13.0-neoforge-1.21.1.jar",
+      "hash": "be893ff4549abcb7aee17d1865067da8a7e3c94f",
       "algo": "sha1",
       "urls": [
-        "https://mediafilez.forgecdn.net/files/9858/916/diorama-0.12.0-neoforge-1.21.1.jar",
-        "https://edge.forgecdn.net/files/9858/916/diorama-0.12.0-neoforge-1.21.1.jar"
+        "https://mediafilez.forgecdn.net/files/10079/859/diorama-0.13.0-neoforge-1.21.1.jar",
+        "https://edge.forgecdn.net/files/10079/859/diorama-0.13.0-neoforge-1.21.1.jar"
       ]
     },
     {

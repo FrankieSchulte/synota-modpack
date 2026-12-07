@@ -44,26 +44,33 @@ VL=true
 VL_RENDER_SCALE=0.50
 CLOUDS_TEMPORAL_UPSCALING=1
 CLOUDS_CUMULUS=true
+CLOUDS_CUMULUS_PRIMARY_STEPS_H=20
+CLOUDS_CUMULUS_PRIMARY_STEPS_Z=12
+CLOUDS_CUMULUS_LIGHTING_STEPS=4
 CLOUDS_CUMULUS_ALTITUDE=3300.0
 CLOUDS_CUMULUS_CONGESTUS=false
 CLOUDS_CUMULUS_CONGESTUS_ALTITUDE=3300.0
 CLOUDS_ALTOCUMULUS=true
+CLOUDS_ALTOCUMULUS_PRIMARY_STEPS_H=8
+CLOUDS_ALTOCUMULUS_PRIMARY_STEPS_Z=4
+CLOUDS_ALTOCUMULUS_LIGHTING_STEPS=3
 CLOUDS_ALTOCUMULUS_ALTITUDE=4800.0
 CLOUDS_CIRRUS=true
+CLOUDS_CIRRUS_LIGHTING_STEPS=3
 CLOUDS_CIRRUS_ALTITUDE=7000.0
 BLOCKY_CLOUDS_ALTITUDE=320.0
 #
 # Boat Water-Mask Fix & Clean/Optimized Weather:
 # - WATER_DISPLACEMENT=false & WATER_PARALLAX=false stop 3D wave vertex offsets from clipping water up
 #   through boat hulls while keeping Photon's animated normal-map water ripples and reflections intact.
-# - SLANTED_RAIN=false removes wavy rain-sheet distortion; RAIN_PUDDLES=false stops shiny/flickering wet
-#   terrain during storms; lighter Mie rain/snow fog and balanced opacities keep weather crisp and fast.
+# - SLANTED_RAIN=true works with Synota's in-memory weather shader fix (clean uniform slant, misty silver
+#   rain tint, warm lantern glow, and distance fade); RAIN_PUDDLES=false stops shiny/flickering wet terrain.
 WATER_DISPLACEMENT=false
 WATER_PARALLAX=false
-SLANTED_RAIN=false
-RAIN_OPACITY=0.35
+SLANTED_RAIN=true
+RAIN_OPACITY=0.20
 SNOW_OPACITY=0.45
 RAIN_PUDDLES=false
-AIR_FOG_MIE_DENSITY_RAIN=0.012
+AIR_FOG_MIE_DENSITY_RAIN=0.010
 AIR_FOG_MIE_DENSITY_SNOW=0.008
 DESERT_SANDSTORM=false

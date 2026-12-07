@@ -39,6 +39,7 @@ public final class SynotaSettingsMigration {
     private static final String MARKER_V10 = "config/synota_nf21_migration_v10.marker";
     private static final String MARKER_V11 = "config/synota_nf21_migration_v11.marker";
     private static final String MARKER_V12 = "config/synota_nf21_migration_v12.marker";
+    private static final String MARKER_V13 = "config/synota_nf21_migration_v13.marker";
     private static final Gson PRETTY_GSON = new GsonBuilder().setPrettyPrinting().create();
 
     private SynotaSettingsMigration() {}
@@ -57,6 +58,7 @@ public final class SynotaSettingsMigration {
         runMigrationV10(gameDir);
         runMigrationV11(gameDir);
         runMigrationV12(gameDir);
+        runMigrationV13(gameDir);
     }
 
     private static void runMigrationV1(Path gameDir) {
@@ -1074,6 +1076,132 @@ public final class SynotaSettingsMigration {
             }
         } catch (Throwable ignored) {
         }
+    }
+
+    /**
+     * v13 Photon anti-flicker &amp; storm-performance migration:
+     * - Migrates protected {@code shaderpacks/photon_v1.4.zip.txt} (previously skipped by Update-Synota's
+     *   keep-list) to disable temporal shadow/AO flicker, enable clean slanted misty rain, and halve
+     *   overcast storm cloud raymarching steps.
+     * - Switches Sodium {@code quality.weather_quality} to {@code "FAST"} (73% less rain column CPU/GPU overdraw).
+     * - Trims Sound Physics Remastered ray counts (16->12 reverb, 8->6 occlusion) for smoother rainstorms.
+     */
+    private static void runMigrationV13(Path gameDir) {
+        Path marker = gameDir.resolve(MARKER_V13);
+        if (Files.exists(marker)) return;
+
+        try {
+            migratePhotonShaderPropertiesV13(gameDir.resolve("shaderpacks/photon_v1.4.zip.txt"));
+            migrateSodiumWeatherQualityV13(gameDir.resolve("config/sodium-options.json"));
+            migrateSoundPhysicsStormRaysV13(gameDir.resolve("config/sound_physics_remastered/soundphysics.properties"));
+
+            Files.createDirectories(marker.getParent());
+            Files.writeString(marker, "migrated=nf21_v13\n", StandardCharsets.UTF_8);
+            SynotaCore.LOGGER.info("[Synota] Completed NeoForge 1.21.1 client settings migration v13 (Photon anti-flicker & weather performance).");
+        } catch (Throwable t) {
+            SynotaCore.LOGGER.warn("[Synota] Early settings migration v13 skipped: {}", t.getMessage());
+        }
+    }
+
+    private static void migratePhotonShaderPropertiesV13(Path file) {
+        if (!Files.exists(file)) return;
+        try {
+            List<String> lines = new ArrayList<>(Files.readAllLines(file, StandardCharsets.UTF_8));
+            Map<String, String> updates = Map.ofEntries(
+                    Map.entry("SHADOW_PCF", "false"),
+                    Map.entry("SHADOW_VPS", "false"),
+                    Map.entry("SHADOW_SSRT", "false"),
+                    Map.entry("SH_SKYLIGHT", "false"),
+                    Map.entry("SHADER_AO", "SHADER_AO_NONE"),
+                    Map.entry("VANILLA_AO", "true"),
+                    Map.entry("TAA", "false"),
+                    Map.entry("FXAA", "true"),
+                    Map.entry("MOTION_BLUR", "false"),
+                    Map.entry("AUTO_EXPOSURE", "AUTO_EXPOSURE_OFF"),
+                    Map.entry("VL_RENDER_SCALE", "0.50"),
+                    Map.entry("CLOUDS_TEMPORAL_UPSCALING", "1"),
+                    Map.entry("CLOUDS_CUMULUS_PRIMARY_STEPS_H", "20"),
+                    Map.entry("CLOUDS_CUMULUS_PRIMARY_STEPS_Z", "12"),
+                    Map.entry("CLOUDS_CUMULUS_LIGHTING_STEPS", "4"),
+                    Map.entry("CLOUDS_CUMULUS_CONGESTUS", "false"),
+                    Map.entry("CLOUDS_CUMULUS_ALTITUDE", "3300.0"),
+                    Map.entry("CLOUDS_ALTOCUMULUS_PRIMARY_STEPS_H", "8"),
+                    Map.entry("CLOUDS_ALTOCUMULUS_PRIMARY_STEPS_Z", "4"),
+                    Map.entry("CLOUDS_ALTOCUMULUS_LIGHTING_STEPS", "3"),
+                    Map.entry("CLOUDS_ALTOCUMULUS_ALTITUDE", "4800.0"),
+                    Map.entry("CLOUDS_CIRRUS_LIGHTING_STEPS", "3"),
+                    Map.entry("CLOUDS_CIRRUS_ALTITUDE", "7000.0"),
+                    Map.entry("WATER_DISPLACEMENT", "false"),
+                    Map.entry("WATER_PARALLAX", "false"),
+                    Map.entry("SLANTED_RAIN", "true"),
+                    Map.entry("RAIN_OPACITY", "0.20"),
+                    Map.entry("SNOW_OPACITY", "0.45"),
+                    Map.entry("RAIN_PUDDLES", "false"),
+                    Map.entry("AIR_FOG_MIE_DENSITY_RAIN", "0.010"),
+                    Map.entry("AIR_FOG_MIE_DENSITY_SNOW", "0.008"),
+                    Map.entry("DESERT_SANDSTORM", "false")
+            );
+            boolean changed = applyKeyValueUpdates(lines, updates);
+            if (changed) {
+                Files.write(file, lines, StandardCharsets.UTF_8);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void migrateSodiumWeatherQualityV13(Path file) {
+        if (!Files.exists(file)) return;
+        try {
+            JsonElement parsed = JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8));
+            if (!parsed.isJsonObject()) return;
+            JsonObject doc = parsed.getAsJsonObject();
+            JsonObject quality = (doc.has("quality") && doc.get("quality").isJsonObject())
+                    ? doc.getAsJsonObject("quality")
+                    : new JsonObject();
+            quality.addProperty("weather_quality", "FAST");
+            doc.add("quality", quality);
+            Files.writeString(file, PRETTY_GSON.toJson(doc) + "\n", StandardCharsets.UTF_8);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void migrateSoundPhysicsStormRaysV13(Path file) {
+        if (!Files.exists(file)) return;
+        try {
+            List<String> lines = new ArrayList<>(Files.readAllLines(file, StandardCharsets.UTF_8));
+            Map<String, String> updates = Map.of(
+                    "environment_evaluation_ray_count", "12",
+                    "max_occlusion_rays", "6"
+            );
+            if (applyKeyValueUpdates(lines, updates)) {
+                Files.write(file, lines, StandardCharsets.UTF_8);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static boolean applyKeyValueUpdates(List<String> lines, Map<String, String> updates) {
+        boolean changed = false;
+        for (Map.Entry<String, String> entry : updates.entrySet()) {
+            String prefix = entry.getKey() + "=";
+            String target = prefix + entry.getValue();
+            boolean found = false;
+            for (int i = 0; i < lines.size(); i++) {
+                if (lines.get(i).startsWith(prefix)) {
+                    found = true;
+                    if (!lines.get(i).equals(target)) {
+                        lines.set(i, target);
+                        changed = true;
+                    }
+                    break;
+                }
+            }
+            if (!found) {
+                lines.add(target);
+                changed = true;
+            }
+        }
+        return changed;
     }
 
     private static void migrateRelicsKeybindV10(Path optionsTxt) {

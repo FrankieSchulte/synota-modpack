@@ -377,7 +377,7 @@ public final class StreamsShaderCompat {
             return source;
         }
 
-        // --- Photon Shader (v1.4+) ---
+        // --- Photon Shader (v1.4+): Flow-Map Water, Zero-Flicker !TAA, & Sleek Misty Rain ---
         if (normalizedLowerPath.endsWith("/program/gbuffers_all_translucent.vsh")) {
             return applyPatch("Photon", normalizedLowerPath, source, StreamsShaderCompat::patchPhotonTranslucentVsh);
         }
@@ -386,6 +386,30 @@ public final class StreamsShaderCompat {
         }
         if (normalizedLowerPath.endsWith("/include/surface/water_normal.glsl")) {
             return applyPatch("Photon", normalizedLowerPath, source, StreamsShaderCompat::patchPhotonWaterNormal);
+        }
+        if (normalizedLowerPath.endsWith("/include/lighting/shadows/pcss.glsl")) {
+            return applyVisualPatch("Photon", normalizedLowerPath, source, "synota_no_taa_flicker", StreamsShaderCompat::patchPhotonPcssAntiFlicker);
+        }
+        if (normalizedLowerPath.endsWith("/include/lighting/shadows/ssrt.glsl")) {
+            return applyVisualPatch("Photon", normalizedLowerPath, source, "synota_no_taa_flicker", StreamsShaderCompat::patchPhotonSsrtAntiFlicker);
+        }
+        if (normalizedLowerPath.endsWith("/program/c0_vl.fsh")) {
+            return applyVisualPatch("Photon", normalizedLowerPath, source, "synota_no_taa_flicker", StreamsShaderCompat::patchPhotonVlAntiFlicker);
+        }
+        if (normalizedLowerPath.endsWith("/program/d1_clouds.fsh")) {
+            return applyVisualPatch("Photon", normalizedLowerPath, source, "synota_no_taa_flicker", StreamsShaderCompat::patchPhotonCloudsAntiFlicker);
+        }
+        if (normalizedLowerPath.endsWith("/program/d4_deferred_shading.fsh")) {
+            return applyVisualPatch("Photon", normalizedLowerPath, source, "synota_no_taa_flicker", StreamsShaderCompat::patchPhotonDeferredAntiFlicker);
+        }
+        if (normalizedLowerPath.endsWith("/include/lighting/specular_lighting.glsl")) {
+            return applyVisualPatch("Photon", normalizedLowerPath, source, "synota_no_taa_flicker", StreamsShaderCompat::patchPhotonSpecularAntiFlicker);
+        }
+        if (normalizedLowerPath.endsWith("/program/gbuffers_weather.vsh")) {
+            return applyVisualPatch("Photon", normalizedLowerPath, source, "synota_weather_fix", StreamsShaderCompat::patchPhotonWeatherVsh);
+        }
+        if (normalizedLowerPath.endsWith("/program/gbuffers_weather.fsh")) {
+            return applyVisualPatch("Photon", normalizedLowerPath, source, "synota_weather_fix", StreamsShaderCompat::patchPhotonWeatherFsh);
         }
 
         // --- Solas Shader (V3.9+) ---
@@ -428,6 +452,21 @@ public final class StreamsShaderCompat {
         activePackPatched = true;
         if (loggedPatchedFiles.add(shaderName + ":" + path)) {
             SynotaCore.LOGGER.info("[Synota] Enabled seamless flow-map stream water for {} ({})", shaderName, path);
+        }
+        return patched;
+    }
+
+    private static String applyVisualPatch(String shaderName, String path, String original, String marker, Patcher patcher) {
+        if (original.contains(marker)) {
+            return original;
+        }
+        String lf = original.indexOf('\r') >= 0 ? original.replace("\r\n", "\n").replace('\r', '\n') : original;
+        String patched = patcher.apply(lf);
+        if (patched == null || patched.equals(lf)) {
+            return original;
+        }
+        if (loggedPatchedFiles.add(shaderName + ":visual:" + path)) {
+            SynotaCore.LOGGER.info("[Synota] Applied {} visual/stability fix for {}", shaderName, path);
         }
         return patched;
     }
@@ -638,7 +677,21 @@ public final class StreamsShaderCompat {
             return null;
         }
         String res = replaceOnce(src, inAnchor, inReplacement);
-        return replaceOnce(res, waterBlockAnchor, waterBlockReplacement);
+        res = replaceOnce(res, waterBlockAnchor, waterBlockReplacement);
+
+        String ditherAnchor = "    float dither = interleaved_gradient_noise(gl_FragCoord.xy, frameCounter);";
+        String ditherReplacement = String.join("\n",
+                "    // synota_no_taa_flicker: keep static blue noise when TAA is disabled",
+                "#ifdef TAA",
+                "    float dither = interleaved_gradient_noise(gl_FragCoord.xy, frameCounter);",
+                "#else",
+                "    float dither = texelFetch(noisetex, ivec2(gl_FragCoord.xy) & 511, 0).b;",
+                "#endif"
+        );
+        if (res.contains(ditherAnchor)) {
+            res = replaceOnce(res, ditherAnchor, ditherReplacement);
+        }
+        return res;
     }
 
     private static String patchPhotonWaterNormal(String src) {
@@ -769,6 +822,247 @@ public final class StreamsShaderCompat {
     }
 
     // =========================================================================
+    // Photon Shader v1.4: Zero-Flicker !TAA Guards & Sleek Misty Rain
+    // =========================================================================
+
+    private static String patchPhotonPcssAntiFlicker(String src) {
+        String anchor = String.join("\n",
+                "    float dither = texelFetch(noisetex, ivec2(gl_FragCoord.xy) & 511, 0).b;",
+                "    dither = r1(frameCounter, dither);"
+        );
+        String replacement = String.join("\n",
+                "    float dither = texelFetch(noisetex, ivec2(gl_FragCoord.xy) & 511, 0).b;",
+                "    // synota_no_taa_flicker: freeze shadow Vogel-disc dither when TAA is off",
+                "#ifdef TAA",
+                "    dither = r1(frameCounter, dither);",
+                "#endif"
+        );
+        return src.contains(anchor) ? replaceOnce(src, anchor, replacement) : null;
+    }
+
+    private static String patchPhotonSsrtAntiFlicker(String src) {
+        String anchor = String.join("\n",
+                "    float dither = texelFetch(noisetex, ivec2(gl_FragCoord.xy) & 511, 0).b;",
+                "    dither = r1(frameCounter, dither);"
+        );
+        String replacement = String.join("\n",
+                "    float dither = texelFetch(noisetex, ivec2(gl_FragCoord.xy) & 511, 0).b;",
+                "    // synota_no_taa_flicker: freeze SSRT shadow ray dither when TAA is off",
+                "#ifdef TAA",
+                "    dither = r1(frameCounter, dither);",
+                "#endif"
+        );
+        return src.contains(anchor) ? replaceOnce(src, anchor, replacement) : null;
+    }
+
+    private static String patchPhotonVlAntiFlicker(String src) {
+        String anchor = String.join("\n",
+                "    float dither = texelFetch(noisetex, fog_texel & 511, 0).b;",
+                "    dither = r1(frameCounter, dither);"
+        );
+        String replacement = String.join("\n",
+                "    float dither = texelFetch(noisetex, fog_texel & 511, 0).b;",
+                "    // synota_no_taa_flicker: freeze volumetric light/shadow raymarch dither when TAA is off",
+                "#ifdef TAA",
+                "    dither = r1(frameCounter, dither);",
+                "#endif"
+        );
+        return src.contains(anchor) ? replaceOnce(src, anchor, replacement) : null;
+    }
+
+    private static String patchPhotonCloudsAntiFlicker(String src) {
+        String anchor = String.join("\n",
+                "    float dither = texelFetch(noisetex, ivec2(checkerboard_pos & 511), 0).b;",
+                "    dither = r1(frameCounter / checkerboard_area, dither);"
+        );
+        String replacement = String.join("\n",
+                "    float dither = texelFetch(noisetex, ivec2(checkerboard_pos & 511), 0).b;",
+                "    // synota_no_taa_flicker: freeze cloud raymarch dither when TAA is off",
+                "#ifdef TAA",
+                "    dither = r1(frameCounter / checkerboard_area, dither);",
+                "#endif"
+        );
+        return src.contains(anchor) ? replaceOnce(src, anchor, replacement) : null;
+    }
+
+    private static String patchPhotonDeferredAntiFlicker(String src) {
+        String anchor = String.join("\n",
+                "    float dither = texelFetch(noisetex, texel & 511, 0).b;",
+                "    dither = r1(frameCounter, dither);"
+        );
+        String replacement = String.join("\n",
+                "    float dither = texelFetch(noisetex, texel & 511, 0).b;",
+                "    // synota_no_taa_flicker: freeze deferred dither when TAA is off",
+                "#ifdef TAA",
+                "    dither = r1(frameCounter, dither);",
+                "#endif"
+        );
+        return src.contains(anchor) ? replaceOnce(src, anchor, replacement) : null;
+    }
+
+    private static String patchPhotonSpecularAntiFlicker(String src) {
+        String ditherAnchor = String.join("\n",
+                "    float dither = r1(",
+                "        frameCounter,",
+                "        texelFetch(noisetex, ivec2(gl_FragCoord.xy) & 511, 0).b",
+                "    );"
+        );
+        String ditherReplacement = String.join("\n",
+                "    // synota_no_taa_flicker: freeze SSR ray dither when TAA is off",
+                "    float dither = texelFetch(noisetex, ivec2(gl_FragCoord.xy) & 511, 0).b;",
+                "#ifdef TAA",
+                "    dither = r1(frameCounter, dither);",
+                "#endif"
+        );
+        String roughAnchor = String.join("\n",
+                "            hash.x = interleaved_gradient_noise(",
+                "                gl_FragCoord.xy,",
+                "                frameCounter * SSR_RAY_COUNT + i",
+                "            );",
+                "            hash.y = interleaved_gradient_noise(",
+                "                gl_FragCoord.xy + vec2(97.0, 23.0),",
+                "                frameCounter * SSR_RAY_COUNT + i",
+                "            );"
+        );
+        String roughReplacement = String.join("\n",
+                "#ifdef TAA",
+                "            int synota_ssr_seed = frameCounter * SSR_RAY_COUNT + i;",
+                "#else",
+                "            int synota_ssr_seed = i;",
+                "#endif",
+                "            hash.x = interleaved_gradient_noise(",
+                "                gl_FragCoord.xy,",
+                "                synota_ssr_seed",
+                "            );",
+                "            hash.y = interleaved_gradient_noise(",
+                "                gl_FragCoord.xy + vec2(97.0, 23.0),",
+                "                synota_ssr_seed",
+                "            );"
+        );
+        if (!src.contains(ditherAnchor) || !src.contains(roughAnchor)) {
+            return null;
+        }
+        String res = replaceOnce(src, ditherAnchor, ditherReplacement);
+        return replaceOnce(res, roughAnchor, roughReplacement);
+    }
+
+    private static String patchPhotonWeatherVsh(String src) {
+        String outAnchor = String.join("\n",
+                "out vec2 uv;",
+                "",
+                "flat out vec4 tint;"
+        );
+        String outReplacement = String.join("\n",
+                "// synota_weather_fix",
+                "out vec2 uv;",
+                "out vec2 synota_lm;",
+                "out float synota_cam_dist;",
+                "",
+                "flat out vec4 tint;"
+        );
+
+        String slantAnchor = String.join("\n",
+                "    tint = gl_Color;",
+                "",
+                "    vec3 view_pos = transform(gl_ModelViewMatrix, gl_Vertex.xyz);",
+                "",
+                "#ifdef SLANTED_RAIN",
+                "    const float rain_tilt_amount = 0.25;",
+                "    const float rain_tilt_angle = 30.0 * degree;",
+                "    const vec2 rain_tilt_offset",
+                "        = rain_tilt_amount * vec2(cos(rain_tilt_angle), sin(rain_tilt_angle));",
+                "",
+                "    vec3 scene_pos = transform(gbufferModelViewInverse, view_pos);",
+                "    vec3 world_pos = scene_pos + cameraPosition;",
+                "",
+                "    float tilt_wave = 0.7 + 0.3 * sin(dot(world_pos, vec3(5.0)));",
+                "    scene_pos.xz -= rain_tilt_offset * tilt_wave * scene_pos.y;",
+                "",
+                "    view_pos = transform(gbufferModelView, scene_pos);",
+                "#endif"
+        );
+        String slantReplacement = String.join("\n",
+                "    tint = gl_Color;",
+                "    synota_lm = clamp01(gl_MultiTexCoord1.xy * rcp(240.0));",
+                "",
+                "    vec3 view_pos = transform(gl_ModelViewMatrix, gl_Vertex.xyz);",
+                "",
+                "#ifdef SLANTED_RAIN",
+                "    const float rain_tilt_amount = 0.16;",
+                "    const float rain_tilt_angle = 30.0 * degree;",
+                "    const vec2 rain_tilt_offset",
+                "        = rain_tilt_amount * vec2(cos(rain_tilt_angle), sin(rain_tilt_angle));",
+                "",
+                "    vec3 scene_pos = transform(gbufferModelViewInverse, view_pos);",
+                "    scene_pos.xz -= rain_tilt_offset * scene_pos.y;",
+                "",
+                "    view_pos = transform(gbufferModelView, scene_pos);",
+                "#endif",
+                "    synota_cam_dist = length(view_pos);"
+        );
+
+        if (!src.contains(outAnchor) || !src.contains(slantAnchor)) {
+            return null;
+        }
+        String res = replaceOnce(src, outAnchor, outReplacement);
+        return replaceOnce(res, slantAnchor, slantReplacement);
+    }
+
+    private static String patchPhotonWeatherFsh(String src) {
+        String inAnchor = String.join("\n",
+                "in vec2 uv;",
+                "",
+                "flat in vec4 tint;"
+        );
+        String inReplacement = String.join("\n",
+                "// synota_weather_fix",
+                "in vec2 uv;",
+                "in vec2 synota_lm;",
+                "in float synota_cam_dist;",
+                "",
+                "flat in vec4 tint;"
+        );
+
+        String fragAnchor = String.join("\n",
+                "    bool is_rain = (abs(base_color.r - base_color.b) > eps);",
+                "",
+                "    frag_color = is_rain",
+                "        ? vec4(get_rain_color(), RAIN_OPACITY * base_color.a) * tint",
+                "        : vec4(get_snow_color(), SNOW_OPACITY * base_color.a) * tint;",
+                "    frag_color.rgb *= frag_color.a;"
+        );
+        String fragReplacement = String.join("\n",
+                "    bool is_rain = (abs(base_color.r - base_color.b) > eps);",
+                "",
+                "    float day_t = smoothstep(-0.1, 0.5, sun_dir.y);",
+                "    float rain_vis = clamp(rainStrength, 0.15, 1.0);",
+                "    float near_fade = smoothstep(0.5, 2.6, synota_cam_dist);",
+                "    float far_fade = 1.0 - smoothstep(10.0, 22.0, synota_cam_dist);",
+                "    float block_glow = synota_lm.x * synota_lm.x;",
+                "    vec3 lantern_tint = vec3(0.42, 0.25, 0.11) * block_glow * (0.30 + 0.70 * (1.0 - day_t));",
+                "",
+                "    if (is_rain) {",
+                "        vec3 rain_col = mix(vec3(0.055, 0.065, 0.082), vec3(0.56, 0.61, 0.68), day_t)",
+                "            * sunlight_color + lantern_tint;",
+                "        float rain_alpha = RAIN_OPACITY * rain_vis * base_color.a * base_color.a",
+                "            * near_fade * far_fade * tint.a;",
+                "        frag_color = vec4(rain_col * tint.rgb * rain_alpha, rain_alpha);",
+                "    } else {",
+                "        vec3 snow_col = get_snow_color() + lantern_tint * 0.60;",
+                "        float snow_alpha = SNOW_OPACITY * rain_vis * base_color.a",
+                "            * smoothstep(0.4, 2.0, synota_cam_dist) * tint.a;",
+                "        frag_color = vec4(snow_col * tint.rgb * snow_alpha, snow_alpha);",
+                "    }"
+        );
+
+        if (!src.contains(inAnchor) || !src.contains(fragAnchor)) {
+            return null;
+        }
+        String res = replaceOnce(src, inAnchor, inReplacement);
+        return replaceOnce(res, fragAnchor, fragReplacement);
+    }
+
+    // =========================================================================
     // Solas Shader V3.9 (Corner-Interpolated Dual-Phase Flow Map)
     // =========================================================================
 
@@ -787,24 +1081,58 @@ public final class StreamsShaderCompat {
                 "#endif"
         );
 
-        String vshMatAnchor = "    mat = int(mc_Entity.x + 0.5);";
-        String vshMatReplacement = String.join("\n",
+        String vshTbnMatAnchor = String.join("\n",
+                "\t//Normal, Binormal and Tangent",
+                "\tnormal = normalize(gl_NormalMatrix * gl_Normal);",
+                "\tbinormal = normalize(gl_NormalMatrix * cross(at_tangent.xyz, gl_Normal.xyz) * at_tangent.w);",
+                "\ttangent = normalize(gl_NormalMatrix * at_tangent.xyz);",
+                "",
+                "\t#if WATER_NORMALS > 0",
+                "\tmat3 tbnMatrix = mat3(tangent.x, binormal.x, normal.x,",
+                "\t\t\t\t\t\t  tangent.y, binormal.y, normal.y,",
+                "\t\t\t\t\t\t  tangent.z, binormal.z, normal.z);",
+                "",
+                "\tviewVector = tbnMatrix * (gl_ModelViewMatrix * gl_Vertex).xyz;",
+                "\tviewDistance = length(gl_ModelViewMatrix * gl_Vertex);",
+                "\t#endif",
+                "",
+                "    mat = int(mc_Entity.x + 0.5);"
+        );
+        String vshTbnMatReplacement = String.join("\n",
                 "    mat = int(mc_Entity.x + 0.5);",
                 "    synota_flow_xz = vec2(0.0);",
-                "    #if defined IS_IRIS && !defined GBUFFERS_WATER_COLORWHEEL",
-                "    if (mat == 10001 && mc_Entity.y < 0.5 && abs(gl_Normal.y) > 0.5) {",
-                "        synota_flow_xz = clamp(at_midBlock.xz * (1.0 / 127.0), vec2(-1.0), vec2(1.0));",
-                "    }",
-                "    #endif"
+                "",
+                "\t//Normal, Binormal and Tangent",
+                "\tnormal = normalize(gl_NormalMatrix * gl_Normal);",
+                "\tbinormal = normalize(gl_NormalMatrix * cross(at_tangent.xyz, gl_Normal.xyz) * at_tangent.w);",
+                "\ttangent = normalize(gl_NormalMatrix * at_tangent.xyz);",
+                "\tif (mat == 10001 && abs(gl_Normal.y) > 0.5) {",
+                "\t\ttangent = normalize(gbufferModelView[0].xyz);",
+                "\t\tbinormal = normalize(gbufferModelView[2].xyz);",
+                "\t\t#if defined IS_IRIS && !defined GBUFFERS_WATER_COLORWHEEL",
+                "\t\tif (mc_Entity.y < 0.5) {",
+                "\t\t\tsynota_flow_xz = clamp(at_midBlock.xz * (1.0 / 127.0), vec2(-1.0), vec2(1.0));",
+                "\t\t}",
+                "\t\t#endif",
+                "\t}",
+                "",
+                "\t#if WATER_NORMALS > 0",
+                "\tmat3 tbnMatrix = mat3(tangent.x, binormal.x, normal.x,",
+                "\t\t\t\t\t\t  tangent.y, binormal.y, normal.y,",
+                "\t\t\t\t\t\t  tangent.z, binormal.z, normal.z);",
+                "",
+                "\tviewVector = tbnMatrix * (gl_ModelViewMatrix * gl_Vertex).xyz;",
+                "\tviewDistance = length(gl_ModelViewMatrix * gl_Vertex);",
+                "\t#endif"
         );
 
-        if (!src.contains(fshInAnchor) || !src.contains(vshOutAnchor) || !src.contains(vshAttrAnchor) || !src.contains(vshMatAnchor)) {
+        if (!src.contains(fshInAnchor) || !src.contains(vshOutAnchor) || !src.contains(vshAttrAnchor) || !src.contains(vshTbnMatAnchor)) {
             return null;
         }
         String res = replaceOnce(src, fshInAnchor, fshInReplacement);
         res = replaceOnce(res, vshOutAnchor, vshOutReplacement);
         res = replaceOnce(res, vshAttrAnchor, vshAttrReplacement);
-        return replaceOnce(res, vshMatAnchor, vshMatReplacement);
+        return replaceOnce(res, vshTbnMatAnchor, vshTbnMatReplacement);
     }
 
     private static String patchSolasWaterNormals(String src) {
@@ -840,8 +1168,8 @@ public final class StreamsShaderCompat {
                 "\t#ifdef SYNOTA_HAS_FLOW_XZ",
                 "\tfloat synotaFlowLen = length(synota_flow_xz);",
                 "\tif (synotaFlowLen > 0.001) {",
-                "\t\tconst float cycle = 2.6;",
-                "\t\tconst float flowDist = 4.4;",
+                "\t\tconst float cycle = 2.0;",
+                "\t\tconst float flowDist = 2.4;",
                 "\t\tfloat jitter = texture(noisetex, worldPos.xz / 128.0).r * cycle;",
                 "\t\tfloat tFlow = (frameTimeCounter * WATER_NORMAL_SPEED + jitter) / cycle;",
                 "\t\tfloat p0 = fract(tFlow);",
@@ -849,27 +1177,26 @@ public final class StreamsShaderCompat {
                 "\t\tfloat blend = abs(2.0 * p0 - 1.0);",
                 "\t\tvec2 adv0 = worldPos.xz - synota_flow_xz * ((p0 - 0.5) * flowDist);",
                 "\t\tvec2 adv1 = worldPos.xz - synota_flow_xz * ((p1 - 0.5) * flowDist);",
-                "\t\tvec2 sWind = wind * mix(1.0, 0.25, clamp(synotaFlowLen, 0.0, 1.0));",
                 "\t\t#if WATER_NORMALS == 1",
-                "\t\tfloat nA0 = texture(noisetex, (adv0 - sWind) / 256.0 + offset).g;",
-                "\t\tfloat nB0 = texture(noisetex, (adv0 + sWind) / 48.0 + offset).g;",
-                "\t\tfloat nA1 = texture(noisetex, (adv1 - sWind) / 256.0 + offset).g;",
-                "\t\tfloat nB1 = texture(noisetex, (adv1 + sWind) / 48.0 + offset).g;",
+                "\t\tfloat nA0 = texture(noisetex, (adv0 - wind) / 256.0 + offset).g;",
+                "\t\tfloat nB0 = texture(noisetex, (adv0 + wind) / 48.0 + offset).g;",
+                "\t\tfloat nA1 = texture(noisetex, (adv1 - wind) / 256.0 + offset).g;",
+                "\t\tfloat nB1 = texture(noisetex, (adv1 + wind) / 48.0 + offset).g;",
                 "\t\tnoise = mix(mix(nA0, nB0, WATER_NORMAL_DETAIL), mix(nA1, nB1, WATER_NORMAL_DETAIL), blend);",
                 "\t\t#elif WATER_NORMALS == 2",
-                "\t\tfloat nA0 = texture(noisetex, (adv0 - sWind) / 256.0 + offset).r * 1.25;",
-                "\t\tfloat nB0 = texture(noisetex, (adv0 + sWind) / 96.0 + offset).r;",
+                "\t\tfloat nA0 = texture(noisetex, (adv0 - wind) / 256.0 + offset).r * 1.25;",
+                "\t\tfloat nB0 = texture(noisetex, (adv0 + wind) / 96.0 + offset).r;",
                 "\t\tnA0 *= nA0; nB0 *= nB0;",
-                "\t\tfloat nA1 = texture(noisetex, (adv1 - sWind) / 256.0 + offset).r * 1.25;",
-                "\t\tfloat nB1 = texture(noisetex, (adv1 + sWind) / 96.0 + offset).r;",
+                "\t\tfloat nA1 = texture(noisetex, (adv1 - wind) / 256.0 + offset).r * 1.25;",
+                "\t\tfloat nB1 = texture(noisetex, (adv1 + wind) / 96.0 + offset).r;",
                 "\t\tnA1 *= nA1; nB1 *= nB1;",
                 "\t\tnoise = mix(mix(nA0, nB0, WATER_NORMAL_DETAIL), mix(nA1, nB1, WATER_NORMAL_DETAIL), blend);",
                 "\t\t#elif WATER_NORMALS == 3",
-                "\t\tfloat nA0 = texture(noisetex, (adv0 - sWind) / 256.0 + offset).r;",
-                "\t\tfloat nB0 = texture(noisetex, (adv0 + sWind) / 48.0 + offset).r;",
+                "\t\tfloat nA0 = texture(noisetex, (vec2(adv0.x, adv0.y * 0.75 + adv0.x * 0.25) - wind) / 256.0 + offset).r;",
+                "\t\tfloat nB0 = texture(noisetex, (adv0 + wind) / 48.0 + offset).r;",
                 "\t\tnA0 *= nA0 * 1.5;",
-                "\t\tfloat nA1 = texture(noisetex, (adv1 - sWind) / 256.0 + offset).r;",
-                "\t\tfloat nB1 = texture(noisetex, (adv1 + sWind) / 48.0 + offset).r;",
+                "\t\tfloat nA1 = texture(noisetex, (vec2(adv1.x, adv1.y * 0.75 + adv1.x * 0.25) - wind) / 256.0 + offset).r;",
+                "\t\tfloat nB1 = texture(noisetex, (adv1 + wind) / 48.0 + offset).r;",
                 "\t\tnA1 *= nA1 * 1.5;",
                 "\t\tnoise = mix(mix(nA0, nB0, WATER_NORMAL_DETAIL), mix(nA1, nB1, WATER_NORMAL_DETAIL), blend);",
                 "\t\t#endif",
@@ -1032,16 +1359,15 @@ public final class StreamsShaderCompat {
                 "    #ifdef SYNOTA_HAS_FLOW_XZ",
                 "        float flowLen = length(synota_flow_xz);",
                 "        if (flowLen > 0.001) {",
-                "            float cycle = 2.6;",
-                "            float flowDist = 4.4;",
+                "            float cycle = 2.0;",
+                "            float flowDist = 2.4;",
                 "            float jitter = texture2D(noisetex, basePos * 0.01).r * cycle;",
                 "            float tFlow = (frameTimeCounter + jitter) / cycle;",
                 "            float p0 = fract(tFlow);",
                 "            float p1 = fract(p0 + 0.5);",
                 "            float blend = abs(2.0 * p0 - 1.0);",
-                "            float sSpeed = speed * mix(1.0, 0.25, clamp(flowLen, 0.0, 1.0));",
-                "            vec2 pw0 = synota_sample_makeup_waves(basePos - synota_flow_xz * ((p0 - 0.5) * flowDist), sSpeed);",
-                "            vec2 pw1 = synota_sample_makeup_waves(basePos - synota_flow_xz * ((p1 - 0.5) * flowDist), sSpeed);",
+                "            vec2 pw0 = synota_sample_makeup_waves(basePos - synota_flow_xz * ((p0 - 0.5) * flowDist), speed);",
+                "            vec2 pw1 = synota_sample_makeup_waves(basePos - synota_flow_xz * ((p1 - 0.5) * flowDist), speed);",
                 "            float contrast = mix(1.0, inversesqrt(blend * blend + (1.0 - blend) * (1.0 - blend)), clamp(flowLen, 0.0, 1.0));",
                 "            partialWave = mix(pw0, pw1, blend) * contrast;",
                 "        } else {",

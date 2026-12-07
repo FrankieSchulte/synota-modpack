@@ -99,15 +99,32 @@ class StreamsShaderCompatTest {
 
     @Test
     void verifiesRealShaderArchivesWhenPresentLocally() throws IOException {
-        Path dir = Path.of("/tmp/flowmap_audit");
+        Path dir = Path.of("/tmp/shader_audit");
+        if (!Files.isDirectory(dir)) {
+            dir = Path.of("/tmp/flowmap_audit");
+        }
         if (!Files.isDirectory(dir)) {
             return;
         }
+        // Photon flow-map water + !TAA anti-flicker + sleek misty rain
         assertZipFilePatches(dir.resolve("photon.zip"), "shaders/program/gbuffers_all_translucent.vsh", "at_midBlock");
         assertZipFilePatches(dir.resolve("photon.zip"), "shaders/program/gbuffers_all_translucent.fsh", "synota_get_flow_water_normal");
+        assertZipFilePatches(dir.resolve("photon.zip"), "shaders/program/gbuffers_all_translucent.fsh", "synota_no_taa_flicker");
         assertZipFilePatches(dir.resolve("photon.zip"), "shaders/include/surface/water_normal.glsl", "synota_flow_phases");
+        assertZipFilePatches(dir.resolve("photon.zip"), "shaders/include/lighting/shadows/pcss.glsl", "synota_no_taa_flicker");
+        assertZipFilePatches(dir.resolve("photon.zip"), "shaders/include/lighting/shadows/ssrt.glsl", "synota_no_taa_flicker");
+        assertZipFilePatches(dir.resolve("photon.zip"), "shaders/program/c0_vl.fsh", "synota_no_taa_flicker");
+        assertZipFilePatches(dir.resolve("photon.zip"), "shaders/program/d1_clouds.fsh", "synota_no_taa_flicker");
+        assertZipFilePatches(dir.resolve("photon.zip"), "shaders/program/d4_deferred_shading.fsh", "synota_no_taa_flicker");
+        assertZipFilePatches(dir.resolve("photon.zip"), "shaders/include/lighting/specular_lighting.glsl", "synota_no_taa_flicker");
+        assertZipFilePatches(dir.resolve("photon.zip"), "shaders/program/gbuffers_weather.vsh", "synota_weather_fix");
+        assertZipFilePatches(dir.resolve("photon.zip"), "shaders/program/gbuffers_weather.fsh", "synota_weather_fix");
+
+        // Solas seamless flow-map water (VSH world-aligned TBN before viewVector, no unbounded sWind stretch)
         assertZipFilePatches(dir.resolve("solas.zip"), "shaders/programs/gbuffers_water.glsl", "at_midBlock");
         assertZipFilePatches(dir.resolve("solas.zip"), "shaders/lib/water/waterNormals.glsl", "synotaFlowLen");
+
+        // MakeUp UltraFast seamless flow-map water (no unbounded sSpeed stretch)
         assertZipFilePatches(dir.resolve("makeup.zip"), "shaders/common/water_blocks_vertex.glsl", "at_midBlock");
         assertZipFilePatches(dir.resolve("makeup.zip"), "shaders/common/water_blocks_fragment.glsl", "SYNOTA_HAS_FLOW_XZ");
         assertZipFilePatches(dir.resolve("makeup.zip"), "shaders/lib/water.glsl", "synota_sample_makeup_waves");
