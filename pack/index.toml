@@ -9668,7 +9668,7 @@ metafile = true
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "81f1db78e9d12731626fd3179a041e21250374792d4b8ccf5f0b4e074737d121"
+hash = "c80f57efcb2360adf01a4278b48bdd598a6030b3a2b1f3ae1dc84100f7e4a94d"
 
 [[files]]
 file = "mods/synota_oracle-2.0.0.jar"
@@ -9910,7 +9910,7 @@ metafile = true
 
 [[files]]
 file = "shaderpacks/photon_v1.4.zip.txt"
-hash = "c6704c0ee23f761de3c41e386b3a67adbebd85a26479c8d883be9f0be9a1082b"
+hash = "f0259a21f6e6d0c68f09965a6637b17740c8b062da2a22b9dcd1bd70b9c129ad"
 
 [[files]]
 file = "shaderpacks/solas-shader.pw.toml"

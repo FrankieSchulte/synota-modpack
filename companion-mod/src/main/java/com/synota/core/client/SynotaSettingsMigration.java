@@ -40,6 +40,7 @@ public final class SynotaSettingsMigration {
     private static final String MARKER_V11 = "config/synota_nf21_migration_v11.marker";
     private static final String MARKER_V12 = "config/synota_nf21_migration_v12.marker";
     private static final String MARKER_V13 = "config/synota_nf21_migration_v13.marker";
+    private static final String MARKER_V14 = "config/synota_nf21_migration_v14.marker";
     private static final Gson PRETTY_GSON = new GsonBuilder().setPrettyPrinting().create();
 
     private SynotaSettingsMigration() {}
@@ -59,6 +60,7 @@ public final class SynotaSettingsMigration {
         runMigrationV11(gameDir);
         runMigrationV12(gameDir);
         runMigrationV13(gameDir);
+        runMigrationV14(gameDir);
     }
 
     private static void runMigrationV1(Path gameDir) {
@@ -1103,6 +1105,30 @@ public final class SynotaSettingsMigration {
         }
     }
 
+    /**
+     * v14 Photon rain transparency polish: lowers {@code RAIN_OPACITY} from 0.20 to 0.14 on existing
+     * installs so Photon's rain stays subtle and unobtrusive alongside the in-memory weather shader fix.
+     */
+    private static void runMigrationV14(Path gameDir) {
+        Path marker = gameDir.resolve(MARKER_V14);
+        if (Files.exists(marker)) return;
+
+        try {
+            Path photonProps = gameDir.resolve("shaderpacks/photon_v1.4.zip.txt");
+            if (Files.exists(photonProps)) {
+                List<String> lines = new ArrayList<>(Files.readAllLines(photonProps, StandardCharsets.UTF_8));
+                if (applyKeyValueUpdates(lines, Map.of("RAIN_OPACITY", "0.14"))) {
+                    Files.write(photonProps, lines, StandardCharsets.UTF_8);
+                }
+            }
+            Files.createDirectories(marker.getParent());
+            Files.writeString(marker, "migrated=nf21_v14\n", StandardCharsets.UTF_8);
+            SynotaCore.LOGGER.info("[Synota] Completed NeoForge 1.21.1 client settings migration v14 (subtler Photon rain).");
+        } catch (Throwable t) {
+            SynotaCore.LOGGER.warn("[Synota] Early settings migration v14 skipped: {}", t.getMessage());
+        }
+    }
+
     private static void migratePhotonShaderPropertiesV13(Path file) {
         if (!Files.exists(file)) return;
         try {
@@ -1134,7 +1160,7 @@ public final class SynotaSettingsMigration {
                     Map.entry("WATER_DISPLACEMENT", "false"),
                     Map.entry("WATER_PARALLAX", "false"),
                     Map.entry("SLANTED_RAIN", "true"),
-                    Map.entry("RAIN_OPACITY", "0.20"),
+                    Map.entry("RAIN_OPACITY", "0.14"),
                     Map.entry("SNOW_OPACITY", "0.45"),
                     Map.entry("RAIN_PUDDLES", "false"),
                     Map.entry("AIR_FOG_MIE_DENSITY_RAIN", "0.010"),
