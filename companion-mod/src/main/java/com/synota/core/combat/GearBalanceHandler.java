@@ -54,8 +54,10 @@ public final class GearBalanceHandler {
         ResourceLocation rl = BuiltInRegistries.ITEM.getKey(item);
         String id = rl.toString();
 
-        // Preserve Tier 5 Convergence Apex gear (Modern Industrialization Quantum) untouched
-        if (id.startsWith("modern_industrialization:quantum_")) {
+        // Preserve Tier 5 Convergence Apex gear (Modern Industrialization + Extended Industrialization Quantum) untouched
+        if (id.startsWith("modern_industrialization:quantum_")
+                || id.startsWith("extended_industrialization:nano_quantum_")
+                || id.equals("extended_industrialization:nyano_quantum_helmet")) {
             return;
         }
 
@@ -64,7 +66,11 @@ public final class GearBalanceHandler {
         // 1. Melee Weapon Stat Rebalance (MAINHAND)
         CombatBalanceTable.MeleeOverride mo = CombatBalanceTable.MELEE_OVERRIDES.get(id);
         if (mo != null) {
-            if (!Double.isNaN(mo.targetTotalDamage())) {
+            // Uncharged Extended Industrialization electric tools clear their modifiers at normal priority;
+            // never re-inject melee damage/speed onto a depleted battery tool.
+            boolean isUnchargedEiElectricTool = id.startsWith("extended_industrialization:")
+                    && sumAdditions(existing, Attributes.ATTACK_DAMAGE, EquipmentSlot.MAINHAND) <= 0.01;
+            if (!isUnchargedEiElectricTool && !Double.isNaN(mo.targetTotalDamage())) {
                 double curTotal = 1.0 + sumAdditions(existing, Attributes.ATTACK_DAMAGE, EquipmentSlot.MAINHAND);
                 double delta = mo.targetTotalDamage() - curTotal;
                 if (Math.abs(delta) > 0.01) {
@@ -75,7 +81,7 @@ public final class GearBalanceHandler {
                     );
                 }
             }
-            if (!Double.isNaN(mo.targetAttackSpeed())) {
+            if (!isUnchargedEiElectricTool && !Double.isNaN(mo.targetAttackSpeed())) {
                 double curSpeed = 4.0 + sumAdditions(existing, Attributes.ATTACK_SPEED, EquipmentSlot.MAINHAND);
                 double delta = mo.targetAttackSpeed() - curSpeed;
                 if (Math.abs(delta) > 0.005) {

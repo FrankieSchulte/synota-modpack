@@ -119,6 +119,12 @@ public final class CombatBalanceTable {
         melee.put("enigmaticlegacyplus:annihilating_sword", new MeleeOverride(15.5, Double.NaN)); // 24.8 raw + ability
         melee.put("block_factorys_bosses:knight_sword", new MeleeOverride(14.5, 1.45));       // 21.0 raw + 3.5 soul slash = 24.5 DPS
         melee.put("wom:tormented_mind", new MeleeOverride(15.5, 1.25));                       // 19.4 raw + berserker cleave (fixed ID from wom:torment)
+        // Extended Industrialization electric tools default to 4.0 attack speed (64-84 DPS raw!);
+        // bring them cleanly into the Tier 4 melee/tool budget when charged.
+        melee.put("extended_industrialization:nano_saber", new MeleeOverride(13.0, 1.70));    // 22.1 raw + 3.0 plasma sweep = 25.1 DPS (was 64.0!)
+        melee.put("extended_industrialization:ultimate_laser_drill", new MeleeOverride(14.0, 1.35)); // 18.9 raw + 2.5 laser shear = 21.4 DPS (was 84.0!)
+        melee.put("extended_industrialization:electric_chainsaw", new MeleeOverride(12.0, 1.25));    // 15.0 raw + 2.5 rotary shred = 17.5 DPS (was 44.0!)
+        melee.put("extended_industrialization:electric_mining_drill", new MeleeOverride(8.5, 1.20)); // 10.2 raw (mining tool, was 36.0!)
         MELEE_OVERRIDES = Collections.unmodifiableMap(melee);
 
         // --- Melee Ability & Armor-Pierce DPS Contributions ---
@@ -220,6 +226,10 @@ public final class CombatBalanceTable {
         ab.put("cataclysm_spellbooks:spirit_sunderer", new AbilityBonus(3.8, 18.0, "Spectral halberd cleave"));
         ab.put("cataclysm_spellbooks:spellstealer", new AbilityBonus(3.2, 15.0, "Mana-siphoning blade"));
         ab.put("modern_industrialization:quantum_sword", new AbilityBonus(0.0, 100.0, "Tier V Quantum Apex · Infinite Convergence"));
+        ab.put("extended_industrialization:nano_saber", new AbilityBonus(3.0, 20.0, "Charged nano plasma sweep"));
+        ab.put("extended_industrialization:ultimate_laser_drill", new AbilityBonus(2.5, 15.0, "Superconductor laser shear"));
+        ab.put("extended_industrialization:electric_chainsaw", new AbilityBonus(2.5, 15.0, "HV rotary shred"));
+        ab.put("extended_industrialization:nano_quantum_saber", new AbilityBonus(0.0, 100.0, "Tier V Quantum Apex · Plasma Convergence"));
         MELEE_ABILITIES = Collections.unmodifiableMap(ab);
 
         // --- Ranged Weapon Profiles (Exact Verified Stats + Rebalance Multipliers) ---
@@ -333,6 +343,8 @@ public final class CombatBalanceTable {
         addSet(armor, "eternal_starlight:unrealium", 4, 10, 8, 4, 3.5, 0.1);           // 26 total, 14 tough (T4 Starlight)
         addSet(armor, "justdirethings:eclipsealloy", 5, 9, 8, 5, 4.0, 0.1);            // 27 total, 16 tough
         addSet(armor, "oritech:exo", 5, 9, 8, 5, 4.0, 0.1);                            // 27 total, 16 tough
+        addSet(armor, "extended_industrialization:nano", 5, 8, 8, 5, 3.5, 0.1);        // 26 total, 14 tough (aligned w/ T4 from default 24/12)
+        armor.put("extended_industrialization:nyano_helmet", new ArmorPieceTarget(5, 3.5, 0.1));
         addSet(armor, "block_factorys_bosses:knight", 5, 9, 8, 5, 4.0, 0.1);           // 27 total, 16 tough
         addSet(armor, "enigmaticlegacyplus:etherium", 5, 10, 8, 5, 4.5, 0.1);          // 28 total, 18 tough (was 24/16)
         addSet(armor, "forbidden_arcanus:tyr", 5, 11, 9, 5, 4.5, 0.15);                // 30 total, 18 tough (trimmed from 37!)

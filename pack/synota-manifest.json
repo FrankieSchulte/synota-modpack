@@ -193,7 +193,7 @@
     },
     {
       "path": "config/carryon-common.toml",
-      "sha256": "9c7883cbfe4fc69698718f639aa58ad6b9b5a1343c1306cfef6b4b7954506a80"
+      "sha256": "83b90cdffa22554d5018e8d43c17eb738a8188ec8fcd498f7fad1267f5e8d4f7"
     },
     {
       "path": "config/crabbersdelight-common.toml",
@@ -262,6 +262,10 @@
     {
       "path": "config/evilcraft-common.toml",
       "sha256": "acd500831d055f87ed3a77a642eed9b8df6d9a498c6e60439a1518f26ec208d6"
+    },
+    {
+      "path": "config/extended_industrialization-startup.toml",
+      "sha256": "02d808a40db0a22c8229872e81a31dbf6a4c4c08a265b470ea337767c937d5b3"
     },
     {
       "path": "config/fancymenu/assets/synota_studios_logo_banner.png",
@@ -3834,6 +3838,70 @@
     {
       "path": "kubejs/data/explorify/worldgen/structure_set/watchtowers.json",
       "sha256": "22aaf44bf29e72d2ec608d583d7e78efb712bd5892672c7d84e13be37635c631"
+    },
+    {
+      "path": "kubejs/data/extended_industrialization/capabilities/armors/nano_boots.json",
+      "sha256": "4ab0d6ac330be82c648193f1671c6007749236317b8464ce5a07e04b9b96af62"
+    },
+    {
+      "path": "kubejs/data/extended_industrialization/capabilities/armors/nano_chestplate.json",
+      "sha256": "3752711b4eb37cbc63b9c97b49609541ed3e6507c64b9ada8d7d3cbbf27ac342"
+    },
+    {
+      "path": "kubejs/data/extended_industrialization/capabilities/armors/nano_gravichestplate.json",
+      "sha256": "3752711b4eb37cbc63b9c97b49609541ed3e6507c64b9ada8d7d3cbbf27ac342"
+    },
+    {
+      "path": "kubejs/data/extended_industrialization/capabilities/armors/nano_helmet.json",
+      "sha256": "4ab0d6ac330be82c648193f1671c6007749236317b8464ce5a07e04b9b96af62"
+    },
+    {
+      "path": "kubejs/data/extended_industrialization/capabilities/armors/nano_leggings.json",
+      "sha256": "9f8baaa8e7762249b8be3f0526e3adf4fdec6caddace5e364418a5bda27d8744"
+    },
+    {
+      "path": "kubejs/data/extended_industrialization/capabilities/armors/nano_quantum_boots.json",
+      "sha256": "4ab0d6ac330be82c648193f1671c6007749236317b8464ce5a07e04b9b96af62"
+    },
+    {
+      "path": "kubejs/data/extended_industrialization/capabilities/armors/nano_quantum_chestplate.json",
+      "sha256": "3752711b4eb37cbc63b9c97b49609541ed3e6507c64b9ada8d7d3cbbf27ac342"
+    },
+    {
+      "path": "kubejs/data/extended_industrialization/capabilities/armors/nano_quantum_helmet.json",
+      "sha256": "4ab0d6ac330be82c648193f1671c6007749236317b8464ce5a07e04b9b96af62"
+    },
+    {
+      "path": "kubejs/data/extended_industrialization/capabilities/armors/nano_quantum_leggings.json",
+      "sha256": "9f8baaa8e7762249b8be3f0526e3adf4fdec6caddace5e364418a5bda27d8744"
+    },
+    {
+      "path": "kubejs/data/extended_industrialization/capabilities/armors/nyano_helmet.json",
+      "sha256": "4ab0d6ac330be82c648193f1671c6007749236317b8464ce5a07e04b9b96af62"
+    },
+    {
+      "path": "kubejs/data/extended_industrialization/capabilities/armors/nyano_quantum_helmet.json",
+      "sha256": "4ab0d6ac330be82c648193f1671c6007749236317b8464ce5a07e04b9b96af62"
+    },
+    {
+      "path": "kubejs/data/extended_industrialization/capabilities/weapons/electric_chainsaw.json",
+      "sha256": "cd95ae3141b7918a65cec6f5081a071e2a1e8d4bd7679cd8a723e69e82c97b54"
+    },
+    {
+      "path": "kubejs/data/extended_industrialization/capabilities/weapons/nano_quantum_saber.json",
+      "sha256": "7e71eaa0921823a3af875f77e68a2c200eab1622d314f62834f8e2bfd2b0c831"
+    },
+    {
+      "path": "kubejs/data/extended_industrialization/capabilities/weapons/nano_saber.json",
+      "sha256": "236f3308868de89e1a16b5ef0c28d75dc7746f8c5f9919ae02445f57ab8e8726"
+    },
+    {
+      "path": "kubejs/data/extended_industrialization/capabilities/weapons/steam_chainsaw.json",
+      "sha256": "c83de3028322bdcaf591371d685ea08b4480eff9336366871a1b8bc823275810"
+    },
+    {
+      "path": "kubejs/data/extended_industrialization/capabilities/weapons/ultimate_laser_drill.json",
+      "sha256": "79072e6685ccd76448cb011aaca4d1cfd209dd1c30b66a7312058f51070988f0"
     },
     {
       "path": "kubejs/data/farmersdelight/capabilities/weapons/diamond_knife.json",
@@ -8244,6 +8312,10 @@
       "sha256": "0c3073977935029bedc74bc0b2a53396503f73a80e4a4cc5642e4cf7b5840715"
     },
     {
+      "path": "kubejs/server_scripts/05_compat_extended_industrialization.js",
+      "sha256": "f2f66ee26c86f73b9a804d2471b8e64b19c0788bc24de55c513802b2824113e6"
+    },
+    {
       "path": "kubejs/server_scripts/05_compat_hector_creeper.js",
       "sha256": "2d3535ce0a615dc0e6b6b114c9f1220caa3fb6ae534ee88abdd1965d39216ffb"
     },
@@ -8305,7 +8377,7 @@
     },
     {
       "path": "mods/synota_core-1.0.0.jar",
-      "sha256": "1cdd7296c1e2fee6161d95239a65f0ca7a0009a8da2d1b54bb974f4735fd0d59"
+      "sha256": "edccb5a62ef76a5e547db7133f4c13a532926014fa73f019c1fe4ae0d06b346d"
     },
     {
       "path": "mods/synota_oracle-2.0.0.jar",
@@ -10307,6 +10379,15 @@
       ]
     },
     {
+      "name": "Extended Industrialization",
+      "target": "mods/extended-industrialization-1.16.5-1.21.1.jar",
+      "hash": "5d4adf2a592434be51e563ec67de8be8a328b777ddab595f37ef45c10012e4b6a944233c776171794608cf56e03b43930bfcda7b07ab6180573e844ec8ebb908",
+      "algo": "sha512",
+      "urls": [
+        "https://cdn.modrinth.com/data/CCM0U9YU/versions/5yzbZ1iI/extended-industrialization-1.16.5-1.21.1.jar"
+      ]
+    },
+    {
       "name": "FancyMenu",
       "target": "mods/fancymenu_neoforge_3.11.0_MC_1.21.1.jar",
       "hash": "b03946fa6cf74b3245a16c5b90f4358e3333059f",
@@ -11571,6 +11652,15 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/8855/43/tectonic-3.0.28-neoforge-21.1.jar",
         "https://edge.forgecdn.net/files/8855/43/tectonic-3.0.28-neoforge-21.1.jar"
+      ]
+    },
+    {
+      "name": "Tesseract API",
+      "target": "mods/tesseract-api-neoforge-1.12.24-1.21.1.jar",
+      "hash": "35682a52f952ded714d9ae472abe735e90b903a9e2538b47c4d7654efcc1061117df75ddeb2e2e38b8f5b609d0cf39153f6c0dbf0dd374d836fb6ab22a0bbd40",
+      "algo": "sha512",
+      "urls": [
+        "https://cdn.modrinth.com/data/pHNT1iyc/versions/VFuVFQIE/tesseract-api-neoforge-1.12.24-1.21.1.jar"
       ]
     },
     {

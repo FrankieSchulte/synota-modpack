@@ -158,7 +158,7 @@ hash = "9af6f15c2ea4cdccb0df804df107ad8f6538d9146b778b3db219720a449820f9"
 
 [[files]]
 file = "config/carryon-common.toml"
-hash = "9c7883cbfe4fc69698718f639aa58ad6b9b5a1343c1306cfef6b4b7954506a80"
+hash = "83b90cdffa22554d5018e8d43c17eb738a8188ec8fcd498f7fad1267f5e8d4f7"
 
 [[files]]
 file = "config/crabbersdelight-common.toml"
@@ -227,6 +227,10 @@ hash = "b5d0c107d444ed041ca2927de3e96e6a8f4bb6ec560e4319e6447828a19ea54a"
 [[files]]
 file = "config/evilcraft-common.toml"
 hash = "acd500831d055f87ed3a77a642eed9b8df6d9a498c6e60439a1518f26ec208d6"
+
+[[files]]
+file = "config/extended_industrialization-startup.toml"
+hash = "02d808a40db0a22c8229872e81a31dbf6a4c4c08a265b470ea337767c937d5b3"
 
 [[files]]
 file = "config/fancymenu/assets/synota_studios_logo_banner.png"
@@ -3799,6 +3803,70 @@ hash = "e056940d22617e2c1ef18102522b07c1a53945a882a8362ef33333be6a41d740"
 [[files]]
 file = "kubejs/data/explorify/worldgen/structure_set/watchtowers.json"
 hash = "22aaf44bf29e72d2ec608d583d7e78efb712bd5892672c7d84e13be37635c631"
+
+[[files]]
+file = "kubejs/data/extended_industrialization/capabilities/armors/nano_boots.json"
+hash = "4ab0d6ac330be82c648193f1671c6007749236317b8464ce5a07e04b9b96af62"
+
+[[files]]
+file = "kubejs/data/extended_industrialization/capabilities/armors/nano_chestplate.json"
+hash = "3752711b4eb37cbc63b9c97b49609541ed3e6507c64b9ada8d7d3cbbf27ac342"
+
+[[files]]
+file = "kubejs/data/extended_industrialization/capabilities/armors/nano_gravichestplate.json"
+hash = "3752711b4eb37cbc63b9c97b49609541ed3e6507c64b9ada8d7d3cbbf27ac342"
+
+[[files]]
+file = "kubejs/data/extended_industrialization/capabilities/armors/nano_helmet.json"
+hash = "4ab0d6ac330be82c648193f1671c6007749236317b8464ce5a07e04b9b96af62"
+
+[[files]]
+file = "kubejs/data/extended_industrialization/capabilities/armors/nano_leggings.json"
+hash = "9f8baaa8e7762249b8be3f0526e3adf4fdec6caddace5e364418a5bda27d8744"
+
+[[files]]
+file = "kubejs/data/extended_industrialization/capabilities/armors/nano_quantum_boots.json"
+hash = "4ab0d6ac330be82c648193f1671c6007749236317b8464ce5a07e04b9b96af62"
+
+[[files]]
+file = "kubejs/data/extended_industrialization/capabilities/armors/nano_quantum_chestplate.json"
+hash = "3752711b4eb37cbc63b9c97b49609541ed3e6507c64b9ada8d7d3cbbf27ac342"
+
+[[files]]
+file = "kubejs/data/extended_industrialization/capabilities/armors/nano_quantum_helmet.json"
+hash = "4ab0d6ac330be82c648193f1671c6007749236317b8464ce5a07e04b9b96af62"
+
+[[files]]
+file = "kubejs/data/extended_industrialization/capabilities/armors/nano_quantum_leggings.json"
+hash = "9f8baaa8e7762249b8be3f0526e3adf4fdec6caddace5e364418a5bda27d8744"
+
+[[files]]
+file = "kubejs/data/extended_industrialization/capabilities/armors/nyano_helmet.json"
+hash = "4ab0d6ac330be82c648193f1671c6007749236317b8464ce5a07e04b9b96af62"
+
+[[files]]
+file = "kubejs/data/extended_industrialization/capabilities/armors/nyano_quantum_helmet.json"
+hash = "4ab0d6ac330be82c648193f1671c6007749236317b8464ce5a07e04b9b96af62"
+
+[[files]]
+file = "kubejs/data/extended_industrialization/capabilities/weapons/electric_chainsaw.json"
+hash = "cd95ae3141b7918a65cec6f5081a071e2a1e8d4bd7679cd8a723e69e82c97b54"
+
+[[files]]
+file = "kubejs/data/extended_industrialization/capabilities/weapons/nano_quantum_saber.json"
+hash = "7e71eaa0921823a3af875f77e68a2c200eab1622d314f62834f8e2bfd2b0c831"
+
+[[files]]
+file = "kubejs/data/extended_industrialization/capabilities/weapons/nano_saber.json"
+hash = "236f3308868de89e1a16b5ef0c28d75dc7746f8c5f9919ae02445f57ab8e8726"
+
+[[files]]
+file = "kubejs/data/extended_industrialization/capabilities/weapons/steam_chainsaw.json"
+hash = "c83de3028322bdcaf591371d685ea08b4480eff9336366871a1b8bc823275810"
+
+[[files]]
+file = "kubejs/data/extended_industrialization/capabilities/weapons/ultimate_laser_drill.json"
+hash = "79072e6685ccd76448cb011aaca4d1cfd209dd1c30b66a7312058f51070988f0"
 
 [[files]]
 file = "kubejs/data/farmersdelight/capabilities/weapons/diamond_knife.json"
@@ -8209,6 +8277,10 @@ file = "kubejs/server_scripts/05_compat_expansion.js"
 hash = "0c3073977935029bedc74bc0b2a53396503f73a80e4a4cc5642e4cf7b5840715"
 
 [[files]]
+file = "kubejs/server_scripts/05_compat_extended_industrialization.js"
+hash = "f2f66ee26c86f73b9a804d2471b8e64b19c0788bc24de55c513802b2824113e6"
+
+[[files]]
 file = "kubejs/server_scripts/05_compat_hector_creeper.js"
 hash = "2d3535ce0a615dc0e6b6b114c9f1220caa3fb6ae534ee88abdd1965d39216ffb"
 
@@ -8846,6 +8918,11 @@ metafile = true
 [[files]]
 file = "mods/explosive-enhancement-reforged.pw.toml"
 hash = "e9cfe24b3c21dd3b56c1833d0ada0f65f69ff24bdb8afd827f73b9775eb908fc"
+metafile = true
+
+[[files]]
+file = "mods/extended-industrialization.pw.toml"
+hash = "9924b11b7f3224e043ddf494feb939c98fcc5cb5d27ef809845983d2e501aa08"
 metafile = true
 
 [[files]]
@@ -9800,7 +9877,7 @@ metafile = true
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "1cdd7296c1e2fee6161d95239a65f0ca7a0009a8da2d1b54bb974f4735fd0d59"
+hash = "edccb5a62ef76a5e547db7133f4c13a532926014fa73f019c1fe4ae0d06b346d"
 
 [[files]]
 file = "mods/synota_oracle-2.0.0.jar"
@@ -9824,6 +9901,11 @@ metafile = true
 [[files]]
 file = "mods/terraphilic.pw.toml"
 hash = "44c66f029a953823abec5e9769e57b0b69f07b172cacbf39160f2a931d36d3e5"
+metafile = true
+
+[[files]]
+file = "mods/tesseract-api.pw.toml"
+hash = "d3e420a80b8feeb29696f12542386edf49b83c8ed77944a5060b758d8fbded5a"
 metafile = true
 
 [[files]]

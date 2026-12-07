@@ -478,6 +478,90 @@
       "required": false
     },
     {
+      "id": "extended_industrialization:electric_chainsaw",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:electric_mining_drill",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:ev_tesla_receiver_hatch",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:hv_photovoltaic_cell",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:hv_solar_panel",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:hv_tesla_receiver_hatch",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:lethal_tesla_coil",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:looting_module",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:nano_boots",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:nano_chestplate",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:nano_helmet",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:nano_leggings",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:nano_saber",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:nyano_helmet",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:processing_array",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:silk_touch_module",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:superconductor_tesla_winding",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:tesla_handheld_receiver",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:tesla_interdimensional_upgrade",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:tesla_tower",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:ultimate_laser_drill",
+      "required": false
+    },
+    {
       "id": "extrastorage:diamond_crafter",
       "required": false
     },

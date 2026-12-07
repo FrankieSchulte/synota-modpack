@@ -1078,6 +1078,114 @@
       "required": false
     },
     {
+      "id": "extended_industrialization:electric_alloy_smelter",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:electric_beacon",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:electric_bending_machine",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:electric_brewery",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:electric_canning_machine",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:electric_composter",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:electric_farmer",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:electric_honey_extractor",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:electric_waste_collector",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:large_configurable_chest",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:large_electric_furnace",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:large_electric_macerator",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:lv_photovoltaic_cell",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:lv_solar_panel",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:lv_tesla_receiver_hatch",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:machine_chainer",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:machine_chainer_relay",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:machine_config_card",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:mv_photovoltaic_cell",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:mv_solar_panel",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:mv_tesla_receiver_hatch",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:robot_auto_feeder",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:tesla_calibrator",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:tesla_coil",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:tesla_particle_generator",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:tesla_receiver",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:universal_transformer",
+      "required": false
+    },
+    {
       "id": "farmersdelight:netherite_knife",
       "required": false
     },

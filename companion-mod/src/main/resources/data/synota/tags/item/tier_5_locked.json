@@ -2,6 +2,38 @@
   "replace": false,
   "values": [
     {
+      "id": "extended_industrialization:nano_gravichestplate",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:nano_quantum_boots",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:nano_quantum_chestplate",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:nano_quantum_helmet",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:nano_quantum_leggings",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:nano_quantum_saber",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:nyano_quantum_helmet",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:superconductor_tesla_receiver_hatch",
+      "required": false
+    },
+    {
       "id": "modern_industrialization:gravichestplate",
       "required": false
     },

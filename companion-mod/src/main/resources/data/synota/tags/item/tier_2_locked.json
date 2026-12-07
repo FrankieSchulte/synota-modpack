@@ -1070,6 +1070,70 @@
       "required": false
     },
     {
+      "id": "extended_industrialization:bronze_bending_machine",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:bronze_composter",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:bronze_solar_boiler",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:bronze_waste_collector",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:large_steam_furnace",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:large_steam_macerator",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:steam_chainsaw",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:steam_farmer",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:steel_alloy_smelter",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:steel_bending_machine",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:steel_brewery",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:steel_canning_machine",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:steel_composter",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:steel_honey_extractor",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:steel_solar_boiler",
+      "required": false
+    },
+    {
+      "id": "extended_industrialization:steel_waste_collector",
+      "required": false
+    },
+    {
       "id": "farmersdelight:diamond_knife",
       "required": false
     },

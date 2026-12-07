@@ -118,7 +118,7 @@ COMBAT_MOD_NAMESPACES: frozenset[str] = frozenset(
         "deep_aether", "aethersdelight", "aether_treasure_reforging", "eternal_starlight",
         "block_factorys_bosses", "bosses_of_mass_destruction", "mowziesmobs", "born_in_chaos_v1",
         "caverns_and_chasms", "mekanism", "mekanismtools", "oritech", "justdirethings",
-        "modern_industrialization", "enderio", "industrialforegoing", "silentgear", "naturesaura",
+        "modern_industrialization", "extended_industrialization", "enderio", "industrialforegoing", "silentgear", "naturesaura",
         "evilcraft", "malum", "occultism", "forbidden_arcanus", "hexerei", "enigmaticlegacyplus",
         "reliquary", "orbital_railgun", "farmersdelight", "mynethersdelight", "ends_delight",
     }
@@ -137,6 +137,7 @@ CARRYON_AUDIT_NAMESPACES: tuple[str, ...] = (
     "irons_jewelry",
     "oritech",
     "modern_industrialization",
+    "extended_industrialization",
     "productivemetalworks",
     "fluxnetworks",
     "ars_ocultas",
@@ -666,7 +667,7 @@ def scan_zip_recursive(zf: zipfile.ZipFile, source_name: str, idx: JarIndex, is_
                 for ns_tok in (
                     "compactmachines", "powah", "functionalstorage", "apothic", "tradingpost",
                     "brewinandchewin", "easyanvils", "scguns", "irons_jewelry", "oritech",
-                    "modern_industrialization", "productivemetalworks", "fluxnetworks",
+                    "modern_industrialization", "extended_industrialization", "productivemetalworks", "fluxnetworks",
                     "ars_ocultas", "ars_additions", "reliquary", "enderio", "justdirethings",
                     "naturesaura", "evilcraft", "malum", "occultism", "forbidden_arcanus",
                 )
