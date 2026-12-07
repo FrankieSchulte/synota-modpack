@@ -9,7 +9,7 @@
   },
   "spawners": {
     "type": "born_in_chaos_v1:dark_vortex",
-    "weight": 10,
+    "weight": 3,
     "minCount": 1,
     "maxCount": 1
   }

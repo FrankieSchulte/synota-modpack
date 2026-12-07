@@ -238,7 +238,7 @@ def main() -> int:
     pack_version = pack_meta.get("version", "dev")
     instance_name = args.name or pack_meta.get(
         "name",
-        "ScrubNub Synota's Super Slimy Scientifically Sanctimonious Suite of Mods",
+        "Synota Suite",
     )
     mc_version = pack_meta.get("versions.minecraft", "1.21.1")
     if "versions.neoforge" in pack_meta:

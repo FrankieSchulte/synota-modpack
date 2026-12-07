@@ -15,7 +15,7 @@
   },
   "spawners": {
     "type": "born_in_chaos_v1:zombie_bruiser",
-    "weight": 14,
+    "weight": 6,
     "minCount": 1,
     "maxCount": 1
   }

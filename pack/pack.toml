@@ -1,4 +1,4 @@
-name = "ScrubNub Synota's Super Slimy Scientifically Sanctimonious Suite of Mods"
+name = "Synota Suite"
 author = "ScrubNub Synota"
 version = "1.0.0"
 pack-format = "packwiz:1.1.0"
@@ -6,7 +6,7 @@ pack-format = "packwiz:1.1.0"
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "518ab699e74e58a0e66352b9daaa0c54943f7e1ba2f67c1fe10863b73d1f0d3d"
+hash = "2f1e63fc937daa8bd6ee4a37bb8e66014da616b1dc6ae0d717cb4ea1d0acceb0"
 
 [versions]
 minecraft = "1.21.1"

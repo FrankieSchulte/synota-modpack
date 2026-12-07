@@ -37,6 +37,7 @@
     "PhotonNametagFixMixin",
     "PhotonBoatFixMixin",
     "RainPerformanceMixin",
+    "WeatherGlassSilentToastMixin",
     "IrisIncludeGraphStreamFlowMixin",
     "IrisMidBlockFlowPackMixin",
     "IrisMushroomSeamFixMixin",

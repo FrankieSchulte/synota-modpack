@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "pack_name": "ScrubNub Synota's Super Slimy Scientifically Sanctimonious Suite of Mods",
+  "pack_name": "Synota Suite",
   "version": "1.0.0",
   "minecraft": "1.21.1",
   "loader": "neoforge",
@@ -2145,7 +2145,7 @@
     },
     {
       "path": "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/bonescaller_biome_modifier.json",
-      "sha256": "eee237f924a54abaf690b37313ed1f458d9b7ce5d215e117b7eedf99742e624c"
+      "sha256": "260dfc6ca03dbf5751201b80ac11275ef3099b5dd7738efa340537d2003659c9"
     },
     {
       "path": "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/corpse_fish_biome_modifier.json",
@@ -2157,7 +2157,7 @@
     },
     {
       "path": "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/dark_vortex_biome_modifier.json",
-      "sha256": "e0e3797ae7945a4860984d4289a2c72cd2d4a9f565701dcc5e9472840d368bbc"
+      "sha256": "10491fada1b75e475fa1a9ca3e96a06318ad6cf3e2376633ccc53ab2086773a2"
     },
     {
       "path": "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/decaying_zombie_biome_modifier.json",
@@ -2169,11 +2169,11 @@
     },
     {
       "path": "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/dire_hound_leader_biome_modifier.json",
-      "sha256": "188d9264f66cb9ec1353d38fbf4cfe4e0173bae1be2e5dff8372944e5edb823b"
+      "sha256": "13b656372994c6a018adde3fc8e3b4f101ed1d157a711bbc2dd154854598612b"
     },
     {
       "path": "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/door_knight_biome_modifier.json",
-      "sha256": "4c699d28372f84f3c38a570c1b2836354849df0992774ab5623476f05b60d0d4"
+      "sha256": "2731ba27e521355d4b676ce548fd20891f091ddc60f8000c3c8b31bb6d735fcc"
     },
     {
       "path": "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/dread_hound_biome_modifier.json",
@@ -2181,7 +2181,7 @@
     },
     {
       "path": "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/fallen_chaos_knight_biome_modifier.json",
-      "sha256": "ee470895822e3628fff7f51f38c2bf6a14e84028d9bc038f124a6848c26394c2"
+      "sha256": "888b5c5703e0203ecec48b411db073a3d6d7ae00e437469d14ed0c40fe072008"
     },
     {
       "path": "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/glutton_fish_biome_modifier.json",
@@ -2189,7 +2189,7 @@
     },
     {
       "path": "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/krampus_biome_modifier.json",
-      "sha256": "ce726c1c8fac7b10b77ad9f9ffaa9c1d4e646a44c883417ec46733cb3981e7b8"
+      "sha256": "13bcaa85dbc56bee7c2123db93ed2e74bbc8d57dd1817a2a8349f0b9ab15fde9"
     },
     {
       "path": "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/krampus_henchman_biome_modifier.json",
@@ -2197,15 +2197,15 @@
     },
     {
       "path": "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/lifestealer_biome_modifier.json",
-      "sha256": "5d3a7da82d3f394bc3d49a6c019566462f94c02c4ae5e8fda0d96463881aae6f"
+      "sha256": "285291970a5f106b71c52c3dda6ad64de53f8b62b758532f5dcbc5fe7450033d"
     },
     {
       "path": "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/missioner_biome_modifier.json",
-      "sha256": "91d3924f90f4ee7678605cdf22e77f3d99a6a7923f7a265c37333387c69e4338"
+      "sha256": "89e2fa2bef2fe1fa76325dcbe6c6265740e933a415003cc2e0a90dbc1f77c83a"
     },
     {
       "path": "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/mother_spider_biome_modifier.json",
-      "sha256": "445a5edcefe8d6f042e2d2f7041283eae57dd47ac54fc338f103bd0ee600e509"
+      "sha256": "48d404d6a8143e98ac7cc74be353ca8053c173e940a455667502f1f450fb427c"
     },
     {
       "path": "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/mr_pumpkin_biome_modifier.json",
@@ -2217,15 +2217,15 @@
     },
     {
       "path": "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/nightmare_stalker_biome_modifier.json",
-      "sha256": "0d6804b343799761e1ed15cd0ea13412fdd653165ab32e41dff01bd2463056e0"
+      "sha256": "820df849c9e374238a0afb9bc36d3869d3d00f75cb815d8c0ed2c81060f6e813"
     },
     {
       "path": "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/phantom_creeper_biome_modifier.json",
-      "sha256": "4343155d5efec24469896038cc36ad493471698a61daf3f3f66c3cebe5e7e147"
+      "sha256": "3dcfa988616cd02eb19a76e625fcae9a2fc7ec874d78fba8cf8b90e89a984105"
     },
     {
       "path": "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/pumpkin_bruiser_biome_modifier.json",
-      "sha256": "d5868ba9ed92022e0ff38d7d5d01cabc8b28f8660514d38a2a23b42c2f8f773a"
+      "sha256": "1ef3171f93f7761596c2d30c820e2f398aa39762108bd2f29a1827f4daa8f38f"
     },
     {
       "path": "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/restless_spirit_biome_modifier.json",
@@ -2233,7 +2233,7 @@
     },
     {
       "path": "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/seared_spirit_biome_modifier.json",
-      "sha256": "27c9f0062933c599a8e71ed87ee61ea853a2a5867e67213863cc79f877119c7d"
+      "sha256": "bf399869e5d6b661aa6e3095dc75f094ee8153955a71679606913e71b7132d94"
     },
     {
       "path": "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/senor_pumpkin_biome_modifier.json",
@@ -2245,7 +2245,7 @@
     },
     {
       "path": "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/sir_pumpkinhead_biome_modifier.json",
-      "sha256": "7aa345231f87e18472ad4e1393a826582460a748ae84f9a4a8095160714239ab"
+      "sha256": "c4e3a7c9806e15bf533ad7459d96156a0f815ef84295cbb45700c52da480c199"
     },
     {
       "path": "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/skeleton_demoman_biome_modifier.json",
@@ -2253,7 +2253,7 @@
     },
     {
       "path": "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/skeleton_thrasher_biome_modifier.json",
-      "sha256": "13ad9b471ce525439c1c2bc4f4d8a134bd9034c77c9d1323f729c53693486eb2"
+      "sha256": "de65d8135e6e836d94742efe281cb2c2eb16136bcc1c344f11555e6bb702a2c2"
     },
     {
       "path": "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/spirit_guide_assistant_biome_modifier.json",
@@ -2269,7 +2269,7 @@
     },
     {
       "path": "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/supreme_bonescaller_biome_modifier.json",
-      "sha256": "6076db02477ab6920c1e2101f41f48b9dbcc354d658171e51e2afc149ac40754"
+      "sha256": "10f24fe0989b7c519b753e2eaab1a7432c9c0ddb76cdfc54d5a3da178a32bc7b"
     },
     {
       "path": "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/swarmer_biome_modifier.json",
@@ -2281,7 +2281,7 @@
     },
     {
       "path": "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/zombie_bruiser_biome_modifier.json",
-      "sha256": "c86c3344bfa024541928a5dd957d7c0a204460efeb2f6b0b455046bc9b3ec1e8"
+      "sha256": "5482c074dab697f5fe94f49cef574d60a43c2c63a6fc6b560c1b7c8e3d3d4f29"
     },
     {
       "path": "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/zombie_clown_biome_modifier.json",
@@ -4357,7 +4357,7 @@
     },
     {
       "path": "kubejs/data/irons_spellbooks/neoforge/biome_modifier/necromancer_spawns.json",
-      "sha256": "280de4a58f7183788b32a55db49204ce879c83448c090da37fa5522f6ebb87f9"
+      "sha256": "0f2d899e6cee67f283c040e45e143d83572846647e2d55bb799bbe7217592d78"
     },
     {
       "path": "kubejs/data/irons_spellbooks/tags/worldgen/biome/has_structure/impaled_icebreaker.json",
@@ -7712,6 +7712,10 @@
       "sha256": "79f9aa68ca7ef7b4586c337f684576a7f91d50a07dd3007aea7872714a35a6e6"
     },
     {
+      "path": "kubejs/data/synota/tags/worldgen/biome/saulomonk_biomes.json",
+      "sha256": "e8375022825ae3ccf75263a23de0d246e48cdd11f724582a4dd7b29228490d44"
+    },
+    {
       "path": "kubejs/data/synota/worldgen/configured_feature/bonus_diamond_ore.json",
       "sha256": "c79c29c4166d092a62cc69f78dd037e1b5e432c8ae0537bf744059fb26572cfa"
     },
@@ -8092,12 +8096,20 @@
       "sha256": "2f91cf8da92c4cdadb4395de930f52b3b74ccaa112025ea83482e72dd2d71b5d"
     },
     {
+      "path": "kubejs/data/wom/neoforge/biome_modifier/spawn_hollow.json",
+      "sha256": "c8fbec1aee6dd2022d808583ff280ef372e02de7896b26c1823868757c9c9c22"
+    },
+    {
       "path": "kubejs/data/wom/neoforge/biome_modifier/spawn_lupus_rex.json",
-      "sha256": "dd52b64dbac6731bdc387f76f4a34fe3e413586b8225ef9bad22f713f9cbab3e"
+      "sha256": "dd6112137f27fef7b8c28897314deb321677d8ba9c2120dd614ba6fa7a0d75a2"
+    },
+    {
+      "path": "kubejs/data/wom/neoforge/biome_modifier/spawn_lycanth.json",
+      "sha256": "53df2ace73004bba969944fb960b5b9450d28eef4c4430e80d185f452c73fd80"
     },
     {
       "path": "kubejs/data/wom/neoforge/biome_modifier/spawn_saulomonk.json",
-      "sha256": "b14af273a845a63866233d0e530ace551be59a970bb114d1bae1c30705129546"
+      "sha256": "fee3865a6713d3cf6c6528848facf8e4cc5fe1b8076bb2fa8aeaf3c281bd1284"
     },
     {
       "path": "kubejs/server_scripts/00_stage_constants.js",
@@ -8105,7 +8117,7 @@
     },
     {
       "path": "kubejs/server_scripts/01_welcome_and_stages.js",
-      "sha256": "e7a3cf6df6b4123370247f8a96b0cf0e70c009ac3ef3498312fc38f83f1faef3"
+      "sha256": "2adcbb524f06686a47ff6d727060eb1adb499c6f50c8f4754cf8807c68ce826f"
     },
     {
       "path": "kubejs/server_scripts/02_astages_gating.js",
@@ -8213,7 +8225,7 @@
     },
     {
       "path": "mods/synota_core-1.0.0.jar",
-      "sha256": "c80f57efcb2360adf01a4278b48bdd598a6030b3a2b1f3ae1dc84100f7e4a94d"
+      "sha256": "9cc52d87492caf4106acc8309330a819269c0445fc3d14edfd6df147965a555e"
     },
     {
       "path": "mods/synota_oracle-2.0.0.jar",

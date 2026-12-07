@@ -9,7 +9,7 @@
   },
   "spawners": {
     "type": "born_in_chaos_v1:supreme_bonescaller",
-    "weight": 2,
+    "weight": 1,
     "minCount": 1,
     "maxCount": 1
   }

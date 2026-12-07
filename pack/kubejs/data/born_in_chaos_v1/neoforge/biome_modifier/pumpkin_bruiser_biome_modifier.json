@@ -15,7 +15,7 @@
   },
   "spawners": {
     "type": "born_in_chaos_v1:pumpkin_bruiser",
-    "weight": 9,
+    "weight": 4,
     "minCount": 1,
     "maxCount": 1
   }

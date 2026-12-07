@@ -692,3 +692,8 @@ EntityEvents.death(function (event) {
       .append(Text.gold(' defeated Frontier Guardian ' + bossName + '. Claim the Trophy in your Questbook (or right-click it) to unlock Tier 2.'))
   )
 })
+
+// One-player sleep by default across multiplayer servers and singleplayer worlds
+ServerEvents.loaded(function (event) {
+  event.server.runCommandSilent('gamerule playersSleepingPercentage 1')
+})

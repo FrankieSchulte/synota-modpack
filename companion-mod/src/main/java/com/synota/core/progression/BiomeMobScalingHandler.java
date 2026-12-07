@@ -67,7 +67,17 @@ public final class BiomeMobScalingHandler {
             "eternal_starlight:solar_creeper",
             "born_in_chaos_v1:lord_pumpkinhead",
             "born_in_chaos_v1:lord_the_headless",
-            "born_in_chaos_v1:krampus"
+            "born_in_chaos_v1:krampus",
+            "born_in_chaos_v1:sir_pumpkinhead",
+            "born_in_chaos_v1:nightmare_stalker",
+            "born_in_chaos_v1:missioner",
+            "born_in_chaos_v1:lifestealer",
+            "born_in_chaos_v1:lifestealer_true_form",
+            "born_in_chaos_v1:supreme_bonescaller",
+            "wom:saulomonk",
+            "wom:lupus_rex",
+            "wom:evil_skeleton",
+            "wom:lycanth"
     );
 
     private static final ResourceLocation MOD_HEALTH_ID = ResourceLocation.fromNamespaceAndPath(SynotaCore.MOD_ID, "biome_tier_health");
