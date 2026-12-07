@@ -530,10 +530,6 @@
       "required": false
     },
     {
-      "id": "extended_industrialization:nyano_helmet",
-      "required": false
-    },
-    {
       "id": "extended_industrialization:processing_array",
       "required": false
     },

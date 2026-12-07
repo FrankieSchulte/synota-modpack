@@ -56,8 +56,7 @@ public final class GearBalanceHandler {
 
         // Preserve Tier 5 Convergence Apex gear (Modern Industrialization + Extended Industrialization Quantum) untouched
         if (id.startsWith("modern_industrialization:quantum_")
-                || id.startsWith("extended_industrialization:nano_quantum_")
-                || id.equals("extended_industrialization:nyano_quantum_helmet")) {
+                || id.startsWith("extended_industrialization:nano_quantum_")) {
             return;
         }
 

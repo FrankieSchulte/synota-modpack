@@ -26,10 +26,6 @@
       "required": false
     },
     {
-      "id": "extended_industrialization:nyano_quantum_helmet",
-      "required": false
-    },
-    {
       "id": "extended_industrialization:superconductor_tesla_receiver_hatch",
       "required": false
     },

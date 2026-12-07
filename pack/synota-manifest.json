@@ -265,7 +265,7 @@
     },
     {
       "path": "config/extended_industrialization-startup.toml",
-      "sha256": "02d808a40db0a22c8229872e81a31dbf6a4c4c08a265b470ea337767c937d5b3"
+      "sha256": "fad5322211741e9a7c55bb010609f1a76027c65fe505e97e1247c162ee933ad8"
     },
     {
       "path": "config/fancymenu/assets/synota_studios_logo_banner.png",
@@ -3874,14 +3874,6 @@
     {
       "path": "kubejs/data/extended_industrialization/capabilities/armors/nano_quantum_leggings.json",
       "sha256": "9f8baaa8e7762249b8be3f0526e3adf4fdec6caddace5e364418a5bda27d8744"
-    },
-    {
-      "path": "kubejs/data/extended_industrialization/capabilities/armors/nyano_helmet.json",
-      "sha256": "4ab0d6ac330be82c648193f1671c6007749236317b8464ce5a07e04b9b96af62"
-    },
-    {
-      "path": "kubejs/data/extended_industrialization/capabilities/armors/nyano_quantum_helmet.json",
-      "sha256": "4ab0d6ac330be82c648193f1671c6007749236317b8464ce5a07e04b9b96af62"
     },
     {
       "path": "kubejs/data/extended_industrialization/capabilities/weapons/electric_chainsaw.json",
@@ -8313,7 +8305,7 @@
     },
     {
       "path": "kubejs/server_scripts/05_compat_extended_industrialization.js",
-      "sha256": "f2f66ee26c86f73b9a804d2471b8e64b19c0788bc24de55c513802b2824113e6"
+      "sha256": "c118e9128434ca8f5085d4d8ac58fd12682f4c55f367f935f685c3e75f3a952c"
     },
     {
       "path": "kubejs/server_scripts/05_compat_hector_creeper.js",
@@ -8377,7 +8369,7 @@
     },
     {
       "path": "mods/synota_core-1.0.0.jar",
-      "sha256": "edccb5a62ef76a5e547db7133f4c13a532926014fa73f019c1fe4ae0d06b346d"
+      "sha256": "e71bab3f0eec7a21fd26960319607e78aa1b1fbd6a4fe16ca574bff16cc601e1"
     },
     {
       "path": "mods/synota_oracle-2.0.0.jar",

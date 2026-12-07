@@ -344,7 +344,6 @@ public final class CombatBalanceTable {
         addSet(armor, "justdirethings:eclipsealloy", 5, 9, 8, 5, 4.0, 0.1);            // 27 total, 16 tough
         addSet(armor, "oritech:exo", 5, 9, 8, 5, 4.0, 0.1);                            // 27 total, 16 tough
         addSet(armor, "extended_industrialization:nano", 5, 8, 8, 5, 3.5, 0.1);        // 26 total, 14 tough (aligned w/ T4 from default 24/12)
-        armor.put("extended_industrialization:nyano_helmet", new ArmorPieceTarget(5, 3.5, 0.1));
         addSet(armor, "block_factorys_bosses:knight", 5, 9, 8, 5, 4.0, 0.1);           // 27 total, 16 tough
         addSet(armor, "enigmaticlegacyplus:etherium", 5, 10, 8, 5, 4.5, 0.1);          // 28 total, 18 tough (was 24/16)
         addSet(armor, "forbidden_arcanus:tyr", 5, 11, 9, 5, 4.5, 0.15);                // 30 total, 18 tough (trimmed from 37!)

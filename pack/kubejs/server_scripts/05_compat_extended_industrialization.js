@@ -95,7 +95,6 @@ global.synota.synotaRestrictItemsSoftLoot('synota/t4_extended_industrialization_
 
 global.synota.synotaRestrictArmorSoftLoot('synota/t4_extended_industrialization_nano_armor', EI_T4_STAGE, EI_T4_DESC, [
   'extended_industrialization:nano_helmet',
-  'extended_industrialization:nyano_helmet',
   'extended_industrialization:nano_chestplate',
   'extended_industrialization:nano_leggings',
   'extended_industrialization:nano_boots',
@@ -111,7 +110,6 @@ global.synota.synotaRestrictItemsSoftLoot('synota/t5_extended_industrialization_
 
 global.synota.synotaRestrictArmorSoftLoot('synota/t5_extended_industrialization_quantum_armor', EI_T5_STAGE, EI_T5_DESC, [
   'extended_industrialization:nano_quantum_helmet',
-  'extended_industrialization:nyano_quantum_helmet',
   'extended_industrialization:nano_quantum_chestplate',
   'extended_industrialization:nano_quantum_leggings',
   'extended_industrialization:nano_quantum_boots',

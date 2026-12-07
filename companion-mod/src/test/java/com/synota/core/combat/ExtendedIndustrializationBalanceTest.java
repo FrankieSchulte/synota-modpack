@@ -48,16 +48,10 @@ class ExtendedIndustrializationBalanceTest {
         }
         assertTrue(totalArmor >= 26.0 && totalArmor <= 30.0, "Nano Suit armor should fit Tier 4 (26-30), was " + totalArmor);
         assertTrue(totalTough >= 14.0 && totalTough <= 18.0, "Nano Suit toughness should fit Tier 4 (14-18), was " + totalTough);
-        assertEquals(
-                CombatBalanceTable.ARMOR_OVERRIDES.get("extended_industrialization:nano_helmet"),
-                CombatBalanceTable.ARMOR_OVERRIDES.get("extended_industrialization:nyano_helmet"),
-                "Nyano Helmet should match Nano Helmet stats"
-        );
 
         // Tier 5 Quantum Nano gear must never be capped
         assertNull(CombatBalanceTable.MELEE_OVERRIDES.get("extended_industrialization:nano_quantum_saber"));
         assertNull(CombatBalanceTable.ARMOR_OVERRIDES.get("extended_industrialization:nano_quantum_helmet"));
-        assertNull(CombatBalanceTable.ARMOR_OVERRIDES.get("extended_industrialization:nyano_quantum_helmet"));
         assertNull(CombatBalanceTable.ARMOR_OVERRIDES.get("extended_industrialization:nano_quantum_chestplate"));
         assertNull(CombatBalanceTable.ARMOR_OVERRIDES.get("extended_industrialization:nano_quantum_leggings"));
         assertNull(CombatBalanceTable.ARMOR_OVERRIDES.get("extended_industrialization:nano_quantum_boots"));
