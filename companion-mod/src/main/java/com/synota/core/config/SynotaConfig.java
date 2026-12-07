@@ -67,6 +67,7 @@ public final class SynotaConfig {
         public final ModConfigSpec.IntValue dioramaFastFlightSkipChunkRadius;
         public final ModConfigSpec.IntValue dioramaMaxBakerThreads;
         public final ModConfigSpec.BooleanValue enableRoxyFastSectionClone;
+        public final ModConfigSpec.IntValue distantPlayerRenderDistance;
 
         Client(ModConfigSpec.Builder builder) {
             builder.push("hud");
@@ -163,6 +164,9 @@ public final class SynotaConfig {
             enableRoxyFastSectionClone = builder
                     .comment("Use fast zero-recalc PalettedContainer.copy() for Roxy/Voxy chunk-section snapshots instead of Netty FriendlyByteBuf serialization + 4096-block recount (~7.5% Render thread win during flight).")
                     .define("enableRoxyFastSectionClone", true);
+            distantPlayerRenderDistance = builder
+                    .comment("Maximum client render and nametag distance (in blocks) for other players beyond loaded chunks so you can watch distant friends moving across Voxy/Roxy landscapes (0 = vanilla render distance only).")
+                    .defineInRange("distantPlayerRenderDistance", 2048, 0, 4096);
             builder.pop();
         }
     }
@@ -192,6 +196,7 @@ public final class SynotaConfig {
         public final ModConfigSpec.DoubleValue coopBossDamagePerExtraPlayer;
         public final ModConfigSpec.IntValue coopBossScalingRadius;
         public final ModConfigSpec.IntValue coopBossMaxScaledPlayers;
+        public final ModConfigSpec.IntValue distantPlayerVisibilityRange;
 
         public final ModConfigSpec.ConfigValue<List<? extends String>> customBiomeTierOverrides;
 
@@ -269,6 +274,9 @@ public final class SynotaConfig {
             coopBossMaxScaledPlayers = builder
                     .comment("Maximum number of nearby players counted toward co-op boss scaling (default 6 -> max 3.25x HP & 1.40x damage).")
                     .defineInRange("coopBossMaxScaledPlayers", 6, 2, 16);
+            distantPlayerVisibilityRange = builder
+                    .comment("Maximum horizontal distance (in blocks) at which other players (and their mounts) remain entity-tracked across unloaded chunks so friends can be seen moving around far away (0 = vanilla tracking range).")
+                    .defineInRange("distantPlayerVisibilityRange", 2048, 0, 4096);
             builder.pop();
 
             builder.push("biome_tiers");

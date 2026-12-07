@@ -15,10 +15,16 @@
     "EntityTagTrackerMixin",
     "LushStacksOceanMixin",
     "VisualWorkbenchMultiPlayerMixin",
-    "FtbQuestsWalletPaymentMixin"
+    "FtbQuestsWalletPaymentMixin",
+    "DistantPlayerTrackingMixin"
   ],
   "client": [
     "FtbQuestsWalletTooltipMixin",
+    "DistantRemotePlayerMixin",
+    "DistantRemotePlayerRangeMixin",
+    "DistantPlayerLevelRendererMixin",
+    "DistantPlayerEntityRendererMixin",
+    "DistantPlayerLivingRendererMixin",
     "SkilletBarWidthMixin",
     "EpicFightNonCombatAttackMixin",
     "EpicFightNonCombatGuardMixin",

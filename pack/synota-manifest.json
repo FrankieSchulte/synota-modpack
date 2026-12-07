@@ -233,7 +233,7 @@
     },
     {
       "path": "config/entityculling.json",
-      "sha256": "e09887c4a47faf666fc6a21b260a8670995dd97482efc4ad2bff7aa57c661974"
+      "sha256": "5719669aeeae2d9f70ba4b6c5eb5fda8ea3ebc353b0391a6b103c7d7e817d392"
     },
     {
       "path": "config/epicfight-client.toml",
@@ -8233,7 +8233,7 @@
     },
     {
       "path": "mods/synota_core-1.0.0.jar",
-      "sha256": "85ade529a3b97677130726e07e40111659219da30443dba3f2eee088cc27e8fb"
+      "sha256": "3f328b9ee089214ce09e4fce26727dac7599c8d061d7d91d2007ae75e08b2371"
     },
     {
       "path": "mods/synota_oracle-2.0.0.jar",

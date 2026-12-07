@@ -84,6 +84,7 @@
     "framedblocks:powered_framing_saw"
   ],
   "entityWhitelist": [
+    "minecraft:player",
     "minecraft:ender_dragon",
     "minecraft:wither",
     "minecraft:warden",
@@ -136,6 +137,7 @@
     "born_in_chaos_v1:lifestealer_true_form"
   ],
   "tickCullingWhitelist": [
+    "minecraft:player",
     "minecraft:boat",
     "minecraft:chest_boat",
     "mowziesmobs:ferrous_wroughtnaut",

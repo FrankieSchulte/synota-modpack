@@ -198,7 +198,7 @@ hash = "dad05c2deecfdac169b04da6b3d4011987fd925b0d99838efac70a05401b2bf0"
 
 [[files]]
 file = "config/entityculling.json"
-hash = "e09887c4a47faf666fc6a21b260a8670995dd97482efc4ad2bff7aa57c661974"
+hash = "5719669aeeae2d9f70ba4b6c5eb5fda8ea3ebc353b0391a6b103c7d7e817d392"
 
 [[files]]
 file = "config/epicfight-client.toml"
@@ -9688,7 +9688,7 @@ metafile = true
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "85ade529a3b97677130726e07e40111659219da30443dba3f2eee088cc27e8fb"
+hash = "3f328b9ee089214ce09e4fce26727dac7599c8d061d7d91d2007ae75e08b2371"
 
 [[files]]
 file = "mods/synota_oracle-2.0.0.jar"
