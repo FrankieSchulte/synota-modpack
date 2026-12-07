@@ -149,6 +149,10 @@ file = "config/blur.json"
 hash = "70bff432b480bf08caba82371d7f8ce4088ed41ac9cd077162c9423838bc3168"
 
 [[files]]
+file = "config/bosses_of_mass_destruction.json5"
+hash = "9af6f15c2ea4cdccb0df804df107ad8f6538d9146b778b3db219720a449820f9"
+
+[[files]]
 file = "config/carryon-common.toml"
 hash = "9c7883cbfe4fc69698718f639aa58ad6b9b5a1343c1306cfef6b4b7954506a80"
 
@@ -455,6 +459,10 @@ hash = "9dd972d6d54219b9e69a6f2fa0417840ba1ee22870e0901c1dffddf0f43be5ee"
 [[files]]
 file = "config/modernfix-mixins.properties"
 hash = "f4f3cd45d9f5c9255a881df03be59baf34665bb915487eb97ce75b4797ca4e54"
+
+[[files]]
+file = "config/mowziesmobs-common.toml"
+hash = "dff700408987c5fddbc7d59b43c72ac241b7f7bbd42dad86519e43d0d8e1911c"
 
 [[files]]
 file = "config/orbital_railgun-common.toml"
@@ -9680,7 +9688,7 @@ metafile = true
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "9cc52d87492caf4106acc8309330a819269c0445fc3d14edfd6df147965a555e"
+hash = "0b0cd367e9c41cef5110eb5f0d3303bdc7bbcc457b15acdad9fa2be110203303"
 
 [[files]]
 file = "mods/synota_oracle-2.0.0.jar"

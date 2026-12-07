@@ -74,6 +74,7 @@ public final class CombatBalanceTable {
     public static final Map<String, AmmoProfile> AMMO_PROFILES;
     public static final Map<String, ArmorPieceTarget> ARMOR_OVERRIDES;
     public static final Map<String, Double> BOSS_TARGET_MAX_HP;
+    public static final Map<String, Double> BOSS_DAMAGE_MULTIPLIERS;
 
     static {
         Map<String, MeleeOverride> melee = new LinkedHashMap<>();
@@ -337,13 +338,13 @@ public final class CombatBalanceTable {
         addSet(armor, "forbidden_arcanus:tyr", 5, 11, 9, 5, 4.5, 0.15);                // 30 total, 18 tough (trimmed from 37!)
         ARMOR_OVERRIDES = Collections.unmodifiableMap(armor);
 
-        // --- Boss Max HP Rebalance Targets (Challenging Tier 1-4 Difficulty Curve!) ---
+        // --- Boss Max HP Rebalance Targets (Fair Tier 1 Entry -> Challenging Tier 2-4 Curve!) ---
         Map<String, Double> bosses = new LinkedHashMap<>();
-        // Tier 1 Frontier Bosses (real gear & skill checks)
-        bosses.put("mowziesmobs:ferrous_wroughtnaut", 260.0);
-        bosses.put("mowziesmobs:umvuthi", 280.0);
-        bosses.put("mowziesmobs:frostmaw", 340.0);                                     // Was nerfed to 215
-        bosses.put("bosses_of_mass_destruction:void_blossom", 380.0);                  // Was nerfed to 230
+        // Tier 1 Frontier Bosses (tuned for Iron/Bronze ~15-16 armor without sloggy HP sponges)
+        bosses.put("mowziesmobs:ferrous_wroughtnaut", 110.0);                          // Vanilla 40 HP (back-weakspot only; was 260!)
+        bosses.put("mowziesmobs:umvuthi", 200.0);                                      // Vanilla 150 HP + healer waves (was 280)
+        bosses.put("mowziesmobs:frostmaw", 260.0);                                     // Vanilla 250 HP (was 340)
+        bosses.put("bosses_of_mass_destruction:void_blossom", 260.0);                  // Vanilla 350 HP + healing blooms (was 380)
         // Tier 2 Aether, Bosses' Rise & BiC Bosses
         bosses.put("block_factorys_bosses:yeti", 400.0);                               // Was 250
         bosses.put("block_factorys_bosses:sandworm", 400.0);                           // Was 200
@@ -373,12 +374,23 @@ public final class CombatBalanceTable {
         bosses.put("cataclysm:ancient_remnant", 900.0);
         bosses.put("cataclysm:the_leviathan", 950.0);
         BOSS_TARGET_MAX_HP = Collections.unmodifiableMap(bosses);
+
+        // --- Per-Boss Outgoing Damage Overrides (Applied dynamically to both existing & new bosses) ---
+        // Prevents Tier 1 Frontier Guardians from one-shotting players in full Tier 1 Iron/Bronze armor
+        // while keeping telegraphed heavy slams genuinely punishing (~55-75% of a player's HP bar).
+        Map<String, Double> bossDmg = new LinkedHashMap<>();
+        bossDmg.put("mowziesmobs:ferrous_wroughtnaut", 0.60);                          // Vertical slam 30 -> 18 raw (~13.7 HP vs Iron, was 30.4 HP one-shot!)
+        bossDmg.put("mowziesmobs:umvuthi", 0.65);                                      // Supernova 30 -> 19.5 raw (~15.4 HP vs Iron); tones beam/sunstrike
+        bossDmg.put("mowziesmobs:frostmaw", 0.75);                                     // Leap slam ~22 -> 16.5 raw (~12.0 HP vs Iron, was 22.3 HP one-shot!)
+        bossDmg.put("mowziesmobs:sculptor", 0.75);                                     // Trims boulder/pillar burst for Tier 1 duels
+        bossDmg.put("bosses_of_mass_destruction:void_blossom", 0.85);                  // Floor spikes 12 -> 10.2 raw (~6.2 HP vs Iron)
+        BOSS_DAMAGE_MULTIPLIERS = Collections.unmodifiableMap(bossDmg);
     }
 
-    /** Outgoing damage multiplier for bosses by tier (leans combat toward challenging). */
+    /** Outgoing damage multiplier for bosses by tier (Tier 1 stays fair 1.0x; Tier 2-5 scale up). */
     public static double bossDamageMultiplierForTier(int tier) {
         return switch (tier) {
-            case 1 -> 1.15;
+            case 1 -> 1.00;
             case 2 -> 1.25;
             case 3 -> 1.40;
             case 4 -> 1.55;
@@ -386,10 +398,21 @@ public final class CombatBalanceTable {
         };
     }
 
+    /** Resolves per-boss outgoing damage override first, falling back to tier-based scaling. */
+    public static double bossDamageMultiplier(String entityId, int tier) {
+        if (entityId != null) {
+            Double override = BOSS_DAMAGE_MULTIPLIERS.get(entityId);
+            if (override != null) {
+                return override;
+            }
+        }
+        return bossDamageMultiplierForTier(tier);
+    }
+
     /** Flat bonus armor granted to bosses by tier so endgame players cannot melt bosses without shred/penetration. */
     public static double bossBonusArmorForTier(int tier) {
         return switch (tier) {
-            case 1 -> 4.0;
+            case 1 -> 2.0;
             case 2 -> 6.0;
             case 3 -> 10.0;
             case 4 -> 14.0;

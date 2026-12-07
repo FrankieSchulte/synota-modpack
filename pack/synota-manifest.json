@@ -184,6 +184,10 @@
       "sha256": "70bff432b480bf08caba82371d7f8ce4088ed41ac9cd077162c9423838bc3168"
     },
     {
+      "path": "config/bosses_of_mass_destruction.json5",
+      "sha256": "9af6f15c2ea4cdccb0df804df107ad8f6538d9146b778b3db219720a449820f9"
+    },
+    {
       "path": "config/carryon-common.toml",
       "sha256": "9c7883cbfe4fc69698718f639aa58ad6b9b5a1343c1306cfef6b4b7954506a80"
     },
@@ -490,6 +494,10 @@
     {
       "path": "config/modernfix-mixins.properties",
       "sha256": "f4f3cd45d9f5c9255a881df03be59baf34665bb915487eb97ce75b4797ca4e54"
+    },
+    {
+      "path": "config/mowziesmobs-common.toml",
+      "sha256": "dff700408987c5fddbc7d59b43c72ac241b7f7bbd42dad86519e43d0d8e1911c"
     },
     {
       "path": "config/orbital_railgun-common.toml",
@@ -8225,7 +8233,7 @@
     },
     {
       "path": "mods/synota_core-1.0.0.jar",
-      "sha256": "9cc52d87492caf4106acc8309330a819269c0445fc3d14edfd6df147965a555e"
+      "sha256": "0b0cd367e9c41cef5110eb5f0d3303bdc7bbcc457b15acdad9fa2be110203303"
     },
     {
       "path": "mods/synota_oracle-2.0.0.jar",

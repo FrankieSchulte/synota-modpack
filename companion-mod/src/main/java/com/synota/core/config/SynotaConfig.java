@@ -258,16 +258,16 @@ public final class SynotaConfig {
                     .comment("Enable light proximity-based co-op boss scaling when multiple alive survival players fight a boss together.")
                     .define("enableCoopBossScaling", true);
             coopBossHpPerExtraPlayer = builder
-                    .comment("Fractional bonus Max HP added to a boss for each additional nearby player beyond the first (0.65 = +65% HP per extra player).")
-                    .defineInRange("coopBossHpPerExtraPlayer", 0.65, 0.0, 2.0);
+                    .comment("Fractional bonus Max HP added to a boss for each additional nearby player beyond the first (0.45 = +45% HP per extra player).")
+                    .defineInRange("coopBossHpPerExtraPlayer", 0.45, 0.0, 2.0);
             coopBossDamagePerExtraPlayer = builder
-                    .comment("Fractional outgoing damage bonus added to a boss for each additional nearby player beyond the first (0.16 = +16% damage per extra player).")
-                    .defineInRange("coopBossDamagePerExtraPlayer", 0.16, 0.0, 1.0);
+                    .comment("Fractional outgoing damage bonus added to a boss for each additional nearby player beyond the first (0.08 = +8% damage per extra player).")
+                    .defineInRange("coopBossDamagePerExtraPlayer", 0.08, 0.0, 1.0);
             coopBossScalingRadius = builder
                     .comment("Block radius around an engaged boss within which alive survival players count toward co-op boss scaling.")
                     .defineInRange("coopBossScalingRadius", 48, 16, 128);
             coopBossMaxScaledPlayers = builder
-                    .comment("Maximum number of nearby players counted toward co-op boss scaling (default 6 -> max 2.75x HP & 1.40x damage).")
+                    .comment("Maximum number of nearby players counted toward co-op boss scaling (default 6 -> max 3.25x HP & 1.40x damage).")
                     .defineInRange("coopBossMaxScaledPlayers", 6, 2, 16);
             builder.pop();
 

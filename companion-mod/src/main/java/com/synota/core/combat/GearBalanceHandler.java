@@ -43,7 +43,7 @@ public final class GearBalanceHandler {
     private static final ResourceLocation BOSS_HP_ID     = ResourceLocation.fromNamespaceAndPath(SynotaCore.MOD_ID, "boss_hp_balance");
     private static final ResourceLocation BOSS_ARMOR_ID  = ResourceLocation.fromNamespaceAndPath(SynotaCore.MOD_ID, "boss_armor_balance");
 
-    private static final String NBT_BOSS_HP_TUNED = "synota_boss_hp_tuned_v3";
+    private static final String NBT_BOSS_HP_TUNED = "synota_boss_hp_tuned_v4";
     private static final String NBT_GUN_SCALE     = "synota_gun_scale";
 
     @SubscribeEvent(priority = EventPriority.LOW)
@@ -153,12 +153,13 @@ public final class GearBalanceHandler {
 
         Entity attacker = event.getSource().getEntity();
 
-        // 1. Boss Outgoing Damage Hardening (makes T1-T5 boss fights genuinely dangerous)
+        // 1. Boss Outgoing Damage Tuning (per-boss Tier 1 anti-oneshot overrides + Tier 2-5 hardening)
         if (attacker instanceof Mob boss && CoopBossLootHandler.isBoss(boss) && event.getEntity() instanceof ServerPlayer) {
             ResourceLocation typeId = BuiltInRegistries.ENTITY_TYPE.getKey(boss.getType());
-            int tier = CoopBossLootHandler.CURATED_BOSS_TIERS.getOrDefault(typeId.toString(), 2);
-            double dmgMult = CombatBalanceTable.bossDamageMultiplierForTier(tier);
-            if (dmgMult > 1.001) {
+            String fullId = typeId.toString();
+            int tier = CoopBossLootHandler.CURATED_BOSS_TIERS.getOrDefault(fullId, 2);
+            double dmgMult = CombatBalanceTable.bossDamageMultiplier(fullId, tier);
+            if (Math.abs(dmgMult - 1.0) > 0.001) {
                 event.setNewDamage((float) (event.getNewDamage() * dmgMult));
             }
             return;
