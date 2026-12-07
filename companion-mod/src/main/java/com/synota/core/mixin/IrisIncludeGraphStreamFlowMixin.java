@@ -26,7 +26,7 @@ public abstract class IrisIncludeGraphStreamFlowMixin {
             require = 0,
             remap = false
     )
-    private void synota$onShaderPackLoadStart(
+    private static void synota$onShaderPackLoadStart(
             Path root,
             ImmutableList<?> startingPaths,
             boolean isZip,
