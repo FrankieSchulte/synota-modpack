@@ -1,0 +1,64 @@
+# Naturalist — Tuned for ScrubNub Synota's Suite (NeoForge 1.21.1)
+# Disables the 11 aquatic & coastal mobs duplicated by Hybrid Aquatic (retains Whale, Clam, and all land/air wildlife).
+
+[disable_mobs]
+	remove_all_bugs = false
+
+	[disable_mobs.aquatic_mobs]
+		anglerfish_removed = true
+		bass_removed = true
+		blobfish_removed = true
+		catfish_removed = true
+		clam_removed = false
+		giant_isopod_removed = true
+		great_white_shark_removed = true
+		jellyfish_removed = true
+		piranha_removed = true
+		ray_removed = true
+		starfish_removed = true
+		whale_removed = false
+
+	[disable_mobs.land_mobs]
+		alligator_removed = false
+		bear_removed = false
+		bird_removed = false
+		black_bear_removed = false
+		boar_removed = false
+		capybara_removed = false
+		crab_removed = true
+		deer_removed = false
+		duck_removed = false
+		elephant_removed = false
+		forest_fox_removed = false
+		forest_rabbit_removed = false
+		giraffe_removed = false
+		hedgehog_removed = false
+		hippo_removed = false
+		komodo_dragon_removed = false
+		lion_removed = false
+		lizard_removed = false
+		mammoth_removed = false
+		mole_removed = false
+		ostrich_removed = false
+		rat_removed = false
+		rhino_removed = false
+		snake_removed = false
+		tiger_removed = false
+		tortoise_removed = false
+		turkey_removed = false
+		vulture_removed = false
+		zebra_removed = false
+
+	[disable_mobs.bugs]
+		ant_removed = false
+		butterfly_removed = false
+		desert_scorpion_removed = false
+		dragonfly_removed = false
+		firefly_removed = false
+		jungle_scorpion_removed = false
+		snail_removed = false
+
+[behavior]
+	snail_crushing = false
+	bird_head_slow_falling = true
+	parrot_flight = true

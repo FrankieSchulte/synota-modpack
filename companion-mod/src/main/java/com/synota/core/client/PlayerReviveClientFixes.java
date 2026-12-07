@@ -11,6 +11,9 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.MovementInputUpdateEvent;
 import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 
+import java.lang.invoke.MethodHandle;
+import java.lang.invoke.MethodHandles;
+import java.lang.invoke.MethodType;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 
@@ -27,8 +30,9 @@ import java.lang.reflect.Method;
 public final class PlayerReviveClientFixes {
     private boolean reviveChecked = false;
     private boolean reviveReady = false;
-    private Method getBleedingMethod;
-    private Method isBleedingMethod;
+    private MethodHandle getBleedingHandle;
+    private MethodHandle isBleedingHandle;
+    private boolean cachedLocalPlayerBleeding = false;
 
     private boolean afkChecked = false;
     private boolean afkReady = false;
@@ -40,16 +44,22 @@ public final class PlayerReviveClientFixes {
     @SubscribeEvent
     public void onClientTick(ClientTickEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.level == null) return;
-        if (!isLocalPlayerBleeding(mc.player)) return;
+        if (mc.player == null || mc.level == null) {
+            cachedLocalPlayerBleeding = false;
+            return;
+        }
+        boolean bleeding = queryLocalPlayerBleeding(mc.player);
+        cachedLocalPlayerBleeding = bleeding;
+        if (!bleeding) return;
 
         suppressAfkCinema();
     }
 
     @SubscribeEvent
     public void onMovementInputUpdate(MovementInputUpdateEvent event) {
+        if (!cachedLocalPlayerBleeding) return;
         Player player = event.getEntity();
-        if (player == null || !isLocalPlayerBleeding(player)) return;
+        if (player == null) return;
         if (player.isInWater() || player.isUnderWater()) {
             // Prevent actively swimming or diving underwater while bleeding out; passive buoyancy floats to surface
             event.getInput().forwardImpulse = 0.0f;
@@ -65,9 +75,9 @@ public final class PlayerReviveClientFixes {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onRenderGuiLayerPost(RenderGuiLayerEvent.Post event) {
+        if (!cachedLocalPlayerBleeding) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null) return;
-        if (!isLocalPlayerBleeding(mc.player)) return;
 
         // PlayerRevive's ReviveEventClient.render() disables blending and never re-enables it
         RenderSystem.enableBlend();
@@ -75,15 +85,16 @@ public final class PlayerReviveClientFixes {
         RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
     }
 
-    private boolean isLocalPlayerBleeding(Player player) {
-        if (!ModList.get().isLoaded("playerrevive")) return false;
+    private boolean queryLocalPlayerBleeding(Player player) {
         if (!reviveChecked) {
             reviveChecked = true;
+            if (!ModList.get().isLoaded("playerrevive")) return false;
             try {
                 Class<?> srvCls = Class.forName("team.creative.playerrevive.server.PlayerReviveServer");
                 Class<?> bleedingIface = Class.forName("team.creative.playerrevive.api.IBleeding");
-                getBleedingMethod = srvCls.getMethod("getBleeding", Player.class);
-                isBleedingMethod = bleedingIface.getMethod("isBleeding");
+                MethodHandles.Lookup lookup = MethodHandles.publicLookup();
+                getBleedingHandle = lookup.findStatic(srvCls, "getBleeding", MethodType.methodType(bleedingIface, Player.class));
+                isBleedingHandle = lookup.findVirtual(bleedingIface, "isBleeding", MethodType.methodType(boolean.class));
                 reviveReady = true;
             } catch (Throwable t) {
                 SynotaCore.LOGGER.warn("[Synota] PlayerRevive client reflection setup skipped: {}", t.toString());
@@ -91,8 +102,8 @@ public final class PlayerReviveClientFixes {
         }
         if (!reviveReady) return false;
         try {
-            Object bleeding = getBleedingMethod.invoke(null, player);
-            return bleeding != null && Boolean.TRUE.equals(isBleedingMethod.invoke(bleeding));
+            Object bleeding = getBleedingHandle.invoke(player);
+            return bleeding != null && Boolean.TRUE.equals(isBleedingHandle.invoke(bleeding));
         } catch (Throwable ignored) {
             return false;
         }

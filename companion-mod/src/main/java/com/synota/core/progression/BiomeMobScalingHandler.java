@@ -51,6 +51,7 @@ public final class BiomeMobScalingHandler {
             "minecraft:wither",
             "minecraft:warden",
             "minecraft:elder_guardian",
+            "hybrid_aquatic:karkinos",
             "mowziesmobs:ferrous_wroughtnaut",
             "mowziesmobs:frostmaw",
             "mowziesmobs:umvuthi",

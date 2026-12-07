@@ -137,6 +137,10 @@ file = "config/badoptimizations.txt"
 hash = "48e943609b1d9f8eae7ead14bf2abb538d6729076575b65027bc9582210519ec"
 
 [[files]]
+file = "config/beachparty-common.toml"
+hash = "c77bbc3de77eda61bd6f0c6150957923988edd23670dca25ed6057fd34814364"
+
+[[files]]
 file = "config/beautifiedchatclient.json"
 hash = "6553967e562056a4bc06f7fa2ae2be00e30b8c3d27084ec1de6181a8b2c54b7d"
 
@@ -155,6 +159,10 @@ hash = "9af6f15c2ea4cdccb0df804df107ad8f6538d9146b778b3db219720a449820f9"
 [[files]]
 file = "config/carryon-common.toml"
 hash = "9c7883cbfe4fc69698718f639aa58ad6b9b5a1343c1306cfef6b4b7954506a80"
+
+[[files]]
+file = "config/crabbersdelight-common.toml"
+hash = "a64e2ea2a00d145b6d777536fc62f2a64cde8c35d495283163084fb9f2128dec"
 
 [[files]]
 file = "config/cumulus_menus-client.toml"
@@ -178,7 +186,11 @@ hash = "e6291de3d421b575a2cbae6f59c5687accd2463825b964ecb65c06e32e7ab209"
 
 [[files]]
 file = "config/diorama-server.properties"
-hash = "7fb1acae5983b991a6f30f42b0d56f5fc68ad9722ffc21974ea1a94c0881c25e"
+hash = "964bc3be532579053069c73307783471d28258c11fe8d2e29f2511dcd6de3f74"
+
+[[files]]
+file = "config/do_a_barrel_roll-server.json"
+hash = "fa0d5ee324be563e060381c4cfe4c6963b53a4a3e2d624d57a8a250d1acd9f3e"
 
 [[files]]
 file = "config/drippyloadingscreen/options.txt"
@@ -198,7 +210,7 @@ hash = "dad05c2deecfdac169b04da6b3d4011987fd925b0d99838efac70a05401b2bf0"
 
 [[files]]
 file = "config/entityculling.json"
-hash = "5719669aeeae2d9f70ba4b6c5eb5fda8ea3ebc353b0391a6b103c7d7e817d392"
+hash = "3909f979a2d63e82ab32ad7a440af0392b122d9a98640ba0ad2e1e1b24a53f27"
 
 [[files]]
 file = "config/epicfight-client.toml"
@@ -465,6 +477,10 @@ file = "config/mowziesmobs-common.toml"
 hash = "dff700408987c5fddbc7d59b43c72ac241b7f7bbd42dad86519e43d0d8e1911c"
 
 [[files]]
+file = "config/naturalist-server.toml"
+hash = "f4af5c6aaeadddba8f3f6dd0e306f4fcd97cb2266e84af895bc2f57ec2f93e21"
+
+[[files]]
 file = "config/orbital_railgun-common.toml"
 hash = "d5927907dface37ebc21cc889b5115faf282a027239e09174cb0e5b256286272"
 
@@ -566,7 +582,7 @@ hash = "aed2300c78a0cf3defafd0db8c400ab3c5a6ed59d9c0d9a0f7a38a41b2dbd880"
 
 [[files]]
 file = "config/servercore/config.yml"
-hash = "0c3fc6a0ce37cc116a9816704dd1de216673084df24e6df4d107d1ab4c05b7c9"
+hash = "42dd90812e16cac819d723c7b338c1b79e5e68fe3a780108d1afa245614c454f"
 
 [[files]]
 file = "config/servercore/optimizations.yml"
@@ -651,6 +667,10 @@ hash = "1d52df58a8c409f4c46f8897cf865f4c9d4695fb55d79b61318b8c3e70d32a65"
 [[files]]
 file = "config/terrablender.toml"
 hash = "bfe978dc52795d7f5271974840d35ad762b5ec41f25051adc7af5c00bd348b6e"
+
+[[files]]
+file = "config/tide/tide_server.json"
+hash = "78e73416a1b2c07612f5b0fa0539f016e077bc6b6f127b0a8995e8995596a3e2"
 
 [[files]]
 file = "config/tipsmod.json"
@@ -3973,12 +3993,20 @@ file = "kubejs/data/incendium/function/clocks/1s.mcfunction"
 hash = "f07a41efc22e97bc8efdcc505faf0b5cfaa9e16c762a7b4349252869515d2d3b"
 
 [[files]]
+file = "kubejs/data/incendium/function/clocks/2t.mcfunction"
+hash = "abba2c690454d63a527b93efd5b551e5b8f87dee07080f013ec6405c30193092"
+
+[[files]]
 file = "kubejs/data/incendium/function/clocks/main.mcfunction"
 hash = "5a66c66d996d9e6d2260013a25778c8f41649444c727666ab082d676ede25352"
 
 [[files]]
 file = "kubejs/data/incendium/function/item/chilling_blade/on_hit.mcfunction"
 hash = "203ecd9261216198f62e21c8769ac80966043e9b210a9afa627c7d0a4bb9cccd"
+
+[[files]]
+file = "kubejs/data/incendium/function/player/1s.mcfunction"
+hash = "fa0faddf7ded719dec82b3cb38569c1ef0c4d7c09bab53feeca3190199a8250b"
 
 [[files]]
 file = "kubejs/data/industrialforegoing/capabilities/weapons/infinity_hammer.json"
@@ -7917,6 +7945,46 @@ file = "kubejs/data/terralith/worldgen/structure_set/underground.json"
 hash = "6c8c63370f71548abcb875e6bd3a74b765c6d08e68c7d2c952b23d462c0004be"
 
 [[files]]
+file = "kubejs/data/tide/neoforge/biome_modifier/add_anglerfish_spawns.json"
+hash = "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+
+[[files]]
+file = "kubejs/data/tide/neoforge/biome_modifier/add_bull_shark_spawns.json"
+hash = "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+
+[[files]]
+file = "kubejs/data/tide/neoforge/biome_modifier/add_carp_spawns.json"
+hash = "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+
+[[files]]
+file = "kubejs/data/tide/neoforge/biome_modifier/add_great_white_shark_spawns.json"
+hash = "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+
+[[files]]
+file = "kubejs/data/tide/neoforge/biome_modifier/add_luminescent_jellyfish_spawns.json"
+hash = "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+
+[[files]]
+file = "kubejs/data/tide/neoforge/biome_modifier/add_mackerel_spawns.json"
+hash = "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+
+[[files]]
+file = "kubejs/data/tide/neoforge/biome_modifier/add_mahi_mahi_spawns.json"
+hash = "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+
+[[files]]
+file = "kubejs/data/tide/neoforge/biome_modifier/add_manta_ray_spawns.json"
+hash = "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+
+[[files]]
+file = "kubejs/data/tide/neoforge/biome_modifier/add_sand_tiger_shark_spawns.json"
+hash = "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+
+[[files]]
+file = "kubejs/data/tide/neoforge/biome_modifier/add_tuna_spawns.json"
+hash = "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+
+[[files]]
 file = "kubejs/data/totw_modded/tags/worldgen/biome/has_structure/ocean_warm_tower.json"
 hash = "11a974e2612a574989c9e03b59445e8f2ad8161c8b7d158fd80e986d180c607d"
 
@@ -8151,6 +8219,10 @@ hash = "3fcbe9a4fddaa2993976c547f5a41cb672ffd44c8e7658c1646dc3637c1128ac"
 [[files]]
 file = "kubejs/server_scripts/05_compat_mekanism.js"
 hash = "d325569363a4fddafb00afb46588663e6dee763bc38e29f80491b218f7700be3"
+
+[[files]]
+file = "kubejs/server_scripts/05_compat_ocean_bundle.js"
+hash = "673557667d2013c097c512c12880b651fc0f912a37238b3e9ce2d9c676685520"
 
 [[files]]
 file = "kubejs/server_scripts/05_compat_refined_storage.js"
@@ -8587,6 +8659,11 @@ hash = "40fc9e871f9d9b2d327ca708a4881b682ca5fa1b9cfea53e2f67478b64783609"
 metafile = true
 
 [[files]]
+file = "mods/crabbers-delight.pw.toml"
+hash = "6561e381b08dab5643dfc7bff8f2b60df1f2e2e4078c83fa0ead4978266ec37a"
+metafile = true
+
+[[files]]
 file = "mods/creativecore.pw.toml"
 hash = "1284134a268c1d328ad7f0e7e49302c8d45f4bdf93830312a5a9463b19310108"
 metafile = true
@@ -8629,6 +8706,11 @@ metafile = true
 [[files]]
 file = "mods/diorama.pw.toml"
 hash = "de13f717af0ed70287b2bae2aa86acc47d88b922c99e8e89654435857353c3b8"
+metafile = true
+
+[[files]]
+file = "mods/do-a-barrel-roll.pw.toml"
+hash = "fe88386ca7a7c34be094f10e3a012810cec23f21b580dbc1c908cf95a17bf6f8"
 metafile = true
 
 [[files]]
@@ -8907,6 +8989,16 @@ hash = "692dd645cc3fde405fb9d930a92e88f1de02f4249c4c52ad72a954176ad167a7"
 metafile = true
 
 [[files]]
+file = "mods/hybrid-api.pw.toml"
+hash = "d9dcb694d5b425170563796de784801f1614d6be410df4ca68f64c239024c496"
+metafile = true
+
+[[files]]
+file = "mods/hybrid-aquatic.pw.toml"
+hash = "faa2f12af4407fed7f995833ac3093447a3ae8c47e83499734f0b104fff1c169"
+metafile = true
+
+[[files]]
 file = "mods/iceberg.pw.toml"
 hash = "366379766bad1f9d156f0fcc949308e4a333f5627fd4f7d8e74be3dd3bd30404"
 metafile = true
@@ -9054,6 +9146,11 @@ metafile = true
 [[files]]
 file = "mods/let-me-despawn.pw.toml"
 hash = "7da9f19f8e2d0a66dc618ff6ad7063b31218ff01cfbca0930b47d3de8d7af427"
+metafile = true
+
+[[files]]
+file = "mods/lets-do-beachparty.pw.toml"
+hash = "fd2a321d4abc440ff159e477dc75ebc9d32a9efa246e61ceeb6142391c55bfcf"
 metafile = true
 
 [[files]]
@@ -9244,6 +9341,11 @@ metafile = true
 [[files]]
 file = "mods/occultism.pw.toml"
 hash = "ec2300f69a0256c53c988b56d2ccaa97fe44d450c92c40b27f58b6858c3ca331"
+metafile = true
+
+[[files]]
+file = "mods/oceans-delight.pw.toml"
+hash = "7bf7c8369bd28212a1e294c60310ccb72f1eb773630970e6ab106ae666766cd3"
 metafile = true
 
 [[files]]
@@ -9457,6 +9559,11 @@ hash = "985a99f7465b68e43b98f3dbe1081b7113d957c7926a8caab163503528910f42"
 metafile = true
 
 [[files]]
+file = "mods/rolling-down-in-the-deep.pw.toml"
+hash = "63ac4106945a26cfc63a9a0c42f46dda6fafc9db63e09af7c302223870f250b6"
+metafile = true
+
+[[files]]
 file = "mods/roxy.pw.toml"
 hash = "e6be89ebfca1251612114f98947a976e8cb416ded162d28aa5049328b1720ab1"
 metafile = true
@@ -9564,6 +9671,11 @@ metafile = true
 [[files]]
 file = "mods/slm-shader.pw.toml"
 hash = "770647c139c0cc617c802f1acc97b5c180650f9507faac84effd130f1a903d59"
+metafile = true
+
+[[files]]
+file = "mods/small-ships.pw.toml"
+hash = "921d02a072ec9644b1557eece1a090f0be59fae479e652b1ba9c5cd16afba8f7"
 metafile = true
 
 [[files]]
@@ -9688,7 +9800,7 @@ metafile = true
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "3f328b9ee089214ce09e4fce26727dac7599c8d061d7d91d2007ae75e08b2371"
+hash = "1cdd7296c1e2fee6161d95239a65f0ca7a0009a8da2d1b54bb974f4735fd0d59"
 
 [[files]]
 file = "mods/synota_oracle-2.0.0.jar"
@@ -9717,6 +9829,11 @@ metafile = true
 [[files]]
 file = "mods/the-aethers-delight.pw.toml"
 hash = "055283aa7790b335df36917fd72eb9f35f4d5cbe3a1e66d53efba4fe79ec1266"
+metafile = true
+
+[[files]]
+file = "mods/tide.pw.toml"
+hash = "c3ce636b17a62f1db896648ebc42a9a206062c9f80adfea0797bdf0c9e3f0928"
 metafile = true
 
 [[files]]

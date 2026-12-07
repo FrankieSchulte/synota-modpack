@@ -1,0 +1,7 @@
+{
+  "allowThrusting": false,
+  "forceEnabled": false,
+  "forceInstalled": false,
+  "installedTimeout": 40,
+  "kineticDamage": "VANILLA"
+}

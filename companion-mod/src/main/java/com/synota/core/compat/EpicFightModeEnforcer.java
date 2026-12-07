@@ -17,7 +17,6 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
-import java.lang.reflect.Method;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.UUID;
@@ -27,15 +26,17 @@ import java.util.concurrent.ConcurrentHashMap;
  * Server-side Epic Fight progression &amp; feel enforcer (NeoForge 1.21.1):
  * 1. On ServerStartedEvent, disables Epic Fight's manual mode-switch gamerule (canSwitchPlayerMode /
  *    canSwitchCombat) and heavy fall-landing animation gamerule (hasFallAnimation) on existing &amp; new worlds.
- * 2. Keeps players in Epic Fight mode on login, respawn, and dimension travel via fail-safe reflection
- *    (supporting NeoForge 1.21.1 EpicFightCapabilities.getEntityPatch(Entity, Class)) while guarding any
+ * 2. Keeps players in Epic Fight mode on login, respawn, and dimension travel via fail-safe MethodHandle
+ *    resolution (avoiding {@code Class.getMethod}, which triggers client-only {@code LocalPlayer} classloading
+ *    on dedicated servers via sibling methods on {@code EpicFightCapabilities}) while guarding any
  *    future retro64 / mario64_dimension cleanly.
  */
 public final class EpicFightModeEnforcer {
     private static final String MARIO64_NAMESPACE = "mario64_dimension";
 
     private static volatile boolean reflectionChecked = false;
-    private static Method getEntityPatchMethod = null;
+    private static MethodHandle getServerPlayerPatchHandle = null;
+    private static MethodHandle getEntityPatchHandle = null;
     private static Class<?> playerPatchClass = null;
     private static MethodHandle isEpicFightModeHandle = null;
     private static MethodHandle toEpicFightModeHandle = null;
@@ -143,11 +144,15 @@ public final class EpicFightModeEnforcer {
     private static void ensureEpicFightMode(ServerPlayer player) {
         if (player == null || isMario64Dimension(player)) return;
         ensureReflection();
-        if (getEntityPatchMethod == null || playerPatchClass == null || toEpicFightModeHandle == null) {
+        if ((getServerPlayerPatchHandle == null && getEntityPatchHandle == null)
+                || playerPatchClass == null
+                || toEpicFightModeHandle == null) {
             return;
         }
         try {
-            Object patch = getEntityPatchMethod.invoke(null, player, playerPatchClass);
+            Object patch = getServerPlayerPatchHandle != null
+                    ? getServerPlayerPatchHandle.invoke(player)
+                    : getEntityPatchHandle.invoke((Entity) player, playerPatchClass);
             if (patch == null || !playerPatchClass.isInstance(patch)) return;
             boolean alreadyEpicFight = isEpicFightModeHandle != null
                     && Boolean.TRUE.equals(isEpicFightModeHandle.invoke(patch));
@@ -168,13 +173,34 @@ public final class EpicFightModeEnforcer {
             try {
                 Class<?> capCls = Class.forName("yesman.epicfight.world.capabilities.EpicFightCapabilities");
                 Class<?> patchCls = Class.forName("yesman.epicfight.world.capabilities.entitypatch.player.PlayerPatch");
-                Method getPatch = capCls.getMethod("getEntityPatch", Entity.class, Class.class);
-
                 MethodHandles.Lookup lookup = MethodHandles.publicLookup();
+
+                // Use MethodHandles.Lookup.findStatic with exact descriptors instead of Class.getMethod:
+                // EpicFightCapabilities declares getLocalPlayerPatch(LocalPlayer), so reflective method
+                // enumeration triggers RuntimeDistCleaner crashes on DEDICATED_SERVER.
+                MethodHandle serverPatchMh = null;
+                MethodHandle entityPatchMh = null;
+                try {
+                    Class<?> serverPatchCls = Class.forName("yesman.epicfight.world.capabilities.entitypatch.player.ServerPlayerPatch");
+                    serverPatchMh = lookup.findStatic(
+                            capCls,
+                            "getServerPlayerPatch",
+                            MethodType.methodType(serverPatchCls, ServerPlayer.class)
+                    );
+                } catch (Throwable ignored) {
+                    Class<?> entityPatchCls = Class.forName("yesman.epicfight.world.capabilities.entitypatch.EntityPatch");
+                    entityPatchMh = lookup.findStatic(
+                            capCls,
+                            "getEntityPatch",
+                            MethodType.methodType(entityPatchCls, Entity.class, Class.class)
+                    );
+                }
+
                 MethodHandle isMode = lookup.findVirtual(patchCls, "isEpicFightMode", MethodType.methodType(boolean.class));
                 MethodHandle toMode = lookup.findVirtual(patchCls, "toEpicFightMode", MethodType.methodType(void.class, boolean.class));
 
-                getEntityPatchMethod = getPatch;
+                getServerPlayerPatchHandle = serverPatchMh;
+                getEntityPatchHandle = entityPatchMh;
                 playerPatchClass = patchCls;
                 isEpicFightModeHandle = isMode;
                 toEpicFightModeHandle = toMode;

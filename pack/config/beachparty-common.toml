@@ -1,0 +1,16 @@
+# [Let's Do] Beachparty — Tuned for ScrubNub Synota's Suite (NeoForge 1.21.1)
+# Owns canonical coastal Palm Trees, Seashells, and Sandwaves; world-spawning beach bottles
+# are disabled to avoid duplicating Hybrid Aquatic's Message in a Bottle worldgen.
+
+spawnPalms = true
+spawnSeashells = true
+spawnSandwaves = true
+
+[messageInABottle]
+	allowSpawning = false
+	# Default: 2
+	# Range: > 1
+	maxCount = 2
+	# Default: 6000
+	# Range: > 20
+	spawnInterval = 6000

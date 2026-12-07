@@ -172,6 +172,10 @@
       "sha256": "48e943609b1d9f8eae7ead14bf2abb538d6729076575b65027bc9582210519ec"
     },
     {
+      "path": "config/beachparty-common.toml",
+      "sha256": "c77bbc3de77eda61bd6f0c6150957923988edd23670dca25ed6057fd34814364"
+    },
+    {
       "path": "config/beautifiedchatclient.json",
       "sha256": "6553967e562056a4bc06f7fa2ae2be00e30b8c3d27084ec1de6181a8b2c54b7d"
     },
@@ -190,6 +194,10 @@
     {
       "path": "config/carryon-common.toml",
       "sha256": "9c7883cbfe4fc69698718f639aa58ad6b9b5a1343c1306cfef6b4b7954506a80"
+    },
+    {
+      "path": "config/crabbersdelight-common.toml",
+      "sha256": "a64e2ea2a00d145b6d777536fc62f2a64cde8c35d495283163084fb9f2128dec"
     },
     {
       "path": "config/cumulus_menus-client.toml",
@@ -213,7 +221,11 @@
     },
     {
       "path": "config/diorama-server.properties",
-      "sha256": "7fb1acae5983b991a6f30f42b0d56f5fc68ad9722ffc21974ea1a94c0881c25e"
+      "sha256": "964bc3be532579053069c73307783471d28258c11fe8d2e29f2511dcd6de3f74"
+    },
+    {
+      "path": "config/do_a_barrel_roll-server.json",
+      "sha256": "fa0d5ee324be563e060381c4cfe4c6963b53a4a3e2d624d57a8a250d1acd9f3e"
     },
     {
       "path": "config/drippyloadingscreen/options.txt",
@@ -233,7 +245,7 @@
     },
     {
       "path": "config/entityculling.json",
-      "sha256": "5719669aeeae2d9f70ba4b6c5eb5fda8ea3ebc353b0391a6b103c7d7e817d392"
+      "sha256": "3909f979a2d63e82ab32ad7a440af0392b122d9a98640ba0ad2e1e1b24a53f27"
     },
     {
       "path": "config/epicfight-client.toml",
@@ -500,6 +512,10 @@
       "sha256": "dff700408987c5fddbc7d59b43c72ac241b7f7bbd42dad86519e43d0d8e1911c"
     },
     {
+      "path": "config/naturalist-server.toml",
+      "sha256": "f4af5c6aaeadddba8f3f6dd0e306f4fcd97cb2266e84af895bc2f57ec2f93e21"
+    },
+    {
       "path": "config/orbital_railgun-common.toml",
       "sha256": "d5927907dface37ebc21cc889b5115faf282a027239e09174cb0e5b256286272"
     },
@@ -601,7 +617,7 @@
     },
     {
       "path": "config/servercore/config.yml",
-      "sha256": "0c3fc6a0ce37cc116a9816704dd1de216673084df24e6df4d107d1ab4c05b7c9"
+      "sha256": "42dd90812e16cac819d723c7b338c1b79e5e68fe3a780108d1afa245614c454f"
     },
     {
       "path": "config/servercore/optimizations.yml",
@@ -686,6 +702,10 @@
     {
       "path": "config/terrablender.toml",
       "sha256": "bfe978dc52795d7f5271974840d35ad762b5ec41f25051adc7af5c00bd348b6e"
+    },
+    {
+      "path": "config/tide/tide_server.json",
+      "sha256": "78e73416a1b2c07612f5b0fa0539f016e077bc6b6f127b0a8995e8995596a3e2"
     },
     {
       "path": "config/tipsmod.json",
@@ -4008,12 +4028,20 @@
       "sha256": "f07a41efc22e97bc8efdcc505faf0b5cfaa9e16c762a7b4349252869515d2d3b"
     },
     {
+      "path": "kubejs/data/incendium/function/clocks/2t.mcfunction",
+      "sha256": "abba2c690454d63a527b93efd5b551e5b8f87dee07080f013ec6405c30193092"
+    },
+    {
       "path": "kubejs/data/incendium/function/clocks/main.mcfunction",
       "sha256": "5a66c66d996d9e6d2260013a25778c8f41649444c727666ab082d676ede25352"
     },
     {
       "path": "kubejs/data/incendium/function/item/chilling_blade/on_hit.mcfunction",
       "sha256": "203ecd9261216198f62e21c8769ac80966043e9b210a9afa627c7d0a4bb9cccd"
+    },
+    {
+      "path": "kubejs/data/incendium/function/player/1s.mcfunction",
+      "sha256": "fa0faddf7ded719dec82b3cb38569c1ef0c4d7c09bab53feeca3190199a8250b"
     },
     {
       "path": "kubejs/data/industrialforegoing/capabilities/weapons/infinity_hammer.json",
@@ -7952,6 +7980,46 @@
       "sha256": "6c8c63370f71548abcb875e6bd3a74b765c6d08e68c7d2c952b23d462c0004be"
     },
     {
+      "path": "kubejs/data/tide/neoforge/biome_modifier/add_anglerfish_spawns.json",
+      "sha256": "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+    },
+    {
+      "path": "kubejs/data/tide/neoforge/biome_modifier/add_bull_shark_spawns.json",
+      "sha256": "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+    },
+    {
+      "path": "kubejs/data/tide/neoforge/biome_modifier/add_carp_spawns.json",
+      "sha256": "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+    },
+    {
+      "path": "kubejs/data/tide/neoforge/biome_modifier/add_great_white_shark_spawns.json",
+      "sha256": "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+    },
+    {
+      "path": "kubejs/data/tide/neoforge/biome_modifier/add_luminescent_jellyfish_spawns.json",
+      "sha256": "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+    },
+    {
+      "path": "kubejs/data/tide/neoforge/biome_modifier/add_mackerel_spawns.json",
+      "sha256": "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+    },
+    {
+      "path": "kubejs/data/tide/neoforge/biome_modifier/add_mahi_mahi_spawns.json",
+      "sha256": "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+    },
+    {
+      "path": "kubejs/data/tide/neoforge/biome_modifier/add_manta_ray_spawns.json",
+      "sha256": "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+    },
+    {
+      "path": "kubejs/data/tide/neoforge/biome_modifier/add_sand_tiger_shark_spawns.json",
+      "sha256": "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+    },
+    {
+      "path": "kubejs/data/tide/neoforge/biome_modifier/add_tuna_spawns.json",
+      "sha256": "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
+    },
+    {
       "path": "kubejs/data/totw_modded/tags/worldgen/biome/has_structure/ocean_warm_tower.json",
       "sha256": "11a974e2612a574989c9e03b59445e8f2ad8161c8b7d158fd80e986d180c607d"
     },
@@ -8188,6 +8256,10 @@
       "sha256": "d325569363a4fddafb00afb46588663e6dee763bc38e29f80491b218f7700be3"
     },
     {
+      "path": "kubejs/server_scripts/05_compat_ocean_bundle.js",
+      "sha256": "673557667d2013c097c512c12880b651fc0f912a37238b3e9ce2d9c676685520"
+    },
+    {
       "path": "kubejs/server_scripts/05_compat_refined_storage.js",
       "sha256": "5d60feac3604afea4183fc365092c2fccf212d4f3c2dace85e527876dd565d63"
     },
@@ -8233,7 +8305,7 @@
     },
     {
       "path": "mods/synota_core-1.0.0.jar",
-      "sha256": "3f328b9ee089214ce09e4fce26727dac7599c8d061d7d91d2007ae75e08b2371"
+      "sha256": "1cdd7296c1e2fee6161d95239a65f0ca7a0009a8da2d1b54bb974f4735fd0d59"
     },
     {
       "path": "mods/synota_oracle-2.0.0.jar",
@@ -9969,6 +10041,15 @@
       ]
     },
     {
+      "name": "Crabber's Delight",
+      "target": "mods/crabbersdelight-1.21.1-1.3.1.jar",
+      "hash": "897d8e98b96c512411a3dd0536700598b159cc6ca5af89eeaf294f739c03433ce0f2e80ca883f257500db72f11c60c616b140527a3fa488a19bb64d8b03b3c46",
+      "algo": "sha512",
+      "urls": [
+        "https://cdn.modrinth.com/data/gBGdVBJy/versions/j5Nzh8kh/crabbersdelight-1.21.1-1.3.1.jar"
+      ]
+    },
+    {
       "name": "Cupboard",
       "target": "mods/cupboard-1.21.1-4.2.jar",
       "hash": "6c2d786a161f49470dad92b2edaefdac38a1e79b",
@@ -10036,6 +10117,15 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/10079/859/diorama-0.13.0-neoforge-1.21.1.jar",
         "https://edge.forgecdn.net/files/10079/859/diorama-0.13.0-neoforge-1.21.1.jar"
+      ]
+    },
+    {
+      "name": "Do a Barrel Roll",
+      "target": "mods/do_a_barrel_roll-neoforge-3.7.3+1.21.jar",
+      "hash": "dc4a76eacc44b17c444368fdf012c5b06cd9f88463f562cc1d275e2b4e8e15b5f141373fc65de9b56167355d7a406b1dbee691b6cf20a4026b61faadb1d93c17",
+      "algo": "sha512",
+      "urls": [
+        "https://cdn.modrinth.com/data/6FtRfnLg/versions/Zj604q5O/do_a_barrel_roll-neoforge-3.7.3%2B1.21.jar"
       ]
     },
     {
@@ -10386,6 +10476,15 @@
       ]
     },
     {
+      "name": "Hybrid API [HAPI]",
+      "target": "mods/hapi-neoforge-1.21.1-1.2.1.jar",
+      "hash": "0ad22b66609299ccad59b46ee983af5d1e613fe142646cfcaa3b88952f179422c6a39e068007e65d692f92c5c6c392a51626f62b79ad1d92a2f8f1f160d9f167",
+      "algo": "sha512",
+      "urls": [
+        "https://cdn.modrinth.com/data/yv9f5EAG/versions/OtU8hJkr/hapi-neoforge-1.21.1-1.2.1.jar"
+      ]
+    },
+    {
       "name": "Hexerei",
       "target": "mods/hexerei-0.5.0.3.jar",
       "hash": "a0021f5ef5a285fdc8f80cd30d48c913d6f0765b",
@@ -10403,6 +10502,15 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/8734/97/horseman-neoforge-1.21.1-1.5.13.jar",
         "https://edge.forgecdn.net/files/8734/97/horseman-neoforge-1.21.1-1.5.13.jar"
+      ]
+    },
+    {
+      "name": "Hybrid Aquatic",
+      "target": "mods/hybrid_aquatic-neoforge-1.21.1-1.7.5.jar",
+      "hash": "f4a1df076705d13fe94ef584633ec904d3ddf4df636a6fbb758bc70c47f9fa4ec70ede94f3eebe5639552c3126befb834c51fd700c757d5a74c63f5317e6cd76",
+      "algo": "sha512",
+      "urls": [
+        "https://cdn.modrinth.com/data/HH4FjUqN/versions/pcVzvhyp/hybrid_aquatic-neoforge-1.21.1-1.7.5.jar"
       ]
     },
     {
@@ -10572,6 +10680,15 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/9415/983/letmedespawn-neoforge-1.21.1-1.26.11.1.jar",
         "https://edge.forgecdn.net/files/9415/983/letmedespawn-neoforge-1.21.1-1.26.11.1.jar"
+      ]
+    },
+    {
+      "name": "[Let's Do] Beachparty",
+      "target": "mods/letsdo-beachparty-neoforge-2.1.5.jar",
+      "hash": "b992f87e638c3642816046b44bec1a3f41df01c61204bcedf3fee5ee7b229f64c0d327fcb3fbb758c7ded5b9d50da6b1a310ea23dcfbba8177022e8f9468ef36",
+      "algo": "sha512",
+      "urls": [
+        "https://cdn.modrinth.com/data/GyKzAh3l/versions/HN4rzKRl/letsdo-beachparty-neoforge-2.1.5.jar"
       ]
     },
     {
@@ -10851,6 +10968,15 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/9554/25/occultism-1.21.1-neoforge-1.227.0.jar",
         "https://edge.forgecdn.net/files/9554/25/occultism-1.21.1-neoforge-1.227.0.jar"
+      ]
+    },
+    {
+      "name": "Ocean's Delight",
+      "target": "mods/oceansdelight-neoforge-1.0.4-1.21.1.jar",
+      "hash": "8079160938175f9d0c1b8f10587c40e3c6b54210511109331f0bb37a845aa90522f60c4e668688e8a0b4023e0464b80d44f50a6af39572fe519d48c9581a9f15",
+      "algo": "sha512",
+      "urls": [
+        "https://cdn.modrinth.com/data/DGiq4ZSW/versions/ja5Qg1xw/oceansdelight-neoforge-1.0.4-1.21.1.jar"
       ]
     },
     {
@@ -11141,6 +11267,15 @@
       ]
     },
     {
+      "name": "Rolling Down in the Deep",
+      "target": "mods/rolling-down-in-the-deep-0.2.1+1.21.1-neoforge.jar",
+      "hash": "9cef0f98dfafb175096ae34770261ebace8178d92072c7ea40411ffbb6bf5c2ea29a501a4af730c674832497898fdbc0700a19079e96a5750a7bc0acb823a44a",
+      "algo": "sha512",
+      "urls": [
+        "https://cdn.modrinth.com/data/zQqsEeqy/versions/EAZy6MA3/rolling-down-in-the-deep-0.2.1%2B1.21.1-neoforge.jar"
+      ]
+    },
+    {
       "name": "Roxy",
       "target": "mods/roxy-1.21.1-NeoForge-0.4.2.1.jar",
       "hash": "708a946046f3a95154166b87c4f08c576bf216fb",
@@ -11248,6 +11383,15 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/8746/1/simplyswords-neoforge-1.70.2-1.21.1.jar",
         "https://edge.forgecdn.net/files/8746/1/simplyswords-neoforge-1.70.2-1.21.1.jar"
+      ]
+    },
+    {
+      "name": "Small Ships",
+      "target": "mods/smallships-neoforge-1.21.1-2.0.2.jar",
+      "hash": "3ca7ec4a9f6800a5e9f90cb273e8495c5919c2d9a0707160a1d4391fa11c5525e3f76038f877023929d3e3104b3df79e8afc1138de0f7df64530649cb3b76d20",
+      "algo": "sha512",
+      "urls": [
+        "https://cdn.modrinth.com/data/rGWEHQrP/versions/2iLK0Wz6/smallships-neoforge-1.21.1-2.0.2.jar"
       ]
     },
     {
@@ -11436,6 +11580,15 @@
       "algo": "sha512",
       "urls": [
         "https://cdn.modrinth.com/data/wMkevcSR/versions/mSJPeo1D/tia-neoforge-1.21-1.2.1.jar"
+      ]
+    },
+    {
+      "name": "Tide",
+      "target": "mods/tide-neoforge-1.21.1-2.1.1.jar",
+      "hash": "a6ee50e7b1a31e3d12641827ada1816da08c6185ca6447a23c7f90bf4964c022c8dafd8d9df865b4c2368365b21114d326bd5eabde1c76392123d3e9b4b6111f",
+      "algo": "sha512",
+      "urls": [
+        "https://cdn.modrinth.com/data/die1AF7i/versions/1ki6UyqV/tide-neoforge-1.21.1-2.1.1.jar"
       ]
     },
     {

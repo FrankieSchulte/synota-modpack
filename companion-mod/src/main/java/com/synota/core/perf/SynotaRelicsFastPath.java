@@ -14,6 +14,7 @@ import java.lang.invoke.MethodHandles;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.util.List;
+import java.util.function.Supplier;
 
 /**
  * Zero-Stream, zero-allocation fast paths for Relics' {@code RelicStacks} and
@@ -48,10 +49,57 @@ public final class SynotaRelicsFastPath {
     private static MethodHandle mhNewRelicStacks;
     private static MethodHandle mhNewLookup;
 
+    private static volatile boolean glitchyMantleResolved = false;
+    private static volatile Item glitchyMantleItem = null;
+
     // Cached once RELIC_CONTAINER_REGISTRY is populated: 0 = unknown, 1 = builtin-only, -1 = custom exists
     private static volatile int containerRegistryState = 0;
 
     private SynotaRelicsFastPath() {}
+
+    /**
+     * O(1) short-circuit for {@code GlitchyMantleItem#canWalkOnAir} and {@code #canPhase}, which
+     * otherwise allocate a {@code RelicStacks$Lookup}, {@code RelicStacks}, and Java {@code Stream}
+     * on every block collision shape query even when the entity lacks a Glitchy Mantle.
+     */
+    public static boolean definitelyLacksGlitchyMantle(LivingEntity entity) {
+        if (entity == null) {
+            return true;
+        }
+        Item mantle = resolveGlitchyMantleItem();
+        if (mantle == null) {
+            return false;
+        }
+        return definitelyLacksRelic(entity, mantle);
+    }
+
+    private static Item resolveGlitchyMantleItem() {
+        Item cached = glitchyMantleItem;
+        if (cached != null) {
+            return cached;
+        }
+        if (glitchyMantleResolved) {
+            return null;
+        }
+        try {
+            Class<?> itemsCls = Class.forName("it.hurts.sskirillss.relics.init.RelicsItems");
+            Field field = itemsCls.getField("GLITCHY_MANTLE");
+            Object holder = field.get(null);
+            if (holder instanceof Supplier<?> supplier) {
+                Object val = supplier.get();
+                if (val instanceof Item item) {
+                    glitchyMantleItem = item;
+                    glitchyMantleResolved = true;
+                    return item;
+                }
+            }
+        } catch (ClassNotFoundException | NoSuchFieldException e) {
+            glitchyMantleResolved = true;
+        } catch (Throwable ignored) {
+            // Registry may not be bound yet during early startup; retry on next call
+        }
+        return null;
+    }
 
     /**
      * Returns {@code true} only if {@code entity} is 100% guaranteed not to hold {@code item}

@@ -93,6 +93,7 @@ public final class CoopBossLootHandler {
     public static final Map<String, Integer> CURATED_BOSS_TIERS = Map.ofEntries(
             // Tier 1 Bosses (25% Reroll Token)
             Map.entry("minecraft:elder_guardian", 1),
+            Map.entry("hybrid_aquatic:karkinos", 1),
             Map.entry("mowziesmobs:ferrous_wroughtnaut", 1),
             Map.entry("mowziesmobs:frostmaw", 1),
             Map.entry("mowziesmobs:umvuthi", 1),
