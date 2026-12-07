@@ -769,7 +769,7 @@
     },
     {
       "path": "defaultconfigs/sophisticatedbackpacks-server.toml",
-      "sha256": "c8411699a848772c7193c8babbcfd291de806fd96eac18f8aca40fdd0d29e5ff"
+      "sha256": "8fa45258f46e5918c333eaeda5cd6ad73519ec87fe86ce6d89a33f722f77845b"
     },
     {
       "path": "defaultconfigs/voice_to_sculk-server.toml",
@@ -8233,7 +8233,7 @@
     },
     {
       "path": "mods/synota_core-1.0.0.jar",
-      "sha256": "0b0cd367e9c41cef5110eb5f0d3303bdc7bbcc457b15acdad9fa2be110203303"
+      "sha256": "85ade529a3b97677130726e07e40111659219da30443dba3f2eee088cc27e8fb"
     },
     {
       "path": "mods/synota_oracle-2.0.0.jar",

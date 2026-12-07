@@ -14,9 +14,11 @@
     "RelicStacksLookupFastEmptyMixin",
     "EntityTagTrackerMixin",
     "LushStacksOceanMixin",
-    "VisualWorkbenchMultiPlayerMixin"
+    "VisualWorkbenchMultiPlayerMixin",
+    "FtbQuestsWalletPaymentMixin"
   ],
   "client": [
+    "FtbQuestsWalletTooltipMixin",
     "SkilletBarWidthMixin",
     "EpicFightNonCombatAttackMixin",
     "EpicFightNonCombatGuardMixin",

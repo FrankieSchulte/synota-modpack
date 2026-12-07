@@ -3,6 +3,20 @@
 # backpacks and caps mob-equipped backpack tiers so Day-1 Overworld mobs never leak endgame loot.
 
 [server]
+	# Allow equipping up to 3 different furnace/cooking upgrades in one backpack
+	# (e.g. Smelting + Smoking + Blasting or Auto-Smelting + Auto-Smoking + Auto-Blasting)
+	# while keeping stack_upgrades at 3, jukebox_upgrades at 1, and 1 of each cooking upgrade type.
+	maxUpgradesPerStorage = [
+		"stack_upgrades|3",
+		"furnace_upgrades|3",
+		"jukebox_upgrades|1",
+		"smelting_upgrade|1",
+		"auto_smelting_upgrade|1",
+		"smoking_upgrade|1",
+		"auto_smoking_upgrade|1",
+		"blasting_upgrade|1",
+		"auto_blasting_upgrade|1"
+	]
 	[server.entityBackpackAdditions]
 		leatherWeight = 30
 		copperWeight = 12

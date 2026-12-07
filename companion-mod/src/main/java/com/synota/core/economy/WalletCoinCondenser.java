@@ -648,6 +648,13 @@ public final class WalletCoinCondenser {
         );
     }
 
+    public static void syncCoinBalanceNow(ServerPlayer player) {
+        if (player == null) return;
+        breakdownCeilingCopper.remove(player.getUUID());
+        dirtyBalanceSync.remove(player.getUUID());
+        syncCoinBalanceIfChanged(player, false);
+    }
+
     private static void syncCoinBalanceIfChanged(ServerPlayer player, boolean silentInitial) {
         long current = DeathStakesHandler.computeTotalCarriedCopper(player);
         Long prev = lastSyncedCopper.get(player.getUUID());

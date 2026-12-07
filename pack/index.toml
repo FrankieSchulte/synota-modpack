@@ -734,7 +734,7 @@ hash = "a19dc81ab3479708df0515464a56df168a3616a37a2a14c9cc6e5d3de68e3e8b"
 
 [[files]]
 file = "defaultconfigs/sophisticatedbackpacks-server.toml"
-hash = "c8411699a848772c7193c8babbcfd291de806fd96eac18f8aca40fdd0d29e5ff"
+hash = "8fa45258f46e5918c333eaeda5cd6ad73519ec87fe86ce6d89a33f722f77845b"
 
 [[files]]
 file = "defaultconfigs/voice_to_sculk-server.toml"
@@ -9688,7 +9688,7 @@ metafile = true
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "0b0cd367e9c41cef5110eb5f0d3303bdc7bbcc457b15acdad9fa2be110203303"
+hash = "85ade529a3b97677130726e07e40111659219da30443dba3f2eee088cc27e8fb"
 
 [[files]]
 file = "mods/synota_oracle-2.0.0.jar"
