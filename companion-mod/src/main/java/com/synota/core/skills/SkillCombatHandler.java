@@ -228,8 +228,9 @@ public final class SkillCombatHandler {
             }
 
             changed = true;
-            PerkSubcategory weaponSub = resolveWeaponAffinity(player, data, draft.category());
-            PerkSubcategory pickedSub = data.getLastPickedSubcategory(draft.category());
+            boolean unweighted = draft.isReroll();
+            PerkSubcategory weaponSub = unweighted ? null : resolveWeaponAffinity(player, data, draft.category());
+            PerkSubcategory pickedSub = unweighted ? null : data.getLastPickedSubcategory(draft.category());
             List<String> fresh = SkillRegistry.rollThreeOffers(
                     draft.category(),
                     draft.levelReached(),
@@ -393,12 +394,12 @@ public final class SkillCombatHandler {
         if (existing == null || data.hasPendingRerollFor(cat, targetLevel)) return;
 
         data.addRerollPoints(-1);
-        PerkSubcategory weaponSub = resolveWeaponAffinity(player, data, cat);
-        PerkSubcategory pickedSub = data.getLastPickedSubcategory(cat);
         boolean leg = SkillRegistry.isGuaranteedLegendaryLevel(targetLevel);
 
+        // Rerolled skill drafts are completely unweighted across subcategories so players can
+        // freely see and pivot into other subclass tracks instead of being locked to their current weapon/build.
         List<String> offers = SkillRegistry.rollThreeOffers(
-                cat, targetLevel, data.getPerkRanksView(), weaponSub, pickedSub, existing.perkId(), player.getRandom()
+                cat, targetLevel, data.getPerkRanksView(), null, null, existing.perkId(), player.getRandom()
         );
         data.enqueueDraftFront(new PlayerSkillData.PendingDraft(cat, targetLevel, leg, offers, true, existing.perkId()));
         PlayerSkillData.save(player, data);
@@ -462,7 +463,14 @@ public final class SkillCombatHandler {
                 0.85f,
                 perk.rarity == SkillRarity.LEGENDARY ? 1.35f : 1.15f
         );
-        String verb = draft.isReroll() ? "Rerolled Lv." + draft.levelReached() + " → " : "Unlocked ";
+        String verb;
+        if (draft.isReroll() && draft.replacingPerkId() != null && !draft.replacingPerkId().isEmpty()) {
+            verb = "Rerolled Lv." + draft.levelReached() + " → ";
+        } else if (draft.isReroll()) {
+            verb = "Respecced Lv." + draft.levelReached() + " → ";
+        } else {
+            verb = "Unlocked ";
+        }
         player.displayClientMessage(Component.literal("§6✦ " + verb + "§f" + perk.name + " §7(Rank " + newRank + ")"), true);
     }
 
@@ -474,12 +482,12 @@ public final class SkillCombatHandler {
         SkillCategory[] targets = optionalSingle == null ? SkillCategory.values() : new SkillCategory[]{optionalSingle};
         for (SkillCategory cat : targets) {
             int lvl = data.getLevel(cat);
-            PerkSubcategory weaponSub = resolveWeaponAffinity(player, data, cat);
             data.clearCategoryPerks(cat);
             for (int lv = 1; lv <= lvl; lv++) {
                 boolean leg = SkillRegistry.isGuaranteedLegendaryLevel(lv);
-                List<String> offers = SkillRegistry.rollThreeOffers(cat, lv, Map.of(), weaponSub, null, null, player.getRandom());
-                data.enqueueDraft(new PlayerSkillData.PendingDraft(cat, lv, leg, offers, false, ""));
+                // Respec drafts use unweighted random offers across all subtracks (isReroll=true, replacingPerkId="")
+                List<String> offers = SkillRegistry.rollThreeOffers(cat, lv, Map.of(), null, null, null, player.getRandom());
+                data.enqueueDraft(new PlayerSkillData.PendingDraft(cat, lv, leg, offers, true, ""));
                 draftsQueued++;
             }
         }

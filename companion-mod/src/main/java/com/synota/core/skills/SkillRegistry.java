@@ -54,13 +54,17 @@ public final class SkillRegistry {
     }
 
     /**
-     * Rolls 3 distinct perk offers for a level-up or reroll draft.
+     * Rolls 3 distinct perk offers for a level-up, reroll, or respec draft.
+     *
+     * <p>Passing {@code null} for both {@code weaponSubcategory} and {@code pickedSubcategory}
+     * disables subcategory affinity weighting so all eligible perks in each rolled rarity bucket
+     * are chosen uniformly at random across every subtrack (used for targeted rerolls and respecs).
      *
      * @param category          Combat track being rolled
      * @param levelReached      1..50; every 5th level guarantees 3 Legendary choices
      * @param currentRanks      Player's current perk ranks (maxed perks are skipped)
-     * @param weaponSubcategory Strong affinity signal from held/recently used weapon, spell, or shield
-     * @param pickedSubcategory Mild affinity signal from the player's most recently picked perk
+     * @param weaponSubcategory Optional strong affinity signal from held/recently used weapon, spell, or shield ({@code null} for unweighted random)
+     * @param pickedSubcategory Optional mild affinity signal from the player's most recently picked perk ({@code null} for unweighted random)
      * @param excludePerkId     Optional perk ID to exclude (used during level rerolls)
      * @param rng               Random source
      */
@@ -155,6 +159,9 @@ public final class SkillRegistry {
             RandomSource rng
     ) {
         if (candidates.size() == 1) return candidates.get(0);
+        if (weaponSub == null && pickedSub == null) {
+            return candidates.get(rng.nextInt(candidates.size()));
+        }
         int[] weights = new int[candidates.size()];
         int total = 0;
         boolean hasSpecializedWeapon = weaponSub != null && !weaponSub.isGeneral;

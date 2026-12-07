@@ -37,6 +37,7 @@
     "PhotonNametagFixMixin",
     "PhotonBoatFixMixin",
     "IrisIncludeGraphStreamFlowMixin",
+    "IrisMushroomSeamFixMixin",
     "SodiumFluidFlowFlagMixin",
     "HideCuriosPlayerRenderMixin",
     "HideRelicsPlayerRenderMixin",

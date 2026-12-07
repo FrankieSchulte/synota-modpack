@@ -252,6 +252,8 @@ public final class RoguelikeSkillScreen extends Screen {
         SkillCategory cat = draft.category();
         boolean legendary = draft.legendaryGuaranteed();
         boolean isReroll = draft.isReroll();
+        boolean isTargetedReroll = isReroll && draft.replacingPerkId() != null && !draft.replacingPerkId().isEmpty();
+        boolean isRespecDraft = isReroll && !isTargetedReroll;
         int cx = x + w / 2;
 
         if (legendary) {
@@ -259,8 +261,11 @@ public final class RoguelikeSkillScreen extends Screen {
         }
 
         String bannerTitle;
-        if (isReroll) {
+        if (isTargetedReroll) {
             bannerTitle = "REROLLING " + cat.displayName.toUpperCase() + " LEVEL " + draft.levelReached()
+                    + (legendary ? " (LEGENDARY)" : "");
+        } else if (isRespecDraft) {
+            bannerTitle = "RESPEC " + cat.displayName.toUpperCase() + " LEVEL " + draft.levelReached()
                     + (legendary ? " (LEGENDARY)" : "");
         } else if (legendary) {
             bannerTitle = cat.displayName.toUpperCase() + " LEVEL " + draft.levelReached() + " — GUARANTEED LEGENDARY DRAFT";
@@ -271,9 +276,15 @@ public final class RoguelikeSkillScreen extends Screen {
         gg.drawCenteredString(this.font, bannerTitle, cx, y + 4, FrontierTheme.withAlpha(titleCol, 1.0f));
 
         String queueSub;
-        if (isReroll) {
+        if (isTargetedReroll) {
             SkillPerk oldPerk = SkillRegistry.get(draft.replacingPerkId());
-            queueSub = "Replacing: " + (oldPerk != null ? oldPerk.name : draft.replacingPerkId()) + " · Choose 1 of 3 new options";
+            queueSub = "Replacing: " + (oldPerk != null ? oldPerk.name : draft.replacingPerkId()) + " · 3 random perks across all subtracks";
+        } else if (isRespecDraft) {
+            if (data.getPendingDrafts().size() > 1) {
+                queueSub = "Respec Draft 1 of " + data.getPendingDrafts().size() + " · 3 random perks across all subtracks";
+            } else {
+                queueSub = "Pick 1 of 3 random upgrades across all subtracks";
+            }
         } else if (data.getPendingDrafts().size() > 1) {
             queueSub = "Pending Draft 1 of " + data.getPendingDrafts().size() + " · Weighted toward your active weapon & build";
         } else if (legendary) {
@@ -394,7 +405,7 @@ public final class RoguelikeSkillScreen extends Screen {
             gg.pose().pushPose();
             gg.pose().translate(cardX + cardW / 2.0f, btnY + 3.5f, 0.0f);
             gg.pose().scale(0.78f, 0.78f, 1.0f);
-            gg.drawCenteredString(this.font, hovered ? (isReroll ? "REPLACE PERK" : "CLICK TO CLAIM") : "SELECT", 0, 0,
+            gg.drawCenteredString(this.font, hovered ? (isTargetedReroll ? "REPLACE PERK" : "CLICK TO CLAIM") : "SELECT", 0, 0,
                     FrontierTheme.withAlpha(hovered ? 0xFFFFFF : rar.accentRgb, 1.0f));
             gg.pose().popPose();
 
