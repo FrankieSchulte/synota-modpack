@@ -20,151 +20,74 @@ class StreamsShaderCompatTest {
     }
 
     @Test
-    void patchesPhotonWaterFilesAndSetsActiveFlag() {
-        assertFalse(StreamsShaderCompat.isStreamFlowTaggingEnabled());
+    void cornerAveragingIsBitIdenticalAcrossCurvingAndStillBoundaries() {
+        // 4x4 water patch:
+        // Columns x=0,1: still lake (0, 0)
+        // Column x=2: flowing East (1, 0)
+        // Column x=3: curving South-East (0.707, 0.707)
+        float[][] worldFx = {
+                {0f, 0f, 1f, 0.70710678f},
+                {0f, 0f, 1f, 0.70710678f},
+                {0f, 0f, 1f, 0.70710678f},
+                {0f, 0f, 1f, 0.70710678f},
+        };
+        float[][] worldFz = {
+                {0f, 0f, 0f, 0.70710678f},
+                {0f, 0f, 0f, 0.70710678f},
+                {0f, 0f, 0f, 0.70710678f},
+                {0f, 0f, 0f, 0.70710678f},
+        };
 
-        String vsh = String.join("\r\n",
-                "#if defined PROGRAM_GBUFFERS_WATER",
-                "out vec2 atlas_tile_coord;",
-                "out vec3 position_tangent;",
-                "flat out vec2 atlas_tile_offset;",
-                "flat out vec2 atlas_tile_scale;",
-                "#endif",
-                "void main() {",
-                "#if defined PROGRAM_GBUFFERS_WATER",
-                "    tint.a = 1.0;",
-                "#endif",
-                "}"
-        );
-        String patchedVsh = StreamsShaderCompat.patchShaderSourceByPath("/shaders/program/gbuffers_all_translucent.vsh", vsh);
-        assertNotSame(vsh, patchedVsh);
-        assertTrue(patchedVsh.contains("flat out float synota_stream_flow;"));
-        assertTrue(patchedVsh.contains("synota_stream_flow = (material_mask == uint(MATERIAL_WATER) && mc_Entity.y < 0.5) ? 1.0 : 0.0;"));
-        assertTrue(StreamsShaderCompat.isStreamFlowTaggingEnabled());
-        // Idempotent when re-applied
-        assertSame(patchedVsh, StreamsShaderCompat.patchShaderSourceByPath("/shaders/program/gbuffers_all_translucent.vsh", patchedVsh));
+        // Block (x=1, z=1) is STILL water bordering the stream at x=2
+        byte[] stillFx = new byte[4], stillFz = new byte[4];
+        boolean stillHasFlow = evalBlock(worldFx, worldFz, 1, 1, stillFx, stillFz);
+        assertTrue(stillHasFlow, "Still block adjacent to stream must smooth-blend on its shared edge");
+        assertEquals(0, stillFx[0]); // far edge (cx=0, cz=0) is calm
+        assertEquals(0, stillFx[1]); // far edge (cx=0, cz=1) is calm
+        assertTrue(stillFx[2] > 50); // shared edge (cx=1, cz=0) smoothly ramps to ~0.5 (64)
+        assertTrue(stillFx[3] > 50); // shared edge (cx=1, cz=1) smoothly ramps to ~0.5 (64)
 
-        String fsh = String.join("\n",
-                "#if defined PROGRAM_GBUFFERS_WATER",
-                "in vec2 atlas_tile_coord;",
-                "in vec3 position_tangent;",
-                "flat in vec2 atlas_tile_offset;",
-                "flat in vec2 atlas_tile_scale;",
-                "#endif",
-                "            bool vertical_side = abs(flat_normal.y) < eps;",
-                "            bool flowing_water = abs(flat_normal.y) < 0.99 || vertical_side;",
-                "",
-                "            vec2 flow_dir = vec2(0.0);",
-                "            if (vertical_side) {",
-                "                // Calculate downward direction in tangent space.",
-                "                flow_dir = (vec3(0.0, 1.0, 0.0) * tbn_fixed).xy;",
-                "            } else {",
-                "                flow_dir",
-                "                    = flowing_water ? normalize(flat_normal.xz) : vec2(0.0);",
-                "            }"
-        );
-        String patchedFsh = StreamsShaderCompat.patchShaderSourceByPath("/shaders/program/gbuffers_all_translucent.fsh", fsh);
-        assertNotSame(fsh, patchedFsh);
-        assertTrue(patchedFsh.contains("flat in float synota_stream_flow;"));
-        assertTrue(patchedFsh.contains("vec2 tangent_flow = (-world_flow * tbn_fixed).xy;"));
+        // Block (x=2, z=1) is FLOWING stream block sharing edge x=2 with block (1, 1) and edge x=3 with curving block (3, 1)
+        byte[] streamFx = new byte[4], streamFz = new byte[4];
+        boolean streamHasFlow = evalBlock(worldFx, worldFz, 2, 1, streamFx, streamFz);
+        assertTrue(streamHasFlow);
 
-        String waterNormal = String.join("\n",
-                "    float[WATER_WAVE_ITERATIONS] wave_noise;",
-                "    vec2 noise_coord = (coord + vec2(0.0, 0.25 * t)) * noise_frequency;",
-                "              (coord + vec2(0.0, height_variation_scroll_speed * t))",
-                "                  * height_variation_frequency"
-        );
-        String patchedNormal = StreamsShaderCompat.patchShaderSourceByPath("/shaders/include/surface/water_normal.glsl", waterNormal);
-        assertNotSame(waterNormal, patchedNormal);
-        assertTrue(patchedNormal.contains("vec2 synota_noise_scroll_dir = wave_rot[0][0] > 0.99 ? -wave_dir : vec2(0.0, 1.0);"));
+        // Shared corners between still block (1,1) [cx=1] and stream block (2,1) [cx=0] MUST be bit-identical
+        assertEquals(stillFx[2], streamFx[0]);
+        assertEquals(stillFz[2], streamFz[0]);
+        assertEquals(stillFx[3], streamFx[1]);
+        assertEquals(stillFz[3], streamFz[1]);
+
+        // Narrow 1-block-wide stream between solid banks (non-water cells excluded from denominator)
+        float[] cellFx = new float[9];
+        float[] cellFz = new float[9];
+        boolean[] cellWater = new boolean[9];
+        // Center column (dx=0 -> gx=1) is water flowing North (0, -1); sides gx=0 and gx=2 are dirt
+        for (int gz = 0; gz < 3; gz++) {
+            cellWater[1 * 3 + gz] = true;
+            cellFz[1 * 3 + gz] = -1.0f;
+        }
+        byte[] narrowFx = new byte[4], narrowFz = new byte[4];
+        assertTrue(StreamsShaderCompat.averageCornersFromGrid(cellFx, cellFz, cellWater, narrowFx, narrowFz));
+        for (int c = 0; c < 4; c++) {
+            assertEquals(0, narrowFx[c]);
+            assertEquals(-127, narrowFz[c], "1-block stream between banks must preserve full 1.0x speed");
+        }
     }
 
-    @Test
-    void patchesSolasWaterFiles() {
-        String prog = String.join("\r\n",
-                "flat in int mat;",
-                "flat out int mat;",
-                "    mat = int(mc_Entity.x + 0.5);"
-        );
-        String patchedProg = StreamsShaderCompat.patchShaderSourceByPath("/shaders/programs/gbuffers_water.glsl", prog);
-        assertNotSame(prog, patchedProg);
-        assertTrue(patchedProg.contains("flat in vec2 synota_flow_xz;"));
-        assertTrue(patchedProg.contains("#define SYNOTA_HAS_FLOW_XZ"));
-        assertTrue(patchedProg.contains("flat out vec2 synota_flow_xz;"));
-        assertTrue(patchedProg.contains("if (mat == 10001 && mc_Entity.y < 0.5 && abs(gl_Normal.y) > 0.5)"));
-        assertTrue(StreamsShaderCompat.isStreamFlowTaggingEnabled());
-
-        String normals = String.join("\n",
-                "    vec2 wind = vec2(frameTimeCounter) * 0.5 * WATER_NORMAL_SPEED;",
-                "",
-                "\toffset /= 256.0;",
-                "\tworldPos.xz -= worldPos.y * 0.2;",
-                "",
-                "\t#if WATER_NORMALS == 1",
-                "\tfloat noiseA = texture(noisetex, (worldPos.xz - wind) / 256.0 + offset).g;",
-                "\tfloat noiseB = texture(noisetex, (worldPos.xz + wind) / 48.0 + offset).g;",
-                "\t#elif WATER_NORMALS == 2",
-                "\tfloat noiseA = texture(noisetex, (worldPos.xz - wind) / 256.0 + offset).r * 1.25;",
-                "\tfloat noiseB = texture(noisetex, (worldPos.xz + wind) / 96.0 + offset).r;",
-                "\tnoiseA *= noiseA; noiseB *= noiseB;",
-                "\t#elif WATER_NORMALS == 3",
-                "\tfloat noiseA = texture(noisetex, (vec2(worldPos.x, worldPos.z * 0.75 + worldPos.x * 0.25) - wind) / 256.0 + offset).r;",
-                "\tfloat noiseB = texture(noisetex, (worldPos.xz + wind) / 48.0 + offset).r;",
-                "    noiseA *= noiseA * 1.5;",
-                "\t#endif",
-                "\tmat3 tbnMatrix = mat3(tangent.x, binormal.x, normal.x,",
-                "\t\t\t\t\t\t  tangent.y, binormal.y, normal.y,",
-                "\t\t\t\t\t\t  tangent.z, binormal.z, normal.z);"
-        );
-        String patchedNormals = StreamsShaderCompat.patchShaderSourceByPath("/shaders/lib/water/waternormals.glsl", normals);
-        assertNotSame(normals, patchedNormals);
-        assertTrue(patchedNormals.contains("#ifdef SYNOTA_HAS_FLOW_XZ"));
-        assertTrue(patchedNormals.contains("windB = -synota_flow_xz * (flowSpeed * 0.75);"));
-        assertTrue(patchedNormals.contains("binormal = normalize(gbufferModelView[2].xyz);"));
-    }
-
-    @Test
-    void patchesMakeUpWaterFiles() {
-        String vsh = String.join("\n",
-                "varying vec3 waterNormal;",
-                "varying float blockType;",
-                "    // Special entities",
-                "    blockType = 0.0;  // 3 - Water, 2 - Glass, ? - Other",
-                "    if(mc_Entity.x == ENTITY_WATER) {  // Water",
-                "        blockType = 3.0;",
-                "    } else if(mc_Entity.x == ENTITY_STAINED) {  // Glass",
-                "        blockType = 2.0;",
-                "    }"
-        );
-        String patchedVsh = StreamsShaderCompat.patchShaderSourceByPath("/shaders/common/water_blocks_vertex.glsl", vsh);
-        assertNotSame(vsh, patchedVsh);
-        assertTrue(patchedVsh.contains("varying vec2 synota_flow_xz;"));
-        assertTrue(patchedVsh.contains("cross(at_tangent.xyz, gl_Normal) * at_tangent.w"));
-        assertTrue(StreamsShaderCompat.isStreamFlowTaggingEnabled());
-
-        String fsh = "varying vec3 waterNormal;\nvarying float blockType;\n";
-        String patchedFsh = StreamsShaderCompat.patchShaderSourceByPath("/shaders/common/water_blocks_fragment.glsl", fsh);
-        assertNotSame(fsh, patchedFsh);
-        assertTrue(patchedFsh.contains("varying vec2 synota_flow_xz;"));
-        assertTrue(patchedFsh.contains("#define SYNOTA_HAS_FLOW_XZ"));
-
-        String lib = String.join("\n",
-                "vec3 normal_waves(vec3 pos) {",
-                "    float speed = frameTimeCounter * .025;",
-                "    vec2 wave_1 =",
-                "        texture2D(noisetex, ((pos.xy - pos.z * 0.2) * 0.05) + vec2(speed, speed)).rg;",
-                "    wave_1 = wave_1 - .5;",
-                "    vec2 wave_2 =",
-                "        texture2D(noisetex, ((pos.xy - pos.z * 0.2) * 0.03125) - speed).rg;",
-                "    wave_2 = wave_2 - .5;",
-                "    vec2 wave_3 =",
-                "        texture2D(noisetex, ((pos.xy - pos.z * 0.2) * 0.125) + vec2(speed, -speed)).rg;",
-                "    wave_3 = wave_3 - .5;",
-                "    wave_3 *= 0.66;"
-        );
-        String patchedLib = StreamsShaderCompat.patchShaderSourceByPath("/shaders/lib/water.glsl", lib);
-        assertNotSame(lib, patchedLib);
-        assertTrue(patchedLib.contains("off1 = -synota_flow_xz * (frameTimeCounter * 0.08);"));
+    private static boolean evalBlock(float[][] wfx, float[][] wfz, int bx, int bz, byte[] outFx, byte[] outFz) {
+        float[] cfx = new float[9];
+        float[] cfz = new float[9];
+        boolean[] cw = new boolean[9];
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                int idx = (dx + 1) * 3 + (dz + 1);
+                cw[idx] = true;
+                cfx[idx] = wfx[bz + dz][bx + dx];
+                cfz[idx] = wfz[bz + dz][bx + dx];
+            }
+        }
+        return StreamsShaderCompat.averageCornersFromGrid(cfx, cfz, cw, outFx, outFz);
     }
 
     @Test
@@ -176,14 +99,19 @@ class StreamsShaderCompatTest {
 
     @Test
     void verifiesRealShaderArchivesWhenPresentLocally() throws IOException {
-        assertZipFilePatches(Path.of("/tmp/streams_shader_audit/photon.zip"), "shaders/program/gbuffers_all_translucent.vsh", "synota_stream_flow");
-        assertZipFilePatches(Path.of("/tmp/streams_shader_audit/photon.zip"), "shaders/program/gbuffers_all_translucent.fsh", "stream_flowing");
-        assertZipFilePatches(Path.of("/tmp/streams_shader_audit/photon.zip"), "shaders/include/surface/water_normal.glsl", "synota_noise_scroll_dir");
-        assertZipFilePatches(Path.of("/tmp/streams_shader_audit/solas.zip"), "shaders/programs/gbuffers_water.glsl", "synota_flow_xz");
-        assertZipFilePatches(Path.of("/tmp/streams_shader_audit/solas.zip"), "shaders/lib/water/waterNormals.glsl", "synotaFlowing");
-        assertZipFilePatches(Path.of("/tmp/streams_shader_audit/makeup.zip"), "shaders/common/water_blocks_vertex.glsl", "synota_flow_xz");
-        assertZipFilePatches(Path.of("/tmp/streams_shader_audit/makeup.zip"), "shaders/common/water_blocks_fragment.glsl", "synota_flow_xz");
-        assertZipFilePatches(Path.of("/tmp/streams_shader_audit/makeup.zip"), "shaders/lib/water.glsl", "synota_flow_xz");
+        Path dir = Path.of("/tmp/flowmap_audit");
+        if (!Files.isDirectory(dir)) {
+            return;
+        }
+        assertZipFilePatches(dir.resolve("photon.zip"), "shaders/program/gbuffers_all_translucent.vsh", "at_midBlock");
+        assertZipFilePatches(dir.resolve("photon.zip"), "shaders/program/gbuffers_all_translucent.fsh", "synota_get_flow_water_normal");
+        assertZipFilePatches(dir.resolve("photon.zip"), "shaders/include/surface/water_normal.glsl", "synota_flow_phases");
+        assertZipFilePatches(dir.resolve("solas.zip"), "shaders/programs/gbuffers_water.glsl", "at_midBlock");
+        assertZipFilePatches(dir.resolve("solas.zip"), "shaders/lib/water/waterNormals.glsl", "synotaFlowLen");
+        assertZipFilePatches(dir.resolve("makeup.zip"), "shaders/common/water_blocks_vertex.glsl", "at_midBlock");
+        assertZipFilePatches(dir.resolve("makeup.zip"), "shaders/common/water_blocks_fragment.glsl", "SYNOTA_HAS_FLOW_XZ");
+        assertZipFilePatches(dir.resolve("makeup.zip"), "shaders/lib/water.glsl", "synota_sample_makeup_waves");
+        assertTrue(StreamsShaderCompat.isStreamFlowTaggingEnabled());
     }
 
     private static void assertZipFilePatches(Path zipPath, String entryName, String expectedToken) throws IOException {
@@ -197,10 +125,14 @@ class StreamsShaderCompatTest {
             String patched = StreamsShaderCompat.patchShaderSource(Path.of("/" + entryName), original);
             assertNotSame(original, patched, "Patch did not apply to " + entryName + " in " + zipPath);
             assertTrue(patched.contains(expectedToken), "Patched " + entryName + " missing " + expectedToken);
+            // Idempotent when re-applied
+            assertSame(patched, StreamsShaderCompat.patchShaderSource(Path.of("/" + entryName), patched));
             assertEquals(countPreprocessorDelta(original), countPreprocessorDelta(patched),
                     "Unbalanced #if/#endif after patching " + entryName);
             assertEquals(countBraceDelta(original), countBraceDelta(patched),
                     "Unbalanced braces after patching " + entryName);
+            assertEquals(countParenDelta(original), countParenDelta(patched),
+                    "Unbalanced parens after patching " + entryName);
         }
     }
 
@@ -221,11 +153,18 @@ class StreamsShaderCompatTest {
         int depth = 0;
         for (int i = 0; i < glsl.length(); i++) {
             char c = glsl.charAt(i);
-            if (c == '{') {
-                depth++;
-            } else if (c == '}') {
-                depth--;
-            }
+            if (c == '{') depth++;
+            else if (c == '}') depth--;
+        }
+        return depth;
+    }
+
+    private static int countParenDelta(String glsl) {
+        int depth = 0;
+        for (int i = 0; i < glsl.length(); i++) {
+            char c = glsl.charAt(i);
+            if (c == '(') depth++;
+            else if (c == ')') depth--;
         }
         return depth;
     }

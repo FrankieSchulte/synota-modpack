@@ -19,21 +19,38 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * Tags flowing water top quads in Sodium's {@code DefaultFluidRenderer} (per chunk-builder worker
- * instance) by clearing Iris's {@code isFluid} vertex bit ({@code mc_Entity.y = 0}) when a
- * Synota-patched shaderpack is active.
+ * Computes smooth 2x2 corner-averaged horizontal flow vectors per top-surface water block in
+ * Sodium's {@code DefaultFluidRenderer} (per chunk-builder worker thread) and writes them onto each
+ * corner vertex for Iris's {@code at_midBlock} flow-map shader bridge.
  *
- * <p>Because Sodium already rotates top-face water UVs to align {@code +V} (tangent-space
- * bitangent) with {@code FluidState.getFlow(level, pos)}, clearing {@code mc_Entity.y} cleanly
- * signals flat flowing streams (such as Streams Reflowing rivers) across all 360 degrees —
- * including exact due-South currents — while keeping still lakes and oceans at {@code 1.0}.
+ * <p>Because every water block sharing a corner computes the identical 2x2 neighborhood average
+ * (including still water blocks bordering a flowing stream), flow direction and speed are
+ * mathematically continuous across every block and chunk boundary, eliminating 1x1 block seams.
  */
 @Pseudo
 @Mixin(targets = "net.caffeinemc.mods.sodium.client.render.chunk.compile.pipeline.DefaultFluidRenderer", remap = false)
 public abstract class SodiumFluidFlowFlagMixin {
 
     @Unique
-    private boolean synota$flowingWater;
+    private boolean synota$hasCornerFlow;
+
+    @Unique
+    private final BlockPos.MutableBlockPos synota$flowScratchPos = new BlockPos.MutableBlockPos();
+
+    @Unique
+    private final float[] synota$cellFx = new float[9];
+
+    @Unique
+    private final float[] synota$cellFz = new float[9];
+
+    @Unique
+    private final boolean[] synota$cellWater = new boolean[9];
+
+    @Unique
+    private final byte[] synota$cornerFx = new byte[4];
+
+    @Unique
+    private final byte[] synota$cornerFz = new byte[4];
 
     @Inject(
             method = "render(Lnet/caffeinemc/mods/sodium/client/world/LevelSlice;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/material/FluidState;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/BlockPos;Lnet/caffeinemc/mods/sodium/client/render/chunk/translucent_sorting/TranslucentGeometryCollector;Lnet/caffeinemc/mods/sodium/client/render/chunk/compile/buffers/ChunkModelBuilder;Lnet/caffeinemc/mods/sodium/client/render/chunk/terrain/material/Material;Lnet/caffeinemc/mods/sodium/client/model/color/ColorProvider;[Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;)V",
@@ -54,7 +71,7 @@ public abstract class SodiumFluidFlowFlagMixin {
             TextureAtlasSprite[] sprites,
             CallbackInfo ci
     ) {
-        this.synota$flowingWater = false;
+        this.synota$hasCornerFlow = false;
     }
 
     @Inject(
@@ -76,7 +93,7 @@ public abstract class SodiumFluidFlowFlagMixin {
             TextureAtlasSprite[] sprites,
             CallbackInfo ci
     ) {
-        this.synota$flowingWater = false;
+        this.synota$hasCornerFlow = false;
     }
 
     @WrapOperation(
@@ -96,11 +113,18 @@ public abstract class SodiumFluidFlowFlagMixin {
             Operation<Vec3> original
     ) {
         Vec3 flow = original.call(fluidState, level, pos);
-        if (flow != null
-                && StreamsShaderCompat.isStreamFlowTaggingEnabled()
-                && fluidState.is(FluidTags.WATER)
-                && (flow.x * flow.x + flow.z * flow.z) > 1.0e-6) {
-            this.synota$flowingWater = true;
+        if (StreamsShaderCompat.isStreamFlowTaggingEnabled() && fluidState.is(FluidTags.WATER)) {
+            this.synota$hasCornerFlow = StreamsShaderCompat.computeCornerFlow(
+                    level,
+                    pos,
+                    flow,
+                    this.synota$flowScratchPos,
+                    this.synota$cellFx,
+                    this.synota$cellFz,
+                    this.synota$cellWater,
+                    this.synota$cornerFx,
+                    this.synota$cornerFz
+            );
         }
         return flow;
     }
@@ -125,8 +149,8 @@ public abstract class SodiumFluidFlowFlagMixin {
             boolean flip,
             CallbackInfo ci
     ) {
-        if (this.synota$flowingWater && (flip || !StreamsShaderCompat.isNegYFacing(facing))) {
-            StreamsShaderCompat.markFlowingWaterVertices(this);
+        if (this.synota$hasCornerFlow && StreamsShaderCompat.isTopWaterQuad(facing, flip)) {
+            StreamsShaderCompat.applyCornerFlowToVertices(this, offset, this.synota$cornerFx, this.synota$cornerFz);
         }
     }
 }
