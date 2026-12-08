@@ -68,6 +68,8 @@
     "EpicFightNoDodgeCameraMixin",
     "EpicFightSteadyRollEyeHeightMixin",
     "EpicFightVanillaFirstPersonItemsMixin",
+    "EpicFightRollingSwimCompatMixin",
+    "RollingDownStrafeKeyFixMixin",
     "UndertaleDeathAudioSilenceMixin",
     "UndertaleDeathMusicSilenceMixin",
     "RaisedHudLayerSyncMixin"
