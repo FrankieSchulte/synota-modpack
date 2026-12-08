@@ -14,6 +14,12 @@ ENV_FILE="$SERVICE_DIR/.env"
 EXAMPLE_FILE="$SERVICE_DIR/repo/oracle-service/.env.example"
 PORT="${ORACLE_PORT:-8787}"
 
+secure_env_perms() {
+  # Readable by root (host) and UID 10001 (oracle user inside container), never world-readable
+  chown root:10001 "$ENV_FILE" 2>/dev/null || true
+  chmod 640 "$ENV_FILE"
+}
+
 ensure_env_exists() {
   if [[ ! -f "$ENV_FILE" ]]; then
     if [[ -f "$EXAMPLE_FILE" ]]; then
@@ -23,7 +29,7 @@ ensure_env_exists() {
       touch "$ENV_FILE"
     fi
   fi
-  chmod 600 "$ENV_FILE"
+  secure_env_perms
 }
 
 show_status() {
@@ -53,13 +59,11 @@ PYEOF
 }
 
 apply_reload() {
-  chmod 600 "$ENV_FILE"
-  if curl -sSf -X POST "http://127.0.0.1:${PORT}/v1/reindex" >/dev/null 2>&1; then
-    echo "Hot-reloaded Verity sidecar config & RAG index."
-  else
-    (cd "$SERVICE_DIR" && docker compose up -d)
-    sleep 2
-  fi
+  secure_env_perms
+  # Recreate container if .env changed so both Docker env_file and mounted /data/runtime.env stay in sync
+  (cd "$SERVICE_DIR" && docker compose up -d >/dev/null 2>&1) || true
+  sleep 2
+  curl -sSf -X POST "http://127.0.0.1:${PORT}/v1/reindex" >/dev/null 2>&1 || true
   show_status
 }
 
@@ -120,9 +124,6 @@ PYEOF
     cp -f "$ENV_FILE" "${ENV_FILE}.bak"
     chmod 600 "${ENV_FILE}.bak"
     "${EDITOR:-nano}" "$ENV_FILE"
-    chmod 600 "$ENV_FILE"
-    (cd "$SERVICE_DIR" && docker compose up -d)
-    sleep 2
     apply_reload
     ;;
   *)

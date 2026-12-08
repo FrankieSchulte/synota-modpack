@@ -32,7 +32,13 @@ def _parse_env_file(path: Path) -> dict[str, str]:
         return parsed
     try:
         raw_text = path.read_text(encoding="utf-8", errors="replace")
-    except OSError:
+    except OSError as exc:
+        import logging
+        logging.getLogger("synota_oracle_sidecar.config").warning(
+            "Could not read ORACLE_ENV_FILE %s (%s) — check group/permissions for UID 10001",
+            path,
+            exc,
+        )
         return parsed
     for raw_line in raw_text.splitlines():
         line = raw_line.strip()
