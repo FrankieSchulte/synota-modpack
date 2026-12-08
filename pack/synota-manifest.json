@@ -196,6 +196,10 @@
       "sha256": "83b90cdffa22554d5018e8d43c17eb738a8188ec8fcd498f7fad1267f5e8d4f7"
     },
     {
+      "path": "config/caverns_and_chasms-common.toml",
+      "sha256": "c2207e96ec500681e65e6dd4d4d4d15834be148848bdb24a95e980bb6cedc751"
+    },
+    {
       "path": "config/crabbersdelight-common.toml",
       "sha256": "a64e2ea2a00d145b6d777536fc62f2a64cde8c35d495283163084fb9f2128dec"
     },
@@ -221,7 +225,7 @@
     },
     {
       "path": "config/diorama-server.properties",
-      "sha256": "964bc3be532579053069c73307783471d28258c11fe8d2e29f2511dcd6de3f74"
+      "sha256": "ff363500e276cf9b880d855bb66e03221981ec2f5a61809b91c0166169d8d363"
     },
     {
       "path": "config/do_a_barrel_roll-server.json",
@@ -465,7 +469,7 @@
     },
     {
       "path": "config/iris.properties",
-      "sha256": "9b39727ebfb31982ac2acbcde15cd56a9cd4930fd17d04486d56a0120b89d31b"
+      "sha256": "2e25b4d9ff68b0754f00fd0bd8d9ce3de2b6f6ad636cf5e1f6c7758ac99bebbc"
     },
     {
       "path": "config/item_descriptions.toml",
@@ -621,7 +625,7 @@
     },
     {
       "path": "config/servercore/config.yml",
-      "sha256": "42dd90812e16cac819d723c7b338c1b79e5e68fe3a780108d1afa245614c454f"
+      "sha256": "aa897ab248beb9dd9e86572a9a140beebfe9e8f162e371e89c4ff5cf06d1468d"
     },
     {
       "path": "config/servercore/optimizations.yml",
@@ -733,7 +737,7 @@
     },
     {
       "path": "config/vss-server-config.yaml",
-      "sha256": "edda17ebb21079401a279f031fe72fb85d730ede92a99f0696ad7637ae4abd48"
+      "sha256": "53504e973fccb2650b4243264dc66205c1299b028d77b258f03ef2f8e4a45242"
     },
     {
       "path": "config/waystones-common.toml",
@@ -8409,7 +8413,7 @@
     },
     {
       "path": "mods/synota_core-1.0.0.jar",
-      "sha256": "e1c2f9fefc211ac94f1cedc9a351372fc55910ad1976783f3a050dab2ab88ba7"
+      "sha256": "ca759715505d3d9b6d98e796b8b5071af9e57606e4aa491adc8c6595fddbf536"
     },
     {
       "path": "mods/synota_oracle-2.0.0.jar",
@@ -8421,7 +8425,7 @@
     },
     {
       "path": "shaderpacks/photon_v1.4.zip.txt",
-      "sha256": "f0259a21f6e6d0c68f09965a6637b17740c8b062da2a22b9dcd1bd70b9c129ad"
+      "sha256": "ab07974ddd3f79f877e664c648a416e9ff24546bff8fa360435326c33eda224b"
     },
     {
       "path": "synota-keep.txt",

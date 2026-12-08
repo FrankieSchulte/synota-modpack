@@ -161,6 +161,10 @@ file = "config/carryon-common.toml"
 hash = "83b90cdffa22554d5018e8d43c17eb738a8188ec8fcd498f7fad1267f5e8d4f7"
 
 [[files]]
+file = "config/caverns_and_chasms-common.toml"
+hash = "c2207e96ec500681e65e6dd4d4d4d15834be148848bdb24a95e980bb6cedc751"
+
+[[files]]
 file = "config/crabbersdelight-common.toml"
 hash = "a64e2ea2a00d145b6d777536fc62f2a64cde8c35d495283163084fb9f2128dec"
 
@@ -186,7 +190,7 @@ hash = "e6291de3d421b575a2cbae6f59c5687accd2463825b964ecb65c06e32e7ab209"
 
 [[files]]
 file = "config/diorama-server.properties"
-hash = "964bc3be532579053069c73307783471d28258c11fe8d2e29f2511dcd6de3f74"
+hash = "ff363500e276cf9b880d855bb66e03221981ec2f5a61809b91c0166169d8d363"
 
 [[files]]
 file = "config/do_a_barrel_roll-server.json"
@@ -430,7 +434,7 @@ hash = "6b611124f9ea800ab92fbdea5e2ae4daa072c07ab1bb02977deca111601b580b"
 
 [[files]]
 file = "config/iris.properties"
-hash = "9b39727ebfb31982ac2acbcde15cd56a9cd4930fd17d04486d56a0120b89d31b"
+hash = "2e25b4d9ff68b0754f00fd0bd8d9ce3de2b6f6ad636cf5e1f6c7758ac99bebbc"
 
 [[files]]
 file = "config/item_descriptions.toml"
@@ -586,7 +590,7 @@ hash = "aed2300c78a0cf3defafd0db8c400ab3c5a6ed59d9c0d9a0f7a38a41b2dbd880"
 
 [[files]]
 file = "config/servercore/config.yml"
-hash = "42dd90812e16cac819d723c7b338c1b79e5e68fe3a780108d1afa245614c454f"
+hash = "aa897ab248beb9dd9e86572a9a140beebfe9e8f162e371e89c4ff5cf06d1468d"
 
 [[files]]
 file = "config/servercore/optimizations.yml"
@@ -698,7 +702,7 @@ hash = "3433d428a880ababde9bf4604f9c2684c06a983cb3964073bff2bbfdb5fe9461"
 
 [[files]]
 file = "config/vss-server-config.yaml"
-hash = "edda17ebb21079401a279f031fe72fb85d730ede92a99f0696ad7637ae4abd48"
+hash = "53504e973fccb2650b4243264dc66205c1299b028d77b258f03ef2f8e4a45242"
 
 [[files]]
 file = "config/waystones-common.toml"
@@ -9909,7 +9913,7 @@ metafile = true
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "e1c2f9fefc211ac94f1cedc9a351372fc55910ad1976783f3a050dab2ab88ba7"
+hash = "ca759715505d3d9b6d98e796b8b5071af9e57606e4aa491adc8c6595fddbf536"
 
 [[files]]
 file = "mods/synota_oracle-2.0.0.jar"
@@ -10161,7 +10165,7 @@ metafile = true
 
 [[files]]
 file = "shaderpacks/photon_v1.4.zip.txt"
-hash = "f0259a21f6e6d0c68f09965a6637b17740c8b062da2a22b9dcd1bd70b9c129ad"
+hash = "ab07974ddd3f79f877e664c648a416e9ff24546bff8fa360435326c33eda224b"
 
 [[files]]
 file = "shaderpacks/solas-shader.pw.toml"

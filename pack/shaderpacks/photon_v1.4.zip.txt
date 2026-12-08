@@ -5,17 +5,19 @@
 # All lighting, water, specular, post-processing, and Voxy overdraw parameters use Photon v1.4 defaults
 # except the targeted cloud-height, anti-flicker, and anti-ghosting fixes below.
 #
-# Shadows (Zero Flicker & Smooth Voxy Transition):
-# - shadowMapResolution=2048, shadowDistance=128.0, ENTITY_SHADOWS=true, SHADOW_COLOR=true are Photon defaults.
-# - SHADOW_PCF=false & SHADOW_VPS=false switch shadows to OpenGL hardware 2x2 bilinear filtering (shadow_basic),
-#   which uses zero frameCounter dithering (Photon's PCSS/PCF calls r1(frameCounter, dither) unconditionally
-#   even with TAA off, causing severe 60 Hz shadow flicker without TAA).
-# - SHADOW_SSRT=false disables screen-space raymarched Voxy shadows (which pop in/out at screen edges and
-#   the vanilla/Voxy depth boundary) and blends smoothly into Voxy's baked skylight instead.
+# Shadows (Clean Anti-Flicker PCF & Smooth Voxy Transition):
+# - SHADOW_PCF=true with 12-16 Vogel-disc taps + Synota's in-memory static-dither pcss.glsl fix
+#   eliminates shadow_basic()'s jagged aliasing, opaque/translucent black shadow fringes, and
+#   water-caustic edge_factor artifacts while keeping zero 60 Hz shadow flicker with TAA off.
+# - SHADOW_VPS=false avoids 3-tap blocker-search blotchiness without TAA; SHADOW_SSRT=false avoids
+#   screen-edge pop-in and blends smoothly into Voxy's baked skylight.
 shadowMapResolution=2048
 shadowDistance=128.0
 SHADOW=true
-SHADOW_PCF=false
+SHADOW_PCF=true
+SHADOW_PCF_STEPS_MIN=12
+SHADOW_PCF_STEPS_MAX=16
+SHADOW_PENUMBRA_SCALE=0.8
 SHADOW_VPS=false
 SHADOW_SSRT=false
 SHADOW_COLOR=true

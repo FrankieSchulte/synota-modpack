@@ -404,6 +404,35 @@ public final class SynotaCurioSnapshot {
     }
 
     /**
+     * Conservative O(1) check for whether a non-player {@link LivingEntity} has no Curios
+     * inventory attached (or has a verified-empty, already-deserialized Curios snapshot).
+     *
+     * <p>Returns {@code 2} if the entity has no Curios data attachment at all (safe to skip 100%
+     * of ticks without lazily allocating a {@code CurioInventory}), {@code 1} if an attached
+     * {@code CurioInventory} has a verified-empty snapshot, or {@code 0} if Curios must run.
+     */
+    @SuppressWarnings("unchecked")
+    public static int getNonPlayerEmptyStatus(LivingEntity entity) {
+        if (entity == null || entity instanceof Player) {
+            return 0;
+        }
+        ensureCuriosBridge();
+        if (!curiosBridgeAvailable || curiosInventoryAttachment == null) {
+            return 0;
+        }
+        AttachmentType<Object> att = (AttachmentType<Object>) curiosInventoryAttachment;
+        if (!entity.hasData(att)) {
+            return 2;
+        }
+        Object inv = entity.getData(att);
+        if (!(inv instanceof SynotaCurioCacheHolder holder) || holder.synota$isMarkDeserialized()) {
+            return 0;
+        }
+        SynotaCurioSnapshot snap = holder.synota$getOrBuildSnapshot(entity);
+        return (snap != null && snap.isEmpty()) ? 1 : 0;
+    }
+
+    /**
      * Resolves the persistent {@link SynotaCurioCacheHolder} directly from the entity's
      * {@code CuriosRegistry.INVENTORY} attachment (same object referenced by
      * {@code CurioInventoryCapability.curioInventory}), or {@code null} if unavailable.

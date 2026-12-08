@@ -9,11 +9,11 @@ service:
 
 lod:
   distance:
-    default_chunks: 128
+    default_chunks: 96
     by_dimension:
-      "minecraft:overworld": 160
+      "minecraft:overworld": 96
       "minecraft:the_nether": 48
-      "minecraft:the_end": 128
+      "minecraft:the_end": 96
 
 # Serve already-generated chunks (e.g. Chunky 10k-block pregen) without triggering
 # on-demand chunk generation CPU spikes for distant LOD requests.
@@ -24,11 +24,13 @@ generation:
     per_player: 8
   timeout_ticks: 1200
 
+# Sized for a 40 Mbps (~5 MB/s) residential upload pipe so 4-6 remote players can stream
+# distant Voxy terrain smoothly without saturating outbound bandwidth or spiking ping.
 network:
   bandwidth:
-    per_player_mib_per_second: 15
-    global_mib_per_second: 45
-  send_queue_limit_per_player: 1024
+    per_player_mib_per_second: 0.4
+    global_mib_per_second: 1.5
+  send_queue_limit_per_player: 512
   ping_backstop: true
   send_pacing: true
   yield_to_vanilla: true
@@ -51,7 +53,7 @@ storage:
     resweep_interval_seconds: 0
     backfill:
       enabled: true
-      columns_per_second: 150
+      columns_per_second: 40
 
 serialization:
   selective_nbt_parse: true

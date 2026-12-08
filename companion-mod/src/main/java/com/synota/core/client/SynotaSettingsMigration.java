@@ -42,6 +42,7 @@ public final class SynotaSettingsMigration {
     private static final String MARKER_V13 = "config/synota_nf21_migration_v13.marker";
     private static final String MARKER_V14 = "config/synota_nf21_migration_v14.marker";
     private static final String MARKER_V15 = "config/synota_nf21_migration_v15.marker";
+    private static final String MARKER_V16 = "config/synota_nf21_migration_v16.marker";
     private static final Gson PRETTY_GSON = new GsonBuilder().setPrettyPrinting().create();
 
     private SynotaSettingsMigration() {}
@@ -63,6 +64,7 @@ public final class SynotaSettingsMigration {
         runMigrationV13(gameDir);
         runMigrationV14(gameDir);
         runMigrationV15(gameDir);
+        runMigrationV16(gameDir);
     }
 
     private static void runMigrationV1(Path gameDir) {
@@ -1190,6 +1192,72 @@ public final class SynotaSettingsMigration {
         // Clean up any trailing comma left inside combat_preferred_items = [..., ]
         updated = updated.replaceAll("(?m)(combat_preferred_items[ \\t]*=[ \\t]*\\[[^\\]]*?),[ \\t]*\\]", "$1]");
         return updated;
+    }
+
+    /**
+     * v16 Photon shadow quality &amp; artifact cleanup migration:
+     * - Re-enables {@code SHADOW_PCF=true} (12-16 Vogel-disc taps, {@code SHADOW_PENUMBRA_SCALE=0.8})
+     *   alongside Synota's in-memory static-dither {@code pcss.glsl} patch, exiting Photon's buggy
+     *   {@code shadow_basic()} fallback (which caused jagged aliasing, black translucent/opaque seam
+     *   fringes, and broken water-caustic shadow offsets) while keeping zero 60 Hz flicker without TAA.
+     * - Aligns Iris {@code maxShadowRenderDistance} from 10 to 8 chunks to match Photon's 128m shadowDistance.
+     */
+    private static void runMigrationV16(Path gameDir) {
+        Path marker = gameDir.resolve(MARKER_V16);
+        if (Files.exists(marker)) return;
+
+        try {
+            migratePhotonShadowsV16(gameDir.resolve("shaderpacks/photon_v1.4.zip.txt"));
+            migrateIrisShadowDistanceV16(gameDir.resolve("config/iris.properties"));
+
+            Files.createDirectories(marker.getParent());
+            Files.writeString(marker, "migrated=nf21_v16\n", StandardCharsets.UTF_8);
+            SynotaCore.LOGGER.info("[Synota] Completed NeoForge 1.21.1 client settings migration v16 (Photon clean PCF shadows).");
+        } catch (Throwable t) {
+            SynotaCore.LOGGER.warn("[Synota] Early settings migration v16 skipped: {}", t.getMessage());
+        }
+    }
+
+    public static boolean migratePhotonShadowsV16(Path file) {
+        if (file == null || !Files.exists(file)) return false;
+        try {
+            List<String> lines = new ArrayList<>(Files.readAllLines(file, StandardCharsets.UTF_8));
+            Map<String, String> updates = Map.ofEntries(
+                    Map.entry("SHADOW", "true"),
+                    Map.entry("SHADOW_PCF", "true"),
+                    Map.entry("SHADOW_PCF_STEPS_MIN", "12"),
+                    Map.entry("SHADOW_PCF_STEPS_MAX", "16"),
+                    Map.entry("SHADOW_PENUMBRA_SCALE", "0.8"),
+                    Map.entry("SHADOW_VPS", "false"),
+                    Map.entry("SHADOW_SSRT", "false"),
+                    Map.entry("SHADOW_COLOR", "true"),
+                    Map.entry("ENTITY_SHADOWS", "true")
+            );
+            if (applyKeyValueUpdates(lines, updates)) {
+                Files.write(file, lines, StandardCharsets.UTF_8);
+                return true;
+            }
+        } catch (Throwable ignored) {
+        }
+        return false;
+    }
+
+    private static void migrateIrisShadowDistanceV16(Path file) {
+        if (file == null || !Files.exists(file)) return;
+        try {
+            List<String> lines = new ArrayList<>(Files.readAllLines(file, StandardCharsets.UTF_8));
+            boolean changed = false;
+            for (int i = 0; i < lines.size(); i++) {
+                if ("maxShadowRenderDistance=10".equals(lines.get(i).trim())) {
+                    lines.set(i, "maxShadowRenderDistance=8");
+                    changed = true;
+                }
+            }
+            if (changed) {
+                Files.write(file, lines, StandardCharsets.UTF_8);
+            }
+        } catch (Throwable ignored) {
+        }
     }
 
     private static void migratePhotonShaderPropertiesV13(Path file) {

@@ -826,18 +826,71 @@ public final class StreamsShaderCompat {
     // =========================================================================
 
     private static String patchPhotonPcssAntiFlicker(String src) {
-        String anchor = String.join("\n",
+        String ditherAnchor = String.join("\n",
                 "    float dither = texelFetch(noisetex, ivec2(gl_FragCoord.xy) & 511, 0).b;",
                 "    dither = r1(frameCounter, dither);"
         );
-        String replacement = String.join("\n",
+        String ditherReplacement = String.join("\n",
                 "    float dither = texelFetch(noisetex, ivec2(gl_FragCoord.xy) & 511, 0).b;",
                 "    // synota_no_taa_flicker: freeze shadow Vogel-disc dither when TAA is off",
                 "#ifdef TAA",
                 "    dither = r1(frameCounter, dither);",
                 "#endif"
         );
-        return src.contains(anchor) ? replaceOnce(src, anchor, replacement) : null;
+        if (!src.contains(ditherAnchor)) {
+            return null;
+        }
+        String res = replaceOnce(src, ditherAnchor, ditherReplacement);
+
+        // Ensure clean non-TAA PCF sample floor so static blue-noise Vogel disc has zero grain
+        String pcfStepsAnchor = String.join("\n",
+                "    int step_count",
+                "        = int(SHADOW_PCF_STEPS_MIN + SHADOW_PCF_STEPS_SCALE * filter_scale);",
+                "    step_count = min(step_count, SHADOW_PCF_STEPS_MAX);"
+        );
+        String pcfStepsReplacement = String.join("\n",
+                "    int step_count",
+                "        = int(SHADOW_PCF_STEPS_MIN + SHADOW_PCF_STEPS_SCALE * filter_scale);",
+                "#ifndef TAA",
+                "    step_count = max(step_count, 12);",
+                "#endif",
+                "    step_count = min(step_count, SHADOW_PCF_STEPS_MAX);"
+        );
+        if (res.contains(pcfStepsAnchor)) {
+            res = replaceOnce(res, pcfStepsAnchor, pcfStepsReplacement);
+        }
+
+        // Fix !SHADOW_VPS branch: guard NoL < 1e-3 for non-SSS faces and keep foliage penumbra
+        // tight when TAA is off so tree/grass shadows stay clean instead of blotchy/stippled.
+        String nonVpsAnchor = String.join("\n",
+                "#else",
+                "    float penumbra_size",
+                "        = sqrt(0.5) * shadow_map_pixel_size * SHADOW_PENUMBRA_SCALE;",
+                "",
+                "    // Increase blur radius to approximate subsurface scattering",
+                "    penumbra_size *= 1.0 + 7.0 * sss_amount;",
+                "#endif"
+        );
+        String nonVpsReplacement = String.join("\n",
+                "#else",
+                "    if (NoL < 1e-3 && sss_amount <= eps) {",
+                "        return vec3(0.0);",
+                "    }",
+                "    float penumbra_size",
+                "        = sqrt(0.5) * shadow_map_pixel_size * SHADOW_PENUMBRA_SCALE;",
+                "",
+                "    // Keep foliage/SSS penumbra tight without TAA to avoid blotchy leaf shadows",
+                "#ifdef TAA",
+                "    penumbra_size *= 1.0 + 7.0 * sss_amount;",
+                "#else",
+                "    penumbra_size *= 1.0 + 2.0 * sss_amount;",
+                "#endif",
+                "#endif"
+        );
+        if (res.contains(nonVpsAnchor)) {
+            res = replaceOnce(res, nonVpsAnchor, nonVpsReplacement);
+        }
+        return res;
     }
 
     private static String patchPhotonSsrtAntiFlicker(String src) {

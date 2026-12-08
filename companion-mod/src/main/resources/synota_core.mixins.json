@@ -21,7 +21,12 @@
     "VisualWorkbenchMultiPlayerMixin",
     "FtbQuestsWalletPaymentMixin",
     "DistantPlayerTrackingMixin",
-    "PlayerReviveRemoveHelperMixin"
+    "PlayerReviveRemoveHelperMixin",
+    "LivingEntityPerfFlagsMixin",
+    "CuriosIdleEntityTickFastPathMixin",
+    "AccessoriesIdleEntityTickFastPathMixin",
+    "CaelusIdleMobFastPathMixin",
+    "ArtifactsIdleMobFastPathMixin"
   ],
   "client": [
     "FtbQuestsWalletTooltipMixin",
