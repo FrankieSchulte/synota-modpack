@@ -40,6 +40,14 @@ public final class EpicFightModeEnforcer {
     private static Class<?> playerPatchClass = null;
     private static MethodHandle isEpicFightModeHandle = null;
     private static MethodHandle toEpicFightModeHandle = null;
+    private static MethodHandle getSkillHandle = null;
+    private static MethodHandle containerGetSkillHandle = null;
+    private static MethodHandle containerSetSkillHandle = null;
+    private static MethodHandle deferredGetHandle = null;
+    private static Object comboAttacksSlot = null;
+    private static Object knockdownWakeupSlot = null;
+    private static Object comboAttacksHolder = null;
+    private static Object knockdownWakeupHolder = null;
 
     private final Map<UUID, Integer> pendingModeChecks = new ConcurrentHashMap<>();
 
@@ -159,8 +167,36 @@ public final class EpicFightModeEnforcer {
             if (!alreadyEpicFight) {
                 toEpicFightModeHandle.invoke(patch, true);
             }
+            ensureServerDefaultSkillSlot(player, patch, comboAttacksSlot, comboAttacksHolder, "COMBO_ATTACKS");
+            ensureServerDefaultSkillSlot(player, patch, knockdownWakeupSlot, knockdownWakeupHolder, "KNOCKDOWN_WAKEUP");
         } catch (Throwable t) {
             SynotaCore.LOGGER.debug("[Synota] Epic Fight mode sync skipped for {}: {}", player.getScoreboardName(), t.getMessage());
+        }
+    }
+
+    private static void ensureServerDefaultSkillSlot(
+            ServerPlayer player,
+            Object patch,
+            Object slot,
+            Object skillHolder,
+            String label
+    ) {
+        if (getSkillHandle == null || containerGetSkillHandle == null
+                || containerSetSkillHandle == null || deferredGetHandle == null
+                || slot == null || skillHolder == null) {
+            return;
+        }
+        try {
+            Object container = getSkillHandle.invoke(patch, slot);
+            if (container == null) return;
+            if (containerGetSkillHandle.invoke(container) == null) {
+                Object skill = deferredGetHandle.invoke(skillHolder);
+                if (skill != null) {
+                    containerSetSkillHandle.invoke(container, skill);
+                    SynotaCore.LOGGER.info("[Synota] Restored missing Epic Fight {} skill slot for {}", label, player.getScoreboardName());
+                }
+            }
+        } catch (Throwable ignored) {
         }
     }
 
@@ -204,6 +240,27 @@ public final class EpicFightModeEnforcer {
                 playerPatchClass = patchCls;
                 isEpicFightModeHandle = isMode;
                 toEpicFightModeHandle = toMode;
+
+                try {
+                    Class<?> skillSlotIface = Class.forName("yesman.epicfight.skill.SkillSlot");
+                    Class<?> skillSlotsEnum = Class.forName("yesman.epicfight.skill.SkillSlots");
+                    Class<?> containerCls = Class.forName("yesman.epicfight.skill.SkillContainer");
+                    Class<?> skillCls = Class.forName("yesman.epicfight.skill.Skill");
+                    Class<?> skillsCls = Class.forName("yesman.epicfight.registry.entries.EpicFightSkills");
+
+                    getSkillHandle = lookup.findVirtual(patchCls, "getSkill", MethodType.methodType(containerCls, skillSlotIface));
+                    containerGetSkillHandle = lookup.findVirtual(containerCls, "getSkill", MethodType.methodType(skillCls));
+                    containerSetSkillHandle = lookup.findVirtual(containerCls, "setSkill", MethodType.methodType(boolean.class, skillCls));
+                    comboAttacksSlot = skillSlotsEnum.getField("COMBO_ATTACKS").get(null);
+                    knockdownWakeupSlot = skillSlotsEnum.getField("KNOCKDOWN_WAKEUP").get(null);
+                    comboAttacksHolder = skillsCls.getField("COMBO_ATTACKS").get(null);
+                    knockdownWakeupHolder = skillsCls.getField("KNOCKDOWN_WAKEUP").get(null);
+                    if (comboAttacksHolder != null) {
+                        deferredGetHandle = lookup.findVirtual(java.util.function.Supplier.class, "get", MethodType.methodType(Object.class));
+                    }
+                } catch (Throwable ignored) {
+                }
+
                 SynotaCore.LOGGER.info("[Synota] Epic Fight server mode enforcer active.");
             } catch (Throwable t) {
                 SynotaCore.LOGGER.warn("[Synota] Epic Fight server reflection unavailable: {}", t.getMessage());

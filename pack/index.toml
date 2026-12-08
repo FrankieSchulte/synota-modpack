@@ -214,7 +214,7 @@ hash = "3909f979a2d63e82ab32ad7a440af0392b122d9a98640ba0ad2e1e1b24a53f27"
 
 [[files]]
 file = "config/epicfight-client.toml"
-hash = "1bb03f0511a8e801d4bebe373d077c32dcb5adefea2943b9a898d5b0f432be8d"
+hash = "5a85e8df6707a5e5994091bc390b91d6979f12b1b7c0cf9f96f03e9140f0e0ea"
 
 [[files]]
 file = "config/epicfight-common.toml"
@@ -494,7 +494,7 @@ hash = "7578354d565ba9fbc9c00cfdf105be0d3e07feca3c811b7356d6b5f55a5d785a"
 
 [[files]]
 file = "config/playerrevive.json"
-hash = "5fc5c30bb5db67099111b4c48e3547cbeef5a30d3a7618be2ce8c8008a8d60eb"
+hash = "25ff5c8a500710b2b682e14892f99d19337fbc2f432f269b2f197f16df39c7a5"
 
 [[files]]
 file = "config/powah.json5"
@@ -9909,7 +9909,7 @@ metafile = true
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "be87f168ad34d17d7a4bffaef7950fe1289d64e828681e58f499f8b33c6cbaa5"
+hash = "e1c2f9fefc211ac94f1cedc9a351372fc55910ad1976783f3a050dab2ab88ba7"
 
 [[files]]
 file = "mods/synota_oracle-2.0.0.jar"

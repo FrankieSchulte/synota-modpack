@@ -41,6 +41,7 @@ public final class SynotaSettingsMigration {
     private static final String MARKER_V12 = "config/synota_nf21_migration_v12.marker";
     private static final String MARKER_V13 = "config/synota_nf21_migration_v13.marker";
     private static final String MARKER_V14 = "config/synota_nf21_migration_v14.marker";
+    private static final String MARKER_V15 = "config/synota_nf21_migration_v15.marker";
     private static final Gson PRETTY_GSON = new GsonBuilder().setPrettyPrinting().create();
 
     private SynotaSettingsMigration() {}
@@ -61,6 +62,7 @@ public final class SynotaSettingsMigration {
         runMigrationV12(gameDir);
         runMigrationV13(gameDir);
         runMigrationV14(gameDir);
+        runMigrationV15(gameDir);
     }
 
     private static void runMigrationV1(Path gameDir) {
@@ -1127,6 +1129,67 @@ public final class SynotaSettingsMigration {
         } catch (Throwable t) {
             SynotaCore.LOGGER.warn("[Synota] Early settings migration v14 skipped: {}", t.getMessage());
         }
+    }
+
+    /**
+     * v15 Epic Fight 21.17 client config repair:
+     * - Repairs legacy 20.x enum strings ({@code INTERACTION_AND_ITEMUSE} -> {@code INTERACTION_AND_ITEM_USE},
+     *   {@code WHEN_AIMING} -> {@code ON_AIMING}) that caused NeoForge ModConfigSpec to reset keys to defaults.
+     * - Switches {@code preference_work} from {@code SWITCHING_MODE}/{@code SWITCH_MODE} to {@code ADAPTIVE}
+     *   because {@code canSwitchPlayerMode = false} otherwise locks clients out of breaking blocks.
+     * - Strips {@code minecraft:air} from {@code combat_preferred_items} if present.
+     */
+    private static void runMigrationV15(Path gameDir) {
+        Path marker = gameDir.resolve(MARKER_V15);
+        if (Files.exists(marker)) return;
+
+        try {
+            migrateEpicFightClientTomlV15(gameDir.resolve("config/epicfight-client.toml"));
+
+            Files.createDirectories(marker.getParent());
+            Files.writeString(marker, "migrated=nf21_v15\n", StandardCharsets.UTF_8);
+            SynotaCore.LOGGER.info("[Synota] Completed NeoForge 1.21.1 client settings migration v15 (Epic Fight 21.17 config repair).");
+        } catch (Throwable t) {
+            SynotaCore.LOGGER.warn("[Synota] Early settings migration v15 skipped: {}", t.getMessage());
+        }
+    }
+
+    static boolean migrateEpicFightClientTomlV15(Path file) {
+        if (file == null || !Files.exists(file)) return false;
+        try {
+            String original = Files.readString(file, StandardCharsets.UTF_8);
+            String updated = rewriteEpicFightClientTomlV15(original);
+            if (!updated.equals(original)) {
+                Files.writeString(file, updated, StandardCharsets.UTF_8);
+                return true;
+            }
+        } catch (Throwable ignored) {
+        }
+        return false;
+    }
+
+    public static String rewriteEpicFightClientTomlV15(String content) {
+        if (content == null || content.isEmpty()) return content == null ? "" : content;
+        String updated = content
+                .replaceAll(
+                        "(?m)^([ \\t]*key_conflict_resolve_scope[ \\t]*=[ \\t]*)\"(?:INTERACTION_AND_ITEMUSE|INTERACTION)\"",
+                        "$1\"INTERACTION_AND_ITEM_USE\""
+                )
+                .replaceAll(
+                        "(?m)^([ \\t]*camera_mode[ \\t]*=[ \\t]*)\"WHEN_AIMING\"",
+                        "$1\"ON_AIMING\""
+                )
+                .replaceAll(
+                        "(?m)^([ \\t]*preference_work[ \\t]*=[ \\t]*)\"(?:SWITCHING_MODE|SWITCH_MODE)\"",
+                        "$1\"ADAPTIVE\""
+                )
+                .replaceAll(
+                        "(?m)(combat_preferred_items[ \\t]*=[ \\t]*\\[[^\\]]*?)(\"minecraft:air\"[ \\t]*,?[ \\t]*|,?[ \\t]*\"minecraft:air\")",
+                        "$1"
+                );
+        // Clean up any trailing comma left inside combat_preferred_items = [..., ]
+        updated = updated.replaceAll("(?m)(combat_preferred_items[ \\t]*=[ \\t]*\\[[^\\]]*?),[ \\t]*\\]", "$1]");
+        return updated;
     }
 
     private static void migratePhotonShaderPropertiesV13(Path file) {

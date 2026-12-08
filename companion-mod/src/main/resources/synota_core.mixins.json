@@ -20,7 +20,8 @@
     "LushStacksOceanMixin",
     "VisualWorkbenchMultiPlayerMixin",
     "FtbQuestsWalletPaymentMixin",
-    "DistantPlayerTrackingMixin"
+    "DistantPlayerTrackingMixin",
+    "PlayerReviveRemoveHelperMixin"
   ],
   "client": [
     "FtbQuestsWalletTooltipMixin",
@@ -33,6 +34,7 @@
     "EpicFightNonCombatAttackMixin",
     "EpicFightNonCombatGuardMixin",
     "EpicFightBleedingAttackMixin",
+    "EpicFightTpsHeadSyncMixin",
     "PlayerReviveOverlayMixin",
     "PlayerReviveGiveUpInputMixin",
     "BigRelicCardMixin",

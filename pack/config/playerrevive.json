@@ -69,7 +69,11 @@
     "death.attack.sgcraft:transient",
     "death.attack.sgcraft:iris",
     "vampirism_dbno",
-    "hordes:infection"
+    "hordes:infection",
+    "genericKill",
+    "minecraft:generic_kill",
+    "outOfWorld",
+    "minecraft:out_of_world"
   ],
   "bleedInSingleplayer": false
 }

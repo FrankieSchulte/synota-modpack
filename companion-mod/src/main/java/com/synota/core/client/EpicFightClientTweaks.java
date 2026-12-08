@@ -8,8 +8,11 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.PickaxeItem;
+import net.minecraft.world.item.ShovelItem;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
@@ -56,7 +59,10 @@ public final class EpicFightClientTweaks {
     private static Field packedTargetOutlineColorField = null;
     private static Field combatPreferredItemsField = null;
     private static Field enableTargetEntityGuideField = null;
+    private static Field playerBehaviorStrategyField = null;
+    private static Object adaptiveStrategyConstant = null;
     private static volatile boolean loggedPreferredItemsApplied = false;
+    private static volatile boolean loggedAdaptiveEnforced = false;
 
     private static volatile boolean cameraApiResolved = false;
     private static Method cameraGetInstanceMethod = null;
@@ -123,6 +129,7 @@ public final class EpicFightClientTweaks {
         if (tickCounter % 20 == 0) {
             enforceWhiteTargetGlow();
             ensureCombatPreferredItemsPopulated();
+            EpicFightNonCombatHelper.ensureLocalDefaultSkills(Minecraft.getInstance());
         }
         if (tickCounter >= 100) {
             tickCounter = 0;
@@ -148,39 +155,71 @@ public final class EpicFightClientTweaks {
 
     @SuppressWarnings("unchecked")
     public static void ensureCombatPreferredItemsPopulated() {
-        // Keep bare hand (Items.AIR) out of combatPreferredItems!
-        // In Epic Fight 20.15.2 ADAPTIVE mode, any item in combatPreferredItems blocks mining/punching
-        // blocks unless ItemStack.isCorrectToolForDrops(state) is true (which is always false for bare
-        // hands and mismatched tools). Keeping combatPreferredItems clean lets ADAPTIVE mode mine any
-        // block when looking at a block, while still playing full Epic Fight combat animations when
-        // targeting mobs or swinging in air — and updateFallbackTargetHighlight() still gives every
-        // targeted living mob a pure-white outline.
+        // 1. Keep Epic Fight's playerBehaviorStrategy on ADAPTIVE: our server locks
+        //    canSwitchPlayerMode=false & initialMode=EPICFIGHT, so SWITCHING_MODE permanently
+        //    blocks mining any block in LocalPlayerPatch.canPlayAttackAnimation().
+        // 2. Keep bare hand (Items.AIR) and mining tools (pickaxe/shovel/hoe) out of
+        //    ClientConfig.combatCategorizedItems (21.17+) / combatPreferredItems (20.x) so
+        //    ADAPTIVE mode always lets players mine blocks when aiming at a block while still
+        //    playing full Epic Fight combat animations when fighting mobs or swinging in air.
         resolveClientConfigFields();
+        Field strategyField = playerBehaviorStrategyField;
+        Object adaptive = adaptiveStrategyConstant;
+        if (strategyField != null && adaptive != null) {
+            try {
+                if (strategyField.get(null) != adaptive) {
+                    strategyField.set(null, adaptive);
+                    if (!loggedAdaptiveEnforced) {
+                        loggedAdaptiveEnforced = true;
+                        SynotaCore.LOGGER.info("[Synota] Enforced Epic Fight playerBehaviorStrategy = ADAPTIVE so block mining stays unlocked in Epic Fight mode.");
+                    }
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+
         Field field = combatPreferredItemsField;
         if (field == null) return;
         try {
             Object cur = field.get(null);
-            if (cur instanceof Collection<?> col && col.contains(Items.AIR)) {
-                try {
-                    ((Collection<Item>) col).remove(Items.AIR);
-                } catch (UnsupportedOperationException ignored) {
-                    if (!Modifier.isFinal(field.getModifiers())) {
-                        Set<Item> copy = new HashSet<>();
-                        for (Object o : col) {
-                            if (o instanceof Item it && it != Items.AIR) {
-                                copy.add(it);
-                            }
-                        }
-                        field.set(null, copy);
+            if (cur instanceof Collection<?> col) {
+                boolean hasBlocked = false;
+                for (Object o : col) {
+                    if (o instanceof Item it && isMiningToolOrAir(it)) {
+                        hasBlocked = true;
+                        break;
                     }
                 }
-                if (!loggedPreferredItemsApplied) {
-                    loggedPreferredItemsApplied = true;
-                    SynotaCore.LOGGER.info("[Synota] Removed empty hand from Epic Fight combatPreferredItems so block punching & mining work cleanly in ADAPTIVE mode.");
+                if (hasBlocked) {
+                    try {
+                        ((Collection<Item>) col).removeIf(EpicFightClientTweaks::isMiningToolOrAir);
+                    } catch (UnsupportedOperationException ignored) {
+                        if (!Modifier.isFinal(field.getModifiers())) {
+                            Set<Item> copy = new HashSet<>();
+                            for (Object o : col) {
+                                if (o instanceof Item it && !isMiningToolOrAir(it)) {
+                                    copy.add(it);
+                                }
+                            }
+                            field.set(null, copy);
+                        }
+                    }
+                    if (!loggedPreferredItemsApplied) {
+                        loggedPreferredItemsApplied = true;
+                        SynotaCore.LOGGER.info("[Synota] Stripped empty hand and mining tools from Epic Fight combatCategorizedItems so block punching & mining work cleanly in ADAPTIVE mode.");
+                    }
                 }
             }
         } catch (Throwable ignored) {
         }
+    }
+
+    public static boolean isMiningToolOrAir(Item item) {
+        return item == null
+                || item == Items.AIR
+                || item instanceof PickaxeItem
+                || item instanceof ShovelItem
+                || item instanceof HoeItem;
     }
 
     /**
@@ -433,9 +472,27 @@ public final class EpicFightClientTweaks {
                     packedTargetOutlineColorField = colorF;
                 }
 
-                Field prefF = findStaticField(cfgCls, "combatPreferredItems");
+                // Epic Fight 21.17+ renamed combatPreferredItems -> combatCategorizedItems
+                Field prefF = findStaticField(cfgCls, "combatCategorizedItems");
+                if (prefF == null) {
+                    prefF = findStaticField(cfgCls, "combatPreferredItems");
+                }
                 if (prefF != null && Collection.class.isAssignableFrom(prefF.getType())) {
                     combatPreferredItemsField = prefF;
+                }
+
+                Field strategyF = findStaticField(cfgCls, "playerBehaviorStrategy");
+                if (strategyF != null && strategyF.getType().isEnum()) {
+                    Object[] constants = strategyF.getType().getEnumConstants();
+                    if (constants != null) {
+                        for (Object c : constants) {
+                            if (c instanceof Enum<?> e && "ADAPTIVE".equals(e.name())) {
+                                playerBehaviorStrategyField = strategyF;
+                                adaptiveStrategyConstant = e;
+                                break;
+                            }
+                        }
+                    }
                 }
 
                 Field guideF = findStaticField(cfgCls, "enableTargetEntityGuide");

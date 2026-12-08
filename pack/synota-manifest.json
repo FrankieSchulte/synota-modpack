@@ -249,7 +249,7 @@
     },
     {
       "path": "config/epicfight-client.toml",
-      "sha256": "1bb03f0511a8e801d4bebe373d077c32dcb5adefea2943b9a898d5b0f432be8d"
+      "sha256": "5a85e8df6707a5e5994091bc390b91d6979f12b1b7c0cf9f96f03e9140f0e0ea"
     },
     {
       "path": "config/epicfight-common.toml",
@@ -529,7 +529,7 @@
     },
     {
       "path": "config/playerrevive.json",
-      "sha256": "5fc5c30bb5db67099111b4c48e3547cbeef5a30d3a7618be2ce8c8008a8d60eb"
+      "sha256": "25ff5c8a500710b2b682e14892f99d19337fbc2f432f269b2f197f16df39c7a5"
     },
     {
       "path": "config/powah.json5",
@@ -8409,7 +8409,7 @@
     },
     {
       "path": "mods/synota_core-1.0.0.jar",
-      "sha256": "be87f168ad34d17d7a4bffaef7950fe1289d64e828681e58f499f8b33c6cbaa5"
+      "sha256": "e1c2f9fefc211ac94f1cedc9a351372fc55910ad1976783f3a050dab2ab88ba7"
     },
     {
       "path": "mods/synota_oracle-2.0.0.jar",

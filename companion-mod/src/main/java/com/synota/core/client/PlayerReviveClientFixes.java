@@ -2,11 +2,13 @@ package com.synota.core.client;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.synota.core.SynotaCore;
+import com.synota.core.compat.PlayerReviveWaterFix;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.MovementInputUpdateEvent;
 import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
@@ -16,6 +18,7 @@ import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.util.UUID;
 
 /**
  * Client-side stability fixes for PlayerRevive 2.0.x bleed-out mechanics:
@@ -41,13 +44,153 @@ public final class PlayerReviveClientFixes {
     private Method cinemaIsActiveMethod;
     private Method cinemaStopMethod;
 
+    private static volatile boolean helpHudReflectionChecked = false;
+    private static volatile boolean helpHudReflectionReady = false;
+    private static Field helpActiveField;
+    private static Field helpTargetField;
+    private static Object prConfigObj;
+    private static Field prCfgReviveField;
+    private static Field prCfgMaxDistanceField;
+
+    /**
+     * Pure helper for unit testing stale rescuer revive HUD dismissal conditions.
+     */
+    public static boolean shouldClearHelpHud(
+            boolean helpActive,
+            boolean localPlayerValid,
+            boolean localAlive,
+            boolean localSpectator,
+            boolean localBleeding,
+            boolean targetPresent,
+            boolean targetRemoved,
+            boolean targetAlive,
+            boolean targetBleeding,
+            double distance,
+            double maxDistance
+    ) {
+        if (!helpActive) return false;
+        if (!localPlayerValid || !localAlive || localSpectator || localBleeding) {
+            return true;
+        }
+        if (!targetPresent || targetRemoved || !targetAlive || !targetBleeding) {
+            return true;
+        }
+        return !Double.isFinite(distance) || distance > Math.max(1.0, maxDistance) + 0.75;
+    }
+
+    /**
+     * Immediately clears {@code ReviveEventClient.helpActive} and {@code helpTarget} whenever the
+     * rescuer has walked out of range, or the downed target died, was revived, logged out, or left
+     * the dimension — fixing PlayerRevive 2.1.3 leaving the revive container stuck on screen.
+     */
+    public static void sanitizeStaleHelpHud(Minecraft mc) {
+        if (!ensureHelpHudReflection()) return;
+        try {
+            boolean helpActive = helpActiveField.getBoolean(null);
+            if (!helpActive) return;
+
+            Player local = mc != null ? mc.player : null;
+            if (local == null || mc.level == null) {
+                clearHelpHudState();
+                return;
+            }
+            boolean localBleeding = PlayerReviveWaterFix.isPlayerBleeding(local);
+            Object targetUuidObj = helpTargetField.get(null);
+            Player target = (targetUuidObj instanceof UUID uuid) ? mc.level.getPlayerByUUID(uuid) : null;
+            boolean targetBleeding = target != null && PlayerReviveWaterFix.isPlayerBleeding(target);
+            double dist = target != null ? local.distanceTo(target) : Double.POSITIVE_INFINITY;
+            double maxDist = getConfiguredMaxDistance();
+
+            if (shouldClearHelpHud(
+                    true,
+                    true,
+                    local.isAlive(),
+                    local.isSpectator(),
+                    localBleeding,
+                    target != null,
+                    target != null && target.isRemoved(),
+                    target != null && target.isAlive(),
+                    targetBleeding,
+                    dist,
+                    maxDist
+            )) {
+                clearHelpHudState();
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    public static void clearHelpHudState() {
+        if (!ensureHelpHudReflection()) return;
+        try {
+            helpActiveField.setBoolean(null, false);
+            helpTargetField.set(null, null);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static double getConfiguredMaxDistance() {
+        try {
+            if (prConfigObj != null && prCfgReviveField != null && prCfgMaxDistanceField != null) {
+                Object rev = prCfgReviveField.get(prConfigObj);
+                if (rev != null) {
+                    double d = prCfgMaxDistanceField.getDouble(rev);
+                    if (Double.isFinite(d) && d > 0.0) return d;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return 3.0;
+    }
+
+    private static boolean ensureHelpHudReflection() {
+        if (helpHudReflectionChecked) return helpHudReflectionReady;
+        synchronized (PlayerReviveClientFixes.class) {
+            if (helpHudReflectionChecked) return helpHudReflectionReady;
+            helpHudReflectionChecked = true;
+            if (!ModList.get().isLoaded("playerrevive")) return false;
+            try {
+                Class<?> clientCls = Class.forName("team.creative.playerrevive.client.ReviveEventClient");
+                helpActiveField = clientCls.getField("helpActive");
+                helpTargetField = clientCls.getField("helpTarget");
+                try {
+                    Class<?> prMain = Class.forName("team.creative.playerrevive.PlayerRevive");
+                    prConfigObj = prMain.getField("CONFIG").get(null);
+                    if (prConfigObj != null) {
+                        prCfgReviveField = prConfigObj.getClass().getField("revive");
+                        prCfgMaxDistanceField = prCfgReviveField.getType().getField("maxDistance");
+                    }
+                } catch (Throwable ignored) {
+                }
+                helpHudReflectionReady = true;
+            } catch (Throwable t) {
+                SynotaCore.LOGGER.debug("[Synota] PlayerRevive help HUD reflection unavailable: {}", t.getMessage());
+            }
+            return helpHudReflectionReady;
+        }
+    }
+
+    @SubscribeEvent
+    public void onClientLogout(ClientPlayerNetworkEvent.LoggingOut event) {
+        cachedLocalPlayerBleeding = false;
+        clearHelpHudState();
+    }
+
+    @SubscribeEvent
+    public void onClientClone(ClientPlayerNetworkEvent.Clone event) {
+        cachedLocalPlayerBleeding = false;
+        clearHelpHudState();
+    }
+
     @SubscribeEvent
     public void onClientTick(ClientTickEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null) {
             cachedLocalPlayerBleeding = false;
+            clearHelpHudState();
             return;
         }
+        sanitizeStaleHelpHud(mc);
         boolean bleeding = queryLocalPlayerBleeding(mc.player);
         cachedLocalPlayerBleeding = bleeding;
         if (!bleeding) return;

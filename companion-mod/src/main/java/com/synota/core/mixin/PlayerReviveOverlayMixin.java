@@ -2,6 +2,7 @@ package com.synota.core.mixin;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.synota.core.client.FrontierTheme;
+import com.synota.core.client.PlayerReviveClientFixes;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -35,7 +36,11 @@ public abstract class PlayerReviveOverlayMixin {
     @Inject(method = "tick(Lnet/neoforged/neoforge/client/event/RenderGuiLayerEvent$Post;)V",
             at = @At("HEAD"), cancellable = true, require = 1)
     private void synota$renderOneHudLayer(RenderGuiLayerEvent.Post event, CallbackInfo ci) {
-        if (!VanillaGuiLayers.SLEEP_OVERLAY.equals(event.getName())) ci.cancel();
+        if (!VanillaGuiLayers.SLEEP_OVERLAY.equals(event.getName())) {
+            ci.cancel();
+            return;
+        }
+        PlayerReviveClientFixes.sanitizeStaleHelpHud(Minecraft.getInstance());
     }
 
     @Inject(method = "render", at = @At("HEAD"), cancellable = true, require = 0)

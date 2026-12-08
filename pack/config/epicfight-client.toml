@@ -26,9 +26,9 @@ provider = "NULL"
 	#Range: 1 ~ 10
 	long_press_count = 2
 	camera_auto_switch = false
-	#Allowed Values: NONE, INTERACTION, ITEM_USE, INTERACTION_AND_ITEMUSE
-	key_conflict_resolve_scope = "INTERACTION_AND_ITEMUSE"
-	#Allowed Values: ADAPTIVE, SWITCH_MODE
+	#Allowed Values: NONE, INTERACTION, ITEM_USE, INTERACTION_AND_ITEM_USE
+	key_conflict_resolve_scope = "INTERACTION_AND_ITEM_USE"
+	#Allowed Values: ADAPTIVE, SWITCHING_MODE
 	preference_work = "ADAPTIVE"
 	#Defines how the camera toggles perspectives.
 	#
@@ -46,8 +46,8 @@ provider = "NULL"
 	mining_preferred_items = []
 
 	[ingame.camera]
-		#Allowed Values: ALWAYS_BACK, WHEN_AIMING, ALWAYS
-		camera_mode = "WHEN_AIMING"
+		#Allowed Values: DISABLED, ON_AIMING, ALWAYS
+		camera_mode = "ON_AIMING"
 		#Range: -10 ~ 10
 		horizontal_location = -5
 		#Range: -2 ~ 5
