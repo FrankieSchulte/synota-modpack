@@ -199,9 +199,14 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
             "pack_root": str(state.settings.pack_root),
             "upstream_host": state.settings.upstream_host,
             "upstream_model": state.settings.upstream_model,
+            "upstream_api_key_set": bool(state.settings.upstream_api_key),
             "personality_mode": state.settings.personality_mode,
             "mushroom_kingdom_immersion": state.settings.enable_mushroom_kingdom_immersion,
             "tts_provider": state.settings.tts_provider if state.settings.tts_ready else "off",
+            "tts_configured_provider": state.settings.tts_provider,
+            "tts_ready": state.settings.tts_ready,
+            "tts_status": state.settings.tts_status,
+            "tts_api_key_set": bool(state.settings.tts_api_key),
             "tts_voice": state.settings.tts_voice,
             "stt_enabled": state.settings.stt_enabled,
             "stt_provider": state.settings.stt_provider if state.settings.stt_ready else "off",
@@ -214,12 +219,18 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
     @app.post("/v1/reindex")
     async def reindex(authorization: str | None = Header(default=None)) -> dict[str, Any]:
         verify_auth(authorization)
+        if settings_override is None:
+            state.settings = load_settings()
         report = state.reindex()
         return {
             "status": "reindexed",
             "indexed_files": report.file_count,
             "indexed_chunks": len(report.chunks),
             "categories": report.counts_by_category,
+            "upstream_api_key_set": bool(state.settings.upstream_api_key),
+            "tts_ready": state.settings.tts_ready,
+            "tts_status": state.settings.tts_status,
+            "stt_ready": state.settings.stt_ready,
         }
 
     @app.post("/v1/search", response_model=SearchResponse)

@@ -937,6 +937,67 @@ class TestPushToTalkSpeechToText(unittest.TestCase):
         self.assertEqual(oai_client.calls[0]["data"]["model"], "whisper-1")
         self.assertEqual(oai_client.calls[0]["files"]["file"][1], tone_wav)
 
+    def test_runtime_env_file_overrides_stale_container_env_and_reports_tts_status(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            env_path = Path(tmpdir) / "runtime.env"
+            env_path.write_text(
+                "\n".join(
+                    [
+                        "UPSTREAM_API_KEY=AIzaDummyGeminiKey123",
+                        "TTS_PROVIDER=groq",
+                        "TTS_VOICE=daniel",
+                        "TTS_API_KEY=",
+                    ]
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            stale_env = {
+                "ORACLE_ENV_FILE": str(env_path),
+                "UPSTREAM_API_KEY": "",
+                "TTS_PROVIDER": "groq",
+                "TTS_API_KEY": "",
+            }
+            with mock.patch.dict(os.environ, stale_env, clear=True):
+                s1 = load_settings()
+                self.assertEqual(s1.upstream_api_key, "AIzaDummyGeminiKey123")
+                self.assertFalse(s1.tts_ready)
+                self.assertEqual(s1.tts_status, "missing_tts_api_key_for_groq")
+
+                # Update mounted .env on disk without changing container os.environ (simulates restart/reindex)
+                env_path.write_text(
+                    "\n".join(
+                        [
+                            "UPSTREAM_API_KEY=AIzaDummyGeminiKey123",
+                            "TTS_PROVIDER=groq",
+                            "TTS_VOICE=daniel",
+                            "TTS_API_KEY=gsk_DummyGroqKey456",
+                        ]
+                    )
+                    + "\n",
+                    encoding="utf-8",
+                )
+                s2 = load_settings()
+                self.assertTrue(s2.tts_ready)
+                self.assertEqual(s2.tts_status, "ready")
+                self.assertEqual(s2.tts_api_key, "gsk_DummyGroqKey456")
+
+                # Verify mismatched Gemini key in Groq TTS slot is clearly diagnosed
+                env_path.write_text(
+                    "\n".join(
+                        [
+                            "UPSTREAM_API_KEY=AIzaDummyGeminiKey123",
+                            "TTS_PROVIDER=groq",
+                            "TTS_API_KEY=AIzaWrongProviderKey",
+                        ]
+                    )
+                    + "\n",
+                    encoding="utf-8",
+                )
+                s3 = load_settings()
+                self.assertFalse(s3.tts_ready)
+                self.assertEqual(s3.tts_status, "key_mismatched_for_groq")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

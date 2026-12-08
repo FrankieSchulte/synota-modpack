@@ -25,13 +25,45 @@ DEFAULT_OPENAI_STT_MODEL = "whisper-1"
 DEFAULT_GROQ_STT_MODEL = "whisper-large-v3-turbo"
 
 
-def _env_str(name: str, default: str = "") -> str:
+def _parse_env_file(path: Path) -> dict[str, str]:
+    """Read KEY=VALUE pairs from a mounted runtime .env file without external dependencies."""
+    parsed: dict[str, str] = {}
+    if not path.is_file():
+        return parsed
+    try:
+        raw_text = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return parsed
+    for raw_line in raw_text.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("export "):
+            line = line[7:].strip()
+        if "=" not in line:
+            continue
+        key, val = line.split("=", 1)
+        key = key.strip()
+        if not key:
+            continue
+        val = val.strip()
+        if len(val) >= 2 and val[0] == val[-1] and val[0] in {"'", '"'}:
+            val = val[1:-1]
+        elif " #" in val:
+            val = val.split(" #", 1)[0].strip()
+        parsed[key] = val.strip()
+    return parsed
+
+
+def _env_str(name: str, default: str = "", overrides: dict[str, str] | None = None) -> str:
+    if overrides is not None and name in overrides:
+        return overrides[name]
     val = os.getenv(name)
     return default if val is None else val.strip()
 
 
-def _env_int(name: str, default: int) -> int:
-    raw = _env_str(name, "")
+def _env_int(name: str, default: int, overrides: dict[str, str] | None = None) -> int:
+    raw = _env_str(name, "", overrides)
     if not raw:
         return default
     try:
@@ -40,8 +72,8 @@ def _env_int(name: str, default: int) -> int:
         return default
 
 
-def _env_float(name: str, default: float) -> float:
-    raw = _env_str(name, "")
+def _env_float(name: str, default: float, overrides: dict[str, str] | None = None) -> float:
+    raw = _env_str(name, "", overrides)
     if not raw:
         return default
     try:
@@ -50,8 +82,8 @@ def _env_float(name: str, default: float) -> float:
         return default
 
 
-def _env_bool(name: str, default: bool) -> bool:
-    raw = _env_str(name, "").lower()
+def _env_bool(name: str, default: bool, overrides: dict[str, str] | None = None) -> bool:
+    raw = _env_str(name, "", overrides).lower()
     if not raw:
         return default
     return raw in {"1", "true", "yes", "on"}
@@ -152,6 +184,7 @@ class Settings:
     tts_voice: str
     tts_max_chars: int
     tts_timeout_seconds: float
+    tts_key_mismatched: bool = False
     # Push-to-Talk Speech-to-Text (STT) settings
     stt_enabled: bool = DEFAULT_STT_ENABLED
     stt_provider: str = "gemini"
@@ -198,6 +231,18 @@ class Settings:
         return True
 
     @property
+    def tts_status(self) -> str:
+        if self.tts_provider in {"", "none"}:
+            return "disabled"
+        if self.tts_ready:
+            return "ready"
+        if self.tts_key_mismatched:
+            return f"key_mismatched_for_{self.tts_provider}"
+        if not self.tts_api_key and not self.tts_is_local:
+            return f"missing_tts_api_key_for_{self.tts_provider}"
+        return "misconfigured"
+
+    @property
     def stt_is_local(self) -> bool:
         return _is_local_host(self.stt_base_url)
 
@@ -213,23 +258,33 @@ class Settings:
 
 
 def load_settings() -> Settings:
+    env_file_raw = (os.getenv("ORACLE_ENV_FILE") or "").strip()
+    env_overrides: dict[str, str] | None = (
+        _parse_env_file(Path(env_file_raw)) if env_file_raw else None
+    )
+
     default_pack_root = Path(__file__).resolve().parents[2]
-    pack_root = Path(_env_str("PACK_ROOT", str(default_pack_root))).resolve()
+    pack_root = Path(_env_str("PACK_ROOT", str(default_pack_root), env_overrides)).resolve()
 
     base_url = (
-        _env_str("UPSTREAM_BASE_URL")
-        or _env_str("SYNOTA_ORACLE_BASE_URL")
+        _env_str("UPSTREAM_BASE_URL", "", env_overrides)
+        or _env_str("SYNOTA_ORACLE_BASE_URL", "", env_overrides)
         or DEFAULT_UPSTREAM_BASE_URL
     )
-    api_key = _env_str("UPSTREAM_API_KEY") or _env_str("SYNOTA_ORACLE_API_KEY")
+    api_key = (
+        _env_str("UPSTREAM_API_KEY", "", env_overrides)
+        or _env_str("SYNOTA_ORACLE_API_KEY", "", env_overrides)
+    )
     model = (
-        _env_str("UPSTREAM_MODEL")
-        or _env_str("SYNOTA_ORACLE_MODEL")
+        _env_str("UPSTREAM_MODEL", "", env_overrides)
+        or _env_str("SYNOTA_ORACLE_MODEL", "", env_overrides)
         or DEFAULT_UPSTREAM_MODEL
     )
 
     tts_provider = _normalize_tts_provider(
-        _env_str("TTS_PROVIDER") or _env_str("SYNOTA_ORACLE_TTS_PROVIDER") or DEFAULT_TTS_PROVIDER
+        _env_str("TTS_PROVIDER", "", env_overrides)
+        or _env_str("SYNOTA_ORACLE_TTS_PROVIDER", "", env_overrides)
+        or DEFAULT_TTS_PROVIDER
     )
     default_tts_urls = {
         "gemini": "https://generativelanguage.googleapis.com/v1beta",
@@ -257,22 +312,26 @@ def load_settings() -> Settings:
     }
 
     tts_base_url = (
-        _env_str("TTS_BASE_URL")
-        or _env_str("SYNOTA_ORACLE_TTS_BASE_URL")
+        _env_str("TTS_BASE_URL", "", env_overrides)
+        or _env_str("SYNOTA_ORACLE_TTS_BASE_URL", "", env_overrides)
         or default_tts_urls.get(tts_provider, "")
     ).rstrip("/")
     tts_model = (
-        _env_str("TTS_MODEL")
-        or _env_str("SYNOTA_ORACLE_TTS_MODEL")
+        _env_str("TTS_MODEL", "", env_overrides)
+        or _env_str("SYNOTA_ORACLE_TTS_MODEL", "", env_overrides)
         or default_tts_models.get(tts_provider, "")
     )
     tts_voice = (
-        _env_str("TTS_VOICE")
-        or _env_str("SYNOTA_ORACLE_TTS_VOICE")
+        _env_str("TTS_VOICE", "", env_overrides)
+        or _env_str("SYNOTA_ORACLE_TTS_VOICE", "", env_overrides)
         or default_tts_voices.get(tts_provider, "")
     )
-    raw_tts_key = _env_str("TTS_API_KEY") or _env_str("SYNOTA_ORACLE_TTS_API_KEY")
-    tts_api_key = "" if is_key_mismatched_for_provider(tts_provider, tts_base_url, raw_tts_key) else raw_tts_key
+    raw_tts_key = (
+        _env_str("TTS_API_KEY", "", env_overrides)
+        or _env_str("SYNOTA_ORACLE_TTS_API_KEY", "", env_overrides)
+    )
+    tts_key_mismatched = is_key_mismatched_for_provider(tts_provider, tts_base_url, raw_tts_key)
+    tts_api_key = "" if tts_key_mismatched else raw_tts_key
     if (
         not tts_api_key
         and tts_provider == "gemini"
@@ -297,17 +356,25 @@ def load_settings() -> Settings:
         tts_api_key = api_key
 
     personality_mode = _normalize_personality_mode(
-        _env_str("PERSONALITY_MODE") or _env_str("SYNOTA_ORACLE_PERSONALITY_MODE") or DEFAULT_PERSONALITY_MODE
+        _env_str("PERSONALITY_MODE", "", env_overrides)
+        or _env_str("SYNOTA_ORACLE_PERSONALITY_MODE", "", env_overrides)
+        or DEFAULT_PERSONALITY_MODE
     )
 
     stt_enabled = _env_bool(
         "STT_ENABLED",
-        _env_bool("SYNOTA_ORACLE_STT_ENABLED", DEFAULT_STT_ENABLED),
+        _env_bool("SYNOTA_ORACLE_STT_ENABLED", DEFAULT_STT_ENABLED, env_overrides),
+        env_overrides,
     )
     raw_stt_provider = _normalize_stt_provider(
-        _env_str("STT_PROVIDER") or _env_str("SYNOTA_ORACLE_STT_PROVIDER") or DEFAULT_STT_PROVIDER
+        _env_str("STT_PROVIDER", "", env_overrides)
+        or _env_str("SYNOTA_ORACLE_STT_PROVIDER", "", env_overrides)
+        or DEFAULT_STT_PROVIDER
     )
-    explicit_stt_base = (_env_str("STT_BASE_URL") or _env_str("SYNOTA_ORACLE_STT_BASE_URL")).rstrip("/")
+    explicit_stt_base = (
+        _env_str("STT_BASE_URL", "", env_overrides)
+        or _env_str("SYNOTA_ORACLE_STT_BASE_URL", "", env_overrides)
+    ).rstrip("/")
 
     if raw_stt_provider == "auto":
         if (
@@ -348,9 +415,16 @@ def load_settings() -> Settings:
         default_stt_model = ""
 
     stt_base_url = (explicit_stt_base or default_stt_url).rstrip("/")
-    stt_model = _env_str("STT_MODEL") or _env_str("SYNOTA_ORACLE_STT_MODEL") or default_stt_model
+    stt_model = (
+        _env_str("STT_MODEL", "", env_overrides)
+        or _env_str("SYNOTA_ORACLE_STT_MODEL", "", env_overrides)
+        or default_stt_model
+    )
 
-    raw_stt_key = _env_str("STT_API_KEY") or _env_str("SYNOTA_ORACLE_STT_API_KEY")
+    raw_stt_key = (
+        _env_str("STT_API_KEY", "", env_overrides)
+        or _env_str("SYNOTA_ORACLE_STT_API_KEY", "", env_overrides)
+    )
     stt_api_key = "" if is_key_mismatched_for_provider(stt_provider, stt_base_url, raw_stt_key) else raw_stt_key
     if not stt_api_key and api_key and not is_key_mismatched_for_provider(stt_provider, stt_base_url, api_key):
         # Seamless single-key inheritance from UPSTREAM_API_KEY
@@ -364,38 +438,41 @@ def load_settings() -> Settings:
     ):
         stt_api_key = tts_api_key
 
-    stt_max_seconds = max(3, min(30, _env_int("STT_MAX_SECONDS", DEFAULT_STT_MAX_SECONDS)))
-    stt_timeout_seconds = max(5.0, _env_float("STT_TIMEOUT_SECONDS", 25.0))
+    stt_max_seconds = max(3, min(30, _env_int("STT_MAX_SECONDS", DEFAULT_STT_MAX_SECONDS, env_overrides)))
+    stt_timeout_seconds = max(5.0, _env_float("STT_TIMEOUT_SECONDS", 25.0, env_overrides))
 
     return Settings(
         pack_root=pack_root,
         upstream_base_url=base_url.rstrip("/"),
         upstream_api_key=api_key,
         upstream_model=model,
-        sidecar_auth_token=_env_str("SIDECAR_AUTH_TOKEN"),
-        request_timeout_seconds=max(5.0, _env_float("REQUEST_TIMEOUT_SECONDS", 30.0)),
-        default_max_tokens=max(64, _env_int("DEFAULT_MAX_TOKENS", 1024)),
-        default_temperature=max(0.0, min(1.5, _env_float("DEFAULT_TEMPERATURE", 0.3))),
-        rag_top_k=max(1, min(12, _env_int("RAG_TOP_K", 6))),
-        rag_max_context_chars=max(1000, min(24000, _env_int("RAG_MAX_CONTEXT_CHARS", 8500))),
+        sidecar_auth_token=_env_str("SIDECAR_AUTH_TOKEN", "", env_overrides),
+        request_timeout_seconds=max(5.0, _env_float("REQUEST_TIMEOUT_SECONDS", 30.0, env_overrides)),
+        default_max_tokens=max(64, _env_int("DEFAULT_MAX_TOKENS", 1024, env_overrides)),
+        default_temperature=max(0.0, min(1.5, _env_float("DEFAULT_TEMPERATURE", 0.3, env_overrides))),
+        rag_top_k=max(1, min(12, _env_int("RAG_TOP_K", 6, env_overrides))),
+        rag_max_context_chars=max(1000, min(24000, _env_int("RAG_MAX_CONTEXT_CHARS", 8500, env_overrides))),
         pack_name=_env_str(
             "PACK_NAME",
             "ScrubNub Synota's Super Slimy Scientifically Sanctimonious Suite of Mods",
+            env_overrides,
         ),
         personality_mode=personality_mode,
-        extra_system_instructions=_env_str("EXTRA_SYSTEM_INSTRUCTIONS", ""),
-        enable_web_ui=_env_bool("ENABLE_WEB_UI", True),
+        extra_system_instructions=_env_str("EXTRA_SYSTEM_INSTRUCTIONS", "", env_overrides),
+        enable_web_ui=_env_bool("ENABLE_WEB_UI", True, env_overrides),
         enable_mushroom_kingdom_immersion=_env_bool(
             "ENABLE_MUSHROOM_KINGDOM_IMMERSION",
-            _env_bool("SYNOTA_ORACLE_ENABLE_MUSHROOM_KINGDOM_IMMERSION", False),
+            _env_bool("SYNOTA_ORACLE_ENABLE_MUSHROOM_KINGDOM_IMMERSION", False, env_overrides),
+            env_overrides,
         ),
         tts_provider=tts_provider,
         tts_base_url=tts_base_url,
         tts_api_key=tts_api_key,
         tts_model=tts_model,
         tts_voice=tts_voice,
-        tts_max_chars=max(120, min(1200, _env_int("TTS_MAX_CHARS", 480))),
-        tts_timeout_seconds=max(5.0, _env_float("TTS_TIMEOUT_SECONDS", 25.0)),
+        tts_max_chars=max(120, min(1200, _env_int("TTS_MAX_CHARS", 480, env_overrides))),
+        tts_timeout_seconds=max(5.0, _env_float("TTS_TIMEOUT_SECONDS", 25.0, env_overrides)),
+        tts_key_mismatched=tts_key_mismatched,
         stt_enabled=stt_enabled,
         stt_provider=stt_provider,
         stt_base_url=stt_base_url,

@@ -9,12 +9,15 @@ services:
       - .env
     environment:
       PACK_ROOT: /data/pack
+      ORACLE_ENV_FILE: /data/runtime.env
     ports:
       # Bind to 0.0.0.0:8787 (or restrict to LAN/Docker IP like 127.0.0.1:8787:8787 if on same host)
       - "${ORACLE_BIND_ADDR:-0.0.0.0}:${ORACLE_PORT:-8787}:8787"
     volumes:
       # Mount the modpack repository read-only so Verity indexes live docs, quests, KubeJS, and Shipping Bin trades
       - "${PACK_REPO_HOST_PATH:-..}:/data/pack:ro"
+      # Mount .env live so `docker compose restart` and `POST /v1/reindex` immediately pick up key/TTS edits!
+      - "./.env:/data/runtime.env:ro"
     extra_hosts:
       # Lets the container reach a local Ollama or Kokoro/Piper instance on the Proxmox host via host.docker.internal
       - "host.docker.internal:host-gateway"

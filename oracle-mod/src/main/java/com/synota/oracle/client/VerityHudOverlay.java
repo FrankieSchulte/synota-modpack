@@ -34,11 +34,14 @@ import java.util.Locale;
 public final class VerityHudOverlay {
     private static final ResourceLocation VERITY_SPRITES =
             ResourceLocation.fromNamespaceAndPath(SynotaOracle.MOD_ID, "textures/gui/verity_sprites.png");
+    private static final ResourceLocation VERITY_AURA =
+            ResourceLocation.fromNamespaceAndPath(SynotaOracle.MOD_ID, "textures/gui/verity_aura.png");
     private static final ResourceLocation LAYER_ID =
             ResourceLocation.fromNamespaceAndPath(SynotaOracle.MOD_ID, "verity_companion");
-    private static final int SHEET_W = 640;
-    private static final int SHEET_H = 128;
-    private static final int FRAME_SIZE = 128;
+    private static final int SHEET_W = 1280;
+    private static final int SHEET_H = 256;
+    private static final int FRAME_SIZE = 256;
+    private static final int AURA_TEX_SIZE = 256;
 
     private static float smoothedVisibility = 0.0f;
     private static long lastRenderMs = 0L;
@@ -134,18 +137,30 @@ public final class VerityHudOverlay {
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
 
+        // 1. Subtle offset drop shadow beneath the floating sphere (clean depth against bright skies or grass)
+        float shadowSize = size * popScale * 1.24f;
+        drawSmoothRadialGlow(gg, cx, cy + 2.5f, shadowSize, 0.0f, 0.0f, 0.0f, 0.30f * smoothedVisibility);
+
+        // 2. Silky-smooth radial feathered halo (zero blocky rectangle stair-stepping!)
         if (mood == VerityClientState.Mood.SPEAKING || mood == VerityClientState.Mood.THINKING || mood == VerityClientState.Mood.LISTENING) {
             float pulse = mood == VerityClientState.Mood.SPEAKING
-                    ? (0.28f + amplitude * 0.45f)
+                    ? (0.26f + amplitude * 0.38f)
                     : (mood == VerityClientState.Mood.LISTENING
-                            ? (0.25f + VerityClientState.getListeningMicLevel() * 0.40f)
-                            : (0.20f + 0.14f * (float) (0.5 + 0.5 * Math.sin(tSec * 6.0))));
-            int auraAlpha = clampByte((int) (pulse * smoothedVisibility * 255));
-            int auraRadius = Math.round((size * 0.5f) * popScale) + 3 + Math.round(amplitude * 4.0f);
-            int auraColor = (mood == VerityClientState.Mood.LISTENING) ? 0xFF9F43 : 0xFFE548;
-            drawSoftAuraRing(gg, Math.round(cx), Math.round(cy), auraRadius, (auraAlpha << 24) | auraColor);
+                            ? (0.24f + VerityClientState.getListeningMicLevel() * 0.36f)
+                            : (0.18f + 0.12f * (float) (0.5 + 0.5 * Math.sin(tSec * 5.2))));
+            float auraSize = size * popScale * (1.68f + amplitude * 0.24f);
+            if (mood == VerityClientState.Mood.LISTENING) {
+                drawSmoothRadialGlow(gg, cx, cy, auraSize, 1.0f, 0.67f, 0.22f, pulse * smoothedVisibility);
+            } else {
+                drawSmoothRadialGlow(gg, cx, cy, auraSize, 1.0f, 0.89f, 0.20f, pulse * smoothedVisibility);
+            }
+        } else {
+            // Very gentle warm ambient shimmer when lingering/idle
+            float idlePulse = 0.10f + 0.05f * (float) (0.5 + 0.5 * Math.sin(tSec * 2.4));
+            drawSmoothRadialGlow(gg, cx, cy, size * popScale * 1.48f, 1.0f, 0.89f, 0.20f, idlePulse * smoothedVisibility);
         }
 
+        // 3. Crisp HiDPI 256x256 3D-shaded Verity orb sprite
         gg.pose().pushPose();
         gg.pose().translate(cx, cy, 0.0f);
         gg.pose().scale(popScale, popScale, 1.0f);
@@ -162,20 +177,17 @@ public final class VerityHudOverlay {
         RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
         gg.pose().popPose();
 
+        // 4. Refined rounded-corner status badge pill
         String label = buildStatusLabel(mood, now);
         int labelW = font.width(label);
-        int pillW = labelW + 10;
-        int pillH = 12;
+        int pillW = labelW + 14;
+        int pillH = 14;
         int pillX = Math.round(cx - pillW * 0.5f);
-        int pillY = Math.round(cy + (size * 0.5f) * popScale) + 3;
-        int bgAlpha = clampByte((int) (185 * smoothedVisibility));
-        int borderAlpha = clampByte((int) (220 * smoothedVisibility));
+        int pillY = Math.round(cy + (size * 0.5f) * popScale) + 4;
         int textAlpha = clampByte((int) (255 * smoothedVisibility));
 
-        gg.fill(pillX, pillY, pillX + pillW, pillY + pillH, (bgAlpha << 24) | 0x14171F);
-        gg.fill(pillX, pillY, pillX + pillW, pillY + 1, (borderAlpha << 24) | 0xFACC15);
-        gg.fill(pillX, pillY + pillH - 1, pillX + pillW, pillY + pillH, (borderAlpha << 24) | 0xA16207);
-        gg.drawString(font, label, pillX + 5, pillY + 2, (textAlpha << 24) | 0xFEF08A, true);
+        drawRoundedPill(gg, pillX, pillY, pillW, pillH, smoothedVisibility, true);
+        gg.drawString(font, label, pillX + 7, pillY + 3, (textAlpha << 24) | 0xFEF08A, true);
 
         if (mood == VerityClientState.Mood.LISTENING) {
             renderListeningMicPill(gg, font, screenW, screenH, now, smoothedVisibility);
@@ -212,20 +224,17 @@ public final class VerityHudOverlay {
         int boxX = (screenW - boxW) / 2;
         int boxY = screenH - 58 - boxH;
 
-        int bgA = clampByte((int) (185 * alpha));
-        int borderA = clampByte((int) (220 * alpha));
         int txtA = clampByte((int) (250 * alpha));
 
-        gg.fill(boxX, boxY, boxX + boxW, boxY + boxH, (bgA << 24) | 0x11151E);
-        gg.fill(boxX, boxY, boxX + boxW, boxY + 1, (borderA << 24) | 0xFACC15);
-        gg.fill(boxX, boxY + boxH - 1, boxX + boxW, boxY + boxH, (borderA << 24) | 0xA16207);
+        drawRoundedPill(gg, boxX, boxY, boxW, boxH, alpha, true);
 
-        // Pulsing warm red/amber recording dot
+        // Pulsing warm red/amber rounded recording indicator dot
         float blink = 0.55f + 0.45f * (float) Math.sin((nowMs / 1000.0) * 8.0);
         int dotA = clampByte((int) (blink * alpha * 255));
         int dotX = boxX + 6;
         int dotY = boxY + 6;
-        gg.fill(dotX, dotY, dotX + 6, dotY + 6, (dotA << 24) | 0xEF4444);
+        gg.fill(dotX + 1, dotY, dotX + 5, dotY + 6, (dotA << 24) | 0xEF4444);
+        gg.fill(dotX, dotY + 1, dotX + 6, dotY + 5, (dotA << 24) | 0xEF4444);
 
         gg.drawString(font, label, boxX + 6 + dotSpace, boxY + 5, (txtA << 24) | 0xFEF08A, true);
 
@@ -248,7 +257,7 @@ public final class VerityHudOverlay {
             float alpha
     ) {
         int maxW = Math.min(280, Math.max(150, screenW / 2));
-        List<FormattedCharSequence> lines = font.split(Component.literal("Verity: " + subtitle), maxW - 14);
+        List<FormattedCharSequence> lines = font.split(Component.literal("Verity: " + subtitle), maxW - 18);
         if (lines.isEmpty()) {
             return;
         }
@@ -257,20 +266,16 @@ public final class VerityHudOverlay {
         for (int i = 0; i < showLines; i++) {
             textW = Math.max(textW, font.width(lines.get(i)));
         }
-        int boxW = textW + 14;
-        int boxH = showLines * 10 + 8;
+        int boxW = textW + 18;
+        int boxH = showLines * 10 + 10;
         int boxX = (screenW - boxW) / 2;
         int boxY = screenH - 58 - boxH;
 
-        int bgA = clampByte((int) (165 * alpha));
-        int borderA = clampByte((int) (195 * alpha));
-        int txtA = clampByte((int) (240 * alpha));
+        int txtA = clampByte((int) (245 * alpha));
 
-        gg.fill(boxX, boxY, boxX + boxW, boxY + boxH, (bgA << 24) | 0x11151E);
-        gg.fill(boxX, boxY, boxX + boxW, boxY + 1, (borderA << 24) | 0xFACC15);
-        gg.fill(boxX, boxY + boxH - 1, boxX + boxW, boxY + boxH, (borderA << 24) | 0x854D0E);
+        drawRoundedPill(gg, boxX, boxY, boxW, boxH, alpha, true);
         for (int i = 0; i < showLines; i++) {
-            gg.drawString(font, lines.get(i), boxX + 7, boxY + 5 + i * 10, (txtA << 24) | 0xF8FAFC, true);
+            gg.drawString(font, lines.get(i), boxX + 9, boxY + 6 + i * 10, (txtA << 24) | 0xF8FAFC, true);
         }
     }
 
@@ -333,35 +338,94 @@ public final class VerityHudOverlay {
         for (int i = 0; i < showLines; i++) {
             textW = Math.max(textW, font.width(lines.get(i)));
         }
-        int boxW = textW + 12;
-        int boxH = showLines * 10 + 8;
-        int gap = orbSize / 2 + 8;
+        int boxW = textW + 16;
+        int boxH = showLines * 10 + 10;
+        int gap = orbSize / 2 + 10;
         int boxX = onRight ? (orbCx - gap - boxW) : (orbCx + gap);
         int boxY = orbCy - boxH / 2;
 
         boxX = Math.max(6, Math.min(screenW - boxW - 6, boxX));
 
-        int bgA = clampByte((int) (185 * alpha));
-        int borderA = clampByte((int) (210 * alpha));
         int txtA = clampByte((int) (245 * alpha));
 
-        gg.fill(boxX, boxY, boxX + boxW, boxY + boxH, (bgA << 24) | 0x11151E);
-        gg.fill(boxX, boxY, boxX + boxW, boxY + 1, (borderA << 24) | 0xFACC15);
-        gg.fill(boxX, boxY + boxH - 1, boxX + boxW, boxY + boxH, (borderA << 24) | 0x854D0E);
-        gg.fill(boxX, boxY, boxX + 1, boxY + boxH, (borderA << 24) | 0xCA8A04);
-        gg.fill(boxX + boxW - 1, boxY, boxX + boxW, boxY + boxH, (borderA << 24) | 0xCA8A04);
+        drawRoundedPill(gg, boxX, boxY, boxW, boxH, alpha, true);
 
         for (int i = 0; i < showLines; i++) {
-            gg.drawString(font, lines.get(i), boxX + 6, boxY + 5 + i * 10, (txtA << 24) | 0xF8FAFC, true);
+            gg.drawString(font, lines.get(i), boxX + 8, boxY + 6 + i * 10, (txtA << 24) | 0xF8FAFC, true);
         }
     }
 
-    private static void drawSoftAuraRing(GuiGraphics gg, int cx, int cy, int r, int argb) {
-        int step = 2;
-        for (int dy = -r; dy <= r; dy += step) {
-            int dx = (int) Math.sqrt(Math.max(0, r * r - dy * dy));
-            gg.fill(cx - dx, cy + dy, cx + dx, cy + dy + step, argb);
+    /**
+     * Draws a smooth radial Gaussian glow quad using {@code textures/gui/verity_aura.png} —
+     * completely eliminating the jagged 2px horizontal rectangle stripes of the old aura ring.
+     */
+    private static void drawSmoothRadialGlow(
+            GuiGraphics gg,
+            float cx,
+            float cy,
+            float diameter,
+            float r,
+            float g,
+            float b,
+            float alpha
+    ) {
+        if (alpha <= 0.005f || diameter <= 1.0f) {
+            return;
         }
+        int drawSize = Math.max(2, Math.round(diameter));
+        int half = drawSize / 2;
+        gg.pose().pushPose();
+        gg.pose().translate(cx, cy, 0.0f);
+        RenderSystem.setShaderColor(r, g, b, Math.max(0.0f, Math.min(1.0f, alpha)));
+        gg.blit(
+                VERITY_AURA,
+                -half, -half,
+                drawSize, drawSize,
+                0.0f, 0.0f,
+                AURA_TEX_SIZE, AURA_TEX_SIZE,
+                AURA_TEX_SIZE, AURA_TEX_SIZE
+        );
+        RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
+        gg.pose().popPose();
+    }
+
+    /**
+     * Draws a crisp rounded-corner dark-slate glass pill with a subtle offset drop shadow
+     * and restrained warm-gold top hairline accent (no harsh boxy 4-sided borders).
+     */
+    private static void drawRoundedPill(
+            GuiGraphics gg,
+            int x,
+            int y,
+            int w,
+            int h,
+            float alpha,
+            boolean goldAccent
+    ) {
+        if (w < 6 || h < 6) {
+            return;
+        }
+        int shadowA = clampByte((int) (78 * alpha));
+        int bgA = clampByte((int) (204 * alpha));
+        int rimA = clampByte((int) (95 * alpha));
+        int accentA = clampByte((int) (215 * alpha));
+
+        // Soft 1px offset drop shadow
+        gg.fill(x + 2, y + h, x + w - 1, y + h + 1, (shadowA << 24) | 0x05070B);
+        gg.fill(x + w, y + 2, x + w + 1, y + h - 1, (shadowA << 24) | 0x05070B);
+
+        // Rounded corner body (1px corner cutouts)
+        gg.fill(x + 1, y, x + w - 1, y + h, (bgA << 24) | 0x0E121B);
+        gg.fill(x, y + 1, x + 1, y + h - 1, (bgA << 24) | 0x0E121B);
+        gg.fill(x + w - 1, y + 1, x + w, y + h - 1, (bgA << 24) | 0x0E121B);
+
+        // Subtle inner rim highlight & warm-gold top accent hairline
+        if (goldAccent) {
+            gg.fill(x + 2, y, x + w - 2, y + 1, (accentA << 24) | 0xF6D93A);
+        } else {
+            gg.fill(x + 2, y, x + w - 2, y + 1, (rimA << 24) | 0x334155);
+        }
+        gg.fill(x + 2, y + h - 1, x + w - 2, y + h, (rimA << 24) | 0x263042);
     }
 
     private static int clampByte(int val) {
