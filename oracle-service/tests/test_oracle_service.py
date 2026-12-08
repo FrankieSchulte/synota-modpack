@@ -1099,7 +1099,8 @@ class TestVerityEasterEggsAndExpressiveVoice(unittest.TestCase):
         with mock.patch.dict(os.environ, clean_env, clear=True):
             settings = load_settings()
         prompt = build_rag_system_prompt(settings, [], personality_mode_override="verity")
-        self.assertIn("OCCASIONAL SASS & PASSIVE-AGGRESSIVE WIT", prompt)
+        self.assertIn("CONTEXT-DRIVEN SASS & TONE CALIBRATION", prompt)
+        self.assertIn("ZERO rudeness or snark", prompt)
         self.assertIn("benefit from some exercise", prompt)
         self.assertIn("STRICT SAFETY BOUNDARY", prompt)
 
