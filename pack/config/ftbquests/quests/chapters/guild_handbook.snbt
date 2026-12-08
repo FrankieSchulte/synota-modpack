@@ -56,13 +56,13 @@
 				"",
 				"Useful categories to search in Key Binds:",
 				"",
-				"• FTB Quests ([N]), Synota Combat Mastery ([K]), and Pufferfish's Life Skills ([P], three-tab utility tree).",
+				"• FTB Quests ([N]), Synota Combat Mastery ([K]), Pufferfish's Life Skills ([P], 3 trees), and Talk to Verity Voice PTT ([]]).",
 				"",
-				"• Curios (accessory menu), Relics (active abilities), and Sophisticated Backpacks (open worn backpack).",
+				"• Curios ([I]), Relics ([`]), Sophisticated Backpacks ([B]), and Diorama 3D Map ([M]).",
 				"",
-				"• Epic Fight (switch Combat Mode, dodge, lock-on, skill menu) and Diorama (3D world map).",
+				"• Combat: Epic Fight runs in ADAPTIVE mode (Dodge [Left Alt], Lock-On [G], Skill Menu [J]); Scorched Guns ([R] Reload, [Page Down] Attachments).",
 				"",
-				"• Lightman's Currency (wallet, portable ATM, portable trading terminal), Ars Nouveau, Iron's Spells, and Mekanism (Module Tweaker)."
+				"• Comms \\& Visuals: Ping Wheel ([U]), Simple Voice Chat ([Caps Lock] PTT, [Pause] Menu), Shaders ([F8] Toggle, [F10] Select), Lightman's Currency ([ ' ] Wallet, [ ; ] ATM, [ \\\\ ] Terminal)."
 			]
 			tasks: [
 				{
@@ -93,9 +93,9 @@
 				"",
 				"1. Roguelike Combat Mastery: Fight with your favorite weapons, spells, or shields to level combat styles and draft 3-card perks at each milestone. Boss milestones and Guild Scholarships also award Mastery Tomes.",
 				"",
-				"2. Life Skills: Level Mining, Farming, and Exploration naturally as you mine, smelt, harvest, cook, trade, and travel across the Frontier.",
+				"2. Life Skills ([P]): Level Mining (ore mining without Silk Touch, smelting \\& alloys), Homesteading (mature crops, fishing, ranching \\& hearty meals), and Exploration (discovering new Biomes, Landmarks, Lootr chests, sailing Small Ships \\& travel) up to 13 levels per tree so your build choices matter.",
 				"",
-				"3. Want to revise an earlier combat perk? Find rare Fateweaver Reroll Tokens inside dungeon \\& treasure chests, use them to gain Reroll Points, and open Combat Mastery to reroll any past combat level's perk into three fresh choices."
+				"3. Want to revise an earlier combat perk? Find Fateweaver Reroll Tokens inside dungeon chests or boss kills, use them for Reroll Points, and open Combat Mastery ([K]) -> History to reroll any past level's perk into three fresh unweighted choices."
 			]
 			tasks: [
 				{
@@ -124,9 +124,9 @@
 			description: [
 				"The Frontier Guild uses a 100:1 four-tier currency: 100 Copper = 1 Silver, 100 Silver = 1 Gold, and 100 Gold = 1 Platinum.",
 				"",
-				"1. Coins condense automatically at 100:1 when picked up from the ground or placed in a Wallet, while still letting you break down and carry more than 100 coins in your inventory.",
+				"1. Coins condense automatically at 100:1 when picked up or placed in a Wallet. Quest Market purchases automatically pull from your Wallet and make exact change so you never need to split stacks manually.",
 				"",
-				"2. Sell cooked meals, crafted goods, and repeat boss trophies in a Shipping Bin for overnight coin payouts.",
+				"2. Sell cooked meals, crafted goods, and repeat boss trophies in a Shipping Bin for overnight coin payouts. Multiplayer uses 1-player sleep so any single player resting skips the night cleanly.",
 				"",
 				"3. Insert a Decree into a Bounty Board to complete contracts for coins and rare Mastery Tomes."
 			]
@@ -225,7 +225,7 @@
 				"",
 				"1. Check JEI first for exact recipes and structure blocks, and consult mod guidebooks such as Book of Natural Aura, Origins of Darkness, Dictionary of Spirits, Modern Industrialization Guidebook, and Encyclopedia Arcana.",
 				"",
-				"2. Use the in-game Oracle command or inspect your multiblock with the Oracle diagnostics to see missing blocks, power gaps, or stage requirements."
+				"2. Ask Verity anytime using /verity <question> or /ask <question> in chat, or hold Right Bracket (]) with Simple Voice Chat to speak directly to Verity while looking at a multiblock, machine, or locked item."
 			]
 			tasks: [
 				{
@@ -254,9 +254,11 @@
 			description: [
 				"Open the sidebar on the left edge of the questbook to browse all four sections:",
 				"",
+				"• Getting Started: This Frontier Guild Handbook covering controls, co-op teams, banking, Verity AI, and progression rules.",
+				"",
 				"• Progression Chapters: Focused core Tech, Magic, and Boss routes for Tiers 0 through 5.",
 				"",
-				"• Side Guides \\& Expeditions: Dedicated walkthroughs for Culinary Arts, Storage \\& Utilities, Combat \\& Relics, Eternal Starlight \\& Bosses' Rise, Armor Compendium, Melee/Ranged/Magic Weapons Compendiums, and the Boss Bestiary.",
+				"• Side Guides \\& Expeditions: Dedicated walkthroughs for Culinary \\& Coastal Arts, Homestead \\& Ocean Voyaging, Storage \\& Logistics, Engineering \\& Automation, Arcane \\& Occult Arts, Enigmatic \\& Relics, Scorched Guns, Building \\& Decor, Eternal Starlight \\& Bosses, Armor Compendium, Melee/Ranged/Magic Weapons Compendiums, and the Boss Bestiary.",
 				"",
 				"• Frontier Guild Economy: Three clean Market tabs covering Essentials \\& Decrees, Combat Manuals, and Cross-Branch Materials \\& Boss Trackers."
 			]

@@ -15,10 +15,7 @@ COIN_LABELS: dict[str, str] = {
 
 CURATED_DOC_GLOBS: tuple[str, ...] = (
     "docs/MODPACK_GUIDE_AND_VERITY_KB.md",
-    "docs/PROGRESSION_CONTRACT.md",
-    "docs/stages_and_tiers.md",
-    "docs/GEAR_TIER_BALANCE.md",
-    "docs/DESIGN_BLUEPRINT.md",
+    "docs/VERITY_SYSTEMS_MULTIBLOCKS_AND_COMPAT.md",
     "docs/PERFORMANCE_GUIDE.md",
     "docs/handoffs/from_mod_integration_nf21.md",
     "docs/handoffs/from_synota_core_nf21.md",
@@ -31,15 +28,18 @@ CURATED_DOC_GLOBS: tuple[str, ...] = (
 )
 
 # Explicitly excluded internal/legacy documents that must NEVER enter player-facing RAG chunks.
-# - `world_audit_1201_to_1211.md` contains raw 1.20.1 audit tables and dropped-mod names
-#   (terramity, skarrier_mobs, fromthefog, deeperdarker, aether_redux, tconstruct, thermal, botania,
-#   bloodmagic) that would pollute Verity's 1.21.1 retrieval.
-# - `wave6_qa_audit.md` (and any `*qa_audit*` / `wave*_audit*` file) contains internal QA triage,
-#   exploit/carry-on checklists, and audit tables that must never leak into player-facing replies.
+# - `PROGRESSION_CONTRACT.md`, `stages_and_tiers.md`, `GEAR_TIER_BALANCE.md`, and `DESIGN_BLUEPRINT.md`
+#   still carry legacy 1.20.1 Forge mod references (Tinkers, Thermal, Botania, Blood Magic, Terramity,
+#   Deeper & Darker, Mario 64, Distant Horizons, Bliss Shaders) that would poison 1.21.1 retrieval.
+# - `world_audit_1201_to_1211.md` and `wave*_qa_audit*` contain internal QA checklists.
 # Curated player-facing 1.21.1 knowledge lives in `docs/MODPACK_GUIDE_AND_VERITY_KB.md`,
-# `llm.py` / `OracleSystemPrompt.java`, and `from_*_nf21.md`.
+# `docs/VERITY_SYSTEMS_MULTIBLOCKS_AND_COMPAT.md`, `llm.py` / `OracleSystemPrompt.java`, and `from_*_nf21.md`.
 EXCLUDED_DOC_NAMES: frozenset[str] = frozenset(
     {
+        "progression_contract.md",
+        "stages_and_tiers.md",
+        "gear_tier_balance.md",
+        "design_blueprint.md",
         "world_audit_1201_to_1211.md",
         "wave6_qa_audit.md",
         "from_mod_integration.md",
@@ -94,7 +94,10 @@ DATAPACK_TAG_GLOBS: tuple[str, ...] = (
     "pack/kubejs/data/*/tags/block/**/*.json",
     "pack/kubejs/data/*/tags/items/**/*.json",
     "pack/kubejs/data/*/tags/blocks/**/*.json",
+    "pack/kubejs/data/*/tags/worldgen/biome/**/*.json",
+    "pack/kubejs/data/*/tags/worldgen/structure/**/*.json",
 )
+PUFFISH_SKILL_GLOB = "pack/config/puffish_skills/categories/*/definitions.json"
 
 
 @dataclass(frozen=True)
@@ -675,6 +678,56 @@ def _index_datapack_tags(root: Path) -> tuple[list[KnowledgeChunk], int]:
     return chunks, parsed
 
 
+def _index_puffish_skills(root: Path) -> tuple[list[KnowledgeChunk], int]:
+    files = _iter_existing(root, (PUFFISH_SKILL_GLOB,))
+    if not files:
+        return [], 0
+    chunks: list[KnowledgeChunk] = []
+    parsed = 0
+    for df in files:
+        try:
+            defs = json.loads(df.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if not isinstance(defs, dict):
+            continue
+        cat_dir = df.parent
+        cat_name = cat_dir.name
+        cat_title = cat_name.title()
+        cat_desc = ""
+        cat_meta = cat_dir / "category.json"
+        if cat_meta.is_file():
+            try:
+                cm = json.loads(cat_meta.read_text(encoding="utf-8"))
+                cat_title = str(cm.get("title") or cat_title)
+                cat_desc = str(cm.get("description") or "")
+            except Exception:
+                pass
+        lines = [f"[PUFFERFISH LIFE SKILL TREE] {cat_title} ({cat_name})"]
+        if cat_desc:
+            lines.append(cat_desc)
+        for node_id, node in defs.items():
+            if not isinstance(node, dict):
+                continue
+            ntitle = str(node.get("title") or node_id)
+            ndesc = str(node.get("description") or "").strip()
+            lines.append(f"- {ntitle} ({node_id}): {ndesc}")
+        body = "\n".join(lines)
+        rel = _rel_path(df, root)
+        parsed += 1
+        for sub_idx, part in enumerate(_split_long_block(body, max_chars=1600)):
+            chunks.append(
+                KnowledgeChunk(
+                    chunk_id=f"skills:puffish:{cat_name}:{sub_idx}",
+                    source=f"{rel} ({cat_title})",
+                    category="docs",
+                    title=f"Life Skill Tree: {cat_title}",
+                    text=part,
+                )
+            )
+    return chunks, parsed
+
+
 def _iter_existing(root: Path, globs: Iterable[str]) -> list[Path]:
     seen: set[Path] = set()
     result: list[Path] = []
@@ -730,6 +783,11 @@ def build_knowledge_chunks(pack_root: Path) -> IndexBuildReport:
         chunks.extend(dp_chunks)
         counts_by_category["datapack"] += len(dp_chunks)
         file_count += dp_files
+
+    skill_chunks, skill_files = _index_puffish_skills(pack_root)
+    chunks.extend(skill_chunks)
+    counts_by_category["docs"] += len(skill_chunks)
+    file_count += skill_files
 
     return IndexBuildReport(
         chunks=chunks,

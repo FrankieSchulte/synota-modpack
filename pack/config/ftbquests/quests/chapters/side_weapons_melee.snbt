@@ -1377,5 +1377,120 @@
 			]
 			rewards: []
 		}
+		{
+			id: "22623CC671C2C482"
+			title: "Hybrid Aquatic: Karkinos Claw"
+			subtitle: "Tier 1-2 · Ocean Boss Smash Weapon"
+			x: 0.0d
+			y: 14.0d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "hybrid_aquatic:karkinos_claw" }
+			description: [
+				"Karkinos Claw — Heavy Weapon subclass.",
+				"",
+				"Rare crustacean trophy dropped by the Hybrid Aquatic boss Karkinos."
+			]
+			tasks: [
+				{
+					id: "5DAF92D262E4901A"
+					type: "item"
+					item: { count: 1, id: "hybrid_aquatic:karkinos_claw" }
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "456A6CFD4C2A3B56"
+			title: "Extended Industrialization: Steam Chainsaw"
+			subtitle: "Tier 2 · Powered Utility Blade"
+			x: 1.6d
+			y: 14.0d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "extended_industrialization:steam_chainsaw" }
+			description: [
+				"Steam Chainsaw — Heavy Weapon subclass (Tier 2 balanced ~12.3 DPS).",
+				"",
+				"Fells whole trees rapidly when fueled with Steam and doubles as a reliable Tier 2 melee tool."
+			]
+			tasks: [
+				{
+					id: "5F0675A8BEB077B0"
+					type: "item"
+					item: { count: 1, id: "extended_industrialization:steam_chainsaw" }
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "432F9C33745E2785"
+			title: "Extended Industrialization: Nano Saber"
+			subtitle: "Tier 4 · Charged Plasma Blade"
+			x: 3.2d
+			y: 14.0d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "extended_industrialization:nano_saber" }
+			description: [
+				"Nano Saber — Fast Blade subclass (Tier 4 balanced ~25.1 Est. DPS when charged).",
+				"",
+				"High-energy Modern/Extended Industrialization plasma sword requiring EU charge."
+			]
+			tasks: [
+				{
+					id: "33CF0BFEE6674458"
+					type: "item"
+					item: { count: 1, id: "extended_industrialization:nano_saber" }
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "49767E4BA51725E1"
+			title: "Extended Industrialization: Ultimate Laser Drill"
+			subtitle: "Tier 4 · High-Energy Mining \\& Combat Tool"
+			x: 4.8d
+			y: 14.0d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "extended_industrialization:ultimate_laser_drill" }
+			description: [
+				"Ultimate Laser Drill — Tier 4 combat-capable mining tool (~21.4 Est. DPS when charged).",
+				"",
+				"Toggle Silk Touch / Fortune modes and slice through endgame encounters."
+			]
+			tasks: [
+				{
+					id: "42A44030238DA200"
+					type: "item"
+					item: { count: 1, id: "extended_industrialization:ultimate_laser_drill" }
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "7EEBC229DDB160C9"
+			title: "Simply Swords: Dreadtide"
+			subtitle: "Tier 4 · Abyssal Unique Relic Blade"
+			x: 6.4d
+			y: 14.0d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "simplyswords:dreadtide" }
+			description: [
+				"Dreadtide — Tier 4 Simply Swords unique weapon with Epic Fight moveset.",
+				"",
+				"Endgame abyssal blade gated to Tier 4 Void \\& Mastery."
+			]
+			tasks: [
+				{
+					id: "701B657220E50A8C"
+					type: "item"
+					item: { count: 1, id: "simplyswords:dreadtide" }
+				}
+			]
+			rewards: []
+		}
 	]
 }

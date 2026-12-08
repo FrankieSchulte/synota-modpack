@@ -45,10 +45,14 @@ public final class WeaponDpsCalculator {
     private static volatile Method scgunsGetReloads = null;
     private static volatile Method scgunsGenGetRate = null;
     private static volatile Method scgunsGenGetProjAmt = null;
+    private static volatile Method scgunsGenGetBurstAmt = null;
+    private static volatile Method scgunsGenGetBurstCooldown = null;
+    private static volatile Method scgunsGenGetFireMode = null;
     private static volatile Method scgunsProjGetDamage = null;
     private static volatile Method scgunsProjGetItem = null;
     private static volatile Method scgunsRelGetMaxAmmo = null;
     private static volatile Method scgunsRelGetReloadTimer = null;
+    private static volatile Method scgunsRelGetEmptyMagTimer = null;
     private static volatile Method scgunsRelGetReloadType = null;
     private static volatile Method scgunsRelGetReloadAmount = null;
 
@@ -193,8 +197,8 @@ public final class WeaponDpsCalculator {
         boolean isPureMagic = isPureMagicImplement(ns, path, hasAttackDmgMod, meleeDmg);
         boolean isSpellblade = isHybridSpellblade(ns, path, mods);
 
-        // Compute Melee Expected DPS (only for genuine weapons, not bare pickaxes/shovels/hoes unless combat-typed)
-        boolean isCombatMelee = hasAttackDmgMod && meleeDmg > 1.0 && !isPureUtilityTool(item, path);
+        // Compute Melee Expected DPS (only for genuine weapons, not bare pickaxes/shovels/hoes unless combat-typed or explicitly overridden)
+        boolean isCombatMelee = hasAttackDmgMod && meleeDmg > 1.0 && !isPureUtilityTool(item, id, path);
         double meleeAbilityDps = 0.0;
         String meleeAbilityNote = "";
         double meleeExpectedDps = 0.0;
@@ -248,6 +252,25 @@ public final class WeaponDpsCalculator {
             int piercing = getEnchantLevelById(stack, "minecraft:piercing");
             if (piercing > 0) {
                 dmgMult *= (1.0 + 0.06 * piercing);
+            }
+            // Scorched Guns firearm enchantments (Trigger Finger, Quick Hands, Heavy Shot, Puncturing)
+            if ("scguns".equals(ns)) {
+                int triggerFinger = getEnchantLevelById(stack, "scguns:trigger_finger");
+                if (triggerFinger > 0) {
+                    fireMult *= (1.0 + 0.12 * triggerFinger);
+                }
+                int quickHands = getEnchantLevelById(stack, "scguns:quick_hands");
+                if (quickHands > 0) {
+                    reloadMult *= (1.0 + 0.15 * quickHands);
+                }
+                int heavyShot = getEnchantLevelById(stack, "scguns:heavy_shot");
+                if (heavyShot > 0) {
+                    dmgMult *= (1.0 + 0.10 * heavyShot);
+                }
+                int puncturing = getEnchantLevelById(stack, "scguns:puncturing");
+                if (puncturing > 0) {
+                    dmgMult *= (1.0 + 0.06 * puncturing);
+                }
             }
 
             rangedShotDmg = rangedProfile.totalShotDamage() * dmgMult;
@@ -319,14 +342,30 @@ public final class WeaponDpsCalculator {
             int rateTicks = Math.max(1, ((Number) scgunsGenGetRate.invoke(general)).intValue());
             double shotsPerSec = 20.0 / rateTicks;
 
+            // Factor burst-fire cooldowns (fixes 7 burst firearms like locust, super_shotgun, weevil, etc. being over-nerfed 2x-2.5x)
+            if (scgunsGenGetBurstAmt != null && scgunsGenGetBurstCooldown != null) {
+                int burstAmt = ((Number) scgunsGenGetBurstAmt.invoke(general)).intValue();
+                int burstCd = ((Number) scgunsGenGetBurstCooldown.invoke(general)).intValue();
+                String fireModeStr = scgunsGenGetFireMode != null && scgunsGenGetFireMode.invoke(general) != null
+                        ? scgunsGenGetFireMode.invoke(general).toString().toUpperCase(Locale.ROOT)
+                        : "";
+                if (burstAmt > 1 && burstCd > 0 && (fireModeStr.isEmpty() || fireModeStr.contains("BURST"))) {
+                    double burstCycleTicks = (double) (burstAmt - 1) * rateTicks + burstCd;
+                    shotsPerSec = (20.0 * burstAmt) / Math.max(1.0, burstCycleTicks);
+                }
+            }
+
             int magSize = Math.max(1, ((Number) scgunsRelGetMaxAmmo.invoke(reloads)).intValue());
             int reloadTicks = Math.max(1, ((Number) scgunsRelGetReloadTimer.invoke(reloads)).intValue());
+            int emptyMagTicks = scgunsRelGetEmptyMagTimer != null
+                    ? Math.max(0, ((Number) scgunsRelGetEmptyMagTimer.invoke(reloads)).intValue())
+                    : 0;
             int reloadAmt = Math.max(1, ((Number) scgunsRelGetReloadAmount.invoke(reloads)).intValue());
             Object reloadTypeObj = scgunsRelGetReloadType.invoke(reloads);
             String reloadType = reloadTypeObj != null ? reloadTypeObj.toString().toLowerCase(Locale.ROOT) : "";
             double reloadSec = reloadType.contains("manual")
-                    ? (reloadTicks / 20.0) * ((double) magSize / reloadAmt)
-                    : (reloadTicks / 20.0);
+                    ? ((reloadTicks / 20.0) * ((double) magSize / reloadAmt)) + (emptyMagTicks / 20.0)
+                    : ((reloadTicks + emptyMagTicks) / 20.0);
 
             double fireCycle = magSize / shotsPerSec;
             double rawSustainedDps = (rawTotalShotDmg * magSize) / Math.max(0.05, fireCycle + reloadSec);
@@ -347,7 +386,9 @@ public final class WeaponDpsCalculator {
             }
             String note = scale < 0.99
                     ? String.format(Locale.ROOT, "Tier %d balanced (%.0f%%)", tier, scale * 100.0)
-                    : "Scorched Guns firearm";
+                    : (scale > 1.01
+                    ? String.format(Locale.ROOT, "Tier %d tuned (+%.0f%%)", tier, (scale - 1.0) * 100.0)
+                    : "Scorched Guns firearm");
 
             // Scorched Guns divides projectile.damage across projectileAmount pellets
             double dmgPerPellet = rawTotalShotDmg / pellets;
@@ -382,10 +423,14 @@ public final class WeaponDpsCalculator {
             scgunsGetReloads = gunCls.getMethod("getReloads");
             scgunsGenGetRate = genCls.getMethod("getRate");
             scgunsGenGetProjAmt = genCls.getMethod("getProjectileAmount");
+            try { scgunsGenGetBurstAmt = genCls.getMethod("getBurstAmount"); } catch (Throwable ignored) {}
+            try { scgunsGenGetBurstCooldown = genCls.getMethod("getBurstCooldown"); } catch (Throwable ignored) {}
+            try { scgunsGenGetFireMode = genCls.getMethod("getFireMode"); } catch (Throwable ignored) {}
             scgunsProjGetDamage = projCls.getMethod("getDamage");
             scgunsProjGetItem = projCls.getMethod("getItem");
             scgunsRelGetMaxAmmo = relCls.getMethod("getMaxAmmo");
             scgunsRelGetReloadTimer = relCls.getMethod("getReloadTimer");
+            try { scgunsRelGetEmptyMagTimer = relCls.getMethod("getEmptyMagTimer"); } catch (Throwable ignored) {}
             scgunsRelGetReloadType = relCls.getMethod("getReloadType");
             scgunsRelGetReloadAmount = relCls.getMethod("getReloadAmount");
         } catch (Throwable ignored) {
@@ -437,8 +482,10 @@ public final class WeaponDpsCalculator {
         return 0;
     }
 
-    private static boolean isPureUtilityTool(Item item, String path) {
+    private static boolean isPureUtilityTool(Item item, String id, String path) {
         if (item instanceof SwordItem || item instanceof MaceItem) return false;
+        // Any tool explicitly given a combat melee ability (e.g. extended_industrialization:ultimate_laser_drill) displays combat DPS
+        if (CombatBalanceTable.MELEE_ABILITIES.containsKey(id)) return false;
         if (path.contains("paxel") || path.contains("waraxe") || path.contains("war_axe")
                 || path.contains("greataxe") || path.contains("battleaxe") || path.contains("hammer")
                 || path.contains("scythe") || path.contains("gavel") || path.contains("knife")

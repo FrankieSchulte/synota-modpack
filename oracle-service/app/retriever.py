@@ -26,7 +26,16 @@ ECONOMY_INTENT_WORDS: frozenset[str] = frozenset(
     {"sell", "selling", "shipping", "bin", "payout", "market", "buy", "buying", "cost", "price", "coin", "coins", "copper", "silver", "gold", "platinum"}
 )
 COMBAT_INTENT_WORDS: frozenset[str] = frozenset(
-    {"boss", "bosses", "armor", "weapon", "weapons", "sword", "manual", "skill", "parry", "dodge", "guard", "combat", "trophy"}
+    {"boss", "bosses", "armor", "weapon", "weapons", "sword", "gun", "guns", "dps", "manual", "skill", "perk", "perks", "parry", "dodge", "guard", "combat", "trophy"}
+)
+BIOME_INTENT_WORDS: frozenset[str] = frozenset(
+    {"biome", "biomes", "spawn", "spawns", "allium", "shrubland", "ocean", "trench", "aether", "nether", "starlight", "end", "dimension"}
+)
+MULTIBLOCK_COMPAT_INTENT_WORDS: frozenset[str] = frozenset(
+    {"multiblock", "foundry", "reactor", "altar", "pentacle", "hephaestus", "tesla", "array", "capacitor", "compat", "compatibility", "bridge", "storage"}
+)
+EVENT_LOOT_INTENT_WORDS: frozenset[str] = frozenset(
+    {"event", "events", "raid", "raids", "chat", "message", "banner", "toast", "loot", "lootr", "crate", "rarity", "rarities", "beam", "beams", "reroll", "fateweaver", "sleep"}
 )
 PROGRESSION_INTENT_WORDS: frozenset[str] = frozenset(
     {
@@ -148,6 +157,9 @@ class HybridRagRetriever:
         has_economy_intent = bool(raw_q_words & ECONOMY_INTENT_WORDS)
         has_combat_intent = bool(raw_q_words & COMBAT_INTENT_WORDS)
         has_quest_next_intent = bool(raw_q_words & QUEST_NEXT_INTENT_WORDS)
+        has_biome_intent = bool(raw_q_words & BIOME_INTENT_WORDS)
+        has_multiblock_compat_intent = bool(raw_q_words & MULTIBLOCK_COMPAT_INTENT_WORDS)
+        has_event_loot_intent = bool(raw_q_words & EVENT_LOOT_INTENT_WORDS)
 
         for idx, chunk in enumerate(self.chunks):
             tf = self._doc_tf[idx]
@@ -186,19 +198,35 @@ class HybridRagRetriever:
                     score += 4.5 * min(id_matches, 3)
 
             # Intent-aware category weighting (keeps live KubeJS/datapack recipes & Shipping Bin trades at the top!)
-            if has_recipe_intent and chunk.category in {"kubejs", "datapack"}:
-                score *= 1.22
-                if "recipe" in chunk.source or "compat" in chunk.source:
-                    score *= 1.12
+            if has_recipe_intent and (
+                chunk.category == "datapack"
+                or (chunk.category == "kubejs" and ("recipe" in chunk.source or "compat" in chunk.source))
+            ):
+                score *= 1.32
             elif has_economy_intent and (chunk.category == "shippingbin" or "market" in chunk.source):
                 score *= 1.22
             elif has_combat_intent and (
-                "side_weapons_and_armors" in chunk.source
+                "side_weapons_" in chunk.source
+                or "side_armors_compendium" in chunk.source
+                or "side_scorched_guns" in chunk.source
                 or "compendium" in chunk.source
                 or "market_combat_manuals" in chunk.source
                 or "side_boss_bestiary" in chunk.source
             ):
-                score *= 1.15
+                score *= 1.16
+            elif has_biome_intent and (
+                "biome_tier_" in chunk.source
+                or "VERITY_SYSTEMS_MULTIBLOCKS_AND_COMPAT" in chunk.source
+                or "MODPACK_GUIDE_AND_VERITY_KB" in chunk.source
+            ):
+                score *= 1.18
+            elif (has_multiblock_compat_intent or has_event_loot_intent) and (
+                "VERITY_SYSTEMS_MULTIBLOCKS_AND_COMPAT" in chunk.source
+                or "MODPACK_GUIDE_AND_VERITY_KB" in chunk.source
+                or "05_compat_" in chunk.source
+                or "06_loot_balance" in chunk.source
+            ):
+                score *= 1.18
             elif has_quest_next_intent and chunk.category == "quests":
                 score *= 1.12
             elif chunk.category == "docs":
@@ -326,7 +354,7 @@ class HybridRagRetriever:
                     entry_s = str(entry)
                     if "cursed_ring" in entry_s:
                         parts.append(entry_s)
-                        exact_ids.add("enigmaticlegacy:cursed_ring")
+                        exact_ids.add("enigmaticlegacyplus:cursed_ring")
 
         diagnostics = world_context.get("diagnostics")
         if isinstance(diagnostics, list):

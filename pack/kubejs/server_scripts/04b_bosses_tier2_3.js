@@ -61,15 +61,17 @@ LootJS.lootTables(function (event) {
     // Bosses' Rise & Eternal Starlight T3 (WoM books dropped by 05_compat_wave9_mods.js — coins only!)
     { entity: 'block_factorys_bosses:kraken', skill: null, goldCoins: 4 },
     { entity: 'block_factorys_bosses:infernal_dragon', skill: null, goldCoins: 5 },
-    { entity: 'eternal_starlight:the_gatekeeper', skill: null, goldCoins: 3 },
+    { entity: 'eternal_starlight:the_gatekeeper', skill: null, silverCoins: 40 },
     { entity: 'eternal_starlight:starlight_golem', skill: null, goldCoins: 4 },
     { entity: 'eternal_starlight:lunar_monstrosity', skill: null, goldCoins: 5 },
-    { entity: 'eternal_starlight:permafrost', skill: null, goldCoins: 4 },
+    { entity: 'eternal_starlight:permafrost', skill: null, goldCoins: 3 },
   ]
 
   for (var k = 0; k < tier3SideBosses.length; k++) {
     var t3 = tier3SideBosses[k]
-    var t3Drops = [Item.of('lightmanscurrency:coin_gold', t3.goldCoins)]
+    var t3Drops = t3.silverCoins
+      ? [Item.of('lightmanscurrency:coin_iron', t3.silverCoins)]
+      : [Item.of('lightmanscurrency:coin_gold', t3.goldCoins)]
     if (t3.skill) {
       t3Drops.push(Item.of('epicfight:skillbook[epicfight:skill="' + t3.skill + '"]'))
     }

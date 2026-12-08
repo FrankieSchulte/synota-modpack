@@ -1,6 +1,7 @@
 package com.synota.core.progression;
 
 import com.synota.core.SynotaCore;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -10,14 +11,19 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.level.biome.Biome;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
+import net.neoforged.neoforge.event.entity.living.MobSpawnEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 
@@ -55,11 +61,11 @@ public final class BiomeMobScalingHandler {
             "mowziesmobs:ferrous_wroughtnaut",
             "mowziesmobs:frostmaw",
             "mowziesmobs:umvuthi",
+            "mowziesmobs:sculptor",
             "aether:slider",
             "aether:valkyrie_queen",
             "aether:sun_spirit",
             "deep_aether:eots_controller",
-            "botania:doppleganger",
             "irons_spellbooks:dead_king",
             "eternal_starlight:the_gatekeeper",
             "eternal_starlight:starlight_golem",
@@ -94,6 +100,27 @@ public final class BiomeMobScalingHandler {
     private static final double[] KB_RES_ADD = {0.00, 0.00, 0.00, 0.10, 0.20, 0.30};
     private static final double[] SPEED_MULT = {0.00, 0.00, 0.00, 0.00, 0.06, 0.10};
 
+    /** Aggressive non-Enemy predators (e.g., Hybrid Aquatic sharks/jellyfish) excluded from peaceful Tier 0 waters. */
+    private static final Set<String> TIER_0_BLOCKED_PREDATORS = Set.of(
+            "hybrid_aquatic:bull_shark",
+            "hybrid_aquatic:great_white_shark",
+            "hybrid_aquatic:hammerhead_shark",
+            "hybrid_aquatic:sand_tiger_shark",
+            "hybrid_aquatic:thresher_shark",
+            "hybrid_aquatic:tiger_shark",
+            "hybrid_aquatic:goblin_shark",
+            "hybrid_aquatic:frilled_shark",
+            "hybrid_aquatic:box_jellyfish",
+            "hybrid_aquatic:moray_eel",
+            "hybrid_aquatic:barracuda",
+            "hybrid_aquatic:piranha",
+            "hybrid_aquatic:viperfish",
+            "hybrid_aquatic:anglerfish",
+            "hybrid_aquatic:dragonfish",
+            "hybrid_aquatic:colossal_squid",
+            "hybrid_aquatic:giant_squid"
+    );
+
     private static volatile Map<String, Integer> cachedOverrides = null;
 
     public static void invalidateOverrideCache() {
@@ -109,6 +136,65 @@ public final class BiomeMobScalingHandler {
     public void onServerStopping(ServerStoppingEvent event) {
         cachedOverrides = null;
         StructureTierRegistry.clearCache();
+    }
+
+    private static boolean isBlockedTier0SpawnType(MobSpawnType spawnType) {
+        return spawnType == MobSpawnType.NATURAL
+                || spawnType == MobSpawnType.CHUNK_GENERATION
+                || spawnType == MobSpawnType.PATROL
+                || spawnType == MobSpawnType.REINFORCEMENT
+                || spawnType == MobSpawnType.EVENT
+                || spawnType == MobSpawnType.JOCKEY;
+    }
+
+    private static boolean isTier0BlockedHostile(Mob mob) {
+        if (mob instanceof Enemy) return true;
+        if (mob.getType().getCategory() == MobCategory.MONSTER) return true;
+        ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType());
+        return TIER_0_BLOCKED_PREDATORS.contains(id.toString());
+    }
+
+    private int resolveEffectiveTier(ServerLevel serverLevel, BlockPos pos) {
+        ResourceLocation dimId = serverLevel.dimension().location();
+        Holder<Biome> biomeHolder = serverLevel.getBiome(pos);
+        ResourceLocation biomeId = biomeHolder.unwrapKey().map(k -> k.location()).orElse(null);
+        Map<String, Integer> overrides = cachedOverrides;
+        if (overrides == null) {
+            overrides = ProgressionSyncHandler.parseOverrides();
+            cachedOverrides = overrides;
+        }
+        int biomeTier = Math.max(0, Math.min(5, BiomeTierResolver.resolveTier(dimId, biomeHolder, biomeId, overrides).level));
+        int structureTier = StructureTierRegistry.getHighestStructureTierAt(serverLevel, pos);
+        return Math.max(biomeTier, Math.min(5, structureTier));
+    }
+
+    /**
+     * Fast-path natural spawn gate: keeps Tier 0 Homestead biomes completely free of natural/chunk-gen/patrol
+     * hostile mobs and aggressive sharks while still allowing mobs inside Tier 1+ dungeons/structures,
+     * mob spawners, spawn eggs, commands, and deliberate boss summons.
+     */
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public void onMobPositionCheck(MobSpawnEvent.PositionCheck event) {
+        if (!isBlockedTier0SpawnType(event.getSpawnType())) return;
+        Mob mob = event.getEntity();
+        if (!isTier0BlockedHostile(mob)) return;
+        ServerLevel serverLevel = event.getLevel().getLevel();
+        BlockPos pos = BlockPos.containing(event.getX(), event.getY(), event.getZ());
+        if (resolveEffectiveTier(serverLevel, pos) <= 0) {
+            event.setResult(MobSpawnEvent.PositionCheck.Result.FAIL);
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public void onFinalizeSpawn(FinalizeSpawnEvent event) {
+        if (!isBlockedTier0SpawnType(event.getSpawnType())) return;
+        Mob mob = event.getEntity();
+        if (!isTier0BlockedHostile(mob)) return;
+        ServerLevel serverLevel = event.getLevel().getLevel();
+        BlockPos pos = BlockPos.containing(event.getX(), event.getY(), event.getZ());
+        if (resolveEffectiveTier(serverLevel, pos) <= 0) {
+            event.setSpawnCancelled(true);
+        }
     }
 
     @SubscribeEvent
@@ -132,7 +218,7 @@ public final class BiomeMobScalingHandler {
             cachedOverrides = overrides;
         }
 
-        int biomeTier = Math.max(0, Math.min(5, BiomeTierResolver.resolveTier(dimId, biomeId, overrides).level));
+        int biomeTier = Math.max(0, Math.min(5, BiomeTierResolver.resolveTier(dimId, biomeHolder, biomeId, overrides).level));
         int structureTier = StructureTierRegistry.getHighestStructureTierAt(serverLevel, mob.blockPosition());
         int tier = Math.max(biomeTier, Math.min(5, structureTier));
 

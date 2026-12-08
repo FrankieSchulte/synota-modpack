@@ -7,7 +7,6 @@
       {
         "type": "neoforge:or",
         "values": [
-          "#synota:biome_tier_1",
           "#synota:biome_tier_2",
           "#synota:biome_tier_3"
         ]

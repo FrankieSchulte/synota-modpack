@@ -29,6 +29,7 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityMountEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 
+import java.lang.reflect.Method;
 import java.util.List;
 import java.util.Locale;
 
@@ -45,6 +46,11 @@ public final class GearBalanceHandler {
 
     private static final String NBT_BOSS_HP_TUNED = "synota_boss_hp_tuned_v4";
     private static final String NBT_GUN_SCALE     = "synota_gun_scale";
+
+    private static volatile boolean scgunsProjReflectInit = false;
+    private static volatile Class<?> scgunsProjClass = null;
+    private static volatile Method scgunsProjGetWeapon = null;
+    private static volatile Method scgunsProjGetShooter = null;
 
     @SubscribeEvent(priority = EventPriority.LOW)
     public void onItemAttributeModifiers(ItemAttributeModifierEvent event) {
@@ -202,12 +208,23 @@ public final class GearBalanceHandler {
         }
 
         // 3. Ranged/Firearm Scaling: check projectile-stamped scale FIRST (anti-hotbar-swap exploit!)
-        if (direct != null && direct != player && direct.getPersistentData().contains(NBT_GUN_SCALE)) {
-            float stamped = direct.getPersistentData().getFloat(NBT_GUN_SCALE);
-            if (stamped > 0.0f && Math.abs(stamped - 1.0f) > 0.005f) {
-                event.setNewDamage(event.getNewDamage() * stamped);
+        if (direct != null && direct != player) {
+            if (direct.getPersistentData().contains(NBT_GUN_SCALE)) {
+                float stamped = direct.getPersistentData().getFloat(NBT_GUN_SCALE);
+                if (stamped > 0.0f && Math.abs(stamped - 1.0f) > 0.005f) {
+                    event.setNewDamage(event.getNewDamage() * stamped);
+                }
+                return;
             }
-            return;
+            // Fallback for Scorched Guns ProjectileEntity (extends Entity, NOT Projectile): inspect its carried weapon stack directly
+            ItemStack projWeapon = extractScorchedGunWeapon(direct);
+            if (projWeapon != null && !projWeapon.isEmpty()) {
+                CombatBalanceTable.RangedProfile projProfile = resolveHeldRangedProfile(projWeapon);
+                if (projProfile != null && Math.abs(projProfile.damageScaleMult() - 1.0) > 0.005) {
+                    event.setNewDamage((float) (event.getNewDamage() * projProfile.damageScaleMult()));
+                }
+                return;
+            }
         }
 
         // Only scale indirect/projectile hits or Scorched Guns beam/bullet damage (never bayonet/melee swings with a gun)
@@ -239,7 +256,8 @@ public final class GearBalanceHandler {
         if (event.getLevel().isClientSide()) return;
         Entity entity = event.getEntity();
 
-        // 1. Stamp projectile scale immediately on spawn so weapon-swapping mid-flight cannot bypass gun balance
+        // 1. Stamp projectile scale immediately on spawn so weapon-swapping mid-flight cannot bypass gun balance.
+        //    Handles both vanilla/modded Projectile subclasses AND Scorched Guns ProjectileEntity (which extends Entity directly!).
         if (entity instanceof Projectile proj && proj.getOwner() instanceof ServerPlayer shooter) {
             ResourceLocation projId = BuiltInRegistries.ENTITY_TYPE.getKey(proj.getType());
             if ("scguns".equals(projId.getNamespace()) || WeaponClassifier.isScorchedGun(shooter.getMainHandItem().getItem())
@@ -251,6 +269,26 @@ public final class GearBalanceHandler {
                 if (profile != null && Math.abs(profile.damageScaleMult() - 1.0) > 0.005) {
                     proj.getPersistentData().putFloat(NBT_GUN_SCALE, (float) profile.damageScaleMult());
                 }
+            }
+            return;
+        }
+        ResourceLocation entityTypeId = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType());
+        if ("scguns".equals(entityTypeId.getNamespace()) && !(entity instanceof Mob)) {
+            ItemStack firedWeapon = extractScorchedGunWeapon(entity);
+            CombatBalanceTable.RangedProfile profile = (firedWeapon != null && !firedWeapon.isEmpty())
+                    ? resolveHeldRangedProfile(firedWeapon)
+                    : null;
+            if (profile == null) {
+                Entity shooter = extractScorchedGunShooter(entity);
+                if (shooter instanceof ServerPlayer sp) {
+                    profile = resolveHeldRangedProfile(sp.getMainHandItem());
+                    if (profile == null) {
+                        profile = resolveHeldRangedProfile(sp.getOffhandItem());
+                    }
+                }
+            }
+            if (profile != null && Math.abs(profile.damageScaleMult() - 1.0) > 0.005) {
+                entity.getPersistentData().putFloat(NBT_GUN_SCALE, (float) profile.damageScaleMult());
             }
             return;
         }
@@ -307,6 +345,47 @@ public final class GearBalanceHandler {
                 armorAttr.addPermanentModifier(new AttributeModifier(
                         BOSS_ARMOR_ID, bonusArmor, AttributeModifier.Operation.ADD_VALUE));
             }
+        }
+    }
+
+    private static void initScorchedGunProjReflection() {
+        if (scgunsProjReflectInit) return;
+        scgunsProjReflectInit = true;
+        try {
+            Class<?> cls = Class.forName("top.ribs.scguns.entity.projectile.ProjectileEntity");
+            scgunsProjClass = cls;
+            scgunsProjGetWeapon = cls.getMethod("getWeapon");
+            scgunsProjGetShooter = cls.getMethod("getShooter");
+        } catch (Throwable ignored) {
+            scgunsProjClass = null;
+            scgunsProjGetWeapon = null;
+            scgunsProjGetShooter = null;
+        }
+    }
+
+    private static ItemStack extractScorchedGunWeapon(Entity entity) {
+        initScorchedGunProjReflection();
+        if (scgunsProjClass == null || scgunsProjGetWeapon == null || !scgunsProjClass.isInstance(entity)) {
+            return null;
+        }
+        try {
+            Object res = scgunsProjGetWeapon.invoke(entity);
+            return (res instanceof ItemStack stack) ? stack : null;
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
+    private static Entity extractScorchedGunShooter(Entity entity) {
+        initScorchedGunProjReflection();
+        if (scgunsProjClass == null || scgunsProjGetShooter == null || !scgunsProjClass.isInstance(entity)) {
+            return null;
+        }
+        try {
+            Object res = scgunsProjGetShooter.invoke(entity);
+            return (res instanceof Entity e) ? e : null;
+        } catch (Throwable ignored) {
+            return null;
         }
     }
 

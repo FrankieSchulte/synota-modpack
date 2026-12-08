@@ -1,10 +1,10 @@
 {
-  "level_limit": 18,
+  "level_limit": 13,
   "reset_on_death": false,
   "experience_per_level": {
     "type": "expression",
     "data": {
-      "expression": "min(level ^ 1.8 * 14000 + level * 12000 + 50000, 2800000)"
+      "expression": "min(level ^ 1.8 * 24 + level * 20 + 65, 4000)"
     }
   },
   "sources": [
@@ -114,31 +114,31 @@
         "experience": [
           {
             "condition": "is_sprint",
-            "expression": "amount * 2"
+            "expression": "amount / 350"
           },
           {
             "condition": "is_walk",
-            "expression": "amount"
+            "expression": "amount / 450"
           },
           {
             "condition": "is_swim",
-            "expression": "amount * 2"
+            "expression": "amount / 350"
           },
           {
             "condition": "is_climb",
-            "expression": "amount * 3"
+            "expression": "amount / 250"
           },
           {
             "condition": "is_boat",
-            "expression": "amount"
+            "expression": "amount / 400"
           },
           {
             "condition": "is_horse",
-            "expression": "amount * 2"
+            "expression": "amount / 400"
           },
           {
             "condition": "is_aviate",
-            "expression": "amount * 2"
+            "expression": "amount / 750"
           }
         ]
       }

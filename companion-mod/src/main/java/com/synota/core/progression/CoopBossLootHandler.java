@@ -328,7 +328,7 @@ public final class CoopBossLootHandler {
         ResourceLocation dimId = level.dimension().location();
         Holder<Biome> biomeHolder = level.getBiome(boss.blockPosition());
         ResourceLocation biomeId = biomeHolder.unwrapKey().map(k -> k.location()).orElse(null);
-        int resolved = BiomeTierResolver.resolveTier(dimId, biomeId, ProgressionSyncHandler.parseOverrides()).level;
+        int resolved = BiomeTierResolver.resolveTier(dimId, biomeHolder, biomeId, ProgressionSyncHandler.parseOverrides()).level;
         return Math.max(1, Math.min(5, resolved));
     }
 

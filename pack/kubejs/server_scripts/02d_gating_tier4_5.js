@@ -203,6 +203,7 @@ global.synota.synotaRestrictItemsSoftLoot('synota/t4_simplyswords_apex', T4_STAG
   'simplyswords:brimstone_claymore',
   'simplyswords:caelestis',
   'simplyswords:dawnquiver',
+  'simplyswords:dreadtide',
   'simplyswords:enigma',
   'simplyswords:harbinger',
   'simplyswords:hearthflame',

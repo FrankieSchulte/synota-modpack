@@ -1,21 +1,37 @@
 package com.synota.core.progression;
 
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.locale.Language;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.biome.Biome;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
 /**
- * Classifies all 272 active NeoForge 1.21.1 biomes across all 5 progression dimensions
- * (Overworld: Vanilla / Terralith / Oh The Biomes We've Gone / Ars Nouveau / Ars Elemental /
- * Hexerei / EvilCraft / Streams Reflowing; The Aether &amp; Deep Aether; The Nether &amp; Incendium;
- * The End &amp; Nullscape; Eternal Starlight; plus Compact Machines) into cohesive Frontier Guild
- * Tiers with biome-specific atmospheric palettes, evocative region/flavor tags, and audio cue
- * profiles for Valheim-style Biome Banners — with zero raw ID fallbacks.
+ * Classifies all active NeoForge 1.21.1 biomes across all 5 progression dimensions
+ * (Overworld: Vanilla / Terralith / Oh The Biomes We've Gone / Hybrid Aquatic / Ars Nouveau /
+ * Ars Elemental / Hexerei / EvilCraft / Streams Reflowing; The Aether &amp; Deep Aether;
+ * The Nether &amp; Incendium; The End &amp; Nullscape; Eternal Starlight; plus Compact Machines)
+ * into cohesive Frontier Guild Tiers using authoritative {@code #synota:biome_tier_0..4} tags first
+ * (with keyword heuristics strictly as fallback for untagged biomes), plus atmospheric palettes,
+ * evocative region/flavor tags, and audio cue profiles for Valheim-style Biome Banners.
  */
 public final class BiomeTierResolver {
+    public static final TagKey<Biome> TAG_BIOME_TIER_0 =
+            TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("synota", "biome_tier_0"));
+    public static final TagKey<Biome> TAG_BIOME_TIER_1 =
+            TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("synota", "biome_tier_1"));
+    public static final TagKey<Biome> TAG_BIOME_TIER_2 =
+            TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("synota", "biome_tier_2"));
+    public static final TagKey<Biome> TAG_BIOME_TIER_3 =
+            TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("synota", "biome_tier_3"));
+    public static final TagKey<Biome> TAG_BIOME_TIER_4 =
+            TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("synota", "biome_tier_4"));
     public enum SoundProfile {
         HOMESTEAD,
         FRONTIER,
@@ -77,6 +93,15 @@ public final class BiomeTierResolver {
     private BiomeTierResolver() {}
 
     public static FrontierTier resolveTier(ResourceLocation dimensionId, ResourceLocation biomeId, Map<String, Integer> overrides) {
+        return resolveTier(dimensionId, null, biomeId, overrides);
+    }
+
+    public static FrontierTier resolveTier(
+            ResourceLocation dimensionId,
+            @Nullable Holder<Biome> biomeHolder,
+            ResourceLocation biomeId,
+            Map<String, Integer> overrides
+    ) {
         if (biomeId != null && overrides != null && !overrides.isEmpty()) {
             Integer exact = overrides.get(biomeId.toString());
             if (exact != null) {
@@ -88,13 +113,27 @@ public final class BiomeTierResolver {
             }
         }
 
+        // Authoritative data-driven #synota:biome_tier_0..4 biome tags win over heuristics
+        // (ensures biomeswevegone:allium_shrubland, compactmachines:machine, Hybrid Aquatic trenches,
+        // and all 290+ biomes match their exact curated tier on both client and server).
+        if (biomeHolder != null && biomeHolder.isBound()) {
+            if (biomeHolder.is(TAG_BIOME_TIER_0)) return FrontierTier.TIER_0;
+            if (biomeHolder.is(TAG_BIOME_TIER_1)) return FrontierTier.TIER_1;
+            if (biomeHolder.is(TAG_BIOME_TIER_2)) return FrontierTier.TIER_2;
+            if (biomeHolder.is(TAG_BIOME_TIER_3)) return FrontierTier.TIER_3;
+            if (biomeHolder.is(TAG_BIOME_TIER_4)) return FrontierTier.TIER_4;
+        }
+
         if (dimensionId != null) {
             String dim = dimensionId.toString().toLowerCase(Locale.ROOT);
             if ("minecraft:the_end".equals(dim)) {
                 return FrontierTier.TIER_4;
             }
-            if ("minecraft:the_nether".equals(dim) || dim.contains("eternal_starlight") || dim.contains("compactmachines")) {
+            if ("minecraft:the_nether".equals(dim) || dim.contains("eternal_starlight")) {
                 return FrontierTier.TIER_3;
+            }
+            if (dim.contains("compactmachines")) {
+                return FrontierTier.TIER_0;
             }
             if (dim.contains("aether")) {
                 return FrontierTier.TIER_2;
@@ -108,10 +147,25 @@ public final class BiomeTierResolver {
         String ns = biomeId.getNamespace().toLowerCase(Locale.ROOT);
         String path = biomeId.getPath().toLowerCase(Locale.ROOT);
 
+        // Explicit Homestead / Tier 0 fallback guards when Holder is unavailable
+        if ("compactmachines".equals(ns)
+                || ("biomeswevegone".equals(ns) && "allium_shrubland".equals(path))) {
+            return FrontierTier.TIER_0;
+        }
+        if ("hybrid_aquatic".equals(ns)) {
+            if (path.contains("trench") || path.contains("sulfuric")) {
+                return FrontierTier.TIER_2;
+            }
+            if (path.startsWith("deep_") || path.contains("deep_coral")) {
+                return FrontierTier.TIER_1;
+            }
+            return FrontierTier.TIER_0;
+        }
+
         if ("nullscape".equals(ns)) {
             return FrontierTier.TIER_4;
         }
-        if ("incendium".equals(ns) || "eternal_starlight".equals(ns) || "compactmachines".equals(ns) || "evilcraft".equals(ns)) {
+        if ("incendium".equals(ns) || "eternal_starlight".equals(ns) || "evilcraft".equals(ns)) {
             return FrontierTier.TIER_3;
         }
         if ("aether".equals(ns) || "deep_aether".equals(ns)) {
@@ -153,7 +207,16 @@ public final class BiomeTierResolver {
             ResourceLocation biomeId,
             Map<String, Integer> overrides
     ) {
-        FrontierTier tier = resolveTier(dimensionId, biomeId, overrides);
+        return resolvePresentation(dimensionId, null, biomeId, overrides);
+    }
+
+    public static BiomePresentation resolvePresentation(
+            ResourceLocation dimensionId,
+            @Nullable Holder<Biome> biomeHolder,
+            ResourceLocation biomeId,
+            Map<String, Integer> overrides
+    ) {
+        FrontierTier tier = resolveTier(dimensionId, biomeHolder, biomeId, overrides);
         String name = formatBiomeName(biomeId);
         String ns = biomeId != null ? biomeId.getNamespace().toLowerCase(Locale.ROOT) : "minecraft";
         String path = biomeId != null ? biomeId.getPath().toLowerCase(Locale.ROOT) : "";
@@ -306,8 +369,20 @@ public final class BiomeTierResolver {
         if (path.contains("skyland")) {
             return new BiomePresentation(tier, name, region, "Floating Highlands", 0x7AD4EB, 0xD8F5FF, 0xF0FBFF, SoundProfile.CELESTIAL_AETHER);
         }
-        if (path.contains("sakura") || path.contains("cherry") || path.contains("lavender") || path.contains("blooming")) {
-            return new BiomePresentation(tier, name, region, "Blossom Grove", 0xE68FB5, 0xFFD1E6, 0xFFF0F7, SoundProfile.HOMESTEAD);
+        if (path.contains("sakura") || path.contains("cherry") || path.contains("lavender") || path.contains("blooming") || path.contains("allium") || path.contains("rose_fields")) {
+            return new BiomePresentation(tier, name, region, "Blossom Meadow", 0xE68FB5, 0xFFD1E6, 0xFFF0F7, SoundProfile.HOMESTEAD);
+        }
+        if ("hybrid_aquatic".equals(ns)) {
+            if (path.contains("trench")) {
+                return new BiomePresentation(tier, name, "Overworld", "Abyssal Trench", 0x1D5C8A, 0x7CC7F2, 0xDCF2FF, SoundProfile.ABYSSAL_VOID);
+            }
+            if (path.contains("sulfuric")) {
+                return new BiomePresentation(tier, name, "Overworld", "Sulfuric Vent Caves", 0xC9B444, 0xFFF099, 0xFFFBE0, SoundProfile.TOXIC_NETHER);
+            }
+            if (path.contains("coral")) {
+                return new BiomePresentation(tier, name, "Overworld", path.contains("deep") ? "Deep Coral Reef" : "Sunlit Coral Reef", 0x3AC2C9, 0xA8F7FA, 0xE8FEFF, tier.level <= 0 ? SoundProfile.HOMESTEAD : SoundProfile.FRONTIER);
+            }
+            return new BiomePresentation(tier, name, "Overworld", "Coastal Waters", 0x3D9AD9, 0xA8DCFF, 0xE6F6FF, tier.level <= 0 ? SoundProfile.HOMESTEAD : SoundProfile.FRONTIER);
         }
         if (path.contains("bog") || path.contains("bayou") || path.contains("swamp") || path.contains("marsh") || path.contains("wetland")) {
             return new BiomePresentation(tier, name, region, "Misty Wetlands", 0x5BA37A, 0xBFE8CC, 0xEAFAF0, SoundProfile.FRONTIER);
@@ -388,7 +463,7 @@ public final class BiomeTierResolver {
         if (biomeId != null) {
             String ns = biomeId.getNamespace().toLowerCase(Locale.ROOT);
             return switch (ns) {
-                case "minecraft", "biomeswevegone", "terralith", "streamsreflowing", "evilcraft" -> "Overworld";
+                case "minecraft", "biomeswevegone", "terralith", "streamsreflowing", "evilcraft", "hybrid_aquatic" -> "Overworld";
                 case "eternal_starlight" -> "Eternal Starlight";
                 case "compactmachines" -> "Pocket Dimension";
                 case "ars_elemental", "ars_nouveau" -> "Arcane Wilds";

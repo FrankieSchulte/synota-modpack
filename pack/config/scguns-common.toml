@@ -12,6 +12,7 @@
 			enableBeamMining = false
 
 	[common.raids]
-		raidsEnabled = true
+		# Disabled in Synota 2.0 so nightly gun raids cannot ambush peaceful Tier 0 homesteads.
+		raidsEnabled = false
 		nightlyRaidChance = 0.03
 		minDaysBetweenRaids = 7

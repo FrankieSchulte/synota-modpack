@@ -648,5 +648,118 @@
 				}
 			]
 		}
+		{
+			id: "47B93C4704B4BFA4"
+			title: "Small Ships: High-Seas Voyaging"
+			subtitle: "Tier 0-2 · Cogs, Brigs, Galleys \\& Exploration XP"
+			x: 0.0d
+			y: 7.0d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "smallships:oak_cog" }
+			description: [
+				"Tectonic oceans span thousands of blocks — build a seaworthy Small Ships vessel to cross them swiftly with cargo holds and friends aboard.",
+				"",
+				"1. Start with a Cog or Galley (Tier 0-1), then upgrade to a Brig or Drakkar with mountable Cannons for Tier 2+ ocean expeditions.",
+				"",
+				"2. Sailing Small Ships directly awards Exploration Life Skill XP in Synota 2.0 alongside discovering new coastal biomes and structures."
+			]
+			tasks: [
+				{
+					id: "4F008620D9F6AB97"
+					type: "item"
+					item: { count: 1, id: "smallships:oak_cog" }
+				}
+			]
+			rewards: [
+				{
+					id: "43A9EBA201997F3C"
+					type: "item"
+					item: { count: 30, id: "lightmanscurrency:coin_copper" }
+				}
+				{
+					id: "2D4B2F64B027CC09"
+					type: "xp"
+					xp: 60
+				}
+			]
+		}
+		{
+			id: "1A2C83A52F355494"
+			title: "Hybrid Aquatic: Reefs, Trenches \\& Diving Gear"
+			subtitle: "Tier 0-2 · Coastal Reefs to Tier 2 Abyssal Trenches"
+			x: 2.2d
+			y: 7.0d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "hybrid_aquatic:diving_helmet" }
+			description: [
+				"Hybrid Aquatic enriches every ocean with Coral Reefs, Seagrass Beds, Tide Pools (Tier 0 safe coasts), Deep Coral Reefs (Tier 1), and Abyssal Trenches \\& Whale Falls (Tier 2).",
+				"",
+				"1. Craft a Diving Helmet to explore deeper waters safely, hunt for sunken crates, and prepare to challenge Karkinos.",
+				"",
+				"2. Shallow Tier 0 coasts stay free of aggressive sharks, while deep oceans and trenches harbor apex marine predators and rare deep-sea loot."
+			]
+			tasks: [
+				{
+					id: "35BCFF0B0EE9C500"
+					type: "item"
+					item: { count: 1, id: "hybrid_aquatic:diving_helmet" }
+				}
+			]
+			rewards: [
+				{
+					id: "144CC04A9A6DF59A"
+					type: "item"
+					item: { count: 2, id: "lightmanscurrency:coin_iron" }
+				}
+				{
+					id: "7A1BFE2799C52747"
+					type: "xp"
+					xp: 80
+				}
+			]
+		}
+		{
+			id: "42816FAF883B837B"
+			title: "Tom's Simple Storage: Early Base Hub"
+			subtitle: "Tier 1-2 · Searchable Chest Network Before RS2"
+			x: 4.4d
+			y: 7.0d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "toms_storage:crafting_terminal" }
+			description: [
+				"Bridge early-game chest walls smoothly into Tier 3 Refined Storage 2 with Tom's Simple Storage.",
+				"",
+				"1. Place an Inventory Connector touching your chests, barrels, or Functional Storage drawers, then attach a Crafting Terminal.",
+				"",
+				"2. Use Inventory Cables and Wireless Terminals to keep crafting effortless across your Tier 1-2 homestead."
+			]
+			tasks: [
+				{
+					id: "4A1A4A6B2BDF4B08"
+					type: "item"
+					item: { count: 1, id: "toms_storage:inventory_connector" }
+				}
+				{
+					id: "43063FAD76520E11"
+					type: "item"
+					item: { count: 1, id: "toms_storage:crafting_terminal" }
+				}
+			]
+			rewards: [
+				{
+					id: "5D9BABB0E5063A4D"
+					type: "item"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+				}
+				{
+					id: "4A291DA1CF17592C"
+					type: "xp"
+					xp: 60
+				}
+			]
+		}
 	]
 }

@@ -117,6 +117,7 @@ public final class WorldContextCollector {
             "eternal_starlight:the_gatekeeper",
             "eternal_starlight:starlight_golem",
             "eternal_starlight:lunar_monstrosity",
+            "eternal_starlight:permafrost",
             "eternal_starlight:solar_creeper",
             "cataclysm:netherite_monstrosity",
             "cataclysm:ignis",
@@ -126,11 +127,16 @@ public final class WorldContextCollector {
             "cataclysm:ancient_remnant",
             "cataclysm:maledictus",
             "cataclysm:scylla",
+            "cataclysm:the_prowler",
+            "block_factorys_bosses:yeti",
+            "block_factorys_bosses:sandworm",
+            "block_factorys_bosses:kraken",
+            "block_factorys_bosses:infernal_dragon",
+            "block_factorys_bosses:underworld_knight",
+            "hybrid_aquatic:karkinos",
             "irons_spellbooks:dead_king",
             "irons_spellbooks:fire_boss",
-            "born_in_chaos_v1:lord_pumpkinhead",
-            "mario64_dimension:king_bob_omb",
-            "mario64_dimension:chain_chomp"
+            "born_in_chaos_v1:lord_pumpkinhead"
     );
 
     private WorldContextCollector() {}

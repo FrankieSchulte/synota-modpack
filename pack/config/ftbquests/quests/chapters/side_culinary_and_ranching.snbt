@@ -852,5 +852,128 @@
 				}
 			]
 		}
+		{
+			id: "4FAED2A3FD0DB9C7"
+			title: "Tide: Deep Angling \\& Fishing Journal"
+			subtitle: "Tier 0-2 · Biome Fish, Custom Rods \\& Crates"
+			x: 0.0d
+			y: 7.0d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "tide:fishing_journal" }
+			description: [
+				"Tide overhauls fishing with biome-specific catches, a collectible Fishing Journal, customizable rods at an Angling Table, and tiered loot crates.",
+				"",
+				"1. Craft an Angling Table and Fishing Journal to track catches across shallow coasts, deep oceans, the Nether, and The End.",
+				"",
+				"2. Upgrade to an Iron or Diamond Fishing Rod and slot custom Hooks, Bobbers, and Lines for rare catches (plus Homesteading Life Skill XP!)."
+			]
+			tasks: [
+				{
+					id: "4902342C912D65F2"
+					type: "item"
+					item: { count: 1, id: "tide:fishing_journal" }
+				}
+				{
+					id: "12D74C8E1930B386"
+					type: "item"
+					item: { count: 1, id: "tide:angling_table" }
+				}
+			]
+			rewards: [
+				{
+					id: "4BB6E7629B907B78"
+					type: "item"
+					item: { count: 20, id: "lightmanscurrency:coin_copper" }
+				}
+				{
+					id: "4195F6689A63AB76"
+					type: "xp"
+					xp: 50
+				}
+			]
+		}
+		{
+			id: "4AF949E84CE3B679"
+			title: "Crabber's \\& Ocean's Delight: Coastal Cuisine"
+			subtitle: "Tier 0-2 · Crab Traps, Shellfish \\& Gourmet Seafood"
+			x: 2.2d
+			y: 7.0d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "crabbersdelight:crab_trap" }
+			description: [
+				"Harvest shellfish passively with Crabber's Delight Crab Traps and cook hearty seafood meals from Crabber's Delight and Ocean's Delight.",
+				"",
+				"1. Place a Crab Trap in open water and stock it with bait to catch crabs, shrimp, clams, and pearls.",
+				"",
+				"2. Cook Clam Chowder, Guardian Soup, or Seagrass Salad — all Ocean Bundle meals count toward Spice of Life: Onion and Homesteading Life Skill XP."
+			]
+			tasks: [
+				{
+					id: "49085EA213301050"
+					type: "item"
+					item: { count: 1, id: "crabbersdelight:crab_trap" }
+				}
+				{
+					id: "39FE369455F47312"
+					type: "item"
+					item: { count: 1, id: "crabbersdelight:clam_chowder" }
+				}
+			]
+			rewards: [
+				{
+					id: "4DE74E23B48D6928"
+					type: "item"
+					item: { count: 25, id: "lightmanscurrency:coin_copper" }
+				}
+				{
+					id: "44613B13A8DB9C6B"
+					type: "xp"
+					xp: 60
+				}
+			]
+		}
+		{
+			id: "445F51C84A5A214E"
+			title: "Let's Do Beachparty: Palm Bar \\& Cocktails"
+			subtitle: "Tier 0-1 · Tropical Drinks \\& Coastal Resort"
+			x: 4.4d
+			y: 7.0d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "beachparty:palm_bar" }
+			description: [
+				"Build a seaside resort with Beachparty palm timber, sun loungers, and a working Palm Bar.",
+				"",
+				"1. Craft a Palm Bar to mix refreshing tropical drinks like Coconut Cocktails for culinary diversity and Homesteading XP.",
+				"",
+				"2. Check JEI for Beachparty coastal wearables like Sunglasses and Swim Wings, plus the Mini Fridge for freezing ice."
+			]
+			tasks: [
+				{
+					id: "4161EF418B547095"
+					type: "item"
+					item: { count: 1, id: "beachparty:palm_bar" }
+				}
+				{
+					id: "4549E49EF57F573E"
+					type: "item"
+					item: { count: 1, id: "beachparty:coconut_cocktail" }
+				}
+			]
+			rewards: [
+				{
+					id: "4286A32E30195552"
+					type: "item"
+					item: { count: 20, id: "lightmanscurrency:coin_copper" }
+				}
+				{
+					id: "64E8F093D06B2A21"
+					type: "xp"
+					xp: 50
+				}
+			]
+		}
 	]
 }

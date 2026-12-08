@@ -392,6 +392,13 @@ public final class SkillRegistry {
                 .icon("minecraft:ender_eye").maxRank(3)
                 .desc(r -> "Every 4th Spellblade hit: 3.2b arcane burst (" + (35 + r * 12) + "% magic AoE).")
                 .build());
+        reg(SkillPerk.builder("melee_spellblade_flux", "Arcane Flux", SkillCategory.MELEE, PerkSubcategory.MELEE_SPELLBLADE, SkillRarity.EPIC)
+                .icon("minecraft:amethyst_shard").maxRank(3)
+                .attrMultBase("irons_spellbooks:spell_power", 0.04)
+                .attrAdd("ars_nouveau:ars_nouveau.perk.spell_damage", 0.45)
+                .attrMultBase("minecraft:generic.attack_speed", 0.04)
+                .desc(r -> "+" + (r * 4) + "% Spell Power, +" + String.format("%.2f", r * 0.45) + " Ars Dmg & +" + (r * 4) + "% Atk Spd.")
+                .build());
 
         // Legendary (1% normal / Guaranteed 3-card draft every 5 levels!)
         reg(SkillPerk.builder("melee_leg_double_strike", "Twin Echo Strike", SkillCategory.MELEE, PerkSubcategory.MELEE_FAST, SkillRarity.LEGENDARY)
@@ -430,6 +437,21 @@ public final class SkillRegistry {
                 .attrMultBase("minecraft:generic.attack_speed", 0.08)
                 .attrAdd("epicfight:armor_negation", 8.0)
                 .desc(r -> "+" + (r * 10) + "% Melee Dmg, +" + (r * 8) + "% Atk Spd & +" + (r * 8) + "% Armor Negation.")
+                .build());
+        reg(SkillPerk.builder("melee_leg_runeblade_sovereign", "Runeblade Sovereign", SkillCategory.MELEE, PerkSubcategory.MELEE_SPELLBLADE, SkillRarity.LEGENDARY)
+                .icon("minecraft:echo_shard").maxRank(3)
+                .attrMultBase("puffish_attributes:melee_damage", 0.06)
+                .attrMultBase("irons_spellbooks:spell_power", 0.06)
+                .attrMultBase("irons_spellbooks:max_mana", 0.08)
+                .attrMultBase("ars_nouveau:ars_nouveau.perk.max_mana", 0.08)
+                .desc(r -> "+" + (r * 6) + "% Melee Dmg, +" + (r * 6) + "% Spell Power & +" + (r * 8) + "% Max Mana.")
+                .build());
+        reg(SkillPerk.builder("melee_leg_horizon_lance", "Horizon Lancer", SkillCategory.MELEE, PerkSubcategory.MELEE_REACH, SkillRarity.LEGENDARY)
+                .icon("minecraft:breeze_rod").maxRank(3)
+                .attrAdd("minecraft:player.entity_interaction_range", 0.18)
+                .attrMultBase("puffish_attributes:melee_damage", 0.06)
+                .attrMultBase("puffish_attributes:armor_shred", 0.05)
+                .desc(r -> "+" + String.format("%.2f", r * 0.18) + " Reach, +" + (r * 6) + "% Melee Dmg & +" + (r * 5) + "% Armor Shred.")
                 .build());
     }
 
@@ -608,6 +630,12 @@ public final class SkillRegistry {
                 .icon("minecraft:redstone").maxRank(3)
                 .desc(r -> "Thrown hits heal " + String.format("%.1f", r * 0.5) + "h (1.5s CD) & +" + (r * 8) + "% vs Bleeding.")
                 .build());
+        reg(SkillPerk.builder("ranged_energy_overdrive", "Plasma Overdrive", SkillCategory.RANGED, PerkSubcategory.RANGED_ENERGY_HEAVY, SkillRarity.EPIC)
+                .icon("minecraft:glowstone_dust").maxRank(3)
+                .attrMultBase("puffish_attributes:ranged_damage", 0.05)
+                .attrMultBase("puffish_attributes:ranged_resistance_shred", 0.06)
+                .desc(r -> "+" + (r * 5) + "% Ranged Dmg & +" + (r * 6) + "% Ranged Armor Shred.")
+                .build());
 
         // Legendary (1% normal / Guaranteed 3-card draft every 5 levels!)
         reg(SkillPerk.builder("ranged_leg_rail_pierce", "Skewering Lance", SkillCategory.RANGED, PerkSubcategory.RANGED_GENERAL, SkillRarity.LEGENDARY)
@@ -642,6 +670,20 @@ public final class SkillRegistry {
                 .icon("minecraft:nether_star").maxRank(3)
                 .attrMultBase("puffish_attributes:ranged_damage", 0.10)
                 .desc(r -> "+" + (r * 10) + "% Ranged Dmg, +" + (r * 15) + "% Reload Spd & +" + (r * 8) + "% Crit.")
+                .build());
+        reg(SkillPerk.builder("ranged_leg_ironclad_barrage", "Ironclad Barrage", SkillCategory.RANGED, PerkSubcategory.RANGED_FIREARMS, SkillRarity.LEGENDARY)
+                .icon("minecraft:iron_nugget").maxRank(3)
+                .attrMultBase("puffish_attributes:ranged_damage", 0.06)
+                .attrMultBase("puffish_attributes:ranged_resistance_shred", 0.06)
+                .attrMultBase("puffish_attributes:sprinting_speed", 0.04)
+                .desc(r -> "+" + (r * 6) + "% Ranged Dmg, +" + (r * 6) + "% Ranged Shred & +" + (r * 4) + "% Sprint Spd.")
+                .build());
+        reg(SkillPerk.builder("ranged_leg_storm_javelin", "Storm Javelin", SkillCategory.RANGED, PerkSubcategory.RANGED_THROWN, SkillRarity.LEGENDARY)
+                .icon("minecraft:heart_of_the_sea").maxRank(3)
+                .attrMultBase("puffish_attributes:ranged_damage", 0.07)
+                .attrMultBase("puffish_attributes:ranged_resistance_shred", 0.05)
+                .attrMultBase("minecraft:generic.movement_speed", 0.04)
+                .desc(r -> "+" + (r * 7) + "% Ranged Dmg, +" + (r * 5) + "% Ranged Shred & +" + (r * 4) + "% Move Spd.")
                 .build());
     }
 
@@ -854,6 +896,13 @@ public final class SkillRegistry {
                 .icon("minecraft:goat_horn").maxRank(3)
                 .desc(r -> "Support spells grant nearby allies Strength I & Haste I (" + (4 + r * 2) + "s).")
                 .build());
+        reg(SkillPerk.builder("magic_support_sanctified_hymn", "Sanctified Hymn", SkillCategory.MAGIC, PerkSubcategory.MAGIC_SUPPORT, SkillRarity.EPIC)
+                .icon("minecraft:bell").maxRank(3)
+                .attrAdd("irons_spellbooks:cooldown_reduction", 0.05)
+                .attrMultBase("irons_spellbooks:mana_regen", 0.08)
+                .attrMultBase("ars_nouveau:ars_nouveau.perk.mana_regen", 0.08)
+                .desc(r -> "+" + (r * 5) + "% Spell CDR & +" + (r * 8) + "% Mana Regen (Iron's & Ars).")
+                .build());
 
         // Legendary (1% normal / Guaranteed 3-card draft every 5 levels!)
         reg(SkillPerk.builder("magic_leg_free_cast", "Zero-Cost Conduit", SkillCategory.MAGIC, PerkSubcategory.MAGIC_GENERAL, SkillRarity.LEGENDARY)
@@ -894,6 +943,22 @@ public final class SkillRegistry {
                 .attrMultBase("irons_spellbooks:spell_power", 0.04)
                 .attrAdd("ars_nouveau:ars_nouveau.perk.spell_damage", 0.45)
                 .desc(r -> "+" + (r * 14) + "% Mana, +" + (r * 12) + "% Regen, +" + (r * 4) + "% Spell Pwr, +" + (r * 3) + "% Free Cast.")
+                .build());
+        reg(SkillPerk.builder("magic_leg_celestial_choir", "Celestial Choir", SkillCategory.MAGIC, PerkSubcategory.MAGIC_SUPPORT, SkillRarity.LEGENDARY)
+                .icon("minecraft:golden_apple").maxRank(3)
+                .attrMultBase("puffish_attributes:healing", 0.06)
+                .attrAdd("irons_spellbooks:cooldown_reduction", 0.06)
+                .attrMultBase("irons_spellbooks:max_mana", 0.10)
+                .attrMultBase("ars_nouveau:ars_nouveau.perk.max_mana", 0.10)
+                .desc(r -> "+" + (r * 6) + "% Healing, +" + (r * 6) + "% Spell CDR & +" + (r * 10) + "% Max Mana.")
+                .build());
+        reg(SkillPerk.builder("magic_leg_font_of_life", "Font of Life", SkillCategory.MAGIC, PerkSubcategory.MAGIC_HEALING, SkillRarity.LEGENDARY)
+                .icon("minecraft:glistering_melon_slice").maxRank(3)
+                .attrMultBase("puffish_attributes:healing", 0.09)
+                .attrAdd("minecraft:generic.max_health", 1.5)
+                .attrMultBase("irons_spellbooks:mana_regen", 0.08)
+                .attrMultBase("ars_nouveau:ars_nouveau.perk.mana_regen", 0.08)
+                .desc(r -> "+" + (r * 9) + "% Healing, +" + String.format("%.1f", r * 1.5) + " Max HP & +" + (r * 8) + "% Mana Regen.")
                 .build());
     }
 
@@ -1117,6 +1182,14 @@ public final class SkillRegistry {
         reg(SkillPerk.builder("def_leg_vanguard_oath", "Vanguard's Oath", SkillCategory.DEFENSE, PerkSubcategory.DEFENSE_ARMOR, SkillRarity.LEGENDARY)
                 .icon("minecraft:beacon").maxRank(3)
                 .desc(r -> "Allies (12b) -" + (6 + r * 4) + "% dmg; heavy hits give both Regen II (4s).")
+                .build());
+        reg(SkillPerk.builder("def_leg_tempest_bulwark", "Tempest Bulwark", SkillCategory.DEFENSE, PerkSubcategory.DEFENSE_SHIELD, SkillRarity.LEGENDARY)
+                .icon("minecraft:heavy_core").maxRank(3)
+                .attrAdd("minecraft:generic.armor", 0.75)
+                .attrAdd("minecraft:generic.armor_toughness", 0.5)
+                .attrAdd("minecraft:generic.knockback_resistance", 0.08)
+                .attrMultBase("puffish_attributes:damage_reflection", 0.08)
+                .desc(r -> "+" + String.format("%.2f", r * 0.75) + " Armor, +" + String.format("%.1f", r * 0.5) + " Toughness, +" + (r * 8) + "% KB Res & +" + (r * 8) + "% Reflect.")
                 .build());
     }
 }

@@ -434,6 +434,7 @@ global.synota.synotaRestrictItemsSoftLoot('synota/t3_gear_balance_weapons', E_T3
   'occultism:butcher_knife',
   'occultism:iesnium_butcher_knife',
   'occultism:true_sight_staff',
+  'occultism:otherworld_goggles',
   'forbidden_arcanus:magic_wand',
   'forbidden_arcanus:netherite_blacksmith_gavel',
   'forbidden_arcanus:reinforced_deorum_blacksmith_gavel',

@@ -119,8 +119,9 @@ public final class CombatBalanceTable {
         melee.put("enigmaticlegacyplus:annihilating_sword", new MeleeOverride(15.5, Double.NaN)); // 24.8 raw + ability
         melee.put("block_factorys_bosses:knight_sword", new MeleeOverride(14.5, 1.45));       // 21.0 raw + 3.5 soul slash = 24.5 DPS
         melee.put("wom:tormented_mind", new MeleeOverride(15.5, 1.25));                       // 19.4 raw + berserker cleave (fixed ID from wom:torment)
-        // Extended Industrialization electric tools default to 4.0 attack speed (64-84 DPS raw!);
-        // bring them cleanly into the Tier 4 melee/tool budget when charged.
+        // Extended Industrialization tools default to 4.0 attack speed (32-84 DPS raw!);
+        // bring Tier 2 Steam Chainsaw and Tier 4 electric tools cleanly into their tier budgets.
+        melee.put("extended_industrialization:steam_chainsaw", new MeleeOverride(8.5, 1.45));       // 12.3 raw DPS in Tier 2 (was 32.0 raw DPS!)
         melee.put("extended_industrialization:nano_saber", new MeleeOverride(13.0, 1.70));    // 22.1 raw + 3.0 plasma sweep = 25.1 DPS (was 64.0!)
         melee.put("extended_industrialization:ultimate_laser_drill", new MeleeOverride(14.0, 1.35)); // 18.9 raw + 2.5 laser shear = 21.4 DPS (was 84.0!)
         melee.put("extended_industrialization:electric_chainsaw", new MeleeOverride(12.0, 1.25));    // 15.0 raw + 2.5 rotary shred = 17.5 DPS (was 44.0!)
@@ -353,9 +354,11 @@ public final class CombatBalanceTable {
         Map<String, Double> bosses = new LinkedHashMap<>();
         // Tier 1 Frontier Bosses (tuned for Iron/Bronze ~15-16 armor without sloggy HP sponges)
         bosses.put("mowziesmobs:ferrous_wroughtnaut", 110.0);                          // Vanilla 40 HP (back-weakspot only; was 260!)
+        bosses.put("mowziesmobs:sculptor", 160.0);                                     // Mountain monastery guardian (T1)
         bosses.put("mowziesmobs:umvuthi", 200.0);                                      // Vanilla 150 HP + healer waves (was 280)
         bosses.put("mowziesmobs:frostmaw", 260.0);                                     // Vanilla 250 HP (was 340)
         bosses.put("bosses_of_mass_destruction:void_blossom", 260.0);                  // Vanilla 350 HP + healing blooms (was 380)
+        bosses.put("hybrid_aquatic:karkinos", 260.0);                                  // Ocean Bundle crustacean boss (T1-T2)
         // Tier 2 Aether, Bosses' Rise & BiC Bosses
         bosses.put("block_factorys_bosses:yeti", 400.0);                               // Was 250
         bosses.put("block_factorys_bosses:sandworm", 400.0);                           // Was 200
@@ -432,23 +435,29 @@ public final class CombatBalanceTable {
     }
 
     /**
-     * Computes a smooth damage scale multiplier (<= 1.0) for Scorched Guns Neoforged firearms so
-     * extreme sustained-DPS / alpha outliers (e.g., 100-160 DPS automatic rifles or 65-88 alpha slugs
-     * that bypass vanilla i-frames) stay aligned with Synota's Tier 1-4 combat progression curve
-     * while leaving balanced firearms completely untouched (1.0).
+     * Computes a smooth damage scale multiplier for Scorched Guns Neoforged firearms so:
+     * 1) Extreme sustained-DPS / alpha outliers stay capped inside Synota's Tier 1-4 combat progression curve.
+     * 2) Severely underpowered early black-powder / slow-reload Tier 1-2 combat guns (e.g. 2.7-4.8 raw DPS)
+     *    receive a gentle floor boost so they remain competitive with Tier 0-1 bows and swords.
      */
     public static double computeScorchedGunScale(int tier, double rawShotDamage, double rawSustainedDps) {
         if (rawShotDamage <= 0.0 || rawSustainedDps <= 0.0) return 1.0;
         double maxSustainedDps;
         double maxShotAlpha;
+        double minSustainedDps = 0.0;
+        double maxBoost = 1.0;
         switch (tier) {
             case 0, 1 -> {
                 maxSustainedDps = 12.0;
-                maxShotAlpha = 18.0;
+                maxShotAlpha = 20.0;
+                minSustainedDps = 7.5;
+                maxBoost = 1.85;
             }
             case 2 -> {
                 maxSustainedDps = 16.0;
-                maxShotAlpha = 24.0;
+                maxShotAlpha = 26.0;
+                minSustainedDps = 10.5;
+                maxBoost = 1.65;
             }
             case 3 -> {
                 maxSustainedDps = 21.5;
@@ -462,8 +471,19 @@ public final class CombatBalanceTable {
         double dpsScale = rawSustainedDps > maxSustainedDps ? (maxSustainedDps / rawSustainedDps) : 1.0;
         double alphaScale = rawShotDamage > maxShotAlpha ? (maxShotAlpha / rawShotDamage) : 1.0;
         double scale = Math.min(dpsScale, alphaScale);
-        if (scale >= 0.99) return 1.0;
-        return Math.max(0.12, scale);
+        if (scale < 0.99) {
+            return Math.max(0.12, scale);
+        }
+        // Gentle floor boost for slow-reloading Tier 1-2 combat firearms (exclude non-combat utility gadgets < 4 dmg)
+        if (minSustainedDps > 0.0 && rawShotDamage >= 4.0 && rawSustainedDps < minSustainedDps) {
+            double needed = minSustainedDps / rawSustainedDps;
+            double alphaRoom = maxShotAlpha / rawShotDamage;
+            double boosted = Math.min(maxBoost, Math.min(needed, alphaRoom));
+            if (boosted > 1.02) {
+                return boosted;
+            }
+        }
+        return 1.0;
     }
 
     private static void addSet(Map<String, ArmorPieceTarget> map, String prefix,

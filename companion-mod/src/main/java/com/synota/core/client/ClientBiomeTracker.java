@@ -66,14 +66,15 @@ public final class ClientBiomeTracker {
             dimensionArrivalDelay--;
             if (dimensionArrivalDelay == 0) {
                 ResourceLocation dimId = mc.level.dimension().location();
-                Optional<ResourceKey<Biome>> keyOpt = mc.level.getBiome(mc.player.blockPosition()).unwrapKey();
+                Holder<Biome> arrivalHolder = mc.level.getBiome(mc.player.blockPosition());
+                Optional<ResourceKey<Biome>> keyOpt = arrivalHolder.unwrapKey();
                 if (keyOpt.isPresent()) {
                     ResourceLocation biomeId = keyOpt.get().location();
                     confirmedBiome = biomeId;
                     confirmedDimension = dimId;
                     pendingBiome = null;
                     pendingTicks = 0;
-                    announceBiome(dimId, biomeId, true);
+                    announceBiome(dimId, arrivalHolder, biomeId, true);
                 }
             }
             return;
@@ -105,7 +106,7 @@ public final class ClientBiomeTracker {
             confirmedDimension = dimId;
             pendingBiome = null;
             pendingTicks = 0;
-            announceBiome(dimId, biomeId, true);
+            announceBiome(dimId, biomeHolder, biomeId, true);
             return;
         }
 
@@ -122,7 +123,7 @@ public final class ClientBiomeTracker {
                 confirmedDimension = dimId;
                 pendingBiome = null;
                 pendingTicks = 0;
-                announceBiome(dimId, biomeId, false);
+                announceBiome(dimId, biomeHolder, biomeId, false);
             }
         } else {
             pendingBiome = biomeId;
@@ -130,9 +131,9 @@ public final class ClientBiomeTracker {
         }
     }
 
-    private static void announceBiome(ResourceLocation dimId, ResourceLocation biomeId, boolean forceShow) {
+    private static void announceBiome(ResourceLocation dimId, Holder<Biome> biomeHolder, ResourceLocation biomeId, boolean forceShow) {
         BiomeTierResolver.BiomePresentation pres = BiomeTierResolver.resolvePresentation(
-                dimId, biomeId, ClientProgressState.getBiomeOverrides()
+                dimId, biomeHolder, biomeId, ClientProgressState.getBiomeOverrides()
         );
         boolean isDanger = pres.tier().level > ClientProgressState.getPartyTier();
 

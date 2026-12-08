@@ -817,6 +817,11 @@ def audit_weapons_and_armor(idx: JarIndex) -> dict[str, Any]:
         "modern_industrialization:stainless_steel_blade", "modern_industrialization:tin_blade",
         "modern_industrialization:titanium_blade",
         "born_in_chaos_v1:monster_flesh", "born_in_chaos_v1:smoked_monster_flesh",
+        # Phantom tag-only entry in deep_aether/data/aether/tags/item/treated_as_aether_item.json (no registered item/model/lang)
+        "deep_aether:magnetic_staff",
+        # Non-existent cosmetic decoration IDs in Extended Industrialization 1.21.1 (removed in 72d590d)
+        "extended_industrialization:nyano_helmet",
+        "extended_industrialization:nyano_quantum_helmet",
     }
 
     weapons: set[str] = set(idx.scguns_guns)
@@ -1414,14 +1419,14 @@ def audit_loot_tables(idx: JarIndex) -> dict[str, Any]:
         if ns == "minecraft":
             if path == "chests/end_city_treasure":
                 return 4
-            if path.startswith(("chests/bastion_", "chests/ancient_city")) or path == "chests/nether_bridge":
+            if path.startswith(("chests/bastion_", "chests/ancient_city", "chests/nether_fortress/")) or path == "chests/nether_bridge":
                 return 3
-            if path.startswith(("chests/trial_chambers/", "pots/trial_chambers/", "chests/illager_mansion/", "chests/stronghold_")) or path in ("chests/woodland_mansion", "chests/chest_level_3"):
+            if path.startswith(("chests/trial_chambers/", "pots/trial_chambers/", "chests/illager_mansion/", "chests/stronghold_", "chests/shater")) or path in ("chests/woodland_mansion", "chests/chest_level_3", "chests/firewell_d"):
                 return 2
             if path.startswith(("chests/shipwreck_", "chests/underwater_ruin_")) or path in (
                 "chests/abandoned_mineshaft", "chests/simple_dungeon", "chests/desert_pyramid",
                 "chests/jungle_temple", "chests/ruined_portal", "chests/buried_treasure",
-                "chests/pillager_outpost", "chests/igloo_chest", "chests/chest_level_2",
+                "chests/pillager_outpost", "chests/igloo_chest", "chests/chest_level_1", "chests/chest_level_2",
             ):
                 return 1
             return 0
@@ -1468,11 +1473,23 @@ def audit_loot_tables(idx: JarIndex) -> dict[str, Any]:
                 return 1
             return 0
         if ns == "block_factorys_bosses":
-            if path.startswith("chests/dragon_tower"):
-                return 4
             if path.startswith("chests/underworld_arena"):
+                return 4
+            if path.startswith("chests/dragon_tower"):
                 return 3
             return 0
+        if ns in ("beachparty", "crabbersdelight"):
+            return 1 if path.startswith("chests/") else 0
+        if ns == "tide":
+            if not path.startswith("chests/crates/"):
+                return 0
+            if "end" in path or "purpur" in path:
+                return 4
+            if any(k in path for k in ("nether", "obsidian", "crimson", "warped")):
+                return 3
+            if "deep" in path or "ocean" in path:
+                return 2
+            return 1
         if ns == "hexerei":
             if path in ("chests/dark_coven_coffer", "chests/nature_coven_coffer"):
                 return 2
@@ -1518,9 +1535,9 @@ def audit_loot_tables(idx: JarIndex) -> dict[str, Any]:
         if ns == "dungeons_arise":
             if not path.startswith("chests/"):
                 return 0
-            if path.startswith(("chests/heavenly_rider/", "chests/heavenly_challenger/", "chests/heavenly_conqueror/")):
+            if path.startswith("chests/aviary/"):
                 return 4
-            if path.startswith(("chests/bandit_towers/", "chests/ceryneian_hind/", "chests/coliseum/", "chests/foundry/", "chests/keep_kayra/", "chests/mechanical_nest/", "chests/mining_system/", "chests/monastery/", "chests/mushroom_mines/", "chests/plague_asylum/", "chests/scorched_mines/", "chests/shiraz_palace/", "chests/typhon/", "chests/mines_treasure_big")):
+            if path.startswith(("chests/bandit_towers/", "chests/ceryneian_hind/", "chests/coliseum/", "chests/foundry/", "chests/heavenly_rider/", "chests/heavenly_challenger/", "chests/heavenly_conqueror/", "chests/keep_kayra/", "chests/mechanical_nest/", "chests/mining_system/", "chests/monastery/", "chests/mushroom_mines/", "chests/plague_asylum/", "chests/scorched_mines/", "chests/shiraz_palace/", "chests/typhon/", "chests/mines_treasure_big")):
                 return 3
             if path.startswith(("chests/fishing_hut/", "chests/wishing_well/", "chests/small_prairie_house/", "chests/merchant_campsite/", "chests/small_blimp/", "chests/greenwood_pub/", "chests/jungle_tree_house/", "chests/mines_treasure_small")):
                 return 1

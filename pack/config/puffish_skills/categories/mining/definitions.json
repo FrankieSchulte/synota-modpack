@@ -1,7 +1,7 @@
 {
   "mining_origin": {
     "title": "Frontier Miner",
-    "description": "+6% Mining Speed and unlocks Deep Prospector & Foundry Forgesmith paths.",
+    "description": "+4.5% Mining Speed. Unlocks both specialization branches.",
     "icon": {
       "type": "item",
       "data": {
@@ -21,7 +21,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:mining_speed",
-          "value": 0.06,
+          "value": 0.045,
           "operation": "multiply_base"
         }
       }
@@ -29,7 +29,7 @@
   },
   "mining_foundation": {
     "title": "Delver's Technique",
-    "description": "+6% Mining Speed and +6% Pickaxe Speed.",
+    "description": "+4.5% Mining Speed, +4.5% Pickaxe Speed.",
     "icon": {
       "type": "item",
       "data": {
@@ -49,7 +49,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:mining_speed",
-          "value": 0.06,
+          "value": 0.045,
           "operation": "multiply_base"
         }
       },
@@ -57,7 +57,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:pickaxe_speed",
-          "value": 0.06,
+          "value": 0.045,
           "operation": "multiply_base"
         }
       }
@@ -65,7 +65,7 @@
   },
   "mining_excavator": {
     "title": "Excavator's Rhythm",
-    "description": "+6% Mining Speed and +8% Pickaxe Speed.",
+    "description": "+4.5% Mining Speed, +6% Pickaxe Speed.",
     "icon": {
       "type": "item",
       "data": {
@@ -85,7 +85,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:mining_speed",
-          "value": 0.06,
+          "value": 0.045,
           "operation": "multiply_base"
         }
       },
@@ -93,7 +93,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:pickaxe_speed",
-          "value": 0.08,
+          "value": 0.06,
           "operation": "multiply_base"
         }
       }
@@ -101,7 +101,7 @@
   },
   "mining_earthmover": {
     "title": "Tunnel Earthmover",
-    "description": "+12% Shovel Speed and +6% Experience Gain.",
+    "description": "+12% Shovel Speed, +6% XP Gain.",
     "icon": {
       "type": "item",
       "data": {
@@ -137,7 +137,7 @@
   },
   "mining_fortune": {
     "title": "Prospector's Eye",
-    "description": "+1 Bonus Fortune level when mining.",
+    "description": "+1 Fortune.",
     "icon": {
       "type": "item",
       "data": {
@@ -165,7 +165,7 @@
   },
   "mining_shaft_work": {
     "title": "Deep Shaft Cadence",
-    "description": "+8% Pickaxe Speed and +6% Mining Speed.",
+    "description": "+6% Pickaxe Speed, +4.5% Mining Speed.",
     "icon": {
       "type": "item",
       "data": {
@@ -185,7 +185,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:pickaxe_speed",
-          "value": 0.08,
+          "value": 0.06,
           "operation": "multiply_base"
         }
       },
@@ -193,7 +193,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:mining_speed",
-          "value": 0.06,
+          "value": 0.045,
           "operation": "multiply_base"
         }
       }
@@ -201,7 +201,7 @@
   },
   "mining_rotary": {
     "title": "Rotary Bore",
-    "description": "+10% Pickaxe Speed, +10% Shovel Speed & +8% Experience Gain.",
+    "description": "+7.5% Pickaxe Speed, +10% Shovel Speed, +8% XP Gain.",
     "icon": {
       "type": "item",
       "data": {
@@ -221,7 +221,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:pickaxe_speed",
-          "value": 0.1,
+          "value": 0.075,
           "operation": "multiply_base"
         }
       },
@@ -245,7 +245,7 @@
   },
   "mining_crystal_sense": {
     "title": "Crystalline Sense",
-    "description": "+10% Experience Gain and +6% Gem & Metal Shipping Value.",
+    "description": "+10% XP Gain, +2.5% Gem/Ore Shipping Value.",
     "icon": {
       "type": "item",
       "data": {
@@ -273,7 +273,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "shippingbin:gem_sell_multiplier",
-          "value": 0.06,
+          "value": 0.025,
           "operation": "addition"
         }
       }
@@ -281,7 +281,7 @@
   },
   "mining_rich_veins": {
     "title": "Rich Veins",
-    "description": "+10% Mining Speed, +10% Experience Gain & +6% Gem & Metal Shipping Value.",
+    "description": "+7.5% Mining Speed, +10% XP Gain, +2.5% Gem/Ore Shipping Value.",
     "icon": {
       "type": "item",
       "data": {
@@ -301,7 +301,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:mining_speed",
-          "value": 0.1,
+          "value": 0.075,
           "operation": "multiply_base"
         }
       },
@@ -317,7 +317,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "shippingbin:gem_sell_multiplier",
-          "value": 0.06,
+          "value": 0.025,
           "operation": "addition"
         }
       }
@@ -325,7 +325,7 @@
   },
   "mining_apex_excavator": {
     "title": "Apex: Grand Excavator",
-    "description": "Mutually exclusive with Aegis Forgemaster. +1 Bonus Fortune (+2 max), +16% Mining Speed, +16% Experience Gain & +10% Gem & Metal Shipping Value.",
+    "description": "+1 Fortune, +12% Mining Speed, +16% XP Gain, +4.5% Gem/Ore Shipping Value. (Apex Ultimate \u2014 mutually exclusive.)",
     "icon": {
       "type": "item",
       "data": {
@@ -353,7 +353,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:mining_speed",
-          "value": 0.16,
+          "value": 0.12,
           "operation": "multiply_base"
         }
       },
@@ -369,7 +369,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "shippingbin:gem_sell_multiplier",
-          "value": 0.1,
+          "value": 0.045,
           "operation": "addition"
         }
       }
@@ -377,7 +377,7 @@
   },
   "mining_smeltery": {
     "title": "Smeltery Endurance",
-    "description": "+0.5 Armor Toughness and +6% Knockback Resistance.",
+    "description": "+0.5 Armor Toughness, +6% Knockback Resistance.",
     "icon": {
       "type": "item",
       "data": {
@@ -413,7 +413,7 @@
   },
   "mining_slag_guard": {
     "title": "Foundry Apron",
-    "description": "+0.5 Armor and +2% All Damage Resistance.",
+    "description": "+0.5 Armor, +2% Damage Resistance.",
     "icon": {
       "type": "item",
       "data": {
@@ -449,7 +449,7 @@
   },
   "mining_foundry_export": {
     "title": "Guild Foundry Export",
-    "description": "+8% Gem & Metal Shipping Value and +0.5 Armor Toughness.",
+    "description": "+3.5% Gem/Ore Shipping Value, +0.5 Armor Toughness.",
     "icon": {
       "type": "item",
       "data": {
@@ -469,7 +469,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "shippingbin:gem_sell_multiplier",
-          "value": 0.08,
+          "value": 0.035,
           "operation": "addition"
         }
       },
@@ -485,7 +485,7 @@
   },
   "mining_anvil_craft": {
     "title": "Anvil Tempering",
-    "description": "+0.5 Armor and +8% Knockback Resistance.",
+    "description": "+0.5 Armor, +8% Knockback Resistance.",
     "icon": {
       "type": "item",
       "data": {
@@ -521,7 +521,7 @@
   },
   "mining_chassis": {
     "title": "Reinforced Chassis",
-    "description": "+0.75 Armor, +0.75 Armor Toughness & +8% Knockback Resistance.",
+    "description": "+0.75 Armor, +0.75 Armor Toughness, +8% Knockback Resistance.",
     "icon": {
       "type": "item",
       "data": {
@@ -565,7 +565,7 @@
   },
   "mining_slag_ward": {
     "title": "Alloyed Ward",
-    "description": "+4% Ranged Resistance and +8% Gem & Metal Shipping Value.",
+    "description": "+4% Ranged Resistance, +3.5% Gem/Ore Shipping Value.",
     "icon": {
       "type": "item",
       "data": {
@@ -593,7 +593,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "shippingbin:gem_sell_multiplier",
-          "value": 0.08,
+          "value": 0.035,
           "operation": "addition"
         }
       }
@@ -601,7 +601,7 @@
   },
   "mining_alloy_baron": {
     "title": "Alloy Baron",
-    "description": "+8% Gem & Metal Shipping Value, +3% Ranged Resistance & +8% Mining Speed.",
+    "description": "+3.5% Gem/Ore Shipping Value, +3% Ranged Resistance, +6% Mining Speed.",
     "icon": {
       "type": "item",
       "data": {
@@ -621,7 +621,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "shippingbin:gem_sell_multiplier",
-          "value": 0.08,
+          "value": 0.035,
           "operation": "addition"
         }
       },
@@ -637,7 +637,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:mining_speed",
-          "value": 0.08,
+          "value": 0.06,
           "operation": "multiply_base"
         }
       }
@@ -645,7 +645,7 @@
   },
   "mining_apex_forgemaster": {
     "title": "Apex: Aegis Forgemaster",
-    "description": "Mutually exclusive with Grand Excavator. +1.5 Armor, +1.25 Armor Toughness, +3% All Damage Resistance & +14% Gem & Metal Shipping Value.",
+    "description": "+1.5 Armor, +1.25 Armor Toughness, +3% Damage Resistance, +6.5% Gem/Ore Shipping Value. (Apex Ultimate \u2014 mutually exclusive.)",
     "icon": {
       "type": "item",
       "data": {
@@ -689,7 +689,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "shippingbin:gem_sell_multiplier",
-          "value": 0.14,
+          "value": 0.065,
           "operation": "addition"
         }
       }
@@ -697,7 +697,7 @@
   },
   "mining_keystone": {
     "title": "Keystone: Master Prospector",
-    "description": "Dead-end reward unlocked deep down either Mining path. +12% Mining Speed, +0.5 Armor Toughness & +8% Gem & Metal Shipping Value.",
+    "description": "+9% Mining Speed, +0.5 Armor Toughness, +3.5% Gem/Ore Shipping Value.",
     "icon": {
       "type": "item",
       "data": {
@@ -717,7 +717,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:mining_speed",
-          "value": 0.12,
+          "value": 0.09,
           "operation": "multiply_base"
         }
       },
@@ -733,7 +733,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "shippingbin:gem_sell_multiplier",
-          "value": 0.08,
+          "value": 0.035,
           "operation": "addition"
         }
       }

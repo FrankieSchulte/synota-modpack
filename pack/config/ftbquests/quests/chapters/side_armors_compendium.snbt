@@ -1647,5 +1647,78 @@
 			]
 			rewards: []
 		}
+		{
+			id: "4D49342E0A36F36F"
+			title: "Tide: Dragonfin Boots"
+			subtitle: "Tier 3-4 · Abyssal Angler Footwear"
+			x: 0.0d
+			y: 20.4d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "tide:dragonfin_boots" }
+			description: [
+				"Rare aquatic boots forged from endgame Tide ocean/end catches for swift maritime exploration."
+			]
+			tasks: [
+				{
+					id: "28175057E3134635"
+					type: "item"
+					item: { count: 1, id: "tide:dragonfin_boots" }
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "297814BB049E2C30"
+			title: "Extended Industrialization: Nano Suit"
+			subtitle: "Tier 4 · Powered Industrial Armor (26 Armor / 14 Tough)"
+			x: 1.6d
+			y: 20.4d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "extended_industrialization:nano_helmet" }
+			description: [
+				"Tier 4 EU-powered Nano Armor (supports both Nano Helmet and Nyano Helmet variants) aligned with Synota's Tier 4 defense envelope."
+			]
+			tasks: [
+				{
+					id: "1568B61DAF5359FA"
+					type: "item"
+					item: { count: 1, id: "extended_industrialization:nano_helmet" }
+				}
+				{
+					id: "4E9651DF1EFD222B"
+					type: "item"
+					item: { count: 1, id: "extended_industrialization:nano_chestplate" }
+				}
+			]
+			rewards: []
+		}
+		{
+			id: "3CEF4F8E2BEE3D5E"
+			title: "Extended Industrialization: Quantum Nano \\& GraviChestplate"
+			subtitle: "Tier 5 · Magitech Convergence Apex Armor"
+			x: 3.2d
+			y: 20.4d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "extended_industrialization:nano_gravichestplate" }
+			description: [
+				"Tier 5 Magitech Convergence pinnacle armor granting flight, status immunity, and Quantum-grade defense (includes Nyano Quantum Helmet variant)."
+			]
+			tasks: [
+				{
+					id: "4A06E6108AED21EA"
+					type: "item"
+					item: { count: 1, id: "extended_industrialization:nano_quantum_helmet" }
+				}
+				{
+					id: "474A3808A312545F"
+					type: "item"
+					item: { count: 1, id: "extended_industrialization:nano_gravichestplate" }
+				}
+			]
+			rewards: []
+		}
 	]
 }

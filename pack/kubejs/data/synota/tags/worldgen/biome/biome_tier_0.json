@@ -18,7 +18,6 @@
     "minecraft:ocean",
     "minecraft:warm_ocean",
     "minecraft:lukewarm_ocean",
-    "minecraft:deep_lukewarm_ocean",
     "minecraft:mushroom_fields",
     "minecraft:lush_caves",
     "minecraft:grove",
@@ -249,11 +248,27 @@
       "required": false
     },
     {
-      "id": "terralith:deep_warm_ocean",
+      "id": "compactmachines:machine",
       "required": false
     },
     {
-      "id": "compactmachines:machine",
+      "id": "hybrid_aquatic:coral_reef",
+      "required": false
+    },
+    {
+      "id": "hybrid_aquatic:seagrass_bed",
+      "required": false
+    },
+    {
+      "id": "hybrid_aquatic:tide_pools",
+      "required": false
+    },
+    {
+      "id": "hybrid_aquatic:red_meadow",
+      "required": false
+    },
+    {
+      "id": "hybrid_aquatic:tropical_river",
       "required": false
     }
   ]

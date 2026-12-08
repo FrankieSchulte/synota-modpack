@@ -237,7 +237,31 @@ public final class SkillModCompatBridge {
                     Object caster = getUnwrappedCaster.invoke(ctx);
                     if (!(caster instanceof ServerPlayer sp)) return;
 
-                    Object spellObj = getSpell.invoke(ctx);
+                    int cost = costField.getInt(evt);
+                    if (cost > 0) {
+                        PlayerSkillData data = PlayerSkillData.load(sp);
+                        if (rollFreeCast(sp, data)) {
+                            costField.setInt(evt, 0);
+                            notifyFreeCast(sp);
+                        }
+                    }
+                } catch (Throwable t) {
+                    SynotaCore.LOGGER.debug("Error handling Ars SpellCostCalcEvent: {}", t.toString());
+                }
+            });
+
+            // Award Ars Nouveau Magic XP & support auras ONLY when a spell actually resolves (never on failed/OOM casts!)
+            Class<? extends Event> resolvePostClass =
+                    Class.forName("com.hollingsworth.arsnouveau.api.event.SpellResolveEvent$Post").asSubclass(Event.class);
+            Field resolveShooterField = resolvePostClass.getField("shooter");
+            Field resolveSpellField = resolvePostClass.getField("spell");
+
+            addDynamicListener(resolvePostClass, evt -> {
+                try {
+                    Object shooterObj = resolveShooterField.get(evt);
+                    if (!(shooterObj instanceof ServerPlayer sp)) return;
+
+                    Object spellObj = resolveSpellField.get(evt);
                     String spellDesc = spellObj != null ? spellObj.toString() : "";
                     PerkSubcategory sub = WeaponClassifier.classifySpellId(spellDesc);
 
@@ -245,29 +269,21 @@ public final class SkillModCompatBridge {
                     data.setLastUsedSubcategory(SkillCategory.MAGIC, sub);
                     PlayerSkillData.save(sp, data);
 
-                    int cost = costField.getInt(evt);
-                    if (cost > 0) {
-                        long nowMs = System.currentTimeMillis();
-                        if (rollFreeCast(sp, data)) {
-                            costField.setInt(evt, 0);
-                            notifyFreeCast(sp);
-                        }
-                        if (sub == PerkSubcategory.MAGIC_SUPPORT) {
-                            long lastAura = SUPPORT_AURA_LAST_MS.getOrDefault(sp.getUUID(), 0L);
-                            if (nowMs - lastAura >= CAST_XP_ICD_MS) {
-                                SUPPORT_AURA_LAST_MS.put(sp.getUUID(), nowMs);
-                                triggerSupportBuffAuras(sp, data);
-                            }
-                        }
-                        long lastArsXp = ARS_CAST_XP_LAST_MS.getOrDefault(sp.getUUID(), 0L);
-                        if (nowMs - lastArsXp >= CAST_XP_ICD_MS) {
-                            ARS_CAST_XP_LAST_MS.put(sp.getUUID(), nowMs);
-                            int castXp = Math.max(3, Math.min(14, Math.round(cost * 0.12f)));
-                            SkillCombatHandler.grantCategoryXp(sp, SkillCategory.MAGIC, castXp, false);
+                    long nowMs = System.currentTimeMillis();
+                    if (sub == PerkSubcategory.MAGIC_SUPPORT) {
+                        long lastAura = SUPPORT_AURA_LAST_MS.getOrDefault(sp.getUUID(), 0L);
+                        if (nowMs - lastAura >= CAST_XP_ICD_MS) {
+                            SUPPORT_AURA_LAST_MS.put(sp.getUUID(), nowMs);
+                            triggerSupportBuffAuras(sp, data);
                         }
                     }
+                    long lastArsXp = ARS_CAST_XP_LAST_MS.getOrDefault(sp.getUUID(), 0L);
+                    if (nowMs - lastArsXp >= CAST_XP_ICD_MS) {
+                        ARS_CAST_XP_LAST_MS.put(sp.getUUID(), nowMs);
+                        SkillCombatHandler.grantCategoryXp(sp, SkillCategory.MAGIC, 8, false);
+                    }
                 } catch (Throwable t) {
-                    SynotaCore.LOGGER.debug("Error handling Ars SpellCostCalcEvent: {}", t.toString());
+                    SynotaCore.LOGGER.debug("Error handling Ars SpellResolveEvent.Post: {}", t.toString());
                 }
             });
 

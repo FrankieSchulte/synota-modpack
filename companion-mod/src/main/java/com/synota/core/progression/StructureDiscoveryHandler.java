@@ -135,8 +135,9 @@ public final class StructureDiscoveryHandler {
         EXACT_LANDMARKS.put("block_factorys_bosses:yeti_hideout", new LandmarkMeta("Yeti Hideout", "Frozen Boss Lair · Yeti", 2));
         EXACT_LANDMARKS.put("block_factorys_bosses:sandworm_nest", new LandmarkMeta("Sandworm Nest", "Arid Boss Lair · Sandworm", 2));
         EXACT_LANDMARKS.put("block_factorys_bosses:kraken_ship", new LandmarkMeta("Kraken's Wreck", "Abyssal Boss Lair · Kraken", 3));
-        EXACT_LANDMARKS.put("block_factorys_bosses:underworld_arena", new LandmarkMeta("Underworld Arena", "Scorched Boss Sanctum · Underworld Knight", 3));
-        EXACT_LANDMARKS.put("block_factorys_bosses:dragon_tower", new LandmarkMeta("Dragon Tower", "Highland Boss Citadel · Infernal Dragon", 4));
+        EXACT_LANDMARKS.put("block_factorys_bosses:dragon_tower", new LandmarkMeta("Dragon Tower", "Highland Boss Citadel · Infernal Dragon", 3));
+        EXACT_LANDMARKS.put("block_factorys_bosses:underworld_arena", new LandmarkMeta("Underworld Arena", "Scorched Boss Sanctum · Underworld Knight", 4));
+        EXACT_LANDMARKS.put("hybrid_aquatic:whale_fall", new LandmarkMeta("Abyssal Whale Fall", "Deep Ocean · Hybrid Aquatic", 2));
         EXACT_LANDMARKS.put("bosses_of_mass_destruction:void_blossom", new LandmarkMeta("Void Blossom Cavern", "Frontier Boss Lair · Void Blossom", 1));
         EXACT_LANDMARKS.put("bosses_of_mass_destruction:lich_tower", new LandmarkMeta("Lich Tower", "Arcane Spire · Night Lich", 2));
         EXACT_LANDMARKS.put("bosses_of_mass_destruction:gauntlet_arena", new LandmarkMeta("Gauntlet Arena", "Nether Boss Sanctum · Nether Gauntlet", 3));
@@ -371,6 +372,7 @@ public final class StructureDiscoveryHandler {
             if (start == null || !start.isValid()) continue;
 
             discovered.putBoolean(key, true);
+            LifeSkillXpHandler.onStructureDiscovered(player, meta.recommendedTier());
             SynotaNetwork.sendToPlayer(player, new ShowBannerPacket(
                     ShowBannerPacket.Style.BIOME_PREVIEW,
                     meta.recommendedTier(),

@@ -19,6 +19,7 @@ import com.synota.core.perf.SynotaCurioSnapshot;
 import com.synota.core.progression.BiomeMobScalingHandler;
 import com.synota.core.progression.ConvergenceRitualHandler;
 import com.synota.core.progression.CoopBossLootHandler;
+import com.synota.core.progression.LifeSkillXpHandler;
 import com.synota.core.progression.LockedContentHandler;
 import com.synota.core.progression.ProgressionSyncHandler;
 import com.synota.core.progression.StructureDiscoveryHandler;
@@ -57,6 +58,7 @@ public final class SynotaCore {
         modContainer.registerConfig(ModConfig.Type.SERVER, SynotaConfig.SERVER_SPEC);
 
         modBus.addListener(SynotaNetwork::registerPayloads);
+        modBus.addListener(com.synota.core.progression.ItemRarityHandler::onModifyDefaultComponents);
         modBus.addListener(this::onCommonSetup);
         modBus.addListener(this::onConfigReload);
 
@@ -68,6 +70,7 @@ public final class SynotaCore {
         NeoForge.EVENT_BUS.register(lockedContentHandler);
         NeoForge.EVENT_BUS.register(new CoopDownedAlertHandler());
         NeoForge.EVENT_BUS.register(new StructureDiscoveryHandler());
+        NeoForge.EVENT_BUS.register(new LifeSkillXpHandler());
         NeoForge.EVENT_BUS.register(new ConvergenceRitualHandler());
         NeoForge.EVENT_BUS.register(new SkillCombatHandler());
         NeoForge.EVENT_BUS.register(new com.synota.core.skills.DeathSaveHandler());

@@ -1,39 +1,13 @@
 {
-  "level_limit": 18,
+  "level_limit": 13,
   "reset_on_death": false,
   "experience_per_level": {
     "type": "expression",
     "data": {
-      "expression": "min(level ^ 1.8 * 18 + level * 18 + 55, 5000)"
+      "expression": "min(level ^ 1.8 * 22 + level * 20 + 60, 4000)"
     }
   },
   "sources": [
-    {
-      "type": "puffish_skills:break_block",
-      "data": {
-        "variables": {
-          "is_crop": {
-            "operations": [
-              {
-                "type": "get_broken_block_state"
-              },
-              {
-                "type": "puffish_skills:test",
-                "data": {
-                  "block": "#synota:farming_xp_crops"
-                }
-              }
-            ]
-          }
-        },
-        "experience": [
-          {
-            "condition": "is_crop",
-            "expression": "2"
-          }
-        ]
-      }
-    },
     {
       "type": "puffish_skills:increase_stat",
       "data": {
@@ -70,13 +44,13 @@
     {
       "type": "puffish_skills:fish_item",
       "data": {
-        "experience": "18"
+        "experience": "16"
       }
     },
     {
       "type": "puffish_skills:eat_food",
       "data": {
-        "experience": "6"
+        "experience": "5"
       }
     },
     {

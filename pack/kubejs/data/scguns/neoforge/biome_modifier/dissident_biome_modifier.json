@@ -1,0 +1,22 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": {
+    "type": "neoforge:and",
+    "values": [
+      "#minecraft:is_overworld",
+      {
+        "type": "neoforge:or",
+        "values": [
+          "#synota:biome_tier_2",
+          "#synota:biome_tier_3"
+        ]
+      }
+    ]
+  },
+  "spawners": {
+    "type": "scguns:dissident",
+    "weight": 10,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

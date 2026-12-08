@@ -852,5 +852,37 @@
 				}
 			]
 		}
+		{
+			id: "32AD7265E6B0FA93"
+			title: "Tier 1-2: Karkinos"
+			subtitle: "Hybrid Aquatic · Coastal Reefs \\& Ocean Depths"
+			x: 19.2d
+			y: 0.0d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "hybrid_aquatic:karkinos_claw" }
+			description: [
+				"A giant armored crustacean lurking in Hybrid Aquatic ocean habitats.",
+				"",
+				"Tactics: Watch for its crushing claw lunge and armored shell posture; bring underwater mobility or ranged attacks to crack its carapace. Drops the rare Karkinos Claw."
+			]
+			tasks: [
+				{
+					id: "72DF777C784B4A4D"
+					type: "kill"
+					entity: "hybrid_aquatic:karkinos"
+					value: 1L
+					title: "Defeat Karkinos"
+					icon: { id: "hybrid_aquatic:karkinos_claw" }
+				}
+			]
+			rewards: [
+				{
+					id: "27AB9C3B63012446"
+					type: "xp"
+					xp: 140
+				}
+			]
+		}
 	]
 }

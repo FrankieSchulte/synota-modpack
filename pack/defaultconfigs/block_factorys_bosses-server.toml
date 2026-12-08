@@ -11,20 +11,20 @@
 	"Kraken Health" = 460.0
 
 ["Boss Armor"]
-	#Max Armor : 30
-	"Sandworm Armor" = 14.0
-	"Yeti Armor" = 8.0
-	"Dragon Armor" = 16.0
-	"Knight Armor" = 16.0
-	"Kraken Armor" = 12.0
+	#Max Armor : 30 (tuned below target because synota_core adds tier bonus armor: T2 +6, T3 +10, T4 +14)
+	"Sandworm Armor" = 8.0
+	"Yeti Armor" = 6.0
+	"Dragon Armor" = 10.0
+	"Knight Armor" = 8.0
+	"Kraken Armor" = 8.0
 
 ["Base Boss Damages"]
-	#Not all damages sources depends on this variable !
-	"Sandworm Damage" = 14.0
-	"Yeti Damage" = 15.0
-	"Dragon Damage" = 16.0
-	"Knight Damage" = 18.0
-	"Kraken Damage" = 15.0
+	#Not all damages sources depends on this variable ! (tuned for synota_core tier damage mult: T2 1.15x, T3 1.35x, T4 1.55x)
+	"Sandworm Damage" = 10.5
+	"Yeti Damage" = 11.5
+	"Dragon Damage" = 13.0
+	"Knight Damage" = 12.5
+	"Kraken Damage" = 12.0
 
 ["Gameplay Changes"]
 	# Disabled so Bosses' Rise's standalone roll keybind & HUD do not clash with Epic Fight's Dodge/Step skill system.

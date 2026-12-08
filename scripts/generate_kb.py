@@ -409,7 +409,8 @@ def categorize_mods(mods: list[dict[str, str]]) -> dict[str, list[str]]:
         (
             "Tech, Industrial Automation, Power & Storage",
             (
-                "mekanism", "oritech", "modern-industrialization", "just-dire-things", "powah",
+                "mekanism", "oritech", "modern-industrialization", "extended-industrialization", "tesseract",
+                "just-dire-things", "powah", "toms-storage",
                 "ender-io", "industrial-foregoing", "refined-storage", "extradisks",
                 "extrastorage", "rsinfinitybooster", "cable-tiers", "quartz-arsenal",
                 "functional-storage", "flux-networks", "compact-machines", "productive-metalworks",
@@ -445,14 +446,16 @@ def categorize_mods(mods: list[dict[str, str]]) -> dict[str, list[str]]:
                 "lithostitched", "dungeons-and-taverns", "when-dungeons-arise", "explorify",
                 "structory", "valhelsia-structures", "towers-of-the-wild", "yungs", "ctov",
                 "caverns-and-chasms", "naturalist", "streams-reflowing", "waystones", "lootr",
-                "explorers-compass",
+                "explorers-compass", "hybrid-aquatic", "hybrid-api", "tide", "small-ships", "smallships",
+                "do-a-barrel-roll",
             ),
         ),
         (
             "Culinary, Farming & Homestead QoL",
             (
                 "farmers-delight", "brewin-and-chewin", "aethers-delight", "my-nethers-delight",
-                "ends-delight", "hands-on-delight", "spice-of-life", "sol-onion", "carry-on",
+                "ends-delight", "hands-on-delight", "crabbers-delight", "oceans-delight", "beachparty",
+                "spice-of-life", "sol-onion", "carry-on",
                 "supplementaries", "framedblocks", "chipped", "dusty-decorations", "trading-post",
                 "universal-bone-meal", "visual-workbench", "corpse", "simple-voice-chat",
                 "voice-chat", "ping-wheel", "diorama", "ftb-chunks", "ftb-teams",
@@ -536,7 +539,7 @@ def generate_markdown() -> str:
     w("### 1.2 Essential First-5-Minutes Quickstart")
     w("1. Press **`N`** to open **FTB Quests**, read the **Frontier Guild Handbook**, and follow **Tier 0: Primitive Homestead**.")
     w("2. Press **`M`** for the **Diorama 3D World Map** and **`Numpad Enter`** for **FTB Chunks** land claiming (FTB Chunks' redundant corner minimap is disabled so Diorama cleanly owns the map HUD).")
-    w("3. Press **`K`** for **Synota Combat Mastery** (roguelike 3-choice perks every level across Melee, Ranged, Magic, and Defense) and **`P`** for **Pufferfish Life Skills** (Mining, Farming, Culinary, Utility).")
+    w("3. Press **`K`** for **Synota Combat Mastery** (roguelike 3-choice perks every level across Melee, Ranged, Magic, and Defense) and **`P`** for **Pufferfish Life Skills** (13-level specialization trees: Mining & Metallurgy, Farming & Homestead, and Exploration & Pathfinding).")
     w("4. Hold **`]`** (Right Bracket) to speak directly to **Verity**, your in-game AI companion (or type `/ask <question>` / `Verity, ...` in chat — Verity reads your exact biome, looked-at block/boss, and progression stage!).")
     w("5. Hold **`Ctrl`** over any item to read concise **Item Descriptions** (`" + f"{wb['item_desc_count']:,}" + "` custom curated tooltips!) and hold **`Shift`** to compare equipment side-by-side (`Equipment Compare`).")
     w("")
@@ -556,7 +559,7 @@ def generate_markdown() -> str:
             if val != "key.keyboard.unknown":
                 w(f"| {label} | `{fmt_key(val)}` |")
         w("")
-    w("- **Tooltip & Modifier Hotkeys:** Hold **`Ctrl`** = Item Descriptions tooltip · Hold **`Shift`** = Equipment Compare side-by-side preview · **`R`** / **`U`** inside JEI = Recipe / Uses (kept 100% conflict-free from Scorched Guns Reload `Left Arrow` and Cataclysm Ability `0`).")
+    w("- **Tooltip & Modifier Hotkeys:** Hold **`Ctrl`** = Item Descriptions tooltip · Hold **`Shift`** = Equipment Compare side-by-side preview · **`R`** / **`U`** inside JEI = Recipe / Uses (GUI-only, zero conflict with Scorched Guns Reload `R`, Attachments `Page Down`, Ping Wheel `U`, or Shaders Toggle `F8`).")
     w("")
 
     # Section 3 — Tiers 0-5 Roadmap & Dual-Lane Tech/Magic Progression
@@ -575,28 +578,28 @@ def generate_markdown() -> str:
     w("- **Tier 1 (`tier_1_frontier`) Unlock:** Complete Tier 0 homestead milestones.")
     w("  - **Tech I (`tech_t1_foundry`):** **Productive Metalworks** smeltery foundry (`*_foundry_controller`, casting table/basin), **Silent Gear + Silent Gear Metalworks** custom alloy tools/casts, **Just Dire Things** Tier 1 Primogel Goo (`gooblock_tier1`), **Scorched Guns** Tier 1 workbench/flintlocks/scrap firearms, and **Mekanism Tools** (Bronze/Lapis/Iron Paxel).")
     w("  - **Magic I (`magic_t1_initiate`):** **Ars Nouveau** Apprentice Spellbook & Imbuement Chamber, **Iron's Spells 'n Spellbooks** Scroll Forge & Iron/Copper Spellbooks, **Iron's Gems 'n Jewelry** Jewelcrafting Station, **Hexerei** Mixing Cauldron & Dipper, and **Simply Swords** Iron/Gold weaponry.")
-    w("  - **Tier 1 Boss Gate → Tier 2:** Defeat a Frontier Boss (**Ferrous Wroughtnaut**, **Void Blossom**, **Umvuthi**, or **Dead King** / **Frostmaw**) to earn **`synota:frontier_boss_trophy`** + **`boss_t1_frontier_slain`** and unlock **`tier_2_sky_and_steel`**.")
+    w("  - **Tier 1 Boss Gate → Tier 2:** Defeat any Frontier Guardian (**Ferrous Wroughtnaut**, **Void Blossom**, **Umvuthi**, or **Frostmaw**) to earn **`synota:frontier_boss_trophy`** + **`boss_t1_frontier_slain`** and unlock **`tier_2_sky_and_steel`** + `+1 Curios Slot` (`curios_slot_t1`). (Note: Dead King is a Tier 3 boss.)")
     w("")
 
     w("### 3.3 Tier 2 — Sky & Steel (The Aether, Deep Aether & Early Industrialization)")
     w("- **Dimension Unlock:** **The Aether** & **Deep Aether** (Glowstone + Water Bucket portal) + Vanilla **Trial Chambers** & **Not Enough Trials**.")
     w("- **Tech II (`tech_t2_industrial`):** **Oritech** Tier 1–2 multiblocks & Biosteel, **Modern Industrialization** Bronze/Steel Steam Age (`forge_hammer`, steam boilers/macerators/compressors), **Just Dire Things** Ferricore & Blazegold (`gooblock_tier2`), **Powah!** Starter/Basic/Hardened generators & Energizing Orb, **Compact Machines** personal pocket rooms, **Scorched Guns** brass/clockwork firearms (`cog_chambers`, `osgood_lab`), **Simply Swords** Diamond & Runic weapons, and **Mekanism Tools** Steel/Diamond Paxel.")
     w("- **Magic II (`magic_t2_botanical`):** **Nature's Aura** (`infused_iron`, `sky_ingot`, Natural Altar), **Ars Elemental** (elemental foci, bangles, spell armor), **Ars Additions** (Arcane Library, Nexus Tower), **Brewin' and Chewin'** Keg fermenting & aged cheeses, **Reliquified Artifacts** & **Relics** leveling, and **`synota:magic_proof_t2`** (crafted with `naturesaura:infused_iron` + `naturesaura:sky_ingot` + Ars Nouveau source materials).")
-    w("- **Tier 2 Boss Gate → Tier 3:** Conquer the Aether Gold Dungeon (**`aether:sun_spirit`**) for **`synota:sun_spirit_trophy`** + **`boss_t2_sun_spirit_slain`** to unseal the **Nether Portal** and unlock **`tier_3_scorched_depths`**!")
+    w("- **Tier 2 Boss Gate → Tier 3:** Conquer the Aether Gold Dungeon (**`aether:sun_spirit`**) for **`synota:sun_spirit_trophy`** + **`boss_t2_sun_spirit_slain`** to unseal the **Nether Portal** and unlock **Tier 3: Scorched Depths** (`tier_3_scorched_depths`)!")
     w("")
 
     w("### 3.4 Tier 3 — Scorched Depths (Incendium Nether, Eternal Starlight & Mid-Tier Networks)")
     w("- **Dimension Unlocks:** **The Nether** (overhauled by **Incendium** + **YUNG's Better Nether Fortresses**) and **Eternal Starlight** (portal built with Starlight ruins / Seeking Eye).")
     w("- **Tech III (`tech_t3_logistics`):** **Ender IO 8** (Alloy Smelter, SAG Mill, Conduits — note: Ender IO machines require a Capacitor installed!), **Refined Storage 2** (+ Quartz Arsenal wireless grid, Cable Tiers, Extra Disks/Storage, RS Infinity Booster), **Industrial Foregoing** (Latex, Dissolution Chamber, Mob Crusher, Laser Drill), **Hostile Neural Networks** (Simulation Chamber & Loot Fabricator), **LaserIO**, **Flux Networks** wireless FE, **Powah!** Blazing/Niotic, **Modern Industrialization** LV/MV Electric Age, **Oritech** Energite/Fluxite/Prometheum, **Just Dire Things** Celestigem (`gooblock_tier3`), and **Simply Swords** Netherite + Unique boss blades.")
     w("- **Magic III (`magic_t3_occult`):** **Occultism** (Spirit Fire, Pentacles, Djinn/Marid miners, Dimensional Storage Matrix), **Malum** (Spirit Altar, Soul Stained Steel, Runewood/Soulwood rites), **Iron's Spells** Gold/Diamond Spellbooks & Cataclysm: Spellbooks mid-tier staves, **Reliquary** charms/pedestals, and **Enigmatic Legacy+** (`enigmaticlegacyplus:cursed_ring` & Spellstones).")
-    w("- **Tier 3 Boss Gate → Tier 4:** Slay a Tier 3 Nether/Starlight Lord (**Ignis**, **Netherite Monstrosity**, **Nether Gauntlet**, **Underworld Knight**, **Starlight Golem**, or **Lunar Monstrosity**) for **`synota:nether_lord_trophy`** + **`boss_t3_nether_lord_slain`** to unseal **The End** (`tier_4_void_mastery`).")
+    w("- **Tier 3 Boss Gate → Tier 4:** Slay **Ignis** (Burning Arena) or **Netherite Monstrosity** (Soul Blacksmith) for **`synota:nether_lord_trophy`** + **`boss_t3_nether_lord_slain`** AND complete Tech III (`tech_t3_logistics`) or Magic III (`magic_t3_occult`) Proof to unseal **The End** (`tier_4_void_mastery`). (Note: Tier 3 does not award a Curios slot — slots unlock at T1→T2, T2→T3, and T4→T5.)")
     w("")
 
     w("### 3.5 Tier 4 & Tier 5 — Void Mastery & Magitech Convergence")
     w("- **Tier 4 (`tier_4_void_mastery`) — The End (`Nullscape` + `YUNG's Better End Island`) & Apex Citadels:**")
     w("  - **Tech IV (`tech_t4_quantum`):** **Mekanism 10.7** (`mekanism:steel_casing` bridged via `enderio:dark_steel_ingot` + `oritech:prometheum_ingot`, `mekanism:alloy_atomic`, Fission/Fusion Reactors, Polonium/Plutonium, QIO, MekaSuit), **Powah!** Spirited/Nitro, **Modern Industrialization** HV/EV/Nuclear, **Oritech** Particle Accelerator & Atomic Forge, **Just Dire Things** Eclipse Alloy (`gooblock_tier4`), **Productive Bees** endgame alloy bees, and **Orbital Railgun**.")
     w("  - **Magic IV (`magic_t4_archmage`):** **EvilCraft** (Blood Infuser, `evilcraft:bowl_of_promises_tier3`, Exalted Crafting), **Forbidden & Arcanus** (Hephaestus Forge Tiers 1–5, Draco Arcanus, Eternal Stella), **Nature's Aura** (`naturesaura:depth_ingot`), **Ars Elemental** (`ars_elemental:mark_of_mastery`), **Cataclysm: Spellbooks** apex boss spells, and **`synota:magic_proof_t4`** (combining `evilcraft:bowl_of_promises_tier3`, `ars_elemental:mark_of_mastery`, and `naturesaura:depth_ingot`).")
-    w("  - **Tier 4 Boss Gate → Tier 5:** Conquer Tier 4 Void & Cataclysm Apex Guardians (**Ender Dragon**, **Ender Guardian**, **The Harbinger**, **The Leviathan**, **Ancient Remnant**, **Maledictus**, **Scylla**, **Obsidilith**, **Infernal Dragon**) for **`synota:void_guardian_trophy`** + **`boss_t4_guardians_slain`**.")
+    w("  - **Tier 4 Boss Gate → Tier 5:** Conquer 2+ Tier 4 Cataclysm Guardians (**Ender Guardian**, **The Harbinger**, **The Leviathan**, **Ancient Remnant**, **Maledictus**, or **Scylla**) for `2x` **`synota:void_guardian_trophy`** + **`boss_t4_guardians_slain`** AND Tech IV or Magic IV Proof to unlock Tier 5 + `+1 Curios Slot` (`curios_slot_t4`).")
     w("- **Tier 5 (`tier_5_convergence`) — Magitech Convergence Endgame:**")
     w("  - Craft **`synota:convergence_catalyst`** by fusing **`synota:tech_proof_t4`** + **`synota:magic_proof_t4`** with Antimatter (`mekanism:pellet_antimatter`), Quantum components (`modern_industrialization:quantum_*`), and Apex Arcane artifacts to unlock Creative-adjacent apex gear (`modern_industrialization:quantum_sword`, RS2 Infinite/Dimension Cards, Orbital Railgun, MekaSuit Endgame).")
     w("")
@@ -629,11 +632,11 @@ def generate_markdown() -> str:
 
     w("### 5.2 All 5 Dimensions & Biome Tier Scaling")
     bt = wb["biome_tiers"]
-    w("Hostile mob HP/damage scaling, dungeon chest coin tiers, and Biome Discovery Banners read directly from `#synota:biome_tier_0..4`:")
-    w(f"- **Tier 0 — Safe Homestead (`{bt.get(0, 0)}` biomes):** Temperate plains, forests, meadows, rivers, beaches, cherry groves, OTBWG pastoral woods.")
-    w(f"- **Tier 1 — The Frontier (`{bt.get(1, 0)}` biomes):** Deserts, taigas, swamps, badlands, savannas, jungles, oceans, lush/dripstone caves, Caverns & Chasms, Ars Archwood, Hexerei Willow Swamp.")
-    w(f"- **Tier 2 — Sky & High Peaks (`{bt.get(2, 0)}` biomes):** **The Aether** & **Deep Aether**, jagged/frozen/stony peaks, Terralith Skylands, Deep Dark, Volcanic & High-Alpine zones.")
-    w(f"- **Tier 3 — Scorched Depths & Starlight (`{bt.get(3, 0)}` biomes):** **The Nether** (**Incendium** volcanic wastes, quartz flats, toxic heaps, crimson/warped/weeping mire) and **Eternal Starlight** (all 23 starlight biomes).")
+    w("Hostile mob HP/damage scaling, Tier 0 natural hostile spawn blocking, dungeon chest coin tiers, and Biome Discovery Banners read authoritatively from `#synota:biome_tier_0..4`:")
+    w(f"- **Tier 0 — Safe Homestead (`{bt.get(0, 0)}` biomes, ZERO natural hostile spawns):** Temperate plains, forests, meadows, rivers, beaches, cherry groves, OTBWG pastoral biomes including **Allium Shrubland / Allium Fields** (`biomeswevegone:allium_shrubland`), **Hybrid Aquatic** coastal coral reefs/seagrass/tide pools, and **Compact Machines** pocket rooms.")
+    w(f"- **Tier 1 — The Frontier (`{bt.get(1, 0)}` biomes):** Deserts, taigas, swamps, badlands, jungles, dark forests, dripstone caves, deep oceans (`deep_ocean`, `deep_lukewarm_ocean`, `hybrid_aquatic:deep_coral_reef`), Ars Elemental Archwood, Hexerei Willow Swamp.")
+    w(f"- **Tier 2 — Sky & High Peaks (`{bt.get(2, 0)}` biomes):** **The Aether** & **Deep Aether**, jagged/frozen/stony peaks, Terralith Skylands, Glacial/Thermal Caves, and **Hybrid Aquatic** Abyssal Trenches & Sulfuric Caves (`hybrid_aquatic:whale_fall`).")
+    w(f"- **Tier 3 — Scorched Depths & Starlight (`{bt.get(3, 0)}` biomes):** **The Nether** (**Incendium**), **Eternal Starlight** (all 23 starlight biomes), plus Overworld **Deep Dark**, Volcanic Crater/Peaks, Caldera, Mantle Caves, and EvilCraft Degraded Wastes.")
     w(f"- **Tier 4 — The Outer Void (`{bt.get(4, 0)}` biomes):** **The End** (**Nullscape** Crystal Peaks, Shadowlands, Void Barrens, End Highlands/Midlands).")
     w("")
 
@@ -673,7 +676,7 @@ def generate_markdown() -> str:
 
     w("### 6.3 Combat Mastery (`K`), Pufferfish Life Skills (`P`) & Culinary Diversity")
     w("- **Synota Combat Mastery (`K`):** Level up **Melee** (Heavy / Fast & Fists / Long Reach), **Ranged** (Archery / Firearms / Thrown), **Magic** (Offense / Healing / Summoning / Support), and **Defense** (Shield / Armor) by fighting. Each level presents a roguelike 3-choice perk draft strongly weighted toward your currently held weapon/spell class, plus `synota:perk_reroll_token` rerolls from dungeon chests and bosses.")
-    w("- **Pufferfish Life Skills (`P`):** Earn XP from Mining, Farming, Culinary crafting, and Homestead utility to unlock passive harvest, saturation, speed, and crafting bonuses.")
+    w("- **Pufferfish Life Skills (`P`):** 3 specialization trees capped at **13 levels** (out of 19 nodes) — **Mining & Metallurgy** (non-Silk-Touch ore mining, smelting & alloys), **Farming & Homestead** (mature crops without Silk Touch, fishing, breeding & hearty meals incl. Ocean Bundle), and **Exploration & Pathfinding** (new Biomes, Landmarks, first-time Lootr chests, Small Ships sailing & travel).")
     w(f"- **Hearty Meals & Spice of Life (`#synota:hearty_meals`):** Currently **`{wb['hearty_meals_count']}`** prepared meals, stews, pies, cheeses, and Brewin' & Chewin' fermented drinks award Culinary XP and Spice of Life: Onion max-heart bonuses. Pair with **Hands-On Delight** for physical chopping/cooking interactions.")
     w("")
 
@@ -685,7 +688,7 @@ def generate_markdown() -> str:
     raids = wb["scguns_raids"]
     w("- **Souls-Like Melee:** **Epic Fight 21.17** + **Weapons of Miracles** + **WoM+** + **Simply Swords Epicfied Reforged** + **EF Weapons Compat** provide dodge (`Left Alt`), target lock-on (`G`), weapon innate skills, and custom movesets across vanilla and modded melee weapons.")
     w(f"- **Scorched Guns Co-op & Claim-Safe Config (`scguns-common.toml`):** Explosive block griefing = `{grief.get('enableBlockRemovalOnExplosions', False)}`, glass breaking = `{grief.get('enableGlassBreaking', False)}`, fire spread = `{grief.get('setFireToBlocks', False)}`, beam mining = `{grief.get('enableBeamMining', False)}`. Nightly gun raids = `{raids.get('raidsEnabled', True)}` (`nightlyRaidChance = {raids.get('nightlyRaidChance', 0.03)}`, minimum `{raids.get('minDaysBetweenRaids', 7)}` days between raids). Firearms follow strict tier DPS curves alongside bows and spells.")
-    w("- **Loot Beams Tier Colors:** Dropped items emit tier-colored light beams matching `#synota:tier_1..5` rarity tags.")
+    w("- **Item Rarities, Loot Beams & Tooltips:** `synota_core` aligns item `DataComponents.RARITY` (`COMMON` white = everyday blocks/clutter with no beam; `UNCOMMON` yellow = T1–2 gear, Silver Coins, Seals; `RARE` aqua = T2–3 Boss Gear, Relics/Artifacts, Gold Coins, Reroll Tokens; `EPIC` magenta = T4–5 Apex Gear, Cataclysm/Quantum, Trophies, Platinum Coins) driving **Loot Beams Refork** and **Legendary Tooltips** automatically.")
     w("")
 
     w("### 7.2 Powah! Energy Scaling & Corpse Death Stakes")
@@ -698,16 +701,16 @@ def generate_markdown() -> str:
     w("")
     w("### 8.1 Sodium 0.8 + Iris + Voxy & Automatic Hardware Presets")
     w("- **Synota Graphics Presets (`Options → Video Settings → Synota`):** Auto-detects GPU, OpenGL `4.5+/4.6`, CPU threads, and JVM heap on first launch to choose **Low**, **Medium**, or **High**:")
-    w("  - **High (RTX 3070+/3090, 8–10 GB RAM):** Vanilla render `10` (`160` blocks), **Bliss Shaders (`Unstable 5609760a`, native Voxy)**, **Voxy** `sectionRenderDistance = 32` (`1,024` blocks; RTX 3090 handles `48–64` easily!).")
+    w("  - **High (RTX 3070+/3090, 8–10 GB RAM):** Vanilla render `10` (`160` blocks), **Photon Shader v1.4** (native Voxy), **Voxy** `sectionRenderDistance = 32` (`1,024` blocks; RTX 3090 handles `48–64` easily!).")
     w("  - **Medium (RTX 2060–3060 / RX 6600, 8 GB RAM):** Vanilla render `8–10`, **Solas Shader V3.9** (native Voxy), Voxy `sectionRenderDistance = 24` (`768` blocks).")
-    w("  - **Low (iGPU / 6 GB RAM / macOS OpenGL 4.1):** Shaders OFF (or MakeUp 9.6b), ATMOSPHERICS fog + Story Mode Clouds ON (`" + f"{wb['fog_biomes']}" + "` curated biome fog presets), Voxy `16` (or cleanly disabled on pre-GL 4.5).")
+    w("  - **Low (iGPU / 6 GB RAM / macOS OpenGL 4.1):** Shaders OFF (or **MakeUp - Ultra Fast**), ATMOSPHERICS fog + Story Mode Clouds ON (`" + f"{wb['fog_biomes']}" + "` curated biome fog presets), Voxy `16` (or cleanly disabled on pre-GL 4.5). Toggle shaders with **`F8`**, select shader pack with **`F10`**.")
     w("- **Java 21 Generational ZGC Flags:** `-XX:+UseZGC -XX:+ZGenerational -XX:+AlwaysPreTouch -XX:+DisableExplicitGC` (allocate `8–10 GB` on gaming PCs, `6–8 GB` on friend PCs, `10 GB` on a `12 GB` dedicated server).")
     w("- **Deduplicated 4-Mod Particle Stack:** **Particular Reforged** + **Subtle Effects** (Particle Culling enabled) + **Cave Dust Rethinking** + **Make Bubbles Pop** + **Weather Glass** + **Explosive Enhancement: Reforged** — tuned with zero duplicate particle overlap.")
     w("")
 
     w("### 8.2 Co-op Communication, Audio & Client QoL")
     w("- **Simple Voice Chat (`Caps Lock` PTT, `Pause` Menu, `UDP 24454`):** Built-in proximity voice chat with **Voice Chat Interaction** (speaking near Wardens/Sculk Sensors alerts Sculk!) and **Sound Physics Remastered** cave reverb.")
-    w("- **Ping Wheel (`Right Arrow`):** Ping chests, ores, bosses, or waypoints in 3D for teammates.")
+    w("- **Ping Wheel (`U`):** Ping chests, ores, bosses, or waypoints in 3D for teammates.")
     w("- **Inventory & Tooltip Polish:** **InvMove** (walk while in chests/menus, safely blacklisted on all search/typing screens), **Client Sort** (`Middle Click`), **Mouse Tweaks**, **TrashSlot**, **Easy Anvils** (items stay inside anvils + cheap name tags), **Universal Bone Meal**, **Visual Workbench**, **Item Descriptions** (`Ctrl`, `" + f"{wb['item_desc_count']:,}" + "` curated keys), **Equipment Compare** (`Shift`), **Food Effect Tooltips**, **Attack Through Grass**, and **Beautified Chat**.")
     w("")
 
@@ -732,8 +735,8 @@ def generate_markdown() -> str:
     w("## 10. Frequently Asked Questions (FAQ)")
     w("")
     w("### 10.1 Why is my Nether Portal or End Portal sealed?")
-    w("- **Nether Portal (`tier_3_scorched_depths`):** Requires defeating the **Aether Sun Spirit** (`aether:sun_spirit`) in the Aether Gold Dungeon to earn `synota:sun_spirit_trophy` and `boss_t2_sun_spirit_slain`.")
-    w("- **End Portal (`tier_4_void_mastery`):** Requires defeating a **Tier 3 Nether/Starlight Lord** (Ignis, Netherite Monstrosity, Nether Gauntlet, Underworld Knight, Starlight Golem, or Lunar Monstrosity) for `synota:nether_lord_trophy` and `boss_t3_nether_lord_slain`.")
+    w("- **Nether Portal (`Tier 3: Scorched Depths` / `tier_3_scorched_depths`):** Requires defeating the **Aether Sun Spirit** (`aether:sun_spirit`) in the Aether Gold Dungeon to earn `synota:sun_spirit_trophy` and `boss_t2_sun_spirit_slain`.")
+    w("- **End Portal (`tier_4_void_mastery`):** Requires defeating **Ignis** or **Netherite Monstrosity** for `synota:nether_lord_trophy` (`boss_t3_nether_lord_slain`) PLUS completing Tech III (`tech_t3_logistics`) or Magic III (`magic_t3_occult`) Proof.")
     w("")
 
     w("### 10.2 Why can't I equip or attack with a weapon/armor piece I found?")

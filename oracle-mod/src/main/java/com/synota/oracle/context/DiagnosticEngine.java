@@ -572,14 +572,14 @@ public final class DiagnosticEngine {
                             Severity.WARN,
                             "scguns_ammo",
                             "Scorched Guns weapon in " + handLabel + " (" + itemId + ") has 0 ammo loaded!",
-                            "Keep matching cartridges or shells in your inventory and press Left Arrow (Synota reload key) to reload; press F9 to modify attachments."
+                            "Keep matching cartridges or shells in your inventory and press R (Synota reload key) to reload; press Page Down to modify attachments."
                     ));
                 } else {
                     out.add(new DiagnosticFinding(
                             Severity.INFO,
                             "scguns_ammo",
                             "Scorched Guns weapon in " + handLabel + " (" + itemId + ") has " + ammo + " round(s) loaded.",
-                            "Reload with Left Arrow and open attachment modification with F9 (block-griefing explosions are disabled in Synota 2.0)."
+                            "Reload with R and open attachment modification with Page Down (block-griefing explosions and nightly raids are disabled in Synota 2.0)."
                     ));
                 }
             }
@@ -1469,7 +1469,7 @@ public final class DiagnosticEngine {
                     Severity.INFO,
                     "scguns_workstation",
                     "Scorched Guns workstation (" + blockId + ") detected.",
-                    "Check JEI for firearm blueprints, Anthralite/Sulfur/Phosphorite ammo recipes, and attachment upgrades (Left Arrow reloads guns, F9 modifies attachments)."
+                    "Check JEI for firearm blueprints, Anthralite/Sulfur/Phosphorite ammo recipes, and attachment upgrades (R reloads guns, Page Down modifies attachments)."
             ));
         }
     }

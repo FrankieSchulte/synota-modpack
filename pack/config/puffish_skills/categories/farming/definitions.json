@@ -1,7 +1,7 @@
 {
   "farming_origin": {
     "title": "Homestead Steward",
-    "description": "+6% Global Shipping Bin Sell Value and +8% Natural Regeneration.",
+    "description": "+2.5% All Shipping Value, +6% Natural Regen. Unlocks both specialization branches.",
     "icon": {
       "type": "item",
       "data": {
@@ -21,7 +21,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "shippingbin:sell_multiplier",
-          "value": 0.06,
+          "value": 0.025,
           "operation": "addition"
         }
       },
@@ -29,7 +29,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:natural_regeneration",
-          "value": 0.08,
+          "value": 0.06,
           "operation": "multiply_base"
         }
       }
@@ -37,7 +37,7 @@
   },
   "farming_homestead_roots": {
     "title": "Homestead Roots",
-    "description": "+6% Global Shipping Bin Sell Value and +6% Healing Received.",
+    "description": "+2.5% All Shipping Value, +4.5% Healing.",
     "icon": {
       "type": "item",
       "data": {
@@ -57,7 +57,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "shippingbin:sell_multiplier",
-          "value": 0.06,
+          "value": 0.025,
           "operation": "addition"
         }
       },
@@ -65,7 +65,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:healing",
-          "value": 0.06,
+          "value": 0.045,
           "operation": "multiply_base"
         }
       }
@@ -73,7 +73,7 @@
   },
   "farming_hearth": {
     "title": "Warmth of the Hearth",
-    "description": "+8% Healing Received and +8% Natural Regeneration.",
+    "description": "+6% Healing, +6% Natural Regen.",
     "icon": {
       "type": "item",
       "data": {
@@ -93,7 +93,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:healing",
-          "value": 0.08,
+          "value": 0.06,
           "operation": "multiply_base"
         }
       },
@@ -101,7 +101,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:natural_regeneration",
-          "value": 0.08,
+          "value": 0.06,
           "operation": "multiply_base"
         }
       }
@@ -109,7 +109,7 @@
   },
   "farming_butcher": {
     "title": "Hearty Butcher",
-    "description": "+10% Meat & Stew Shipping Value and +1 Max Health.",
+    "description": "+4.5% Meat/Fish Shipping Value, +0.5 Max Health.",
     "icon": {
       "type": "item",
       "data": {
@@ -129,7 +129,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "shippingbin:meat_sell_multiplier",
-          "value": 0.1,
+          "value": 0.045,
           "operation": "addition"
         }
       },
@@ -137,7 +137,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": 1.0,
+          "value": 0.5,
           "operation": "addition"
         }
       }
@@ -145,7 +145,7 @@
   },
   "farming_seasoning": {
     "title": "Savory Seasoning",
-    "description": "+10% Eating & Drinking Speed and +8% Natural Regeneration.",
+    "description": "+7.5% Eating Speed, +6% Natural Regen.",
     "icon": {
       "type": "item",
       "data": {
@@ -165,7 +165,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:consuming_speed",
-          "value": 0.1,
+          "value": 0.075,
           "operation": "multiply_base"
         }
       },
@@ -173,7 +173,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:natural_regeneration",
-          "value": 0.08,
+          "value": 0.06,
           "operation": "multiply_base"
         }
       }
@@ -181,7 +181,7 @@
   },
   "farming_ranch_vigor": {
     "title": "Rancher's Vigor",
-    "description": "+1 Max Health and +8% Meat & Stew Shipping Value.",
+    "description": "+0.5 Max Health, +3.5% Meat/Fish Shipping Value.",
     "icon": {
       "type": "item",
       "data": {
@@ -201,7 +201,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": 1.0,
+          "value": 0.5,
           "operation": "addition"
         }
       },
@@ -209,7 +209,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "shippingbin:meat_sell_multiplier",
-          "value": 0.08,
+          "value": 0.035,
           "operation": "addition"
         }
       }
@@ -217,7 +217,7 @@
   },
   "farming_quick_feast": {
     "title": "Quick Feast",
-    "description": "+14% Eating & Drinking Speed and +10% Natural Regeneration.",
+    "description": "+10.5% Eating Speed, +7.5% Natural Regen.",
     "icon": {
       "type": "item",
       "data": {
@@ -237,7 +237,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:consuming_speed",
-          "value": 0.14,
+          "value": 0.105,
           "operation": "multiply_base"
         }
       },
@@ -245,7 +245,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:natural_regeneration",
-          "value": 0.1,
+          "value": 0.075,
           "operation": "multiply_base"
         }
       }
@@ -253,7 +253,7 @@
   },
   "farming_steward_table": {
     "title": "Guild Feast Table",
-    "description": "+10% Healing Received and +8% Meat & Stew Shipping Value.",
+    "description": "+7.5% Healing, +3.5% Meat/Fish Shipping Value.",
     "icon": {
       "type": "item",
       "data": {
@@ -273,7 +273,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:healing",
-          "value": 0.1,
+          "value": 0.075,
           "operation": "multiply_base"
         }
       },
@@ -281,7 +281,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "shippingbin:meat_sell_multiplier",
-          "value": 0.08,
+          "value": 0.035,
           "operation": "addition"
         }
       }
@@ -289,7 +289,7 @@
   },
   "farming_banquet": {
     "title": "Banquet Vitality",
-    "description": "+8% Healing Received, +1.5 Max Health & +8% Meat & Stew Shipping Value.",
+    "description": "+6% Healing, +0.75 Max Health, +3.5% Meat/Fish Shipping Value.",
     "icon": {
       "type": "item",
       "data": {
@@ -309,7 +309,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:healing",
-          "value": 0.08,
+          "value": 0.06,
           "operation": "multiply_base"
         }
       },
@@ -317,7 +317,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": 1.5,
+          "value": 0.75,
           "operation": "addition"
         }
       },
@@ -325,7 +325,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "shippingbin:meat_sell_multiplier",
-          "value": 0.08,
+          "value": 0.035,
           "operation": "addition"
         }
       }
@@ -333,7 +333,7 @@
   },
   "farming_apex_hearthkeeper": {
     "title": "Apex: Immortal Hearthkeeper",
-    "description": "Mutually exclusive with Frontier Trade Magnate. +22% Consuming Speed, +12% Healing Received, +12% Natural Regen, +2.5 Max Health & +2.5% All Damage Resistance.",
+    "description": "+16.5% Eating Speed, +9% Healing, +9% Natural Regen, +1.25 Max Health, +2.5% Damage Resistance. (Apex Ultimate \u2014 mutually exclusive.)",
     "icon": {
       "type": "item",
       "data": {
@@ -353,7 +353,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:consuming_speed",
-          "value": 0.22,
+          "value": 0.165,
           "operation": "multiply_base"
         }
       },
@@ -361,7 +361,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:healing",
-          "value": 0.12,
+          "value": 0.09,
           "operation": "multiply_base"
         }
       },
@@ -369,7 +369,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:natural_regeneration",
-          "value": 0.12,
+          "value": 0.09,
           "operation": "multiply_base"
         }
       },
@@ -377,7 +377,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": 2.5,
+          "value": 1.25,
           "operation": "addition"
         }
       },
@@ -393,7 +393,7 @@
   },
   "farming_harvest": {
     "title": "Artisan Harvest",
-    "description": "+10% Crop & Meal Shipping Value.",
+    "description": "+4.5% Crop Shipping Value.",
     "icon": {
       "type": "item",
       "data": {
@@ -413,7 +413,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "shippingbin:crop_sell_multiplier",
-          "value": 0.1,
+          "value": 0.045,
           "operation": "addition"
         }
       }
@@ -421,7 +421,7 @@
   },
   "farming_ledger": {
     "title": "Guild Ledger Savvy",
-    "description": "+7% Global Shipping Value and +0.5 Loot Luck.",
+    "description": "+3% All Shipping Value, +0.25 Luck.",
     "icon": {
       "type": "item",
       "data": {
@@ -441,7 +441,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "shippingbin:sell_multiplier",
-          "value": 0.07,
+          "value": 0.03,
           "operation": "addition"
         }
       },
@@ -449,7 +449,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.luck",
-          "value": 0.5,
+          "value": 0.25,
           "operation": "addition"
         }
       }
@@ -457,7 +457,7 @@
   },
   "farming_greenhouse": {
     "title": "Seasonal Greenhouses",
-    "description": "+10% Crop & Meal Shipping Value and +6% Experience Gain.",
+    "description": "+4.5% Crop Shipping Value, +6% XP Gain.",
     "icon": {
       "type": "item",
       "data": {
@@ -477,7 +477,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "shippingbin:crop_sell_multiplier",
-          "value": 0.1,
+          "value": 0.045,
           "operation": "addition"
         }
       },
@@ -493,7 +493,7 @@
   },
   "farming_broker": {
     "title": "Market Broker",
-    "description": "+7% Global Shipping Value and +8% Mount Speed.",
+    "description": "+3% All Shipping Value, +6% Mount Speed.",
     "icon": {
       "type": "item",
       "data": {
@@ -513,7 +513,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "shippingbin:sell_multiplier",
-          "value": 0.07,
+          "value": 0.03,
           "operation": "addition"
         }
       },
@@ -521,7 +521,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:mount_speed",
-          "value": 0.08,
+          "value": 0.06,
           "operation": "multiply_base"
         }
       }
@@ -529,7 +529,7 @@
   },
   "farming_orchards": {
     "title": "Bountiful Orchards",
-    "description": "+8% Crop & Meal Shipping Value and +8% Experience Gain.",
+    "description": "+3.5% Crop Shipping Value, +8% XP Gain.",
     "icon": {
       "type": "item",
       "data": {
@@ -549,7 +549,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "shippingbin:crop_sell_multiplier",
-          "value": 0.08,
+          "value": 0.035,
           "operation": "addition"
         }
       },
@@ -565,7 +565,7 @@
   },
   "farming_charter": {
     "title": "Trade Charter",
-    "description": "+7% Global Shipping Value and +0.75 Loot Luck.",
+    "description": "+3% All Shipping Value, +0.25 Luck.",
     "icon": {
       "type": "item",
       "data": {
@@ -585,7 +585,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "shippingbin:sell_multiplier",
-          "value": 0.07,
+          "value": 0.03,
           "operation": "addition"
         }
       },
@@ -593,7 +593,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.luck",
-          "value": 0.75,
+          "value": 0.25,
           "operation": "addition"
         }
       }
@@ -601,7 +601,7 @@
   },
   "farming_caravan": {
     "title": "Caravan Network",
-    "description": "+8% Global Shipping Value, +10% Mount Speed & +0.75 Loot Luck.",
+    "description": "+3.5% All Shipping Value, +7.5% Mount Speed, +0.25 Luck.",
     "icon": {
       "type": "item",
       "data": {
@@ -621,7 +621,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "shippingbin:sell_multiplier",
-          "value": 0.08,
+          "value": 0.035,
           "operation": "addition"
         }
       },
@@ -629,7 +629,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:mount_speed",
-          "value": 0.1,
+          "value": 0.075,
           "operation": "multiply_base"
         }
       },
@@ -637,7 +637,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.luck",
-          "value": 0.75,
+          "value": 0.25,
           "operation": "addition"
         }
       }
@@ -645,7 +645,7 @@
   },
   "farming_apex_magnate": {
     "title": "Apex: Frontier Trade Magnate",
-    "description": "Mutually exclusive with Immortal Hearthkeeper. +10% Global Shipping Value, +10% Crop & +8% Meat Shipping Value, +1.5 Loot Luck & +12% Experience Gain.",
+    "description": "+4.5% All Shipping Value, +4.5% Crop Shipping Value, +3.5% Meat/Fish Shipping Value, +0.5 Luck, +12% XP Gain. (Apex Ultimate \u2014 mutually exclusive.)",
     "icon": {
       "type": "item",
       "data": {
@@ -665,7 +665,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "shippingbin:sell_multiplier",
-          "value": 0.1,
+          "value": 0.045,
           "operation": "addition"
         }
       },
@@ -673,7 +673,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "shippingbin:crop_sell_multiplier",
-          "value": 0.1,
+          "value": 0.045,
           "operation": "addition"
         }
       },
@@ -681,7 +681,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "shippingbin:meat_sell_multiplier",
-          "value": 0.08,
+          "value": 0.035,
           "operation": "addition"
         }
       },
@@ -689,7 +689,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.luck",
-          "value": 1.5,
+          "value": 0.5,
           "operation": "addition"
         }
       },
@@ -705,7 +705,7 @@
   },
   "farming_keystone": {
     "title": "Keystone: Frontier Guild Patron",
-    "description": "Dead-end reward unlocked deep down either Farming path. +6% Global Shipping Value, +6% Healing Received & +1 Max Health.",
+    "description": "+2.5% All Shipping Value, +4.5% Healing, +0.5 Max Health.",
     "icon": {
       "type": "item",
       "data": {
@@ -725,7 +725,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "shippingbin:sell_multiplier",
-          "value": 0.06,
+          "value": 0.025,
           "operation": "addition"
         }
       },
@@ -733,7 +733,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "puffish_attributes:healing",
-          "value": 0.06,
+          "value": 0.045,
           "operation": "multiply_base"
         }
       },
@@ -741,7 +741,7 @@
         "type": "puffish_skills:attribute",
         "data": {
           "attribute": "minecraft:generic.max_health",
-          "value": 1.0,
+          "value": 0.5,
           "operation": "addition"
         }
       }

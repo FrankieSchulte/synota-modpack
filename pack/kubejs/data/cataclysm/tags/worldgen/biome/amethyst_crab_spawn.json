@@ -1,5 +1,5 @@
 {
-  "replace": false,
+  "replace": true,
   "values": [
     {
       "id": "terralith:amethyst_canyon",
@@ -7,6 +7,14 @@
     },
     {
       "id": "terralith:amethyst_rainforest",
+      "required": false
+    },
+    {
+      "id": "terralith:cave/deep_caves",
+      "required": false
+    },
+    {
+      "id": "terralith:cave/thermal_caves",
       "required": false
     }
   ]

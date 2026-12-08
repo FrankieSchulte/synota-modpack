@@ -929,10 +929,11 @@ public final class SkillCombatHandler {
         PlayerSkillData.save(owner, data);
 
         float out = amount;
-        // Iron's Spellbooks summons already scale via the owner's irons_spellbooks:summon_damage attribute.
+        // Iron's Spellbooks & Cataclysm: Spellbooks summons already scale via the owner's irons_spellbooks:summon_damage attribute.
         // Only apply a single capped fallback multiplier for non-Iron's summons (e.g. Ars/vanilla tamed) so summon damage never double-dips!
         ResourceLocation summonTypeId = BuiltInRegistries.ENTITY_TYPE.getKey(summonEntity.getType());
-        boolean isIronsSummon = "irons_spellbooks".equals(summonTypeId.getNamespace());
+        String summonNs = summonTypeId.getNamespace();
+        boolean isIronsSummon = "irons_spellbooks".equals(summonNs) || "cataclysm_spellbooks".equals(summonNs);
         if (!isIronsSummon) {
             float mult = data.getPerkRank("magic_summon_bond") * 0.04f
                     + data.getPerkRank("magic_summon_vigor") * 0.06f
@@ -1542,8 +1543,7 @@ public final class SkillCombatHandler {
                 || path.equals("aerwhale_totem")
                 || path.equals("moa_totem")
                 || path.equals("zephyr_totem")
-                || stack.getItem() instanceof ThrowablePotionItem
-                || ("irons_spellbooks".equals(ns) && path.contains("scroll"));
+                || stack.getItem() instanceof ThrowablePotionItem;
 
         if (isActiveSupportItem) {
             long nowMs = System.currentTimeMillis();

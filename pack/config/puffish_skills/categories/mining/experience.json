@@ -1,39 +1,13 @@
 {
-  "level_limit": 18,
+  "level_limit": 13,
   "reset_on_death": false,
   "experience_per_level": {
     "type": "expression",
     "data": {
-      "expression": "min(level ^ 1.8 * 20 + level * 16 + 55, 5000)"
+      "expression": "min(level ^ 1.8 * 24 + level * 20 + 60, 4000)"
     }
   },
   "sources": [
-    {
-      "type": "puffish_skills:mine_block",
-      "data": {
-        "variables": {
-          "is_ore": {
-            "operations": [
-              {
-                "type": "get_mined_block_state"
-              },
-              {
-                "type": "puffish_skills:test",
-                "data": {
-                  "block": "#synota:mining_xp_ores"
-                }
-              }
-            ]
-          }
-        },
-        "experience": [
-          {
-            "condition": "is_ore",
-            "expression": "12"
-          }
-        ]
-      }
-    },
     {
       "type": "puffish_skills:smelt_item",
       "data": {

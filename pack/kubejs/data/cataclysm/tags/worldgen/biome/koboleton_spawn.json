@@ -1,7 +1,10 @@
 {
-  "replace": false,
+  "replace": true,
   "values": [
-    "#c:is_desert",
+    "minecraft:desert",
+    "minecraft:badlands",
+    "minecraft:eroded_badlands",
+    "minecraft:wooded_badlands",
     {
       "id": "terralith:ancient_sands",
       "required": false
@@ -11,23 +14,11 @@
       "required": false
     },
     {
-      "id": "terralith:desert_oasis",
-      "required": false
-    },
-    {
       "id": "terralith:desert_spires",
       "required": false
     },
     {
-      "id": "terralith:lush_desert",
-      "required": false
-    },
-    {
-      "id": "terralith:red_oasis",
-      "required": false
-    },
-    {
-      "id": "terralith:sandstone_valley",
+      "id": "terralith:bryce_canyon",
       "required": false
     },
     {
@@ -44,6 +35,14 @@
     },
     {
       "id": "biomeswevegone:red_rock_valley",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:red_rock_peaks",
+      "required": false
+    },
+    {
+      "id": "biomeswevegone:rugged_badlands",
       "required": false
     }
   ]

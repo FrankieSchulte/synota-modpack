@@ -155,7 +155,9 @@ public final class WeaponTooltipHandler {
 
         // 5. Melee Expected DPS Summary
         if (analysis.hasMeleeStats()) {
-            StringBuilder dps = new StringBuilder(" ⚡ Est. DPS: ").append(fmt1(analysis.meleeExpectedDps()));
+            StringBuilder dps = analysis.meleeExpectedDps() >= 1000.0
+                    ? new StringBuilder(" ⚡ Est. DPS: Apex (").append(Math.round(analysis.meleeDamage())).append(" DMG)")
+                    : new StringBuilder(" ⚡ Est. DPS: ").append(fmt1(analysis.meleeExpectedDps()));
             boolean hasBreakdown = analysis.meleeAbilityDps() > 0.05 || analysis.armorPiercePct() > 0.5;
             if (hasBreakdown) {
                 dps.append(" (");

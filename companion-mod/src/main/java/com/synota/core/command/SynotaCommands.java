@@ -375,7 +375,7 @@ public final class SynotaCommands {
         Holder<Biome> biomeHolder = target.serverLevel().getBiome(target.blockPosition());
         ResourceLocation biomeId = biomeHolder.unwrapKey().map(k -> k.location()).orElse(null);
         BiomeTierResolver.BiomePresentation pres = BiomeTierResolver.resolvePresentation(
-                dimId, biomeId, ProgressionSyncHandler.parseOverrides()
+                dimId, biomeHolder, biomeId, ProgressionSyncHandler.parseOverrides()
         );
         boolean danger = pres.tier().level > party;
 

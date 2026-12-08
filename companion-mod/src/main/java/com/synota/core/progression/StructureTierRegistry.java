@@ -391,7 +391,8 @@ public final class StructureTierRegistry {
                 "terralith:mage_tower_winter",
                 "terralith:spire",
                 "terralith:underground/frosted_dungeon",
-                "terralith:underground/sunken_tower"
+                "terralith:underground/sunken_tower",
+                "hybrid_aquatic:whale_fall"
         );
 
         // =====================================================================
@@ -422,7 +423,10 @@ public final class StructureTierRegistry {
                 "dungeons_arise:plague_asylum",
                 "dungeons_arise:scorched_mines",
                 "dungeons_arise:shiraz_palace",
-                "dungeons_arise:typhon"
+                "dungeons_arise:typhon",
+                "dungeons_arise:heavenly_rider",
+                "dungeons_arise:heavenly_challenger",
+                "dungeons_arise:heavenly_conqueror"
         );
         // When Dungeons Arise: Seven Seas
         reg(3,
@@ -467,7 +471,7 @@ public final class StructureTierRegistry {
                 "cataclysm:soul_black_smith",
                 "cataclysm:burning_arena",
                 "block_factorys_bosses:kraken_ship",
-                "block_factorys_bosses:underworld_arena",
+                "block_factorys_bosses:dragon_tower",
                 "bosses_of_mass_destruction:gauntlet_arena",
                 "irons_spellbooks:citadel",
                 "irons_spellbooks:ancient_battleground",
@@ -490,10 +494,7 @@ public final class StructureTierRegistry {
         );
         // When Dungeons Arise (End Dimension)
         reg(4,
-                "dungeons_arise:aviary",
-                "dungeons_arise:heavenly_rider",
-                "dungeons_arise:heavenly_challenger",
-                "dungeons_arise:heavenly_conqueror"
+                "dungeons_arise:aviary"
         );
         // Explorify
         reg(4,
@@ -515,7 +516,7 @@ public final class StructureTierRegistry {
                 "cataclysm:cursed_pyramid",
                 "cataclysm:frosted_prison",
                 "cataclysm:acropolis",
-                "block_factorys_bosses:dragon_tower",
+                "block_factorys_bosses:underworld_arena",
                 "bosses_of_mass_destruction:obsidilith_arena"
         );
     }

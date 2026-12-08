@@ -674,5 +674,128 @@
 				}
 			]
 		}
+		{
+			id: "4A3797DA675D57CD"
+			title: "Tier 2: Extended Industrialization — Bulk Steam"
+			subtitle: "Steam Chainsaw, Large Steam Furnace \\& Macerator"
+			x: 0.0d
+			y: 6.6d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "extended_industrialization:large_steam_furnace" }
+			description: [
+				"Extended Industrialization scales Modern Industrialization's Steam Age with bulk multiblocks and powered tools.",
+				"",
+				"1. Assemble a Large Steam Furnace or Large Steam Macerator to process multiple stacks in parallel using Bronze/Steel Steam.",
+				"",
+				"2. Craft a Steam Chainsaw for rapid forestry (balanced cleanly to Tier 2 combat DPS when swung)."
+			]
+			tasks: [
+				{
+					id: "4702F606274BD22C"
+					type: "item"
+					item: { count: 1, id: "extended_industrialization:large_steam_furnace" }
+				}
+				{
+					id: "3D9AEC33F1AB5295"
+					type: "item"
+					item: { count: 1, id: "extended_industrialization:steam_chainsaw" }
+				}
+			]
+			rewards: [
+				{
+					id: "133EE78454F92D67"
+					type: "item"
+					item: { count: 4, id: "lightmanscurrency:coin_iron" }
+				}
+				{
+					id: "2190D489DA2F69C8"
+					type: "xp"
+					xp: 100
+				}
+			]
+		}
+		{
+			id: "41525F8828E1CAAC"
+			title: "Tier 3: Extended Industrialization — Electric Scaling"
+			subtitle: "Machine Chainer, Electric Multiblocks \\& Solar EU"
+			x: 2.2d
+			y: 6.6d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "extended_industrialization:large_electric_furnace" }
+			description: [
+				"Upgrade your Tier 3 Modern Industrialization factory with Large Electric Furnaces/Macerators, LV/MV Solar Panels, and Machine Chainers.",
+				"",
+				"1. Use Machine Chainers to link rows of identical MI machines neatly without pipe clutter.",
+				"",
+				"2. Combine Tesla Coils and Receivers to broadcast wireless EU cleanly across factory rooms."
+			]
+			tasks: [
+				{
+					id: "3367B965E27A8CB0"
+					type: "item"
+					item: { count: 1, id: "extended_industrialization:large_electric_furnace" }
+				}
+				{
+					id: "490DBC99D7C84BD7"
+					type: "item"
+					item: { count: 1, id: "extended_industrialization:machine_chainer" }
+				}
+			]
+			rewards: [
+				{
+					id: "53F797D6BB496B66"
+					type: "item"
+					item: { count: 8, id: "lightmanscurrency:coin_iron" }
+				}
+				{
+					id: "2101B490C60A6649"
+					type: "xp"
+					xp: 160
+				}
+			]
+		}
+		{
+			id: "2273DD63E8D0F75E"
+			title: "Tier 4: Processing Array \\& Tesla Tower"
+			subtitle: "Parallel 64x MI Arrays, Wireless EU \\& Nano Gear"
+			x: 4.4d
+			y: 6.6d
+			optional: true
+			shape: "rsquare"
+			icon: { id: "extended_industrialization:processing_array" }
+			description: [
+				"Unlock Tier 4 industrial supremacy with Extended Industrialization's endgame multiblocks and Nano equipment.",
+				"",
+				"1. The Processing Array runs up to 64 singleblock MI machines in parallel inside one compact multiblock.",
+				"",
+				"2. Build a Tesla Tower for cross-base (and interdimensional) wireless EU power, and forge Nano Armor, the Nano Saber, or the Ultimate Laser Drill."
+			]
+			tasks: [
+				{
+					id: "4BF14922AA754A5C"
+					type: "item"
+					item: { count: 1, id: "extended_industrialization:processing_array" }
+				}
+				{
+					id: "6295FC020DDA6236"
+					type: "item"
+					item: { count: 1, id: "extended_industrialization:tesla_tower" }
+				}
+			]
+			rewards: [
+				{
+					id: "4675A8959BCC3B9E"
+					type: "item"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+				}
+				{
+					id: "141006B227272F07"
+					type: "xp"
+					xp: 280
+				}
+			]
+		}
 	]
 }
