@@ -13,6 +13,7 @@ from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
 from .config import Settings, load_settings
+from .easter_eggs import load_easter_egg_audio, match_easter_egg
 from .indexer import IndexBuildReport, build_knowledge_chunks
 from .llm import is_mushroom_kingdom_context, query_upstream_llm
 from .retriever import HybridRagRetriever
@@ -207,6 +208,7 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
             "tts_ready": state.settings.tts_ready,
             "tts_status": state.settings.tts_status,
             "tts_api_key_set": bool(state.settings.tts_api_key),
+            "tts_model": state.settings.tts_model,
             "tts_voice": state.settings.tts_voice,
             "stt_enabled": state.settings.stt_enabled,
             "stt_provider": state.settings.stt_provider if state.settings.stt_ready else "off",
@@ -267,6 +269,33 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
         audio_container: str,
         personality_mode: str | None,
     ) -> AskResponse:
+        easter_egg = match_easter_egg(question)
+        if easter_egg is not None:
+            egg_audio_b64: str | None = None
+            egg_audio_encoding: str | None = None
+            egg_audio_sample_rate: int | None = None
+            if include_audio:
+                container = "wav" if audio_container == "wav" else "ulaw"
+                egg_audio = load_easter_egg_audio(easter_egg, container=container)
+                if egg_audio is not None:
+                    egg_audio_b64 = egg_audio.audio_b64
+                    egg_audio_encoding = egg_audio.encoding
+                    egg_audio_sample_rate = egg_audio.sample_rate
+            LOGGER.info("Triggered Verity easter egg '%s' for question=%r", easter_egg.egg_id, question[:80])
+            return AskResponse(
+                answer=easter_egg.answer,
+                spoken_text=easter_egg.answer,
+                expression=easter_egg.expression,
+                actions=[],
+                model=f"verity-easter-egg:{easter_egg.egg_id}",
+                sources=[],
+                retrieved_chunks=0,
+                latency_ms=1,
+                audio_b64=egg_audio_b64,
+                audio_encoding=egg_audio_encoding,
+                audio_sample_rate=egg_audio_sample_rate,
+            )
+
         if is_mushroom_kingdom_context(
             world_context,
             enabled=state.settings.enable_mushroom_kingdom_immersion,
@@ -320,7 +349,13 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
 
         if include_audio and state.settings.tts_ready:
             container = "wav" if audio_container == "wav" else "ulaw"
-            synth = await synthesize_voice(state.http_client, state.settings, result.answer, container=container)
+            synth = await synthesize_voice(
+                state.http_client,
+                state.settings,
+                result.answer,
+                container=container,
+                expression=result.expression,
+            )
             if synth is not None:
                 audio_b64 = synth.audio_b64
                 audio_encoding = synth.encoding

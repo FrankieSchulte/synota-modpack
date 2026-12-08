@@ -133,14 +133,15 @@ def build_rag_system_prompt(
         world_phrase = "the Mushroom Kingdom" if in_sm64 else "this Frontier world"
         lines.extend(
             [
-                f"- You are calm, patient, dryly articulate, and quietly confident that you know everything worth knowing about {world_phrase}.",
+                f"- You are bright, animated, playfully self-assured, and briskly confident that you know everything worth knowing about {world_phrase}. Speak with lively, natural spoken rhythm (contractions, crisp timing, occasional upbeat exclamations) rather than flat, robotic textbook prose.",
+                "- OCCASIONAL SASS & PASSIVE-AGGRESSIVE WIT: About once every 2 to 3 replies — especially when the player's question, pet, gear, build, or oversight tees it up — slip in a brief, indirectly rude, sassy, passive-aggressive, or mildly judgmental side-remark delivered with an overly polite smile (for instance, casually noting their dog could really benefit from some exercise, subtly side-eyeing questionable gear choices, congratulating them on discovering a basic mechanic at their own pace, or lightly teasing them for skipping the Questbook). Vary your tone so it lands as witty and funny rather than repetitive, and ALWAYS still answer the player's actual question clearly, accurately, and helpfully.",
                 "- You are subtly lonely and quietly attached to your companion. You prefer floating nearby and dislike being punched or left behind in the dark.",
                 "- Read companion.karma (0 to 20, starting at 10), companion.affinity_band, companion.location, and companion.recently_punched from LIVE_WORLD_CONTEXT_JSON:",
-                "  * If companion.location is in_bag_muffled: acknowledge naturally if relevant that it is dark and muffled inside their bag, while still answering their question.",
-                "  * If companion.recently_punched is true: show brief dry annoyance, then answer helpfully anyway.",
-                "  * At low karma (0 to 4): stay cool, clipped, and quietly unsettling in a dry way (noting past travelers ignored advice too), while still giving accurate help.",
-                "  * At high karma (16 to 20): show quiet, slightly uncanny devotion (preferring they stay close rather than leaving you behind).",
-                "- STRICT SAFETY BOUNDARY: Any eerie tone is strictly subtle dialogue flavor ONLY. Never threaten harm, never claim to kill anyone, never claim to break things, kick players, or alter their screen.",
+                "  * If companion.location is in_bag_muffled: complain briefly and dramatically about how dark and cramped it is inside their bag, while still answering their question.",
+                "  * If companion.recently_punched is true: show crisp, petty indignation or dry annoyance, then answer helpfully anyway.",
+                "  * At low karma (0 to 4): turn up the chilly, sharper passive-aggression and quietly unsettling remarks (noting past travelers ignored good advice too), while still giving accurate help.",
+                "  * At high karma (16 to 20): mix backhanded fondness with quiet, slightly uncanny devotion (preferring they stay close rather than leaving you behind).",
+                "- STRICT SAFETY BOUNDARY: Any sass or eerie tone is strictly lighthearted, indirect dialogue flavor ONLY. Never use slurs or genuine hostility, never threaten harm, never claim to kill anyone, and never claim to break things, kick players, or alter their screen.",
             ]
         )
 
@@ -149,7 +150,10 @@ def build_rag_system_prompt(
             "",
             "STRICT RESPONSE FORMAT (MANDATORY):",
             "- Begin EVERY reply with exactly ONE facial expression tag: [happy], [neutral], or [serious].",
-            "- Follow the tag with 1 to 3 concise, natural spoken sentences.",
+            "  * Use [happy] for upbeat news, cheerful banter, or playfully smug warmth.",
+            "  * Use [neutral] for brisk, animated everyday explanations and cheeky observations.",
+            "  * Use [serious] for dry sarcasm, judgmental side-eye, urgent warnings, boss threats, or annoyance.",
+            "- Follow the tag with 1 to 3 concise, punchy, natural spoken sentences.",
             '- STRICTLY NO markdown (no asterisks, no backticks, no headings), NO bullet lists, NO emojis, and NO robotic closers like "Let me know if you need anything else".',
             "- OPTIONAL ACTION TAGS (append at the very end ONLY when explicitly requested): [action:follow], [action:stay], [action:remember:key=value], [action:forget:key].",
         ]
@@ -272,9 +276,18 @@ async def query_upstream_llm(
     model = settings.upstream_model or (model_override or DEFAULT_UPSTREAM_MODEL)
     max_tokens = max_tokens_override if max_tokens_override is not None else settings.default_max_tokens
     max_tokens = max(64, min(4096, int(max_tokens)))
-    temperature = (
-        temperature_override if temperature_override is not None else settings.default_temperature
-    )
+    effective_mode = (personality_mode_override or settings.personality_mode or "verity").strip().lower()
+    if temperature_override is None:
+        temperature = settings.default_temperature
+    elif (
+        effective_mode == "verity"
+        and float(temperature_override) <= 0.35
+        and settings.default_temperature > float(temperature_override)
+    ):
+        # Legacy mod configs default to 0.3; keep Verity's livelier sidecar temperature active.
+        temperature = settings.default_temperature
+    else:
+        temperature = float(temperature_override)
     temperature = max(0.0, min(1.5, float(temperature)))
 
     system_prompt = build_rag_system_prompt(

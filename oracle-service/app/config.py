@@ -18,6 +18,10 @@ DEFAULT_GROQ_TTS_MODEL = "canopylabs/orpheus-v1-english"
 DEFAULT_GROQ_TTS_VOICE = "daniel"
 DEFAULT_KOKORO_TTS_VOICE = "am_fenrir"
 DEFAULT_CARTESIA_TTS_MODEL = "sonic-3.5"
+DEFAULT_FISH_TTS_MODEL = "s2.1-pro-free"
+DEFAULT_FISH_TTS_TEMPERATURE = 0.90
+DEFAULT_FISH_TTS_TOP_P = 0.88
+DEFAULT_FISH_TTS_SPEED = 1.04
 DEFAULT_STT_ENABLED = True
 DEFAULT_STT_PROVIDER = "auto"
 DEFAULT_STT_MAX_SECONDS = 15
@@ -191,6 +195,10 @@ class Settings:
     tts_max_chars: int
     tts_timeout_seconds: float
     tts_key_mismatched: bool = False
+    tts_fish_temperature: float = DEFAULT_FISH_TTS_TEMPERATURE
+    tts_fish_top_p: float = DEFAULT_FISH_TTS_TOP_P
+    tts_fish_speed: float = DEFAULT_FISH_TTS_SPEED
+    tts_fish_style_cue: str = ""
     # Push-to-Talk Speech-to-Text (STT) settings
     stt_enabled: bool = DEFAULT_STT_ENABLED
     stt_provider: str = "gemini"
@@ -303,7 +311,7 @@ def load_settings() -> Settings:
     default_tts_models = {
         "gemini": "gemini-2.5-flash-preview-tts",
         "groq": DEFAULT_GROQ_TTS_MODEL,
-        "fish": "s1",
+        "fish": DEFAULT_FISH_TTS_MODEL,
         "cartesia": DEFAULT_CARTESIA_TTS_MODEL,
         "openai": "kokoro",
         "none": "",
@@ -455,7 +463,7 @@ def load_settings() -> Settings:
         sidecar_auth_token=_env_str("SIDECAR_AUTH_TOKEN", "", env_overrides),
         request_timeout_seconds=max(5.0, _env_float("REQUEST_TIMEOUT_SECONDS", 30.0, env_overrides)),
         default_max_tokens=max(64, _env_int("DEFAULT_MAX_TOKENS", 1024, env_overrides)),
-        default_temperature=max(0.0, min(1.5, _env_float("DEFAULT_TEMPERATURE", 0.3, env_overrides))),
+        default_temperature=max(0.0, min(1.5, _env_float("DEFAULT_TEMPERATURE", 0.65, env_overrides))),
         rag_top_k=max(1, min(12, _env_int("RAG_TOP_K", 6, env_overrides))),
         rag_max_context_chars=max(1000, min(24000, _env_int("RAG_MAX_CONTEXT_CHARS", 8500, env_overrides))),
         pack_name=_env_str(
@@ -479,6 +487,16 @@ def load_settings() -> Settings:
         tts_max_chars=max(120, min(1200, _env_int("TTS_MAX_CHARS", 480, env_overrides))),
         tts_timeout_seconds=max(5.0, _env_float("TTS_TIMEOUT_SECONDS", 25.0, env_overrides)),
         tts_key_mismatched=tts_key_mismatched,
+        tts_fish_temperature=max(
+            0.0, min(1.0, _env_float("FISH_TTS_TEMPERATURE", DEFAULT_FISH_TTS_TEMPERATURE, env_overrides))
+        ),
+        tts_fish_top_p=max(
+            0.0, min(1.0, _env_float("FISH_TTS_TOP_P", DEFAULT_FISH_TTS_TOP_P, env_overrides))
+        ),
+        tts_fish_speed=max(
+            0.5, min(2.0, _env_float("FISH_TTS_SPEED", DEFAULT_FISH_TTS_SPEED, env_overrides))
+        ),
+        tts_fish_style_cue=_env_str("FISH_TTS_STYLE_CUE", "", env_overrides),
         stt_enabled=stt_enabled,
         stt_provider=stt_provider,
         stt_base_url=stt_base_url,

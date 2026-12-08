@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING, Any
 
 from .config import (
     DEFAULT_CARTESIA_TTS_MODEL,
+    DEFAULT_FISH_TTS_MODEL,
     DEFAULT_GEMINI_TTS_VOICE,
     DEFAULT_GROQ_TTS_MODEL,
     DEFAULT_GROQ_TTS_VOICE,
@@ -133,6 +134,29 @@ def _resample_linear(samples: list[int], src_rate: int, dst_rate: int) -> list[i
     ratio = src_rate / float(dst_rate)
     last_idx = len(samples) - 1
     out: list[int] = [0] * out_len
+    if src_rate > dst_rate and ratio >= 1.25:
+        # Lightweight triangular anti-aliasing filter during downsampling (e.g., 44.1 kHz -> 16 kHz)
+        # prevents sibilant aliasing while keeping Verity's bright voice crisp.
+        half_win = max(1, int(ratio))
+        for i in range(out_len):
+            center = i * ratio
+            lo = max(0, int(center) - half_win)
+            hi = min(last_idx, int(center) + half_win)
+            acc = 0.0
+            wsum = 0.0
+            inv_hw = 1.0 / (half_win + 0.5)
+            for j in range(lo, hi + 1):
+                w = 1.0 - abs(j - center) * inv_hw
+                if w > 0.0:
+                    acc += samples[j] * w
+                    wsum += w
+            val = int(round(acc / wsum)) if wsum > 0.0 else samples[min(last_idx, int(center))]
+            if val > 32767:
+                val = 32767
+            elif val < -32768:
+                val = -32768
+            out[i] = val
+        return out
     for i in range(out_len):
         src_pos = i * ratio
         idx = int(src_pos)
@@ -140,6 +164,26 @@ def _resample_linear(samples: list[int], src_rate: int, dst_rate: int) -> list[i
         s0 = samples[idx if idx <= last_idx else last_idx]
         s1 = samples[idx + 1 if idx + 1 <= last_idx else last_idx]
         out[i] = int(round(s0 + (s1 - s0) * frac))
+    return out
+
+
+def _normalize_peak(samples: list[int], target_peak: int = 28500, max_gain: float = 2.2) -> list[int]:
+    if not samples:
+        return samples
+    peak = max(abs(min(samples)), abs(max(samples)))
+    if peak < 256:
+        return samples
+    gain = min(max_gain, target_peak / float(peak))
+    if 0.92 <= gain <= 1.08:
+        return samples
+    out: list[int] = []
+    for s in samples:
+        v = int(round(s * gain))
+        if v > 32767:
+            v = 32767
+        elif v < -32768:
+            v = -32768
+        out.append(v)
     return out
 
 
@@ -206,6 +250,7 @@ async def synthesize_voice(
     settings: Settings,
     raw_answer: str,
     container: str = "ulaw",
+    expression: str = "neutral",
 ) -> SynthesizedVoice | None:
     if not settings.tts_ready:
         return None
@@ -220,7 +265,7 @@ async def synthesize_voice(
         elif settings.tts_provider == "groq":
             samples, src_rate = await _call_groq_orpheus_tts(client, settings, spoken_text)
         elif settings.tts_provider == "fish":
-            samples, src_rate = await _call_fish_tts(client, settings, spoken_text)
+            samples, src_rate = await _call_fish_tts(client, settings, spoken_text, expression=expression)
         elif settings.tts_provider == "cartesia":
             samples, src_rate = await _call_cartesia_tts(client, settings, spoken_text)
         elif settings.tts_provider == "openai":
@@ -233,6 +278,8 @@ async def synthesize_voice(
 
     if not samples:
         return None
+
+    samples = _normalize_peak(samples)
 
     if container == "wav":
         out_bytes = samples_to_wav16k(samples, src_rate)
@@ -340,21 +387,118 @@ async def _call_groq_orpheus_tts(
     return parse_wav_to_mono_pcm16(resp.content)
 
 
-async def _call_fish_tts(
-    client: httpx.AsyncClient, settings: Settings, spoken_text: str
-) -> tuple[list[int], int]:
-    url = settings.tts_base_url if settings.tts_base_url.endswith("/tts") else f"{settings.tts_base_url}/tts"
-    payload: dict[str, Any] = {"text": spoken_text, "format": "wav"}
+def build_fish_tts_payload(
+    settings: Settings,
+    spoken_text: str,
+    expression: str = "neutral",
+    model_override: str | None = None,
+) -> tuple[str, dict[str, Any]]:
+    model = (model_override or settings.tts_model or DEFAULT_FISH_TTS_MODEL).strip() or DEFAULT_FISH_TTS_MODEL
+    expr = (expression or "neutral").strip().lower()
+    if expr not in {"happy", "neutral", "serious"}:
+        expr = "neutral"
+
+    if settings.tts_fish_style_cue:
+        cue = settings.tts_fish_style_cue.strip().strip("[]()")
+    elif settings.personality_mode == "friendly":
+        cue = {
+            "happy": "cheerful, warm, upbeat",
+            "neutral": "warm, friendly, lively",
+            "serious": "calm, reassuring, attentive",
+        }[expr]
+    else:
+        cue = {
+            "happy": "cheerful, bubbly quirky cartoon mascot, upbeat, playful",
+            "neutral": "bright, animated cartoon mascot, enthusiastic, slightly cheeky",
+            "serious": "dryly sarcastic, smug cartoon mascot, mildly judgmental, animated",
+        }[expr]
+
+    is_legacy_s1 = model.lower() == "s1"
+    if cue:
+        # Legacy s1 uses parenthetical tags (happy); S2/S3/Drama models use [bracket] natural-language tags.
+        if is_legacy_s1:
+            s1_tag = {"happy": "joyful", "neutral": "excited", "serious": "sarcastic"}[expr]
+            tagged_text = f"({s1_tag}) {spoken_text}"
+        else:
+            tagged_text = f"[{cue}] {spoken_text}"
+    else:
+        tagged_text = spoken_text
+
+    temp_delta = {"happy": 0.02, "neutral": 0.0, "serious": -0.02}[expr]
+    speed_delta = {"happy": 0.0, "neutral": 0.0, "serious": -0.01}[expr]
+    temp = round(max(0.0, min(1.0, settings.tts_fish_temperature + temp_delta)), 2)
+    top_p = round(max(0.0, min(1.0, settings.tts_fish_top_p)), 2)
+    speed = round(max(0.5, min(2.0, settings.tts_fish_speed + speed_delta)), 2)
+
+    payload: dict[str, Any] = {
+        "text": tagged_text,
+        "format": "wav",
+        "temperature": temp,
+        "top_p": top_p,
+        "prosody": {"speed": speed, "volume": 0},
+    }
     if settings.tts_voice:
         payload["reference_id"] = settings.tts_voice
-    headers = {"Content-Type": "application/json", "Accept": "audio/wav"}
-    if settings.tts_model:
-        headers["model"] = settings.tts_model
-    if settings.tts_api_key:
-        headers["Authorization"] = f"Bearer {settings.tts_api_key}"
-    resp = await client.post(url, headers=headers, json=payload, timeout=settings.tts_timeout_seconds)
-    resp.raise_for_status()
-    return parse_wav_to_mono_pcm16(resp.content)
+    return model, payload
+
+
+async def _call_fish_tts(
+    client: httpx.AsyncClient,
+    settings: Settings,
+    spoken_text: str,
+    expression: str = "neutral",
+) -> tuple[list[int], int]:
+    import httpx
+
+    url = settings.tts_base_url if settings.tts_base_url.endswith("/tts") else f"{settings.tts_base_url}/tts"
+    primary_model, payload = build_fish_tts_payload(settings, spoken_text, expression=expression)
+    candidates = [primary_model]
+    if primary_model.lower() != DEFAULT_FISH_TTS_MODEL:
+        candidates.append(DEFAULT_FISH_TTS_MODEL)
+
+    last_exc: Exception | None = None
+    last_resp = None
+    for idx, model in enumerate(candidates):
+        if idx > 0:
+            model, payload = build_fish_tts_payload(
+                settings, spoken_text, expression=expression, model_override=model
+            )
+        headers = {
+            "Content-Type": "application/json",
+            "Accept": "audio/wav",
+            "model": model,
+        }
+        if settings.tts_api_key:
+            headers["Authorization"] = f"Bearer {settings.tts_api_key}"
+        try:
+            resp = await client.post(url, headers=headers, json=payload, timeout=settings.tts_timeout_seconds)
+            last_resp = resp
+            if resp.status_code in {402, 404, 429, 502, 503, 504} and idx + 1 < len(candidates):
+                LOGGER.warning(
+                    "Fish Audio model '%s' returned HTTP %d; falling back to '%s'",
+                    model,
+                    resp.status_code,
+                    candidates[idx + 1],
+                )
+                continue
+            resp.raise_for_status()
+            return parse_wav_to_mono_pcm16(resp.content)
+        except httpx.TimeoutException as exc:
+            last_exc = exc
+            if idx + 1 < len(candidates):
+                LOGGER.warning(
+                    "Fish Audio model '%s' timed out; falling back to '%s'",
+                    model,
+                    candidates[idx + 1],
+                )
+                continue
+            raise
+
+    if last_resp is not None:
+        last_resp.raise_for_status()
+    if last_exc is not None:
+        raise last_exc
+    return [], TARGET_SAMPLE_RATE
 
 
 async def _call_cartesia_tts(

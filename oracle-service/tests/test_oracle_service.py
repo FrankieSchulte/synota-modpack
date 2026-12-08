@@ -18,6 +18,7 @@ if str(SERVICE_DIR) not in sys.path:
 
 from app.config import (  # noqa: E402
     DEFAULT_CARTESIA_TTS_MODEL,
+    DEFAULT_FISH_TTS_MODEL,
     DEFAULT_GEMINI_TTS_VOICE,
     DEFAULT_GROQ_TTS_MODEL,
     DEFAULT_GROQ_TTS_VOICE,
@@ -27,6 +28,12 @@ from app.config import (  # noqa: E402
     DEFAULT_UPSTREAM_MODEL,
     is_key_mismatched_for_provider,
     load_settings,
+)
+from app.easter_eggs import (  # noqa: E402
+    CAPITAL_OF_FRANCE_EGG,
+    COW_SAYS_EGG,
+    load_easter_egg_audio,
+    match_easter_egg,
 )
 from app.indexer import build_knowledge_chunks, is_excluded_doc  # noqa: E402
 from app.llm import build_rag_system_prompt, is_mushroom_kingdom_context, parse_verity_reply  # noqa: E402
@@ -42,6 +49,7 @@ from app.tts import (  # noqa: E402
     TARGET_SAMPLE_RATE,
     _linear_to_ulaw_byte,
     _ulaw_byte_to_linear,
+    build_fish_tts_payload,
     parse_wav_to_mono_pcm16,
     prepare_for_speech,
     samples_to_ulaw16k,
@@ -997,6 +1005,103 @@ class TestPushToTalkSpeechToText(unittest.TestCase):
                 s3 = load_settings()
                 self.assertFalse(s3.tts_ready)
                 self.assertEqual(s3.tts_status, "key_mismatched_for_groq")
+
+
+class TestVerityEasterEggsAndExpressiveVoice(unittest.TestCase):
+    def test_capital_of_france_and_cow_easter_eggs_match_and_load_audio(self) -> None:
+        for q in (
+            "What's the capital of France?",
+            "what is the capital of france",
+            "whats france's capital",
+            "Hey Verity, do you know the capitol of France?",
+            "What is the French capital?",
+            "capital of France",
+        ):
+            egg = match_easter_egg(q)
+            self.assertEqual(egg, CAPITAL_OF_FRANCE_EGG, f"Expected France easter egg for {q!r}")
+            self.assertEqual(egg.answer, "Oh oui oui oui! It is Paris!")
+            self.assertEqual(egg.expression, "happy")
+
+        for q in (
+            "What does the cow say?",
+            "what does a cow say",
+            "what do cows say?",
+            "What sound does a cow make?",
+            "what noise does the cow make",
+            "How does a cow go?",
+            "Hey Verity, tell me what the cow says!",
+            "Do you speak cow?",
+        ):
+            egg = match_easter_egg(q)
+            self.assertEqual(egg, COW_SAYS_EGG, f"Expected cow easter egg for {q!r}")
+            self.assertEqual(egg.answer, "Oh moo moo moo! I speak that too!")
+            self.assertEqual(egg.expression, "happy")
+
+        # Gameplay & unrelated questions must NEVER false-trigger easter eggs
+        for non_q in (
+            "How do I breed cows?",
+            "What does a cow drop?",
+            "How do I milk a cow?",
+            "Where do cows spawn?",
+            "How do I make a cow go into my boat?",
+            "What's the capital of Germany?",
+            "How do I craft French toast?",
+            "What does gain mean on my dog?",
+        ):
+            self.assertIsNone(match_easter_egg(non_q), f"Unexpected easter egg match for {non_q!r}")
+
+        for egg in (CAPITAL_OF_FRANCE_EGG, COW_SAYS_EGG):
+            ulaw = load_easter_egg_audio(egg, container="ulaw")
+            self.assertIsNotNone(ulaw)
+            assert ulaw is not None
+            self.assertEqual(ulaw.encoding, "ulaw")
+            self.assertEqual(ulaw.sample_rate, TARGET_SAMPLE_RATE)
+            raw_ulaw = base64.b64decode(ulaw.audio_b64)
+            # Clips are ~3.5s-4.0s at 16 kHz (1 byte/sample) -> > 45,000 bytes
+            self.assertGreater(len(raw_ulaw), 45_000)
+
+            wav = load_easter_egg_audio(egg, container="wav")
+            self.assertIsNotNone(wav)
+            assert wav is not None
+            self.assertEqual(wav.encoding, "wav")
+            self.assertEqual(base64.b64decode(wav.audio_b64)[:4], b"RIFF")
+
+    def test_fish_tts_payload_uses_s21_defaults_expression_cues_and_prosody(self) -> None:
+        env = {
+            "TTS_PROVIDER": "fish",
+            "TTS_VOICE": "8d21b053e2804e2a890e1cf62f267b6f",
+            "TTS_API_KEY": "fish_dummy_key",
+        }
+        with mock.patch.dict(os.environ, env, clear=True):
+            s = load_settings()
+
+        self.assertEqual(s.tts_model, DEFAULT_FISH_TTS_MODEL)
+        self.assertEqual(s.tts_model, "s2.1-pro-free")
+        self.assertAlmostEqual(s.default_temperature, 0.65, places=2)
+
+        model_h, pay_h = build_fish_tts_payload(s, "Hello there!", expression="happy")
+        self.assertEqual(model_h, "s2.1-pro-free")
+        self.assertTrue(pay_h["text"].startswith("[cheerful"))
+        self.assertIn("Hello there!", pay_h["text"])
+        self.assertEqual(pay_h["reference_id"], "8d21b053e2804e2a890e1cf62f267b6f")
+        self.assertGreaterEqual(pay_h["temperature"], 0.85)
+        self.assertGreater(pay_h["prosody"]["speed"], 1.0)
+
+        _, pay_s = build_fish_tts_payload(s, "Move it to a flat wall.", expression="serious")
+        self.assertIn("sarcastic", pay_s["text"])
+
+        # Legacy s1 model uses parenthetical cue syntax
+        _, pay_s1 = build_fish_tts_payload(s, "Test line.", expression="happy", model_override="s1")
+        self.assertTrue(pay_s1["text"].startswith("(joyful) "))
+
+    def test_verity_prompt_includes_occasional_sass_and_lively_delivery(self) -> None:
+        clean_env = {k: v for k, v in os.environ.items() if k not in {"PERSONALITY_MODE", "SYNOTA_ORACLE_PERSONALITY_MODE"}}
+        with mock.patch.dict(os.environ, clean_env, clear=True):
+            settings = load_settings()
+        prompt = build_rag_system_prompt(settings, [], personality_mode_override="verity")
+        self.assertIn("OCCASIONAL SASS & PASSIVE-AGGRESSIVE WIT", prompt)
+        self.assertIn("benefit from some exercise", prompt)
+        self.assertIn("STRICT SAFETY BOUNDARY", prompt)
 
 
 if __name__ == "__main__":
