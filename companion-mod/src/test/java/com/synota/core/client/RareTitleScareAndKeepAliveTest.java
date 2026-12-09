@@ -33,7 +33,8 @@ class RareTitleScareAndKeepAliveTest {
         RareTitleScareManager.ScareConfig cfg = RareTitleScareManager.loadConfig(dir);
         assertTrue(cfg.enabled());
         assertEquals(100, cfg.oneInChance());
-        assertEquals(3500L, cfg.durationMillis());
+        assertEquals(10_000L, cfg.durationMillis());
+        assertEquals(1_050L, cfg.audioDelayMillis());
         assertTrue(cfg.creepyStaticEffect());
         assertTrue(cfg.triggerOnReturnToTitle());
 

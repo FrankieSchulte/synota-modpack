@@ -705,11 +705,31 @@
     },
     {
       "path": "config/synota/rare_screens/README.txt",
-      "sha256": "d70adc0fac8a6d0196881af24a2ef396c35e45e103a6943ab50729c6f01c0a3c"
+      "sha256": "f209c934d00cc8bbe419400baa9fcf168369795cd9ced3bab8dbfce4c78865c4"
+    },
+    {
+      "path": "config/synota/rare_screens/bonnie.png",
+      "sha256": "a0cf90f83370074ba45c46cfdee33443a8111f3079b3bf2cb8f9eb69c174f055"
     },
     {
       "path": "config/synota/rare_screens/config.json",
-      "sha256": "e047f055e3a6ae00e5fffc5c0bf2ea763d79f6750ba986f11682808ed19e5534"
+      "sha256": "1a79dafead04e9c98a2dafa5dd98da98b7fca12a9124d68b7db128e4ae7a5851"
+    },
+    {
+      "path": "config/synota/rare_screens/foxy.png",
+      "sha256": "4b3734d210411e02fa7e7275fc7eaa43960d4d8af7255ac7e1fb4b0ee50b7e1a"
+    },
+    {
+      "path": "config/synota/rare_screens/freddy.png",
+      "sha256": "8cbafcd9266f2b655be88b50df1f11aa768bc984423f33a8ba09b06a696093df"
+    },
+    {
+      "path": "config/synota/rare_screens/lefty.png",
+      "sha256": "5bf83186d60df42e98d54ca2861bd8734b8ce3ee1e9414d5c78b5cfd434d4b32"
+    },
+    {
+      "path": "config/synota/rare_screens/scare.wav",
+      "sha256": "c0dafd8a0d9d9669cb79f1e367152a9bd3b7453b84f186eb28cfe9cb0e4ee60f"
     },
     {
       "path": "config/tectonic.json",
@@ -8421,11 +8441,11 @@
     },
     {
       "path": "mods/synota-early-keepalive-1.0.0.jar",
-      "sha256": "1a08bc71812ba4ebd9b95caed355fe4fcd4795db50f084f86d9a0923ee801104"
+      "sha256": "9f4e4c08b582f6b81074f2163f15b05750ede34bd9ef35d7bfeed548b91a8793"
     },
     {
       "path": "mods/synota_core-1.0.0.jar",
-      "sha256": "52c5fd0bf46352398eae61f22bcef7199b8b3104d5b34c1b5643fb791d3ecfd5"
+      "sha256": "ac78d2a6f3158a9e8263fc51fac9b4a5c457b9cc233e6f494c002b7b449e7fcc"
     },
     {
       "path": "mods/synota_oracle-2.0.0.jar",

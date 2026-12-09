@@ -44,7 +44,8 @@ public final class RareTitleScareManager {
     public static final String CONFIG_SUBDIR = "synota/rare_screens";
     public static final String CONFIG_FILENAME = "config.json";
     public static final int DEFAULT_ONE_IN_CHANCE = 100;
-    public static final double DEFAULT_DURATION_SECONDS = 3.5;
+    public static final double DEFAULT_DURATION_SECONDS = 10.0;
+    public static final double DEFAULT_AUDIO_DELAY_SECONDS = 1.05;
     public static final float DEFAULT_VOLUME = 0.9f;
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -53,6 +54,7 @@ public final class RareTitleScareManager {
             boolean enabled,
             int oneInChance,
             double durationSeconds,
+            double audioDelaySeconds,
             float volume,
             boolean creepyStaticEffect,
             boolean triggerOnReturnToTitle
@@ -61,13 +63,20 @@ public final class RareTitleScareManager {
                 true,
                 DEFAULT_ONE_IN_CHANCE,
                 DEFAULT_DURATION_SECONDS,
+                DEFAULT_AUDIO_DELAY_SECONDS,
                 DEFAULT_VOLUME,
                 true,
                 true
         );
 
         public long durationMillis() {
-            double clamped = Math.max(1.0, Math.min(15.0, durationSeconds));
+            double clamped = Math.max(1.0, Math.min(30.0, durationSeconds));
+            return Math.round(clamped * 1000.0);
+        }
+
+        public long audioDelayMillis() {
+            double maxDelay = Math.max(0.0, durationSeconds - 0.5);
+            double clamped = Math.max(0.0, Math.min(maxDelay, audioDelaySeconds));
             return Math.round(clamped * 1000.0);
         }
     }
@@ -93,14 +102,17 @@ public final class RareTitleScareManager {
             boolean enabled = !obj.has("enabled") || obj.get("enabled").getAsBoolean();
             int oneIn = obj.has("one_in_chance") ? Math.max(1, obj.get("one_in_chance").getAsInt()) : DEFAULT_ONE_IN_CHANCE;
             double duration = obj.has("duration_seconds")
-                    ? Math.max(1.0, Math.min(15.0, obj.get("duration_seconds").getAsDouble()))
+                    ? Math.max(1.0, Math.min(30.0, obj.get("duration_seconds").getAsDouble()))
                     : DEFAULT_DURATION_SECONDS;
+            double audioDelay = obj.has("audio_delay_seconds")
+                    ? Math.max(0.0, Math.min(15.0, obj.get("audio_delay_seconds").getAsDouble()))
+                    : DEFAULT_AUDIO_DELAY_SECONDS;
             float vol = obj.has("volume")
                     ? (float) Math.max(0.0, Math.min(2.0, obj.get("volume").getAsDouble()))
                     : DEFAULT_VOLUME;
             boolean staticFx = !obj.has("creepy_static_effect") || obj.get("creepy_static_effect").getAsBoolean();
             boolean onReturn = !obj.has("trigger_on_return_to_title") || obj.get("trigger_on_return_to_title").getAsBoolean();
-            return new ScareConfig(enabled, oneIn, duration, vol, staticFx, onReturn);
+            return new ScareConfig(enabled, oneIn, duration, audioDelay, vol, staticFx, onReturn);
         } catch (Exception ex) {
             SynotaCore.LOGGER.warn("[Synota RareScare] Could not parse {}: {}", cfgPath, ex.getMessage());
             return ScareConfig.DEFAULT;
@@ -318,6 +330,7 @@ public final class RareTitleScareManager {
         obj.addProperty("enabled", DEFAULT_ONE_IN_CHANCE > 0);
         obj.addProperty("one_in_chance", DEFAULT_ONE_IN_CHANCE);
         obj.addProperty("duration_seconds", DEFAULT_DURATION_SECONDS);
+        obj.addProperty("audio_delay_seconds", DEFAULT_AUDIO_DELAY_SECONDS);
         obj.addProperty("volume", DEFAULT_VOLUME);
         obj.addProperty("creepy_static_effect", true);
         obj.addProperty("trigger_on_return_to_title", true);

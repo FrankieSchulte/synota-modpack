@@ -1,7 +1,8 @@
 {
   "enabled": true,
   "one_in_chance": 100,
-  "duration_seconds": 3.5,
+  "duration_seconds": 10.0,
+  "audio_delay_seconds": 1.05,
   "volume": 0.9,
   "creepy_static_effect": true,
   "trigger_on_return_to_title": true

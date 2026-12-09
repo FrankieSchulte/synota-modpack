@@ -13,7 +13,8 @@ Optional audio (.ogg or .wav):
 
 Config (config.json):
   - one_in_chance: 100 (1% chance on launch / returning to the title screen from a world)
-  - duration_seconds: 3.5 (how long the stare screen holds before cutting to the Title Screen)
+  - duration_seconds: 10.0 (how long the stare screen holds before cutting to the Title Screen)
+  - audio_delay_seconds: 1.05 (silence delay before the 8.97s audio kicks in, finishing right at 10s)
   - volume: 0.9 (scaled by Minecraft's Master volume)
   - creepy_static_effect: true (subtle FNaF CRT scanlines + split-second frame twitch)
   - trigger_on_return_to_title: true (also rolls when disconnecting back to the Title Screen)

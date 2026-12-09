@@ -113,10 +113,10 @@ public final class RareTitleScareScreen extends Screen {
         graphics.fill(0, 0, this.width, this.height, 0xFF000000);
 
         if (this.dynamicTexture != null && this.imageWidth > 0 && this.imageHeight > 0) {
-            // Aspect-cover scaling so the staring image fills the viewport cleanly without stretching
+            // Aspect-fit onto pitch-black canvas so faces are never cropped on wider or narrower windows
             double scaleX = this.width / (double) this.imageWidth;
             double scaleY = this.height / (double) this.imageHeight;
-            double scale = Math.max(scaleX, scaleY);
+            double scale = Math.min(scaleX, scaleY);
             int drawW = Math.max(1, (int) Math.round(this.imageWidth * scale));
             int drawH = Math.max(1, (int) Math.round(this.imageHeight * scale));
             int drawX = (this.width - drawW) / 2;
@@ -302,8 +302,20 @@ public final class RareTitleScareScreen extends Screen {
     private void playAudioBlocking(Path clipPath) {
         SourceDataLine line = null;
         try {
+            long startAtMs = this.openedAtMs + this.config.audioDelayMillis();
             DecodedPcm decoded = decodeAudioFile(clipPath);
             if (decoded == null || decoded.pcmBytes.length == 0) {
+                return;
+            }
+            // Wait cleanly until the configured start delay elapses (decoded in parallel so start timing is exact)
+            while (!this.stopAudioFlag.get() && !Thread.currentThread().isInterrupted()) {
+                long remaining = startAtMs - Util.getMillis();
+                if (remaining <= 0L) {
+                    break;
+                }
+                Thread.sleep(Math.min(25L, remaining));
+            }
+            if (this.stopAudioFlag.get() || Thread.currentThread().isInterrupted()) {
                 return;
             }
             DataLine.Info info = new DataLine.Info(SourceDataLine.class, decoded.format);

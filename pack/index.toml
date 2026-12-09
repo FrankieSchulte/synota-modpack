@@ -670,11 +670,31 @@ hash = "f14f3ba1bb809d78c37d3c99210459b72f2471743ce3ec6a68373d69e680ef80"
 
 [[files]]
 file = "config/synota/rare_screens/README.txt"
-hash = "d70adc0fac8a6d0196881af24a2ef396c35e45e103a6943ab50729c6f01c0a3c"
+hash = "f209c934d00cc8bbe419400baa9fcf168369795cd9ced3bab8dbfce4c78865c4"
+
+[[files]]
+file = "config/synota/rare_screens/bonnie.png"
+hash = "a0cf90f83370074ba45c46cfdee33443a8111f3079b3bf2cb8f9eb69c174f055"
 
 [[files]]
 file = "config/synota/rare_screens/config.json"
-hash = "e047f055e3a6ae00e5fffc5c0bf2ea763d79f6750ba986f11682808ed19e5534"
+hash = "1a79dafead04e9c98a2dafa5dd98da98b7fca12a9124d68b7db128e4ae7a5851"
+
+[[files]]
+file = "config/synota/rare_screens/foxy.png"
+hash = "4b3734d210411e02fa7e7275fc7eaa43960d4d8af7255ac7e1fb4b0ee50b7e1a"
+
+[[files]]
+file = "config/synota/rare_screens/freddy.png"
+hash = "8cbafcd9266f2b655be88b50df1f11aa768bc984423f33a8ba09b06a696093df"
+
+[[files]]
+file = "config/synota/rare_screens/lefty.png"
+hash = "5bf83186d60df42e98d54ca2861bd8734b8ce3ee1e9414d5c78b5cfd434d4b32"
+
+[[files]]
+file = "config/synota/rare_screens/scare.wav"
+hash = "c0dafd8a0d9d9669cb79f1e367152a9bd3b7453b84f186eb28cfe9cb0e4ee60f"
 
 [[files]]
 file = "config/tectonic.json"
@@ -9921,11 +9941,11 @@ metafile = true
 
 [[files]]
 file = "mods/synota-early-keepalive-1.0.0.jar"
-hash = "1a08bc71812ba4ebd9b95caed355fe4fcd4795db50f084f86d9a0923ee801104"
+hash = "9f4e4c08b582f6b81074f2163f15b05750ede34bd9ef35d7bfeed548b91a8793"
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "52c5fd0bf46352398eae61f22bcef7199b8b3104d5b34c1b5643fb791d3ecfd5"
+hash = "ac78d2a6f3158a9e8263fc51fac9b4a5c457b9cc233e6f494c002b7b449e7fcc"
 
 [[files]]
 file = "mods/synota_oracle-2.0.0.jar"
