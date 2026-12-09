@@ -1085,7 +1085,7 @@ class TestVerityEasterEggsAndExpressiveVoice(unittest.TestCase):
         self.assertIn("Hello there!", pay_h["text"])
         self.assertEqual(pay_h["reference_id"], "8d21b053e2804e2a890e1cf62f267b6f")
         self.assertGreaterEqual(pay_h["temperature"], 0.85)
-        self.assertGreater(pay_h["prosody"]["speed"], 1.0)
+        self.assertAlmostEqual(pay_h["prosody"]["speed"], 1.35, places=2)
 
         _, pay_s = build_fish_tts_payload(s, "Move it to a flat wall.", expression="serious")
         self.assertIn("sarcastic", pay_s["text"])
