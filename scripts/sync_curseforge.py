@@ -164,9 +164,9 @@ def sync_live_links(instance_dir: Path) -> None:
             already_ok += 1
             print(f"  [OK]     config/{entry.name} (already live-linked)")
 
-    # 3. Granular links for non-manifest entries in pack/resourcepacks/*, shaderpacks/*, or diorama/*
-    #    (*.pw.toml manifests are downloaded as actual archives in Step 2b! Granular diorama/* keeps per-world tile caches untouched.)
-    for extra_dir in ("resourcepacks", "shaderpacks", "diorama"):
+    # 3. Granular links for non-manifest entries in pack/resourcepacks/* or shaderpacks/*
+    #    (*.pw.toml manifests are downloaded as actual archives in Step 2b!)
+    for extra_dir in ("resourcepacks", "shaderpacks"):
         repo_extra = PACK_DIR / extra_dir
         if not repo_extra.exists():
             continue

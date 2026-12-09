@@ -31,8 +31,7 @@
     "config/particular-common.toml",
     "config/weatherglass.properties",
     "config/ambientfog/**",
-    "config/absoluteafkcinema-client.json",
-    "diorama/config.json"
+    "config/absoluteafkcinema-client.json"
   ],
   "files": [
     {
@@ -209,7 +208,7 @@
     },
     {
       "path": "config/defaultoptions/keybindings.txt",
-      "sha256": "bda153d1a49e6948e361c7966fd4f046faaaec185898ccf28a7bfd5e2f614c49"
+      "sha256": "2c81da72547d1adebbabaef7c9a9988f4df664569707093ba12de28b7b0c96d0"
     },
     {
       "path": "config/defaultoptions/options.txt",
@@ -222,10 +221,6 @@
     {
       "path": "config/ding.toml",
       "sha256": "e6291de3d421b575a2cbae6f59c5687accd2463825b964ecb65c06e32e7ab209"
-    },
-    {
-      "path": "config/diorama-server.properties",
-      "sha256": "ff363500e276cf9b880d855bb66e03221981ec2f5a61809b91c0166169d8d363"
     },
     {
       "path": "config/drippyloadingscreen/options.txt",
@@ -329,7 +324,7 @@
     },
     {
       "path": "config/ftbchunks-client.snbt",
-      "sha256": "e4819f4197a3f7d6c3ba1c6c1646901b0e3e5fc9048c26f24042be348fa40b0d"
+      "sha256": "c42df9d868d534b4a7bd4f677aa2e2c9fbb621b2190b2bc449e7f0612cb4362c"
     },
     {
       "path": "config/ftbquests/quests/chapter_groups.snbt",
@@ -341,7 +336,7 @@
     },
     {
       "path": "config/ftbquests/quests/chapters/guild_handbook.snbt",
-      "sha256": "29eb81b3a1c1f07ba4be9bb7207cf55411b7b5744e2d9b2cbc4ef1a5e297be4d"
+      "sha256": "4b7a3a869f98607717cc884c50ad6b5a8325fd866b0a4768797cb7fd117f316e"
     },
     {
       "path": "config/ftbquests/quests/chapters/market_combat_manuals.snbt",
@@ -457,7 +452,7 @@
     },
     {
       "path": "config/invmove/unrecognized.json",
-      "sha256": "b359dd48fe4e5bcfa907b76d6c07b70d6779ee2acac383cfeac2d1038bd0df02"
+      "sha256": "0bc15054363c5bdbf82b6a597b61b00f7379bf89a139821739c462816179e3ff"
     },
     {
       "path": "config/invmove/vanilla.json",
@@ -789,7 +784,7 @@
     },
     {
       "path": "defaultconfigs/ftbchunks/client-config.snbt",
-      "sha256": "3a4883e5dcd8e6c0d980401259a2b1d0d65723e69e65a4aa422ae6699bd37340"
+      "sha256": "202e2f383b71eb5445d0c9d4c493a52bb142a3639459d6bbbb9ebe15f4a99966"
     },
     {
       "path": "defaultconfigs/ftbchunks/ftbchunks-world.snbt",
@@ -826,10 +821,6 @@
     {
       "path": "defaultconfigs/voice_to_sculk-server.toml",
       "sha256": "e7851787acd7d5cfc382a050c54cac8b84a28666c83a8f4a6675bc7960619712"
-    },
-    {
-      "path": "diorama/config.json",
-      "sha256": "90f49e92e5185cd550c9d85bdd7d5ef4a918e69f253c29f2d6277c69c957ab6e"
     },
     {
       "path": "icon.png",
@@ -909,7 +900,7 @@
     },
     {
       "path": "kubejs/assets/synota/lang/en_us.json",
-      "sha256": "5fec3d9b90b6a06a81d8ef0d021bfe367b7ccc14bffed127be37003ed8e39141"
+      "sha256": "5162ae8d7e4125b5c9b4f77842f470d3b9c5ac37d7ec0824d4d33fdd35a1af0d"
     },
     {
       "path": "kubejs/assets/synota/license_hector_creeper_mit.txt",
@@ -1064,10 +1055,6 @@
       "sha256": "8199d5f5a925f73412fcdb27f8fd7619c90246a8a956cdceb260f26c863a6786"
     },
     {
-      "path": "kubejs/assets/synota/tips/key_diorama_map.json",
-      "sha256": "744fe0baa0813981c42d9c0ef38b07590b1c2c75f3bdd1e554334448067d728e"
-    },
-    {
       "path": "kubejs/assets/synota/tips/key_epic_lockon.json",
       "sha256": "821941e2bac14987e96545dd24a4c709140ee6c829056c7735f4240fdb511b69"
     },
@@ -1078,6 +1065,10 @@
     {
       "path": "kubejs/assets/synota/tips/key_ftb_claims.json",
       "sha256": "87748d1969db65c98d971a412ccd4533f709e9d61a1d8ebd70ed97b872709a7d"
+    },
+    {
+      "path": "kubejs/assets/synota/tips/key_ftb_map.json",
+      "sha256": "fa9df8363b072f3861b5916a46f0e5549312297e5e52b3c71e55168da7a23c13"
     },
     {
       "path": "kubejs/assets/synota/tips/key_iris_shaders.json",
@@ -8441,7 +8432,7 @@
     },
     {
       "path": "mods/synota_core-1.0.0.jar",
-      "sha256": "3205ac8bf7f2f5351b10d6d479a49b1b293f40ca3211eb9076e011b96f0b11ac"
+      "sha256": "0d4ef5b2a8f8eea75a09c9ba04b6ebf8bbfe0df7f411da8e5b9cad6ad9c8327d"
     },
     {
       "path": "mods/synota_oracle-2.0.0.jar",
@@ -8457,7 +8448,7 @@
     },
     {
       "path": "synota-keep.txt",
-      "sha256": "362339fd84f8f5831027182cc73d08c69f0f7dd0fd50813ad18c520dc0f345f3"
+      "sha256": "baa43d55b575fe14381973a61af8e57ebfed2f22a8cd1d8507255196351ab3be"
     },
     {
       "path": "synota-prism-updater.jar",
@@ -10243,16 +10234,6 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/9953/64/diegesis-neoforge-1.21.1-1.0.0-beta.21.jar",
         "https://edge.forgecdn.net/files/9953/64/diegesis-neoforge-1.21.1-1.0.0-beta.21.jar"
-      ]
-    },
-    {
-      "name": "Diorama",
-      "target": "mods/diorama-0.13.0-neoforge-1.21.1.jar",
-      "hash": "be893ff4549abcb7aee17d1865067da8a7e3c94f",
-      "algo": "sha1",
-      "urls": [
-        "https://mediafilez.forgecdn.net/files/10079/859/diorama-0.13.0-neoforge-1.21.1.jar",
-        "https://edge.forgecdn.net/files/10079/859/diorama-0.13.0-neoforge-1.21.1.jar"
       ]
     },
     {

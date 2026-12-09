@@ -34,7 +34,7 @@
   "tip.synota.key_skill_trees.text": "Press [K] for Synota's Combat Mastery tree and [P] for Pufferfish's Life Skills — both earn XP passively as you play.",
   "tip.synota.key_epic_lockon.text": "Press [G] during melee combat to toggle Epic Fight Lock-On, and tap [Left Alt] to dodge-roll through boss attacks!",
   "tip.synota.key_epic_skills.text": "Press [J] to open the Epic Fight Skill screen and equip dodge, guard, passive, and identity skills learned from skill books.",
-  "tip.synota.key_diorama_map.text": "Press [M] to open the Diorama 3D World Map! Use [Numpad +] / [Numpad -] to zoom and [Numpad .] to place a quick waypoint.",
+  "tip.synota.key_ftb_map.text": "Press [M] to open the FTB Chunks World Map! Use [Numpad +] / [Numpad -] to zoom the minimap, [Numpad .] to add a waypoint, and [Numpad /] to toggle the minimap.",
   "tip.synota.key_ftb_claims.text": "Press [Numpad Enter] (or the top-left FTB Chunks button) to claim and chunk-load your base against creepers and griefing.",
   "tip.synota.key_curios_relics.text": "Press [I] to open your Curios accessory slots, and press [`] (Backtick) to inspect active Relics abilities.",
   "tip.synota.key_backpack.text": "Press [B] to open your equipped Sophisticated Backpack directly from your back Curio slot without placing it down.",

@@ -49,8 +49,6 @@
     "SynotaInvMoveTypingLockMixin",
     "SynotaInputThreadSafetyMixin",
     "SynotaCreativeSearchSafeMixin",
-    "DioramaChunkThrottleMixin",
-    "DioramaBakerThreadCapMixin",
     "ScorchedGunsEmfCompatCacheMixin",
     "LevelChunkSectionFastCopyMixin",
     "VoxyIngestFastCloneMixin",

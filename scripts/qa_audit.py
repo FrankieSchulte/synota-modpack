@@ -1889,7 +1889,7 @@ def audit_ids_and_keybinds(idx: JarIndex) -> dict[str, Any]:
         "key_key.epicfight.switch_mode",
         "key_key.hotbar.1", "key_key.hotbar.2", "key_key.hotbar.3", "key_key.hotbar.4",
         "key_key.hotbar.5", "key_key.hotbar.6", "key_key.hotbar.7", "key_key.hotbar.8", "key_key.hotbar.9",
-        "key_key.diorama.zoomIn", "key_key.diorama.zoomOut",
+        "key_key.ftbchunks.minimap.zoomIn", "key_key.ftbchunks.minimap.zoomOut",
         "key_key.hexerei.broomFlyUp", "key_key.hexerei.broomFlyDown", "key_key.hexerei.broomDismount",
         "key_key.hexerei.broomActivate",
         "key_key.aether.open_accessories.desc",

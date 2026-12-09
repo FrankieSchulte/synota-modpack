@@ -1,9 +1,9 @@
 # Default config file copied to local/ftbchunks/client-config.snbt
-# Corner minimap disabled so Diorama's 3D tabletop minimap doesn't double-render;
-# FTB Chunks chunk-claiming UI & team claim sync remain fully active.
+# Enables the FTB Chunks corner minimap (top-right by default), fullscreen map (M),
+# waypoints, chunk claiming, and force-loading.
 
 {
 	minimap: {
-		enabled: false
+		enabled: true
 	}
 }

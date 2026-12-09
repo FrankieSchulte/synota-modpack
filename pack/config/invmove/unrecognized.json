@@ -79,28 +79,10 @@
     "com.beash.atmospherics.screen.ExtraSettingsScreen": false,
     "com.beash.atmospherics.screen.TwilightColorsScreen": false,
     "com.beash.atmospherics.screen.SandstormWeatherScreen": false,
-    "com.beash.atmospherics.screen.WindStreaksScreen": false,
-    "dev.diorama.MapScreen": false,
-    "dev.diorama.MapsScreen": false,
-    "dev.diorama.MapNameScreen": false,
-    "dev.diorama.SettingsScreen": false,
-    "dev.diorama.NewWaypointsScreen": false,
-    "dev.diorama.DimensionsScreen": false,
-    "dev.diorama.ExportScreen": false,
-    "dev.diorama.TeleportCommandScreen": false,
-    "dev.diorama.MinimapPositionScreen": false,
-    "dev.diorama.RadarCategoriesScreen": false,
-    "dev.diorama.RadarCategoryScreen": false,
-    "dev.diorama.RadarMobsScreen": false,
-    "dev.diorama.waypoint.WaypointEditScreen": false,
-    "dev.diorama.waypoint.WaypointFolderScreen": false,
-    "dev.diorama.waypoint.WaypointIconScreen": false,
-    "dev.diorama.waypoint.WaypointListScreen": false,
-    "dev.diorama.waypoint.XaeroWorldScreen": false
+    "com.beash.atmospherics.screen.WindStreaksScreen": false
   },
   "hideBackground": {
     "dev.ftb.mods.ftblibrary.ui.ScreenWrapper": false,
-    "dev.diorama.MapScreen": false,
     "com.beash.atmospherics.screen.FogConfigScreen": false
   }
 }

@@ -37,7 +37,6 @@ CLIENT_ONLY_CONFIG_PREFIXES = (
     "cavedust",
     "cumulus_menus-client",
     "defaultoptions",
-    "diorama",
     "dynamic_fps",
     "entityculling",
     "epicfight-client",

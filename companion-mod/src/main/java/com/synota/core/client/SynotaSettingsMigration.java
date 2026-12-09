@@ -43,6 +43,7 @@ public final class SynotaSettingsMigration {
     private static final String MARKER_V14 = "config/synota_nf21_migration_v14.marker";
     private static final String MARKER_V15 = "config/synota_nf21_migration_v15.marker";
     private static final String MARKER_V16 = "config/synota_nf21_migration_v16.marker";
+    private static final String MARKER_V17 = "config/synota_nf21_migration_v17.marker";
     private static final Gson PRETTY_GSON = new GsonBuilder().setPrettyPrinting().create();
 
     private SynotaSettingsMigration() {}
@@ -65,6 +66,7 @@ public final class SynotaSettingsMigration {
         runMigrationV14(gameDir);
         runMigrationV15(gameDir);
         runMigrationV16(gameDir);
+        runMigrationV17(gameDir);
     }
 
     private static void runMigrationV1(Path gameDir) {
@@ -98,8 +100,6 @@ public final class SynotaSettingsMigration {
         try {
             migrateDustyDecorations(gameDir.resolve("config/dustydecorations-client.toml"));
             migrateStreamsReflowing(gameDir.resolve("config/streamsreflowing-client.properties"));
-            migrateFtbChunksMinimap(gameDir.resolve("config/ftbchunks-client.snbt"), true);
-            migrateFtbChunksMinimap(gameDir.resolve("local/ftbchunks-client.snbt"), false);
             migrateAmbientFog(gameDir.resolve("config/ambientfog/biome_fog.json"));
 
             Files.createDirectories(marker.getParent());
@@ -124,7 +124,6 @@ public final class SynotaSettingsMigration {
         if (Files.exists(marker)) return;
 
         try {
-            migrateDioramaGpuBaking(gameDir.resolve("diorama/config.json"));
             migrateInventoryTabsCuriosExclusion(gameDir.resolve("config/inventory_tabs.json"));
             migrateValhelsiaWarning(gameDir.resolve("config/valhelsia_structures-client.toml"));
             migrateParticularFirstPersonBreath(gameDir.resolve("config/particular-common.toml"));
@@ -518,21 +517,6 @@ public final class SynotaSettingsMigration {
         }
     }
 
-    private static void migrateDioramaGpuBaking(Path file) {
-        if (!Files.exists(file)) return;
-        try {
-            String raw = Files.readString(file, StandardCharsets.UTF_8);
-            JsonElement parsed = JsonParser.parseString(raw);
-            if (!parsed.isJsonObject()) return;
-            JsonObject doc = parsed.getAsJsonObject();
-            if (!doc.has("gpuBaking") || doc.get("gpuBaking").getAsBoolean()) {
-                doc.addProperty("gpuBaking", false);
-                Files.writeString(file, PRETTY_GSON.toJson(doc) + "\n", StandardCharsets.UTF_8);
-            }
-        } catch (Throwable ignored) {
-        }
-    }
-
     private static void migrateInventoryTabsCuriosExclusion(Path file) {
         if (!Files.exists(file)) return;
         try {
@@ -675,27 +659,6 @@ public final class SynotaSettingsMigration {
         try {
             String content = Files.readString(file, StandardCharsets.UTF_8);
             String updated = content.replace("loadingNotice=true", "loadingNotice=false");
-            if (!updated.equals(content)) {
-                Files.writeString(file, updated, StandardCharsets.UTF_8);
-            }
-        } catch (Throwable ignored) {
-        }
-    }
-
-    private static void migrateFtbChunksMinimap(Path file, boolean createIfMissing) {
-        try {
-            if (!Files.exists(file)) {
-                if (!createIfMissing) return;
-                Files.createDirectories(file.getParent());
-                Files.writeString(file, "{\n\tminimap: {\n\t\tenabled: false\n\t}\n}\n", StandardCharsets.UTF_8);
-                return;
-            }
-            String content = Files.readString(file, StandardCharsets.UTF_8);
-            // Flip minimap -> enabled: true to enabled: false inside minimap block
-            String updated = content.replaceAll(
-                    "(minimap\\s*:\\s*\\{[^{}]*?enabled\\s*:\\s*)true\\b",
-                    "$1false"
-            );
             if (!updated.equals(content)) {
                 Files.writeString(file, updated, StandardCharsets.UTF_8);
             }
@@ -987,35 +950,10 @@ public final class SynotaSettingsMigration {
         if (Files.exists(marker)) return;
 
         try {
-            migrateDioramaPlayerNamesV11(gameDir.resolve("diorama/config.json"));
-
             Files.createDirectories(marker.getParent());
             Files.writeString(marker, "migrated=nf21_v11\n", StandardCharsets.UTF_8);
-            SynotaCore.LOGGER.info("[Synota] Completed NeoForge 1.21.1 client settings migration v11 (Diorama always-on player names).");
         } catch (Throwable t) {
             SynotaCore.LOGGER.warn("[Synota] Early settings migration v11 skipped: {}", t.getMessage());
-        }
-    }
-
-    private static void migrateDioramaPlayerNamesV11(Path file) {
-        if (!Files.exists(file)) return;
-        try {
-            JsonElement parsed = JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8));
-            if (!parsed.isJsonObject()) return;
-            JsonObject doc = parsed.getAsJsonObject();
-            boolean changed = false;
-            if (!doc.has("radarOnMap") || !doc.get("radarOnMap").getAsBoolean()) {
-                doc.addProperty("radarOnMap", true);
-                changed = true;
-            }
-            if (!doc.has("playerNames") || "FULLSCREEN".equals(doc.get("playerNames").getAsString())) {
-                doc.addProperty("playerNames", "ALWAYS");
-                changed = true;
-            }
-            if (changed) {
-                Files.writeString(file, PRETTY_GSON.toJson(doc) + "\n", StandardCharsets.UTF_8);
-            }
-        } catch (Throwable ignored) {
         }
     }
 
@@ -1258,6 +1196,79 @@ public final class SynotaSettingsMigration {
             }
         } catch (Throwable ignored) {
         }
+    }
+
+    /**
+     * v17 FTB Chunks default minimap &amp; map keybind migration (following Diorama removal):
+     * - Re-enables the FTB Chunks corner minimap ({@code minimap.enabled: true}) across all
+     *   locations FTB Chunks may read ({@code config/ftbchunks-client.snbt},
+     *   {@code local/ftbchunks-client.snbt}, and {@code local/ftbchunks/client-config.snbt}).
+     * - Restores {@code M} for the FTB Chunks fullscreen map and Numpad hotkeys for zoom, toggle,
+     *   and waypoints whenever those bindings are still unbound ({@code key.keyboard.unknown}) or
+     *   absent, while preserving any custom player keybinds and pruning dead {@code key_key.diorama.*} lines.
+     */
+    private static void runMigrationV17(Path gameDir) {
+        Path marker = gameDir.resolve(MARKER_V17);
+        if (Files.exists(marker)) return;
+
+        try {
+            enableFtbChunksMinimapV17(gameDir.resolve("config/ftbchunks-client.snbt"), true);
+            enableFtbChunksMinimapV17(gameDir.resolve("local/ftbchunks-client.snbt"), false);
+            enableFtbChunksMinimapV17(gameDir.resolve("local/ftbchunks/client-config.snbt"), false);
+            migrateFtbChunksKeybindsV17(gameDir.resolve("options.txt"));
+
+            Files.createDirectories(marker.getParent());
+            Files.writeString(marker, "migrated=nf21_v17\n", StandardCharsets.UTF_8);
+            SynotaCore.LOGGER.info("[Synota] Completed NeoForge 1.21.1 client settings migration v17 (FTB Chunks default minimap & map hotkeys).");
+        } catch (Throwable t) {
+            SynotaCore.LOGGER.warn("[Synota] Early settings migration v17 skipped: {}", t.getMessage());
+        }
+    }
+
+    public static boolean enableFtbChunksMinimapV17(Path file, boolean createIfMissing) {
+        if (file == null) return false;
+        try {
+            if (!Files.exists(file)) {
+                if (!createIfMissing) return false;
+                if (file.getParent() != null) {
+                    Files.createDirectories(file.getParent());
+                }
+                Files.writeString(file, "{\n\tminimap: {\n\t\tenabled: true\n\t}\n}\n", StandardCharsets.UTF_8);
+                return true;
+            }
+            String content = Files.readString(file, StandardCharsets.UTF_8);
+            String updated = content.replaceAll(
+                    "(minimap\\s*:\\s*\\{[^{}]*?enabled\\s*:\\s*)false\\b",
+                    "$1true"
+            );
+            if (!updated.equals(content)) {
+                Files.writeString(file, updated, StandardCharsets.UTF_8);
+                return true;
+            }
+        } catch (Throwable ignored) {
+        }
+        return false;
+    }
+
+    public static boolean migrateFtbChunksKeybindsV17(Path optionsTxt) {
+        if (optionsTxt == null || !Files.exists(optionsTxt)) return false;
+        try {
+            List<String> lines = new ArrayList<>(Files.readAllLines(optionsTxt, StandardCharsets.UTF_8));
+            boolean changed = lines.removeIf(line -> line.startsWith("key_key.diorama."));
+            changed |= migrateKeyIfDefaultOrAbsent(lines, "key_key.ftbchunks.map", "key.keyboard.unknown", "key.keyboard.m");
+            changed |= migrateKeyIfDefaultOrAbsent(lines, "key_key.ftbchunks.claim_manager", "key.keyboard.unknown", "key.keyboard.keypad.enter");
+            changed |= migrateKeyIfDefaultOrAbsent(lines, "key_key.ftbchunks.minimap.zoomIn", "key.keyboard.unknown", "key.keyboard.keypad.add");
+            changed |= migrateKeyIfDefaultOrAbsent(lines, "key_key.ftbchunks.minimap.zoomOut", "key.keyboard.unknown", "key.keyboard.keypad.subtract");
+            changed |= migrateKeyIfDefaultOrAbsent(lines, "key_key.ftbchunks.waypoint_manager", "key.keyboard.unknown", "key.keyboard.keypad.multiply");
+            changed |= migrateKeyIfDefaultOrAbsent(lines, "key_key.ftbchunks.toggle_minimap", "key.keyboard.unknown", "key.keyboard.keypad.divide");
+            changed |= migrateKeyIfDefaultOrAbsent(lines, "key_key.ftbchunks.add_waypoint", "key.keyboard.unknown", "key.keyboard.keypad.decimal");
+            if (changed) {
+                Files.write(optionsTxt, lines, StandardCharsets.UTF_8);
+                return true;
+            }
+        } catch (Throwable ignored) {
+        }
+        return false;
     }
 
     private static void migratePhotonShaderPropertiesV13(Path file) {

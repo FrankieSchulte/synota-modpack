@@ -59,13 +59,6 @@ public final class SynotaConfig {
         public final ModConfigSpec.IntValue maxVisibleToasts;
         public final ModConfigSpec.BooleanValue autoOpenSkillDraftOnLevelUp;
         public final ModConfigSpec.BooleanValue enableSkillHudOverlays;
-        public final ModConfigSpec.BooleanValue enableDioramaChunkThrottle;
-        public final ModConfigSpec.DoubleValue dioramaTickBudgetMs;
-        public final ModConfigSpec.DoubleValue dioramaFastFlightBudgetMs;
-        public final ModConfigSpec.IntValue dioramaMaxSnapshotsPerTick;
-        public final ModConfigSpec.IntValue dioramaFastFlightMaxSnapshotsPerTick;
-        public final ModConfigSpec.IntValue dioramaFastFlightSkipChunkRadius;
-        public final ModConfigSpec.IntValue dioramaMaxBakerThreads;
         public final ModConfigSpec.BooleanValue enableRoxyFastSectionClone;
         public final ModConfigSpec.IntValue distantPlayerRenderDistance;
 
@@ -140,27 +133,6 @@ public final class SynotaConfig {
             builder.pop();
 
             builder.push("performance");
-            enableDioramaChunkThrottle = builder
-                    .comment("Apply a per-tick time budget and flight-speed cap to Diorama minimap chunk snapshotting to eliminate Render thread spikes during rapid travel.")
-                    .define("enableDioramaChunkThrottle", true);
-            dioramaTickBudgetMs = builder
-                    .comment("Maximum milliseconds per client tick Diorama may spend snapshotting queued chunks during normal movement.")
-                    .defineInRange("dioramaTickBudgetMs", 1.5, 0.25, 10.0);
-            dioramaFastFlightBudgetMs = builder
-                    .comment("Maximum milliseconds per client tick Diorama may spend snapshotting queued chunks while flying faster than 15 blocks/s.")
-                    .defineInRange("dioramaFastFlightBudgetMs", 1.0, 0.25, 10.0);
-            dioramaMaxSnapshotsPerTick = builder
-                    .comment("Maximum number of Diorama chunk snapshots processed per client tick during normal movement (Diorama default is 24).")
-                    .defineInRange("dioramaMaxSnapshotsPerTick", 8, 1, 24);
-            dioramaFastFlightMaxSnapshotsPerTick = builder
-                    .comment("Maximum number of Diorama chunk snapshots processed per client tick while flying faster than 15 blocks/s.")
-                    .defineInRange("dioramaFastFlightMaxSnapshotsPerTick", 4, 1, 24);
-            dioramaFastFlightSkipChunkRadius = builder
-                    .comment("While moving faster than 15 blocks/s, defer immediate Diorama scheduling for chunks beyond this Chebyshev chunk radius (0 = disable distance deferral; Diorama's 2s sweep still fills chunks once you slow down).")
-                    .defineInRange("dioramaFastFlightSkipChunkRadius", 6, 0, 32);
-            dioramaMaxBakerThreads = builder
-                    .comment("Cap Diorama's background tile-baker thread pool size to reduce CPU contention and Windows commit pressure (0 = auto hardware cap: 1 thread on <=16 GB RAM or <=8 CPU threads, 2 threads on >16 GB RAM & >8 threads; 1-4 = manual cap).")
-                    .defineInRange("dioramaMaxBakerThreads", 0, 0, 4);
             enableRoxyFastSectionClone = builder
                     .comment("Use fast zero-recalc PalettedContainer.copy() for Roxy/Voxy chunk-section snapshots instead of Netty FriendlyByteBuf serialization + 4096-block recount (~7.5% Render thread win during flight).")
                     .define("enableRoxyFastSectionClone", true);

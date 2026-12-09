@@ -13,7 +13,7 @@
 #   - config/supplementaries-client.toml, config/streamsreflowing-client.properties
 #   - config/lightmanscurrency-client.txt, config/particular-common.toml
 #   - config/weatherglass.properties, config/ambientfog/**
-#   - diorama/config.json, shaderpacks/*.txt
+#   - shaderpacks/*.txt
 #   - Any extra client mods you added yourself
 #
 # To protect additional files or folders, add one relative path per line below.

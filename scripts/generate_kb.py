@@ -120,12 +120,12 @@ KEYBIND_GROUPS: list[tuple[str, list[tuple[str, str]]]] = [
     (
         "Map, Co-op Voice, Inventory, Accessories & Economy",
         [
-            ("key_key.diorama.open_map", "Diorama 3D World Map"),
-            ("key_key.diorama.zoom_in", "Diorama Minimap Zoom In"),
-            ("key_key.diorama.zoom_out", "Diorama Minimap Zoom Out"),
-            ("key_key.diorama.enlarge_minimap", "Diorama Enlarge Minimap"),
-            ("key_key.diorama.toggle_minimap", "Diorama Toggle Minimap"),
-            ("key_key.diorama.new_waypoint", "Diorama New Waypoint"),
+            ("key_key.ftbchunks.map", "FTB Chunks World Map"),
+            ("key_key.ftbchunks.minimap.zoomIn", "FTB Chunks Minimap Zoom In"),
+            ("key_key.ftbchunks.minimap.zoomOut", "FTB Chunks Minimap Zoom Out"),
+            ("key_key.ftbchunks.waypoint_manager", "FTB Chunks Waypoint Manager"),
+            ("key_key.ftbchunks.toggle_minimap", "FTB Chunks Toggle Minimap"),
+            ("key_key.ftbchunks.add_waypoint", "FTB Chunks Quick Add Waypoint"),
             ("key_key.ftbchunks.claim_manager", "FTB Chunks Claim Manager"),
             ("key_key.push_to_talk", "Simple Voice Chat Push-to-Talk"),
             ("key_key.voice_chat", "Simple Voice Chat Menu"),
@@ -457,7 +457,7 @@ def categorize_mods(mods: list[dict[str, str]]) -> dict[str, list[str]]:
                 "spice-of-life", "sol-onion", "carry-on",
                 "supplementaries", "framedblocks", "chipped", "dusty-decorations", "trading-post",
                 "universal-bone-meal", "visual-workbench", "corpse", "simple-voice-chat",
-                "voice-chat", "ping-wheel", "diorama", "ftb-chunks", "ftb-teams",
+                "voice-chat", "ping-wheel", "ftb-chunks", "ftb-teams",
                 "akashic-tome", "reap-mod", "cleardespawn", "neruina", "notenoughrecipebook",
             ),
         ),
@@ -537,7 +537,7 @@ def generate_markdown() -> str:
 
     w("### 1.2 Essential First-5-Minutes Quickstart")
     w("1. Press **`N`** to open **FTB Quests**, read the **Frontier Guild Handbook**, and follow **Tier 0: Primitive Homestead**.")
-    w("2. Press **`M`** for the **Diorama 3D World Map** and **`Numpad Enter`** for **FTB Chunks** land claiming (FTB Chunks' redundant corner minimap is disabled so Diorama cleanly owns the map HUD).")
+    w("2. Press **`M`** for the **FTB Chunks World Map**, **`Numpad .`** to drop a waypoint, and **`Numpad Enter`** for **FTB Chunks** land claiming and chunk-loading (the FTB Chunks minimap is active in the top-right corner).")
     w("3. Press **`K`** for **Synota Combat Mastery** (roguelike 3-choice perks every level across Melee, Ranged, Magic, and Defense) and **`P`** for **Pufferfish Life Skills** (13-level specialization trees: Mining & Metallurgy, Farming & Homestead, and Exploration & Pathfinding).")
     w("4. Hold **`]`** (Right Bracket) to speak directly to **Verity**, your in-game AI companion (or type `/ask <question>` / `Verity, ...` in chat — Verity reads your exact biome, looked-at block/boss, and progression stage!).")
     w("5. Hold **`Ctrl`** over any item to read concise **Item Descriptions** (`" + f"{wb['item_desc_count']:,}" + "` custom curated tooltips!) and hold **`Shift`** to compare equipment side-by-side (`Equipment Compare`).")
