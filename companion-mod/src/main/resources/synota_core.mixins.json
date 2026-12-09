@@ -44,6 +44,7 @@
     "PlayerReviveGiveUpInputMixin",
     "BigRelicCardMixin",
     "SynotaLoadingLogoMixin",
+    "SynotaLoadingKeepAliveMixin",
     "SynotaEditBoxFocusMixin",
     "SynotaInvMoveTypingLockMixin",
     "SynotaInputThreadSafetyMixin",

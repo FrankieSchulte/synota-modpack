@@ -9,7 +9,7 @@ earlyWindowFBScale = 1
 #Early window width
 earlyWindowWidth = 1024
 #Early window provider
-earlyWindowProvider = "drippy_early_window"
+earlyWindowProvider = "synota_drippy_window"
 #Early window starts maximized
 earlyWindowMaximized = false
 #Skip specific GL versions, may help with buggy graphics card drivers

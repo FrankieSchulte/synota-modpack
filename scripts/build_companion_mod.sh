@@ -20,6 +20,7 @@ if [[ -z "${JAVA_HOME:-}" || ! -x "${JAVA_HOME}/bin/javac" ]]; then
     "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home" \
     "/usr/local/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home" \
     "$HOME"/.gradle/jdks/*-21-*/Contents/Home \
+    "$HOME"/.gradle/jdks/*-21-*/*/Contents/Home \
     "$HOME/Documents/curseforge/minecraft/Install/runtime/java-runtime-delta/mac-os-arm64/java-runtime-delta/jre.bundle/Contents/Home" \
     "$HOME/Documents/curseforge/minecraft/Install/runtime/java-runtime-delta/mac-os/java-runtime-delta/jre.bundle/Contents/Home" \
     "$HOME/Documents/curseforge/minecraft/Install/runtime/java-runtime-gamma/mac-os-arm64/java-runtime-gamma/jre.bundle/Contents/Home"; do
@@ -51,3 +52,10 @@ fi
 rm -f "$PACK_MODS"/synota_core-*.jar
 cp "$JAR_PATH" "$PACK_MODS/"
 echo "Installed companion mod to: $PACK_MODS/$(basename "$JAR_PATH")"
+
+EARLY_JAR="$(ls -t "$MOD_DIR"/build/libs/synota-early-keepalive-*.jar 2>/dev/null | head -n 1 || true)"
+if [[ -n "$EARLY_JAR" && -f "$EARLY_JAR" ]]; then
+  rm -f "$PACK_MODS"/synota-early-keepalive-*.jar
+  cp "$EARLY_JAR" "$PACK_MODS/"
+  echo "Installed early keepalive service to: $PACK_MODS/$(basename "$EARLY_JAR")"
+fi

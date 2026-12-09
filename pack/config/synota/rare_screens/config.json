@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "one_in_chance": 100,
+  "duration_seconds": 3.5,
+  "volume": 0.9,
+  "creepy_static_effect": true,
+  "trigger_on_return_to_title": true
+}

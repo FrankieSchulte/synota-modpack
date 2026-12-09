@@ -62,9 +62,39 @@ dependencies {
     testImplementation "com.github.bawnorton.mixinsquared:mixinsquared-common:0.3.7-beta.1"
 }
 
+sourceSets {
+    earlyKeepalive {
+        compileClasspath += sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.compileClasspath
+    }
+}
+
 sourceSets.test {
-    compileClasspath += sourceSets.main.compileClasspath
-    runtimeClasspath += sourceSets.main.compileClasspath
+    compileClasspath += sourceSets.main.compileClasspath + sourceSets.earlyKeepalive.output
+    runtimeClasspath += sourceSets.main.compileClasspath + sourceSets.earlyKeepalive.output
+}
+
+tasks.register('earlyKeepaliveJar', Jar) {
+    group = 'build'
+    description = 'Packages the lightweight NeoForge early-window keepalive service JAR.'
+    archiveBaseName.set('synota-early-keepalive')
+    archiveVersion.set(project.version.toString())
+    from sourceSets.earlyKeepalive.output
+    manifest {
+        attributes([
+            'Specification-Title'     : 'Synota Early Window KeepAlive',
+            'Specification-Vendor'    : mod_authors,
+            'Specification-Version'   : '1',
+            'Implementation-Title'    : 'synota-early-keepalive',
+            'Implementation-Version'  : project.version.toString(),
+            'Implementation-Vendor'   : mod_authors,
+            'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+        ])
+    }
+}
+
+tasks.named('assemble').configure {
+    dependsOn tasks.named('earlyKeepaliveJar')
 }
 
 tasks.named('test', Test).configure {

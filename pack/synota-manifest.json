@@ -321,7 +321,7 @@
     },
     {
       "path": "config/fml.toml",
-      "sha256": "4ed9fb41733387aeb459e0a2d0df8c28d9e9f581551810440e41b269243b9bd8"
+      "sha256": "2d6a4ba94fd4dc2170b73f12617fbc1816ed014b3cfef6d89a55712db69da44f"
     },
     {
       "path": "config/foodeffecttooltips-client.toml",
@@ -702,6 +702,14 @@
     {
       "path": "config/supplementaries-client.toml",
       "sha256": "f14f3ba1bb809d78c37d3c99210459b72f2471743ce3ec6a68373d69e680ef80"
+    },
+    {
+      "path": "config/synota/rare_screens/README.txt",
+      "sha256": "d70adc0fac8a6d0196881af24a2ef396c35e45e103a6943ab50729c6f01c0a3c"
+    },
+    {
+      "path": "config/synota/rare_screens/config.json",
+      "sha256": "e047f055e3a6ae00e5fffc5c0bf2ea763d79f6750ba986f11682808ed19e5534"
     },
     {
       "path": "config/tectonic.json",
@@ -8412,8 +8420,12 @@
       "sha256": "c6ee5317f66ae3e238f52be7c23f7f9c6fb3d0fe40c3cdf01fc3b2402f634d71"
     },
     {
+      "path": "mods/synota-early-keepalive-1.0.0.jar",
+      "sha256": "1a08bc71812ba4ebd9b95caed355fe4fcd4795db50f084f86d9a0923ee801104"
+    },
+    {
       "path": "mods/synota_core-1.0.0.jar",
-      "sha256": "ca759715505d3d9b6d98e796b8b5071af9e57606e4aa491adc8c6595fddbf536"
+      "sha256": "52c5fd0bf46352398eae61f22bcef7199b8b3104d5b34c1b5643fb791d3ecfd5"
     },
     {
       "path": "mods/synota_oracle-2.0.0.jar",
