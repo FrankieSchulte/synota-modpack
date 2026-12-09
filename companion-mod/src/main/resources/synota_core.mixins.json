@@ -78,7 +78,10 @@
     "UndertaleDeathMusicSilenceMixin",
     "RaisedHudLayerSyncMixin",
     "OverflowingBarsHeartsMixin",
-    "OverflowingBarsArmorMixin"
+    "OverflowingBarsArmorMixin",
+    "CarryOnThirdPersonStageMixin",
+    "CarryOnFirstPersonEntityMixin",
+    "EpicFightCarryOnArmsMixin"
   ],
   "injectors": {
     "defaultRequire": 0
