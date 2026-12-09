@@ -13,9 +13,85 @@ if TYPE_CHECKING:
     import httpx
 
 EXPR_TAG_RE = re.compile(r"\[(happy|neutral|serious)\]", re.IGNORECASE)
-ACTION_TAG_RE = re.compile(r"\[action:([^\]]+)\]", re.IGNORECASE)
+ACTION_PREFIX_RE = re.compile(r"\[action:", re.IGNORECASE)
 CODE_FENCE_RE = re.compile(r"```[\s\S]*?```")
 MULTI_SPACE_RE = re.compile(r"[ \t]{2,}")
+
+ADMIN_ACTION_PREFIXES = (
+    "cmd:",
+    "command:",
+    "run:",
+    "strike:",
+    "orbital:",
+    "orbital_strike:",
+    "spawn:",
+    "swarm:",
+)
+
+
+def is_admin_action_spec(spec: str) -> bool:
+    low = spec.strip().lower()
+    return any(low.startswith(prefix) for prefix in ADMIN_ACTION_PREFIXES)
+
+
+def extract_action_tags(text: str) -> tuple[str, list[str]]:
+    """
+    Extract `[action:...]` tags using balanced square-bracket scanning so Minecraft 1.21.1
+    commands containing target selectors (`@e[type=creeper]`) or Data Components
+    (`minecraft:diamond_sword[minecraft:enchantments={...}]`) are never truncated.
+    """
+    if not text:
+        return "", []
+
+    actions: list[str] = []
+    out_parts: list[str] = []
+    pos = 0
+    length = len(text)
+
+    while pos < length:
+        match = ACTION_PREFIX_RE.search(text, pos)
+        if match is None:
+            out_parts.append(text[pos:])
+            break
+
+        out_parts.append(text[pos : match.start()])
+        body_start = match.end()
+        i = body_start
+        depth = 1
+        in_quote: str | None = None
+        escaped = False
+
+        while i < length and depth > 0:
+            ch = text[i]
+            if in_quote is not None:
+                if escaped:
+                    escaped = False
+                elif ch == "\\":
+                    escaped = True
+                elif ch == in_quote:
+                    in_quote = None
+            else:
+                if ch in ('"', "'"):
+                    in_quote = ch
+                elif ch == "[":
+                    depth += 1
+                elif ch == "]":
+                    depth -= 1
+                    if depth == 0:
+                        break
+                elif ch == "\n" and depth == 1:
+                    # Guard against an unclosed trailing tag leaking across lines
+                    break
+            i += 1
+
+        raw_body = text[body_start:i].strip()
+        if raw_body:
+            actions.append(raw_body)
+
+        out_parts.append(" ")
+        pos = i + 1 if i < length and text[i] == "]" else i
+
+    return "".join(out_parts), actions
 
 
 @dataclass(frozen=True)
@@ -37,10 +113,11 @@ def _strip_emojis(text: str) -> str:
     return "".join(out_chars)
 
 
-def parse_verity_reply(raw_reply: str) -> tuple[str, str, list[str]]:
+def parse_verity_reply(raw_reply: str, *, allow_admin_actions: bool = True) -> tuple[str, str, list[str]]:
     """
     Extract Verity's leading expression tag (`happy`, `neutral`, `serious`) and any `[action:...]`
-    tags, stripping markdown, bullets, headings, and emojis cleanly for chat & TTS.
+    tags (with balanced-bracket support for MC 1.21 selectors & item Data Components), stripping
+    markdown, bullets, headings, and emojis cleanly for chat & TTS.
     """
     if not raw_reply or not raw_reply.strip():
         return "neutral", "", []
@@ -49,8 +126,9 @@ def parse_verity_reply(raw_reply: str) -> tuple[str, str, list[str]]:
     expression = expr_match.group(1).lower() if expr_match else "neutral"
     stripped = EXPR_TAG_RE.sub(" ", raw_reply)
 
-    actions = [m.group(1).strip() for m in ACTION_TAG_RE.finditer(stripped) if m.group(1).strip()]
-    stripped = ACTION_TAG_RE.sub(" ", stripped)
+    stripped, actions = extract_action_tags(stripped)
+    if not allow_admin_actions:
+        actions = [a for a in actions if not is_admin_action_spec(a)]
 
     s = CODE_FENCE_RE.sub(" ", stripped)
     for tok in ("**", "__", "`", "•", "☺"):
@@ -96,6 +174,8 @@ def build_rag_system_prompt(
     hits: list[RetrievalHit],
     personality_mode_override: str | None = None,
     world_context: dict[str, Any] | None = None,
+    *,
+    admin_mode: bool = False,
 ) -> str:
     mode = (personality_mode_override or settings.personality_mode or "verity").strip().lower()
     friendly_only = mode == "friendly"
@@ -161,6 +241,33 @@ def build_rag_system_prompt(
             "- OPTIONAL ACTION TAGS (append at the very end ONLY when explicitly requested): [action:follow], [action:stay], [action:remember:key=value], [action:forget:key].",
         ]
     )
+
+    if admin_mode:
+        lines.extend(
+            [
+                "",
+                "VERITY ADMIN COMMAND MODE (EXPLICITLY AUTHORIZED OPERATOR):",
+                "- The player talking to you has been explicitly granted Verity Admin authority via /verity admin. You CAN and SHOULD execute their in-world commands, spawns, buffs, item grants, teleports, weather/time edits, and orbital strikes whenever they ask or tell you to do something in the world!",
+                "- If they ask a normal gameplay or chat question (recipes, progression, bosses, banter) without asking you to change the world, answer normally and emit ZERO admin action tags.",
+                "- When they DO tell you to perform an action, reply with 1 to 3 snappy, dramatic, in-character Verity spoken sentences (playfully smug, theatrical, or wickedly eager as fits the request), and append the exact admin action tag(s) at the VERY END of your reply. NEVER read raw commands, slash syntax, or [action:...] tags aloud in your spoken text!",
+                "- AVAILABLE ADMIN ACTION TAGS (chain up to 10 tags per reply when multi-step actions are requested):",
+                "  1) [action:strike:<target>] — Calls down a REAL Orbital Railgun sky-beam strike!",
+                "     * <target> may be '<x> <y> <z>', '<x> auto <z>' (auto surface Y when only X and Z were given), '<playerName>' (exact name from admin_context.online_players), 'here', or 'looking' (hits where the admin is aiming up to 128 blocks away).",
+                "     * Example: [action:strike:120 64 -300] or [action:strike:ShyLove] or [action:strike:looking]",
+                "  2) [action:spawn:<entity_id> <count> <target> [spread]] — Spawns <count> (1 to 200) mobs/entities scattered safely so they do not suffocate from entity cramming! ALWAYS prefer this over repeating /summon whenever spawning more than 1 mob.",
+                "     * <entity_id>: namespaced ID (minecraft:creeper, minecraft:zombie, cataclysm:ignis, mowziesmobs:frostmaw) or shorthand (creeper, charged_creeper, baby_zombie, lightning_bolt, tnt).",
+                "     * <target>: '<x> <y> <z>', '<x> auto <z>', '<playerName>', 'here', or 'looking'. Optional trailing [spread] radius in blocks (omit for smart auto-spread).",
+                "     * Example: [action:spawn:minecraft:creeper 100 120 64 -200 10] or [action:spawn:charged_creeper 25 ShyLove]",
+                "  3) [action:cmd:<command>] — Executes any safe Minecraft 1.21.1 or modded server command (OMIT the leading slash '/').",
+                "     * Give items: [action:cmd:give Frankie minecraft:netherite_sword 1] or 1.21 Data Components [action:cmd:give Frankie minecraft:diamond_sword[minecraft:enchantments={levels:{\"minecraft:sharpness\":5,\"minecraft:unbreaking\":3}}] 1]",
+                "     * Potion effects (MC 1.21 amplifier = desiredLevel - 1; e.g. Speed 5 = amplifier 4, Strength 2 = amplifier 1): [action:cmd:effect give Frankie minecraft:speed 120 4] or [action:cmd:effect clear Frankie]",
+                "     * Teleport / weather / time / lightning / blocks / gamemode / enchant / xp / sounds / titles / damage / kill: [action:cmd:tp Frankie ShyLove], [action:cmd:weather thunder], [action:cmd:time set midnight], [action:cmd:summon minecraft:lightning_bolt 120 64 -200]",
+                "- ACCURACY & SAFETY RULES FOR ADMIN ACTIONS:",
+                "  * Always use exact player usernames from LIVE_WORLD_CONTEXT_JSON.admin_context.online_players (or player.username for 'me' / 'myself'). If voice transcription slightly misspelled a friend's name, match it to the closest name in admin_context.online_players!",
+                "  * Use admin_context.look_target_far (or 'looking') when the admin says 'where I am looking' / 'over there' / 'that spot'.",
+                "  * NEVER attempt forbidden server-administration commands (stop, restart, op, deop, ban, kick, whitelist, reload, datapack, verity admin, oracle setkey).",
+            ]
+        )
 
     if in_sm64:
         lines.extend(
@@ -268,6 +375,7 @@ async def query_upstream_llm(
     max_tokens_override: int | None = None,
     temperature_override: float | None = None,
     personality_mode_override: str | None = None,
+    admin_mode: bool = False,
 ) -> UpstreamResult:
     import httpx
 
@@ -298,6 +406,7 @@ async def query_upstream_llm(
         hits,
         personality_mode_override=personality_mode_override,
         world_context=world_context,
+        admin_mode=admin_mode,
     )
     messages: list[dict[str, str]] = [{"role": "system", "content": system_prompt}]
 
@@ -354,7 +463,7 @@ async def query_upstream_llm(
             )
         raise RuntimeError("Upstream LLM returned an empty response.")
 
-    expression, clean_answer, actions = parse_verity_reply(raw_answer)
+    expression, clean_answer, actions = parse_verity_reply(raw_answer, allow_admin_actions=admin_mode)
     model_used = str(data.get("model") or model)
     return UpstreamResult(
         answer=clean_answer or raw_answer,

@@ -1,5 +1,7 @@
 package com.synota.oracle.chat;
 
+import com.synota.oracle.admin.VerityAdminExecutor;
+import com.synota.oracle.admin.VerityAdminManager;
 import com.synota.oracle.config.OracleConfig;
 import com.synota.oracle.context.CuriosInspector;
 import com.synota.oracle.context.NbtSanitizer;
@@ -81,6 +83,85 @@ public final class OracleChatFormatter {
         );
     }
 
+    public static void sendAdminActionReceipts(ServerPlayer player, List<VerityAdminExecutor.ActionReceipt> receipts) {
+        if (player == null || receipts == null || receipts.isEmpty()) {
+            return;
+        }
+        for (VerityAdminExecutor.ActionReceipt r : receipts) {
+            ChatFormatting iconColor = r.success() ? ChatFormatting.GREEN : ChatFormatting.RED;
+            String icon = r.success() ? "✓ " : "✗ ";
+            MutableComponent line = Component.literal("  [Verity Admin] ").withStyle(ChatFormatting.GOLD)
+                    .append(Component.literal(icon).withStyle(iconColor, ChatFormatting.BOLD))
+                    .append(Component.literal(r.label()).withStyle(ChatFormatting.AQUA));
+            if (r.detail() != null && !r.detail().isBlank() && !r.detail().equalsIgnoreCase("Executed")) {
+                line.append(Component.literal(" — " + r.detail()).withStyle(r.success() ? ChatFormatting.GRAY : ChatFormatting.RED));
+            }
+            player.sendSystemMessage(line);
+        }
+    }
+
+    public static void sendVerityAdminList(CommandSourceStack source, List<VerityAdminManager.AdminEntry> admins) {
+        source.sendSystemMessage(
+                Component.literal("[Verity] ").withStyle(ChatFormatting.YELLOW)
+                        .append(Component.literal("Verity Admin Permissions (explicit opt-in; OPs are NOT admin by default)").withStyle(ChatFormatting.GOLD))
+        );
+        if (admins == null || admins.isEmpty()) {
+            source.sendSystemMessage(
+                    Component.literal("  No players currently have Verity Admin permissions.").withStyle(ChatFormatting.GRAY)
+            );
+            source.sendSystemMessage(
+                    Component.literal("  Grant with: ").withStyle(ChatFormatting.GRAY)
+                            .append(Component.literal("/verity admin <username>").withStyle(ChatFormatting.YELLOW))
+            );
+            return;
+        }
+
+        boolean isPlayer = source.getEntity() instanceof ServerPlayer;
+        for (VerityAdminManager.AdminEntry entry : admins) {
+            String rawName = entry.displayName();
+            String commandName = rawName.replace(" (pending login)", "").trim();
+            MutableComponent row = Component.literal("  ★ ").withStyle(ChatFormatting.GOLD)
+                    .append(Component.literal(rawName).withStyle(entry.online() ? ChatFormatting.GREEN : ChatFormatting.WHITE));
+            if (entry.online()) {
+                row.append(Component.literal(" (online)").withStyle(ChatFormatting.GRAY));
+            }
+            if (isPlayer) {
+                row.append(Component.literal(" "))
+                        .append(clickableButton(
+                                "[Revoke]",
+                                "/verity admin revoke " + commandName,
+                                "Remove Verity Admin permissions from " + commandName,
+                                ChatFormatting.RED
+                        ));
+            }
+            source.sendSystemMessage(row);
+        }
+        source.sendSystemMessage(
+                Component.literal("  Commands: ").withStyle(ChatFormatting.GRAY)
+                        .append(Component.literal("/verity admin <username>").withStyle(ChatFormatting.YELLOW))
+                        .append(Component.literal(" · ").withStyle(ChatFormatting.DARK_GRAY))
+                        .append(Component.literal("/verity admin revoke <username>").withStyle(ChatFormatting.YELLOW))
+                        .append(Component.literal(" · ").withStyle(ChatFormatting.DARK_GRAY))
+                        .append(Component.literal("/verity admin list").withStyle(ChatFormatting.YELLOW))
+        );
+    }
+
+    public static void sendAlreadyAdminNotice(CommandSourceStack source, String displayName) {
+        MutableComponent msg = prefix()
+                .append(Component.literal(" " + displayName + " already has Verity Admin permissions. ").withStyle(ChatFormatting.YELLOW));
+        if (source.getEntity() instanceof ServerPlayer) {
+            msg.append(clickableButton(
+                    "[Revoke]",
+                    "/verity admin revoke " + displayName,
+                    "Revoke Verity Admin permissions from " + displayName,
+                    ChatFormatting.RED
+            ));
+        } else {
+            msg.append(Component.literal("Use /verity admin revoke " + displayName + " to remove.").withStyle(ChatFormatting.GRAY));
+        }
+        source.sendSystemMessage(msg);
+    }
+
     public static void sendAnswer(
             ServerPlayer player,
             WorldContextSnapshot snapshot,
@@ -155,10 +236,11 @@ public final class OracleChatFormatter {
         if (snapshot.companion() != null) {
             WorldContextSnapshot.CompanionContext c = snapshot.companion();
             String compSummary = c.location() + " (" + c.mode() + ") · Affinity " + c.karma() + "/20 (" + c.affinityBand()
-                    + ") · Facts: " + (c.rememberedFacts() != null ? c.rememberedFacts().size() : 0);
+                    + ") · Facts: " + (c.rememberedFacts() != null ? c.rememberedFacts().size() : 0)
+                    + (snapshot.isAdminAuthorized() ? " · Verity Admin: ACTIVE" : "");
             player.sendSystemMessage(
                     Component.literal("  Companion: ").withStyle(ChatFormatting.GRAY)
-                            .append(Component.literal(compSummary).withStyle(ChatFormatting.YELLOW))
+                            .append(Component.literal(compSummary).withStyle(snapshot.isAdminAuthorized() ? ChatFormatting.GOLD : ChatFormatting.YELLOW))
             );
         }
 
@@ -486,6 +568,14 @@ public final class OracleChatFormatter {
                 "cooldown=" + OracleConfig.SERVER.cooldownSeconds.get() + "s, memory=" + turnCount + "/" + OracleConfig.SERVER.memoryTurns.get() + " turns",
                 ChatFormatting.GRAY
         ));
+        if (source.getEntity() instanceof ServerPlayer sp) {
+            boolean isAdmin = VerityAdminManager.isVerityAdmin(sp);
+            source.sendSystemMessage(kvLine(
+                    "Verity Admin",
+                    isAdmin ? "ACTIVE (Verity obeys your world commands)" : "off (OPs must run /verity admin <username>)",
+                    isAdmin ? ChatFormatting.GOLD : ChatFormatting.GRAY
+            ));
+        }
     }
 
     public static void sendModelList(
@@ -563,7 +653,9 @@ public final class OracleChatFormatter {
         source.sendSystemMessage(helpRow("/verity stop · /verity mute", "Stop current voice playback or toggle Verity's voice mute locally."));
         source.sendSystemMessage(helpRow("/verity inspect · /verity more · /verity clear · /verity status", "Debug live snapshot (0 tokens), show extra lines, clear chat memory, or check config."));
         if (showOpCommands) {
-            source.sendSystemMessage(Component.literal("  OP Live Testing Commands (private, never broadcast):").withStyle(ChatFormatting.GOLD));
+            source.sendSystemMessage(Component.literal("  OP Live Testing & Verity Admin Commands (private, never broadcast):").withStyle(ChatFormatting.GOLD));
+            source.sendSystemMessage(helpRow("/verity admin <username> · /verity admin revoke <username> · /verity admin list", "Grant, revoke, or list explicit Verity Admin permissions (OPs do NOT get Verity Admin by default)."));
+            source.sendSystemMessage(helpRow("/oracle strike <x y z|player|looking> · /oracle swarm <entity> <count> <loc>", "Manually test an Orbital Railgun strike or safe mob swarm spawn."));
             source.sendSystemMessage(helpRow("/oracle setkey <apiKey> · /oracle clearkey", "Save or clear API key in local config/synota_oracle-server.toml."));
             source.sendSystemMessage(helpRow("/oracle models", "Query GET <baseUrl>/models and list live chat model slugs privately."));
             source.sendSystemMessage(helpRow("/oracle setmodel <model> · /oracle seturl <url|preset>", "Switch model (gemini-3.5-flash-lite [15 RPM], gemini-3.8-flash [5 RPM], gemini-3.1-flash-lite [15 RPM]) or URL preset."));

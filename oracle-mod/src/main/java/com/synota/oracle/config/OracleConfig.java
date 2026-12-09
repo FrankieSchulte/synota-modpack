@@ -723,6 +723,9 @@ public final class OracleConfig {
         public final ModConfigSpec.IntValue ttsMaxChars;
         public final ModConfigSpec.IntValue ttsTimeoutSeconds;
 
+        public final ModConfigSpec.IntValue adminMaxActionsPerTurn;
+        public final ModConfigSpec.IntValue adminMaxSpawnCount;
+
         Server(ModConfigSpec.Builder builder) {
             builder.comment(
                     "Synota Frontier Oracle server configuration (NeoForge 1.21.1).",
@@ -868,6 +871,15 @@ public final class OracleConfig {
             ttsTimeoutSeconds = builder
                     .comment("HTTP timeout in seconds for TTS voice synthesis.")
                     .defineInRange("ttsTimeoutSeconds", 25, 5, 90);
+            builder.pop();
+
+            builder.push("admin");
+            adminMaxActionsPerTurn = builder
+                    .comment("Maximum number of admin world actions (commands, spawns, orbital strikes) Verity can execute from a single authorized Verity Admin prompt.")
+                    .defineInRange("adminMaxActionsPerTurn", 10, 1, 25);
+            adminMaxSpawnCount = builder
+                    .comment("Safety cap on the number of entities spawned by a single Verity Admin swarm-spawn action (prevents accidental server crashes while allowing 100+ mob swarms).")
+                    .defineInRange("adminMaxSpawnCount", 200, 1, 500);
             builder.pop();
         }
     }

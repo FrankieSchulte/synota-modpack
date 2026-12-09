@@ -2,7 +2,13 @@ package com.synota.oracle.command;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.suggestion.Suggestions;
+import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import com.synota.oracle.SynotaOracle;
+import com.synota.oracle.admin.VerityAdminExecutor;
+import com.synota.oracle.admin.VerityAdminManager;
 import com.synota.oracle.chat.OracleChatFormatter;
 import com.synota.oracle.config.OracleConfig;
 import com.synota.oracle.context.WorldContextCollector;
@@ -15,8 +21,11 @@ import com.synota.oracle.memory.VerityPlayerData;
 import com.synota.oracle.network.OracleNetwork;
 import com.synota.oracle.network.VerityStatePacket;
 import com.synota.oracle.prompt.VerityReplyParser;
+import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -27,6 +36,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
@@ -101,6 +111,7 @@ public final class OracleCommands {
                                 .executes(ctx -> handleClear(ctx.getSource(), memory)))
                         .then(Commands.literal("status")
                                 .executes(ctx -> handleStatus(ctx.getSource(), memory)))
+                        .then(buildAdminSubcommand())
                         .then(Commands.literal("help")
                                 .executes(ctx -> {
                                     CommandSourceStack src = ctx.getSource();
@@ -167,6 +178,21 @@ public final class OracleCommands {
                                 .executes(ctx -> handleClear(ctx.getSource(), memory)))
                         .then(Commands.literal("status")
                                 .executes(ctx -> handleStatus(ctx.getSource(), memory)))
+                        .then(buildAdminSubcommand())
+                        .then(Commands.literal("strike")
+                                .requires(src -> src.hasPermission(OP_PERMISSION_LEVEL))
+                                .then(Commands.argument("target", StringArgumentType.greedyString())
+                                        .executes(ctx -> handleManualStrike(
+                                                ctx.getSource(),
+                                                StringArgumentType.getString(ctx, "target")
+                                        ))))
+                        .then(Commands.literal("swarm")
+                                .requires(src -> src.hasPermission(OP_PERMISSION_LEVEL))
+                                .then(Commands.argument("spec", StringArgumentType.greedyString())
+                                        .executes(ctx -> handleManualSwarm(
+                                                ctx.getSource(),
+                                                StringArgumentType.getString(ctx, "spec")
+                                        ))))
                         .then(Commands.literal("setkey")
                                 .requires(src -> src.hasPermission(OP_PERMISSION_LEVEL))
                                 .then(Commands.argument("apiKey", StringArgumentType.greedyString())
@@ -265,6 +291,138 @@ public final class OracleCommands {
     private static boolean hasOraclePermission(CommandSourceStack source) {
         int required = OracleConfig.SERVER.permissionLevel.get();
         return source.hasPermission(required);
+    }
+
+    private static LiteralArgumentBuilder<CommandSourceStack> buildAdminSubcommand() {
+        return Commands.literal("admin")
+                .requires(src -> src.hasPermission(OP_PERMISSION_LEVEL))
+                .executes(ctx -> handleAdminList(ctx.getSource()))
+                .then(Commands.literal("list")
+                        .executes(ctx -> handleAdminList(ctx.getSource())))
+                .then(Commands.literal("grant")
+                        .then(Commands.argument("username", StringArgumentType.word())
+                                .suggests(OracleCommands::suggestOnlinePlayers)
+                                .executes(ctx -> handleAdminGrant(ctx.getSource(), StringArgumentType.getString(ctx, "username")))))
+                .then(Commands.literal("add")
+                        .then(Commands.argument("username", StringArgumentType.word())
+                                .suggests(OracleCommands::suggestOnlinePlayers)
+                                .executes(ctx -> handleAdminGrant(ctx.getSource(), StringArgumentType.getString(ctx, "username")))))
+                .then(Commands.literal("on")
+                        .then(Commands.argument("username", StringArgumentType.word())
+                                .suggests(OracleCommands::suggestOnlinePlayers)
+                                .executes(ctx -> handleAdminGrant(ctx.getSource(), StringArgumentType.getString(ctx, "username")))))
+                .then(Commands.literal("revoke")
+                        .then(Commands.argument("username", StringArgumentType.word())
+                                .suggests(OracleCommands::suggestVerityAdmins)
+                                .executes(ctx -> handleAdminRevoke(ctx.getSource(), StringArgumentType.getString(ctx, "username")))))
+                .then(Commands.literal("remove")
+                        .then(Commands.argument("username", StringArgumentType.word())
+                                .suggests(OracleCommands::suggestVerityAdmins)
+                                .executes(ctx -> handleAdminRevoke(ctx.getSource(), StringArgumentType.getString(ctx, "username")))))
+                .then(Commands.literal("off")
+                        .then(Commands.argument("username", StringArgumentType.word())
+                                .suggests(OracleCommands::suggestVerityAdmins)
+                                .executes(ctx -> handleAdminRevoke(ctx.getSource(), StringArgumentType.getString(ctx, "username")))))
+                .then(Commands.argument("username", StringArgumentType.word())
+                        .suggests(OracleCommands::suggestOnlinePlayers)
+                        .executes(ctx -> handleAdminGrant(ctx.getSource(), StringArgumentType.getString(ctx, "username"))));
+    }
+
+    private static CompletableFuture<Suggestions> suggestOnlinePlayers(
+            CommandContext<CommandSourceStack> ctx,
+            SuggestionsBuilder builder
+    ) {
+        return SharedSuggestionProvider.suggest(ctx.getSource().getOnlinePlayerNames(), builder);
+    }
+
+    private static CompletableFuture<Suggestions> suggestVerityAdmins(
+            CommandContext<CommandSourceStack> ctx,
+            SuggestionsBuilder builder
+    ) {
+        return SharedSuggestionProvider.suggest(
+                VerityAdminManager.listAdminNamesForSuggestions(ctx.getSource().getServer()),
+                builder
+        );
+    }
+
+    private static int handleAdminList(CommandSourceStack source) {
+        List<VerityAdminManager.AdminEntry> admins = VerityAdminManager.listAdmins(source.getServer());
+        OracleChatFormatter.sendVerityAdminList(source, admins);
+        return 1;
+    }
+
+    private static int handleAdminGrant(CommandSourceStack source, String rawUsername) {
+        ServerPlayer caller = (source.getEntity() instanceof ServerPlayer sp) ? sp : null;
+        VerityAdminManager.GrantResult res = VerityAdminManager.grant(source.getServer(), rawUsername, caller);
+        if (!res.success()) {
+            OracleChatFormatter.sendPrivateError(source, res.errorMessage());
+            return 0;
+        }
+        if (res.alreadyAdmin()) {
+            OracleChatFormatter.sendAlreadyAdminNotice(source, res.displayName());
+            return 1;
+        }
+        OracleChatFormatter.sendPrivateSuccess(
+                source,
+                "Granted Verity Admin permissions to " + res.displayName()
+                        + ". Verity will now obey their commands via /verity, /ask, and Push-to-Talk."
+        );
+        if (res.onlineTarget() != null && (caller == null || !caller.getUUID().equals(res.onlineTarget().getUUID()))) {
+            res.onlineTarget().sendSystemMessage(
+                    Component.literal("[Verity] ").withStyle(ChatFormatting.YELLOW)
+                            .append(Component.literal("You have been granted Verity Admin permissions! Command Verity via /verity, /ask, or Push-to-Talk.")
+                                    .withStyle(ChatFormatting.GOLD))
+            );
+        }
+        SynotaOracle.LOGGER.info(
+                "[Verity Admin] {} granted Verity Admin permissions to {}",
+                source.getTextName(),
+                res.displayName()
+        );
+        return 1;
+    }
+
+    private static int handleAdminRevoke(CommandSourceStack source, String rawUsername) {
+        ServerPlayer caller = (source.getEntity() instanceof ServerPlayer sp) ? sp : null;
+        VerityAdminManager.RevokeResult res = VerityAdminManager.revoke(source.getServer(), rawUsername, caller);
+        if (!res.success()) {
+            OracleChatFormatter.sendPrivateError(source, res.errorMessage());
+            return 0;
+        }
+        if (!res.wasAdmin()) {
+            OracleChatFormatter.sendPrivateNote(source, res.displayName() + " does not currently have Verity Admin permissions.");
+            return 0;
+        }
+        OracleChatFormatter.sendPrivateSuccess(
+                source,
+                "Revoked Verity Admin permissions from " + res.displayName() + "."
+        );
+        if (res.onlineTarget() != null && (caller == null || !caller.getUUID().equals(res.onlineTarget().getUUID()))) {
+            res.onlineTarget().sendSystemMessage(
+                    Component.literal("[Verity] ").withStyle(ChatFormatting.YELLOW)
+                            .append(Component.literal("Your Verity Admin permissions were revoked.").withStyle(ChatFormatting.GRAY))
+            );
+        }
+        SynotaOracle.LOGGER.info(
+                "[Verity Admin] {} revoked Verity Admin permissions from {}",
+                source.getTextName(),
+                res.displayName()
+        );
+        return 1;
+    }
+
+    private static int handleManualStrike(CommandSourceStack source, String rawTarget) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        VerityAdminExecutor.ActionReceipt receipt = VerityAdminExecutor.executeStrikeAction(player, rawTarget);
+        OracleChatFormatter.sendAdminActionReceipts(player, List.of(receipt));
+        return receipt.success() ? 1 : 0;
+    }
+
+    private static int handleManualSwarm(CommandSourceStack source, String rawSpec) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        VerityAdminExecutor.ActionReceipt receipt = VerityAdminExecutor.executeSpawnAction(player, rawSpec);
+        OracleChatFormatter.sendAdminActionReceipts(player, List.of(receipt));
+        return receipt.success() ? 1 : 0;
     }
 
     // -------------------------------------------------------------------------
@@ -854,7 +1012,7 @@ public final class OracleCommands {
 
         UUID playerId = player.getUUID();
         long nowMs = System.currentTimeMillis();
-        boolean bypassCooldown = player.hasPermissions(OP_PERMISSION_LEVEL);
+        boolean bypassCooldown = player.hasPermissions(OP_PERMISSION_LEVEL) || VerityAdminManager.isVerityAdmin(player);
         ConversationMemory.RequestSlotResult slot = memory.tryAcquireSlot(playerId, nowMs, bypassCooldown);
         if (!slot.allowed()) {
             OracleChatFormatter.sendError(player, slot.rejectReason());
@@ -922,6 +1080,8 @@ public final class OracleCommands {
                     ServerPlayer online = server.getPlayerList().getPlayer(playerId);
                     if (online != null && !online.hasDisconnected()) {
                         applyCompanionActions(online, response.actions());
+                        List<VerityAdminExecutor.ActionReceipt> adminReceipts =
+                                VerityAdminExecutor.executeAdminActions(online, response.actions());
 
                         VerityEntity ve = VerityCompanionManager.findActiveVerity(online);
                         if (ve != null) {
@@ -933,6 +1093,9 @@ public final class OracleCommands {
                         }
 
                         OracleChatFormatter.sendAnswer(online, snapshot, response, memory);
+                        if (!adminReceipts.isEmpty()) {
+                            OracleChatFormatter.sendAdminActionReceipts(online, adminReceipts);
+                        }
                         if (!response.hasAudio() && response.ttsError() != null && !response.ttsError().isBlank()) {
                             SynotaOracle.LOGGER.warn("[Verity TTS] Voice unavailable for {}: {}", online.getGameProfile().getName(), response.ttsError());
                         }
@@ -992,6 +1155,9 @@ public final class OracleCommands {
                     if (VerityPlayerData.forgetFact(player, act.key())) {
                         notes.add("(Forgot " + act.key() + ")");
                     }
+                }
+                case ADMIN_CMD, ADMIN_STRIKE, ADMIN_SPAWN -> {
+                    // Handled strictly by VerityAdminExecutor after explicit Verity Admin verification
                 }
             }
         }

@@ -8,21 +8,39 @@ import java.util.regex.Pattern;
 
 /**
  * Parses Verity's structured expression prefix ({@code [happy]}, {@code [neutral]}, {@code [serious]})
- * and lightweight companion action tags ({@code [action:follow]}, {@code [action:stay]},
- * {@code [action:remember:key=value]}, {@code [action:forget:key]}), stripping all tags, markdown,
- * and emojis cleanly before displaying in chat or sending to TTS.
+ * and action tags ({@code [action:follow]}, {@code [action:stay]}, {@code [action:remember:key=value]},
+ * {@code [action:forget:key]}, plus admin-only {@code [action:cmd:...]}, {@code [action:strike:...]},
+ * {@code [action:spawn:...]}), stripping all tags, markdown, and emojis cleanly before displaying in
+ * chat or sending to TTS.
+ *
+ * <p>Uses balanced square-bracket scanning so Minecraft 1.21.1 commands containing target selectors
+ * ({@code @e[type=creeper]}) or Data Components ({@code minecraft:diamond_sword[minecraft:enchantments={...}]})
+ * are never truncated.
  */
 public final class VerityReplyParser {
     private static final Pattern EXPR_TAG_RE = Pattern.compile("\\[(happy|neutral|serious)\\]", Pattern.CASE_INSENSITIVE);
-    private static final Pattern ACTION_TAG_RE = Pattern.compile("\\[action:([^\\]]+)\\]", Pattern.CASE_INSENSITIVE);
+    private static final Pattern ACTION_PREFIX_RE = Pattern.compile("\\[action:", Pattern.CASE_INSENSITIVE);
     private static final Pattern CODE_FENCE_RE = Pattern.compile("```[\\s\\S]*?```");
     private static final Pattern MULTI_SPACE_RE = Pattern.compile("[ \\t]{2,}");
 
     public enum ActionType {
-        FOLLOW,
-        STAY,
-        REMEMBER,
-        FORGET
+        FOLLOW(false),
+        STAY(false),
+        REMEMBER(false),
+        FORGET(false),
+        ADMIN_CMD(true),
+        ADMIN_STRIKE(true),
+        ADMIN_SPAWN(true);
+
+        private final boolean adminOnly;
+
+        ActionType(boolean adminOnly) {
+            this.adminOnly = adminOnly;
+        }
+
+        public boolean isAdminOnly() {
+            return adminOnly;
+        }
     }
 
     public record CompanionAction(ActionType type, String key, String value) {}
@@ -48,17 +66,68 @@ public final class VerityReplyParser {
         String stripped = EXPR_TAG_RE.matcher(rawReply).replaceAll(" ");
 
         List<CompanionAction> actions = new ArrayList<>();
-        Matcher actMatcher = ACTION_TAG_RE.matcher(stripped);
-        while (actMatcher.find()) {
-            CompanionAction parsed = parseSingleAction(actMatcher.group(1));
-            if (parsed != null) {
-                actions.add(parsed);
-            }
-        }
-        stripped = ACTION_TAG_RE.matcher(stripped).replaceAll(" ");
+        String withoutActions = extractActionTags(stripped, actions);
 
-        String clean = sanitizePlainSpeechText(stripped);
+        String clean = sanitizePlainSpeechText(withoutActions);
         return new ParsedReply(expression, clean, List.copyOf(actions));
+    }
+
+    private static String extractActionTags(String text, List<CompanionAction> outActions) {
+        if (text == null || text.isEmpty()) {
+            return "";
+        }
+        StringBuilder out = new StringBuilder(text.length());
+        int pos = 0;
+        int len = text.length();
+        Matcher prefixMatcher = ACTION_PREFIX_RE.matcher(text);
+
+        while (pos < len && prefixMatcher.find(pos)) {
+            out.append(text, pos, prefixMatcher.start());
+            int bodyStart = prefixMatcher.end();
+            int i = bodyStart;
+            int depth = 1;
+            char inQuote = 0;
+            boolean escaped = false;
+
+            while (i < len && depth > 0) {
+                char ch = text.charAt(i);
+                if (inQuote != 0) {
+                    if (escaped) {
+                        escaped = false;
+                    } else if (ch == '\\') {
+                        escaped = true;
+                    } else if (ch == inQuote) {
+                        inQuote = 0;
+                    }
+                } else {
+                    if (ch == '"' || ch == '\'') {
+                        inQuote = ch;
+                    } else if (ch == '[') {
+                        depth++;
+                    } else if (ch == ']') {
+                        depth--;
+                        if (depth == 0) {
+                            break;
+                        }
+                    } else if (ch == '\n' && depth == 1) {
+                        break;
+                    }
+                }
+                i++;
+            }
+
+            String rawBody = text.substring(bodyStart, i).trim();
+            CompanionAction parsed = parseSingleAction(rawBody);
+            if (parsed != null) {
+                outActions.add(parsed);
+            }
+            out.append(' ');
+            pos = (i < len && text.charAt(i) == ']') ? (i + 1) : i;
+        }
+        if (pos < len) {
+            out.append(text, pos, len);
+        }
+        return out.toString();
     }
 
     public static CompanionAction parseSingleAction(String rawSpec) {
@@ -92,6 +161,39 @@ public final class VerityReplyParser {
             if (!k.isEmpty()) {
                 return new CompanionAction(ActionType.FORGET, k, "");
             }
+            return null;
+        }
+        if (lower.startsWith("cmd:")) {
+            String body = spec.substring("cmd:".length()).trim();
+            return body.isEmpty() ? null : new CompanionAction(ActionType.ADMIN_CMD, "cmd", body);
+        }
+        if (lower.startsWith("command:")) {
+            String body = spec.substring("command:".length()).trim();
+            return body.isEmpty() ? null : new CompanionAction(ActionType.ADMIN_CMD, "cmd", body);
+        }
+        if (lower.startsWith("run:")) {
+            String body = spec.substring("run:".length()).trim();
+            return body.isEmpty() ? null : new CompanionAction(ActionType.ADMIN_CMD, "cmd", body);
+        }
+        if (lower.startsWith("strike:")) {
+            String body = spec.substring("strike:".length()).trim();
+            return body.isEmpty() ? null : new CompanionAction(ActionType.ADMIN_STRIKE, "strike", body);
+        }
+        if (lower.startsWith("orbital_strike:")) {
+            String body = spec.substring("orbital_strike:".length()).trim();
+            return body.isEmpty() ? null : new CompanionAction(ActionType.ADMIN_STRIKE, "strike", body);
+        }
+        if (lower.startsWith("orbital:")) {
+            String body = spec.substring("orbital:".length()).trim();
+            return body.isEmpty() ? null : new CompanionAction(ActionType.ADMIN_STRIKE, "strike", body);
+        }
+        if (lower.startsWith("spawn:")) {
+            String body = spec.substring("spawn:".length()).trim();
+            return body.isEmpty() ? null : new CompanionAction(ActionType.ADMIN_SPAWN, "spawn", body);
+        }
+        if (lower.startsWith("swarm:")) {
+            String body = spec.substring("swarm:".length()).trim();
+            return body.isEmpty() ? null : new CompanionAction(ActionType.ADMIN_SPAWN, "spawn", body);
         }
         return null;
     }

@@ -1,6 +1,7 @@
 package com.synota.oracle;
 
 import com.mojang.logging.LogUtils;
+import com.synota.oracle.admin.VerityAdminManager;
 import com.synota.oracle.command.OracleCommands;
 import com.synota.oracle.config.OracleClientConfig;
 import com.synota.oracle.config.OracleConfig;
@@ -55,6 +56,7 @@ public final class SynotaOracle {
         NeoForge.EVENT_BUS.addListener(this::onRegisterCommands);
         NeoForge.EVENT_BUS.addListener(this::onServerStarted);
         NeoForge.EVENT_BUS.addListener(this::onServerStopping);
+        NeoForge.EVENT_BUS.addListener(this::onPlayerLoggedIn);
         NeoForge.EVENT_BUS.addListener(this::onPlayerLoggedOut);
         NeoForge.EVENT_BUS.addListener(this::onPlayerClone);
         NeoForge.EVENT_BUS.addListener(this::onPlayerChangedDimension);
@@ -95,6 +97,12 @@ public final class SynotaOracle {
         VerityVoiceQueryHandler.clearAll();
         VerityCompanionManager.clearCache();
         httpClient.shutdown();
+    }
+
+    private void onPlayerLoggedIn(final PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof ServerPlayer sp) {
+            VerityAdminManager.onPlayerLogin(sp);
+        }
     }
 
     private void onPlayerLoggedOut(final PlayerEvent.PlayerLoggedOutEvent event) {

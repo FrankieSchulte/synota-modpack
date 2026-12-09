@@ -1103,6 +1103,52 @@ class TestVerityEasterEggsAndExpressiveVoice(unittest.TestCase):
         self.assertIn("ZERO rudeness or snark", prompt)
         self.assertIn("benefit from some exercise", prompt)
         self.assertIn("STRICT SAFETY BOUNDARY", prompt)
+        self.assertNotIn("VERITY ADMIN COMMAND MODE", prompt)
+
+    def test_admin_mode_prompt_and_balanced_action_parsing(self) -> None:
+        clean_env = {k: v for k, v in os.environ.items() if k not in {"PERSONALITY_MODE", "SYNOTA_ORACLE_PERSONALITY_MODE"}}
+        with mock.patch.dict(os.environ, clean_env, clear=True):
+            settings = load_settings()
+
+        # Standard mode must omit admin command instructions and filter out admin actions
+        std_prompt = build_rag_system_prompt(settings, [], admin_mode=False)
+        self.assertNotIn("VERITY ADMIN COMMAND MODE", std_prompt)
+
+        # Admin mode includes orbital strike, swarm spawn, and command execution tools
+        admin_prompt = build_rag_system_prompt(settings, [], admin_mode=True)
+        self.assertIn("VERITY ADMIN COMMAND MODE", admin_prompt)
+        self.assertIn("[action:strike:<target>]", admin_prompt)
+        self.assertIn("[action:spawn:<entity_id> <count> <target> [spread]]", admin_prompt)
+        self.assertIn("[action:cmd:<command>]", admin_prompt)
+
+        # Balanced-bracket parsing handles nested MC 1.21 selectors & Data Components cleanly
+        raw = (
+            "[happy] Locking orbital coordinates and preparing your enchanted blade! "
+            "[action:strike:120 64 -300] "
+            "[action:spawn:minecraft:creeper 100 ShyLove 10] "
+            '[action:cmd:give Frankie minecraft:diamond_sword[minecraft:enchantments={levels:{"minecraft:sharpness":5}}] 1] '
+            "[action:cmd:effect give @a[distance=..20] minecraft:speed 120 4] "
+            "[action:follow]"
+        )
+        expr, clean, actions = parse_verity_reply(raw, allow_admin_actions=True)
+        self.assertEqual(expr, "happy")
+        self.assertEqual(clean, "Locking orbital coordinates and preparing your enchanted blade!")
+        self.assertEqual(
+            actions,
+            [
+                "strike:120 64 -300",
+                "spawn:minecraft:creeper 100 ShyLove 10",
+                'cmd:give Frankie minecraft:diamond_sword[minecraft:enchantments={levels:{"minecraft:sharpness":5}}] 1',
+                "cmd:effect give @a[distance=..20] minecraft:speed 120 4",
+                "follow",
+            ],
+        )
+
+        # Non-admin parse strips all admin actions while preserving safe companion actions
+        expr_std, clean_std, std_actions = parse_verity_reply(raw, allow_admin_actions=False)
+        self.assertEqual(expr_std, "happy")
+        self.assertEqual(clean_std, "Locking orbital coordinates and preparing your enchanted blade!")
+        self.assertEqual(std_actions, ["follow"])
 
 
 if __name__ == "__main__":

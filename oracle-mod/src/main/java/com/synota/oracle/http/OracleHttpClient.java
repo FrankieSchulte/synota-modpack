@@ -572,6 +572,7 @@ public final class OracleHttpClient {
         payload.addProperty("temperature", temperature);
         payload.addProperty("include_audio", includeAudio);
         payload.addProperty("personality_mode", OracleConfig.resolvePersonalityMode());
+        payload.addProperty("admin_mode", snapshot.isAdminAuthorized());
 
         JsonArray histArr = new JsonArray();
         for (ConversationMemory.Turn turn : history) {
@@ -699,6 +700,7 @@ public final class OracleHttpClient {
         payload.addProperty("include_audio", includeAudio);
         payload.addProperty("audio_container", "ulaw");
         payload.addProperty("personality_mode", OracleConfig.resolvePersonalityMode());
+        payload.addProperty("admin_mode", snapshot.isAdminAuthorized());
 
         JsonArray histArr = new JsonArray();
         for (ConversationMemory.Turn turn : history) {

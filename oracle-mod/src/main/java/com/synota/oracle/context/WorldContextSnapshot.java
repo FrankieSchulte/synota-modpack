@@ -23,11 +23,36 @@ public record WorldContextSnapshot(
         List<RecipeLookupHelper.LiveRecipeSummary> liveRecipes,
         ItemLockDiagnosis heldItemLock,
         TargetLockDiagnosis targetLock,
-        List<DiagnosticFinding> diagnostics
+        List<DiagnosticFinding> diagnostics,
+        AdminContext adminContext
 ) {
     public boolean isMushroomKingdom() {
         return mushroomKingdom != null;
     }
+
+    public boolean isAdminAuthorized() {
+        return adminContext != null && adminContext.authorized();
+    }
+
+    public record OnlinePlayerLocation(
+            String username,
+            String dimension,
+            int x,
+            int y,
+            int z,
+            float health,
+            float maxHealth
+    ) {}
+
+    public record AdminContext(
+            boolean authorized,
+            boolean orbitalRailgunAvailable,
+            String farLookPos,
+            long dayTime,
+            boolean raining,
+            boolean thundering,
+            List<OnlinePlayerLocation> onlinePlayers
+    ) {}
 
     public record ItemLockDiagnosis(
             String hand,
@@ -272,7 +297,35 @@ public record WorldContextSnapshot(
             }
             root.add("diagnostics", diagArr);
         }
+        if (adminContext != null && adminContext.authorized()) {
+            root.add("admin_context", serializeAdminContext(adminContext));
+        }
         return root;
+    }
+
+    private static JsonObject serializeAdminContext(AdminContext admin) {
+        JsonObject obj = new JsonObject();
+        obj.addProperty("authorized", true);
+        obj.addProperty("orbital_railgun_available", admin.orbitalRailgunAvailable());
+        if (admin.farLookPos() != null && !admin.farLookPos().isBlank()) {
+            obj.addProperty("look_target_far", admin.farLookPos());
+        }
+        obj.addProperty("day_time", admin.dayTime());
+        obj.addProperty("raining", admin.raining());
+        obj.addProperty("thundering", admin.thundering());
+        if (admin.onlinePlayers() != null && !admin.onlinePlayers().isEmpty()) {
+            JsonArray players = new JsonArray();
+            for (OnlinePlayerLocation pl : admin.onlinePlayers()) {
+                JsonObject pObj = new JsonObject();
+                pObj.addProperty("name", pl.username());
+                pObj.addProperty("dimension", pl.dimension());
+                pObj.addProperty("pos", pl.x() + ", " + pl.y() + ", " + pl.z());
+                pObj.addProperty("hp", Math.round(pl.health()) + "/" + Math.round(pl.maxHealth()));
+                players.add(pObj);
+            }
+            obj.add("online_players", players);
+        }
+        return obj;
     }
 
     private static JsonObject serializeHeldItemLock(ItemLockDiagnosis lock) {

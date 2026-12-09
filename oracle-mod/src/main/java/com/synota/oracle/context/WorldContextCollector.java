@@ -1,11 +1,16 @@
 package com.synota.oracle.context;
 
+import com.synota.oracle.admin.VerityAdminExecutor;
+import com.synota.oracle.admin.VerityAdminManager;
+import com.synota.oracle.admin.VerityOrbitalStrikeBridge;
 import com.synota.oracle.config.OracleConfig;
+import com.synota.oracle.context.WorldContextSnapshot.AdminContext;
 import com.synota.oracle.context.WorldContextSnapshot.CompanionContext;
 import com.synota.oracle.context.WorldContextSnapshot.DiagnosticFinding;
 import com.synota.oracle.context.WorldContextSnapshot.NearbyEntitySummary;
 import com.synota.oracle.context.WorldContextSnapshot.NearbyScanContext;
 import com.synota.oracle.context.WorldContextSnapshot.NotableBlockPos;
+import com.synota.oracle.context.WorldContextSnapshot.OnlinePlayerLocation;
 import com.synota.oracle.context.WorldContextSnapshot.PlayerContext;
 import com.synota.oracle.context.WorldContextSnapshot.StatusEffectSummary;
 import com.synota.oracle.context.WorldContextSnapshot.TargetBlockContext;
@@ -395,6 +400,11 @@ public final class WorldContextCollector {
                         targetBe
                 );
 
+        // 9. Explicit Verity Admin context (ONLY populated for players granted /verity admin <name>)
+        AdminContext adminContext = VerityAdminManager.isVerityAdmin(player)
+                ? collectAdminContext(player, level)
+                : null;
+
         return new WorldContextSnapshot(
                 playerCtx,
                 companionCtx,
@@ -406,7 +416,44 @@ public final class WorldContextCollector {
                 liveRecipes,
                 heldItemLock,
                 targetLock,
-                diagnostics
+                diagnostics,
+                adminContext
+        );
+    }
+
+    private static AdminContext collectAdminContext(ServerPlayer player, ServerLevel level) {
+        BlockPos farLook = VerityAdminExecutor.raycastFarLookBlock(player);
+        String farLookStr = farLook != null
+                ? (farLook.getX() + ", " + farLook.getY() + ", " + farLook.getZ())
+                : "";
+
+        List<OnlinePlayerLocation> players = new ArrayList<>();
+        if (player.getServer() != null) {
+            for (ServerPlayer sp : player.getServer().getPlayerList().getPlayers()) {
+                if (sp.hasDisconnected()) {
+                    continue;
+                }
+                BlockPos pos = sp.blockPosition();
+                players.add(new OnlinePlayerLocation(
+                        sp.getGameProfile().getName(),
+                        sp.serverLevel().dimension().location().toString(),
+                        pos.getX(),
+                        pos.getY(),
+                        pos.getZ(),
+                        sp.getHealth(),
+                        sp.getMaxHealth()
+                ));
+            }
+        }
+
+        return new AdminContext(
+                true,
+                VerityOrbitalStrikeBridge.isOrbitalRailgunLoaded(),
+                farLookStr,
+                level.getDayTime() % 24000L,
+                level.isRaining(),
+                level.isThundering(),
+                List.copyOf(players)
         );
     }
 

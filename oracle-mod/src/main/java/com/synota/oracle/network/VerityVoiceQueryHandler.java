@@ -1,6 +1,8 @@
 package com.synota.oracle.network;
 
 import com.synota.oracle.SynotaOracle;
+import com.synota.oracle.admin.VerityAdminExecutor;
+import com.synota.oracle.admin.VerityAdminManager;
 import com.synota.oracle.chat.OracleChatFormatter;
 import com.synota.oracle.command.OracleCommands;
 import com.synota.oracle.config.OracleConfig;
@@ -155,7 +157,7 @@ public final class VerityVoiceQueryHandler {
 
         UUID playerId = player.getUUID();
         long nowMs = System.currentTimeMillis();
-        boolean bypassCooldown = player.hasPermissions(OP_PERMISSION_LEVEL);
+        boolean bypassCooldown = player.hasPermissions(OP_PERMISSION_LEVEL) || VerityAdminManager.isVerityAdmin(player);
         ConversationMemory.RequestSlotResult slot = mem.tryAcquireSlot(playerId, nowMs, bypassCooldown);
         if (!slot.allowed()) {
             OracleNetwork.sendToPlayerIfPresent(player, new VerityStatePacket(VerityStatePacket.Action.IDLE, 0, "", false, "happy"));
@@ -228,6 +230,8 @@ public final class VerityVoiceQueryHandler {
                             OracleChatFormatter.sendVoiceTranscriptEcho(online, transcript);
                         }
                         OracleCommands.applyCompanionActions(online, response.actions());
+                        List<VerityAdminExecutor.ActionReceipt> adminReceipts =
+                                VerityAdminExecutor.executeAdminActions(online, response.actions());
 
                         VerityEntity ve = VerityCompanionManager.findActiveVerity(online);
                         if (ve != null) {
@@ -239,6 +243,9 @@ public final class VerityVoiceQueryHandler {
                         }
 
                         OracleChatFormatter.sendAnswer(online, snapshot, response, mem);
+                        if (!adminReceipts.isEmpty()) {
+                            OracleChatFormatter.sendAdminActionReceipts(online, adminReceipts);
+                        }
                         if (!response.hasAudio() && response.ttsError() != null && !response.ttsError().isBlank()) {
                             SynotaOracle.LOGGER.warn("[Verity TTS] Voice unavailable for {}: {}", online.getGameProfile().getName(), response.ttsError());
                         }

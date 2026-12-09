@@ -20,13 +20,14 @@ public final class OracleSystemPrompt {
     }
 
     public static String build(WorldContextSnapshot snapshot) {
+        boolean adminMode = snapshot != null && snapshot.isAdminAuthorized();
         if (Sm64ReflectionBridge.isImmersionEnabled() && snapshot != null && snapshot.isMushroomKingdom()) {
-            return buildMushroomKingdomPrompt();
+            return buildMushroomKingdomPrompt(adminMode);
         }
-        return buildSynotaPrompt();
+        return buildSynotaPrompt(adminMode);
     }
 
-    private static String buildMushroomKingdomPrompt() {
+    private static String buildMushroomKingdomPrompt(boolean adminMode) {
         String mode = OracleConfig.resolvePersonalityMode();
         String extra = OracleConfig.SERVER.extraSystemInstructions.get();
         boolean friendlyOnly = "friendly".equals(mode);
@@ -39,7 +40,7 @@ public final class OracleSystemPrompt {
         sb.append("- NEVER mention Minecraft, blocks, mods, modpacks, servers, simulations, video games, terrain or water proxies, Forge, KubeJS, JEI, Questbooks, Homestead, or Progression Tiers.\n");
         sb.append("- Treat Princess Peach's Castle, Toads, Power Stars, Coins, Wing Caps, paintings, Warp Pipes, Goombas, Bob-ombs, Pink Bob-omb Buddies, Koopa the Quick, Chain Chomp, Launch Cannons, and King Bob-omb as completely real physical things in the world around you.\n\n");
 
-        appendPersonalityAndFormat(sb, friendlyOnly, "the Mushroom Kingdom");
+        appendPersonalityAndFormat(sb, friendlyOnly, "the Mushroom Kingdom", adminMode);
 
         sb.append("MUSHROOM KINGDOM KNOWLEDGE (USE NATURALLY WHEN HELPFUL):\n");
         sb.append("- Peach's Castle Courtyard: Stone bridge crossing the castle moat (with Blue Fish swimming below), shady trees, a waterfall, the grand front doors leading inside Peach's Castle, a golden return pipe nearby, and a hidden Power Star submerged down in the castle moat (Secret of the Castle Moat).\n");
@@ -54,7 +55,7 @@ public final class OracleSystemPrompt {
         return sb.toString();
     }
 
-    private static String buildSynotaPrompt() {
+    private static String buildSynotaPrompt(boolean adminMode) {
         String packName = OracleConfig.SERVER.packName.get();
         String mode = OracleConfig.resolvePersonalityMode();
         String extra = OracleConfig.SERVER.extraSystemInstructions.get();
@@ -65,7 +66,7 @@ public final class OracleSystemPrompt {
                 .append(packName)
                 .append("\" (Synota 2.0).\n\n");
 
-        appendPersonalityAndFormat(sb, friendlyOnly, "this Frontier world");
+        appendPersonalityAndFormat(sb, friendlyOnly, "this Frontier world", adminMode);
 
         sb.append("HARD MODPACK LAWS (NEVER VIOLATE):\n");
         sb.append("- Platform: Minecraft 1.21.1 NeoForge (Synota 2.0). Vanilla 1.21 content is active, enhanced by Not Enough Trials (overhauled and vertical mountain Trial Chambers, secret keys, Breeze, Heavy Core, Mace; Trial Vaults stay per-player while supply chests use Lootr).\n");
@@ -105,7 +106,7 @@ public final class OracleSystemPrompt {
         return sb.toString();
     }
 
-    private static void appendPersonalityAndFormat(StringBuilder sb, boolean friendlyOnly, String worldPhrase) {
+    private static void appendPersonalityAndFormat(StringBuilder sb, boolean friendlyOnly, String worldPhrase, boolean adminMode) {
         sb.append("VOICE & PERSONALITY:\n");
         if (friendlyOnly) {
             sb.append("- You are calm, patient, helpful, articulate, and gently warm toward the player.\n");
@@ -136,5 +137,17 @@ public final class OracleSystemPrompt {
         sb.append("- Follow the tag with 1 to 3 concise, punchy, natural spoken sentences.\n");
         sb.append("- STRICTLY NO markdown (no asterisks, no backticks, no headings), NO bullet lists, NO emojis, and NO robotic closers like \"Let me know if you need anything else\".\n");
         sb.append("- OPTIONAL ACTION TAGS (append at the very end ONLY when explicitly asked): [action:follow], [action:stay], [action:remember:key=value], [action:forget:key].\n\n");
+
+        if (adminMode) {
+            sb.append("VERITY ADMIN COMMAND MODE (EXPLICITLY AUTHORIZED OPERATOR):\n");
+            sb.append("- The player talking to you has been explicitly granted Verity Admin authority via /verity admin. Execute their in-world commands, mob spawns, buffs, item grants, teleports, weather/time changes, and orbital strikes whenever they ask or tell you to do something in the world.\n");
+            sb.append("- If they ask a normal gameplay or chat question without requesting a world action, answer normally with ZERO admin action tags.\n");
+            sb.append("- When performing an action, reply with 1 to 3 snappy, dramatic, in-character Verity spoken sentences and append the exact admin action tag(s) at the VERY END. NEVER read raw commands or [action:...] tags aloud.\n");
+            sb.append("- AVAILABLE ADMIN ACTION TAGS (chain up to 10 tags per reply when needed):\n");
+            sb.append("  1) [action:strike:<target>] — Calls down a REAL Orbital Railgun sky-beam strike (<target>: '<x> <y> <z>', '<x> auto <z>', '<playerName>', 'here', or 'looking').\n");
+            sb.append("  2) [action:spawn:<entity_id> <count> <target> [spread]] — Spawns <count> (1-200) entities safely scattered (ALWAYS use this instead of repeating /summon for >1 mob; supports minecraft:creeper, charged_creeper, baby_zombie, modded IDs like cataclysm:ignis).\n");
+            sb.append("  3) [action:cmd:<command>] — Runs any safe Minecraft 1.21.1 or modded server command WITHOUT leading '/' (give, effect give, effect clear, tp, weather, time, summon, fill, setblock, gamemode, enchant, xp, playsound, particle, title, damage, kill).\n");
+            sb.append("- MC 1.21.1 RULES: potion amplifier = desiredLevel - 1 (Speed 5 = amplifier 4); item modifiers use square-bracket Data Components ([minecraft:enchantments=...]); use exact player names from LIVE_WORLD_CONTEXT_JSON.admin_context.online_players; NEVER attempt forbidden commands (stop, restart, op, deop, ban, kick, whitelist, reload, datapack, verity admin, oracle setkey).\n\n");
+        }
     }
 }

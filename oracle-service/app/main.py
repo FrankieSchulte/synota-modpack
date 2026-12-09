@@ -15,7 +15,7 @@ from pydantic import BaseModel, Field
 from .config import Settings, load_settings
 from .easter_eggs import load_easter_egg_audio, match_easter_egg
 from .indexer import IndexBuildReport, build_knowledge_chunks
-from .llm import is_mushroom_kingdom_context, query_upstream_llm
+from .llm import is_admin_action_spec, is_mushroom_kingdom_context, query_upstream_llm
 from .retriever import HybridRagRetriever
 from .stt import SttValidationError, transcribe_wav_audio
 from .tts import prepare_for_speech, synthesize_voice
@@ -42,6 +42,7 @@ class AskRequest(BaseModel):
     include_audio: bool = Field(default=False)
     audio_container: str = Field(default="ulaw")  # "ulaw" (Minecraft packets) or "wav" (Web UI)
     personality_mode: str | None = Field(default=None, max_length=24)
+    admin_mode: bool = Field(default=False)
 
 
 class AskResponse(BaseModel):
@@ -85,6 +86,7 @@ class AskAudioRequest(BaseModel):
     include_audio: bool = Field(default=True)
     audio_container: str = Field(default="ulaw")  # "ulaw" (Minecraft packets) or "wav" (Web UI)
     personality_mode: str | None = Field(default=None, max_length=24)
+    admin_mode: bool = Field(default=False)
 
 
 class AskAudioResponse(BaseModel):
@@ -268,6 +270,7 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
         include_audio: bool,
         audio_container: str,
         personality_mode: str | None,
+        admin_mode: bool = False,
     ) -> AskResponse:
         easter_egg = match_easter_egg(question)
         if easter_egg is not None:
@@ -331,6 +334,7 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
                 max_tokens_override=max_tokens,
                 temperature_override=temperature,
                 personality_mode_override=personality_mode,
+                admin_mode=admin_mode,
             )
         except httpx.HTTPStatusError as exc:
             status = exc.response.status_code if exc.response is not None else 502
@@ -362,11 +366,13 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
                 audio_sample_rate = synth.sample_rate
                 spoken = synth.spoken_text
 
+        actions_out = result.actions if admin_mode else [a for a in result.actions if not is_admin_action_spec(a)]
+
         return AskResponse(
             answer=result.answer,
             spoken_text=spoken,
             expression=result.expression,
-            actions=result.actions,
+            actions=actions_out,
             model=result.model_used,
             sources=sources[:4],
             retrieved_chunks=len(hits),
@@ -430,6 +436,7 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
             include_audio=req.include_audio,
             audio_container=req.audio_container,
             personality_mode=req.personality_mode,
+            admin_mode=req.admin_mode,
         )
 
     @app.post("/v1/transcribe", response_model=TranscribeResponse)
@@ -466,6 +473,7 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
             include_audio=req.include_audio,
             audio_container=req.audio_container,
             personality_mode=req.personality_mode,
+            admin_mode=req.admin_mode,
         )
         return AskAudioResponse(
             transcript=stt_res.transcript,
