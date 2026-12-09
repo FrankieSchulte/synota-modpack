@@ -447,7 +447,6 @@ def categorize_mods(mods: list[dict[str, str]]) -> dict[str, list[str]]:
                 "structory", "valhelsia-structures", "towers-of-the-wild", "yungs", "ctov",
                 "caverns-and-chasms", "naturalist", "streams-reflowing", "waystones", "lootr",
                 "explorers-compass", "hybrid-aquatic", "hybrid-api", "tide", "small-ships", "smallships",
-                "do-a-barrel-roll",
             ),
         ),
         (

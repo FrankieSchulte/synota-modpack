@@ -193,10 +193,6 @@ file = "config/diorama-server.properties"
 hash = "ff363500e276cf9b880d855bb66e03221981ec2f5a61809b91c0166169d8d363"
 
 [[files]]
-file = "config/do_a_barrel_roll-server.json"
-hash = "fa0d5ee324be563e060381c4cfe4c6963b53a4a3e2d624d57a8a250d1acd9f3e"
-
-[[files]]
 file = "config/drippyloadingscreen/options.txt"
 hash = "3418f08e83fc9c4971cc41831c2d08ba3934765a70f12912da2bdb9a73a5d4d5"
 
@@ -8358,7 +8354,7 @@ hash = "d325569363a4fddafb00afb46588663e6dee763bc38e29f80491b218f7700be3"
 
 [[files]]
 file = "kubejs/server_scripts/05_compat_ocean_bundle.js"
-hash = "673557667d2013c097c512c12880b651fc0f912a37238b3e9ce2d9c676685520"
+hash = "f420b5d4c6e21667c106f9f9e10dc34cfb32ddd74e1a61760ebdecc9f7bda375"
 
 [[files]]
 file = "kubejs/server_scripts/05_compat_refined_storage.js"
@@ -8842,11 +8838,6 @@ metafile = true
 [[files]]
 file = "mods/diorama.pw.toml"
 hash = "de13f717af0ed70287b2bae2aa86acc47d88b922c99e8e89654435857353c3b8"
-metafile = true
-
-[[files]]
-file = "mods/do-a-barrel-roll.pw.toml"
-hash = "fe88386ca7a7c34be094f10e3a012810cec23f21b580dbc1c908cf95a17bf6f8"
 metafile = true
 
 [[files]]
@@ -9700,11 +9691,6 @@ hash = "985a99f7465b68e43b98f3dbe1081b7113d957c7926a8caab163503528910f42"
 metafile = true
 
 [[files]]
-file = "mods/rolling-down-in-the-deep.pw.toml"
-hash = "63ac4106945a26cfc63a9a0c42f46dda6fafc9db63e09af7c302223870f250b6"
-metafile = true
-
-[[files]]
 file = "mods/roxy.pw.toml"
 hash = "e6be89ebfca1251612114f98947a976e8cb416ded162d28aa5049328b1720ab1"
 metafile = true
@@ -9945,11 +9931,11 @@ hash = "48b53cb8b2273fb5ec5be11880d60b68d9f7f0c34a48b14e5bbc3b54493045fa"
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "3b2bac18e022ea242135a9acd6867a1efbd78ed868c183f03a9a9de925cf56dd"
+hash = "3205ac8bf7f2f5351b10d6d479a49b1b293f40ca3211eb9076e011b96f0b11ac"
 
 [[files]]
 file = "mods/synota_oracle-2.0.0.jar"
-hash = "5d729389b81b9a1913d0b1b54b8659e5002070d9456f70a174741085c539857a"
+hash = "35d9de1a2ce9de97e518271a3dc23908ea9242ae7c63c903f524cbd974727a8d"
 
 [[files]]
 file = "mods/tectonic.pw.toml"

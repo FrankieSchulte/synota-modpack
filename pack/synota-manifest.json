@@ -228,10 +228,6 @@
       "sha256": "ff363500e276cf9b880d855bb66e03221981ec2f5a61809b91c0166169d8d363"
     },
     {
-      "path": "config/do_a_barrel_roll-server.json",
-      "sha256": "fa0d5ee324be563e060381c4cfe4c6963b53a4a3e2d624d57a8a250d1acd9f3e"
-    },
-    {
       "path": "config/drippyloadingscreen/options.txt",
       "sha256": "3418f08e83fc9c4971cc41831c2d08ba3934765a70f12912da2bdb9a73a5d4d5"
     },
@@ -8393,7 +8389,7 @@
     },
     {
       "path": "kubejs/server_scripts/05_compat_ocean_bundle.js",
-      "sha256": "673557667d2013c097c512c12880b651fc0f912a37238b3e9ce2d9c676685520"
+      "sha256": "f420b5d4c6e21667c106f9f9e10dc34cfb32ddd74e1a61760ebdecc9f7bda375"
     },
     {
       "path": "kubejs/server_scripts/05_compat_refined_storage.js",
@@ -8445,11 +8441,11 @@
     },
     {
       "path": "mods/synota_core-1.0.0.jar",
-      "sha256": "3b2bac18e022ea242135a9acd6867a1efbd78ed868c183f03a9a9de925cf56dd"
+      "sha256": "3205ac8bf7f2f5351b10d6d479a49b1b293f40ca3211eb9076e011b96f0b11ac"
     },
     {
       "path": "mods/synota_oracle-2.0.0.jar",
-      "sha256": "5d729389b81b9a1913d0b1b54b8659e5002070d9456f70a174741085c539857a"
+      "sha256": "35d9de1a2ce9de97e518271a3dc23908ea9242ae7c63c903f524cbd974727a8d"
     },
     {
       "path": "shaderpacks/Solas-Shader-V3.9.zip.txt",
@@ -10260,15 +10256,6 @@
       ]
     },
     {
-      "name": "Do a Barrel Roll",
-      "target": "mods/do_a_barrel_roll-neoforge-3.7.3+1.21.jar",
-      "hash": "dc4a76eacc44b17c444368fdf012c5b06cd9f88463f562cc1d275e2b4e8e15b5f141373fc65de9b56167355d7a406b1dbee691b6cf20a4026b61faadb1d93c17",
-      "algo": "sha512",
-      "urls": [
-        "https://cdn.modrinth.com/data/6FtRfnLg/versions/Zj604q5O/do_a_barrel_roll-neoforge-3.7.3%2B1.21.jar"
-      ]
-    },
-    {
       "name": "Drippy Early Loading Module",
       "target": "mods/drippyloadingscreen-earlywindow_neoforge_3.1.5_MC_1.21.1.jar",
       "hash": "e166daab0383402e6ab9916e0082b4dd6c0a15d46ccaf357b3555f6f7ad5e81ff607a47c1910df06fb7c321c3567e3e6c16a0b8bf8c732f2e388e1f87905d5ed",
@@ -11413,15 +11400,6 @@
       "urls": [
         "https://mediafilez.forgecdn.net/files/8463/898/rhino-2101.2.8-build.91.jar",
         "https://edge.forgecdn.net/files/8463/898/rhino-2101.2.8-build.91.jar"
-      ]
-    },
-    {
-      "name": "Rolling Down in the Deep",
-      "target": "mods/rolling-down-in-the-deep-0.2.1+1.21.1-neoforge.jar",
-      "hash": "9cef0f98dfafb175096ae34770261ebace8178d92072c7ea40411ffbb6bf5c2ea29a501a4af730c674832497898fdbc0700a19079e96a5750a7bc0acb823a44a",
-      "algo": "sha512",
-      "urls": [
-        "https://cdn.modrinth.com/data/zQqsEeqy/versions/EAZy6MA3/rolling-down-in-the-deep-0.2.1%2B1.21.1-neoforge.jar"
       ]
     },
     {

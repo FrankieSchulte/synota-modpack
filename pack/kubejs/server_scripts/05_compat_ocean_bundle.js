@@ -1,7 +1,7 @@
 // priority: 740
 // ScrubNub Synota's Suite — Ocean & Coastal Bundle Integration, Balance & Unification
 // Covers: Hybrid Aquatic, Tide 2, Crabber's Delight, Ocean's Delight, [Let's Do] Beachparty,
-// Small Ships, and Do a Barrel Roll.
+// and Small Ships.
 // NeoForge 1.21.1 / KubeJS 2101.7 / AStages 2.5.3 / LootJS 3.7.0
 // Strict Rhino ES5 var/function discipline (never const, let, or arrow functions).
 

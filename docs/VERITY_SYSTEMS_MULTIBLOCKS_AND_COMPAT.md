@@ -134,7 +134,7 @@ When a player asks how to build or fix a multi-block structure, consult these ex
   - **Ars Ocultas:** Bridges Ars Nouveau Source into Occultism spirit rituals.
   - **Apothic Enchanting:** Standalone Eterna/Quanta/Arcana bookshelf enchanting & Enchanting Library — full Apotheosis affix loot & bosses are NOT installed.
 - **Ocean & Coastal Bundle Integration:**
-  - **Hybrid Aquatic + Tide + Crabber's Delight + Ocean's Delight + Beachparty + Small Ships + Do a Barrel Roll** work together seamlessly: coconuts, pearls, and seafood recipes are unified (`05_compat_ocean_bundle.js`), Ocean Bundle dishes grant **Spice of Life: Onion** hearts & **Homesteading Life Skill XP**, **Small Ships** sailing awards **Exploration Life Skill XP**, and **Tide** crates follow Synota's anti-skip tier rules.
+  - **Hybrid Aquatic + Tide + Crabber's Delight + Ocean's Delight + Beachparty + Small Ships** work together seamlessly: coconuts, pearls, and seafood recipes are unified (`05_compat_ocean_bundle.js`), Ocean Bundle dishes grant **Spice of Life: Onion** hearts & **Homesteading Life Skill XP**, **Small Ships** sailing awards **Exploration Life Skill XP**, and **Tide** crates follow Synota's anti-skip tier rules.
 - **Anti-Cheese & Server Protections:**
   - **Carry On & Mekanism Cardboard Box Blacklists:** Waystones, Shipping Bins, Bountiful Boards, Lightman's Currency traders/ATMs, Lootr chests, Trial Spawners/Vaults, Boss Altars, Hephaestus Forge, Mixing Cauldron, and Spirit Altars cannot be picked up or boxed.
   - **Boss Anti-Capture:** All `#c:bosses` are immune to Industrial Foregoing Mob Imprisonment Tools, Ender IO Soul Vials, Ars Containment Jars, Carry On, and seating inside Boats/Minecarts (`GearBalanceHandler.onBossMount`).
