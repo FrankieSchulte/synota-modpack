@@ -81,7 +81,8 @@
     "UndertaleDeathAudioSilenceMixin",
     "UndertaleDeathMusicSilenceMixin",
     "RaisedHudLayerSyncMixin",
-    "OverflowingBarsHeartsMixin"
+    "OverflowingBarsHeartsMixin",
+    "OverflowingBarsArmorMixin"
   ],
   "injectors": {
     "defaultRequire": 0
