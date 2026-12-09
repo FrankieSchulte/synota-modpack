@@ -9941,11 +9941,11 @@ metafile = true
 
 [[files]]
 file = "mods/synota-early-keepalive-1.0.0.jar"
-hash = "9f4e4c08b582f6b81074f2163f15b05750ede34bd9ef35d7bfeed548b91a8793"
+hash = "48b53cb8b2273fb5ec5be11880d60b68d9f7f0c34a48b14e5bbc3b54493045fa"
 
 [[files]]
 file = "mods/synota_core-1.0.0.jar"
-hash = "ac78d2a6f3158a9e8263fc51fac9b4a5c457b9cc233e6f494c002b7b449e7fcc"
+hash = "00e0ac899726dc12f82477b83218fddf86e159d382729a32cf57be3606495d4c"
 
 [[files]]
 file = "mods/synota_oracle-2.0.0.jar"

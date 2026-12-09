@@ -80,7 +80,8 @@
     "RollingDownStrafeKeyFixMixin",
     "UndertaleDeathAudioSilenceMixin",
     "UndertaleDeathMusicSilenceMixin",
-    "RaisedHudLayerSyncMixin"
+    "RaisedHudLayerSyncMixin",
+    "OverflowingBarsHeartsMixin"
   ],
   "injectors": {
     "defaultRequire": 0
