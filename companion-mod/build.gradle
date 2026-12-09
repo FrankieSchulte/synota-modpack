@@ -79,6 +79,8 @@ tasks.register('earlyKeepaliveJar', Jar) {
     description = 'Packages the lightweight NeoForge early-window keepalive service JAR.'
     archiveBaseName.set('synota-early-keepalive')
     archiveVersion.set(project.version.toString())
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
     from sourceSets.earlyKeepalive.output
     manifest {
         attributes([
@@ -87,8 +89,7 @@ tasks.register('earlyKeepaliveJar', Jar) {
             'Specification-Version'   : '1',
             'Implementation-Title'    : 'synota-early-keepalive',
             'Implementation-Version'  : project.version.toString(),
-            'Implementation-Vendor'   : mod_authors,
-            'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+            'Implementation-Vendor'   : mod_authors
         ])
     }
 }
@@ -122,6 +123,8 @@ tasks.named('processResources', ProcessResources).configure {
 }
 
 tasks.named('jar', Jar).configure {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
     manifest {
         attributes([
             'Specification-Title'     : mod_id,
@@ -129,8 +132,7 @@ tasks.named('jar', Jar).configure {
             'Specification-Version'   : '1',
             'Implementation-Title'    : project.name,
             'Implementation-Version'  : project.jar.archiveVersion,
-            'Implementation-Vendor'   : mod_authors,
-            'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+            'Implementation-Vendor'   : mod_authors
         ])
     }
 }
